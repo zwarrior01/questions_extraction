@@ -1,0 +1,56 @@
+# Class 10 Real Numbers — review
+
+Only Real Numbers (`cfdcaeb3-6a9e-47f8-a52b-060540f3fa68`) was written. Work stops after this chapter for review. The branch is `codex/notes-math10-real-numbers`, based on `origin/main` at `d2abe3a`.
+
+[Read the text edition](NOTES.md) · [JSON notes](../) · [Phone screenshots](screenshots/) · [Validation output](validation.txt) · [Browser checks](browser-checks.json) · [Source-chunk audit](coverage-audit.json)
+
+| Topic | Preserved subtopic | Blocks | Maths figures | MCQs | Explain prompts | Reported problems |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1.1 Introduction | Introduction | 7 | 0 | 2 | 1 | 0 |
+| 1.2 The Fundamental Theorem of Arithmetic | The Fundamental Theorem of Arithmetic | 23 | 3 | 2 | 1 | 0 |
+| 1.3 Revisiting Irrational Numbers | Revisiting Irrational Numbers | 20 | 2 | 2 | 1 | 0 |
+| **Total** | **3 subtopics** | **50** | **5** | **6** | **3** | **0** |
+
+The notes use `class10-cbse`. All given topic/subtopic IDs, keys and names are preserved. Each subtopic ends with exactly one check containing two MCQs and a four-point explain prompt, has a list or table, and defines two to four concepts. The nine worked-example blocks include all seven numbered examples plus the two larger factorisations. Both the prime-square argument and the square-root-of-two proof are written step by step; the former is collapsed as further detail, matching the source's examination-focus annotation.
+
+## Maths tools and phone review
+
+Each maths figure has `at: 0` and uses numbers from the teaching text. There are no invented practice numbers or figure-part links. Multiplication uses `×`/`\times`, never a multiplication dot.
+
+- `factor_tree`: the source's 8232, with primes gathering into powers. Alternate splitting was tested.
+- `hcf_lcm`: Example 2, 6 and 20; computed HCF 2 and LCM 60.
+- `hcf_lcm`: Example 3, 96 and 404; computed HCF 4 and LCM 9696.
+- `equation_steps`: Example 6's assumed equation `5 - x = a/b`, explicitly defining `x` as the square root of 3.
+- `equation_steps`: Example 7's assumed equation `3x = a/b`, explicitly defining `x` as the square root of 2.
+
+The equation animations explain the rearrangements, while the written arguments explain rationality and contradiction. They do not claim that an algebra animation proves irrationality by itself.
+
+All three pages were opened in Chromium at **390 × 844 px**, using the current frontend with `frontend/shared/` available and `src=files`. All remained 390 px wide, with no KaTeX errors or JavaScript page errors. All five Play bars advanced, changed their drawings, and reached different completed states. Every available numerical slider and the alternate factor-tree split changed its drawing. Full-page and viewport screenshots are included per topic. The long prime-divisor list was split into shorter spans for phone readability; no content was removed.
+
+## Validation and coverage limits
+
+The **unmodified** `check_chapter.py <chapter_id> --fix` reports **3 notes, 0 problems**. Structure, figures, parameters, maths markup, completeness/depth routines and the maths-specific link exemption ran. The checker nevertheless prints a **skipped PDF keyword scan** for each topic: its PDF helper cannot interpret this source URL and raises `NoneType ... group`. Thus, zero reported problems does not mean original printed bold/italic typography was independently verified. The shared checker was not changed.
+
+All **15 stored chunks** are accounted for: **12 teaching chunks** map to the explanatory blocks listed in `coverage-audit.json`; **3 untagged chunks** contain exercises or a duplicate summary. Exercises were excluded, and the summary repeats ideas already taught. No distinct untagged teaching section needed relocation. Sources are the dumped teaching text only; the stored prose is condensed, not a verbatim transcription preserving all page typography.
+
+Independent deterministic arithmetic checks verified the larger factor products, primality of 3607 and 3803, all stated HCF/LCM results, and the two three-number identities on the source's triple (6, 72, 120). Tool computations agreed with the corresponding written examples. No paid/model API was used for writing or verification.
+
+## Source decisions
+
+- The source dump falls back to tagged chunks, as expected for this Class 10 edition. Its metadata helper incorrectly falls back to Class 11; the authored metadata correctly identifies **Class 10 Mathematics**. Database taxonomy and shared helpers were not edited.
+- The source has **three instructional topics**. Euclid's algorithm and denominator/decimal-expansion connections appear only in a retained introductory preview. These were acknowledged without fabricating additional sections, algorithm examples, or a decimal-expansion theorem absent from the supplied edition.
+- The complete factorisation of **32760** is written, including all intermediate quotients. The **123456789** factorisation is verified, including the primality checks requested in the source.
+- The historical box's reference to “Theorem 1.2” was not repeated for the Fundamental Theorem of Arithmetic, which is numbered **Theorem 1.1** here. Its Euclid/Gauss credit and historical details are retained.
+- The reader-note box's “Example 8” cross-reference was not repeated; the three-number example is **Example 4** in this edition.
+- The source's blanket three-number product inequality is not universally valid. The notes accurately state that the two-number HCF–LCM product identity does **not automatically extend to three numbers**, retain Example 4's unequal products, and preserve both valid three-number identities. They do not falsely claim equality is impossible for every triple.
+- Square-root-of-five applications remain a preview/exercise reference; no excluded exercise was converted into a new worked section.
+
+## Tool requests
+
+Three requests were added to `experiments/notes_gen/FIGURE_REQUESTS.md`. They do not block the written notes:
+
+1. `factor_tree` is capped at 9999, so it cannot take the principal illustrated value 32760 or the next value 123456789. The supported source value 8232 is animated instead.
+2. `hcf_lcm` has two inputs, so Example 4's three numbers cannot be shown simultaneously. Its complete written prime-power solution remains present.
+3. There is no proof-step tool for prime divisibility of a square or the forced-common-prime contradiction. The complete proofs remain written; the existing equation tools are limited to their supported rearrangements.
+
+No figure code, figure bank, shared application code or specification was edited. No database rows were inserted, updated or deleted; nothing was deployed or pushed to `main`. The branch contains only this chapter's builder modules, chapter data/review assets, and the figure-request entries. The owner reviews before any publication or further chapter work.

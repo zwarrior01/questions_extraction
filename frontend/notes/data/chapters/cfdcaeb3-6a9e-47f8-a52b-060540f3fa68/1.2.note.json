@@ -1,0 +1,374 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "cfdcaeb3-1.2",
+ "status": "draft",
+ "generated_on": "2026-10-30",
+ "reading_level": "class10-cbse",
+ "language": "en",
+ "source": "NCERT Mathematics Class 10, Chapter 1 (Real Numbers), Section 1.2",
+ "chapter": {
+  "id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "number": 1,
+  "name": "Real Numbers",
+  "subject": "Mathematics",
+  "class": 10
+ },
+ "topic": {
+  "id": "413f6abd-1d88-4cd3-b84a-39782071ceda",
+  "number": "1.2",
+  "name": "The Fundamental Theorem of Arithmetic"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "the-fundamental-theorem-of-arithmetic-uniqueness": {
+   "label": "Existence and uniqueness of prime factors",
+   "block": "fundamental-theorem",
+   "tip": "Tree shape and factor order may differ, but prime factors and multiplicities cannot."
+  },
+  "the-fundamental-theorem-of-arithmetic-powers": {
+   "label": "Prime powers and a final zero",
+   "block": "example-1",
+   "tip": "Check whether prime factor 5 can occur."
+  },
+  "the-fundamental-theorem-of-arithmetic-hcf-lcm": {
+   "label": "Smallest versus greatest exponents",
+   "block": "hcf-lcm-comparison",
+   "tip": "Use common primes for HCF and all appearing primes for LCM."
+  },
+  "the-fundamental-theorem-of-arithmetic-identity": {
+   "label": "Scope of the two-number identity",
+   "block": "two-number-identity",
+   "tip": "Use the product identity for two positive integers, not as a general triple rule."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "the-fundamental-theorem-of-arithmetic",
+   "id": "ec285524-2471-4619-a3a5-2b97e6b19407",
+   "name": "The Fundamental Theorem of Arithmetic",
+   "blocks": [
+    {
+     "id": "building-from-primes",
+     "type": "para",
+     "level": "core",
+     "text": "Multiplying primes produces integers, and a prime may be used repeatedly. There are infinitely many primes. The central question is whether every composite integer can be built from primes, and whether its prime factors are determined uniquely."
+    },
+    {
+     "id": "prime-products",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Prime product",
+      "Integer"
+     ],
+     "rows": [
+      [
+       "$7\\times11\\times23$",
+       "1771"
+      ],
+      [
+       "$3\\times7\\times11\\times23$",
+       "5313"
+      ],
+      [
+       "$2\\times3\\times7\\times11\\times23$",
+       "10626"
+      ],
+      [
+       "$2^3\\times3\\times7^3$",
+       "8232"
+      ],
+      [
+       "$2^2\\times3\\times7\\times11\\times23$",
+       "21252"
+      ]
+     ],
+     "title": "Building integers, with repeated prime factors allowed"
+    },
+    {
+     "id": "factor-tree-idea",
+     "type": "para",
+     "level": "core",
+     "text": "A **factor tree** starts from an integer and splits it into factors, continuing until the factors are prime. For $8232$, the repeated prime factors gather into $2^3\\times3\\times7^3$. Different splits can produce the same collection of primes; a tree is a method of finding factors, not a new factorisation rule."
+    },
+    {
+     "id": "blk-rn-8232-tree",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "rn-8232-tree",
+     "tool": "factor_tree",
+     "params": {
+      "n": 8232,
+      "split": "smallest",
+      "at": 0
+     },
+     "caption": "Play: prime leaves stop splitting, then gather into powers. Tap “split another way” and watch the shape change while the prime factors remain the same."
+    },
+    {
+     "id": "factor-32760",
+     "type": "example",
+     "level": "core",
+     "problem": "Factor $32760$ into primes, following successive divisions.",
+     "steps": [
+      "$32760=2\\times16380$.",
+      "$16380=2\\times8190$ and $8190=2\\times4095$.",
+      "$4095=3\\times1365$ and $1365=3\\times455$.",
+      "$455=5\\times91$ and $91=7\\times13$.",
+      "The prime leaves are $2,2,2,3,3,5,7,13$, giving $32760=2^3\\times3^2\\times5\\times7\\times13$."
+     ]
+    },
+    {
+     "id": "fundamental-theorem",
+     "type": "definition",
+     "level": "core",
+     "term": "Theorem 1.1: Fundamental Theorem of Arithmetic",
+     "text": "Every composite number can be expressed as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur.",
+     "quick": "Existence: every composite factors into primes. Uniqueness: only the order may differ.",
+     "concepts": [
+      "the-fundamental-theorem-of-arithmetic-uniqueness"
+     ]
+    },
+    {
+     "id": "uniqueness-meaning",
+     "type": "para",
+     "level": "core",
+     "text": "The products $2\\times3\\times5\\times7$ and $3\\times5\\times7\\times2$ are the same prime factorisation, because they contain the same primes with the same multiplicities. Sorting primes in nondecreasing order removes the remaining freedom of ordering. Repeated occurrences of a prime can then be combined as a power."
+    },
+    {
+     "id": "prime-power-form",
+     "type": "formula",
+     "level": "core",
+     "name": "An ordered prime representation",
+     "latex": "x=p_1\\times p_2\\times\\dots\\times p_n,\\qquad p_1\\le p_2\\le\\dots\\le p_n",
+     "quick": "Order the prime factors, then collect repeated factors into powers."
+    },
+    {
+     "id": "factor-123456789",
+     "type": "example",
+     "level": "core",
+     "problem": "Verify the stated prime factorisation of $123456789$.",
+     "steps": [
+      "$3607\\times3803=13717421$ and $3^2\\times13717421=123456789$.",
+      "To check that $3607$ and $3803$ are prime, test prime divisors no greater than their square roots. If a composite is a product of two factors, at least one factor is no greater than its square root.",
+      "For $3607$, the prime candidates are $2,3,5,7,11,13,17,19,23$ and $29,31,37,41,43,47,53,59$; none divides it.",
+      "For $3803$, test the same candidates and also $61$; none divides it.",
+      "Therefore $123456789=3^2\\times3607\\times3803$, with the primes in nondecreasing order."
+     ]
+    },
+    {
+     "id": "historical-note",
+     "type": "para",
+     "level": "core",
+     "text": "An equivalent result occurs in **Euclid’s Elements, Book IX, Proposition 14**. The first correct proof is credited to **Carl Friedrich Gauss (1777–1855)** in **Disquisitiones Arithmeticae**. Gauss is historically known by the epithet “Prince of Mathematicians”."
+    },
+    {
+     "id": "example-1",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1: can $4^n$ end in zero for a natural number $n$?",
+     "steps": [
+      "A number ending in zero is divisible by five.",
+      "But $4^n=(2^2)^n=2^{2n}$ has only the prime factor 2.",
+      "Uniqueness of prime factorisation prevents a factor 5 from appearing in that number. Therefore it cannot end in zero."
+     ],
+     "concepts": [
+      "the-fundamental-theorem-of-arithmetic-powers"
+     ]
+    },
+    {
+     "id": "hcf-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "HCF from prime factors",
+     "text": "The HCF is obtained by taking the smallest power of each prime common to all the given numbers and multiplying these powers.",
+     "quick": "HCF: common primes with their smallest exponents."
+    },
+    {
+     "id": "lcm-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "LCM from prime factors",
+     "text": "The LCM is obtained by taking the greatest power of every prime occurring in the given numbers and multiplying these powers.",
+     "quick": "LCM: every occurring prime with its greatest exponent."
+    },
+    {
+     "id": "example-2",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 2: find the HCF and LCM of 6 and 20.",
+     "steps": [
+      "$6=2\\times3$ and $20=2^2\\times5$.",
+      "The only common prime is 2, with smaller exponent 1, so $\\operatorname{HCF}(6,20)=2$.",
+      "The greatest required powers are $2^2,3,5$, so $\\operatorname{LCM}(6,20)=2^2\\times3\\times5=60$."
+     ]
+    },
+    {
+     "id": "blk-rn-6-20",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "rn-6-20",
+     "tool": "hcf_lcm",
+     "params": {
+      "a": 6,
+      "b": 20,
+      "at": 0
+     },
+     "caption": "Play: matching factors 2 meet in the overlap. Watch the overlap produce the HCF and all factors together produce the LCM."
+    },
+    {
+     "id": "two-number-identity",
+     "type": "formula",
+     "level": "core",
+     "name": "HCF–LCM identity for two positive integers",
+     "latex": "\\operatorname{HCF}(a,b)\\times\\operatorname{LCM}(a,b)=a\\times b",
+     "quick": "For two positive integers, HCF times LCM equals their product.",
+     "concepts": [
+      "the-fundamental-theorem-of-arithmetic-identity"
+     ]
+    },
+    {
+     "id": "identity-check",
+     "type": "para",
+     "level": "core",
+     "text": "For 6 and 20, the identity gives $2\\times60=6\\times20=120$. Once the HCF of two positive integers is known, divide their product by that HCF to obtain the LCM."
+    },
+    {
+     "id": "example-3",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 3: find the HCF of 96 and 404, then find their LCM.",
+     "steps": [
+      "$96=2^5\\times3$ and $404=2^2\\times101$.",
+      "The shared prime is 2 and the smaller exponent is 2, so $\\operatorname{HCF}(96,404)=2^2=4$.",
+      "$96\\times404=38784$.",
+      "$\\operatorname{LCM}(96,404)=38784/4=9696$."
+     ]
+    },
+    {
+     "id": "blk-rn-96-404",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "rn-96-404",
+     "tool": "hcf_lcm",
+     "params": {
+      "a": 96,
+      "b": 404,
+      "at": 0
+     },
+     "caption": "Play: two copies of the shared prime 2 meet in the overlap. Watch the unmatched factors remain on their own sides."
+    },
+    {
+     "id": "example-4",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 4: find the HCF and LCM of 6, 72 and 120.",
+     "steps": [
+      "$6=2\\times3$, $72=2^3\\times3^2$, and $120=2^3\\times3\\times5$.",
+      "The common primes with their smallest exponents give $\\operatorname{HCF}(6,72,120)=2\\times3=6$.",
+      "The greatest powers of all occurring primes give $\\operatorname{LCM}(6,72,120)=2^3\\times3^2\\times5=360$.",
+      "Here $6\\times72\\times120=51840$, whereas $6\\times360=2160$. The two-number product identity cannot be applied automatically to three numbers."
+     ]
+    },
+    {
+     "id": "hcf-lcm-comparison",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Decision",
+      "HCF",
+      "LCM"
+     ],
+     "rows": [
+      [
+       "Which primes?",
+       "Only those common to every number",
+       "Every prime appearing in any number"
+      ],
+      [
+       "Which exponent?",
+       "Smallest among the given numbers",
+       "Greatest among the given numbers"
+      ],
+      [
+       "Example: 6 and 20",
+       "2",
+       "60"
+      ],
+      [
+       "Example: 6, 72 and 120",
+       "6",
+       "360"
+      ]
+     ],
+     "title": "Choose the primes and their powers separately",
+     "concepts": [
+      "the-fundamental-theorem-of-arithmetic-hcf-lcm"
+     ]
+    },
+    {
+     "id": "triple-product-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Using $\\operatorname{HCF}\\times\\operatorname{LCM}$ as the product of three numbers is not a general rule. Example 4 gives different products. This does not mean equality is impossible for every triple; it means the two-number identity is not universal for triples.",
+     "quick": "The familiar product identity is universal for two positive integers, not for three."
+    },
+    {
+     "id": "check-factorisation",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-factorisation-q1",
+       "q": "For HCF, which exponents of the common prime factors are used?",
+       "options": [
+        "The smallest exponents",
+        "The greatest exponents",
+        "The sum of all exponents",
+        "Only exponents equal to 2"
+       ],
+       "answer": 0,
+       "why": "The HCF must divide every number, so each common prime is limited by its smallest available exponent."
+      },
+      {
+       "id": "check-factorisation-q2",
+       "q": "Why can $4^n$ not end in zero?",
+       "options": [
+        "Every power ends in 4",
+        "It is odd",
+        "It contains a prime factor 5",
+        "Its prime factorisation contains only 2"
+       ],
+       "answer": 3,
+       "why": "A final zero requires a factor 5, which cannot occur in the prime factorisation of $2^{2n}$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how unique prime factorisation is used in finding HCF and LCM.",
+      "key_points": [
+       "Write every given integer as a product of prime powers.",
+       "The HCF uses common primes with their smallest exponents.",
+       "The LCM uses all occurring primes with their greatest exponents.",
+       "For two positive integers, the HCF–LCM product equals the product of the numbers; do not assume this universally for triples."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Every composite integer is a product of primes, uniquely apart from order.",
+  "Ordered prime factors can be collected into a unique prime-power representation.",
+  "$32760=2^3\\times3^2\\times5\\times7\\times13$.",
+  "$4^n=2^{2n}$ has no prime factor 5 and cannot end in zero.",
+  "HCF uses common primes with their smallest exponents.",
+  "LCM uses every occurring prime with its greatest exponent.",
+  "For two positive integers, HCF × LCM equals their product.",
+  "For three numbers, compute from prime powers rather than assuming the same product identity."
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "cfdcaeb3-1.3",
+ "status": "draft",
+ "generated_on": "2026-10-30",
+ "reading_level": "class10-cbse",
+ "language": "en",
+ "source": "NCERT Mathematics Class 10, Chapter 1 (Real Numbers), Section 1.3",
+ "chapter": {
+  "id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "number": 1,
+  "name": "Real Numbers",
+  "subject": "Mathematics",
+  "class": 10
+ },
+ "topic": {
+  "id": "bc37a033-4d69-43a9-a40a-94f1057077a7",
+  "number": "1.3",
+  "name": "Revisiting Irrational Numbers"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "revisiting-irrational-numbers-definition": {
+   "label": "Irrational versus rational",
+   "block": "irrational-definition",
+   "tip": "A nonzero integer denominator is part of a rational representation."
+  },
+  "revisiting-irrational-numbers-prime-divisibility": {
+   "label": "Prime divisibility of squares",
+   "block": "prime-square-theorem",
+   "tip": "Use the prime hypothesis and unique factorisation."
+  },
+  "revisiting-irrational-numbers-contradiction": {
+   "label": "Lowest terms in square-root proofs",
+   "block": "sqrt-two-proof",
+   "tip": "The forced common prime contradicts the initial coprimality."
+  },
+  "revisiting-irrational-numbers-transformations": {
+   "label": "Rational shifts and nonzero rational scales",
+   "block": "rational-irrational-rules",
+   "tip": "Isolate a known irrational to expose the contradiction."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "revisiting-irrational-numbers",
+   "id": "a069ac31-439a-4f23-a4d1-f070b0a4097d",
+   "name": "Revisiting Irrational Numbers",
+   "blocks": [
+    {
+     "id": "irrational-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Irrational number",
+     "text": "An irrational number cannot be expressed as $p/q$, where $p$ and $q$ are integers and $q\\ne0$.",
+     "quick": "An irrational number has no ratio-of-integers representation with nonzero denominator.",
+     "concepts": [
+      "revisiting-irrational-numbers-definition"
+     ]
+    },
+    {
+     "id": "real-number-classes",
+     "type": "para",
+     "level": "core",
+     "text": "Rational and irrational numbers together form the real numbers. The irrational examples considered include $\\sqrt2$, $\\sqrt3$, $\\sqrt{15}$, $\\pi$ and $\\sqrt2/\\sqrt3$. The nonrepeating decimal $0.10110111011110\\ldots$ is another listed example."
+    },
+    {
+     "id": "prime-square-theorem",
+     "type": "definition",
+     "level": "core",
+     "term": "Theorem 1.2: prime divisibility of a square",
+     "text": "Let $p$ be prime and $a$ a positive integer. If $p$ divides $a^2$, then $p$ divides $a$.",
+     "latex": "p\\mid a^2\\ \\Longrightarrow\\ p\\mid a\\qquad(p\\text{ prime})",
+     "quick": "A prime dividing a square also divides the integer being squared.",
+     "concepts": [
+      "revisiting-irrational-numbers-prime-divisibility"
+     ]
+    },
+    {
+     "id": "prime-square-proof",
+     "type": "derivation",
+     "level": "more",
+     "title": "Why Theorem 1.2 follows from unique prime factorisation",
+     "given": "If $a=1$, the premise cannot hold. For $a>1$, write its prime factors, allowing repetitions.",
+     "steps": [
+      {
+       "latex": "a=p_1\\times p_2\\times\\dots\\times p_n",
+       "why": "Every integer greater than one is prime or has a prime factorisation."
+      },
+      {
+       "latex": "a^2=p_1^2\\times p_2^2\\times\\dots\\times p_n^2",
+       "why": "Squaring doubles each prime multiplicity but introduces no new prime."
+      },
+      {
+       "latex": "p\\mid a^2\\ \\Longrightarrow\\ p=p_i\\text{ for some }i",
+       "why": "Uniqueness means that any prime divisor must occur among those prime factors."
+      },
+      {
+       "latex": "p\\mid a",
+       "why": "That same prime occurs in the factorisation of the original integer."
+      }
+     ],
+     "result": "p\\mid a^2\\ \\Longrightarrow\\ p\\mid a",
+     "quick": "Squaring repeats prime factors; it does not introduce a new prime."
+    },
+    {
+     "id": "contradiction-method",
+     "type": "para",
+     "level": "core",
+     "text": "A **proof by contradiction** starts by assuming the opposite of the desired statement and derives an impossibility. To test the rationality of a positive square root, start with a ratio of integers and reduce it to $a/b$ in **lowest terms**. The positive integers $a,b$ then have no common factor greater than 1."
+    },
+    {
+     "id": "sqrt-two-theorem",
+     "type": "definition",
+     "level": "core",
+     "term": "Theorem 1.3",
+     "text": "The number $\\sqrt2$ is irrational.",
+     "quick": "The square root of 2 is irrational."
+    },
+    {
+     "id": "sqrt-two-proof",
+     "type": "derivation",
+     "level": "core",
+     "title": "Proof of Theorem 1.3",
+     "given": "Assume $\\sqrt2$ is rational: begin with $r/s$ and reduce to $a/b$ with $a,b$ coprime and $b\\ne0$.",
+     "steps": [
+      {
+       "latex": "\\sqrt2=\\frac ab\\quad\\Longrightarrow\\quad b\\sqrt2=a",
+       "why": "Multiply by the nonzero denominator."
+      },
+      {
+       "latex": "2b^2=a^2",
+       "why": "Square both sides, so 2 divides the square of the numerator."
+      },
+      {
+       "latex": "2\\mid a^2\\quad\\Longrightarrow\\quad2\\mid a,\\qquad a=2c",
+       "why": "Apply Theorem 1.2 to the prime 2."
+      },
+      {
+       "latex": "2b^2=(2c)^2=4c^2\\quad\\Longrightarrow\\quad b^2=2c^2",
+       "why": "Substitute and divide both sides by 2."
+      },
+      {
+       "latex": "2\\mid b^2\\quad\\Longrightarrow\\quad2\\mid b",
+       "why": "Apply Theorem 1.2 again."
+      },
+      {
+       "latex": "2\\mid a\\text{ and }2\\mid b",
+       "why": "This contradicts the assumption that numerator and denominator are coprime."
+      }
+     ],
+     "result": "\\sqrt2\\notin\\mathbb Q",
+     "quick": "Assuming a lowest-terms rational form for $\\sqrt2$ forces both numerator and denominator to be even.",
+     "concepts": [
+      "revisiting-irrational-numbers-contradiction"
+     ]
+    },
+    {
+     "id": "example-5",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 5: prove that $\\sqrt3$ is irrational.",
+     "steps": [
+      "Assume $\\sqrt3=a/b$ with positive coprime integers $a,b$ and $b\\ne0$.",
+      "$b\\sqrt3=a$, so $3b^2=a^2$. Thus $3\\mid a^2$, and Theorem 1.2 gives $3\\mid a$.",
+      "Write $a=3c$. Then $3b^2=(3c)^2=9c^2$, giving $b^2=3c^2$.",
+      "Now $3\\mid b^2$ gives $3\\mid b$. Both $a$ and $b$ have factor 3, contradicting lowest terms.",
+      "The rationality assumption is false, so $\\sqrt3$ is irrational."
+     ]
+    },
+    {
+     "id": "rational-irrational-rules",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Adding or subtracting an irrational and a rational number gives an irrational number.",
+      "Multiplying an irrational number by a **nonzero** rational number gives an irrational number.",
+      "Dividing an irrational number by a **nonzero** rational number gives an irrational number."
+     ],
+     "title": "Combining a rational number with an irrational number",
+     "concepts": [
+      "revisiting-irrational-numbers-transformations"
+     ]
+    },
+    {
+     "id": "why-nonzero",
+     "type": "para",
+     "level": "core",
+     "text": "The nonzero condition matters for multiplication: multiplying any number by zero gives the rational number zero. Division by zero is undefined. The following examples use contradiction to turn a proposed rational expression back into a square root already proved irrational."
+    },
+    {
+     "id": "example-6",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 6: show that $5-\\sqrt3$ is irrational.",
+     "steps": [
+      "Assume $5-\\sqrt3=a/b$, where $a,b$ are integers and $b\\ne0$.",
+      "Rearrange: $\\sqrt3=5-a/b=(5b-a)/b$.",
+      "The numerator $5b-a$ is an integer and the denominator $b$ is a nonzero integer, so the right side is rational.",
+      "This contradicts the irrationality of $\\sqrt3$. Hence $5-\\sqrt3$ is irrational."
+     ]
+    },
+    {
+     "id": "shift-figure-context",
+     "type": "para",
+     "level": "core",
+     "text": "For the algebraic rearrangement only, let $x=\\sqrt3$. The assumed equation is then $5-x=a/b$. Isolating $x$ shows why the assumption would make the known irrational number equal to a rational expression."
+    },
+    {
+     "id": "blk-rn-shifted-root",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "rn-shifted-root",
+     "tool": "equation_steps",
+     "params": {
+      "equation": "5 - x = a/b",
+      "solve": "x",
+      "at": 0
+     },
+     "caption": "Play: follow the rearrangement of $5-x=a/b$ until $x$ is isolated. Here $x=\\sqrt3$; the written proof explains why the resulting rational expression is a contradiction."
+    },
+    {
+     "id": "example-7",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 7: show that $3\\sqrt2$ is irrational.",
+     "steps": [
+      "Assume $3\\sqrt2=a/b$, with integers $a,b$ and $b\\ne0$.",
+      "Dividing by 3 gives $\\sqrt2=a/(3b)$.",
+      "The numerator $a$ is an integer and the denominator $3b$ is a nonzero integer, so this would make $\\sqrt2$ rational.",
+      "That contradicts Theorem 1.3. Therefore $3\\sqrt2$ is irrational."
+     ]
+    },
+    {
+     "id": "scale-figure-context",
+     "type": "para",
+     "level": "core",
+     "text": "For the rearrangement, write $x=\\sqrt2$, so the rationality assumption becomes $3x=a/b$. Dividing by 3 acts on the entire quotient. It gives $x=a/(3b)$, not an expression that multiplies the numerator by 3."
+    },
+    {
+     "id": "blk-rn-scaled-root",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "rn-scaled-root",
+     "tool": "equation_steps",
+     "params": {
+      "equation": "3x = a/b",
+      "solve": "x",
+      "at": 0
+     },
+     "caption": "Play: watch the factor 3 divide the whole right-hand quotient as $x$ is isolated. Here $x=\\sqrt2$; compare the final denominator with the written proof."
+    },
+    {
+     "id": "triple-lcm-identity",
+     "type": "formula",
+     "level": "core",
+     "name": "Reader-note identity: three-number LCM",
+     "latex": "\\operatorname{LCM}(p,q,r)=\\frac{p\\times q\\times r\\times\\operatorname{HCF}(p,q,r)}{\\operatorname{HCF}(p,q)\\times\\operatorname{HCF}(q,r)\\times\\operatorname{HCF}(p,r)}",
+     "note": "Here $p,q,r$ are positive integers. This formula belongs to the three-number HCF–LCM reader note.",
+     "quick": "The three-number LCM identity uses all three pairwise HCFs."
+    },
+    {
+     "id": "triple-hcf-identity",
+     "type": "formula",
+     "level": "core",
+     "name": "Reader-note identity: three-number HCF",
+     "latex": "\\operatorname{HCF}(p,q,r)=\\frac{p\\times q\\times r\\times\\operatorname{LCM}(p,q,r)}{\\operatorname{LCM}(p,q)\\times\\operatorname{LCM}(q,r)\\times\\operatorname{LCM}(p,r)}",
+     "note": "These identities replace an unjustified extension of the two-number product rule. They do not say the simpler equality is impossible for every triple.",
+     "quick": "The three-number HCF identity uses all three pairwise LCMs."
+    },
+    {
+     "id": "lowest-terms-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Finding that both numerator and denominator share a factor is a contradiction only after they were chosen in lowest terms. State coprimality before the square-root proof, then identify the common prime that violates it.",
+     "quick": "Choose a coprime numerator and denominator before deriving their common prime factor."
+    },
+    {
+     "id": "check-irrationality",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-irrationality-q1",
+       "q": "Why does $2\\mid a^2$ imply $2\\mid a$ in the square-root proof?",
+       "options": [
+        "2 is prime and Theorem 1.2 applies",
+        "Every integer is prime",
+        "Every divisor is an even number",
+        "Squaring removes all odd factors"
+       ],
+       "answer": 0,
+       "why": "A prime dividing a square must occur among the prime factors of the original integer."
+      },
+      {
+       "id": "check-irrationality-q2",
+       "q": "What contradiction results from assuming $3\\sqrt2=a/b$?",
+       "options": [
+        "It would show that $\\sqrt2$ is an integer directly",
+        "It would make $b=0$ necessarily",
+        "It would make 3 irrational",
+        "It would make $\\sqrt2=a/(3b)$ rational"
+       ],
+       "answer": 3,
+       "why": "The assumed ratio gives a ratio-of-integers representation of the already-proved irrational number $\\sqrt2$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the contradiction strategy for the square-root and shifted/scaled examples.",
+      "key_points": [
+       "For a square root, assume a rational representation and reduce it to coprime numerator and denominator.",
+       "Use prime divisibility of squares to force the same prime to divide both, contradicting coprimality.",
+       "For shifted or scaled expressions, assume rationality and isolate a square root already proved irrational.",
+       "The resulting ratio of integers contradicts that known irrationality."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Rationals and irrationals together form the real numbers.",
+  "An irrational number has no representation $p/q$ with integers $p,q$ and $q\\ne0$.",
+  "If prime $p$ divides $a^2$, then $p$ divides $a$.",
+  "The proofs for $\\sqrt2$ and $\\sqrt3$ contradict a lowest-terms rational representation.",
+  "A rational shift of an irrational remains irrational.",
+  "A nonzero rational multiple or divisor preserves irrationality.",
+  "$5-\\sqrt3$ and $3\\sqrt2$ are irrational by isolating known irrational square roots.",
+  "The reader-note three-number identities include pairwise HCFs or pairwise LCMs."
+ ]
+}
