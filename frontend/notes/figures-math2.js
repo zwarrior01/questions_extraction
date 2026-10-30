@@ -446,8 +446,8 @@
         });
         const prod = list => { const out = []; list.forEach((q, i) => { if (i) out.push([' × ', C.ink]); out.push([String(q), pcol(q)]); }); return out; };
         const mid = v.chips.filter(c => c.reg === 'abc').map(c => c.q);
-        if (t >= v.tH) g += spans(20, H - 64, mid.length ? [['HCF = ', C.ink], ...prod(mid), [` = ${v.hcf}`, C.ink], ['   (the middle: in all three)', C.pencil]] : [['HCF = 1 (no prime in all three)', C.ink]], { size: 20, weight: 700, op: tint });
-        if (t >= v.tL) g += spans(20, H - 30, [['LCM = ', C.ink], ...prod(v.chips.map(c => c.q)), [` = ${v.lcm}`, C.ink]], { size: 20, weight: 700, op: all });
+        if (t >= v.tH) g += spans(20, H - 64, mid.length ? [['HCF = ', C.ink], ...prod(mid), ...(mid.length > 1 ? [[` = ${v.hcf}`, C.ink]] : []), ['   (the middle: in all three)', C.pencil]] : [['HCF = 1 (no prime in all three)', C.ink]], { size: 20, weight: 700, op: tint });
+        if (t >= v.tL) g += spans(20, H - 30, [['LCM = ', C.ink], ...prod(v.chips.map(c => c.q)), ...(v.chips.length > 1 ? [[` = ${v.lcm}`, C.ink]] : [])], { size: 20, weight: 700, op: all });
         void F2;
         return svgWrap(id, W, H, g, label || `HCF and LCM of ${nums.join(', ')}`);
     }
@@ -508,8 +508,8 @@
                 g += chip(lerp(rowX(c[key]), sx, u), lerp(ry, sy, u), c.q, rowO, 15);
             }));
             const sh = v.shared.map(s => s.q);
-            if (t >= v.tH) g += spans(30, H - 74, sh.length ? [['HCF = ', C.ink], ...prodParts(sh), [` = ${v.hcf}`, C.ink]] : [['HCF = 1 (no prime in both)', C.ink]], { size: 22, weight: 700, op: tint });
-            if (t >= v.tL) g += spans(30, H - 38, [['LCM = ', C.ink], ...prodParts([...v.aOnly.map(c => c.q), ...sh, ...v.bOnly.map(c => c.q)]), [` = ${v.lcm}`, C.ink]], { size: 22, weight: 700, op: all });
+            if (t >= v.tH) g += spans(30, H - 74, sh.length ? [['HCF = ', C.ink], ...prodParts(sh), ...(sh.length > 1 ? [[` = ${v.hcf}`, C.ink]] : [])] : [['HCF = 1 (no prime in both)', C.ink]], { size: 22, weight: 700, op: tint });
+            if (t >= v.tL) g += spans(30, H - 38, [['LCM = ', C.ink], ...prodParts([...v.aOnly.map(c => c.q), ...sh, ...v.bOnly.map(c => c.q)]), ...(v.aOnly.length + sh.length + v.bOnly.length > 1 ? [[` = ${v.lcm}`, C.ink]] : [])], { size: 22, weight: 700, op: all });
             return svgWrap(id, W, H, g, label || `HCF and LCM of ${p.a} and ${p.b}`);
         }
     });
