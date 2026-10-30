@@ -69,5 +69,20 @@ for (let i = 0; i < 100; i++) {
     if (i < 20) frames('place_value', { n, break_hundreds: bh, break_tens: bt, view: i % 2 ? 'discs' : 'blocks' }, 6, `pv ${n}`);
 }
 ok(F.math.words(3478) === 'three thousand four hundred seventy-eight', 'words 3478');
+// equation motion: every state keeps both sides equal; every frame draws; the unknown ends alone on the left
+const E = require(path.join(__dirname, '..', '..', 'frontend', 'shared', 'eqmotion.js'));
+const EQS = [['x + 7 = 12', 'x', {}], ['3x = 12', 'x', {}], ['ab + c = d', 'a', { a: 2, b: 3, c: 4, d: 10 }], ['v = u + at', 't', { v: 30, u: 10, a: 4, t: 5 }],
+    ['x - 5 = 9', 'x', {}], ['2x + 3 = 11', 'x', {}], ['y = mx + c', 'x', { y: 11, m: 2, x: 4, c: 3 }], ['s = ut', 't', { s: 12, u: 3, t: 4 }], ['F = ma', 'a', { F: 20, m: 4, a: 5 }]];
+for (let k = 0; k < 40; k++) { const a = 1 + rnd(9), x = rnd(20), c = rnd(30); EQS.push([`${a}x + ${c} = ${a * x + c}`, 'x', {}]); }
+EQS.forEach(([text, v, vars]) => [false, true].forEach(blocked => {
+    const P = E.plan(text, { solve: v, blocked });
+    const last = P.states[P.states.length - 1];
+    ok(last.L.terms.length === 1 && last.L.terms[0].factors.length === 1 && last.L.terms[0].factors[0].text === v && last.L.den.length === 0, `eq ${text}: ${v} not alone at the end`);
+    const vals = Object.assign({}, vars);
+    if (!Object.keys(vars).length) { const r = last.R; vals[v] = r.terms[0].sign * Number(r.terms[0].factors[0].text) / (r.den.length ? Number(r.den[0].text) : 1); }
+    P.states.forEach((st, i) => { const [l, r] = E.value(st, vals); ok(Math.abs(l - r) < 1e-9, `eq ${text} state ${i}: ${l} ≠ ${r}`); });
+    for (let pp = 0; pp <= P.moves.length; pp += 0.1) { const svg = E.svg(P, pp); if (/NaN|undefined/.test(svg)) { ok(false, `eq ${text} at ${pp.toFixed(1)}: NaN`); break; } }
+    ok(!blocked || !/ab \+ c/.test(text) || P.moves[0].kind === 'blocked', `eq ${text}: blocked try first`);
+}));
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

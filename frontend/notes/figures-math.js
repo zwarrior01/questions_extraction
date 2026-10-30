@@ -691,6 +691,40 @@
         }
     });
 
+    /* ================================================================ equation_steps */
+    // the equation-motion engine (frontend/shared/eqmotion.js) as a figure for notes: Play moves each piece across "="
+    // exactly as scrolling does on the solution page. 1.6 s of play per move.
+    const EQ = () => root.QXEqMotion || (inNode ? require('../shared/eqmotion.js') : null);
+    const EQ_SEC = 1.6;
+    F.register('equation_steps', {
+        title: 'Solving an equation by moving pieces across the equals sign',
+        use_when: 'Class 6–8 equations and rearranging any formula (v = u + at for t): a term crosses "=" and its sign turns '
+            + 'into its partner as it passes; a factor crosses as ÷ with a fraction bar unrolling under the whole other side; '
+            + 'with blocked: true, a factor first tries to leave while another term still holds it, and snaps back. No rule is '
+            + 'written: the motion shows it. Numbers are worked out as soon as a side is all numbers.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            equation: { type: 'string', required: true, desc: 'e.g. "x + 7 = 12", "ab + c = d", "v = u + at"' },
+            solve: { type: 'string', desc: 'the letter to find (default x)' },
+            blocked: { type: 'boolean', desc: 'show a factor trying to leave too early' },
+            at: { type: 'number', min: 0, desc: `Play time, s (${EQ_SEC} s per move)` }
+        },
+        parts: 'equation',
+        example: { equation: 'ab + c = d', solve: 'a', blocked: true },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (!e.length) { try { if (!EQ()) e.push('needs shared/eqmotion.js loaded'); else EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked }); } catch (err) { e.push(err.message); } }
+            return e;
+        },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked }).moves.length * EQ_SEC), label: 't' },
+        compute(p) { const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked }); return { moves: P.moves.map(m => m.kind), steps: P.states.length }; },
+        render(p, id, label) {
+            const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked });
+            const prog = p.at == null ? P.moves.length : p.at / EQ_SEC;
+            return EQ().svg(P, prog).replace('<svg ', `<svg data-fig="${esc(id)}" aria-label="${esc(label || p.equation)}" `).replace(' aria-label="equation"', '');
+        }
+    });
+
     F.math = { words, digitsOf, PV, PVF, plans: { addPlan, subPlan, sharePlan, areaPlan, linePlan } };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
