@@ -308,5 +308,24 @@ for (let a = 20; a <= 80; a += 15) for (let b = 20; b <= 80; b += 15) { if (a + 
 [[3, 4], [5, 12], [1, 1], [8, 6]].forEach(([a, b]) => { const r = F.compute('geometry', { show: 'pythagoras', a, b }); ok(Math.abs(r.c * r.c - (a * a + b * b)) < 0.01, `pythagoras ${a},${b}`); frames('geometry', { show: 'pythagoras', a, b }, 5, `pyth ${a},${b}`); });
 [8, 16, 32].forEach(slices => frames('geometry', { show: 'circle_area', r: 4, slices }, 5, `circle ${slices}`));
 [30, 90, 135, 180, 250].forEach(a => frames('geometry', { show: 'angle_measure', a }, 3.6, `angle ${a}`));
+// bigger factor trees (pills for big primes), three-number HCF/LCM, prime proofs
+[32760, 123456789, 999999937, 536870912, 9699690].forEach(n => ['balanced', 'smallest'].forEach(split => {
+    const ft = F.math2.factorTree(n, split), leaves = ft.leaves.map(l => l.v);
+    ok(leaves.reduce((m, v) => m * v, 1) === n && leaves.every(v => F.math2.isPrime(v)), `big tree ${n} ${split}`);
+    frames('factor_tree', { n, split }, (ft.depth + 1) + 3.4, `big tree ${n}`);
+}));
+const lcmN = (x, y) => x / gcdN(x, y) * y;
+for (let k = 0; k < 150; k++) {
+    const a = 2 + rnd(400), b = 2 + rnd(400), c = 2 + rnd(400), v = F.compute('hcf_lcm', { a, b, c });
+    ok(v.hcf === gcdN(gcdN(a, b), c) && v.lcm === lcmN(lcmN(a, b), c), `hcf/lcm ${a},${b},${c}: ${v.hcf} ${v.lcm}`);
+    const pl = F.math2.venn3Plan([a, b, c]);
+    [a, b, c].forEach((n, i) => { const mine = pl.chips.filter(ch => ch.src.some(([j]) => j === i)).map(ch => ch.q).sort((x, y) => x - y); ok(mine.join() === F.math2.primesOf(n).join(), `venn3 ${a},${b},${c}: chips of ${n}`); });
+    if (k < 8) frames('hcf_lcm', { a, b, c }, pl.end, `venn3 ${a},${b},${c}`);
+}
+ok(F.compute('hcf_lcm', { a: 6, b: 72, c: 120 }).hcf === 6 && F.compute('hcf_lcm', { a: 6, b: 72, c: 120 }).lcm === 360, 'Example 4: 6, 72, 120');
+[[6, 3], [36, 2], [360, 5], [210, 7], [97, 97]].forEach(([a, p]) => { ok(!F.validate('prime_proof', { show: 'square_divides', a, p }).length, `square_divides ${a},${p}`); frames('prime_proof', { show: 'square_divides', a, p }, 5.2, `sqdiv ${a}`); });
+ok(F.validate('prime_proof', { show: 'square_divides', a: 6, p: 5 }).length > 0, 'square_divides refuses a prime that does not divide a');
+[2, 3, 5, 7, 11, 13].forEach(n => frames('prime_proof', { show: 'sqrt_irrational', n }, 7.6, `sqrt ${n}`));
+ok(F.validate('prime_proof', { show: 'sqrt_irrational', n: 4 }).length > 0, 'sqrt_irrational refuses 4');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

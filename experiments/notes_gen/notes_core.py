@@ -488,7 +488,7 @@ def _plain_label(x):
 # the maths tools (frontend/notes/figures-math*.js, figures-geom.js): placed by the note's author with their own numbers
 MATHS_TOOLS = {"place_value", "add_sub", "multiply_model", "share_divide", "equation_steps", "long_division", "number_names",
                "integer_ops", "factor_tree", "hcf_lcm", "fraction_bar", "properties", "decimal_place", "ratio_tape",
-               "double_line", "algebra_tiles", "mistake", "geometry"}
+               "double_line", "algebra_tiles", "mistake", "geometry", "prime_proof"}
 
 
 def v2_problems(note: dict, figs: list) -> list:
