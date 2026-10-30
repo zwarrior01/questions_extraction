@@ -32,7 +32,7 @@ BLOCKS=[
  P('identity-check',r'For 6 and 20, the identity gives $2\times60=6\times20=120$. Once the HCF of two positive integers is known, divide their product by that HCF to obtain the LCM.'),
  EX('example-3','Example 3: find the HCF of 96 and 404, then find their LCM.',[
  r'$96=2^5\times3$ and $404=2^2\times101$.',r'The shared prime is 2 and the smaller exponent is 2, so $\operatorname{HCF}(96,404)=2^2=4$.',
- r'$96\times404=38784$.',r'$\operatorname{LCM}(96,404)=38784/4=9696$.']),
+ r'$96\times404=38784$.',r'$\operatorname{LCM}(96,404)=\dfrac{38784}{4}=9696$.']),
  maths_figure('rn-96-404','hcf_lcm',{'a':96,'b':404,'at':0},'Play: two copies of the shared prime 2 meet in the overlap. Watch the unmatched factors remain on their own sides.'),
  EX('example-4','Example 4: find the HCF and LCM of 6, 72 and 120.',[
  r'$6=2\times3$, $72=2^3\times3^2$, and $120=2^3\times3\times5$.',
