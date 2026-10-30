@@ -1,0 +1,103 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q006",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.1, Q6"
+ },
+ "meta": {
+  "title": "Why 7 × 11 × 13 + 13 is composite",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.1, Q6",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers."
+  ],
+  "answer": null
+ },
+ "ask": "Why are both numbers composite?",
+ "plan": "Take out the number that both terms share; what is left is a product of two numbers bigger than 1.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "First number",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$7 \\times 11 \\times 13 + 13 = 13 \\times (7 \\times 11 + 1) = 13 \\times 78 = 1014$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "factor_tree",
+      "params": {
+       "n": 1014
+      },
+      "beats": 3
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$1014 = 2 \\times 3 \\times 13^2$: it has factors other than 1 and itself."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Second number",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$7 \\times 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 + 5 = 5 \\times (7 \\times 6 \\times 4 \\times 3 \\times 2 \\times 1 + 1) = 5 \\times 1009 = 5045$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "factor_tree",
+      "params": {
+       "n": 5045
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$5045 = 5 \\times 1009$: 5 divides it, so it is composite."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "$7 \\times 11 \\times 13 + 13 = 13 \\times 78 = 1014 = 2 \\times 3 \\times 13^2$, so it is composite.",
+   "$7 \\times 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 + 5 = 5 \\times 1009 = 5045$, so it is composite."
+  ]
+ },
+ "mistake": "Adding first and then trying to factorise a large number: taking out the common factor (13 or 5) shows the answer at once.",
+ "remember": "A number with a factor other than 1 and itself is composite."
+}

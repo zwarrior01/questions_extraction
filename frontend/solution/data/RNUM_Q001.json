@@ -1,0 +1,97 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q001",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.1, Q1"
+ },
+ "meta": {
+  "title": "Prime factors of 3825 and 7429",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.1, Q1",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "Express each number as a product of its prime factors: (i) 3825 (ii) 7429"
+  ],
+  "answer": null
+ },
+ "ask": "Write 3825 and 7429 as products of primes.",
+ "plan": "Split each number into factors until every factor is prime, then gather equal primes into powers.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "Factorise 3825",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "factor_tree",
+      "params": {
+       "n": 3825
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Every leaf is prime, so the tree stops: $3825 = 3^2 \\times 5^2 \\times 17$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Factorise 7429",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "factor_tree",
+      "params": {
+       "n": 7429
+      },
+      "beats": 3
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "7429 is not divisible by 2, 3, 5, 7, 11 or 13; the first prime that divides it is 17.",
+       "$7429 = 17 \\times 19 \\times 23$."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "$3825 = 3^2 \\times 5^2 \\times 17$",
+   "$7429 = 17 \\times 19 \\times 23$"
+  ]
+ },
+ "mistake": "Stopping at a composite factor such as 9 or 25: every leaf of the tree must be prime.",
+ "remember": "Keep splitting until every factor is prime; the primes you end with are the same whichever way you split.",
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "b93af072b1697d364914b46d930734e1",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ }
+}

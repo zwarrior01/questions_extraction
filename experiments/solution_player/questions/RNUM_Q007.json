@@ -1,0 +1,67 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "RNUM_Q007",
+ "source": {
+  "chapter_id": "cfdcaeb3-6a9e-47f8-a52b-060540f3fa68",
+  "book": "NCERT Class 10 Mathematics",
+  "exercise": "Exercise 1.1, Q7"
+ },
+ "meta": {
+  "title": "When do Sonia and Ravi meet again?",
+  "chip": "Maths · Class 10 · Real Numbers",
+  "subject": "Maths",
+  "chapter": "Real Numbers",
+  "subtopic": "Exercise 1.1, Q7",
+  "class": 10
+ },
+ "question": {
+  "type": "open",
+  "stem": [
+   "There is a circular path around a sports field. Sonia takes 18 minutes to drive one round of the field, while Ravi takes 12 minutes for the same. Suppose they both start at the same point and at the same time, and go in the same direction. After how many minutes will they meet again at the starting point?"
+  ],
+  "answer": null
+ },
+ "ask": "After how many minutes are both back at the start together?",
+ "plan": "Sonia is at the start at multiples of 18 minutes, Ravi at multiples of 12. The first time in both lists is the LCM.",
+ "gate": {
+  "seconds": 8,
+  "text": "Try it yourself first."
+ },
+ "steps": [
+  {
+   "title": "The first common multiple",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "hcf_lcm",
+      "params": {
+       "a": 18,
+       "b": 12
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$18 = 2 \\times 3^2$ and $12 = 2^2 \\times 3$.",
+       "LCM = $2^2 \\times 3^2 = 36$: Sonia has done 2 rounds and Ravi 3."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "model": [
+   "They meet at the start after LCM(18, 12) minutes.",
+   "$18 = 2 \\times 3^2$, $12 = 2^2 \\times 3$, so LCM = $2^2 \\times 3^2 = 36$.",
+   "They meet again after 36 minutes."
+  ]
+ },
+ "mistake": "Using the HCF (6 minutes): after 6 minutes neither of them is back at the start.",
+ "remember": "Things that repeat every a and every b minutes line up again after LCM(a, b) minutes."
+}

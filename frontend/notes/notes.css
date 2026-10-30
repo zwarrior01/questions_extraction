@@ -326,6 +326,8 @@ body.rn-on .mk-ul { text-decoration: none; }
 /* ---------- figures ---------- */
 .figure { margin: 4px 0 30px; }
 .figure svg { width: 100%; height: auto; display: block; max-width: 640px; }
+/* KaTeX draws roots and long arrows as small svgs sized by their box: keep the figure rule above off them (a √ in a caption) */
+.figure .katex svg { height: inherit; max-width: none; }
 /* live figures: sliders + worked-out numbers under the drawing (figures.js renderLive) */
 .fig-live { max-width: 640px; }
 .fig-live .fl-panel { margin-top: 6px; padding: 10px 12px 8px; border: 1px solid var(--rule-strong, rgba(66, 120, 190, .28)); border-radius: 10px;
