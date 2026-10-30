@@ -101,7 +101,7 @@
 body.font-clean { --f-hand: var(--f-clean); --f-note: var(--f-clean); }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* iPhone Safari must not inflate text: KaTeX sizes a √ bar for the text size it drew */
 body {
     margin: 0;
     background: var(--desk);
@@ -114,6 +114,11 @@ body {
 body.font-clean { font-size: 16.5px; }
 button, select, input, textarea { font: inherit; color: inherit; }
 .katex { color: var(--ink); font-size: 1.02em; }
+/* handwritten notes: maths in the same hand as the words (letters, digits, operators); KaTeX still draws roots, bars and
+   big brackets. The clean style keeps KaTeX's own fonts */
+body:not(.font-clean) .katex, body:not(.font-clean) .katex .mathnormal, body:not(.font-clean) .katex .mathit,
+body:not(.font-clean) .katex .mathrm, body:not(.font-clean) .katex .textrm, body:not(.font-clean) .katex .mathbf { font-family: var(--f-hand); }
+body:not(.font-clean) .katex .mathnormal, body:not(.font-clean) .katex .mathit { font-style: italic; }
 
 /* ---------- top bar ---------- */
 .nb-bar {
