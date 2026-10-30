@@ -464,7 +464,7 @@
         Q = C.quantities;
         T = S.schema_version === '3.2';
         if (T) await QXTools.ready(S).catch(() => {});   // the figure library or chem-core, only when this solution uses them
-        await QXMathMotion.ready(mathsSpecs(S)).catch(() => {});   // the notes' maths figure tools, only if a step uses one
+        await QXMathMotion.ready(mathsSpecs(S), (window.QXTools && QXTools.notes) || '../notes/').catch(() => {});   // the notes' maths figure tools, only if a step uses one
         document.title = `${S.meta.title} · Solution`;
         render(app);
         tellHost({ type: 'qx-solution:ready', id });
