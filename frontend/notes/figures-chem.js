@@ -8649,7 +8649,7 @@
             const elFill = { dry: '#E7E5E4', mercury: '#E5E7EB', lead: 'rgba(250,236,160,.6)', nicd: 'rgba(220,240,255,.8)', fuel: 'rgba(233,213,183,.7)' }[k];
             s += `<g data-figpart="${id}:electrolyte"><rect x="${aX + ew / 2}" y="${top + 2}" width="${cX - aX - ew}" height="${bot - top - 4}" style="fill:${elFill}"/>${tx((aX + cX) / 2, bot - 10, E.el, { size: 12, anchor: 'middle', color: C.pencil })}</g>`;
             const plate = { dry: ['#9CA3AF', '#1F2937'], mercury: ['#B91C1C', '#1D4ED8'], lead: ['#6B7280', '#7C2D12'], nicd: ['#A3A3A3', '#65A30D'], fuel: ['#475569', '#475569'] }[k];
-            s += `<g data-figpart="${id}:anode"><rect x="${aX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[0]};stroke:#111827"/>${tx(aX + 16, top - 10, ch ? `${E.aN.split(' (')[0]} (now cathode)` : E.aN, { size: 13, weight: 700 })}</g>`;
+            s += `<g data-figpart="${id}:anode"><rect x="${aX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[0]};stroke:#111827"/>${k === 'fuel' ? tx(aX - 14, top - 10, E.aN, { size: 13, weight: 700, anchor: 'end' }) : tx(aX + 16, top - 10, ch ? `${E.aN.split(' (')[0]} (now cathode)` : E.aN, { size: 13, weight: 700 })}</g>`;
             s += `<g data-figpart="${id}:cathode"><rect x="${cX - ew / 2}" y="${top - 30}" width="${ew}" height="${bot - top + 30}" style="fill:${plate[1]};stroke:#111827"/>${tx(cX - 16, top - 26, ch ? `${E.cN.split(' (')[0]} (now anode)` : E.cN, { size: 13, anchor: 'end', weight: 700 })}</g>`;
             // the outside circuit: up from each electrode to a bulb (or a charger) in the middle
             s += `<g data-figpart="${id}:circuit">${kit.wire([[aX, top - 30], [aX, 70], [290, 70]])}${kit.wire([[350, 70], [cX, 70], [cX, top - 30]])}${ch ? kit.battery(320, 70, 'charger') : kit.bulb(320, 62, run && live)}</g>`;
@@ -8679,11 +8679,14 @@
                     // H₂ enters the left chamber and meets OH⁻ at the anode, making water; O₂ enters the right chamber and,
                     // with water and electrons, makes OH⁻ that crosses back to the anode
                     s += `<rect x="72" y="${top + 2}" width="${aX - ew / 2 - 72}" height="${bot - top - 4}" style="fill:rgba(219,234,254,.7)"/><rect x="${cX + ew / 2}" y="${top + 2}" width="${568 - cX - ew / 2}" height="${bot - top - 4}" style="fill:rgba(254,226,226,.7)"/>`;
-                    P += S2([[20, 250], [aX - 16, 250]], tt, { n: 4, period: 3, species: 'H2', seed: 2, jitter: 50 });
-                    P += S2([[620, 250], [cX + 16, 250]], tt, { n: 3, period: 3.4, species: 'O2', seed: 3, jitter: 50 });
+                    // the gases stay in their own closed chambers: fed through an inlet pipe, they drift to their electrode
+                    s += `<rect x="20" y="240" width="52" height="20" style="fill:rgba(219,234,254,.9);stroke:#374151"/><rect x="568" y="240" width="52" height="20" style="fill:rgba(254,226,226,.9);stroke:#374151"/>`;
+                    s += `<rect x="${aX + 30}" y="98" width="20" height="54" style="fill:rgba(233,213,183,.9);stroke:#374151"/>`;
+                    P += S2([[84, 250], [aX - 18, 250]], tt, { n: 5, period: 3.2, species: 'H2', seed: 2, jitter: 150 });
+                    P += S2([[556, 250], [cX + 18, 250]], tt, { n: 4, period: 3.6, species: 'O2', seed: 3, jitter: 150 });
                     P += S2([[cX - 16, 280], [aX + 16, 280]], tt, { n: 4, period: 4, species: 'OH-', seed: 4, jitter: 40 });
                     P += S2([[aX + 18, 230], [aX + 40, 180], [aX + 40, 110]], tt, { n: 3, period: 3, species: 'H2O', seed: 5, jitter: 6 });
-                    s += tx(28, 236, 'H₂ in', { size: 15, weight: 700, color: '#1D4ED8' }) + tx(612, 236, 'O₂ in', { size: 15, anchor: 'end', weight: 700, color: '#B91C1C' }) + tx(aX + 60, 100, 'H₂O out', { size: 14, weight: 700, color: '#0E7490' });
+                    s += tx(22, 232, 'H₂ in', { size: 15, weight: 700, color: '#1D4ED8' }) + tx(618, 232, 'O₂ in', { size: 15, anchor: 'end', weight: 700, color: '#B91C1C' }) + tx(aX + 60, 100, 'H₂O out', { size: 14, weight: 700, color: '#0E7490' });
                 }
             }
             s += `<g data-figpart="${id}:particles">${P}</g>`;
