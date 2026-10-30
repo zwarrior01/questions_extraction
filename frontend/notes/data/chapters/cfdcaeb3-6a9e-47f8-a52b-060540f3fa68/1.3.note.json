@@ -205,20 +205,20 @@
       "Write $a=3c$. Then $3b^2=(3c)^2=9c^2$, giving $b^2=3c^2$.",
       "Now $3$ divides $b^2$, so Theorem 1.2 gives $3$ divides $b$. Both $a$ and $b$ have factor 3, contradicting lowest terms.",
       "The rationality assumption is false, so $\\sqrt3$ is irrational."
+     ],
+     "play": [
+      null,
+      {
+       "tool": "prime_proof",
+       "params": {
+        "show": "sqrt_irrational",
+        "n": 3
+       }
+      },
+      null,
+      null,
+      null
      ]
-    },
-    {
-     "id": "blk-rn-sqrt3-proof",
-     "type": "figure",
-     "level": "core",
-     "fig_id": "rn-sqrt3-proof",
-     "tool": "prime_proof",
-     "params": {
-      "show": "sqrt_irrational",
-      "n": 3,
-      "at": 0
-     },
-     "caption": "Play: follow the prime 3 into the numerator bag and then the denominator bag. Watch the common factor contradict lowest terms, as in the written $\\sqrt3$ proof."
     },
     {
      "id": "rational-irrational-rules",
@@ -242,6 +242,12 @@
      "text": "The nonzero condition matters for multiplication: multiplying any number by zero gives the rational number zero. Division by zero is undefined. The following examples use contradiction to turn a proposed rational expression back into a square root already proved irrational."
     },
     {
+     "id": "shift-figure-context",
+     "type": "para",
+     "level": "core",
+     "text": "For the algebraic rearrangement only, let $x=\\sqrt3$. The assumed equation is then $5-x=\\dfrac{a}{b}$. Isolating $x$ shows why the assumption would make the known irrational number equal to a rational expression."
+    },
+    {
      "id": "example-6",
      "type": "example",
      "level": "core",
@@ -251,26 +257,22 @@
       "Rearrange: $\\sqrt3=5-\\dfrac{a}{b}=\\dfrac{5b-a}{b}$.",
       "The numerator $5b-a$ is an integer and the denominator $b$ is a nonzero integer, so the right side is rational.",
       "This contradicts the irrationality of $\\sqrt3$. Hence $5-\\sqrt3$ is irrational."
+     ],
+     "play": [
+      null,
+      {
+       "eq": "5 - x = a/b",
+       "solve": "x"
+      },
+      null,
+      null
      ]
     },
     {
-     "id": "shift-figure-context",
+     "id": "scale-figure-context",
      "type": "para",
      "level": "core",
-     "text": "For the algebraic rearrangement only, let $x=\\sqrt3$. The assumed equation is then $5-x=\\dfrac{a}{b}$. Isolating $x$ shows why the assumption would make the known irrational number equal to a rational expression."
-    },
-    {
-     "id": "blk-rn-shifted-root",
-     "type": "figure",
-     "level": "core",
-     "fig_id": "rn-shifted-root",
-     "tool": "equation_steps",
-     "params": {
-      "equation": "5 - x = a/b",
-      "solve": "x",
-      "at": 0
-     },
-     "caption": "Play: follow the rearrangement of $5-x=\\dfrac{a}{b}$ until $x$ is isolated. Here $x=\\sqrt3$; the written proof explains why the resulting rational expression is a contradiction."
+     "text": "For the rearrangement, write $x=\\sqrt2$, so the rationality assumption becomes $3x=\\dfrac{a}{b}$. Dividing by 3 acts on the entire quotient. It gives $x=\\dfrac{a}{3b}$, not an expression that multiplies the numerator by 3."
     },
     {
      "id": "example-7",
@@ -282,26 +284,16 @@
       "Dividing by 3 gives $\\sqrt2=\\dfrac{a}{3b}$.",
       "The numerator $a$ is an integer and the denominator $3b$ is a nonzero integer, so this would make $\\sqrt2$ rational.",
       "That contradicts Theorem 1.3. Therefore $3\\sqrt2$ is irrational."
+     ],
+     "play": [
+      null,
+      {
+       "eq": "3x = a/b",
+       "solve": "x"
+      },
+      null,
+      null
      ]
-    },
-    {
-     "id": "scale-figure-context",
-     "type": "para",
-     "level": "core",
-     "text": "For the rearrangement, write $x=\\sqrt2$, so the rationality assumption becomes $3x=\\dfrac{a}{b}$. Dividing by 3 acts on the entire quotient. It gives $x=\\dfrac{a}{3b}$, not an expression that multiplies the numerator by 3."
-    },
-    {
-     "id": "blk-rn-scaled-root",
-     "type": "figure",
-     "level": "core",
-     "fig_id": "rn-scaled-root",
-     "tool": "equation_steps",
-     "params": {
-      "equation": "3x = a/b",
-      "solve": "x",
-      "at": 0
-     },
-     "caption": "Play: watch the factor 3 divide the whole right-hand quotient as $x$ is isolated. Here $x=\\sqrt2$; compare the final denominator with the written proof."
     },
     {
      "id": "triple-lcm-identity",

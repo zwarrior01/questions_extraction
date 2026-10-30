@@ -58,9 +58,14 @@ def FX(i, name, latex, quick, where=None, note=None, c=None):
     return _opt(b, quick, c)
 
 
-def EX(i, problem, steps, c=None, level="core"):
-    """A worked example: the problem and the solution step by step."""
-    return _opt({"id": i, "type": "example", "level": level, "problem": problem, "steps": steps}, None, c)
+def EX(i, problem, steps, c=None, level="core", play=None):
+    """A worked example: the problem and the solution step by step. play: one maths picture spec (or None) per step;
+    the page then plays the steps with the scroll (worked_steps)."""
+    b = {"id": i, "type": "example", "level": level, "problem": problem, "steps": steps}
+    if play is not None:
+        assert len(play) == len(steps), f"{i}: play needs one entry per step"
+        b["play"] = play
+    return _opt(b, None, c)
 
 
 def DER(i, title, given, steps, result, quick, level="core", c=None):
