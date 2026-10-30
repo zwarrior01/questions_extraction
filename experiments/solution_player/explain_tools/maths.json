@@ -1,0 +1,143 @@
+{
+ "name": "maths",
+ "label": "Calculation that moves",
+ "group": "Maths",
+ "what": "A calculation that moves as you scroll: an equation solved piece by piece, a long division past the point, or a maths figure tool played over the scroll.",
+ "use_when": "Any working that is a calculation: solving or rearranging an equation (terms cross '=', factors cancel), simplifying a fraction, writing a fraction as a decimal, or a maths model (fraction strips, counters, factor tree, HCF/LCM, place value...). Put the reasoning in a text block next to it.",
+ "beats": "three scroll stops per move of the calculation",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+   "eq": {
+    "type": "string",
+    "maxLength": 60,
+    "description": "an equation or a fraction: '3x + 7 = 22', 'v = u + at', '12/18', '7/3'"
+   },
+   "solve": {
+    "type": "string",
+    "maxLength": 2,
+    "description": "the letter to find (default x)"
+   },
+   "strategy": {
+    "type": "string",
+    "enum": [
+     "fraction",
+     "decimal"
+    ],
+    "description": "decimal: answer as a decimal (powers of 10 kept below the bar; improper fractions go through the mixed number)"
+   },
+   "blocked": {
+    "type": "boolean",
+    "description": "show a factor trying to leave too early (ab + c = d)"
+   },
+   "mixed": {
+    "type": "boolean",
+    "description": "end an improper fraction as a mixed number"
+   },
+   "longdiv": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "description": "[dividend, divisor]"
+   },
+   "places": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 10
+   },
+   "tool": {
+    "type": "string",
+    "pattern": "^[a-z_]+$",
+    "description": "a maths figure tool of the notes (fraction_bar, integer_ops, factor_tree, hcf_lcm, decimal_place, ratio_tape, double_line, properties, place_value, add_sub, multiply_model, share_divide, number_names)"
+   },
+   "params": {
+    "type": "object"
+   },
+   "beats": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 12,
+    "description": "a figure tool: how many moves its play is spread over"
+   },
+   "caption": {
+    "type": "string",
+    "maxLength": 160
+   },
+   "title": {
+    "type": "string",
+    "maxLength": 80
+   }
+  },
+  "oneOf": [
+   {
+    "required": [
+     "eq"
+    ]
+   },
+   {
+    "required": [
+     "longdiv"
+    ]
+   },
+   {
+    "required": [
+     "tool",
+     "params"
+    ]
+   }
+  ]
+ },
+ "examples": [
+  {
+   "class": 7,
+   "subject": "Maths",
+   "topic": "Simple equations",
+   "data": {
+    "eq": "3x + 7 = 22",
+    "solve": "x"
+   }
+  },
+  {
+   "class": 7,
+   "subject": "Maths",
+   "topic": "Decimals",
+   "data": {
+    "eq": "7/3",
+    "strategy": "decimal",
+    "caption": "Whole threes first, then only the 1/3 is divided."
+   }
+  },
+  {
+   "class": 7,
+   "subject": "Maths",
+   "topic": "Decimals",
+   "data": {
+    "longdiv": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "class": 6,
+   "subject": "Maths",
+   "topic": "Fractions",
+   "data": {
+    "tool": "fraction_bar",
+    "params": {
+     "a": 3,
+     "b": 4,
+     "c": 2,
+     "d": 3,
+     "mode": "add"
+    },
+    "beats": 3
+   }
+  }
+ ]
+}

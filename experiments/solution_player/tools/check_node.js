@@ -6,7 +6,9 @@
      equation   chem-core.js parses every formula, and the equation balances exactly as written (coefficients
                 included); '<=>' is checked like '->'
 
-   stdin:  [{where, kind: "figure", fig, params} | {where, kind: "equation", equation}]
+     maths      a maths spec (eq / longdiv / tool, shared/mathmotion.js): it plans, and every frame of its motion draws
+
+   stdin:  [{where, kind: "figure", fig, params} | {where, kind: "equation", equation} | {where, kind: "maths", spec}]
    stdout: {errors: [{where, error}], parts: {where: [part ids the drawn figure has, for [[part]] links]},
             texts: {where: [the words written on the drawn figure, for the answer-leak check of a question's figure]}}
 */
@@ -17,6 +19,11 @@ const F = require(path.join(NOTES, 'figures.js'));
 ['figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js',
     'figures-phys.js', 'figures-chem.js'].forEach(f => require(path.join(NOTES, f)));
 const C = require(path.join(NOTES, 'chem-core.js'));
+// maths: the shared engines and the notes' maths figure packs, exactly what the page loads
+const SHARED = path.join(NOTES, '..', 'shared');
+['math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js'].forEach(f => require(path.join(NOTES, f)));
+['eqmotion.js', 'longdiv.js'].forEach(f => require(path.join(SHARED, f)));
+const MM = require(path.join(SHARED, 'mathmotion.js'));
 const TOOLS = Object.fromEntries(F.catalog({}).map(t => [t.tool, t]));
 
 function figure(it) {
@@ -48,13 +55,20 @@ function equation(it) {
     return [];
 }
 
+// a maths spec: a figure tool's params are checked like a figure's; then every frame of the motion must draw
+function maths(it) {
+    const s = it.spec || {};
+    if (s.tool) { const e = figure({ where: it.where, fig: s.tool, params: s.params || {} }); if (e.length) return e; }
+    return MM.check(s);
+}
+
 const parts = {}, texts = {};
 let input = '';
 process.stdin.on('data', d => { input += d; });
 process.stdin.on('end', () => {
     const out = [];
     for (const it of JSON.parse(input || '[]')) {
-        const errs = it.kind === 'figure' ? figure(it) : equation(it);
+        const errs = it.kind === 'figure' ? figure(it) : it.kind === 'maths' ? maths(it) : equation(it);
         errs.forEach(error => out.push({ where: it.where, error }));
     }
     process.stdout.write(JSON.stringify({ errors: out, parts, texts }));

@@ -6,6 +6,7 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'math-core.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math2.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math3.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math4.js'));
 const P = F.math.plans;
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -251,6 +252,34 @@ for (let k = 0; k < 150; k++) {
     const ans = F.compute('double_line', { a, b, target, on }).answer;
     ok(Math.abs((on === 'top' ? ans / target : target / ans) - b / a) < 1e-3 * (b / a) + 1e-3, `double line ${a}:${b} target ${target} ${on}: ${ans}`);
     if (k < 8) frames('double_line', { a, b, target, on }, 6, `dl ${a}:${b}`);
+}
+// Phase 4. Algebra tiles: collecting keeps the value for any x, y; expanding matches multiplying out
+const evalExpr = (terms, x, y) => terms.reduce((s2, t) => s2 + t.coef * { x2: x * x, x, y, 1: 1 }[t.kind], 0);
+for (let k = 0; k < 200; k++) {
+    const kinds = ['x', '1', 'x^2', 'y'], n = 2 + rnd(5);
+    let expr = '';
+    for (let i = 0; i < n; i++) { const c = 1 + rnd(4), kd = kinds[rnd(k % 3 ? 2 : 4)], sg = rnd(2) ? '-' : '+'; expr += `${i ? ` ${sg} ` : sg === '-' ? '-' : ''}${c === 1 && kd !== '1' ? '' : c}${kd === '1' ? '' : kd}`; }
+    const e = F.validate('algebra_tiles', { mode: 'collect', expr });
+    if (e.length) { ok(/at most/.test(e[0]), `collect ${expr}: ${e}`); continue; }
+    const res = F.compute('algebra_tiles', { mode: 'collect', expr }).result, A = F.math4.parseTerms(expr), Bt = res === '0' ? [] : F.math4.parseTerms(res.replace(/x²/g, 'x^2'));
+    [[2, 3], [-1, 5], [0.5, -2]].forEach(([x, y]) => ok(Math.abs(evalExpr(A, x, y) - evalExpr(Bt, x, y)) < 1e-9, `collect ${expr} = ${res} at x=${x}`));
+    ok(new Set(Bt.map(t => t.kind)).size === Bt.length, `collect ${expr}: ${res} still has like terms`);
+    if (k < 10) frames('algebra_tiles', { mode: 'collect', expr }, 5.2, `collect ${expr}`);
+}
+for (let p = 0; p <= 3; p++) for (let q = 0; q <= 5; q++) for (let r = 0; r <= 3; r += 1) for (let s2 = 0; s2 <= 5; s2 += 2) {
+    if (!(p || q) || !(r || s2)) continue;
+    const res = F.compute('algebra_tiles', { mode: 'expand', p, q, r, s: s2 }).result.replace(/x²/g, 'x^2'), Bt = res === '0' ? [] : F.math4.parseTerms(res);
+    [2, -3, 0.5].forEach(x => ok(Math.abs(evalExpr(Bt, x, 0) - (p * x + q) * (r * x + s2)) < 1e-9, `expand (${p}x+${q})(${r}x+${s2}) = ${res}`));
+    if (p === 1 && r === 1 && s2 === 2) frames('algebra_tiles', { mode: 'expand', p, q, r, s: s2 }, 5.4, `expand ${p},${q},${r},${s2}`);
+}
+// factorising: the rectangle's sides multiply back to x² + bx + c; refused exactly when no whole-number pair exists
+for (let b = 0; b <= 10; b++) for (let c = 0; c <= 25; c++) {
+    const pair = (() => { for (let m = 0; m <= b; m++) if (m * (b - m) === c) return true; return false; })(), e = F.validate('algebra_tiles', { mode: 'factor', b, c });
+    ok(pair === !e.length, `factor x²+${b}x+${c}: ${e}`);
+    if (!pair) continue;
+    const { m, n } = F.compute('algebra_tiles', { mode: 'factor', b, c });
+    ok(m + n === b && m * n === c, `factor x²+${b}x+${c}: (x+${m})(x+${n})`);
+    if (b === 5 && c === 6) frames('algebra_tiles', { mode: 'factor', b, c }, 5, 'factor 5,6');
 }
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

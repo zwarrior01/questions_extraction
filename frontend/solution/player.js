@@ -50,9 +50,10 @@
     /* ---------------------------------------------------------------- render */
     const pieces = (chunks, done) => chunks.map(c =>
         `<span class="pc${done ? ' in' : ''}" data-qs="${esc(c.q.join(' '))}">${km('\\displaystyle ' + c.tex)}</span>`).join('');
-    // a step's lines: the reason, then the formula; moves (substitute, cancel) come from the shared tool
+    // a step's lines: the reason, then the formula; moves (substitute, cancel) come from the shared tool. A line may
+    // instead be a maths tool ({maths: {eq: "3x = 7", …}}): its picture moves with the scroll (shared/mathmotion.js)
     const linesHtml = lines => lines.map(ln =>
-        (ln.why ? `<p class="why">${inline(ln.why)}</p>` : '') + QXMoves.eqHtml(ln.chunks, km)).join('');
+        (ln.why ? `<p class="why">${inline(ln.why)}</p>` : '') + (ln.maths ? QXMathMotion.html(ln.maths) : QXMoves.eqHtml(ln.chunks, km))).join('');
 
     /* ---------------------------------------------------------------- theory (schema 3.2, T set): explanation tools */
     const tinline = t => QXTools.inline(t);   // also links [[part|words]] to the pinned figure
@@ -129,7 +130,7 @@
             ${S.mistake ? `<div class="note bad"><span class="lbl">Common mistake</span><p>${(T ? QXTools.inline : inline)(S.mistake)}</p></div>` : ''}
             ${S.remember ? `<div class="note good"><span class="lbl">Remember</span><p>${(T ? QXTools.inline : inline)(S.remember)}</p></div>` : ''}
             ${c ? `<button type="button" class="concept-go">▶ Still unsure? Rewatch “${esc(c.label)}”${c.at ? ` · ${esc(S.meta.model || 'model')} video ${esc(c.at)}` : ''}</button>` : ''}
-            ${T ? toolsFullHtml() : `<details class="full"><summary>Full working</summary>${S.steps.map((st, i) => `<div class="fw">${C.steps[i].lines.map(ln => `<div class="eq">${pieces(ln.chunks, true)}</div>`).join('')}</div>`).join('')}</details>`}
+            ${T ? toolsFullHtml() : `<details class="full"><summary>Full working</summary>${S.steps.map((st, i) => `<div class="fw">${C.steps[i].lines.map(ln => (ln.maths ? QXMathMotion.html(ln.maths, { still: true }) : `<div class="eq">${pieces(ln.chunks, true)}</div>`)).join('')}</div>`).join('')}</details>`}
             </section>`;
     }
 
@@ -154,8 +155,9 @@
         QXMoves.decorate(app);
         blocks = $$('.blk', app);
         blocks.filter(b => b.classList.contains('step')).forEach(b => {
-            b._units = $$('.body .why, .body .pc, .body .mv, .body .bt', b);   // the scroll stops, in reading order
+            b._units = $$('.body .why, .body .pc, .body .mv, .body .bt, .body .mu', b);   // the scroll stops, in reading order
             b._units.forEach(u => { u._tool = u.closest('.tool'); if (u._tool) u._k = $$('.bt', u._tool).indexOf(u); });
+            QXMathMotion.bind(b, b._units);
             b.dataset.shown = '0';
             // scroll room: one stop per piece. A spacer, not padding: a sticky element cannot travel into its parent's padding
             const room = document.createElement('div');
@@ -334,6 +336,7 @@
             if (!b._units) return;
             if (b.classList.contains('free')) return scrubFree(b, line);
             const p = line - b.getBoundingClientRect().top;
+            QXMathMotion.scrub(b, p, STEP_PX);   // maths pictures follow the scroll smoothly, between stops too
             const n = p < 0 ? 0 : Math.min(b._units.length, Math.floor(p / STEP_PX) + 1);
             if (n === +b.dataset.shown) return;
             b._units.forEach((u, j) => u.classList.toggle('in', j < n));
@@ -345,6 +348,7 @@
     }
     // a free step: each tool shows one more beat for every STEP_PX its top has passed the reading line
     function scrubFree(b, line) {
+        new Set(b._units.map(u => u._tool)).forEach(t => { if (t) QXMathMotion.scrubTool(t, line - t.getBoundingClientRect().top, STEP_PX); });
         b._units.forEach(u => {
             const p = line - u._tool.getBoundingClientRect().top;
             u.classList.toggle('in', p >= 0 && u._k < Math.floor(p / STEP_PX) + 1);
@@ -460,10 +464,13 @@
         Q = C.quantities;
         T = S.schema_version === '3.2';
         if (T) await QXTools.ready(S).catch(() => {});   // the figure library or chem-core, only when this solution uses them
+        await QXMathMotion.ready(mathsSpecs(S)).catch(() => {});   // the notes' maths figure tools, only if a step uses one
         document.title = `${S.meta.title} · Solution`;
         render(app);
         tellHost({ type: 'qx-solution:ready', id });
     }
+    // every maths spec in a solution: numerical lines {maths} and theory blocks {tool: 'maths'}
+    const mathsSpecs = s => (s.steps || []).flatMap(st => [...(st.lines || []).map(l => l.maths), ...(st.blocks || []).filter(b => b.tool === 'maths').map(b => b.data)]).filter(Boolean);
     window.QXSolution = { readingLine, STEP_PX };   // for the browser test
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

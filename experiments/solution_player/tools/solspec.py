@@ -36,6 +36,8 @@ import moves  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SCHEMA = os.path.join(ROOT, "schema", "solution.schema.json")
+with open(os.path.join(ROOT, "explain_tools", "maths.json")) as _fh:
+    MATHS_FORMAT = json.load(_fh)["schema"]   # a numerical line {maths: ...} uses the maths tool's format
 QDIR = os.path.join(ROOT, "questions")
 PAGE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "frontend", "solution")   # the page, served like frontend/notes
 DIST = os.path.join(PAGE, "data")
@@ -375,6 +377,17 @@ def links(tex):
 def render_line(line, M, P, rep, where):
     """Prove one line and render it into pieces [{tex, q}] (q = the quantities the piece names)."""
     chunks, n = [], 0
+    if "maths" in line:
+        # a moving calculation: the page's own engines check it (every frame must draw); it has no pieces to link
+        import blocks
+        n0 = len(rep.errors)
+        validate(line["maths"], MATHS_FORMAT, MATHS_FORMAT, where + ".maths", rep)
+        if len(rep.errors) == n0:
+            blocks.check_node([{"where": where + ".maths", "kind": "maths", "spec": line["maths"]}], rep)
+        out = {"maths": line["maths"], "chunks": []}
+        if line.get("why"):
+            out["why"] = line["why"]
+        return out, 0
     if "eq" in line:
         proof = [M.parse(s, where) for s in line["eq"]]
         if None not in proof:

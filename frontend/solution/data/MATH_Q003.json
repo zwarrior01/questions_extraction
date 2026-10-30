@@ -1,0 +1,84 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MATH_Q003",
+ "source": {
+  "source_key": "demo:maths:fractions:add",
+  "sheet_row": "demo:maths:fractions:add"
+ },
+ "meta": {
+  "title": "Adding three quarters and two thirds",
+  "chip": "Maths · Class 6 · Fractions",
+  "subject": "Maths",
+  "class": 6
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Find $\\frac{3}{4} + \\frac{2}{3}$."
+  ],
+  "options": [
+   {
+    "text": "5/7",
+    "why_wrong": "Tops and bottoms added separately: the parts are not the same size, so they cannot be counted together."
+   },
+   {
+    "text": "1 5/12"
+   },
+   {
+    "text": "5/12",
+    "why_wrong": "The parts were counted, but 9 + 8 is 17 twelfths, not 5."
+   },
+   {
+    "text": "1 1/12",
+    "why_wrong": "17 twelfths is one whole (12) and 5 more, not 1."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "What is 3/4 + 2/3?",
+ "plan": "Cut both into parts of the same size, then count.",
+ "steps": [
+  {
+   "title": "Cut both into twelfths and slide them together",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "fraction_bar",
+      "params": {
+       "a": 3,
+       "b": 4,
+       "c": 2,
+       "d": 3,
+       "mode": "add"
+      },
+      "beats": 3
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "9 twelfths and 8 twelfths make 17 twelfths: one whole and 5 twelfths. Option 2."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "mistake": "Adding the tops and the bottoms: 3/4 + 2/3 is not 5/7.",
+ "remember": "Only parts of the same size can be added: make the bottoms the same first.",
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "ca9354704221b753e895ebf5b6b8503c",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ }
+}

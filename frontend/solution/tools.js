@@ -7,6 +7,8 @@
                  say opens when tapped ("Expand all" opens every box)
      reaction    a chemical equation: formulas with their names, the condition over the arrow, the type of reaction,
                  and "Check the balance" (atoms on each side, counted by chem-core.js)
+     maths       a calculation that moves as you scroll: an equation solved piece by piece (terms cross "=", factors
+                 cancel), a long division past the point, or any maths figure tool played over the scroll
 
    A figure is not a tool: like a numerical, a solution pins ONE figure (spec.figure: any tool of the notes' figure
    library, QXFigures) in the sticky stage while the steps scroll, and a step may change its params (step.figure).
@@ -38,6 +40,9 @@
     const R = {};
 
     R.text = d => d.lines.map(l => `<p class="bt tx-l">${inline(l)}</p>`).join('');
+    // maths: an equation, a long division or a maths figure that moves with the scroll (shared/mathmotion.js); one
+    // move per three beats
+    R.maths = d => QXMathMotion.html(d, { beat: true });
 
     R.compare = d => `<div class="cmp" style="--n:${d.columns.length}"><div class="cmp-h">${d.columns.map((c, i) => `<b class="${COLORS[i % 3]}">${inline(c)}</b>`).join('')}</div>
         ${d.rows.map(r => `<div class="bt cmp-r"><span class="cmp-a">${inline(r.aspect)}</span>${r.values.map(v => `<span class="cmp-v">${inline(v)}</span>`).join('')}</div>`).join('')}</div>`;
@@ -226,7 +231,8 @@
             return `<div class="tool tool-missing">No explanation tool called “${esc(b.tool)}”.</div>`;
         }
         const t = b.data.title ? `<p class="tool-title">${inline(b.data.title)}</p>` : '';
-        return `<div class="tool tool-${b.tool}${opts.static ? ' static' : ''}">${t}${r(b.data)}</div>`;
+        const body = b.tool === 'maths' && opts.static ? QXMathMotion.html(b.data, { still: true }) : r(b.data);
+        return `<div class="tool tool-${b.tool}${opts.static ? ' static' : ''}">${t}${body}</div>`;
     }
     const blocksHtml = (bs, opts) => bs.map(b => html(b, opts)).join('');
     function sync(root) {

@@ -4,8 +4,9 @@ with schema_version 3.2 here; numericals (3.0) never reach this file.
     $PY tools/solspec.py build DEFN_Q001        # same command as for a numerical
     $PY tools/blocks.py catalog                 # check every tool's examples, write frontend/solution/data/tools.json
 
-A solution is a few steps; each step is a few blocks {"tool": name, "data": {...}}. Five tools, picked freely (the
-question type does not decide them): text, compare, venn, flowchart, reaction. Their formats and examples are in
+A solution is a few steps; each step is a few blocks {"tool": name, "data": {...}}. Six tools, picked freely (the
+question type does not decide them): text, compare, venn, flowchart, reaction, maths (a calculation that moves with
+the scroll: frontend/shared/mathmotion.js, checked by drawing every frame with the page's own code). Their formats and examples are in
 explain_tools/<name>.json; the page draws them with frontend/solution/tools.js.
 
 A figure works like a numerical's: the spec pins ONE figure (spec.figure = any tool of the notes' figure library,
@@ -40,7 +41,7 @@ TOOLS = os.path.join(ROOT, "explain_tools")
 PAGE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "frontend", "solution")
 BUILD_VERSION = "solspec-3.2"
 OPTION_TYPES = {"mcq", "statements", "assertion_reason", "match"}
-GROUPS = ["Explain", "Compare", "Process", "Chemistry"]
+GROUPS = ["Explain", "Compare", "Process", "Chemistry", "Maths"]
 
 
 def catalog():
@@ -114,6 +115,8 @@ def check_block(b, tools, rep, where, node_items):
         TOOL_RULES[b["tool"]](b["data"], rep, f"{where}.data")
     if b["tool"] == "reaction":
         node_items.append({"where": f"{where}.data.equation", "kind": "equation", "equation": b["data"]["equation"]})
+    if b["tool"] == "maths":
+        node_items.append({"where": f"{where}.data", "kind": "maths", "spec": b["data"]})
 
 
 def check_node(items, rep, texts=None):

@@ -136,7 +136,10 @@ and the owner's explanation in `source.explanation`. Never edit the `question` b
 - **Tools** (formats with examples: `explain_tools/*.json`; gallery: `frontend/solution/tools.html`):
   `text` (a few short lines), `compare` (2–3 columns, point by point), `venn` (only A / only B / both),
   `flowchart` (processes, causes, tests; colour `groups` with a key; `detail` opens on a tap), `reaction`
-  (a plain-text equation with its coefficients; the build refuses one that does not balance).
+  (a plain-text equation with its coefficients; the build refuses one that does not balance), `maths` (a
+  calculation that moves with the scroll: `{"eq": "3x + 7 = 22", "solve": "x"}`, `{"longdiv": [1, 3]}` or a maths
+  figure `{"tool": "fraction_bar", "params": {...}}`; examples in `questions/MATH_Q001`–`Q003`). Any maths working
+  goes in `maths` blocks, never as typed-out arithmetic.
 - **Figures** stay pinned above the steps, like the numericals': `"figure"` at the top level of the spec.
   - The question's diagram: `{"image": "<image_url>", "alt": "what it shows"}`.
   - Or a figure of the notes' library (`{"fig": "anatomy", "params": {...}}`: cells, organs, taxonomic hierarchy,

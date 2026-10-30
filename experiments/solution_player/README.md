@@ -127,7 +127,7 @@ answers, labelled figures) uses `schema/solution-blocks.schema.json` and the che
 `solspec.py build` hands any spec with `"schema_version": "3.2"` to it. Numericals (3.0) never reach it.
 
 A solution is a few **steps**; each step is one to four **blocks** `{"tool": "<name>", "data": {...}}`, picked freely.
-Five tools, kept simple on purpose, plus a pinned figure:
+Six tools, kept simple on purpose, plus a pinned figure:
 
 | tool | for | notes |
 |---|---|---|
@@ -136,6 +136,7 @@ Five tools, kept simple on purpose, plus a pinned figure:
 | `venn` | only A, only B, both | |
 | `flowchart` | processes, cause chains, yes/no tests, sorting keys | colour groups with a key (`groups`: blue, green, amber, red, purple, grey); a box with `detail` opens on a tap; Expand all / Collapse all |
 | `reaction` | a chemical equation as plain text: `"2Mg(s) + O2(g) -> 2MgO(s)"`, `<=>` for equilibrium | names under formulas, condition over/under the arrow, type, notes, "Check the balance"; the build refuses an equation that does not balance **as written** (and says the balanced form), using `frontend/notes/chem-core.js` |
+| `maths` | a calculation that moves with the scroll: `{"eq": "3x + 7 = 22", "solve": "x"}` (terms cross "=", factors cancel; `"strategy": "decimal"`, `"mixed": true`), `{"longdiv": [1, 3]}` (long division past the point), or any maths figure of the notes `{"tool": "fraction_bar", "params": {...}, "beats": 3}` | three scroll stops per move; the picture follows the scroll smoothly and rewinds; the build draws every frame with the page's own code (`frontend/shared/mathmotion.js`). A numerical's line can be one too: `{"why": "…", "maths": {...}}` instead of `eq`/`tex`. Examples: `questions/MATH_Q001`–`Q003` |
 
 **Figures work like the numericals'**: `figure` at the top of the spec pins ONE figure in the sticky stage while the
 steps scroll: a figure of the notes' library (`{"fig": "anatomy", "params": {...}}`; 133 tools: cells and organs

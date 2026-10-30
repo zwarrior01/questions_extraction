@@ -1,0 +1,8 @@
+/* Maths motion (mathmotion.js): a maths picture inside a scroll-driven step. It fades in with its first scroll stop. */
+.mq { margin: 8px 0 4px; opacity: 0; transform: translateY(5px); transition: opacity .3s ease, transform .3s ease; }
+.mq.in, .mq.still, .tool.static .mq { opacity: 1; transform: none; }
+.mq-art svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 46vh; margin: 0 auto; border-radius: 10px; }
+.mq-cap { margin: 4px 0 0; font-size: .9rem; color: var(--muted, #5b6680); }
+.mq-stops { display: none; }
+.mq-err { opacity: 1; color: var(--bad, #c0392b); font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .mq { transition: none; } }

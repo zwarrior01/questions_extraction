@@ -1,0 +1,103 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MATH_Q001",
+ "source": {
+  "source_key": "demo:maths:decimals:7by3",
+  "sheet_row": "demo:maths:decimals:7by3"
+ },
+ "meta": {
+  "title": "Seven thirds as a decimal",
+  "chip": "Maths · Class 7 · Decimals",
+  "subject": "Maths",
+  "class": 7
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Write $\\frac{7}{3}$ as a decimal."
+  ],
+  "options": [
+   {
+    "text": "2.3",
+    "why_wrong": "That stops after one digit, but the division never stops: 2.3 is only 23/10."
+   },
+   {
+    "text": "2.333… (the 3 repeats for ever)"
+   },
+   {
+    "text": "2.33",
+    "why_wrong": "Close, but it stops. 2.33 = 233/100, which is a little less than 7/3."
+   },
+   {
+    "text": "0.43",
+    "why_wrong": "That is 3 ÷ 7, the fraction turned upside down."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "What is 7 ÷ 3 written as a decimal?",
+ "plan": "Take out the whole ones first, then divide only what is left.",
+ "steps": [
+  {
+   "title": "Whole ones first",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "7/3",
+      "mixed": true,
+      "caption": "Two whole threes fit in 7, with 1 left over."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Divide the 1/3 that is left",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "longdiv": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The remainder is 1 every time, so the 3s never stop."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Put it together",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "7/3",
+      "strategy": "decimal"
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "2 and 0.333… make 2.333…, written $2.\\overline{3}$. That is option 2."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "mistake": "Stopping the division early and writing 2.3 or 2.33: those are a little less than 7/3.",
+ "remember": "A remainder that comes back means the digits repeat; the bar goes over the repeating part."
+}
