@@ -22,6 +22,8 @@
     // tile colours per kind; negatives are red with a dashed edge
     const K = { x2: ['#DDD6FE', '#7C3AED'], x: ['#EDE9FE', '#7C3AED'], y: ['#CCFBF1', '#0F766E'], '1': ['#FEF3C7', '#B7791F'] };
     const NEGC = ['#FECACA', '#C2402F'];
+    // the two brackets of a product: the first is the width (blue), the second the height (red)
+    const BR = [['#DBEAFE', '#2F5BB7'], ['#FEE2E2', '#C2402F']];
     const KORDER = ['x2', 'x', 'y', '1'];
     const symOf = k => (k === 'x2' ? 'x²' : k === '1' ? '' : k);
 
@@ -79,8 +81,10 @@
     }
 
     /* ---------------------------------------------------------------- expand */
+    // play time: the sides arrive, then 0.9 s per region that has tiles, then the answer
     function expandPlan(p, q, r, s) {
-        return { x2: p * r, x: p * s + q * r, one: q * s, end: 5.4 };
+        const n = [p * r, q * r, p * s, q * s].filter(v => v > 0).length;
+        return { x2: p * r, x: p * s + q * r, one: q * s, end: 1.6 + n * 0.9 + 1.9 };
     }
     const polyText = (a2, a1, a0) => {
         const out = [];
@@ -132,7 +136,7 @@
             return e;
         },
         controls: p => (p.mode === 'expand' ? [['p', 3], ['q', 5], ['r', 3], ['s', 5]].map(([k, m]) => ({ param: k, label: k, min: 0, max: m, step: 1 })) : []),
-        animate: { param: 'at', end: p => (p.at == null ? 0 : p.mode === 'collect' ? 5.2 : p.mode === 'factor' ? 5.0 : 5.4), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : p.mode === 'collect' ? 5.2 : p.mode === 'factor' ? 5.0 : expandPlan(p.p, p.q, p.r, p.s).end), label: 't' },
         compute(p) {
             if (p.mode === 'collect') { const pl = collectPlan(p.expr); return { result: pl.result.map((t, i) => { const tt = termText(t, i === 0); return (i ? ` ${tt.sign} ` : tt.sign) + tt.body; }).join('') || '0' }; }
             if (p.mode === 'factor') { const [m, n] = factorPair(p.b, p.c); return { result: brackets(m, n), m, n }; }
@@ -173,7 +177,7 @@
             if (p.mode === 'factor') {
                 // the loose tiles of x² + bx + c arrange themselves into an (x + n) by (x + m) rectangle
                 const t = live ? p.at : 5.0, [m, n] = factorPair(p.b, p.c), fit = Math.min(2.2, 480 / (46 + n * 16), 260 / (46 + m * 16)), X = 46 * fit, U = 16 * fit;
-                const wd = X + n * U, ht = X + m * U, x0 = (W - wd) / 2 + 16, y0 = 190;
+                const wd = X + n * U, ht = X + m * U, x0 = Math.max(140, (W - wd) / 2 + 30), y0 = 200;
                 H = y0 + ht + 110;
                 g += tx(W / 2, 46, polyText(1, p.b, p.c), { size: 30, anchor: 'middle', weight: 700 });
                 // where each tile starts (one loose row) and where it ends in the rectangle
@@ -195,49 +199,92 @@
                 // the sides: read off the rectangle
                 const so = ph(t, 3.4, 3.9);
                 if (so > 0) {
-                    g += `<g${op2(so)}>${line(x0, y0 - 14, x0 + X, y0 - 14, K.x[1], 2.4)}${tx(x0 + X / 2, y0 - 22, 'x', { size: 20, anchor: 'middle', weight: 700, color: K.x[1] })}`
-                        + (n ? `${line(x0 + X, y0 - 14, x0 + wd, y0 - 14, K['1'][1], 2.4)}${tx(x0 + X + n * U / 2, y0 - 22, String(n), { size: 20, anchor: 'middle', weight: 700, color: K['1'][1] })}` : '')
-                        + `${line(x0 - 14, y0, x0 - 14, y0 + X, K.x[1], 2.4)}${tx(x0 - 22, y0 + X / 2 + 7, 'x', { size: 20, anchor: 'end', weight: 700, color: K.x[1] })}`
-                        + (m ? `${line(x0 - 14, y0 + X, x0 - 14, y0 + ht, K['1'][1], 2.4)}${tx(x0 - 22, y0 + X + m * U / 2 + 7, String(m), { size: 20, anchor: 'end', weight: 700, color: K['1'][1] })}` : '') + '</g>';
+                    // the width is the first bracket (blue), the height the second (red), as in expand
+                    const b0 = BR[0][1], b1 = BR[1][1];
+                    g += `<g${op2(so)}><path d="M${num(x0, 1)},${y0 - 8} v-8 H${num(x0 + wd, 1)} v8" style="fill:none;stroke:${b0}" stroke-width="2.4"/>`
+                        + tx(x0 + X / 2, y0 - 22, 'x', { size: 18, anchor: 'middle', weight: 700, color: b0 }) + (n ? tx(x0 + X + n * U / 2, y0 - 22, String(n), { size: 18, anchor: 'middle', weight: 700, color: b0 }) : '')
+                        + tx(x0 + wd / 2, y0 - 44, lin(1, n), { size: 22, anchor: 'middle', weight: 700, color: b0 })
+                        + `<path d="M${x0 - 8},${num(y0, 1)} h-8 V${num(y0 + ht, 1)} h8" style="fill:none;stroke:${b1}" stroke-width="2.4"/>`
+                        + tx(x0 - 22, y0 + X / 2 + 7, 'x', { size: 18, anchor: 'end', weight: 700, color: b1 }) + (m ? tx(x0 - 22, y0 + X + m * U / 2 + 7, String(m), { size: 18, anchor: 'end', weight: 700, color: b1 }) : '')
+                        + (m ? tx(x0 - 50, y0 + ht / 2 + 8, lin(1, m), { size: 22, anchor: 'end', weight: 700, color: b1 }) : '')
+                        + line(x0, y0, x0 + wd, y0, b0, 3.4) + line(x0, y0, x0, y0 + ht, b1, 3.4) + '</g>';
                 }
                 g += rect(x0, y0, wd, ht, 'none', C.ink, 2.4, op2(ph(t, 3.0, 3.4)));
                 const fo = ph(t, 4.2, 4.7);
-                if (fo > 0) g += spans(20, H - 30, [[`${polyText(1, p.b, p.c)} = `, C.ink], [brackets(m, n), C.good]], { size: 24, weight: 700, op: fo });
+                if (fo > 0) g += spans(20, H - 30, [[`${polyText(1, p.b, p.c)} = `, C.ink], ...(m ? [[`(${lin(1, n)})`, BR[0][1]], [`(${lin(1, m)})`, BR[1][1]]] : [['x', BR[1][1]], [`(${lin(1, n)})`, BR[0][1]]])], { size: 24, weight: 700, op: fo });
                 return svgWrap(id, W, H, g, label || `factorise ${polyText(1, p.b, p.c)}`);
             }
-            // expand: the rectangle (px + q) wide, (rx + s) tall
-            const t = live ? p.at : 5.4, e = expandPlan(p.p, p.q, p.r, p.s), fit = Math.min(2.4, 500 / Math.max(1, p.p * 46 + p.q * 16), 320 / Math.max(1, p.r * 46 + p.s * 16)), X = 46 * fit, U = 16 * fit;
-            const wd = p.p * X + p.q * U, ht = p.r * X + p.s * U, x0 = (W - wd) / 2 + 20, y0 = 110;
-            H = y0 + ht + 130;
-            g += tx(W / 2, 46, `(${lin(p.p, p.q)})(${lin(p.r, p.s)})`, { size: 30, anchor: 'middle', weight: 700 });
-            // the sides, as tiles: top edge px + q, left edge rx + s
-            const side = ph(t, 0.3, 1.0);
-            const edge = (n, along, horiz) => { let s2 = '', pos = 0; for (let k = 0; k < n.big; k++) { s2 += horiz ? rect(x0 + pos, y0 - 26, X, 16, K.x[0], K.x[1], 1.5, ' rx="3"') + tx(x0 + pos + X / 2, y0 - 13, 'x', { size: 12, anchor: 'middle', weight: 700, color: K.x[1] }) : rect(x0 - 26, y0 + pos, 16, X, K.x[0], K.x[1], 1.5, ' rx="3"') + tx(x0 - 18, y0 + pos + X / 2 + 4, 'x', { size: 12, anchor: 'middle', weight: 700, color: K.x[1] }); pos += X; } for (let k = 0; k < n.small; k++) { s2 += horiz ? rect(x0 + pos, y0 - 26, U, 16, K['1'][0], K['1'][1], 1.5, ' rx="2"') : rect(x0 - 26, y0 + pos, 16, U, K['1'][0], K['1'][1], 1.5, ' rx="2"'); pos += U; } void along; return s2; };
-            g += `<g${op2(side)}>${edge({ big: p.p, small: p.q }, 0, true)}${edge({ big: p.r, small: p.s }, 0, false)}</g>`;
-            // the inside fills by kind: x² first, then the x tiles, then the ones
-            const cols = [...Array(p.p).fill('x'), ...Array(p.q).fill('1')], rowsK = [...Array(p.r).fill('x'), ...Array(p.s).fill('1')];
-            let yy = y0;
-            rowsK.forEach(rk => {
-                let xx = x0;
-                const h = rk === 'x' ? X : U;
-                cols.forEach(ck => {
-                    const w = ck === 'x' ? X : U, kind = ck === 'x' && rk === 'x' ? 'x2' : ck === '1' && rk === '1' ? '1' : 'x';
-                    const t0 = kind === 'x2' ? 1.2 : kind === 'x' ? 2.0 : 2.8, o = ph(t, t0, t0 + 0.6);
-                    if (o > 0) g += rect(xx + 1, yy + 1, w - 2, h - 2, K[kind][0], K[kind][1], 1.5, ` rx="3"${op2(o)}`);
-                    if (o > 0 && kind === 'x2') g += tx(xx + w / 2, yy + h / 2 + 5, 'x²', { size: 14, anchor: 'middle', weight: 700, color: K.x2[1], opacity: o });
-                    xx += w;
-                });
-                yy += h;
+            // expand: the rectangle (px + q) wide, (rx + s) tall. Each bracket has its own colour (blue: the width, red: the
+            // height); a copy flies from the expression to its side, every piece of the side is labelled, and each region
+            // lights the two pieces it is made from
+            const e = expandPlan(p.p, p.q, p.r, p.s), t = live ? p.at : e.end;
+            const fit = Math.min(2.4, 450 / Math.max(1, p.p * 46 + p.q * 16), 300 / Math.max(1, p.r * 46 + p.s * 16)), X = 46 * fit, U = 16 * fit;
+            const wd = p.p * X + p.q * U, ht = p.r * X + p.s * U, x0 = Math.max(150, (W - wd) / 2 + 30), y0 = 150;
+            H = y0 + ht + 128;
+            const A = `(${lin(p.p, p.q)})`, B = `(${lin(p.r, p.s)})`, wA = A.length * 0.52 * 30, wB = B.length * 0.52 * 30;
+            g += tx(W / 2, 46, A, { size: 30, anchor: 'end', weight: 700, color: BR[0][1] }) + tx(W / 2, 46, B, { size: 30, anchor: 'start', weight: 700, color: BR[1][1] });
+            // the copies fly to their sides
+            const fly = ph(t, 0.3, 1.2), labA = [x0 + wd / 2, y0 - 56], labB = [x0 - 70 - B.length * 0.52 * 11, y0 + ht / 2 + 8];
+            g += tx(lerp(W / 2 - wA / 2, labA[0], fly), lerp(46, labA[1], fly), lin(p.p, p.q), { size: lerp(30, 22, fly), anchor: 'middle', weight: 700, color: BR[0][1], opacity: fly > 0 ? 1 : 0 });
+            g += tx(lerp(W / 2 + wB / 2, labB[0], fly), lerp(46, labB[1], fly), lin(p.r, p.s), { size: lerp(30, 22, fly), anchor: 'middle', weight: 700, color: BR[1][1], opacity: fly > 0 ? 1 : 0 });
+            // the sides: a brace and a tile per piece, in the bracket's colour; which pieces the current region uses glow
+            const so = ph(t, 1.0, 1.5);
+            const regions = [
+                { n: p.p * p.r, kind: 'x2', c: [0, p.p], r: [0, p.r], top: 'x', left: 'x', text: `${p.p * p.r === 1 ? '' : p.p * p.r}x²` },
+                { n: p.q * p.r, kind: 'x', c: [p.p, p.p + p.q], r: [0, p.r], top: String(p.q), left: 'x', text: `${p.q * p.r === 1 ? '' : p.q * p.r}x` },
+                { n: p.p * p.s, kind: 'x', c: [0, p.p], r: [p.r, p.r + p.s], top: 'x', left: String(p.s), text: `${p.p * p.s === 1 ? '' : p.p * p.s}x` },
+                { n: p.q * p.s, kind: '1', c: [p.p, p.p + p.q], r: [p.r, p.r + p.s], top: String(p.q), left: String(p.s), text: String(p.q * p.s) }
+            ].filter(R0 => R0.n > 0);
+            regions.forEach((R0, i) => { R0.t0 = 1.6 + i * 0.9; R0.t1 = R0.t0 + 0.8; });
+            const colX = k => x0 + Math.min(k, p.p) * X + Math.max(0, k - p.p) * U, rowY = k => y0 + Math.min(k, p.r) * X + Math.max(0, k - p.r) * U;
+            const cur = regions.find(R0 => t >= R0.t0 && t < R0.t1 + 0.25);
+            const glowTop = (a, b) => !!cur && cur.c[0] <= a && b <= cur.c[1], glowLeft = (a, b) => !!cur && cur.r[0] <= a && b <= cur.r[1];
+            let sd = '';
+            // top: pieces of the first bracket
+            for (let k = 0; k < p.p + p.q; k++) {
+                const big = k < p.p, xa = colX(k), w = big ? X : U, lit = glowTop(k, k + 1);
+                sd += rect(xa + 1, y0 - 22, w - 2, 16, lit ? BR[0][1] : BR[0][0], BR[0][1], lit ? 2.6 : 1.4, ' rx="3"');
+                if (big) sd += tx(xa + w / 2, y0 - 9, 'x', { size: 13, anchor: 'middle', weight: 700, color: lit ? '#FFFFFF' : BR[0][1] });
+            }
+            if (p.q) sd += tx((colX(p.p) + colX(p.p + p.q)) / 2, y0 - 28, String(p.q), { size: 16, anchor: 'middle', weight: 700, color: BR[0][1] });
+            sd += `<path d="M${num(x0, 1)},${y0 - 34} v-8 H${num(x0 + wd, 1)} v8" style="fill:none;stroke:${BR[0][1]}" stroke-width="2.4"/>`;
+            // left: pieces of the second bracket
+            for (let k = 0; k < p.r + p.s; k++) {
+                const big = k < p.r, ya = rowY(k), h = big ? X : U, lit = glowLeft(k, k + 1);
+                sd += rect(x0 - 22, ya + 1, 16, h - 2, lit ? BR[1][1] : BR[1][0], BR[1][1], lit ? 2.6 : 1.4, ' rx="3"');
+                if (big) sd += tx(x0 - 14, ya + h / 2 + 5, 'x', { size: 13, anchor: 'middle', weight: 700, color: lit ? '#FFFFFF' : BR[1][1] });
+            }
+            if (p.s) sd += tx(x0 - 28, (rowY(p.r) + rowY(p.r + p.s)) / 2 + 6, String(p.s), { size: 16, anchor: 'end', weight: 700, color: BR[1][1] });
+            sd += `<path d="M${x0 - 46},${num(y0, 1)} h-8 V${num(y0 + ht, 1)} h8" style="fill:none;stroke:${BR[1][1]}" stroke-width="2.4"/>`;
+            g += `<g${op2(so)}>${sd}</g>`;
+            // the inside: region by region, tile by tile
+            regions.forEach(R0 => {
+                const o = ph(t, R0.t0, R0.t0 + 0.5);
+                if (o <= 0) return;
+                for (let ci = R0.c[0]; ci < R0.c[1]; ci++) for (let ri = R0.r[0]; ri < R0.r[1]; ri++) {
+                    const xx = colX(ci), yy = rowY(ri), w = ci < p.p ? X : U, h = ri < p.r ? X : U;
+                    g += rect(xx + 1, yy + 1, w - 2, h - 2, K[R0.kind][0], K[R0.kind][1], 1.5, ` rx="3"${op2(o)}`);
+                }
+                const cx = (colX(R0.c[0]) + colX(R0.c[1])) / 2, cy = (rowY(R0.r[0]) + rowY(R0.r[1])) / 2, lo = ph(t, R0.t0 + 0.4, R0.t1);
+                const rw = colX(R0.c[1]) - colX(R0.c[0]), rh = rowY(R0.r[1]) - rowY(R0.r[0]), fs = Math.max(12, Math.min(22, rw / (R0.text.length * 0.6), rh * 0.7));
+                g += `<g${op2(lo)}>${rect(cx - R0.text.length * fs * 0.32 - 4, cy - fs * 0.62, R0.text.length * fs * 0.64 + 8, fs * 1.05, '#FFFFFF', null, 1, ' rx="5" fill-opacity="0.85"')}${tx(cx, cy + fs * 0.32, R0.text, { size: fs, anchor: 'middle', weight: 700, color: K[R0.kind][1] })}</g>`;
             });
-            g += rect(x0, y0, wd, ht, 'none', C.ink, 2.4);
-            // counting each kind
-            const c1 = ph(t, 3.6, 4.1), c2 = ph(t, 4.4, 4.9);
-            const parts = [];
-            if (e.x2) parts.push([`x² tiles: ${e.x2}`, K.x2[1]]);
-            if (e.x) parts.push([`${parts.length ? '\u00a0\u00a0·\u00a0\u00a0' : ''}x tiles: ${e.x}`, K.x[1]]);
-            if (e.one) parts.push([`${parts.length ? '\u00a0\u00a0·\u00a0\u00a0' : ''}ones: ${e.one}`, K['1'][1]]);
-            if (c1 > 0) g += spans(20, H - 62, parts, { size: 21, weight: 700, op: c1 });
-            if (c2 > 0) g += spans(20, H - 24, [[`(${lin(p.p, p.q)})(${lin(p.r, p.s)}) = `, C.ink], [polyText(e.x2, e.x, e.one), C.good]], { size: 24, weight: 700, op: c2 });
+            // the rectangle: top edge blue, left edge red (they are the two brackets)
+            g += rect(x0, y0, wd, ht, 'none', C.ink, 2);
+            g += line(x0, y0, x0 + wd, y0, BR[0][1], 3.4) + line(x0, y0, x0, y0 + ht, BR[1][1], 3.4);
+            // while a region fills: which two pieces make it
+            if (cur) {
+                const top = cur.top === 'x' ? (p.p > 1 ? `${p.p}x` : 'x') : cur.top, left = cur.left === 'x' ? (p.r > 1 ? `${p.r}x` : 'x') : cur.left;
+                g += spans(20, H - 64, [[top, BR[0][1]], [' × ', C.ink], [left, BR[1][1]], [' = ', C.ink], [cur.text, K[cur.kind][1]]], { size: 23, weight: 700, op: ph(t, cur.t0, cur.t0 + 0.3) });
+            }
+            // the answer: every region's term, then like terms together
+            const tEnd = regions.length ? regions[regions.length - 1].t1 + 0.3 : 1.6, c1 = ph(t, tEnd, tEnd + 0.5), c2 = ph(t, tEnd + 0.8, tEnd + 1.3);
+            if (c1 > 0) {
+                const parts = [[A, BR[0][1]], [B, BR[1][1]], [' = ', C.ink]];
+                regions.forEach((R0, i) => { if (i) parts.push([' + ', C.ink]); parts.push([R0.text, K[R0.kind][1]]); });
+                g += spans(20, H - 64, parts, { size: 23, weight: 700, op: c1 });
+            }
+            if (c2 > 0) g += spans(20, H - 26, [['= ', C.ink], [polyText(e.x2, e.x, e.one), C.good]], { size: 25, weight: 700, op: c2 });
             return svgWrap(id, W, H, g, label || `expand (${lin(p.p, p.q)})(${lin(p.r, p.s)})`);
         }
     });
