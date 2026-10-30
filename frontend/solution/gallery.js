@@ -86,6 +86,8 @@
         let cat;
         try { cat = await json('data/tools.json'); } catch (e) { root.innerHTML = '<p class="msg">The tool catalog is missing: run tools/blocks.py catalog.</p>'; return; }
         await QXTools.ready(cat.tools.map(t => ({ tool: t.name }))).catch(() => {});   // the figure library and chem-core, for the figure and reaction examples
+        // the notes' maths figure tools, for a maths example that plays one ({tool: 'factor_tree', …})
+        if (window.QXMathMotion) await QXMathMotion.ready(cat.tools.filter(t => t.name === 'maths').flatMap(t => t.examples.map(e => e.data)), QXTools.notes).catch(() => {});
         const used = await usage();
         const by = g => cat.tools.filter(t => t.group === g);
         const GROUP = { Explain: 'Explain', Compare: 'Compare', Process: 'Show a process', Chemistry: 'Chemistry', Figures: 'Figures and labelled diagrams' };

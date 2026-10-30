@@ -40,6 +40,12 @@ if (cmd === 'catalog') {
         }
         if (errors.length) out.push({ block: b.id, tool: b.tool, errors });
     });
+    // an example played by the solution page's player must carry a built 3.2 solution (EXS builds and checks it)
+    blocks.filter(b => b.type === 'example' && b.solution != null).forEach(b => {
+        const s = b.solution;
+        if (!s || s.schema !== 'qx-solution' || s.schema_version !== '3.2' || !s.computed)
+            out.push({ block: b.id, tool: 'solution', errors: ['solution must be a built qx-solution 3.2 spec (build it with EXS)'] });
+    });
     // a played example (play: one picture spec, list or null per step) is checked as the worked_steps it becomes
     blocks.filter(b => b.type === 'example' && b.play != null).forEach(b => {
         if (!Array.isArray(b.play) || b.play.length !== (b.steps || []).length) {

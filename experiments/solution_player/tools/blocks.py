@@ -119,6 +119,44 @@ def check_block(b, tools, rep, where, node_items):
         node_items.append({"where": f"{where}.data", "kind": "maths", "spec": b["data"]})
 
 
+def bare_tex(v):
+    return str(v).strip().strip("$")
+
+
+def tex_parts(line):
+    """the $...$ parts of a line"""
+    return str(line).split("$")[1::2]
+
+
+def has_number(text, tok):
+    """tok in text, a whole number never inside a longer one (96 is not in 1960)"""
+    if not tok.isdigit():
+        return tok in text
+    return re.search(rf"(?<!\d){re.escape(tok)}(?!\d)", text) is not None
+
+
+def check_maths_links(spec, rep):
+    """A linked maths block (in / out) must find its two places, as the page does (player.js link()): the answer
+    exactly as written in a $...$ part of a text line of the same step before it; the number in such a line, else in
+    the Asked line, else in the question."""
+    for i, st in enumerate(spec["steps"]):
+        for j, b in enumerate(st["blocks"]):
+            if b["tool"] != "maths" or ("in" not in b["data"] and "out" not in b["data"]):
+                continue
+            where = f"steps[{i}].blocks[{j}].data"
+            lines = [ln for x in st["blocks"][:j] if x["tool"] == "text" for ln in x["data"]["lines"]]
+            d = b["data"]
+            if "out" in d and not any(bare_tex(d["out"]) in part for ln in lines for part in tex_parts(ln)):
+                rep.err(f"{where}.out", f"'{d['out']}' is not written exactly so inside $...$ in a text line of this step "
+                        "before the maths block: write the line first, with the answer in it")
+            if "in" in d:
+                tok = bare_tex(d["in"])
+                pool = lines + [spec.get("ask", "")] + list(spec["question"].get("stem", []))
+                if not any(has_number(t, tok) for t in pool):
+                    rep.err(f"{where}.in", f"'{d['in']}' is written neither in a text line of this step before the block, "
+                            "nor in the Asked line, nor in the question")
+
+
 def check_node(items, rep, texts=None):
     """Figures and equations, judged by the page's own JavaScript (tools/check_node.js). Returns each drawn figure's parts;
     texts, if given, gets the words written on each drawn figure."""
@@ -292,6 +330,7 @@ def run_checks(spec, name):
                 "numbers or letters (e.g. label_mode 'numbers') or leave them blank")
     check_links(spec, {k: v for k, v in parts.items() if k == "figure" or k.endswith(".figure") and k != "question.figure"}, rep)
     check_answer(spec, rep)
+    check_maths_links(spec, rep)
     tex_lint(spec, rep)
     rep.note(f"tools: {', '.join(dict.fromkeys(used))}")
     computed = {"built_by": BUILD_VERSION, "source_hash": spec_hash(spec), "quantities": {}, "tools": sorted(set(used))}

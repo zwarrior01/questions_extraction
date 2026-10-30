@@ -28,7 +28,7 @@
 (function () {
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const km = (s, display) => window.katex
-        ? katex.renderToString(s, { throwOnError: false, strict: 'ignore', displayMode: !!display })
+        ? katex.renderToString(s, { throwOnError: false, strict: 'ignore', displayMode: !!display, trust: c => c.command === '\\htmlClass' })
         : `<code>${esc(s)}</code>`;
     // [[part|words]] links words to a part of the pinned figure ([[part]] shows the part's name)
     const links = t => t.replace(/\[\[([a-z0-9_-]+)(?:\|([^\]]+))?\]\]/g, (m, p, w) => `<span class="fl" data-part="${p}" tabindex="0">${w || p.replace(/[_-]/g, ' ')}</span>`);

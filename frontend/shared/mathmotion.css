@@ -1,8 +1,17 @@
+/* scoped: .qx-sol */
 /* Maths motion (mathmotion.js): a maths picture inside a scroll-driven step. It fades in with its first scroll stop. */
-.mq { margin: 8px 0 4px; opacity: 0; transform: translateY(5px); transition: opacity .3s ease, transform .3s ease; }
-.mq.in, .mq.still, .tool.static .mq { opacity: 1; transform: none; }
-.mq-art svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 46vh; margin: 0 auto; border-radius: 10px; }
-.mq-cap { margin: 4px 0 0; font-size: .9rem; color: var(--muted, #5b6680); }
-.mq-stops { display: none; }
-.mq-err { opacity: 1; color: var(--bad, #c0392b); font-size: .9rem; }
-@media (prefers-reduced-motion: reduce) { .mq { transition: none; } }
+.qx-sol .mq { margin: 8px 0 4px; opacity: 0; transform: translateY(5px); transition: opacity .3s ease, transform .3s ease; }
+.qx-sol .mq.in, .qx-sol .mq.still, .qx-sol .tool.static .mq { opacity: 1; transform: none; }
+.qx-sol .mq-art svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 46vh; margin: 0 auto; border-radius: 10px; }
+.qx-sol .mq-cap { margin: 4px 0 0; font-size: .9rem; color: var(--muted, #5b6680); }
+.qx-sol .mq-stops { display: none; }
+.qx-sol .mq-err { opacity: 1; color: var(--bad, #c0392b); font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .qx-sol .mq { transition: none; } }
+/* linked maths: the number a picture takes is lit where it is written while its copy flies in; the answer's place in
+   the step stays blank until the copy from the picture lands, then is lit for a moment */
+.qx-sol .step .mq-dst:not(.mq-landed) { visibility: hidden; }
+.qx-sol .mq-src, .qx-sol .mq-dst { border-radius: 5px; transition: background .2s ease, box-shadow .2s ease; }
+.qx-sol .mq-on { background: rgba(224, 162, 27, .28); box-shadow: 0 0 0 3px rgba(224, 162, 27, .28); }
+.mq-fly { position: fixed; z-index: 60; pointer-events: none; white-space: nowrap; padding: 1px 8px; font-size: 1.15em; color: #1d2a4a;
+    background: #fffdf6; border: 2px solid #e0a21b; border-radius: 8px; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35); }
+.mq-fly[hidden] { display: none; }

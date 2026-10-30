@@ -1,16 +1,17 @@
+/* scoped: .qx-sol */
 /* Moves (see moves.js). Uses the page's colour tokens: --bad, --given, --given-bg, --accent, --muted. */
 
 /* cancel: the piece keeps two renderings; the struck one shows once the marker after it is reached */
-.pc .v1 { display: none; }
-.pc.cx .v0 { display: none; }
-.pc.cx .v1 { display: inline; }
-.pc .v1 .katex svg { stroke: var(--bad, #c0392b); }
-.pc.cx .v1 .katex svg { animation: qxm-strike .45s ease both; }
+.qx-sol .pc .v1 { display: none; }
+.qx-sol .pc.cx .v0 { display: none; }
+.qx-sol .pc.cx .v1 { display: inline; }
+.qx-sol .pc .v1 .katex svg { stroke: var(--bad, #c0392b); }
+.qx-sol .pc.cx .v1 .katex svg { animation: qxm-strike .45s ease both; }
 @keyframes qxm-strike { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.mv { display: inline-block; width: 0; height: 0; }
+.qx-sol .mv { display: inline-block; width: 0; height: 0; }
 
 /* substitute: the value drops into place, tinted for a moment */
-.pc.in .subq { display: inline-block; animation: qxm-drop .6s cubic-bezier(.3, .2, .2, 1.3) both; border-radius: 4px; }
+.qx-sol .pc.in .subq { display: inline-block; animation: qxm-drop .6s cubic-bezier(.3, .2, .2, 1.3) both; border-radius: 4px; }
 @keyframes qxm-drop {
     0% { transform: translateY(-.55em) scale(1.12); background: var(--given-bg, rgba(30, 123, 78, .12)); }
     60% { transform: none; background: var(--given-bg, rgba(30, 123, 78, .12)); }
@@ -18,13 +19,13 @@
 }
 
 /* notes under the line: what was put in, what cancelled */
-.anns { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 2px; min-height: 0; }
-.ann { font-size: 13.5px; color: var(--muted, #6b7280); opacity: 0; transform: translateY(-3px); transition: opacity .3s, transform .3s, color .3s; white-space: nowrap; }
-.ann b { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-right: 2px; }
-.ann.on { opacity: .6; transform: none; }
-.ann.fresh { opacity: 1; color: var(--accent, #2b59c3); }
+.qx-sol .anns { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 2px; min-height: 0; }
+.qx-sol .ann { font-size: 13.5px; color: var(--muted, #6b7280); opacity: 0; transform: translateY(-3px); transition: opacity .3s, transform .3s, color .3s; white-space: nowrap; }
+.qx-sol .ann b { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-right: 2px; }
+.qx-sol .ann.on { opacity: .6; transform: none; }
+.qx-sol .ann.fresh { opacity: 1; color: var(--accent, #2b59c3); }
 
 @media (prefers-reduced-motion: reduce) {
-    .pc.cx .v1 .katex svg, .pc.in .subq { animation: none; }
-    .ann { transition: none; }
+    .qx-sol .pc.cx .v1 .katex svg, .qx-sol .pc.in .subq { animation: none; }
+    .qx-sol .ann { transition: none; }
 }

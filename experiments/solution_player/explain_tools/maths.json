@@ -3,7 +3,7 @@
  "label": "Calculation that moves",
  "group": "Maths",
  "what": "A calculation that moves as you scroll: an equation solved piece by piece, a long division past the point, or a maths figure tool played over the scroll.",
- "use_when": "Any working that is a calculation: solving or rearranging an equation (terms cross '=', factors cancel), simplifying a fraction, writing a fraction as a decimal, or a maths model (fraction strips, counters, factor tree, HCF/LCM, place value...). Put the reasoning in a text block next to it.",
+ "use_when": "Any working that is a calculation: solving or rearranging an equation (terms cross '=', factors cancel), simplifying a fraction, writing a fraction as a decimal, or a maths model (fraction strips, counters, factor tree, HCF/LCM, place value...). Put the reasoning in a text block next to it. Link it to the written working: put the text line first ('$96 = 2^5\\times3$'), then the maths block with in: '96' and out: '$2^5\\times3$'; the number flies from the line into the picture and the answer flies back into its blank place.",
  "beats": "three scroll stops per move of the calculation",
  "schema": {
   "type": "object",
@@ -71,6 +71,16 @@
    "title": {
     "type": "string",
     "maxLength": 80
+   },
+   "in": {
+    "type": "string",
+    "maxLength": 40,
+    "description": "linked: a number written in a text line of this step before the block, in the Asked line or in the question; a copy of it flies into the picture before it works"
+   },
+   "out": {
+    "type": "string",
+    "maxLength": 80,
+    "description": "linked: the answer exactly as written in a $...$ part of a text line of this step before the block (e.g. \"$2^5\\\\times3$\" for the line \"$96=2^5\\\\times3$\"); a copy flies from the picture into it, and the place stays blank until it lands"
    }
   },
   "oneOf": [

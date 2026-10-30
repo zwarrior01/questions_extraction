@@ -122,6 +122,13 @@ body:not(.font-clean) .katex .mathnormal, body:not(.font-clean) .katex .mathit {
 /* a glyph the hand has no shape for (the stroke of ≠, Greek) falls back to KaTeX's own font, never a blank box */
 /* the hand's letters are wider than KaTeX's, so an exponent would touch its letter (b²): nudge it right */
 body:not(.font-clean) .katex .msupsub { margin-left: .13em; }
+/* a worked example played by the solution page's player keeps that page's look: KaTeX's own fonts, like its words */
+body:not(.font-clean) .qx-sol .katex { font-family: KaTeX_Main, 'Times New Roman', serif; }
+body:not(.font-clean) .qx-sol .katex .mathnormal { font-family: KaTeX_Math; font-style: italic; }
+body:not(.font-clean) .qx-sol .katex .mathit { font-family: KaTeX_Main; font-style: italic; }
+body:not(.font-clean) .qx-sol .katex .mathrm, body:not(.font-clean) .qx-sol .katex .textrm { font-family: KaTeX_Main; }
+body:not(.font-clean) .qx-sol .katex .mathbf { font-family: KaTeX_Main; font-weight: 700; }
+body:not(.font-clean) .qx-sol .katex .msupsub { margin-left: 0; }
 
 /* ---------- top bar ---------- */
 .nb-bar {
@@ -309,8 +316,8 @@ body.rn-on .mk-ul { text-decoration: none; }
 .example { margin: 4px 0 28px; padding: 12px 20px; border: 1.6px solid var(--ink-soft); border-radius: 6px 16px 8px 18px; }
 .example .box-label { color: var(--ink-soft); padding-left: 0; }
 .example .prob { margin: 0 0 6px; font-weight: 700; }
-.example ol { margin: 0; padding-left: 26px; }
-.example li { margin: 6px 0; line-height: 1.9; }
+.example > ol { margin: 0; padding-left: 26px; }
+.example > ol > li { margin: 6px 0; line-height: 1.9; }
 .main .katex { line-height: 1.25; }
 
 .topper { margin: 6px 0 30px; }
