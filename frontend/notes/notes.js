@@ -277,11 +277,21 @@
                 main = `<div class="trap">${label('fa-triangle-exclamation', 'Trap')}<p>${inline(b.text)}</p></div>`; break;
             case 'hook':
                 main = `<div class="hook"><span class="box-label">Memory hook</span>${inline(b.text)}</div>`; break;
-            case 'example':
-                main = `<div class="example">${label('fa-pen', 'Worked example')}
-                    <p class="prob">${inline(b.problem)}</p>
-                    <ol>${b.steps.map(s => `<li>${inline(s)}</li>`).join('')}</ol></div>`;
+            case 'example': {
+                // solution: a built solution (qx-solution 3.2) plays here with the solution page's own player, mounted
+                // after the page is drawn (mountSolutions); its written steps stay in steps for Quick revision
+                if (b.solution && window.QXSolution && QXSolution.playable(b.solution)) {
+                    main = `<div class="example ex-sol">${label('fa-pen', 'Worked example')}<div class="ex-sol-host" data-ex="${esc(b.id)}"><p class="prob">${inline(b.problem)}</p></div></div>`;
+                    break;
+                }
+                // play: one maths spec (or null) per step: the steps play with the scroll, with moving pictures (worked_steps)
+                const play = Array.isArray(b.play) && b.play.length === b.steps.length && QF && QF.families && QF.families.worked_steps;
+                // the question goes inside the played example: it stays on screen and numbers are copied from it
+                const sol = play ? (QF.renderLive || QF.renderSafe)('worked_steps', { problem: b.problem, steps: b.steps.map((s, i) => (b.play[i] ? { say: s, maths: b.play[i] } : { say: s })), at: 0 }, { id: `ex-${b.id}`, label: plainLabel(b.problem) })
+                    : `<p class="prob">${inline(b.problem)}</p><ol>${b.steps.map(s => `<li>${inline(s)}</li>`).join('')}</ol>`;
+                main = `<div class="example${play ? ' ex-play' : ''}">${label('fa-pen', 'Worked example')}${sol}</div>`;
                 break;
+            }
             case 'figure': {
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
@@ -938,11 +948,31 @@
         });
     }
 
+    // worked examples that carry a built solution: the solution page's player, inline (after the page's own maths is
+    // rendered, so the player's KaTeX is never typeset twice)
+    async function mountSolutions(page) {
+        const hosts = $$('.ex-sol-host', page);
+        if (!hosts.length || !window.QXSolution) return;
+        const byId = {};
+        [...(state.note.intro || []), ...(state.note.subtopics || []).flatMap(s => s.blocks || [])].forEach(b => { byId[b.id] = b; });
+        for (const host of hosts) {
+            const b = byId[host.dataset.ex];
+            if (!b || !b.solution) continue;
+            try {
+                await QXSolution.ready(b.solution, './');
+                if (!host.isConnected) return;
+                const inst = QXSolution.mount(host, b.solution, { inline: true });
+                state.annotations.push({ remove: () => inst.destroy() });
+            } catch (e) { console.error('worked example', b.id, e); }
+        }
+    }
+
     function postRender(page) {
         renderMath(page);
         renderMath($('#nb-toc'));
         wireAreaFigure(page);
         if (QF.wireLive) QF.wireLive(page);
+        mountSolutions(page);
         watchSections(page);
         initDock(page);
         const annotate = () => {

@@ -95,7 +95,7 @@
             if (p.case === 'subtract_negative' && !(whole(a) && whole(b) && Math.abs(a) <= 8 && b >= 1 && b <= 8)) e.push('subtract_negative: whole a −8–8, b 1–8');
             return e;
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : endOf(p.case)), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : endOf(p.case)), label: 't', scroll: true },
         compute(p) {
             const { a, b, c, d } = p;
             switch (p.case) {
@@ -277,7 +277,7 @@
             } else if (q.n == null || !isPrime(q.n)) e.push('sqrt_irrational needs a prime n');
             return e;
         },
-        animate: { param: 'at', end: q => (q.at == null ? 0 : PP_END[q.show]), label: 't' },
+        animate: { param: 'at', end: q => (q.at == null ? 0 : PP_END[q.show]), label: 't', scroll: true },
         compute(q) {
             if (q.show === 'square_divides') return { primes_of_a: primesOf(q.a), primes_of_a2: primesOf(q.a * q.a), p_divides_a: q.a % q.p === 0 };
             return { n: q.n, irrational: true };
@@ -338,6 +338,205 @@
             ];
             L.forEach(([t0, parts], i) => { const o = ph(t, t0, t0 + 0.4); if (o > 0) g += spans(24, 296 + i * 36, parts, { size: 19, weight: 700, op: o * (i === L.length - 1 || t < (L[i + 1] || [99])[0] + 0.4 ? 1 : 0.78) }); });
             return svgWrap(id, W, H, g, label || `why √${n} is irrational`);
+        }
+    });
+
+    /* ---- worked_steps: a worked example played step by step, like the solution page. The question sits on top and the
+       steps appear in turn. A step may carry pictures (one spec or a list: {eq, solve, strategy, mixed, blocked} |
+       {longdiv: [a, b], places} | {tool, params}), each with optional in / out:
+         in    a number written in the question (or else in the step): a copy of it flies into the picture
+         out   maths written in the step (its exact $…$ source, e.g. "2^5\\times3"): when the picture has worked it out,
+               a copy flies from the picture into that place in the step, which shows it only once it lands
+       so every number in the picture is seen coming from the written working and every answer going back to it.
+       Words may hold $…$ maths. */
+    const EQ = () => root.QXEqMotion || (inNode ? require('../shared/eqmotion.js') : null);
+    const LD = () => root.QXLongDiv || (inNode ? require('../shared/longdiv.js') : null);
+    // seconds: a words-only step, words before the pictures, a copy flying, an equation move, a long-division step
+    const WS = { say: 1.4, lead: 0.6, fly: 0.9, eq: 1.6, ld: 1.4 };
+    const escH = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // a picture's in / out may be written as maths ($2^5\\times3$) like the notes' other maths: the dollars are dropped
+    const bare = v => (v == null ? v : String(v).replace(/^\$+|\$+$/g, ''));
+    const asList = m => (m == null ? [] : (Array.isArray(m) ? m : [m]).map(x => (x && typeof x === 'object' ? Object.assign({}, x, { in: bare(x.in), out: bare(x.out) }) : x)));
+    // where sub first occurs in a maths source; a whole number never matches inside a longer one (96 is not in 1960)
+    function findTex(src, sub) {
+        const whole = /^\d+$/.test(sub);
+        let at = src.indexOf(sub);
+        while (at >= 0 && whole && (/\d/.test(src[at - 1] || '') || /\d/.test(src[at + sub.length] || ''))) at = src.indexOf(sub, at + 1);
+        return at;
+    }
+    const hasTok = (text, tok) => findTex(String(text), String(tok)) >= 0;
+    const texCache = new Map();
+    // words with $…$ maths: KaTeX when the page has it, the source as plain text otherwise (the node checks). marks:
+    // [[text, classes]]: the first occurrence of each is wrapped (\htmlClass in maths, a span in words)
+    function wsText(s, marks = []) {
+        const K = root.katex, key = `${s}\u0000${JSON.stringify(marks)}`;
+        if (K && texCache.has(key)) return texCache.get(key);
+        const left = marks.slice();
+        const out = String(s).split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(part => {
+            const m = /^\$\$([^$]+)\$\$$/.exec(part) || /^\$([^$]+)\$$/.exec(part);
+            if (!m) {
+                let h = escH(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+                left.forEach((mk, i) => {
+                    if (!mk) return;
+                    const re = new RegExp(`(^|[^\\d.])(${reEsc(escH(mk[0]))})(?![\\d.])`);
+                    if (re.test(h)) { h = h.replace(re, `$1<span class="${mk[1]}">$2</span>`); left[i] = null; }
+                });
+                return h;
+            }
+            let src = m[1];
+            left.forEach((mk, i) => {
+                if (!mk) return;
+                const at = findTex(src, mk[0]);
+                if (at >= 0) { src = `${src.slice(0, at)}\\htmlClass{${mk[1]}}{${mk[0]}}${src.slice(at + mk[0].length)}`; left[i] = null; }
+            });
+            if (!K) return `<span class="ws-tex">${escH(src)}</span>`;
+            try { return K.renderToString(src, { throwOnError: false, displayMode: part.startsWith('$$'), trust: c => c.command === '\\htmlClass', strict: false }); } catch (e) { return escH(m[1]); }
+        }).join('');
+        if (K) texCache.set(key, out);
+        return out;
+    }
+    // one picture: how many seconds it plays and how to draw it at u (0 → 1)
+    function wsPicture(spec, id) {
+        if (spec.eq) {
+            const E = EQ(), P = E.plan(spec.eq, { solve: spec.solve, strategy: spec.strategy, blocked: spec.blocked, mixed: spec.mixed }), n = Math.max(1, P.moves.length);
+            return { sec: n * WS.eq, draw: u => E.svg(P, u * n) };
+        }
+        if (spec.longdiv) {
+            const L = LD(), P = L.plan(spec.longdiv[0], spec.longdiv[1], { places: spec.places }), n = Math.max(1, P.units.length);
+            return { sec: n * WS.ld, draw: u => L.svg(P, u * n) };
+        }
+        const fam = F.families[spec.tool], a = fam.animate, params = Object.assign({}, spec.params || {});
+        let end = 0;
+        try { end = a ? +a.end(Object.assign({}, params, { [a.param || 'at']: 0 })) || 0 : 0; } catch (e) { end = 0; }
+        return { sec: Math.max(end, WS.say), draw: u => F.render(spec.tool, end > 0 ? Object.assign({}, params, { [a.param || 'at']: u * end }) : params, { id }) };
+    }
+    // the timeline: per step its words, then per picture: copy in, work, copy out
+    function wsPlan(q, id) {
+        let t = 0;
+        const steps = (q.steps || []).map((s, k) => {
+            const t0 = t, list = asList(s.maths), pics = [];
+            t += list.length ? WS.lead : WS.say;
+            list.forEach((spec, j) => {
+                const p = { spec, k, j, pic: wsPicture(spec, `${id}-p${k}-${j}`), tIn: t, inQ: spec.in != null && q.problem != null && hasTok(q.problem, spec.in) };
+                t += spec.in != null ? WS.fly : 0;
+                p.tPlay = t;
+                t += p.pic.sec;
+                p.tOut = t;
+                t += spec.out != null ? WS.fly : 0;
+                p.tEnd = t;
+                pics.push(p);
+            });
+            return { say: s.say, pics, t0, t1: t };
+        });
+        return { steps, pics: steps.flatMap(s => s.pics), end: t + 0.4 };
+    }
+    function wsMathsProblems(spec, i, say, problem) {
+        const at = `step ${i + 1}`;
+        if (spec == null || typeof spec !== 'object') return [`${at}: each picture must be an object`];
+        const e = [];
+        if (spec.in != null && !hasTok(problem || '', spec.in) && !hasTok(say, spec.in)) e.push(`${at}: in "${spec.in}" is written neither in the question nor in the step`);
+        if (spec.out != null && (typeof spec.out !== 'string' || !say.includes(spec.out))) e.push(`${at}: out "${spec.out}" must be written exactly so in the step's words`);
+        try {
+            if (spec.eq) { if (typeof spec.eq !== 'string') return [`${at}: eq must be text`]; EQ().plan(spec.eq, { solve: spec.solve, strategy: spec.strategy, blocked: spec.blocked, mixed: spec.mixed }); return e; }
+            if (spec.longdiv) return Array.isArray(spec.longdiv) && spec.longdiv.length === 2 && spec.longdiv.every(v => Number.isInteger(v) && v > 0) ? e : [`${at}: longdiv must be [a, b], two whole numbers`];
+            if (spec.tool) {
+                if (spec.tool === 'worked_steps') return [`${at}: a step cannot hold another worked_steps`];
+                if (!F.families[spec.tool]) return [`${at}: no figure tool called "${spec.tool}"`];
+                return e.concat(F.validate(spec.tool, spec.params || {}).map(x => `${at}: ${x}`));
+            }
+        } catch (x) { return [`${at}: ${x.message}`]; }
+        return [`${at}: a picture needs eq, longdiv or tool`];
+    }
+    F.register('worked_steps', {
+        title: 'A worked example played step by step: numbers copied from the question into a moving maths picture and the answers copied back',
+        use_when: 'Any maths worked example or exercise solution: the question stays on top, the steps appear one at a time as the '
+            + 'reader scrolls (or plays), and a step can carry pictures: an equation whose terms move across "=" ({eq, solve}), '
+            + 'a long division ({longdiv: [a, b]}) or any maths figure tool ({tool, params}, e.g. factor_tree, hcf_lcm, '
+            + 'prime_proof). With in/out the number flies from the question into the picture and the answer flies back into '
+            + 'the step. In notes, an example block uses it through "play": one entry per step, null or a picture or a list.',
+        subjects: ['Maths'],
+        params: {
+            problem: { type: 'string', desc: 'the question, shown on top (numbers fly from here)' },
+            steps: { type: 'array', required: true, desc: 'list of {say: "words, may hold $…$ maths", maths?: picture or list of pictures; a picture is {eq, solve, …} | {longdiv: [a, b], places} | {tool, params}, each with optional in (a number in the question or the step) and out (maths written exactly so in say)}' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'question, steps, picture',
+        example: { problem: 'Find the HCF of 6 and 20.', steps: [{ say: '$6=2\\times3$ and $20=2^2\\times5$.', maths: [{ tool: 'factor_tree', params: { n: 6 }, in: '6', out: '2\\times3' }, { tool: 'factor_tree', params: { n: 20 }, in: '20', out: '2^2\\times5' }] }, { say: 'The common prime 2 gives $\\operatorname{HCF}=2$.' }] },
+        validate(q) {
+            const e = checkParams(this.params, q);
+            if (e.length) return e;
+            if (!q.steps.length) return ['steps needs at least one step'];
+            if (q.steps.length > 12) e.push('at most 12 steps');
+            q.steps.forEach((s, i) => {
+                if (!s || typeof s.say !== 'string' || !s.say.trim()) e.push(`step ${i + 1} needs words (say)`);
+                else if (s.maths != null && (typeof s.maths !== 'object')) e.push(`step ${i + 1}: maths must be a picture or a list of pictures`);
+                else asList(s.maths).forEach(spec => e.push(...wsMathsProblems(spec, i, s.say, q.problem)));
+            });
+            return e;
+        },
+        animate: { param: 'at', end: q => (q.at == null ? 0 : wsPlan(q, 'ws').end), label: 't', scroll: true },
+        compute(q) { return { steps: q.steps.length, pictures: q.steps.reduce((n, s) => n + asList(s.maths).length, 0) }; },
+        render(q, id, label) {
+            const P = wsPlan(q, id), still = q.at == null, t = still ? P.end : q.at;
+            // the picture on show: the latest one whose turn has come
+            let pk = null;
+            P.pics.forEach(p => { if (t >= p.tIn) pk = p; });
+            // a number being copied in is lit where it is written; an answer is hidden until its copy lands, then lit
+            const srcCls = p => `ws-src ws-s${p.k}-${p.j}${!still && t >= p.tIn && t < p.tPlay + 0.4 ? ' ws-on' : ''}`;
+            const dstCls = p => `ws-dst ws-d${p.k}-${p.j}${!still && t < p.tOut + WS.fly * 0.85 ? ' ws-wait' : !still && t < p.tEnd + 1.2 ? ' ws-on' : ''}`;
+            const qMarks = P.pics.filter(p => p.inQ).map(p => [String(p.spec.in), srcCls(p)]);
+            const cur = P.steps.reduce((n, s, k) => (t >= s.t0 ? k : n), 0);
+            const items = P.steps.map((s, k) => {
+                // a step not reached yet takes no room; a finished step more than one behind the current one shrinks to one line
+                const state = t >= s.t1 ? (k < cur - 1 && t < P.end - 0.4 ? 'done ws-old' : 'done') : t >= s.t0 ? 'now' : 'later', o = clamp((t - s.t0) / 0.4, 0, 1);
+                const marks = [];
+                s.pics.forEach(p => { if (p.spec.in != null && !p.inQ) marks.push([String(p.spec.in), srcCls(p)]); if (p.spec.out != null) marks.push([p.spec.out, dstCls(p)]); });
+                return `<li class="ws-${state}"${state === 'later' ? '' : ` style="opacity:${(state === 'done' ? 0.62 : 0.25 + 0.75 * o).toFixed(2)}"`}>${wsText(s.say, marks)}</li>`;
+            }).join('');
+            let pic = '', fly = '';
+            if (P.pics.length) {
+                const u = pk ? clamp((t - pk.tPlay) / pk.pic.sec, 0, 1) : 0;
+                pic = `<div class="ws-pic">${pk ? pk.pic.draw(u) : ''}</div>`;
+                // the copy in flight: from where the number is written to the top of the picture, or from the bottom of
+                // the picture (where the tools write their result) to its place in the step; the page places it (afterPaint)
+                if (pk && !still && pk.spec.in != null && t < pk.tPlay) fly = [`.ws-s${pk.k}-${pk.j}`, 'pic-top', (t - pk.tIn) / WS.fly, pk.spec.in];
+                else if (pk && !still && pk.spec.out != null && t >= pk.tOut && t < pk.tEnd) fly = ['pic-bottom', `.ws-d${pk.k}-${pk.j}`, (t - pk.tOut) / WS.fly, pk.spec.out];
+                // the answer's last number helps find the line of the picture that wrote it
+                if (fly) fly = `<span class="ws-fly" data-from="${escH(fly[0])}" data-to="${escH(fly[1])}" data-u="${clamp(fly[2], 0, 1).toFixed(3)}" data-hint="${escH((/(\d+)(?!.*\d)/.exec(fly[3]) || [])[1] || '')}">${wsText(`$${fly[3]}$`)}</span>`;
+            }
+            const head = q.problem ? `<p class="ws-q">${wsText(q.problem, qMarks)}</p>` : '';
+            return `<div data-fig="${escH(id)}" class="fig-steps" role="group" aria-label="${escH(label)}">${head}<div class="ws-body"><ol class="ws-list">${items}</ol></div>${pic}${fly}</div>`;
+        },
+        // the copy in flight is placed between the two spots on the page, eased, and swells a little on the way
+        afterPaint(el) {
+            const fly = el.querySelector('.ws-fly'), box = el.querySelector('.fig-steps');
+            if (!fly || !box) return;
+            const pic = box.querySelector('.ws-pic'), B = box.getBoundingClientRect();
+            const spot = sel => {
+                if (sel === 'pic-top' || sel === 'pic-bottom') {
+                    if (!pic) return null;
+                    const r = pic.getBoundingClientRect(), d = Math.min(36, r.height * 0.12);
+                    if (sel === 'pic-bottom') {
+                        // the lowest written line with "=" (and the answer's last number, when one has it): the result
+                        const lines = [...pic.querySelectorAll('text')].filter(x => x.textContent.includes('=')), hint = fly.dataset.hint;
+                        const pick = (hint && lines.filter(x => x.textContent.includes(hint)).length ? lines.filter(x => x.textContent.includes(hint)) : lines)
+                            .map(x => x.getBoundingClientRect()).filter(q => q.width > 0).sort((m, n) => n.bottom - m.bottom)[0];
+                        if (pick) return [pick.left + pick.width / 2, pick.top + pick.height / 2];
+                    }
+                    return [r.left + r.width / 2, sel === 'pic-top' ? r.top + d : r.bottom - d];
+                }
+                const e = box.querySelector(sel);
+                if (!e) return null;
+                const r = e.getBoundingClientRect();
+                return [r.left + r.width / 2, r.top + r.height / 2];
+            };
+            const a = spot(fly.dataset.from), b = spot(fly.dataset.to), u = +fly.dataset.u;
+            if (!a || !b) { fly.style.display = 'none'; return; }
+            const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(2 - 2 * u, 2) / 2;
+            fly.style.left = `${a[0] + (b[0] - a[0]) * e - B.left}px`;
+            fly.style.top = `${a[1] + (b[1] - a[1]) * e - B.top}px`;
+            fly.style.transform = `translate(-50%, -50%) scale(${(1 + 0.3 * Math.sin(Math.PI * u)).toFixed(3)})`;
         }
     });
 

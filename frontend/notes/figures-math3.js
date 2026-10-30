@@ -89,7 +89,7 @@
         },
         controls: p => [{ param: 'a', label: 'a', min: 1, max: p.law === 'commutative_mul' ? 10 : p.law === 'distributive' ? 8 : 12, step: 1 }, { param: 'b', label: 'b', min: 1, max: p.law === 'commutative_mul' ? 10 : 12, step: 1 }]
             .concat(p.c != null ? [{ param: 'c', label: 'c', min: 1, max: 9, step: 1 }] : []),
-        animate: { param: 'at', end: p => (p.at == null ? 0 : PROP_END[p.law]), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : PROP_END[p.law]), label: 't', scroll: true },
         compute(p) {
             const { a, b, c } = p;
             return { commutative_add: { left: a + b, right: b + a }, commutative_mul: { left: a * b, right: b * a }, associative_add: { left: a + b + c, right: a + (b + c) },
@@ -210,7 +210,7 @@
             return e;
         },
         controls: p => (p.shift != null ? [{ param: 'shift', label: 'multiply by 10 (times)', min: -3, max: 3, step: 1 }] : []),
-        animate: { param: 'at', end: p => (p.at == null ? 0 : p.shift ? shiftEnd(p) : p.vs != null ? 5.4 : 4.4), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : p.shift ? shiftEnd(p) : p.vs != null ? 5.4 : 4.4), label: 't', scroll: true },
         compute(p) {
             const dp = decPlaces(p.n), whole = Math.round(p.n * 10 ** dp);
             const out = { tenths_form: dp ? `${whole}/${10 ** dp}` : String(p.n) };
@@ -335,7 +335,7 @@
             return e;
         },
         controls: () => [{ param: 'value', label: 'known amount', min: 0, max: 600, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : RT_END), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : RT_END), label: 't', scroll: true },
         compute(p) {
             const k = p.known || 'total', n = k === 'total' ? p.a + p.b : k === 'first' ? p.a : k === 'second' ? p.b : Math.abs(p.a - p.b), unit = p.value / n;
             return { unit, first: unit * p.a, second: unit * p.b, total: unit * (p.a + p.b) };
@@ -414,7 +414,7 @@
             return e;
         },
         controls: () => [{ param: 'target', label: 'find the partner of', min: 1, max: 200, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : dlEnd(p)), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : dlEnd(p)), label: 't', scroll: true },
         compute(p) { const q = p.target / (p.on === 'top' ? p.a : p.b); return { answer: Math.round((p.on === 'top' ? p.b : p.a) * q * 1000) / 1000, steps: dlRoute(p.on === 'top' ? p.a : p.b, p.target).map(s => s.join('')) }; },
         render(p, id, label) {
             const W = 640, H = 372, live = p.at != null, t = live ? p.at : dlEnd(p), onTop = p.on === 'top';

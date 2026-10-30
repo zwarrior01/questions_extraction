@@ -139,7 +139,12 @@ and the owner's explanation in `source.explanation`. Never edit the `question` b
   (a plain-text equation with its coefficients; the build refuses one that does not balance), `maths` (a
   calculation that moves with the scroll: `{"eq": "3x + 7 = 22", "solve": "x"}`, `{"longdiv": [1, 3]}` or a maths
   figure `{"tool": "fraction_bar", "params": {...}}`; examples in `questions/MATH_Q001`–`Q003`). Any maths working
-  goes in `maths` blocks, never as typed-out arithmetic.
+  goes in `maths` blocks, never as typed-out arithmetic. Link a `maths` block to the written line before it in the
+  same step: `"in"` (a number written in that line, else in the Asked line or the question) is copied into the
+  picture, and `"out"` (the answer exactly as written inside `$...$` in that line, e.g. `"$2^5\\times3$"` for
+  `"$96=2^5\\times3$"`) flies back into its blank place. Put the text block first, then the maths block; give each
+  number its own step. The build refuses links it cannot find (examples: the notes' Real Numbers worked examples,
+  `experiments/notes_gen/claude_notes/math10_ch1/examples.py`).
 - **Figures** stay pinned above the steps, like the numericals': `"figure"` at the top level of the spec.
   - The question's diagram: `{"image": "<image_url>", "alt": "what it shows"}`.
   - Or a figure of the notes' library (`{"fig": "anatomy", "params": {...}}`: cells, organs, taxonomic hierarchy,

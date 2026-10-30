@@ -155,6 +155,25 @@ Rules for maths figures:
 - The caption says what to watch while it plays ("Play: the shared primes meet in the middle; their product is the
   HCF"). It does not restate a rule.
 - Worked examples still show their written working step by step. The figure shows why; it does not replace the steps.
+- Every maths worked example is a **solution**, played by the solution page's own player inside the notes: the
+  question on top, then "Asked", then numbered steps that pin and reveal line by line as the reader scrolls, each
+  step's maths picture moving under its lines, then the answer. Write the example with the `EXS` helper (see
+  `claude_notes/math10_ch1/build.py` and `examples.py` for the nine Real Numbers examples): `problem`, `ask`, `steps`
+  and `model` (the answer, written out). Each step is `(title, items)`: a string is a written line (maths in `$...$`),
+  a dict is a moving picture in the format of `experiments/solution_player/explain_tools/maths.json`:
+  `{"eq": "4L = 38784", "solve": "L"}`, `{"longdiv": [1, 7]}`, `{"tool": "factor_tree", "params": {"n": 96}}`. Up to
+  8 steps, 4 blocks per step. `EXS` builds and checks the solution with the solution build; a failure stops the build.
+  Quick revision and the text edition keep the written lines.
+- Link every picture to the written working with `in` and `out`, and write the line BEFORE the picture. `in` is a
+  number written in that line (else in the Asked line, else the question): a copy flies from there into the picture.
+  `out` is the answer exactly as written inside `$...$` in that line (`"$2^5\\times3$"` for the line
+  `"$96=2^5\\times3$"`): the place stays blank until a copy flies back into it from the picture. The answer must be
+  what the picture ends with (an equation picture of `5 - x = a/b` ends at `x = 5 - a/b`). Give every number its own
+  step: factorising 96 and 404 is two steps, each with its tree. The build refuses an `in` written nowhere and an
+  `out` not written exactly so.
+- A played example replaces the figure that would have shown the same calculation next to it: do not place both.
+- Write fractions as `\dfrac{a}{b}` in running text and `\frac{a}{b}` in display maths, never `a/b`; write
+  "$p$ divides $a$" in words, not `p\mid a`.
 - Multiplication between numbers is written `×` (or with brackets), never with a dot: `2 × 3 × 5`, not `2·3·5`.
 - Maths figures need no `{{fig_id.part|words}}` links; the checker does not ask for them.
 - If a maths idea needs a tool that does not exist, or a tool cannot take the textbook's numbers, add an entry to

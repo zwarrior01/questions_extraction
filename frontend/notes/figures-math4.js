@@ -155,7 +155,7 @@
             return e;
         },
         controls: p => (p.mode === 'expand' ? [['p', 3], ['q', 5], ['r', 3], ['s', 5]].map(([k, m]) => ({ param: k, label: k, min: 0, max: m, step: 1 })) : []),
-        animate: { param: 'at', end: p => (p.at == null ? 0 : p.mode === 'collect' ? 5.2 : p.mode === 'factor' ? 5.0 : expandPlan(p.p, p.q, p.r, p.s).end), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : p.mode === 'collect' ? 5.2 : p.mode === 'factor' ? 5.0 : expandPlan(p.p, p.q, p.r, p.s).end), label: 't', scroll: true },
         compute(p) {
             if (p.mode === 'collect') { const pl = collectPlan(p.expr); return { result: pl.result.map((t, i) => { const tt = termText(t, i === 0); return (i ? ` ${tt.sign} ` : tt.sign) + tt.body; }).join('') || '0' }; }
             if (p.mode === 'factor') { const [m, n] = factorPair(p.b, p.c); return { result: brackets(m, n), m, n }; }

@@ -164,7 +164,7 @@
             if (p.break_tens != null) c.push({ param: 'break_tens', label: 'break tens into ones', min: 0, max: Math.min(9, (d[1] || 0) + 10 * (p.break_hundreds || 0)), step: 1 });
             return c;
         },
-        animate: { param: 'at', end: p => (p.at != null ? PLAY_PV : 0), label: 't' },
+        animate: { param: 'at', end: p => (p.at != null ? PLAY_PV : 0), label: 't', scroll: true },
         tappable: () => true,
         act(p, a) { const [k, v] = a.split(':'); return k === 'view' ? Object.assign({}, p, { view: v }) : null; },
         compute(p) {
@@ -334,7 +334,7 @@
             return e;
         },
         controls: () => [{ param: 'a', label: 'first number', min: 0, max: 999, step: 1 }, { param: 'b', label: 'second number', min: 0, max: 999, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : (p.view === 'line' ? linePlan(p).end : (p.op === 'add' ? addPlan(p.a, p.b) : subPlan(p.a, p.b)).end)), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : (p.view === 'line' ? linePlan(p).end : (p.op === 'add' ? addPlan(p.a, p.b) : subPlan(p.a, p.b)).end)), label: 't', scroll: true },
         tappable: () => true,
         act(p, a) {
             const [k, v] = a.split(':');
@@ -470,7 +470,7 @@
             if (arr && p.split != null) c.push({ param: 'split', label: 'split the rows after', min: 0, max: Math.max(1, (p.b || 2) - 1), step: 1 });
             return c;
         },
-        animate: { param: 'at', end: p => { if (p.at == null) return 0; const v = p.view || (p.a <= 12 && p.b <= 12 ? 'array' : 'area'); return v === 'array' ? 1 + p.b * 0.7 + 1.5 : areaPlan(p.a, p.b).end; }, label: 't' },
+        animate: { param: 'at', end: p => { if (p.at == null) return 0; const v = p.view || (p.a <= 12 && p.b <= 12 ? 'array' : 'area'); return v === 'array' ? 1 + p.b * 0.7 + 1.5 : areaPlan(p.a, p.b).end; }, label: 't', scroll: true },
         tappable: () => true,
         act(p, a) {
             const [k, v] = a.split(':');
@@ -640,7 +640,7 @@
             return e;
         },
         controls: () => [{ param: 'a', label: 'share this many', min: 1, max: 999, step: 1 }, { param: 'b', label: 'among this many groups', min: 2, max: 9, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : sharePlan(p.a, p.b).end), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : sharePlan(p.a, p.b).end), label: 't', scroll: true },
         compute(p) { return { a: p.a, b: p.b, quotient: Math.floor(p.a / p.b), remainder: p.a % p.b }; },
         readout(p) {
             const q = Math.floor(p.a / p.b), r = p.a % p.b;
@@ -727,7 +727,7 @@
             if (!e.length) { try { if (!EQ()) e.push('needs shared/eqmotion.js loaded'); else EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }); } catch (err) { e.push(err.message); } }
             return e;
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }).moves.length * EQ_SEC), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }).moves.length * EQ_SEC), label: 't', scroll: true },
         compute(p) { const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed }); return { moves: P.moves.map(m => m.kind), steps: P.states.length }; },
         render(p, id, label) {
             const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy, mixed: p.mixed });
@@ -764,7 +764,7 @@
             return e;
         },
         controls: () => [{ param: 'a', label: 'divide', min: 0, max: 9999, step: 1 }, { param: 'b', label: 'by', min: 2, max: 99, step: 1 }],
-        animate: { param: 'at', end: p => (p.at == null ? 0 : LD().plan(p.a, p.b, { places: p.places }).units.length * LD_SEC), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : LD().plan(p.a, p.b, { places: p.places }).units.length * LD_SEC), label: 't', scroll: true },
         compute(p) {
             const P = LD().plan(p.a, p.b, { places: p.places }), r = LD().recurring(p.a, p.b);
             return { whole: P.intQ, digits: P.dec.join(''), repeats: r.rep, before_repeat: r.pre, stops: !r.rep };

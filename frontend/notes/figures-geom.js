@@ -71,7 +71,7 @@
             if (p.show === 'circle_area' && p.slices != null && (p.slices % 2 || !Number.isInteger(p.slices))) e.push('slices must be an even whole number');
             return e;
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : ENDS[p.show]), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : ENDS[p.show]), label: 't', scroll: true },
         compute(p) {
             switch (p.show) {
                 case 'angle_measure': { const a = p.a; return { angle: a, kind: a < 90 ? 'acute' : a === 90 ? 'right' : a < 180 ? 'obtuse' : a === 180 ? 'straight' : 'reflex' }; }

@@ -339,5 +339,42 @@ FQ.forEach(([eq, vals, xv]) => {
     for (let pp = 0; pp <= P.moves.length; pp += 0.1) if (/NaN|undefined/.test(E.svg(P, pp))) { ok(false, `${eq} frame NaN`); break; }
 });
 let refused = false; try { E.plan('x/2 + 3 = 5', {}); } catch (e) { refused = true; } ok(refused, 'a sum below a bar is refused');
+// worked_steps: words-only steps, an equation, a long division and other tools; every frame draws; bad specs are refused
+const WSX = [
+    [{ say: 'Assume $5-\\sqrt3=\\dfrac{a}{b}$.' }, { say: 'Get $x$ alone.', maths: { eq: '5 - x = a/b', solve: 'x' } }, { say: 'So it is irrational.' }],
+    [{ say: 'Divide.', maths: { longdiv: [1, 7] } }, { say: 'The remainders repeat.' }],
+    [{ say: 'Factor 6.', maths: { tool: 'factor_tree', params: { n: 6 } } }, { say: 'Factor 20.', maths: { tool: 'factor_tree', params: { n: 20 } } }, { say: 'Compare.', maths: { tool: 'hcf_lcm', params: { a: 6, b: 20 } } }],
+    [{ say: 'Square both sides.', maths: { tool: 'prime_proof', params: { show: 'sqrt_irrational', n: 3 } } }],
+    [{ say: 'Words only.' }]
+];
+WSX.forEach((steps, i) => {
+    ok(!F.validate('worked_steps', { steps }).length, `worked_steps ${i} valid: ${F.validate('worked_steps', { steps })}`);
+    const end = F.families.worked_steps.animate.end({ steps, at: 0 });
+    ok(end > 0, `worked_steps ${i} has a length`);
+    frames('worked_steps', { steps }, end, `worked_steps ${i}`);
+    const html = F.render('worked_steps', { steps, at: end }, { id: 'w' });
+    ok(!/ws-later|ws-now/.test(html) && (html.match(/ws-done/g) || []).length === steps.length, `worked_steps ${i}: all done at the end`);
+    ok((F.render('worked_steps', { steps, at: 0 }, { id: 'w' }).match(/ws-later/g) || []).length === steps.length - 1, `worked_steps ${i}: only the first step at the start`);
+});
+[[[]], [[{ say: '' }]], [[{ say: 'x', maths: { eq: 'x/2 + 3 = 5' } }]], [[{ say: 'x', maths: { longdiv: [1, 0] } }]], [[{ say: 'x', maths: { tool: 'nope' } }]],
+    [[{ say: 'x', maths: { tool: 'factor_tree', params: {} } }]], [[{ say: 'x', maths: { tool: 'worked_steps', params: { steps: [] } } }]], [[{ say: 'x', maths: { foo: 1 } }]]]
+    .forEach(([steps], i) => ok(F.validate('worked_steps', { steps }).length > 0, `worked_steps refuses bad case ${i}`));
+// copy in / copy out: the number comes from the question, the answer is hidden until its copy lands in the step
+const WQ = { problem: 'Example 3: find the HCF of 96 and 404, then find their LCM.', steps: [
+    { say: '$96=2^5\\times3$ and $404=2^2\\times101$.', maths: [{ tool: 'factor_tree', params: { n: 96 }, in: '96', out: '2^5\\times3' }, { tool: 'factor_tree', params: { n: 404 }, in: '404', out: '2^2\\times101' }] },
+    { say: '$\\operatorname{LCM}=\\dfrac{38784}{4}=9696$.', maths: { eq: '4L = 38784', solve: 'L', in: '38784', out: '9696' } }] };
+ok(!F.validate('worked_steps', WQ).length, `copy example valid: ${F.validate('worked_steps', WQ)}`);
+const WP = F.families.worked_steps.animate.end(Object.assign({}, WQ, { at: 0 }));
+frames('worked_steps', WQ, WP, 'copy example');
+const at = t => F.render('worked_steps', Object.assign({}, WQ, { at: t }), { id: 'w' });
+ok(/ws-fly[^>]*data-from="\.ws-s0-0"[^>]*data-to="pic-top"/.test(at(1.0)), 'the 96 flies from the question into the picture');
+ok(/ws-s0-0 ws-on/.test(at(1.0)), 'the 96 is lit in the question while it is copied');
+ok(/ws-d0-0 ws-wait/.test(at(3)), 'the answer for 96 is hidden while the tree works');
+const outAt = 0.6 + 0.9 + F.families.factor_tree.animate.end({ n: 96, at: 0 }) + 0.3;
+ok(/data-from="pic-bottom" data-to="\.ws-d0-0"/.test(at(outAt)), 'the answer for 96 flies back into the step');
+ok(!/ws-wait|ws-fly/.test(at(WP)), 'nothing hidden or flying at the end');
+ok(!/ws-wait|ws-fly|ws-on/.test(F.render('worked_steps', WQ, { id: 'w' })), 'the still picture is the full working');
+ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool: 'factor_tree', params: { n: 96 }, in: '97' } }] }).length > 0, 'refuses an in that is written nowhere');
+ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool: 'factor_tree', params: { n: 96 }, out: '2^5 \\times 3' } }] }).length > 0, 'refuses an out not written exactly so');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

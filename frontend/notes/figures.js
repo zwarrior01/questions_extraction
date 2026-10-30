@@ -1423,6 +1423,11 @@
                    speed choice; each frame renders the same tool with params[param] = the time (seconds of motion,
                    played in real time at 1×). Without that param the tool draws its still, textbook figure, so a
                    question (render, no param) never moves. A note block can switch it off: animate: false.
+                   With scroll: true the time also follows the page: the figure stays pinned on screen while the page
+                   scrolls SCROLL_PX per second of motion, so reading on plays it; Play or the scrubber take over
+                   until "Follow scroll" is tapped again.
+         afterPaint(el, params)   called after each frame is drawn on the page, for placing what needs the laid-out
+                   page (worked_steps moves a copied number between the words and the picture)
        ========================================================================== */
     const getPath = (o, path) => String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o);
     function setPath(o, path, v) {
@@ -1458,8 +1463,9 @@
         if (!a) return null;
         let end = 0;
         try { end = +a.end(params || {}) || 0; } catch (e) { end = 0; }
-        return end > 0 ? { param: a.param || 'at', end, label: a.label || 't' } : null;
+        return end > 0 ? { param: a.param || 'at', end, label: a.label || 't', scroll: !!a.scroll } : null;
     }
+    const SCROLL_PX = 130;   // page scrolled per second of motion for a scroll-driven figure (animate.scroll)
     const timeText = (an, t) => `${an.label} = ${(Math.round(t * 100) / 100).toFixed(2)} s`;
     function renderLive(tool, params, opts = {}) {
         const art = renderSafe(tool, params, opts);
@@ -1477,8 +1483,10 @@
         const play = an ? `<div class="fl-play"><button type="button" class="fl-go" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play</span></button>
                 <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
                 <output class="fl-tout">${esc(timeText(an, 0))}</output>
-                <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>` : '';
-        const head = ctl.length ? 'Try it: change the numbers' + (acts ? ' or tap the figure' : '') + (an ? ', then play' : '') : acts ? 'Try it: tap the figure' + (an ? ', or play' : '') : 'Watch it move';
+                <select class="fl-speed" aria-label="speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>${an.scroll ? `
+                <button type="button" class="fl-follow" aria-pressed="true"><i class="fa-solid fa-computer-mouse" aria-hidden="true"></i><span>Follow scroll</span></button>` : ''}</div>` : '';
+        const head = ctl.length ? 'Try it: change the numbers' + (acts ? ' or tap the figure' : '') + (an ? (an.scroll ? ', then scroll or play' : ', then play') : '')
+            : acts ? 'Try it: tap the figure' + (an ? ', or play' : '') : an && an.scroll ? 'Scroll to play it, or press Play' : 'Watch it move';
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
             <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
@@ -1493,9 +1501,12 @@
             try { st = JSON.parse(box.dataset.live); } catch (e) { return; }
             const base = st.params;
             let params = base, frame = 0;
+            const fam0 = FAMILIES[st.tool] || {};
             const paint = () => {
-                box.querySelector('.fl-art').innerHTML = renderSafe(st.tool, params, st.opts);
+                const art = box.querySelector('.fl-art');
+                art.innerHTML = renderSafe(st.tool, params, st.opts);
                 box.querySelector('.fl-out').innerHTML = readoutHtml(readoutRows(st.tool, params));
+                if (typeof fam0.afterPaint === 'function') { try { fam0.afterPaint(art, params); } catch (e) { /* a placement only */ } }
             };
             const draw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(paint); };
             // animation: params[an.param] is the time shown; playing advances it in real time × speed
@@ -1506,6 +1517,11 @@
                 if (v == null) { params = Object.assign({}, params); delete params[an.param]; } else params = setPath(params, an.param, v);
                 bar.value = v || 0;
                 tout.textContent = timeText(an, v || 0);
+                const hint = box.querySelector('.fl-hint');
+                if (hint) {
+                    hint.querySelector('i').style.width = `${Math.round(100 * (v || 0) / (end || 1))}%`;
+                    hint.lastElementChild.textContent = (v || 0) >= end ? 'Done: keep reading' : 'Keep scrolling to play';
+                }
             };
             const setPlaying = on => {
                 playing = on;
@@ -1528,16 +1544,69 @@
                 end = a ? a.end : 0;
                 bar.max = num(end, 3);
                 if (t != null && t > end) setTime(end);
+                sizeTrack();
             };
             if (an) {
                 go.addEventListener('click', () => {
                     if (playing) return stop();
+                    setFollow(false);
                     if (t == null || t >= end) setTime(0);
                     setPlaying(true);
                     last = performance.now();
                     loop = requestAnimationFrame(tick);
                 });
-                bar.addEventListener('input', () => { setTime(+bar.value); stop(); draw(); });
+                bar.addEventListener('input', () => { setFollow(false); setTime(+bar.value); stop(); draw(); });
+            }
+            // scroll: true: the figure is pinned below the page's sticky bars inside a taller track, and the time follows
+            // the scroll through that track (SCROLL_PX of page per second of motion) until Play or the scrubber take
+            // over; "Follow scroll" hands it back. Under the figure a thin bar shows how far it has played. Outside a track (a
+            // docked copy) the scroll has no say.
+            const follow = an && an.scroll ? box.querySelector('.fl-follow') : null;
+            let following = !!follow, pend = 0, track = null;
+            function setFollow(on) {
+                if (!follow) return;
+                following = on;
+                follow.setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
+            const stickTop = () => document.querySelectorAll('.nb-bar, .topic-bar').length
+                ? Math.max(0, ...[...document.querySelectorAll('.nb-bar, .topic-bar')].filter(e => /sticky|fixed/.test(getComputedStyle(e).position))
+                    .map(e => e.getBoundingClientRect().bottom)) + 8 : 8;
+            function sizeTrack() {
+                if (!track) return;
+                const top = stickTop();
+                track.style.setProperty('--fl-top', `${top}px`);
+                track.style.setProperty('--fl-room', `${Math.max(200, (window.innerHeight || 600) - top - 16)}px`);
+                track.style.height = `${track.firstElementChild.getBoundingClientRect().height + end * SCROLL_PX}px`;
+            }
+            if (follow && !box.closest('.fig-dock')) {
+                const art = box.querySelector('.fl-art');
+                track = document.createElement('div');
+                track.className = 'fl-track';
+                track.innerHTML = '<div class="fl-pin"><div class="fl-hint" aria-hidden="true"><b><i></i></b><span>Keep scrolling to play</span></div></div>';
+                art.before(track);
+                track.firstElementChild.prepend(art);
+            }
+            const fromScroll = () => {
+                pend = 0;
+                if (!box.isConnected) { document.removeEventListener('scroll', onScroll, true); window.removeEventListener('resize', onResize); return; }
+                if (!following || playing || !track) return;
+                const r = track.getBoundingClientRect(), h = track.firstElementChild.getBoundingClientRect().height;
+                if (!r.height || r.height <= h) return;
+                const p = Math.max(0, Math.min(1, (stickTop() - r.top) / (r.height - h)));
+                const v = Math.round(p * end * 100) / 100;
+                if (v === t) return;
+                setTime(v);
+                setPlaying(false);
+                paint();
+            };
+            function onScroll() { if (!pend) pend = requestAnimationFrame(fromScroll); }
+            function onResize() { sizeTrack(); onScroll(); }
+            if (follow) {
+                sizeTrack();
+                document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+                window.addEventListener('resize', onResize);
+                follow.addEventListener('click', () => { stop(); setFollow(!following); onScroll(); });
+                onScroll();
             }
             box.addEventListener('input', e => {
                 const r = e.target.closest('input[data-param]');
@@ -1582,6 +1651,7 @@
                     r.nextElementSibling.textContent = ctlValue(c, v);
                 });
                 draw();
+                if (follow) { setFollow(true); onScroll(); }
             });
         });
     }
