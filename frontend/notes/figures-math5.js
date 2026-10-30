@@ -24,7 +24,7 @@
     const { spans, ph, op2, gcd } = F.math2.kit;
     const BAD = '#C2402F', GOOD = '#1F8A4C', A = '#2F5BB7', B = '#B7791F', P = '#7C3AED';
     const fmt = v => String(Math.round(v * 1000) / 1000).replace('-', '−');
-    const END = 5.4, endOf = c => (c === 'add_fractions' ? 6.6 : c === 'square_sum' ? 7.0 : END);
+    const END = 5.4, endOf = c => (c === 'add_fractions' ? 6.6 : c === 'square_sum' ? 9.0 : END);
     // the beats every case shares: the slip is written, it is tested, it fails (✗), the right step passes (✓)
     const T = { wrong: [0.2, 0.8], test: [1.2, 2.6], cross: 2.6, right: [3.2, 3.8], fix: [3.6, 4.8], tick: 4.6 };
 
@@ -175,17 +175,17 @@
                 const S = Math.min(200 / (a + b), 34), x0 = W / 2 - (a + b) * S / 2 + 20, y0 = 120, sq = (a + b) * S, aw = a * S;
                 H = y0 + sq + 128;
                 g += frame(t, [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`${b}²`, B], [` = ${a * a + b * b}`, BAD]],
-                    [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`2 × ${a} × ${b}`, P], [' + ', C.ink], [`${b}²`, B], [` = ${(a + b) ** 2}`, GOOD]], H, { cross: 3.5, right: [5.8, 6.2], tick: 6.2 });
+                    [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`2 × ${a} × ${b}`, P], [' + ', C.ink], [`${b}²`, B], [` = ${(a + b) ** 2}`, GOOD]], H, { cross: 4.6, right: [7.9, 8.3], tick: 8.3 });
                 g += rect(x0, y0, sq, sq, '#FFFFFF', C.ink, 2);
                 for (let k = 1; k < a + b; k++) g += line(x0 + k * S, y0, x0 + k * S, y0 + sq, C.faint, 0.8, null) + line(x0, y0 + k * S, x0 + sq, y0 + k * S, C.faint, 0.8, null);
                 // the regions, in order: a², b², then (the fix) the two a × b rectangles
                 const regs = [
-                    { x: x0, y: y0, w: aw, h: aw, top: 'a', left: 'a', t0: 1.5, fill: ['#BFDBFE', A], text: `${a} × ${a} = ${a}² = ${a * a}`, lab: `${a}²` },
-                    { x: x0 + aw, y: y0 + aw, w: sq - aw, h: sq - aw, top: 'b', left: 'b', t0: 2.4, fill: ['#FDE7B0', B], text: `${b} × ${b} = ${b}² = ${b * b}`, lab: `${b}²` },
-                    { x: x0 + aw, y: y0, w: sq - aw, h: aw, top: 'b', left: 'a', t0: 4.0, fill: ['#EDE9FE', P], text: `${b} × ${a} = ${a * b}`, lab: `${b} × ${a}` },
-                    { x: x0, y: y0 + aw, w: aw, h: sq - aw, top: 'a', left: 'b', t0: 4.9, fill: ['#EDE9FE', P], text: `${a} × ${b} = ${a * b}`, lab: `${a} × ${b}` }
+                    { x: x0, y: y0, w: aw, h: aw, top: 'a', left: 'a', t0: 1.4, fill: ['#BFDBFE', A], lab: `${a}²` },
+                    { x: x0 + aw, y: y0 + aw, w: sq - aw, h: sq - aw, top: 'b', left: 'b', t0: 2.9, fill: ['#FDE7B0', B], lab: `${b}²` },
+                    { x: x0 + aw, y: y0, w: sq - aw, h: aw, top: 'b', left: 'a', t0: 5.2, fill: ['#EDE9FE', P], lab: String(a * b) },
+                    { x: x0, y: y0 + aw, w: aw, h: sq - aw, top: 'a', left: 'b', t0: 6.6, fill: ['#EDE9FE', P], lab: String(a * b) }
                 ];
-                const cur = regs.find(r0 => t >= r0.t0 && t < r0.t0 + 0.85);
+                const M = F.math4.MEET, cur = regs.find(r0 => t >= r0.t0 && t < r0.t0 + M + 0.1);
                 // the side pieces: a (blue) and b (orange) along the top and down the left; the current region's pieces glow
                 const so = ph(t, 0.8, 1.3), lit = (side, which) => !!cur && cur[side] === which;
                 const piece = (x, y, w, h, col, on) => rect(x, y, w, h, on ? col[1] : col[0], col[1], on ? 2.6 : 1.4, ' rx="3"');
@@ -195,16 +195,19 @@
                 sd += tx(x0 - 26, y0 + aw / 2 + 6, String(a), { size: 17, anchor: 'end', weight: 700, color: A }) + tx(x0 - 26, y0 + aw + (sq - aw) / 2 + 6, String(b), { size: 17, anchor: 'end', weight: 700, color: B });
                 sd += tx(x0 + sq / 2, y0 - 46, `${a} + ${b}`, { size: 18, anchor: 'middle', weight: 700 }) + tx(x0 - 46, y0 + sq / 2 + 6, `${a} + ${b}`, { size: 18, anchor: 'end', weight: 700 });
                 g += `<g${op2(so)}>${sd}</g>`;
-                regs.forEach((r0, i) => {
-                    const o = ph(t, r0.t0, r0.t0 + 0.5) * (i >= 2 ? 1 : 1);
-                    if (o > 0) g += rect(r0.x, r0.y, r0.w, r0.h, r0.fill[0], r0.fill[1], 2, op2(o)) + tx(r0.x + r0.w / 2, r0.y + r0.h / 2 + 7, r0.lab, { size: Math.min(20, r0.w / (r0.lab.length * 0.55)), anchor: 'middle', weight: 700, color: r0.fill[1], opacity: ph(t, r0.t0 + 0.4, r0.t0 + 0.8) });
+                let mt = '';
+                regs.forEach(r0 => {
+                    const o = ph(t, r0.t0, r0.t0 + 0.5);
+                    if (o > 0) g += rect(r0.x, r0.y, r0.w, r0.h, r0.fill[0], r0.fill[1], 2, op2(o));
+                    // the region's top piece and left piece fly in, meet as "top × left" and become its value
+                    const tv = r0.top === 'a' ? a : b, lv = r0.left === 'a' ? a : b, cx = r0.x + r0.w / 2, cy = r0.y + r0.h / 2;
+                    mt += F.math4.meet(t, r0.t0 + 0.2, [cx, y0 - 26], [x0 - 26, cy], [cx, cy], String(tv), String(lv), tv === a && r0.top === 'a' ? A : B, r0.left === 'a' ? A : B, r0.lab, r0.fill[1], Math.max(14, Math.min(22, r0.h * 0.5, r0.w / 3.4)));
                 });
                 // after a² and b², two pieces are still empty: what the slip leaves out
-                const hole = ph(t, 3.1, 3.5) * (1 - ph(t, 4.0, 4.3));
+                const hole = ph(t, 4.3, 4.7) * (1 - ph(t, 5.2, 5.5));
                 [regs[2], regs[3]].forEach(r0 => { if (hole > 0) g += rect(r0.x + 3, r0.y + 3, r0.w - 6, r0.h - 6, 'none', BAD, 2.6, ` stroke-dasharray="6 4"${op2(hole)}`) + tx(r0.x + r0.w / 2, r0.y + r0.h / 2 + 6, 'missing', { size: 15, anchor: 'middle', weight: 700, color: BAD, opacity: hole }); });
-                // while a region fills: which two pieces make it
-                if (cur) g += tx(W / 2, y0 + sq + 34, cur.text, { size: 21, anchor: 'middle', weight: 700, color: cur.fill[1], opacity: ph(t, cur.t0, cur.t0 + 0.3) });
-                else if (hole > 0) g += tx(W / 2, y0 + sq + 34, `${(a + b) ** 2} small squares, not ${a * a + b * b}`, { size: 20, anchor: 'middle', weight: 700, color: BAD, opacity: hole });
+                g += mt;
+                if (hole > 0) g += tx(W / 2, y0 + sq + 34, `${(a + b) ** 2} small squares, not ${a * a + b * b}`, { size: 20, anchor: 'middle', weight: 700, color: BAD, opacity: hole });
             } else if (p.case === 'decimal_multiply') {
                 // a hundred square: a of the columns (blue) and b of the rows (orange) overlap in a·b·100 small squares
                 const S = 22, x0 = 150, y0 = 96, ca = Math.round(a * 10), rb = Math.round(b * 10), wrongCells = Math.round(a * b * 1000);

@@ -80,11 +80,30 @@
         return g;
     }
 
+    /* ---------------------------------------------------------------- side × side, inside the region */
+    // a region's two side pieces fly in from the edges (A from the top, B from the left), meet in the middle as
+    // "A × B", and merge into its name (x², 3x, 6 …). Over MEET seconds from t0; afterwards the name stays.
+    const MEET = 1.3;
+    function meet(t, t0, from1, from2, to, t1, t2, c1, c2, res, cres, size) {
+        if (t < t0) return '';
+        const fly = ph(t, t0, t0 + 0.55), mul = ph(t, t0 + 0.42, t0 + 0.62), merge = ph(t, t0 + 0.9, t0 + 1.2);
+        const gap = size * (0.32 * Math.max(t1.length, t2.length) + 0.5), arc = v => 4 * v * (1 - v);
+        const ax = lerp(from1[0], to[0] - gap, fly), ay = lerp(from1[1], to[1], fly) - 18 * arc(fly);
+        const bx = lerp(from2[0], to[0] + gap, fly), by = lerp(from2[1], to[1], fly) - 18 * arc(fly);
+        const w = Math.max(res.length * size * 0.62 + 10, merge < 1 ? 2 * gap + size * 1.2 : 0);
+        let g = rect(to[0] - w / 2, to[1] - size * 0.7, w, size * 1.12, '#FFFFFF', null, 1, ` rx="6" fill-opacity="0.85"${op2(Math.max(mul, merge))}`);
+        g += tx(ax, ay + size * 0.35, t1, { size, anchor: 'middle', weight: 700, color: c1, opacity: 1 - merge });
+        g += tx(bx, by + size * 0.35, t2, { size, anchor: 'middle', weight: 700, color: c2, opacity: 1 - merge });
+        g += tx(to[0], to[1] + size * 0.3, '×', { size: size * 0.85, anchor: 'middle', weight: 700, color: C.ink, opacity: mul * (1 - merge) });
+        g += tx(to[0], to[1] + size * 0.35, res, { size: size * (1 + 0.25 * Math.sin(merge * Math.PI)), anchor: 'middle', weight: 700, color: cres, opacity: merge });
+        return g;
+    }
+
     /* ---------------------------------------------------------------- expand */
-    // play time: the sides arrive, then 0.9 s per region that has tiles, then the answer
+    // play time: the sides arrive, then 1.5 s per region that has tiles (its sides fly in and multiply), then the answer
     function expandPlan(p, q, r, s) {
         const n = [p * r, q * r, p * s, q * s].filter(v => v > 0).length;
-        return { x2: p * r, x: p * s + q * r, one: q * s, end: 1.6 + n * 0.9 + 1.9 };
+        return { x2: p * r, x: p * s + q * r, one: q * s, end: 1.6 + n * 1.5 + 1.9 };
     }
     const polyText = (a2, a1, a0) => {
         const out = [];
@@ -235,7 +254,7 @@
                 { n: p.p * p.s, kind: 'x', c: [0, p.p], r: [p.r, p.r + p.s], top: 'x', left: String(p.s), text: `${p.p * p.s === 1 ? '' : p.p * p.s}x` },
                 { n: p.q * p.s, kind: '1', c: [p.p, p.p + p.q], r: [p.r, p.r + p.s], top: String(p.q), left: String(p.s), text: String(p.q * p.s) }
             ].filter(R0 => R0.n > 0);
-            regions.forEach((R0, i) => { R0.t0 = 1.6 + i * 0.9; R0.t1 = R0.t0 + 0.8; });
+            regions.forEach((R0, i) => { R0.t0 = 1.6 + i * 1.5; R0.t1 = R0.t0 + MEET; });
             const colX = k => x0 + Math.min(k, p.p) * X + Math.max(0, k - p.p) * U, rowY = k => y0 + Math.min(k, p.r) * X + Math.max(0, k - p.r) * U;
             const cur = regions.find(R0 => t >= R0.t0 && t < R0.t1 + 0.25);
             const glowTop = (a, b) => !!cur && cur.c[0] <= a && b <= cur.c[1], glowLeft = (a, b) => !!cur && cur.r[0] <= a && b <= cur.r[1];
@@ -257,7 +276,8 @@
             if (p.s) sd += tx(x0 - 28, (rowY(p.r) + rowY(p.r + p.s)) / 2 + 6, String(p.s), { size: 16, anchor: 'end', weight: 700, color: BR[1][1] });
             sd += `<path d="M${x0 - 46},${num(y0, 1)} h-8 V${num(y0 + ht, 1)} h8" style="fill:none;stroke:${BR[1][1]}" stroke-width="2.4"/>`;
             g += `<g${op2(so)}>${sd}</g>`;
-            // the inside: region by region, tile by tile
+            // the inside: region by region, tile by tile; the region's two side pieces fly in and multiply
+            let mt = '';
             regions.forEach(R0 => {
                 const o = ph(t, R0.t0, R0.t0 + 0.5);
                 if (o <= 0) return;
@@ -265,18 +285,15 @@
                     const xx = colX(ci), yy = rowY(ri), w = ci < p.p ? X : U, h = ri < p.r ? X : U;
                     g += rect(xx + 1, yy + 1, w - 2, h - 2, K[R0.kind][0], K[R0.kind][1], 1.5, ` rx="3"${op2(o)}`);
                 }
-                const cx = (colX(R0.c[0]) + colX(R0.c[1])) / 2, cy = (rowY(R0.r[0]) + rowY(R0.r[1])) / 2, lo = ph(t, R0.t0 + 0.4, R0.t1);
+                const cx = (colX(R0.c[0]) + colX(R0.c[1])) / 2, cy = (rowY(R0.r[0]) + rowY(R0.r[1])) / 2;
                 const rw = colX(R0.c[1]) - colX(R0.c[0]), rh = rowY(R0.r[1]) - rowY(R0.r[0]), fs = Math.max(12, Math.min(22, rw / (R0.text.length * 0.6), rh * 0.7));
-                g += `<g${op2(lo)}>${rect(cx - R0.text.length * fs * 0.32 - 4, cy - fs * 0.62, R0.text.length * fs * 0.64 + 8, fs * 1.05, '#FFFFFF', null, 1, ' rx="5" fill-opacity="0.85"')}${tx(cx, cy + fs * 0.32, R0.text, { size: fs, anchor: 'middle', weight: 700, color: K[R0.kind][1] })}</g>`;
+                const top = R0.top === 'x' ? (p.p > 1 ? `${p.p}x` : 'x') : R0.top, left = R0.left === 'x' ? (p.r > 1 ? `${p.r}x` : 'x') : R0.left;
+                mt += meet(t, R0.t0 + 0.2, [cx, y0 - 14], [x0 - 14, cy], [cx, cy], top, left, BR[0][1], BR[1][1], R0.text, K[R0.kind][1], Math.max(14, Math.min(22, rh * 0.6, rw / ((top.length + left.length + 2) * 0.5))));
             });
             // the rectangle: top edge blue, left edge red (they are the two brackets)
             g += rect(x0, y0, wd, ht, 'none', C.ink, 2);
             g += line(x0, y0, x0 + wd, y0, BR[0][1], 3.4) + line(x0, y0, x0, y0 + ht, BR[1][1], 3.4);
-            // while a region fills: which two pieces make it
-            if (cur) {
-                const top = cur.top === 'x' ? (p.p > 1 ? `${p.p}x` : 'x') : cur.top, left = cur.left === 'x' ? (p.r > 1 ? `${p.r}x` : 'x') : cur.left;
-                g += spans(20, H - 64, [[top, BR[0][1]], [' × ', C.ink], [left, BR[1][1]], [' = ', C.ink], [cur.text, K[cur.kind][1]]], { size: 23, weight: 700, op: ph(t, cur.t0, cur.t0 + 0.3) });
-            }
+            g += mt;   // on top of the edges, so the pieces can be seen leaving them
             // the answer: every region's term, then like terms together
             const tEnd = regions.length ? regions[regions.length - 1].t1 + 0.3 : 1.6, c1 = ph(t, tEnd, tEnd + 0.5), c2 = ph(t, tEnd + 0.8, tEnd + 1.3);
             if (c1 > 0) {
@@ -289,6 +306,6 @@
         }
     });
 
-    F.math4 = { parseTerms, collectPlan, expandPlan, polyText, factorPair };
+    F.math4 = { parseTerms, collectPlan, expandPlan, polyText, factorPair, meet, MEET };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

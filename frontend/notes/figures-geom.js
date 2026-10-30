@@ -34,7 +34,7 @@
     const deg = v => `${Math.round(v * 10) / 10}°`;
 
     const SHOWS = ['angle_measure', 'triangle_angle_sum', 'parallel_transversal', 'parallelogram_area', 'triangle_area', 'circle_area', 'pythagoras'];
-    const ENDS = { angle_measure: 3.6, triangle_angle_sum: 5.2, parallel_transversal: 4.4, parallelogram_area: 4.6, triangle_area: 4.8, circle_area: 5.0, pythagoras: 5.4 };
+    const ENDS = { angle_measure: 3.6, triangle_angle_sum: 5.2, parallel_transversal: 4.4, parallelogram_area: 4.6, triangle_area: 4.8, circle_area: 5.0, pythagoras: 6.0 };
 
     F.register('geometry', {
         title: 'Geometry kit: pieces are cut, slid and turned to show why angle and area facts are true',
@@ -211,11 +211,16 @@
                 const hole = 1 - ph(t, 1.4, 1.7), after = ph(t, 3.2, 3.6);
                 g += poly([P(a, 0), P(S, a), P(b, S), P(0, b)], CC[0], CC[1], 2, op2(hole));
                 // each square says where it comes from: its side times its side ("c × c" turns into c²)
-                const nameO = ph(t, 0.6, 1.0), sq2 = (cx, cy, l, col, o, turn) => (o <= 0.01 ? '' : tx(cx, cy + 8, `${l} × ${l}`, { size: 22, anchor: 'middle', weight: 700, color: col, opacity: o * (1 - turn) }) + tx(cx, cy + 8, `${l}²`, { size: 26, anchor: 'middle', weight: 700, color: col, opacity: o * turn }));
-                g += sq2(x0 + S * U / 2, y0 + S * U / 2, 'c', CC[1], hole, nameO);
+                // the c side of the first triangle (top left) and of the fourth (bottom left) fly in to make c × c
+                const cMid1 = P(a / 2, b / 2), cMid2 = P(b / 2, (b + S) / 2), cen = P(S / 2, S / 2);
+                if (hole > 0) g += `<g${op2(hole)}>${F.math4.meet(t, 0.3, cMid1, cMid2, cen, 'c', 'c', CC[1], CC[1], 'c²', CC[1], 24)}</g>`;
                 g += rect(x0, y0, a * U, a * U, CA[0], CA[1], 2, op2(after)) + rect(x0 + a * U, y0 + a * U, b * U, b * U, CR[0], CR[1], 2, op2(after));
-                const turn2 = ph(t, 3.8, 4.2);
-                g += sq2(x0 + a * U / 2, y0 + a * U / 2, 'a', CA[1], after, turn2) + sq2(x0 + a * U + b * U / 2, y0 + a * U + b * U / 2, 'b', CR[1], after, turn2);
+                let mq = '';
+                if (after > 0) {
+                    // a × a from the a marks above and beside its square; b × b from the b marks below and beside its square
+                    mq += F.math4.meet(t, 3.5, [x0 + a * U / 2, y0 - 16], [x0 - 16, y0 + a * U / 2], [x0 + a * U / 2, y0 + a * U / 2], 'a', 'a', CA[1], CA[1], 'a²', CA[1], Math.min(22, a * U / 3));
+                    mq += F.math4.meet(t, 3.5, [x0 + a * U + b * U / 2, y0 + S * U + 24], [x0 + S * U + 18, y0 + a * U + b * U / 2], [x0 + a * U + b * U / 2, y0 + a * U + b * U / 2], 'b', 'b', CR[1], CR[1], 'b²', CR[1], Math.min(22, b * U / 3));
+                }
                 // and its two sides marked, in its colour, just outside the big square
                 if (after > 0) g += `<g${op2(after)}>${line(x0, y0 - 10, x0 + a * U, y0 - 10, CA[1], 3)}${tx(x0 + a * U / 2, y0 - 16, 'a', { size: 17, anchor: 'middle', weight: 700, color: CA[1] })}`
                     + `${line(x0 - 10, y0, x0 - 10, y0 + a * U, CA[1], 3)}${tx(x0 - 16, y0 + a * U / 2 + 6, 'a', { size: 17, anchor: 'end', weight: 700, color: CA[1] })}`
@@ -233,7 +238,8 @@
                         g += tx(lx, ly + 5, l, { size: 14, anchor: 'middle', weight: 700, color: col });
                     });
                 });
-                const fin = ph(t, 4.3, 4.7);
+                g += mq;
+                const fin = ph(t, 4.9, 5.3);
                 g += say([['c²', CC[1]], [' = ', C.ink], ['a²', CA[1]], [' + ', C.ink], ['b²', CR[1]], [`:  ${a * a + b * b} = ${a * a} + ${b * b},  c = ${this.compute(p).c}`, C.good]], fin);
             }
             return svgWrap(id, W, H, g, label || p.show.replace(/_/g, ' '));
