@@ -7343,6 +7343,91 @@
         }
         return { closed, E_cell_V: +E.toFixed(3), Zn2_M: +zn.toFixed(3), Cu2_M: +cu.toFixed(3), electron_flow: closed ? 'Zn → wire → Cu' : 'none (switch open)', current: closed ? 'Cu → wire → Zn (opposite to the electrons)' : 'none' };
     }
+    /* the Daniell cell explained (Class 12 Figs 2.1, 2.2): why zinc gives electrons, what each beaker gains or loses,
+       why the salt-bridge ions move, what happens without the bridge, and the tug of war with an opposing voltage */
+    const DCX_PLAY = 12;
+    function dcxState(p) {
+        const t = p.at != null ? p.at : 6, bridge = p.bridge !== false, drive = p.Eext != null ? 1.1 - p.Eext : 1.1;
+        const dir = Math.abs(drive) < 0.005 ? 0 : Math.sign(drive), speed = Math.min(1, Math.abs(drive) / 1.1 + 0.15) * (dir ? 1 : 0);
+        const run = Math.max(0, t - 1);                       // the circuit closes at 1 s
+        // with the bridge the current keeps going; without it charge builds up and the current dies away
+        const I = run <= 0 ? 0 : bridge ? speed : speed * Math.exp(-run / 1.2);
+        const x = run <= 0 ? 0 : bridge ? speed * run : speed * 1.2 * (1 - Math.exp(-run / 1.2));     // electrons moved (arbitrary units)
+        return { t, bridge, drive, dir, I, x: dir * x, charge: bridge ? 0 : dir * Math.min(1, x / 1.2), phase: run <= 0 ? 0 : run < 2 ? 1 : run < 4 ? 2 : run < 6 ? 3 : 4 };
+    }
+    function dcExplain(p, id, label) {
+        const S = dcxState(p), W = 640, H = 640, t = S.t, rev = S.dir < 0, flow = S.I > 0.02;
+        let s = `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>`;
+        const bL = [30, 230], bR = [370, 230], bw = 240, bh = 190, k = Math.round(Math.min(5, Math.abs(S.x) * 0.9));
+        // solutions: zinc side colourless; copper side blue with Cu²⁺ (fades as Cu²⁺ is used, darkens if it is made)
+        const cuLeft = clamp(6 - (rev ? -k : k), 1, 11);
+        s += glassBeaker(bL[0], bL[1], bw, bh, 0.8, 'rgba(225,232,240,.85)', { stroke: '#4E5A6A' }) + glassBeaker(bR[0], bR[1], bw, bh, 0.8, `rgba(80,150,230,${num(0.18 + 0.055 * cuLeft, 2)})`, { stroke: '#4E5A6A' });
+        s += tx(bL[0] + bw / 2, bL[1] + bh + 18, 'ZnSO₄ solution', { size: 13, anchor: 'middle', color: C.pencil }) + tx(bR[0] + bw / 2, bR[1] + bh + 18, 'CuSO₄ solution', { size: 13, anchor: 'middle', color: C.pencil });
+        // rods: zinc thins as it dissolves, copper thickens as it plates (and the other way when reversed)
+        const zx = 110, cx = 530, zw = clamp(26 - S.x * 1.2, 14, 36), cw = clamp(26 + S.x * 1.2, 14, 36);
+        s += `<g data-figpart="${id}:anode"><rect x="${num(zx - zw / 2, 1)}" y="150" width="${num(zw, 1)}" height="250" style="fill:#B8BEC8;stroke:#4A4F5C"/>${tx(zx, 140, rev ? 'Zn (now cathode)' : 'Zn anode (−)', { size: 15, anchor: 'middle', weight: 700 })}</g>`;
+        s += `<g data-figpart="${id}:cathode"><rect x="${num(cx - cw / 2, 1)}" y="150" width="${num(cw, 1)}" height="250" style="fill:#C8743E;stroke:#4A4F5C"/>${tx(cx, 140, rev ? 'Cu (now anode)' : 'Cu cathode (+)', { size: 15, anchor: 'middle', weight: 700 })}</g>`;
+        // ions in each beaker (a sample): Zn²⁺ grey, Cu²⁺ blue, SO₄²⁻ yellow, and bridge ions that have arrived
+        const ion = (x, y, t2, c) => circle(x, y, 10, c, '#374151', 0.8) + tx(x, y + 3, t2, { size: 7.5, anchor: 'middle', weight: 700 });
+        const R1 = rnd(31); let il = '', ir = '';
+        const nZn = clamp(4 + (rev ? -k : k), 1, 9), nCl = S.bridge ? Math.min(nZn - 4 > 0 ? nZn - 4 : 0, 5) : 0, nK = S.bridge ? Math.max(0, 6 - cuLeft) : 0;
+        const COLS = { [bL[0]]: [50, 78, 142, 167, 192, 216], [bR[0]]: [424, 449, 474, 499, 556, 584] };   // clear of the rods and the bridge legs
+        const spot = (bx, i) => [COLS[bx][i % 6], 296 + Math.floor(i / 6) * 30 + R1() * 4];
+        let i = 0;
+        for (let n = 0; n < nZn; n++, i++) { const [x, y] = spot(bL[0], i); il += ion(x, y, 'Zn²⁺', '#D1D5DB'); }
+        for (let n = 0; n < 4; n++, i++) { const [x, y] = spot(bL[0], i); il += ion(x, y, 'SO₄²⁻', '#FDE047'); }
+        for (let n = 0; n < (rev ? Math.max(0, 4 - nZn) : nCl); n++, i++) { const [x, y] = spot(bL[0], i); il += ion(x, y, rev ? 'K⁺' : 'Cl⁻', rev ? '#C4B5FD' : '#86EFAC'); }
+        i = 0;
+        for (let n = 0; n < cuLeft; n++, i++) { const [x, y] = spot(bR[0], i); ir += ion(x, y, 'Cu²⁺', '#60A5FA'); }
+        for (let n = 0; n < 6; n++, i++) { const [x, y] = spot(bR[0], i); ir += ion(x, y, 'SO₄²⁻', '#FDE047'); }
+        for (let n = 0; n < (rev ? Math.max(0, cuLeft - 6) : nK); n++, i++) { const [x, y] = spot(bR[0], i); ir += ion(x, y, rev ? 'Cl⁻' : 'K⁺', rev ? '#86EFAC' : '#C4B5FD'); }
+        s += `<g data-figpart="${id}:ions">${il}${ir}</g>`;
+        // the electrode events, repeating while current flows
+        if (flow) {
+            const ph = (t * 0.9 * Math.max(0.4, S.I)) % 1, e = ease(ph);
+            const zAtom = rev ? [lerp(zx + 50, zx + zw / 2 + 8, e), 330] : [lerp(zx + zw / 2 + 8, zx + 50, e), 330];
+            s += ion(zAtom[0], zAtom[1], e > 0.5 !== rev ? 'Zn²⁺' : 'Zn', e > 0.5 !== rev ? '#D1D5DB' : '#9CA3AF');
+            const cAtom = rev ? [lerp(cx - cw / 2 - 8, cx - 50, e), 330] : [lerp(cx - 50, cx - cw / 2 - 8, e), 330];
+            s += ion(cAtom[0], cAtom[1], e > 0.5 !== rev ? 'Cu' : 'Cu²⁺', e > 0.5 !== rev ? '#C8743E' : '#60A5FA');
+            [0, 1].forEach(j => { const u = (ph + j * 0.5) % 1; s += circle(rev ? cx : zx, lerp(320, 160, u), 4, '#2563EB'); });
+        }
+        // the wire, the electrons and (with Eext) the opposing source
+        s += line(zx, 150, zx, 70, '#2B3550', 2.4) + line(zx, 70, cx, 70, '#2B3550', 2.4) + line(cx, 70, cx, 150, '#2B3550', 2.4);
+        if (p.Eext != null) {
+            s += `<g data-figpart="${id}:meter"><rect x="280" y="52" width="80" height="36" rx="4" style="fill:#FDE68A;stroke:#92400E"/>${tx(320, 75, `E_ext ${num(p.Eext, 2)} V`, { size: 13, anchor: 'middle', weight: 700 })}</g>`;
+            // tug of war: the cell pushes electrons Zn → Cu with 1.1 V, the source pushes back with E_ext
+            const L = v => 20 + 120 * Math.min(1, v / 2);
+            s += arrowTo(200, 30, 200 + L(1.1), 30, '#2563EB', 4, 12) + tx(200, 22, 'cell pushes e⁻ →  1.10 V', { size: 13, color: '#2563EB', weight: 700 });
+            s += arrowTo(460, 106, 460 - L(p.Eext), 106, '#DC2626', 4, 12) + tx(462, 124, `← source pushes back ${num(p.Eext, 2)} V`, { size: 13, anchor: 'end', color: '#DC2626', weight: 700 });
+        } else s += `<rect x="290" y="56" width="60" height="28" rx="4" style="fill:#FFFFFF;stroke:#374151"/>${tx(320, 75, flow ? '1.10 V' : S.t < 1 ? 'open' : '0 V', { size: 13, anchor: 'middle', weight: 700 })}`;
+        if (flow) {
+            const path = u => { const d = u * 556; return d < 80 ? [zx, 150 - d] : d < 500 ? [zx + (d - 80), 70] : [cx, 70 + (d - 500)]; };
+            let e = ''; for (let j = 0; j < 7; j++) { const u = ((t * 0.16 * Math.max(0.4, S.I)) + j / 7) % 1, q = path(rev ? 1 - u : u); e += circle(q[0], q[1], 5, '#2563EB', '#1A4F86', 1); }
+            s += `<g data-figpart="${id}:electrons">${e}</g>`;
+        }
+        // the salt bridge and its ions: anions drift towards the beaker gaining positive charge
+        s += `<g data-figpart="${id}:salt_bridge"><path d="M240,360 V200 Q240,160 320,160 Q400,160 400,200 V360" style="fill:none;stroke:#7D8390" stroke-width="24"/><path d="M240,360 V200 Q240,160 320,160 Q400,160 400,200 V360" style="fill:none;stroke:#EDEFF3" stroke-width="18"/>${tx(320, 196, S.bridge ? 'salt bridge (KCl)' : 'no salt bridge', { size: 13, anchor: 'middle' })}</g>`;
+        if (!S.bridge) s = s.replace(/<g data-figpart="[^"]*:salt_bridge">[\s\S]*?<\/g>/, `<g data-figpart="${id}:salt_bridge">${tx(320, 196, 'salt bridge removed', { size: 13, anchor: 'middle', color: C.plus, weight: 700 })}</g>`);
+        if (S.bridge && flow) {
+            const bp = u => { const d = u * 360; return d < 160 ? [240, 360 - d] : d < 200 ? [240 + (d - 160) * 2, 160 + Math.sin((d - 160) / 40 * Math.PI) * -6] : [400, 200 + (d - 200)]; };
+            for (let j = 0; j < 3; j++) { const u = ((t * 0.12) + j / 3) % 1, a = bp(rev ? u : 1 - u), c = bp(rev ? 1 - u : u); s += ion(a[0], a[1], 'Cl⁻', '#86EFAC') + ion(c[0], c[1], 'K⁺', '#C4B5FD'); }
+        }
+        // charge badges: what each beaker would gain without the bridge
+        if (!S.bridge && Math.abs(S.charge) > 0.05) {
+            const n = Math.round(Math.abs(S.charge) * 5), pl = '+'.repeat(n), mi = '−'.repeat(n);
+            s += tx(bL[0] + bw / 2, bL[1] + 24, rev ? mi : pl, { size: 26, anchor: 'middle', weight: 700, color: rev ? C.minusC : C.plus }) + tx(bR[0] + bw / 2, bR[1] + 24, rev ? pl : mi, { size: 26, anchor: 'middle', weight: 700, color: rev ? C.plus : C.minusC });
+        }
+        // the half-reactions and the explanation for this moment
+        s += tx(bL[0] + bw / 2, 464, rev ? 'Zn²⁺ + 2e⁻ → Zn (zinc deposits)' : 'Zn → Zn²⁺ + 2e⁻ (oxidation)', { size: 14, anchor: 'middle', weight: 700, color: rev ? C.minusC : C.plus });
+        s += tx(bR[0] + bw / 2, 464, rev ? 'Cu → Cu²⁺ + 2e⁻ (copper dissolves)' : 'Cu²⁺ + 2e⁻ → Cu (reduction)', { size: 14, anchor: 'middle', weight: 700, color: rev ? C.plus : C.minusC });
+        let say;
+        if (p.Eext != null) say = S.dir === 0 ? 'The source pushes back exactly as hard as the cell (1.1 V): no electrons move, no reaction happens, no current flows.' : rev ? `The source (${num(p.Eext, 2)} V) is stronger than the cell (1.1 V): it drives electrons from Cu to Zn. Zinc deposits and copper dissolves; the cell is now an electrolytic cell, using electrical energy.` : `The cell (1.1 V) is stronger than the source (${num(p.Eext, 2)} V): electrons still flow Zn → Cu, slower as E_ext approaches 1.1 V. Zinc dissolves and copper deposits.`;
+        else if (!S.bridge) say = S.t < 1 ? 'The salt bridge has been removed. Press Play.' : flow ? 'Zn²⁺ piles up on the left (+) and Cu²⁺ is used up on the right, leaving SO₄²⁻ (−). The charges pull the electrons back…' : 'The charge build-up has stopped the flow: without a salt bridge the cell cannot work.';
+        else say = ['Zinc gives up electrons more easily than copper (E° Zn²⁺/Zn −0.76 V, Cu²⁺/Cu +0.34 V). Press Play to close the circuit.', 'At the zinc rod Zn atoms leave as Zn²⁺ ions; their electrons stay in the rod and flow into the wire.', 'The electrons travel through the wire to the copper rod (conventional current goes the other way).', 'At the copper rod Cu²⁺ ions take the electrons and deposit as copper: the blue fades.', 'The zinc side gains Zn²⁺ and the copper side loses Cu²⁺. Salt-bridge ions move in to keep each beaker neutral: Cl⁻ to the zinc side, K⁺ to the copper side. So the current can keep flowing.'][S.phase];
+        wrap(say, 70).forEach((ln, j) => { s += tx(20, 500 + j * 22, ln, { size: 16, weight: j === 0 ? 700 : null }); });
+        s += chipRow(20, H - 46, [['bridge', S.bridge ? 'salt bridge in (tap to remove)' : 'salt bridge out (tap to put back)', S.bridge]]);
+        return svgWrap(id, W, H, s, label || 'How the Daniell cell works');
+    }
     F.register('daniell_cell', {
         title: 'The Daniell cell: Zn is oxidised, Cu²⁺ is reduced, electrons flow through the wire',
         use_when: 'NCERT §7.4, Fig 7.3: a zinc rod in ZnSO₄ and a copper rod in CuSO₄, joined by a wire with a switch and by a salt '
@@ -7352,6 +7437,8 @@
         subjects: ['Chemistry', 'Physics'],
         params: {
             closed: { type: 'boolean', desc: 'switch closed (a tap toggles)' },
+            explain: { type: 'boolean', desc: 'the explained version: ions in both beakers, why the salt-bridge ions move, charge build-up without the bridge (Class 12 Fig 2.1; with Eext, Fig 2.2)' },
+            bridge: { type: 'boolean', desc: 'explain: false removes the salt bridge (a tap toggles)' },
             Eext: { type: 'number', min: 0, max: 2, desc: 'an external voltage opposing the cell, V (Class 12 Fig 2.2; a slider): below 1.1 V the cell drives the current, at 1.1 V nothing flows, above it the reaction runs backwards' },
             at: { type: 'number', min: 0, desc: `Play time, s (0–${DC_PLAY}): the switch closes at 1 s and the cell runs` }
         },
@@ -7359,16 +7446,18 @@
         example: {},
         validate(p) { return checkParams(this.params, p); },
         controls(p) { return p.Eext != null ? [{ param: 'Eext', label: 'external voltage', min: 0, max: 2, step: 0.05, unit: 'V' }] : []; },
-        animate: { param: 'at', end: p => (p.at != null ? DC_PLAY : 0), label: 't' },
-        tappable: p => p.Eext == null,
-        act(p, a) { return a === 'switch' ? Object.assign({}, p, { closed: !p.closed }) : null; },
+        animate: { param: 'at', end: p => (p.at != null ? (p.explain ? DCX_PLAY : DC_PLAY) : 0), label: 't' },
+        tappable: p => !!p.explain || p.Eext == null,
+        act(p, a) { if (a === 'bridge') return Object.assign({}, p, { bridge: p.bridge === false }); return a === 'switch' ? Object.assign({}, p, { closed: !p.closed }) : null; },
         compute: dcFacts,
         readout(p) {
             const f = dcFacts(p);
+            if (p.explain && p.at != null) { const S = dcxState(p); return [['electrons', S.I > 0.02 ? (S.dir > 0 ? 'Zn → wire → Cu' : 'Cu → wire → Zn') : 'not moving'], ['salt bridge', S.bridge ? (S.I > 0.02 ? 'anions to the side that gains + charge, cations to the side that loses it' : 'in place') : 'removed: charge builds up and the current stops', S.bridge ? null : 'bad']].concat(p.Eext != null ? [['net push', `1.10 − ${num(p.Eext, 2)} = ${minus(num(1.1 - p.Eext, 2))} V`]] : []); }
             if (f.mode) return [['E_ext against E°cell', `${num(f.Eext_V, 2)} V against 1.10 V`], ['electrons', f.electron_flow, f.mode === 'balanced' ? 'good' : null], ['at the electrodes', f.reaction]];
             return [['switch', f.closed ? 'closed: the cell is working' : 'open: no current'], ['electrons', f.electron_flow], ['E (Nernst)', `${num(f.E_cell_V, 3)} V with [Zn²⁺] ${num(f.Zn2_M, 2)} M, [Cu²⁺] ${num(f.Cu2_M, 2)} M`]];
         },
         render(p, id, label) {
+            if (p.explain) return dcExplain(p, id, label);
             const f = dcFacts(p), W = 620, H = p.at != null || p.closed != null || p.Eext != null ? 520 : 440, t = p.at || 0;
             let s = p.at != null ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
             const bL = [40, 200], bR = [360, 200], bw = 210, bh = 170;
@@ -8284,14 +8373,14 @@
         subjects: ['Chemistry', 'Biology'],
         params: {
             view: { type: 'string', enum: ['thistle', 'pistons', 'reverse'], desc: 'Fig 1.9 (default), Fig 1.10, Fig 1.11' },
-            at: { type: 'number', min: 0, desc: `thistle: Play time, s (0–${OS_PLAY})` },
+            at: { type: 'number', min: 0, desc: `Play time, s (thistle 0–${OS_PLAY}; pistons, reverse 0–10: the levels move)` },
             applied: { type: 'number', min: 0, max: 2, desc: 'pistons, reverse: extra pressure on the solution as a multiple of Π (a slider)' }
         },
         parts: 'membrane, solution, solvent, flow, column',
         example: { view: 'thistle' },
         validate(p) { return checkParams(this.params, p); },
         controls(p) { return (p.view === 'pistons' || p.view === 'reverse') && p.applied != null ? [{ param: 'applied', label: 'pressure on the solution', min: 0, max: 2, step: 0.05, unit: '× Π' }] : []; },
-        animate: { param: 'at', end: p => ((p.view || 'thistle') === 'thistle' && p.at != null ? OS_PLAY : 0), label: 't' },
+        animate: { param: 'at', end: p => (p.at != null ? (p.view === 'pistons' || p.view === 'reverse' ? 10 : OS_PLAY) : 0), label: 't' },
         compute(p) {
             const v = p.view || 'thistle';
             if (v === 'thistle') { const u = p.at != null ? 1 - Math.exp(-p.at / 2.2) : 1; return { rise_fraction: +u.toFixed(3), state: u > 0.97 ? 'equilibrium: hρg = Π' : 'solvent flowing in' }; }
@@ -8319,24 +8408,41 @@
                 if (live) s += tx(20, 400, f.state === 'solvent flowing in' ? 'Solvent passes the membrane into the solution: the level rises.' : 'The column now pushes back as hard as osmosis pulls: Π = hρg.', { size: 15, weight: 700 }) + tx(20, 424, 'Only the solvent can pass the membrane; the solute cannot.', { size: 14, color: C.pencil });
                 return svgWrap(id, W, H, s, label || 'Level of solution rises in the thistle funnel due to osmosis of solvent');
             }
-            const a = p.applied != null ? p.applied : (v === 'reverse' ? 1.5 : 1), W = 560, H = live ? 400 : 330;
+            // flow: below Π solvent moves into the solution, above Π out of it; the amount moved grows while it plays
+            const a = p.applied != null ? p.applied : (v === 'reverse' ? 1.5 : 1), W = 560, H = live ? (v === 'reverse' ? 470 : 420) : 330, tt = p.at != null ? p.at : (live ? 0 : 0);
+            const drive = 1 - a, moved = (p.at != null ? (1 - Math.exp(-tt / 2.5)) : 0) * clamp(drive, -1, 1);      // + into the solution, − out of it
+            const flowing = p.at != null && Math.abs(drive) > 0.02 && tt < 9.5;
             let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
             if (v === 'pistons') {
-                s += `<path d="M40,80 V280 Q40,300 60,300 H210 Q230,300 230,280 V220 H320 V280 Q320,300 340,300 H490 Q510,300 510,280 V80" style="fill:none;stroke:#374151" stroke-width="2.4"/>`;
-                s += `<rect x="42" y="120" width="186" height="178" style="fill:rgba(140,200,240,.5)"/><rect x="228" y="222" width="94" height="58" style="fill:rgba(140,200,240,.5)"/><rect x="322" y="120" width="186" height="178" style="fill:rgba(160,215,245,.4)"/>`;
-                s += dots(50, 130, 170, 160, 60, 3) + dots(330, 130, 170, 160, 30, 4);
-                s += `<rect x="42" y="110" width="186" height="10" style="fill:#9CA3AF"/><rect x="322" y="110" width="186" height="10" style="fill:#9CA3AF"/>` + arrowTo(135, 40, 135, 106, BK.ink, 1.6, 9) + arrowTo(415, 40, 415, 106, BK.ink, 1.6, 9);
-                s += tx(135, 34, a > 0.02 ? `p_atm + ${num(a, 2)}Π` : 'p_atm', { size: 15, anchor: 'middle' }) + tx(415, 34, 'p_atm', { size: 15, anchor: 'middle' });
+                const dh = 46 * moved, yS = 120 - dh, yV = 120 + dh;      // solution level up, solvent level down by the same volume
+                s += `<path d="M40,60 V280 Q40,300 60,300 H210 Q230,300 230,280 V220 H320 V280 Q320,300 340,300 H490 Q510,300 510,280 V60" style="fill:none;stroke:#374151" stroke-width="2.4"/>`;
+                s += `<g data-figpart="${id}:solution"><rect x="42" y="${num(yS, 1)}" width="186" height="${num(298 - yS, 1)}" style="fill:rgba(140,200,240,.5)"/>${dots(50, yS + 10, 170, 278 - yS, 60, 3)}</g><rect x="228" y="222" width="94" height="58" style="fill:rgba(140,200,240,.5)"/>`;
+                s += `<g data-figpart="${id}:solvent"><rect x="322" y="${num(yV, 1)}" width="186" height="${num(298 - yV, 1)}" style="fill:rgba(160,215,245,.4)"/></g>`;
+                s += `<rect x="42" y="${num(yS - 10, 1)}" width="186" height="10" style="fill:#9CA3AF"/><rect x="322" y="${num(yV - 10, 1)}" width="186" height="10" style="fill:#9CA3AF"/>` + arrowTo(135, 24, 135, yS - 14, BK.ink, 1.6, 9) + arrowTo(415, 24, 415, yV - 14, BK.ink, 1.6, 9);
+                s += tx(150, 22, a > 0.02 ? `p_atm + ${num(a, 2)}Π` : 'p_atm', { size: 15 }) + tx(430, 22, 'p_atm', { size: 15 });
+                if (Math.abs(dh) > 2) s += line(30, 120, 520, 120, C.pencil, 1, '4 4') + tx(522, 124, 'start', { size: 12, color: C.pencil });
                 s += `<g data-figpart="${id}:membrane">${line(275, 222, 275, 280, '#111827', 3, '3 2')}</g>` + tx(275, 320, 'SPM', { size: 14, anchor: 'middle' }) + tx(135, 320, 'Solution', { size: 15, anchor: 'middle' }) + tx(415, 320, 'Solvent', { size: 15, anchor: 'middle' });
-                if (Math.abs(a - 1) > 0.02) s += `<g data-figpart="${id}:flow">${a < 1 ? arrowTo(310, 250, 240, 250, '#1D4ED8', 3, 12) : arrowTo(240, 250, 310, 250, C.plus, 3, 12)}</g>`;
+                if (flowing || (!live && Math.abs(drive) > 0.02)) for (let k = 0; k < 3; k++) { const u = ((tt * 0.6) + k / 3) % 1, x = drive > 0 ? lerp(312, 238, u) : lerp(238, 312, u); s += `<g data-figpart="${id}:flow">${circle(x, 250, 4, '#1D4ED8')}</g>`; }
+                if (Math.abs(drive) > 0.02) s += arrowTo(drive > 0 ? 300 : 250, 268, drive > 0 ? 250 : 300, 268, drive > 0 ? '#1D4ED8' : C.plus, 2.4, 10);
             } else {
-                s += `<path d="M60,90 V230 H500 V90" style="fill:none;stroke:#374151" stroke-width="2.4"/><rect x="62" y="110" width="218" height="118" style="fill:rgba(170,215,245,.45)"/><rect x="282" y="110" width="216" height="118" style="fill:rgba(120,180,230,.6)"/>`;
-                s += dots(290, 120, 200, 100, 40, 5) + tx(170, 175, 'Fresh water', { size: 16, anchor: 'middle' }) + tx(390, 175, 'Salt water', { size: 16, anchor: 'middle' });
-                s += `<g data-figpart="${id}:membrane">${line(281, 92, 281, 228, '#111827', 3, '3 2')}</g>` + tx(281, 254, 'SPM', { size: 14, anchor: 'middle' }) + `<rect x="300" y="98" width="196" height="12" style="fill:#9CA3AF"/>` + arrowTo(398, 40, 398, 94, BK.ink, 1.6, 9) + tx(398, 34, a > 1 ? 'Pressure > Π' : 'Pressure ≤ Π', { size: 15, anchor: 'middle' });
-                s += `<path d="M60,120 H30 V150" style="fill:none;stroke:#374151" stroke-width="2.4"/>` + (a > 1.02 ? [0, 1, 2, 3].map(i => `<path d="M30,${160 + i * 18} q-4,6 0,9 q4,-3 0,-9 Z" style="fill:#3B82F6"/>`).join('') + tx(30, 260, 'water outlet', { size: 13, anchor: 'middle' }) : '');
-                if (Math.abs(a - 1) > 0.02) s += `<g data-figpart="${id}:flow">${a > 1 ? arrowTo(320, 200, 240, 200, '#1D4ED8', 3, 12) : arrowTo(240, 200, 320, 200, '#1D4ED8', 3, 12)}</g>`;
+                // reverse osmosis: a piston fits the salt-water chamber; pushing it forces water through the membrane to the fresh side and out
+                const push = clamp(-moved, -0.4, 1), py = 100 + 70 * push, fresh = 60 * Math.max(0, push), salty = 220 - py;
+                s += `<path d="M60,90 V230 H500 V40" style="fill:none;stroke:#374151" stroke-width="2.4"/>` + line(281, 40, 281, 230, '#374151', 2.4);
+                s += `<rect x="62" y="110" width="218" height="118" style="fill:rgba(170,215,245,.45)"/>` + tx(170, 175, 'Fresh water', { size: 16, anchor: 'middle' });
+                s += `<g data-figpart="${id}:solution"><rect x="282" y="${num(py + 10, 1)}" width="216" height="${num(218 - py, 1)}" style="fill:rgba(120,180,230,.6)"/>${dots(290, py + 18, 200, Math.max(10, 200 - py), 40, 5)}${tx(390, py + 60 > 200 ? 205 : py + 60, 'Salt water', { size: 16, anchor: 'middle' })}</g>`;
+                s += `<g data-figpart="${id}:piston"><rect x="283" y="${num(py, 1)}" width="214" height="12" style="fill:#6B7280;stroke:#374151"/><rect x="383" y="${num(py - 60, 1)}" width="14" height="60" style="fill:#6B7280"/></g>` + arrowTo(420, Math.max(6, py - 70), 420, Math.max(30, py - 40), BK.ink, 2.4, 11) + tx(410, Math.max(22, py - 50), a > 1 ? `pressure ${num(a, 2)}Π > Π` : `pressure ${num(a, 2)}Π`, { size: 14, anchor: 'end' });
+                s += `<g data-figpart="${id}:membrane">${line(281, 110, 281, 228, '#111827', 3, '3 2')}</g>` + tx(281, 254, 'SPM', { size: 14, anchor: 'middle' });
+                // the outlet: a spout from the fresh side, drops falling into a jar while water is pushed through
+                s += `<path d="M60,130 H34 V150" style="fill:none;stroke:#374151" stroke-width="5"/>` + glassBeaker(10, 250, 50, 56, Math.min(0.9, fresh / 70), 'rgba(120,185,235,.6)', { stroke: '#4E5A6A' }) + tx(36, 326, 'water outlet', { size: 13, anchor: 'middle' });
+                if (flowing && drive < 0) { for (let k = 0; k < 3; k++) { const u = ((tt * 1.1) + k / 3) % 1; s += `<path d="M34,${num(156 + u * 96, 1)} q-4,6 0,9 q4,-3 0,-9 Z" style="fill:#3B82F6"/>`; } for (let k = 0; k < 3; k++) { const u = ((tt * 0.6) + k / 3) % 1; s += `<g data-figpart="${id}:flow">${circle(lerp(320, 240, u), 190, 4, '#1D4ED8')}</g>`; } }
+                if (Math.abs(drive) > 0.02) s += arrowTo(drive < 0 ? 320 : 240, 210, drive < 0 ? 240 : 320, 210, '#1D4ED8', 2.4, 10);
             }
-            if (live) { const f = this.compute(p); s += tx(20, H - 46, `applied pressure = ${num(a, 2)} × Π`, { size: 17, weight: 700, color: C.val }) + tx(20, H - 20, f.flow === 'none' ? 'Equal to Π: no net flow.' : a < 1 ? 'Less than Π: solvent still flows into the solution (osmosis).' : 'More than Π: water is pushed out of the solution (reverse osmosis).', { size: 15 }); }
+            if (live) {
+                const f = this.compute(p);
+                s += tx(20, H - 66, `applied pressure = ${num(a, 2)} × Π`, { size: 17, weight: 700, color: C.val });
+                const say = f.flow === 'none' ? 'Equal to Π: no net flow, the levels stay where they are.' : a < 1 ? (v === 'pistons' ? 'Less than Π: solvent flows into the solution, so its level rises and the solvent side falls.' : 'Less than Π: osmosis wins, water moves into the salt water and lifts the piston.') : (v === 'pistons' ? 'More than Π: solvent is pushed out of the solution: its level falls, the solvent side rises.' : 'More than Π: the piston forces water out of the salt water, through the membrane and out of the outlet (reverse osmosis). The salt water gets more concentrated.');
+                wrap(say + (p.at == null ? ' Press Play.' : ''), 66).forEach((ln, k) => { s += tx(20, H - 42 + k * 20, ln, { size: 15 }); });
+            }
             return svgWrap(id, W, H, s, label || (v === 'pistons' ? 'Excess pressure equal to the osmotic pressure prevents osmosis' : 'Reverse osmosis'));
         }
     });
@@ -8727,6 +8833,95 @@
             if (w > 0.05) s += `<g data-figpart="${id}:product" opacity="${num(w, 2)}">${plane(420, 110)}${tx(470, 115, 'a', { size: 14 })}${tx(462, 135, 'b', { size: 14 })}${tx(500, 118, 'C–OH', { size: 18, weight: 700 })}${tx(500, 78, 'Nu', { size: 15, weight: 700, color: '#7C3AED' })}${line(506, 82, 506, 100, BK.ink, 1.6)}${tx(500, 170, 'Addition product', { size: 14, anchor: 'middle' })}</g>` + arrowTo(400, 220, 450, 160, BK.ink, 1.6, 9) + tx(420, 220, 'H⁺, fast', { size: 13 });
             if (live) s += tx(20, 340, u < 0.9 ? 'Step 1: the nucleophile attacks the δ+ carbon from above the plane.' : w < 0.5 ? 'The π electrons move onto oxygen: a tetrahedral alkoxide (C now sp³).' : 'Step 2: O⁻ picks up H⁺: the addition product.', { size: 15, weight: 700 });
             return svgWrap(id, W, H, s, label || 'Nucleophilic attack on carbonyl carbon');
+        }
+    });
+
+    /* ---------------------------------------------------------------- tool: conductivity (Figs 2.4, 2.5) */
+    // KCl at 298 K (Table 2.3): Λm 141.0, 129.0, 111.3 S cm² mol⁻¹ at 0.01, 0.1, 1 M; Λm° 150.0. Λm is interpolated in √c,
+    // κ = c Λm / 1000 (S cm⁻¹), R = G*/κ with G* = l/A. The bridge: R₃ = R₄ = 100 Ω, so balance is R₁ = R₂.
+    const KCL_PTS = [[0, 150.0], [0.1, 141.0], [Math.sqrt(0.1), 129.0], [1, 111.3]];
+    function kclLm(c) { const x = Math.sqrt(c); for (let i = 1; i < KCL_PTS.length; i++) if (x <= KCL_PTS[i][0]) { const [x0, y0] = KCL_PTS[i - 1], [x1, y1] = KCL_PTS[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 111.3; }
+    function condFacts(p) {
+        const c = p.c != null ? p.c : 0.1, l = p.l != null ? p.l : 1, A = p.A != null ? p.A : 1, Lm = kclLm(c), kappa = c * Lm / 1000, G = l / A, R = G / kappa;
+        const out = { c_M: c, molar_conductivity: +Lm.toFixed(1), kappa_S_per_cm: +kappa.toPrecision(3), cell_constant_per_cm: +G.toFixed(3), R_ohm: +R.toPrecision(4) };
+        if ((p.view || 'cell') === 'bridge') { const R1 = p.R1 != null ? p.R1 : 50, R3 = 100, R4 = 100, need = R * R3 / R4; Object.assign(out, { R1, R3, R4, balance_R1: +need.toPrecision(4), off: +((R1 * R4 / R3 - R) / R).toFixed(3), balanced: Math.abs(R1 * R4 / R3 - R) / R < 0.03 }); }
+        return out;
+    }
+    F.register('conductivity', {
+        title: 'Measuring the conductivity of a solution: the conductivity cell and the AC bridge',
+        use_when: 'NCERT Class 12 §2.4, Figs 2.4 and 2.5: ions carry the current in a solution; alternating current is used so that '
+            + 'electrode reactions do not change the solution; the solution between electrodes of area A a distance l apart has '
+            + 'R = l/(κA), so κ = G*/R with the cell constant G* = l/A (found with KCl of known κ, Table 2.3). The cell is one arm of '
+            + 'a Wheatstone bridge: adjust R₁ until the detector is silent, then R₂ = R₁R₄/R₃. Slide the concentration, l, A or R₁.',
+        subjects: ['Chemistry', 'Physics'],
+        params: {
+            view: { type: 'string', enum: ['cell', 'bridge'], desc: 'Fig 2.4 (default) or Fig 2.5' },
+            design: { type: 'string', enum: ['tube', 'dip'], desc: 'cell: the two designs in the book (a tap)' },
+            c: { type: 'number', min: 0.001, max: 1, desc: 'KCl concentration, mol L⁻¹ (a slider)' },
+            l: { type: 'number', min: 0.5, max: 2, desc: 'cell: distance between the electrodes, cm (a slider)' },
+            A: { type: 'number', min: 0.5, max: 2, desc: 'cell: electrode area, cm² (a slider)' },
+            R1: { type: 'number', min: 1, max: 1000, desc: 'bridge: the adjustable resistance, Ω (a slider)' },
+            at: { type: 'number', min: 0, desc: 'Play time, s (0–8): the alternating current' }
+        },
+        parts: 'electrodes, solution, ions, meter, detector, R1, R2, R3, R4',
+        example: { view: 'cell' },
+        validate(p) { return checkParams(this.params, p); },
+        controls(p) {
+            const c = [];
+            if (p.c != null) c.push({ param: 'c', label: 'KCl concentration', min: 0.001, max: 1, step: 0.001, unit: 'M', digits: 3 });
+            if ((p.view || 'cell') === 'cell') { if (p.l != null) c.push({ param: 'l', label: 'distance l', min: 0.5, max: 2, step: 0.1, unit: 'cm' }); if (p.A != null) c.push({ param: 'A', label: 'area A', min: 0.5, max: 2, step: 0.1, unit: 'cm²' }); }
+            else if (p.R1 != null) c.push({ param: 'R1', label: 'R₁ (adjust to balance)', min: 1, max: 1000, step: 1, unit: 'Ω' });
+            return c;
+        },
+        animate: { param: 'at', end: p => (p.at != null ? 8 : 0), label: 't' },
+        tappable: p => (p.view || 'cell') === 'cell',
+        act(p, a) { const [k, v] = a.split(':'); return k === 'design' ? Object.assign({}, p, { design: v }) : null; },
+        compute: condFacts,
+        readout(p) {
+            const f = condFacts(p);
+            if ((p.view || 'cell') === 'cell') return [['κ of KCl (Table 2.3)', `${num(f.kappa_S_per_cm, 4)} S cm⁻¹ (Λm ${num(f.molar_conductivity, 1)})`], ['cell constant G* = l/A', `${num(f.cell_constant_per_cm, 2)} cm⁻¹`], ['resistance R = G*/κ', `${num(f.R_ohm, 1)} Ω`]];
+            return [['R₁ R₄ / R₃', `${num(f.R1, 0)} × 100 / 100 = ${num(f.R1, 0)} Ω`], ['the cell (R₂)', `${num(f.R_ohm, 1)} Ω`], ['detector', f.balanced ? 'silent: balanced, so R₂ = R₁R₄/R₃' : f.off > 0 ? 'sounding: R₁ too large' : 'sounding: R₁ too small', f.balanced ? 'good' : 'bad']].concat(f.balanced ? [['so κ = G*/R₂', `${num(f.kappa_S_per_cm, 4)} S cm⁻¹`]] : []);
+        },
+        render(p, id, label) {
+            const f = condFacts(p), live = p.at != null || p.c != null, t = p.at || 0, W = 600;
+            const nI = Math.round(clamp(6 + 4 * Math.log10(f.c_M / 0.01), 2, 14)), pol = Math.sin(t * Math.PI) >= 0 ? 1 : -1, sw = Math.sin(t * Math.PI);
+            if ((p.view || 'cell') === 'cell') {
+                const dip = p.design === 'dip', H = live ? 470 : 360, gap = 70 + 110 * (f.cell_constant_per_cm * 0 + (p.l != null ? p.l : 1)) / 2, eh = 50 * Math.sqrt(p.A != null ? p.A : 1);
+                let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+                const cx = 240, cy = 200, xL = cx - gap / 2, xR = cx + gap / 2;
+                if (dip) s += `<rect x="${cx - 110}" y="110" width="220" height="200" rx="14" style="fill:rgba(253,230,138,.6);stroke:#374151" stroke-width="2"/>`;
+                else s += `<rect x="${cx - 160}" y="140" width="320" height="120" rx="60" style="fill:rgba(150,210,245,.6);stroke:#374151" stroke-width="2"/><rect x="${cx - 175}" y="80" width="22" height="130" style="fill:none;stroke:#374151"/><rect x="${cx + 153}" y="80" width="22" height="130" style="fill:none;stroke:#374151"/>`;
+                s += `<g data-figpart="${id}:electrodes"><rect x="${num(xL - 5, 1)}" y="${num(cy - eh / 2, 1)}" width="10" height="${num(eh, 1)}" style="fill:#9CA3AF;stroke:#111827"/><rect x="${num(xR - 5, 1)}" y="${num(cy - eh / 2, 1)}" width="10" height="${num(eh, 1)}" style="fill:#9CA3AF;stroke:#111827"/></g>`;
+                if (live && p.at != null) s += tx(xL, cy - eh / 2 - 10, pol > 0 ? '+' : '−', { size: 20, anchor: 'middle', weight: 700, color: pol > 0 ? C.plus : C.minusC }) + tx(xR, cy - eh / 2 - 10, pol > 0 ? '−' : '+', { size: 20, anchor: 'middle', weight: 700, color: pol > 0 ? C.minusC : C.plus });
+                // ions between the plates drift towards the opposite charge and turn back as the AC flips
+                const R2 = rnd(13); let io = '';
+                for (let k = 0; k < nI; k++) { const x0 = xL + 14 + R2() * (gap - 28), y0 = cy - 40 + R2() * 80, cat = k % 2 === 0, dx = (p.at != null ? sw * 14 : 0) * (cat ? 1 : -1);
+                    io += circle(x0 + dx, y0, 7, cat ? '#C4B5FD' : '#86EFAC', '#374151', 0.8) + tx(x0 + dx, y0 + 3, cat ? 'K⁺' : 'Cl⁻', { size: 7, anchor: 'middle', weight: 700 }); }
+                s += `<g data-figpart="${id}:ions">${io}</g>`;
+                s += dblArrow(xL, cy + eh / 2 + 18, xR, cy + eh / 2 + 18, BK.ink, 1.2) + tx(cx, cy + eh / 2 + 36, `l = ${num(p.l != null ? p.l : 1, 1)} cm`, { size: 14, anchor: 'middle' }) + tx(xR + 14, cy + eh / 2 - 4, `A = ${num(p.A != null ? p.A : 1, 1)} cm²`, { size: 13 });
+                s += kit.wire([[xL, cy - eh / 2], [xL, 50], [cx - 40, 50]]) + kit.wire([[xR, cy - eh / 2], [xR, 50], [cx + 40, 50]]);
+                s += `<g data-figpart="${id}:meter">${circle(cx, 50, 26, '#FFFFFF', '#374151', 1.6)}${tx(cx, 46, '~', { size: 18, anchor: 'middle' })}${tx(cx, 62, 'AC', { size: 11, anchor: 'middle' })}</g>` + tx(cx + 34, 30, `R = ${num(f.R_ohm, 1)} Ω`, { size: 16, weight: 700, color: C.val });
+                s += tx(cx, dip ? 330 : 290, dip ? 'dip-type cell: two Pt plates on a glass support' : 'cell with two platinised Pt electrodes', { size: 14, anchor: 'middle', color: C.pencil });
+                if (live) {
+                    s += tx(20, 372, `κ = ${num(f.kappa_S_per_cm, 4)} S cm⁻¹ (KCl ${num(f.c_M, 3)} M),  G* = l/A = ${num(f.cell_constant_per_cm, 2)} cm⁻¹`, { size: 15, weight: 700 });
+                    s += tx(20, 396, 'R = G*/κ: farther plates or smaller area → larger R; more ions → smaller R.', { size: 14 });
+                    s += tx(20, 418, 'AC: the plates swap sign many times a second, so ions only shuttle and nothing is electrolysed.', { size: 13, color: C.pencil });
+                    s += chipRow(20, H - 40, [['design:tube', 'tube cell', !dip], ['design:dip', 'dip cell', dip]]);
+                }
+                return svgWrap(id, W, H, s, label || 'Two different types of conductivity cells');
+            }
+            // the bridge
+            const H = live ? 500 : 440, T = [300, 60], Lp = [140, 220], Rp = [460, 220], B = [300, 380], R1 = f.R1;
+            let s = live ? `<rect width="${W}" height="${H}" style="fill:${EQ.pale}"/>` : '';
+            s += LS_DRAW.resistor({ x1: T[0], y1: T[1], x2: Rp[0], y2: Rp[1], text: `R₁ ${live ? num(R1, 0) + ' Ω' : ''}`, dx: 40, dy: -8 }) + LS_DRAW.resistor({ x1: Rp[0], y1: Rp[1], x2: B[0], y2: B[1], text: 'R₃ 100 Ω', dx: 44, dy: 10 }) + LS_DRAW.resistor({ x1: Lp[0], y1: Lp[1], x2: B[0], y2: B[1], text: 'R₄ 100 Ω', dx: -44, dy: 10 });
+            s += `<g data-figpart="${id}:R2">${kit.wire([T, [220, 140]])}${kit.wire([[220, 140], Lp])}${circle(220, 140, 22, '#E9D5FF', BK.ink, 1.4)}${tx(220, 136, 'cell', { size: 12, anchor: 'middle', weight: 700 })}${tx(220, 150, 'R₂', { size: 11, anchor: 'middle' })}</g>`;
+            s += line(Lp[0], Lp[1], 280, 220, '#1F2937', 2) + line(320, 220, Rp[0], Rp[1], '#1F2937', 2);
+            const off = f.off, amp = live ? clamp(Math.abs(off), 0, 1) : 0;
+            s += `<g data-figpart="${id}:detector">${circle(300, 220, 20, '#E9D5FF', BK.ink, 1.4)}${tx(300, 226, 'P', { size: 16, anchor: 'middle', weight: 700 })}`;
+            if (amp > 0.03) for (let k = 1; k <= 3; k++) s += `<path d="M${320 + k * 8},${210 - k * 4} q${6 + k * 2},${10 + k * 4} 0,${20 + k * 8}" style="fill:none;stroke:${C.plus}" stroke-width="2" opacity="${num(Math.min(1, amp * 2) * (1 - k * 0.2), 2)}"/>`;
+            s += '</g>' + kit.wire([B, [300, 420], [260, 420]]) + kit.wire([T, [300, 30], [560, 30], [560, 420], [340, 420]]) + `${circle(300, 420, 16, '#FFFFFF', '#374151', 1.4)}${tx(300, 425, '~', { size: 16, anchor: 'middle' })}` + tx(300, 452, 'AC source (550–5000 Hz)', { size: 13, anchor: 'middle' });
+            if (live) s += tx(20, 476, f.balanced ? `Silent: balanced. R₂ = R₁R₄/R₃ = ${num(R1, 0)} Ω, so κ = G*/R₂ = ${num(f.kappa_S_per_cm, 4)} S cm⁻¹.` : `The detector sounds: R₁R₄/R₃ ≠ R₂. Slide R₁ ${off > 0 ? 'down' : 'up'} until it is silent.`, { size: 15, weight: 700, color: f.balanced ? C.green : C.plus });
+            return svgWrap(id, W, H, s, label || 'Arrangement for measurement of resistance of a solution of an electrolyte');
         }
     });
 

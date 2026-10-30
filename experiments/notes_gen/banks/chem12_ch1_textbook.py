@@ -51,10 +51,10 @@ EXPLORE = {
         "Freezing happens where the solid's vapour pressure equals the liquid's. The solution's lower curve meets the solid curve at a lower temperature: the freezing point falls. Slide the molality: ΔTf = Kf m, 1.86 K per mol kg⁻¹ for water, 20.0 for cyclohexane."),
     'Figure 1.9': ({'view': 'thistle', 'at': 0},
         'Press Play. Solvent passes through the semipermeable membrane into the solution in the funnel, so the level in the stem rises. It stops when the column pushes back as hard as osmosis pulls: the osmotic pressure equals hρg (and Π = CRT).'),
-    'Figure 1.10': ({'view': 'pistons', 'applied': 0.6},
-        'Slide the extra pressure on the solution side. Below Π, solvent still flows into the solution. Exactly Π stops the flow: that is the definition of osmotic pressure. More than Π pushes solvent the other way.'),
-    'Figure 1.11': ({'view': 'reverse', 'applied': 1.5},
-        'With a pressure larger than the osmotic pressure on the salt water, water is forced back through the membrane and pure water comes out of the outlet: reverse osmosis, used for desalination. Slide the pressure below Π to see normal osmosis return.'),
+    'Figure 1.10': ({'view': 'pistons', 'applied': 0.6, 'at': 0},
+        "Slide the extra pressure on the solution side and press Play. Below Π, solvent flows through the membrane into the solution: the solution's level (and piston) rises and the solvent's falls. At exactly Π the levels stay put: that pressure is the osmotic pressure, Π = CRT. Above Π the flow reverses: the solution level falls and the solvent level rises."),
+    'Figure 1.11': ({'view': 'reverse', 'applied': 1.5, 'at': 0},
+        'Press Play. The piston pushes on the salt water with more than its osmotic pressure, so water is forced back through the semipermeable membrane into the fresh-water side and drips out of the outlet; the salt water left behind becomes more concentrated. This is reverse osmosis, used to desalinate sea water. Slide the pressure below Π and play again: osmosis wins and water moves into the salt water instead.'),
 }
 
 

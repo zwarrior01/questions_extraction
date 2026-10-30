@@ -35,8 +35,8 @@ EXPLORE = {
         'Press Play. Copper gives electrons to Ag⁺: silver crystals grow on the rod and the solution turns blue as Cu²⁺ forms. E°cell = 0.80 − 0.34 = 0.46 V, positive, so it goes. Copper can reduce Ag⁺ but not Zn²⁺: the metals line up by E°, Zn < Cu < Ag.'),
     'Unnumbered diagram p11: fractional states': ({'species': 'C3O2', 'chips': True},
         'From the formula, carbon in C₃O₂ is +4/3, but no atom really has a third of a charge. In O=C=C=C=O each end carbon has two bonds to the more electronegative oxygen (+2) and the middle carbon has none (0): the average is 4/3. Tap an atom to see its count; tap Br₃O₈ (+6, +4, +6) and S₄O₆²⁻ (+5, 0, 0, +5).'),
-    'Fig. 7.3': ({'at': 0},
-        'Press Play or tap the switch. Zinc atoms at the anode give up electrons (Zn → Zn²⁺ + 2e⁻); the electrons travel through the wire to the copper, where Cu²⁺ ions take them (Cu²⁺ + 2e⁻ → Cu). Conventional current runs the other way. Ions moving in the salt bridge keep both solutions neutral. The voltage starts at 1.10 V and falls slowly as Zn²⁺ builds up and Cu²⁺ is used up (the Nernst equation).'),
+    'Fig. 7.3': ({'explain': True, 'at': 0},
+        'Press Play. Zinc gives up electrons more easily than copper, so Zn atoms leave the zinc rod as Zn²⁺ and their electrons travel through the wire to the copper rod, where Cu²⁺ ions take them and deposit as copper (the blue fades). The zinc beaker gains positive ions and the copper beaker loses them, so ions from the salt bridge move in to keep both neutral: Cl⁻ to the zinc side, K⁺ to the copper side. Tap to remove the salt bridge: the charges build up and the current stops.'),
 }
 
 

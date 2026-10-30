@@ -61,6 +61,9 @@ const rd = (tool, p, label) => { const r = F.readout(tool, p).find(x => x[0] ===
     eq('osmosis: flow direction by applied pressure', [0.5, 1, 1.5].map(a => F.compute('osmosis', { view: 'pistons', applied: a }).flow.split(' ')[0]), ['solvent', 'none', 'solution']);
     ok('Fig 1.9: level rises to equilibrium', F.compute('osmosis', { at: 8 }).rise_fraction > 0.95 && F.compute('osmosis', { at: 1 }).rise_fraction < 0.5);
     frames('osmosis', { view: 'thistle' }, 8, 'thistle');
+    ['pistons', 'reverse'].forEach(v => [0.5, 1, 1.5].forEach(a => frames('osmosis', { view: v, applied: a }, 10, `osmosis ${v} ${a}`, 1)));
+    ok('Fig 1.10 Play: below Π the solution level rises', (() => { const s0 = F.render('osmosis', { view: 'pistons', applied: 0.5, at: 0 }, { id: 'chk' }), s1 = F.render('osmosis', { view: 'pistons', applied: 0.5, at: 8 }, { id: 'chk' }); const y = s => +(/:solution"><rect x="42" y="([\d.]+)"/.exec(s) || [0, 0])[1]; return y(s1) < y(s0) - 10; })());
+    ok('Fig 1.10 Play: at Π nothing moves', F.render('osmosis', { view: 'pistons', applied: 1, at: 0 }, { id: 'chk' }).replace(/opacity="[^"]*"/g, '') === F.render('osmosis', { view: 'pistons', applied: 1, at: 8 }, { id: 'chk' }).replace(/opacity="[^"]*"/g, ''));
     ['pistons', 'reverse'].forEach(v => [0, 0.5, 1, 1.5, 2].forEach(a => clean(`osmosis ${v} ${a}`, F.render('osmosis', { view: v, applied: a }, { id: 'chk' }))));
 }
 /* ---- Ch 2 Electrochemistry */
@@ -72,6 +75,17 @@ const rd = (tool, p, label) => { const r = F.readout(tool, p).find(x => x[0] ===
     ok('lead battery: charging reverses the reactions', /PbSO₄ \+ 2e⁻ → Pb \+ SO₄²⁻/.test(rd('electro_cell', { kind: 'lead', at: 3, charging: true }, 'negative plate (now cathode)') || ''));
     eq('fuel cell overall 2H₂ + O₂ → 2H₂O', F.compute('electro_cell', { kind: 'fuel' }).overall, '2H₂ + O₂ → 2H₂O');
     eq('charge chip', act('electro_cell', { kind: 'lead', at: 0 }, 'charge').charging, true);
+    // the explained Daniell cell (Figs 2.1, 2.2)
+    ['explain'].forEach(() => { [{}, { bridge: false }, { Eext: 0.6 }, { Eext: 1.1 }, { Eext: 1.7 }].forEach(o => frames('daniell_cell', Object.assign({ explain: true }, o), 12, `daniell explain ${JSON.stringify(o)}`)); });
+    eq('explain: bridge chip toggles', act('daniell_cell', { explain: true }, 'bridge').bridge, false);
+    ok('explain: without the bridge the current dies away', F.readout('daniell_cell', { explain: true, bridge: false, at: 11 })[0][1] === 'not moving' && F.readout('daniell_cell', { explain: true, at: 11 })[0][1] === 'Zn → wire → Cu');
+    eq('explain: E_ext 1.7 V reverses the electrons, 1.1 V stops them', [F.readout('daniell_cell', { explain: true, Eext: 1.7, at: 6 })[0][1], F.readout('daniell_cell', { explain: true, Eext: 1.1, at: 6 })[0][1]], ['Cu → wire → Zn', 'not moving']);
+    // conductivity (Figs 2.4, 2.5): Table 2.3 κ of KCl, R = G*/κ, the bridge balances at R₁ = R₂
+    [[0.01, 0.00141], [0.1, 0.0129], [1, 0.1113]].forEach(([c, k]) => near(`κ of ${c} M KCl (Table 2.3)`, F.compute('conductivity', { c }).kappa_S_per_cm, k, k * 0.01));
+    near('R = G*/κ: 0.1 M, l = 2 cm, A = 1 cm² → 155 Ω', F.compute('conductivity', { c: 0.1, l: 2, A: 1 }).R_ohm, 155.0, 0.2);
+    ok('bridge: balanced near R₁ = 78 Ω for 0.1 M', F.compute('conductivity', { view: 'bridge', c: 0.1, R1: 78 }).balanced && !F.compute('conductivity', { view: 'bridge', c: 0.1, R1: 30 }).balanced);
+    ['cell', 'bridge'].forEach(v => [0.001, 0.01, 0.1, 1].forEach(c => frames('conductivity', { view: v, c, R1: 50, l: 1, A: 1 }, 8, `conductivity ${v} ${c}`, 1)));
+    eq('conductivity: design chip', act('conductivity', { view: 'cell' }, 'design:dip').design, 'dip');
 }
 /* ---- Ch 3 Kinetics (collision_view; the graphs are checked through the bank below) */
 {
