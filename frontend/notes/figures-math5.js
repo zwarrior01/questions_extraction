@@ -7,10 +7,10 @@
 
      mistake   case:
        transpose_sign    x + a = b  →  x = b + a        a balance: put the answer back in and it tips
-       cancel_sum        (a·x + b)/a  →  x + b          the bottom divided only one term: the balance tips
+       cancel_sum        (a × x + b)/a  →  x + b        the bottom divided only one term: the balance tips
        add_fractions     a/b + c/d  →  (a + c)/(b + d)  fraction strips: the "sum" is shorter than one part alone
        decimal_length    0.45 > 0.5 ("45 is more")      bars of hundredths: the shorter decimal is the longer bar
-       square_sum        (a + b)² = a² + b²             the square of side a + b: two a·b pieces are missing
+       square_sum        (a + b)² = a² + b²             the square of side a + b: two a × b pieces are missing
        decimal_multiply  0.3 × 0.2 = 0.6                a hundred square: the overlap is only 6 small squares
        subtract_negative a − (−b) = a − b               the arrow for b is flipped twice, so it points forward
    ========================================================================== */
@@ -24,7 +24,7 @@
     const { spans, ph, op2, gcd } = F.math2.kit;
     const BAD = '#C2402F', GOOD = '#1F8A4C', A = '#2F5BB7', B = '#B7791F', P = '#7C3AED';
     const fmt = v => String(Math.round(v * 1000) / 1000).replace('-', '−');
-    const END = 5.4;
+    const END = 5.4, endOf = c => (c === 'add_fractions' ? 6.6 : END);
     // the beats every case shares: the slip is written, it is tested, it fails (✗), the right step passes (✓)
     const T = { wrong: [0.2, 0.8], test: [1.2, 2.6], cross: 2.6, right: [3.2, 3.8], fix: [3.6, 4.8], tick: 4.6 };
 
@@ -32,12 +32,12 @@
         ? `<path d="M${x - 7},${y} l5,5 l9,-10" style="fill:none;stroke:#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
         : `<path d="M${x - 6},${y - 6} l12,12 M${x + 6},${y - 6} l-12,12" style="stroke:#FFFFFF" stroke-width="3" stroke-linecap="round"/>`}</g>`);
     // the written slip at the top (struck through once it has failed) and the right step at the bottom
-    function frame(t, wrongParts, rightParts, H) {
+    function frame(t, wrongParts, rightParts, H, o = {}) {
         let g = '';
-        const wo = ph(t, ...T.wrong), ro = ph(t, ...T.right), x = ph(t, T.cross, T.cross + 0.4);
+        const wo = ph(t, ...T.wrong), ro = ph(t, ...(o.right || T.right)), x = ph(t, T.cross, T.cross + 0.4), tick = o.tick || T.tick;
         g += mark(30, 40, false, x) + spans(56, 48, wrongParts, { size: 24, weight: 700, op: wo });
         if (x > 0) g += line(56, 41, lerp(56, 56 + wrongParts.reduce((s, [w]) => s + w.length, 0) * 11.2, x), 41, BAD, 2.4);
-        g += mark(30, H - 34, true, ph(t, T.tick, T.tick + 0.3)) + spans(56, H - 26, rightParts, { size: 24, weight: 700, op: ro });
+        g += mark(30, H - 34, true, ph(t, tick, tick + 0.3)) + spans(56, H - 26, rightParts, { size: 24, weight: 700, op: ro });
         return g;
     }
     // a balance: the side that weighs more goes down
@@ -94,7 +94,7 @@
             if (p.case === 'subtract_negative' && !(whole(a) && whole(b) && Math.abs(a) <= 8 && b >= 1 && b <= 8)) e.push('subtract_negative: whole a −8–8, b 1–8');
             return e;
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : END), label: 't' },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : endOf(p.case)), label: 't' },
         compute(p) {
             const { a, b, c, d } = p;
             switch (p.case) {
@@ -108,7 +108,7 @@
             }
         },
         render(p, id, label) {
-            const W = 640, live = p.at != null, t = live ? p.at : END, { a, b, c, d } = p;
+            const W = 640, live = p.at != null, t = live ? p.at : endOf(p.case), { a, b, c, d } = p;
             const test = ph(t, ...T.test), fix = ph(t, ...T.fix);
             let g = '', H = 400;
             if (p.case === 'transpose_sign') {
@@ -125,31 +125,37 @@
                 g += tx(W / 2, 96, `try x = ${x}`, { size: 17, anchor: 'middle', color: C.pencil, opacity: test > 0 ? 1 : 0 });
                 const rv = fix > 0 ? `${x} + ${fmt(b / a)} = ${fmt(v)}` : `${x} + ${b} = ${wrongV}`;
                 const tilt = fix > 0 ? lerp(Math.sign(v - wrongV), 0, fix) : Math.sign(v - wrongV) * bounce(test);
-                if (test > 0) g += balance(W / 2, 170, `(${a}·${x} + ${b}) ÷ ${a} = ${fmt(v)}`, rv, tilt, fix > 0.5 ? GOOD : test > 0.3 ? BAD : C.ink);
+                if (test > 0) g += balance(W / 2, 170, `(${a} × ${x} + ${b}) ÷ ${a} = ${fmt(v)}`, rv, tilt, fix > 0.5 ? GOOD : test > 0.3 ? BAD : C.ink);
             } else if (p.case === 'add_fractions') {
-                // strips: a/b (blue), c/d (orange), the "sum" (a+c)/(b+d) (red) is shorter than a/b alone
-                const U = 240, x0 = 90, rs = this.compute(p), n = a * d + c * b, m = b * d;
-                g += frame(t, [[`${a}/${b}`, A], [' + ', C.ink], [`${c}/${d}`, B], [' = ', C.ink], [`${a + c}/${b + d}`, BAD]], [[`${a}/${b}`, A], [' + ', C.ink], [`${c}/${d}`, B], [' = ', C.ink], [`${n}/${m}`, GOOD], ...(rs.right !== `${n}/${m}` ? [[` = ${rs.right}`, GOOD]] : [])], H);
-                const strip = (y, num0, den, col, fill, o = 1, dx = 0) => {
+                // strips: a/b (blue), c/d (orange); the "sum" (a+c)/(b+d) (red) is shorter than a/b alone. The fix is the
+                // fraction-strip method: cut both strips into parts of one size (the LCM of the bottoms), then count
+                const U = 240, x0 = 90, rs = this.compute(p), L = b * d / gcd(b, d), na = a * L / b, nc = c * L / d, n = na + nc;
+                const cutU = ph(t, 3.5, 4.2), lab = ph(t, 4.0, 4.4), slide = ph(t, 4.6, 5.5), sumO = ph(t, 5.5, 5.9);
+                g += frame(t, [[`${a}/${b}`, A], [' + ', C.ink], [`${c}/${d}`, B], [' = ', C.ink], [`${a + c}/${b + d}`, BAD]],
+                    [[`${a}/${b} + ${c}/${d} = `, C.ink], [`${na}/${L}`, A], [' + ', C.ink], [`${nc}/${L}`, B], [' = ', C.ink], [`${n}/${L}`, GOOD], ...(rs.right !== `${n}/${L}` ? [[` = ${rs.right}`, GOOD]] : [])], H, { right: [5.5, 5.9], tick: 5.9 });
+                const strip = (y, num0, den, col, fill, o = 1) => {
                     if (o <= 0.01) return '';
-                    let s = rect(x0, y, U, 32, '#FFFFFF', C.faint, 1);
-                    for (let k = 1; k < den; k++) s += line(x0 + k * U / den, y, x0 + k * U / den, y + 32, C.faint, 1, null);
-                    return `<g${op2(o)}>${s}${rect(x0 + dx, y, U * num0 / den, 32, fill, col, 2)}</g>`;
+                    let s2 = rect(x0, y, U, 32, '#FFFFFF', C.faint, 1);
+                    for (let k = 1; k < den; k++) s2 += line(x0 + k * U / den, y, x0 + k * U / den, y + 32, C.faint, 1, null);
+                    return `<g${op2(o)}>${s2}${rect(x0, y, U * num0 / den, 32, fill, col, 2)}</g>`;
                 };
-                const so = ph(t, 0.4, 1.0);
-                g += tx(x0 - 12, 128, `${a}/${b}`, { size: 18, anchor: 'end', weight: 700, color: A, opacity: so }) + strip(106, a, b, A, '#BFDBFE', so);
-                g += tx(x0 - 12, 178, `${c}/${d}`, { size: 18, anchor: 'end', weight: 700, color: B, opacity: so * (1 - fix) }) + strip(156, c, d, B, '#FDE7B0', so * (1 - fix));
-                g += tx(x0 - 12, 228, `${a + c}/${b + d}`, { size: 18, anchor: 'end', weight: 700, color: BAD, opacity: test * (1 - fix) }) + strip(206, a + c, b + d, BAD, '#FECACA', test * (1 - fix));
+                // the new cuts: every part split into L / bottom smaller parts, dashed lines growing down
+                const recut = (y, den) => { let s2 = ''; if (cutU <= 0) return s2; for (let k = 1; k < L; k++) if ((k * den) % L) s2 += line(x0 + k * U / L, y, x0 + k * U / L, y + 32 * cutU, '#0E9F8E', 1.6, '4 3'); return s2; };
+                const so = ph(t, 0.4, 1.0), lbl = (y, oldT, newT, col, o) => tx(x0 - 12, y, oldT, { size: 18, anchor: 'end', weight: 700, color: col, opacity: o * (1 - lab) }) + tx(x0 - 12, y, newT, { size: 18, anchor: 'end', weight: 700, color: col, opacity: o * lab });
+                g += lbl(128, `${a}/${b}`, `${na}/${L}`, A, so) + strip(106, a, b, A, '#BFDBFE', so) + recut(106, b);
+                g += lbl(178, `${c}/${d}`, `${nc}/${L}`, B, so * (1 - slide)) + strip(156, c, d, B, '#FDE7B0', so * (1 - slide * 0.85)) + recut(156, d);
+                const wrongO = test * (1 - cutU);
+                g += tx(x0 - 12, 228, `${a + c}/${b + d}`, { size: 18, anchor: 'end', weight: 700, color: BAD, opacity: wrongO }) + strip(206, a + c, b + d, BAD, '#FECACA', wrongO);
                 // the "sum" ends before a/b does: a gap that should not be there
-                const gx1 = x0 + U * (a + c) / (b + d), gx2 = x0 + U * a / b, go = ph(t, 1.9, 2.3) * (1 - fix);
+                const gx1 = x0 + U * (a + c) / (b + d), gx2 = x0 + U * a / b, go = ph(t, 1.9, 2.3) * (1 - cutU);
                 if (go > 0 && gx2 > gx1) g += rect(gx1, 206, gx2 - gx1, 32, 'none', BAD, 2.4, ` stroke-dasharray="5 4"${op2(go)}`) + line(gx2, 100, gx2, 244, BAD, 1.8, '4 4').replace('/>', `${op2(go)}/>`);
-                // the right way: the c/d piece slides to the end of a/b; the total is longer than either
-                if (fix > 0) {
-                    const len = U * c / d;
-                    g += rect(lerp(x0, x0 + U * a / b, fix), lerp(156, 106, fix), len, 32, '#FDE7B0', B, 2);
-                    g += tx(x0 + U * (a / b + c / d) + 12, 128, `= ${n}/${m}`, { size: 18, weight: 700, color: GOOD, opacity: ph(t, 4.4, 4.8) });
-                    if (n > m) g += line(x0 + U, 100, x0 + U, 144, C.ink, 1.6, '3 3');
+                // the orange parts, now the same size as the blue ones, slide onto the end and are counted
+                if (slide > 0) {
+                    const pw = U / L, X0 = lerp(x0, x0 + na * pw, slide), Y0 = lerp(156, 106, slide);
+                    for (let k = 0; k < nc; k++) g += rect(X0 + k * pw, Y0, pw, 32, '#FDE7B0', B, 1.6);
+                    if (n > L) g += rect(x0 + U, 106, U, 32, 'none', C.faint, 1, ' stroke-dasharray="4 3"');
                 }
+                if (sumO > 0) g += tx(x0 + U * Math.max(1, n / L) + 12, 128, `${na} + ${nc} = ${n} parts of ${L}`, { size: 17, weight: 700, color: GOOD, opacity: sumO });
             } else if (p.case === 'decimal_length') {
                 // bars from 0 to 1: the decimal with more digits is the shorter bar
                 const U = 460, x0 = 90, so = ph(t, 1.2, 2.0);
@@ -165,7 +171,7 @@
                 // the square of side a + b: a² and b² fill only two corners; the two a·b rectangles are what was dropped
                 const S = Math.min(220 / (a + b), 34), x0 = W / 2 - (a + b) * S / 2 + 30, y0 = 96, sq = (a + b) * S, aw = a * S;
                 H = y0 + sq + 120;
-                g += frame(t, [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`${b}²`, B], [` = ${a * a + b * b}`, BAD]], [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`2·${a}·${b}`, P], [' + ', C.ink], [`${b}²`, B], [` = ${(a + b) ** 2}`, GOOD]], H);
+                g += frame(t, [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`${b}²`, B], [` = ${a * a + b * b}`, BAD]], [[`(${a} + ${b})² = `, C.ink], [`${a}²`, A], [' + ', C.ink], [`2 × ${a} × ${b}`, P], [' + ', C.ink], [`${b}²`, B], [` = ${(a + b) ** 2}`, GOOD]], H);
                 g += rect(x0, y0, sq, sq, '#FFFFFF', C.ink, 2);
                 for (let k = 1; k < a + b; k++) g += line(x0 + k * S, y0, x0 + k * S, y0 + sq, C.faint, 0.8, null) + line(x0, y0 + k * S, x0 + sq, y0 + k * S, C.faint, 0.8, null);
                 const so = ph(t, 0.6, 1.2);
@@ -177,7 +183,7 @@
                 const hole = ph(t, 1.6, 2.2) * (1 - fix);
                 [[x0 + aw, y0, sq - aw, aw], [x0, y0 + aw, aw, sq - aw]].forEach(([x, y, w, h]) => {
                     if (hole > 0) g += rect(x + 3, y + 3, w - 6, h - 6, 'none', BAD, 2.6, ` stroke-dasharray="6 4"${op2(hole)}`) + tx(x + w / 2, y + h / 2 + 6, 'missing', { size: 15, anchor: 'middle', weight: 700, color: BAD, opacity: hole });
-                    if (fix > 0) g += rect(x, y, w, h, '#EDE9FE', P, 2, op2(fix)) + tx(x + w / 2, y + h / 2 + 7, `${a}·${b}`, { size: 18, anchor: 'middle', weight: 700, color: P, opacity: fix });
+                    if (fix > 0) g += rect(x, y, w, h, '#EDE9FE', P, 2, op2(fix)) + tx(x + w / 2, y + h / 2 + 7, `${a} × ${b}`, { size: 18, anchor: 'middle', weight: 700, color: P, opacity: fix });
                 });
                 if (test > 0) g += tx(x0 + sq + 16, y0 + sq / 2, `${(a + b) ** 2} squares`, { size: 17, weight: 700, opacity: test }) + tx(x0 + sq + 16, y0 + sq / 2 + 24, `not ${a * a + b * b}`, { size: 17, weight: 700, color: BAD, opacity: test * (1 - fix) });
             } else if (p.case === 'decimal_multiply') {

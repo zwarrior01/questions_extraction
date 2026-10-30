@@ -213,10 +213,18 @@
                 if (hole > 0) g += tx(x0 + S * U / 2, y0 + S * U / 2 + 8, 'c²', { size: 26, anchor: 'middle', weight: 700, color: CC[1], opacity: hole });
                 g += rect(x0, y0, a * U, a * U, CA[0], CA[1], 2, op2(after)) + rect(x0 + a * U, y0 + a * U, b * U, b * U, CR[0], CR[1], 2, op2(after));
                 if (after > 0) g += tx(x0 + a * U / 2, y0 + a * U / 2 + 8, 'a²', { size: 24, anchor: 'middle', weight: 700, color: CA[1], opacity: after }) + tx(x0 + a * U + b * U / 2, y0 + a * U + b * U / 2 + 8, 'b²', { size: 24, anchor: 'middle', weight: 700, color: CR[1], opacity: after });
-                tris.forEach(tr => { g += poly(tr.pts.map(([x, y]) => P(x + tr.d[0] * mv, y + tr.d[1] * mv)), '#E5E7EB', '#6B7280', 1.8); });
-                // the sides of the first triangle, in the colours of their squares
-                const so = 1 - mv;
-                if (so > 0.01) g += `<g${op2(so)}>${line(...P(0, 0), ...P(a, 0), CA[1], 4)}${line(...P(0, 0), ...P(0, b), CR[1], 4)}${line(...P(a, 0), ...P(0, b), CC[1], 4)}${tx(...P(a / 2, -0.25), 'a', { size: 18, anchor: 'middle', weight: 700, color: CA[1] })}${tx(...P(-0.3, b / 2), 'b', { size: 18, anchor: 'middle', weight: 700, color: CR[1] })}</g>`;
+                // every triangle keeps its sides in the colours of their squares while it slides (pts: right angle, then the
+                // end of side a, then the end of side b), so each one can be followed
+                tris.forEach(tr => {
+                    const q = tr.pts.map(([x, y]) => P(x + tr.d[0] * mv, y + tr.d[1] * mv)), mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2];
+                    g += poly(q, '#F3F4F6', 'none', 0);
+                    g += line(...q[0], ...q[1], CA[1], 3.6) + line(...q[0], ...q[2], CR[1], 3.6) + line(...q[1], ...q[2], CC[1], 3.6);
+                    const cen = [(q[0][0] + q[1][0] + q[2][0]) / 3, (q[0][1] + q[1][1] + q[2][1]) / 3];
+                    [[mid(q[0], q[1]), 'a', CA[1]], [mid(q[0], q[2]), 'b', CR[1]], [mid(q[1], q[2]), 'c', CC[1]]].forEach(([m, l, col]) => {
+                        const lx = lerp(m[0], cen[0], 0.32), ly = lerp(m[1], cen[1], 0.32);
+                        g += tx(lx, ly + 5, l, { size: 14, anchor: 'middle', weight: 700, color: col });
+                    });
+                });
                 const fin = ph(t, 3.8, 4.3);
                 g += say([['c²', CC[1]], [' = ', C.ink], ['a²', CA[1]], [' + ', C.ink], ['b²', CR[1]], [`:  ${a * a + b * b} = ${a * a} + ${b * b},  c = ${this.compute(p).c}`, C.good]], fin);
             }
