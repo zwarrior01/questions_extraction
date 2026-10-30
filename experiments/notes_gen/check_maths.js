@@ -104,5 +104,31 @@ for (let k = 0; k < 120; k++) {
 }
 [['(2+3)/2', 'nocancel'], ['(4+6)/2', 'nocancel'], ['6ab/3b', 'cancel'], ['12/18', 'split']].forEach(([t, kind]) => ok(E.plan(t, {}).moves.some(m => m.kind === kind), `${t}: no ${kind}`));
 ok(E.plan('3x = 12', { solve: 'x' }).moves.map(m => m.kind).join() === 'divide,split,cancel', '3x = 12 cancels 4×3/3');
+// long division: the digits written equal a/b; a repeat is found exactly when the bottom has a factor other than 2 and 5
+const LDv = require(path.join(__dirname, '..', '..', 'frontend', 'shared', 'longdiv.js'));
+const terminatesN = (a, b) => { let d = b / gcdN(a, b); while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; };
+for (let k = 0; k < 400; k++) {
+    const a = rnd(10000), b = 2 + rnd(98), P = LDv.plan(a, b), r = LDv.recurring(a, b);
+    ok(P.intQ === String(Math.floor(a / b)), `ld ${a}/${b}: whole part ${P.intQ}`);
+    ok((r.pre + r.rep).startsWith(P.dec.join('')) || P.dec.join('').startsWith(r.pre + r.rep), `ld ${a}/${b}: digits ${P.dec.join('')} vs ${r.pre}(${r.rep})`);
+    ok(!r.rep === terminatesN(a, b), `ld ${a}/${b}: repeat found = ${!!r.rep}`);
+    const v = Number(r.int) + (r.pre ? Number(r.pre) / 10 ** r.pre.length : 0) + (r.rep ? Number(r.rep) / (10 ** r.pre.length * (10 ** r.rep.length - 1)) : 0);
+    ok(Math.abs(v - a / b) < 1e-9, `ld ${a}/${b}: ${r.int}.${r.pre}(${r.rep}) = ${v}`);
+    if (P.cycle) ok(P.cycle.start === r.pre.length && P.cycle.len === r.rep.length, `ld ${a}/${b}: cycle ${JSON.stringify(P.cycle)}`);
+    const last = P.units[P.units.length - 1].kind;
+    ok(last === (P.cycle ? 'repeat' : terminatesN(a, b) && (r.pre.length <= 8) ? 'stop' : 'more'), `ld ${a}/${b}: ends with ${last}`);
+    if (k < 60) { for (let pp = 0; pp <= P.units.length; pp += 0.25) { if (/NaN|undefined/.test(LDv.svg(P, pp))) { ok(false, `ld ${a}/${b} at ${pp}: NaN`); break; } } frames('long_division', { a, b }, P.units.length * 1.4, `ld fig ${a}/${b}`); }
+}
+[[7, 3, '2', '', '3'], [1, 7, '0', '', '142857'], [1, 6, '0', '1', '6'], [3, 8, '0', '375', ''], [22, 7, '3', '', '142857'], [1, 12, '0', '08', '3']].forEach(([a, b, i, pre, rep]) => {
+    const r = LDv.recurring(a, b);
+    ok(r.int === i && r.pre === pre && r.rep === rep, `recurring ${a}/${b}: ${JSON.stringify(r)}`);
+});
+// decimal questions with a bottom that never makes 10, 100, … end as a repeating decimal (exact value kept)
+[['7/3', '2.3', 1], ['1/6', '0.16', 1], ['5/7', '0.714285', 6], ['2/9', '0.2', 1]].forEach(([t, txt, rec]) => {
+    const P = E.plan(t, { strategy: 'decimal' }), f = P.states[P.states.length - 1].L.terms[0].factors[0];
+    ok(P.moves[P.moves.length - 1].kind === 'longdiv' && f.text === txt && f.rec === rec, `${t} decimal: ends ${f.text}~${f.rec}`);
+});
+ok(E.plan('3x = 7', { solve: 'x', strategy: 'decimal' }).moves.map(m => m.kind).join() === 'divide,longdiv', '3x = 7 decimal → 2.3 repeating');
+ok(E.plan('1/16', { strategy: 'decimal' }).moves.map(m => m.kind).join() === 'scale,decimal', '1/16 scales to 625/10000');
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

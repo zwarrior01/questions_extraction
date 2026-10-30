@@ -13,6 +13,8 @@
      nocancel    a factor in a sum tries to drop onto its match below; a band from the other term pulls it back
      scale       top and bottom are multiplied by the same number until the bottom is 10, 100 or 1000 (decimal questions)
      decimal     a fraction over 10, 100 or 1000 slides into a decimal
+     longdiv     a fraction whose bottom never scales to a power of 10 is divided out (longdiv.js shows how): 7/3 → 2.3̄;
+                 the repeating digits run on, then fold under one bar
      compute     numbers merge into their value
 
    Written plainly: "x + 7 = 12", "3x = 12", "ab + c = d", "v = u + at", or an expression alone: "12/18", "(2+3)/2",
@@ -36,6 +38,16 @@
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
     const isPow10 = n => n >= 10 && /^10*$/.test(String(n));
+    const POW10 = [10, 100, 1000, 10000];
+    // 7/3 → {int: '2', pre: '', rep: '3'} (the same as QXLongDiv.recurring)
+    function recurring(n, d) {
+        const int = Math.floor(n / d);
+        let r = n % d, digits = '';
+        const seen = new Map();
+        while (r && !seen.has(r)) { seen.set(r, digits.length); r *= 10; digits += Math.floor(r / d); r %= d; }
+        if (!r) return { int: String(int), pre: digits, rep: '' };
+        return { int: String(int), pre: digits.slice(0, seen.get(r)), rep: digits.slice(seen.get(r)) };
+    }
 
     /* ---------------------------------------------------------------- the equation */
     let uid = 0;
@@ -61,7 +73,8 @@
     const other = k => (k === 'L' ? 'R' : 'L');
     const has = (term, v) => term.factors.some(f => f.text === v);
     const sideHas = (side, v) => side.terms.some(t => has(t, v));
-    const prod = fs => fs.reduce((p, f) => p * Number(f.text), 1);
+    const fv = f => (f.val != null ? f.val : Number(f.text));   // a recurring decimal carries its exact value
+    const prod = fs => fs.reduce((p, f) => p * fv(f), 1);
     const allNum = fs => fs.every(f => f.num);
     const fmt = v => String(Math.round(v * 1e9) / 1e9);
 
@@ -110,6 +123,15 @@
         s.den[0].text = fmt(Number(s.den[0].text) * m);
         return n;
     }
+    function longDecimal(e, k) {
+        const n = clone(e), s = n[k], a = Number(s.terms[0].factors[0].text), d = Number(s.den[0].text), r = recurring(a, d);
+        const f = fac(`${r.int}.${r.pre}${r.rep}`);
+        f.val = a / d;
+        if (r.rep) f.rec = r.rep.length;
+        s.terms = [{ id: `t${++uid}`, sign: s.terms[0].sign, factors: [f] }];
+        s.den = [];
+        return n;
+    }
     function toDecimal(e, k) {
         const n = clone(e), s = n[k], v = Number(s.terms[0].factors[0].text) / Number(s.den[0].text);
         s.terms = [{ id: `t${++uid}`, sign: s.terms[0].sign, factors: [fac(fmt(v))] }];
@@ -143,7 +165,7 @@
             if (s.terms.length !== 1) break;
             const top = s.terms[0].factors;
             if (decimal && allNum(s.den) && isPow10(prod(s.den))) break;                                                   // tenths stay tenths
-            if (decimal && allNum(s.den) && s.den.length === 1 && allNum(top) && [10, 100, 1000].some(p => p % prod(s.den) === 0)) break;   // scale instead
+            if (decimal && allNum(s.den) && s.den.length === 1 && allNum(top) && POW10.some(p => p % prod(s.den) === 0)) break;   // scale instead
             let pair = null;
             for (const f of top) for (const d of s.den) {
                 if (pair) break;
@@ -161,9 +183,13 @@
         s = e()[k];
         if (!s.den.length || s.terms.length !== 1 || !allNum(s.terms[0].factors) || !allNum(s.den)) return;
         if (decimal) {
-            const d = +s.den[0].text, p = [10, 100, 1000].find(q => q % d === 0);
+            const d = +s.den[0].text, p = POW10.find(q => q % d === 0), top = +s.terms[0].factors[0].text;
             if (p && p !== d) push({ kind: 'scale', side: k, by: p / d }, scale(e(), k, p / d));
             if (isPow10(+e()[k].den[0].text)) push({ kind: 'decimal', side: k }, toDecimal(e(), k));
+            else if (Number.isInteger(top) && Number.isInteger(d)) {
+                const r = recurring(top, d);
+                if (r.pre.length + r.rep.length <= 8) push({ kind: 'longdiv', side: k, n: top, d, rep: r.rep, pre: r.pre }, longDecimal(e(), k));
+            }
         }
     }
 
@@ -195,7 +221,7 @@
         return { text, solve: v, states, moves };
     }
     function value(e, vars) {
-        const val = f => (f.num ? Number(f.text) : vars[f.text]);
+        const val = f => (f.num ? fv(f) : vars[f.text]);
         const side = s => s.terms.reduce((a, t) => a + t.sign * t.factors.reduce((p, f) => p * val(f), 1), 0) / s.den.reduce((p, f) => p * val(f), 1);
         return [side(e.L), e.R ? side(e.R) : null];
     }
@@ -209,7 +235,7 @@
             if (j > 0 && f.num && fs[j - 1].num) { out.push(Object.assign({ id: `${f.id}:x`, text: '×', cx: x + TIMES * s / 2, y, size: s * 0.8, op: 1 }, extra, { kind: 'x' })); x += TIMES * s; }
             else if (j > 0) x += 0.04 * s;
             const w = wOf(f.text, s);
-            out.push(Object.assign({ id: f.id, text: f.text, cx: x + w / 2, y, size: s, op: 1, kind: 'f', italic: !f.num }, extra));
+            out.push(Object.assign({ id: f.id, text: f.text, cx: x + w / 2, y, size: s, op: 1, kind: 'f', italic: !f.num }, f.rec ? { rec: f.rec } : {}, extra));
             x += w;
         });
         return x;
@@ -258,7 +284,15 @@
         const op = o.op != null ? o.op : it.op;
         if (op <= 0.01) return '';
         const col = o.color || C.ink, sc = o.scale || 1;
-        return `<text x="${n1(o.x != null ? o.x : it.cx)}" y="${n1(o.y != null ? o.y : it.y)}" font-size="${n1((o.size || it.size) * sc)}" text-anchor="middle"${it.italic ? ' font-style="italic"' : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${col}"${op < 1 ? ` opacity="${n1(op * 100) / 100}"` : ''}>${esc(o.text || it.text)}</text>`;
+        const x = o.x != null ? o.x : it.cx, y = o.y != null ? o.y : it.y, size = (o.size || it.size) * sc, t = o.text || it.text;
+        let bar = '';
+        const rec = o.rec != null ? o.rec : it.rec, bo = op * (o.barOp != null ? o.barOp : 1);
+        if (rec && bo > 0.01) {
+            // a bar over the last rec digits (digits are about 0.52 em wide)
+            const xe = x + wOf(t, size) / 2, xs = xe - rec * 0.52 * size;
+            bar = `<line x1="${n1(xs + 0.04 * size)}" y1="${n1(y - 0.8 * size)}" x2="${n1(lerp(xs + 0.04 * size, xe - 0.02 * size, o.barGrow != null ? o.barGrow : 1))}" y2="${n1(y - 0.8 * size)}" style="stroke:${col}" stroke-width="${n1(Math.max(1.6, size * 0.05))}" stroke-linecap="round"${bo < 1 ? ` opacity="${n1(bo * 100) / 100}"` : ''}/>`;
+        }
+        return `<text x="${n1(x)}" y="${n1(y)}" font-size="${n1(size)}" text-anchor="middle"${it.italic ? ' font-style="italic"' : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${col}"${op < 1 ? ` opacity="${n1(op * 100) / 100}"` : ''}>${esc(t)}</text>${bar}`;
     };
     const tileSvg = (t, o = {}) => `<rect x="${n1(t.x)}" y="${n1(t.y)}" width="${n1(t.w)}" height="${n1(t.h)}" rx="${n1(t.h * 0.22)}" style="fill:${o.fill || C.tile};stroke:${o.stroke || C.tileEdge}" stroke-width="${o.sw || 1}"${o.op != null && o.op < 1 ? ` opacity="${n1(Math.max(0, o.op) * 100) / 100}"` : ''}/>`;
     const barSvg = (b, col = C.ink, w = 2.4, op = 1) => (b && b.x2 - b.x1 > 0.5 && op > 0.01 ? `<line x1="${n1(b.x1)}" y1="${n1(b.y)}" x2="${n1(b.x2)}" y2="${n1(b.y)}" style="stroke:${col}" stroke-width="${w}" stroke-linecap="round"${op < 1 ? ` opacity="${n1(op * 100) / 100}"` : ''}/>` : '');
@@ -421,6 +455,28 @@
             g += glyph(d, { y: lerp(d.y, A.bars[k].y, e), op: 1 - clamp(raw / 0.5, 0, 1), color: C.dec, weight: 700 });
             g += barSvg(A.bars[k], C.dec, 2.4, 1 - clamp(raw / 0.6, 0, 1));
             g += glyph(res, { op: clamp((raw - 0.45) / 0.3, 0, 1), color: C.dec, weight: 700 });
+        } else if (m.kind === 'longdiv') {
+            // the fraction folds away into its decimal; the repeating digits run on as ghosts, then fold back under one bar
+            const k = m.side, side = P.states[i][k], topId = side.terms[0].factors[0].id, botId = side.den[0].id;
+            const res = Object.values(B.items).find(b => !A.items[b.id] && b.kind === 'f');
+            g += glideAll(A, B, ease(clamp(raw / 0.4, 0, 1)), id => id === topId || id === botId);
+            const a = A.items[topId], d = A.items[botId], fold = ease(clamp(raw / 0.4, 0, 1));
+            g += glyph(a, { x: lerp(a.cx, res.cx, fold), y: lerp(a.y, res.y, fold), size: lerp(a.size, res.size, fold), op: 1 - clamp((raw - 0.1) / 0.2, 0, 1) });
+            g += glyph(d, { y: lerp(d.y, A.bars[k].y, fold), op: 1 - clamp(raw / 0.3, 0, 1), color: C.dec, weight: 700 });
+            g += barSvg(A.bars[k], C.dec, 2.4, 1 - clamp(raw / 0.4, 0, 1));
+            const shown = clamp((raw - 0.3) / 0.15, 0, 1), barGrow = ease(clamp((raw - 0.7) / 0.25, 0, 1));
+            g += glyph(res, { op: shown, color: C.dec, weight: 700, barGrow, barOp: barGrow > 0 ? 1 : 0 });
+            if (m.rep) {
+                // ghosts: the repeating block written out again twice, sliding back into the real digits as the bar draws
+                const run = clamp((raw - 0.42) / 0.15, 0, 1) * (1 - clamp((raw - 0.72) / 0.22, 0, 1)), back = ease(clamp((raw - 0.68) / 0.27, 0, 1));
+                const x0 = res.cx + wOf(res.text, res.size) / 2, cw = 0.52 * res.size, home = x0 - m.rep.length * cw;
+                const reps = W - x0 > (2 * m.rep.length + 2) * cw + 30 ? 2 : 1;
+                for (let r = 0; r < reps; r++) m.rep.split('').forEach((ch, j) => {
+                    const gx = x0 + (r * m.rep.length + j + 0.5) * cw + 0.15 * res.size * (r + 1), hx = home + (j + 0.5) * cw;
+                    g += glyph({ text: ch, size: res.size, op: 1, cx: 0, y: 0 }, { x: lerp(gx, hx, back), y: res.y, op: run * (r ? 0.35 : 0.6), color: C.dec, weight: 700 });
+                });
+                if (run > 0.05) g += glyph({ text: '…', size: res.size, op: 1, cx: 0, y: 0 }, { x: lerp(x0 + (reps * m.rep.length + 0.9) * cw + 0.15 * res.size * (reps + 1), home, back), y: res.y, op: run * 0.35, color: C.dec });
+            }
         } else if (m.kind === 'compute') {
             const k = m.side, st = P.states[i][k];
             const inSide = it => (it.term && st.terms.some(t => t.id === it.term)) || st.den.some(f => it.id.startsWith(f.id));
@@ -448,7 +504,7 @@
     }
     const wrap = (W, H, body) => `<svg viewBox="0 0 ${W} ${H}" class="eqm" role="img" aria-label="equation" font-family="${FONT}">${body}</svg>`;
 
-    const api = { plan, svg, value, parse, layout, colors: C };
+    const api = { plan, svg, value, parse, layout, recurring, colors: C };
     root.QXEqMotion = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

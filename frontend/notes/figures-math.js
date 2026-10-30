@@ -18,6 +18,9 @@
                     model whose cells are coloured by place and become the rows of long multiplication
      share_divide   division as fair sharing with place-value discs, place by place: what cannot be shared is exchanged
                     for ten of the next place, which is exactly what long division writes down
+     equation_steps solving an equation or simplifying a fraction by moving its pieces (shared/eqmotion.js)
+     long_division  long division past the decimal point; remainders as coloured chips show when digits must repeat
+                    (shared/longdiv.js)
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -726,6 +729,50 @@
             const P = EQ().plan(p.equation, { solve: p.solve, blocked: p.blocked, strategy: p.strategy });
             const prog = p.at == null ? P.moves.length : p.at / EQ_SEC;
             return EQ().svg(P, prog).replace('<svg ', `<svg data-fig="${esc(id)}" aria-label="${esc(label || p.equation)}" `).replace(' aria-label="equation"', '');
+        }
+    });
+
+    /* ================================================================ long_division */
+    // long division past the point (frontend/shared/longdiv.js): remainders as coloured chips, a repeat loops back and
+    // the bar is drawn. 1.4 s of play per step.
+    const LD = () => root.QXLongDiv || (inNode ? require('../shared/longdiv.js') : null);
+    const LD_SEC = 1.4;
+    F.register('long_division', {
+        title: 'Long division past the decimal point: watch the remainders come back',
+        use_when: 'Class 7–9 decimals and rational numbers: a fraction or a division written as a decimal (3 ÷ 8 = 0.375, '
+            + '7 ÷ 3 = 2.3̄, 1 ÷ 7 = 0.1̄42857̄). Zeros appear after the point as they are brought down. Every remainder after the '
+            + 'point is a coloured chip in a trail, and the quotient digit it makes has the same colour; when a remainder comes '
+            + 'back, the two chips light up and an arrow loops back, the bar is drawn over the digits that will repeat and ghost '
+            + 'copies run on. A remainder of 0 turns green and the division stops. Dividend up to 9999, divisor 2 to 99.',
+        subjects: ['Maths'],
+        params: {
+            a: { type: 'number', min: 0, max: 9999, required: true, desc: 'dividend (the top of the fraction)' },
+            b: { type: 'number', min: 2, max: 99, required: true, desc: 'divisor (the bottom)' },
+            places: { type: 'number', min: 1, max: 10, desc: 'most digits after the point (default 8)' },
+            at: { type: 'number', min: 0, desc: `Play time, s (${LD_SEC} s per step)` }
+        },
+        parts: 'division',
+        example: { a: 1, b: 7 },
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (!e.length && (!Number.isInteger(p.a) || !Number.isInteger(p.b))) e.push('a and b must be whole numbers');
+            if (!e.length && !LD()) e.push('needs shared/longdiv.js loaded');
+            return e;
+        },
+        controls: () => [{ param: 'a', label: 'divide', min: 0, max: 9999, step: 1 }, { param: 'b', label: 'by', min: 2, max: 99, step: 1 }],
+        animate: { param: 'at', end: p => (p.at == null ? 0 : LD().plan(p.a, p.b, { places: p.places }).units.length * LD_SEC), label: 't' },
+        compute(p) {
+            const P = LD().plan(p.a, p.b, { places: p.places }), r = LD().recurring(p.a, p.b);
+            return { whole: P.intQ, digits: P.dec.join(''), repeats: r.rep, before_repeat: r.pre, stops: !r.rep };
+        },
+        readout(p) {
+            const r = LD().recurring(p.a, p.b), d = r.pre + r.rep;
+            return [['answer', `${r.int}${d ? '.' + r.pre + (r.rep ? `(${r.rep}) repeating` : '') : ''}`], ['check', `${p.b} × ${r.int}${d ? '.' + d : ''}${r.rep ? '…' : ''} ${r.rep ? '≈' : '='} ${p.a}`, 'good']];
+        },
+        render(p, id, label) {
+            const P = LD().plan(p.a, p.b, { places: p.places });
+            const prog = p.at == null ? P.units.length : p.at / LD_SEC;
+            return LD().svg(P, prog).replace('<svg ', `<svg data-fig="${esc(id)}" `).replace(/ aria-label="[^"]*"/, ` aria-label="${esc(label || `${p.a} ÷ ${p.b}`)}"`);
         }
     });
 
