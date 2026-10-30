@@ -1,0 +1,73 @@
+// Checks for the maths figure tools (frontend/notes/figures-math.js): the digits each animation writes make the right
+// answer, every block ends where it should, and every frame draws without NaN.   node experiments/notes_gen/check_maths.js
+const path = require('path');
+const F = require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'math-core.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js'));
+const P = F.math.plans;
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
+let seed = 7;
+const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+const fromDigits = ds => ds.reduce((s, m) => s + m.d * 10 ** m.p, 0);
+const frames = (tool, p, end, tag) => {
+    for (const at of [undefined, 0, end * 0.25, end * 0.5, end * 0.75, end]) {
+        const q = Object.assign({}, p); if (at != null) q.at = at;
+        const e = F.validate(tool, q);
+        if (e.length) { ok(false, `${tag}: ${e}`); return; }
+        let svg = '';
+        try { svg = F.render(tool, q, { id: 't' }); } catch (err) { ok(false, `${tag} at ${at}: ${err.message}`); return; }
+        ok(!/NaN|undefined/.test(svg), `${tag} at ${at}: NaN/undefined in the drawing`);
+    }
+};
+// addition: written digits = the sum; the answer row ends with exactly the sum's blocks (visible ones)
+for (let i = 0; i < 250; i++) {
+    const a = rnd(1000), b = rnd(1000), pl = P.addPlan(a, b);
+    ok(fromDigits(pl.marks.digit) === a + b, `add ${a}+${b}: digits give ${fromDigits(pl.marks.digit)}`);
+    const vis = [0, 0, 0, 0];
+    pl.items.forEach(it => { const k = it.kf[it.kf.length - 1]; if (k[3] > 0.5) vis[it.p]++; });
+    ok(vis.reduce((s, n, q) => s + n * 10 ** q, 0) === a + b && vis.every(n => n < 10), `add ${a}+${b}: blocks left ${vis}`);
+    if (i < 40) frames('add_sub', { op: 'add', a, b }, pl.end, `add ${a}+${b}`);
+}
+// subtraction: digits = the difference; blocks left in the answer row = the difference
+for (let i = 0; i < 250; i++) {
+    let a = rnd(1000), b = rnd(1000); if (b > a) [a, b] = [b, a];
+    const pl = P.subPlan(a, b);
+    ok(fromDigits(pl.marks.digit) === a - b, `sub ${a}-${b}: digits give ${fromDigits(pl.marks.digit)}`);
+    const vis = [0, 0, 0];
+    pl.items.forEach(it => { const k = it.kf[it.kf.length - 1]; if (k[3] > 0.5) vis[it.p]++; });
+    ok(vis.reduce((s, n, q) => s + n * 10 ** q, 0) === a - b, `sub ${a}-${b}: blocks left ${vis}`);
+    if (i < 40) frames('add_sub', { op: 'subtract', a, b }, pl.end, `sub ${a}-${b}`);
+}
+['add', 'subtract'].forEach(op => frames('add_sub', { op, a: 503, b: 247, view: 'line' }, P.linePlan({ op, a: 503, b: 247 }).end, `line ${op}`));
+// borrowing across zeros
+[[500, 1], [1000 - 1, 999], [100, 99], [907, 909 - 900], [503, 247]].forEach(([a, b]) => { if (b <= a) ok(fromDigits(P.subPlan(a, b).marks.digit) === a - b, `sub ${a}-${b}`); });
+// multiplication: cells add to the product; frames
+for (let i = 0; i < 200; i++) {
+    const a = 1 + rnd(99), b = 1 + rnd(99), pl = P.areaPlan(a, b);
+    ok(pl.cells.reduce((s, c) => s + c.v, 0) === a * b, `area ${a}×${b}`);
+    ok(pl.cells.every(c => c.v % 10 ** c.place === 0), `area ${a}×${b}: a cell coloured with the wrong place`);
+    if (i < 30) frames('multiply_model', { a, b, view: 'area' }, pl.end, `area ${a}×${b}`);
+}
+for (let a = 1; a <= 12; a += 3) for (let b = 2; b <= 12; b += 5) { frames('multiply_model', { a, b }, 1 + b * 0.7 + 1.5, `array ${a}×${b}`); frames('multiply_model', { a, b, turned: true, split: 1 }, 1 + a * 0.7 + 1.5, `array turned ${a}×${b}`); }
+ok(F.validate('multiply_model', { a: 13, b: 4, view: 'array' }).length > 0, 'array refuses 13');
+// division: each group ends with the quotient's discs; the leftover discs are the remainder
+for (let i = 0; i < 250; i++) {
+    const a = 1 + rnd(999), b = 2 + rnd(8), pl = P.sharePlan(a, b);
+    ok(pl.q === Math.floor(a / b) && pl.r === a % b, `share ${a}/${b}`);
+    const inPlates = [0, 0, 0], loose = [0, 0, 0];
+    pl.items.forEach(it => { const k = it.kf[it.kf.length - 1]; if (k[3] < 0.5) return; (k[2] >= 250 ? inPlates : loose)[it.p]++; });
+    ok(inPlates.reduce((s, n, q) => s + n * 10 ** q, 0) === b * Math.floor(a / b), `share ${a}/${b}: discs in groups ${inPlates}`);
+    ok(loose[1] === 0 && loose[2] === 0 && loose[0] === a % b, `share ${a}/${b}: leftover ${loose}`);
+    if (i < 30) frames('share_divide', { a, b }, pl.end, `share ${a}/${b}`);
+}
+// place value: regrouping keeps the number
+for (let i = 0; i < 100; i++) {
+    const n = rnd(10000), d = String(n).split('').reverse().map(Number), bh = rnd((d[2] || 0) + 1), bt = rnd(Math.min(9, (d[1] || 0) + 10 * bh) + 1);
+    const c = F.compute('place_value', { n, break_hundreds: bh, break_tens: bt }).counts;
+    ok(c.thousands * 1000 + c.hundreds * 100 + c.tens * 10 + c.ones === n, `place value ${n} regrouped`);
+    if (i < 20) frames('place_value', { n, break_hundreds: bh, break_tens: bt, view: i % 2 ? 'discs' : 'blocks' }, 6, `pv ${n}`);
+}
+ok(F.math.words(3478) === 'three thousand four hundred seventy-eight', 'words 3478');
+console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
+process.exit(fail ? 1 : 0);

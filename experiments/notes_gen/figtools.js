@@ -13,6 +13,8 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-art.j
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-bio-cell.js'));   // Cell unit (Ch 8–10) + shared cell components
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-phys.js'));   // physics tools (with sliders for the notes)
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-chem.js'));   // chemistry tools, drawn from data/elements.json
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'math-core.js'));     // the maths engine (steps and words)
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math.js'));  // maths tools, Class 6 upwards
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {
