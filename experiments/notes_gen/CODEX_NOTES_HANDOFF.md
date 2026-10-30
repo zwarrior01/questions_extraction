@@ -1,0 +1,147 @@
+# Codex handoff: write chapter notes with the live figure tools (no paid APIs)
+
+You are writing study notes for NCERT chapters in this repo. **You write every note yourself**, as JSON, in this
+session. No model API is called at any point, by you or by any script you run. This replaces the old pipeline
+(`chapter_notes.py`, `notes_pipeline.py`, `generate_notes.py`), which sends prompts to paid models: **do not run those
+scripts, and do not call any function that sends a request to a model** (see "Hard rules").
+
+The figures are already built. Each chapter has a bank of interactive textbook figures (Play, sliders, taps). Your job
+is the text around them: a note per textbook topic that teaches every fact of the section and links its words to the
+parts of the figures.
+
+## Hard rules
+
+1. **No paid APIs.** Never run `chapter_notes.py`, `notes_pipeline.py`, `generate_notes.py`, `verify_notes.py`,
+   `compare_models.py` or any `*_llm_*` script. Never call `notes_core.check`, `notes_core.coverage_problems`,
+   `coverage_verdicts`, `realtime`, `batch`, `run_topic`, `attempt` or `chapter_notes.propose_subtopics`; they call
+   models. `claude_notes/check_chapter.py` runs every check that is safe.
+2. **The database is read-only.** Never insert, update or delete rows. Never call `chapter_notes.store_in_db`.
+   `dump_sources.py` only reads.
+3. **Never deploy** and never push to production. Work on your own branch (see "Git"). The owner merges.
+4. **Don't edit the figure code**: `frontend/notes/figures*.js`, `frontend/notes/data/figures/*.json` and
+   `experiments/notes_gen/banks/*`. Claude maintains them. If a figure is wrong, missing a part, or can't show what
+   the text needs, add an entry to `experiments/notes_gen/FIGURE_REQUESTS.md` and carry on with the note.
+5. **Copy figures exactly.** A figure block takes `fig_id`, `tool` and `params` from the topic's source file
+   unchanged. Never invent a figure, a tool or a part id.
+6. Don't change shared code (`notes_core.py`, `notes.js`, the spec files). If a check looks wrong, say so in your
+   report instead of changing it.
+
+## The spec and the reference notes
+
+- **The spec: `experiments/notes_gen/note_spec_v2.md`.** Read all of it before writing anything. It defines the
+  voice, the block types, the inline markup (`**bold**`, `$...$`, `{{fig_id.part|words}}`), the figure rules and the
+  output shape. It was written for Class 11; for Class 10 and 12 keep everything the same and change only the reader
+  (Class 10: CBSE board; Class 12: CBSE and NEET/JEE). Use `reading_level` `class10-cbse` or `class12-neet`.
+- **The reference implementation: `experiments/notes_gen/claude_notes/phy11_ch8/`.** These notes were written by
+  hand the same way you will write yours. Copy this structure:
+  - `build.py` holds the chapter constants and the block helpers: `P` (para), `D` (definition), `L` (list), `T` (table),
+    `F` (figure), `FX` (formula), `EX` (worked example), `DER` (derivation), `TRAP`, `HOOK`, `TIP`, `CHK` (check), and
+    `note`, `sub`, `con`.
+  - `t84.py` etc. hold one topic each, with blocks grouped per subtopic.
+  - `run.py` writes the `.note.json` files.
+- **Quality reference:** read one finished note for the subject:
+  - Chemistry: `frontend/notes/data/chapters/63b0bfb0-3056-4f6a-99e3-8899694055ee/1.9.note.json`
+  - Physics: `frontend/notes/data/chapters/dc50d588-a261-4d0e-a68c-5cff99b7cd20/8.4.note.json`
+
+## Workflow for one chapter
+
+1. **Dump the sources (read-only):**
+   ```
+   python experiments/notes_gen/claude_notes/dump_sources.py <chapter_id>
+   ```
+   Use the repo's venv Python (`/home/san/projects/questions_extraction/.venv/bin/python`). It loads Supabase read
+   credentials from the main checkout's `.env` (or `QE_ENV=<path>`).
+
+   It writes `experiments/notes_gen/claude_notes/sources/<chapter_id>/<topic>.json` for each topic. Each file has:
+   - `topic` (`id`, `number`, `name`);
+   - `subtopics` (`key`, `id`, `name`, in teaching order). Use these exactly; the app joins on the ids;
+   - `source_text`: the textbook text of the section. **This is the only content source.** Teach all of it, add nothing
+     outside it;
+   - `figures`: each figure's `fig_id`, `book_ref`, `tool`, `params`, `parts` (the part ids you may link) and `why`
+     (what the figure demonstrates when played);
+   - `out_path`: where the note goes.
+
+   `_chapter.json` lists the topics and anything skipped. For example, untagged chunks (summary, exercises) are listed
+   there; leave exercises out. If a teaching chunk is untagged, put it in the intro of the nearest topic and mention it
+   in your report.
+
+   For Class 10 and 12 books the text comes from the tagged `textbook_chunks` ("using textbook_chunks" is printed).
+   That's expected.
+2. **Write the notes.** Create `experiments/notes_gen/claude_notes/<slug>/`, for example `chem12_ch1/`:
+   - `build.py` copied from `phy11_ch8/build.py`, with `CH`, `OUT`, `CHAPTER`, `AUTHOR` and `note()` adapted.
+     `AUTHOR = {"kind": "llm", "model": "<your model id>", "mode": "written in session", "spec": "v2 (professional)"}`;
+   - one module per topic (or per few topics);
+   - a `run.py` that writes each note to its `out_path`.
+
+   Per topic:
+   - follow the source text's order;
+   - every textbook figure of the section is placed once, right after the first paragraph that explains it;
+   - every labelled part is named, explained and linked with `{{fig_id.part|words}}`;
+   - the figure caption tells the student what to do with it (Play, slide, tap), taken from the figure's `why`;
+   - worked examples in the text become `example` blocks with the arithmetic shown step by step;
+   - every subtopic ends with one `check` (2 MCQs plus an `explain` prompt).
+3. **Check:**
+   ```
+   python experiments/notes_gen/claude_notes/check_chapter.py <chapter_id> --fix
+   ```
+   It runs the structure, figure-parameter, maths-markup, figure-link, completeness and depth checks, and confirms that
+   every textbook figure is on its page. `--fix` spreads MCQ answer positions and auto-links part names. It also writes
+   the chapter's `manifest.json`. Fix the notes until it reports `0 problems`.
+
+   Don't hand-edit the `.note.json` files: edit your builder modules and rerun `run.py`. Otherwise `--fix` and your
+   next build will fight.
+4. **Look at it in a browser:**
+   ```
+   cd frontend/notes && python -m http.server 8000
+   # open http://localhost:8000/index.html?chapter=<chapter_id>&topic=<n.m>
+   ```
+   Play every figure on the page and make sure the text beside it describes what you see. A screenshot per topic at
+   phone width (390 px) helps the owner review.
+5. **Report:** for each topic list subtopics, blocks, figures placed, problems left (should be none), and anything you
+   were unsure of (untagged chunks, text that looks truncated, figure requests). The owner reviews on a phone and will
+   ask Claude to publish a review page.
+
+## Which chapters
+
+Chapters with a figure bank and no notes yet, in suggested order. Start with **Class 12 Solutions** and stop for the
+owner's review before doing more.
+
+| Class | Chapter | chapter_id | figures |
+|---|---|---|---|
+| 12 | Solutions | 74482fa9-7501-42fb-b013-6ca5ea25bb09 | 11 |
+| 12 | Electrochemistry | cfeaa112-edac-4c58-896e-53af03b1fcdb | 13 |
+| 12 | Chemical Kinetics | a5e52cd5-d78e-4404-a382-e64523ed22a1 | 12 |
+| 12 | Haloalkanes and Haloarenes | 341dff38-a4d1-40d3-a1cd-d9ef33ec8fa0 | 7 |
+| 12 | Alcohols, Phenols and Ethers | 8e868925-d418-4410-94b1-a7eae8791a5d | 1 |
+| 12 | Aldehydes, Ketones and Carboxylic Acids | 226a38d1-21e8-41b8-bf1a-ff73be06e358 | 2 |
+| 10 | Chemical Reactions and Equations | a577f55d-af2d-4765-b7cc-366ee56302b9 | 11 |
+| 10 | Acids, Bases and Salts | cd323839-6c60-4489-81ef-da9a850fc375 | 10 |
+| 10 | Metals and Non-metals | b4731dc6-8d18-4b73-ae58-8c4b83d1cf58 | 13 |
+| 11 | Classification of Elements | eb003ad4-1a17-4bdf-a66a-661c02ed2417 | 9 |
+| 11 | Chemical Bonding | 89087082-8c54-474e-a7b2-6ecf46e022e2 | 22 |
+| 11 | Thermodynamics | 437781cc-2c72-41e0-898a-6485b299668d | 11 |
+| 11 | Equilibrium | 6eaad21a-376c-4b2e-a1ff-a59829d25aa2 | 16 |
+| 11 | Redox Reactions | 8ccab7ab-5797-40a8-bd10-8f510c3ee743 | 5 |
+
+## Git
+
+- Branch from `origin/main`: `git switch -c codex/notes-<chapter-slug> origin/main`.
+- Commit only your files:
+  - `experiments/notes_gen/claude_notes/<slug>/`;
+  - `frontend/notes/data/chapters/<chapter_id>/`;
+  - entries in `FIGURE_REQUESTS.md`.
+
+  `claude_notes/sources/` is git-ignored (it holds textbook text); never commit it.
+- Push your branch; never push to `main` and never deploy.
+- Claude works in parallel on the figure tools and on maths tools. Pull `origin/main` before starting each chapter, so
+  figure fixes reach you.
+
+## Figure requests
+
+`experiments/notes_gen/FIGURE_REQUESTS.md` is the only file both of us edit. Add one entry per problem:
+
+```
+- [ ] <chapter_id> <fig_id> (<book_ref>): what is wrong or missing, and what the note needs it to show.
+```
+
+Claude fixes the figure, ticks the entry and pushes to `main`.
