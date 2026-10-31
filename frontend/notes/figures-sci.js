@@ -779,7 +779,7 @@
             // The unit circle, the swept ray and (for inverse sin / cos) the known coordinate.
             let circ = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.faint}" stroke-width="2"/>`
                 + line(cx - r - 12, cy, cx + r + 12, cy, C.pencil, 1) + line(cx, cy - r - 12, cx, cy + r + 12, C.pencil, 1)
-                + sciSlot(cx + r + 2, cy + 15, 'x', 12, { size: 13 }) + sciSlot(cx + 7, cy - r - 8, 'y', 12, { size: 13 })
+                + sciSlot(cx + r + 2, cy + 15, 'x', 12, { size: 13 }) + sciSlot(cx - 16, cy - r - 8, 'y', 12, { size: 13 })
                 + sciSlot(18, 94, 'Unit circle · radius 1', 150, { size: 13, color: C.pencil });
             if (t.inverse && (t.requested === 'asin' || t.requested === 'acos')) {
                 const o = ph(time, 0.1, 0.5), sin = t.requested === 'asin';
@@ -788,14 +788,17 @@
             }
             body += sciPart(id, 'circle', circ);
             body += sciPart(id, 'point', trigSweep(cx, cy, r, t.angle, T.sweep));
-            body += sciPart(id, 'angle', sciSlot(18, 294, 'θ = ' + sg(t.angle) + '°', 120, { size: 17, color: POWC, weight: 700 }), op2(ph(time, 1.8, 2.3)));
+            body += sciPart(id, 'angle', sciSlot(18, axis ? 284 : 294, 'θ = ' + sg(t.angle) + '°', 120, { size: 17, color: POWC, weight: 700 }), op2(ph(time, 1.8, 2.3)));
             if (axis) {
-                const xv = directTrig('cos', t.angle).value, yv = directTrig('sin', t.angle).value;
-                body += sciPart(id, 'ratio', drawR(R.row([R.t('(x, y)'), R.gap(0.3), R.t('='), R.gap(0.3), R.t('('), R.exact(xv), R.t(','), R.gap(0.3), R.exact(yv), R.t(')')]), 18, 330, 22, NUMC, T.coord)
-                    + drawR(eqRow('so ' + fname + ' = ' + (fname === 'sin' ? 'y' : fname === 'cos' ? 'x' : 'y / x'), fname === 'tan' ? R.frac(R.exact(yv), R.exact(xv)) : R.exact(t.value)), 18, 376, 22, POWC, T.coord));
-                body += sciPart(id, 'answer', rect(12, 398, 376, 54, '#E5F5EC', RESC, 1, ' rx="9"')
-                    + drawR(eqRow(angTxt, R.exact(t.value)), 26, 434, 26, RESC, 1), op2(T.ans));
-                return sciFrame(id, 470, body, label || 'Exact trigonometry on the unit circle', 'reference');
+                // Compact on purpose: the working sits beside the circle, so the whole figure stays on a phone screen while it plays.
+                const xv = directTrig('cos', t.angle).value, yv = directTrig('sin', t.angle).value, rx = 212;
+                body += sciPart(id, 'ratio', drawR(R.row([R.t('(x, y)'), R.gap(0.3), R.t('=')]), rx, 124, 19, NUMC, T.coord)
+                    + drawR(R.row([R.t('('), R.exact(xv), R.t(','), R.gap(0.3), R.exact(yv), R.t(')')]), rx, 158, 26, NUMC, T.coord)
+                    + drawR(R.row([R.t('so ' + fname + ' θ =')].concat(fname === 'tan' ? [] : [R.gap(0.3), R.t(fname === 'sin' ? 'y' : 'x')])), rx, 206, 19, POWC, T.coord)
+                    + drawR(R.row([R.t('='), R.gap(0.3), fname === 'tan' ? R.frac(R.exact(yv), R.exact(xv)) : R.exact(t.value)]), rx, 242, 26, POWC, T.coord));
+                body += sciPart(id, 'answer', rect(12, 300, 376, 54, '#E5F5EC', RESC, 1, ' rx="9"')
+                    + drawR(t.inverse ? R.row([R.t(INV[t.requested] + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]) : eqRow(angTxt, R.exact(t.value)), 26, 336, 26, RESC, 1), op2(T.ans));
+                return sciFrame(id, 372, body, label || 'Exact trigonometry on the unit circle', 'reference');
             }
             const sideCol = { adjacent: TEAL, opposite: POWC, hypotenuse: NUMC };
             const used = fname === 'sin' ? ['opposite', 'hypotenuse'] : fname === 'cos' ? ['adjacent', 'hypotenuse'] : ['opposite', 'adjacent'];
