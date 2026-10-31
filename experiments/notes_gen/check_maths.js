@@ -596,6 +596,13 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
         ok(flyers(7.2) !== flyers(7.8) && flyers(7.8) !== flyers(8.6), 'trig: the side values fly from the triangle into the fraction');
         ok(render('trig_value', p, 7.4).some(v => v.tag === 'text' && v.parts.includes('ratio') && /opposite|adjacent|hypotenuse/.test(v.text)), 'trig: the ratio is first written in words');
     }
+    // A root under the bar is cleared in two visible steps (multiply top and bottom by it; root × root is the number); no other ratio needs it.
+    for (const [p, need] of [[{ fn: 'cos', angle: 135 }, true], [{ fn: 'tan', angle: 30 }, true], [{ fn: 'sin', angle: 45 }, true], [{ fn: 'sin', angle: 60 }, false], [{ fn: 'tan', angle: 60 }, false]]) {
+        const finish = end('trig_value', p), final = render('trig_value', p, finish);
+        ok((finish > 11) === need, `trig ${JSON.stringify(p)}: the clearing steps ${need ? 'are' : 'are not'} part of the animation`);
+        ok(visible(final, 'ratio').some(v => v.tag === 'text' && v.text === '×') === need, `trig ${JSON.stringify(p)}: the multiplier row ${need ? 'is' : 'is not'} drawn`);
+        if (need) ok(text(final, 'value').includes('= 3') || text(final, 'value').includes('= 2'), `trig ${JSON.stringify(p)}: root × root = the number is written`);
+    }
     const circle = render('trig_value', { fn: 'cos', angle: 135 }, 8);
     ok(visible(circle, 'circle').some(v => v.tag === 'circle'), 'cos 135: actual unit circle');
     ok(text(circle, 'quadrant').includes('II · x −, y + · cos is negative'), 'cos 135: quadrant supplies the sign');

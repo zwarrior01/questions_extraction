@@ -736,7 +736,12 @@
     const HALF = { 30: [0.9659, 0.2588], 45: [0.9239, 0.3827], 60: [0.866, 0.5] };   // pixel placement of the angle label only
     const eqRow = (left, node) => R.row([R.t(left), R.gap(0.3), R.t('='), R.gap(0.3), node]);
     const TEAL = '#0E7490', TRIG_END = 10.6;
-    const trigEnd = p => { try { const t = trigPlan(p); return t.ref === 0 || t.ref === 90 ? 4.6 : TRIG_END; } catch (e) { return TRIG_END; } };
+    // The ratio of the sides written as a fraction; a root under the bar (1/√2, 1/√3) is cleared in two more steps.
+    const trigRatio = t => {
+        const n = t.fn === 'cos' ? 'adj' : 'opp', d = t.fn === 'tan' ? 'adj' : 'hyp', nStr = t.sides[n], dStr = t.sides[d], root = /^√(\d)$/.exec(dStr);
+        return { nStr, dStr, needRat: !!root && nStr !== dStr, k: root ? root[1] : null };
+    };
+    const trigEnd = p => { try { const t = trigPlan(p); return t.ref === 0 || t.ref === 90 ? 4.6 : trigRatio(t).needRat ? 12.4 : TRIG_END; } catch (e) { return TRIG_END; } };
     F.register('trig_value', {
         title: 'Exact trig special angles and inverse values with reference triangles',
         use_when: 'Exact sin, cos, tan (special angles through 360°) or inverse values; show a reference triangle, signed quadrant and exact symbolic ratio.',
@@ -766,8 +771,9 @@
             const cx = 108, cy = 192, r = 78, A = { x: 232, y: 270 }, L = 130;
             const [X, Y] = trigXY(t, r, true), sx = X < 0 ? -1 : 1, sy = Y < 0 ? -1 : 1;
             const xy = TRIG_XY[t.ref], bw = L * xy[0] / 1000000, bh = L * xy[1] / 1000000, B = { x: A.x + bw, y: A.y }, M = { x: A.x + bw / 2, y: A.y - bh / 2 };
+            const RT = trigRatio(t);
             const T = axis ? { sweep: ph(time, 0.4, 2.2), coord: ph(time, 2.4, 3.4), ans: ph(time, 3.8, 4.5) }
-                : { sweep: ph(time, 0.4, 2.2), legs: ph(time, 2.2, 3), sign: ph(time, 3, 3.6), copy: ph(time, 3.6, 5.2), sides: ph(time, 5.2, 6), words: ph(time, 6, 6.8), fly: ph(time, 6.8, 8.2), exact: ph(time, 8.2, 9), ans: ph(time, 9.4, 10.2) };
+                : { sweep: ph(time, 0.4, 2.2), legs: ph(time, 2.2, 3), sign: ph(time, 3, 3.6), copy: ph(time, 3.6, 5.2), sides: ph(time, 5.2, 6), words: ph(time, 6, 6.8), fly: ph(time, 6.8, 8.2), exact: ph(time, 8.2, 9), rat1: ph(time, 9.2, 10), rat2: ph(time, 10.2, 11), ans: RT.needRat ? ph(time, 11.5, 12.2) : ph(time, 9.4, 10.2) };
             const drawR = (n, x, y, s, c, o) => R.draw(n, x, y, s, c, o).svg;
             const fname = t.fn, angTxt = fname + '(' + sg(t.angle) + '°)';
             let body = sciPart(id, 'reference', sciSlot(18, 32, prettySurd(t.input), 364, { size: 24, weight: 700, color: NUMC })
@@ -843,18 +849,30 @@
             const valueTokens = T.fly > 0.001 ? fly(valN, nameN, fcx, axisY - 8.6) + fly(valD, nameD, fcx, axisY + 21.6) : '';
             body += sciPart(id, 'ratio', ratio, op2(T.words)) + sciPart(id, 'value', valueTokens);
             // Sign from the quadrant, and the tidy exact value.
-            const YE = YR + 64, nStr = S[nameN === 'adjacent' ? 'adj' : 'opp'], dStr = S[nameD === 'hypotenuse' ? 'hyp' : 'adj'];
+            const YE = YR + 64, nStr = RT.nStr, dStr = RT.dStr;
             const ratioNode = dStr === '1' ? R.exact(nStr) : R.frac(R.exact(nStr), R.exact(dStr));
             const ratioStr = (t.negative ? '-' : '') + (dStr === '1' ? nStr : nStr + '/' + dStr), sameAsValue = canonicalTrig(ratioStr) === t.value;
-            const lead = [R.t(angTxt, { color: NUMC }), R.gap(0.25), R.t('='), R.gap(0.25)];
-            const eq = t.inverse ? eqRow(fname + '(' + sg(t.angle) + '°)', R.exact(t.value))
-                : R.row(lead.concat(t.negative ? [R.minus({ color: POWC }), R.gap(0.1)] : [], [ratioNode], sameAsValue ? [] : [R.gap(0.3), R.t('='), R.gap(0.3), R.exact(t.value)]));
-            const ew = R.measure(eq, 20).w, es = Math.min(20, 20 * 364 / ew);
+            const sign = t.negative ? [R.minus({ color: POWC }), R.gap(0.1)] : [];
+            const head = R.row([R.t(angTxt, { color: NUMC }), R.gap(0.25)]), lead = [head, R.t('='), R.gap(0.25)];
+            // Row 1: the ratio of the sides, with the sign from the quadrant (and its tidy value when no root sits under the bar).
+            const eq = R.row(lead.concat(sign, [ratioNode], sameAsValue || RT.needRat ? [] : [R.gap(0.3), R.t('='), R.gap(0.3), R.exact(t.value)]));
+            const es = Math.min(20, 20 * 364 / R.measure(eq, 20).w);
             body += sciPart(id, 'value', drawR(eq, 18, YE, es, NUMC, 1), op2(T.exact));
-            body += sciPart(id, 'answer', rect(12, YE + 26, 376, 78, '#E5F5EC', RESC, 1, ' rx="9"')
-                + (t.inverse ? drawR(R.row([R.t(t.requested + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]), 26, YE + 72, 26, RESC, 1)
-                    : drawR(eqRow(angTxt, R.exact(t.value)), 26, YE + 72, 26, RESC, 1)), op2(T.ans));
-            return sciFrame(id, YE + 124, body, label || 'Exact trigonometry with a reference triangle', 'reference');
+            let boxY = YE + 26;
+            if (RT.needRat) {
+                // A root under the bar is cleared: multiply top and bottom by it, and root × root is the number itself.
+                const rt = R.sqrt(R.t(RT.k, { color: PURC }), { color: PURC }), hx = 18 + R.measure(head, 20).w;
+                const top = R.row([R.exact(nStr), R.t('×', { color: PURC }), rt]), bot = R.row([R.exact(dStr), R.t('×', { color: PURC }), R.sqrt(R.t(RT.k, { color: PURC }), { color: PURC })]);
+                const row2 = R.row([R.t('='), R.gap(0.3)].concat(sign, [R.frac(top, bot)])), row3 = R.row([R.t('='), R.gap(0.3), R.exact(t.value)]);
+                body += sciPart(id, 'ratio', drawR(row2, hx, YE + 64, 20, NUMC, 1), op2(T.rat1));
+                body += sciPart(id, 'value', drawR(row3, hx, YE + 122, 20, RESC, 1) + sciSlot(hx + R.measure(row3, 20).w + 16, YE + 118, '√' + RT.k + ' × √' + RT.k + ' = ' + RT.k, 150, { size: 15, color: PURC, weight: 700 }), op2(T.rat2));
+                boxY = YE + 142;
+            }
+            body += sciPart(id, 'answer', rect(12, boxY, 376, 78, '#E5F5EC', RESC, 1, ' rx="9"')
+                + (t.inverse ? drawR(R.row([R.t(t.requested + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]), 26, boxY + 46, 26, RESC, 1)
+                    : drawR(eqRow(angTxt, R.exact(t.value)), 26, boxY + 46, 26, RESC, 1)), op2(T.ans));
+            const YEND = boxY + 100;
+            return sciFrame(id, YEND, body, label || 'Exact trigonometry with a reference triangle', 'reference');
         }
     });
 
