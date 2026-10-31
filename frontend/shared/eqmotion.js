@@ -71,7 +71,7 @@
         return -1;
     }
     function parseSide(raw) {
-        const s = raw.replace(/\s+/g, '').replace(/−/g, '-').replace(/[×·*]/g, '');
+        const s = raw.replace(/\s+/g, '').replace(/−/g, '-').replace(/[×·*]/g, '*');   // '*' keeps 0.52 × 0.1 two numbers
         const k = topLevelSlash(s), top = strip(k < 0 ? s : s.slice(0, k)), below = k < 0 ? '' : strip(s.slice(k + 1));
         if (/[+-]/.test(below)) throw new Error(`"${raw.trim()}": a fraction bar covers its whole side; write a sum as (top)/(product), e.g. (x + 3)/2`);
         const den = k < 0 ? [] : facsOf(below);
@@ -259,6 +259,16 @@
         s = e()[k];
         if (s.terms.length > 1 && s.terms.every(t => allNum(t.factors))) push({ kind: 'compute', side: k }, compute(e(), k));
         const decimal = opts.strategy === 'decimal';
+        s = e()[k];
+        const places = f => (f.text.split('.')[1] || '').length;
+        if (s.terms.length === 1 && s.den.length && allNum(s.terms[0].factors) && allNum(s.den) && s.terms[0].sign > 0
+            && [...s.terms[0].factors, ...s.den].some(f => f.text.includes('.'))) {
+            // a decimal fraction: merge the numbers, then multiply top and bottom by 10, 100, 1000 so both are whole numbers
+            if (s.terms[0].factors.length > 1 || s.den.length > 1) push({ kind: 'compute', side: k }, compute(e(), k));
+            s = e()[k];
+            const dp = Math.max(places(s.terms[0].factors[0]), places(s.den[0]));
+            if (dp) push({ kind: 'scale', side: k, by: 10 ** dp }, scale(e(), k, 10 ** dp));
+        }
         for (let guard = 0; guard < 12; guard++) {
             s = e()[k];
             if (s.terms.length !== 1) break;

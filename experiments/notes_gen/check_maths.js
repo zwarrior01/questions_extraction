@@ -376,5 +376,21 @@ ok(!/ws-wait|ws-fly/.test(at(WP)), 'nothing hidden or flying at the end');
 ok(!/ws-wait|ws-fly|ws-on/.test(F.render('worked_steps', WQ, { id: 'w' })), 'the still picture is the full working');
 ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool: 'factor_tree', params: { n: 96 }, in: '97' } }] }).length > 0, 'refuses an in that is written nowhere');
 ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool: 'factor_tree', params: { n: 96 }, out: '2^5 \\times 3' } }] }).length > 0, 'refuses an out not written exactly so');
+/* ---- decimals in equation_steps: × keeps two numbers apart; a decimal fraction is scaled to whole numbers, then cancelled */
+{
+    const fin = (t, o) => { const p = E.plan(t, o || {}), st = p.states[p.states.length - 1], side = st.L;
+        return { kinds: p.moves.map(m => m.kind), top: side.terms.map(x => x.factors.map(f => f.text).join('×')).join('+'), den: side.den.map(f => f.text).join('×') }; };
+    ok(fin('0.52 × 0.1').top === '0.052', '0.52 × 0.1 = 0.052 (two factors, not 0.520 and 1)');
+    ok(fin('2.53 × 1000').top === '2530', '2.53 × 1000 = 2530');
+    const f1 = fin('0.125/0.450');
+    ok(f1.kinds[0] === 'scale' && f1.top === '5' && f1.den === '18', '0.125/0.450: scale by 1000, then cancel to 5/18');
+    const f2 = fin('4554/79.2');
+    ok(f2.top === '115' && f2.den === '2', '4554/79.2: scale by 10, cancel to 115/2');
+    const f3 = fin('1000×4.9×2/(25×1.62)');
+    ok(f3.kinds[0] === 'compute' && f3.kinds[1] === 'scale' && f3.top === '19600' && f3.den === '81', 'merge the products, scale, cancel');
+    ok(fin('0.5/10', { strategy: 'decimal' }).top === '0.05', 'decimal strategy: 0.5/10 = 0.05');
+    ok(fin('12/18').top === '2' && fin('12/18').den === '3', 'whole-number fractions are unchanged');
+    [['0.125/0.450'], ['4554/79.2'], ['0.52 × 0.1']].forEach(([t]) => { const p = E.plan(t, {}); for (let u = 0; u <= p.moves.length; u += 0.25) ok(!/NaN|undefined/.test(E.svg(p, u, { W: 640 })), `${t} draws at ${u}`); });
+}
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
