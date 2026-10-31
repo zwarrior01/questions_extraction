@@ -524,5 +524,101 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(F.compute('unit_convert',{value:'0.000000001',from:'km',to:'m'}).display.includes('× 10'),'unit_convert optional exact scientific notation');
 }
 
+// Moving constructions: inspect what is actually drawn, including inherited
+// visibility. Hidden answer markup does not count as an answer at the end.
+{
+    const scan = svg => {
+        const stack = [], drawn = [];
+        for (const m of svg.matchAll(/<(\/?)([\w:-]+)([^>]*)>/g)) {
+            if (m[1]) { stack.pop(); continue; }
+            const attrs = Object.fromEntries([...m[3].matchAll(/([\w:-]+)="([^"]*)"/g)].map(a => [a[1], a[2]]));
+            const ownOpacity = Number(attrs.opacity == null ? (attrs.style || '').match(/(?:^|;)opacity:([\d.]+)/)?.[1] ?? 1 : attrs.opacity);
+            const parent = stack[stack.length - 1];
+            const item = { tag: m[2], attrs, opacity: ownOpacity * (parent ? parent.opacity : 1),
+                parts: [...(parent ? parent.parts : []), ...(attrs['data-figpart'] ? [attrs['data-figpart'].split(':').pop()] : [])],
+                transforms: [...(parent ? parent.transforms : []), ...(attrs.transform ? [attrs.transform] : [])] };
+            if (item.tag === 'text') item.text = svg.slice(m.index + m[0].length).split('</text>')[0];
+            if (['text', 'line', 'rect', 'path', 'circle'].includes(item.tag)) drawn.push(item);
+            if (!/\/\s*$/.test(m[3])) stack.push(item);
+        }
+        return drawn;
+    };
+    const render = (tool, p, at) => scan(F.render(tool, { ...p, at }, { id: 'motion' }));
+    const visible = (items, part) => items.filter(v => v.parts.includes(part) && v.opacity > 0.99);
+    const text = (items, part) => visible(items, part).filter(v => v.tag === 'text').map(v => v.text).join(' ');
+    const end = (tool, p) => F.families[tool].animate.end({ ...p, at: 0 });
+    // The measured legs, not a schematic label, obey tan² θ = 1/3, 1, 3.
+    for (const [angle, squaredRatio] of [[30, 1/3], [45, 1], [60, 3]]) {
+        const p = { fn: 'sin', angle }, items = render('trig_value', p, end('trig_value', p));
+        const side = part => items.find(v => v.tag === 'line' && v.parts.includes('triangle') && v.parts.includes(part));
+        const a = side('adjacent').attrs, o = side('opposite').attrs;
+        const width = Number(a.x2) - Number(a.x1), height = Number(o.y1) - Number(o.y2);
+        ok(Math.abs(height * height / (width * width) - squaredRatio) < 0.003, `trig ${angle}: drawn legs in proportion`);
+        ok(items.some(v => v.tag === 'circle' && v.attrs.pathLength === '360' && v.parts.includes('point')), `trig ${angle}: swept angle arc`);
+    }
+    const trigCases = [{ fn: 'cos', angle: 135 }, { fn: 'sin', angle: 60 }, { fn: 'asin', value: '1/2' },
+        { fn: 'acos', value: '-1/2' }, { fn: 'atan', value: '-sqrt3' }, { fn: 'sin', angle: 0 }, { fn: 'cos', angle: 90 }];
+    for (const p of trigCases) {
+        const finish = end('trig_value', p), final = render('trig_value', p, finish);
+        ok(text(final, 'answer').includes(F.compute('trig_value', p).answer.replace(/sqrt/g, '√').replace(/^-/, '−')), `trig ${JSON.stringify(p)}: answer visible at advertised end`);
+        ok(!text(render('trig_value', p, 0), 'answer'), `trig ${JSON.stringify(p)}: answer waits for working`);
+        const defaultFrame = scan(F.render('trig_value', p, { id: 'motion' }));
+        ok(text(defaultFrame, 'answer') === text(final, 'answer'), 'trig default frame is completed');
+        for (let at = 0; at <= finish; at += 0.2) {
+            const svg = F.render('trig_value', { ...p, at }, { id: 'motion' });
+            ok(!/NaN|undefined|Infinity/.test(svg), `trig ${JSON.stringify(p)} at ${at}: finite`);
+        }
+        const writing = render('trig_value', p, 4.8);
+        ok(writing.some(v => v.tag === 'line' && v.parts.includes('triangle') && /#7C3AED/.test(v.attrs.style) && Number(v.attrs['stroke-width']) >= 6), 'trig ratio: used side lights up');
+        ok(final.every(v => v.parts.length), 'trig: every drawn primitive belongs to a part');
+        ok(final.filter(v => v.tag === 'text').every(v => v.attrs.textLength && v.attrs.lengthAdjust === 'spacingAndGlyphs'), 'trig: every text has a fixed slot');
+    }
+    const circle = render('trig_value', { fn: 'cos', angle: 135 }, 8);
+    ok(visible(circle, 'circle').some(v => v.tag === 'circle'), 'cos 135: actual unit circle');
+    ok(text(circle, 'quadrant').includes('II · x −, y + · cos is negative'), 'cos 135: quadrant supplies the sign');
+    const rotations = at => render('trig_value', { fn: 'cos', angle: 135 }, at).find(v => v.tag === 'line' && v.parts.includes('point')).transforms.join(' ');
+    ok(rotations(0.5) !== rotations(1.3) && rotations(1.3) !== rotations(2.1), 'trig: radius and point move during the sweep');
+    ok(text(render('trig_value', { fn: 'asin', value: '1/2' }, 1), 'value').includes('1/2')
+        && text(render('trig_value', { fn: 'asin', value: '1/2' }, 1), 'angle').includes('θ = ?'), 'inverse: mark the known value before reading the angle');
+    const conversions = [
+        [{ value: '72', from: 'km/h', to: 'm/s' }, '72 × 1000 ÷ 3600 = 20', '20 m/s'],
+        [{ value: '3', from: 'year', to: 's' }, '3 × 365 × 24 × 60 × 60 = 94,608,000', '94,608,000 s'],
+        [{ value: '1', from: 's', to: 'year' }, '1 ÷ 60 ÷ 60 ÷ 24 ÷ 365 = 1/31,536,000', '1/31,536,000 year'],
+        [{ value: '10', from: 'm/s', to: 'km/h' }, '10 ÷ 1000 × 3600 = 36', '36 km/h'],
+        [{ value: '0.123456', from: 'm', to: 'm' }, '0.123456 = 0.123456', '0.123456 m'],
+        [{ value: '-2.5', from: 'h', to: 'min' }, '-2.5 × 60 = -150', '-150 min'],
+        [{ value: '9007199254740993', from: 'km', to: 'm' }, '9007199254740993 × 1000 = 9,007,199,254,740,993,000', '9,007,199,254,740,993,000 m'],
+        [{ value: '0', from: 'year', to: 's' }, '0 × 365 × 24 × 60 × 60 = 0', '0 s']
+    ];
+    for (const [p, arithmetic, answer] of conversions) {
+        const finish = end('unit_convert', p), final = render('unit_convert', p, finish);
+        ok(text(final, 'arithmetic').endsWith(arithmetic), `units ${p.from} → ${p.to}: exact arithmetic line ${arithmetic}`);
+        ok(text(final, 'answer').includes(answer), `units ${p.from} → ${p.to}: answer visible at advertised end`);
+        ok(!text(render('unit_convert', p, 0), 'answer'), 'units: answer follows working');
+        ok(final.every(v => v.parts.length), 'units: every drawn primitive belongs to a part');
+        ok(final.filter(v => v.tag === 'text').every(v => v.attrs.textLength && v.attrs.lengthAdjust === 'spacingAndGlyphs'), 'units: every text has a fixed slot');
+        for (let at = 0; at <= finish; at += 0.2) ok(!/NaN|undefined|Infinity/.test(F.render('unit_convert', { ...p, at }, { id: 'motion' })), `units ${p.from} → ${p.to} at ${at}: finite`);
+    }
+    const speed = conversions[0][0];
+    const before = render('unit_convert', speed, 1.6), pairing = render('unit_convert', speed, 1.9);
+    ok(!before.some(v => v.parts.includes('cancellation')), 'units: no cancellation until factor arrives');
+    const strikes = pairing.filter(v => v.tag === 'line' && v.parts.includes('cancellation'));
+    const links = pairing.filter(v => v.tag === 'path' && v.parts.includes('cancellation'));
+    ok(strikes.length === 2 && links.length === 1 && strikes.every(v => v.opacity === links[0].opacity), 'units: both matching unit strikes and link appear together');
+    const finalSpeed = render('unit_convert', speed, end('unit_convert', speed));
+    ok(finalSpeed.filter(v => v.tag === 'line' && v.parts.includes('cancellation')).length === 4, 'speed: both km and denominator h cancel in pairs');
+    const factorX = at => render('unit_convert', speed, at).find(v => v.tag === 'text' && v.parts.includes('factor')).transforms.join(' ');
+    ok(factorX(1) !== factorX(1.3) && factorX(1.3) !== factorX(1.6), 'units: factor glides into its fixed slot');
+    const collapseAt = end('unit_convert', speed) - 3.8;
+    const movingNumber = at => render('unit_convert', speed, at).find(v => v.tag === 'text' && v.parts.includes('arithmetic') && v.text === '72');
+    ok(Number(movingNumber(collapseAt + 0.3).attrs.y) < Number(movingNumber(collapseAt + 0.9).attrs.y), 'units: numbers move from factors to the arithmetic line');
+    for (const tool of ['trig_value', 'unit_convert']) {
+        const p = tool === 'trig_value' ? trigCases[0] : speed, family = F.families[tool];
+        const declared = String(family.parts).split(',').map(v => v.trim());
+        ok(family.animate.param === 'at' && family.animate.scroll === true, `${tool}: keeps scroll animation`);
+        ok(render(tool, p, end(tool, p)).every(v => v.parts.every(part => declared.includes(part))), `${tool}: all drawn parts are declared`);
+    }
+}
+
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
