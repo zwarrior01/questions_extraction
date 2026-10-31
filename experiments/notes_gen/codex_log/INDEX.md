@@ -11,3 +11,4 @@
 | 2026-10-31 | chem12_ch1 | round 3 (wording) | Codex | b666b53 (impl 281ea9a) | checker 0 problems; ready for owner review, not merged, not published |
 | 2026-10-31 | chem12_ch1 | published | Claude | DB chapter_notes v2 (from b666b53) | 7 notes published as version 2; version 1 rows deleted at the owner's request; branch not merged to main |
 | 2026-10-31 | chem11_ch3 | rework task | Claude | see git log | baseline dumped from Supabase to Git; waiting for Codex |
+| 2026-10-31 | chem11_ch3 | rework | Codex | d08e532 (impl 102a961) | pass; published v2 for 3.2, 3.5-3.7; merged to main |

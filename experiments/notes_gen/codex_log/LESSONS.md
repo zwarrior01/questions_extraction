@@ -25,3 +25,5 @@
 14. Owner decision 2026-10-31: do not review each chapter by hand. A chapter is published when the checker reports 0 problems,
     scope is clean, and the example numbers and answers match the source text (script). Old note versions are deleted on
     publish (owner's choice), so the Git branch is the only history: merge the Codex branch to main.
+15. (positive) Chapter 3 passed on its first rework round, with the lessons and the Solutions reviews named in the task.
+    -> Every new task file lists LESSONS.md and the previous reviews as required reading.
