@@ -9,4 +9,8 @@ the figure, ticks the entry and pushes to `main`. Format:
 
 ## Open
 
+- [ ] 74482fa9-7501-42fb-b013-6ca5ea25bb09 maths (powers of ten and units): animate scientific-notation scaling in the oxygen ppm calculation and Examples 1.4, 1.11 and 1.13, including unit conversion. Scaled integer long division is animated; powers, unit labels and rounding remain written. No logarithm or root calculation occurs in these examples.
+- [ ] 74482fa9-7501-42fb-b013-6ca5ea25bb09 maths (decimal addition/subtraction): animate total moles and complementary mole fractions (1.1), pressure differences and sums (1.5–1.6), temperature changes (1.7–1.9), and $1-i$ / $i-1$ / $1-\alpha$ (1.12–1.13). These decimal additions/subtractions currently remain written beside the animated products, quotients and symbolic rearrangements.
+- [ ] 74482fa9-7501-42fb-b013-6ca5ea25bb09 equation_steps (decimal parsing): `0.52 × 0.1` is parsed as factors `0.520` and `1`, giving `0.52`; `0.125/0.450` makes no moves. The parser removes multiplication signs before tokenising. The builders use scaled integer long division and `double_line` with the source operands instead. Please preserve boundaries between numeric factors and support decimal fraction cancellation before using this engine for direct decimal arithmetic.
+
 ## Done

@@ -1,0 +1,2165 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "74482fa9-1.6",
+ "status": "draft",
+ "generated_on": "2026-10-30",
+ "reading_level": "class12-neet",
+ "language": "en",
+ "source": "NCERT Chemistry Class 12, Chapter 1 (Solutions), Section 1.6",
+ "chapter": {
+  "id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+  "number": 1,
+  "name": "Solutions",
+  "subject": "Chemistry",
+  "class": 12,
+  "unit": null
+ },
+ "topic": {
+  "id": "bc8894f4-438d-4184-a876-e2e2eeb9127d",
+  "number": "1.6",
+  "name": "Colligative Properties and Determination of Molar Mass"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "relative-lowering-of-vapour-pressure-particle-number": {
+   "label": "Four colligative properties",
+   "block": "colligative",
+   "tip": "Compare particle amount relative to the solvent."
+  },
+  "relative-lowering-of-vapour-pressure-relative": {
+   "label": "Relative pressure lowering",
+   "block": "relative-derivation",
+   "tip": "Divide pressure lowering by the pure-solvent pressure."
+  },
+  "relative-lowering-of-vapour-pressure-dilute": {
+   "label": "Exact versus dilute mole fraction",
+   "block": "relative-mass",
+   "tip": "Dropping solute moles requires $n_2\\ll n_1$."
+  },
+  "elevation-of-boiling-point-reason": {
+   "label": "Why boiling temperature rises",
+   "block": "boiling-reason",
+   "tip": "More heating is needed to reach the same external pressure."
+  },
+  "elevation-of-boiling-point-law": {
+   "label": "Boiling elevation and molality",
+   "block": "boiling-law",
+   "tip": "Use the solvent constant and molality."
+  },
+  "elevation-of-boiling-point-mass": {
+   "label": "Molar mass from boiling elevation",
+   "block": "boiling-molar-mass",
+   "tip": "Use solvent mass, with the correct gram-to-kilogram conversion."
+  },
+  "depression-of-freezing-point-equilibrium": {
+   "label": "Freezing equilibrium",
+   "block": "freezing-reason",
+   "tip": "Lower liquid vapour pressure shifts the solid–liquid match to a lower temperature."
+  },
+  "depression-of-freezing-point-mass": {
+   "label": "Molar mass from freezing depression",
+   "block": "freezing-molar-mass",
+   "tip": "Use the positive depression $T_f^0-T_f$."
+  },
+  "depression-of-freezing-point-constants": {
+   "label": "Solvent constants",
+   "block": "solvent-constants",
+   "tip": "Use kelvin and compatible phase-change enthalpy units."
+  },
+  "depression-of-freezing-point-calculation": {
+   "label": "Freezing calculation",
+   "block": "example-1-10",
+   "tip": "Keep solvent grams in the denominator and include the factor 1000."
+  },
+  "osmosis-and-osmotic-pressure-flow": {
+   "label": "Semipermeable membrane and flow",
+   "block": "thistle-experiment",
+   "tip": "The membrane passes solvent while hindering solute."
+  },
+  "osmosis-and-osmotic-pressure-pressure": {
+   "label": "Pressure needed to stop osmosis",
+   "block": "osmotic-pressure",
+   "tip": "Apply the excess pressure on the solution side."
+  },
+  "osmosis-and-osmotic-pressure-mass": {
+   "label": "Molar mass from osmotic pressure",
+   "block": "osmotic-mass",
+   "tip": "Use solution volume, absolute temperature and compatible units."
+  },
+  "osmosis-and-osmotic-pressure-tonicity": {
+   "label": "Tonicity and water movement",
+   "block": "tonicity",
+   "tip": "Hypertonic surroundings draw water out; hypotonic surroundings draw water in."
+  },
+  "reverse-osmosis-and-water-purification-threshold": {
+   "label": "Pressure threshold",
+   "block": "reverse-definition",
+   "tip": "Applied excess pressure must be greater than osmotic pressure."
+  },
+  "reverse-osmosis-and-water-purification-purification": {
+   "label": "Membrane water purification",
+   "block": "purification",
+   "tip": "Water passes preferentially while ions and impurities are restricted."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "relative-lowering-of-vapour-pressure",
+   "id": "6bfa6d94-0713-4c82-98e7-4ea17df44a2b",
+   "name": "Relative Lowering of Vapour Pressure",
+   "blocks": [
+    {
+     "id": "colligative",
+     "type": "definition",
+     "level": "core",
+     "term": "Colligative properties",
+     "text": "Colligative properties depend on the number of dissolved particles relative to the amount of solvent, rather than on the chemical identity of the solute.",
+     "quick": "Colligative properties depend on dissolved particle number relative to solvent amount.",
+     "concepts": [
+      "relative-lowering-of-vapour-pressure-particle-number"
+     ]
+    },
+    {
+     "id": "four-properties",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Relative lowering of vapour pressure.",
+      "Depression of freezing point.",
+      "Elevation of boiling point.",
+      "Osmotic pressure."
+     ],
+     "title": "The four colligative properties"
+    },
+    {
+     "id": "relative-start",
+     "type": "para",
+     "level": "core",
+     "text": "For a binary solution with a nonvolatile solute, only the solvent contributes vapour pressure. Raoult’s law gives $p_1=x_1p_1^0$. The difference between pure-solvent and solution pressures is the lowering $\\Delta p_1=p_1^0-p_1$."
+    },
+    {
+     "id": "relative-derivation",
+     "type": "derivation",
+     "level": "core",
+     "title": "Relative lowering of vapour pressure",
+     "given": "Use the solvent label 1 and solute label 2.",
+     "steps": [
+      {
+       "latex": "\\Delta p_1=p_1^0-p_1=p_1^0(1-x_1)",
+       "why": "Substitute Raoult’s law for solution pressure."
+      },
+      {
+       "latex": "\\Delta p_1=p_1^0x_2",
+       "why": "In a binary solution, the mole fractions sum to one."
+      },
+      {
+       "latex": "\\frac{p_1^0-p_1}{p_1^0}=x_2=\\frac{n_2}{n_1+n_2}",
+       "why": "Divide by the pure-solvent pressure and express mole fraction using moles."
+      }
+     ],
+     "result": "\\frac{p_1^0-p_1}{p_1^0}=x_2",
+     "quick": "For a binary nonvolatile-solute solution, relative pressure lowering equals solute mole fraction.",
+     "concepts": [
+      "relative-lowering-of-vapour-pressure-relative"
+     ]
+    },
+    {
+     "id": "multiple-solutes",
+     "type": "para",
+     "level": "core",
+     "text": "With several nonvolatile solutes, the sum of their mole fractions gives the relative lowering. The particle amounts add because all of these solutes reduce the solvent fraction."
+    },
+    {
+     "id": "relative-mass",
+     "type": "derivation",
+     "level": "core",
+     "title": "Molar mass from dilute vapour-pressure lowering",
+     "given": "Let $w_1,w_2$ be solvent and solute masses; $M_1,M_2$ their molar masses. Assume $n_2\\ll n_1$.",
+     "steps": [
+      {
+       "latex": "\\frac{n_2}{n_1+n_2}\\approx\\frac{n_2}{n_1}",
+       "why": "Neglect solute moles only for a dilute solution."
+      },
+      {
+       "latex": "\\frac{p_1^0-p_1}{p_1^0}\\approx\\frac{w_2/M_2}{w_1/M_1}=\\frac{w_2M_1}{M_2w_1}",
+       "why": "Replace each mole amount by mass divided by molar mass."
+      },
+      {
+       "latex": "M_2\\approx\\frac{w_2M_1p_1^0}{w_1(p_1^0-p_1)}",
+       "why": "Rearrange to obtain solute molar mass."
+      }
+     ],
+     "result": "M_2\\approx\\frac{w_2M_1p_1^0}{w_1\\Delta p_1}",
+     "quick": "Use the dilute approximation only when solute moles are much smaller than solvent moles.",
+     "concepts": [
+      "relative-lowering-of-vapour-pressure-dilute"
+     ]
+    },
+    {
+     "id": "example-1-6",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.6: 0.5 g nonvolatile nonelectrolyte in 39.0 g benzene lowers vapour pressure from 0.850 to 0.845 bar. Benzene molar mass is $78\\,\\mathrm{g\\,mol^{-1}}$. Find solute molar mass using the dilute relation.",
+     "steps": [
+      "$\\Delta p_1=0.850-0.845=0.005\\,\\mathrm{bar}$.",
+      "Multiply numerator and denominator by 1000 so the divisor is a whole number: $\\dfrac{\\Delta p_1}{p_1^0}=\\dfrac{0.005}{0.850}=\\dfrac{5}{850}\\approx0.00588$.",
+      "$0.5\\times78=39$.",
+      "$39\\times0.850=33.15$.",
+      "$39\\times0.005=0.195$.",
+      "Let $s=w_1$, $d=\\Delta p_1$, $w=w_2$, $m=M_1$ and $p=p_1^0$. The mass relation $Msd=wmp$ gives $M=\\dfrac{wmp}{sd}$.",
+      "Multiply numerator and denominator by 1000 so the divisor is a whole number: $M_2=\\dfrac{33.15}{0.195}=\\dfrac{33150}{195}=170\\,\\mathrm{g\\,mol^{-1}}$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q006",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-6"
+      },
+      "meta": {
+       "title": "Example 1 6",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.6: 0.5 g nonvolatile nonelectrolyte in 39.0 g benzene lowers vapour pressure from 0.850 to 0.845 bar. Benzene molar mass is $78\\,\\mathrm{g\\,mol^{-1}}$. Find solute molar mass using the dilute relation."
+       ],
+       "answer": null
+      },
+      "ask": "Find solute molar mass.",
+      "steps": [
+       {
+        "title": "Calculate the pressure lowering",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\Delta p_1=0.850-0.845=0.005\\,\\mathrm{bar}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Divide by pure-solvent pressure",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply numerator and denominator by 1000 so the divisor is a whole number: $\\dfrac{\\Delta p_1}{p_1^0}=\\dfrac{0.005}{0.850}=\\dfrac{5}{850}\\approx0.00588$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            5,
+            850
+           ],
+           "places": 6,
+           "in": "5",
+           "out": "$0.00588$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply solute mass by solvent molar mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$0.5\\times78=39$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 0.5,
+            "target": 78,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "0.5",
+           "out": "$39$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply by pure-solvent pressure",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$39\\times0.850=33.15$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 39,
+            "target": 0.85,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "0.850",
+           "out": "$33.15$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply solvent mass by pressure lowering",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$39\\times0.005=0.195$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 39,
+            "target": 0.005,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "0.005",
+           "out": "$0.195$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Use the dilute molar-mass relation",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Let $s=w_1$, $d=\\Delta p_1$, $w=w_2$, $m=M_1$ and $p=p_1^0$. The mass relation $Msd=wmp$ gives $M=\\dfrac{wmp}{sd}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "Msd = wmp",
+           "solve": "M",
+           "in": "0.5",
+           "out": "$M=\\dfrac{wmp}{sd}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply numerator and denominator by 1000 so the divisor is a whole number: $M_2=\\dfrac{33.15}{0.195}=\\dfrac{33150}{195}=170\\,\\mathrm{g\\,mol^{-1}}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            33150,
+            195
+           ],
+           "places": 6,
+           "in": "33150",
+           "out": "$170$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$M_2=0.5(78)(0.850)/[39.0(0.005)]=170\\,\\mathrm{g\\,mol^{-1}}$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "0286be9ca8bbb622864ba1ef2a778174",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "exact-dilute",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Relation",
+      "Expression",
+      "Condition"
+     ],
+     "rows": [
+      [
+       "Exact mole fraction",
+       "$n_2/(n_1+n_2)$",
+       "Binary solution obeying Raoult’s law"
+      ],
+      [
+       "Dilute approximation",
+       "$n_2/n_1$",
+       "$n_2\\ll n_1$"
+      ],
+      [
+       "Mass form",
+       "$w_2M_1/(M_2w_1)$",
+       "Same dilute approximation"
+      ]
+     ],
+     "title": "Do not drop solute moles without the dilute assumption"
+    },
+    {
+     "id": "check-relative",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-relative-q1",
+       "q": "For a binary nonvolatile-solute solution obeying Raoult’s law, relative lowering equals",
+       "options": [
+        "Solute mole fraction",
+        "Solute mass fraction",
+        "Solvent mole fraction",
+        "Pure-solvent pressure"
+       ],
+       "answer": 0,
+       "why": "Subtracting $p_1=x_1p_1^0$ from $p_1^0$ gives the relative lowering $1-x_1=x_2$."
+      },
+      {
+       "id": "check-relative-q2",
+       "q": "When may $n_2/(n_1+n_2)$ be replaced by $n_2/n_1$?",
+       "options": [
+        "When $n_2\\ll n_1$",
+        "Whenever the solute is a solid",
+        "Only when both liquids are volatile",
+        "When solute and solvent masses are equal"
+       ],
+       "answer": 0,
+       "why": "The solute mole amount must be negligible in the denominator."
+      }
+     ],
+     "explain": {
+      "prompt": "Derive the relative lowering and its dilute molar-mass relation.",
+      "key_points": [
+       "Start from $p_1=x_1p_1^0$ and subtract from pure-solvent pressure.",
+       "Divide by $p_1^0$ to obtain $x_2=n_2/(n_1+n_2)$.",
+       "For a dilute solution, replace the denominator by $n_1$.",
+       "Use $n=w/M$ to relate lowering to solute molar mass."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "elevation-of-boiling-point",
+   "id": "56b8f94c-424c-4f3a-87ee-bff427a7dd83",
+   "name": "Elevation of Boiling Point",
+   "blocks": [
+    {
+     "id": "boiling-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "{{chem12-01-fig-1-7.delta|Elevation of boiling point}}",
+     "text": "The {{chem12-01-fig-1-7.delta|elevation of boiling point}} is the {{chem12-01-fig-1-7.solution|boiling temperature of the solution}} minus that of the {{chem12-01-fig-1-7.solvent|pure solvent}} at the same external pressure.",
+     "latex": "\\Delta T_b=T_b-T_b^0",
+     "quick": "Boiling elevation is $T_b-T_b^0$ at the same external pressure."
+    },
+    {
+     "id": "boiling-reason",
+     "type": "para",
+     "level": "core",
+     "text": "A liquid boils when its vapour pressure reaches external pressure. Pure water reaches 1.013 bar at 373.15 K. The {{chem12-01-fig-1-7.solution|solution vapour pressure}} is lower than the {{chem12-01-fig-1-7.solvent|pure-solvent vapour pressure}} at the same temperature, so more heating is needed. The resulting {{chem12-01-fig-1-7.delta|boiling-point elevation}} is positive.",
+     "concepts": [
+      "elevation-of-boiling-point-reason"
+     ]
+    },
+    {
+     "id": "blk-chem12-01-fig-1-7",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-7",
+     "tool": "raoult",
+     "params": {
+      "view": "boiling",
+      "molality": 1
+     },
+     "caption": "Slide molality and compare the boiling temperatures where each vapour-pressure curve reaches one atmosphere. Tap water, benzene or cyclohexane to compare solvent constants."
+    },
+    {
+     "id": "boiling-law",
+     "type": "formula",
+     "level": "core",
+     "name": "Molal boiling-point elevation",
+     "latex": "\\Delta T_b=K_bm",
+     "where": [
+      [
+       "$K_b$",
+       "Molal elevation or ebullioscopic constant, in $\\mathrm{K\\,kg\\,mol^{-1}}$"
+      ],
+      [
+       "$m$",
+       "Molality in $\\mathrm{mol\\,kg^{-1}}$"
+      ]
+     ],
+     "quick": "For dilute solutions, boiling elevation is proportional to molality.",
+     "concepts": [
+      "elevation-of-boiling-point-law"
+     ]
+    },
+    {
+     "id": "boiling-molar-mass",
+     "type": "derivation",
+     "level": "core",
+     "title": "Molar mass from boiling elevation",
+     "given": "Use solute mass $w_2$ and solvent mass $w_1$, both in grams.",
+     "steps": [
+      {
+       "latex": "m=\\frac{w_2/M_2}{w_1/1000}=\\frac{1000w_2}{M_2w_1}",
+       "why": "Convert solvent mass from grams to kilograms."
+      },
+      {
+       "latex": "\\Delta T_b=\\frac{1000K_bw_2}{M_2w_1}",
+       "why": "Substitute molality into the elevation relation."
+      },
+      {
+       "latex": "M_2=\\frac{1000K_bw_2}{\\Delta T_bw_1}",
+       "why": "Rearrange for solute molar mass."
+      }
+     ],
+     "result": "M_2=\\frac{1000K_bw_2}{\\Delta T_bw_1}",
+     "quick": "The factor 1000 converts solvent grams to kilograms.",
+     "concepts": [
+      "elevation-of-boiling-point-mass"
+     ]
+    },
+    {
+     "id": "example-1-7",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.7: 18 g glucose of molar mass $180\\,\\mathrm{g\\,mol^{-1}}$ dissolves in one kilogram of water. Use $K_b=0.52\\,\\mathrm{K\\,kg\\,mol^{-1}}$ and a pure-water boiling point of 373.15 K at 1.013 bar.",
+     "steps": [
+      "$n=\\dfrac{18}{180}=0.1\\,\\mathrm{mol}$.",
+      "$m=\\dfrac{0.1}{1}=0.1\\,\\mathrm{mol\\,kg^{-1}}$.",
+      "$\\Delta T_b=0.52\\times0.1=0.052\\,\\mathrm K$.",
+      "$T_b=373.15+0.052=373.202\\,\\mathrm K$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q007",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-7"
+      },
+      "meta": {
+       "title": "Example 1 7",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.7: 18 g glucose of molar mass $180\\,\\mathrm{g\\,mol^{-1}}$ dissolves in one kilogram of water. Use $K_b=0.52\\,\\mathrm{K\\,kg\\,mol^{-1}}$ and a pure-water boiling point of 373.15 K at 1.013 bar."
+       ],
+       "answer": null
+      },
+      "ask": "Find the solution boiling point.",
+      "steps": [
+       {
+        "title": "Find glucose moles and molality",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$n=\\dfrac{18}{180}=0.1\\,\\mathrm{mol}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            18,
+            180
+           ],
+           "places": 6,
+           "in": "18",
+           "out": "$0.1$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$m=\\dfrac{0.1}{1}=0.1\\,\\mathrm{mol\\,kg^{-1}}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find boiling elevation",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\Delta T_b=0.52\\times0.1=0.052\\,\\mathrm K$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 0.52,
+            "target": 0.1,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "0.1",
+           "out": "$0.052$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find the solution boiling temperature",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$T_b=373.15+0.052=373.202\\,\\mathrm K$."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$T_b=373.15+0.052=373.202\\,\\mathrm K$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "15885aebf912a5cb29b9f9358c3d53cd",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "example-1-8",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.8: 1.80 g nonvolatile solute in 90 g benzene raises boiling temperature from 353.23 to 354.11 K. Use $K_b=2.53\\,\\mathrm{K\\,kg\\,mol^{-1}}$.",
+     "steps": [
+      "$\\Delta T_b=354.11-353.23=0.88\\,\\mathrm K$.",
+      "Write $D=\\Delta T_b$, $k=K_b$, $w=w_2$ and $s=w_1$. From $DMs=1000kw$, obtain $M=\\dfrac{1000kw}{Ds}$.",
+      "$2.53\\times1000=2530$.",
+      "$2530\\times1.80=4554$.",
+      "$0.88\\times90=79.2$.",
+      "Multiply numerator and denominator by 10 so the divisor is a whole number: $M_2=\\dfrac{4554}{79.2}=\\dfrac{45540}{792}=57.5\\,\\mathrm{g\\,mol^{-1}}$.",
+      "To the stated precision, $M_2\\approx58\\,\\mathrm{g\\,mol^{-1}}$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q008",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-8"
+      },
+      "meta": {
+       "title": "Example 1 8",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.8: 1.80 g nonvolatile solute in 90 g benzene raises boiling temperature from 353.23 to 354.11 K. Use $K_b=2.53\\,\\mathrm{K\\,kg\\,mol^{-1}}$."
+       ],
+       "answer": null
+      },
+      "ask": "Find solute molar mass.",
+      "steps": [
+       {
+        "title": "Find the temperature elevation",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\Delta T_b=354.11-353.23=0.88\\,\\mathrm K$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Isolate molar mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Write $D=\\Delta T_b$, $k=K_b$, $w=w_2$ and $s=w_1$. From $DMs=1000kw$, obtain $M=\\dfrac{1000kw}{Ds}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "DMs = 1000kw",
+           "solve": "M",
+           "in": "1000",
+           "out": "$M=\\dfrac{1000kw}{Ds}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Include the gram-to-kilogram factor",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2.53\\times1000=2530$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 2.53,
+            "target": 1000,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "2.53",
+           "out": "$2530$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Include the solute mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2530\\times1.80=4554$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 2530,
+            "target": 1.8,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "1.80",
+           "out": "$4554$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply elevation by solvent mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$0.88\\times90=79.2$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 0.88,
+            "target": 90,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "90",
+           "out": "$79.2$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find solute molar mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply numerator and denominator by 10 so the divisor is a whole number: $M_2=\\dfrac{4554}{79.2}=\\dfrac{45540}{792}=57.5\\,\\mathrm{g\\,mol^{-1}}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            45540,
+            792
+           ],
+           "places": 6,
+           "in": "45540",
+           "out": "$57.5$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "To the stated precision, $M_2\\approx58\\,\\mathrm{g\\,mol^{-1}}$."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$M_2=1000(2.53)(1.80)/(0.88\\times90)=57.5\\approx58\\,\\mathrm{g\\,mol^{-1}}$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "78ecce3899259e0696bb061343c0f4ec",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "boiling-method",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Keep external pressure the same for pure-solvent and {{chem12-01-fig-1-7.solution|solution}} boiling temperatures.",
+      "Find the positive difference $T_b-T_b^0$.",
+      "Use the {{chem12-01-fig-1-7.solvent|solvent}}’s $K_b$ and molality; if determining molar mass, use solvent mass in the denominator."
+     ],
+     "title": "Use boiling elevation correctly"
+    },
+    {
+     "id": "check-boiling",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-boiling-q1",
+       "q": "Why does a nonvolatile solute raise boiling temperature?",
+       "options": [
+        "It raises vapour pressure at each temperature",
+        "It makes the external pressure vanish",
+        "It changes solvent mass into volume",
+        "It lowers vapour pressure, requiring more heating to reach external pressure"
+       ],
+       "answer": 3,
+       "why": "Boiling requires vapour pressure to equal external pressure."
+      },
+      {
+       "id": "check-boiling-q2",
+       "q": "Which mass enters the denominator in the gram-mass boiling relation?",
+       "options": [
+        "Total solution mass",
+        "Solute mass only",
+        "Solvent mass",
+        "Mass of the vapour"
+       ],
+       "answer": 2,
+       "why": "Molality is defined using kilograms of solvent."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain boiling-point elevation and how it gives molar mass.",
+      "key_points": [
+       "Boiling occurs when vapour pressure equals external pressure.",
+       "A nonvolatile solute lowers vapour pressure, so the solution boils at a higher temperature.",
+       "For dilute solutions, $\\Delta T_b=K_bm$.",
+       "Substituting gram masses into molality gives $M_2=1000K_bw_2/(\\Delta T_bw_1)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "depression-of-freezing-point",
+   "id": "6cacda83-f101-4c82-8a8a-eb60521f1a8d",
+   "name": "Depression of Freezing Point",
+   "blocks": [
+    {
+     "id": "freezing-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "{{chem12-01-fig-1-8.delta|Depression of freezing point}}",
+     "text": "The {{chem12-01-fig-1-8.delta|depression of freezing point}} is the {{chem12-01-fig-1-8.solvent|freezing temperature of the pure solvent}} minus that of the {{chem12-01-fig-1-8.solution|solution}}.",
+     "latex": "\\Delta T_f=T_f^0-T_f",
+     "quick": "Freezing depression is $T_f^0-T_f$, a positive temperature difference."
+    },
+    {
+     "id": "freezing-reason",
+     "type": "para",
+     "level": "core",
+     "text": "Freezing occurs when solid and liquid solvent are in dynamic equilibrium, equivalently when their vapour pressures match. The {{chem12-01-fig-1-8.solution|solution’s liquid-phase vapour pressure}} is below the {{chem12-01-fig-1-8.solvent|pure liquid solvent’s vapour pressure}}. Its intersection with the solid-solvent pressure therefore occurs at a lower temperature. The {{chem12-01-fig-1-8.delta|freezing-point depression}} measures this fall.",
+     "concepts": [
+      "depression-of-freezing-point-equilibrium"
+     ]
+    },
+    {
+     "id": "blk-chem12-01-fig-1-8",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-8",
+     "tool": "raoult",
+     "params": {
+      "view": "freezing",
+      "molality": 1
+     },
+     "caption": "Slide molality. Follow the lower-temperature intersection with the solid-solvent pressure and compare the freezing depression for different solvents."
+    },
+    {
+     "id": "freezing-law",
+     "type": "formula",
+     "level": "core",
+     "name": "Molal freezing-point depression",
+     "latex": "\\Delta T_f=K_fm",
+     "where": [
+      [
+       "$K_f$",
+       "Molal freezing-point-depression or cryoscopic constant, in $\\mathrm{K\\,kg\\,mol^{-1}}$"
+      ]
+     ],
+     "quick": "For dilute ideal solutions, freezing depression is proportional to molality."
+    },
+    {
+     "id": "freezing-molar-mass",
+     "type": "derivation",
+     "level": "core",
+     "title": "Molar mass from freezing depression",
+     "given": "Use gram masses $w_2$ for solute and $w_1$ for solvent.",
+     "steps": [
+      {
+       "latex": "\\Delta T_f=K_f\\frac{1000w_2}{M_2w_1}",
+       "why": "Substitute the gram-mass expression for molality."
+      },
+      {
+       "latex": "M_2=\\frac{1000K_fw_2}{\\Delta T_fw_1}",
+       "why": "Rearrange to obtain solute molar mass."
+      }
+     ],
+     "result": "M_2=\\frac{1000K_fw_2}{\\Delta T_fw_1}",
+     "quick": "Use the positive freezing depression and solvent mass.",
+     "concepts": [
+      "depression-of-freezing-point-mass"
+     ]
+    },
+    {
+     "id": "solvent-constants",
+     "type": "formula",
+     "level": "core",
+     "name": "Solvent phase-change constants",
+     "latex": "K_f=\\frac{RM_1(T_f^0)^2}{1000\\Delta_{\\rm fus}H},\\qquad K_b=\\frac{RM_1(T_b^0)^2}{1000\\Delta_{\\rm vap}H}",
+     "where": [
+      [
+       "$R$",
+       "Gas constant in compatible units"
+      ],
+      [
+       "$M_1$",
+       "Solvent molar mass in $\\mathrm{g\\,mol^{-1}}$"
+      ],
+      [
+       "$T_f^0,T_b^0$",
+       "Pure-solvent freezing and boiling temperatures in K"
+      ],
+      [
+       "$\\Delta_{\\rm fus}H,\\Delta_{\\rm vap}H$",
+       "Molar enthalpies of fusion and vaporisation"
+      ]
+     ],
+     "quick": "The constants depend on the solvent’s phase-change temperatures, molar mass and enthalpies.",
+     "concepts": [
+      "depression-of-freezing-point-constants"
+     ]
+    },
+    {
+     "id": "solvent-values",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Solvent",
+      "$T_b^0$ / K",
+      "$K_b$",
+      "$T_f^0$ / K",
+      "$K_f$"
+     ],
+     "rows": [
+      [
+       "Water",
+       "373.15",
+       "0.52",
+       "273.0",
+       "1.86"
+      ],
+      [
+       "Ethanol",
+       "351.5",
+       "1.20",
+       "155.7",
+       "1.99"
+      ],
+      [
+       "Cyclohexane",
+       "353.74",
+       "2.79",
+       "279.55",
+       "20.00"
+      ],
+      [
+       "Benzene",
+       "353.3",
+       "2.53",
+       "278.6",
+       "5.12"
+      ],
+      [
+       "Chloroform",
+       "334.4",
+       "3.63",
+       "209.6",
+       "4.79"
+      ],
+      [
+       "Carbon tetrachloride",
+       "350.0",
+       "5.03",
+       "250.5",
+       "31.8"
+      ],
+      [
+       "Carbon disulfide",
+       "319.4",
+       "2.34",
+       "164.2",
+       "3.83"
+      ],
+      [
+       "Diethyl ether",
+       "307.8",
+       "2.02",
+       "156.9",
+       "1.79"
+      ],
+      [
+       "Acetic acid",
+       "391.1",
+       "2.93",
+       "290.0",
+       "3.90"
+      ]
+     ],
+     "title": "Solvent constants",
+     "caption": "Both $K_b$ and $K_f$ have units $\\mathrm{K\\,kg\\,mol^{-1}}$. Values retain the stated precision."
+    },
+    {
+     "id": "example-1-9",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.9: 45 g ethylene glycol of molar mass $62\\,\\mathrm{g\\,mol^{-1}}$ is mixed with 600 g water. Use $K_f=1.86\\,\\mathrm{K\\,kg\\,mol^{-1}}$ and pure-water freezing temperature 273.15 K.",
+     "steps": [
+      "$n=\\dfrac{45}{62}\\approx0.73\\,\\mathrm{mol}$.",
+      "$w_{\\rm water}=\\dfrac{600}{1000}=0.600\\,\\mathrm{kg}$.",
+      "Multiply numerator and denominator by 100 so the divisor is a whole number: $m=\\dfrac{0.73}{0.600}=\\dfrac{73}{60}\\approx1.2\\,\\mathrm{mol\\,kg^{-1}}$.",
+      "$\\Delta T_f=1.86\\times1.2=2.232\\approx2.2\\,\\mathrm K$.",
+      "$T_f=273.15-2.2=270.95\\,\\mathrm K$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q009",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-9"
+      },
+      "meta": {
+       "title": "Example 1 9",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.9: 45 g ethylene glycol of molar mass $62\\,\\mathrm{g\\,mol^{-1}}$ is mixed with 600 g water. Use $K_f=1.86\\,\\mathrm{K\\,kg\\,mol^{-1}}$ and pure-water freezing temperature 273.15 K."
+       ],
+       "answer": null
+      },
+      "ask": "Find the freezing point.",
+      "steps": [
+       {
+        "title": "Convert glycol mass to moles",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$n=\\dfrac{45}{62}\\approx0.73\\,\\mathrm{mol}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            45,
+            62
+           ],
+           "places": 6,
+           "in": "45",
+           "out": "$0.73$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Convert water mass to kilograms",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$w_{\\rm water}=\\dfrac{600}{1000}=0.600\\,\\mathrm{kg}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            600,
+            1000
+           ],
+           "places": 6,
+           "in": "600",
+           "out": "$0.600$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find molality",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply numerator and denominator by 100 so the divisor is a whole number: $m=\\dfrac{0.73}{0.600}=\\dfrac{73}{60}\\approx1.2\\,\\mathrm{mol\\,kg^{-1}}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            73,
+            60
+           ],
+           "places": 6,
+           "in": "73",
+           "out": "$1.2$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate freezing depression",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\Delta T_f=1.86\\times1.2=2.232\\approx2.2\\,\\mathrm K$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 1.86,
+            "target": 1.2,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "1.2",
+           "out": "$2.232$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find the freezing point",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$T_f=273.15-2.2=270.95\\,\\mathrm K$."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$T_f\\approx273.15-2.2=270.95\\,\\mathrm K$, using the rounded depression."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "bfc8bbc1582b0d0efa5308b8e1f04fc3",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "example-1-10",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.10: 1.00 g nonelectrolyte in 50 g benzene gives 0.40 K freezing depression. Use $K_f=5.12\\,\\mathrm{K\\,kg\\,mol^{-1}}$.",
+     "steps": [
+      "Let $D=\\Delta T_f$, $k=K_f$, $w=w_2$ and $s=w_1$. From $DMs=1000kw$, obtain $M=\\dfrac{1000kw}{Ds}$.",
+      "$5.12\\times1000=5120$.",
+      "$0.40\\times50=20$.",
+      "$M_2=\\dfrac{5120\\times1.00}{20}=256\\,\\mathrm{g\\,mol^{-1}}$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q010",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-10"
+      },
+      "meta": {
+       "title": "Example 1 10",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.10: 1.00 g nonelectrolyte in 50 g benzene gives 0.40 K freezing depression. Use $K_f=5.12\\,\\mathrm{K\\,kg\\,mol^{-1}}$."
+       ],
+       "answer": null
+      },
+      "ask": "Find solute molar mass.",
+      "steps": [
+       {
+        "title": "Isolate solute molar mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Let $D=\\Delta T_f$, $k=K_f$, $w=w_2$ and $s=w_1$. From $DMs=1000kw$, obtain $M=\\dfrac{1000kw}{Ds}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "DMs = 1000kw",
+           "solve": "M",
+           "in": "1000",
+           "out": "$M=\\dfrac{1000kw}{Ds}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Include the gram-to-kilogram factor",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$5.12\\times1000=5120$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 5.12,
+            "target": 1000,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "5.12",
+           "out": "$5120$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply depression by solvent mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$0.40\\times50=20$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 0.4,
+            "target": 50,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "50",
+           "out": "$20$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find solute molar mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$M_2=\\dfrac{5120\\times1.00}{20}=256\\,\\mathrm{g\\,mol^{-1}}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            5120,
+            20
+           ],
+           "places": 6,
+           "in": "5120",
+           "out": "$256$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$M_2=1000(5.12)(1.00)/(0.40\\times50)=256\\,\\mathrm{g\\,mol^{-1}}$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "31f927d9f0c35cb2c0a67c5090061785",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     },
+     "concepts": [
+      "depression-of-freezing-point-calculation"
+     ]
+    },
+    {
+     "id": "temperature-sign",
+     "type": "trap",
+     "level": "more",
+     "text": "Using $T_f-T_f^0$ gives a negative freezing change and the wrong sign in the molar-mass formula. Freezing depression is $T_f^0-T_f$; boiling elevation is $T_b-T_b^0$. Both defined magnitudes are positive.",
+     "quick": "Freezing: pure minus solution. Boiling: solution minus pure."
+    },
+    {
+     "id": "check-freezing",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-freezing-q1",
+       "q": "Why does freezing occur at a lower temperature after adding a nonvolatile solute?",
+       "options": [
+        "Solid and liquid can no longer equilibrate",
+        "The lower solution vapour pressure meets the solid pressure at a lower temperature",
+        "The solid must become volatile",
+        "The solution vapour pressure rises"
+       ],
+       "answer": 1,
+       "why": "The equilibrium pressure match shifts to a lower temperature."
+      },
+      {
+       "id": "check-freezing-q2",
+       "q": "Which expression gives a positive freezing depression?",
+       "options": [
+        "$T_f^0-T_f$",
+        "$T_f-T_f^0$",
+        "$T_f+T_f^0$",
+        "$T_b-T_f$"
+       ],
+       "answer": 0,
+       "why": "The pure solvent freezes at a higher temperature than the solution under the stated conditions."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain freezing-point depression and its use for molar mass.",
+      "key_points": [
+       "Freezing requires solid–liquid equilibrium and equal vapour pressures.",
+       "A nonvolatile solute lowers the liquid-solvent vapour pressure and shifts the equality to a lower temperature.",
+       "Define the positive depression as $T_f^0-T_f$.",
+       "Use $\\Delta T_f=K_fm$ and the solvent mass to calculate solute molar mass."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "osmosis-and-osmotic-pressure",
+   "id": "e84cd3ae-9c8a-4767-9bf5-f91c079cb1e3",
+   "name": "Osmosis and Osmotic Pressure",
+   "blocks": [
+    {
+     "id": "osmosis-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Osmosis",
+     "text": "Osmosis is the {{chem12-01-fig-1-9.flow|flow of solvent}} through a {{chem12-01-fig-1-9.membrane|semipermeable membrane}} from pure {{chem12-01-fig-1-10.solvent|solvent}} or a more dilute solution toward a {{chem12-01-fig-1-9.solution|more concentrated solution}}, until equilibrium is reached.",
+     "quick": "Osmosis moves solvent through a semipermeable membrane toward the more concentrated solution."
+    },
+    {
+     "id": "thistle-experiment",
+     "type": "para",
+     "level": "core",
+     "text": "A {{chem12-01-fig-1-9.membrane|semipermeable membrane}} passes {{chem12-01-fig-1-10.solvent|solvent}} while hindering solute. Natural animal or plant membranes and synthetic cellophane can have this property through microscopic pores. The {{chem12-01-fig-1-9.flow|solvent flow}} enters the {{chem12-01-fig-1-9.solution|solution in the thistle funnel}} and raises the {{chem12-01-fig-1-9.column|solution column}}. At equilibrium its hydrostatic pressure balances the osmotic tendency: $\\Pi=h\\rho g$, where $h$ is column height, $\\rho$ is density and $g$ is gravitational acceleration.",
+     "concepts": [
+      "osmosis-and-osmotic-pressure-flow"
+     ]
+    },
+    {
+     "id": "blk-chem12-01-fig-1-9",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-9",
+     "tool": "osmosis",
+     "params": {
+      "view": "thistle",
+      "at": 0
+     },
+     "caption": "Press Play. Follow solvent entering through the membrane and the rising solution column until its hydrostatic pressure balances osmotic pressure."
+    },
+    {
+     "id": "osmotic-pressure",
+     "type": "definition",
+     "level": "core",
+     "term": "Osmotic pressure",
+     "text": "Osmotic pressure is the {{chem12-01-fig-1-10.solution|excess pressure on a solution}} just sufficient to prevent {{chem12-01-fig-1-10.flow|solvent flow}} through a {{chem12-01-fig-1-10.membrane|semipermeable membrane}} into that solution.",
+     "quick": "Osmotic pressure is the excess pressure on solution that just stops osmosis.",
+     "concepts": [
+      "osmosis-and-osmotic-pressure-pressure"
+     ]
+    },
+    {
+     "id": "counterpressure",
+     "type": "para",
+     "level": "core",
+     "text": "Across a {{chem12-01-fig-1-10.membrane|semipermeable membrane}}, {{chem12-01-fig-1-10.solvent|pure solvent}} enters the {{chem12-01-fig-1-10.solution|solution}} when there is insufficient opposing pressure. Applying excess pressure equal to $\\Pi$ on the solution side stops the net {{chem12-01-fig-1-10.flow|solvent flow}}. The pressure is applied to the solution side because it opposes solvent entry there."
+    },
+    {
+     "id": "blk-chem12-01-fig-1-10",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-10",
+     "tool": "osmosis",
+     "params": {
+      "view": "pistons",
+      "applied": 0.6,
+      "at": 0
+     },
+     "caption": "Slide the extra pressure on the solution side and press Play. Below $\\Pi$, solvent enters solution; at $\\Pi$, net flow stops; above $\\Pi$, flow reverses."
+    },
+    {
+     "id": "osmotic-law",
+     "type": "formula",
+     "level": "core",
+     "name": "Dilute-solution osmotic pressure",
+     "latex": "\\Pi=CRT=\\frac{n_2RT}{V}",
+     "where": [
+      [
+       "$C$",
+       "Solute molar concentration"
+      ],
+      [
+       "$n_2$",
+       "Solute mole amount"
+      ],
+      [
+       "$V$",
+       "Solution volume"
+      ],
+      [
+       "$T$",
+       "Absolute temperature"
+      ],
+      [
+       "$R$",
+       "Gas constant in units compatible with pressure and volume"
+      ]
+     ],
+     "quick": "Osmotic pressure measures dissolved particle concentration."
+    },
+    {
+     "id": "osmotic-mass",
+     "type": "derivation",
+     "level": "core",
+     "title": "Molar mass from osmotic pressure",
+     "given": "Use solute mass $w_2$ and solution volume $V$.",
+     "steps": [
+      {
+       "latex": "\\Pi V=n_2RT=\\frac{w_2RT}{M_2}",
+       "why": "Replace solute moles by solute mass divided by molar mass."
+      },
+      {
+       "latex": "M_2=\\frac{w_2RT}{\\Pi V}",
+       "why": "Rearrange for molar mass using compatible units."
+      }
+     ],
+     "result": "M_2=\\frac{w_2RT}{\\Pi V}",
+     "quick": "Use solution volume and absolute temperature in compatible units.",
+     "concepts": [
+      "osmosis-and-osmotic-pressure-mass"
+     ]
+    },
+    {
+     "id": "osmotic-advantages",
+     "type": "para",
+     "level": "core",
+     "text": "Osmotic pressure is appreciable even in very dilute solutions and can be measured at room temperature. It is therefore particularly useful for proteins and polymers, including heat-sensitive biomolecules and poorly soluble polymers. Their molar masses can be determined without requiring large temperature changes."
+    },
+    {
+     "id": "isotonic",
+     "type": "definition",
+     "level": "core",
+     "term": "Isotonic solutions",
+     "text": "Isotonic solutions have equal osmotic pressure at the same temperature and show no net osmosis across a suitable membrane.",
+     "quick": "Isotonic solutions have equal osmotic pressures at the same temperature."
+    },
+    {
+     "id": "tonicity",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Medium relative to blood cells",
+      "Water movement",
+      "Effect"
+     ],
+     "rows": [
+      [
+       "Isotonic comparison: 0.9% mass/volume $NaCl$",
+       "No net osmosis",
+       "No net osmotic size change"
+      ],
+      [
+       "More concentrated saline: hypertonic",
+       "Water leaves cells",
+       "Cells shrink"
+      ],
+      [
+       "Less concentrated saline: hypotonic",
+       "Water enters cells",
+       "Cells swell"
+      ]
+     ],
+     "title": "Tonicity and solvent movement",
+     "concepts": [
+      "osmosis-and-osmotic-pressure-tonicity"
+     ]
+    },
+    {
+     "id": "example-1-11",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.11: 1.26 g protein forms 200 cubic centimetres of solution at 300 K. Osmotic pressure is $2.57\\times10^{-3}$ bar; use $R=0.083\\,\\mathrm{L\\,bar\\,mol^{-1}\\,K^{-1}}$. Find molar mass.",
+     "steps": [
+      "$V=\\dfrac{200}{1000}=0.200\\,\\mathrm L$.",
+      "Write $p=\\Pi$, $v=V$, $w=w_2$, $r=R$ and $t=T$. From $Mpv=wrt$, obtain $M=\\dfrac{wrt}{pv}$.",
+      "Write $1.26=126\\times10^{-2}$ and $0.083=83\\times10^{-3}$; their product carries a factor $10^{-5}$.",
+      "$126\\times83=10458$.",
+      "$10458\\times300=3137400$.",
+      "Restore the factor $10^{-5}$: $1.26\\times0.083\\times300=31.374$.",
+      "$2.57\\times0.200=0.514$.",
+      "With the pressure’s factor $10^{-3}$, $\\Pi V=0.514\\times10^{-3}=0.000514\\,\\mathrm{bar\\,L}$.",
+      "Multiply numerator and denominator by $10^6$: $M_2=\\dfrac{31.374}{0.000514}=\\dfrac{31374000}{514}$. Take a factor of 1000 out of the numerator: $M_2=1000\\times\\dfrac{31374}{514}$. Divide $\\dfrac{31374}{514}\\approx61.039$.",
+      "Multiply the quotient by 1000: $M_2\\approx61039\\,\\mathrm{g\\,mol^{-1}}$.",
+      "The stated result is about $61022\\,\\mathrm{g\\,mol^{-1}}$; both represent approximately $6.10\\times10^4\\,\\mathrm{g\\,mol^{-1}}$ at the given precision."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q011",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-11"
+      },
+      "meta": {
+       "title": "Example 1 11",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.11: 1.26 g protein forms 200 cubic centimetres of solution at 300 K. Osmotic pressure is $2.57\\times10^{-3}$ bar; use $R=0.083\\,\\mathrm{L\\,bar\\,mol^{-1}\\,K^{-1}}$. Find molar mass."
+       ],
+       "answer": null
+      },
+      "ask": "Find protein molar mass.",
+      "steps": [
+       {
+        "title": "Convert solution volume",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$V=\\dfrac{200}{1000}=0.200\\,\\mathrm L$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            200,
+            1000
+           ],
+           "places": 6,
+           "in": "200",
+           "out": "$0.200$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Rearrange the osmotic-pressure relation",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Write $p=\\Pi$, $v=V$, $w=w_2$, $r=R$ and $t=T$. From $Mpv=wrt$, obtain $M=\\dfrac{wrt}{pv}$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "Mpv = wrt",
+           "solve": "M",
+           "in": "1.26",
+           "out": "$M=\\dfrac{wrt}{pv}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply protein mass by gas constant",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Write $1.26=126\\times10^{-2}$ and $0.083=83\\times10^{-3}$; their product carries a factor $10^{-5}$.",
+            "$126\\times83=10458$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 126,
+            "target": 83,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "126",
+           "out": "$10458$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Include absolute temperature",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$10458\\times300=3137400$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 10458,
+            "target": 300,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "300",
+           "out": "$3137400$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Restore the factor $10^{-5}$: $1.26\\times0.083\\times300=31.374$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate the pressure–volume product",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2.57\\times0.200=0.514$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 2.57,
+            "target": 0.2,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "2.57",
+           "out": "$0.514$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "With the pressure’s factor $10^{-3}$, $\\Pi V=0.514\\times10^{-3}=0.000514\\,\\mathrm{bar\\,L}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Evaluate with the printed constants",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply numerator and denominator by $10^6$: $M_2=\\dfrac{31.374}{0.000514}=\\dfrac{31374000}{514}$. Take a factor of 1000 out of the numerator: $M_2=1000\\times\\dfrac{31374}{514}$. Divide $\\dfrac{31374}{514}\\approx61.039$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            31374,
+            514
+           ],
+           "places": 6,
+           "in": "31374",
+           "out": "$61.039$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply the quotient by 1000: $M_2\\approx61039\\,\\mathrm{g\\,mol^{-1}}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Compare with the stated result",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "The stated result is about $61022\\,\\mathrm{g\\,mol^{-1}}$; both represent approximately $6.10\\times10^4\\,\\mathrm{g\\,mol^{-1}}$ at the given precision."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "The stated result is about $61022\\,\\mathrm{g\\,mol^{-1}}$; both represent approximately $6.10\\times10^4\\,\\mathrm{g\\,mol^{-1}}$ at the given precision."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "5db891c9329c22ea4a35cd21e1a23c2a",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "osmosis-applications",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "**Brine and fruit:** pickled mangoes lose water in brine and shrivel.",
+      "**Fresh water:** wilted flowers and limp carrots regain water; cells swell in a sufficiently dilute medium.",
+      "**Water retention:** retained water can produce tissue puffiness, called edema; high salt intake is linked to water retention.",
+      "**Plants:** root water uptake and transport through plants partly involve osmosis.",
+      "**Preservation:** salt in meat and sugar in preserved fruit draw water from microbes and inhibit them."
+     ],
+     "title": "Consequences of osmosis"
+    },
+    {
+     "id": "osmotic-pressure-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "The pressure that just stops osmosis acts on the **solution** side. Hypertonic surroundings draw water out of cells; hypotonic surroundings draw water in. Reversing either direction gives the wrong prediction.",
+     "quick": "Oppose solvent entry by applying pressure on the solution side."
+    },
+    {
+     "id": "check-osmosis",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-osmosis-q1",
+       "q": "Where is the excess pressure applied to just stop osmosis?",
+       "options": [
+        "On pure solvent only",
+        "On the solution side",
+        "Only on the membrane edge",
+        "Equally as extra pressure on both sides"
+       ],
+       "answer": 1,
+       "why": "The excess solution-side pressure opposes solvent flow into solution."
+      },
+      {
+       "id": "check-osmosis-q2",
+       "q": "A cell in a hypertonic saline medium tends to",
+       "options": [
+        "Take in water and swell",
+        "Show no net water movement",
+        "Become a semipermeable membrane",
+        "Lose water and shrink"
+       ],
+       "answer": 3,
+       "why": "The more concentrated surrounding medium draws solvent out of the cell."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain osmosis, osmotic pressure and its usefulness for molar-mass measurement.",
+      "key_points": [
+       "A semipermeable membrane passes solvent while hindering solute.",
+       "Solvent tends to move toward the more concentrated solution.",
+       "The excess pressure on solution just sufficient to stop flow is osmotic pressure.",
+       "For dilute solutions, $\\Pi=CRT$; appreciable pressure at room temperature permits measurement of large molar masses."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "reverse-osmosis-and-water-purification",
+   "id": "05ce2853-450c-4cad-872d-e1b12f4da12c",
+   "name": "Reverse Osmosis and Water Purification",
+   "blocks": [
+    {
+     "id": "reverse-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Reverse osmosis",
+     "text": "Reverse osmosis is {{chem12-01-fig-1-11.flow|solvent flow}} from {{chem12-01-fig-1-11.solution|solution}} toward the pure-solvent side through a {{chem12-01-fig-1-11.membrane|semipermeable membrane}} when the {{chem12-01-fig-1-11.piston|applied pressure on solution}} exceeds its osmotic pressure.",
+     "quick": "Reverse osmosis requires solution-side pressure greater than osmotic pressure.",
+     "concepts": [
+      "reverse-osmosis-and-water-purification-threshold"
+     ]
+    },
+    {
+     "id": "reverse-mechanism",
+     "type": "para",
+     "level": "core",
+     "text": "A {{chem12-01-fig-1-11.piston|piston}} applies pressure greater than $\\Pi$ to the {{chem12-01-fig-1-11.solution|salt-water solution}}. Water is forced through the {{chem12-01-fig-1-11.membrane|semipermeable membrane}} toward the pure-water side. The reversed {{chem12-01-fig-1-11.flow|solvent flow}} supplies the fresh-water outlet while the salt water left behind becomes more concentrated."
+    },
+    {
+     "id": "blk-chem12-01-fig-1-11",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "chem12-01-fig-1-11",
+     "tool": "osmosis",
+     "params": {
+      "view": "reverse",
+      "applied": 1.5,
+      "at": 0
+     },
+     "caption": "Press Play with applied pressure above $\\Pi$ to force water toward the fresh-water outlet. Slide pressure below $\\Pi$ and play again to compare the return of ordinary osmosis."
+    },
+    {
+     "id": "purification",
+     "type": "para",
+     "level": "core",
+     "text": "Reverse osmosis is used to **desalinate sea water**. Supported cellulose-acetate and other polymer {{chem12-01-fig-1-11.membrane|membranes}} {{chem12-01-fig-1-11.flow|pass water}} while restricting dissolved ions and impurities. The required pressure can be high because it must exceed osmotic pressure.",
+     "concepts": [
+      "reverse-osmosis-and-water-purification-purification"
+     ]
+    },
+    {
+     "id": "pressure-directions",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Excess pressure on solution",
+      "Net solvent behaviour"
+     ],
+     "rows": [
+      [
+       "Below $\\Pi$",
+       "Ordinary osmosis toward {{chem12-01-fig-1-11.solution|solution}}"
+      ],
+      [
+       "Equal to $\\Pi$",
+       "Osmosis just prevented"
+      ],
+      [
+       "Greater than $\\Pi$",
+       "Reverse osmosis toward pure-solvent side"
+      ]
+     ],
+     "title": "Pressure determines the direction"
+    },
+    {
+     "id": "check-reverse",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-reverse-q1",
+       "q": "Which condition produces reverse osmosis?",
+       "options": [
+        "No pressure on either side",
+        "Solution-side excess pressure below $\\Pi$",
+        "Solution-side excess pressure above $\\Pi$",
+        "Solution-side excess pressure equal to $\\Pi$"
+       ],
+       "answer": 2,
+       "why": "Pressure greater than osmotic pressure reverses solvent flow."
+      },
+      {
+       "id": "check-reverse-q2",
+       "q": "What does the desalination membrane pass preferentially?",
+       "options": [
+        "Dissolved ions only",
+        "Water",
+        "Salt particles only",
+        "All solution components equally"
+       ],
+       "answer": 1,
+       "why": "The membrane passes water while restricting dissolved ions and impurities."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain reverse osmosis in sea-water purification.",
+      "key_points": [
+       "Apply excess pressure greater than osmotic pressure to salt water.",
+       "This reverses the ordinary direction of solvent flow.",
+       "Water passes through a suitable membrane while dissolved ions and impurities are restricted.",
+       "Fresh water is collected and the remaining salt water becomes more concentrated."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Colligative properties depend on dissolved particle number relative to solvent amount.",
+  "For a binary nonvolatile-solute solution, $(p_1^0-p_1)/p_1^0=x_2$.",
+  "In the dilute limit, $x_2\\approx n_2/n_1$.",
+  "Boiling elevation is $\\Delta T_b=K_bm$; freezing depression is $\\Delta T_f=K_fm$.",
+  "Both temperature differences are positive as defined.",
+  "Osmosis moves solvent through a semipermeable membrane toward a more concentrated solution.",
+  "Osmotic pressure obeys $\\Pi=CRT$ for dilute solutions and enables molar-mass determination.",
+  "Reverse osmosis requires excess solution-side pressure greater than $\\Pi$."
+ ]
+}

@@ -1,0 +1,38 @@
+from author import *
+
+B=[
+ P('particle-change','Colligative methods infer molar mass from dissolved particle number. **Dissociation** increases the number of particles and gives a larger colligative effect than expected without dissociation. Using the nonelectrolyte relation then gives an apparent molar mass below the normal value.'),
+ EX('kcl-dissociation','Consider one mole, 74.5 g, of $KCl$ in one kilogram of water in the ideal complete-dissociation limit, ignoring interionic effects.',[
+ r'$KCl\rightarrow K^++Cl^-$: one mole of salt produces one mole of each ion, giving two moles of particles.',r'With water’s $K_b=0.52\,\mathrm{K\,kg\,mol^{-1}}$, the predicted elevation is $2(0.52)=1.04\,\mathrm K$.',r'If dissociation is ignored, the doubled elevation gives $M_{\rm apparent}=74.5/2=37.25\,\mathrm{g\,mol^{-1}}$.']),
+ P('association',r'**Association** combines solute molecules into fewer particles. Acetic acid forms hydrogen-bonded dimers in benzene: $2CH_3COOH\rightleftharpoons(CH_3COOH)_2$. Complete dimerisation halves the particle number and colligative change. The apparent molar mass is then twice the normal molecular value.'),
+ D('abnormal-definition','Abnormal molar mass','An abnormal molar mass is an apparent molar mass that differs from the normal value because solute association or dissociation changes the dissolved particle number.',quick='Dissociation lowers apparent molar mass; association raises it.'),
+ D('vant-hoff','Van’t Hoff factor','Van’t Hoff’s factor is the ratio of normal molar mass to apparent molar mass. It also equals the observed colligative property divided by its value calculated without association or dissociation, or the particle mole amount afterward divided by that before.',latex=r'i=\frac{M_{\rm normal}}{M_{\rm apparent}}=\frac{\text{observed colligative property}}{\text{calculated colligative property}}=\frac{\text{particle moles afterward}}{\text{particle moles before}}',quick='Van’t Hoff factor measures the change in particle number.'),
+ T('factor-comparison',['Behaviour','Particle number','$i$','Apparent molar mass'],[
+ ['Association','Decreases','$i<1$','Greater than normal'],['Complete dimerisation','Halves','$i=0.5$','Twice normal'],['Dissociation','Increases','$i>1$','Less than normal'],['Complete $KCl$ dissociation','Doubles','$i=2$','Half normal']],title='Particle count fixes the direction of the error'),
+ FX('modified-properties','Colligative relations including particle change',r'\frac{p_1^0-p_1}{p_1^0}\approx i\frac{n_2}{n_1},\qquad\Delta T_b=iK_bm,\qquad\Delta T_f=iK_fm,\qquad\Pi=\frac{in_2RT}{V}','Multiply the no-association or no-dissociation prediction by $i$.',note='These are dilute-solution relations. The vapour-pressure expression uses the dilute mole-ratio approximation.'),
+ T('measured-factors',['Solute','$i$ at 0.1 molal','$i$ at 0.01 molal','$i$ at 0.001 molal','Complete-dissociation limit'],[
+ ['$NaCl$','1.87','1.94','1.97','2'],['$KCl$','1.85','1.94','1.98','2'],['$MgSO_4$','1.21','1.53','1.82','2'],['$K_2SO_4$','2.32','2.70','2.84','3']],title='Measured factors approach their limiting values on dilution'),
+ P('dilution','The measured factors increase toward the stoichiometric complete-dissociation limits as the solutions are diluted. They need not equal those limits at finite concentration. For example, potassium sulfate approaches a limit of 3, whereas each of the other listed salts approaches 2.'),
+ EX('example-1-12',r'Example 1.12: 2 g benzoic acid in 25 g benzene gives freezing depression 1.62 K. Use the specified $K_f=4.9\,\mathrm{K\,kg\,mol^{-1}}$ and normal acid molar mass $122\,\mathrm{g\,mol^{-1}}$. Find the associated fraction.',[
+ r'$M_{\rm apparent}=1000(4.9)(2)/(25\times1.62)=241.98\,\mathrm{g\,mol^{-1}}$.',
+ r'$i=M_{\rm normal}/M_{\rm apparent}=122/241.98\approx0.504$.',
+ r'For $2C_6H_5COOH\rightleftharpoons(C_6H_5COOH)_2$, start from one mole of acid and let the associated fraction be $\alpha$. Monomer remaining is $1-\alpha$ mol; dimer formed is $\alpha/2$ mol.',
+ r'Total particle amount is $(1-\alpha)+\alpha/2=1-\alpha/2$, so $i=1-\alpha/2$.',
+ r'$\alpha=2(1-i)=2(1-0.504)=0.992$. About 99.2% of the acid molecules associate.']),
+ EX('example-1-13',r'Example 1.13: 0.6 mL acetic acid, density $1.06\,\mathrm{g\,mL^{-1}}$, is added to one litre of water. The observed freezing depression is 0.0205 K. Use acid molar mass $60\,\mathrm{g\,mol^{-1}}$ and water $K_f=1.86\,\mathrm{K\,kg\,mol^{-1}}$.',[
+ r'Acid mass is $0.6(1.06)=0.636\,\mathrm g$ and amount is $0.636/60=0.0106\,\mathrm{mol}$.',
+ r'Take water mass as 1 kg, giving $m=0.0106\,\mathrm{mol\,kg^{-1}}$.',
+ r'Without dissociation, $\Delta T_f=1.86(0.0106)\approx0.0197\,\mathrm K$.',
+ r'$i=0.0205/0.0197\approx1.041$.',
+ r'For $CH_3COOH\rightleftharpoons H^++CH_3COO^-$, an initial $n$ mol gives $n(1-\alpha)$ mol acid, $n\alpha$ mol hydrogen ions and $n\alpha$ mol acetate ions. Total particles are $n(1+\alpha)$, so $i=1+\alpha$.',
+ r'$\alpha=i-1=0.041$, using the stated rounded values.',
+ r'Take solution volume as approximately one litre, so $c\approx0.0106\,\mathrm{mol\,L^{-1}}$. Then $K_a=c\alpha^2/(1-\alpha)=0.0106(0.041)^2/(1-0.041)\approx1.86\times10^{-5}$.']),
+ TRAP('factor-trap',r'Reversing the molar-mass ratio reverses the interpretation. Use $i=M_{\rm normal}/M_{\rm apparent}$: dissociation gives $i>1$ and a smaller apparent mass; association gives $i<1$ and a larger apparent mass.',quick='Normal divided by apparent gives $i$.'),
+ CHK('check-abnormal',[
+ ('Complete dimerisation gives which factor and apparent molar mass?',['$i=2$ and half the normal mass','$i=0.5$ and twice the normal mass','$i=1$ and the normal mass','$i=0.5$ and half the normal mass'],1,'Two molecules form one particle, halving particle number and doubling inferred molar mass.'),
+ (r'For $CH_3COOH\rightleftharpoons H^++CH_3COO^-$, what is the relation between $i$ and dissociated fraction $\alpha$?',[r'$i=1-\alpha/2$',r'$i=\alpha/2$',r'$i=1-\alpha$',r'$i=1+\alpha$'],3,r'The particle total becomes $n(1-\alpha)+n\alpha+n\alpha=n(1+\alpha)$.')],
+ ('Explain how association and dissociation cause abnormal molar masses.', ['Colligative properties depend on dissolved particle number.','Dissociation increases particle number, giving a larger effect and lower apparent molar mass.','Association reduces particle number, giving a smaller effect and higher apparent molar mass.',r'The factor $i=M_{\rm normal}/M_{\rm apparent}$ corrects the dilute colligative relations.']))
+]
+NOTES=[topic('1.7',[B],[[
+ ('particle-change','Association versus dissociation','factor-comparison','Follow the particle count before deciding the molar-mass change.'),('factor','Van’t Hoff factor','vant-hoff','Use normal mass divided by apparent mass.'),('association','Degree of dimerisation','example-1-12','Dimer formation gives half as many dimer particles as associated monomers.'),('dissociation','Degree of acid dissociation','example-1-13',r'One dissociated acid molecule produces two ions, so $i=1+\alpha$.')]],
+ ['Dissociation increases particle number and lowers apparent molar mass.','Association decreases particle number and raises apparent molar mass.',r'$i=M_{\rm normal}/M_{\rm apparent}$ also compares observed and calculated colligative effects.','Association gives $i<1$; dissociation gives $i>1$.','Complete dimerisation gives $i=0.5$; complete $KCl$ dissociation gives $i=2$.','Measured salt factors approach complete-dissociation limits on dilution.',r'For dimerisation, $i=1-\alpha/2$; for the stated acid dissociation, $i=1+\alpha$.','Multiply dilute colligative-property predictions by $i$ to account for particle-number changes.'])]
