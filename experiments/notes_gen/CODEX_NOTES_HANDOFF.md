@@ -25,6 +25,10 @@ parts of the figures.
    unchanged. Never invent a figure, a tool or a part id.
 6. Don't change shared code (`notes_core.py`, `notes.js`, the spec files). If a check looks wrong, say so in your
    report instead of changing it.
+7. **Every calculation uses the maths tools, in every subject.** Rearranging a formula, multiplying, dividing,
+   cancelling, fraction to decimal, long division, HCF/LCM and prime factors are moving maths pictures linked to the
+   written lines (`in`/`out`), never typed-out arithmetic alone: in notes through `solved_example` (see step 2 and
+   "Maths chapters"), in solutions through `maths` blocks (`experiments/solution_player/AGENT_GUIDE.md`).
 
 ## The spec and the reference notes
 
