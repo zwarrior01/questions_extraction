@@ -161,7 +161,7 @@
         scope.querySelectorAll('.mq-dst').forEach(d => d.classList.add('mq-landed'));
     }
 
-    const FILES = ['figures.js', 'math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js', 'figures-math5.js', 'figures-geom.js'];
+    const FILES = ['figures.js', 'math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js', 'figures-math5.js', 'figures-geom.js', 'figures-sci.js'];
     const loaded = {};
     const script = src => loaded[src] || (loaded[src] = new Promise((ok, no) => {
         const s = document.createElement('script');

@@ -9,6 +9,7 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math3.js'
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math4.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math5.js'));
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-geom.js'));
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-sci.js'));
 const P = F.math.plans;
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
@@ -391,6 +392,44 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(fin('0.5/10', { strategy: 'decimal' }).top === '0.05', 'decimal strategy: 0.5/10 = 0.05');
     ok(fin('12/18').top === '2' && fin('12/18').den === '3', 'whole-number fractions are unchanged');
     [['0.125/0.450'], ['4554/79.2'], ['0.52 × 0.1']].forEach(([t]) => { const p = E.plan(t, {}); for (let u = 0; u <= p.moves.length; u += 0.25) ok(!/NaN|undefined/.test(E.svg(p, u, { W: 640 })), `${t} draws at ${u}`); });
+}
+/* ---- science arithmetic (figures-sci.js): exact powers of ten, decimal columns, squares and roots */
+{
+    const cl = (name, svg) => ok(!/NaN|undefined|Infinity/.test(svg), `${name}: no NaN / undefined`);
+    const frames = (tool, p, name) => { const end = F.families[tool].animate.end(Object.assign({ at: 0 }, p)); ok(end > 0, `${name}: has a Play`); for (let a = 0; a <= end + 0.5; a += 0.25) cl(`${name} t=${a}`, F.render(tool, Object.assign({}, p, { at: a }), { id: 'chk' })); };
+    const parts = svg => [...svg.matchAll(/data-figpart="chk:([^"]+)"/g)].map(m => m[1]);
+    const ans = (tool, p) => F.families[tool].compute(p).answer;
+    // writing a number in standard form
+    [['0.0000058', '5.8 × 10^-6'], ['602300000000000000000000', '6.023 × 10^23'], ['4500', '4.5 × 10^3'], ['5.8', '5.8 × 10^0'], ['0.00200', '2 × 10^-3'], ['1', '1 × 10^0']]
+        .forEach(([n, want]) => { ok(ans('sci_notation', { n }) === want, `sci_notation write ${n} = ${want}`); frames('sci_notation', { n }, `sci_notation ${n}`); });
+    ok(F.validate('sci_notation', { n: '0' }).length > 0 && F.validate('sci_notation', { n: '1e5' }).length > 0 && F.validate('sci_notation', {}).length > 0, 'sci_notation refuses zero, e-notation in n, and nothing');
+    // products, quotients, sums, differences (exact)
+    [[{ op: 'mul', a: '5.2e3', b: '3e-5' }, '1.56 × 10^-1'], [{ op: 'mul', a: '6e-3', b: '1e6' }, '6 × 10^3'], [{ op: 'mul', a: '1.6e-19', b: '3e8' }, '4.8 × 10^-11'],
+     [{ op: 'mul', a: '9.1e-31', b: '2e6' }, '1.82 × 10^-24'], [{ op: 'div', a: '9e8', b: '3e-2' }, '3 × 10^10'], [{ op: 'div', a: '6e-3', b: '1.03e3' }, '5.825 × 10^-6'],
+     [{ op: 'div', a: '1.2e4', b: '4e2' }, '3 × 10^1'], [{ op: 'add', a: '2.5e3', b: '4e1' }, '2.54 × 10^3'], [{ op: 'add', a: '4e1', b: '2.5e3' }, '2.54 × 10^3'],
+     [{ op: 'sub', a: '3e-2', b: '4e-3' }, '2.6 × 10^-2'], [{ op: 'add', a: '9e2', b: '2e2' }, '1.1 × 10^3'], [{ op: 'sub', a: '1e1', b: '9e0' }, '1 × 10^0']]
+        .forEach(([p, want]) => { ok(F.validate('sci_notation', p).length === 0, `sci_notation valid ${JSON.stringify(p)}`); ok(ans('sci_notation', p) === want, `sci_notation ${p.a} ${p.op} ${p.b} = ${want} (got ${ans('sci_notation', p)})`); frames('sci_notation', p, `sci_notation ${p.op} ${p.a} ${p.b}`); });
+    ok(F.validate('sci_notation', { op: 'sub', a: '3e-3', b: '4e-2' }).length > 0, 'sci_notation: a − b with a smaller than b is refused');
+    ok(['number', 'result'].every(k => parts(F.render('sci_notation', { op: 'mul', a: '5.2e3', b: '3e-5', at: 20 }, { id: 'chk' })).includes(k)), 'sci_notation: parts number and result');
+    ok(['number', 'point', 'result'].every(k => parts(F.render('sci_notation', { n: '0.0000058', at: 20 }, { id: 'chk' })).includes(k)), 'sci_notation write: parts number, point, result');
+    // decimal columns
+    [['0.213', '0.47', 'add', '0.683'], ['354.11', '353.23', 'sub', '0.88'], ['1', '0.504', 'sub', '0.496'], ['9.99', '0.02', 'add', '10.01'], ['5', '0.372', 'sub', '4.628'], ['273.15', '2.2', 'sub', '270.95'],
+     ['1.041', '1', 'sub', '0.041'], ['0.6', '0.4', 'add', '1'], ['100', '0.01', 'sub', '99.99'], ['12.5', '7.75', 'add', '20.25']]
+        .forEach(([a, b, op, want]) => { ok(ans('decimal_column', { a, b, op }) === want, `decimal_column ${a} ${op} ${b} = ${want}`); frames('decimal_column', { a, b, op }, `decimal_column ${a} ${op} ${b}`); });
+    ok(F.validate('decimal_column', { a: '1', b: '2', op: 'sub' }).length > 0, 'decimal_column: a − b with a smaller than b is refused');
+    ok(['top', 'bottom', 'point', 'answer'].every(k => parts(F.render('decimal_column', { a: '9.99', b: '0.02', at: 20 }, { id: 'chk' })).includes(k)), 'decimal_column parts');
+    ok(parts(F.render('decimal_column', { a: '9.99', b: '0.02', at: 20 }, { id: 'chk' })).includes('carry'), 'decimal_column: a carry is a part');
+    // the digits drawn in the answer row of a finished sum are the answer's digits
+    { const svg = F.render('decimal_column', { a: '354.11', b: '353.23', op: 'sub', at: 20 }, { id: 'chk' }); ok(!/>0<\/text><text[^>]*>0<\/text><text[^>]*>0<\/text>.*fill:#1E7B4E[^>]*>8<\/text>/.test(svg.slice(svg.lastIndexOf('stroke-width="3"'))), 'decimal_column: no leading zeros in the answer row'); }
+    // squares and roots
+    [['square', '2.5', '6.25'], ['square', '0.041', '0.001681'], ['square', '12', '144'], ['square', '7', '49'], ['square', '0.3', '0.09'], ['square', '9.8', '96.04'],
+     ['sqrt', '196', '14'], ['sqrt', '2', '1.41'], ['sqrt', '0.5', '0.71'], ['sqrt', '19.6', '4.43'], ['sqrt', '1', '1'], ['sqrt', '2.25', '1.5'], ['sqrt', '16', '4']]
+        .forEach(([op, n, want]) => { ok(ans('root_square', { op, n }) === want, `root_square ${op} ${n} = ${want} (got ${ans('root_square', { op, n })})`); frames('root_square', { op, n }, `root_square ${op} ${n}`); });
+    ok(ans('root_square', { op: 'sqrt', n: '0.5', places: 3 }) === '0.707', 'root_square: places 3 gives 0.707');
+    ok(F.families.root_square.compute({ op: 'sqrt', n: '2' }).exact === false && F.families.root_square.compute({ op: 'sqrt', n: '196' }).exact === true, 'root_square: exact only for a perfect square');
+    ok(F.validate('root_square', { op: 'sqrt', n: '0' }).length > 0 && F.validate('root_square', { op: 'cube', n: '2' }).length > 0, 'root_square refuses 0 and cube');
+    ok(['whole', 'cross', 'part', 'answer'].every(k => parts(F.render('root_square', { op: 'square', n: '2.5', at: 20 }, { id: 'chk' })).includes(k)), 'root_square square: parts');
+    ok(['interval', 'answer'].every(k => parts(F.render('root_square', { op: 'sqrt', n: '2', at: 20 }, { id: 'chk' })).includes(k)), 'root_square sqrt: parts');
 }
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

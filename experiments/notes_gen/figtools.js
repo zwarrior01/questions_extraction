@@ -20,6 +20,7 @@ require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math3.js'
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math4.js')); // maths tools, Phase 4 (algebra tiles)
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-math5.js')); // mistake doctor
 require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-geom.js'));  // geometry kit
+require(path.join(__dirname, '..', '..', 'frontend', 'notes', 'figures-sci.js'));
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'catalog') {
