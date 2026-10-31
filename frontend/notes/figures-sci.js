@@ -286,14 +286,15 @@
             const PX = x0 + L * cw + 34, eOld = sg(expNow), eNew = sg(expNow - dir);
             g += `<g data-figpart="${id}:power">` + tx(PX, Y, '× 10', { size, weight: 700, color: POWC });
             const ex = PX + 3.2 * size * 0.56 + 6, ey = Y - 0.5 * size;
-            g += tx(ex, ey - within * 8, eOld, { size: size * 0.62, weight: 700, color: POWC, opacity: steps && k < steps ? 1 - within : 1 });
-            if (steps && k < steps) g += tx(ex, ey + 8 - within * 8, eNew, { size: size * 0.62, weight: 700, color: POWC, opacity: within });
+            const swapOut = ph(within, 0, 0.5), swapIn = ph(within, 0.5, 1);   // the old exponent leaves before the new one arrives, so the two never overlap
+            g += tx(ex, ey - swapOut * 10, eOld, { size: size * 0.62, weight: 700, color: POWC, opacity: steps && k < steps ? 1 - swapOut : 1 });
+            if (steps && k < steps && swapIn > 0) g += tx(ex, ey + 10 - swapIn * 10, eNew, { size: size * 0.62, weight: 700, color: POWC, opacity: swapIn });
             g += '</g>';
             // what each step does: the number grows or shrinks by 10, the power answers by the opposite, so the value stays
             if (steps && k < steps && within > 0.02 && within < 0.98) {
                 const o = Math.sin(within * Math.PI);
-                g += tx(x0 + L * cw / 2, Y - size - 12, dir > 0 ? '× 10' : '÷ 10', { size: 17, anchor: 'middle', weight: 700, color: NUMC, opacity: o });
-                g += tx(ex + 4, Y - size - 12, dir > 0 ? '÷ 10' : '× 10', { size: 17, anchor: 'middle', weight: 700, color: POWC, opacity: o });
+                g += tx(x0 + L * cw / 2, Y - size - 24, dir > 0 ? '× 10' : '÷ 10', { size: 17, anchor: 'middle', weight: 700, color: NUMC, opacity: o });
+                g += tx(ex + 10, Y - size - 24, dir > 0 ? '÷ 10' : '× 10', { size: 17, anchor: 'middle', weight: 700, color: POWC, opacity: o });
             }
             // the ladder: every step written as an equal value
             const ladder = steps <= 6;
