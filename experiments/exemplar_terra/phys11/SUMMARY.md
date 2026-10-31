@@ -258,3 +258,19 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 ## Layout-split recovery (post-extraction)
 
 Eight question records were manually separated from the preceding question because the source page's figures disrupted automated text order. Restored numbers: 4.3, 4.32, 6.33, 7.3, 7.12, 12.9, 12.23, 13.10. Corrected neighboring questions' option boundaries. Source PDFs remain unchanged. This does not constitute a page-by-page proofread of every mathematical formula or graphical option.
+
+## Additional structural QA — incomplete or overflowed MCQ option arrays
+
+23 MCQ records have an option count other than four in the automated extraction. These need comparison against the original PDF page images, especially where choices are drawn as diagrams. Do **not** treat the JSON text or options as a verified verbatim transcription until this review is complete.
+
+- keep302.pdf: Q2.14 (PDF page 3; 5 options).
+- keep303.pdf: Q3.1 (PDF page 1; 2 options); Q3.4 (PDF page 2; 0 options); Q3.8 (PDF page 3; 5 options).
+- keep305.pdf: Q5.10 (PDF page 3; 5 options); Q5.11 (PDF page 3; 5 options).
+- keep306.pdf: Q6.9 (PDF page 3; 2 options); Q6.11 (PDF page 4; 2 options); Q6.12 (PDF page 4; 2 options); Q6.13 (PDF page 5; 2 options); Q6.15 (PDF page 5; 2 options); Q6.17 (PDF page 6; 2 options); Q6.20 (PDF page 7; 5 options).
+- keep308.pdf: Q8.16 (PDF page 5; 5 options).
+- keep309.pdf: Q9.5 (PDF page 2; 3 options); Q9.6 (PDF page 2; 2 options); Q9.7 (PDF page 3; 6 options).
+- keep310.pdf: Q10.1 (PDF page 1; 3 options); Q10.2 (PDF page 2; 0 options).
+- keep313.pdf: Q13.12 (PDF page 4; 2 options).
+- keep315.pdf: Q15.2 (PDF page 1; 3 options); Q15.10 (PDF page 3; 2 options); Q15.17 (PDF page 5; 5 options).
+
+Known additional formula/layout concerns from spot-checking the native PDF: keep302 Q2.8, Q2.13, Q2.23 and Q2.37 have formula or page-header contamination requiring manual correction. Other questions may have unflagged formula-formatting problems. The PDFs are retained to support exact reconstruction; no solutions were supplied.
