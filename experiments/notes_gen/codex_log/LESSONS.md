@@ -20,3 +20,5 @@
 11. Answer line placed before the line that computes it. -> Compute, then state.
 12. Report's first-line hash is the implementation commit, the pushed head is a later report-only commit. -> Fine; the
     reviewer checks both (`git log` shows the report-only commit changes only codex_log).
+13. (positive) Round 3 fixed all four wording points in one round because the task listed each as a numbered, checkable rule.
+    -> Keep review fix lists as numbered rules that a script can recount (here: "Using" lines = 0, ellipses = 0).
