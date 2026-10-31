@@ -1,4 +1,5 @@
-"""Worked examples played by the solution page's own player inside the notes. Shared by every chapter's build.py.
+"""Worked examples played by the solution page's own player inside the notes, in any subject (a physics or chemistry
+example with a calculation too). Shared by every chapter's build.py.
 
     import os, sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -51,7 +52,7 @@ def solved_example(i, chapter, code, n, ex, level="core"):
             "source": {"chapter_id": chapter["id"], "note_block": i},
             "meta": {"title": ex.get("title") or ex["ask"][:90],
                      "chip": f"{chapter['subject']} · Class {chapter['class']} · {chapter['name']}",
-                     "subject": "Maths", "chapter": chapter["name"], "class": chapter["class"]},
+                     "subject": "Maths" if chapter["subject"] == "Mathematics" else chapter["subject"], "chapter": chapter["name"], "class": chapter["class"]},
             "question": {"type": "open", "stem": [ex["problem"]], "answer": None},
             "ask": ex["ask"], "steps": steps, "answer": {"model": ex["model"]}}
     rep, computed = blocks.run_checks(spec, i)
