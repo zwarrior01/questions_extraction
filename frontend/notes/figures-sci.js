@@ -637,6 +637,7 @@
         return tx(x, y, String(str), opts).replace('<text ',
             '<text textLength="' + num(drawn, 1) + '" lengthAdjust="spacingAndGlyphs" ');
     };
+    const prettySurd = x => String(x).replace(/sqrt(\d)/g, '√$1').replace(/^-/, '−');
     F.register('trig_value', {
         title: 'Exact trig special angles and inverse values with reference triangles',
         use_when: 'Exact sin, cos, tan (special angles through 360°) or inverse values; show a reference triangle, signed quadrant and exact symbolic ratio.',
@@ -684,13 +685,13 @@
             body += '</g>';
             const showSides = stage >= 1;
             if (showSides) {
-                const tall = t.ref === 60, steep = t.ref === 45, xx = tall ? 155 : steep ? 177 : t.ref === 30 ? 270 : 270;
+                const tall = t.ref === 60, steep = t.ref === 45, xx = tall ? 155 : steep ? 177 : 270, yy = tall ? 60 : steep ? 73 : 103;
                 body += '<g data-figpart="' + id + ':opposite">'
-                    + sciSlot(302, 120, 'opp ' + S.opp, 87, { size: 17, weight: 700, color: fn === 'sin' || fn === 'tan' ? NUMC : C.ink }) + '</g>';
+                    + sciSlot(xx + 12, Math.round((yy + 201) / 2) + 6, 'opp ' + S.opp, 380 - xx - 12, { size: 17, weight: 700, color: fn === 'sin' || fn === 'tan' ? NUMC : C.ink }) + '</g>';
                 body += '<g data-figpart="' + id + ':adjacent">'
                     + sciSlot(90, 233, 'adj ' + S.adj, 150, { size: 17, weight: 700, color: fn === 'cos' || fn === 'tan' ? NUMC : C.ink }) + '</g>';
                 body += '<g data-figpart="' + id + ':hypotenuse">'
-                    + sciSlot(197, 75, 'hyp ' + S.hyp, 135, { size: 17, weight: 700, color: fn !== 'tan' ? NUMC : C.ink }) + '</g>';
+                    + sciSlot(Math.max(14, Math.round((68 + xx) / 2) - 78), Math.round((yy + 201) / 2) - 12, 'hyp ' + S.hyp, 80, { size: 17, weight: 700, color: fn !== 'tan' ? NUMC : C.ink }) + '</g>';
             }
             if (stage >= 2) {
                 const ratio = fn === 'sin' ? 'opposite / hypotenuse'
@@ -699,14 +700,14 @@
                     + sciSlot(18, 272, name + ': ' + ratio, 364, { size: 18, color: NUMC }) + '</g>';
             }
             if (stage >= 3) {
-                const sign = t.value.charAt(0) === '-' ? 'negative' : 'positive or zero';
+                const sign = t.value.charAt(0) === '-' ? 'negative' : t.value === '0' ? 'zero' : 'positive';
                 body += '<g data-figpart="' + id + ':quadrant">'
                     + sciSlot(18, 308, 'Reference ' + t.ref + '° · ' + t.quadrant + ' · ' + sign, 364, { size: 17, color: POWC }) + '</g>';
             }
             if (stage >= 4) {
                 body += '<g data-figpart="' + id + ':answer">'
                     + rect(12, 328, 376, 51, '#E5F5EC', RESC, 1, ' rx="9"')
-                    + sciSlot(25, 361, t.input + ' = ' + t.answer, 348, { size: 25, color: RESC, weight: 700 }) + '</g>';
+                    + sciSlot(25, 361, t.input + ' = ' + prettySurd(t.answer), 348, { size: 25, color: RESC, weight: 700 }) + '</g>';
             }
             return svgWrap(id, W, 393, body, label || 'Exact special-angle trigonometry');
         }
@@ -814,13 +815,13 @@
         readout(p) { const q = unitPlan(p); return [[q.input + ' ' + q.from, q.display + ' ' + q.to, 'good']]; },
         render(p, id, label) {
             const q = unitPlan(p), W = 400, t = p.at == null ? 10000 : p.at;
-            const H = 195 + q.factors.length * 73, rootY = 70;
+            const H = 205 + q.factors.length * 90, rootY = 70;
             let body = '<g data-figpart="' + id + ':input">'
                 + sciSlot(16, 33, 'Convert ' + q.from + ' to ' + q.to, 368, { size: 22, weight: 700, color: C.ink })
                 + sciSlot(19, rootY, q.input + ' ' + q.from, 340, { size: 24, weight: 700, color: NUMC }) + '</g>';
             for (let i = 0; i < q.factors.length; i++) {
                 if (t < 1 + i * 2) break;
-                const f = q.factors[i], y = 104 + i * 73;
+                const f = q.factors[i], y = 104 + i * 90;
                 const fracTop = f.n.toString() + ' ' + f.numeratorUnit;
                 body += '<g data-figpart="' + id + ':factor">'
                     + sciSlot(26, y + 21, '×', 26, { size: 23, weight: 700, color: C.ink })
@@ -833,11 +834,11 @@
                     body += '<g data-figpart="' + id + ':cancellation">'
                         // The strike passes through the unit glyphs, not the fraction bar or factor.
                         + line(190, y + 40, 190 + Math.min(112, f.denominatorUnit.length * 17), y + 40, BADC, 2.5)
-                        + sciSlot(15, y + 64, 'Cancel ' + f.denominatorUnit + ' with the previous unit', 365, { size: 15, color: BADC }) + '</g>';
+                        + sciSlot(15, y + 70, 'Cancel ' + f.denominatorUnit + ' with the previous unit', 365, { size: 15, color: BADC }) + '</g>';
                 }
             }
             if (t >= 1 + q.factors.length * 2) {
-                const y = 105 + q.factors.length * 73;
+                const y = 105 + q.factors.length * 90;
                 body += '<g data-figpart="' + id + ':answer">'
                     + rect(12, y - 3, 376, 66, '#E5F5EC', RESC, 1, ' rx="9"')
                     + sciSlot(22, y + 28, q.display + ' ' + q.to, 356, { size: 24, color: RESC, weight: 700 }) + '</g>';
