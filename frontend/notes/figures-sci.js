@@ -3,12 +3,14 @@
    squares and roots. Load after figures-geom.js (same drawing kit and colour language as the maths tools). All arithmetic
    is exact (whole-number digits, no floating point), so a picture never shows 5.829999.
 
-     sci_notation   a number as a × 10ⁿ (the point slides, one place per count, and the count is the power); products and
+     sci_notation   a number as a × 10ⁿ (0.002 × 10⁰ → 0.02 × 10⁻¹ → 0.2 × 10⁻² → 2 × 10⁻³: the point moves one place and the
+                    power changes at the same moment, so the two are seen to go together); products and
                     quotients (multiply the numbers, add or subtract the powers, then tidy so the number is between 1 and
                     10); sums and differences (give both the same power of ten first, then add the numbers)
      decimal_column a sum or difference of decimals in a column: the points sit under each other, missing places are filled
                     with 0, carries and borrows are written, and the answer's point drops straight down
-     root_square    n² as an area (whole² + 2 × whole × part + part²), and √n squeezed between two squares digit by digit
+     square_root    √n squeezed between two squares, digit by digit (squares as areas are multiply_model's, and the
+                    (a + b)² picture is the mistake tool's square_sum)
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -198,8 +200,10 @@
         const mant = digits[first] + (last > first ? '.' + digits.slice(first + 1, last + 1).join('') : '');
         return { digits, pointAt, first, last, target, moves, exp, mant };
     }
-    const WR_STEP = k => Math.min(0.6, 5 / Math.max(1, k));
-    const writeEnd = w => 1.0 + Math.abs(w.moves) * WR_STEP(Math.abs(w.moves)) + 1.0 + 1.6;
+    // one place per step: the point and the power change together (MOVE s), then a short rest
+    const WR_STEP = k => clamp(6.5 / Math.max(1, k), 0.3, 1.4);
+    const WR_T0 = 0.8, WR_HOLD = 2.2;
+    const writeEnd = w => WR_T0 + Math.abs(w.moves) * WR_STEP(Math.abs(w.moves)) + WR_HOLD;
     function sciLine(x, y, mant, e, size, o = {}) {
         // mantissa × 10 with the exponent raised, left to right from x (or centred)
         const wM = mant.length * 0.56 * size, wX = 1.1 * size, w10 = 1.12 * size, eT = sg(e), wE = eT.length * 0.56 * size * 0.62;
@@ -261,11 +265,14 @@
                 if (end) { const L = layoutTok(plan.stages[n - 1].tokens, W, SZ), x1 = L[0].x - 40, x2 = L[L.length - 1].x + 40; g += `<g data-figpart="${id}:result">${rect(x1, 120 - SZ - 12, x2 - x1, SZ + 36, 'none', RESC, 2.4, ' rx="12"')}</g>`; }
                 return svgWrap(id, W, H + 20, g, label || `${p.a} ${OPS[p.op]} ${p.b} in standard form`);
             }
-            const w = writePlan(p.n), L = w.digits.length, cw = Math.min(46, 600 / (L + 1)), x0 = (W - L * cw) / 2, Y = 120, size = Math.min(40, cw * 0.95);
-            const steps = Math.abs(w.moves), dir = Math.sign(w.moves), stepT = WR_STEP(steps), tm = t - 1.0;
-            const done = steps ? clamp(tm / stepT, 0, steps) : 0;
-            const frac = done - Math.floor(done), pos = w.pointAt + dir * (Math.floor(done) + (done < steps ? ease(frac) : 0));
-            const fin = t >= 1.0 + steps * stepT + 0.3, tidy = ph(t, 1.0 + steps * stepT + 0.3, 1.0 + steps * stepT + 0.9);
+            const w = writePlan(p.n), L = w.digits.length, steps = Math.abs(w.moves), dir = Math.sign(w.moves);
+            const PW = 150, cw = Math.min(46, (W - PW - 40) / (L + 0.6)), x0 = 20 + (W - PW - 40 - L * cw) / 2, Y = 90, size = Math.min(40, cw * 0.95);
+            const stepT = WR_STEP(steps), tm = Math.max(0, t - WR_T0), k = steps ? Math.min(steps, Math.floor(tm / stepT)) : 0;
+            const within = steps && k < steps ? ph(tm - k * stepT, 0, stepT * 0.6) : 0;          // 0 → 1 while step k + 1 happens
+            const pos = w.pointAt + dir * (k + within), expNow = k * -dir;                        // the power after k whole steps
+            const doneAll = t >= WR_T0 + steps * stepT, tidy = ph(t, WR_T0 + steps * stepT + 0.2, WR_T0 + steps * stepT + 0.8);
+            // the number as it reads with the point where it is now: 0.0020 → 0.02 …
+            const valueAt = q => { let l = w.digits.slice(0, q).join('').replace(/^0+(?=\d)/, '') || '0', r = w.digits.slice(q).join('').replace(/0+$/, ''); return r ? `${l}.${r}` : l; };
             let g = '';
             g += `<g data-figpart="${id}:number">`;
             w.digits.forEach((d, i) => {
@@ -273,22 +280,42 @@
                 g += tx(x0 + i * cw + cw / 2, Y, d, { size, anchor: 'middle', weight: 700, color: sig ? NUMC : '#8892A6', opacity: 1 - gone * 0.85 });
             });
             g += '</g>';
-            if (fin) g += rect(x0 + w.first * cw + 2, Y - size - 2, (w.last - w.first + 1) * cw - 4, size + 16, 'none', NUMC, 2, ` rx="8"${op2(tidy)}`);
-            // counts above the places the point has passed
-            for (let k = 1; k <= steps; k++) {
-                if (done >= k - 0.35) {
-                    const bx = x0 + (w.pointAt + dir * (k - 0.5)) * cw + cw / 2 * (dir > 0 ? 1 : 1) - (dir > 0 ? 0 : 0);
-                    const gx = x0 + (w.pointAt + dir * k) * cw;
-                    g += tx((x0 + (w.pointAt + dir * (k - 0.5)) * cw + gx) / 2 - 0, Y - size - 16, String(k), { size: 16, anchor: 'middle', weight: 700, color: POWC, opacity: ph(done, k - 0.35, k - 0.1) });
-                }
-            }
+            if (doneAll) g += rect(x0 + w.first * cw + 2, Y - size - 2, (w.last - w.first + 1) * cw - 4, size + 16, 'none', NUMC, 2, ` rx="8"${op2(tidy)}`);
             g += `<g data-figpart="${id}:point"><circle cx="${num(x0 + pos * cw, 1)}" cy="${Y + 4}" r="6" style="fill:${C.bad}"/></g>`;
-            let say = steps ? `The point is at the ${w.pointAt === L ? 'end of the number' : 'place shown'}. Slide it ${steps} place${steps === 1 ? '' : 's'} ${dir > 0 ? 'right' : 'left'} to just after the first non-zero digit ${w.digits[w.first]}.` : 'The point is already just after the first non-zero digit.';
-            if (fin) say = steps ? `The point moved ${steps} place${steps === 1 ? '' : 's'} ${dir > 0 ? 'right' : 'left'}: the power is ${dir > 0 ? MINUS : '+'}${steps}.` : 'The point did not move: the power is 0.';
-            sayLines(say, 62).forEach((l, i) => { g += tx(30, Y + 56 + i * 24, l, { size: 17, color: C.pencil }); });
-            const ro = ph(t, 1.0 + steps * stepT + 0.8, 1.0 + steps * stepT + 1.4);
-            if (ro > 0) g += `<g data-figpart="${id}:result">${sciLine(W / 2, Y + 128, w.mant, w.exp, 40, { anchor: 'middle', opacity: ro })}</g>`;
-            return svgWrap(id, W, 270, g, label || `${p.n} in standard form`);
+            // the power of ten, drawn to the right of the number; the old exponent fades out while the new one comes in
+            const PX = x0 + L * cw + 34, eOld = sg(expNow), eNew = sg(expNow - dir);
+            g += `<g data-figpart="${id}:power">` + tx(PX, Y, '× 10', { size, weight: 700, color: POWC });
+            const ex = PX + 3.2 * size * 0.56 + 6, ey = Y - 0.5 * size;
+            g += tx(ex, ey - within * 8, eOld, { size: size * 0.62, weight: 700, color: POWC, opacity: steps && k < steps ? 1 - within : 1 });
+            if (steps && k < steps) g += tx(ex, ey + 8 - within * 8, eNew, { size: size * 0.62, weight: 700, color: POWC, opacity: within });
+            g += '</g>';
+            // what each step does: the number grows or shrinks by 10, the power answers by the opposite, so the value stays
+            if (steps && k < steps && within > 0.02 && within < 0.98) {
+                const o = Math.sin(within * Math.PI);
+                g += tx(x0 + L * cw / 2, Y - size - 12, dir > 0 ? '× 10' : '÷ 10', { size: 17, anchor: 'middle', weight: 700, color: NUMC, opacity: o });
+                g += tx(ex + 4, Y - size - 12, dir > 0 ? '÷ 10' : '× 10', { size: 17, anchor: 'middle', weight: 700, color: POWC, opacity: o });
+            }
+            // the ladder: every step written as an equal value
+            const ladder = steps <= 6;
+            let yy = Y + 52;
+            const lineAt = (q, e, o, col, first) => { const vtxt = valueAt(q), xv = W / 2 + 10, sz = 24;
+                return (first ? '' : tx(xv - 150, yy, '=', { size: sz, weight: 700, opacity: o })) + tx(xv, yy, vtxt, { size: sz, weight: 700, color: col || NUMC, opacity: o, anchor: 'end' })
+                    + tx(xv + 12, yy, '× 10', { size: sz, weight: 700, color: col || POWC, opacity: o }) + tx(xv + 12 + 3.2 * sz * 0.56 + 4, yy - 12, sg(e), { size: 15, weight: 700, color: col || POWC, opacity: o }); };
+            if (ladder) {
+                for (let j = 0; j <= steps; j++) {
+                    const shown = j <= k ? 1 : j === k + 1 ? within : 0;
+                    if (j === 0 && shown <= 0) continue;
+                    if (j === 0) { g += lineAt(w.pointAt, 0, 1, null, true); yy += 34; continue; }
+                    if (shown > 0.01) { const ln = lineAt(w.pointAt + dir * j, -dir * j, shown, j === steps && doneAll ? RESC : null); g += j === steps ? `<g data-figpart="${id}:result">${ln}</g>` : ln; }
+                    yy += 34;
+                }
+            } else if (steps) { const ln = lineAt(Math.round(pos), expNow, 1, doneAll ? RESC : null); g += doneAll ? `<g data-figpart="${id}:result">${ln}</g>` : ln; }
+            const baseY = ladder ? Y + 52 + (steps + 1) * 34 : Y + 70, nShow = String(p.n).length > 12 ? 'the number' : p.n;
+            const sayStart = steps ? `Write ${nShow} × 10⁰. Now slide the point one place at a time towards the first non-zero digit ${w.digits[w.first]}: each place makes the number ${dir > 0 ? '10 times bigger' : '10 times smaller'}, so the power of ten changes by ${dir > 0 ? MINUS + '1' : '+1'} to keep the value the same.` : 'The point is already just after the first non-zero digit, so the power is 0.';
+            const sayEnd = steps ? `${steps} place${steps === 1 ? '' : 's'} ${dir > 0 ? 'right' : 'left'}: the power is ${dir > 0 ? MINUS : '+'}${steps}, so ${nShow} = ${w.mant} × 10${sup(w.exp)}.` : `${p.n} = ${w.mant} × 10⁰.`;
+            const sl = sayLines(doneAll ? sayEnd : sayStart, 62), H = baseY + 20 + Math.max(sayLines(sayStart, 62).length, sayLines(sayEnd, 62).length) * 24 + 16;
+            sl.forEach((l, i2) => { g += tx(30, baseY + 20 + i2 * 24, l, { size: 17, color: C.pencil }); });
+            return svgWrap(id, W, H, g, label || `${p.n} in standard form`);
         }
     });
 
@@ -454,7 +481,7 @@
     });
     const PAIRC = '#0E9F8E', PAIRBGC = '#CCF2EC';
 
-    /* ================================================================ root_square */
+    /* ================================================================ square_root */
     function sqrtPlan(nStr, places) {
         const N = dec(nStr);
         // largest whole number k with k² ≤ N
@@ -482,77 +509,34 @@
         return { N, rows, exact, rounded, mid, midSq, up, places };
     }
     const sqEnd = pl => 0.8 + pl.rows.length * 1.5 + 2.4;
-    F.register('root_square', {
-        title: 'Squares and square roots: n² as an area, √n squeezed between two squares digit by digit',
-        use_when: 'Physics and chemistry squares and roots: v², r², (0.041)², √(2gh), √(196), √2, the root of a quantity that is not a perfect square. '
-            + 'op: square: n × n as an area made of whole × whole, two whole × part rectangles, and part × part, then added. '
-            + 'op: sqrt: √n lies between two whole-number squares; the next digit is found by trying tenths, then hundredths, so the '
-            + 'interval shrinks around the root; a perfect square stops at once. Exact digits, no calculator.',
+    F.register('square_root', {
+        title: 'Square roots: √n squeezed between two squares, digit by digit',
+        use_when: 'A square root in physics or chemistry that is not a quick perfect square: √(2gh) = √196 = 14, √2, √19.6, √0.5. '
+            + '√n lies between two whole-number squares; the next digit is found by trying tenths, then hundredths, so the '
+            + 'interval shrinks around the root; a perfect square stops at once; the last place is rounded by testing the middle. '
+            + 'Exact digits, no calculator. (Squares as areas: multiply_model, or mistake with case square_sum.)',
         subjects: ['Maths', 'Physics', 'Chemistry'],
         params: {
-            op: { type: 'string', enum: ['square', 'sqrt'], required: true, desc: 'square: n²; sqrt: √n' },
             n: { type: 'string', required: true, desc: 'the number as plain digits, e.g. "196", "2", "0.041"' },
-            places: { type: 'number', min: 0, max: 4, desc: 'sqrt: decimal places wanted (default 2)' },
+            places: { type: 'number', min: 0, max: 4, desc: 'decimal places wanted (default 2)' },
             at: { type: 'number', min: 0, desc: 'Play time, s' }
         },
-        parts: 'whole, part, cross, answer, interval',
-        example: { op: 'sqrt', n: '2' },
+        parts: 'interval, answer',
+        example: { n: '2' },
         validate(p) {
             const e = checkParams(this.params, p);
             if (e.length) return e;
-            try { const N = dec(p.n); if (isZeroD(N)) return ['n must not be 0']; if (p.op === 'square' && N.dp > 3) return ['at most 3 decimal places']; if (p.op === 'sqrt' && N.i / P10(N.dp) > 99999n) return ['n must be below 100000']; } catch (x) { return [x.message]; }
+            try { const N = dec(p.n); if (isZeroD(N)) return ['n must not be 0']; if (N.i / P10(N.dp) > 99999n) return ['n must be below 100000']; } catch (x) { return [x.message]; }
             return [];
         },
-        animate: { param: 'at', end: p => (p.at == null ? 0 : p.op === 'sqrt' ? sqEnd(sqrtPlan(p.n, p.places != null ? p.places : 2)) : 7.2), label: 't', scroll: true },
+        animate: { param: 'at', end: p => (p.at == null ? 0 : sqEnd(sqrtPlan(p.n, p.places != null ? p.places : 2))), label: 't', scroll: true },
         compute(p) {
-            if (p.op === 'square') { const N = dec(p.n); return { answer: decStr(mulD(N, N)) }; }
             const pl = sqrtPlan(p.n, p.places != null ? p.places : 2);
             return { answer: decStr(pl.rounded), exact: pl.exact, bracket: pl.rows.map(r => [decStr(r.lo), decStr(r.hi)]) };
         },
-        readout(p) { const c = this.compute(p); return [[p.op === 'square' ? `${p.n}²` : `√${p.n}`, `${p.op === 'sqrt' && !c.exact ? '≈ ' : ''}${c.answer}`]]; },
+        readout(p) { const c = this.compute(p); return [[`√${p.n}`, `${c.exact ? '' : '≈ '}${c.answer}`]]; },
         render(p, id, label) {
             const W = 640;
-            if (p.op === 'square') {
-                const N = dec(p.n), whole = BigInt(N.i / P10(N.dp)), fracD = subD(N, dec(String(whole))), t = p.at != null ? p.at : 7.2;
-                const fracIsZero = isZeroD(fracD), wD = dec(String(whole));
-                const side = 260, X0 = 60, Y0 = 40;
-                const nv = Number(decStr(N)), wpx = nv ? side * Number(whole) / nv : 0, fpx = side - wpx;
-                let g = '';
-                const pieces = [];
-                if (whole > 0n) pieces.push({ x: 0, y: 0, w: wpx, h: wpx, fill: '#BBF7D0', stroke: RESC, text: `${decStr(wD)} × ${decStr(wD)}`, val: mulD(wD, wD), part: 'whole', at: 1.2 });
-                if (whole > 0n && !fracIsZero) {
-                    pieces.push({ x: wpx, y: 0, w: fpx, h: wpx, fill: '#BFDBFE', stroke: NUMC, text: `${decStr(wD)} × ${decStr(fracD)}`, val: mulD(wD, fracD), part: 'cross', at: 2.3 });
-                    pieces.push({ x: 0, y: wpx, w: wpx, h: fpx, fill: '#BFDBFE', stroke: NUMC, text: `${decStr(fracD)} × ${decStr(wD)}`, val: mulD(wD, fracD), part: 'cross', at: 3.0 });
-                }
-                if (!fracIsZero) pieces.push({ x: whole > 0n ? wpx : 0, y: whole > 0n ? wpx : 0, w: fpx, h: fpx, fill: '#EDE9FE', stroke: PURC, text: `${decStr(fracD)} × ${decStr(fracD)}`, val: mulD(fracD, fracD), part: 'part', at: 3.7 });
-                g += rect(X0, Y0, side, side, 'none', C.ink, 2.4);
-                g += tx(X0 + side / 2, Y0 - 12, decStr(N), { size: 18, anchor: 'middle', weight: 700 }) + tx(X0 - 12, Y0 + side / 2 + 6, decStr(N), { size: 18, anchor: 'end', weight: 700 });
-                pieces.forEach(pc => {
-                    const o = ph(t, pc.at, pc.at + 0.6);
-                    if (o <= 0) return;
-                    g += `<g data-figpart="${id}:${pc.part}"${op2(o)}>${rect(X0 + pc.x, Y0 + pc.y, pc.w, pc.h, pc.fill, pc.stroke, 1.6)}`;
-                    if (pc.w > 62 && pc.h > 36) g += tx(X0 + pc.x + pc.w / 2, Y0 + pc.y + pc.h / 2 - 2, pc.text, { size: 15, anchor: 'middle', weight: 700, color: pc.stroke }) + tx(X0 + pc.x + pc.w / 2, Y0 + pc.y + pc.h / 2 + 18, `= ${decStr(pc.val)}`, { size: 15, anchor: 'middle', weight: 700, color: pc.stroke });
-                    g += '</g>';
-                });
-                // the list at the right: each piece with its value, then the total
-                const LX = X0 + side + 40;
-                let ly = Y0 + 24;
-                g += tx(LX, ly - 4, `${decStr(N)}² = ${decStr(N)} × ${decStr(N)}`, { size: 19, weight: 700 });
-                ly += 34;
-                let sum = dec('0');
-                const seen = pieces.map(pc => pc.val);
-                pieces.forEach((pc, k) => {
-                    const o = ph(t, pc.at + 0.3, pc.at + 0.9);
-                    sum = addD(sum, pc.val);
-                    if (o > 0) g += tx(LX, ly, `${k ? '+ ' : '  '}${decStr(pc.val)}`, { size: 20, weight: 700, color: pc.stroke, opacity: o }) + tx(LX + 130, ly, pc.text, { size: 14, color: C.pencil, opacity: o });
-                    ly += 30;
-                });
-                const total = mulD(N, N), to = ph(t, 4.8, 5.6);
-                if (to > 0) { g += line(LX, ly - 20, LX + 120, ly - 20, C.ink, 2.4) + `<g data-figpart="${id}:answer">${tx(LX, ly + 8, `= ${decStr(total)}`, { size: 26, weight: 700, color: RESC, opacity: to })}</g>`; }
-                const sayT = fracIsZero ? 'A square of side n has area n × n.' : 'Cut the side n into a whole part and a small part: the square falls into four pieces whose areas add up.';
-                sayLines(sayT, 70).forEach((l, i) => { g += tx(30, Y0 + side + 34 + i * 22, l, { size: 16, color: C.pencil }); });
-                return svgWrap(id, W, Y0 + side + 80, g, label || `${p.n} squared`);
-            }
             // sqrt: the interval shrinks around the root
             const places = p.places != null ? p.places : 2, pl = sqrtPlan(p.n, places), t = p.at != null ? p.at : sqEnd(pl);
             let g = '';

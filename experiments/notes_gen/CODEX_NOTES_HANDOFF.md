@@ -85,8 +85,8 @@ parts of the figures.
    - worked examples in the text become `example` blocks with the arithmetic shown step by step; in **any subject**,
      an example with a calculation (rearranging a formula, multiplying, dividing, cancelling, fraction to decimal,
      long division, HCF/LCM, prime factors) is a solution built with `solved_example`, its calculations as linked
-     maths pictures, exactly as in "Maths chapters" below. Powers of 10, decimal addition and subtraction, squares
-     and square roots have tools (`sci_notation`, `decimal_column`, `root_square`: see "Science arithmetic" below). Logarithms,
+     maths pictures, exactly as in "Maths chapters" below. Powers of 10, decimal addition and subtraction and square
+     roots have tools (`sci_notation`, `decimal_column`, `square_root`: see "Science arithmetic" below). Logarithms,
      cube roots, trigonometric values and unit conversions have no tool yet: plain lines, plus a `FIGURE_REQUESTS.md` entry;
    - every subtopic ends with one `check` (2 MCQs plus an `explain` prompt).
 3. **Check:**
@@ -157,7 +157,7 @@ https://claude.ai/artifact/Q9PG1uL33oKiwcG5xtt34w.
 | `mistake` | a common wrong step tested with a picture, next to the right one: use it in a `trap` |
 | `sci_notation` | a number as a × 10ⁿ (`{"n": "0.0000058"}`), or a product, quotient, sum or difference in standard form (`{"op": "mul", "a": "5.2e3", "b": "3e-5"}`) |
 | `decimal_column` | a sum or difference of decimals in a column with carries and borrows (`{"a": "354.11", "b": "353.23", "op": "sub"}`; a ≥ b for sub) |
-| `root_square` | n² as an area (`{"op": "square", "n": "2.5"}`) and √n squeezed between squares (`{"op": "sqrt", "n": "19.6", "places": 2}`) |
+| `square_root` | √n squeezed between two squares, digit by digit (`{"n": "19.6", "places": 2}`); a square as an area is `multiply_model` (or `mistake` with case `square_sum`) |
 
 Rules for maths figures:
 - A figure block is `{"type": "figure", "fig_id": "<short id>", "tool": "<tool>", "params": {...}, "caption": "..."}`.
@@ -224,7 +224,7 @@ Claude fixes the figure, ticks the entry and pushes to `main`.
 
 ## Science arithmetic (physics and chemistry numbers)
 
-`sci_notation`, `decimal_column` and `root_square` are built for the calculations of physics and chemistry examples (they
+`sci_notation`, `decimal_column` and `square_root` are built for the calculations of physics and chemistry examples (they
 work in any subject). Numbers are given as plain strings (`"0.0000058"`, `"5.2e3"`) and every digit is exact: nothing is
 rounded unless the tool says so (`places`). Use them inside `solved_example` with `in` and `out` like any other maths picture:
 

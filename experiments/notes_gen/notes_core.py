@@ -489,7 +489,7 @@ def _plain_label(x):
 MATHS_TOOLS = {"place_value", "add_sub", "multiply_model", "share_divide", "equation_steps", "long_division", "number_names",
                "integer_ops", "factor_tree", "hcf_lcm", "fraction_bar", "properties", "decimal_place", "ratio_tape",
                "double_line", "algebra_tiles", "mistake", "geometry", "prime_proof", "worked_steps", "sci_notation",
-               "decimal_column", "root_square"}
+               "decimal_column", "square_root"}
 
 
 def v2_problems(note: dict, figs: list) -> list:

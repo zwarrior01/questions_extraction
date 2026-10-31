@@ -421,15 +421,16 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(parts(F.render('decimal_column', { a: '9.99', b: '0.02', at: 20 }, { id: 'chk' })).includes('carry'), 'decimal_column: a carry is a part');
     // the digits drawn in the answer row of a finished sum are the answer's digits
     { const svg = F.render('decimal_column', { a: '354.11', b: '353.23', op: 'sub', at: 20 }, { id: 'chk' }); ok(!/>0<\/text><text[^>]*>0<\/text><text[^>]*>0<\/text>.*fill:#1E7B4E[^>]*>8<\/text>/.test(svg.slice(svg.lastIndexOf('stroke-width="3"'))), 'decimal_column: no leading zeros in the answer row'); }
-    // squares and roots
-    [['square', '2.5', '6.25'], ['square', '0.041', '0.001681'], ['square', '12', '144'], ['square', '7', '49'], ['square', '0.3', '0.09'], ['square', '9.8', '96.04'],
-     ['sqrt', '196', '14'], ['sqrt', '2', '1.41'], ['sqrt', '0.5', '0.71'], ['sqrt', '19.6', '4.43'], ['sqrt', '1', '1'], ['sqrt', '2.25', '1.5'], ['sqrt', '16', '4']]
-        .forEach(([op, n, want]) => { ok(ans('root_square', { op, n }) === want, `root_square ${op} ${n} = ${want} (got ${ans('root_square', { op, n })})`); frames('root_square', { op, n }, `root_square ${op} ${n}`); });
-    ok(ans('root_square', { op: 'sqrt', n: '0.5', places: 3 }) === '0.707', 'root_square: places 3 gives 0.707');
-    ok(F.families.root_square.compute({ op: 'sqrt', n: '2' }).exact === false && F.families.root_square.compute({ op: 'sqrt', n: '196' }).exact === true, 'root_square: exact only for a perfect square');
-    ok(F.validate('root_square', { op: 'sqrt', n: '0' }).length > 0 && F.validate('root_square', { op: 'cube', n: '2' }).length > 0, 'root_square refuses 0 and cube');
-    ok(['whole', 'cross', 'part', 'answer'].every(k => parts(F.render('root_square', { op: 'square', n: '2.5', at: 20 }, { id: 'chk' })).includes(k)), 'root_square square: parts');
-    ok(['interval', 'answer'].every(k => parts(F.render('root_square', { op: 'sqrt', n: '2', at: 20 }, { id: 'chk' })).includes(k)), 'root_square sqrt: parts');
+    // square roots
+    [['196', '14'], ['2', '1.41'], ['0.5', '0.71'], ['19.6', '4.43'], ['1', '1'], ['2.25', '1.5'], ['16', '4'], ['9.8', '3.13'], ['0.04', '0.2'], ['50', '7.07']]
+        .forEach(([n, want]) => { ok(ans('square_root', { n }) === want, `square_root ${n} = ${want} (got ${ans('square_root', { n })})`); frames('square_root', { n }, `square_root ${n}`); });
+    ok(ans('square_root', { n: '0.5', places: 3 }) === '0.707', 'square_root: places 3 gives 0.707');
+    ok(F.families.square_root.compute({ n: '2' }).exact === false && F.families.square_root.compute({ n: '196' }).exact === true, 'square_root: exact only for a perfect square');
+    ok(F.validate('square_root', { n: '0' }).length > 0 && F.validate('square_root', { n: '1e5' }).length > 0 && F.validate('square_root', {}).length > 0, 'square_root refuses 0, e-notation and nothing');
+    ok(['interval', 'answer'].every(k => parts(F.render('square_root', { n: '2', at: 20 }, { id: 'chk' })).includes(k)), 'square_root: parts');
+    // writing a number in standard form: the point and the power change together, one place per step
+    { const lad = F.render('sci_notation', { n: '0.002', at: 20 }, { id: 'chk' }); ['0.002', '0.02', '0.2'].forEach(v => ok(lad.includes(`>${v}<`), `sci_notation write: the ladder shows ${v}`)); ok(['−1', '−2', '−3'].every(e => lad.includes(`>${e}<`)), 'sci_notation write: the powers −1, −2, −3 appear with them');
+      const mid = F.render('sci_notation', { n: '0.002', at: 1.2 }, { id: 'chk' }); ok(/×\s?10|× 10/.test(mid) && mid.includes('−1'), 'sci_notation write: the power is already changing while the first step plays'); }
 }
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
