@@ -11,6 +11,8 @@
                     with 0, carries and borrows are written, and the answer's point drops straight down
      square_root    √n squeezed between two squares, digit by digit (squares as areas are multiply_model's, and the
                     (a + b)² picture is the mistake tool's square_sum)
+     trig_value     exact special-angle sin/cos/tan and inverses with a signed reference triangle
+     unit_convert   exact BigInt rational factor chains for length, time, speed, mass and energy
    ========================================================================== */
 (function (root) {
     'use strict';
@@ -820,16 +822,18 @@
                 if (t < 1 + i * 2) break;
                 const f = q.factors[i], y = 104 + i * 73;
                 const fracTop = f.n.toString() + ' ' + f.numeratorUnit;
-                const fracBottom = f.d.toString() + ' ' + f.denominatorUnit;
                 body += '<g data-figpart="' + id + ':factor">'
                     + sciSlot(26, y + 21, '×', 26, { size: 23, weight: 700, color: C.ink })
                     + sciSlot(105, y + 12, fracTop, 260, { size: 22, color: NUMC, weight: 700 })
                     + line(96, y + 19, 370, y + 19, C.ink, 1.8)
-                    + sciSlot(105, y + 47, fracBottom, 260, { size: 22, color: POWC, weight: 700 }) + '</g>';
+                    // Fixed slots for the denominator number and cancellable unit.
+                    + sciSlot(105, y + 47, f.d.toString(), 68, { size: 22, color: POWC, weight: 700 })
+                    + sciSlot(195, y + 47, f.denominatorUnit, 115, { size: 22, color: POWC, weight: 700 }) + '</g>';
                 if (t >= 2 + i * 2) {
                     body += '<g data-figpart="' + id + ':cancellation">'
-                        + sciSlot(15, y + 64, 'Cancel ' + f.denominatorUnit + ' with the previous unit', 365, { size: 15, color: BADC })
-                        + line(88, y + 52, 365, y + 52, BADC, 1.4) + '</g>';
+                        // The strike passes through the unit glyphs, not the fraction bar or factor.
+                        + line(190, y + 40, 190 + Math.min(112, f.denominatorUnit.length * 17), y + 40, BADC, 2.5)
+                        + sciSlot(15, y + 64, 'Cancel ' + f.denominatorUnit + ' with the previous unit', 365, { size: 15, color: BADC }) + '</g>';
                 }
             }
             if (t >= 1 + q.factors.length * 2) {
