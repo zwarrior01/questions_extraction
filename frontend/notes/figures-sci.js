@@ -780,7 +780,7 @@
         // Standard-form display is optional; it never changes the exact answer string.
         const absolute = answer.replace(/^-/, '');
         if (absolute.indexOf('/') < 0 && answer !== '0') {
-            const small = /^0\.0{6,}[1-9]/.test(absolute);
+            const small = /^0\.0{5,}[1-9]/.test(absolute);
             const large = absolute.split('.')[0].length > 12;
             if (small || large) {
                 const scientific = normSci({ m: dec(absolute), e: 0 });
