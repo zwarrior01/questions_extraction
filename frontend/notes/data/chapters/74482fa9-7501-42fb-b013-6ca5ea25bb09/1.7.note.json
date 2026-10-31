@@ -1,0 +1,956 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "74482fa9-1.7",
+ "status": "draft",
+ "generated_on": "2026-10-30",
+ "reading_level": "class12-neet",
+ "language": "en",
+ "source": "NCERT Chemistry Class 12, Chapter 1 (Solutions), Section 1.7",
+ "chapter": {
+  "id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+  "number": 1,
+  "name": "Solutions",
+  "subject": "Chemistry",
+  "class": 12,
+  "unit": null
+ },
+ "topic": {
+  "id": "9f623a98-bdbe-42c3-ab16-a6421a013d1f",
+  "number": "1.7",
+  "name": "Abnormal Molar Masses"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "abnormal-molar-masses-particle-change": {
+   "label": "Association versus dissociation",
+   "block": "factor-comparison",
+   "tip": "Follow the particle count before deciding the molar-mass change."
+  },
+  "abnormal-molar-masses-factor": {
+   "label": "Van’t Hoff factor",
+   "block": "vant-hoff",
+   "tip": "Use normal mass divided by apparent mass."
+  },
+  "abnormal-molar-masses-association": {
+   "label": "Degree of dimerisation",
+   "block": "example-1-12",
+   "tip": "Dimer formation gives half as many dimer particles as associated monomers."
+  },
+  "abnormal-molar-masses-dissociation": {
+   "label": "Degree of acid dissociation",
+   "block": "example-1-13",
+   "tip": "One dissociated acid molecule produces two ions, so $i=1+\\alpha$."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "abnormal-molar-masses",
+   "id": "e9ea4485-deb6-44bd-9155-b91ac27abf83",
+   "name": "Abnormal Molar Masses",
+   "blocks": [
+    {
+     "id": "particle-change",
+     "type": "para",
+     "level": "core",
+     "text": "Colligative methods infer molar mass from dissolved particle number. **Dissociation** increases the number of particles and gives a larger colligative effect than expected without dissociation. Using the nonelectrolyte relation then gives an apparent molar mass below the normal value."
+    },
+    {
+     "id": "kcl-dissociation",
+     "type": "example",
+     "level": "core",
+     "problem": "Consider one mole, 74.5 g, of $KCl$ in one kilogram of water in the ideal complete-dissociation limit, ignoring interionic effects.",
+     "steps": [
+      "$KCl\\rightarrow K^++Cl^-$: one mole of salt produces one mole of each ion, giving two moles of particles.",
+      "With water’s $K_b=0.52\\,\\mathrm{K\\,kg\\,mol^{-1}}$, the predicted elevation is $2(0.52)=1.04\\,\\mathrm K$.",
+      "Elevation in kelvin: $2\\times 0.52=1.04$.",
+      "If dissociation is ignored, the doubled elevation gives $M_{\\rm apparent}=74.5/2=37.25\\,\\mathrm{g\\,mol^{-1}}$.",
+      "Using $74.5$, apparent molar mass in grams per mole: $\\frac{745}{20}=37.25$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q015",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "kcl-dissociation"
+      },
+      "meta": {
+       "title": "Kcl Dissociation",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Consider one mole, 74.5 g, of $KCl$ in one kilogram of water in the ideal complete-dissociation limit, ignoring interionic effects."
+       ],
+       "answer": null
+      },
+      "ask": "Find particle amount, boiling elevation and apparent molar mass.",
+      "steps": [
+       {
+        "title": "Count particles after complete dissociation",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$KCl\\rightarrow K^++Cl^-$: one mole of salt produces one mole of each ion, giving two moles of particles."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate boiling elevation",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "With water’s $K_b=0.52\\,\\mathrm{K\\,kg\\,mol^{-1}}$, the predicted elevation is $2(0.52)=1.04\\,\\mathrm K$.",
+            "Elevation in kelvin: $2\\times 0.52=1.04$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 2,
+            "target": 0.52,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "2",
+           "out": "$1.04$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Infer apparent molar mass if dissociation is ignored",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "If dissociation is ignored, the doubled elevation gives $M_{\\rm apparent}=74.5/2=37.25\\,\\mathrm{g\\,mol^{-1}}$.",
+            "Using $74.5$, apparent molar mass in grams per mole: $\\frac{745}{20}=37.25$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            745,
+            20
+           ],
+           "places": 6,
+           "in": "745",
+           "out": "$37.25$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "If dissociation is ignored, the doubled elevation gives $M_{\\rm apparent}=74.5/2=37.25\\,\\mathrm{g\\,mol^{-1}}$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "20961568331725d9632b691897846c12",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "association",
+     "type": "para",
+     "level": "core",
+     "text": "**Association** combines solute molecules into fewer particles. Acetic acid forms hydrogen-bonded dimers in benzene: $2CH_3COOH\\rightleftharpoons(CH_3COOH)_2$. Complete dimerisation halves the particle number and colligative change. The apparent molar mass is then twice the normal molecular value."
+    },
+    {
+     "id": "abnormal-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Abnormal molar mass",
+     "text": "An abnormal molar mass is an apparent molar mass that differs from the normal value because solute association or dissociation changes the dissolved particle number.",
+     "quick": "Dissociation lowers apparent molar mass; association raises it."
+    },
+    {
+     "id": "vant-hoff",
+     "type": "definition",
+     "level": "core",
+     "term": "Van’t Hoff factor",
+     "text": "Van’t Hoff’s factor is the ratio of normal molar mass to apparent molar mass. It also equals the observed colligative property divided by its value calculated without association or dissociation, or the particle mole amount afterward divided by that before.",
+     "latex": "i=\\frac{M_{\\rm normal}}{M_{\\rm apparent}}=\\frac{\\text{observed colligative property}}{\\text{calculated colligative property}}=\\frac{\\text{particle moles afterward}}{\\text{particle moles before}}",
+     "quick": "Van’t Hoff factor measures the change in particle number.",
+     "concepts": [
+      "abnormal-molar-masses-factor"
+     ]
+    },
+    {
+     "id": "factor-comparison",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Behaviour",
+      "Particle number",
+      "$i$",
+      "Apparent molar mass"
+     ],
+     "rows": [
+      [
+       "Association",
+       "Decreases",
+       "$i<1$",
+       "Greater than normal"
+      ],
+      [
+       "Complete dimerisation",
+       "Halves",
+       "$i=0.5$",
+       "Twice normal"
+      ],
+      [
+       "Dissociation",
+       "Increases",
+       "$i>1$",
+       "Less than normal"
+      ],
+      [
+       "Complete $KCl$ dissociation",
+       "Doubles",
+       "$i=2$",
+       "Half normal"
+      ]
+     ],
+     "title": "Particle count fixes the direction of the error",
+     "concepts": [
+      "abnormal-molar-masses-particle-change"
+     ]
+    },
+    {
+     "id": "modified-properties",
+     "type": "formula",
+     "level": "core",
+     "name": "Colligative relations including particle change",
+     "latex": "\\frac{p_1^0-p_1}{p_1^0}\\approx i\\frac{n_2}{n_1},\\qquad\\Delta T_b=iK_bm,\\qquad\\Delta T_f=iK_fm,\\qquad\\Pi=\\frac{in_2RT}{V}",
+     "note": "These are dilute-solution relations. The vapour-pressure expression uses the dilute mole-ratio approximation.",
+     "quick": "Multiply the no-association or no-dissociation prediction by $i$."
+    },
+    {
+     "id": "measured-factors",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Solute",
+      "$i$ at 0.1 molal",
+      "$i$ at 0.01 molal",
+      "$i$ at 0.001 molal",
+      "Complete-dissociation limit"
+     ],
+     "rows": [
+      [
+       "$NaCl$",
+       "1.87",
+       "1.94",
+       "1.97",
+       "2"
+      ],
+      [
+       "$KCl$",
+       "1.85",
+       "1.94",
+       "1.98",
+       "2"
+      ],
+      [
+       "$MgSO_4$",
+       "1.21",
+       "1.53",
+       "1.82",
+       "2"
+      ],
+      [
+       "$K_2SO_4$",
+       "2.32",
+       "2.70",
+       "2.84",
+       "3"
+      ]
+     ],
+     "title": "Measured factors approach their limiting values on dilution"
+    },
+    {
+     "id": "dilution",
+     "type": "para",
+     "level": "core",
+     "text": "The measured factors increase toward the stoichiometric complete-dissociation limits as the solutions are diluted. They need not equal those limits at finite concentration. For example, potassium sulfate approaches a limit of 3, whereas each of the other listed salts approaches 2."
+    },
+    {
+     "id": "example-1-12",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.12: 2 g benzoic acid in 25 g benzene gives freezing depression 1.62 K. Use the specified $K_f=4.9\\,\\mathrm{K\\,kg\\,mol^{-1}}$ and normal acid molar mass $122\\,\\mathrm{g\\,mol^{-1}}$. Find the associated fraction.",
+     "steps": [
+      "First numerator product: $4.9\\times 1000=4900$.",
+      "Complete numerator: $4900\\times 2=9800$.",
+      "Denominator: $25\\times 1.62=40.5$.",
+      "$M_{\\rm apparent}=1000(4.9)(2)/(25\\times1.62)=241.98\\,\\mathrm{g\\,mol^{-1}}$.",
+      "Using $9800$, apparent molar mass in grams per mole: $\\frac{980000}{4050}=241.975308\\ldots$.",
+      "$i=M_{\\rm normal}/M_{\\rm apparent}=122/241.98\\approx0.504$.",
+      "Using $122$, factor from the retained rounded molar mass: $\\frac{12200}{24198}=0.504173\\ldots$.",
+      "For $2C_6H_5COOH\\rightleftharpoons(C_6H_5COOH)_2$, start from one mole of acid and let the associated fraction be $\\alpha$. Monomer remaining is $1-\\alpha$ mol; dimer formed is $\\alpha/2$ mol.",
+      "Total particle amount is $(1-\\alpha)+\\alpha/2=1-\\alpha/2$, so $i=1-\\alpha/2$.",
+      "$\\alpha=2(1-i)=2(1-0.504)=0.992$. About 99.2% of the acid molecules associate.",
+      "$1-0.504=0.496$. Multiply $i=1-\\alpha/2$ by two to get $2i=2-\\alpha$. With $a=\\alpha$, $a=2-2i$.",
+      "Associated fraction: $2\\times 0.496=0.992$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q012",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-12"
+      },
+      "meta": {
+       "title": "Example 1 12",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.12: 2 g benzoic acid in 25 g benzene gives freezing depression 1.62 K. Use the specified $K_f=4.9\\,\\mathrm{K\\,kg\\,mol^{-1}}$ and normal acid molar mass $122\\,\\mathrm{g\\,mol^{-1}}$. Find the associated fraction."
+       ],
+       "answer": null
+      },
+      "ask": "Find the fraction of benzoic acid molecules associated.",
+      "steps": [
+       {
+        "title": "Scale the freezing constant",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "First numerator product: $4.9\\times 1000=4900$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 4.9,
+            "target": 1000,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "4.9",
+           "out": "$4900$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Include the solute mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Complete numerator: $4900\\times 2=9800$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 4900,
+            "target": 2,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "2",
+           "out": "$9800$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply solvent mass by freezing depression",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Denominator: $25\\times 1.62=40.5$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 25,
+            "target": 1.62,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "25",
+           "out": "$40.5$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate apparent molar mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$M_{\\rm apparent}=1000(4.9)(2)/(25\\times1.62)=241.98\\,\\mathrm{g\\,mol^{-1}}$.",
+            "Using $9800$, apparent molar mass in grams per mole: $\\frac{980000}{4050}=241.975308\\ldots$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            980000,
+            4050
+           ],
+           "places": 6,
+           "in": "980000",
+           "out": "$241.975308\\ldots$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate the van’t Hoff factor",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$i=M_{\\rm normal}/M_{\\rm apparent}=122/241.98\\approx0.504$.",
+            "Using $122$, factor from the retained rounded molar mass: $\\frac{12200}{24198}=0.504173\\ldots$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            12200,
+            24198
+           ],
+           "places": 6,
+           "in": "12200",
+           "out": "$0.504173\\ldots$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Count monomer and dimer particles",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "For $2C_6H_5COOH\\rightleftharpoons(C_6H_5COOH)_2$, start from one mole of acid and let the associated fraction be $\\alpha$. Monomer remaining is $1-\\alpha$ mol; dimer formed is $\\alpha/2$ mol.",
+            "Total particle amount is $(1-\\alpha)+\\alpha/2=1-\\alpha/2$, so $i=1-\\alpha/2$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Solve for associated fraction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\alpha=2(1-i)=2(1-0.504)=0.992$. About 99.2% of the acid molecules associate.",
+            "$1-0.504=0.496$. Multiply $i=1-\\alpha/2$ by two to get $2i=2-\\alpha$. With $a=\\alpha$, $a=2-2i$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "2i = 2 - a",
+           "solve": "a",
+           "in": "2",
+           "out": "$a=2-2i$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Associated fraction: $2\\times 0.496=0.992$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 2,
+            "target": 0.496,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "0.496",
+           "out": "$0.992$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$\\alpha=2(1-i)=2(1-0.504)=0.992$. About 99.2% of the acid molecules associate."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "72a5a72b83e25eac45b07b06a0ff2914",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     },
+     "concepts": [
+      "abnormal-molar-masses-association"
+     ]
+    },
+    {
+     "id": "example-1-13",
+     "type": "example",
+     "level": "core",
+     "problem": "Example 1.13: 0.6 mL acetic acid, density $1.06\\,\\mathrm{g\\,mL^{-1}}$, is added to one litre of water. The observed freezing depression is 0.0205 K. Use acid molar mass $60\\,\\mathrm{g\\,mol^{-1}}$ and water $K_f=1.86\\,\\mathrm{K\\,kg\\,mol^{-1}}$.",
+     "steps": [
+      "Acid mass is $0.6(1.06)=0.636\\,\\mathrm g$ and amount is $0.636/60=0.0106\\,\\mathrm{mol}$.",
+      "Acid mass in grams: $1.06\\times 0.6=0.636$.",
+      "Using $0.636$, acid amount: $\\frac{636}{60000}=0.0106$.",
+      "Take water mass as 1 kg, giving $m=0.0106\\,\\mathrm{mol\\,kg^{-1}}$.",
+      "Without dissociation, $\\Delta T_f=1.86(0.0106)\\approx0.0197\\,\\mathrm K$.",
+      "Scale $1.86$ to $186$ and $0.0106$ to $106$; $19716\\times10^{-6}=0.019716$ K before rounding.",
+      "Product of the scaled factors: $186\\times 106=19716$.",
+      "$i=0.0205/0.0197\\approx1.041$.",
+      "Using $0.0205$, van’t Hoff factor: $\\frac{205}{197}=1.040609\\ldots$.",
+      "For $CH_3COOH\\rightleftharpoons H^++CH_3COO^-$, an initial $n$ mol gives $n(1-\\alpha)$ mol acid, $n\\alpha$ mol hydrogen ions and $n\\alpha$ mol acetate ions. Total particles are $n(1+\\alpha)$, so $i=1+\\alpha$.",
+      "$\\alpha=i-1=0.041$, using the stated rounded values.",
+      "With $a=\\alpha$, $i=1+a$ gives $a=i-1$.",
+      "Take solution volume as approximately one litre, so $c\\approx0.0106\\,\\mathrm{mol\\,L^{-1}}$. Then $K_a=c\\alpha^2/(1-\\alpha)=0.0106(0.041)^2/(1-0.041)\\approx1.86\\times10^{-5}$.",
+      "Scale $0.041$ to $41$ and $0.0106$ to $106$; restore $10^{-10}$ after the products. $0.0106\\times(0.041)^2=\\dfrac{178186}{10^{10}}$.",
+      "Square of the scaled dissociated fraction: $41\\times 41=1681$.",
+      "Scaled numerator product: $106\\times 1681=178186$.",
+      "$1-0.041=0.959$ and $K_a=\\dfrac{178186}{959}\\times10^{-7}\\approx1.86\\times10^{-5}$.",
+      "Using $0.959$, mantissa quotient before its power-of-ten scale: $\\frac{178186}{959}=185.803962\\ldots$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "SOLN_Q013",
+      "source": {
+       "chapter_id": "74482fa9-7501-42fb-b013-6ca5ea25bb09",
+       "note_block": "example-1-13"
+      },
+      "meta": {
+       "title": "Example 1 13",
+       "chip": "Chemistry · Class 12 · Solutions",
+       "subject": "Chemistry",
+       "chapter": "Solutions",
+       "class": 12
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Example 1.13: 0.6 mL acetic acid, density $1.06\\,\\mathrm{g\\,mL^{-1}}$, is added to one litre of water. The observed freezing depression is 0.0205 K. Use acid molar mass $60\\,\\mathrm{g\\,mol^{-1}}$ and water $K_f=1.86\\,\\mathrm{K\\,kg\\,mol^{-1}}$."
+       ],
+       "answer": null
+      },
+      "ask": "Find the van’t Hoff factor, dissociated fraction and acid dissociation constant.",
+      "steps": [
+       {
+        "title": "Find acid mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Acid mass is $0.6(1.06)=0.636\\,\\mathrm g$ and amount is $0.636/60=0.0106\\,\\mathrm{mol}$.",
+            "Acid mass in grams: $1.06\\times 0.6=0.636$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 1.06,
+            "target": 0.6,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "0.6",
+           "out": "$0.636$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Convert acid mass to moles",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Using $0.636$, acid amount: $\\frac{636}{60000}=0.0106$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            636,
+            60000
+           ],
+           "places": 6,
+           "in": "636",
+           "out": "$0.0106$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Use one kilogram of solvent",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Take water mass as 1 kg, giving $m=0.0106\\,\\mathrm{mol\\,kg^{-1}}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate the nonelectrolyte depression",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Without dissociation, $\\Delta T_f=1.86(0.0106)\\approx0.0197\\,\\mathrm K$.",
+            "Scale $1.86$ to $186$ and $0.0106$ to $106$; $19716\\times10^{-6}=0.019716$ K before rounding.",
+            "Product of the scaled factors: $186\\times 106=19716$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 186,
+            "target": 106,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "106",
+           "out": "$19716$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Compare observed and calculated depression",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$i=0.0205/0.0197\\approx1.041$.",
+            "Using $0.0205$, van’t Hoff factor: $\\frac{205}{197}=1.040609\\ldots$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            205,
+            197
+           ],
+           "places": 6,
+           "in": "205",
+           "out": "$1.040609\\ldots$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Count particles and isolate dissociated fraction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "For $CH_3COOH\\rightleftharpoons H^++CH_3COO^-$, an initial $n$ mol gives $n(1-\\alpha)$ mol acid, $n\\alpha$ mol hydrogen ions and $n\\alpha$ mol acetate ions. Total particles are $n(1+\\alpha)$, so $i=1+\\alpha$.",
+            "$\\alpha=i-1=0.041$, using the stated rounded values.",
+            "With $a=\\alpha$, $i=1+a$ gives $a=i-1$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "i = 1 + a",
+           "solve": "a",
+           "in": "1",
+           "out": "$a=i-1$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate the dissociation-constant numerator",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Take solution volume as approximately one litre, so $c\\approx0.0106\\,\\mathrm{mol\\,L^{-1}}$. Then $K_a=c\\alpha^2/(1-\\alpha)=0.0106(0.041)^2/(1-0.041)\\approx1.86\\times10^{-5}$.",
+            "Scale $0.041$ to $41$ and $0.0106$ to $106$; restore $10^{-10}$ after the products. $0.0106\\times(0.041)^2=\\dfrac{178186}{10^{10}}$.",
+            "Square of the scaled dissociated fraction: $41\\times 41=1681$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 41,
+            "target": 41,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "41",
+           "out": "$1681$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Scaled numerator product: $106\\times 1681=178186$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "double_line",
+           "params": {
+            "a": 1,
+            "b": 106,
+            "target": 1681,
+            "on": "top",
+            "top": "multiplier",
+            "bottom": "product",
+            "at": 0
+           },
+           "in": "106",
+           "out": "$178186$",
+           "caption": "The same scale change on both lines gives the product."
+          }
+         }
+        ]
+       },
+       {
+        "title": "Divide by the undissociated fraction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$1-0.041=0.959$ and $K_a=\\dfrac{178186}{959}\\times10^{-7}\\approx1.86\\times10^{-5}$.",
+            "Using $0.959$, mantissa quotient before its power-of-ten scale: $\\frac{178186}{959}=185.803962\\ldots$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            178186,
+            959
+           ],
+           "places": 6,
+           "in": "178186",
+           "out": "$185.803962\\ldots$",
+           "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "Take solution volume as approximately one litre, so $c\\approx0.0106\\,\\mathrm{mol\\,L^{-1}}$. Then $K_a=c\\alpha^2/(1-\\alpha)=0.0106(0.041)^2/(1-0.041)\\approx1.86\\times10^{-5}$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "dc1e5fbdac9c4d215adf1b1b23eed1e6",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     },
+     "concepts": [
+      "abnormal-molar-masses-dissociation"
+     ]
+    },
+    {
+     "id": "factor-trap",
+     "type": "trap",
+     "level": "more",
+     "text": "Reversing the molar-mass ratio reverses the interpretation. Use $i=M_{\\rm normal}/M_{\\rm apparent}$: dissociation gives $i>1$ and a smaller apparent mass; association gives $i<1$ and a larger apparent mass.",
+     "quick": "Normal divided by apparent gives $i$."
+    },
+    {
+     "id": "check-abnormal",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "check-abnormal-q1",
+       "q": "Complete dimerisation gives which factor and apparent molar mass?",
+       "options": [
+        "$i=0.5$ and twice the normal mass",
+        "$i=2$ and half the normal mass",
+        "$i=1$ and the normal mass",
+        "$i=0.5$ and half the normal mass"
+       ],
+       "answer": 0,
+       "why": "Two molecules form one particle, halving particle number and doubling inferred molar mass."
+      },
+      {
+       "id": "check-abnormal-q2",
+       "q": "For $CH_3COOH\\rightleftharpoons H^++CH_3COO^-$, what is the relation between $i$ and dissociated fraction $\\alpha$?",
+       "options": [
+        "$i=1-\\alpha/2$",
+        "$i=\\alpha/2$",
+        "$i=1-\\alpha$",
+        "$i=1+\\alpha$"
+       ],
+       "answer": 3,
+       "why": "The particle total becomes $n(1-\\alpha)+n\\alpha+n\\alpha=n(1+\\alpha)$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how association and dissociation cause abnormal molar masses.",
+      "key_points": [
+       "Colligative properties depend on dissolved particle number.",
+       "Dissociation increases particle number, giving a larger effect and lower apparent molar mass.",
+       "Association reduces particle number, giving a smaller effect and higher apparent molar mass.",
+       "The factor $i=M_{\\rm normal}/M_{\\rm apparent}$ corrects the dilute colligative relations."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Dissociation increases particle number and lowers apparent molar mass.",
+  "Association decreases particle number and raises apparent molar mass.",
+  "$i=M_{\\rm normal}/M_{\\rm apparent}$ also compares observed and calculated colligative effects.",
+  "Association gives $i<1$; dissociation gives $i>1$.",
+  "Complete dimerisation gives $i=0.5$; complete $KCl$ dissociation gives $i=2$.",
+  "Measured salt factors approach complete-dissociation limits on dilution.",
+  "For dimerisation, $i=1-\\alpha/2$; for the stated acid dissociation, $i=1+\\alpha$.",
+  "Multiply dilute colligative-property predictions by $i$ to account for particle-number changes."
+ ]
+}
