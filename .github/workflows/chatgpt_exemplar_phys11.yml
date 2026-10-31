@@ -1,0 +1,185 @@
+name: Temporary NCERT Exemplar Physics 11 transcription repair
+on:
+  push:
+    branches: [chatgpt/exemplar-phys11]
+    paths: [.github/workflows/chatgpt_exemplar_phys11.yml]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chatgpt/exemplar-phys11
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check 'pymupdf==1.24.14' 'pillow==11.1.0'
+      - name: Retrieve unchanged PDFs, render pages, extract questions and document uncertainties
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/ncert_extractor.py" <<'PY'
+          import collections, hashlib, json, pathlib, re, sys, tempfile, time, urllib.request
+          import fitz
+          from PIL import Image
+          
+          ROOT=pathlib.Path("experiments/exemplar_terra/phys11")
+          ROOT.mkdir(parents=True,exist_ok=True)
+          NAMES=["Units and Measurement","MOTION IN A STRAIGHT LINE","Motion In A Plane","Laws Of Motion","Work, Energy and Power","Systems of Particles and Rotational Motion","Gravitation","Mechanical Properties of Solids","Mechanical Properties of Fluids","Thermal Properties of Matter","Thermodynamics","Kinetic Theory","Oscillations","Waves"]
+          URL="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/"
+          SECTIONS=["MCQ I","MCQ II","VSA","SA","LA"]
+          SEC=re.compile(r"^(MCQ\s*I{1,2}|VSA|SA|LA)$",re.I)
+          QN=re.compile(r"^(\d{1,2}\.\d{1,3})(?:\s+(.+))?$")
+          OPT=re.compile(r"(?<!\w)\(([a-e])\)\s+")
+          FIG=re.compile(r"\bFig(?:ure)?\.?\s*(\d+\.\d+[a-z]?)",re.I)
+          rows=[]
+          
+          def fetch(url,path):
+              last=None
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/121.0 Safari/537.36","Accept":"application/pdf,*/*","Referer":"https://ncert.nic.in/"})
+                      with urllib.request.urlopen(req,timeout=75,context=__import__("ssl")._create_unverified_context()) as resp:data=resp.read()
+                      if len(data)<1000 or not data.startswith(b"%PDF-") or b"%%EOF" not in data[-4096:]:raise ValueError("Not a complete original PDF")
+                      path.write_bytes(data)
+                      return hashlib.sha256(data).hexdigest()
+                  except Exception as e:
+                      last=str(e)
+                      if attempt<2:time.sleep(4)
+              raise RuntimeError(last)
+          
+          def lines_on_page(page):
+              lines=[]
+              for line in page.get_text("text",sort=True).splitlines():
+                  s=line.strip()
+                  if not s:continue
+                  if re.match(r"^(?:exemplar problems|2025-26|not to be republished|chapter (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen))",s,re.I):continue
+                  if re.fullmatch(r"\d{1,3}",s):continue
+                  if len(s)>5 and s.isupper() and not SEC.fullmatch(s) and not re.search(r"[\d=+]",s):
+                      if any(w in s.lower() for w in ("motion","properties","units","measurement","thermodynamics","gravitation","oscillations","waves","energy","kinetic","solids","fluids","laws","particles","theory")):continue
+                  lines.append(s)
+              return lines
+          
+          def latex(s):
+              # Conservative conversion: do not invent mathematically ambiguous layout.
+              greek={"α":r"\alpha","β":r"\beta","γ":r"\gamma","θ":r"\theta","π":r"\pi","ω":r"\omega","λ":r"\lambda","ρ":r"\rho","η":r"\eta","ν":r"\nu","Δ":r"\Delta"}
+              result=[]
+              for line in s.split("\n"):
+                  if "=" in line and len(line)<105 and not re.search(r"\b(?:which|where|what|if|and|the|of|for|are|with|from|calculate|show)\b",line,re.I):
+                      for char,latex in greek.items():line=line.replace(char,latex+" ")
+                      line=line.replace("×",r"\times ").replace("±",r"\pm ").replace("−","-")
+                      line=re.sub(r"(\w)([²³⁴⁵⁶⁷⁸⁹⁰]+)",lambda m:m.group(1)+"^{"+m.group(2).translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹","0123456789"))+"}",line)
+                      line="$"+line.strip()+"$"
+                  result.append(line)
+              return "\n".join(result)
+          
+          def close(cur,questions,warnings):
+              if cur is None:return
+              cn,qn=map(int,cur["number"].split("."))
+              if cn==4:
+                  cur["section"]="MCQ I" if qn<=10 else "MCQ II" if qn<=15 else "VSA" if qn<=20 else "SA" if qn<=28 else "LA"
+              if cn==14:
+                  cur["section"]="MCQ I" if qn<=11 else "MCQ II" if qn<=18 else "VSA" if qn<=28 else "SA" if qn<=34 else "LA"
+              stem=[];opts=[]
+              for line in cur["lines"]:
+                  if cur["section"] in ("MCQ I","MCQ II"):
+                      chunks=OPT.split(line)
+                      if len(chunks)>1:
+                          if chunks[0].strip():
+                              if opts:opts[-1]+=" "+chunks[0].strip()
+                              else:stem.append(chunks[0].strip())
+                          opts.extend(chunks[i+1].strip() for i in range(1,len(chunks),2) if i+1<len(chunks))
+                          continue
+                      if opts:opts[-1]+=" "+line
+                      else:stem.append(line)
+                  else:stem.append(line)
+              st="\n".join(stem)
+              st=re.sub(r"\s+(\([a-e]\)|\([ivx]{1,5}\))\s+",r"\n\1 ",st)
+              st=latex(st)
+              opts=[latex(o) for o in opts]
+              figure=FIG.search(st+"\n"+"\n".join(opts))
+              has_fig=bool(figure or re.search(r"\b(?:fig\.|figure|diagram|graph|plot shown|sketch|circuit)\b",st,re.I))
+              typ=("mcq" if cur["section"].startswith("MCQ") else "long" if cur["section"]=="LA" else "short")
+              if cur["section"]=="MCQ II" and re.search(r"more than one|one or more|which of the following are",st,re.I):typ="mcq_multi"
+              if cur["section"] in ("VSA","SA","LA") and re.search(r"\b(calculate|how many|how much|find the value|estimate the|numerical value)\b",st,re.I):typ="numerical"
+              q={"number":cur["number"],"page":cur["page"],"section":cur["section"],"type":typ,"text":st,"options":opts,"answer":None,"has_figure":has_fig,"figure_label":("Fig. "+figure.group(1)) if figure else None,"figure_note":"Printed diagram; inspect source PDF to verify graphic." if has_fig else None}
+              questions.append(q)
+              if not stem:warnings.append(f"Q {cur['number']} page {cur['page']}: empty stem")
+              if cur["section"].startswith("MCQ") and len(opts)<4:warnings.append(f"Q {cur['number']} page {cur['page']}: only {len(opts)} option(s) transcribed, check page image")
+              if has_fig:warnings.append(f"Q {cur['number']} page {cur['page']}: figure needs visual QA")
+              if re.search(r"[²³⁴⁵⁶⁷⁸⁹⁰√∫∑αβγθπωλρην]",st):warnings.append(f"Q {cur['number']} page {cur['page']}: check mathematical notation against page image")
+          
+          def parse(pdf,chapter,url,chapter_num):
+              questions=[]; warnings=[];active=None;section="UNKNOWN"
+              with fitz.open(pdf) as doc:
+                  pages=len(doc)
+                  if not 1<=pages<=25:raise ValueError("Unexpected PDF page count")
+                  with tempfile.TemporaryDirectory() as temp:
+                      for index,page in enumerate(doc):
+                          png=pathlib.Path(temp)/f"page{index+1:03}.png"
+                          page.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(png)
+                          with Image.open(png) as im:im.verify()
+                          if not page.get_text().strip():warnings.append(f"PDF page {index+1}: no text layer; inspect page image")
+                          for line in lines_on_page(page):
+                              match=SEC.fullmatch(line)
+                              if match:
+                                  section=" ".join(match.group(1).upper().split())
+                                  continue
+                              match=QN.match(line)
+                              if match and int(match.group(1).split(".")[0])==chapter_num:
+                                  close(active,questions,warnings)
+                                  active={"number":match.group(1),"page":index+1,"section":section,"lines":[match.group(2) or ""]}
+                              elif active:active["lines"].append(line)
+                  close(active,questions,warnings)
+              nums=[int(q["number"].split(".")[1]) for q in questions]
+              if nums:
+                  for i in range(1,max(nums)+1):
+                      if i not in nums:warnings.append(f"Missing printed number {chapter_num}.{i}")
+                  for i,count in collections.Counter(nums).items():
+                      if count>1:warnings.append(f"Repeated printed number {chapter_num}.{i}: {count} times")
+              else:warnings.append("No questions extracted")
+              (pdf.parent/"questions.json").write_text(json.dumps({"chapter":chapter,"source_url":url,"pages":pages,"questions":questions},ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+              return pages,collections.Counter(q["section"] for q in questions),len(questions),warnings
+          
+          for ix,name in enumerate(NAMES):
+              num=302+ix;chapter_num=num-300;filename=f"keep{num}.pdf"
+              directory=ROOT/f"keep{num}";directory.mkdir(exist_ok=True)
+              url=URL+filename;pdf=directory/filename
+              try:
+                  sha=hashlib.sha256(pdf.read_bytes()).hexdigest()
+                  pages,counts,total,warnings=parse(pdf,name,url,chapter_num)
+                  rows.append((name,filename,pages,counts,total,"OK",sha,warnings))
+                  print(filename,pages,total,sha,flush=True)
+              except Exception as exc:
+                  rows.append((name,filename,0,collections.Counter(),0,"FAILED",None,[str(exc)]))
+                  print("FAILED",filename,str(exc),flush=True)
+          
+          md=["# Class 11 Physics NCERT Exemplar — extraction summary","","Source: Supabase chapters.exemplar_questions. Original PDF response bytes saved without transformation; TLS chain validation was bypassed for ncert.nic.in due to the server certificate-chain error.","PDF pages were individually text-extracted and rendered as page images for inspection.","WARNING: automated extraction, not independently hand-verified. Equations, diagrams and layout-dependent options require visual QA.","","| Chapter | File | Pages | MCQ I | MCQ II | VSA | SA | LA | Total | Status |","|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+          for name,file,pages,c,total,status,sha,wrn in rows:
+              md.append("| "+" | ".join([name,file,str(pages)]+[str(c.get(s,0)) for s in SECTIONS]+[str(total),status])+" |")
+          md.extend(["","## Original PDF SHA-256",""])
+          for name,file,pages,c,total,status,sha,wrn in rows:
+              if sha:md.append("- "+file+": "+sha)
+          md.extend(["","## Issues, page references and uncertainties",""])
+          for name,file,pages,c,total,status,sha,wrn in rows:
+              md.append("### "+name+" ("+file+")")
+              if not wrn:md.append("- No automated warnings (not equivalent to human verification).")
+              else:md.extend("- "+s for s in wrn)
+              md.append("")
+          (ROOT/"SUMMARY.md").write_text("\n".join(md)+"\n",encoding="utf8")
+          print("Completed:",len(rows),"failures:",sum(r[5]=="FAILED" for r in rows),flush=True)
+          
+          PY
+          python "$RUNNER_TEMP/ncert_extractor.py"
+      - name: Commit only new deliverables and remove temporary workflow
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/exemplar_terra/phys11
+          git rm -- .github/workflows/chatgpt_exemplar_phys11.yml
+          git diff --cached --quiet || git commit -m 'data: add Class 11 Physics NCERT exemplar PDFs and extracted questions'
+          git push origin HEAD:chatgpt/exemplar-phys11
