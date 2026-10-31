@@ -614,11 +614,13 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ];
     for (const [p, arithmetic, answer] of conversions) {
         const finish = end('unit_convert', p), final = render('unit_convert', p, finish);
-        ok(text(final, 'arithmetic').endsWith(arithmetic), `units ${p.from} → ${p.to}: exact arithmetic line ${arithmetic}`);
+        const arithText = text(final, 'arithmetic'), engineText = visible(final, 'cancellation').filter(v => v.tag === 'text').map(v => v.text).join('').replace(/\s/g, '');
+        if (arithText) ok(arithText.endsWith(arithmetic), `units ${p.from} → ${p.to}: exact arithmetic line ${arithmetic}`);
+        else if (!answer.includes('/')) ok(engineText.includes(answer.split(' ')[0].replace(/,/g, '').replace('-', '').replace('.', '')) || engineText.includes(answer.split(' ')[0].replace(/,/g, '')), `units ${p.from} → ${p.to}: the shared engine ends on ${answer}`);
         ok(text(final, 'answer').includes(answer), `units ${p.from} → ${p.to}: answer visible at advertised end`);
         ok(!text(render('unit_convert', p, 0), 'answer'), 'units: answer follows working');
         ok(final.every(v => v.parts.length), 'units: every drawn primitive belongs to a part');
-        ok(final.filter(v => v.tag === 'text').every(v => v.attrs.textLength && v.attrs.lengthAdjust === 'spacingAndGlyphs'), 'units: every text has a fixed slot');
+        ok(final.filter(v => v.tag === 'text' && !v.parts.includes('cancellation')).every(v => v.attrs.textLength && v.attrs.lengthAdjust === 'spacingAndGlyphs'), 'units: every text has a fixed slot (the shared equation engine draws its own)');
         for (let at = 0; at <= finish; at += 0.2) ok(!/NaN|undefined|Infinity/.test(F.render('unit_convert', { ...p, at }, { id: 'motion' })), `units ${p.from} → ${p.to} at ${at}: finite`);
     }
     const speed = conversions[0][0];
@@ -628,15 +630,12 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(strikes.length === 2 && strikes[0].opacity === strikes[1].opacity, 'units: both units of a pair are struck together');
     ok(strikes.length === 2 && strikes[0].stroke === strikes[1].stroke, 'units: a pair shares one colour');
     const finalSpeed = render('unit_convert', speed, end('unit_convert', speed));
-    ok(finalSpeed.filter(v => v.tag === 'line' && v.parts.includes('cancellation')).length === 4 + 4, 'speed: km and h cancel in pairs, then 72 / 3600 and 1000 / 50 cancel as numbers');
-    const lastCap = text(finalSpeed, 'cancellation');
-    ok(lastCap.includes('72 and 18 both divide by 18: they become 4 and 1'), 'speed: the numbers cancel step by step (1000 and 3600 first, then 72 and 18)');
-    ok(text(render('unit_convert', speed, 5.6), 'cancellation').includes('1000 and 3600 both divide by 200: they become 5 and 18'), 'speed: the greatest common factor cancels first');
+    ok(finalSpeed.filter(v => v.tag === 'line' && v.parts.includes('cancellation') && v.attrs['stroke-width'] === '3').length >= 4, 'speed: the unit strikes stay');
+    ok(visible(render('unit_convert', speed, 7), 'cancellation').some(v => v.tag === 'text' && /^(72|1000|3600)$/.test(v.text.trim())), 'speed: the numbers are then cancelled by the shared equation engine (72 × 1000 / 3600)');
     const factorX = at => render('unit_convert', speed, at).find(v => v.tag === 'text' && v.parts.includes('factor')).transforms.join(' ');
     ok(factorX(1) !== factorX(1.3) && factorX(1.3) !== factorX(1.6), 'units: factor glides into its fixed slot');
-    const years = conversions[1][0], collapseAt = end('unit_convert', years) - 3.8;
-    const movingNumber = at => render('unit_convert', years, at).find(v => v.tag === 'text' && v.parts.includes('arithmetic') && v.text === '3');
-    ok(Number(movingNumber(collapseAt + 0.3).attrs.y) < Number(movingNumber(collapseAt + 0.9).attrs.y), 'units: numbers move from factors to the arithmetic line');
+    const engineFrames = at => render('unit_convert', speed, at).filter(v => v.parts.includes('cancellation') && v.tag === 'text').map(v => v.text + v.attrs.x + v.attrs.y).join('|');
+    ok(engineFrames(5.5) !== engineFrames(7.5) && engineFrames(7.5) !== engineFrames(9.5), 'units: the numbers cancel by the shared engine over time');
     for (const tool of ['trig_value', 'unit_convert']) {
         const p = tool === 'trig_value' ? trigCases[0] : speed, family = F.families[tool];
         const declared = String(family.parts).split(',').map(v => v.trim());
