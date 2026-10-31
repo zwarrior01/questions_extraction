@@ -8,6 +8,8 @@ Known from the ChatGPT first pass: Motion in a Plane has 37 questions (4.36 and 
 
 Checks that pass for all 476: text present, `$` balanced, no broken LaTeX escapes (\b \f \r \t), every number once.
 
-Flagged by the reader (`unsure: true`): 3.12, 4.31, 5.14, 6.15 (figure or options not fully visible).
-MCQs without 4 options and no `options_in_figure`: 2.14 (2), 3.8 (5), 5.10 (5), 5.11 (5), 6.20 (6), 8.16 (5), 14.3 (0), 15.17 (5).
-These 12 need a look at the page first.
+Six questions were corrected by Claude against the page images (`checked_against_page: claude`): 2.14 (5 options, two on
+the next page), 14.3 (the four relations are the options), 3.12 (a match question, graphs in Fig 3.1), 4.31 and 6.15
+(figures noted; the options of 6.15 are diagrams), 5.14 (options confirmed against the text layer).
+
+Option counts: MCQ II questions (`mcq_multi`) legitimately have 4 to 6 options in the book (3.8, 5.10, 5.11, 6.20, 8.16, 15.17).
