@@ -159,6 +159,7 @@ https://claude.ai/artifact/Q9PG1uL33oKiwcG5xtt34w.
 | `decimal_column` | a sum or difference of decimals in a column with carries and borrows (`{"a": "354.11", "b": "353.23", "op": "sub"}`; a ≥ b for sub) |
 | `square_root` | √n squeezed between two squares, digit by digit (`{"n": "19.6", "places": 2}`); a square as an area is `multiply_model` (or `mistake` with case `square_sum`) |
 | `trig_value` | Exact special-angle `sin`, `cos`, `tan` and inverse `asin`, `acos`, `atan`: `{"fn":"sin","angle":30}` or `{"fn":"asin","value":"1/2"}`. Only exact special-angle values; `tan` at 90°/270° is undefined and refused. |
+| `math_expr` | A fraction, root or power drawn correctly: `{"expr":"-sqrt2/2","label":"cos 135° ="}`, `{"expr":"1/sqrt3"}`, `{"expr":"10^-3"}`. Use it whenever a figure must show p/q or a surd; never type `sqrt2/2` as plain text |
 | `unit_convert` | Unit-factor chains and cancellations in length, time (year = 365 days), speed, mass and energy: `{"value":"36","from":"km/h","to":"m/s"}`. Nonterminating answers remain exact fractions. |
 
 Rules for maths figures:
@@ -233,7 +234,8 @@ rounded unless the tool says so (`places`). Use them inside `solved_example` wit
 - the line first (`"$1.6\\times10^{-19}\\times3\\times10^{8}=4.8\\times10^{-11}$"`), then
   `{"tool": "sci_notation", "params": {"op": "mul", "a": "1.6e-19", "b": "3e8"}, "in": "1.6", "out": "$4.8\\times10^{-11}$"}`;
 - `trig_value` uses exact special-angle lookup values and triangles. Use `fn` with `angle` for direct trig, or `fn` with exact string `value` for inverse trig. Record the exact `compute(params).answer` in the written line; never supply a decimal approximation.
-- `unit_convert` steps through exact fractions, crossing out each cancelling unit. Supported: km/m/cm/mm; year/day/h/min/s (365-day year); km/h and m/s; t/kg/g; kJ/J. Use `compute(params).answer` and `compute(params).unit` for the matching final line. Nonterminating results are exact fractions, not decimals.
+- Fractions and roots: inside figures they are drawn by one shared routine (`F.mathtext`, or the `math_expr` tool for a stand-alone one), so the bar is as wide as the wider part and the root sign has its overline. Do not write `sqrt2/2` or `1/√2` as plain figure text.
+- `unit_convert` writes the chain like a textbook: every quantity is a stacked fraction with its number and unit on one line, the chain wraps onto the next row on a phone, and each cancelling pair of units shares a colour and is struck out together. Supported: km/m/cm/mm; year/day/h/min/s (365-day year); km/h and m/s; t/kg/g; kJ/J. Use `compute(params).answer` and `compute(params).unit` for the matching final line. Nonterminating results are exact fractions, not decimals.
 - the answer written in the line must be what the picture ends with (standard form with the number between 1 and 10;
   `compute` gives the exact text: `F.families.sci_notation.compute(params).answer`);
 - a decimal sum or difference: `decimal_column`; the product and quotient of the plain numbers stay with `double_line` /

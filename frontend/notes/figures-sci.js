@@ -22,6 +22,9 @@
     const { esc, num, checkParams } = F.kit;
     const { C, clamp, lerp, ease, tx, rect, line, svgWrap, caption } = F.math.kit;
     const { ph, op2 } = F.math2.kit;
+    // These tools show numbers, so they use a plain, easy-to-read font instead of the handwriting of the other figures.
+    const SCIFONT = "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+    const sciWrap = (id, W, H, body, label) => svgWrap(id, W, H, body, label).replace('<svg ', `<svg style="font-family:${SCIFONT};font-variant-numeric:tabular-nums" `);
     const MINUS = '−';
     const NUMC = '#2F5BB7', POWC = '#B7791F', RESC = '#1E7B4E', BADC = '#C2402F', PURC = '#7C3AED';
     const sg = v => String(v).replace('-', MINUS);
@@ -270,7 +273,7 @@
                 let g = `<g data-figpart="${id}:number">${drawStages(plan.stages, tt, W, 120, SZ, H)}</g>`;
                 const end = tt >= stageEnd(n) - HOLD;
                 if (end) { const L = layoutTok(plan.stages[n - 1].tokens, W, SZ), x1 = L[0].x - 40, x2 = L[L.length - 1].x + 40; g += `<g data-figpart="${id}:result">${rect(x1, 120 - SZ - 12, x2 - x1, SZ + 36, 'none', RESC, 2.4, ' rx="12"')}</g>`; }
-                return svgWrap(id, W, H + 20, g, label || `${p.a} ${OPS[p.op]} ${p.b} in standard form`);
+                return sciWrap(id, W, H + 20, g, label || `${p.a} ${OPS[p.op]} ${p.b} in standard form`);
             }
             const w = writePlan(p.n), L = w.digits.length, steps = Math.abs(w.moves), dir = Math.sign(w.moves);
             const PW = 150, cw = Math.min(46, (W - PW - 40) / (L + 0.6)), x0 = 20 + (W - PW - 40 - L * cw) / 2, Y = 90, size = Math.min(40, cw * 0.95);
@@ -323,7 +326,7 @@
             const sayEnd = steps ? `${steps} place${steps === 1 ? '' : 's'} ${dir > 0 ? 'right' : 'left'}: the power is ${dir > 0 ? MINUS : '+'}${steps}, so ${nShow} = ${w.mant} × 10${sup(w.exp)}.` : `${p.n} = ${w.mant} × 10⁰.`;
             const sl = sayLines(doneAll ? sayEnd : sayStart, 62), H = baseY + 20 + Math.max(sayLines(sayStart, 62).length, sayLines(sayEnd, 62).length) * 24 + 16;
             sl.forEach((l, i2) => { g += tx(30, baseY + 20 + i2 * 24, l, { size: 17, color: C.pencil }); });
-            return svgWrap(id, W, H, g, label || `${p.n} in standard form`);
+            return sciWrap(id, W, H, g, label || `${p.n} in standard form`);
         }
     });
 
@@ -484,7 +487,7 @@
                 say = `The point of the answer goes straight down under the points: ${decStr(pl.sub ? subD(pl.A, pl.B) : addD(pl.A, pl.B))}.`;
             }
             sayLines(say, 62).forEach((l, i) => { g += tx(30, Yres + 52 + i * 24, l, { size: 17, color: C.pencil }); });
-            return svgWrap(id, W, Yres + 52 + 26 * 2 + 10, g, label || `${p.a} ${pl.sub ? '−' : '+'} ${p.b}`);
+            return sciWrap(id, W, Yres + 52 + 26 * 2 + 10, g, label || `${p.a} ${pl.sub ? '−' : '+'} ${p.b}`);
         }
     });
     const PAIRC = '#0E9F8E', PAIRBGC = '#CCF2EC';
@@ -571,10 +574,75 @@
                 sayLines(line1, 64).forEach((l, i) => { g += tx(30, yEnd + 14 + i * 24, l, { size: 17, color: C.pencil, opacity: to }); });
                 g += `<g data-figpart="${id}:answer">${tx(30, yEnd + 74, `√${decStr(pl.N)} ${pl.exact ? '=' : '≈'} ${decStr(pl.rounded)}`, { size: 28, weight: 700, color: RESC, opacity: to })}</g>`;
             }
-            return svgWrap(id, W, yEnd + 100, g, label || `square root of ${p.n}`);
+            return sciWrap(id, W, yEnd + 100, g, label || `square root of ${p.n}`);
         }
     });
 
+
+    /* ================================================================ shared maths text
+       Every tool that writes a fraction p/q, a square root or a power uses these, so they are drawn the same correct way
+       everywhere: the bar is as wide as the wider part, a root sign carries its overline over the whole radicand, text is
+       pinned to its slot width (any font) and nothing is placed by hand.
+
+         R.exact('-sqrt2/2')          parse an exact value: sign, one fraction, surds (sqrt3, sqrt(3), √3, 1/sqrt2)
+         R.frac(n, d) R.sqrt(x) R.sup(b, e) R.t('text') R.row([...]) R.gap(0.3) R.minus()      the pieces
+         R.draw(node, x, y, size, color, opacity) -> { svg, w }     x = left edge, y = text baseline
+         R.measure(node, size) -> { w, up, dn }                      R.slots(frac, x, y, size) -> where n and d sit    */
+    const RW = 0.6;   // average width of a bold glyph, in em
+    const R = {
+        t: (s, o = {}) => ({ k: 't', s: String(s), o }),
+        frac: (n, d, o = {}) => ({ k: 'f', n, d, o }),
+        sqrt: (x, o = {}) => ({ k: 'r', x, o }),
+        sup: (b, e, o = {}) => ({ k: 's', b, e, o }),
+        row: (xs, o = {}) => ({ k: 'row', xs, o }),
+        gap: w => ({ k: 'g', w }),
+        minus: (o = {}) => ({ k: 'm', o })
+    };
+    R.exact = (str, o = {}) => {
+        let s = String(str).replace(/−/g, '-').replace(/\s+/g, '').replace(/√\(?(\d+)\)?/g, 'sqrt$1').replace(/sqrt\((\d+)\)/g, 'sqrt$1');
+        const neg = s[0] === '-'; if (neg) s = s.slice(1);
+        const atom = q => { const m = /^sqrt(\d+)$/.exec(q); return m ? R.sqrt(R.t(m[1], o), o) : R.t(q, o); };
+        const part = q => { const [b, e] = q.split('^'); return e == null ? atom(b) : R.sup(atom(b), R.t(e.replace(/^\((.*)\)$/, '$1'), o), o); };
+        const [a, b] = s.split('/'), core = b == null ? part(a) : R.frac(part(a), part(b), o);
+        return neg ? R.row([R.minus(o), R.gap(0.1), core], o) : core;
+    };
+    const rtw = str => String(str).length - 0.5 * (String(str).match(/ /g) || []).length;   // a space is half a glyph
+    const rFracGeo = (n, s) => { const a = R.measure(n.n, s), b = R.measure(n.d, s), ax = 0.32 * s, g = 0.16 * s;
+        return { a, b, ax, g, w: Math.max(a.w, b.w) + 0.4 * s }; };
+    R.measure = (n, s) => {
+        switch (n.k) {
+            case 't': { const z = s * (n.o.scale || 1); return { w: rtw(n.s) * RW * z, up: 0.74 * z, dn: 0.2 * z }; }
+            case 'g': return { w: n.w * s, up: 0, dn: 0 };
+            case 'm': return { w: 0.5 * s, up: 0.4 * s, dn: 0 };
+            case 'row': { let w = 0, up = 0, dn = 0; n.xs.forEach(x => { const m = R.measure(x, s); w += m.w; up = Math.max(up, m.up); dn = Math.max(dn, m.dn); }); return { w, up, dn }; }
+            case 'f': { const g = rFracGeo(n, s); return { w: g.w, up: g.ax + g.g + g.a.dn + g.a.up, dn: g.b.up + g.b.dn + g.g - g.ax }; }
+            case 'r': { const m = R.measure(n.x, s); return { w: m.w + 0.8 * s, up: m.up + 0.22 * s, dn: m.dn }; }
+            case 's': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: Math.max(a.up, 0.42 * s + e.up), dn: a.dn }; }
+        }
+        return { w: 0, up: 0, dn: 0 };
+    };
+    R.slots = (n, x, y, s) => { const g = rFracGeo(n, s), axis = y - g.ax;
+        return { n: { cx: x + g.w / 2, y: axis - g.g - g.a.dn, w: g.a.w }, d: { cx: x + g.w / 2, y: axis + g.g + g.b.up, w: g.b.w }, axis, w: g.w }; };
+    R.draw = (n, x, y, s, c, op) => {
+        const col = (n.o && n.o.color) || c, o = op == null ? 1 : op, sw = Math.max(1.6, 0.075 * s);
+        switch (n.k) {
+            case 't': { const z = s * (n.o.scale || 1), w = rtw(n.s) * RW * z;
+                return { svg: tx(x, y, n.s, { size: z, weight: 700, color: col, opacity: o }).replace('<text ', `<text textLength="${num(w, 1)}" lengthAdjust="spacingAndGlyphs" `), w }; }
+            case 'g': return { svg: '', w: n.w * s };
+            case 'm': return { svg: line(x + 0.04 * s, y - 0.32 * s, x + 0.46 * s, y - 0.32 * s, col, sw).replace('/>', ` opacity="${num(o, 2)}"/>`), w: 0.5 * s };
+            case 'row': { let cx = x, svg = ''; n.xs.forEach(q => { const d = R.draw(q, cx, y, s, col, o); svg += d.svg; cx += d.w; }); return { svg, w: cx - x }; }
+            case 'f': { const g = rFracGeo(n, s), w = g.w, axis = y - g.ax;
+                const a = R.draw(n.n, x + (w - g.a.w) / 2, axis - g.g - g.a.dn, s, col, o), b = R.draw(n.d, x + (w - g.b.w) / 2, axis + g.g + g.b.up, s, col, o);
+                return { svg: a.svg + b.svg + line(x + 0.06 * s, axis, x + w - 0.06 * s, axis, col, sw).replace('/>', ` opacity="${num(o, 2)}"/>`), w }; }
+            case 'r': { const m = R.measure(n.x, s), r = R.draw(n.x, x + 0.72 * s, y, s, col, o), top = y - m.up - 0.1 * s, x1 = x + 0.72 * s + m.w + 0.04 * s;
+                const path = `M${num(x + 0.04 * s, 1)} ${num(y - 0.32 * s, 1)} L${num(x + 0.17 * s, 1)} ${num(y - 0.42 * s, 1)} L${num(x + 0.38 * s, 1)} ${num(y + 0.08 * s, 1)} L${num(x + 0.66 * s, 1)} ${num(top, 1)} H${num(x1, 1)}`;
+                return { svg: `<path d="${path}" fill="none" stroke="${col}" stroke-width="${num(sw, 2)}" stroke-linejoin="round" stroke-linecap="round" opacity="${num(o, 2)}"/>` + r.svg, w: m.w + 0.8 * s }; }
+            case 's': { const a = R.draw(n.b, x, y, s, col, o), e = R.draw(n.e, x + a.w + 0.04 * s, y - 0.42 * s, s * 0.62, col, o);
+                return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
+        }
+        return { svg: '', w: 0 };
+    };
+    R.center = (n, cx, y, s, c, op) => { const m = R.measure(n, s); return R.draw(n, cx - m.w / 2, y, s, c, op); };
 
     /* ================================================================ trig_value */
     // Exact table entries are symbolic strings. No Math.sin/cos/tan, degree-to-radian
@@ -642,7 +710,7 @@
     // a pixel at this scale. Results always come from TRIG, never this drawing table.
     const TRIG_XY = { 0: [1000000, 0], 30: [866025, 500000], 45: [707107, 707107], 60: [500000, 866025], 90: [0, 1000000] };
     const sciPart = (id, part, body, extra = '') => `<g data-figpart="${esc(id)}:${part}"${extra}>${body}</g>`;
-    const sciFrame = (id, h, body, label, part) => svgWrap(id, 400, h, body, label)
+    const sciFrame = (id, h, body, label, part) => sciWrap(id, 400, h, body, label)
         .replace('<rect ', `<rect data-figpart="${esc(id)}:${part}" `);
     function trigXY(t, radius, signed = false) {
         const xy = TRIG_XY[t.ref], a = (t.angle + 360) % 360;
@@ -665,7 +733,10 @@
             + line(x, y - 9, x + width, y - 9, color, 1.7)
             + sciSlot(x + width / 2, y + 16, denominator, width, { size: 22, anchor: 'middle', weight: 700, color });
     }
-    const TRIG_END = 8;
+    const HALF = { 30: [0.9659, 0.2588], 45: [0.9239, 0.3827], 60: [0.866, 0.5] };   // pixel placement of the angle label only
+    const eqRow = (left, node) => R.row([R.t(left), R.gap(0.3), R.t('='), R.gap(0.3), node]);
+    const TEAL = '#0E7490', TRIG_END = 10.6;
+    const trigEnd = p => { try { const t = trigPlan(p); return t.ref === 0 || t.ref === 90 ? 4.6 : TRIG_END; } catch (e) { return TRIG_END; } };
     F.register('trig_value', {
         title: 'Exact trig special angles and inverse values with reference triangles',
         use_when: 'Exact sin, cos, tan (special angles through 360°) or inverse values; show a reference triangle, signed quadrant and exact symbolic ratio.',
@@ -684,92 +755,106 @@
             try { trigPlan(p); } catch (e) { return [e.message]; }
             return [];
         },
-        animate: { param: 'at', end: () => TRIG_END, label: 't', scroll: true },
+        animate: { param: 'at', end: p => trigEnd(p), label: 't', scroll: true },
         compute(p) {
             const t = trigPlan(p);
             return { answer: t.answer, exact: true, reference_angle: t.ref, quadrant: t.quadrant, ratio: t.value };
         },
         readout(p) { const t = trigPlan(p); return [[t.input, t.answer, 'good']]; },
         render(p, id, label) {
-            const t = trigPlan(p), time = p.at == null ? TRIG_END : p.at, S = t.sides;
-            const circle = t.angle > 90 || t.inverse, axis = t.ref === 0 || t.ref === 90;
-            const turn = ph(time, t.inverse ? 1.8 : 0.5, t.inverse ? 3.4 : 2.1);
-            const legs = ph(time, t.inverse ? 1 : 2.1, t.inverse ? 1.8 : 2.9);
-            const triangleIn = circle ? ph(time, 3.5, 4.2) : 1;
-            const ratioIn = ph(time, 4.3, 5.1), exactIn = ph(time, 5.8, 6.5), answerIn = ph(time, 6.8, 7.5);
-            const used = t.fn === 'sin' ? ['opposite', 'hypotenuse'] : t.fn === 'cos' ? ['adjacent', 'hypotenuse'] : ['opposite', 'adjacent'];
-            const pulse = time >= 4.3 && time < 6.5 ? 1 : 0;
-            const col = side => used.includes(side) && pulse ? PURC : side === 'hypotenuse' ? NUMC : C.ink;
-            const top = circle ? 404 : 94, base = top + 215, ox = 62, radius = 185;
-            const [dx, dy] = trigXY(t, radius), px = ox + dx, py = base - dy;
-            const ratioY = base + 86, H = ratioY + 201;
+            const t = trigPlan(p), end = trigEnd(p), time = p.at == null ? end : p.at, S = t.sides, axis = t.ref === 0 || t.ref === 90;
+            const cx = 108, cy = 192, r = 78, A = { x: 232, y: 270 }, L = 130;
+            const [X, Y] = trigXY(t, r, true), sx = X < 0 ? -1 : 1, sy = Y < 0 ? -1 : 1;
+            const xy = TRIG_XY[t.ref], bw = L * xy[0] / 1000000, bh = L * xy[1] / 1000000, B = { x: A.x + bw, y: A.y }, M = { x: A.x + bw / 2, y: A.y - bh / 2 };
+            const T = axis ? { sweep: ph(time, 0.4, 2.2), coord: ph(time, 2.4, 3.4), ans: ph(time, 3.8, 4.5) }
+                : { sweep: ph(time, 0.4, 2.2), legs: ph(time, 2.2, 3), sign: ph(time, 3, 3.6), copy: ph(time, 3.6, 5.2), sides: ph(time, 5.2, 6), words: ph(time, 6, 6.8), fly: ph(time, 6.8, 8.2), exact: ph(time, 8.2, 9), ans: ph(time, 9.4, 10.2) };
+            const drawR = (n, x, y, s, c, o) => R.draw(n, x, y, s, c, o).svg;
+            const fname = t.fn, angTxt = fname + '(' + sg(t.angle) + '°)';
             let body = sciPart(id, 'reference', sciSlot(18, 32, prettySurd(t.input), 364, { size: 24, weight: 700, color: NUMC })
-                + sciSlot(18, 64, t.inverse ? 'Mark the value → find the angle' : 'Sweep → build the legs → read the ratio', 364, { size: 16, color: C.pencil }));
-            if (circle) {
-                const cx = 174, cy = 201, r = t.inverse && t.fn === 'tan' ? 48 : 90, [x, y] = trigXY(t, r, true);
-                body += sciPart(id, 'circle', `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.faint}" stroke-width="2"/>`
-                    + line(60, cy, 288, cy, C.pencil, 1) + line(cx, 92, cx, 309, C.pencil, 1)
-                    + sciSlot(283, 222, 'x', 14, { size: 14 }) + sciSlot(181, 99, 'y', 14, { size: 14 })
-                    + sciSlot(18, 91, 'Unit circle · radius 1', 148, { size: 15, color: C.pencil }));
-                // Inverse sine/cosine: the known coordinate precedes the ray.
-                // Tangent is marked on x=1 (scaled separately to keep √3 on screen).
-                if (t.inverse) {
-                    const markIn = ph(time, 0.2, 0.8);
-                    let mark;
-                    if (t.fn === 'tan') {
-                        const tangent = { 0: 0, 30: 577350, 45: 1000000, 60: 1732051 }[t.ref] * (t.angle < 0 ? -1 : 1);
-                        const ty = cy - r * tangent / 1000000;
-                        mark = line(cx + r, cy - 91, cx + r, cy + 91, C.faint, 1)
-                            + line(cx + r, cy, cx + r, ty, PURC, 4)
-                            + line(cx, cy, cx + r, ty, PURC, 1, '4 4');
-                    } else {
-                        mark = t.fn === 'sin' ? sciSlot(18, cy - y + 5, prettySurd(t.value), 55, { size: 18, color: PURC, weight: 700 }) + line(cx - 6, cy - y, cx + 6, cy - y, PURC, 4) + line(cx, cy - y, cx + x, cy - y, PURC, 1.5, '4 4')
-                            : line(cx + x, cy - 6, cx + x, cy + 6, PURC, 4) + line(cx + x, cy, cx + x, cy - y, PURC, 1.5, '4 4');
-                    }
-                    body += sciPart(id, 'value', mark + sciSlot(18, 334, 'Given ' + t.fn + ' θ = ' + prettySurd(t.value), 364, { size: 18, color: PURC, weight: 700 }), op2(markIn));
-                }
-                body += sciPart(id, 'point', trigSweep(cx, cy, r, t.angle, turn));
-                body += sciPart(id, 'adjacent', line(cx, cy, cx + x * legs, cy, NUMC, 4), op2(legs));
-                body += sciPart(id, 'opposite', line(cx + x, cy, cx + x, cy - y * legs, RESC, 4), op2(legs));
-                const sign = t.value.startsWith('-') ? 'negative' : t.value === '0' ? 'zero' : 'positive';
-                body += sciPart(id, 'quadrant', sciSlot(18, t.inverse ? 361 : 334,
-                    t.quadrant + ' · x ' + (x < 0 ? '−' : x === 0 ? '0' : '+') + ', y ' + (y < 0 ? '−' : y === 0 ? '0' : '+') + ' · ' + t.fn + ' is ' + sign,
-                    364, { size: 17, color: POWC }), op2(ph(time, 2.9, 3.4)));
-                body += sciPart(id, 'angle', sciSlot(296, 171, t.inverse && turn < 1 ? 'θ = ?' : sg(t.angle) + '°', 87, { size: 20, color: POWC, weight: 700 }));
+                + sciSlot(18, 62, t.inverse ? 'Which angle on the unit circle matches?' : axis ? 'Sweep the point round the unit circle' : 'Unit circle → copy the triangle → read the ratio', 364, { size: 15, color: C.pencil }));
+            // The unit circle, the swept ray and (for inverse sin / cos) the known coordinate.
+            let circ = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.faint}" stroke-width="2"/>`
+                + line(cx - r - 12, cy, cx + r + 12, cy, C.pencil, 1) + line(cx, cy - r - 12, cx, cy + r + 12, C.pencil, 1)
+                + sciSlot(cx + r + 2, cy + 15, 'x', 12, { size: 13 }) + sciSlot(cx + 7, cy - r - 8, 'y', 12, { size: 13 })
+                + sciSlot(18, 94, 'Unit circle · radius 1', 150, { size: 13, color: C.pencil });
+            if (t.inverse && (t.requested === 'asin' || t.requested === 'acos')) {
+                const o = ph(time, 0.1, 0.5), sin = t.requested === 'asin';
+                circ += (sin ? line(cx - r - 8, cy - Y, cx + r + 8, cy - Y, RESC, 1.6, '5 4') : line(cx + X, cy - r - 8, cx + X, cy + r + 8, RESC, 1.6, '5 4')).replace('/>', ` opacity="${num(o, 2)}"/>`)
+                    + drawR(R.exact(t.value), sin ? cx - r - 8 : cx + X + 5, sin ? cy - Y - 4 : cy - r - 12, 13, RESC, o);
             }
-            let triangle = sciSlot(18, top, 'Reference triangle · first quadrant', 364, { size: 17, color: POWC });
-            triangle += line(ox, base, ox + radius + 8, base, C.faint, 1);
-            if (!circle) triangle += sciPart(id, 'point', trigSweep(ox, base, radius, t.ref, turn));
-            else triangle += sciPart(id, 'hypotenuse', line(ox, base, px, py, col('hypotenuse'), pulse && used.includes('hypotenuse') ? 6 : 3));
-            if (!circle && pulse && used.includes('hypotenuse')) triangle += sciPart(id, 'hypotenuse', line(ox, base, px, py, PURC, 6));
-            const growth = circle ? 1 : legs;
-            triangle += sciPart(id, 'adjacent', line(ox, base, ox + dx * growth, base, col('adjacent'), pulse && used.includes('adjacent') ? 6 : 3), op2(growth));
-            triangle += sciPart(id, 'opposite', line(px, base, px, base - dy * growth, col('opposite'), pulse && used.includes('opposite') ? 6 : 3), op2(growth));
-            if (!axis) triangle += rect(px - 10, base - 10, 10, 10, 'none', C.pencil, 1, op2(growth));
-            triangle += sciPart(id, 'angle', (circle ? `<g transform="translate(${ox} ${base})">${trigArc(t.ref)}</g>` : '')
-                + sciSlot(104, base - 13, !circle && turn < 1 ? 'θ' : t.ref + '°', 43, { size: 16, color: POWC }), op2(circle ? 1 : ph(time, 1.4, 2.1)));
-            // Labels occupy separate horizontal bands; they never sit on a side.
-            triangle += sciPart(id, 'hypotenuse', sciSlot(Math.max(14, Math.round((ox + px) / 2) - 96), Math.round((base + py) / 2) - 8, 'hyp = ' + S.hyp, 88, { size: 17, color: col('hypotenuse'), weight: 700 }), op2(circle ? 1 : legs));
-            triangle += sciPart(id, 'opposite', sciSlot(Math.round(px) + 12, Math.round((base + py) / 2) + 6, 'opp = ' + S.opp, Math.max(60, 384 - Math.round(px) - 12), { size: 17, color: col('opposite'), weight: 700 }), op2(circle ? 1 : legs));
-            triangle += sciPart(id, 'adjacent', sciSlot(62, base + 30, 'adjacent = ' + S.adj, 205, { size: 17, color: col('adjacent'), weight: 700 }), op2(circle ? 1 : legs));
-            if (axis) triangle += sciSlot(18, base + 55, 'Axis case · one leg has length 0', 364, { size: 16, color: C.pencil });
-            body += sciPart(id, 'triangle', triangle, op2(triangleIn));
-            if (!circle) body += sciPart(id, 'quadrant', sciSlot(18, base + 55, axis ? '' : 'Quadrant I · both legs positive', 364, { size: 16, color: POWC }), op2(ph(time, 2.9, 3.4)));
-            const numerator = t.fn === 'cos' ? S.adj : S.opp, denominator = t.fn === 'tan' ? S.adj : S.hyp;
-            const sideNames = t.fn === 'cos' ? 'adjacent / hypotenuse' : t.fn === 'tan' ? 'opposite / adjacent' : 'opposite / hypotenuse';
-            const negative = t.value.startsWith('-') ? '−' : '';
-            const ratio = t.fn + ' θ = ' + sideNames, fractionIn = ph(time, 5.1, 5.7);
-            body += sciPart(id, 'ratio', sciSlot(18, ratioY, ratio, 364, { size: 20, color: pulse ? PURC : NUMC, weight: 700 }), op2(ratioIn));
-            body += sciPart(id, 'ratio', sciSlot(18, ratioY + 50, t.fn + ' θ =', 84, { size: 22, color: NUMC, weight: 700 })
-                + trigFraction(116, ratioY + 50, negative + numerator, denominator, 58, NUMC),
-                op2(fractionIn) + ` transform="translate(${num(8 * (1 - ease(fractionIn)), 2)} 0)"`);
-            const exact = prettySurd(t.value).split('/');
-            body += sciPart(id, 'ratio', sciSlot(198, ratioY + 50, '=', 20, { size: 22, color: RESC, weight: 700 })
-                + trigFraction(242, ratioY + 50, exact[0], exact[1], 90, RESC), op2(exactIn));
-            body += sciPart(id, 'answer', rect(12, ratioY + 89, 376, 83, '#E5F5EC', RESC, 1, ' rx="9"')
-                + sciSlot(24, ratioY + 121, prettySurd(t.input) + ' = ' + prettySurd(t.answer), 352, { size: 25, color: RESC, weight: 700 })
-                + sciSlot(24, ratioY + 152, t.inverse ? 'Read θ from the marked value (principal angle).' : 'Exact value · the quadrant supplies the sign.', 352, { size: 15, color: RESC }), op2(answerIn));
-            return sciFrame(id, H, body, label || 'Exact special-angle trigonometry', 'reference');
+            body += sciPart(id, 'circle', circ);
+            body += sciPart(id, 'point', trigSweep(cx, cy, r, t.angle, T.sweep));
+            body += sciPart(id, 'angle', sciSlot(18, 294, 'θ = ' + sg(t.angle) + '°', 120, { size: 17, color: POWC, weight: 700 }), op2(ph(time, 1.8, 2.3)));
+            if (axis) {
+                const xv = directTrig('cos', t.angle).value, yv = directTrig('sin', t.angle).value;
+                body += sciPart(id, 'ratio', drawR(R.row([R.t('(x, y)'), R.gap(0.3), R.t('='), R.gap(0.3), R.t('('), R.exact(xv), R.t(','), R.gap(0.3), R.exact(yv), R.t(')')]), 18, 330, 22, NUMC, T.coord)
+                    + drawR(eqRow('so ' + fname + ' = ' + (fname === 'sin' ? 'y' : fname === 'cos' ? 'x' : 'y / x'), fname === 'tan' ? R.frac(R.exact(yv), R.exact(xv)) : R.exact(t.value)), 18, 376, 22, POWC, T.coord));
+                body += sciPart(id, 'answer', rect(12, 398, 376, 54, '#E5F5EC', RESC, 1, ' rx="9"')
+                    + drawR(eqRow(angTxt, R.exact(t.value)), 26, 434, 26, RESC, 1), op2(T.ans));
+                return sciFrame(id, 470, body, label || 'Exact trigonometry on the unit circle', 'reference');
+            }
+            const sideCol = { adjacent: TEAL, opposite: POWC, hypotenuse: NUMC };
+            const used = fname === 'sin' ? ['opposite', 'hypotenuse'] : fname === 'cos' ? ['adjacent', 'hypotenuse'] : ['opposite', 'adjacent'];
+            const hot = time >= 6 && time < 8.6;
+            const width = side => (hot && used.includes(side) ? 5 : 3);
+            const u = T.copy, dashed = u > 0.01 ? '4 4' : undefined, fade = 1 - 0.55 * Math.min(1, u * 3);
+            // Legs of the triangle inside the circle (cos is the x leg, sin the y leg); they stay behind as a ghost when the copy leaves.
+            let legs = line(cx, cy, cx + X, cy, TEAL, 3, dashed) + line(cx + X, cy, cx + X, cy - Y, POWC, 3, dashed)
+                + drawR(R.t('cos θ'), cx + X / 2 - 15, cy + (sy > 0 ? 16 : -7), 12, TEAL, 1)
+                + drawR(R.t('sin θ'), Math.max(4, cx + X + (sx > 0 ? 6 : -40)), cy - Y / 2 + 4, 12, POWC, 1);
+            body += sciPart(id, 'adjacent', legs, op2(T.legs * fade));
+            // The copy: the same three sides, lifted out of the circle, turned the right way round and enlarged.
+            if (u > 0.001) {
+                const kx = lerp(1, sx * L / r, u), ky = lerp(1, sy * L / r, u), tx0 = lerp(cx, A.x, u), ty0 = lerp(cy, A.y, u);
+                // Three decimals: the copy is scaled up, so the legs must keep their exact proportions.
+                const ns = (x1, y1, x2, y2, c, w) => `<line vector-effect="non-scaling-stroke" x1="${num(x1, 3)}" y1="${num(y1, 3)}" x2="${num(x2, 3)}" y2="${num(y2, 3)}" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+                body += `<g data-figpart="${esc(id)}:triangle" transform="translate(${num(tx0, 2)} ${num(ty0, 2)}) scale(${num(kx, 4)} ${num(ky, 4)})">`
+                    + ns(0, 0, X, 0, TEAL, width('adjacent')) + ns(X, 0, X, -Y, POWC, width('opposite')) + ns(0, 0, X, -Y, NUMC, width('hypotenuse')) + '</g>';
+            }
+            body += sciPart(id, 'quadrant', sciSlot(18, 326, 'Quadrant ' + t.quadrant + ' · x ' + (X < 0 ? '−' : '+') + ', y ' + (Y < 0 ? '−' : '+') + ' · ' + fname + ' is ' + (t.negative ? 'negative' : 'positive'), 364, { size: 15, color: POWC }), op2(T.sign));
+            // Names of the sides on the landed triangle, and its reference angle.
+            const sideNode = (nm, v) => R.row([R.t(nm, { scale: 0.85 }), R.gap(0.25), R.exact(v)]);
+            const nodes = { adjacent: sideNode('adj', S.adj), opposite: sideNode('opp', S.opp), hypotenuse: sideNode('hyp', S.hyp) };
+            const lblSize = 15, nm = side => R.measure(nodes[side], lblSize).w;
+            const pos = {
+                adjacent: { x: (A.x + B.x) / 2 - nm('adjacent') / 2, y: A.y + 24 },
+                opposite: { x: B.x + 8, y: A.y - bh / 2 + 5 },
+                hypotenuse: { x: M.x - 10 - nm('hypotenuse'), y: M.y - 8 }
+            };
+            const valX = side => pos[side].x + R.measure(R.row([R.t(side === 'adjacent' ? 'adj' : side === 'opposite' ? 'opp' : 'hyp', { scale: 0.85 }), R.gap(0.25)]), lblSize).w;
+            let sides = `<g transform="translate(${A.x} ${A.y})" opacity="${num(T.sides, 2)}">${trigArc(t.ref)}</g>` + sciSlot(A.x + 50 * HALF[t.ref][0] - 11, A.y - 50 * HALF[t.ref][1] + 5, t.ref + '°', 24, { size: 12, color: POWC, weight: 700 })
+                + rect(B.x - 10, A.y - 10, 10, 10, 'none', C.pencil, 1);
+            body += sciPart(id, 'angle', sides, op2(T.sides));
+            Object.keys(nodes).forEach(side => { body += sciPart(id, side, drawR(nodes[side], pos[side].x, pos[side].y, lblSize, sideCol[side], 1), op2(T.sides)); });
+            // The ratio: the words appear, then the two values fly from the triangle into the fraction.
+            const YR = 392, axisY = YR - 0.32 * 22, nameN = fname === 'cos' ? 'adjacent' : 'opposite', nameD = fname === 'tan' ? 'adjacent' : 'hypotenuse';
+            const label0 = R.row([R.t(fname + ' θ', { color: NUMC }), R.gap(0.25), R.t('='), R.gap(0.3)]), FL = 18 + R.measure(label0, 22).w;
+            const wWords = Math.max(nameN.length, nameD.length) * RW * 16 + 9, valN = R.exact(S[nameN === 'adjacent' ? 'adj' : 'opp']), valD = R.exact(S[nameD === 'hypotenuse' ? 'hyp' : 'adj']);
+            const wVals = R.measure(R.frac(valN, valD), 24).w, Wf = lerp(wWords, wVals, T.fly), fcx = FL + Wf / 2;
+            let ratio = drawR(label0, 18, YR, 22, NUMC, 1) + line(FL + 3, axisY, FL + Wf - 3, axisY, C.ink, 2);
+            const wordO = 1 - T.fly;
+            ratio += tx(fcx, axisY - 7, nameN, { size: 16, anchor: 'middle', weight: 700, color: sideCol[nameN], opacity: wordO }).replace('<text ', `<text textLength="${num(nameN.length * RW * 16, 1)}" lengthAdjust="spacingAndGlyphs" `)
+                + tx(fcx, axisY + 18, nameD, { size: 16, anchor: 'middle', weight: 700, color: sideCol[nameD], opacity: wordO }).replace('<text ', `<text textLength="${num(nameD.length * RW * 16, 1)}" lengthAdjust="spacingAndGlyphs" `);
+            const fly = (val, side, endCy, toY) => {
+                const from = { x: valX(side), y: pos[side].y, s: lblSize }, w24 = R.measure(val, 24).w;
+                const to = { x: fcx - w24 / 2, y: toY, s: 24 };
+                return drawR(val, lerp(from.x, to.x, T.fly), lerp(from.y, to.y, T.fly), lerp(from.s, to.s, T.fly), sideCol[side], 1);
+            };
+            const valueTokens = T.fly > 0.001 ? fly(valN, nameN, fcx, axisY - 8.6) + fly(valD, nameD, fcx, axisY + 21.6) : '';
+            body += sciPart(id, 'ratio', ratio, op2(T.words)) + sciPart(id, 'value', valueTokens);
+            // Sign from the quadrant, and the tidy exact value.
+            const YE = YR + 64, nStr = S[nameN === 'adjacent' ? 'adj' : 'opp'], dStr = S[nameD === 'hypotenuse' ? 'hyp' : 'adj'];
+            const ratioNode = dStr === '1' ? R.exact(nStr) : R.frac(R.exact(nStr), R.exact(dStr));
+            const ratioStr = (t.negative ? '-' : '') + (dStr === '1' ? nStr : nStr + '/' + dStr), sameAsValue = canonicalTrig(ratioStr) === t.value;
+            const lead = [R.t(angTxt, { color: NUMC }), R.gap(0.25), R.t('='), R.gap(0.25)];
+            const eq = t.inverse ? eqRow(fname + '(' + sg(t.angle) + '°)', R.exact(t.value))
+                : R.row(lead.concat(t.negative ? [R.minus({ color: POWC }), R.gap(0.1)] : [], [ratioNode], sameAsValue ? [] : [R.gap(0.3), R.t('='), R.gap(0.3), R.exact(t.value)]));
+            const ew = R.measure(eq, 20).w, es = Math.min(20, 20 * 364 / ew);
+            body += sciPart(id, 'value', drawR(eq, 18, YE, es, NUMC, 1), op2(T.exact));
+            body += sciPart(id, 'answer', rect(12, YE + 26, 376, 78, '#E5F5EC', RESC, 1, ' rx="9"')
+                + (t.inverse ? drawR(R.row([R.t(t.requested + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]), 26, YE + 72, 26, RESC, 1)
+                    : drawR(eqRow(angTxt, R.exact(t.value)), 26, YE + 72, 26, RESC, 1)), op2(T.ans));
+            return sciFrame(id, YE + 124, body, label || 'Exact trigonometry with a reference triangle', 'reference');
         }
     });
 
@@ -857,31 +942,39 @@
         return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (fraction == null ? '' : '.' + fraction);
     }).join('/');
     const PAIR_COLORS = ['#C2402F', '#7C3AED', '#0E7490', '#B45309'];
-    const UNIT_STEP = 1.8, unitCollapse = q => 1 + q.factors.length * UNIT_STEP;
+    const UNIT_STEP = 1.8, unitCollapse = q => 1 + q.factors.length * UNIT_STEP, US = 22;
+    // The working is written like a textbook chain: every quantity is a stacked fraction with its number and its unit
+    // together on one line, the chain wraps onto the next row when the phone is full, and cancelling units share a colour.
     function unitMotion(q) {
-        // One factor per row, so every unit is large enough to read on a phone however long the chain is.
-        const terms = [{ n: q.input, d: '', nu: q.from.split('/')[0], du: q.from.split('/')[1] || '' }];
-        q.factors.forEach(f => terms.push({ n: f.n.toString(), d: f.d.toString(), nu: f.numeratorUnit, du: f.denominatorUnit }));
-        const units = [], pairs = [], numbers = [];
-        let yy = 98;
-        terms.forEach((term, i) => {
-            const compound = !!(term.d || term.du), nw = 92, x = 70, ux = x + nw + 10, uw = 150;
-            term.row = { y: yy, h: compound ? 82 : 48 };
-            term.slots = { x, w: nw + 10 + uw, nw, ux, uw };
-            term.topY = yy + (compound ? 24 : 32); term.botY = yy + 66; term.lineY = yy + 34; term.signX = 30;
-            yy += term.row.h;
-            numbers.push({ text: term.n, x, y: term.topY, w: nw, term: i });
-            if (term.d) numbers.push({ text: term.d, x, y: term.botY, w: nw, term: i, denominator: true });
-            const natural = u => Math.min(uw, String(u).length * 16 * 0.56 + 2);
-            const fresh = [{ unit: term.nu, side: 'n', x: ux, y: term.topY, w: natural(term.nu), term: i }];
-            if (term.du) fresh.push({ unit: term.du, side: 'd', x: ux, y: term.botY, w: natural(term.du), term: i });
-            // Match against earlier factors only: h in the input denominator pairs
-            // with h in the NEW numerator, while km pairs with the new denominator.
+        const items = [{ n: q.input, nu: q.from.split('/')[0], d: q.from.includes('/') ? '1' : '', du: q.from.split('/')[1] || '' }];
+        q.factors.forEach(f => items.push({ n: f.n.toString(), nu: f.numeratorUnit, d: f.d.toString(), du: f.denominatorUnit }));
+        const s = US, uz = 0.88, gapW = 0.28 * s, signW = 1.5 * s;
+        const wOf = (n, u) => rtwid(n) * RW * s + gapW + rtwid(u) * RW * s * uz;
+        let x = 16, row = 0, maxRow = 0;
+        items.forEach((it, i) => {
+            it.compound = !!it.d; it.wN = wOf(it.n, it.nu); it.wD = it.compound ? wOf(it.d, it.du) : 0;
+            it.fw = Math.max(it.wN, it.wD) + 0.5 * s;
+            const need = (i ? signW : 0) + it.fw;
+            if (i && x + need > 386) { row++; x = 16; }
+            it.row = row; it.signX = i ? x : null; it.fx = x + (i ? signW : 0); x = it.fx + it.fw + 4; maxRow = row;
+        });
+        const baseOf = r => 128 + r * 76, units = [], pairs = [], numbers = [];
+        items.forEach((it, i) => {
+            const base = baseOf(it.row), axis = base - 0.32 * s;
+            it.base = base; it.axis = axis;
+            it.yN = it.compound ? axis - 0.36 * s : base; it.yD = axis + 0.9 * s;
+            const place = (num, unit, y, wTot, side, isDen) => {
+                const nx = it.fx + (it.fw - wTot) / 2, nw = rtwid(num) * RW * s, ux = nx + nw + gapW, uw = rtwid(unit) * RW * s * uz;
+                numbers.push({ text: num, x: nx, y, w: nw, term: i, denominator: isDen });
+                return { unit, side, x: ux, y, w: uw, term: i, nx, nw, num };
+            };
+            const fresh = [place(it.n, it.nu, it.yN, it.wN, 'n', false)];
+            if (it.compound) fresh.push(place(it.d, it.du, it.yD, it.wD, 'd', true));
             fresh.forEach(u => {
                 const old = units.find(v => !v.paired && v.unit === u.unit && v.side !== u.side);
                 if (old) { old.paired = u.paired = true; pairs.push({ a: old, b: u, factor: i - 1, color: PAIR_COLORS[pairs.length % PAIR_COLORS.length] }); }
             });
-            units.push(...fresh);
+            it.units = fresh; units.push(...fresh);
         });
         const arithmetic = [];
         const add = (text, source) => arithmetic.push({ text, source });
@@ -891,13 +984,16 @@
             if (f.d !== 1n) { add('÷'); add(f.d.toString(), numbers.find(v => v.term === i + 1 && v.denominator)); }
         });
         add('='); add(groupExact(q.answer));
-        // Reserve a minimum slot even beside arbitrarily long exact integers.
-        const weights = arithmetic.map((v, i) => Math.min(i === arithmetic.length - 1 ? 8 : 5, Math.max(1.4, v.text.length))), total = weights.reduce((a, b) => a + b, 0);
-        const flexible = 364 - arithmetic.length * 17;
+        // A long working puts the result on a second line, so no number is squeezed.
+        const brk = arithmetic.length > 10 ? arithmetic.length - 2 : arithmetic.length, first = arithmetic.slice(0, brk);
+        const weights = first.map(v => Math.min(5, Math.max(1.4, v.text.length))), total = weights.reduce((a, b) => a + b, 0);
+        const flexible = 364 - first.length * 17;
         let ax = 18;
-        arithmetic.forEach((v, i) => { v.x = ax; v.w = 12 + flexible * weights[i] / total; ax += v.w + 5; });
-        return { terms, units, pairs, arithmetic, bottom: yy };
+        first.forEach((v, i) => { v.x = ax; v.w = 12 + flexible * weights[i] / total; v.line = 0; ax += v.w + 5; });
+        if (brk < arithmetic.length) { arithmetic[brk].x = 18; arithmetic[brk].w = 24; arithmetic[brk].line = 1; arithmetic[brk + 1].x = 52; arithmetic[brk + 1].w = 330; arithmetic[brk + 1].line = 1; }
+        return { items, units, pairs, arithmetic, extra: brk < arithmetic.length ? 36 : 0, bottom: baseOf(maxRow) + 0.9 * s + 16 };
     }
+    const rtwid = str => String(str).length - 0.5 * (String(str).match(/ /g) || []).length;
     F.register('unit_convert', {
         title: 'Exact dimensional-analysis conversion with cancelling units',
         use_when: 'Length, time, speed, mass and energy conversions using cancelling conversion fractions, with exact decimal or rational results.',
@@ -921,34 +1017,31 @@
         readout(p) { const q = unitPlan(p); return [[q.input + ' ' + q.from, q.display + ' ' + q.to, 'good']]; },
         render(p, id, label) {
             const q = unitPlan(p), t = p.at == null ? unitCollapse(q) + 3.8 : p.at;
-            const m = unitMotion(q), collapse = unitCollapse(q);
-            // Drop numbers clear of the units before spreading into arithmetic slots.
+            const m = unitMotion(q), collapse = unitCollapse(q), s = US, uz = 0.88;
+            // Numbers drop clear of the units before spreading into the arithmetic line.
             const drop = ease(ph(t, collapse, collapse + 0.65)), spread = ease(ph(t, collapse + 0.65, collapse + 1.2));
-            // Retain the source numerals as working once the moving copies clear them.
             const chainInk = 1 - ph(t, collapse - 0.25, collapse) + ph(t, collapse + 0.65, collapse + 0.9);
             const arrive = i => i ? ease(ph(t, 0.8 + (i - 1) * UNIT_STEP, 1.55 + (i - 1) * UNIT_STEP)) : 1;
             let body = sciPart(id, 'input', sciSlot(18, 32, 'Convert ' + q.from + ' → ' + q.to, 364, { size: 24, weight: 700 })
-                + sciSlot(18, 65, 'Multiply by equal quantities. The value stays the same.', 364, { size: 15, color: C.pencil }));
-            // One factor per row; each row glides in from the right, and the clip keeps the entrance inside the phone.
-            body += `<defs><clipPath id="${esc(id)}-chain"><rect data-figpart="${esc(id)}:factor" x="12" y="84" width="376" height="${m.bottom - 80}"/></clipPath></defs>`;
-            const tone = (term, side, fallback) => { const pr = m.pairs.find(pp => (pp.a.term === m.terms.indexOf(term) && pp.a.side === side) || (pp.b.term === m.terms.indexOf(term) && pp.b.side === side)); return pr ? pr.color : fallback; };
-            m.terms.forEach((term, i) => {
-                const u = arrive(i); if (!u) return;
-                const { x, w, nw, ux, uw } = term.slots;
-                let g = i ? sciSlot(term.signX, term.row.y + 36, '×', 16, { size: 24, weight: 700 }) : '';
-                g += sciSlot(x, term.topY, term.n, nw, { size: 22, weight: 700, color: NUMC, opacity: chainInk })
-                    + sciSlot(ux, term.topY, term.nu, uw, { size: 18, weight: 700, color: tone(term, 'n', NUMC) });
-                if (term.d || term.du) g += line(x, term.lineY, x + nw + 10 + 62, term.lineY, C.ink, 1.6)
-                    + (term.d ? sciSlot(x, term.botY, term.d, nw, { size: 22, weight: 700, color: POWC, opacity: chainInk }) : '')
-                    + sciSlot(ux, term.botY, term.du, uw, { size: 18, weight: 700, color: tone(term, 'd', POWC) });
-                body += `<g clip-path="url(#${esc(id)}-chain)">` + sciPart(id, i ? 'factor' : 'input', g,
-                    ` opacity="${num(u, 3)}" transform="translate(${num(14 * (1 - u), 2)} 0)"`) + '</g>';
+                + sciSlot(18, 62, 'Multiply by equal quantities. The value stays the same.', 364, { size: 15, color: C.pencil }));
+            const unitTone = (u, fallback) => { const pr = m.pairs.find(pp => pp.a === u || pp.b === u); return pr ? pr.color : (u.paired ? fallback : fallback); };
+            body += `<defs><clipPath id="${esc(id)}-chain"><rect data-figpart="${esc(id)}:factor" x="8" y="72" width="384" height="${m.bottom - 68}"/></clipPath></defs>`;
+            m.items.forEach((it, i) => {
+                const a = arrive(i); if (!a) return;
+                let g = '';
+                if (it.signX != null) g += tx(it.signX + 0.45 * s, it.base, '×', { size: s * 1.1, weight: 700, color: C.ink }).replace('<text ', `<text textLength="${num(0.6 * s, 1)}" lengthAdjust="spacingAndGlyphs" `);
+                if (it.compound) g += line(it.fx + 0.05 * s, it.axis, it.fx + it.fw - 0.05 * s, it.axis, C.ink, 2);
+                it.units.forEach(u => {
+                    const numCol = u.side === 'n' ? NUMC : POWC, tone = u.paired ? unitTone(u, numCol) : RESC;   // the unit left uncancelled is the answer's, in green
+                    g += R.draw(R.t(u.num, { color: numCol }), u.nx, u.y, s, numCol, chainInk).svg + R.draw(R.t(u.unit, { color: tone, scale: uz }), u.x, u.y, s, tone, 1).svg;
+                });
+                body += `<g clip-path="url(#${esc(id)}-chain)">` + sciPart(id, i ? 'factor' : 'input', g, ` opacity="${num(a, 3)}" transform="translate(${num(14 * (1 - a), 2)} 0)"`) + '</g>';
             });
+            // Both units of a pair are struck at the same moment, in the colour they share.
             m.pairs.forEach(pair => {
                 const o = ph(t, 1.7 + pair.factor * UNIT_STEP, 2.05 + pair.factor * UNIT_STEP); if (!o) return;
                 let link = '';
-                // Both units of a pair are struck at the same moment, in the colour they share.
-                for (const unit of [pair.a, pair.b]) link += line(unit.x - 2, unit.y - 6, unit.x + unit.w + 2, unit.y - 6, pair.color, 3);
+                for (const u of [pair.a, pair.b]) link += line(u.x - 2, u.y - 0.3 * s * uz, u.x + u.w + 2, u.y - 0.3 * s * uz, pair.color, 3);
                 body += sciPart(id, 'cancellation', link, ` data-unit="${esc(pair.a.unit)}"` + op2(o));
             });
             const arithmeticY = m.bottom + 56;
@@ -957,11 +1050,11 @@
                 const o = v.source ? ph(t, collapse, collapse + 0.2) : ph(t, collapse + 1.2, collapse + 1.6);
                 if (!o) return;
                 const source = v.source;
-                const x = source ? lerp(source.x, v.x, spread) : v.x, y = source ? lerp(source.y, arithmeticY, drop) : arithmeticY;
+                const yy = arithmeticY + v.line * 36, x = source ? lerp(source.x, v.x, spread) : v.x, y = source ? lerp(source.y, yy, drop) : yy;
                 const w = source ? lerp(source.w, v.w, spread) : v.w;
                 body += sciPart(id, 'arithmetic', sciSlot(x, y, v.text, w, { size: 21, weight: 700, color: NUMC }), op2(o));
             });
-            const answerY = arithmeticY + 38, answerIn = ph(t, collapse + 1.9, collapse + 2.6);
+            const answerY = arithmeticY + 38 + m.extra, answerIn = ph(t, collapse + 1.9, collapse + 2.6);
             body += sciPart(id, 'answer', rect(12, answerY, 376, 84, '#E5F5EC', RESC, 1, ' rx="9"')
                 + sciSlot(24, answerY + 34, groupExact(q.answer) + ' ' + q.to, 352, { size: 27, color: RESC, weight: 700 })
                 + sciSlot(24, answerY + 64, q.kind === 'time' && (q.from === 'year' || q.to === 'year') ? 'Exact · using 1 year = 365 days' : 'Exact · no rounding', 352, { size: 16, color: RESC }), op2(answerIn));
@@ -970,6 +1063,37 @@
         }
     });
 
-    F.sci = { dec, decStr, addD, subD, mulD, divD, shiftD, normSci, parseSci, sciPlan, colPlan, sqrtPlan, writePlan };
+    F.register('math_expr', {
+        title: 'A fraction, square root or power written correctly',
+        use_when: 'Whenever a figure or a note must show p/q, a surd or a power exactly: 3/4, -sqrt2/2, 1/sqrt3, x^2/3, 10^-3. Give the expression as text; the bar, the root sign and the power are drawn for you, so they are never mistyped.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            expr: { type: 'string', required: true, desc: 'one fraction at most: -sqrt2/2, 3/4, 1/sqrt3, 5/x^2, sqrt3, 2^10. sqrt3 and √3 both work' },
+            label: { type: 'string', desc: 'optional text written before it, e.g. "cos 135° ="' },
+            size: { type: 'number', min: 16, max: 48, desc: 'text size (default 34)' }
+        },
+        parts: 'expression',
+        example: { expr: '-sqrt2/2', label: 'cos 135° =' },
+        validate(p) {
+            const errors = checkParams(this.params, p);
+            if (errors.length) return errors;
+            const e = String(p.expr).replace(/\s+/g, '');
+            if (!e || (e.match(/\//g) || []).length > 1) errors.push('expr must hold at most one fraction bar');
+            else if (/sqrt(?!\d)/.test(e)) errors.push('sqrt needs a whole number straight after it, e.g. sqrt3');
+            else if (!/^-?(?:sqrt\d+|√\(?\d+\)?|[0-9A-Za-z.]+(?:\^-?\(?[0-9A-Za-z.+-]+\)?)?)(?:\/(?:sqrt\d+|√\(?\d+\)?|[0-9A-Za-z.]+(?:\^-?\(?[0-9A-Za-z.+-]+\)?)?))?$/.test(e)) errors.push('expr must be numbers, letters, sqrt and ^ powers with at most one /');
+            return errors;
+        },
+        compute(p) { return { expression: String(p.expr), label: p.label || '' }; },
+        readout(p) { return [[p.label || 'expression', String(p.expr), 'good']]; },
+        render(p, id, label) {
+            const size = p.size || 34, node = R.exact(p.expr), lead = p.label ? R.row([R.t(p.label, { color: C.ink }), R.gap(0.3)]) : null;
+            const all = lead ? R.row([lead, node]) : node, m = R.measure(all, size), W = 400, H = Math.round(m.up + m.dn + 44);
+            const x = Math.max(12, (W - m.w) / 2), body = sciPart(id, 'expression', R.draw(all, x, 22 + m.up, size, NUMC, 1).svg);
+            return sciWrap(id, W, H, body, label || String(p.expr));
+        }
+    });
+
+    F.sci = { dec, decStr, addD, subD, mulD, divD, shiftD, normSci, parseSci, sciPlan, colPlan, sqrtPlan, writePlan, R };
+    F.mathtext = R;   // fractions, roots and powers for any tool: see the note above R
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

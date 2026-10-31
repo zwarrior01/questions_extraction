@@ -547,20 +547,36 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     const visible = (items, part) => items.filter(v => v.parts.includes(part) && v.opacity > 0.99);
     const text = (items, part) => visible(items, part).filter(v => v.tag === 'text').map(v => v.text).join(' ');
     const end = (tool, p) => F.families[tool].animate.end({ ...p, at: 0 });
-    // The measured legs, not a schematic label, obey tan² θ = 1/3, 1, 3.
+    // The shared maths text: a fraction has a bar as wide as its wider part, a root carries its sign and overline, a minus sits on the bar.
+    {
+        const RK = F.sci.R, drawn = (n, size = 24) => scan('<svg>' + RK.draw(n, 10, 60, size, '#000', 1).svg + '</svg>');
+        const neg = drawn(RK.exact('-sqrt2/2'));
+        ok(neg.filter(v => v.tag === 'path').length === 1 && neg.filter(v => v.tag === 'text').map(v => v.text).join('') === '22' && neg.filter(v => v.tag === 'line').length === 2, 'rich: -√2/2 is a minus, a bar, a root sign and two 2s');
+        const f = RK.frac(RK.exact('sqrt3'), RK.t('2')), bar = drawn(f).find(v => v.tag === 'line'), barW = Number(bar.attrs.x2) - Number(bar.attrs.x1);
+        ok(barW >= RK.measure(RK.exact('sqrt3'), 24).w, 'rich: the bar is at least as wide as the root above it');
+        ok(RK.measure(RK.exact('1/sqrt2'), 24).w > RK.measure(RK.exact('1/2'), 24).w, 'rich: 1/√2 is wider than 1/2');
+        for (const x of ['0', '1', '-1/2', 'sqrt3', '-sqrt3/3', '1/sqrt2', '3/4', '√2/2']) ok(!/NaN|undefined/.test(RK.draw(RK.exact(x), 0, 40, 20, '#000', 1).svg), 'rich: ' + x + ' draws');
+    }
+    for (const e of ['-sqrt2/2', '3/4', '1/sqrt3', '10^-3', 'x^2/3', 'sqrt3', '√3/2', '2^(n+1)']) {
+        ok(F.validate('math_expr', { expr: e }).length === 0 && !/NaN|undefined/.test(F.render('math_expr', { expr: e })), 'math_expr ' + e);
+        ok(scan(F.render('math_expr', { expr: e }, { id: 'me' })).every(v => v.parts.includes('expression') || v.tag === 'rect'), 'math_expr: every mark belongs to the expression');
+    }
+    for (const e of ['a/b/c', '', '1//2', 'sqrt', '3 +4']) ok(F.validate('math_expr', { expr: e }).length > 0, 'math_expr rejects ' + JSON.stringify(e));
+    // Trig: the copy of the circle's triangle keeps its proportions (tan² θ = 1/3, 1, 3) and lands where the reference triangle is.
     for (const [angle, squaredRatio] of [[30, 1/3], [45, 1], [60, 3]]) {
         const p = { fn: 'sin', angle }, items = render('trig_value', p, end('trig_value', p));
-        const side = part => items.find(v => v.tag === 'line' && v.parts.includes('triangle') && v.parts.includes(part));
-        const a = side('adjacent').attrs, o = side('opposite').attrs;
-        const width = Number(a.x2) - Number(a.x1), height = Number(o.y1) - Number(o.y2);
+        const group = items.find(v => v.parts.includes('triangle')), m = /scale\(([-\d.]+) ([-\d.]+)\)/.exec(group.transforms.join(' '));
+        const lines = items.filter(v => v.tag === 'line' && v.parts.includes('triangle')), a = lines[0].attrs, o = lines[1].attrs;   // adjacent, opposite, hypotenuse
+        const width = Math.abs((Number(a.x2) - Number(a.x1)) * Number(m[1])), height = Math.abs((Number(o.y1) - Number(o.y2)) * Number(m[2]));
         ok(Math.abs(height * height / (width * width) - squaredRatio) < 0.003, `trig ${angle}: drawn legs in proportion`);
         ok(items.some(v => v.tag === 'circle' && v.attrs.pathLength === '360' && v.parts.includes('point')), `trig ${angle}: swept angle arc`);
     }
     const trigCases = [{ fn: 'cos', angle: 135 }, { fn: 'sin', angle: 60 }, { fn: 'asin', value: '1/2' },
-        { fn: 'acos', value: '-1/2' }, { fn: 'atan', value: '-sqrt3' }, { fn: 'sin', angle: 0 }, { fn: 'cos', angle: 90 }];
+        { fn: 'acos', value: '-1/2' }, { fn: 'atan', value: '-sqrt3' }, { fn: 'sin', angle: 0 }, { fn: 'cos', angle: 90 }, { fn: 'tan', angle: 210 }];
     for (const p of trigCases) {
-        const finish = end('trig_value', p), final = render('trig_value', p, finish);
-        ok(text(final, 'answer').includes(F.compute('trig_value', p).answer.replace(/sqrt/g, '√').replace(/^-/, '−')), `trig ${JSON.stringify(p)}: answer visible at advertised end`);
+        const finish = end('trig_value', p), final = render('trig_value', p, finish), want = p.value != null ? F.compute('trig_value', p).answer : p.fn + '(' + p.angle + '°)';
+        ok(text(final, 'answer').includes(want), `trig ${JSON.stringify(p)}: answer visible at advertised end`);
+        if (/sqrt/.test(F.compute('trig_value', p).answer + (p.value || ''))) ok(visible(final, 'answer').some(v => v.tag === 'path'), `trig ${JSON.stringify(p)}: a root sign is drawn, not typed`);
         ok(!text(render('trig_value', p, 0), 'answer'), `trig ${JSON.stringify(p)}: answer waits for working`);
         const defaultFrame = scan(F.render('trig_value', p, { id: 'motion' }));
         ok(text(defaultFrame, 'answer') === text(final, 'answer'), 'trig default frame is completed');
@@ -568,18 +584,24 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
             const svg = F.render('trig_value', { ...p, at }, { id: 'motion' });
             ok(!/NaN|undefined|Infinity/.test(svg), `trig ${JSON.stringify(p)} at ${at}: finite`);
         }
-        const writing = render('trig_value', p, 4.8);
-        ok(writing.some(v => v.tag === 'line' && v.parts.includes('triangle') && /#7C3AED/.test(v.attrs.style) && Number(v.attrs['stroke-width']) >= 6), 'trig ratio: used side lights up');
         ok(final.every(v => v.parts.length), 'trig: every drawn primitive belongs to a part');
         ok(final.filter(v => v.tag === 'text').every(v => v.attrs.textLength && v.attrs.lengthAdjust === 'spacingAndGlyphs'), 'trig: every text has a fixed slot');
+    }
+    // The triangle is borrowed from the circle: it leaves the circle's legs behind as a dashed ghost, then the values fly into the ratio.
+    {
+        const p = { fn: 'cos', angle: 135 }, tri = at => render('trig_value', p, at).find(v => v.parts.includes('triangle')).transforms.join(' ');
+        ok(tri(3.8) !== tri(4.4) && tri(4.4) !== tri(5.0), 'trig: the triangle glides out of the circle');
+        ok(render('trig_value', p, 6).some(v => v.tag === 'line' && v.parts.includes('adjacent') && v.attrs['stroke-dasharray'] && v.opacity > 0.3), 'trig: the circle keeps a dashed ghost of the copied triangle');
+        const flyers = at => render('trig_value', p, at).filter(v => v.tag === 'text' && v.parts.includes('value')).map(v => v.attrs.x).join();
+        ok(flyers(7.2) !== flyers(7.8) && flyers(7.8) !== flyers(8.6), 'trig: the side values fly from the triangle into the fraction');
+        ok(render('trig_value', p, 7.4).some(v => v.tag === 'text' && v.parts.includes('ratio') && /opposite|adjacent|hypotenuse/.test(v.text)), 'trig: the ratio is first written in words');
     }
     const circle = render('trig_value', { fn: 'cos', angle: 135 }, 8);
     ok(visible(circle, 'circle').some(v => v.tag === 'circle'), 'cos 135: actual unit circle');
     ok(text(circle, 'quadrant').includes('II · x −, y + · cos is negative'), 'cos 135: quadrant supplies the sign');
     const rotations = at => render('trig_value', { fn: 'cos', angle: 135 }, at).find(v => v.tag === 'line' && v.parts.includes('point')).transforms.join(' ');
     ok(rotations(0.5) !== rotations(1.3) && rotations(1.3) !== rotations(2.1), 'trig: radius and point move during the sweep');
-    ok(text(render('trig_value', { fn: 'asin', value: '1/2' }, 1), 'value').includes('1/2')
-        && text(render('trig_value', { fn: 'asin', value: '1/2' }, 1), 'angle').includes('θ = ?'), 'inverse: mark the known value before reading the angle');
+    ok(render('trig_value', { fn: 'asin', value: '1/2' }, 1).some(v => v.tag === 'line' && v.parts.includes('circle') && v.attrs['stroke-dasharray']), 'inverse: the known value is marked on the circle before the angle is read');
     const conversions = [
         [{ value: '72', from: 'km/h', to: 'm/s' }, '72 × 1000 ÷ 3600 = 20', '20 m/s'],
         [{ value: '3', from: 'year', to: 's' }, '3 × 365 × 24 × 60 × 60 = 94,608,000', '94,608,000 s'],
