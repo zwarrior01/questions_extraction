@@ -603,8 +603,8 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     const before = render('unit_convert', speed, 1.6), pairing = render('unit_convert', speed, 1.9);
     ok(!before.some(v => v.parts.includes('cancellation')), 'units: no cancellation until factor arrives');
     const strikes = pairing.filter(v => v.tag === 'line' && v.parts.includes('cancellation'));
-    const links = pairing.filter(v => v.tag === 'path' && v.parts.includes('cancellation'));
-    ok(strikes.length === 2 && links.length === 1 && strikes.every(v => v.opacity === links[0].opacity), 'units: both matching unit strikes and link appear together');
+    ok(strikes.length === 2 && strikes[0].opacity === strikes[1].opacity, 'units: both units of a pair are struck together');
+    ok(strikes.length === 2 && strikes[0].stroke === strikes[1].stroke, 'units: a pair shares one colour');
     const finalSpeed = render('unit_convert', speed, end('unit_convert', speed));
     ok(finalSpeed.filter(v => v.tag === 'line' && v.parts.includes('cancellation')).length === 4, 'speed: both km and denominator h cancel in pairs');
     const factorX = at => render('unit_convert', speed, at).find(v => v.tag === 'text' && v.parts.includes('factor')).transforms.join(' ');

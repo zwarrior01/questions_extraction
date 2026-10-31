@@ -749,8 +749,8 @@
             triangle += sciPart(id, 'angle', (circle ? `<g transform="translate(${ox} ${base})">${trigArc(t.ref)}</g>` : '')
                 + sciSlot(104, base - 13, !circle && turn < 1 ? 'θ' : t.ref + '°', 43, { size: 16, color: POWC }), op2(circle ? 1 : ph(time, 1.4, 2.1)));
             // Labels occupy separate horizontal bands; they never sit on a side.
-            triangle += sciPart(id, 'hypotenuse', sciSlot(276, top + 45, 'hyp = ' + S.hyp, 108, { size: 17, color: col('hypotenuse'), weight: 700 }), op2(circle ? 1 : legs));
-            triangle += sciPart(id, 'opposite', sciSlot(276, top + 103, 'opp = ' + S.opp, 108, { size: 17, color: col('opposite'), weight: 700 }), op2(circle ? 1 : legs));
+            triangle += sciPart(id, 'hypotenuse', sciSlot(Math.max(14, Math.round((ox + px) / 2) - 96), Math.round((base + py) / 2) - 8, 'hyp = ' + S.hyp, 88, { size: 17, color: col('hypotenuse'), weight: 700 }), op2(circle ? 1 : legs));
+            triangle += sciPart(id, 'opposite', sciSlot(Math.round(px) + 12, Math.round((base + py) / 2) + 6, 'opp = ' + S.opp, Math.max(60, 384 - Math.round(px) - 12), { size: 17, color: col('opposite'), weight: 700 }), op2(circle ? 1 : legs));
             triangle += sciPart(id, 'adjacent', sciSlot(62, base + 30, 'adjacent = ' + S.adj, 205, { size: 17, color: col('adjacent'), weight: 700 }), op2(circle ? 1 : legs));
             if (axis) triangle += sciSlot(18, base + 55, 'Axis case · one leg has length 0', 364, { size: 16, color: C.pencil });
             body += sciPart(id, 'triangle', triangle, op2(triangleIn));
@@ -856,26 +856,30 @@
         const [whole, fraction] = v.split('.');
         return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (fraction == null ? '' : '.' + fraction);
     }).join('/');
+    const PAIR_COLORS = ['#C2402F', '#7C3AED', '#0E7490', '#B45309'];
     const UNIT_STEP = 1.8, unitCollapse = q => 1 + q.factors.length * UNIT_STEP;
     function unitMotion(q) {
-        const n = q.factors.length, inputW = Math.min(140, Math.max(76, q.input.length * 8 + 36));
-        const fw = n ? (364 - inputW) / n : 0;
-        const terms = [{ x: 18, w: inputW, n: q.input, d: '', nu: q.from.split('/')[0], du: q.from.split('/')[1] || '' }];
-        q.factors.forEach((f, i) => terms.push({ x: 18 + inputW + i * fw, w: fw, n: f.n.toString(), d: f.d.toString(), nu: f.numeratorUnit, du: f.denominatorUnit }));
+        // One factor per row, so every unit is large enough to read on a phone however long the chain is.
+        const terms = [{ n: q.input, d: '', nu: q.from.split('/')[0], du: q.from.split('/')[1] || '' }];
+        q.factors.forEach(f => terms.push({ n: f.n.toString(), d: f.d.toString(), nu: f.numeratorUnit, du: f.denominatorUnit }));
         const units = [], pairs = [], numbers = [];
+        let yy = 98;
         terms.forEach((term, i) => {
-            const x = term.x + (i ? 13 : 0), w = term.w - (i ? 17 : 4), nw = w * 0.56, ux = x + nw + 3, uw = w - nw - 3;
-            term.slots = { x, w, nw, ux, uw };
-            term.topY = term.d || term.du ? 119 : 138;
+            const compound = !!(term.d || term.du), nw = 92, x = 70, ux = x + nw + 10, uw = 150;
+            term.row = { y: yy, h: compound ? 82 : 48 };
+            term.slots = { x, w: nw + 10 + uw, nw, ux, uw };
+            term.topY = yy + (compound ? 24 : 32); term.botY = yy + 66; term.lineY = yy + 34; term.signX = 30;
+            yy += term.row.h;
             numbers.push({ text: term.n, x, y: term.topY, w: nw, term: i });
-            if (term.d) numbers.push({ text: term.d, x, y: 153, w: nw, term: i, denominator: true });
-            const fresh = [{ unit: term.nu, side: 'n', x: ux, y: term.topY, w: uw, term: i }];
-            if (term.du) fresh.push({ unit: term.du, side: 'd', x: ux, y: 153, w: uw, term: i });
+            if (term.d) numbers.push({ text: term.d, x, y: term.botY, w: nw, term: i, denominator: true });
+            const natural = u => Math.min(uw, String(u).length * 16 * 0.56 + 2);
+            const fresh = [{ unit: term.nu, side: 'n', x: ux, y: term.topY, w: natural(term.nu), term: i }];
+            if (term.du) fresh.push({ unit: term.du, side: 'd', x: ux, y: term.botY, w: natural(term.du), term: i });
             // Match against earlier factors only: h in the input denominator pairs
             // with h in the NEW numerator, while km pairs with the new denominator.
             fresh.forEach(u => {
                 const old = units.find(v => !v.paired && v.unit === u.unit && v.side !== u.side);
-                if (old) { old.paired = u.paired = true; pairs.push({ a: old, b: u, factor: i - 1 }); }
+                if (old) { old.paired = u.paired = true; pairs.push({ a: old, b: u, factor: i - 1, color: PAIR_COLORS[pairs.length % PAIR_COLORS.length] }); }
             });
             units.push(...fresh);
         });
@@ -888,11 +892,11 @@
         });
         add('='); add(groupExact(q.answer));
         // Reserve a minimum slot even beside arbitrarily long exact integers.
-        const weights = arithmetic.map(v => Math.max(1, v.text.length)), total = weights.reduce((a, b) => a + b, 0);
+        const weights = arithmetic.map((v, i) => Math.min(i === arithmetic.length - 1 ? 8 : 5, Math.max(1.4, v.text.length))), total = weights.reduce((a, b) => a + b, 0);
         const flexible = 364 - arithmetic.length * 17;
         let ax = 18;
         arithmetic.forEach((v, i) => { v.x = ax; v.w = 12 + flexible * weights[i] / total; ax += v.w + 5; });
-        return { terms, units, pairs, arithmetic };
+        return { terms, units, pairs, arithmetic, bottom: yy };
     }
     F.register('unit_convert', {
         title: 'Exact dimensional-analysis conversion with cancelling units',
@@ -925,31 +929,29 @@
             const arrive = i => i ? ease(ph(t, 0.8 + (i - 1) * UNIT_STEP, 1.55 + (i - 1) * UNIT_STEP)) : 1;
             let body = sciPart(id, 'input', sciSlot(18, 32, 'Convert ' + q.from + ' → ' + q.to, 364, { size: 24, weight: 700 })
                 + sciSlot(18, 65, 'Multiply by equal quantities. The value stays the same.', 364, { size: 15, color: C.pencil }));
-            // The entire chain is a single fixed line. Factors enter their reserved
-            // slots from the right; a clip keeps their entrance inside the phone.
-            body += `<defs><clipPath id="${esc(id)}-chain"><rect data-figpart="${esc(id)}:factor" x="12" y="86" width="376" height="90"/></clipPath></defs>`;
+            // One factor per row; each row glides in from the right, and the clip keeps the entrance inside the phone.
+            body += `<defs><clipPath id="${esc(id)}-chain"><rect data-figpart="${esc(id)}:factor" x="12" y="84" width="376" height="${m.bottom - 80}"/></clipPath></defs>`;
+            const tone = (term, side, fallback) => { const pr = m.pairs.find(pp => (pp.a.term === m.terms.indexOf(term) && pp.a.side === side) || (pp.b.term === m.terms.indexOf(term) && pp.b.side === side)); return pr ? pr.color : fallback; };
             m.terms.forEach((term, i) => {
                 const u = arrive(i); if (!u) return;
                 const { x, w, nw, ux, uw } = term.slots;
-                let g = i ? sciSlot(term.x, 138, '×', 10, { size: 18, weight: 700 }) : '';
-                g += sciSlot(x, term.topY, term.n, nw, { size: 20, weight: 700, color: NUMC, opacity: chainInk })
-                    + sciSlot(ux, term.topY, term.nu, uw, { size: 16, weight: 700, color: NUMC });
-                if (term.d || term.du) g += line(x, 130, x + w, 130, C.ink, 1.5)
-                    + (term.d ? sciSlot(x, 153, term.d, nw, { size: 20, weight: 700, color: POWC, opacity: chainInk }) : '')
-                    + sciSlot(ux, 153, term.du, uw, { size: 16, weight: 700, color: POWC });
+                let g = i ? sciSlot(term.signX, term.row.y + 36, '×', 16, { size: 24, weight: 700 }) : '';
+                g += sciSlot(x, term.topY, term.n, nw, { size: 22, weight: 700, color: NUMC, opacity: chainInk })
+                    + sciSlot(ux, term.topY, term.nu, uw, { size: 18, weight: 700, color: tone(term, 'n', NUMC) });
+                if (term.d || term.du) g += line(x, term.lineY, x + nw + 10 + 62, term.lineY, C.ink, 1.6)
+                    + (term.d ? sciSlot(x, term.botY, term.d, nw, { size: 22, weight: 700, color: POWC, opacity: chainInk }) : '')
+                    + sciSlot(ux, term.botY, term.du, uw, { size: 18, weight: 700, color: tone(term, 'd', POWC) });
                 body += `<g clip-path="url(#${esc(id)}-chain)">` + sciPart(id, i ? 'factor' : 'input', g,
                     ` opacity="${num(u, 3)}" transform="translate(${num(14 * (1 - u), 2)} 0)"`) + '</g>';
             });
-            m.pairs.forEach((pair, i) => {
+            m.pairs.forEach(pair => {
                 const o = ph(t, 1.7 + pair.factor * UNIT_STEP, 2.05 + pair.factor * UNIT_STEP); if (!o) return;
-                const { a, b } = pair, lane = 189 + i * 14;
                 let link = '';
-                // Both strikes and their link share ONE clock and opacity.
-                for (const unit of [a, b]) link += line(unit.x - 1, unit.y - 5, unit.x + unit.w + 1, unit.y - 5, BADC, 2.3);
-                link += `<path d="M${num(a.x + a.w + 2)} ${a.y - 5} h3 V${lane} H${num(b.x + b.w + 5)} V${b.y - 5} h-3" fill="none" stroke="${BADC}" stroke-width="1.3" stroke-dasharray="3 3"/>`;
-                body += sciPart(id, 'cancellation', link, ` data-unit="${esc(a.unit)}"` + op2(o));
+                // Both units of a pair are struck at the same moment, in the colour they share.
+                for (const unit of [pair.a, pair.b]) link += line(unit.x - 2, unit.y - 6, unit.x + unit.w + 2, unit.y - 6, pair.color, 3);
+                body += sciPart(id, 'cancellation', link, ` data-unit="${esc(pair.a.unit)}"` + op2(o));
             });
-            const arithmeticY = 270 + Math.max(0, m.pairs.length - 2) * 14;
+            const arithmeticY = m.bottom + 56;
             body += sciPart(id, 'arithmetic', sciSlot(18, arithmeticY - 33, 'Units cancel → calculate the numbers', 364, { size: 17, color: C.pencil }), op2(ph(t, collapse + 1.2, collapse + 1.6)));
             m.arithmetic.forEach(v => {
                 const o = v.source ? ph(t, collapse, collapse + 0.2) : ph(t, collapse + 1.2, collapse + 1.6);
