@@ -158,6 +158,8 @@ https://claude.ai/artifact/Q9PG1uL33oKiwcG5xtt34w.
 | `sci_notation` | a number as a × 10ⁿ (`{"n": "0.0000058"}`), or a product, quotient, sum or difference in standard form (`{"op": "mul", "a": "5.2e3", "b": "3e-5"}`) |
 | `decimal_column` | a sum or difference of decimals in a column with carries and borrows (`{"a": "354.11", "b": "353.23", "op": "sub"}`; a ≥ b for sub) |
 | `square_root` | √n squeezed between two squares, digit by digit (`{"n": "19.6", "places": 2}`); a square as an area is `multiply_model` (or `mistake` with case `square_sum`) |
+| `trig_value` | Exact special-angle `sin`, `cos`, `tan` and inverse `asin`, `acos`, `atan`: `{"fn":"sin","angle":30}` or `{"fn":"asin","value":"1/2"}`. Only exact special-angle values; `tan` at 90°/270° is undefined and refused. |
+| `unit_convert` | Unit-factor chains and cancellations in length, time (year = 365 days), speed, mass and energy: `{"value":"36","from":"km/h","to":"m/s"}`. Nonterminating answers remain exact fractions. |
 
 Rules for maths figures:
 - A figure block is `{"type": "figure", "fig_id": "<short id>", "tool": "<tool>", "params": {...}, "caption": "..."}`.
@@ -224,12 +226,14 @@ Claude fixes the figure, ticks the entry and pushes to `main`.
 
 ## Science arithmetic (physics and chemistry numbers)
 
-`sci_notation`, `decimal_column` and `square_root` are built for the calculations of physics and chemistry examples (they
+`sci_notation`, `decimal_column`, `square_root`, `trig_value` and `unit_convert` are built for the calculations of physics and chemistry examples (they
 work in any subject). Numbers are given as plain strings (`"0.0000058"`, `"5.2e3"`) and every digit is exact: nothing is
 rounded unless the tool says so (`places`). Use them inside `solved_example` with `in` and `out` like any other maths picture:
 
 - the line first (`"$1.6\\times10^{-19}\\times3\\times10^{8}=4.8\\times10^{-11}$"`), then
   `{"tool": "sci_notation", "params": {"op": "mul", "a": "1.6e-19", "b": "3e8"}, "in": "1.6", "out": "$4.8\\times10^{-11}$"}`;
+- `trig_value` uses exact special-angle lookup values and triangles. Use `fn` with `angle` for direct trig, or `fn` with exact string `value` for inverse trig. Record the exact `compute(params).answer` in the written line; never supply a decimal approximation.
+- `unit_convert` steps through exact fractions, crossing out each cancelling unit. Supported: km/m/cm/mm; year/day/h/min/s (365-day year); km/h and m/s; t/kg/g; kJ/J. Use `compute(params).answer` and `compute(params).unit` for the matching final line. Nonterminating results are exact fractions, not decimals.
 - the answer written in the line must be what the picture ends with (standard form with the number between 1 and 10;
   `compute` gives the exact text: `F.families.sci_notation.compute(params).answer`);
 - a decimal sum or difference: `decimal_column`; the product and quotient of the plain numbers stay with `double_line` /

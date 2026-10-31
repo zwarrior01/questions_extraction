@@ -1,153 +1,153 @@
 {
- "name": "maths",
- "label": "Calculation that moves",
- "group": "Maths",
- "what": "A calculation that moves as you scroll: an equation solved piece by piece, a long division past the point, or a maths figure tool played over the scroll.",
- "use_when": "Any working that is a calculation: solving or rearranging an equation (terms cross '=', factors cancel), simplifying a fraction, writing a fraction as a decimal, or a maths model (fraction strips, counters, factor tree, HCF/LCM, place value...). Put the reasoning in a text block next to it. Link it to the written working: put the text line first ('$96 = 2^5\\times3$'), then the maths block with in: '96' and out: '$2^5\\times3$'; the number flies from the line into the picture and the answer flies back into its blank place.",
- "beats": "three scroll stops per move of the calculation",
- "schema": {
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-   "eq": {
-    "type": "string",
-    "maxLength": 60,
-    "description": "an equation or a fraction: '3x + 7 = 22', 'v = u + at', '12/18', '7/3'"
-   },
-   "solve": {
-    "type": "string",
-    "maxLength": 2,
-    "description": "the letter to find (default x)"
-   },
-   "strategy": {
-    "type": "string",
-    "enum": [
-     "fraction",
-     "decimal"
-    ],
-    "description": "decimal: answer as a decimal (powers of 10 kept below the bar; improper fractions go through the mixed number)"
-   },
-   "blocked": {
-    "type": "boolean",
-    "description": "show a factor trying to leave too early (ab + c = d)"
-   },
-   "mixed": {
-    "type": "boolean",
-    "description": "end an improper fraction as a mixed number"
-   },
-   "longdiv": {
-    "type": "array",
-    "items": {
-     "type": "integer",
-     "minimum": 0
+  "name": "maths",
+  "label": "Calculation that moves",
+  "group": "Maths",
+  "what": "A calculation that moves as you scroll: an equation solved piece by piece, a long division past the point, or a maths figure tool played over the scroll.",
+  "use_when": "Any working that is a calculation: solving or rearranging an equation (terms cross '=', factors cancel), simplifying a fraction, writing a fraction as a decimal, or a maths model (fraction strips, counters, factor tree, HCF/LCM, place value...). Put the reasoning in a text block next to it. Link it to the written working: put the text line first ('$96 = 2^5\\times3$'), then the maths block with in: '96' and out: '$2^5\\times3$'; the number flies from the line into the picture and the answer flies back into its blank place.",
+  "beats": "three scroll stops per move of the calculation",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "eq": {
+        "type": "string",
+        "maxLength": 60,
+        "description": "an equation or a fraction: '3x + 7 = 22', 'v = u + at', '12/18', '7/3'"
+      },
+      "solve": {
+        "type": "string",
+        "maxLength": 2,
+        "description": "the letter to find (default x)"
+      },
+      "strategy": {
+        "type": "string",
+        "enum": [
+          "fraction",
+          "decimal"
+        ],
+        "description": "decimal: answer as a decimal (powers of 10 kept below the bar; improper fractions go through the mixed number)"
+      },
+      "blocked": {
+        "type": "boolean",
+        "description": "show a factor trying to leave too early (ab + c = d)"
+      },
+      "mixed": {
+        "type": "boolean",
+        "description": "end an improper fraction as a mixed number"
+      },
+      "longdiv": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[dividend, divisor]"
+      },
+      "places": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "tool": {
+        "type": "string",
+        "pattern": "^[a-z_]+$",
+        "description": "a maths figure tool of the notes (fraction_bar, integer_ops, factor_tree, hcf_lcm, sci_notation, decimal_column, square_root, trig_value, unit_convert, decimal_place, ratio_tape, double_line, properties, place_value, add_sub, multiply_model, share_divide, number_names)"
+      },
+      "params": {
+        "type": "object"
+      },
+      "beats": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "a figure tool: how many moves its play is spread over"
+      },
+      "caption": {
+        "type": "string",
+        "maxLength": 160
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "in": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "linked: a number written in a text line of this step before the block, in the Asked line or in the question; a copy of it flies into the picture before it works"
+      },
+      "out": {
+        "type": "string",
+        "maxLength": 80,
+        "description": "linked: the answer exactly as written in a $...$ part of a text line of this step before the block (e.g. \"$2^5\\\\times3$\" for the line \"$96=2^5\\\\times3$\"); a copy flies from the picture into it, and the place stays blank until it lands"
+      }
     },
-    "minItems": 2,
-    "maxItems": 2,
-    "description": "[dividend, divisor]"
-   },
-   "places": {
-    "type": "integer",
-    "minimum": 1,
-    "maximum": 10
-   },
-   "tool": {
-    "type": "string",
-    "pattern": "^[a-z_]+$",
-    "description": "a maths figure tool of the notes (fraction_bar, integer_ops, factor_tree, hcf_lcm, sci_notation, decimal_column, square_root, decimal_place, ratio_tape, double_line, properties, place_value, add_sub, multiply_model, share_divide, number_names)"
-   },
-   "params": {
-    "type": "object"
-   },
-   "beats": {
-    "type": "integer",
-    "minimum": 1,
-    "maximum": 12,
-    "description": "a figure tool: how many moves its play is spread over"
-   },
-   "caption": {
-    "type": "string",
-    "maxLength": 160
-   },
-   "title": {
-    "type": "string",
-    "maxLength": 80
-   },
-   "in": {
-    "type": "string",
-    "maxLength": 40,
-    "description": "linked: a number written in a text line of this step before the block, in the Asked line or in the question; a copy of it flies into the picture before it works"
-   },
-   "out": {
-    "type": "string",
-    "maxLength": 80,
-    "description": "linked: the answer exactly as written in a $...$ part of a text line of this step before the block (e.g. \"$2^5\\\\times3$\" for the line \"$96=2^5\\\\times3$\"); a copy flies from the picture into it, and the place stays blank until it lands"
-   }
+    "oneOf": [
+      {
+        "required": [
+          "eq"
+        ]
+      },
+      {
+        "required": [
+          "longdiv"
+        ]
+      },
+      {
+        "required": [
+          "tool",
+          "params"
+        ]
+      }
+    ]
   },
-  "oneOf": [
-   {
-    "required": [
-     "eq"
-    ]
-   },
-   {
-    "required": [
-     "longdiv"
-    ]
-   },
-   {
-    "required": [
-     "tool",
-     "params"
-    ]
-   }
+  "examples": [
+    {
+      "class": 7,
+      "subject": "Maths",
+      "topic": "Simple equations",
+      "data": {
+        "eq": "3x + 7 = 22",
+        "solve": "x"
+      }
+    },
+    {
+      "class": 7,
+      "subject": "Maths",
+      "topic": "Decimals",
+      "data": {
+        "eq": "7/3",
+        "strategy": "decimal",
+        "caption": "Whole threes first, then only the 1/3 is divided."
+      }
+    },
+    {
+      "class": 7,
+      "subject": "Maths",
+      "topic": "Decimals",
+      "data": {
+        "longdiv": [
+          1,
+          7
+        ]
+      }
+    },
+    {
+      "class": 6,
+      "subject": "Maths",
+      "topic": "Fractions",
+      "data": {
+        "tool": "fraction_bar",
+        "params": {
+          "a": 3,
+          "b": 4,
+          "c": 2,
+          "d": 3,
+          "mode": "add"
+        },
+        "beats": 3
+      }
+    }
   ]
- },
- "examples": [
-  {
-   "class": 7,
-   "subject": "Maths",
-   "topic": "Simple equations",
-   "data": {
-    "eq": "3x + 7 = 22",
-    "solve": "x"
-   }
-  },
-  {
-   "class": 7,
-   "subject": "Maths",
-   "topic": "Decimals",
-   "data": {
-    "eq": "7/3",
-    "strategy": "decimal",
-    "caption": "Whole threes first, then only the 1/3 is divided."
-   }
-  },
-  {
-   "class": 7,
-   "subject": "Maths",
-   "topic": "Decimals",
-   "data": {
-    "longdiv": [
-     1,
-     7
-    ]
-   }
-  },
-  {
-   "class": 6,
-   "subject": "Maths",
-   "topic": "Fractions",
-   "data": {
-    "tool": "fraction_bar",
-    "params": {
-     "a": 3,
-     "b": 4,
-     "c": 2,
-     "d": 3,
-     "mode": "add"
-    },
-    "beats": 3
-   }
-  }
- ]
 }

@@ -432,5 +432,97 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     { const lad = F.render('sci_notation', { n: '0.002', at: 20 }, { id: 'chk' }); ['0.002', '0.02', '0.2'].forEach(v => ok(lad.includes(`>${v}<`), `sci_notation write: the ladder shows ${v}`)); ok(['−1', '−2', '−3'].every(e => lad.includes(`>${e}<`)), 'sci_notation write: the powers −1, −2, −3 appear with them');
       const mid = F.render('sci_notation', { n: '0.002', at: 1.2 }, { id: 'chk' }); ok(/×\s?10|× 10/.test(mid) && mid.includes('−1'), 'sci_notation write: the power is already changing while the first step plays'); }
 }
+
+// Exact special-angle and inverse trigonometry: no floating-point answers.
+{
+    const cases = [
+        [0,'0','1','0'],[30,'1/2','sqrt3/2','sqrt3/3'],
+        [45,'sqrt2/2','sqrt2/2','1'],[60,'sqrt3/2','1/2','sqrt3'],
+        [90,'1','0',null],[120,'sqrt3/2','-1/2','-sqrt3'],
+        [135,'sqrt2/2','-sqrt2/2','-1'],[150,'1/2','-sqrt3/2','-sqrt3/3'],
+        [180,'0','-1','0'],[210,'-1/2','-sqrt3/2','sqrt3/3'],
+        [225,'-sqrt2/2','-sqrt2/2','1'],[240,'-sqrt3/2','-1/2','sqrt3'],
+        [270,'-1','0',null],[300,'-sqrt3/2','1/2','-sqrt3'],
+        [315,'-sqrt2/2','sqrt2/2','-1'],[330,'-1/2','sqrt3/2','-sqrt3/3'],
+        [360,'0','1','0']
+    ];
+    for (const [angle,sin,cos,tan] of cases) {
+        for (const [fn,want] of [['sin',sin],['cos',cos],['tan',tan]]) {
+            const p={fn,angle}, errs=F.validate('trig_value',p);
+            if (want===null) {ok(errs.length>0 && /undefined/.test(errs.join(' ')), 'trig_value '+fn+' '+angle+' undefined');continue}
+            ok(errs.length===0,'trig_value '+fn+' '+angle+' validates: '+errs);
+            ok(F.compute('trig_value',p).answer===want,'trig_value '+fn+' '+angle+' exact '+want);
+            for (const at of [undefined,0,1,2,3,4,5]) {
+                const par={fn,angle};if(at!=null)par.at=at;
+                const svg=F.render('trig_value',par,{id:'tri'});
+                ok(!/NaN|undefined/.test(svg),'trig_value '+fn+' '+angle+' at '+at+' no NaN');
+                ok(/viewBox="0 0 400 /.test(svg),'trig_value 400px wide');
+            }
+        }
+    }
+    const inv=[
+        ['asin','0','0°'],['asin','1/2','30°'],['asin','sqrt2/2','45°'],
+        ['asin','sqrt3/2','60°'],['asin','1','90°'],['asin','-1','-90°'],
+        ['asin','-sqrt3/2','-60°'],['asin','-sqrt2/2','-45°'],['asin','-1/2','-30°'],
+        ['acos','1','0°'],['acos','sqrt3/2','30°'],['acos','sqrt2/2','45°'],
+        ['acos','1/2','60°'],['acos','0','90°'],['acos','-1/2','120°'],
+        ['acos','-sqrt2/2','135°'],['acos','-sqrt3/2','150°'],['acos','-1','180°'],
+        ['atan','0','0°'],['atan','sqrt3/3','30°'],['atan','1','45°'],
+        ['atan','sqrt3','60°'],['atan','-sqrt3','-60°'],
+        ['atan','-1','-45°'],['atan','-sqrt3/3','-30°']
+    ];
+    for(const [fn,value,want] of inv){
+        const p={fn,value};const errors=F.validate('trig_value',p);
+        ok(errors.length===0,'trig_value '+fn+' '+value+' validates: '+errors);
+        if(errors.length)continue;
+        ok(F.compute('trig_value',p).answer===want,'trig_value '+fn+' '+value+' => '+want);
+        const svg=F.render('trig_value',Object.assign({at:5},p),{id:'inv'});
+        ok(!/NaN|undefined/.test(svg),'trig_value inverse no NaN');
+    }
+    for(const p of [
+        {fn:'sin',angle:17},{fn:'sin',angle:-30},{fn:'cos',angle:361},
+        {fn:'tan',angle:90},{fn:'tan',angle:270},
+        {fn:'asin',value:'2'},{fn:'acos',value:'-2'},
+        {fn:'asin',value:'sqrt3/4'},{fn:'atan',value:'2'},
+        {fn:'asin',angle:30,value:'1/2'},{fn:'cos',angle:30,value:'1/2'},
+        {fn:'sin'},{}
+    ])ok(F.validate('trig_value',p).length>0,'trig_value rejection '+JSON.stringify(p));
+    for(const name of ['reference','triangle','opposite','adjacent','hypotenuse','quadrant','ratio','answer'])
+        ok(F.render('trig_value',{fn:'cos',angle:60,at:5},{id:'tri'}).includes('data-figpart="tri:'+name+'"'),'trig_value part '+name);
+}
+// Exact unit conversions: finite decimals remain exact, repeating results stay fractions.
+{
+    const examples=[
+        ['1','km','m','1000'],['2.5','m','cm','250'],['0.125','day','h','3'],
+        ['1','year','day','365'],['36','km/h','m/s','10'],['1','km/h','m/s','5/18'],
+        ['10','m/s','km/h','36'],['1','kg','g','1000'],['1','kJ','J','1000'],
+        ['1','cm','mm','10'],['1','t','g','1000000'],['1','min','s','60'],
+        ['0.001','m','mm','1'],['-2.5','h','min','-150'],['1','mm','km','0.000001'],
+        ['0','km','cm','0']
+    ];
+    for(const [value,from,to,want] of examples){
+        const p={value,from,to},errors=F.validate('unit_convert',p);
+        ok(errors.length===0,'unit_convert '+value+' '+from+' => '+to+' validates: '+errors);
+        if(errors.length)continue;
+        ok(F.compute('unit_convert',p).answer===want,'unit_convert '+value+' '+from+' => '+to+' = '+want+' got '+F.compute('unit_convert',p).answer);
+        for(const at of [undefined,0,1,2,3,4,5,10]){
+            const q={value,from,to};if(at!=null)q.at=at;
+            const svg=F.render('unit_convert',q,{id:'unit'});
+            ok(!/NaN|undefined/.test(svg),'unit_convert '+from+' => '+to+' at '+at+' no NaN');
+            ok(/viewBox="0 0 400 /.test(svg),'unit_convert 400px wide');
+        }
+    }
+    for(const p of [
+        {value:'2',from:'m',to:'s'}, {value:'1',from:'km/h',to:'kg'},
+        {value:'12',from:'unknown',to:'m'}, {value:'2e3',from:'m',to:'cm'},
+        {value:'1.2.3',from:'m',to:'cm'},{value:'1',from:'m',to:'bogus'},
+        {value:'1',from:'m'}, {from:'m',to:'cm'}, {}
+    ])ok(F.validate('unit_convert',p).length>0,'unit_convert rejects '+JSON.stringify(p));
+    const svg=F.render('unit_convert',{value:'36',from:'km/h',to:'m/s',at:10},{id:'unit'});
+    for(const part of ['input','factor','cancellation','answer'])
+        ok(svg.includes('data-figpart="unit:'+part+'"'),'unit_convert part '+part);
+    ok(F.compute('unit_convert',{value:'0.000000001',from:'km',to:'m'}).display.includes('× 10'),'unit_convert optional exact scientific notation');
+}
+
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
