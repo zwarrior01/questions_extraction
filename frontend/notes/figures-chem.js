@@ -8288,20 +8288,22 @@
         params: {
             view: { type: 'string', enum: ['ideal', 'surface', 'solvent', 'positive', 'negative', 'boiling', 'freezing'], desc: 'Fig 1.3 ideal (default), 1.4 surface, 1.5 solvent, 1.6 positive / negative, 1.7 boiling, 1.8 freezing' },
             x2: { type: 'number', min: 0, max: 1, desc: 'mole fraction of component 2 (ideal, positive, negative; a slider)' },
+            x1: { type: 'number', min: 0, max: 1, desc: 'solvent view: mole fraction of the solvent (a slider); marks p = x₁p° on the line' },
             at: { type: 'number', min: 0, desc: 'surface: Play time, s (0–6): molecules escape from each surface' },
             molality: { type: 'number', min: 0, max: 3, desc: 'boiling, freezing: molality of the solute, mol kg⁻¹ (a slider)' },
             solvent: { type: 'string', enum: Object.keys(RA_SOLV), desc: 'boiling, freezing: the solvent (Table 1.3; default water)' }
         },
-        parts: 'p1, p2, total, solution, solvent, delta',
+        parts: 'p1, p2, total, solution, solvent, solute, escaped, delta, marker (solvent view, x1 slider)',
         example: { view: 'ideal' },
         validate(p) { return checkParams(this.params, p); },
         animate: { param: 'at', end: p => (p.view === 'surface' && p.at != null ? 6 : 0), label: 't' },
-        controls(p) { const v = p.view || 'ideal'; return ['ideal', 'positive', 'negative'].includes(v) && p.x2 != null ? [{ param: 'x2', label: 'x₂', min: 0, max: 1, step: 0.01 }] : ['boiling', 'freezing'].includes(v) && p.molality != null ? [{ param: 'molality', label: 'molality', min: 0, max: 3, step: 0.1, unit: 'mol/kg' }] : []; },
-        tappable: p => ['boiling', 'freezing'].includes(p.view) && p.molality != null,
-        act(p, a) { const [k, v] = a.split(':'); return k === 'solv' && RA_SOLV[v] ? Object.assign({}, p, { solvent: v }) : null; },
+        controls(p) { const v = p.view || 'ideal'; return v === 'solvent' && p.x1 != null ? [{ param: 'x1', label: 'x₁ (solvent)', min: 0, max: 1, step: 0.01 }] : ['ideal', 'positive', 'negative'].includes(v) && p.x2 != null ? [{ param: 'x2', label: 'x₂', min: 0, max: 1, step: 0.01 }] : ['boiling', 'freezing'].includes(v) && p.molality != null ? [{ param: 'molality', label: 'molality', min: 0, max: 3, step: 0.1, unit: 'mol/kg' }] : []; },
+        tappable: p => (['boiling', 'freezing'].includes(p.view) && p.molality != null) || (['positive', 'negative'].includes(p.view) && p.x2 != null),
+        act(p, a) { const [k, v] = a.split(':'); return k === 'solv' && RA_SOLV[v] ? Object.assign({}, p, { solvent: v }) : k === 'dev' && (v === 'positive' || v === 'negative') ? Object.assign({}, p, { view: v }) : null; },
         compute(p) {
             const v = p.view || 'ideal';
             if (v === 'surface') return { solvent_surface_fraction_pure: 1, solvent_surface_fraction_solution: 0.5 };
+            if (v === 'solvent') return p.x1 != null ? { x1: p.x1, p_over_p0: +p.x1.toFixed(2) } : {};
             if (['ideal', 'positive', 'negative'].includes(v)) { const x2 = p.x2 != null ? p.x2 : 0.5, A = v === 'positive' ? 0.9 : v === 'negative' ? -0.9 : 0, [a, b] = raP(x2, A), [ia, ib] = raP(x2, 0);
                 return { x1: +(1 - x2).toFixed(2), x2, p1: +a.toFixed(1), p2: +b.toFixed(1), total: +(a + b).toFixed(1), ideal_total: +(ia + ib).toFixed(1), unit: 'mmHg' }; }
             if (v === 'boiling' || v === 'freezing') { const S = RA_SOLV[p.solvent || 'water'], m = p.molality != null ? p.molality : 1, d = (v === 'boiling' ? S[1] : S[3]) * m;
@@ -8310,18 +8312,21 @@
         },
         readout(p) {
             const v = p.view || 'ideal', f = this.compute(p);
+            if (v === 'solvent') return p.x1 == null ? [] : [['p₁ = x₁ p₁°', `${num(f.x1, 2)} × p₁° = ${num(f.p_over_p0, 2)} p₁°`]];
             if (['ideal', 'positive', 'negative'].includes(v)) { if (p.x2 == null) return []; return [['p₁ + p₂', `${num(f.p1, 1)} + ${num(f.p2, 1)} = ${num(f.total, 1)} mmHg`], ['Raoult (ideal) would give', `${num(f.ideal_total, 1)} mmHg`], ['so', v === 'ideal' ? 'ideal: A–B attractions like A–A and B–B' : v === 'positive' ? 'positive deviation: A–B attractions weaker, molecules escape more easily' : 'negative deviation: A–B attractions stronger, molecules held back', 'note']]; }
             if (v === 'boiling' && p.molality != null) return [['ΔTb = Kb m', `${f.Kb} × ${num(f.molality, 1)} = ${num(f.dTb, 2)} K`], ['boils at', `${num(f.Tb, 2)} K`]];
             if (v === 'freezing' && p.molality != null) return [['ΔTf = Kf m', `${f.Kf} × ${num(f.molality, 1)} = ${num(f.dTf, 2)} K`], ['freezes at', `${num(f.Tf, 2)} K`]];
             return [];
         },
         render(p, id, label) {
-            const v = p.view || 'ideal', live = p.x2 != null || p.molality != null;
+            const v = p.view || 'ideal', live = p.x2 != null || p.molality != null || p.x1 != null;
             if (v === 'surface') {
                 const W = 460, H = 300, jar = (ox, solute) => {
                     let s = `<path d="M${ox},240 V110 Q${ox},40 ${ox + 90},40 Q${ox + 180},40 ${ox + 180},110 V240" style="fill:#F8FAFC;stroke:#374151" stroke-width="2"/><rect x="${ox}" y="150" width="180" height="90" style="fill:rgba(180,215,245,.6);stroke:#374151"/>` + line(ox - 10, 240, ox + 190, 240, '#374151', 3);
-                    for (let i = 0; i < 12; i++) s += circle(ox + 14 + i * 14, 150, 5.5, solute && i % 2 ? '#86EFAC' : '#4F46E5', '#1E1B4B', 0.8);
-                    const R = rnd(ox), n = p.at != null ? Math.round((solute ? 4 : 8) * clamp(p.at / 5, 0, 1)) : solute ? 4 : 8; for (let i = 0; i < n; i++) s += circle(ox + 30 + R() * 120, 70 + R() * 60, 6, '#4F46E5', '#1E1B4B', 0.8);
+                    let sv = '', so = '';
+                    for (let i = 0; i < 12; i++) { const c = circle(ox + 14 + i * 14, 150, 5.5, solute && i % 2 ? '#86EFAC' : '#4F46E5', '#1E1B4B', 0.8); if (solute && i % 2) so += c; else sv += c; }
+                    s += `<g data-figpart="${id}:solvent">${sv}</g>` + (so ? `<g data-figpart="${id}:solute">${so}</g>` : '');
+                    const R = rnd(ox), n = p.at != null ? Math.round((solute ? 4 : 8) * clamp(p.at / 5, 0, 1)) : solute ? 4 : 8; let es = ''; for (let i = 0; i < n; i++) es += circle(ox + 30 + R() * 120, 70 + R() * 60, 6, '#4F46E5', '#1E1B4B', 0.8); s += `<g data-figpart="${id}:escaped">${es}</g>`;
                     if (p.at != null) s += tx(ox + 90, 30, `${n} escaped`, { size: 15, anchor: 'middle', weight: 700, color: solute ? C.plus : C.green });
                     return s + tx(ox + 90, 200, solute ? '1 mol of solvent' : 'Pure Solvent', { size: 14, anchor: 'middle' }) + (solute ? tx(ox + 90, 218, '1 mol of solute', { size: 14, anchor: 'middle' }) : '');
                 };
@@ -8329,10 +8334,11 @@
                 return svgWrap(id, W, p.at != null ? H + 50 : H, s, label || 'A non-volatile solute lowers the vapour pressure of the solvent');
             }
             if (['ideal', 'solvent', 'positive', 'negative'].includes(v)) {
-                const W = 540, H = live ? 470 : 400, solv = v === 'solvent', A = v === 'positive' ? 0.9 : v === 'negative' ? -0.9 : 0;
+                const A = v === 'positive' ? 0.9 : v === 'negative' ? -0.9 : 0, W = 540, H = live ? (A && p.x2 != null ? 500 : 470) : 400, solv = v === 'solvent';
                 const G = GX(90, 30, 400, 280, { x0: 0, x1: 1, y0: 0, y1: solv ? 1 : 560, yl: 'Vapour pressure', xl: solv ? 'Mole fraction of solvent →' : 'Mole fraction x₂ →' });
                 let s = G.s;
                 if (solv) { s += `<g data-figpart="${id}:solvent">${poly([[G.X(0), G.Y(0)], [G.X(1), G.Y(1)]], '#2E8B57')}</g>` + tx(G.X(0.55), G.Y(0.9), 'Vapour pressure of pure solvent', { size: 15 }) + arrowTo(G.X(0.82), G.Y(0.9) + 6, G.X(0.98), G.Y(0.98), BK.ink, 1.2, 8) + tx(G.X(0), G.Y(0) + 20, '0', { size: 13 }) + tx(G.X(1), G.Y(0) + 20, '1', { size: 13 });
+                    if (p.x1 != null) { const X = G.X(p.x1), Y = G.Y(p.x1); s += `<g data-figpart="${id}:marker">` + line(X, G.Y(0), X, Y, C.val, 1.4, '4 4') + line(G.X(0), Y, X, Y, C.val, 1.4, '4 4') + circle(X, Y, 5, '#2563EB') + `</g>` + tx(G.X(0) - 8, Y + 4, 'p₁', { size: 14, anchor: 'end' }); }
                     return svgWrap(id, W, H, s, label || 'Vapour pressure against the mole fraction of solvent'); }
                 const pts = k => { const out = []; for (let x = 0; x <= 1.0001; x += 0.02) { const pp = raP(x, A); out.push([G.X(x), G.Y(k === 2 ? pp[0] + pp[1] : pp[k])]); } return out; };
                 const ideal = k => { const out = []; for (let x = 0; x <= 1.0001; x += 0.5) { const pp = raP(x, 0); out.push([G.X(x), G.Y(k === 2 ? pp[0] + pp[1] : pp[k])]); } return out; };
@@ -8341,7 +8347,7 @@
                 s += tx(G.X(0) - 8, G.Y(RA.p1) + 4, 'p₁°', { size: 14, anchor: 'end' }) + tx(G.X(1) + 8, G.Y(RA.p2) + 4, 'p₂°', { size: 14 }) + tx(G.X(0.5), G.Y(raP(0.5, A)[0] + raP(0.5, A)[1]) - 10, A ? 'vapour pressure of solution' : 'p_total = p₁ + p₂', { size: 14, anchor: 'middle' });
                 s += tx(G.X(0.2), G.Y(raP(0.2, A)[0]) + 18, 'p₁', { size: 14 }) + tx(G.X(0.8), G.Y(raP(0.8, A)[1]) + 18, 'p₂', { size: 14 });
                 s += tx(G.X(0), G.Y(0) + 20, 'x₁ = 1, x₂ = 0', { size: 12 }) + tx(G.X(1), G.Y(0) + 20, 'x₁ = 0, x₂ = 1', { size: 12, anchor: 'end' });
-                if (live) { const f = this.compute(p), X = G.X(p.x2); s += line(X, G.Y(0), X, G.Y(f.total), C.val, 1.4, '4 4') + circle(X, G.Y(f.p1), 5, '#2563EB') + circle(X, G.Y(f.p2), 5, '#DC2626') + circle(X, G.Y(f.total), 6, C.val) + tx(20, 420, `x₂ = ${num(p.x2, 2)}:  p₁ = ${num(f.p1, 0)}, p₂ = ${num(f.p2, 0)}, total = ${num(f.total, 0)} mmHg`, { size: 16, weight: 700, color: C.val }) + tx(20, 446, 'chloroform (1) and dichloromethane (2) at 298 K, Example 1.5' + (A ? ' (deviation: illustrative)' : ''), { size: 13, color: C.pencil }); }
+                if (live) { const f = this.compute(p), X = G.X(p.x2); s += line(X, G.Y(0), X, G.Y(f.total), C.val, 1.4, '4 4') + circle(X, G.Y(f.p1), 5, '#2563EB') + circle(X, G.Y(f.p2), 5, '#DC2626') + circle(X, G.Y(f.total), 6, C.val) + tx(20, 420, `x₂ = ${num(p.x2, 2)}:  p₁ = ${num(f.p1, 0)}, p₂ = ${num(f.p2, 0)}, total = ${num(f.total, 0)} mmHg`, { size: 16, weight: 700, color: C.val }) + tx(20, 446, 'chloroform (1) and dichloromethane (2) at 298 K, Example 1.5' + (A ? ' (deviation: illustrative)' : ''), { size: 13, color: C.pencil }) + (A ? chipRow(20, 462, [['dev:positive', 'positive deviation', v === 'positive'], ['dev:negative', 'negative deviation', v === 'negative']]) : ''); }
                 return svgWrap(id, W, H, s, label || (v === 'ideal' ? 'Vapour pressure and mole fraction of an ideal solution' : v === 'positive' ? 'Positive deviation from Raoult\'s law' : 'Negative deviation from Raoult\'s law'));
             }
             // boiling / freezing: vapour-pressure curves against temperature

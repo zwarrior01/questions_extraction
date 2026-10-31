@@ -58,6 +58,16 @@ const rd = (tool, p, label) => { const r = F.readout(tool, p).find(x => x[0] ===
     eq('Table 1.3: cyclohexane Kf 20.0', F.compute('raoult', { view: 'freezing', molality: 1, solvent: 'cyclohexane' }).Kf, 20);
     ['ideal', 'surface', 'solvent', 'positive', 'negative', 'boiling', 'freezing'].forEach(v => { clean(`raoult ${v}`, F.render('raoult', { view: v }, { id: 'chk' })); [0, 0.5, 1].forEach(x => clean(`raoult ${v} ${x}`, F.render('raoult', { view: v, x2: x, molality: x * 3 }, { id: 'chk' }))); });
     frames('raoult', { view: 'surface' }, 6, 'raoult surface');
+    {   // the owner's figure requests: Fig 1.4 has part ids, Fig 1.5 a solvent slider, Fig 1.6 a positive / negative tap
+        const sp = parts(F.render('raoult', { view: 'surface', at: 6 }, { id: 'chk' }));
+        ['solvent', 'solute', 'escaped'].forEach(k => ok(`Fig 1.4: part ${k}`, sp.includes(k)));
+        eq('Fig 1.5: p₁ = x₁ p₁° at x₁ = 0.6', F.compute('raoult', { view: 'solvent', x1: 0.6 }).p_over_p0, 0.6);
+        ok('Fig 1.5: marker part and slider', parts(F.render('raoult', { view: 'solvent', x1: 0.6 }, { id: 'chk' })).includes('marker') && F.families.raoult.controls({ view: 'solvent', x1: 0.6 }).length === 1);
+        [0, 0.5, 1].forEach(x => clean(`raoult solvent x1 ${x}`, F.render('raoult', { view: 'solvent', x1: x }, { id: 'chk' })));
+        eq('Fig 1.6: tap switches positive to negative', act('raoult', { view: 'positive', x2: 0.4 }, 'dev:negative'), { view: 'negative', x2: 0.4 });
+        ok('Fig 1.6: tappable with a slider value only', F.families.raoult.tappable({ view: 'positive', x2: 0.4 }) && !F.families.raoult.tappable({ view: 'positive' }));
+        ok('Fig 1.6: both chips drawn', /dev:positive/.test(F.render('raoult', { view: 'negative', x2: 0.4 }, { id: 'chk' })) && /dev:negative/.test(F.render('raoult', { view: 'negative', x2: 0.4 }, { id: 'chk' })));
+    }
     eq('osmosis: flow direction by applied pressure', [0.5, 1, 1.5].map(a => F.compute('osmosis', { view: 'pistons', applied: a }).flow.split(' ')[0]), ['solvent', 'none', 'solution']);
     ok('Fig 1.9: level rises to equilibrium', F.compute('osmosis', { at: 8 }).rise_fraction > 0.95 && F.compute('osmosis', { at: 1 }).rise_fraction < 0.5);
     frames('osmosis', { view: 'thistle' }, 8, 'thistle');
