@@ -339,14 +339,12 @@
      "level": "core",
      "problem": "Example 1.4: nitrogen at partial pressure 0.987 bar is in equilibrium with one litre of water at 293 K. Use $K_H=76480$ bar to find dissolved nitrogen.",
      "steps": [
-      "$x=p/K_H=0.987/76480=1.29\\times10^{-5}$.",
-      "Write $k=K_H$. From $p=kx$, obtain $x=\\dfrac{p}{k}$.",
-      "$x=\\dfrac{0.987}{76480}=\\dfrac{987}{76480}\\times10^{-3}$.",
-      "Using $0.987$, the mantissa ratio before the additional factor of one thousand: $\\frac{987}{76480}=0.012905\\ldots$.",
-      "Take the amount of water as $55.5\\,\\mathrm{mol}$. Since dissolved nitrogen is very small, $x=n_{N_2}/(55.5+n_{N_2})\\approx n_{N_2}/55.5$.",
-      "$n_{N_2}\\approx55.5(1.29\\times10^{-5})=7.16\\times10^{-4}\\,\\mathrm{mol}=0.716\\,\\mathrm{mmol}$.",
-      "$55.5\\times1.29=7.1595\\times10$. The factor $10^{-5}$ gives $7.1595\\times10^{-4}$ mol.",
-      "Mantissa product: $55.5\\times 1.29=71.595$."
+      "Write $k=K_H$. Henry’s law $p=kx$ gives $x=\\dfrac{p}{k}$.",
+      "To divide with a whole-number numerator, write $0.987=987\\times10^{-3}$. Then $\\dfrac{987}{76480}\\approx0.0129$.",
+      "Restore $10^{-3}$: $x\\approx0.0129\\times10^{-3}=1.29\\times10^{-5}$.",
+      "Take the amount of water as $55.5\\,\\mathrm{mol}$. Since dissolved nitrogen is very small, $x=\\dfrac{n_{N_2}}{55.5+n_{N_2}}\\approx\\dfrac{n_{N_2}}{55.5}$.",
+      "$55.5\\times1.29=71.595$.",
+      "Restore the factor $10^{-5}$: $n_{N_2}\\approx55.5\\times1.29\\times10^{-5}\\approx7.16\\times10^{-4}\\,\\mathrm{mol}=0.716\\,\\mathrm{mmol}$."
      ],
      "solution": {
       "schema": "qx-solution",
@@ -379,8 +377,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$x=p/K_H=0.987/76480=1.29\\times10^{-5}$.",
-            "Write $k=K_H$. From $p=kx$, obtain $x=\\dfrac{p}{k}$."
+            "Write $k=K_H$. Henry’s law $p=kx$ gives $x=\\dfrac{p}{k}$."
            ]
           }
          },
@@ -397,8 +394,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$x=\\dfrac{0.987}{76480}=\\dfrac{987}{76480}\\times10^{-3}$.",
-            "Using $0.987$, the mantissa ratio before the additional factor of one thousand: $\\frac{987}{76480}=0.012905\\ldots$."
+            "To divide with a whole-number numerator, write $0.987=987\\times10^{-3}$. Then $\\dfrac{987}{76480}\\approx0.0129$."
            ]
           }
          },
@@ -411,7 +407,7 @@
            ],
            "places": 6,
            "in": "987",
-           "out": "$0.012905\\ldots$",
+           "out": "$0.0129$",
            "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
           }
          }
@@ -424,7 +420,8 @@
           "tool": "text",
           "data": {
            "lines": [
-            "Take the amount of water as $55.5\\,\\mathrm{mol}$. Since dissolved nitrogen is very small, $x=n_{N_2}/(55.5+n_{N_2})\\approx n_{N_2}/55.5$."
+            "Restore $10^{-3}$: $x\\approx0.0129\\times10^{-3}=1.29\\times10^{-5}$.",
+            "Take the amount of water as $55.5\\,\\mathrm{mol}$. Since dissolved nitrogen is very small, $x=\\dfrac{n_{N_2}}{55.5+n_{N_2}}\\approx\\dfrac{n_{N_2}}{55.5}$."
            ]
           }
          }
@@ -437,9 +434,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$n_{N_2}\\approx55.5(1.29\\times10^{-5})=7.16\\times10^{-4}\\,\\mathrm{mol}=0.716\\,\\mathrm{mmol}$.",
-            "$55.5\\times1.29=7.1595\\times10$. The factor $10^{-5}$ gives $7.1595\\times10^{-4}$ mol.",
-            "Mantissa product: $55.5\\times 1.29=71.595$."
+            "$55.5\\times1.29=71.595$."
            ]
           }
          },
@@ -460,6 +455,14 @@
            "out": "$71.595$",
            "caption": "The same scale change on both lines gives the product."
           }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Restore the factor $10^{-5}$: $n_{N_2}\\approx55.5\\times1.29\\times10^{-5}\\approx7.16\\times10^{-4}\\,\\mathrm{mol}=0.716\\,\\mathrm{mmol}$."
+           ]
+          }
          }
         ]
        }
@@ -471,7 +474,7 @@
       },
       "computed": {
        "built_by": "solspec-3.2",
-       "source_hash": "cacf827e6c80ad5d9f2d786894585fdf",
+       "source_hash": "f713bebe1b991cda263d40c855ee4484",
        "quantities": {},
        "tools": [
         "maths",

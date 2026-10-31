@@ -170,20 +170,19 @@
      "level": "core",
      "problem": "Example 1.5: mix 25.5 g chloroform and 40 g dichloromethane at 298 K. Pure vapour pressures are 200 and 415 mmHg; molar masses are 119.5 and $85\\,\\mathrm{g\\,mol^{-1}}$. Find total pressure and vapour composition.",
      "steps": [
-      "$n_1=25.5/119.5\\approx0.213\\,\\mathrm{mol}$ and $n_2=40/85\\approx0.47\\,\\mathrm{mol}$.",
-      "Using $25.5$, chloroform moles: $\\frac{255}{1195}=0.213389\\ldots$.",
-      "Using $40$, dichloromethane moles: $\\frac{40}{85}=0.470588\\ldots$.",
-      "$x_1=0.213/(0.213+0.47)\\approx0.312$ and $x_2=0.688$.",
-      "Using $0.213$, chloroform fraction from the rounded mole amounts: $\\frac{213}{683}=0.311859\\ldots$.",
-      "$p_{\\rm total}=200+(415-200)(0.688)=347.9\\,\\mathrm{mmHg}$.",
-      "$415-200=215$ mmHg; add the increment to 200 mmHg.",
-      "Pressure increment: $215\\times 0.688=147.92$.",
-      "$p_1=200(0.312)=62.4\\,\\mathrm{mmHg}$; $p_2=415(0.688)=285.5\\,\\mathrm{mmHg}$.",
-      "Chloroform partial pressure: $200\\times 0.312=62.4$.",
-      "Dichloromethane partial pressure: $415\\times 0.688=285.52$.",
-      "$y_1=62.4/347.9\\approx0.18$ and $y_2=285.5/347.9\\approx0.82$. The vapour is enriched in the more volatile dichloromethane.",
-      "Using $62.4$, chloroform vapour fraction: $\\frac{624}{3479}=0.179361\\ldots$.",
-      "Using $285.5$, dichloromethane vapour fraction using the retained rounded pressure: $\\frac{2855}{3479}=0.820638\\ldots$."
+      "Multiply numerator and denominator by 10 so the divisor is a whole number: $n_1=\\dfrac{25.5}{119.5}=\\dfrac{255}{1195}\\approx0.2134\\,\\mathrm{mol}$.",
+      "$n_2=\\dfrac{40}{85}\\approx0.47\\,\\mathrm{mol}$.",
+      "At the retained precision, total amount is $0.213+0.47=0.683\\,\\mathrm{mol}$.",
+      "Multiply numerator and denominator by 1000 to divide whole numbers: $x_1=\\dfrac{0.213}{0.683}=\\dfrac{213}{683}\\approx0.312$.",
+      "$x_2=1-0.312=0.688$.",
+      "$415-200=215\\,\\mathrm{mmHg}$.",
+      "$215\\times0.688=147.92\\approx147.9\\,\\mathrm{mmHg}$.",
+      "$p_{\\rm total}=200+147.9=347.9\\,\\mathrm{mmHg}$.",
+      "$p_1=200\\times0.312=62.4\\,\\mathrm{mmHg}$.",
+      "$p_2=415\\times0.688=285.52\\approx285.5\\,\\mathrm{mmHg}$.",
+      "Multiply numerator and denominator by 10 so the divisor is a whole number: $y_1=\\dfrac{62.4}{347.9}=\\dfrac{624}{3479}\\approx0.18$.",
+      "Multiply numerator and denominator by 10 so the divisor is a whole number: $y_2=\\dfrac{285.5}{347.9}=\\dfrac{2855}{3479}\\approx0.82$.",
+      "The vapour is enriched in the more volatile dichloromethane."
      ],
      "solution": {
       "schema": "qx-solution",
@@ -216,8 +215,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$n_1=25.5/119.5\\approx0.213\\,\\mathrm{mol}$ and $n_2=40/85\\approx0.47\\,\\mathrm{mol}$.",
-            "Using $25.5$, chloroform moles: $\\frac{255}{1195}=0.213389\\ldots$."
+            "Multiply numerator and denominator by 10 so the divisor is a whole number: $n_1=\\dfrac{25.5}{119.5}=\\dfrac{255}{1195}\\approx0.2134\\,\\mathrm{mol}$."
            ]
           }
          },
@@ -230,7 +228,7 @@
            ],
            "places": 6,
            "in": "255",
-           "out": "$0.213389\\ldots$",
+           "out": "$0.2134$",
            "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
           }
          }
@@ -243,7 +241,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "Using $40$, dichloromethane moles: $\\frac{40}{85}=0.470588\\ldots$."
+            "$n_2=\\dfrac{40}{85}\\approx0.47\\,\\mathrm{mol}$."
            ]
           }
          },
@@ -256,7 +254,7 @@
            ],
            "places": 6,
            "in": "40",
-           "out": "$0.470588\\ldots$",
+           "out": "$0.47$",
            "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
           }
          }
@@ -269,8 +267,8 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$x_1=0.213/(0.213+0.47)\\approx0.312$ and $x_2=0.688$.",
-            "Using $0.213$, chloroform fraction from the rounded mole amounts: $\\frac{213}{683}=0.311859\\ldots$."
+            "At the retained precision, total amount is $0.213+0.47=0.683\\,\\mathrm{mol}$.",
+            "Multiply numerator and denominator by 1000 to divide whole numbers: $x_1=\\dfrac{0.213}{0.683}=\\dfrac{213}{683}\\approx0.312$."
            ]
           }
          },
@@ -283,8 +281,16 @@
            ],
            "places": 6,
            "in": "213",
-           "out": "$0.311859\\ldots$",
+           "out": "$0.312$",
            "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$x_2=1-0.312=0.688$."
+           ]
           }
          }
         ]
@@ -296,9 +302,8 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$p_{\\rm total}=200+(415-200)(0.688)=347.9\\,\\mathrm{mmHg}$.",
-            "$415-200=215$ mmHg; add the increment to 200 mmHg.",
-            "Pressure increment: $215\\times 0.688=147.92$."
+            "$415-200=215\\,\\mathrm{mmHg}$.",
+            "$215\\times0.688=147.92\\approx147.9\\,\\mathrm{mmHg}$."
            ]
           }
          },
@@ -319,6 +324,14 @@
            "out": "$147.92$",
            "caption": "The same scale change on both lines gives the product."
           }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$p_{\\rm total}=200+147.9=347.9\\,\\mathrm{mmHg}$."
+           ]
+          }
          }
         ]
        },
@@ -329,8 +342,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$p_1=200(0.312)=62.4\\,\\mathrm{mmHg}$; $p_2=415(0.688)=285.5\\,\\mathrm{mmHg}$.",
-            "Chloroform partial pressure: $200\\times 0.312=62.4$."
+            "$p_1=200\\times0.312=62.4\\,\\mathrm{mmHg}$."
            ]
           }
          },
@@ -361,7 +373,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "Dichloromethane partial pressure: $415\\times 0.688=285.52$."
+            "$p_2=415\\times0.688=285.52\\approx285.5\\,\\mathrm{mmHg}$."
            ]
           }
          },
@@ -392,8 +404,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "$y_1=62.4/347.9\\approx0.18$ and $y_2=285.5/347.9\\approx0.82$. The vapour is enriched in the more volatile dichloromethane.",
-            "Using $62.4$, chloroform vapour fraction: $\\frac{624}{3479}=0.179361\\ldots$."
+            "Multiply numerator and denominator by 10 so the divisor is a whole number: $y_1=\\dfrac{62.4}{347.9}=\\dfrac{624}{3479}\\approx0.18$."
            ]
           }
          },
@@ -406,7 +417,7 @@
            ],
            "places": 6,
            "in": "624",
-           "out": "$0.179361\\ldots$",
+           "out": "$0.18$",
            "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
           }
          }
@@ -419,7 +430,7 @@
           "tool": "text",
           "data": {
            "lines": [
-            "Using $285.5$, dichloromethane vapour fraction using the retained rounded pressure: $\\frac{2855}{3479}=0.820638\\ldots$."
+            "Multiply numerator and denominator by 10 so the divisor is a whole number: $y_2=\\dfrac{285.5}{347.9}=\\dfrac{2855}{3479}\\approx0.82$."
            ]
           }
          },
@@ -432,8 +443,16 @@
            ],
            "places": 6,
            "in": "2855",
-           "out": "$0.820638\\ldots$",
+           "out": "$0.82$",
            "caption": "Follow the quotient digits and remainders; the decimal returns to the written line."
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "The vapour is enriched in the more volatile dichloromethane."
+           ]
           }
          }
         ]
@@ -446,7 +465,7 @@
       },
       "computed": {
        "built_by": "solspec-3.2",
-       "source_hash": "1b28acb283ed6438e39e50fe717d010f",
+       "source_hash": "f24d9b228fea8053afeb00d34b86a4b8",
        "quantities": {},
        "tools": [
         "maths",
