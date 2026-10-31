@@ -436,14 +436,14 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
 // Exact special-angle and inverse trigonometry: no floating-point answers.
 {
     const cases = [
-        [0,'0','1','0'],[30,'1/2','sqrt3/2','sqrt3/3'],
-        [45,'sqrt2/2','sqrt2/2','1'],[60,'sqrt3/2','1/2','sqrt3'],
+        [0,'0','1','0'],[30,'1/2','sqrt3/2','1/sqrt3'],
+        [45,'1/sqrt2','1/sqrt2','1'],[60,'sqrt3/2','1/2','sqrt3'],
         [90,'1','0',null],[120,'sqrt3/2','-1/2','-sqrt3'],
-        [135,'sqrt2/2','-sqrt2/2','-1'],[150,'1/2','-sqrt3/2','-sqrt3/3'],
-        [180,'0','-1','0'],[210,'-1/2','-sqrt3/2','sqrt3/3'],
-        [225,'-sqrt2/2','-sqrt2/2','1'],[240,'-sqrt3/2','-1/2','sqrt3'],
+        [135,'1/sqrt2','-1/sqrt2','-1'],[150,'1/2','-sqrt3/2','-1/sqrt3'],
+        [180,'0','-1','0'],[210,'-1/2','-sqrt3/2','1/sqrt3'],
+        [225,'-1/sqrt2','-1/sqrt2','1'],[240,'-sqrt3/2','-1/2','sqrt3'],
         [270,'-1','0',null],[300,'-sqrt3/2','1/2','-sqrt3'],
-        [315,'-sqrt2/2','sqrt2/2','-1'],[330,'-1/2','sqrt3/2','-sqrt3/3'],
+        [315,'-1/sqrt2','1/sqrt2','-1'],[330,'-1/2','sqrt3/2','-1/sqrt3'],
         [360,'0','1','0']
     ];
     for (const [angle,sin,cos,tan] of cases) {
@@ -461,15 +461,15 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
         }
     }
     const inv=[
-        ['asin','0','0°'],['asin','1/2','30°'],['asin','sqrt2/2','45°'],
+        ['asin','0','0°'],['asin','1/2','30°'],['asin','1/sqrt2','45°'],
         ['asin','sqrt3/2','60°'],['asin','1','90°'],['asin','-1','-90°'],
-        ['asin','-sqrt3/2','-60°'],['asin','-sqrt2/2','-45°'],['asin','-1/2','-30°'],
-        ['acos','1','0°'],['acos','sqrt3/2','30°'],['acos','sqrt2/2','45°'],
+        ['asin','-sqrt3/2','-60°'],['asin','-1/sqrt2','-45°'],['asin','-1/2','-30°'],
+        ['acos','1','0°'],['acos','sqrt3/2','30°'],['acos','1/sqrt2','45°'],
         ['acos','1/2','60°'],['acos','0','90°'],['acos','-1/2','120°'],
-        ['acos','-sqrt2/2','135°'],['acos','-sqrt3/2','150°'],['acos','-1','180°'],
-        ['atan','0','0°'],['atan','sqrt3/3','30°'],['atan','1','45°'],
+        ['acos','-1/sqrt2','135°'],['acos','-sqrt3/2','150°'],['acos','-1','180°'],
+        ['atan','0','0°'],['atan','1/sqrt3','30°'],['atan','1','45°'],
         ['atan','sqrt3','60°'],['atan','-sqrt3','-60°'],
-        ['atan','-1','-45°'],['atan','-sqrt3/3','-30°']
+        ['atan','-1','-45°'],['atan','-1/sqrt3','-30°']
     ];
     for(const [fn,value,want] of inv){
         const p={fn,value};const errors=F.validate('trig_value',p);
@@ -555,9 +555,9 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
         const f = RK.frac(RK.exact('sqrt3'), RK.t('2')), bar = drawn(f).find(v => v.tag === 'line'), barW = Number(bar.attrs.x2) - Number(bar.attrs.x1);
         ok(barW >= RK.measure(RK.exact('sqrt3'), 24).w, 'rich: the bar is at least as wide as the root above it');
         ok(RK.measure(RK.exact('1/sqrt2'), 24).w > RK.measure(RK.exact('1/2'), 24).w, 'rich: 1/√2 is wider than 1/2');
-        for (const x of ['0', '1', '-1/2', 'sqrt3', '-sqrt3/3', '1/sqrt2', '3/4', '√2/2']) ok(!/NaN|undefined/.test(RK.draw(RK.exact(x), 0, 40, 20, '#000', 1).svg), 'rich: ' + x + ' draws');
+        for (const x of ['0', '1', '-1/2', 'sqrt3', '-1/sqrt3', '1/sqrt2', '3/4', '√2/2']) ok(!/NaN|undefined/.test(RK.draw(RK.exact(x), 0, 40, 20, '#000', 1).svg), 'rich: ' + x + ' draws');
     }
-    for (const e of ['-sqrt2/2', '3/4', '1/sqrt3', '10^-3', 'x^2/3', 'sqrt3', '√3/2', '2^(n+1)']) {
+    for (const e of ['-1/sqrt2', '3/4', '1/sqrt3', '10^-3', 'x^2/3', 'sqrt3', '√3/2', '2^(n+1)']) {
         ok(F.validate('math_expr', { expr: e }).length === 0 && !/NaN|undefined/.test(F.render('math_expr', { expr: e })), 'math_expr ' + e);
         ok(scan(F.render('math_expr', { expr: e }, { id: 'me' })).every(v => v.parts.includes('expression') || v.tag === 'rect'), 'math_expr: every mark belongs to the expression');
     }
@@ -596,13 +596,14 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
         ok(flyers(7.2) !== flyers(7.8) && flyers(7.8) !== flyers(8.6), 'trig: the side values fly from the triangle into the fraction');
         ok(render('trig_value', p, 7.4).some(v => v.tag === 'text' && v.parts.includes('ratio') && /opposite|adjacent|hypotenuse/.test(v.text)), 'trig: the ratio is first written in words');
     }
-    // A root under the bar is cleared in two visible steps (multiply top and bottom by it; root × root is the number); no other ratio needs it.
-    for (const [p, need] of [[{ fn: 'cos', angle: 135 }, true], [{ fn: 'tan', angle: 30 }, true], [{ fn: 'sin', angle: 45 }, true], [{ fn: 'sin', angle: 60 }, false], [{ fn: 'tan', angle: 60 }, false]]) {
-        const finish = end('trig_value', p), final = render('trig_value', p, finish);
-        ok((finish > 11) === need, `trig ${JSON.stringify(p)}: the clearing steps ${need ? 'are' : 'are not'} part of the animation`);
-        ok(visible(final, 'ratio').some(v => v.tag === 'text' && v.text === '×') === need, `trig ${JSON.stringify(p)}: the multiplier row ${need ? 'is' : 'is not'} drawn`);
-        if (need) ok(text(final, 'value').includes('= 3') || text(final, 'value').includes('= 2'), `trig ${JSON.stringify(p)}: root × root = the number is written`);
+    // The standard textbook forms are kept (1/√2, 1/√3): nothing is rationalised, and the answer is the ratio of the sides.
+    for (const [p, answer] of [[{ fn: 'cos', angle: 135 }, '-1/sqrt2'], [{ fn: 'tan', angle: 30 }, '1/sqrt3'], [{ fn: 'sin', angle: 45 }, '1/sqrt2'], [{ fn: 'sin', angle: 60 }, 'sqrt3/2'], [{ fn: 'tan', angle: 60 }, 'sqrt3']]) {
+        ok(F.compute('trig_value', p).answer === answer, `trig ${JSON.stringify(p)}: textbook form ${answer}`);
+        const final = render('trig_value', p, end('trig_value', p));
+        ok(!visible(final, 'ratio').some(v => v.tag === 'text' && v.text === '×'), `trig ${JSON.stringify(p)}: no rationalising rows`);
+        ok(end('trig_value', p) < 11, `trig ${JSON.stringify(p)}: no extra steps`);
     }
+    for (const v of ['sqrt2/2', '√3/3', '-sqrt2/2']) ok(F.validate('trig_value', { fn: 'asin', value: v }).length === 0 || F.validate('trig_value', { fn: 'acos', value: v }).length === 0 || F.validate('trig_value', { fn: 'atan', value: v }).length === 0, `inverse accepts the rationalised spelling ${v}`);
     const circle = render('trig_value', { fn: 'cos', angle: 135 }, 8);
     ok(visible(circle, 'circle').some(v => v.tag === 'circle'), 'cos 135: actual unit circle');
     ok(text(circle, 'quadrant').includes('II · x −, y + · cos is negative'), 'cos 135: quadrant supplies the sign');

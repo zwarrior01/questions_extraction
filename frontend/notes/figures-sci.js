@@ -649,15 +649,17 @@
     // conversion, or floating-point evaluation is used for a trigonometric result.
     const TRIG = {
         0: { sin: '0', cos: '1', tan: '0', opp: '0', adj: '1', hyp: '1' },
-        30: { sin: '1/2', cos: 'sqrt3/2', tan: 'sqrt3/3', opp: '1', adj: '√3', hyp: '2' },
-        45: { sin: 'sqrt2/2', cos: 'sqrt2/2', tan: '1', opp: '1', adj: '1', hyp: '√2' },
+        30: { sin: '1/2', cos: 'sqrt3/2', tan: '1/sqrt3', opp: '1', adj: '√3', hyp: '2' },
+        45: { sin: '1/sqrt2', cos: '1/sqrt2', tan: '1', opp: '1', adj: '1', hyp: '√2' },
         60: { sin: 'sqrt3/2', cos: '1/2', tan: 'sqrt3', opp: '√3', adj: '1', hyp: '2' },
         90: { sin: '1', cos: '0', tan: null, opp: '1', adj: '0', hyp: '1' }
     };
     const SPECIAL = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360];
     const TRIG_FNS = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'];
+    // The textbook forms are 1/√2 and 1/√3; the rationalised spellings √2/2 and √3/3 are accepted and read as the same value.
     const canonicalTrig = s => String(s).trim().replace(/\s+/g, '').replace(/−/g, '-')
-        .replace(/√\(?([23])\)?/g, 'sqrt$1').replace(/sqrt\(([23])\)/g, 'sqrt$1');
+        .replace(/√\(?([23])\)?/g, 'sqrt$1').replace(/sqrt\(([23])\)/g, 'sqrt$1')
+        .replace(/^(-?)sqrt2\/2$/, '$11/sqrt2').replace(/^(-?)sqrt3\/3$/, '$11/sqrt3');
     const signedTrig = (s, negative) => (negative && s !== '0' ? '-' + s : s);
     function directTrig(fn, angle) {
         const a = angle < 0 ? angle + 360 : angle === 360 ? 0 : angle;
@@ -689,7 +691,7 @@
         if (p.angle != null) throw new Error('angle is only for sin, cos and tan');
         if (typeof p.value !== 'string' || !p.value.trim()) throw new Error('value must be an exact string such as 1/2 or sqrt3/2');
         const value = canonicalTrig(p.value), forward = p.fn.slice(1);
-        if (!/^-?(?:0|1|2|1\/2|sqrt2\/2|sqrt3\/2|sqrt3\/3|sqrt3)$/.test(value))
+        if (!/^-?(?:0|1|2|1\/2|1\/sqrt2|sqrt3\/2|1\/sqrt3|sqrt3)$/.test(value))
             throw new Error('value must be one of the supported exact fractions or surds');
         const found = INVERSE_ANGLES[p.fn].find(a => directTrig(forward, a).value === value);
         if (found == null) throw new Error((p.fn === 'asin' || p.fn === 'acos')
@@ -737,12 +739,7 @@
     const eqRow = (left, node) => R.row([R.t(left), R.gap(0.3), R.t('='), R.gap(0.3), node]);
     const INV = { asin: 'sin⁻¹', acos: 'cos⁻¹', atan: 'tan⁻¹' };   // textbook names for the inverse functions
     const TEAL = '#0E7490', TRIG_END = 10.6;
-    // The ratio of the sides written as a fraction; a root under the bar (1/√2, 1/√3) is cleared in two more steps.
-    const trigRatio = t => {
-        const n = t.fn === 'cos' ? 'adj' : 'opp', d = t.fn === 'tan' ? 'adj' : 'hyp', nStr = t.sides[n], dStr = t.sides[d], root = /^√(\d)$/.exec(dStr);
-        return { nStr, dStr, needRat: !!root && nStr !== dStr, k: root ? root[1] : null };
-    };
-    const trigEnd = p => { try { const t = trigPlan(p); return t.ref === 0 || t.ref === 90 ? 4.6 : trigRatio(t).needRat ? 12.4 : TRIG_END; } catch (e) { return TRIG_END; } };
+    const trigEnd = p => { try { const t = trigPlan(p); return t.ref === 0 || t.ref === 90 ? 4.6 : TRIG_END; } catch (e) { return TRIG_END; } };
     F.register('trig_value', {
         title: 'Exact trig special angles and inverse values with reference triangles',
         use_when: 'Exact sin, cos, tan (special angles through 360°) or inverse values; show a reference triangle, signed quadrant and exact symbolic ratio.',
@@ -772,9 +769,9 @@
             const cx = 108, cy = 192, r = 78, A = { x: 232, y: 270 }, L = 130;
             const [X, Y] = trigXY(t, r, true), sx = X < 0 ? -1 : 1, sy = Y < 0 ? -1 : 1;
             const xy = TRIG_XY[t.ref], bw = L * xy[0] / 1000000, bh = L * xy[1] / 1000000, B = { x: A.x + bw, y: A.y }, M = { x: A.x + bw / 2, y: A.y - bh / 2 };
-            const RT = trigRatio(t);
+            const nameNs = t.fn === 'cos' ? 'adj' : 'opp', nameDs = t.fn === 'tan' ? 'adj' : 'hyp', RT = { nStr: S[nameNs], dStr: S[nameDs] };
             const T = axis ? { sweep: ph(time, 0.4, 2.2), coord: ph(time, 2.4, 3.4), ans: ph(time, 3.8, 4.5) }
-                : { sweep: ph(time, 0.4, 2.2), legs: ph(time, 2.2, 3), sign: ph(time, 3, 3.6), copy: ph(time, 3.6, 5.2), sides: ph(time, 5.2, 6), words: ph(time, 6, 6.8), fly: ph(time, 6.8, 8.2), exact: ph(time, 8.2, 9), rat1: ph(time, 9.2, 10), rat2: ph(time, 10.2, 11), ans: RT.needRat ? ph(time, 11.5, 12.2) : ph(time, 9.4, 10.2) };
+                : { sweep: ph(time, 0.4, 2.2), legs: ph(time, 2.2, 3), sign: ph(time, 3, 3.6), copy: ph(time, 3.6, 5.2), sides: ph(time, 5.2, 6), words: ph(time, 6, 6.8), fly: ph(time, 6.8, 8.2), exact: ph(time, 8.2, 9), ans: ph(time, 9.4, 10.2) };
             const drawR = (n, x, y, s, c, o) => R.draw(n, x, y, s, c, o).svg;
             const fname = t.fn, angTxt = fname + '(' + sg(t.angle) + '°)';
             let body = sciPart(id, 'reference', sciSlot(18, 32, t.inverse ? INV[t.requested] + '(' + prettySurd(canonicalTrig(p.value)) + ')' : prettySurd(t.input), 364, { size: 24, weight: 700, color: NUMC })
@@ -856,19 +853,10 @@
             const sign = t.negative ? [R.minus({ color: POWC }), R.gap(0.1)] : [];
             const head = R.row([R.t(angTxt, { color: NUMC }), R.gap(0.25)]), lead = [head, R.t('='), R.gap(0.25)];
             // Row 1: the ratio of the sides, with the sign from the quadrant (and its tidy value when no root sits under the bar).
-            const eq = R.row(lead.concat(sign, [ratioNode], sameAsValue || RT.needRat ? [] : [R.gap(0.3), R.t('='), R.gap(0.3), R.exact(t.value)]));
+            const eq = R.row(lead.concat(sign, [ratioNode], sameAsValue ? [] : [R.gap(0.3), R.t('='), R.gap(0.3), R.exact(t.value)]));
             const es = Math.min(20, 20 * 364 / R.measure(eq, 20).w);
             body += sciPart(id, 'value', drawR(eq, 18, YE, es, NUMC, 1), op2(T.exact));
             let boxY = YE + 26;
-            if (RT.needRat) {
-                // A root under the bar is cleared: multiply top and bottom by it, and root × root is the number itself.
-                const rt = R.sqrt(R.t(RT.k, { color: PURC }), { color: PURC }), hx = 18 + R.measure(head, 20).w;
-                const top = R.row([R.exact(nStr), R.t('×', { color: PURC }), rt]), bot = R.row([R.exact(dStr), R.t('×', { color: PURC }), R.sqrt(R.t(RT.k, { color: PURC }), { color: PURC })]);
-                const row2 = R.row([R.t('='), R.gap(0.3)].concat(sign, [R.frac(top, bot)])), row3 = R.row([R.t('='), R.gap(0.3), R.exact(t.value)]);
-                body += sciPart(id, 'ratio', drawR(row2, hx, YE + 64, 20, NUMC, 1), op2(T.rat1));
-                body += sciPart(id, 'value', drawR(row3, hx, YE + 122, 20, RESC, 1) + sciSlot(hx + R.measure(row3, 20).w + 16, YE + 118, '√' + RT.k + ' × √' + RT.k + ' = ' + RT.k, 150, { size: 15, color: PURC, weight: 700 }), op2(T.rat2));
-                boxY = YE + 142;
-            }
             body += sciPart(id, 'answer', rect(12, boxY, 376, 78, '#E5F5EC', RESC, 1, ' rx="9"')
                 + (t.inverse ? drawR(R.row([R.t(INV[t.requested] + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]), 26, boxY + 46, 26, RESC, 1)
                     : drawR(eqRow(angTxt, R.exact(t.value)), 26, boxY + 46, 26, RESC, 1)), op2(T.ans));
@@ -1086,15 +1074,17 @@
             if (eng) {
                 const prog = clamp((t - tn0) / EQ_SEC, 0, eng.P.moves.length), inO = ph(t, tn0 - 0.15, tn0 + 0.35);
                 if (inO) {
-                    const nested = EQ().svg(eng.P, prog).replace(/<svg [^>]*>/, `<svg x="12" y="${num(m.bottom + 16, 1)}" width="376" height="${eng.h}" viewBox="${num((640 - eng.vw) / 2, 1)} 78 ${eng.vw} ${eng.vh}" preserveAspectRatio="xMidYMid meet">`);
-                    body += sciPart(id, 'cancellation', sciSlot(18, m.bottom + 8, 'Now the numbers cancel', 364, { size: 16, color: C.pencil }) + nested, op2(inO));
+                    const nested = EQ().svg(eng.P, prog).replace(/<svg [^>]*>/, `<svg x="22" y="${num(m.bottom + 40, 1)}" width="356" height="${eng.h}" viewBox="${num((640 - eng.vw) / 2, 1)} 78 ${eng.vw} ${eng.vh}" preserveAspectRatio="xMidYMid meet">`);
+                    // Rough work sits apart from the steps, in a dashed box with its own label, so it is never read as a step.
+                    body += sciPart(id, 'cancellation', rect(12, m.bottom + 8, 376, eng.h + 44, 'none', C.pencil, 1.5, ' rx="12" stroke-dasharray="6 5"')
+                        + sciSlot(24, m.bottom + 31, 'Rough work: cancel the numbers', 352, { size: 15, color: C.pencil, weight: 700 }) + nested, op2(inO));
                 }
             } else {
                 hasArith = true;
                 body += sciPart(id, 'arithmetic', sciSlot(18, arithmeticY - 33, 'Calculate the numbers', 364, { size: 17, color: C.pencil }), op2(ph(t, collapse - 0.4, collapse)));
                 m.arithmetic.forEach(v => { body += sciPart(id, 'arithmetic', sciSlot(v.x, arithmeticY + v.line * 36, v.text, v.w, { size: 21, weight: 700, color: NUMC }), op2(ph(t, collapse - 0.4, collapse))); });
             }
-            const answerY = eng ? m.bottom + 24 + eng.h : arithmeticY + 38 + m.extra, answerIn = ph(t, collapse, collapse + 0.7);
+            const answerY = eng ? m.bottom + 66 + eng.h : arithmeticY + 38 + m.extra, answerIn = ph(t, collapse, collapse + 0.7);
             body += sciPart(id, 'answer', rect(12, answerY, 376, 84, '#E5F5EC', RESC, 1, ' rx="9"')
                 + sciSlot(24, answerY + 34, groupExact(q.answer) + ' ' + q.to, 352, { size: 27, color: RESC, weight: 700 })
                 + sciSlot(24, answerY + 64, q.kind === 'time' && (q.from === 'year' || q.to === 'year') ? 'Exact · using 1 year = 365 days' : 'Exact · no rounding', 352, { size: 16, color: RESC }), op2(answerIn));
