@@ -1,0 +1,259 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q010",
+ "source": {
+  "source_key": "csv:motion_in_a_plane_pilot:4.10",
+  "authorship": "Worked independently in this session; no supplied key or external solutions used.",
+  "exemplar_number": "4.10",
+  "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f"
+ },
+ "meta": {
+  "title": "An unchanged magnitude does not mean a zero vector",
+  "chip": "Physics · Class 11 · Exemplar 4.10",
+  "subject": "Physics",
+  "chapter": "Motion In A Plane",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "It is found that $|\\mathbf{A}+\\mathbf{B}|=|\\mathbf{A}|$.This necessarily implies,"
+  ],
+  "options": [
+   {
+    "text": "$\\mathbf{B}=0$",
+    "why_wrong": "Equality of magnitudes does not imply equality of vectors. A nonzero B can change direction while preserving the resultant magnitude."
+   },
+   {
+    "text": "$\\mathbf{A},\\mathbf{B}$ are antiparallel",
+    "why_wrong": "Antiparallel vectors can give a special case, but they are not necessary. The chord drawing gives a nonparallel case."
+   },
+   {
+    "text": "$\\mathbf{A},\\mathbf{B}$ are perpendicular",
+    "why_wrong": "For nonzero perpendicular B, the squared magnitude would increase. Perpendicularity is not implied."
+   },
+   {
+    "text": "$\\mathbf{A}\\cdot\\mathbf{B}\\leq 0$"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "What must follow from |A + B| = |A|?",
+ "steps": [
+  {
+   "title": "Expand the squared-magnitude condition",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The two equal cross terms give the coefficient $2$.",
+       "Use $|\\mathbf A+\\mathbf B|^{2}=|\\mathbf A|^{2}+2\\mathbf A\\cdot\\mathbf B+|\\mathbf B|^{2}$.",
+       "Write $k=|\\mathbf A|^{2}$, $d=\\mathbf A\\cdot\\mathbf B$ and $s=|\\mathbf B|^{2}$. The condition is $k+2d+s=k$.",
+       "Solving for the scalar product gives $d=\\frac{k-s-k}{2}$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "k+2d+s=k",
+      "solve": "d",
+      "in": "2",
+      "out": "$\\frac{k-s-k}{2}$",
+      "caption": "The scalar equation is rearranged by the shared engine."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Collect the common magnitude terms",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For the numerator, call $k=x$ and $s=y$. Then $x-y-x=-y$.",
+       "The common $k$ terms cancel, leaving $2d=-s$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "algebra_tiles",
+      "params": {
+       "mode": "collect",
+       "expr": "x-y-x"
+      },
+      "beats": 2,
+      "in": "x",
+      "out": "$-y$",
+      "caption": "Collect the equal positive and negative terms."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Write the scalar product as a fraction",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Now solve $2d=-s$: $d=-\\frac{s}{2}$.",
+       "That is the scalar product in terms of the nonnegative squared magnitude $s$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "2d=-s",
+      "solve": "d",
+      "in": "2",
+      "out": "$-\\frac{s}{2}$",
+      "caption": "A positive divisor keeps the sign of the numerator."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use the sign, not a special angle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Since $s=|\\mathbf B|^{2}\\geq0$, the numerator is nonpositive and the denominator is positive. Therefore $\\mathbf A\\cdot\\mathbf B\\leq0$, option (4).",
+       "The [[vector-2|chord B]] in the drawing is nonzero and need not be antiparallel or perpendicular to [[vector-1|A]]."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "A",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        1,
+        0
+       ],
+       "name": "A",
+       "color": "v"
+      },
+      {
+       "label": "B",
+       "name": "B",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        -1,
+        1
+       ],
+       "color": "a",
+       "side": "l"
+      },
+      {
+       "label": "A + B",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        1
+       ],
+       "name": "R",
+       "color": "green"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "plan": "Expand the squared magnitude, collect the scalar terms, and determine the sign of A·B.",
+ "mistake": "Cancelling magnitude bars as if the equality said A + B = A.",
+ "remember": "Equal magnitudes constrain the scalar product; they do not force equal vectors.",
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "A",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1,
+      0
+     ],
+     "name": "A",
+     "color": "v"
+    },
+    {
+     "label": "B",
+     "name": "B",
+     "from": [
+      1,
+      0
+     ],
+     "to": [
+      0,
+      1
+     ],
+     "color": "a",
+     "side": "r"
+    },
+    {
+     "label": "A + B",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      1
+     ],
+     "name": "R",
+     "color": "green"
+    }
+   ],
+   "values": false,
+   "circles": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "r": 1,
+     "dashed": true
+    }
+   ],
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 1.4,
+    "y": 1.4,
+    "xl": "X",
+    "yl": "Y",
+    "origin": "O"
+   }
+  },
+  "caption": "A schematic allowed configuration: A and A + B reach the same circle. No numerical magnitude is assigned."
+ }
+}

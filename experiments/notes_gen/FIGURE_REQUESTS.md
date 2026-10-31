@@ -9,8 +9,10 @@ the figure, ticks the entry and pushes to `main`. Format:
 
 ## Open
 
+- [ ] MIPL_Q008 (Exemplar 4.8), `path_limit` degenerate acceleration view: for a straight path and equal directed velocity arrows, the acceleration mode still draws a nonzero-looking Δv arrow. Please handle zero velocity difference explicitly. Nearest existing view used in the solution: `path_limit` in `velocity` mode for the straight-path counterexample; acceleration mode is retained only for the curved case.
 
 - [ ] MIPL_Q005 (Exemplar 4.5), symbolic projectile figure: `projectile` requires a numerical launch speed, but the question supplies only a range and two angles. Accept a symbolic speed or the supplied range/angle without inventing speed or gravity values. Nearest existing tool used: `vector_diagram` for the two launch directions; the range is derived with `trig_value` and `ratio_tape`, with doubled angles computed by the shared equation engine. This request is for the physical picture, not a new trigonometry tool.
+- [ ] MIPL_Q009 / MIPL_Q010 (Exemplar 4.9–4.10), symbolic vector-identity maths: animate expansion of |A+B|² into scalar products and nested cross/scalar triple products under A+B+C=0. Existing `dot_product` and `cross_product` draw numerical pairs but do not prove these symbolic identities. Nearest tools used for 4.10: scalar `eq` blocks and `algebra_tiles` after explicitly naming the scalar terms. Question 4.9 is held for a malformed source option; no key was guessed.
 
 
 
