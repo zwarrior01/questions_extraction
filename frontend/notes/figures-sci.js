@@ -25,6 +25,9 @@
     const sg = v => String(v).replace('-', MINUS);
     const SUPD = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻' };
     const sup = v => String(v).split('').map(c => SUPD[c] || c).join('');
+    // "× 10" with its power as one text run, so the power always sits right after the 10 whatever the font's width is
+    const tenPow = (x, y, size, e, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${size}" font-weight="700" style="fill:${o.color || POWC}"><tspan style="fill-opacity:${o.baseOpacity != null ? o.baseOpacity : (o.opacity != null ? o.opacity : 1)}">× 10</tspan>`
+        + `<tspan dx="2" dy="${num(o.dy != null ? o.dy : -0.5 * size, 1)}" font-size="${num(o.eSize || size * 0.62, 1)}" style="fill-opacity:${o.opacity != null ? o.opacity : 1}">${esc(e)}</tspan></text>`;
 
     /* ---------------------------------------------------------------- exact decimals: {i: BigInt digits, dp: places} */
     const P10 = k => 10n ** BigInt(k);
@@ -82,7 +85,9 @@
     }
     function glideTok(A, B, u, W, y, size) {
         const LA = layoutTok(A, W, size), LB = layoutTok(B, W, size), e = ease(u);
-        const draw = (t, x, yy, sz, o) => (o > 0.01 ? tx(x, yy, t.text, { size: sz, anchor: 'middle', weight: 700, color: t.col, opacity: o }) : '');
+        // textLength pins each token to the width layoutTok gave it, so a wider or narrower font cannot make neighbours overlap
+        const draw = (t, x, yy, sz, o) => (o > 0.01 ? tx(x, yy, t.text, { size: sz, anchor: 'middle', weight: 700, color: t.col, opacity: o })
+            .replace('<text ', `<text textLength="${num((t.w != null ? t.w : String(t.text).length * 0.56) * sz, 1)}" lengthAdjust="spacingAndGlyphs" `) : '');
         let g = '';
         LA.forEach(a => {
             const b = LB.find(q => q.id === a.id);
@@ -284,24 +289,24 @@
             g += `<g data-figpart="${id}:point"><circle cx="${num(x0 + pos * cw, 1)}" cy="${Y + 4}" r="6" style="fill:${C.bad}"/></g>`;
             // the power of ten, drawn to the right of the number; the old exponent fades out while the new one comes in
             const PX = x0 + L * cw + 34, eOld = sg(expNow), eNew = sg(expNow - dir);
-            g += `<g data-figpart="${id}:power">` + tx(PX, Y, '× 10', { size, weight: 700, color: POWC });
-            const ex = PX + 3.2 * size * 0.56 + 6, ey = Y - 0.5 * size;
-            const swapOut = ph(within, 0, 0.5), swapIn = ph(within, 0.5, 1);   // the old exponent leaves before the new one arrives, so the two never overlap
-            g += tx(ex, ey - swapOut * 10, eOld, { size: size * 0.62, weight: 700, color: POWC, opacity: steps && k < steps ? 1 - swapOut : 1 });
-            if (steps && k < steps && swapIn > 0) g += tx(ex, ey + 10 - swapIn * 10, eNew, { size: size * 0.62, weight: 700, color: POWC, opacity: swapIn });
+            const swapOut = ph(within, 0, 0.5), swapIn = ph(within, 0.5, 1);   // the old power leaves before the new one arrives, so the two never overlap
+            g += `<g data-figpart="${id}:power">`;
+            const eDy = -0.5 * size, mid = steps && k < steps;
+            g += tenPow(PX, Y, size, eOld, { dy: eDy - swapOut * 10, opacity: mid ? 1 - swapOut : 1, baseOpacity: 1 });
+            if (mid && swapIn > 0) g += tenPow(PX, Y, size, eNew, { dy: eDy + 10 - swapIn * 10, opacity: swapIn, baseOpacity: 0 });
             g += '</g>';
             // what each step does: the number grows or shrinks by 10, the power answers by the opposite, so the value stays
             if (steps && k < steps && within > 0.02 && within < 0.98) {
                 const o = Math.sin(within * Math.PI);
                 g += tx(x0 + L * cw / 2, Y - size - 24, dir > 0 ? '× 10' : '÷ 10', { size: 17, anchor: 'middle', weight: 700, color: NUMC, opacity: o });
-                g += tx(ex + 10, Y - size - 24, dir > 0 ? '÷ 10' : '× 10', { size: 17, anchor: 'middle', weight: 700, color: POWC, opacity: o });
+                g += tx(PX + 2.1 * size, Y - size - 24, dir > 0 ? '÷ 10' : '× 10', { size: 17, anchor: 'middle', weight: 700, color: POWC, opacity: o });
             }
             // the ladder: every step written as an equal value
             const ladder = steps <= 6;
             let yy = Y + 52;
             const lineAt = (q, e, o, col, first) => { const vtxt = valueAt(q), xv = W / 2 + 10, sz = 24;
                 return (first ? '' : tx(xv - 150, yy, '=', { size: sz, weight: 700, opacity: o })) + tx(xv, yy, vtxt, { size: sz, weight: 700, color: col || NUMC, opacity: o, anchor: 'end' })
-                    + tx(xv + 12, yy, '× 10', { size: sz, weight: 700, color: col || POWC, opacity: o }) + tx(xv + 12 + 3.2 * sz * 0.56 + 4, yy - 12, sg(e), { size: 15, weight: 700, color: col || POWC, opacity: o }); };
+                    + tenPow(xv + 12, yy, sz, sg(e), { color: col || POWC, opacity: o, dy: -12, eSize: 15 }); };
             if (ladder) {
                 for (let j = 0; j <= steps; j++) {
                     const shown = j <= k ? 1 : j === k + 1 ? within : 0;
