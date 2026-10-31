@@ -8,16 +8,16 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Units and Measurement | keep302.pdf | 8 | 12 | 6 | 6 | 11 | 9 | 44 | OK |
 | MOTION IN A STRAIGHT LINE | keep303.pdf | 6 | 6 | 5 | 5 | 6 | 4 | 26 | OK |
-| Motion In A Plane | keep304.pdf | 10 | 9 | 5 | 5 | 8 | 6 | 33 | OK |
+| Motion In A Plane | keep304.pdf | 10 | 10 | 5 | 5 | 8 | 7 | 35 | OK |
 | Laws Of Motion | keep305.pdf | 9 | 9 | 6 | 10 | 8 | 9 | 42 | OK |
-| Work, Energy and Power | keep306.pdf | 12 | 18 | 3 | 11 | 10 | 5 | 47 | OK |
-| Systems of Particles and Rotational Motion | keep307.pdf | 7 | 7 | 4 | 5 | 4 | 6 | 26 | OK |
+| Work, Energy and Power | keep306.pdf | 12 | 18 | 3 | 11 | 11 | 5 | 48 | OK |
+| Systems of Particles and Rotational Motion | keep307.pdf | 7 | 8 | 5 | 5 | 4 | 6 | 28 | OK |
 | Gravitation | keep308.pdf | 8 | 8 | 8 | 11 | 6 | 5 | 38 | OK |
 | Mechanical Properties of Solids | keep309.pdf | 7 | 8 | 5 | 5 | 5 | 6 | 29 | OK |
 | Mechanical Properties of Fluids | keep310.pdf | 5 | 5 | 5 | 5 | 5 | 3 | 23 | OK |
 | Thermal Properties of Matter | keep311.pdf | 6 | 8 | 4 | 5 | 4 | 6 | 27 | OK |
-| Thermodynamics | keep312.pdf | 7 | 6 | 4 | 5 | 6 | 4 | 25 | OK |
-| Kinetic Theory | keep313.pdf | 7 | 8 | 4 | 6 | 7 | 5 | 30 | OK |
+| Thermodynamics | keep312.pdf | 7 | 6 | 5 | 5 | 6 | 5 | 27 | OK |
+| Kinetic Theory | keep313.pdf | 7 | 8 | 5 | 6 | 7 | 5 | 31 | OK |
 | Oscillations | keep314.pdf | 8 | 11 | 7 | 10 | 6 | 6 | 40 | OK |
 | Waves | keep315.pdf | 8 | 10 | 7 | 7 | 7 | 5 | 36 | OK |
 
@@ -78,9 +78,8 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 4.33 page 9: figure needs visual QA
 - Q 4.34 page 9: figure needs visual QA
 - Q 4.35 page 9: check mathematical notation against page image
-- Missing printed number 4.3
-- Missing printed number 4.32
-
+- Recovered question 4.3 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
+- Recovered question 4.32 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
 ### Laws Of Motion (keep305.pdf)
 - Q 5.11 page 3: figure needs visual QA
 - Q 5.12 page 4: figure needs visual QA
@@ -122,8 +121,7 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 6.39 page 10: figure needs visual QA
 - Q 6.44 page 11: figure needs visual QA
 - Q 6.45 page 11: figure needs visual QA
-- Missing printed number 6.33
-
+- Recovered question 6.33 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
 ### Systems of Particles and Rotational Motion (keep307.pdf)
 - Q 7.2 page 1: figure needs visual QA
 - Q 7.4 page 2: figure needs visual QA
@@ -142,9 +140,8 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 7.26 page 6: check mathematical notation against page image
 - Q 7.27 page 7: figure needs visual QA
 - Q 7.28 page 7: figure needs visual QA
-- Missing printed number 7.3
-- Missing printed number 7.12
-
+- Recovered question 7.3 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
+- Recovered question 7.12 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
 ### Gravitation (keep308.pdf)
 - Q 8.8 page 3: figure needs visual QA
 - Q 8.19 page 5: figure needs visual QA
@@ -208,9 +205,8 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 12.24 page 6: check mathematical notation against page image
 - Q 12.25 page 7: figure needs visual QA
 - Q 12.27 page 7: figure needs visual QA
-- Missing printed number 12.9
-- Missing printed number 12.23
-
+- Recovered question 12.9 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
+- Recovered question 12.23 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
 ### Kinetic Theory (keep313.pdf)
 - Q 13.2 page 1: figure needs visual QA
 - Q 13.3 page 2: figure needs visual QA
@@ -221,8 +217,7 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 13.12 page 4: figure needs visual QA
 - Q 13.20 page 5: figure needs visual QA
 - Q 13.31 page 7: check mathematical notation against page image
-- Missing printed number 13.10
-
+- Recovered question 13.10 from an adjoining text block where the PDF figure layout had merged it with the preceding question; manual re-segmentation performed. Check typography against the original page.
 ### Oscillations (keep314.pdf)
 - Q 14.1 page 1: check mathematical notation against page image
 - Q 14.2 page 1: check mathematical notation against page image
@@ -259,3 +254,7 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 15.30 page 7: figure needs visual QA
 - Q 15.36 page 8: check mathematical notation against page image
 
+
+## Layout-split recovery (post-extraction)
+
+Eight question records were manually separated from the preceding question because the source page's figures disrupted automated text order. Restored numbers: 4.3, 4.32, 6.33, 7.3, 7.12, 12.9, 12.23, 13.10. Corrected neighboring questions' option boundaries. Source PDFs remain unchanged. This does not constitute a page-by-page proofread of every mathematical formula or graphical option.
