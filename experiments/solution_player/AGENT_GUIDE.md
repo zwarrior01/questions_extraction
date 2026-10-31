@@ -145,6 +145,14 @@ and the owner's explanation in `source.explanation`. Never edit the `question` b
   `"$96=2^5\\times3$"`) flies back into its blank place. Put the text block first, then the maths block; give each
   number its own step. The build refuses links it cannot find (examples: the notes' Real Numbers worked examples,
   `experiments/notes_gen/claude_notes/math10_ch1/examples.py`).
+- **Every calculation uses the maths tools, in every subject and class.** Physics, chemistry, biology and maths
+  alike, Class 6 to 12, theory or numerical: making a quantity the subject (terms crossing "=", a factor becoming a
+  divisor), multiplying or dividing, cancelling, a fraction becoming a decimal, long division, HCF/LCM and prime
+  factors go in `maths` blocks (in a numerical, a line `{"why": "...", "maths": {...}}`), linked to the written line with
+  `in` and `out`. Show the formula rearranged first (`{"eq": "v = u + at", "solve": "a"}`), then the numbers
+  (`{"eq": "4a = 20", "solve": "a"}`). Not covered by a tool yet: powers and powers of 10 (scientific notation),
+  square roots, logarithms, adding decimals, units. Write those as plain lines and add a request to
+  `experiments/notes_gen/FIGURE_REQUESTS.md` (`<question or chapter> maths: what the calculation needs`).
 - **Figures** stay pinned above the steps, like the numericals': `"figure"` at the top level of the spec.
   - The question's diagram: `{"image": "<image_url>", "alt": "what it shows"}`.
   - Or a figure of the notes' library (`{"fig": "anatomy", "params": {...}}`: cells, organs, taxonomic hierarchy,

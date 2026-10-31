@@ -138,6 +138,12 @@ Six tools, kept simple on purpose, plus a pinned figure:
 | `reaction` | a chemical equation as plain text: `"2Mg(s) + O2(g) -> 2MgO(s)"`, `<=>` for equilibrium | names under formulas, condition over/under the arrow, type, notes, "Check the balance"; the build refuses an equation that does not balance **as written** (and says the balanced form), using `frontend/notes/chem-core.js` |
 | `maths` | a calculation that moves with the scroll: `{"eq": "3x + 7 = 22", "solve": "x"}` (terms cross "=", factors cancel; `"strategy": "decimal"`, `"mixed": true`), `{"longdiv": [1, 3]}` (long division past the point), or any maths figure of the notes `{"tool": "fraction_bar", "params": {...}, "beats": 3}` | three scroll stops per move; the picture follows the scroll smoothly and rewinds; the build draws every frame with the page's own code (`frontend/shared/mathmotion.js`). A numerical's line can be one too: `{"why": "…", "maths": {...}}` instead of `eq`/`tex`. Examples: `questions/MATH_Q001`–`Q003` |
 
+**Every calculation uses `maths`, whatever the subject.** In any numerical or theory solution (physics, chemistry,
+biology, maths; Class 6 to 12), rearranging a formula, multiplying, dividing, cancelling, fraction to decimal, long
+division, HCF/LCM and prime factors are `maths` blocks or `{"why", "maths"}` lines linked with `in`/`out`, never
+typed-out arithmetic. Powers of 10, roots, logarithms, decimal addition and units have no tool yet: plain lines, plus a
+request in `experiments/notes_gen/FIGURE_REQUESTS.md`.
+
 **Figures work like the numericals'**: `figure` at the top of the spec pins ONE figure in the sticky stage while the
 steps scroll: a figure of the notes' library (`{"fig": "anatomy", "params": {...}}`; 133 tools: cells and organs
 with `label_mode: "numbers"` for identify-the-part, `taxonomic_hierarchy`, `binomial_name`, `cycle`, `graph`,

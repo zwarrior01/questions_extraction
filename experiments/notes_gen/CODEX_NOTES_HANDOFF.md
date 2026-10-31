@@ -78,7 +78,11 @@ parts of the figures.
    - every textbook figure of the section is placed once, right after the first paragraph that explains it;
    - every labelled part is named, explained and linked with `{{fig_id.part|words}}`;
    - the figure caption tells the student what to do with it (Play, slide, tap), taken from the figure's `why`;
-   - worked examples in the text become `example` blocks with the arithmetic shown step by step;
+   - worked examples in the text become `example` blocks with the arithmetic shown step by step; in **any subject**,
+     an example with a calculation (rearranging a formula, multiplying, dividing, cancelling, fraction to decimal,
+     long division, HCF/LCM, prime factors) is a solution built with `solved_example`, its calculations as linked
+     maths pictures, exactly as in "Maths chapters" below. Powers of 10, roots, logarithms, decimal addition and units
+     have no tool yet: plain lines, plus a `FIGURE_REQUESTS.md` entry;
    - every subtopic ends with one `check` (2 MCQs plus an `explain` prompt).
 3. **Check:**
    ```
@@ -155,7 +159,7 @@ Rules for maths figures:
 - The caption says what to watch while it plays ("Play: the shared primes meet in the middle; their product is the
   HCF"). It does not restate a rule.
 - Worked examples still show their written working step by step. The figure shows why; it does not replace the steps.
-- Every maths worked example is a **solution**, played by the solution page's own player inside the notes: the
+- Every worked example with a calculation, in any subject, is a **solution**, played by the solution page's own player inside the notes: the
   question on top, then "Asked", then numbered steps that pin and reveal line by line as the reader scrolls, each
   step's maths picture moving under its lines, then the answer. Build the example block with
   `solved_example(id, CHAPTER, code, n, ex)` from `claude_notes/solved_example.py` (shared by every chapter; its
