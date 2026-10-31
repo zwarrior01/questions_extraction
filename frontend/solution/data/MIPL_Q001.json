@@ -1,0 +1,208 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q001",
+ "source": {
+  "source_key": "csv:motion_in_a_plane_pilot:4.1",
+  "authorship": "Worked independently in this session; no supplied key or external solutions used.",
+  "exemplar_number": "4.1",
+  "subtopic_id": "992cd118-8686-4fdf-9730-8d5f303dc82f"
+ },
+ "meta": {
+  "title": "The angle between two vectors",
+  "chip": "Physics · Class 11 · Exemplar 4.1",
+  "subject": "Physics",
+  "chapter": "Motion In A Plane",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The angle between $\\mathbf{A}=\\hat{i}+\\hat{j}$ and $\\mathbf{B}=\\hat{i}-\\hat{j}$ is"
+  ],
+  "options": [
+   {
+    "text": "$45°$",
+    "why_wrong": "45° is the direction of A from the positive X-axis. The question asks for the angle between A and B."
+   },
+   {
+    "text": "$90°$"
+   },
+   {
+    "text": "$-45°$",
+    "why_wrong": "−45° is the direction of B from the positive X-axis. The angle between vectors is an unsigned angle."
+   },
+   {
+    "text": "$180°$",
+    "why_wrong": "180° would require opposite directions. These arrows have the same positive X-component."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the angle between A = i + j and B = i − j.",
+ "steps": [
+  {
+   "title": "Take the scalar product",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Both vectors are nonzero. Multiply matching components and add them.",
+       "$\\mathbf A\\cdot\\mathbf B=1\\times1-1\\times1=0$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "1*1-1*1",
+      "in": "1",
+      "out": "$0$",
+      "caption": "The positive and negative component products cancel."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Read the angle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For nonzero vectors, a zero scalar product means $\\cos\\theta=0$.",
+       "The angle between vectors is taken between $0^\\circ$ and $180^\\circ$; here $\\theta=90^\\circ$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "acos",
+       "value": "0"
+      },
+      "beats": 2,
+      "in": "0",
+      "out": "$90^\\circ$",
+      "caption": "Start from the marked cosine value and read the angle."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Check the drawing",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The [[vector-1|upward arrow]] and [[vector-2|downward arrow]] meet at a right angle. Choose option (2)."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": -45,
+       "to": 45,
+       "label": "90°",
+       "r": 37
+      }
+     ],
+     "right": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "a": 45,
+       "b": -45
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "plan": "Use the component form of the scalar product, then read the angle from its cosine.",
+ "mistake": "Reading each arrow’s angle from X as the angle between the arrows.",
+ "remember": "For two nonzero vectors, a zero scalar product means perpendicular directions.",
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "A",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1,
+      1
+     ],
+     "name": "A",
+     "side": "l"
+    },
+    {
+     "label": "B",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1,
+      -1
+     ],
+     "name": "B",
+     "side": "r"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 1.5,
+    "y": 1.5,
+    "xl": "X",
+    "yl": "Y",
+    "origin": "O"
+   },
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": -45,
+     "to": 45,
+     "label": "θ",
+     "r": 37
+    }
+   ]
+  },
+  "caption": "The given component directions; θ is the angle to be found."
+ },
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "059ee9f26f16388774ebfdee11589a1b",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ }
+}

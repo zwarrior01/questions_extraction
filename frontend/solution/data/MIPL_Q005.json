@@ -1,0 +1,368 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q005",
+ "source": {
+  "source_key": "csv:motion_in_a_plane_pilot:4.5",
+  "authorship": "Worked independently in this session; no supplied key or external solutions used.",
+  "exemplar_number": "4.5",
+  "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5"
+ },
+ "meta": {
+  "title": "Change the angle, keep the launch speed",
+  "chip": "Physics · Class 11 · Exemplar 4.5",
+  "subject": "Physics",
+  "chapter": "Motion In A Plane",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The horizontal range of a projectile fired at an angle of $15°$ is 50 m.",
+   "If it is fired with the same speed at an angle of $45°$, its range will",
+   "be"
+  ],
+  "options": [
+   {
+    "text": "60 m",
+    "why_wrong": "Adding 10 m to the given 50 m has no basis in the range law. The angle change must be handled through sin 2θ."
+   },
+   {
+    "text": "71 m",
+    "why_wrong": "This can result from mistaking $\\sin30^\\circ$ for $\\frac{1}{\\sqrt2}$. Its exact value is $\\frac{1}{2}$."
+   },
+   {
+    "text": "100 m"
+   },
+   {
+    "text": "141 m",
+    "why_wrong": "This can result from using $\\sqrt2$ in place of $\\sin90^\\circ$. A sine cannot exceed 1; the exact value here is 1."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the range at 45° when the same launch speed gives 50 m at 15°.",
+ "steps": [
+  {
+   "title": "Double the first launch angle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Assume no air resistance and equal launch and landing heights. The range law is $R=\\frac{u^2}{g}\\sin2\\theta$.",
+       "For the given $15^\\circ$ launch, $2\\times15^\\circ=30^\\circ$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "2*15",
+      "in": "15",
+      "out": "$30^\\circ$",
+      "caption": "Evaluate the angle used in the range law."
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "u",
+       "name": "u",
+       "mag": 1,
+       "angle": 15,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.7,
+      "y": 1.4,
+      "xl": "horizontal",
+      "yl": "vertical",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "u",
+       "label": "15°",
+       "r": 36
+      }
+     ],
+     "texts": []
+    }
+   }
+  },
+  {
+   "title": "Read the first sine factor",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The first range uses $\\sin30^\\circ=\\frac{1}{2}$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "sin",
+       "angle": 30
+      },
+      "beats": 2,
+      "in": "30",
+      "out": "$\\frac{1}{2}$",
+      "caption": "Use the exact opposite-to-hypotenuse ratio."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Double the new launch angle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At the new launch angle $45^\\circ$, the sine uses $2\\times45^\\circ=90^\\circ$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "eq": "2*45",
+      "in": "45",
+      "out": "$90^\\circ$",
+      "caption": "Keep the speed unchanged; change the angle."
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "u",
+       "name": "u",
+       "mag": 1,
+       "angle": 45,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.7,
+      "y": 1.4,
+      "xl": "horizontal",
+      "yl": "vertical",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "u",
+       "label": "45°",
+       "r": 36
+      }
+     ],
+     "texts": []
+    }
+   }
+  },
+  {
+   "title": "Read the new sine factor",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At this angle, $\\sin90^\\circ=1$. The sine factor has reached its largest value."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "sin",
+       "angle": 90
+      },
+      "beats": 2,
+      "in": "90",
+      "out": "$1$",
+      "caption": "The opposite side is the full radius."
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "u",
+       "name": "u",
+       "mag": 1,
+       "angle": 45,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.7,
+      "y": 1.4,
+      "xl": "horizontal",
+      "yl": "vertical",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "u",
+       "label": "45°",
+       "r": 36
+      }
+     ],
+     "texts": []
+    }
+   }
+  },
+  {
+   "title": "Compare the ranges",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The first sine factor is $\\frac{1}{2}$; the second is one whole. Thus the first range occupies one half-sized part and the second occupies two equal parts.",
+       "The first part is the given 50 m. The new range is $R_{45}=100\\,\\mathrm{m}$."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "ratio_tape",
+      "params": {
+       "a": 1,
+       "b": 2,
+       "value": 50,
+       "known": "first",
+       "names": "15° range,45° range"
+      },
+      "beats": 3,
+      "in": "50",
+      "out": "$100$",
+      "caption": "The first range fills one part; the second fills two parts of the same size."
+     }
+    },
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The 45° range is 100 m, option (3). No numerical launch speed or gravity was needed."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "u",
+       "name": "u",
+       "mag": 1,
+       "angle": 45,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.7,
+      "y": 1.4,
+      "xl": "horizontal",
+      "yl": "vertical",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "u",
+       "label": "45°",
+       "r": 36
+      }
+     ],
+     "texts": []
+    }
+   }
+  }
+ ],
+ "answer": {
+  "option": 3,
+  "note": "Assumptions: uniform gravity, no air resistance, and equal launch and landing heights."
+ },
+ "plan": "At a fixed launch speed and equal endpoint heights, range is proportional to sin 2θ. Compare the exact sine factors.",
+ "mistake": "Using sin θ where the level-ground range formula requires sin 2θ.",
+ "remember": "At a fixed launch speed and equal endpoint heights, only the factor sin 2θ changes with the angle.",
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "u",
+     "name": "u",
+     "mag": 1,
+     "angle": 15,
+     "side": "l"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 1.7,
+    "y": 1.4,
+    "xl": "horizontal",
+    "yl": "vertical",
+    "origin": "O"
+   },
+   "arcs": [
+    {
+     "of": "u",
+     "label": "15°",
+     "r": 36
+    }
+   ],
+   "texts": []
+  },
+  "caption": "Launch direction only; no numerical speed or gravity has been invented."
+ },
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "d68085b079ba53bbf2284eff6f94386c",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ }
+}

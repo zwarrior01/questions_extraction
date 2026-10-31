@@ -10,6 +10,9 @@ the figure, ticks the entry and pushes to `main`. Format:
 ## Open
 
 
+- [ ] MIPL_Q005 (Exemplar 4.5), symbolic projectile figure: `projectile` requires a numerical launch speed, but the question supplies only a range and two angles. Accept a symbolic speed or the supplied range/angle without inventing speed or gravity values. Nearest existing tool used: `vector_diagram` for the two launch directions; the range is derived with `trig_value` and `ratio_tape`, with doubled angles computed by the shared equation engine. This request is for the physical picture, not a new trigonometry tool.
+
+
 
 ## Done
 - [x] Physics/chemistry maths `trig_value` and `unit_convert`: exact special-angle trigonometry (including inverse, signs by quadrant) and dimensional-analysis conversion with cancellation. Implemented in `frontend/notes/figures-sci.js` on `chatgpt/sci-tools-trig-units`; no changes to prior tools.
