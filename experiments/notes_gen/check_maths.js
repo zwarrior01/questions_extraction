@@ -603,10 +603,10 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(rotations(0.5) !== rotations(1.3) && rotations(1.3) !== rotations(2.1), 'trig: radius and point move during the sweep');
     ok(render('trig_value', { fn: 'asin', value: '1/2' }, 1).some(v => v.tag === 'line' && v.parts.includes('circle') && v.attrs['stroke-dasharray']), 'inverse: the known value is marked on the circle before the angle is read');
     const conversions = [
-        [{ value: '72', from: 'km/h', to: 'm/s' }, '72 × 1000 ÷ 3600 = 20', '20 m/s'],
+        [{ value: '72', from: 'km/h', to: 'm/s' }, '4 × 5 = 20', '20 m/s'],
         [{ value: '3', from: 'year', to: 's' }, '3 × 365 × 24 × 60 × 60 = 94,608,000', '94,608,000 s'],
         [{ value: '1', from: 's', to: 'year' }, '1 ÷ 60 ÷ 60 ÷ 24 ÷ 365 = 1/31,536,000', '1/31,536,000 year'],
-        [{ value: '10', from: 'm/s', to: 'km/h' }, '10 ÷ 1000 × 3600 = 36', '36 km/h'],
+        [{ value: '10', from: 'm/s', to: 'km/h' }, '2 × 18 = 36', '36 km/h'],
         [{ value: '0.123456', from: 'm', to: 'm' }, '0.123456 = 0.123456', '0.123456 m'],
         [{ value: '-2.5', from: 'h', to: 'min' }, '-2.5 × 60 = -150', '-150 min'],
         [{ value: '9007199254740993', from: 'km', to: 'm' }, '9007199254740993 × 1000 = 9,007,199,254,740,993,000', '9,007,199,254,740,993,000 m'],
@@ -624,15 +624,18 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     const speed = conversions[0][0];
     const before = render('unit_convert', speed, 1.6), pairing = render('unit_convert', speed, 1.9);
     ok(!before.some(v => v.parts.includes('cancellation')), 'units: no cancellation until factor arrives');
-    const strikes = pairing.filter(v => v.tag === 'line' && v.parts.includes('cancellation'));
+    const strikes = pairing.filter(v => v.tag === 'line' && v.parts.includes('cancellation') && v.opacity > 0);
     ok(strikes.length === 2 && strikes[0].opacity === strikes[1].opacity, 'units: both units of a pair are struck together');
     ok(strikes.length === 2 && strikes[0].stroke === strikes[1].stroke, 'units: a pair shares one colour');
     const finalSpeed = render('unit_convert', speed, end('unit_convert', speed));
-    ok(finalSpeed.filter(v => v.tag === 'line' && v.parts.includes('cancellation')).length === 4, 'speed: both km and denominator h cancel in pairs');
+    ok(finalSpeed.filter(v => v.tag === 'line' && v.parts.includes('cancellation')).length === 4 + 4, 'speed: km and h cancel in pairs, then 72 / 3600 and 1000 / 50 cancel as numbers');
+    const lastCap = text(finalSpeed, 'cancellation');
+    ok(lastCap.includes('72 and 18 both divide by 18: they become 4 and 1'), 'speed: the numbers cancel step by step (1000 and 3600 first, then 72 and 18)');
+    ok(text(render('unit_convert', speed, 5.6), 'cancellation').includes('1000 and 3600 both divide by 200: they become 5 and 18'), 'speed: the greatest common factor cancels first');
     const factorX = at => render('unit_convert', speed, at).find(v => v.tag === 'text' && v.parts.includes('factor')).transforms.join(' ');
     ok(factorX(1) !== factorX(1.3) && factorX(1.3) !== factorX(1.6), 'units: factor glides into its fixed slot');
-    const collapseAt = end('unit_convert', speed) - 3.8;
-    const movingNumber = at => render('unit_convert', speed, at).find(v => v.tag === 'text' && v.parts.includes('arithmetic') && v.text === '72');
+    const years = conversions[1][0], collapseAt = end('unit_convert', years) - 3.8;
+    const movingNumber = at => render('unit_convert', years, at).find(v => v.tag === 'text' && v.parts.includes('arithmetic') && v.text === '3');
     ok(Number(movingNumber(collapseAt + 0.3).attrs.y) < Number(movingNumber(collapseAt + 0.9).attrs.y), 'units: numbers move from factors to the arithmetic line');
     for (const tool of ['trig_value', 'unit_convert']) {
         const p = tool === 'trig_value' ? trigCases[0] : speed, family = F.families[tool];

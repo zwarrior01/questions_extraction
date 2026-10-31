@@ -942,7 +942,30 @@
         return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (fraction == null ? '' : '.' + fraction);
     }).join('/');
     const PAIR_COLORS = ['#C2402F', '#7C3AED', '#0E7490', '#B45309'];
-    const UNIT_STEP = 1.8, unitCollapse = q => 1 + q.factors.length * UNIT_STEP, US = 22;
+    // After the units, the numbers cancel too: a numerator and a denominator with a common factor are each divided by it
+    // (72 and 3600 share 72, so they become 1 and 50). Whole numbers only; the greatest common factor first.
+    function numberCancel(q) {
+        const toks = [{ term: 0, den: false, text: q.input }];
+        q.factors.forEach((f, i) => { toks.push({ term: i + 1, den: false, text: f.n.toString() }); toks.push({ term: i + 1, den: true, text: f.d.toString() }); });
+        toks.forEach(t => { t.neg = t.text[0] === '-'; t.val = /^-?\d+$/.test(t.text) ? bigAbs(BigInt(t.text)) : null; t.cur = t.val; });
+        const steps = [];
+        for (;;) {
+            let best = null;
+            toks.forEach(a => toks.forEach(b => {
+                if (a.den || !b.den || a.cur == null || b.cur == null || a.cur === 0n) return;
+                const g = bigGcd(a.cur, b.cur);
+                if (g > 1n && (!best || g > best.g)) best = { a, b, g };
+            }));
+            if (!best) break;
+            const nOld = (best.a.neg ? '-' : '') + best.a.cur.toString(), dOld = best.b.cur.toString();
+            best.a.cur /= best.g; best.b.cur /= best.g;
+            steps.push({ nOld, dOld, term: best.a.term, dterm: best.b.term, g: best.g.toString(), nNew: (best.a.neg ? '-' : '') + best.a.cur.toString(), dNew: best.b.cur.toString(), a: best.a, b: best.b });
+        }
+        const curText = t => (t.cur == null ? t.text : (t.neg && t.cur !== 0n ? '-' : '') + t.cur.toString());
+        return { steps, toks, curText };
+    }
+    const NUM_STEP = 1.5;
+    const UNIT_STEP = 1.8, unitCollapse = q => 1 + q.factors.length * UNIT_STEP + numberCancel(q).steps.length * NUM_STEP, US = 22;
     // The working is written like a textbook chain: every quantity is a stacked fraction with its number and its unit
     // together on one line, the chain wraps onto the next row when the phone is full, and cancelling units share a colour.
     function unitMotion(q) {
@@ -976,14 +999,20 @@
             });
             it.units = fresh; units.push(...fresh);
         });
-        const arithmetic = [];
-        const add = (text, source) => arithmetic.push({ text, source });
-        add(q.input, numbers[0]);
+        const nc = numberCancel(q), tokOf = (term, den) => nc.toks.find(t => t.term === term && t.den === den);
+        const seq = [{ text: nc.curText(tokOf(0, false)), source: numbers[0], op: '' }];
         q.factors.forEach((f, i) => {
-            if (f.n !== 1n) { add('×'); add(f.n.toString(), numbers.find(v => v.term === i + 1 && !v.denominator)); }
-            if (f.d !== 1n) { add('÷'); add(f.d.toString(), numbers.find(v => v.term === i + 1 && v.denominator)); }
+            if (f.n !== 1n) seq.push({ text: nc.curText(tokOf(i + 1, false)), source: numbers.find(v => v.term === i + 1 && !v.denominator), op: '×' });
+            if (f.d !== 1n) seq.push({ text: nc.curText(tokOf(i + 1, true)), source: numbers.find(v => v.term === i + 1 && v.denominator), op: '÷' });
         });
-        add('='); add(groupExact(q.answer));
+        // A factor that has become 1 changes nothing: leave it out. One number left means the working is already the answer.
+        let kept = seq.filter((v, i) => i === 0 || v.text !== '1');
+        if (kept.length > 1 && kept[0].text === '1' && kept[1].op === '×') { kept.shift(); kept[0].op = ''; }
+        const arithmetic = [];
+        if (nc.steps.length === 0 || kept.length > 1) {
+            kept.forEach(v => { if (v.op) arithmetic.push({ text: v.op }); arithmetic.push({ text: v.text, source: v.source }); });
+            arithmetic.push({ text: '=' }, { text: groupExact(q.answer) });
+        }
         // A long working puts the result on a second line, so no number is squeezed.
         const brk = arithmetic.length > 10 ? arithmetic.length - 2 : arithmetic.length, first = arithmetic.slice(0, brk);
         const weights = first.map(v => Math.min(5, Math.max(1.4, v.text.length))), total = weights.reduce((a, b) => a + b, 0);
@@ -991,7 +1020,7 @@
         let ax = 18;
         first.forEach((v, i) => { v.x = ax; v.w = 12 + flexible * weights[i] / total; v.line = 0; ax += v.w + 5; });
         if (brk < arithmetic.length) { arithmetic[brk].x = 18; arithmetic[brk].w = 24; arithmetic[brk].line = 1; arithmetic[brk + 1].x = 52; arithmetic[brk + 1].w = 330; arithmetic[brk + 1].line = 1; }
-        return { items, units, pairs, arithmetic, extra: brk < arithmetic.length ? 36 : 0, bottom: baseOf(maxRow) + 0.9 * s + 16 };
+        return { items, units, pairs, arithmetic, numbers, nc, extra: brk < arithmetic.length ? 36 : 0, bottom: baseOf(maxRow) + 0.9 * s + 16 };
     }
     const rtwid = str => String(str).length - 0.5 * (String(str).match(/ /g) || []).length;
     F.register('unit_convert', {
@@ -1044,8 +1073,27 @@
                 for (const u of [pair.a, pair.b]) link += line(u.x - 2, u.y - 0.3 * s * uz, u.x + u.w + 2, u.y - 0.3 * s * uz, pair.color, 3);
                 body += sciPart(id, 'cancellation', link, ` data-unit="${esc(pair.a.unit)}"` + op2(o));
             });
-            const arithmeticY = m.bottom + 56;
-            body += sciPart(id, 'arithmetic', sciSlot(18, arithmeticY - 33, 'Units cancel → calculate the numbers', 364, { size: 17, color: C.pencil }), op2(ph(t, collapse + 1.2, collapse + 1.6)));
+            // The numbers cancel too: a numerator and a denominator with a common factor are struck out and replaced by the quotients.
+            const tn0 = 1 + q.factors.length * UNIT_STEP, steps = m.nc.steps, hasArith = m.arithmetic.length > 0;
+            const small = {};   // where the next quotient of a number goes: a number that cancels twice shows both, the first struck
+            steps.forEach((st, k) => {
+                const o = ph(t, tn0 + k * NUM_STEP, tn0 + k * NUM_STEP + 0.5); 
+                const col = PAIR_COLORS[(m.pairs.length + k) % PAIR_COLORS.length], na = m.numbers.find(v => v.term === st.term && !v.denominator), da = m.numbers.find(v => v.term === st.dterm && v.denominator);
+                let g = '';
+                for (const [v, nv, below, key] of [[na, st.nNew, false, st.term + 'n'], [da, st.dNew, true, st.dterm + 'd']]) {
+                    const prev = small[key], sz = 0.62 * s, w = rtwid(nv) * RW * sz, x = prev ? prev.x + prev.w + 8 : v.x + 2, y = below ? v.y + 0.62 * s + 2 : v.y - 1.0 * s;
+                    if (prev) g += line(prev.x - 1, y - 0.3 * sz, prev.x + prev.w + 1, y - 0.3 * sz, prev.col, 2);
+                    else g += line(v.x - 2, v.y - 0.3 * s, v.x + v.w + 2, v.y - 0.3 * s, col, 3);
+                    g += R.draw(R.t(nv, { color: col, scale: 0.62 }), x, y, s, col, 1).svg;
+                    small[key] = { x, w, col };
+                }
+                if (!o) return;
+                body += sciPart(id, 'cancellation', g, op2(o * chainInk));
+                const last = k === steps.length - 1, cap = ph(t, tn0 + k * NUM_STEP + 0.2, tn0 + k * NUM_STEP + 0.6) * (last ? 1 : 1 - ph(t, tn0 + (k + 1) * NUM_STEP, tn0 + (k + 1) * NUM_STEP + 0.3));
+                body += sciPart(id, 'cancellation', sciSlot(18, m.bottom + 24, st.nOld + ' and ' + st.dOld + ' both divide by ' + st.g + ': they become ' + st.nNew + ' and ' + st.dNew, 364, { size: 15, color: col, weight: 700 }), op2(cap * chainInk));
+            });
+            const arithmeticY = m.bottom + 56 + (steps.length ? 30 : 0);
+            if (hasArith) body += sciPart(id, 'arithmetic', sciSlot(18, arithmeticY - 33, steps.length ? 'Now calculate what is left' : 'Units cancel → calculate the numbers', 364, { size: 17, color: C.pencil }), op2(ph(t, collapse + 1.2, collapse + 1.6)));
             m.arithmetic.forEach(v => {
                 const o = v.source ? ph(t, collapse, collapse + 0.2) : ph(t, collapse + 1.2, collapse + 1.6);
                 if (!o) return;
@@ -1054,7 +1102,7 @@
                 const w = source ? lerp(source.w, v.w, spread) : v.w;
                 body += sciPart(id, 'arithmetic', sciSlot(x, y, v.text, w, { size: 21, weight: 700, color: NUMC }), op2(o));
             });
-            const answerY = arithmeticY + 38 + m.extra, answerIn = ph(t, collapse + 1.9, collapse + 2.6);
+            const answerY = hasArith ? arithmeticY + 38 + m.extra : arithmeticY - 20, answerIn = hasArith ? ph(t, collapse + 1.9, collapse + 2.6) : ph(t, collapse + 0.3, collapse + 0.9);
             body += sciPart(id, 'answer', rect(12, answerY, 376, 84, '#E5F5EC', RESC, 1, ' rx="9"')
                 + sciSlot(24, answerY + 34, groupExact(q.answer) + ' ' + q.to, 352, { size: 27, color: RESC, weight: 700 })
                 + sciSlot(24, answerY + 64, q.kind === 'time' && (q.from === 'year' || q.to === 'year') ? 'Exact · using 1 year = 365 days' : 'Exact · no rounding', 352, { size: 16, color: RESC }), op2(answerIn));
