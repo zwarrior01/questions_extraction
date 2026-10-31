@@ -8,7 +8,7 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Units and Measurement | keep302.pdf | 8 | 12 | 6 | 6 | 11 | 9 | 44 | OK |
 | MOTION IN A STRAIGHT LINE | keep303.pdf | 6 | 6 | 5 | 5 | 6 | 4 | 26 | OK |
-| Motion In A Plane | keep304.pdf | 10 | 9 | 10 | 0 | 8 | 6 | 33 | OK |
+| Motion In A Plane | keep304.pdf | 10 | 9 | 5 | 5 | 8 | 6 | 33 | OK |
 | Laws Of Motion | keep305.pdf | 9 | 9 | 6 | 10 | 8 | 9 | 42 | OK |
 | Work, Energy and Power | keep306.pdf | 12 | 18 | 3 | 11 | 10 | 5 | 47 | OK |
 | Systems of Particles and Rotational Motion | keep307.pdf | 7 | 7 | 4 | 5 | 4 | 6 | 26 | OK |
@@ -18,7 +18,7 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 | Thermal Properties of Matter | keep311.pdf | 6 | 8 | 4 | 5 | 4 | 6 | 27 | OK |
 | Thermodynamics | keep312.pdf | 7 | 6 | 4 | 5 | 6 | 4 | 25 | OK |
 | Kinetic Theory | keep313.pdf | 7 | 8 | 4 | 6 | 7 | 5 | 30 | OK |
-| Oscillations | keep314.pdf | 8 | 11 | 7 | 16 | 0 | 6 | 40 | OK |
+| Oscillations | keep314.pdf | 8 | 11 | 7 | 10 | 6 | 6 | 40 | OK |
 | Waves | keep315.pdf | 8 | 10 | 7 | 7 | 7 | 5 | 36 | OK |
 
 ## Original PDF SHA-256
@@ -63,13 +63,8 @@ WARNING: automated extraction, not independently hand-verified. Equations, diagr
 - Q 4.2 page 1: figure needs visual QA
 - Q 4.11 page 3: check mathematical notation against page image
 - Q 4.12 page 3: figure needs visual QA
-- Q 4.16 page 4: only 0 option(s) transcribed, check page image
 - Q 4.16 page 4: figure needs visual QA
-- Q 4.17 page 4: only 0 option(s) transcribed, check page image
 - Q 4.17 page 4: figure needs visual QA
-- Q 4.18 page 5: only 3 option(s) transcribed, check page image
-- Q 4.19 page 5: only 2 option(s) transcribed, check page image
-- Q 4.20 page 5: only 0 option(s) transcribed, check page image
 - Q 4.21 page 5: figure needs visual QA
 - Q 4.22 page 5: figure needs visual QA
 - Q 4.23 page 5: figure needs visual QA
