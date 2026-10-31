@@ -14,6 +14,9 @@ jobs:
         with:
           ref: chatgpt/exemplar-phys11
           persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: python -m pip install --disable-pip-version-check 'pymupdf==1.24.14' 'pillow==11.1.0'
       - name: Retrieve unchanged PDFs, render pages, extract questions and document uncertainties
         shell: bash
