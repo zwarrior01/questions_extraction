@@ -22,3 +22,6 @@
     reviewer checks both (`git log` shows the report-only commit changes only codex_log).
 13. (positive) Round 3 fixed all four wording points in one round because the task listed each as a numbered, checkable rule.
     -> Keep review fix lists as numbered rules that a script can recount (here: "Using" lines = 0, ellipses = 0).
+14. Owner decision 2026-10-31: do not review each chapter by hand. A chapter is published when the checker reports 0 problems,
+    scope is clean, and the example numbers and answers match the source text (script). Old note versions are deleted on
+    publish (owner's choice), so the Git branch is the only history: merge the Codex branch to main.

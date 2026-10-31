@@ -9,3 +9,4 @@
 | 2026-10-31 | chem12_ch1 | rework | Codex | d1baa89 (impl 782af52) | checker 0 problems, rule 7 met; wording needs round 3 |
 | 2026-10-31 | chem12_ch1 | review + round-3 task | Claude | see git log | waiting for Codex |
 | 2026-10-31 | chem12_ch1 | round 3 (wording) | Codex | b666b53 (impl 281ea9a) | checker 0 problems; ready for owner review, not merged, not published |
+| 2026-10-31 | chem12_ch1 | published | Claude | DB chapter_notes v2 (from b666b53) | 7 notes published as version 2; version 1 rows deleted at the owner's request; branch not merged to main |
