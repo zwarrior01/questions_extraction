@@ -69,40 +69,13 @@ def EX(i, problem, steps, c=None, level="core", play=None):
 
 
 def EXS(i, code, n, ex, level="core", c=None):
-    """A worked example played by the solution page's own player (inline in the notes). ex: problem, ask, steps, model
-    (see examples.py): each step is (title, items); a string is a written line, a dict a moving maths picture, which
-    may take a number from the lines before it ("in") and put its answer back into them ("out"). The solution is built
-    and checked here with the solution build (experiments/solution_player/tools, blocks.run_checks); the plain steps
-    (every written line) stay for Quick revision and the text edition."""
-    tools = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "solution_player", "tools")
-    if tools not in sys.path:
-        sys.path.insert(0, tools)
-    import blocks
-    steps = []
-    for title, items in ex["steps"]:
-        bl = []
-        for it in items:
-            if isinstance(it, str):
-                if bl and bl[-1]["tool"] == "text":
-                    bl[-1]["data"]["lines"].append(it)
-                else:
-                    bl.append({"tool": "text", "data": {"lines": [it]}})
-            else:
-                bl.append({"tool": "maths", "data": dict(it)})
-        steps.append({"title": title, "blocks": bl})
-    spec = {"schema": "qx-solution", "schema_version": "3.2", "question_id": f"{code}_Q{n:03d}",
-            "source": {"chapter_id": CH, "note_block": i},
-            "meta": {"title": ex.get("title") or ex["ask"][:90], "chip": f"{CHAPTER['subject']} · Class {CHAPTER['class']} · {CHAPTER['name']}",
-                     "subject": "Maths", "chapter": CHAPTER["name"], "class": CHAPTER["class"]},
-            "question": {"type": "open", "stem": [ex["problem"]], "answer": None},
-            "ask": ex["ask"], "steps": steps, "answer": {"model": ex["model"]}}
-    rep, computed = blocks.run_checks(spec, i)
-    if rep.errors:
-        rep.print()
-        raise SystemExit(f"{i}: the worked example's solution does not build")
-    spec["computed"] = computed
-    flat = [ln for st in steps for b in st["blocks"] if b["tool"] == "text" for ln in b["data"]["lines"]]
-    return _opt({"id": i, "type": "example", "level": level, "problem": ex["problem"], "steps": flat, "solution": spec}, None, c)
+    """A worked example played by the solution page's own player (inline in the notes): built and checked by the
+    shared claude_notes/solved_example.py (see its docstring and examples.py)."""
+    shared = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if shared not in sys.path:
+        sys.path.insert(0, shared)
+    from solved_example import solved_example
+    return _opt(solved_example(i, CHAPTER, code, n, ex, level), None, c)
 
 
 def DER(i, title, given, steps, result, quick, level="core", c=None):
