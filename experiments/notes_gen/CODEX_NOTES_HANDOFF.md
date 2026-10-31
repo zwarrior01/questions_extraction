@@ -157,12 +157,14 @@ Rules for maths figures:
 - Worked examples still show their written working step by step. The figure shows why; it does not replace the steps.
 - Every maths worked example is a **solution**, played by the solution page's own player inside the notes: the
   question on top, then "Asked", then numbered steps that pin and reveal line by line as the reader scrolls, each
-  step's maths picture moving under its lines, then the answer. Write the example with the `EXS` helper (see
-  `claude_notes/math10_ch1/build.py` and `examples.py` for the nine Real Numbers examples): `problem`, `ask`, `steps`
-  and `model` (the answer, written out). Each step is `(title, items)`: a string is a written line (maths in `$...$`),
+  step's maths picture moving under its lines, then the answer. Build the example block with
+  `solved_example(id, CHAPTER, code, n, ex)` from `claude_notes/solved_example.py` (shared by every chapter; its
+  docstring has a complete example; wrap it as an `EXS` helper in your build.py like `math10_ch1/build.py`, and see
+  `math10_ch1/examples.py` for the nine Real Numbers examples; both are on `codex/notes-math10-real-numbers` until it is merged). `ex` has `problem`, `ask`, `steps` and `model` (the
+  answer, a list of written lines). Each step is `(title, items)`: a string is a written line (maths in `$...$`),
   a dict is a moving picture in the format of `experiments/solution_player/explain_tools/maths.json`:
   `{"eq": "4L = 38784", "solve": "L"}`, `{"longdiv": [1, 7]}`, `{"tool": "factor_tree", "params": {"n": 96}}`. Up to
-  8 steps, 4 blocks per step. `EXS` builds and checks the solution with the solution build; a failure stops the build.
+  8 steps, 4 blocks per step. `solved_example` builds and checks the solution with the solution build; a failure stops the build.
   Quick revision and the text edition keep the written lines.
 - Link every picture to the written working with `in` and `out`, and write the line BEFORE the picture. `in` is a
   number written in that line (else in the Asked line, else the question): a copy flies from there into the picture.
