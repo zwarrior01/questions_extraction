@@ -735,6 +735,7 @@
     }
     const HALF = { 30: [0.9659, 0.2588], 45: [0.9239, 0.3827], 60: [0.866, 0.5] };   // pixel placement of the angle label only
     const eqRow = (left, node) => R.row([R.t(left), R.gap(0.3), R.t('='), R.gap(0.3), node]);
+    const INV = { asin: 'sin⁻¹', acos: 'cos⁻¹', atan: 'tan⁻¹' };   // textbook names for the inverse functions
     const TEAL = '#0E7490', TRIG_END = 10.6;
     // The ratio of the sides written as a fraction; a root under the bar (1/√2, 1/√3) is cleared in two more steps.
     const trigRatio = t => {
@@ -776,8 +777,8 @@
                 : { sweep: ph(time, 0.4, 2.2), legs: ph(time, 2.2, 3), sign: ph(time, 3, 3.6), copy: ph(time, 3.6, 5.2), sides: ph(time, 5.2, 6), words: ph(time, 6, 6.8), fly: ph(time, 6.8, 8.2), exact: ph(time, 8.2, 9), rat1: ph(time, 9.2, 10), rat2: ph(time, 10.2, 11), ans: RT.needRat ? ph(time, 11.5, 12.2) : ph(time, 9.4, 10.2) };
             const drawR = (n, x, y, s, c, o) => R.draw(n, x, y, s, c, o).svg;
             const fname = t.fn, angTxt = fname + '(' + sg(t.angle) + '°)';
-            let body = sciPart(id, 'reference', sciSlot(18, 32, prettySurd(t.input), 364, { size: 24, weight: 700, color: NUMC })
-                + sciSlot(18, 62, t.inverse ? 'Which angle on the unit circle matches?' : axis ? 'Sweep the point round the unit circle' : 'Unit circle → copy the triangle → read the ratio', 364, { size: 15, color: C.pencil }));
+            let body = sciPart(id, 'reference', sciSlot(18, 32, t.inverse ? INV[t.requested] + '(' + prettySurd(canonicalTrig(p.value)) + ')' : prettySurd(t.input), 364, { size: 24, weight: 700, color: NUMC })
+                + sciSlot(18, 62, t.inverse ? 'Which angle has ' + fname + ' θ = ' + prettySurd(canonicalTrig(p.value)) + '?' : axis ? 'Sweep the point round the unit circle' : 'Unit circle → copy the triangle → read the ratio', 364, { size: 15, color: C.pencil }));
             // The unit circle, the swept ray and (for inverse sin / cos) the known coordinate.
             let circ = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.faint}" stroke-width="2"/>`
                 + line(cx - r - 12, cy, cx + r + 12, cy, C.pencil, 1) + line(cx, cy - r - 12, cx, cy + r + 12, C.pencil, 1)
@@ -869,7 +870,7 @@
                 boxY = YE + 142;
             }
             body += sciPart(id, 'answer', rect(12, boxY, 376, 78, '#E5F5EC', RESC, 1, ' rx="9"')
-                + (t.inverse ? drawR(R.row([R.t(t.requested + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]), 26, boxY + 46, 26, RESC, 1)
+                + (t.inverse ? drawR(R.row([R.t(INV[t.requested] + '('), R.exact(canonicalTrig(p.value)), R.t(')'), R.gap(0.3), R.t('='), R.gap(0.3), R.t(t.answer)]), 26, boxY + 46, 26, RESC, 1)
                     : drawR(eqRow(angTxt, R.exact(t.value)), 26, boxY + 46, 26, RESC, 1)), op2(T.ans));
             const YEND = boxY + 100;
             return sciFrame(id, YEND, body, label || 'Exact trigonometry with a reference triangle', 'reference');
