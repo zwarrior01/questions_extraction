@@ -6,3 +6,5 @@
 | 2026-10-30 | chem11_ch3 Classification of Elements | first pass | Codex | in Supabase chapter_notes (7 drafts/published, model gpt-6), no Git commit | reviewed 2026-10-31 (counts only), needs rework |
 | 2026-10-31 | chem12_ch1 | figures | Claude | df282e7 | Figs 1.4-1.6 fixed |
 | 2026-10-31 | chem12_ch1 | rework task | Claude | see git log | waiting for Codex |
+| 2026-10-31 | chem12_ch1 | rework | Codex | d1baa89 (impl 782af52) | checker 0 problems, rule 7 met; wording needs round 3 |
+| 2026-10-31 | chem12_ch1 | review + round-3 task | Claude | see git log | waiting for Codex |
