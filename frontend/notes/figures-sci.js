@@ -573,6 +573,279 @@
         }
     });
 
+
+    /* ================================================================ trig_value */
+    // Exact table entries are symbolic strings. No Math.sin/cos/tan, degree-to-radian
+    // conversion, or floating-point evaluation is used for a trigonometric result.
+    const TRIG = {
+        0: { sin: '0', cos: '1', tan: '0', opp: '0', adj: '1', hyp: '1' },
+        30: { sin: '1/2', cos: 'sqrt3/2', tan: 'sqrt3/3', opp: '1', adj: '√3', hyp: '2' },
+        45: { sin: 'sqrt2/2', cos: 'sqrt2/2', tan: '1', opp: '1', adj: '1', hyp: '√2' },
+        60: { sin: 'sqrt3/2', cos: '1/2', tan: 'sqrt3', opp: '√3', adj: '1', hyp: '2' },
+        90: { sin: '1', cos: '0', tan: null, opp: '1', adj: '0', hyp: '1' }
+    };
+    const SPECIAL = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360];
+    const TRIG_FNS = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'];
+    const canonicalTrig = s => String(s).trim().replace(/\s+/g, '').replace(/−/g, '-')
+        .replace(/√\(?([23])\)?/g, 'sqrt$1').replace(/sqrt\(([23])\)/g, 'sqrt$1');
+    const signedTrig = (s, negative) => (negative && s !== '0' ? '-' + s : s);
+    function directTrig(fn, angle) {
+        const a = angle < 0 ? angle + 360 : angle === 360 ? 0 : angle;
+        const ref = a <= 90 ? a : a <= 180 ? 180 - a : a <= 270 ? a - 180 : 360 - a;
+        const table = TRIG[ref];
+        if (!table) throw new Error('angle must be one of the supported special angles');
+        if (fn === 'tan' && table.tan == null) throw new Error('tan is undefined at 90° and 270°');
+        const neg = fn === 'sin' ? a > 180 && a < 360
+            : fn === 'cos' ? a > 90 && a < 270
+            : (a > 90 && a < 180) || (a > 270 && a < 360);
+        const quadrant = a === 0 || a === 90 || a === 180 || a === 270 ? 'axis'
+            : a < 90 ? 'I' : a < 180 ? 'II' : a < 270 ? 'III' : 'IV';
+        return { fn, angle, ref, quadrant, negative: !!neg, value: signedTrig(table[fn], neg), sides: table };
+    }
+    const INVERSE_ANGLES = {
+        asin: [-90, -60, -45, -30, 0, 30, 45, 60, 90],
+        acos: [0, 30, 45, 60, 90, 120, 135, 150, 180],
+        atan: [-60, -45, -30, 0, 30, 45, 60]
+    };
+    function trigPlan(p) {
+        if (TRIG_FNS.indexOf(p.fn) < 0) throw new Error('fn must be sin, cos, tan, asin, acos or atan');
+        if (p.fn[0] !== 'a') {
+            if (p.angle == null || typeof p.angle !== 'number' || !Number.isInteger(p.angle) || SPECIAL.indexOf(p.angle) < 0)
+                throw new Error('angle must be a special whole-number degree between 0 and 360');
+            if (p.value != null) throw new Error('value is only for inverse functions');
+            const t = directTrig(p.fn, p.angle);
+            return Object.assign(t, { answer: t.value, input: p.fn + '(' + p.angle + '°)' });
+        }
+        if (p.angle != null) throw new Error('angle is only for sin, cos and tan');
+        if (typeof p.value !== 'string' || !p.value.trim()) throw new Error('value must be an exact string such as 1/2 or sqrt3/2');
+        const value = canonicalTrig(p.value), forward = p.fn.slice(1);
+        if (!/^-?(?:0|1|2|1\/2|sqrt2\/2|sqrt3\/2|sqrt3\/3|sqrt3)$/.test(value))
+            throw new Error('value must be one of the supported exact fractions or surds');
+        const found = INVERSE_ANGLES[p.fn].find(a => directTrig(forward, a).value === value);
+        if (found == null) throw new Error((p.fn === 'asin' || p.fn === 'acos')
+            ? 'value is outside [-1, 1] or is not a supported exact special-angle value'
+            : 'value does not correspond to a supported special-angle tangent');
+        const t = directTrig(forward, found);
+        return Object.assign(t, { inverse: true, requested: p.fn, input: p.fn + '(' + value + ')', answer: String(found) + '°' });
+    }
+    const sciSlot = (x, y, str, width, opts = {}) => {
+        // Explicit SVG glyph-length cap reserves this text's entire slot regardless of font.
+        const size = opts.size || 18, natural = String(str).length * size * 0.54;
+        const drawn = Math.max(8, Math.min(width, natural));
+        return tx(x, y, String(str), opts).replace('<text ',
+            '<text textLength="' + num(drawn, 1) + '" lengthAdjust="spacingAndGlyphs" ');
+    };
+    F.register('trig_value', {
+        title: 'Exact trig special angles and inverse values with reference triangles',
+        use_when: 'Exact sin, cos, tan (special angles through 360°) or inverse values; show a reference triangle, signed quadrant and exact symbolic ratio.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            fn: { type: 'string', required: true, enum: TRIG_FNS, desc: 'sin, cos, tan, asin, acos, atan' },
+            angle: { type: 'number', desc: 'whole-number special angle from 0 through 360 degrees (direct functions only)' },
+            value: { type: 'string', desc: 'exact string for inverse functions, e.g. 1/2, sqrt3/2, -sqrt2/2' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'reference, triangle, opposite, adjacent, hypotenuse, quadrant, ratio, answer',
+        example: { fn: 'sin', angle: 30 },
+        validate(p) {
+            const errors = checkParams(this.params, p);
+            if (errors.length) return errors;
+            try { trigPlan(p); } catch (e) { return [e.message]; }
+            return [];
+        },
+        animate: { param: 'at', end: () => 5, label: 't', scroll: true },
+        compute(p) {
+            const t = trigPlan(p);
+            return { answer: t.answer, exact: true, reference_angle: t.ref, quadrant: t.quadrant, ratio: t.value };
+        },
+        readout(p) { const t = trigPlan(p); return [[t.input, t.answer, 'good']]; },
+        render(p, id, label) {
+            const t = trigPlan(p), W = 400, stage = p.at == null ? 5 : p.at;
+            const fn = t.fn, name = t.inverse ? t.requested : fn;
+            const S = t.sides, axis = t.ref === 0 || t.ref === 90;
+            let body = '';
+            body += '<g data-figpart="' + id + ':reference">'
+                + sciSlot(18, 31, t.input, 364, { size: 23, weight: 700, color: NUMC }) + '</g>';
+            body += '<g data-figpart="' + id + ':triangle">';
+            // The triangle is schematic; only the side labels carry mathematical values.
+            if (axis) {
+                const vertical = t.ref === 90;
+                body += line(68, 201, vertical ? 68 : 297, vertical ? 63 : 201, C.ink, 3);
+                body += sciSlot(107, 91, 'Axis: no non-degenerate triangle', 252, { size: 15, color: C.pencil });
+            } else {
+                const tall = t.ref === 60, steep = t.ref === 45, xx = tall ? 155 : steep ? 177 : 270;
+                const yy = tall ? 60 : steep ? 73 : 103;
+                body += '<path d="M68 201 L' + xx + ' 201 L' + xx + ' ' + yy
+                    + ' Z" fill="none" stroke="' + C.ink + '" stroke-width="2.6"/>';
+                body += rect(xx - 14, 187, 14, 14, 'none', C.pencil, 1);
+            }
+            body += '</g>';
+            const showSides = stage >= 1;
+            if (showSides) {
+                const tall = t.ref === 60, steep = t.ref === 45, xx = tall ? 155 : steep ? 177 : t.ref === 30 ? 270 : 270;
+                body += '<g data-figpart="' + id + ':opposite">'
+                    + sciSlot(302, 120, 'opp ' + S.opp, 87, { size: 17, weight: 700, color: fn === 'sin' || fn === 'tan' ? NUMC : C.ink }) + '</g>';
+                body += '<g data-figpart="' + id + ':adjacent">'
+                    + sciSlot(90, 233, 'adj ' + S.adj, 150, { size: 17, weight: 700, color: fn === 'cos' || fn === 'tan' ? NUMC : C.ink }) + '</g>';
+                body += '<g data-figpart="' + id + ':hypotenuse">'
+                    + sciSlot(197, 75, 'hyp ' + S.hyp, 135, { size: 17, weight: 700, color: fn !== 'tan' ? NUMC : C.ink }) + '</g>';
+            }
+            if (stage >= 2) {
+                const ratio = fn === 'sin' ? 'opposite / hypotenuse'
+                    : fn === 'cos' ? 'adjacent / hypotenuse' : 'opposite / adjacent';
+                body += '<g data-figpart="' + id + ':ratio">'
+                    + sciSlot(18, 272, name + ': ' + ratio, 364, { size: 18, color: NUMC }) + '</g>';
+            }
+            if (stage >= 3) {
+                const sign = t.value.charAt(0) === '-' ? 'negative' : 'positive or zero';
+                body += '<g data-figpart="' + id + ':quadrant">'
+                    + sciSlot(18, 308, 'Reference ' + t.ref + '° · ' + t.quadrant + ' · ' + sign, 364, { size: 17, color: POWC }) + '</g>';
+            }
+            if (stage >= 4) {
+                body += '<g data-figpart="' + id + ':answer">'
+                    + rect(12, 328, 376, 51, '#E5F5EC', RESC, 1, ' rx="9"')
+                    + sciSlot(25, 361, t.input + ' = ' + t.answer, 348, { size: 25, color: RESC, weight: 700 }) + '</g>';
+            }
+            return svgWrap(id, W, 393, body, label || 'Exact special-angle trigonometry');
+        }
+    });
+
+    /* ================================================================ unit_convert */
+    // Ordered ladders: edge i says one unit i = factor[i] of unit i+1.
+    const UNIT_LADDERS = {
+        length: { names: ['km', 'm', 'cm', 'mm'], steps: [1000n, 100n, 10n] },
+        time: { names: ['year', 'day', 'h', 'min', 's'], steps: [365n, 24n, 60n, 60n] },
+        mass: { names: ['t', 'kg', 'g'], steps: [1000n, 1000n] },
+        energy: { names: ['kJ', 'J'], steps: [1000n] }
+    };
+    const unitKind = unit => unit === 'km/h' || unit === 'm/s' ? 'speed'
+        : Object.keys(UNIT_LADDERS).find(k => UNIT_LADDERS[k].names.indexOf(unit) >= 0);
+    const bigAbs = n => n < 0n ? -n : n;
+    function bigGcd(a, b) {
+        a = bigAbs(a); b = bigAbs(b);
+        while (b !== 0n) { const r = a % b; a = b; b = r; }
+        return a;
+    }
+    function rational(n, d) {
+        if (d === 0n) throw new Error('zero conversion denominator');
+        if (d < 0n) { n = -n; d = -d; }
+        const g = bigGcd(n, d);
+        return { n: n / g, d: d / g };
+    }
+    function rationalText(r) {
+        if (r.n === 0n) return '0';
+        let den = r.d, twos = 0, fives = 0;
+        while (den % 2n === 0n) { den /= 2n; twos++; }
+        while (den % 5n === 0n) { den /= 5n; fives++; }
+        if (den !== 1n) return r.n.toString() + '/' + r.d.toString();
+        const dp = Math.max(twos, fives);
+        const n = bigAbs(r.n) * (2n ** BigInt(dp - twos)) * (5n ** BigInt(dp - fives));
+        return (r.n < 0n ? '-' : '') + decStr(norm({ i: n, dp }));
+    }
+    function unitPlan(p) {
+        if (typeof p.value !== 'string' || !/^[+-]?\d+(?:\.\d+)?$/.test(p.value))
+            throw new Error('value must be a plain exact decimal string');
+        const from = p.from, to = p.to, kind = unitKind(from), target = unitKind(to);
+        if (!kind || !target) throw new Error('from and to must be among the supported units');
+        if (kind !== target) throw new Error('incompatible units: ' + from + ' is ' + kind + ' but ' + to + ' is ' + target);
+        const neg = p.value[0] === '-', D = dec(p.value.replace(/^[+-]/, ''));
+        const factors = [];
+        const pushFactor = (n, numeratorUnit, d, denominatorUnit) => {
+            factors.push({ n, d, numeratorUnit, denominatorUnit });
+        };
+        if (kind === 'speed') {
+            if (from === 'km/h' && to === 'm/s') {
+                pushFactor(1000n, 'm', 1n, 'km');
+                pushFactor(1n, 'h', 3600n, 's');
+            } else if (from === 'm/s' && to === 'km/h') {
+                pushFactor(1n, 'km', 1000n, 'm');
+                pushFactor(3600n, 's', 1n, 'h');
+            }
+        } else {
+            const ladder = UNIT_LADDERS[kind];
+            let a = ladder.names.indexOf(from), b = ladder.names.indexOf(to);
+            while (a < b) {
+                pushFactor(ladder.steps[a], ladder.names[a + 1], 1n, ladder.names[a]);
+                a++;
+            }
+            while (a > b) {
+                pushFactor(1n, ladder.names[a - 1], ladder.steps[a - 1], ladder.names[a]);
+                a--;
+            }
+        }
+        let result = rational(neg ? -D.i : D.i, P10(D.dp));
+        for (const f of factors) result = rational(result.n * f.n, result.d * f.d);
+        const answer = rationalText(result);
+        let shown = answer;
+        // Standard-form display is optional; it never changes the exact answer string.
+        const absolute = answer.replace(/^-/, '');
+        if (absolute.indexOf('/') < 0 && answer !== '0') {
+            const small = /^0\.0{6,}[1-9]/.test(absolute);
+            const large = absolute.split('.')[0].length > 12;
+            if (small || large) {
+                const scientific = normSci({ m: dec(absolute), e: 0 });
+                shown = (answer[0] === '-' ? MINUS : '') + decStr(scientific.m) + ' × 10' + sup(scientific.e);
+            }
+        }
+        return { from, to, input: p.value, kind, factors, answer, display: shown };
+    }
+    F.register('unit_convert', {
+        title: 'Exact dimensional-analysis conversion with cancelling units',
+        use_when: 'Length, time, speed, mass and energy conversions using cancelling conversion fractions, with exact decimal or rational results.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            value: { type: 'string', required: true, desc: 'signed exact plain decimal string, e.g. 36 or 0.125' },
+            from: { type: 'string', required: true, desc: 'km, m, cm, mm, year, day, h, min, s, km/h, m/s, t, kg, g, kJ, J' },
+            to: { type: 'string', required: true, desc: 'target unit of the same kind' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'input, factor, cancellation, answer, exponent',
+        example: { value: '36', from: 'km/h', to: 'm/s' },
+        validate(p) {
+            const errors = checkParams(this.params, p);
+            if (errors.length) return errors;
+            try { unitPlan(p); } catch (e) { return [e.message]; }
+            return [];
+        },
+        animate: { param: 'at', end: p => 2 + unitPlan(p).factors.length * 2, label: 't', scroll: true },
+        compute(p) { const q = unitPlan(p); return { answer: q.answer, display: q.display, unit: q.to, exact: true, factors: q.factors.map(f => ({ numerator: f.n.toString() + ' ' + f.numeratorUnit, denominator: f.d.toString() + ' ' + f.denominatorUnit })) }; },
+        readout(p) { const q = unitPlan(p); return [[q.input + ' ' + q.from, q.display + ' ' + q.to, 'good']]; },
+        render(p, id, label) {
+            const q = unitPlan(p), W = 400, t = p.at == null ? 10000 : p.at;
+            const H = 195 + q.factors.length * 73, rootY = 70;
+            let body = '<g data-figpart="' + id + ':input">'
+                + sciSlot(16, 33, 'Convert ' + q.from + ' to ' + q.to, 368, { size: 22, weight: 700, color: C.ink })
+                + sciSlot(19, rootY, q.input + ' ' + q.from, 340, { size: 24, weight: 700, color: NUMC }) + '</g>';
+            for (let i = 0; i < q.factors.length; i++) {
+                if (t < 1 + i * 2) break;
+                const f = q.factors[i], y = 104 + i * 73;
+                const fracTop = f.n.toString() + ' ' + f.numeratorUnit;
+                const fracBottom = f.d.toString() + ' ' + f.denominatorUnit;
+                body += '<g data-figpart="' + id + ':factor">'
+                    + sciSlot(26, y + 21, '×', 26, { size: 23, weight: 700, color: C.ink })
+                    + sciSlot(105, y + 12, fracTop, 260, { size: 22, color: NUMC, weight: 700 })
+                    + line(96, y + 19, 370, y + 19, C.ink, 1.8)
+                    + sciSlot(105, y + 47, fracBottom, 260, { size: 22, color: POWC, weight: 700 }) + '</g>';
+                if (t >= 2 + i * 2) {
+                    body += '<g data-figpart="' + id + ':cancellation">'
+                        + sciSlot(15, y + 64, 'Cancel ' + f.denominatorUnit + ' with the previous unit', 365, { size: 15, color: BADC })
+                        + line(88, y + 52, 365, y + 52, BADC, 1.4) + '</g>';
+                }
+            }
+            if (t >= 1 + q.factors.length * 2) {
+                const y = 105 + q.factors.length * 73;
+                body += '<g data-figpart="' + id + ':answer">'
+                    + rect(12, y - 3, 376, 66, '#E5F5EC', RESC, 1, ' rx="9"')
+                    + sciSlot(22, y + 28, q.display + ' ' + q.to, 356, { size: 24, color: RESC, weight: 700 }) + '</g>';
+                if (q.display.indexOf('× 10') >= 0) {
+                    body += '<g data-figpart="' + id + ':exponent">'
+                        + sciSlot(22, y + 51, 'Exact power of ten; no rounding', 340, { size: 15, color: POWC }) + '</g>';
+                }
+            }
+            return svgWrap(id, W, H, body, label || 'Convert ' + p.from + ' to ' + p.to);
+        }
+    });
+
     F.sci = { dec, decStr, addD, subD, mulD, divD, shiftD, normSci, parseSci, sciPlan, colPlan, sqrtPlan, writePlan };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);
