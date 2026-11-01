@@ -573,7 +573,53 @@ window.SOLUTION_V2 = {
           "id": "MIPL_Q005R:s2"
         },
         {
-          "title": "First launch",
+          "title": "Plan: which values the ratio needs",
+          "lines": [],
+          "focus": [
+            "R1",
+            "R2"
+          ],
+          "math": {
+            "tool": "formula_chain",
+            "params": {
+              "lhs": "R₂/R₁",
+              "rhs": [
+                {
+                  "frac": [
+                    [
+                      {
+                        "slot": "S2"
+                      }
+                    ],
+                    [
+                      {
+                        "slot": "S1"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "slots": [
+                {
+                  "key": "S1",
+                  "label": "sin 2θ₁",
+                  "formula": "S_1 = sin(2 × θ_1) = sin(2 × 15°)",
+                  "color": "#2F5BB7"
+                },
+                {
+                  "key": "S2",
+                  "label": "sin 2θ₂",
+                  "formula": "S_2 = sin(2 × θ_2) = sin(2 × 45°)",
+                  "color": "#9B5D12"
+                }
+              ]
+            }
+          },
+          "phase": "Formula",
+          "id": "MIPL_Q005R:s3"
+        },
+        {
+          "title": "① First launch",
           "lines": [
             "2 × 15° = 30°"
           ],
@@ -588,10 +634,10 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Read trig",
-          "id": "MIPL_Q005R:s3"
+          "id": "MIPL_Q005R:s4"
         },
         {
-          "title": "Second launch",
+          "title": "② Second launch",
           "lines": [
             "2 × 45° = 90°"
           ],
@@ -606,7 +652,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Read trig",
-          "id": "MIPL_Q005R:s4"
+          "id": "MIPL_Q005R:s5"
         },
         {
           "title": "Write the ratio",
@@ -652,7 +698,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Formula → values",
-          "id": "MIPL_Q005R:s5"
+          "id": "MIPL_Q005R:s6"
         },
         {
           "title": "Divide by a fraction",
@@ -670,7 +716,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Calculate",
-          "id": "MIPL_Q005R:s6"
+          "id": "MIPL_Q005R:s7"
         },
         {
           "title": "Put in the known range",
@@ -709,7 +755,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Formula → values",
-          "id": "MIPL_Q005R:s7"
+          "id": "MIPL_Q005R:s8"
         },
         {
           "title": "Double 50 metres",
@@ -729,7 +775,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Calculate",
-          "id": "MIPL_Q005R:s8"
+          "id": "MIPL_Q005R:s9"
         },
         {
           "title": "Answer",
@@ -742,7 +788,7 @@ window.SOLUTION_V2 = {
           ],
           "math": null,
           "phase": "Answer",
-          "id": "MIPL_Q005R:s9"
+          "id": "MIPL_Q005R:s10"
         }
       ]
     },
@@ -1568,13 +1614,13 @@ window.SOLUTION_V2 = {
           "id": "alpha",
           "label": "α",
           "color": "#9B5D12",
-          "home": 6
+          "home": 7
         },
         {
           "id": "beta",
           "label": "β",
           "color": "#7546B8",
-          "home": 2
+          "home": 3
         },
         {
           "id": "g",
@@ -1586,13 +1632,13 @@ window.SOLUTION_V2 = {
           "id": "T",
           "label": "T",
           "color": "#19704C",
-          "home": 3
+          "home": 2
         },
         {
           "id": "L",
           "label": "L",
           "color": "#12717E",
-          "home": 4
+          "home": 2
         }
       ],
       "answer": "T = 2u sinβ/(g cosα); L = 2u² sinβ cos(α+β)/(g cos²α); β* = 45° − α/2",
@@ -1631,6 +1677,46 @@ window.SOLUTION_V2 = {
           "id": "MIPL_Q031R:s1"
         },
         {
+          "title": "Plan: the range needs the time first",
+          "lines": [],
+          "focus": [
+            "L",
+            "T",
+            "u",
+            "g"
+          ],
+          "math": {
+            "tool": "formula_chain",
+            "params": {
+              "lhs": "L",
+              "rhs": [
+                "u cos β",
+                "·",
+                {
+                  "slot": "T"
+                },
+                "−",
+                "½ g sin α",
+                "·",
+                {
+                  "slot": "T",
+                  "pow": 2
+                }
+              ],
+              "slots": [
+                {
+                  "key": "T",
+                  "label": "T",
+                  "formula": "T = \\frac{2u sin β}{g cos α}",
+                  "color": "#12717E"
+                }
+              ]
+            }
+          },
+          "phase": "Formula",
+          "id": "MIPL_Q031R:s2"
+        },
+        {
           "title": "Choose axes on the plane",
           "lines": [
             "Perpendicular: initial speed u sinβ",
@@ -1656,7 +1742,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(b) Time",
-          "id": "MIPL_Q031R:s2"
+          "id": "MIPL_Q031R:s3"
         },
         {
           "title": "Take the nonzero root",
@@ -1681,7 +1767,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(b) Time",
-          "id": "MIPL_Q031R:s3"
+          "id": "MIPL_Q031R:s4"
         },
         {
           "title": "Now travel along the plane",
@@ -1708,7 +1794,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(a) Range",
-          "id": "MIPL_Q031R:s4"
+          "id": "MIPL_Q031R:s5"
         },
         {
           "title": "Expose the changing factor",
@@ -1734,7 +1820,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(c) Maximise",
-          "id": "MIPL_Q031R:s5"
+          "id": "MIPL_Q031R:s6"
         },
         {
           "title": "Make that sine equal to one",
@@ -1758,7 +1844,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(c) Maximise",
-          "id": "MIPL_Q031R:s6"
+          "id": "MIPL_Q031R:s7"
         },
         {
           "title": "Answer",
@@ -1775,7 +1861,7 @@ window.SOLUTION_V2 = {
           ],
           "math": null,
           "phase": "Answer",
-          "id": "MIPL_Q031R:s7"
+          "id": "MIPL_Q031R:s8"
         }
       ]
     },
@@ -2060,13 +2146,13 @@ window.SOLUTION_V2 = {
           "id": "u",
           "label": "u",
           "color": "#2F5BB7",
-          "home": 2
+          "home": 3
         },
         {
           "id": "v0",
           "label": "v₀",
           "color": "#9B5D12",
-          "home": 2
+          "home": 3
         },
         {
           "id": "vx",
@@ -2078,25 +2164,25 @@ window.SOLUTION_V2 = {
           "id": "vy",
           "label": "vᵧ",
           "color": "#BE392D",
-          "home": 2
+          "home": 3
         },
         {
           "id": "phi",
           "label": "φ",
           "color": "#19704C",
-          "home": 3
+          "home": 4
         },
         {
           "id": "T",
           "label": "T",
           "color": "#12717E",
-          "home": 4
+          "home": 2
         },
         {
           "id": "R",
           "label": "R",
           "color": "#AB3978",
-          "home": 5
+          "home": 2
         }
       ],
       "answer": "φ = atan2(v₀ sinθ, u+v₀ cosθ); T = 2v₀ sinθ/g; R = 2v₀ sinθ(u+v₀ cosθ)/g",
@@ -2134,6 +2220,46 @@ window.SOLUTION_V2 = {
           "id": "MIPL_Q035R:s1"
         },
         {
+          "title": "Plan: what the range needs",
+          "lines": [],
+          "focus": [
+            "vx",
+            "T",
+            "R"
+          ],
+          "math": {
+            "tool": "formula_chain",
+            "params": {
+              "lhs": "R",
+              "rhs": [
+                {
+                  "slot": "VX"
+                },
+                "·",
+                {
+                  "slot": "T"
+                }
+              ],
+              "slots": [
+                {
+                  "key": "VX",
+                  "label": "v_x",
+                  "formula": "v_x = u + v_0 cos θ",
+                  "color": "#2F5BB7"
+                },
+                {
+                  "key": "T",
+                  "label": "T",
+                  "formula": "T = \\frac{2 v_0 sin θ}{g}",
+                  "color": "#12717E"
+                }
+              ]
+            }
+          },
+          "phase": "Formula",
+          "id": "MIPL_Q035R:s2"
+        },
+        {
           "title": "Add the horizontal velocities",
           "lines": [
             "{vx|vₓ = u + v₀ cosθ}",
@@ -2160,7 +2286,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Components",
-          "id": "MIPL_Q035R:s2"
+          "id": "MIPL_Q035R:s3"
         },
         {
           "title": "Read the ground-frame angle",
@@ -2173,21 +2299,21 @@ window.SOLUTION_V2 = {
             "vy"
           ],
           "math": {
-            "tool": "derive_steps",
+            "tool": "frac_pq",
             "params": {
-              "lines": [
+              "lhs": "tan φ",
+              "p": "v_y",
+              "q": "v_x",
+              "steps": [
                 {
-                  "eq": "\\tan\\phi=\\frac{v_y}{v_x}"
-                },
-                {
-                  "eq": "\\tan\\phi=\\frac{v_0\\sin\\theta}{u+v_0\\cos\\theta}",
-                  "op": "substitute"
+                  "p": "v_0 sin θ",
+                  "q": "u + v_0 cos θ"
                 }
               ]
             }
           },
           "phase": "(a) Angle",
-          "id": "MIPL_Q035R:s3"
+          "id": "MIPL_Q035R:s4"
         },
         {
           "title": "The vertical motion sets flight time",
@@ -2213,7 +2339,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(b) Time",
-          "id": "MIPL_Q035R:s4"
+          "id": "MIPL_Q035R:s5"
         },
         {
           "title": "Use the same time horizontally",
@@ -2238,7 +2364,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "(c) Range",
-          "id": "MIPL_Q035R:s5"
+          "id": "MIPL_Q035R:s6"
         },
         {
           "title": "Answer",
@@ -2255,7 +2381,7 @@ window.SOLUTION_V2 = {
           ],
           "math": null,
           "phase": "Answer",
-          "id": "MIPL_Q035R:s6"
+          "id": "MIPL_Q035R:s7"
         }
       ]
     }

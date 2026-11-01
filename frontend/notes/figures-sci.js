@@ -1650,13 +1650,13 @@
     const PGK = { theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', omega: 'ω', phi: 'φ', mu: 'μ', pi: 'π', tau: 'τ', lambda: 'λ', sigma: 'σ', rho: 'ρ', epsilon: 'ε', Delta: 'Δ' };
     const pDot = o => R.row([R.gap(0.14), R.sup(R.t('', o), R.t('●', Object.assign({ scale: 0.62 }, o)), o), R.gap(0.1)]);   // the font's · reads as a minus at this size
     R.parse = (src, o = {}) => {
-        src = String(src); const nodes = []; let i = 0;
+        src = String(src); const nodes = []; let i = 0, sp = false, lastWord = false;
         const group = (s, k) => { let d = 0, j = k; for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}') { d--; if (!d) break; } } if (d) throw new Error('a { is not closed in "' + s + '"'); return [s.slice(k + 1, j), j + 1]; };
         const arg = (s, k) => { while (s[k] === ' ') k++; if (s[k] === '{') return group(s, k); if (k >= s.length) throw new Error('^ or _ needs something after it in "' + s + '"'); return [s[k], k + 1]; };
         const gap = w => R.gap(w);
         while (i < src.length) {
             const c = src[i];
-            if (c === ' ') { i++; continue; }
+            if (c === ' ') { i++; sp = true; continue; }
             if (c === '√' && src[i + 1] === '(') {
                 let d = 0, j = i + 1;
                 for (; j < src.length; j++) { if (src[j] === '(') d++; else if (src[j] === ')') { d--; if (!d) break; } }
@@ -1687,6 +1687,9 @@
                 node = unary ? R.minus(o) : R.row([gap(0.28), R.minus(o), gap(0.28)]);
             } else if (tok === '/') node = R.row([gap(0.1), R.t('/', o), gap(0.1)]);
             else node = R.t(tok, o);
+            const word = /^[A-Za-zα-ωΑ-Ω0-9]/.test(tok);
+            if (sp && lastWord && word) nodes.push(R.gap(0.3));   // a space between two words or numbers is kept
+            sp = false; lastWord = word;
             while (src[i] === '_' || src[i] === '^') {
                 const k = src[i]; let a;
                 if (src[i + 1] === undefined) throw new Error('^ or _ needs something after it in "' + src + '"');
