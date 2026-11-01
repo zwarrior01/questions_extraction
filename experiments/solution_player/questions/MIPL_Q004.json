@@ -1,0 +1,242 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q004",
+ "source": {
+  "source_key": "csv:motion_in_a_plane_pilot:4.4",
+  "authorship": "Worked independently in this session; no supplied key or external solutions used.",
+  "exemplar_number": "4.4",
+  "subtopic_id": "407e7cc9-497d-45db-b2ea-9c09199d9ed1"
+ },
+ "meta": {
+  "title": "The largest X-component",
+  "chip": "Physics · Class 11 · Exemplar 4.4",
+  "subject": "Physics",
+  "chapter": "Motion In A Plane",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The component of a vector $\\mathbf{r}$ along $X$-axis will have maximum value",
+   "if"
+  ],
+  "options": [
+   {
+    "text": "$\\mathbf{r}$ is along positive $Y$-axis",
+    "why_wrong": "An arrow along positive Y has no horizontal projection, so its X-component is zero."
+   },
+   {
+    "text": "$\\mathbf{r}$ is along positive $X$-axis"
+   },
+   {
+    "text": "$\\mathbf{r}$ makes an angle of $45°$ with the $X$-axis",
+    "why_wrong": "At 45° the vector is slanted. Its positive X-projection is smaller than its full magnitude."
+   },
+   {
+    "text": "$\\mathbf{r}$ is along negative $Y$-axis",
+    "why_wrong": "Changing positive Y to negative Y still leaves no horizontal projection."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "For a vector of fixed magnitude, which orientation gives the largest X-component?",
+ "steps": [
+  {
+   "title": "Look at the projection",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The X-component is the signed projection of [[vector-1|r]] on the X-axis.",
+       "A slanted arrow uses part of its length in the Y-direction, so its X-projection is shorter."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "r",
+       "name": "r",
+       "mag": 1,
+       "angle": 45,
+       "components": true,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.5,
+      "y": 1.3,
+      "xl": "X",
+      "yl": "Y",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "r",
+       "label": "θ",
+       "r": 30
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Align the whole arrow with positive X",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Along positive X, $\\theta=0^\\circ$ and $\\cos0^\\circ=1$.",
+       "The whole vector now lies along X. Its X-component reaches the vector’s magnitude."
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "cos",
+       "angle": 0
+      },
+      "beats": 2,
+      "in": "0",
+      "out": "$1$",
+      "caption": "The adjacent side is the full radius at zero angle."
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "r",
+       "name": "r",
+       "mag": 1,
+       "angle": 0,
+       "components": true,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.5,
+      "y": 1.3,
+      "xl": "X",
+      "yl": "Y",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "r",
+       "label": "θ",
+       "r": 30
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Reject the other orientations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Both Y-axis choices have no X-projection. The 45° choice has a shorter X-projection.",
+       "Only positive X gives the full positive component. Choose option (2)."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "r",
+       "name": "r",
+       "mag": 1,
+       "angle": 90,
+       "components": true,
+       "side": "l"
+      }
+     ],
+     "values": false,
+     "axes": {
+      "at": [
+       0,
+       0
+      ],
+      "x": 1.5,
+      "y": 1.3,
+      "xl": "X",
+      "yl": "Y",
+      "origin": "O"
+     },
+     "arcs": [
+      {
+       "of": "r",
+       "label": "θ",
+       "r": 30
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "plan": "Compare the length of the projection on X with the length of the whole vector.",
+ "mistake": "Looking for a large vector rather than the largest signed projection of a fixed vector.",
+ "remember": "A component is largest when the vector points along that positive axis.",
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "r",
+     "name": "r",
+     "mag": 1,
+     "angle": 45,
+     "components": true,
+     "side": "l"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 1.5,
+    "y": 1.3,
+    "xl": "X",
+    "yl": "Y",
+    "origin": "O"
+   },
+   "arcs": [
+    {
+     "of": "r",
+     "label": "θ",
+     "r": 30
+    }
+   ]
+  },
+  "caption": "The arrow length is fixed; drawing coordinates are schematic, with no assigned magnitude."
+ }
+}

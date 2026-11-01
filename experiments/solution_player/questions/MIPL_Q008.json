@@ -1,0 +1,141 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q008",
+ "source": {
+  "source_key": "csv:motion_in_a_plane_pilot:4.8",
+  "authorship": "Worked independently in this session; no supplied key or external solutions used.",
+  "exemplar_number": "4.8",
+  "subtopic_id": "a52c38fb-f6f7-4148-af7b-fc133bf8e27c"
+ },
+ "meta": {
+  "title": "Acceleration stays in the motion plane",
+  "chip": "Physics · Class 11 · Exemplar 4.8",
+  "subject": "Physics",
+  "chapter": "Motion In A Plane",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "In a two dimensional motion, instantaneous speed $v_0$ is a positive",
+   "constant. Then which of the following are necessarily true?"
+  ],
+  "options": [
+   {
+    "text": "The acceleration of the particle is zero.",
+    "why_wrong": "On a curved path the velocity direction changes, even when its magnitude is constant. Acceleration need not be zero."
+   },
+   {
+    "text": "The acceleration of the particle is bounded.",
+    "why_wrong": "A fixed speed does not bound how rapidly the direction can turn. A path can have arbitrarily sharp curvature."
+   },
+   {
+    "text": "The acceleration of the particle is necessarily in the plane of\nmotion."
+   },
+   {
+    "text": "The particle must be undergoing a uniform circular motion",
+    "why_wrong": "A circle is one possible path, not a consequence of constant speed. Other planar paths, including a straight line, are allowed."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Which acceleration statement necessarily follows from planar motion at constant positive speed?",
+ "steps": [
+  {
+   "title": "Compare nearby velocities",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At each point, [[v|velocity]] is tangent to the path and lies in the plane of motion.",
+       "A nearby [[v2|velocity]] lies in that same plane. The change joining their heads also lies in it."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "mode": "acceleration",
+     "dt": 0.35,
+     "point": 0.18
+    }
+   }
+  },
+  {
+   "title": "Use the definition of acceleration",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Acceleration is the limiting change in velocity per unit time. Dividing by time cannot create an out-of-plane component.",
+       "Thus acceleration is in the plane of motion, as option (3) states. A zero acceleration also has no out-of-plane component."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "point": 0.4,
+     "dt": 0.12
+    }
+   }
+  },
+  {
+   "title": "Do not assume a circular path",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "A straight path at constant speed is allowed: its velocity does not turn. A curved path at constant speed is also allowed.",
+       "The path can turn more and more sharply without a speed change. Constant speed alone gives no bound on the turning rate, so options (1), (2) and (4) are not necessary."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "mode": "velocity",
+     "dt": 0.35,
+     "point": 0.18,
+     "path": [
+      [
+       0.05,
+       0.3
+      ],
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.6,
+       0.3
+      ],
+      [
+       0.9,
+       0.3
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "plan": "Track which plane contains the velocity vectors; then distinguish a general path from a special circle.",
+ "mistake": "Using the centripetal-acceleration picture as if every constant-speed path had to be a circle.",
+ "remember": "For a path in a fixed plane, velocity and acceleration have no component normal to that plane.",
+ "figure": {
+  "fig": "path_limit",
+  "params": {
+   "mode": "acceleration",
+   "dt": 0.35,
+   "point": 0.18
+  },
+  "caption": "Compare two in-plane velocities; the later straight-path view is another allowed case."
+ }
+}
