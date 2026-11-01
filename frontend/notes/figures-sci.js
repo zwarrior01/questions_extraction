@@ -1543,7 +1543,7 @@
                         st.n++; st.leaves.push('∫'); nodes.push(R.int(lo, hi, flags && flags[st.n - 1] ? { color: POWC } : {})); continue;
                     }
                     if (DVF.includes(name)) { nodes.push(R.t(name, hl(name)), R.gap(0.12)); continue; }
-                    if (DVG[name]) { const g = DVG[name]; if (name === 'to' || name === 'pm' || name === 'times' || name === 'cdot') op(g); else nodes.push(R.t(g, hl(g))); continue; }
+                    if (DVG[name]) { const g = DVG[name]; if (name === 'cdot') nodes.push(R.row([R.gap(0.14), R.sup(R.t('', hl(g)), R.t('●', Object.assign({ scale: 0.62 }, hl(g))), hl(g)), R.gap(0.1)])); else if (name === 'to' || name === 'pm' || name === 'times') op(g); else nodes.push(R.t(g, hl(g))); continue; }
                     throw new Error('\\' + name + ' is not supported');
                 }
                 if (c === '^' || c === '_') {

@@ -24,7 +24,7 @@
             if (/^[A-Za-z]+$/.test(tok) && GK.test(tok)) tok = GR[tok];
             let node;
             if (tok === '=' || tok === '+') node = R.row([R.gap(0.28), R.t(tok, o), R.gap(0.28)]);
-            else if (tok === '·') node = R.row([R.gap(0.1), R.t('·', o), R.gap(0.1)]);
+            else if (tok === '·') node = R.row([R.gap(0.14), R.sup(R.t('', o), R.t('●', Object.assign({ scale: 0.62 }, o)), o), R.gap(0.1)]);   // a round raised dot: the font's · reads as a minus at this size
             else node = R.t(tok, o);
             while (src[i] === '_' || src[i] === '^') {
                 const k = src[i]; let arg;
