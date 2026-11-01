@@ -1,0 +1,254 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q001",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|A]] $\\textcolor{#2F5BB7}{=\\hat i+\\hat j\\;\\to\\;(1,\\,1)}$",
+       "[[vector-2|B]] $\\textcolor{#B7791F}{=\\hat i-\\hat j\\;\\to\\;(1,\\,-1)}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The angle between them: $\\theta=\\;?$"
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": -45,
+       "to": 45,
+       "label": "θ",
+       "r": 37
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "A·B",
+       "tokens": [
+        "A_x",
+        "×",
+        "B_x",
+        "+",
+        "A_y",
+        "×",
+        "B_y"
+       ],
+       "vars": [
+        {
+         "sym": "A_x",
+         "val": "1",
+         "c": 0
+        },
+        {
+         "sym": "A_y",
+         "val": "1",
+         "c": 0
+        },
+        {
+         "sym": "B_x",
+         "val": "1",
+         "c": 1
+        },
+        {
+         "sym": "B_y",
+         "val": "-1",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "A·B",
+       "unit": "",
+       "lines": [
+        "1×1+1×(-1)",
+        "1+(-1)",
+        "0"
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": -45,
+       "to": 45,
+       "label": "θ",
+       "r": 37
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Read the angle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\cos\\theta=\\dfrac{\\mathbf A\\cdot\\mathbf B}{AB}=\\dfrac{0}{AB}=0$",
+       "$\\theta=90^\\circ$"
+      ]
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "acos",
+       "value": "0"
+      },
+      "beats": 2,
+      "in": "0",
+      "out": "$90^\\circ$"
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": -45,
+       "to": 45,
+       "label": "90°",
+       "r": 37
+      }
+     ],
+     "right": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "a": 45,
+       "b": -45
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "θ = 90°"
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "A",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1,
+      1
+     ],
+     "name": "A",
+     "side": "l",
+     "color": "v"
+    },
+    {
+     "label": "B",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1,
+      -1
+     ],
+     "name": "B",
+     "side": "r",
+     "color": "amber"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 1.5,
+    "y": 1.5,
+    "xl": "X",
+    "yl": "Y",
+    "origin": "O"
+   },
+   "points": [
+    {
+     "id": "pa",
+     "at": [
+      1,
+      1
+     ],
+     "label": "(1, 1)",
+     "pos": "ne",
+     "dot": true
+    },
+    {
+     "id": "pb",
+     "at": [
+      1,
+      -1
+     ],
+     "label": "(1, −1)",
+     "pos": "se",
+     "dot": true
+    }
+   ]
+  },
+  "caption": "A is blue, B is amber."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "qid": "MIPL_Q005",
+ "kind": "numerical",
+ "question": "The horizontal range of a projectile fired at an angle of 15° is 50 m. If it is fired with the same speed at an angle of 45°, its range will be: (a) 60 m (b) 71 m (c) 100 m (d) 141 m",
+ "figure": {
+  "fig": "projectile",
+  "params": {
+   "v0": 20,
+   "theta": 15,
+   "mode": "plain",
+   "values": false
+  },
+  "caption": "Same speed, two launch angles."
+ },
+ "variables": [
+  {
+   "id": "t1",
+   "sym": "θ_1",
+   "meaning": "first launch angle",
+   "val": "15",
+   "unit": "°",
+   "role": "given",
+   "colour": 0
+  },
+  {
+   "id": "R1",
+   "sym": "R_1",
+   "meaning": "first range",
+   "val": "50",
+   "unit": "m",
+   "role": "given",
+   "colour": 0
+  },
+  {
+   "id": "t2",
+   "sym": "θ_2",
+   "meaning": "second launch angle",
+   "val": "45",
+   "unit": "°",
+   "role": "given",
+   "colour": 1
+  },
+  {
+   "id": "R2",
+   "sym": "R_2",
+   "meaning": "second range",
+   "val": "",
+   "unit": "m",
+   "role": "find",
+   "colour": 1
+  }
+ ],
+ "given_lines": [
+  "[[path|Launch 1]] $\\textcolor{#2F5BB7}{\\;\\theta_1=15^\\circ,\\; R_1=50\\ \\mathrm{m}}$",
+  "Same speed $u$, level ground."
+ ],
+ "find_lines": [
+  "[[others|Launch 2]] $\\textcolor{#B7791F}{\\;\\theta_2=45^\\circ,\\; R_2=\\,?}$"
+ ],
+ "figure_steps": {
+  "find": {
+   "compare": [
+    45
+   ]
+  }
+ },
+ "steps": [
+  {
+   "kind": "text",
+   "title": "Formula",
+   "lines": [
+    "$R=\\dfrac{u^2\\sin2\\theta}{g}$",
+    "$\\dfrac{\\textcolor{#B7791F}{R_2}}{\\textcolor{#2F5BB7}{R_1}}=\\dfrac{\\textcolor{#B7791F}{\\sin2\\theta_2}}{\\textcolor{#2F5BB7}{\\sin2\\theta_1}}$"
+   ],
+   "figure": {
+    "compare": [
+     45
+    ]
+   }
+  },
+  {
+   "kind": "work",
+   "title": "Launch 1",
+   "goal": "find 2θ1 and then sin 2θ1 (unit circle)",
+   "variables": [
+    "t1"
+   ],
+   "figure": {
+    "compare": [
+     45
+    ]
+   },
+   "gives": [
+    {
+     "sym": "S_1",
+     "meaning": "sin 2θ₁",
+     "val": "1/2",
+     "colour": 0
+    }
+   ]
+  },
+  {
+   "kind": "work",
+   "title": "Launch 2",
+   "goal": "find 2θ2 and then sin 2θ2 (unit circle)",
+   "variables": [
+    "t2"
+   ],
+   "figure": {
+    "compare": [
+     45
+    ]
+   },
+   "gives": [
+    {
+     "sym": "S_2",
+     "meaning": "sin 2θ₂",
+     "val": "1",
+     "colour": 1
+    }
+   ]
+  },
+  {
+   "kind": "work",
+   "title": "Calculate",
+   "goal": "the ratio R_2/R_1 = S_2/S_1 as a division of S_2 by S_1 (a number over a fraction), then R_2 = R_1 times the ratio",
+   "variables": [
+    "R1"
+   ],
+   "figure": {
+    "compare": [
+     45
+    ]
+   },
+   "gives": [
+    {
+     "sym": "R_2",
+     "meaning": "second range",
+     "val": "100",
+     "colour": 1
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "R₂ = 100 m, option (c)"
+ }
+}

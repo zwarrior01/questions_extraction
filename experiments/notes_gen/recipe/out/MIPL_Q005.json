@@ -1,0 +1,239 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q005",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[path|Launch 1]] $\\textcolor{#2F5BB7}{\\;\\theta_1=15^\\circ,\\; R_1=50\\ \\mathrm{m}}$",
+       "Same speed $u$, level ground."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[others|Launch 2]] $\\textcolor{#B7791F}{\\;\\theta_2=45^\\circ,\\; R_2=\\,?}$"
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$R=\\dfrac{u^2\\sin2\\theta}{g}$",
+       "$\\dfrac{\\textcolor{#B7791F}{R_2}}{\\textcolor{#2F5BB7}{R_1}}=\\dfrac{\\textcolor{#B7791F}{\\sin2\\theta_2}}{\\textcolor{#2F5BB7}{\\sin2\\theta_1}}$"
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Launch 1",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "2θ₁",
+       "unit": "°",
+       "lines": [
+        "2×15",
+        "30"
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "sin",
+       "angle": 30
+      },
+      "beats": 2
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Launch 2",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "2θ₂",
+       "unit": "°",
+       "lines": [
+        "2×45",
+        "90"
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "sin",
+       "angle": 90
+      },
+      "beats": 2
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "R_2/R_1",
+       "tokens": [
+        "S_2",
+        "/",
+        "S_1"
+       ],
+       "vars": [
+        {
+         "sym": "S_2",
+         "val": "1",
+         "c": 1
+        },
+        {
+         "sym": "S_1",
+         "val": "1/2",
+         "c": 0
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "frac_div",
+      "params": {
+       "n": "1",
+       "d": "1/2",
+       "lhs": "R_2/R_1"
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "R_2",
+       "tokens": [
+        "R_1",
+        "×",
+        "2"
+       ],
+       "vars": [
+        {
+         "sym": "R_1",
+         "val": "50",
+         "c": 0
+        }
+       ]
+      },
+      "beats": 1
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "R_2",
+       "unit": "m",
+       "lines": [
+        "50×2",
+        "100"
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "R₂ = 100 m"
+ },
+ "figure": {
+  "fig": "projectile",
+  "params": {
+   "v0": 20,
+   "theta": 15,
+   "mode": "plain",
+   "values": false
+  },
+  "caption": "Same speed, two launch angles."
+ }
+}

@@ -37,8 +37,27 @@ Block 2, calc_lines: the arithmetic written line by line. 2 to 6 lines, the FIRS
  - Keep π as the symbol π unless the question asks for a number. Do not round. Every line must have exactly the same value.
  - Put the unit of the find quantity in "unit". Write negatives in brackets: 3 × (−2).
 If a fraction is divided by a fraction, add a third block {{"tool":"frac_div","params":{{"n":"1","d":"1/2","lhs":"..."}}}} before the calc_lines that uses it."""
-CHECK = """Two answers to the same physics question. A: {a}   B: {b}
-Are they the same quantity (same value and same units, equivalent form, e.g. 20/10 = 2, 200 cm/s = 2 m/s, 12π = 37.7 within rounding)?
+WORK = """You write the working for ONE step of a physics solution as blocks for a drawing tool. Return ONLY JSON: {{"blocks":[{{"tool":"...","params":{{...}}}}, ...]}}
+
+Question: {question}
+Whole solution outline (for context only): {outline}
+THIS step is the one titled "{title}". Write the blocks for this step's goal ONLY; later steps are written separately, so do not do their work or repeat earlier steps.
+Step goal: {goal}
+Formula for this step: {latex}
+Variables you may use (never change a value): {variables}
+Results of earlier steps (use exactly these symbols and values; never invent a new symbol such as Q): {earlier}
+
+Blocks you may use, in the order that teaches best (usually formula first, then arithmetic):
+ formula_sub {{"lhs":"R2/R1","tokens":[...],"vars":[{{"sym":"S2","val":"1","c":1}},...]}}  - formula, then the same formula with values dropped in.
+   tokens: var names ("r", "r^2"), operators ("+","−","×","/"), plain numbers ("1/2"), {{"frac":[[...],[...]]}}, {{"sqrt":[...]}}. Constants (π) are vars. c = colour 0-4 of the variable.
+   Every letter in tokens must be a var. At most 8 vars.
+ calc_lines {{"lhs":"2θ₁","unit":"","lines":["2×15","30"]}}  - 2 to 6 lines; line 1 = numbers put in, each next line one step further, last = value. Numbers, π, + − × ÷ /, brackets, ^2..^4 only; every line has the same value.
+ frac_div {{"n":"1","d":"1/2","lhs":"R2/R1"}}  - a number over a fraction (or fraction over fraction), shown as flip and multiply.
+ trig_value {{"fn":"sin","angle":30}} or {{"fn":"acos","value":"0"}}  - the unit-circle reading of a standard-angle value (0, 30, 45, 60, 90 and multiples).
+Use only what the step needs. Do not round. Write negatives in brackets."""
+
+CHECK = """Two answers to the same physics question. A is the list of results from the worked solution (the last relevant one is its answer): {a}   B: {b}
+Does the working end in the same quantity as B (same value and same units, equivalent form, e.g. 20/10 = 2, 200 cm/s = 2 m/s, 12π = 37.7 within rounding)?
 Return ONLY JSON: {{"same":true|false,"reason":"<=15 words","display":"the neatest form to show"}}"""
 
 
@@ -79,11 +98,15 @@ def static_check(blocks, recipe):
     for b in blocks:
         if b["tool"] == "formula_sub":
             for v in b["params"].get("vars", []):
+                if not isinstance(v, dict) or "sym" not in v:
+                    errs.append("each var must be {sym, val, c}"); continue
+                if v["sym"] in by and v.get("c") is not None and v["c"] != by[v["sym"]]["colour"]:
+                    errs.append(f"{v['sym']} must have colour c={by[v['sym']]['colour']}")
                 if v["sym"] in by and by[v["sym"]]["val"] and str(by[v["sym"]]["val"]) != str(v["val"]):
                     errs.append(f"{v['sym']} must be {by[v['sym']]['val']}, not {v['val']}")
     for b in blocks:
         if b["tool"] == "formula_sub":
-            names = {v["sym"] for v in b["params"].get("vars", [])}
+            names = {v["sym"] for v in b["params"].get("vars", []) if isinstance(v, dict) and "sym" in v}
             def leaves(ts):
                 for t in ts:
                     if isinstance(t, dict):
@@ -119,30 +142,69 @@ def expand_calc(client, recipe, step):
     raise RuntimeError("expander gave up: " + err)
 
 
+def expand_work(client, recipe, step, earlier):
+    ids = step.get("variables") or [v["id"] for v in recipe["variables"] if v["role"] != "find"]
+    vs = [v for v in recipe["variables"] if v["id"] in ids]
+    outline = [f"{x.get('title') or x['kind']}: {x.get('goal', '')}" for x in recipe["steps"]]
+    prompt = WORK.format(question=recipe["question"], goal=step.get("goal", ""), outline=json.dumps(outline, ensure_ascii=False), title=step.get("title", ""), latex=step.get("formula", ""),
+                         variables=json.dumps([{k: v[k] for k in ("sym", "meaning", "val", "unit", "colour")} for v in vs], ensure_ascii=False), earlier=json.dumps(earlier, ensure_ascii=False))
+    err = ""
+    for a in range(TRIES):
+        out = call(client, prompt + (f"\n\nYour last answer was refused: {err}\nFix it." if err else ""))
+        blocks = out.get("blocks", [])
+        if not blocks:
+            err = "no blocks"; continue
+        res = node_validate(blocks)
+        bad = [f"block {i + 1} ({b.get('tool')}): {'; '.join(r['errors'])}" for i, (b, r) in enumerate(zip(blocks, res)) if r["errors"]] + static_check(blocks, recipe)
+        vals = [r["value"] for r in res if r["value"] and "value" in r["value"]]
+        gv = step.get("gives") or []
+        if len(gv) == 1 and gv[0].get("val") and vals and not bad and not any(b.get("tool") == "trig_value" for b in blocks) and str(vals[-1]["value"]) != str(gv[0]["val"]):
+            bad = [f"the working ends in {vals[-1]['value']} but the recipe says {gv[0]['sym']} = {gv[0]['val']}"]
+        if not bad:
+            return blocks, (vals[-1]["value"] if vals else None), a + 1
+        err = " | ".join(bad)
+    raise RuntimeError("expander gave up on " + step.get("title", "step") + ": " + err)
+
+
 def build(recipe, client):
-    col = {v["sym"]: HEX[v["colour"]] for v in recipe["variables"]}
-    vs = {v["id"]: v for v in recipe["variables"]}
-    steps, final = [], None
+    mk = lambda b: {"tool": "maths", "data": {"tool": b["tool"], "params": b["params"], "beats": beats(b)}}
+    fs = recipe.get("figure_steps", {})
+    withfig = lambda st, key: (st.update({"figure": {"params": fs[key]}}) if key in fs else None) or st
     given = [v for v in recipe["variables"] if v["role"] == "given"]
-    steps.append({"title": "Given", "blocks": [{"tool": "text", "data": {"lines": [
-        (f"[[{v['part']}|{v['sym']}]] " if v.get("part") else "") + "$\\textcolor{%s}{%s=%s\\ \\mathrm{%s}}$" % (HEX[v["colour"]], v["sym"], v["val"], v["unit"]) for v in given]}}]})
     find = [v for v in recipe["variables"] if v["role"] == "find"]
-    steps.append({"title": "Find", "blocks": [{"tool": "text", "data": {"lines": [r"$\textcolor{%s}{%s=\;?}$" % (HEX[v["colour"]], v["sym"]) for v in find]}}]})
-    meta = {}
-    for s in recipe["steps"]:
+    steps, results, known, meta = [], [], [], {"tries": []}
+    steps.append(withfig({"title": "Given", "blocks": [{"tool": "text", "data": {"lines": recipe.get("given_lines") or [
+        (f"[[{v['part']}|{v['sym']}]] " if v.get("part") else "") + "$\\textcolor{%s}{%s=%s\\ \\mathrm{%s}}$" % (HEX[v["colour"]], v["sym"], v["val"], v["unit"]) for v in given]}}]}, "given"))
+    steps.append(withfig({"title": "Find", "blocks": [{"tool": "text", "data": {"lines": recipe.get("find_lines") or [
+        (f"[[{v['part']}|{v['sym']}]] " if v.get("part") else "") + r"$\textcolor{%s}{%s=\;?}$" % (HEX[v["colour"]], v["sym"]) for v in find]}}]}, "find"))
+    for n, s in enumerate(recipe["steps"]):
+        key = s.get("figure_key") or f"step{n}"
+        extra = {"figure": {"params": s["figure"]}} if s.get("figure") else ({"figure": {"params": fs[key]}} if key in fs else {})
         if s["kind"] == "calculate":
-            blocks, final, tries = expand_calc(client, recipe, s)
-            meta["expander_tries"] = tries
-            mk = lambda b: {"tool": "maths", "data": {"tool": b["tool"], "params": b["params"], "beats": beats(b)}}
-            # the formula step IS the formula_sub block (formula, then values dropping in); the arithmetic follows under Calculate
-            steps.append({"title": "Formula", "blocks": [mk(blocks[0])]})
-            steps.append({"title": "Calculate", "blocks": [mk(b) for b in blocks[1:]]})
-    fv = find[0]
-    got = f"{fv['sym']} = {final} {fv['unit']}"
-    chk = call(client, CHECK.format(a=got, b=recipe["answer"]["text"]))
+            blocks, val, tries = expand_calc(client, recipe, s)
+            meta["tries"].append(tries); results.append({"step": "calculate", "value": val})
+            steps.append(dict({"title": "Formula", "blocks": [mk(blocks[0])]}, **extra))
+            steps.append(dict({"title": "Calculate", "blocks": [mk(b) for b in blocks[1:]]}, **extra))
+        elif s["kind"] == "work":
+            blocks, val, tries = expand_work(client, recipe, s, known)
+            meta["tries"].append(tries); results.append({"step": s.get("title"), "value": val})
+            for g in s.get("gives", []):
+                known.append({"sym": g["sym"], "meaning": g.get("meaning", ""), "val": g.get("val", val), "colour": g.get("colour", 0)})
+                if not any(v["sym"] == g["sym"] for v in recipe["variables"]):
+                    recipe["variables"].append({"id": g["sym"], "sym": g["sym"], "meaning": g.get("meaning", ""), "val": "", "unit": "", "role": "derived", "colour": g.get("colour", 0)})
+            steps.append(dict({"title": s.get("title", "Work"), "blocks": [mk(b) for b in blocks]}, **extra))
+        elif s["kind"] == "text":
+            steps.append(dict({"title": s.get("title", ""), "blocks": [{"tool": "text", "data": {"lines": s["lines"]}}]
+                               + ([mk(b) for b in s.get("blocks", [])]) + s.get("raw_blocks", [])}, **extra))
+            if s.get("result"):
+                results.append({"step": s.get("title"), "value": s["result"]})
+    chk = call(client, CHECK.format(a=json.dumps(results, ensure_ascii=False) + " for " + ", ".join(f"{v['sym']} ({v['meaning']}, {v['unit']})" for v in find), b=recipe["answer"]["text"]))
     meta["answer_check"] = chk
-    return {"schema": "qx-solution", "schema_version": "3.2", "question_id": recipe["qid"], "steps": steps,
-            "answer": {"text": chk.get("display") or recipe["answer"]["text"]}}, meta
+    spec = {"schema": "qx-solution", "schema_version": "3.2", "question_id": recipe["qid"], "steps": steps,
+            "answer": {"text": chk.get("display") or recipe["answer"]["text"]}}
+    if recipe.get("figure"):
+        spec["figure"] = recipe["figure"]
+    return spec, meta
 
 
 if __name__ == "__main__":
