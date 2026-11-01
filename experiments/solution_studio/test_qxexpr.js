@@ -3,7 +3,10 @@ const path = require('path');
 const X = require(path.join(__dirname, '..', '..', 'frontend', 'shared', 'qxexpr.js'));
 let pass = 0, fail = 0;
 const ok = (c, msg) => { if (c) pass++; else { fail++; console.log('FAIL', msg); } };
-const eq = (a, b, msg) => ok(a === b, `${msg}\n   got:  ${a}\n   want: ${b}`);
+// fractions are written \genfrac{}{}{bar}{0|1}{num + strut}{strut + den}; compare them in the short \dfrac / \frac form
+const short = t => typeof t !== "string" ? t : t.split(X.FRAC.under).join('').split(X.FRAC.over).join('')
+    .split(`\\genfrac{}{}{${X.FRAC.bar}}{0}`).join('\\dfrac').split(`\\genfrac{}{}{${X.FRAC.bar}}{1}`).join('\\frac');
+const eq = (a, b, msg) => ok(short(a) === b, `${msg}\n   got:  ${short(a)}\n   want: ${b}`);
 const near = (a, b, msg) => ok(Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b)), `${msg}: ${a} vs ${b}`);
 
 // --- p over q: the request that started this
@@ -100,6 +103,7 @@ for (const bad of ['(a+b', 'a +', '\\foo{x}', 'x^', '"abc', 'a $ b', '']) {
 {
     const r = X.chain([{ lhs: 'y', p: 'a + bc - c', q: 'cd - e' }], {});
     eq(r.rows[0].rhs, '\\dfrac{a + b c - c}{c d - e}', '{p, q} line');
+    ok(r.rows[0].rhs.includes('\\genfrac{}{}{0.08em}{0}') && r.rows[0].rhs.includes(X.FRAC.under) && r.rows[0].rhs.includes(X.FRAC.over), 'the bar is thicker and both sides keep clear of it');
 }
 
 console.log(`${pass} passed, ${fail} failed`);

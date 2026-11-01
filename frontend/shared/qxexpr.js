@@ -462,8 +462,9 @@
                     return `${side(unparen(n.n))}/${side(unparen(n.d))}`;
                 }
                 const inner = Object.assign({}, ctx, { depth: (ctx.depth || 0) + 1 });
-                const cmd = (ctx.depth || 0) <= 1 ? '\\dfrac' : '\\frac';   // two levels at full size: readable on a phone
-                return `${cmd}{${tex1(unparen(n.n), inner)}}{${tex1(unparen(n.d), inner)}}`;
+                // two levels at full size (readable on a phone); a thicker bar, and air between the bar and each side
+                const style = (ctx.depth || 0) <= 1 ? 0 : 1;
+                return `\\genfrac{}{}{${FRAC.bar}}{${style}}{${tex1(unparen(n.n), inner)}${FRAC.under}}{${FRAC.over}${tex1(unparen(n.d), inner)}}`;
             }
             case 'pow': {
                 const b = strip(n.b);
@@ -499,6 +500,10 @@
             default: throw new Error('cannot draw a ' + n.t);
         }
     }
+
+    // the look of a stacked fraction: bar thickness, and invisible struts that keep the numerator above and the
+    // denominator below the bar by at least this much (KaTeX's own default is a 0.04em bar with tight spacing)
+    const FRAC = { bar: '0.08em', under: '\\rule[-0.2em]{0pt}{0.2em}', over: '\\rule{0pt}{0.84em}' };
 
     function tagged(key, idx, body, isValue) {
         const safe = String(key).replace(/[^A-Za-z0-9_']/g, '').replace(/'/g, 'p');
@@ -769,5 +774,5 @@
     }
     const fmt = v => (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(4) : String(+v.toPrecision(6)));
 
-    return { parse, tex, frac, evaluate, substitute, markChanges, chain, key, plain, unitFactor, colourIndex, valueAst, clone, GREEK, FN };
+    return { FRAC, parse, tex, frac, evaluate, substitute, markChanges, chain, key, plain, unitFactor, colourIndex, valueAst, clone, GREEK, FN };
 });
