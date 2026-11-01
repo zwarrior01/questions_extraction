@@ -348,12 +348,17 @@
         function setStick() {
             const st = $('.stage', root);
             const bar = barBottom();
-            const top = wide() || !st || st.hidden ? bar + 32 : bar + st.offsetHeight + 10;
+            const steps = blocks.filter(b => b._units);
+            const tallest = () => Math.max(0, ...steps.map(b => { const k = $('.stick', b); return k ? k.offsetHeight : 0; }));
+            const topOf = () => wide() || !st || st.hidden ? bar + 32 : bar + st.offsetHeight + 10;
+            // a step that does not fit under the full-size question figure: shrink that figure to a strip first
+            root.classList.remove('tight');
+            if (!wide() && st && !st.hidden && tallest() > innerHeight - topOf() - 40) root.classList.add('tight');
+            const top = topOf();
             root.style.setProperty('--stick', top + 'px');
             root.style.setProperty('--bar', bar + 'px');
-            // theory: a step pins only if it fits under the top bar; a taller one scrolls normally
-            if (T) blocks.forEach(b => {
-                if (!b._units) return;
+            // a step pins only if it still fits; a taller one scrolls normally
+            steps.forEach(b => {
                 const free = $('.stick', b).offsetHeight > innerHeight - top - 40;
                 b.classList.toggle('free', free);
                 b._room.style.height = `${free ? 0 : (b._units.length - 1) * STEP_PX}px`;
