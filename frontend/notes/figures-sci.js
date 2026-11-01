@@ -1224,6 +1224,125 @@
         }
     });
 
+    /* ================================================================ calc_lines */
+    // A calculation written the way it is on paper: each line is the line above, worked one step further, and its value never
+    // changes. Every line is evaluated exactly (BigInt fractions) when the tool is validated, so a line that changed the answer is refused.
+    const gcdB = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a || 1n; };
+    const qMake = (n, d) => { if (d === 0n) throw new Error('division by zero'); if (d < 0n) { n = -n; d = -d; } const g = gcdB(n, d); return { n: n / g, d: d / g }; };
+    const qAdd = (a, b) => qMake(a.n * b.d + b.n * a.d, a.d * b.d), qMul = (a, b) => qMake(a.n * b.n, a.d * b.d);
+    const qNeg = a => ({ n: -a.n, d: a.d }), qInv = a => qMake(a.d, a.n);
+    function calcTokens(str) {
+        const out = [], src = String(str).replace(/\s+/g, ' ').trim(); let i = 0;
+        while (i < src.length) {
+            const c = src[i];
+            if (c === ' ') { i++; continue; }
+            const m = /^\d+(?:\.\d+)?/.exec(src.slice(i));
+            if (m) { out.push({ k: 'num', v: m[0] }); i += m[0].length; continue; }
+            if ('+()/'.includes(c)) { out.push({ k: c }); i++; continue; }
+            if (c === '-' || c === '−') { out.push({ k: '-' }); i++; continue; }
+            if (c === '×' || c === '*' || c === '·') { out.push({ k: '*' }); i++; continue; }
+            if (c === '÷') { out.push({ k: '÷' }); i++; continue; }
+            throw new Error(`"${c}" is not allowed in a calc line (numbers, + − × ÷ / and brackets only)`);
+        }
+        return out;
+    }
+    // grammar: expr = term {(+|-) term}; term = unary {(*|÷|implicit) unary}; unary = - unary | frac; frac = atom [/ atom]; atom = number | ( expr )
+    function calcParse(str) {
+        const t = calcTokens(str); let i = 0;
+        const peek = () => (i < t.length ? t[i].k : null);
+        const dec = v => { const [a, b = ''] = v.split('.'); return qMake(BigInt(a + b), 10n ** BigInt(b.length)); };
+        function expr() { let a = term(); const kids = [a];
+            while (peek() === '+' || peek() === '-') { const op = t[i++].k; const b = term(); kids.push({ t: 'op', op }, b); a = { t: 'bin', op, a, b, val: op === '+' ? qAdd(a.val, b.val) : qAdd(a.val, qNeg(b.val)) }; }
+            return kids.length === 1 ? kids[0] : { t: 'sum', kids, val: a.val }; }
+        function term() { let a = unary(); const kids = [a];
+            while (peek() === '*' || peek() === '÷' || peek() === '(') {
+                const op = peek() === '(' ? 'imp' : t[i++].k, b = unary();
+                kids.push({ t: 'op', op }, b); a = { t: 'bin', op, a, b, val: op === '÷' ? qMul(a.val, qInv(b.val)) : qMul(a.val, b.val) }; }
+            return kids.length === 1 ? kids[0] : { t: 'prod', kids, val: a.val }; }
+        function unary() { if (peek() === '-') { i++; const a = unary(); return { t: 'neg', a, val: qNeg(a.val) }; } return frac(); }
+        function frac() { const a = atom(); if (peek() === '/') { i++; const b = atom(); return { t: 'frac', a, b, val: qMul(a.val, qInv(b.val)) }; } return a; }
+        function atom() {
+            if (peek() === 'num') { const v = t[i++].v; return { t: 'num', v, val: dec(v) }; }
+            if (peek() === '(') { i++; const e = expr(); if (peek() !== ')') throw new Error('a bracket is not closed'); i++; return { t: 'par', a: e, val: e.val }; }
+            throw new Error(`unexpected ${peek() == null ? 'end of line' : '"' + peek() + '"'} in "${str}"`);
+        }
+        const e = expr(); if (i < t.length) throw new Error(`cannot read "${str}" after ${i} items`);
+        return e;
+    }
+    const qStr = q => (q.d === 1n ? q.n.toString() : q.n + '/' + q.d);
+    function calcNode(n, o, top) {
+        const col = o && o.color ? { color: o.color } : {};
+        switch (n.t) {
+            case 'num': return R.t(n.v, col);
+            case 'neg': return R.row([R.minus(col), R.gap(0.08), calcNode(n.a, o)], col);
+            case 'par': return top === 'frac' ? calcNode(n.a, o, 'in') : R.row([R.t('(', col), calcNode(n.a, o, 'in'), R.t(')', col)], col);
+            case 'frac': return R.frac(calcNode(n.a, o, 'frac'), calcNode(n.b, o, 'frac'), col);
+            case 'sum': case 'prod': return R.row(n.kids.map(k => (k.t !== 'op' ? calcNode(k, o) : k.op === 'imp' ? R.gap(0.1)
+                : R.row([R.gap(0.28), k.op === '-' ? R.minus(col) : R.t({ '+': '+', '*': '×', '÷': '÷' }[k.op], col), R.gap(0.28)], col))), col);
+        }
+        return R.t('?', col);
+    }
+    const CLH = 62, CLS = 28;
+    F.register('calc_lines', {
+        title: 'A calculation worked line by line, each line the one above worked one step further',
+        use_when: 'Any arithmetic in Class 11 and 12: substituting numbers, multiplying out, cancelling, adding or subtracting, dividing. The lines are written one under the other; each new line slides in from the one above with the changed line lit, and ends in a green answer box. Use it instead of a picture for adding, subtracting or multiplying. Numbers, + − × ÷ / and brackets only (fractions with /, nested fractions with brackets: 1/(1/2)). Every line must have the same value; the tool checks this exactly.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            lhs: { type: 'string', desc: 'what the first line equals, e.g. "A·B", "R₂", "cos θ"' },
+            lines: { type: 'array', required: true, desc: 'the working, first to last, e.g. ["1×1 + 1×(−1)", "1 − 1", "0"]; 2 to 6 lines' },
+            unit: { type: 'string', desc: 'a unit written after the last line, e.g. "m", "m/s"' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'lines, answer',
+        example: { lhs: 'A·B', lines: ['1×1 + 1×(−1)', '1 − 1', '0'] },
+        validate(p) {
+            if (!Array.isArray(p.lines) || p.lines.length < 2 || p.lines.length > 6) return ['lines must be a list of 2 to 6 lines'];
+            try {
+                const vals = p.lines.map(l => calcParse(l).val);
+                const bad = vals.findIndex(v => v.n !== vals[0].n || v.d !== vals[0].d);
+                if (bad > 0) return [`line ${bad + 1} ("${p.lines[bad]}") equals ${qStr(vals[bad])} but line 1 equals ${qStr(vals[0])}`];
+            } catch (x) { return [x.message]; }
+            return [];
+        },
+        animate: { param: 'at', end: p => 0.4 + (p.lines.length - 1) * 1.2 + 1.2, label: 't', scroll: true },
+        compute(p) { return { value: qStr(calcParse(p.lines[0]).val), lines: p.lines.length }; },
+        readout(p) { return [[p.lhs || 'value', qStr(calcParse(p.lines[0]).val) + (p.unit ? ' ' + p.unit : ''), 'good']]; },
+        render(p, id, label) {
+            const n = p.lines.length, W = 400, time = p.at == null ? 0.4 + (n - 1) * 1.2 + 1.2 : p.at;
+            const rows = p.lines.map(l => calcNode(calcParse(l), {})), eq = R.t('=', {});
+            const lhsN = p.lhs ? R.row([R.t(p.lhs, { color: C.ink }), R.gap(0.3)]) : null, w0 = lhsN ? R.measure(lhsN, CLS).w : 0;
+            const eqW = R.measure(R.row([eq, R.gap(0.3)]), CLS).w, unitN = p.unit ? R.row([R.gap(0.3), R.t(p.unit, { color: RESC })]) : null;
+            const widest = Math.max(...rows.map((r, i) => w0 + eqW + R.measure(r, CLS).w + (i === n - 1 && unitN ? R.measure(unitN, CLS).w : 0)));
+            const k = widest > 360 ? 360 / widest : 1, s = CLS * k, ox = Math.max(18, (W - widest * k) / 2);
+            const GAP = 16, M = rows.map(r => R.measure(r, s)), pad = 8;
+            const ys = []; let yy = 22;
+            M.forEach((m, i) => { yy += Math.max(m.up, 0.74 * s) + pad; ys.push(yy); yy += Math.max(m.dn, 0.2 * s) + pad + GAP; });
+            const H = Math.round(yy - GAP + 18);
+            let body = '';
+            for (let i = 0; i < n; i++) {
+                const t0 = 0.4 + (i - 1) * 1.2, a = i === 0 ? ph(time, 0, 0.5) : ph(time, t0 + 0.2, t0 + 0.9), e = ease(a);
+                if (!a) continue;
+                const last = i === n - 1, yFinal = ys[i], y = i === 0 ? yFinal : lerp(ys[i - 1] + (yFinal - ys[i - 1]) * 0.25, yFinal, e);
+                const nextA = i < n - 1 ? ph(time, 0.4 + i * 1.2 + 0.2, 0.4 + i * 1.2 + 0.9) : 0;
+                const dim = 1 - 0.45 * nextA, lit = i === 0 ? 0 : clamp(1.1 - a, 0, 1) * 0.9;
+                const colr = last && a >= 1 ? RESC : NUMC, top = y - Math.max(M[i].up, 0.74 * s) - pad, bh = Math.max(M[i].up, 0.74 * s) + Math.max(M[i].dn, 0.2 * s) + 2 * pad;
+                let g = '';
+                if (lit > 0.02) g += rect(ox - 8, top, widest * k + 16, bh, '#FFF1C9', 'none', 0, ' rx="8" opacity="' + num(lit, 2) + '"');
+                if (last && a >= 1) g += rect(ox - 8, top, widest * k + 16, bh, '#E5F5EC', RESC, 1.4, ' rx="8"');
+                let x = ox;
+                if (lhsN && i === 0) g += R.draw(lhsN, x, y, s, C.ink, 1).svg;
+                x = ox + w0 * k;
+                g += R.draw(R.row([eq, R.gap(0.3)]), x, y, s, C.ink, 1).svg;
+                x += eqW * k;
+                const rowN = calcNode(calcParse(p.lines[i]), { color: colr });
+                g += R.draw(rowN, x, y, s, colr, 1).svg;
+                if (last && unitN) g += R.draw(unitN, x + R.measure(rowN, s).w, y, s, RESC, 1).svg;
+                body += sciPart(id, last ? 'answer' : 'lines', g, ` opacity="${num(a * dim, 3)}"`);
+            }
+            return sciWrap(id, W, H, rect(1, 1, 398, H - 2, 'none', C.faint, 1.5, ' rx="12"') + body, label || 'Working');
+        }
+    });
+
     F.sci = { dec, decStr, addD, subD, mulD, divD, shiftD, normSci, parseSci, sciPlan, colPlan, sqrtPlan, writePlan, R };
     F.mathtext = R;   // fractions, roots and powers for any tool: see the note above R
     if (typeof module !== 'undefined' && module.exports) module.exports = F;

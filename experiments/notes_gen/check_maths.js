@@ -673,5 +673,17 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(F.validate('formula_sub', { tokens: ['x', '+', '1'], vars: [{ sym: 'x', val: '2' }, { sym: 'x', val: '3' }] }).length > 0, 'formula_sub: a symbol listed twice is rejected');
 }
 
+// calc_lines: a calculation worked line by line; every line must keep the value of the first (exact rationals)
+{
+    const good = [{ lhs: 'A·B', lines: ['1×1 + 1×(−1)', '1 − 1', '0'] }, { lhs: 'R₂', unit: 'm', lines: ['50 × 1/(1/2)', '50 × 2', '100'] },
+        { lines: ['(3/4) + (1/4)', '4/4', '1'] }, { lines: ['2.5 × 60', '150'] }, { lines: ['−3 × (−4)', '12'] }, { lines: ['(1)(−1) + 2', '1'] }];
+    good.forEach((c, i) => { ok(F.validate('calc_lines', c).length === 0, `calc_lines good case ${i} validates: ${F.validate('calc_lines', c)}`); frames('calc_lines', c, 4 + 1.2 * c.lines.length, `calc_lines ${i}`); });
+    const bad = [{ lines: ['1+1', '3'] }, { lines: ['1/0', '1'] }, { lines: ['2x', '2'] }, { lines: ['1'] }, { lines: ['(1+1', '2'] }, { lines: ['2×(−1)', '2'] }];
+    bad.forEach((c, i) => ok(F.validate('calc_lines', c).length > 0, `calc_lines bad case ${i} is refused`));
+    ok(F.families.calc_lines.animate.scroll === true, 'calc_lines: keeps scroll animation');
+    const draw = at => F.render('calc_lines', Object.assign({}, good[0], { at }), { id: 't' });
+    ok(!draw(0.2).includes('data-figpart="t:answer"') && draw(9).includes('data-figpart="t:answer"'), 'calc_lines: the answer box comes last');
+}
+
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
