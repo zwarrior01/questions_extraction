@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraction Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../shared/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="studio.css">
+<style>
+  .lab { max-width: 760px; margin: 0 auto; padding-block: 20px 64px; display: grid; gap: 16px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+  .tabs { display: flex; gap: 6px; }
+  .tabs button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 14px; cursor: pointer; font-size: 14px; }
+  .tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .field label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .field input { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; background: var(--surface); color: var(--ink);
+    font: 500 16px 'Noto Sans Mono', ui-monospace, monospace; }
+  .field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .pq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pq .over { height: 2px; background: var(--ink); border-radius: 2px; margin-inline: 10%; }
+  .out { min-height: 120px; display: grid; place-items: center; overflow-x: auto; background: var(--paper); border-radius: 12px; border: 1px solid var(--line); padding: 14px; }
+  .out .katex { font-size: 1.5em; }
+  .err { color: var(--bad); background: var(--bad-soft); border-radius: 10px; padding: 8px 12px; font-size: 14px; margin: 0; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .examples button { border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: 500 13px 'Noto Sans Mono', ui-monospace, monospace; color: var(--ink); }
+  .texline { font: 12px 'Noto Sans Mono', ui-monospace, monospace; color: var(--muted); overflow-x: auto; white-space: nowrap; margin: 0; }
+  .hint { color: var(--muted); font-size: 14px; margin: 0; }
+  .rules { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+  .rules code { font-family: 'Noto Sans Mono', ui-monospace, monospace; color: var(--ink); background: var(--soft); border-radius: 4px; padding: 0 4px; }
+  @media (prefers-reduced-motion: no-preference) { .out.pop .katex { animation: rowIn .35s ease both; } }
+</style>
+<script defer src="../shared/vendor/katex/katex.min.js"></script>
+<script defer src="../shared/qxexpr.js"></script>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="index.html"><i aria-hidden="true">∑</i>Fraction Lab</a>
+  <a class="fold" style="margin-left:auto;display:grid;place-items:center;text-decoration:none" href="index.html">Solutions</a>
+</div></header>
+<main class="lab">
+  <section class="panel" aria-labelledby="h">
+    <h1 id="h" style="margin:0">Any expression over any expression</h1>
+    <p class="hint">Type the top (p) and the bottom (q) as plain text. The bar is drawn as wide as the wider side, and brackets you put around a whole side are dropped.</p>
+    <div class="tabs" role="group" aria-label="Input mode">
+      <button type="button" id="modePQ" aria-pressed="true">p over q</button>
+      <button type="button" id="modeX" aria-pressed="false">Whole expression</button>
+    </div>
+    <div id="pqBox" class="pq">
+      <div class="field"><label for="lhs">Left side (optional)</label><input id="lhs" autocomplete="off" spellcheck="false" value="y"></div>
+      <div class="field"><label for="p">p: numerator</label><input id="p" autocomplete="off" spellcheck="false" value="a + bc - c"></div>
+      <div class="over" aria-hidden="true"></div>
+      <div class="field"><label for="q">q: denominator</label><input id="q" autocomplete="off" spellcheck="false" value="cd - e"></div>
+    </div>
+    <div id="xBox" class="field" hidden><label for="x">Expression</label><input id="x" autocomplete="off" spellcheck="false" value="x = (-b ± √(b^2 - 4ac))/(2a)"></div>
+    <div class="field"><label for="vals">Values (optional): put the numbers in and work it out</label><input id="vals" autocomplete="off" spellcheck="false" value="a = 4, b = 3, c = 2, d = 5, e = 6"></div>
+    <div class="examples" aria-label="Examples" id="ex"></div>
+  </section>
+
+  <section class="panel" aria-label="Result">
+    <div class="out" id="out" aria-live="polite"></div>
+    <div class="work" id="steps"></div>
+    <p class="err" id="err" hidden></p>
+    <p class="texline" id="tex"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="r">
+    <h2 id="r" style="margin:0;font:650 17px var(--font-head)">How to write it</h2>
+    <ul class="rules">
+      <li><code>a/bc</code> puts <em>bc</em> underneath. A space ends the bottom: <code>1/2 mv^2</code> is ½·mv².</li>
+      <li><code>×</code> splits first: <code>5/4 × 8/5</code> is two fractions multiplied.</li>
+      <li>Powers <code>x^2</code>, <code>10^-3</code>, <code>x^{n+1}</code>; subscripts <code>v_1</code>, <code>v_max</code>; also R₂, x².</li>
+      <li><code>√(…)</code> or <code>sqrt(…)</code>, <code>|A|</code>, <code>30°</code>, <code>sin 2θ</code>, greek as <code>θ</code> or <code>theta</code>.</li>
+      <li>Words and units go in quotes: <code>9.8 "m s^-2"</code>. A fraction inside a fraction: <code>(3/4 + 1/2)/(5/8)</code>.</li>
+    </ul>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const X = window.QXExpr, K = window.katex, $ = id => document.getElementById(id);
+  const KO = d => ({ displayMode: d, throwOnError: true, strict: 'ignore', trust: c => c.command === '\\htmlClass' || c.command === '\\htmlData' });
+  const EXAMPLES = [
+    { p: 'a', q: 'b', lhs: '', vals: 'a = 3, b = 4' },
+    { p: 'a + bc - c', q: 'cd - e', lhs: 'y', vals: 'a = 4, b = 3, c = 2, d = 5, e = 6' },
+    { p: 'u^2 sin 2θ', q: 'g', lhs: 'R', vals: 'u = 20, θ = 15°, g = 10' },
+    { p: 'm_1 v_1 + m_2 v_2', q: 'm_1 + m_2', lhs: 'v', vals: 'm_1 = 2, v_1 = 3, m_2 = 4, v_2 = 6' },
+    { p: '3/4 + 1/2', q: '5/8', lhs: '', vals: '' },
+    { p: 'sin 90°', q: 'sin 30°', lhs: 'R_2/R_1', vals: '' },
+    { x: 'x = (-b ± √(b^2 - 4ac))/(2a)', vals: '' },
+    { x: 'n = (5.85 "g")/(58.5 "g mol^-1")', vals: '' }
+  ];
+  let mode = 'pq';
+  $('ex').innerHTML = EXAMPLES.map((e, i) => `<button type="button" data-i="${i}">${(e.x || `(${e.p})/(${e.q})`).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</button>`).join('');
+  $('ex').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const e = EXAMPLES[+b.dataset.i];
+    setMode(e.x ? 'x' : 'pq');
+    if (e.x) $('x').value = e.x; else { $('p').value = e.p; $('q').value = e.q; $('lhs').value = e.lhs; }
+    $('vals').value = e.vals; draw(true);
+  });
+  function setMode(m) {
+    mode = m; $('modePQ').setAttribute('aria-pressed', m === 'pq'); $('modeX').setAttribute('aria-pressed', m === 'x');
+    $('pqBox').hidden = m !== 'pq'; $('xBox').hidden = m !== 'x';
+  }
+  $('modePQ').onclick = () => { setMode('pq'); draw(true); };
+  $('modeX').onclick = () => { setMode('x'); draw(true); };
+  function parseVals(s) {   // "a = 4, θ = 15°" -> {a: {value: '4'}, theta: {value: '15°'}}
+    const out = {};
+    s.split(/[,;]/).map(t => t.trim()).filter(Boolean).forEach(t => {
+      const m = /^(.+?)=(.+)$/.exec(t);
+      if (!m) throw new Error(`"${t}" should look like a = 4`);
+      out[X.key(m[1].trim())] = { value: m[2].trim() };
+    });
+    return out;
+  }
+  function draw(pop) {
+    $('err').hidden = true; $('steps').innerHTML = '';
+    try {
+      const Q = parseVals($('vals').value);
+      const colours = X.colourIndex(Q);
+      let first;
+      if (mode === 'pq') {
+        if (!$('p').value.trim() || !$('q').value.trim()) throw new Error('Type something for both p and q.');
+        first = $('lhs').value.trim() ? { lhs: $('lhs').value, p: $('p').value, q: $('q').value } : { p: $('p').value, q: $('q').value };
+      } else first = $('x').value;
+      const lines = [first];
+      const hasVals = Object.keys(Q).length > 0;
+      if (hasVals) lines.push({ sub: true });
+      const r = X.chain(lines, Q, { q: colours });
+      const row = r.rows[0];
+      const top = (row.lhs ? `${row.lhs} ${row.op} ` : '') + row.rhs;
+      $('out').innerHTML = K.renderToString(top, KO(true));
+      $('tex').textContent = top.replace(/\\htmlData\{[^}]*\}\{\\htmlClass\{[^}]*\}\{([^{}]*)\}\}/g, '$1');
+      if (hasVals) {
+        const v = r.value;
+        const rows = r.rows.slice(1).map(x => ({ op: x.op, rhs: x.rhs }));
+        if (v != null && isFinite(v)) rows.push({ op: Number.isInteger(+v.toPrecision(10)) ? '=' : '\\approx', rhs: String(+v.toPrecision(4)) });
+        $('steps').innerHTML = rows.map((x, i) => `<div class="row" style="--i:${i}"><div class="lhs"></div><div class="op">${K.renderToString(x.op, KO(false))}</div><div class="rhs">${K.renderToString(x.rhs, KO(false))}</div></div>`).join('');
+      }
+      if (pop) { $('out').classList.remove('pop'); void $('out').offsetWidth; $('out').classList.add('pop'); }
+    } catch (e) {
+      $('err').textContent = e.message.replace(/^./, c => c.toUpperCase()); $('err').hidden = false;
+    }
+  }
+  ['p', 'q', 'lhs', 'x', 'vals'].forEach(id => $(id).addEventListener('input', () => draw(false)));
+  draw(true);
+});
+</script>
+</body>
+</html>
