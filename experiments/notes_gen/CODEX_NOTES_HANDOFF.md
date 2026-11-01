@@ -160,6 +160,7 @@ https://claude.ai/artifact/Q9PG1uL33oKiwcG5xtt34w.
 | `square_root` | √n squeezed between two squares, digit by digit (`{"n": "19.6", "places": 2}`); a square as an area is `multiply_model` (or `mistake` with case `square_sum`) |
 | `trig_value` | Exact special-angle `sin`, `cos`, `tan` and inverse `asin`, `acos`, `atan`: `{"fn":"sin","angle":30}` or `{"fn":"asin","value":"1/2"}`. Only exact special-angle values; `tan` at 90°/270° is undefined and refused. |
 | `math_expr` | A fraction, root or power drawn correctly: `{"expr":"-sqrt2/2","label":"cos 135° ="}`, `{"expr":"1/sqrt3"}`, `{"expr":"10^-3"}`. Use it whenever a figure must show p/q or a surd; never type `sqrt2/2` as plain text |
+| `formula_sub` | A formula, then the same formula with the given values put in, colour-matched: `{"lhs":"A·B","tokens":["A_x","B_x","+","A_y","B_y"],"vars":[{"sym":"A_x","val":"1","c":0},{"sym":"B_x","val":"1","c":1}, ...]}`. `_` makes a subscript, negative values get brackets, `c` picks the colour (0 blue, 1 amber, 2 purple, 3 red, 4 green; colour by quantity, e.g. all of A blue, all of B amber). **Every step that uses a formula starts with this: formula first, then the values put in, then the arithmetic with the next maths block.** It replaces a sentence like "multiply matching components" |
 | `unit_convert` | Unit-factor chains and cancellations in length, time (year = 365 days), speed, mass and energy: `{"value":"36","from":"km/h","to":"m/s"}`. Nonterminating answers remain exact fractions. |
 
 Rules for maths figures:

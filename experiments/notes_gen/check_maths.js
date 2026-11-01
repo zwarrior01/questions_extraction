@@ -652,5 +652,26 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     }
 }
 
+// formula_sub: formula first, then the same formula with the values put in (colour-matched, values drop in one by one)
+{
+    const fam = F.families.formula_sub;
+    const dot = { lhs: 'A·B', title: 'Scalar product from components', tokens: ['A_x', 'B_x', '+', 'A_y', 'B_y'],
+        vars: [{ sym: 'A_x', val: '1' }, { sym: 'B_x', val: '1' }, { sym: 'A_y', val: '1' }, { sym: 'B_y', val: '-1' }] };
+    const cases = [dot,
+        { lhs: 'v', tokens: ['u', '+', 'a', 't'], vars: [{ sym: 'u', val: '2' }, { sym: 'a', val: '-1.5' }, { sym: 't', val: '4' }] },
+        { lhs: 'cos θ', tokens: ['A_x', 'B_x', '/', 'AB'], vars: [{ sym: 'A_x', val: 'sqrt2/2' }, { sym: 'B_x', val: '3/4' }, { sym: 'AB', val: '5' }] }];
+    cases.forEach((c, i) => { ok(F.validate('formula_sub', c).length === 0, `formula_sub case ${i} validates`); frames('formula_sub', c, 4, `formula_sub ${i}`); });
+    ok(fam.animate.param === 'at' && fam.animate.scroll === true, 'formula_sub: keeps scroll animation');
+    const draw = at => F.render('formula_sub', Object.assign({}, dot, { at }), { id: 't' });
+    const texts = svg => (svg.match(/>([^<]+)<\/text>/g) || []).join('');
+    ok(texts(draw(0.9)).includes('x') && !texts(draw(0.9)).includes('>(</text>'), 'formula_sub: values are not shown before they drop');
+    ok(texts(draw(4.9)).includes('>(</text>') && !texts(draw(0.9)).includes('>(</text>'), 'formula_sub: a negative value is bracketed once it has dropped');
+    const colours = svg => new Set((svg.match(/fill:(#[0-9A-Fa-f]{6})/g) || []));
+    ok(colours(draw(4.9)).size >= 3, 'formula_sub: symbols are colour-coded');
+    ok(F.validate('formula_sub', { tokens: ['x'], vars: [{ sym: 'y', val: '1' }] }).length > 0, 'formula_sub: an unused var is rejected');
+    ok(F.validate('formula_sub', { tokens: ['x'], vars: [{ sym: 'x', val: 'abc' }] }).length > 0, 'formula_sub: a bad value is rejected');
+    ok(F.validate('formula_sub', { tokens: ['x', '+', '1'], vars: [{ sym: 'x', val: '2' }, { sym: 'x', val: '3' }] }).length > 0, 'formula_sub: a symbol listed twice is rejected');
+}
+
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

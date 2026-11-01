@@ -594,6 +594,7 @@
         frac: (n, d, o = {}) => ({ k: 'f', n, d, o }),
         sqrt: (x, o = {}) => ({ k: 'r', x, o }),
         sup: (b, e, o = {}) => ({ k: 's', b, e, o }),
+        sub: (b, e, o = {}) => ({ k: 'b', b, e, o }),
         row: (xs, o = {}) => ({ k: 'row', xs, o }),
         gap: w => ({ k: 'g', w }),
         minus: (o = {}) => ({ k: 'm', o })
@@ -618,6 +619,7 @@
             case 'f': { const g = rFracGeo(n, s); return { w: g.w, up: g.ax + g.g + g.a.dn + g.a.up, dn: g.b.up + g.b.dn + g.g - g.ax }; }
             case 'r': { const m = R.measure(n.x, s); return { w: m.w + 0.8 * s, up: m.up + 0.22 * s, dn: m.dn }; }
             case 's': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: Math.max(a.up, 0.42 * s + e.up), dn: a.dn }; }
+            case 'b': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: a.up, dn: Math.max(a.dn, 0.2 * s + e.dn) }; }
         }
         return { w: 0, up: 0, dn: 0 };
     };
@@ -638,6 +640,8 @@
                 const path = `M${num(x + 0.04 * s, 1)} ${num(y - 0.32 * s, 1)} L${num(x + 0.17 * s, 1)} ${num(y - 0.42 * s, 1)} L${num(x + 0.38 * s, 1)} ${num(y + 0.08 * s, 1)} L${num(x + 0.66 * s, 1)} ${num(top, 1)} H${num(x1, 1)}`;
                 return { svg: `<path d="${path}" fill="none" stroke="${col}" stroke-width="${num(sw, 2)}" stroke-linejoin="round" stroke-linecap="round" opacity="${num(o, 2)}"/>` + r.svg, w: m.w + 0.8 * s }; }
             case 's': { const a = R.draw(n.b, x, y, s, col, o), e = R.draw(n.e, x + a.w + 0.04 * s, y - 0.42 * s, s * 0.62, col, o);
+                return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
+            case 'b': { const a = R.draw(n.b, x, y, s, col, o), e = R.draw(n.e, x + a.w + 0.04 * s, y + 0.2 * s, s * 0.62, col, o);
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
         }
         return { svg: '', w: 0 };
@@ -1123,6 +1127,100 @@
             const all = lead ? R.row([lead, node]) : node, m = R.measure(all, size), W = 400, H = Math.round(m.up + m.dn + 44);
             const x = Math.max(12, (W - m.w) / 2), body = sciPart(id, 'expression', R.draw(all, x, 22 + m.up, size, NUMC, 1).svg);
             return sciWrap(id, W, H, body, label || String(p.expr));
+        }
+    });
+
+    /* ================================================================ formula_sub */
+    // A formula written once, then the same formula with the given values put in. Each symbol has its own colour and
+    // its value keeps that colour, so the eye can follow it: the value drops from the symbol into its place in the second line.
+    const FCOL = [NUMC, POWC, PURC, BADC, RESC];
+    function formulaPlan(p) {
+        const vars = p.vars.map((v, i) => ({ sym: String(v.sym), val: String(v.val), c: v.c != null ? v.c : i % FCOL.length }));
+        const by = {}; vars.forEach(v => { by[v.sym] = v; });
+        const toks = p.tokens.map(t => (by[t] ? { sym: by[t] } : { op: String(t) }));
+        return { vars, toks, lhs: p.lhs == null ? '' : String(p.lhs) };
+    }
+    const symNode = (sym, color) => { const m = /^([A-Za-zα-ωΑ-Ω]+)_(\w+)$/.exec(sym); return m ? R.sub(R.t(m[1], { color }), R.t(m[2], { color }), { color }) : R.t(sym, { color }); };
+    const valNode = (val, color) => (/^[-−]/.test(val) ? R.row([R.t('(', { color }), R.exact(val, { color }), R.t(')', { color })]) : R.exact(val, { color }));
+    const FSZ = 26;
+    function formulaRows(plan) {
+        const mk = second => {
+            const nodes = [], marks = [];
+            if (plan.lhs) nodes.push(R.t(plan.lhs + ' =', { color: C.ink }), R.gap(0.3));
+            let prevSym = false;
+            plan.toks.forEach((t, i) => {
+                if (t.sym) {
+                    if (prevSym) nodes.push(second ? R.row([R.gap(0.2), R.t('×', { color: C.pencil }), R.gap(0.2)]) : R.gap(0.1));
+                    marks.push({ i, at: nodes.length });
+                    nodes.push(second ? valNode(t.sym.val, FCOL[t.sym.c]) : symNode(t.sym.sym, FCOL[t.sym.c]));
+                    prevSym = true;
+                } else {
+                    nodes.push(R.gap(0.3), R.t(t.op, { color: C.ink }), R.gap(0.3)); prevSym = false;
+                }
+            });
+            let x = 0; const xs = nodes.map(n => { const m = R.measure(n, FSZ); const r = { x, w: m.w }; x += m.w; return r; });
+            return { nodes, marks, xs, w: x };
+        };
+        return [mk(false), mk(true)];
+    }
+    F.register('formula_sub', {
+        title: 'A formula, then the same formula with the given values put in (colour-matched)',
+        use_when: 'Whenever a step uses a formula: show the formula first, then put the numbers in. Each symbol has its own colour and its value keeps that colour as it drops into place, so no sentence is needed to say which number went where. Do the arithmetic after it with the other maths tools.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            lhs: { type: 'string', desc: 'left side, e.g. "A·B", "v", "F"' },
+            tokens: { type: 'array', required: true, desc: 'the right side in order; a symbol that is in vars, or an operator such as "+", "−", "×", "/". Two symbols side by side are a product' },
+            vars: { type: 'array', required: true, desc: 'each symbol with its value: {sym:"A_x", val:"1"}; "_" makes a subscript; a value may be -sqrt2/2, 3/4 or 2.5; negative values go in brackets. Optional c picks the colour (0 blue, 1 amber, 2 purple, 3 red, 4 green)' },
+            title: { type: 'string', desc: 'a short heading, e.g. "Scalar product from components"' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'formula, values',
+        example: { lhs: 'A·B', title: 'Scalar product from components', tokens: ['A_x', 'B_x', '+', 'A_y', 'B_y'], vars: [{ sym: 'A_x', val: '1' }, { sym: 'B_x', val: '1' }, { sym: 'A_y', val: '1' }, { sym: 'B_y', val: '-1' }] },
+        validate(p) {
+            const e = [];
+            if (!Array.isArray(p.tokens) || !p.tokens.length || p.tokens.length > 12) e.push('tokens must be a list of 1 to 12 items');
+            if (!Array.isArray(p.vars) || !p.vars.length || p.vars.length > 8) return e.concat('vars must be a list of 1 to 8 symbols');
+            p.vars.forEach(v => {
+                if (!v || typeof v.sym !== 'string' || !/^[A-Za-zα-ωΑ-Ω]+(?:_\w+)?$/.test(v.sym)) e.push('each var needs a sym like "v", "A_x" or "θ"');
+                else if (typeof v.val !== 'string' && typeof v.val !== 'number') e.push(`${v.sym} needs a val`);
+                else if (!/^[-−]?(?:sqrt\d+|√\d+|[0-9.]+)(?:\^-?\d+)?(?:\/(?:sqrt\d+|√\d+|[0-9.]+))?$/.test(String(v.val).replace(/\s+/g, ''))) e.push(`${v.sym}: val "${v.val}" is not a number, fraction or root`);
+                if (v && v.c != null && !(v.c >= 0 && v.c <= 4)) e.push('c must be 0 to 4');
+            });
+            if (!e.length) {
+                const names = new Set(p.vars.map(v => v.sym));
+                if (names.size !== p.vars.length) e.push('a symbol is listed twice');
+                if (!p.tokens.some(t => names.has(t))) e.push('no token is one of the vars');
+                p.vars.forEach(v => { if (!p.tokens.includes(v.sym)) e.push(`${v.sym} is never used in tokens`); });
+            }
+            return e;
+        },
+        animate: { param: 'at', end: p => 1.2 + p.tokens.filter(t => p.vars.some(v => v.sym === t)).length * 0.5 + 0.6, label: 't', scroll: true },
+        compute(p) { const pl = formulaPlan(p); return { symbols: pl.vars.length, values: pl.vars.map(v => v.sym + '=' + v.val) }; },
+        readout(p) { return p.vars.map(v => [v.sym, String(v.val), 'good']); },
+        render(p, id, label) {
+            const plan = formulaPlan(p), [r1, r2] = formulaRows(plan), W = 400, n = r1.marks.length;
+            const time = p.at == null ? 1.2 + n * 0.5 + 0.6 : p.at;
+            const wide = Math.max(r1.w, r2.w), size = wide > 372 ? FSZ * 372 / wide : FSZ;   // a long formula is set smaller, never cut off
+            const k = size / FSZ, y1 = 98, y2 = 196, ox = Math.max(14, (W - wide * k) / 2);
+            let body = '';
+            if (p.title) body += sciPart(id, 'formula', sciSlot(18, 30, p.title, 364, { size: 17, weight: 700, color: C.ink }));
+            body += sciPart(id, 'formula', sciSlot(18, 64, 'Formula', 150, { size: 14, color: C.pencil }));
+            let f1 = ''; r1.nodes.forEach((nd, i) => { f1 += R.draw(nd, ox + r1.xs[i].x * k, y1, size, C.ink, 1).svg; });
+            body += sciPart(id, 'formula', f1, op2(ph(time, 0, 0.8)));
+            body += sciPart(id, 'values', sciSlot(18, 162, 'Put in the values', 200, { size: 14, color: C.pencil }), op2(ph(time, 0.9, 1.3)));
+            // the fixed parts of line two (left side, operators) come in with the heading; each value drops in on its own beat
+            const marked = new Set(r2.marks.map(m => m.at)); let f2 = '';
+            r2.nodes.forEach((nd, i) => { if (!marked.has(i)) f2 += R.draw(nd, ox + r2.xs[i].x * k, y2, size, C.ink, 1).svg; });
+            body += sciPart(id, 'values', f2, op2(ph(time, 0.9, 1.3)));
+            r2.marks.forEach((m, j) => {
+                const t0 = 1.2 + j * 0.5, a = ph(time, t0, t0 + 0.5), e = ease(a), m1 = r1.marks[j];
+                if (!a) return;
+                const dx = (ox + r1.xs[m1.at].x * k) - (ox + r2.xs[m.at].x * k), dy = y1 - y2;
+                const col = FCOL[plan.toks[m.i].sym.c];
+                body += sciPart(id, 'values', R.draw(r2.nodes[m.at], ox + r2.xs[m.at].x * k, y2, size, col, 1).svg,
+                    ` opacity="${num(Math.min(1, a * 2), 2)}" transform="translate(${num(dx * (1 - e), 2)} ${num(dy * (1 - e), 2)})"`);
+            });
+            return sciWrap(id, W, 232, rect(1, 1, 398, 230, 'none', C.faint, 1.5, ' rx="12"') + body, label || (p.title || 'Formula and values'));
         }
     });
 
