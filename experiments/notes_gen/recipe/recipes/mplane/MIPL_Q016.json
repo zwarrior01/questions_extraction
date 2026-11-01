@@ -1,0 +1,78 @@
+{
+  "qid": "MIPL_Q016",
+  "kind": "numerical",
+  "question": "A cyclist starts from centre O of a circular park of radius 1km and moves along the path OPRQO as shown Fig. 4.3. If he maintains constant speed of $10\\mathrm{ms}^{-1}$, what is his acceleration at point R in magnitude and direction?",
+  "figure": {
+    "fig": "circular_motion",
+    "params": {
+      "R": 1000,
+      "v": 10,
+      "full": true,
+      "dtheta": 0
+    },
+    "caption": "At R, acceleration is radially inward, toward O."
+  },
+  "variables": [
+    {
+      "id": "r",
+      "sym": "R",
+      "meaning": "park radius",
+      "val": "1000",
+      "unit": "m",
+      "role": "given",
+      "colour": 1,
+      "part": "r"
+    },
+    {
+      "id": "spd",
+      "sym": "v",
+      "meaning": "cyclist speed",
+      "val": "10",
+      "unit": "m/s",
+      "role": "given",
+      "colour": 0,
+      "part": "v"
+    },
+    {
+      "id": "ac",
+      "sym": "a_c",
+      "meaning": "centripetal acceleration",
+      "val": "",
+      "unit": "m/s²",
+      "role": "find",
+      "colour": 4,
+      "part": "a"
+    }
+  ],
+  "given_lines": [
+    "[[circle|Circular park]], $\\textcolor{#B7791F}{R=1000\\,\\mathrm m}$.",
+    "[[v|Cyclist]] $\\textcolor{#2F5BB7}{v=10\\,\\mathrm{m/s}}$."
+  ],
+  "find_lines": [
+    "[[a|Acceleration]] at R: magnitude and direction."
+  ],
+  "steps": [
+    {
+      "kind": "formula",
+      "latex": "a_c=\\frac{v^{2}}{R}",
+      "why": "centripetal acceleration"
+    },
+    {
+      "kind": "calculate",
+      "from": "ac"
+    },
+    {
+      "kind": "text",
+      "title": "Direction",
+      "lines": [
+        "[[a|Acceleration]] points towards centre O."
+      ],
+      "figure": {
+        "dtheta": 0
+      }
+    }
+  ],
+  "answer": {
+    "text": "0.10 m/s² toward O (the circle's centre)"
+  }
+}
