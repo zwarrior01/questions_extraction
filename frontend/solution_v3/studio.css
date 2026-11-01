@@ -141,14 +141,35 @@ h1 { margin: 0 0 10px; font: 700 clamp(22px, 5.4vw, 30px)/1.2 var(--font-head); 
 .qx-q.glow { background: var(--accent-soft); }
 .qx-new { border-radius: 4px; }
 
+/* moves inside a line: an old piece shrinks into its result, a term flies across "=", a pair is struck out */
+.step { --gap: 420ms; }
+.qx-morph { position: relative; display: inline-block; }
+.qx-to { display: inline-block; }
+.qx-from { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; opacity: 0; pointer-events: none; }
+.step.flying .rhs, .step.flying .lhs, .step.flying .work { overflow: visible; }
+[data-mvi], [data-mvo] { display: inline-block; }
+.qx-k { color: var(--change-ink); background: var(--change); border-radius: 4px; }
+.qx-moved.qx-neg { color: var(--bad); }
+.qx-moved.qx-pos { color: var(--good); }
+.qx-cancel svg line { stroke: var(--bad); }
+
 /* motion: a row comes in, values drop into place, what changed glows amber, then settles */
 @media (prefers-reduced-motion: no-preference) {
-    .step.play .row > div { animation: rowIn .45s ease both; animation-delay: calc(var(--i, 0) * 420ms); }
-    .step.play .row.sub .qx-val { display: inline-block; animation: drop .5s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--i, 0) * 420ms + 180ms); }
-    .step.play .qx-new { animation: changed 1.8s ease both; animation-delay: calc(var(--i, 0) * 420ms + 120ms); }
+    .step.play .row > div { animation: rowIn .45s ease both; animation-delay: calc(var(--i, 0) * var(--gap)); }
+    .step.play .row.r-sub .qx-val { display: inline-block; animation: drop .5s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--i, 0) * var(--gap) + 180ms); }
+    .step.play .qx-new { animation: changed 1.8s ease both; animation-delay: calc(var(--i, 0) * var(--gap) + 450ms); }
     .step.play .fact { animation: rowIn .4s ease both; animation-delay: calc(var(--i, 0) * 120ms); }
+    .step.play .qx-from { animation: morphOut 1.15s ease both; animation-delay: calc(var(--i, 0) * var(--gap) + 150ms); }
+    .step.play .qx-to { animation: morphIn 1.15s ease both; animation-delay: calc(var(--i, 0) * var(--gap) + 150ms); }
+    .step.play .qx-cancel { animation: pairGlow 1.8s ease both; animation-delay: calc(var(--i, 0) * var(--gap) + 200ms); border-radius: 4px; }
+    .step.play .qx-cancel svg line { stroke-dasharray: 90; animation: strike .55s ease-in both; animation-delay: calc(var(--i, 0) * var(--gap) + 750ms); }
 }
-@keyframes rowIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* each moving piece starts invisible by itself: a parent's fading opacity does not always hide a child with its own animation */
+@keyframes morphOut { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1); } 8%, 50% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } }
+@keyframes morphIn { 0%, 55% { opacity: 0; transform: scale(.35); } 100% { opacity: 1; transform: none; } }
+@keyframes pairGlow { 0% { background: transparent; } 20%, 70% { background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); } 100% { background: transparent; box-shadow: none; } }
+@keyframes strike { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+@keyframes rowIn { 0% { opacity: 0; transform: translateY(6px); visibility: hidden; } 1% { visibility: visible; } 100% { opacity: 1; transform: none; visibility: visible; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @keyframes changed { 0% { background: transparent; } 20%, 60% { background: var(--change); box-shadow: 0 0 0 3px var(--change); } 100% { background: transparent; box-shadow: none; } }
 

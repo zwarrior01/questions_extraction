@@ -117,14 +117,15 @@
             if (s.facts) body += `<div class="facts">${s.facts.map((f, j) => `<button type="button" class="fact c${f.c}" style="--i:${j}" data-key="${esc(f.key)}"><span class="m">${k(f.tex)}</span><span class="what">${esc(f.what)}</span></button>`).join('')}</div>`;
             s.blocks.forEach(b => {
                 if (b.t === 'math') body += `<div class="math-block">${k(b.tex, true)}</div>`;
-                if (b.t === 'work') body += `<div class="work${b.solo ? ' solo' : ''}">${b.rows.map((r, j) => `<div class="row ${r.kind}${r.check && !r.check.ok ? ' check-bad' : ''}" style="--i:${j}">
+                if (b.t === 'work') body += `<div class="work${b.solo ? ' solo' : ''}">${b.rows.map((r, j) => `<div class="row r-${r.kind}${r.check && !r.check.ok ? ' check-bad' : ''}" style="--i:${j}">
                     ${b.solo ? '' : `<div class="lhs">${r.lhs ? k(r.lhs) : ''}</div><div class="op">${r.op ? k(r.op) : ''}</div>`}
                     <div class="rhs">${k(r.rhs, false)}</div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div>`).join('')}</div>`;
             });
             if (s.points) body += `<ul class="points">${s.points.map(p => `<li>${rich(p)}</li>`).join('')}</ul>`;
             if (s.compare) body += `<div class="compare-wrap"><table class="compare"><thead><tr><th></th>${s.compare.cols.map(c => `<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${s.compare.rows.map(r => `<tr><th scope="row">${rich(r[0])}</th>${r.slice(1).map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
             if (s.kind === 'answer' && s.answerMath) body += `<div class="answer-math">${k(s.answerMath, true)}</div>`;
-            return `<li class="step k-${esc(s.kind)}" data-i="${i}" id="s${i + 1}">
+            const moving = s.blocks.some(b => b.t === 'work' && b.rows.some(r => r.moves));
+            return `<li class="step k-${esc(s.kind)}" data-i="${i}" id="s${i + 1}"${moving ? ' style="--gap:1150ms"' : ''}>
                 <div class="step-head"><span class="num" aria-hidden="true">${i + 1}</span>
                 <div class="step-title"><span class="kind">${esc(s.label)}</span>${s.title ? `<h2>${rich(s.title)}</h2>` : ''}</div></div>
                 <div class="body">${body}</div></li>`;
@@ -185,7 +186,7 @@
             const s = P.steps[i];
             current = s;
             stepEls.forEach((el, j) => { el.classList.toggle('active', j === i); el.classList.toggle('seen', j < i); });
-            stepEls[i].classList.add('play');
+            if (!stepEls[i].classList.contains('play')) play(stepEls[i]);
             // a find quantity shows its value on its chip once the answer is reached
             const done = P.steps.slice(0, i + 1).some(x => x.kind === 'answer');
             host.querySelectorAll('.chip.find').forEach(ch => {
@@ -199,6 +200,37 @@
             drawFigure(fig);
             if (focusKey) focusQuantity(focusKey), focusQuantity(focusKey);
         }
+        /* play a step: CSS runs the rows, morphs and strikes; each piece that crosses "=" or joins a fraction
+           flies here from where it was in the line above (data-mvo -> data-mvi), and the place it left fades */
+        const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function play(el) {
+            if (el.getAnimations) el.getAnimations({ subtree: true }).forEach(a => { if (!(typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation)) a.cancel(); });   // flights from the last play
+            el.classList.remove('play'); void el.offsetWidth; el.classList.add('play');
+            if (still() || !el.animate) return;
+            const gap = parseFloat(getComputedStyle(el).getPropertyValue('--gap')) || 420;
+            // while pieces move, lines may draw outside their own box (a line that is too wide scrolls again after)
+            const rowsN = el.querySelectorAll('.row').length;
+            el.classList.add('flying');
+            clearTimeout(el._flyEnd);
+            el._flyEnd = setTimeout(() => el.classList.remove('flying'), rowsN * gap + 1600);
+            el.querySelectorAll('[data-mvi]').forEach(to => {
+                const from = el.querySelector(`[data-mvo="${to.dataset.mvi}"]`), row = to.closest('.row');
+                if (!from || !row) return;
+                const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+                const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+                const delay = (parseFloat(row.style.getPropertyValue('--i')) || 0) * gap + 250;
+                const turn = to.querySelector('.qx-turn') ? ' rotateX(180deg)' : '';   // a fraction turned upside down flips over as it flies
+                to.animate([{ transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }, { transform: `translate(${dx}px, ${dy}px)`, opacity: 1, offset: 0.06 },
+                    { transform: `translate(${dx / 2}px, ${dy / 2}px)${turn}`, opacity: 1, offset: 0.5 }, { transform: 'none', opacity: 1 }],
+                    { duration: turn ? 1100 : 850, delay, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'backwards' });
+                from.animate([{ opacity: 1 }, { opacity: .3 }], { duration: 400, delay, fill: 'forwards' });
+            });
+            el.querySelectorAll('.qx-gone').forEach(g => {
+                const row = g.closest('.row');
+                g.animate([{ opacity: 1 }, { opacity: .3 }], { duration: 400, delay: ((parseFloat(row.style.getPropertyValue('--i')) || 0) + 1) * gap + 250, fill: 'forwards' });
+            });
+        }
+
         function pick() {
             const stage = host.querySelector('.stage');
             const wide = matchMedia('(min-width: 960px)').matches;
@@ -212,7 +244,11 @@
         const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; pick(); }); } };
         addEventListener('scroll', onScroll, { passive: true });
         addEventListener('resize', onScroll);
-        stepEls.forEach((el, j) => el.addEventListener('click', e => { if (!e.target.closest('[data-key]')) activate(j); }));
+        // tap a step to make it the current one; tap the current one again to play it again
+        stepEls.forEach((el, j) => el.addEventListener('click', e => {
+            if (e.target.closest('[data-key]')) return;
+            if (j === active) play(el); else activate(j);
+        }));
         drawFigure(null);
         pick();
         return { prepared: P, destroy() { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); } };

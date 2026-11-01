@@ -106,5 +106,46 @@ for (const bad of ['(a+b', 'a +', '\\foo{x}', 'x^', '"abc', 'a $ b', '']) {
     ok(r.rows[0].rhs.includes('\\genfrac{}{}{0.08em}{0}') && r.rows[0].rhs.includes(X.FRAC.under) && r.rows[0].rhs.includes(X.FRAC.over), 'the bar is thicker and both sides keep clear of it');
 }
 
+
+// --- moves: what each transition marks in the TeX
+{
+    const R = (lines, Q = {}) => X.chain(lines, Q);
+    const has = (tex, s) => tex.includes(s);
+    // compute: 3 × 2 shrinks into 6, 4 + 6 − 2 into 8
+    let r = R(['y = 4 + 3 × 2 - 2', '= 4 + 6 - 2', '= 8']);
+    ok(has(r.rows[1].rhs, 'qx-morph') && has(r.rows[1].rhs, 'qx-from}{3 \\times 2}'), 'compute: 3 × 2 morphs into 6');
+    ok(has(r.rows[2].rhs, 'qx-from}{4 + 6 - 2}'), 'compute: a sum collapses into its value');
+    ok(r.rows[1].moves && r.rows[2].moves, 'rows with a morph say they move');
+    // equivalent fractions both ways
+    r = R(['y = 1/2', '= 2/4']);
+    ok(has(r.rows[1].rhs, 'qx-from') && has(r.rows[1].rhs, '\\htmlClass{qx-k}{2}'), '1/2 -> 2/4 shows ×2 on top and bottom');
+    r = R(['y = 18/24', '= 3/4']);
+    ok(has(r.rows[1].rhs, '\\htmlClass{qx-k}{\\htmlClass{qx-cancel}{\\cancel{6}}}'), '18/24 -> 3/4 strikes out the common 6');
+    // adding fractions with a common denominator: numerators fly in, the bottom is shared
+    r = R(['y = 10/12 + 3/12', '= (10 + 3)/12', '= 13/12']);
+    ok((r.rows[0].rhs.match(/data-mvo|htmlData\{mvo=/g) || []).length >= 3, 'fraction add: both tops and a bottom are marked where they fly from');
+    ok((r.rows[1].rhs.match(/htmlData\{mvi=/g) || []).length === 3, 'fraction add: they land in the new fraction');
+    ok(has(r.rows[0].rhs, 'qx-gone'), 'fraction add: the second bottom fades');
+    eq(r.problems.length, 0, 'fraction add checks');
+    // cancel: x -> cancel(x) is the same piece, not a change
+    r = R(['y = (5/4)/(5/8)', '= 5/4 × 8/5']);
+    ok(r.rows[1].rhs.includes('qx-moved qx-turn') && !r.rows[1].rhs.includes('qx-from'), 'dividing by a fraction: it flies up and turns over, the rest stays');
+    r = R(['y = 5/4 × 8/5', '= cancel(5)/4 × 8/cancel(5)', '= 8/4']);
+    ok(r.rows[2].rhs.includes('qx-from'), 'after cancelling, what is left shrinks into one fraction');
+    ok(has(r.rows[1].rhs, 'qx-cancel') && !has(r.rows[1].rhs, 'qx-new'), 'cancel marks the pair and nothing else');
+    // moving across =
+    r = R(['3x + 7 = 22', '3x = 22 - 7', '3x = 15', 'x = 15/3', 'x = 5'], { x: { find: true } });
+    eq(r.problems.length, 0, 'a correct equation solution: ' + r.problems.join('; '));
+    ok(has(r.rows[0].lhs, 'htmlData{mvo=') && has(r.rows[1].rhs, 'qx-moved qx-neg'), '+7 crosses and lands as −7');
+    ok(!has(r.rows[1].lhs, 'qx-new'), 'what stays on the left is not marked');
+    ok(has(r.rows[2].rhs, 'qx-from}{22 - 7}'), '22 − 7 becomes 15');
+    ok(has(r.rows[2].lhs, 'htmlData{mvo=') && has(r.rows[3].rhs, 'htmlData{mvi='), 'the 3 of 3x goes under 15');
+    near(r.scope.x, 5, 'x is found');
+    const wrong = R(['3x + 7 = 22', '3x = 22 + 7', '3x = 29', 'x = 29/3'], { x: { find: true } });
+    ok(wrong.problems.length > 0, 'a sign that did not flip is caught: ' + wrong.problems.join('; '));
+    r = R(['x/3 = 4', 'x = 4 × 3', 'x = 12'], { x: { find: true } });
+    ok(has(r.rows[1].rhs, 'htmlData{mvi='), 'a divisor comes up as a factor');
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

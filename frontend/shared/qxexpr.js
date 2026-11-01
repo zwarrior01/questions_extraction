@@ -406,10 +406,14 @@
     }
 
     function tex1(n, ctx) {
-        const out = texCore(n, ctx);
-        if (ctx.tags === false) return out;
-        let s = out;
+        let s = texCore(n, ctx);
+        if (ctx.tags === false) return s;
+        if (n._k) s = `\\htmlClass{qx-k}{${s}}`;
         if (n._new) s = `\\htmlClass{qx-new}{${s}}`;
+        if (n._from) s = `\\htmlClass{qx-morph}{\\htmlClass{qx-from}{${tex1(n._from, ctx)}}\\htmlClass{qx-to}{${s}}}`;
+        if (n._gone) s = `\\htmlClass{qx-gone}{${s}}`;
+        if (n._mvo) s = `\\htmlData{mvo=${n._mvo}}{${s}}`;
+        if (n._mvi) s = `\\htmlData{mvi=${n._mvi}}{\\htmlClass{qx-moved${n._turn ? ' qx-turn' : ''}}{${s}}}`;
         return s;
     }
 
@@ -435,6 +439,12 @@
                 let body = go(t.x);
                 if ((s.t === 'add' && (s.terms.length > 1 || i > 0 || t.op)) || s.t === 'rel' || s.t === 'ratio') body = wrapParen(body, ctx);
                 const op = t.op === '±' ? '\\pm' : t.op === '∓' ? '\\mp' : t.op;
+                if (ctx.tags !== false && (t._mvo || t._mvi)) {   // a term that crosses "=" travels with its sign
+                    let g = `${i === 0 && !op ? '' : (op || '+') + '\\:'}${body}`;
+                    if (t._mvo) g = `\\htmlData{mvo=${t._mvo}}{${g}}`;
+                    if (t._mvi) g = `\\htmlData{mvi=${t._mvi}}{\\htmlClass{qx-moved${t._flip ? (op === '-' ? ' qx-neg' : ' qx-pos') : ''}}{${g}}}`;
+                    return i === 0 ? g : `\\:${g}`;
+                }
                 return i === 0 ? (op === '-' ? '-' : op ? op + ' ' : '') + body : ` ${op || '+'} ${body}`;
             }).join('');
             case 'mul': {
@@ -495,7 +505,7 @@
             }
             case 'call': return `\\operatorname{${n.name}}${wrapParen(n.args.map(a => go(a)).join(',\\ '), ctx)}`;
             case 'acc': return `\\${n.kind === 'bar' ? 'overline' : n.kind}{${go(n.x)}}`;
-            case 'cancel': return `\\cancel{${go(n.x)}}`;
+            case 'cancel': return ctx.tags === false ? `\\cancel{${go(n.x)}}` : `\\htmlClass{qx-cancel}{\\cancel{${go(n.x)}}}`;
             case 'box': return `\\boxed{${go(n.x)}}`;
             default: throw new Error('cannot draw a ' + n.t);
         }
@@ -614,21 +624,168 @@
         return walk(clone(ast));
     }
 
-    // markChanges(old, new): where new looks the same as old, carry old's tags over; what is different gets _new
+    /* What changed between two lines, and how. Where the new line looks like the old one it keeps the old colours;
+     * what is different is marked _new (amber). On top of that:
+     *   compute   numbers that became one number: the old piece shrinks into the new one (_from)
+     *   fraction  1/2 -> 2/4 first shows (1×2)/(2×2); 6/8 -> 3/4 first shows (3×2)/(4×2) with the 2s struck out
+     *   add       a/c + b/c -> (a + b)/c: the numerators fly into one numerator (_mvo on the old piece, _mvi on the new)
+     *   cancel    x -> cancel(x): the same piece, struck out
+     *   move      (detectMoves, for a whole equation) a term crosses "=" and flips its sign; a factor of a whole side
+     *             goes under the other side, or a divisor comes up as a factor */
+    let MV = 0;
+    const termsOf = n => { const s = strip(n); return s && s.t === 'add' ? s.terms : [{ op: '', x: n }]; };
+    const factorsOf = n => { const s = strip(n); return s && s.t === 'mul' ? s.fs : [{ op: '', x: n }]; };
+    const sgn = op => (op === '-' ? '-' : op === '±' || op === '∓' ? op : '+');
+    const intOf = n => { const s = strip(unparen(n)); return s && s.t === 'num' && /^\d+$/.test(s.v) ? +s.v : null; };
+    const num = v => ({ t: 'num', v: String(v) });
+    // a copy without any marks (for a ghost of the old piece)
+    function bare(n) {
+        if (n == null || typeof n !== 'object') return n;
+        if (Array.isArray(n)) return n.map(bare);
+        const o = {};
+        Object.keys(n).forEach(k => { if (k[0] !== '_') o[k] = bare(n[k]); });
+        return o;
+    }
+    function numericOnly(n) {
+        const s = strip(n);
+        if (!s) return true;
+        if (s.t === 'sym') return s.base === 'π';
+        if (s.t === 'text' || s.t === 'fn' || s.t === 'rel' || s.t === 'call') return false;
+        return children(s).every(numericOnly);
+    }
+    // longest common run of items with equal keys; returns the matched [i, j] pairs in order
+    function align(A, B, key) {
+        const n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+        for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = key(A[i]) === key(B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+        const same = [];
+        let i = 0, j = 0;
+        while (i < n && j < m) {
+            if (key(A[i]) === key(B[j])) { same.push([i, j]); i++; j++; }
+            else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+        }
+        return same;
+    }
+    // walk two lists: equal items, items that took each other's place, and items that are new
+    function diffLists(A, B, key, onSame, onPair, onNew) {
+        let i = 0, j = 0;
+        align(A, B, key).concat([[A.length, B.length]]).forEach(([si, sj]) => {
+            const oa = A.slice(i, si);
+            B.slice(j, sj).forEach((b, k) => (k < oa.length ? onPair(oa[k], b) : onNew(b)));
+            if (si < A.length) onSame(A[si], B[sj]);
+            i = si + 1; j = sj + 1;
+        });
+    }
+    const size = n => (n && typeof n === 'object' ? 1 + children(n).reduce((k, c) => k + size(c), 0) : 0);
+    function morph(oldN, n, newN) {
+        n._new = true;
+        if (numericOnly(oldN) && numericOnly(n) && size(oldN) <= 30) n._from = bare(unparen(oldN));
+        return newN;
+    }
+    // A ÷ (p/q) -> A × q/p: A stays, p/q travels up beside it and turns over
+    function reciprocal(o, n) {
+        if (o.t !== 'frac' || o.style !== 'stack' || n.t !== 'mul' || n.fs.length !== 2) return false;
+        const D = strip(unparen(o.d)), R = strip(unparen(n.fs[1].x));
+        if (D.t !== 'frac' || R.t !== 'frac' || plain(unparen(D.n)) !== plain(unparen(R.d)) || plain(unparen(D.d)) !== plain(unparen(R.n))) return false;
+        if (plain(unparen(o.n)) !== plain(unparen(n.fs[0].x))) return false;
+        copyTags(unparen(o.n), n.fs[0].x);
+        const id = ++MV;
+        D._mvo = id; R._mvi = id; R._turn = true;
+        return true;
+    }
+    function equivFrac(o, n) {
+        if (o.t !== 'frac' || n.t !== 'frac' || o.style !== 'stack' || n.style !== 'stack') return null;
+        const a = intOf(o.n), b = intOf(o.d), c = intOf(n.n), d = intOf(n.d);
+        if ([a, b, c, d].some(v => !v)) return null;
+        const times = (x, k) => ({ t: 'mul', fs: [{ op: '', x: num(x) }, { op: '×', x: k }] });
+        if (c % a === 0 && d % b === 0 && c / a === d / b && c / a > 1) {   // both sides multiplied by k
+            const k = () => Object.assign(num(c / a), { _k: true });
+            return { t: 'frac', style: 'stack', n: times(a, k()), d: times(b, k()) };
+        }
+        if (a % c === 0 && b % d === 0 && a / c === b / d && a / c > 1) {   // a common factor k cancelled
+            const k = () => ({ t: 'cancel', x: num(a / c), _k: true });
+            return { t: 'frac', style: 'stack', n: times(c, k()), d: times(d, k()) };
+        }
+        return null;
+    }
+    function fracAdd(o, n) {
+        if (o.t !== 'add' || n.t !== 'frac' || n.style !== 'stack') return false;
+        const fr = o.terms.map(t => ({ op: t.op, f: strip(unparen(t.x)) }));
+        if (fr.length < 2 || fr.some(t => t.f.t !== 'frac' || t.f.style !== 'stack')) return false;
+        const D = plain(unparen(fr[0].f.d));
+        if (fr.some(t => plain(unparen(t.f.d)) !== D) || plain(unparen(n.d)) !== D) return false;
+        const top = termsOf(unparen(n.n));
+        if (top.length === fr.length && top.every((t, i) => plain(t.x) === plain(unparen(fr[i].f.n)) && sgn(t.op) === sgn(fr[i].op))) {
+            fr.forEach((t, i) => { const id = ++MV; t.f.n._mvo = id; top[i]._mvi = id; copyTags(t.f.n, top[i].x); });
+            const id = ++MV;
+            fr[0].f.d._mvo = id; n.d._mvi = id;
+            fr.slice(1).forEach(t => { t.f.d._gone = true; });
+            return true;
+        }
+        // straight to the answer: show (a + b)/c first, then let it become the new fraction
+        n._new = true;
+        n._from = { t: 'frac', style: 'stack', n: { t: 'add', terms: fr.map(t => ({ op: t.op, x: bare(unparen(t.f.n)) })) }, d: bare(unparen(n.d)) };
+        return true;
+    }
+
     function markChanges(oldN, newN) {
         if (!oldN || !newN) return newN;
         if (plain(oldN) === plain(newN)) return copyTags(oldN, newN);
-        const o = strip(oldN), nn = newN.t === 'q' ? newN : newN;
-        const target = nn.t === 'q' ? nn.x : nn;
-        if (o.t === target.t && sameShape(o, target)) {
-            const a = children(o), b = children(target);
-            pairs(o, target).forEach(([x, y]) => markChanges(x, y));
-            if (a.length !== b.length) newN._new = true;
+        const o = strip(oldN), n = newN.t === 'q' ? newN.x : newN;
+        if (n._mvi) return newN;                                        // it flew in; the flight shows the change
+        if (n.t === 'cancel' && plain(n.x) === plain(oldN)) { copyTags(oldN, n.x); return newN; }
+        if (o.t === 'paren' && n.t === 'paren') { markChanges(o.x, n.x); return newN; }
+        const ef = equivFrac(o, n);
+        if (ef) { n._new = true; n._from = ef; return newN; }
+        if (fracAdd(o, n)) return newN;
+        if (reciprocal(o, n)) return newN;
+        if (n.t === 'frac' && n.style === 'stack' && plain(unparen(n.n)) === plain(oldN)) {   // the old side became a numerator
+            copyTags(oldN, unparen(n.n));
+            if (!n.d._mvi) n.d._new = true;
             return newN;
         }
-        newN._new = true;
-        return newN;
+        if (o.t === 'add' || n.t === 'add') {
+            const A = termsOf(o), B = termsOf(n);
+            if (B.length === 1 && A.length > 1 && !A.some(t => plain(t.x) === plain(B[0].x))) return morph(oldN, n, newN);   // a sum became one thing
+            diffLists(A, B, t => sgn(t.op) + plain(t.x), (a, b) => copyTags(a.x, b.x),
+                (a, b) => { if (b._mvi) return; if (sgn(a.op) === sgn(b.op)) markChanges(a.x, b.x); else b.x._new = true; },
+                b => { if (!b._mvi) b.x._new = true; });
+            return newN;
+        }
+        if (o.t === 'mul' || n.t === 'mul') {
+            const A = factorsOf(o), B = factorsOf(n);
+            if (B.length === 1 && A.length > 1 && !A.some(f => plain(f.x) === plain(B[0].x))) return morph(oldN, n, newN);   // a product became one thing
+            if (A.length === 1 && B.length > 1 && !B.some(f => plain(f.x) === plain(A[0].x))) return morph(oldN, n, newN);   // one thing became a product
+            diffLists(A, B, f => plain(f.x), (a, b) => copyTags(a.x, b.x),
+                (a, b) => { if (!b.x._mvi) markChanges(a.x, b.x); }, b => { if (!b.x._mvi) b.x._new = true; });
+            return newN;
+        }
+        if (o.t === n.t && sameShape(o, n)) { pairs(o, n).forEach(([x, y]) => markChanges(x, y)); return newN; }
+        return morph(oldN, n, newN);
     }
+
+    // a whole equation rewritten: find the terms and factors that crossed "="
+    function detectMoves(a, b) {
+        if (a.t !== 'rel' || b.t !== 'rel' || a.items.length !== 2 || b.items.length !== 2) return;
+        [[0, 1], [1, 0]].forEach(([from, to]) => {
+            const keep = from, T0 = termsOf(a.items[from]), Tkeep = termsOf(b.items[keep]), T1 = termsOf(b.items[to]);
+            if (T0.length > 1) T0.forEach(t => {
+                const k = plain(t.x);
+                if (Tkeep.some(u => plain(u.x) === k && sgn(u.op) === sgn(t.op))) return;
+                const u = T1.find(v => !v._mvi && plain(v.x) === k && sgn(v.op) !== sgn(t.op));
+                if (u) { const id = ++MV; t._mvo = id; u._mvi = id; u._flip = true; }
+            });
+            const S0 = strip(a.items[from]), S1 = strip(b.items[keep]), O1 = strip(b.items[to]);
+            if (S0.t === 'mul' && O1.t === 'frac' && O1.style === 'stack') {   // 3x = 15 -> x = 15/3
+                const f = S0.fs.find(g => plain(g.x) === plain(unparen(O1.d)) && !factorsOf(S1).some(h => plain(h.x) === plain(g.x)));
+                if (f) { const id = ++MV; f.x._mvo = id; O1.d._mvi = id; }
+            }
+            if (S0.t === 'frac' && S0.style === 'stack' && O1.t === 'mul' && plain(S1) === plain(unparen(S0.n))) {   // x/3 = 4 -> x = 4 × 3
+                const g = O1.fs.find(h => plain(h.x) === plain(unparen(S0.d)));
+                if (g) { const id = ++MV; S0.d._mvo = id; g.x._mvi = id; }
+            }
+        });
+    }
+
     function sameShape(a, b) {
         switch (a.t) {
             case 'add': return a.terms.length === b.terms.length && a.terms.every((t, i) => (t.op || '+') === (b.terms[i].op || '+'));
@@ -655,14 +812,15 @@
 
     /* ------------------------------------------------------------------ chains */
     /* chain(lines, quantities, opts) turns the lines of one working block into rows.
-     * lines: strings ("R_2/R_1 = sin 2θ_2 / sin 2θ_1", "= 1/(1/2)"), or objects
-     *   {sub: true | ['theta_1', ...], units: false}  put the values in (into the side the last row ended with)
+     * lines: strings ("R_2/R_1 = sin 2θ_2 / sin 2θ_1", "= 1/(1/2)", or whole equations "3x + 7 = 22"), or objects
+     *   {sub: true | ['theta_1', ...] | {V: '0.5 "L"'}, units: false}  put the values in (into the side the last row ended with)
      *   {p, q, lhs, op}                              p over q, written as a fraction
      *   {math: '...', note: 'short label'}           a line with a note
      * quantities: {key: {value: '15°', unit: 'm', find: true}} (keys like theta_1, R_2)
-     * Each row: {lhs, op, rhs} as TeX, plus kind ('start' | 'sub' | 'step'), note, and check {ok, a, b, msg}.
-     * The check: every side of every row must have the same value as the side before it (≈ allows the rounding shown).
-     * A find quantity gets its value from the first row that has it alone on the left. */
+     * Each row: {lhs, op, rhs} as TeX, plus kind ('start' | 'sub' | 'step'), note, moves (true when something animates),
+     * and check {ok, a, b}. The check: every side of every row must have the same value as the side before it
+     * (≈ allows the rounding shown). Whole equations are checked once the unknown is found: each must hold for it.
+     * A find quantity gets its value from the last row that has it alone on the left. */
     function chain(lines, quantities = {}, opts = {}) {
         const qIndex = opts.q || colourIndex(quantities);
         const scope = Object.assign({}, opts.scope || {});
@@ -671,20 +829,22 @@
             if (q.value == null || q.find) return;
             try { scope[k] = evaluate(valueAst(q)); } catch (e) { /* a value with no number, e.g. "same for both" */ }
         });
-        const rows = [], problems = [];
-        let last = null;   // AST of the side the chain ended on
+        const rows = [], problems = [], equations = [];
+        let last = null, lastRel = null;   // the side the chain ended on, and the last whole equation
         let lastVal = null, lhsKey = null;
         const value = a => { try { return evaluate(a, scope); } catch (e) { return null; } };
-        const addRow = (lhsAst, op, rhsAst, kind, note) => {
-            const row = { kind, note: note || '', op: RELS[op] || op, opText: op,
-                lhs: lhsAst ? tex1(lhsAst, { q: qIndex, depth: 0 }) : '', rhs: tex1(rhsAst, { q: qIndex, depth: 0 }), check: null };
+        const checkAgainst = (row, rhsAst, op, msgLeft) => {
             const v = value(rhsAst);
             if (v != null && lastVal != null && isFinite(v) && isFinite(lastVal)) {
                 const ok = close(lastVal, v, op, rhsAst);
                 row.check = { ok, a: lastVal, b: v };
-                if (!ok) problems.push(`"${plain(rhsAst)}" is ${fmt(v)} but the line before is ${fmt(lastVal)}`);
+                if (!ok) problems.push(`"${plain(rhsAst)}" is ${fmt(v)} but ${msgLeft} ${fmt(lastVal)}`);
             }
             if (v != null) lastVal = v;
+        };
+        const addRow = (lhsAst, op, rhsAst, kind, note) => {
+            const row = { kind, note: note || '', opText: op, lhsAst, rhsAst, check: null };
+            checkAgainst(row, rhsAst, op, 'the line before is');
             rows.push(row);
             last = rhsAst;
         };
@@ -709,44 +869,58 @@
                 if (given && !opts.trustValues) keys.forEach(k => {   // a value written another way must still be the same value
                     try { const v = evaluate(vals[k]); if (scope[k] != null && !close(scope[k], v, '=', vals[k])) problems.push(`${k} = ${plain(vals[k])} is ${fmt(v)}, not ${fmt(scope[k])}`); } catch (e) { /* no number */ }
                 });
-                const next = substitute(last, vals);
-                addRow(null, L.op || '=', next, 'sub', L.note);
+                if (lastRel && equations[equations.length - 1] === lastRel) equations.pop();   // its chain is checked line by line
+                addRow(null, L.op || '=', substitute(last, vals), 'sub', L.note);
+                lastRel = null;
                 return;
             }
             const ast = L.ast || parse(L.math, opts);
             if (ast.t === 'cont') {
                 if (!last) throw new Error(`line ${li + 1} starts with "${ast.op}" but there is nothing before it`);
                 const nx = clone(ast.x);
+                if (lastRel && equations[equations.length - 1] === lastRel) equations.pop();   // its chain is checked line by line
                 markChanges(last, nx);
                 addRow(null, ast.op, nx, 'step', L.note);
+                lastRel = null;
                 return;
             }
             if (ast.t === 'rel') {
-                // a fresh start: lhs op rhs (op rhs ...)
+                // a whole equation, or a fresh start: lhs op rhs (op rhs ...)
+                if (lastRel && ast.items.length === 2) {
+                    detectMoves(lastRel, ast);
+                    markChanges(lastRel.items[0], ast.items[0]);
+                    markChanges(lastRel.items[1], ast.items[1]);
+                }
                 const lhs = ast.items[0];
                 lastVal = value(lhs);
-                const lk = strip(lhs).t === 'sym' ? strip(lhs).key : null;
-                lhsKey = lk;
-                rows.push({ kind: 'start', note: L.note || '', lhs: tex1(lhs, { q: qIndex, depth: 0 }), op: RELS[ast.ops[0]], opText: ast.ops[0], rhs: '', check: null });
-                const firstRow = rows[rows.length - 1];
-                const rv = value(ast.items[1]);
-                firstRow.rhs = tex1(ast.items[1], { q: qIndex, depth: 0 });
-                if (rv != null && lastVal != null) {
-                    const ok = close(lastVal, rv, ast.ops[0], ast.items[1]);
-                    firstRow.check = { ok, a: lastVal, b: rv };
-                    if (!ok) problems.push(`"${plain(ast.items[1])}" is ${fmt(rv)} but "${plain(lhs)}" is ${fmt(lastVal)}`);
-                }
-                if (rv != null) lastVal = rv;
+                if (lastVal == null && ast.items.length === 2) equations.push(ast);
+                lhsKey = strip(lhs).t === 'sym' ? strip(lhs).key : null;
+                const row = { kind: 'start', note: L.note || '', opText: ast.ops[0], lhsAst: lhs, rhsAst: ast.items[1], check: null };
+                checkAgainst(row, ast.items[1], ast.ops[0], `"${plain(lhs)}" is`);
+                rows.push(row);
                 last = ast.items[1];
+                lastRel = ast.items.length === 2 ? ast : null;
                 for (let i = 2; i < ast.items.length; i++) addRow(null, ast.ops[i - 1], ast.items[i], 'step');
             } else {
-                rows.push({ kind: 'start', note: L.note || '', lhs: '', op: '', opText: '', rhs: tex1(ast, { q: qIndex, depth: 0 }), check: null });
-                last = ast; lastVal = value(ast);
+                rows.push({ kind: 'start', note: L.note || '', opText: '', lhsAst: null, rhsAst: ast, check: null });
+                last = ast; lastVal = value(ast); lastRel = null;
             }
         });
-        // a find quantity takes the last value of a chain that starts with it alone
-        if (lhsKey && lastVal != null && quantities[lhsKey] && quantities[lhsKey].find) scope[lhsKey] = lastVal;
-        return { rows, problems, scope, value: lastVal };
+        // the unknown: a find quantity, or the letter an equation was solved for, takes the last value found for it
+        if (lhsKey && lastVal != null && (quantities[lhsKey] ? quantities[lhsKey].find : equations.length > 0)) scope[lhsKey] = lastVal;
+        equations.forEach(eq => {   // each equation in the working must be true for the answer
+            const a = value(eq.items[0]), b = value(eq.items[1]);
+            if (a != null && b != null && !close(a, b, eq.ops[0] === '≈' ? '≈' : '=', eq.items[1]) && !close(a, b, '≈', { t: 'x' }))
+                problems.push(`"${plain(eq)}" is not true: the left is ${fmt(a)}, the right ${fmt(b)}`);
+        });
+        // draw last: a later line can still mark a piece of an earlier one (where a term flew from)
+        const ctx = { q: qIndex, depth: 0 };
+        const out = rows.map(r => {
+            const lhs = r.lhsAst ? tex1(r.lhsAst, ctx) : '', rhs = tex1(r.rhsAst, ctx);
+            return { kind: r.kind, note: r.note, op: RELS[r.opText] || r.opText, opText: r.opText, lhs, rhs, check: r.check,
+                moves: /qx-morph|data-mv|qx-cancel/.test(lhs + rhs) };
+        });
+        return { rows: out, problems, scope, value: lastVal };
     }
 
     function valueAst(q, noUnit) {
@@ -774,5 +948,5 @@
     }
     const fmt = v => (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(4) : String(+v.toPrecision(6)));
 
-    return { FRAC, parse, tex, frac, evaluate, substitute, markChanges, chain, key, plain, unitFactor, colourIndex, valueAst, clone, GREEK, FN };
+    return { FRAC, parse, tex, frac, evaluate, substitute, markChanges, detectMoves, chain, key, plain, unitFactor, colourIndex, valueAst, clone, GREEK, FN };
 });

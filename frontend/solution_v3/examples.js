@@ -20,13 +20,38 @@
             ]
         },
         {
+            id: 'MATH_EQ1', subject: 'Maths · Class 7', source: 'Simple equations',
+            title: 'Solve an equation by moving terms',
+            question: 'Solve $3x + 7 = 22$.',
+            q: { x: { name: 'the number we want', find: true, value: '5' } },
+            steps: [
+                { kind: 'work', title: 'Move 7 to the other side', say: 'A term that crosses $=$ changes its sign.',
+                    lines: ['3x + 7 = 22', '3x = 22 - 7', '3x = 15'] },
+                { kind: 'work', title: 'Move the 3 that multiplies x', say: 'A number multiplying the whole side goes under the other side.',
+                    lines: ['3x = 15', 'x = 15/3', 'x = 5'] },
+                { kind: 'answer', math: 'x = 5', say: 'Check: $3 × 5 + 7 = 22$.' }
+            ]
+        },
+        {
+            id: 'MATH_FRAC_ADD', subject: 'Maths · Class 6', source: 'Fractions',
+            title: 'Add fractions with different denominators',
+            question: 'Find $5/6 + 1/4$. Then write $18/24$ in its lowest terms.',
+            q: { y: { name: 'the sum', find: true, value: '13/12' }, z: { name: '18/24 in lowest terms', find: true, value: '3/4' } },
+            steps: [
+                { kind: 'work', title: 'Make the denominators the same, then add the tops', say: '$12$ is the smallest number that both $6$ and $4$ divide.',
+                    lines: ['y = 5/6 + 1/4', '= 10/12 + 3/12', '= (10 + 3)/12', '= 13/12'] },
+                { kind: 'work', title: 'Lowest terms: cancel the common factor', lines: ['z = 18/24', '= 3/4'] },
+                { kind: 'answer', math: ['y = 13/12', 'z = 3/4'] }
+            ]
+        },
+        {
             id: 'MATH_PQ2', subject: 'Maths · Class 7', source: 'Fractions',
             title: 'A fraction divided by a fraction',
             question: 'Simplify $(3/4 + 1/2)/(5/8)$.',
             q: { y: { name: 'the value', find: true, value: '2' } },
             steps: [
                 { kind: 'idea', title: 'Make the numerator one fraction', say: 'Write $1/2$ as quarters so it can be added to $3/4$.',
-                    lines: ['y = (3/4 + 1/2)/(5/8)', '= (3/4 + 2/4)/(5/8)', '= (5/4)/(5/8)'] },
+                    lines: ['y = (3/4 + 1/2)/(5/8)', '= (3/4 + 2/4)/(5/8)', '= ((3 + 2)/4)/(5/8)', '= (5/4)/(5/8)'] },
                 { kind: 'work', title: 'Dividing by a fraction is multiplying by it upside down',
                     lines: ['y = (5/4)/(5/8)', '= 5/4 × 8/5', '= cancel(5)/4 × 8/cancel(5)', '= 8/4', '= 2'] },
                 { kind: 'answer', math: 'y = 2' }

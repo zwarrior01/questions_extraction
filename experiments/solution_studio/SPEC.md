@@ -39,3 +39,19 @@ Rule of thumb: no space binds tighter than `/`; a space or `×` ends a numerator
 - `{sub: true}` puts in every known value; `{sub: ['theta_1']}` only those; `{sub: {V: '0.5 "L"'}}` a value written another way (checked to be equal).
 - A `find` quantity's `value` is the expected answer: the build fails if the working does not reach it.
 - What changed since the line before glows amber; values keep their quantity's colour; tapping a chip lights its symbols and figure part.
+
+## Moves (automatic: write the next line, the engine finds what happened)
+| From line → next line | What the student sees |
+|---|---|
+| `4 + 3 × 2 - 2` → `4 + 6 - 2` | `3 × 2` shrinks into `6` (amber), the rest keeps its colours |
+| `22 - 7` → `15`, `8/4` → `2` | the old piece collapses into its result |
+| `1/2` → `2/4` | `(1 × 2)/(2 × 2)` appears with the 2s in amber, then becomes `2/4` |
+| `18/24` → `3/4` | `(3 × 6)/(4 × 6)` with the 6s struck out, then `3/4` |
+| `10/12 + 3/12` → `(10 + 3)/12` | both numerators fly into one numerator; the shared 12 flies down, the other fades |
+| `5/4 × 8/5` → `cancel(5)/4 × 8/cancel(5)` | the pair glows, then a red strike draws across each |
+| `(5/4)/(5/8)` → `5/4 × 8/5` | the bottom fraction flies up and turns over |
+| `3x + 7 = 22` → `3x = 22 - 7` | `+7` flies across "=" and lands as a red `−7` (a `−` term lands green `+`) |
+| `3x = 15` → `x = 15/3` | the 3 flies under 15; `x/3 = 4` → `x = 4 × 3` brings it up |
+
+Whole equations (`3x + 7 = 22`, then `3x = 22 - 7`, …) are checked once x is found: every line must be true for it.
+Tap the current step to play it again. Reduced-motion settings show the final lines without movement.
