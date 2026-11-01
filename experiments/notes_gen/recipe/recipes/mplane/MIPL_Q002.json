@@ -1,0 +1,153 @@
+{
+  "qid": "MIPL_Q002",
+  "kind": "conceptual",
+  "question": "Which one of the following statements is true? (a) A scalar quantity is the one that is conserved in a process. (b) A scalar quantity is the one that can never take negative values. (c) A scalar quantity is the one that does not vary from one point to another in space. (d) A scalar quantity has the same value for observers with different orientations of the axes.",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "name": "A",
+          "label": "A",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            2,
+            1
+          ],
+          "color": "v"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 4,
+        "y": 4,
+        "xl": "X",
+        "yl": "Y",
+        "origin": "O"
+      }
+    },
+    "caption": "Follow the linked arrows and axes."
+  },
+  "variables": [],
+  "given_lines": [
+    "[[vector-1|Arrow A]] stays fixed.",
+    "[[axes|Turn the axes]], not the physical scalar."
+  ],
+  "find_lines": [
+    "Which claim survives [[axes|axis rotation]]?"
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Test each option",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "Scalar means conserved",
+          "verdict": "false",
+          "reason": "Temperature changes when a body warms.",
+          "part": "axes",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0.3,
+                  3
+                ],
+                "text": "T changes",
+                "size": 14
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "Scalar cannot be negative",
+          "verdict": "false",
+          "reason": "Charge and work can be negative.",
+          "part": "axes",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0.3,
+                  3
+                ],
+                "text": "q < 0",
+                "size": 14
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "Scalar uniform in space",
+          "verdict": "false",
+          "reason": "Temperature can differ between nearby points.",
+          "part": "points",
+          "figure": {
+            "points": [
+              {
+                "id": "hot",
+                "at": [
+                  1,
+                  2
+                ],
+                "label": "T1"
+              },
+              {
+                "id": "cold",
+                "at": [
+                  3,
+                  2
+                ],
+                "label": "T2"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "Scalar invariant under axes rotation",
+          "verdict": "true",
+          "reason": "Rotating axes changes components, not scalar value.",
+          "part": "axes",
+          "figure": {
+            "arcs": [
+              {
+                "at": [
+                  0,
+                  0
+                ],
+                "from": 0,
+                "to": 30,
+                "r": 32,
+                "label": "turn"
+              }
+            ],
+            "texts": [
+              {
+                "at": [
+                  0.3,
+                  3
+                ],
+                "text": "magnitude unchanged",
+                "size": 14
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Option (d)"
+  }
+}

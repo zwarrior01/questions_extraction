@@ -1,0 +1,169 @@
+{
+  "qid": "MIPL_Q006",
+  "kind": "conceptual",
+  "question": "Consider the quantities, pressure, power, energy, impulse, gravitational potential, electrical charge, temperature, area. Out of these, the only vector quantities are (a) Impulse, pressure and area (b) Impulse and area (c) Area and gravitational potential (d) Impulse and pressure",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "name": "I",
+          "label": "Impulse",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            2.5,
+            1.2
+          ],
+          "color": "v"
+        },
+        {
+          "name": "S",
+          "label": "Area normal",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            2.4
+          ],
+          "color": "amber"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 4,
+        "y": 4,
+        "xl": "X",
+        "yl": "Y",
+        "origin": "O"
+      },
+      "lines": [
+        {
+          "from": [
+            -1,
+            0
+          ],
+          "to": [
+            1,
+            0
+          ],
+          "dashed": false
+        }
+      ],
+      "texts": [
+        {
+          "at": [
+            -1.5,
+            -0.6
+          ],
+          "text": "surface",
+          "size": 13
+        }
+      ]
+    },
+    "caption": "Follow the linked arrows and axes."
+  },
+  "variables": [],
+  "given_lines": [
+    "[[vector-1|Impulse]] has direction.",
+    "[[vector-2|Oriented area]] is a normal vector."
+  ],
+  "find_lines": [
+    "Select quantities with [[vector-1|direction]]."
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Test each pair",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "Impulse, pressure, area",
+          "verdict": "false",
+          "reason": "Pressure is scalar; only its force has direction.",
+          "part": "vector-1",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0,
+                  3
+                ],
+                "text": "pressure: scalar",
+                "size": 14
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "Impulse and area",
+          "verdict": "true",
+          "reason": "Impulse changes momentum; area normal gives orientation.",
+          "part": "vector-2",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0,
+                  3
+                ],
+                "text": "impulse + normal",
+                "size": 14
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "Area and potential",
+          "verdict": "false",
+          "reason": "Gravitational potential is scalar.",
+          "part": "vector-2",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0,
+                  3
+                ],
+                "text": "potential: scalar",
+                "size": 14
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "Impulse and pressure",
+          "verdict": "false",
+          "reason": "Pressure has no direction.",
+          "part": "vector-1",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0,
+                  3
+                ],
+                "text": "pressure: scalar",
+                "size": 14
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Option (b): impulse and directed area"
+  }
+}

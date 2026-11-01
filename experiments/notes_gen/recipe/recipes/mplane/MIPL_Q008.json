@@ -1,0 +1,86 @@
+{
+  "qid": "MIPL_Q008",
+  "kind": "conceptual",
+  "question": "In a two dimensional motion, instantaneous speed $v_0$ is a positive constant. Then which of the following are necessarily true? (a) The acceleration of the particle is zero. (b) The acceleration of the particle is bounded. (c) The acceleration of the particle is necessarily in the plane of motion. (d) The particle must be undergoing a uniform circular motion",
+  "figure": {
+    "fig": "circular_motion",
+    "params": {
+      "R": 1,
+      "v": 2,
+      "full": true,
+      "dtheta": 45
+    },
+    "caption": "Constant speed, changing velocity direction."
+  },
+  "variables": [
+    {
+      "id": "v",
+      "sym": "v_0",
+      "meaning": "constant speed",
+      "val": "v_0",
+      "role": "given",
+      "colour": 0,
+      "part": "v"
+    }
+  ],
+  "given_lines": [
+    "[[v|Speed]] fixed, even as direction changes."
+  ],
+  "find_lines": [
+    "Locate [[a|acceleration]] for planar motion."
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Test acceleration",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "Acceleration is zero",
+          "verdict": "false",
+          "reason": "Velocity turns in a circle.",
+          "part": "a",
+          "figure": {
+            "dtheta": 50
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "Acceleration must be bounded",
+          "verdict": "false",
+          "reason": "Shrinking curvature radius makes v²/R arbitrarily large.",
+          "part": "r",
+          "figure": {
+            "R": 0.05,
+            "dtheta": 20
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "Acceleration lies in motion plane",
+          "verdict": "true",
+          "reason": "Both velocity and its derivative remain planar.",
+          "part": "a",
+          "figure": {
+            "R": 1,
+            "dtheta": 0
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "Motion must be circular",
+          "verdict": "false",
+          "reason": "Constant-speed straight motion also exists.",
+          "part": "v",
+          "figure": {
+            "R": 100000,
+            "dtheta": 0
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Option (c) only"
+  }
+}

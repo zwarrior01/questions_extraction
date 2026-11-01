@@ -1,0 +1,171 @@
+{
+  "qid": "MIPL_Q004",
+  "kind": "conceptual",
+  "question": "The component of a vector $\\mathbf{r}$ along $X$-axis will have maximum value if (a) $\\mathbf{r}$ is along positive $Y$-axis (b) $\\mathbf{r}$ is along positive $X$-axis (c) $\\mathbf{r}$ makes an angle of $45°$ with the $X$-axis (d) $\\mathbf{r}$ is along negative $Y$-axis",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "name": "r",
+          "label": "r",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            2,
+            1
+          ],
+          "color": "v"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 4,
+        "y": 4,
+        "xl": "X",
+        "yl": "Y",
+        "origin": "O"
+      }
+    },
+    "caption": "Follow the linked arrows and axes."
+  },
+  "variables": [
+    {
+      "id": "r",
+      "sym": "r",
+      "meaning": "fixed vector magnitude",
+      "val": "1",
+      "role": "given",
+      "colour": 0,
+      "part": "vector-1"
+    },
+    {
+      "id": "rx",
+      "sym": "r_x",
+      "meaning": "largest x-component",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "axes"
+    }
+  ],
+  "given_lines": [
+    "[[vector-1|r]] keeps its length."
+  ],
+  "find_lines": [
+    "Maximise [[axes|X-component]] of r."
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Try each direction",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "+Y direction",
+          "verdict": "false",
+          "reason": "Cosine of 90° is zero.",
+          "part": "vector-1",
+          "figure": {
+            "vectors": [
+              {
+                "name": "r",
+                "label": "r",
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  0,
+                  2
+                ],
+                "color": "v"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "+X direction",
+          "verdict": "true",
+          "reason": "Cosine of 0° is one.",
+          "part": "vector-1",
+          "figure": {
+            "vectors": [
+              {
+                "name": "r",
+                "label": "r",
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  2,
+                  0
+                ],
+                "color": "v"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "45° direction",
+          "verdict": "false",
+          "reason": "Cosine 45° is below one.",
+          "part": "vector-1",
+          "figure": {
+            "vectors": [
+              {
+                "name": "r",
+                "label": "r",
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  1.414,
+                  1.414
+                ],
+                "color": "v"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "−Y direction",
+          "verdict": "false",
+          "reason": "Cosine of −90° is zero.",
+          "part": "vector-1",
+          "figure": {
+            "vectors": [
+              {
+                "name": "r",
+                "label": "r",
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  0,
+                  -2
+                ],
+                "color": "v"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Option (b): +X gives rₓ = |r|"
+  }
+}
