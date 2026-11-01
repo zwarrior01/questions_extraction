@@ -349,11 +349,14 @@
             const st = $('.stage', root);
             const bar = barBottom();
             const steps = blocks.filter(b => b._units);
-            const tallest = () => Math.max(0, ...steps.map(b => { const k = $('.stick', b); return k ? k.offsetHeight : 0; }));
+            // a step taller than three quarters of the screen cannot pin whatever the figure does (it scrolls), so it does not count
+            const tallest = () => Math.max(0, ...steps.map(b => { const k = $('.stick', b); return k && k.offsetHeight <= innerHeight * 0.75 ? k.offsetHeight : 0; }));
             const topOf = () => wide() || !st || st.hidden ? bar + 32 : bar + st.offsetHeight + 10;
             // a step that does not fit under the full-size question figure: shrink that figure to a strip first
-            root.classList.remove('tight');
-            if (!wide() && st && !st.hidden && tallest() > innerHeight - topOf() - 40) root.classList.add('tight');
+            root.classList.remove('tight', 'tighter');
+            const tooTall = () => !wide() && st && !st.hidden && tallest() > innerHeight - topOf() - 40;
+            if (tooTall()) root.classList.add('tight');
+            if (tooTall()) root.classList.add('tighter');   // still too tall: a thinner strip, which you can tap to enlarge
             const top = topOf();
             root.style.setProperty('--stick', top + 'px');
             root.style.setProperty('--bar', bar + 'px');
