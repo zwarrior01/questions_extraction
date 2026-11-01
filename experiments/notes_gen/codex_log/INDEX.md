@@ -13,3 +13,4 @@
 | 2026-10-31 | chem11_ch3 | rework task | Claude | see git log | baseline dumped from Supabase to Git; waiting for Codex |
 | 2026-10-31 | chem11_ch3 | rework | Codex | d08e532 (impl 102a961) | pass; published v2 for 3.2, 3.5-3.7; merged to main |
 | 2026-11-01 | mplane_recipes | task 1 (recipes for the whole chapter, 33 of 37 questions) | Claude | see git log | branch codex/mplane-recipes pushed; waiting for Codex |
+| 2026-11-01 | mplane_recipes | task 1 reviewed | Claude | see git log | check_recipe 28/28; expander 27/28 after fixing the expander; 4.25 fails; holds 4.3 4.9 4.12 4.20 4.22 4.26 4.29 |
