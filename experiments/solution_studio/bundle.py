@@ -1,10 +1,17 @@
-"""Copy the studio into one flat folder for a claude.ai Artifact: python3 bundle.py OUT_DIR"""
-import pathlib, re, shutil, sys
+"""Copy the studio into one flat folder for a claude.ai Artifact: python3 bundle.py OUT_DIR [--specs DIR]
+--specs: show the spec JSON files in DIR (e.g. Luna's output) instead of the samples in examples.js."""
+import json, pathlib, re, shutil, sys
 FRONT = pathlib.Path(__file__).resolve().parents[2] / 'frontend'
 out = pathlib.Path(sys.argv[1]); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
 flat = lambda s: s.replace('../shared/', 'shared/').replace('../notes/', 'notes/')
 for f in ['studio.css', 'studio.js', 'examples.js', 'boot.js', 'lab.html']:
     (out / f).write_text(flat((FRONT / 'solution_v3' / f).read_text()))
+if '--specs' in sys.argv:
+    d = pathlib.Path(sys.argv[sys.argv.index('--specs') + 1])
+    num = lambda p: [int(x) for x in p.stem.split('.') if x.isdigit()]
+    specs = [json.loads(p.read_text()) for p in sorted(d.glob('*.json'), key=num) if p.name != 'report.json']
+    (out / 'examples.js').write_text('window.QX_STUDIO_EXAMPLES = ' + json.dumps(specs, ensure_ascii=False) + ';\n')
+    print(len(specs), 'specs from', d)
 # the page itself is wrapped in a skeleton by the Artifact host: keep only the head contents and the body
 page = flat((FRONT / 'solution_v3' / 'index.html').read_text())
 head = re.search(r'<head>(.*)</head>', page, re.S).group(1)

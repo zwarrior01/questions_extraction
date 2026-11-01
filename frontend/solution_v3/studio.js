@@ -1,7 +1,7 @@
 /* Solution studio (v3): draws one solution spec as a silent, scroll-driven visual lesson.
  *
  * Spec (see experiments/solution_studio/SPEC.md):
- *   { id, subject, source, title, question, options?, answer?,
+ *   { id, subject, source, title, question, options?, answer? (0-based option index, or a list of them),
  *     q: { key: {sym?, name, value?, unit?, find?, part?} },     quantities; the key is the symbol (theta_1, R_2, v_max)
  *     figure?: {tool, params},                                   pinned picture from the figure library (QXFigures)
  *     steps: [ {kind: 'given' | 'find' | 'idea' | 'formula' | 'work' | 'answer' | 'text', title?, say?, math?, lines?,
@@ -212,7 +212,7 @@
                 ch.classList.toggle('known', done && q.value != null);
                 ch.querySelector('.v').innerHTML = done && q.value != null ? k(X.tex(q.unit ? `${q.value} "${q.unit}"` : String(q.value))) : '';
             });
-            if (spec.answer != null && s.kind === 'answer') host.querySelectorAll('.options li').forEach(li => li.classList.toggle('right', +li.dataset.opt === spec.answer));
+            if (spec.answer != null && s.kind === 'answer') host.querySelectorAll('.options li').forEach(li => li.classList.toggle('right', [].concat(spec.answer).includes(+li.dataset.opt)));   // answer: an index, or a list for more than one right option
             let fig = null;
             for (let j = i; j >= 0 && !fig; j--) fig = P.steps[j].fig;   // a step without its own figure keeps the last one
             drawFigure(fig);
