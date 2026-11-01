@@ -685,5 +685,20 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(!draw(0.2).includes('data-figpart="t:answer"') && draw(9).includes('data-figpart="t:answer"'), 'calc_lines: the answer box comes last');
 }
 
+// frac_div: a fraction over a fraction, flipped, moved up as a product, multiplied across, simplified
+{
+    const cases = [['1', '1/2', '2'], ['3/4', '5/6', '9/10'], ['2', '1/3', '6'], ['1/2', '3', '1/6'], ['6', '4', '3/2'], ['5/8', '5/8', '1'], ['12/5', '4/15', '9']];
+    cases.forEach(([n, d, want], i) => {
+        const p = { n, d, lhs: 'x' };
+        ok(F.validate('frac_div', p).length === 0, `frac_div ${n} / ${d} validates`);
+        ok(F.families.frac_div.compute(p).value === want, `frac_div ${n} / ${d} = ${want}, got ${F.families.frac_div.compute(p).value}`);
+        frames('frac_div', p, 7.4, `frac_div ${i}`);
+    });
+    ['0', '1/0', 'x', '1.5', '1000'].forEach(v => ok(F.validate('frac_div', { n: '1', d: v }).length > 0, `frac_div refuses "${v}"`));
+    ok(F.families.frac_div.animate.scroll === true, 'frac_div: keeps scroll animation');
+    const draw = at => F.render('frac_div', { n: '1', d: '1/2', at }, { id: 't' });
+    ok(!draw(0.1).includes('data-figpart="t:answer"') && draw(9).includes('data-figpart="t:answer"'), 'frac_div: the answer comes last');
+}
+
 console.log(`Maths tools: ${pass} checks pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

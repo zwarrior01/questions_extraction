@@ -1343,6 +1343,90 @@
         }
     });
 
+    /* ================================================================ frac_div */
+    // A fraction over a fraction (p/q) / (r/s), the place students slip: the lower fraction flips, moves up beside the upper
+    // one as a product, the numerators multiply (p × s) and the denominators multiply (q × r), then it is simplified.
+    // Every glyph keeps its colour through the moves (upper fraction blue, lower fraction amber), so each number can be followed.
+    function fracDivPlan(p) {
+        const part = v => { const m = /^(\d{1,3})(?:\/(\d{1,3}))?$/.exec(String(v).replace(/\s+/g, '')); if (!m) throw new Error(`"${v}" must be a whole number or a fraction such as 3/4`); const n = BigInt(m[1]), d = BigInt(m[2] || 1); if (n === 0n || d === 0n) throw new Error('no zeros in a fraction division'); return { p: m[1], q: m[2] || '1', n, d }; };
+        const a = part(p.n), b = part(p.d), ps = a.n * BigInt(b.q), qr = BigInt(a.q) * b.n, g = gcdB(ps, qr);
+        return { a, b, ps, qr, rn: ps / g, rd: qr / g, g };
+    }
+    const FDK = [0, 2.0, 3.3, 4.7, 6.0];   // the time each stage is reached; each move takes one second
+    F.register('frac_div', {
+        title: 'A fraction over a fraction, e.g. 1/(1/2): flip the lower fraction, move it up as a product, multiply across, simplify',
+        use_when: 'Whenever a calculation has a fraction divided by a fraction or by a number (1/(1/2), (3/4)/(5/6), 2/(1/3), (1/2)/3), the step most students get wrong. It shows the lower fraction flipping, moving up beside the upper one with ×, the numerators multiplying together and the denominators multiplying together, then the simplified answer, each number keeping its colour.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            n: { type: 'string', required: true, desc: 'the upper part: a whole number or a fraction, e.g. "1", "3/4"' },
+            d: { type: 'string', required: true, desc: 'the lower part: a whole number or a fraction, e.g. "1/2", "5/6", "3"' },
+            lhs: { type: 'string', desc: 'what it equals, e.g. "R₂/R₁"' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'upper, lower, answer',
+        example: { n: '1', d: '1/2', lhs: 'R₂/R₁' },
+        validate(p) { try { fracDivPlan(p); } catch (e) { return [e.message]; } return []; },
+        animate: { param: 'at', end: () => 7.4, label: 't', scroll: true },
+        compute(p) { const q = fracDivPlan(p); return { value: q.rd === 1n ? String(q.rn) : q.rn + '/' + q.rd }; },
+        readout(p) { const q = fracDivPlan(p); return [[p.lhs || 'value', q.rd === 1n ? String(q.rn) : q.rn + '/' + q.rd, 'good']]; },
+        render(p, id, label) {
+            const Q = fracDivPlan(p), time = p.at == null ? 7.4 : p.at, W = 400, H = 282;
+            const one = Q.a.q === '1', BL = NUMC, AM = POWC, GR = RESC;
+            // [x, y (baseline), size, opacity] of every glyph in each of the five stages
+            const AX = 126, AXY = 124, BIG = 34, SM = 26;
+            const hid = (x, y, z) => [x, y, z, 0];
+            const G = {
+                p: { c: BL, t: Q.a.p, st: [one ? [200, 111, BIG, 1] : [200, 90, SM, 1], one ? [200, 111, BIG, 1] : [200, 90, SM, 1], one ? [AX, AXY + 12, BIG, 1] : [AX, AXY - 13, SM, 1], [172, 105, BIG - 4, 1], hid(200, 105, BIG)] },
+                q: { c: BL, t: Q.a.q, st: [one ? hid(200, 111, BIG) : [200, 118, SM, 1], one ? hid(200, 111, BIG) : [200, 118, SM, 1], one ? hid(AX, AXY + 12, BIG) : [AX, AXY + 23, SM, 1], [172, 156, BIG - 4, 1], hid(200, 156, BIG)] },
+                r: { c: AM, t: Q.b.p, st: [[200, 158, SM, 1], [200, 190, SM, 1], [262, AXY + 23, SM, 1], [226, 156, BIG - 4, 1], hid(200, 156, BIG)] },
+                s: { c: AM, t: Q.b.q, st: [[200, 190, SM, 1], [200, 158, SM, 1], [262, AXY - 13, SM, 1], [226, 105, BIG - 4, 1], hid(200, 105, BIG)] },
+                xn: { c: C.ink, t: '×', st: [hid(200, 105, BIG), hid(200, 105, BIG), hid(200, 105, BIG), [199, 105, BIG - 4, 1], hid(200, 105, BIG)] },
+                xd: { c: C.ink, t: '×', st: [hid(200, 156, BIG), hid(200, 156, BIG), hid(200, 156, BIG), [199, 156, BIG - 4, 1], hid(200, 156, BIG)] },
+                xr: { c: C.ink, t: '×', st: [hid(194, AXY + 12, BIG), hid(194, AXY + 12, BIG), [194, AXY + 12, BIG, 1], hid(194, AXY + 12, BIG), hid(194, AXY + 12, BIG)] },
+                np: { c: GR, t: String(Q.ps), st: [hid(200, 105, BIG), hid(200, 105, BIG), hid(200, 105, BIG), hid(200, 105, BIG), [200, 108, BIG, 1]] },
+                nq: { c: GR, t: String(Q.qr), st: [hid(200, 156, BIG), hid(200, 156, BIG), hid(200, 156, BIG), hid(200, 156, BIG), [200, 160, BIG, 1]] }
+            };
+            // bars: [x1, x2, y, opacity]
+            const B = {
+                main: { st: [[130, 270, 120, 1], [130, 270, 120, 1], [130, 270, 120, 0], [120, 280, 123, 1], [150, 250, 125, 1]] },
+                up: { st: [[184, 216, 100, one ? 0 : 1], [184, 216, 100, one ? 0 : 1], [AX - 16, AX + 16, AXY - 2, one ? 0 : 1], [172, 172, 110, 0], [172, 172, 110, 0]] },
+                low: { st: [[184, 216, 166, 1], [184, 216, 166, 1], [246, 278, AXY - 2, 1], [210, 242, 128, 0], [210, 242, 128, 0]] }
+            };
+            const seg = k => ease(ph(time, FDK[k + 1] - 1.0, FDK[k + 1]));
+            const stage = k => { let u = 0, a = 0; for (let j = 0; j < 4; j++) { const e = seg(j); if (e > 0 && e < 1) { a = j; u = e; break; } if (e >= 1) a = j + 1; } return a >= 4 ? [4, 4, 0] : [a, Math.min(4, a + 1), u]; };
+            const [k0, k1, u] = stage(), mix = (arr, i) => lerp(arr[k0][i], arr[k1][i], u);
+            let body = '';
+            const tag = [['', 0], ['Flip the lower fraction', 1], ['Move it up and multiply', 2], ['Multiply across', 3], ['Simplify', 4]];
+            const tg = time < FDK[1] - 1.0 ? '' : time < FDK[2] - 1.0 ? tag[1][0] : time < FDK[3] - 1.0 ? tag[2][0] : time < FDK[4] - 1.0 ? tag[3][0] : tag[4][0];
+            if (tg) body += sciPart(id, 'lower', sciSlot(18, 30, tg, 364, { size: 16, weight: 700, color: C.pencil }));
+            // the lower fraction is picked out first (the part that gets flipped)
+            const hi = ph(time, 0.3, 0.8) * (1 - ph(time, FDK[1] - 1.0, FDK[1] - 0.6));
+            if (hi > 0.02 && !Q.b.q.startsWith('0')) body += sciPart(id, 'lower', rect(166, 132, 68, 72, '#FFF1C9', AM, 1.4, ` rx="8" stroke-dasharray="5 4" opacity="${num(hi, 2)}"`));
+            Object.keys(B).forEach(key => {
+                const o = mix(B[key].st.map(v => [v[0], v[1], v[2], v[3]]), 3);
+                if (o < 0.02) return;
+                const bx1 = mix(B[key].st, 0), bx2 = mix(B[key].st, 1), by = mix(B[key].st, 2);
+                body += sciPart(id, key === 'low' ? 'lower' : 'upper', line(bx1, by, bx2, by, C.ink, 2.2).replace('/>', ` opacity="${num(o, 2)}"/>`));
+            });
+            Object.keys(G).forEach(key => {
+                const g = G[key], o = mix(g.st, 3);
+                if (o < 0.02) return;
+                const part = key === 'r' || key === 's' ? 'lower' : key === 'np' || key === 'nq' ? 'answer' : 'upper';
+                body += sciPart(id, part, tx(mix(g.st, 0), mix(g.st, 1), g.t, { size: mix(g.st, 2), anchor: 'middle', weight: 700, color: g.c, opacity: o }));
+            });
+            // the answer, once simplified
+            const fin = ph(time, FDK[4] + 0.2, FDK[4] + 1.0), res = Q.rd === 1n ? String(Q.rn) : '';
+            if (fin) {
+                const lh = p.lhs ? p.lhs + ' = ' : '= ';
+                let ans = rect(60, 208, 280, Q.rd === 1n ? 44 : 64, '#E5F5EC', GR, 1.4, ' rx="9"');
+                if (Q.rd === 1n) ans += tx(200, 239, lh + res, { size: 26, anchor: 'middle', weight: 700, color: GR });
+                else ans += R.draw(R.row([R.t(lh, { color: GR }), R.frac(R.t(String(Q.rn), { color: GR }), R.t(String(Q.rd), { color: GR }), { color: GR })]), 200 - R.measure(R.row([R.t(lh), R.frac(R.t(String(Q.rn)), R.t(String(Q.rd)))]), 24).w / 2, 244, 24, GR, 1).svg;
+                body += sciPart(id, 'answer', ans, op2(fin));
+            }
+            return sciWrap(id, W, H, rect(1, 1, 398, H - 2, 'none', C.faint, 1.5, ' rx="12"') + body, label || '1/(1/2)');
+        }
+    });
+
     F.sci = { dec, decStr, addD, subD, mulD, divD, shiftD, normSci, parseSci, sciPlan, colPlan, sqrtPlan, writePlan, R };
     F.mathtext = R;   // fractions, roots and powers for any tool: see the note above R
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
