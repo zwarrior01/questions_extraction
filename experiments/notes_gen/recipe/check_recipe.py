@@ -3,6 +3,27 @@ Run it before committing a recipe; the expander assumes these rules hold."""
 import json, re, sys
 KINDS = {"formula", "calculate", "work", "text", "derive", "claims"}
 ROLES = {"given", "find", "derived"}
+import os, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+_PARTS = None
+def tool_parts():
+    global _PARTS
+    if _PARTS is None:
+        p = subprocess.run(["node", os.path.join(HERE, "list_figures.js"), "", "json"], capture_output=True, text=True)
+        _PARTS = json.loads(p.stdout) if p.returncode == 0 and p.stdout.strip() else {}
+    return _PARTS
+def part_ok(tool, part):
+    """True when the part id fits the tool's declared parts; True for tools whose parts are free text."""
+    decl = tool_parts().get(tool)
+    if decl is None:
+        return False
+    toks = [t.strip() for t in decl.split(",") if t.strip()]
+    if any(" " in t for t in toks):
+        return True            # e.g. "the id of each curve": cannot be checked here
+    for t in toks:
+        if re.fullmatch(re.sub(r"<[^>]*>", r"[A-Za-z0-9_.-]+", re.escape(t).replace("\\<", "<").replace("\\>", ">")), part):
+            return True
+    return False
 def check(r):
     e = []
     for k in ("qid", "question", "variables", "steps", "answer"):
@@ -73,6 +94,26 @@ def check(r):
         for ln in s.get("lines", []):
             if len(re.sub(r"\$[^$]*\$|\[\[[^|]*\|", "", ln).split()) > 12:
                 e.append(f"step {i}: a text line is longer than 12 words: {ln[:50]}")
+    fig = r.get("figure")
+    if r.get("kind") != "derivation" or fig:
+        if not fig:
+            e.append("figure missing: every recipe needs a pinned diagram (or hold the question with a figure request)")
+    if fig:
+        tool = fig.get("fig")
+        if tool not in tool_parts():
+            e.append(f"figure: unknown tool {tool!r} (see FIGURE_PARTS.md)")
+        else:
+            used = [v["part"] for v in r["variables"] if v.get("part")]
+            texts = list(r.get("given_lines") or []) + list(r.get("find_lines") or [])
+            for s in r["steps"]:
+                texts += s.get("lines", [])
+                used += [c["part"] for c in s.get("claims", []) if c.get("part")]
+            links = [m for t in texts for m in re.findall(r"\[\[([^|\]]+)\|", t)]
+            for pt in used + links:
+                if not part_ok(tool, pt):
+                    e.append(f"part {pt!r} is not a part of {tool} (parts: {tool_parts()[tool]})")
+            if not links and not used:
+                e.append("nothing is linked to the diagram: use [[part|word]] in the Given/Find lines and part on the variables")
     if not r["answer"].get("text"):
         e.append("answer needs text")
     return e
