@@ -257,3 +257,13 @@
 .qx-sol.inline .stage { top: var(--bar, 0px); margin: 10px 0 0; padding: 6px 0 4px; }
 .qx-sol.inline .work.solo:not([hidden]) { display: block; }
 .qx-sol.inline .pad { height: 30vh; }
+
+/* the legend under the pinned figure: one chip per quantity, in its colour; tap = light it and go to its step */
+.qx-sol .stage .sf-legend { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 2px; scrollbar-width: none; }
+.qx-sol .stage .sf-legend::-webkit-scrollbar { display: none; }
+.qx-sol .sf-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line, #dce5f0); background: var(--bg, #fff); color: inherit; cursor: pointer; }
+.qx-sol .sf-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.qx-sol .sf-chip.on { background: #e3ecff; border-color: #91ade9; color: #1b304b; }
+.qx-sol.tighter .stage .sf-legend { display: none; }
+.qx-sol .back { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 6; border: 1px solid currentColor; border-radius: 999px; padding: 9px 16px; background: var(--bg); color: inherit; font-weight: 600; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .5); cursor: pointer; }
+.qx-sol .back[hidden] { display: none; }

@@ -273,6 +273,9 @@ def build(recipe, client):
             "answer": {"text": (chk.get("display") or recipe["answer"]["text"]) if {x["kind"] for x in recipe["steps"]} <= {"formula", "calculate", "work"} else recipe["answer"]["text"]}}
     if recipe.get("figure"):
         spec["figure"] = recipe["figure"]
+    legend = [{"part": v["part"], "label": v["sym"], "colour": HEX[v["colour"]]} for v in recipe["variables"] if v.get("part")]
+    if legend:
+        spec["legend"] = legend
     return spec, meta
 
 

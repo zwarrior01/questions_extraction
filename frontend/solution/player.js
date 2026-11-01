@@ -219,7 +219,7 @@
                 <div class="flow">${T ? askHtml() : givenHtml()}${thinkHtml()}${stepsHtml()}${answerHtml()}${endHtml()}<div class="pad"></div></div>
               </div>
             </main>
-            ${page ? '<button type="button" class="next" hidden>Next ↓</button>' : ''}`;
+            ${page ? '<button type="button" class="back" hidden>↑ Back</button><button type="button" class="next" hidden>Next ↓</button>' : ''}`;
             decorate(root);
             QXMoves.decorate(root);
             blocks = $$('.blk', root);
@@ -236,7 +236,7 @@
                 b._room = room;
             });
             if (T && S.figure && window.QXTools) {   // theory: a figure of the notes' library, pinned like a numerical's
-                fig = QXTools.stage($('.fig', root), S);
+                fig = QXTools.stage($('.fig', root), S, { jump: partJump });
                 $('.stage', root).classList.add('has-sfig');
             } else if (S.figure) {
                 fig = QXSolFig.create($('.fig', root), S.figure, C.figure);
@@ -325,6 +325,7 @@
             $('.g-btn', g).textContent = 'Show ↓';
             $('.work', root).hidden = false;
             $('.next', root).hidden = false;
+            $('.back', root).hidden = false;
             setStick();
             if (scroll) goTo(0); else onScroll();
         }
@@ -372,6 +373,14 @@
         }
         let pinUntil = 0;
         const smooth = () => (REDUCED ? 'auto' : 'smooth');
+        // the step that first names a figure part with [[part|words]]; stay where we are when the current step already names it
+        function partJump(part) {
+            const names = st => { const j = JSON.stringify(st); return j.includes('[[' + part + '|') || j.includes('[[' + part + ']]'); };
+            const cur = blocks[active];
+            if (cur && cur.dataset.fig === 'step' && names(S.steps[+cur.dataset.step])) return;
+            const i = S.steps.findIndex(names), b = blocks.find(x => x.dataset.fig === 'step' && +x.dataset.step === i);
+            if (b) goTo(blocks.indexOf(b));
+        }
         function goTo(i) {
             i = Math.max(0, Math.min(i, blocks.length - 1));
             activate(i);
@@ -521,6 +530,7 @@
             addEventListener('resize', onResize);
             if (page) {
                 $('.next', root).addEventListener('click', next);
+                $('.back', root).addEventListener('click', () => goTo(Math.max(0, active - 1)));
                 gate();
             } else {
                 setStick();

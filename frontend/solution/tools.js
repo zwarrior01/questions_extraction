@@ -143,8 +143,8 @@
     const draw = (f, id) => (window.QXFigures ? QXFigures.renderSafe(f.fig, f.params || {}, { id }) : '<p class="fig-missing">The figure library did not load.</p>');
     // stage(host, spec): the figure of spec.figure in the sticky stage. step(i) shows step i's version (its params
     // merged over the base), light(parts) lights those parts and the words that name them.
-    function stage(host, S) {
-        const id = 'stage-fig';
+    function stage(host, S, opts) {
+        const id = 'stage-fig', jump = (opts && opts.jump) || (() => {});
         let shown = null, lit = [], tapped = 0;
         const paramsFor = i => Object.assign({}, S.figure.params || {}, ((S.steps[i] || {}).figure || {}).params || {});
         function step(i) {
@@ -153,7 +153,11 @@
             shown = key;
             const art = S.figure.image ? `<img src="${esc(S.figure.image)}" alt="${esc(S.figure.alt || 'Figure for the question')}">`
                 : draw({ fig: S.figure.fig, params: i == null ? S.figure.params : paramsFor(i) }, id);
-            host.innerHTML = `<div class="sf-art sf-stage">${art}</div>${zoom}`;
+            const GK = { theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', omega: 'ω', phi: 'φ', mu: 'μ', pi: 'π', tau: 'τ', lambda: 'λ', sigma: 'σ', rho: 'ρ', Delta: 'Δ' };
+            const sub = s => esc(s).replace(/\\([A-Za-z]+)/g, (m, g) => GK[g] || g).replace(/_vec$/, '<sup>→</sup>').replace(/_(\w+)/, '<sub>$1</sub>');
+            const legend = (S.legend || []).length ? `<div class="sf-legend">${S.legend.map(l => `<button type="button" class="sf-chip" data-part="${esc(l.part)}"><i style="background:${esc(l.colour)}"></i>${sub(l.label)}</button>`).join('')}</div>` : '';
+            host.innerHTML = `<div class="sf-art sf-stage">${art}</div>${zoom}${legend}`;
+            host.classList.toggle('has-legend', !!legend);
             light(lit);
         }
         // a tap holds its parts lit for a moment, so a small scroll right after it does not undo it
@@ -167,10 +171,13 @@
                 svg.classList.toggle('has-lit', lit.length > 0);
             }
             document.querySelectorAll('.fl').forEach(n => n.classList.toggle('on', lit.includes(n.dataset.part) && (!from || from.contains(n))));
+            host.querySelectorAll('.sf-chip').forEach(n => n.classList.toggle('on', lit.includes(n.dataset.part)));
         }
+        // tapping a part of the figure, or its chip in the legend, lights it and its words, and goes to the step that names it
         host.addEventListener('click', e => {
-            const p = e.target.closest('[data-figpart]');
-            if (p) light([p.dataset.figpart.split(':').pop()], null, true);
+            const c = e.target.closest('.sf-chip'), p = c ? null : e.target.closest('[data-figpart]');
+            const part = c ? c.dataset.part : p ? p.dataset.figpart.split(':').pop() : null;
+            if (part) { light([part], null, true); jump(part); }
         });
         current = { step, light, focus() {}, setLayers() {} };
         step(null);
