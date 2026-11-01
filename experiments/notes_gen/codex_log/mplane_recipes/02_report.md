@@ -1,4 +1,4 @@
-7bfcd759e208960fd4295bc28bc841cf4377c238
+365415630e4b33e6352c4537ca52e96a61d88f12
 
 # Motion in a Plane — recipe round 1 report
 
@@ -9,7 +9,7 @@ Date: 2026-11-01. Repository: `zwarrior01/questions_extraction`, branch `codex/m
 - Existing and unchanged: 4.1, 4.5 (two recipes).
 - Newly written: **28** `MIPL_Q0nn.json` recipes. Pre-existing holds: 4.3, 4.9. New holds: **4.12, 4.20, 4.22, 4.26, 4.29**. Total accounted: 2 + 28 + 7 = 37.
 - Commits were made in groups of five, followed by the final group of three, plus correction commits. Nothing merged to main, uploaded to a database, or sent to an expander.
-- Independent source-level structure and diagram-part checks were performed on all 28 author files using the checks mirrored from `check_recipe.py`. Corrections made to Q025 parts and Q030/Q036 variable symbols. **Caveat:** This connector-based environment could not run the literal `python3 check_recipe.py ...` or the Node figure render/expander. The owner/Claude must run the repo command locally and review the rendered output before publishing. Do not treat these recipes as production-verified.
+- Independent source-level structure and diagram-part checks were performed on all 28 author files using the checks mirrored from `check_recipe.py`. Corrections made to Q025 parts, Q030/Q036 variable symbols, and symbolic/illustrative givens in the final content pass. **Caveat:** This connector-based environment could not run the literal `python3 check_recipe.py ...` or the Node figure render/expander. The owner/Claude must run the repo command locally and review the rendered output before publishing. Do not treat these recipes as production-verified.
 
 ## Every question: derivation, figure, and hold status
 

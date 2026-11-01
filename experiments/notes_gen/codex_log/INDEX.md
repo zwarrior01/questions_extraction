@@ -13,4 +13,4 @@
 | 2026-10-31 | chem11_ch3 | rework task | Claude | see git log | baseline dumped from Supabase to Git; waiting for Codex |
 | 2026-10-31 | chem11_ch3 | rework | Codex | d08e532 (impl 102a961) | pass; published v2 for 3.2, 3.5-3.7; merged to main |
 | 2026-11-01 | mplane_recipes | task 1 (recipes for the whole chapter, 33 of 37 questions) | Claude | see git log | branch codex/mplane-recipes pushed; waiting for Codex |
-| 2026-11-01 | mplane_recipes | round 1 recipes + holds | ChatGPT GPT-6 | 7bfcd759 (recipe implementation) | 28 new recipes, 7 total holds, report; native checker/expander pending review |
+| 2026-11-01 | mplane_recipes | round 1 recipes + holds | ChatGPT GPT-6 | 36541563 (recipe implementation) | 28 new recipes, 7 total holds, report; native checker/expander pending review |
