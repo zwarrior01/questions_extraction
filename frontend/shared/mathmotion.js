@@ -81,6 +81,8 @@
         if (!spec) return;
         if (!el._E) { try { el._E = engine(spec); } catch (e) { return; } }
         const ph = el.classList.contains('still') ? { pre: 0, post: 0 } : phases(spec), total = ph.pre + el._E.n + ph.post;
+        // the picture is finished a stop and a half before the next written piece appears, never after it
+        p *= total * UPM / Math.max(1, total * UPM - 1.5);
         const raw = p;
         p = clamp(p, 0, total);
         if (ph.pre || ph.post) fly(el, spec, p, ph, total, raw);
