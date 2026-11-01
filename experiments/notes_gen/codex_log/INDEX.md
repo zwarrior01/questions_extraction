@@ -12,3 +12,4 @@
 | 2026-10-31 | chem12_ch1 | published | Claude | DB chapter_notes v2 (from b666b53) | 7 notes published as version 2; version 1 rows deleted at the owner's request; branch not merged to main |
 | 2026-10-31 | chem11_ch3 | rework task | Claude | see git log | baseline dumped from Supabase to Git; waiting for Codex |
 | 2026-10-31 | chem11_ch3 | rework | Codex | d08e532 (impl 102a961) | pass; published v2 for 3.2, 3.5-3.7; merged to main |
+| 2026-11-01 | mplane_recipes | task 1 (recipes for 4.2 4.4 4.6 4.7 4.8 4.10) | Claude | see git log | branch codex/mplane-recipes pushed; waiting for Codex |
