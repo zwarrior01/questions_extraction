@@ -54,4 +54,6 @@ Rule of thumb: no space binds tighter than `/`; a space or `×` ends a numerator
 | `3x = 15` → `x = 15/3` | the 3 flies under 15; `x/3 = 4` → `x = 4 × 3` brings it up |
 
 Whole equations (`3x + 7 = 22`, then `3x = 22 - 7`, …) are checked once x is found: every line must be true for it.
-Tap the current step to play it again. Reduced-motion settings show the final lines without movement.
+Scrolling decides which line the reader has reached (110 px per line, reversible). Once reached, a line's moves play to the end on a clock (about 0.65 s), so a piece never freezes half way over another line. Maths tool pictures work the same way (120 px per move, about 0.7 s each).
+Only one copy of a moving piece is ever on screen, and a morph's old piece sits in the line and closes up rather than being drawn over its result.
+Reduced-motion settings show the final lines without movement.

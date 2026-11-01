@@ -153,9 +153,11 @@ h1 { margin: 0 0 10px; font: 700 clamp(22px, 5.4vw, 30px)/1.2 var(--font-head); 
 .qx-new { border-radius: 4px; }
 
 /* moves inside a line: an old piece shrinks into its result, a term flies across "=", a pair is struck out */
-.qx-morph { position: relative; display: inline-block; }
+/* the old piece and its result sit side by side in the line: the old one closes up as the result opens, never on top of it */
+.qx-morph { display: inline-block; white-space: nowrap; }
 .qx-to { display: inline-block; }
-.qx-from { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; opacity: 0; pointer-events: none; }
+.qx-from { display: inline-block; width: 0; opacity: 0; clip-path: inset(-1em 0); pointer-events: none; }
+[data-mvi] { border-radius: 6px; }
 .step.flying .rhs, .step.flying .lhs, .step.flying .work { overflow: visible; }
 [data-mvi], [data-mvo] { display: inline-block; }
 .qx-k { color: var(--change-ink); background: var(--change); border-radius: 4px; }

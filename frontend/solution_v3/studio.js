@@ -229,14 +229,28 @@
             const A = tr.rows.map(() => []);
             const add = (i, el, keys) => { const a = el.animate(keys, { duration: 2 * T, fill: 'both', easing: 'linear' }); a.pause(); A[i].push(a); };
             const box = r => [r.left + r.width / 2, r.top + r.height / 2];
+            // measure in the finished layout first: an animation applies its first frame as soon as it exists
+            const wide = el => { el.style.width = 'max-content'; const w = el.getBoundingClientRect().width; el.style.width = ''; return w; };
+            const morphs = tr.rows.map(row => [...row.querySelectorAll('.qx-morph')].map(m => {
+                const f = m.querySelector(':scope > .qx-from'), t = m.querySelector(':scope > .qx-to');
+                return f && t ? { f, t, fw: wide(f), tw: t.getBoundingClientRect().width } : null;
+            }).filter(Boolean));
+            const flights = tr.rows.map(row => [...row.querySelectorAll('[data-mvi]')].map(to => {
+                const from = tr.work.querySelector(`[data-mvo="${to.dataset.mvi}"]`);
+                if (!from) return null;
+                const [ax, ay] = box(from.getBoundingClientRect()), [bx, by] = box(to.getBoundingClientRect());
+                return { to, from, dx: ax - bx, dy: ay - by, turn: !!to.querySelector('.qx-turn') };
+            }).filter(Boolean));
             tr.rows.forEach((row, i) => {
                 [...row.children].forEach(c => add(i, c, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none', offset: 0.18 }, { opacity: 1, transform: 'none' }]));
                 row.querySelectorAll('.qx-val').forEach(v => add(i, v, [{ opacity: 0, transform: 'translateY(-16px)' }, { opacity: 0, transform: 'translateY(-16px)', offset: 0.08 },
                     { opacity: 1, transform: 'none', offset: 0.3 }, { opacity: 1, transform: 'none' }]));
-                row.querySelectorAll('.qx-from').forEach(f => add(i, f, [{ opacity: 0, transform: 'translate(-50%, -50%) scale(1)' }, { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: 0.08 },
-                    { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: 0.24 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(.3)', offset: 0.4 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(.3)' }]));
-                row.querySelectorAll('.qx-to').forEach(t => add(i, t, [{ opacity: 0, transform: 'scale(.35)' }, { opacity: 0, transform: 'scale(.35)', offset: 0.26 },
-                    { opacity: 1, transform: 'none', offset: 0.44 }, { opacity: 1, transform: 'none' }]));
+                // the old piece is written out in full, then closes up while its result opens in the same place
+                morphs[i].forEach(({ f, t, fw, tw }) => {
+                    add(i, f, [{ opacity: 1, width: `${fw}px` }, { opacity: 1, width: `${fw}px`, offset: 0.24 }, { opacity: 0, width: '0px', offset: 0.4 }, { opacity: 0, width: '0px' }]);
+                    add(i, t, [{ opacity: 0, width: '0px', clipPath: 'inset(-1em 0)' }, { opacity: 0, width: '0px', clipPath: 'inset(-1em 0)', offset: 0.28 },
+                        { opacity: 1, width: `${tw}px`, clipPath: 'inset(-1em 0)', offset: 0.42 }, { opacity: 1, width: `${tw}px`, clipPath: 'inset(-1em -8px)', offset: 0.43 }, { opacity: 1, width: `${tw}px`, clipPath: 'inset(-1em -8px)' }]);
+                });
                 row.querySelectorAll('.qx-new').forEach(n => add(i, n, [{ backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }, { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent', offset: 0.3 },
                     { backgroundColor: 'var(--change)', boxShadow: '0 0 0 3px var(--change)', offset: 0.45 }, { backgroundColor: 'var(--change)', boxShadow: '0 0 0 3px var(--change)', offset: 0.6 },
                     { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent', offset: 0.95 }, { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }]));
@@ -245,14 +259,19 @@
                     const line = c.querySelector('svg line');
                     if (line) add(i, line, [{ strokeDasharray: '90', strokeDashoffset: '90' }, { strokeDasharray: '90', strokeDashoffset: '90', offset: 0.2 }, { strokeDasharray: '90', strokeDashoffset: '0', offset: 0.42 }, { strokeDasharray: '90', strokeDashoffset: '0' }]);
                 });
-                row.querySelectorAll('[data-mvi]').forEach(to => {
-                    const from = tr.work.querySelector(`[data-mvo="${to.dataset.mvi}"]`);
-                    if (!from) return;
-                    const [ax, ay] = box(from.getBoundingClientRect()), [bx, by] = box(to.getBoundingClientRect()), dx = ax - bx, dy = ay - by;
-                    const turn = to.querySelector('.qx-turn') ? ' rotateX(180deg)' : '';   // a fraction turned upside down flips over as it flies
-                    add(i, to, [{ opacity: 0, transform: `translate(${dx}px, ${dy}px)` }, { opacity: 1, transform: `translate(${dx}px, ${dy}px)`, offset: 0.06 },
-                        { opacity: 1, transform: `translate(${dx / 2}px, ${dy / 2}px)${turn}`, offset: 0.24 }, { opacity: 1, transform: 'none', offset: 0.42 }, { opacity: 1, transform: 'none' }]);
-                    add(i, from, [{ opacity: 1 }, { opacity: 1, offset: 0.06 }, { opacity: 0.3, offset: 0.24 }, { opacity: 0.3 }]);
+                /* a piece that moves: only one copy is ever on screen. It leaves its old place as the flier takes over there
+                   (a fraction being turned over goes edge-on, and comes back as the turned one), flies on a backing so it
+                   reads cleanly over the lines it crosses, and only after it lands does the old copy come back, dimmed. */
+                flights[i].forEach(({ to, from, dx, dy, turn }) => {
+                    const at = `translate(${dx}px, ${dy}px)`, lift = '0 0 0 3px var(--surface), 0 6px 14px -6px rgba(20, 33, 59, .45)';
+                    const on = { backgroundColor: 'var(--surface)', boxShadow: lift }, off = { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' };
+                    const go = turn ? 0.16 : 0.08;   // when it sets off
+                    add(i, to, [{ opacity: 0, transform: `${at}${turn ? ' rotateX(90deg)' : ''}`, ...off }, { opacity: 0, transform: `${at}${turn ? ' rotateX(90deg)' : ''}`, ...off, offset: turn ? 0.1 : 0.06 },
+                        { opacity: 1, transform: `${at} rotateX(0deg)`, ...on, offset: go }, { opacity: 1, transform: 'translate(0px, 0px) rotateX(0deg)', ...on, offset: 0.4 },
+                        { opacity: 1, transform: 'none', ...off, offset: 0.46 }, { opacity: 1, transform: 'none', ...off }]);
+                    add(i, from, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'none', offset: 0.04 },
+                        { opacity: turn ? 1 : 0, transform: turn ? 'rotateX(90deg)' : 'none', offset: turn ? 0.1 : 0.06 }, { opacity: 0, transform: 'none', offset: turn ? 0.101 : 0.061 },
+                        { opacity: 0, transform: 'none', offset: 0.42 }, { opacity: 0.3, transform: 'none', offset: 0.5 }, { opacity: 0.3, transform: 'none' }]);
                 });
                 if (i > 0) tr.rows[i - 1].querySelectorAll('.qx-gone').forEach(g => add(i, g, [{ opacity: 1 }, { opacity: 1, offset: 0.1 }, { opacity: 0.3, offset: 0.3 }, { opacity: 0.3 }]));
             });
@@ -275,16 +294,44 @@
             const reveal = Math.max(top + 60, innerHeight * 0.78);   // a block too tall to hold still: its lines come in as they pass here
             tracks.forEach(tr => {
                 if (still()) { tr.rows.forEach(r => r.classList.remove('wait')); return; }
-                if (!tr.anims) { tr.el.classList.add('flying'); tr.anims = rowAnims(tr); }
+                if (!tr.anims) { tr.el.classList.add('flying'); tr.anims = rowAnims(tr); tr.cur = tr.rows.map(() => 0); }
                 const base = tr.pinned ? (top + 8 - tr.el.getBoundingClientRect().top) / RANGE + 1 : null;
-                tr.rows.forEach((row, i) => {
+                tr.want = tr.rows.map((row, i) => {
                     // a row is display: contents (no box of its own), so read its first cell
                     const p = tr.pinned ? base - i : (reveal - row.firstElementChild.getBoundingClientRect().top) / RANGE;
-                    const t = Math.max(0, Math.min(2, p)) * T;
-                    tr.anims[i].forEach(a => { if (a.currentTime !== t) a.currentTime = t; });
+                    // once scrolled to, a line's moves run to the end (T); the amber settling after it follows the scroll
+                    return p <= 0.05 ? 0 : Math.max(1, Math.min(2, p)) * T;
                 });
             });
+            runClock();
         }
+        /* The scroll decides how far the working has got; a clock carries each move through at its own pace, so a piece
+           never stops half way across another line when the reader pauses. Scrolling back runs the moves backwards. */
+        const SPEED = T / 650, PIC_SPEED = 1 / 700;   // a line's moves take about 0.65 s; a picture's move about 0.7 s
+        let clockOn = false, lastT = 0;
+        function tick(now) {
+            const dt = Math.min(64, now - lastT); lastT = now;
+            let busy = false;
+            const toward = (cur, want, v) => { const d = want - cur; return Math.abs(d) <= v * dt ? want : cur + Math.sign(d) * v * dt; };
+            tracks.forEach(tr => {
+                if (!tr.anims || !tr.want) return;
+                tr.anims.forEach((A, i) => {
+                    if (tr.cur[i] === tr.want[i]) return;
+                    tr.cur[i] = toward(tr.cur[i], tr.want[i], SPEED);
+                    A.forEach(a => { a.currentTime = tr.cur[i]; });
+                    if (tr.cur[i] !== tr.want[i]) busy = true;
+                });
+            });
+            host.querySelectorAll('.mq').forEach(el => {
+                const P = pics[+el.dataset.pic];
+                if (!P || !P.E || P.want === undefined || P.p === P.want) return;
+                P.p = toward(P.p, P.want, PIC_SPEED * Math.max(1, Math.abs(P.want - P.p)));   // several moves behind: catch up faster
+                el.querySelector('.mq-art').innerHTML = P.E.draw(P.p);
+                if (P.p !== P.want) busy = true;
+            });
+            if (busy) requestAnimationFrame(tick); else clockOn = false;
+        }
+        function runClock() { if (!clockOn) { clockOn = true; lastT = performance.now(); requestAnimationFrame(tick); } }
 
         // the reading line: just under the pinned figure on a phone, under the top bar on a wide screen
         function readTop() {
@@ -312,11 +359,13 @@
             host.querySelectorAll('.mq').forEach(el => {
                 const P = pics[+el.dataset.pic];
                 if (!P || !P.E) return;
-                const p = still() ? P.E.n : Math.max(0, Math.min(P.E.n, (top - el.getBoundingClientRect().top) / PX));
-                if (Math.abs(p - P.p) < 0.004) return;
-                P.p = p;
-                el.querySelector('.mq-art').innerHTML = P.E.draw(p);
+                if (still()) { if (P.p !== P.E.n) { P.p = P.want = P.E.n; el.querySelector('.mq-art').innerHTML = P.E.draw(P.p); } return; }
+                // scrolled a little into a move: that whole move plays (on the clock), never a frame frozen half way
+                if (P.p < 0) { P.p = 0; el.querySelector('.mq-art').innerHTML = P.E.draw(0); }   // first sight: the starting picture
+                const raw = Math.max(0, Math.min(P.E.n, (top - el.getBoundingClientRect().top) / PX));
+                P.want = Math.min(P.E.n, Math.floor(raw) + (raw % 1 > 0.15 ? 1 : 0));
             });
+            runClock();
         }
 
         function pick() {
