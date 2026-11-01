@@ -8,6 +8,8 @@ the figure, ticks the entry and pushes to `main`. Format:
 ```
 
 ## Open
+- [ ] Motion in a Plane exemplar 4.20: add a manipulable 3D vector-triple-product diagram showing three non-coplanar arrows A,B,C, plane spanned by B/C, normal B×C, and final vector A×(B×C) constrained to that plane; each arrow/plane/link has a stable part id.
+- [ ] Motion in a Plane exemplar 4.22: add a paired ground-frame / moving-car-frame projectile figure with adjustable car direction (+/− along road) and speed; show u_x−v_car, updated relative path, and separately link both frames. Source car direction must first be clarified.
 
 
 
