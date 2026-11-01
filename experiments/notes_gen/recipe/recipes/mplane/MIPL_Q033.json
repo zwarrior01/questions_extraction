@@ -1,0 +1,207 @@
+{
+  "qid": "MIPL_Q033",
+  "kind": "numerical",
+  "question": "A girl riding a bicycle with a speed of 5 m/s towards north direction, observes rain falling vertically down. If she increases her speed to 10 m/s, rain appears to meet her at 45° to the vertical. What is the speed of the rain? In what direction does rain fall as observed by a ground based observer?",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "label": "rain",
+          "name": "rain",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            2,
+            -2
+          ],
+          "color": "v"
+        },
+        {
+          "label": "bike",
+          "name": "bike",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            4,
+            0
+          ],
+          "color": "amber"
+        },
+        {
+          "label": "relative",
+          "name": "relative",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            -2,
+            -2
+          ],
+          "color": "green"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 5,
+        "y": 3,
+        "xl": "North",
+        "yl": "Up"
+      },
+      "arcs": [
+        {
+          "at": [
+            0,
+            0
+          ],
+          "from": -135,
+          "to": -90,
+          "r": 34,
+          "label": "45°"
+        }
+      ],
+      "texts": [
+        {
+          "at": [
+            1,
+            -2.4
+          ],
+          "text": "ground rain",
+          "color": "v"
+        },
+        {
+          "at": [
+            -2,
+            -2.4
+          ],
+          "text": "seen at 10 m/s",
+          "color": "green"
+        }
+      ]
+    },
+    "caption": "Rain is vertical relative to the 5 m/s bike, tilted at 10 m/s."
+  },
+  "variables": [
+    {
+      "id": "b1",
+      "sym": "u_1",
+      "meaning": "initial north bicycle speed",
+      "val": "5",
+      "role": "given",
+      "colour": 1,
+      "part": "vector-2",
+      "unit": "m/s"
+    },
+    {
+      "id": "b2",
+      "sym": "u_2",
+      "meaning": "second north bicycle speed",
+      "val": "10",
+      "role": "given",
+      "colour": 1,
+      "part": "vector-2",
+      "unit": "m/s"
+    },
+    {
+      "id": "vn",
+      "sym": "v_N",
+      "meaning": "rain horizontal north speed",
+      "val": "5",
+      "role": "derived",
+      "colour": 0,
+      "part": "vector-1",
+      "unit": "m/s"
+    },
+    {
+      "id": "vz",
+      "sym": "v_z",
+      "meaning": "rain downward vertical speed",
+      "val": "5",
+      "role": "derived",
+      "colour": 0,
+      "part": "vector-1",
+      "unit": "m/s"
+    },
+    {
+      "id": "vr",
+      "sym": "v",
+      "meaning": "ground rain speed",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-1",
+      "unit": "m/s"
+    }
+  ],
+  "given_lines": [
+    "[[vector-2|Bike]] first moves north at 5 m/s.",
+    "[[vector-3|Relative rain]] tilts 45° at 10 m/s."
+  ],
+  "find_lines": [
+    "Recover [[vector-1|ground rain]] speed and direction."
+  ],
+  "steps": [
+    {
+      "kind": "work",
+      "title": "First observation",
+      "goal": "vertical relative rain at bicycle speed 5 means ground rain north component v_N=5",
+      "variables": [
+        "b1"
+      ],
+      "gives": [
+        {
+          "sym": "v_N",
+          "meaning": "rain north component",
+          "val": "5",
+          "colour": 0
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Second observation",
+      "goal": "new horizontal relative component is −5; tan45 gives downward component 5",
+      "variables": [
+        "b2",
+        "vn"
+      ],
+      "gives": [
+        {
+          "sym": "v_z",
+          "meaning": "rain downward component",
+          "val": "5",
+          "colour": 0
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Ground frame",
+      "goal": "Pythagoras from two 5 m/s components: ground speed 5sqrt2, 45 degrees to vertical northward",
+      "variables": [
+        "vn",
+        "vz"
+      ],
+      "gives": [
+        {
+          "sym": "v",
+          "meaning": "rain speed",
+          "val": "5sqrt2",
+          "colour": 4
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Ground rain speed 5√2 m/s ≈7.07 m/s; it moves northward and downward at 45° to the vertical."
+  }
+}

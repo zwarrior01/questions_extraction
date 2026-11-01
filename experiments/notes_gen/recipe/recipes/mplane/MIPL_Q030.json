@@ -1,0 +1,96 @@
+{
+  "qid": "MIPL_Q030",
+  "kind": "derivation",
+  "question": "A gun can fire shells with maximum speed $v_o$ and the maximum horizontal range that can be achieved is $R = \\dfrac{v_o^2}{g}$. If a target farther away by distance $\\Delta x$ (beyond $R$) has to be hit with the same gun (Fig 4.5), show that it could be achieved by raising the gun to a height at least $h = \\Delta x\\left[1 + \\dfrac{\\Delta x}{R}\\right]$ (Hint : This problem can be approached in two different ways: (i) Refer to the diagram: target $T$ is at horizontal distance $x = R + \\Delta x$ and below point of projection $y = -h$. (ii) From point $P$ in the diagram: Projection at speed $v_o$ at an angle $\\theta$ below horizontal with height $h$ and horizontal range $\\Delta x$.)",
+  "figure": {
+    "fig": "projectile",
+    "params": {
+      "v0": 20,
+      "theta": 45,
+      "h0": 12.5,
+      "g": 10,
+      "mode": "plain",
+      "values": false
+    },
+    "caption": "A 45° example: raising launch point extends horizontal reach."
+  },
+  "variables": [
+    {
+      "id": "u",
+      "sym": "v_0",
+      "meaning": "gun muzzle speed",
+      "val": "",
+      "role": "given",
+      "colour": 0,
+      "part": "launch",
+      "unit": "m/s"
+    },
+    {
+      "id": "R",
+      "sym": "R",
+      "meaning": "maximum ground-level range",
+      "val": "",
+      "role": "given",
+      "colour": 1,
+      "part": "path",
+      "unit": "m"
+    },
+    {
+      "id": "dx",
+      "sym": "\\Delta x",
+      "meaning": "extra target distance",
+      "val": "",
+      "role": "given",
+      "colour": 2,
+      "part": "path",
+      "unit": "m"
+    },
+    {
+      "id": "h",
+      "sym": "h",
+      "meaning": "45-degree sufficient platform height",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "launch",
+      "unit": "m"
+    }
+  ],
+  "given_lines": [
+    "[[launch|Gun]] fires with speed $\\textcolor{#2F5BB7}{v_0}$.",
+    "[[path|Target]] lies $\\textcolor{#7A4FB0}{\\Delta x}$ beyond R."
+  ],
+  "find_lines": [
+    "Find the [[launch|height]] sufficient at 45°."
+  ],
+  "steps": [
+    {
+      "kind": "derive",
+      "title": "Use the 45° trajectory",
+      "chain": [
+        {
+          "eq": "y=x\\tan\\theta-\\frac{gx^{2}}{2v_0^{2}\\cos^{2}\\theta}"
+        },
+        {
+          "eq": "-h=x-\\frac{x^{2}}{R}",
+          "op": "45 degrees"
+        },
+        {
+          "eq": "h=\\frac{x^{2}}{R}-x",
+          "op": "rearrange"
+        },
+        {
+          "eq": "x=R+\\Delta x",
+          "op": "target"
+        },
+        {
+          "eq": "h=\\Delta x(1+\\frac{\\Delta x}{R})",
+          "op": "substitute"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "A 45° launch reaches x=R+Δx when h=Δx(1+Δx/R). This is sufficient, not the true minimum height."
+  }
+}

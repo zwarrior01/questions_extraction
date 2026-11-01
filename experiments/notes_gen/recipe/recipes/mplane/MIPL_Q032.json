@@ -1,0 +1,224 @@
+{
+  "qid": "MIPL_Q032",
+  "kind": "derivation",
+  "question": "A particle falling vertically from a height hits a plane surface inclined to horizontal at an angle $\\theta$ with speed $v_o$ and rebounds elastically (Fig 4.7). Find the distance along the plane where if will hit second time.",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "label": "incident",
+          "name": "incident",
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            0,
+            0
+          ],
+          "color": "v"
+        },
+        {
+          "label": "rebound",
+          "name": "rebound",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            1.25,
+            1.25
+          ],
+          "color": "amber"
+        },
+        {
+          "label": "g",
+          "name": "g",
+          "from": [
+            2.7,
+            0.7
+          ],
+          "to": [
+            2.7,
+            0.1
+          ],
+          "color": "red"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 6,
+        "y": 3,
+        "xl": "x",
+        "yl": "y"
+      },
+      "lines": [
+        {
+          "from": [
+            -1,
+            0.4
+          ],
+          "to": [
+            5,
+            -2
+          ],
+          "dashed": false,
+          "color": "ink"
+        }
+      ],
+      "curves": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0.55
+            ],
+            [
+              2,
+              0.65
+            ],
+            [
+              3,
+              0.05
+            ],
+            [
+              4,
+              -1.6
+            ]
+          ],
+          "color": "amber"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "at": [
+            0,
+            0
+          ],
+          "label": "P",
+          "pos": "nw"
+        },
+        {
+          "id": "Q",
+          "at": [
+            4,
+            -1.6
+          ],
+          "label": "Q",
+          "pos": "se"
+        }
+      ],
+      "arcs": [
+        {
+          "at": [
+            0,
+            0
+          ],
+          "from": -22,
+          "to": 0,
+          "r": 30,
+          "label": "θ"
+        }
+      ]
+    },
+    "caption": "Elastic bounce reverses the normal velocity component."
+  },
+  "variables": [
+    {
+      "id": "u",
+      "sym": "v_0",
+      "meaning": "speed before impact",
+      "val": "",
+      "role": "given",
+      "colour": 0,
+      "part": "vector-1",
+      "unit": "m/s"
+    },
+    {
+      "id": "theta",
+      "sym": "\\theta",
+      "meaning": "inclination angle",
+      "val": "",
+      "role": "given",
+      "colour": 1,
+      "part": "axes",
+      "unit": "rad"
+    },
+    {
+      "id": "g",
+      "sym": "g",
+      "meaning": "gravitational acceleration",
+      "val": "",
+      "role": "given",
+      "colour": 3,
+      "part": "vector-3",
+      "unit": "m/s²"
+    },
+    {
+      "id": "L",
+      "sym": "L",
+      "meaning": "down-slope distance",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "points",
+      "unit": "m"
+    }
+  ],
+  "given_lines": [
+    "[[vector-1|Impact]] arrives vertically at v₀.",
+    "[[axes|Plane]] tilts down by θ."
+  ],
+  "find_lines": [
+    "Find [[points|second impact distance]] along the plane."
+  ],
+  "steps": [
+    {
+      "kind": "derive",
+      "title": "Bounce components",
+      "chain": [
+        {
+          "eq": "u_{s}=v_0\\sin\\theta"
+        },
+        {
+          "eq": "u_{n}=v_0\\cos\\theta",
+          "op": "resolve"
+        },
+        {
+          "eq": "T=\\frac{2u_{n}}{g\\cos\\theta}",
+          "op": "normal flight"
+        },
+        {
+          "eq": "T=\\frac{2v_0}{g}",
+          "op": "substitute"
+        }
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Along-slope flight",
+      "chain": [
+        {
+          "eq": "L=u_sT+\\frac12g\\sin\\theta\\,T^{2}"
+        },
+        {
+          "eq": "L=\\frac{4v_0^{2}\\sin\\theta}{g}",
+          "op": "substitute"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Second impact distance along the plane: L=4v₀² sinθ/g (ideal elastic reflection)."
+  }
+}

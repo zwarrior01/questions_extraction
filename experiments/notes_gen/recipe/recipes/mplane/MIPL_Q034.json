@@ -1,0 +1,257 @@
+{
+  "qid": "MIPL_Q034",
+  "kind": "numerical",
+  "question": "A river is flowing due east with a speed 3m/s. A swimmer can swim in still water at a speed of 4 m/s (Fig. 4.8). (a) If swimmer starts swimming due north, what will be his resultant velocity (magnitude and direction)? (b) If he wants to start from point A on south bank and reach opposite point B on north bank, (a) which direction should he swim? (b) what will be his resultant speed? (c) From two different cases as mentioned in (a) and (b) above, in which case will he reach opposite bank in shorter time?",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "label": "river",
+          "name": "river",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            0
+          ],
+          "color": "v"
+        },
+        {
+          "label": "swimmer",
+          "name": "swimmer",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "color": "amber"
+        },
+        {
+          "label": "result",
+          "name": "result",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            3,
+            4
+          ],
+          "color": "green"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 5,
+        "y": 5,
+        "xl": "East",
+        "yl": "North"
+      },
+      "arcs": [
+        {
+          "at": [
+            0,
+            0
+          ],
+          "from": 53.13,
+          "to": 90,
+          "r": 34,
+          "label": "36.9°"
+        }
+      ]
+    },
+    "caption": "River flows east; swimming north yields northeast ground velocity."
+  },
+  "variables": [
+    {
+      "id": "vr",
+      "sym": "v_r",
+      "meaning": "river eastward velocity",
+      "val": "3",
+      "role": "given",
+      "colour": 0,
+      "part": "vector-1",
+      "unit": "m/s"
+    },
+    {
+      "id": "vs",
+      "sym": "v_s",
+      "meaning": "swimmer speed relative to water",
+      "val": "4",
+      "role": "given",
+      "colour": 1,
+      "part": "vector-2",
+      "unit": "m/s"
+    },
+    {
+      "id": "v1",
+      "sym": "v_1",
+      "meaning": "ground speed when headed north",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-3",
+      "unit": "m/s"
+    },
+    {
+      "id": "v2",
+      "sym": "v_2",
+      "meaning": "straight-crossing ground speed",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-3",
+      "unit": "m/s"
+    }
+  ],
+  "given_lines": [
+    "[[vector-1|River]] $\\textcolor{#2F5BB7}{3\\,\\mathrm{m/s}}$ east.",
+    "[[vector-2|Swimmer]] $\\textcolor{#B7791F}{4\\,\\mathrm{m/s}}$ in water."
+  ],
+  "find_lines": [
+    "Compare [[vector-3|resultants]] for two headings."
+  ],
+  "steps": [
+    {
+      "kind": "work",
+      "title": "Heading north",
+      "goal": "vector components (3,4) give speed 5 m/s and angle 36.87 degrees east of north",
+      "variables": [
+        "vr",
+        "vs"
+      ],
+      "gives": [
+        {
+          "sym": "v_1",
+          "meaning": "northeast ground speed",
+          "val": "5",
+          "colour": 4
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Aim upstream",
+      "goal": "choose swimmer west component −3 to cancel current, north component sqrt(4²−3²)=sqrt7",
+      "variables": [
+        "vr",
+        "vs"
+      ],
+      "gives": [
+        {
+          "sym": "v_2",
+          "meaning": "due north ground speed",
+          "val": "sqrt7",
+          "colour": 4
+        }
+      ],
+      "figure": {
+        "vectors": [
+          {
+            "label": "river",
+            "name": "river",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0
+            ],
+            "color": "v"
+          },
+          {
+            "label": "swimmer",
+            "name": "swimmer",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              -3,
+              2.64575
+            ],
+            "color": "amber"
+          },
+          {
+            "label": "result",
+            "name": "result",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2.64575
+            ],
+            "color": "green"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "title": "Time comparison",
+      "lines": [
+        "[[vector-3|Northward speeds]]: 4 versus $\\sqrt 7$ m/s.",
+        "[[vector-2|Heading north]] reaches the far bank sooner."
+      ],
+      "figure": {
+        "vectors": [
+          {
+            "label": "river",
+            "name": "river",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              3,
+              0
+            ],
+            "color": "v"
+          },
+          {
+            "label": "swimmer",
+            "name": "swimmer",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              4
+            ],
+            "color": "amber"
+          },
+          {
+            "label": "result",
+            "name": "result",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              3,
+              4
+            ],
+            "color": "green"
+          }
+        ]
+      }
+    }
+  ],
+  "answer": {
+    "text": "Heading north: 5 m/s, 36.87° east of north. Opposite B: aim 48.59° west of north, ground speed √7≈2.65 m/s north. Heading north crosses faster."
+  }
+}
