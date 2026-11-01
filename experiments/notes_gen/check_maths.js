@@ -728,6 +728,21 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(F.families.derive_steps.animate.scroll === true, 'derive_steps: keeps scroll animation');
 }
 
+// frac_pq: any expression over any expression; R.parse writes a formula given as text
+{
+    const cases = [{ p: 'a + b − c', q: 'd × e' }, { lhs: 'R₂/R₁', p: 'sin 2θ_2', q: 'sin 2θ_1', steps: [{ p: 'sin 90°', q: 'sin 30°' }, { p: '1', q: '\\frac{1}{2}' }] },
+        { lhs: 'cos θ', p: 'A·B', q: '|A| × |B|', pcolor: '#2F5BB7', qcolor: '#B7791F' }, { p: '-b ± √(b^2 − 4ac)', q: '2a' }, { lhs: 'tan φ', p: 'v_0 sin θ', q: 'u + v_0 cos θ', names: false }];
+    cases.forEach((c, i) => { ok(F.validate('frac_pq', c).length === 0, `frac_pq case ${i}: ${F.validate('frac_pq', c)}`); frames('frac_pq', c, 0.4 + 1.6 * (1 + (c.steps || []).length), `frac_pq ${i}`); });
+    [{ p: '', q: 'x' }, { p: 'x', q: '' }, { p: 'x', q: 'y', steps: [1, 2, 3, 4].map(() => ({ p: 'a', q: 'b' })) }, { p: 'x_{', q: 'y' }, { p: '\\foo{x}', q: 'y' }, { p: 'x', q: 'y', pcolor: 'red' }, { p: 'x'.repeat(61), q: 'y' }].forEach((c, i) =>
+        ok(F.validate('frac_pq', c).length > 0, `frac_pq bad case ${i} is refused`));
+    const draw = at => F.render('frac_pq', { p: 'a + b', q: 'c', at }, { id: 't' });
+    ok(draw(0.2).includes('numerator') && !draw(0.2).includes(':denominator') === false, 'frac_pq: has numerator and denominator parts');
+    ok(F.families.frac_pq.animate.scroll === true, 'frac_pq: keeps scroll animation');
+    const dot = F.mathtext.parse('A·B');
+    ok(F.mathtext.measure(dot, 20).w > 0 && JSON.stringify(dot).includes('●'), 'R.parse: the dot is a round dot');
+    ok(!F.render('frac_pq', cases[3], { id: 't' }).includes('NaN'), 'frac_pq: a root over a number draws');
+}
+
 // frac_div: a fraction over a fraction, flipped, moved up as a product, multiplied across, simplified
 {
     const cases = [['1', '1/2', '2'], ['3/4', '5/6', '9/10'], ['2', '1/3', '6'], ['1/2', '3', '1/6'], ['6', '4', '3/2'], ['5/8', '5/8', '1'], ['12/5', '4/15', '9']];

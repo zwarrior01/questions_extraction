@@ -598,6 +598,7 @@
         row: (xs, o = {}) => ({ k: 'row', xs, o }),
         gap: (w, up, dn) => ({ k: 'g', w, up: up || 0, dn: dn || 0 }),
         minus: (o = {}) => ({ k: 'm', o }),
+        vbar: (o = {}) => ({ k: 'v', o }),   // a thin vertical bar for |A| (the bold font's | is a heavy block)
         acc: (b, kind, o = {}) => ({ k: 'c', b, kind, o }),   // an accent over a node: vec (arrow), hat, dot
         int: (lo, hi, o = {}) => ({ k: 'i', lo, hi, o })   // an integral sign with its limits stacked beside it
     };
@@ -622,6 +623,7 @@
             case 'r': { const m = R.measure(n.x, s); return { w: m.w + 0.8 * s, up: m.up + 0.22 * s, dn: m.dn }; }
             case 's': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: Math.max(a.up, 0.42 * s + e.up), dn: a.dn }; }
             case 'b': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: a.up, dn: Math.max(a.dn, 0.2 * s + e.dn) }; }
+            case 'v': return { w: 0.3 * s, up: 0.78 * s, dn: 0.12 * s };
             case 'c': { const m = R.measure(n.b, s); return { w: m.w, up: Math.max(m.up, 0.74 * s) + 0.3 * s, dn: m.dn }; }
             case 'i': { const g = 0.52 * s, hi = n.hi ? R.measure(n.hi, s * 0.6) : { w: 0, up: 0, dn: 0 }, lo = n.lo ? R.measure(n.lo, s * 0.6) : { w: 0, up: 0, dn: 0 };
                 return { w: g + Math.max(hi.w, lo.w) + 0.12 * s, up: Math.max(1.2 * s, 0.82 * s + hi.up), dn: Math.max(0.6 * s, 0.72 * s + lo.dn) }; }
@@ -648,6 +650,7 @@
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
             case 'b': { const a = R.draw(n.b, x, y, s, col, o), e = R.draw(n.e, x + a.w + 0.04 * s, y + 0.2 * s, s * 0.62, col, o);
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
+            case 'v': return { svg: line(x + 0.15 * s, y - 0.78 * s, x + 0.15 * s, y + 0.12 * s, col, Math.max(1.4, 0.07 * s)).replace('/>', ` opacity="${num(o, 2)}"/>`), w: 0.3 * s };
             case 'c': { const m = R.measure(n.b, s), b = R.draw(n.b, x, y, s, col, o), top = y - Math.max(m.up, 0.74 * s) - 0.1 * s, sw = Math.max(1.4, 0.07 * s), cx = x + m.w / 2;
                 let g = '';
                 if (n.kind === 'hat') g = `<path d="M${num(cx - 0.22 * s, 1)} ${num(top, 1)} L${num(cx, 1)} ${num(top - 0.2 * s, 1)} L${num(cx + 0.22 * s, 1)} ${num(top, 1)}" fill="none" stroke="${col}" stroke-width="${num(sw, 2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${num(o, 2)}"/>`;
@@ -1638,6 +1641,123 @@
                 body += sciPart(id, last ? 'answer' : 'lines', g, ` opacity="${num(a * dim, 3)}"`);
             }
             return sciWrap(id, W, H, rect(1, 1, 398, H - 2, 'none', C.faint, 1.5, ' rx="12"') + body, label || 'Derivation');
+        }
+    });
+
+    /* ================================================================ R.parse and frac_pq */
+    // R.parse(text, opts): a formula written as text -> a node of the kit above. Subscripts x_1 or x_{12}, powers x^2 or x^{2}, √(...) roots,
+    // \frac{p}{q} fractions (nested if you like), greek words (theta, alpha, ...), a round dot for ·, + − × = with air around them.
+    const PGK = { theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', omega: 'ω', phi: 'φ', mu: 'μ', pi: 'π', tau: 'τ', lambda: 'λ', sigma: 'σ', rho: 'ρ', epsilon: 'ε', Delta: 'Δ' };
+    const pDot = o => R.row([R.gap(0.14), R.sup(R.t('', o), R.t('●', Object.assign({ scale: 0.62 }, o)), o), R.gap(0.1)]);   // the font's · reads as a minus at this size
+    R.parse = (src, o = {}) => {
+        src = String(src); const nodes = []; let i = 0;
+        const group = (s, k) => { let d = 0, j = k; for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}') { d--; if (!d) break; } } if (d) throw new Error('a { is not closed in "' + s + '"'); return [s.slice(k + 1, j), j + 1]; };
+        const arg = (s, k) => { while (s[k] === ' ') k++; if (s[k] === '{') return group(s, k); if (k >= s.length) throw new Error('^ or _ needs something after it in "' + s + '"'); return [s[k], k + 1]; };
+        const gap = w => R.gap(w);
+        while (i < src.length) {
+            const c = src[i];
+            if (c === ' ') { i++; continue; }
+            if (c === '√' && src[i + 1] === '(') {
+                let d = 0, j = i + 1;
+                for (; j < src.length; j++) { if (src[j] === '(') d++; else if (src[j] === ')') { d--; if (!d) break; } }
+                if (d) throw new Error('a ( is not closed in "' + src + '"');
+                nodes.push(R.sqrt(R.parse(src.slice(i + 2, j), o), o)); i = j + 1; continue;
+            }
+            if (c === '\\') {
+                const m = /^\\([A-Za-z]+)/.exec(src.slice(i));
+                if (!m) throw new Error('a backslash must be followed by a name in "' + src + '"');
+                i += m[0].length;
+                if (m[1] === 'frac') { const [a, j] = arg(src, i), [b, k] = arg(src, j); i = k; nodes.push(R.frac(R.parse(a, o), R.parse(b, o), o)); continue; }
+                if (m[1] === 'sqrt') { const [a, j] = arg(src, i); i = j; nodes.push(R.sqrt(R.parse(a, o), o)); continue; }
+                if (m[1] === 'cdot') { nodes.push(pDot(o)); continue; }
+                if (m[1] === 'times') { nodes.push(R.row([gap(0.22), R.t('×', o), gap(0.22)])); continue; }
+                if (PGK[m[1]]) { nodes.push(R.t(PGK[m[1]], o)); continue; }
+                throw new Error('\\' + m[1] + ' is not supported');
+            }
+            const m = /^(?:[A-Za-zα-ωΑ-Ω]+|\d+(?:\.\d+)?|[^\s])/.exec(src.slice(i));
+            let tok = m[0]; i += tok.length;
+            if (/^[A-Za-z]+$/.test(tok) && PGK[tok]) tok = PGK[tok];
+            let node;
+            if (tok === '|') node = R.vbar(o);
+            else if (tok === '=' || tok === '+' || tok === '±') node = R.row([gap(0.28), R.t(tok, o), gap(0.28)]);
+            else if (tok === '×') node = R.row([gap(0.22), R.t('×', o), gap(0.22)]);
+            else if (tok === '·' || tok === '⋅') node = pDot(o);
+            else if (tok === '-' || tok === '−') {
+                const prev = src.slice(0, i - 1).trim().slice(-1), unary = !prev || '=+-−×·(/'.includes(prev);
+                node = unary ? R.minus(o) : R.row([gap(0.28), R.minus(o), gap(0.28)]);
+            } else if (tok === '/') node = R.row([gap(0.1), R.t('/', o), gap(0.1)]);
+            else node = R.t(tok, o);
+            while (src[i] === '_' || src[i] === '^') {
+                const k = src[i]; let a;
+                if (src[i + 1] === undefined) throw new Error('^ or _ needs something after it in "' + src + '"');
+                if (src[i + 1] === '{') { const [g, j] = group(src, i + 1); a = g; i = j; } else { a = src[i + 1]; i += 2; }
+                node = k === '_' ? R.sub(node, R.t(a, o), o) : R.sup(node, R.t(a, o), o);
+            }
+            nodes.push(node);
+        }
+        return R.row(nodes, o);
+    };
+    const FPS = 30, FP_STEP = 1.6;
+    function fpRows(p) { return [{ p: p.p, q: p.q }].concat(Array.isArray(p.steps) ? p.steps : []); }
+    F.register('frac_pq', {
+        title: 'Any expression over any expression, drawn as a proper fraction (P over Q)',
+        use_when: 'Whenever a fraction has a whole expression on top or underneath: R₂/R₁ = sin 2θ₂ / sin 2θ₁, (a + b − c)/(d × e), cos θ = A·B / |A||B|. Write p and q as plain text (x_1, x^2, √(...), greek words, + − × ·, even \\frac{}{} inside) and the bar is drawn as wide as the wider part. Optional steps write the same fraction again on the lines below, each line equal to the one above (put the values in, simplify). Numerator and denominator come in one after the other and are named, so students see which is which.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            lhs: { type: 'string', desc: 'what the fraction equals, shown before the "=", e.g. "R₂/R₁" or "cos θ"' },
+            p: { type: 'string', required: true, desc: 'the numerator, any expression, e.g. "a + b − c"' },
+            q: { type: 'string', required: true, desc: 'the denominator, any expression, e.g. "|A| × |B|"' },
+            steps: { type: 'array', desc: 'up to 3 more {p, q}: the same fraction again, each equal to the one above' },
+            names: { type: 'boolean', desc: 'write "numerator" and "denominator" beside the first fraction (default true when there is room)' },
+            pcolor: { type: 'string', desc: 'numerator colour, #rrggbb' },
+            qcolor: { type: 'string', desc: 'denominator colour, #rrggbb' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'numerator, denominator, bar',
+        example: { lhs: 'R₂/R₁', p: 'sin 2θ_2', q: 'sin 2θ_1', steps: [{ p: 'sin 90°', q: 'sin 30°' }, { p: '1', q: '\\frac{1}{2}' }] },
+        validate(p) {
+            const e = [];
+            ['p', 'q'].forEach(k => { if (typeof p[k] !== 'string' || !p[k].trim()) e.push(`${k} needs text`); else if (p[k].length > 60) e.push(`${k} is longer than 60 characters`); });
+            if (p.steps != null && (!Array.isArray(p.steps) || p.steps.length > 3)) e.push('steps must be a list of at most 3');
+            (p.steps || []).forEach((s, i) => ['p', 'q'].forEach(k => { if (!s || typeof s[k] !== 'string' || !s[k].trim() || s[k].length > 60) e.push(`step ${i + 1}: ${k} needs text of at most 60 characters`); }));
+            ['pcolor', 'qcolor'].forEach(k => { if (p[k] != null && !/^#[0-9a-fA-F]{6}$/.test(p[k])) e.push(`${k} must be #rrggbb`); });
+            if (!e.length) { try { fpRows(p).forEach(r => { R.parse(r.p); R.parse(r.q); }); if (p.lhs) R.parse(p.lhs); } catch (x) { e.push(x.message); } }
+            return e;
+        },
+        animate: { param: 'at', end: p => 0.4 + fpRows(p).length * FP_STEP, label: 't', scroll: true },
+        compute(p) { return { rows: fpRows(p).length }; },
+        readout(p) { return fpRows(p).map((r, i) => [i ? '=' : (p.lhs || 'P/Q'), r.p + ' / ' + r.q, 'good']); },
+        render(p, id, label) {
+            const W = 400, rows = fpRows(p), time = p.at == null ? 0.4 + rows.length * FP_STEP : p.at;
+            const pc = p.pcolor || C.ink, qc = p.qcolor || C.ink;
+            const lhs = p.lhs ? R.row([R.parse(p.lhs, { color: C.ink }), R.gap(0.1), R.t('=', { color: C.ink }), R.gap(0.3)]) : null, lw = lhs ? R.measure(lhs, FPS).w : 0;
+            const eqN = R.row([R.t('=', { color: C.ink }), R.gap(0.3)]);
+            const fr = rows.map(r => ({ pn: R.parse(r.p, { color: pc }), qn: R.parse(r.q, { color: qc }) }));
+            fr.forEach(f => { f.node = R.frac(f.pn, f.qn, { color: C.ink }); f.m = R.measure(f.node, FPS); });
+            const widest = Math.max(...fr.map(f => f.m.w)) + (lhs || fr.length > 1 ? Math.max(lw, R.measure(eqN, FPS).w) : 0), k = widest > 340 ? 340 / widest : 1, s = FPS * k;
+            const x0 = Math.max(16, (W - widest * k) / 2), lead = (lhs || fr.length > 1 ? Math.max(lw, R.measure(eqN, FPS).w) : 0) * k;
+            const names = p.names !== false && x0 + lead + Math.max(...fr.map(f => f.m.w)) * k + 96 < W;
+            let y = 18, body = '';
+            fr.forEach((f, i) => {
+                const m = R.measure(f.node, s), up = m.up + 6, dn = m.dn + 6, base = y + up, t0 = i * FP_STEP;
+                const aP = ph(time, t0, t0 + 0.5), aBar = ph(time, t0 + 0.5, t0 + 0.8), aQ = ph(time, t0 + 0.8, t0 + 1.3);
+                const fx = x0 + lead, sl = R.slots(f.node, fx, base, s);
+                if (i === 0 && lhs) body += R.draw(lhs, x0 + (lead - lw * k), base, s, C.ink, 1).svg;
+                if (i > 0) body += sciPart(id, 'bar', R.draw(eqN, x0 + (lead - R.measure(eqN, s).w), base, s, C.ink, 1).svg, op2(ph(time, t0, t0 + 0.4)));
+                const wP = R.measure(f.pn, s).w, wQ = R.measure(f.qn, s).w;
+                body += sciPart(id, 'numerator', R.draw(f.pn, sl.n.cx - wP / 2, sl.n.y, s, pc, 1).svg, op2(aP));
+                const barW = (sl.w - 0.12 * s) * aBar;
+                if (aBar > 0) body += sciPart(id, 'bar', line(fx + 0.06 * s, sl.axis, fx + 0.06 * s + barW, sl.axis, C.ink, Math.max(1.8, 0.075 * s)));
+                body += sciPart(id, 'denominator', R.draw(f.qn, sl.d.cx - wQ / 2, sl.d.y, s, qc, 1).svg, op2(aQ));
+                if (i === 0 && names) {
+                    const nx = fx + sl.w + 10;
+                    body += sciPart(id, 'numerator', tx(nx, sl.n.y - 2, 'numerator', { size: 12, color: pc === C.ink ? C.pencil : pc, weight: 700 }), op2(aP))
+                        + sciPart(id, 'denominator', tx(nx, sl.d.y - 2, 'denominator', { size: 12, color: qc === C.ink ? C.pencil : qc, weight: 700 }), op2(aQ));
+                }
+                y = base + dn + 22;
+            });
+            const H = Math.round(y - 4);
+            return sciWrap(id, W, H, rect(1, 1, 398, H - 2, 'none', C.faint, 1.5, ' rx="12"') + body, label || 'Fraction P over Q');
         }
     });
 
