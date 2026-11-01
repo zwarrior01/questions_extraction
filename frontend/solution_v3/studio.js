@@ -193,6 +193,7 @@
             const st = host.querySelector('.stage'), closed = st.classList.toggle('closed');
             fold.textContent = closed ? 'Show figure' : 'Hide figure';
             fold.setAttribute('aria-expanded', String(!closed));
+            setTimeout(resize, 300);   // after the figure folds: more or less room for the working to hold still
         });
 
         /* the step crossing the reading line becomes active: it plays once, the figure follows it */
@@ -277,7 +278,8 @@
                 if (!tr.anims) { tr.el.classList.add('flying'); tr.anims = rowAnims(tr); }
                 const base = tr.pinned ? (top + 8 - tr.el.getBoundingClientRect().top) / RANGE + 1 : null;
                 tr.rows.forEach((row, i) => {
-                    const p = tr.pinned ? base - i : (reveal - row.getBoundingClientRect().top) / RANGE;
+                    // a row is display: contents (no box of its own), so read its first cell
+                    const p = tr.pinned ? base - i : (reveal - row.firstElementChild.getBoundingClientRect().top) / RANGE;
                     const t = Math.max(0, Math.min(2, p)) * T;
                     tr.anims[i].forEach(a => { if (a.currentTime !== t) a.currentTime = t; });
                 });
@@ -290,6 +292,13 @@
             const wide = matchMedia('(min-width: 960px)').matches, barB = bar ? bar.getBoundingClientRect().bottom : 0;
             if (wide || !stage || stage.hidden) return barB + 12;
             return Math.max(barB, stage.getBoundingClientRect().bottom) + 10;
+        }
+        // the reading line once the figure has stuck to the top: the room a work block gets to hold still in
+        function stuckTop() {
+            const stage = host.querySelector('.stage'), bar = document.querySelector('.bar');
+            const barB = bar ? bar.getBoundingClientRect().bottom : 0;
+            if (matchMedia('(min-width: 960px)').matches || !stage || stage.hidden) return barB + 12;
+            return Math.max(barB, parseFloat(getComputedStyle(stage).top) + stage.offsetHeight) + 10;
         }
         function sizePics() {
             host.querySelectorAll('.mq').forEach(el => {
@@ -330,7 +339,7 @@
         stepEls.forEach((el, j) => el.addEventListener('click', e => { if (!e.target.closest('[data-key]')) activate(j); }));
         drawFigure(null);
         if (!hasFig && !P.chips.length) host.querySelector('.stage').hidden = true;
-        const resize = () => { sizePics(); sizeTracks(readTop()); };
+        const resize = () => { sizePics(); sizeTracks(stuckTop()); onScroll(); };
         resize();
         addEventListener('resize', resize);
         pick();
