@@ -1,0 +1,166 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q010",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[A|A]] and [[B|B]] form an obtuse angle."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Which relation follows from [[R|equal magnitudes]]?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Square both sides",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "|\\mathbf{A}+\\mathbf{B}|^{2}=|\\mathbf{A}|^{2}"
+        },
+        {
+         "eq": "|\\mathbf{A}|^{2}+2\\mathbf{A}\\cdot\\mathbf{B}+|\\mathbf{B}|^{2}=|\\mathbf{A}|^{2}",
+         "op": "expand"
+        },
+        {
+         "eq": "2\\mathbf{A}\\cdot\\mathbf{B}=-|\\mathbf{B}|^{2}",
+         "op": "cancel"
+        },
+        {
+         "eq": "\\mathbf{A}\\cdot\\mathbf{B}=-\\frac{|\\mathbf{B}|^{2}}{2}\\leq 0",
+         "op": "divide"
+        }
+       ]
+      },
+      "beats": 4
+     }
+    }
+   ]
+  },
+  {
+   "title": "Option a",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[B|B must vanish]] $\\textcolor{#C0392B}{\\times}$",
+       "Two equal nonzero arrows can sum to A."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 2,
+     "alpha": 0,
+     "beta": 120
+    }
+   }
+  },
+  {
+   "title": "Option b",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[A|A and B antiparallel]] $\\textcolor{#C0392B}{\\times}$",
+       "An obtuse 120° angle also works."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 2,
+     "alpha": 0,
+     "beta": 120
+    }
+   }
+  },
+  {
+   "title": "Option c",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[B|A and B perpendicular]] $\\textcolor{#C0392B}{\\times}$",
+       "The 120° counterexample is not perpendicular."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 2,
+     "alpha": 0,
+     "beta": 120
+    }
+   }
+  },
+  {
+   "title": "Option d",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[R|A·B ≤ 0]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Squared magnitudes require a nonpositive dot product."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 2,
+     "alpha": 0,
+     "beta": 120
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "Option (d): A·B = −|B|²/2 ≤ 0"
+ },
+ "figure": {
+  "fig": "vector_add",
+  "params": {
+   "A": 2,
+   "B": 2,
+   "alpha": 0,
+   "beta": 120,
+   "mode": "parallelogram"
+  },
+  "caption": "Resultant and A have equal lengths, though B is nonzero."
+ }
+}

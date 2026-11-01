@@ -74,7 +74,7 @@ and that the last line is a correct result; a wrong line stops the build.
 {"kind":"claims","title":"Test each option","claims":[
  {"label":"Option 1","text":"Conserved in a process","verdict":"false","reason":"Temperature changes when heated.","figure":{...},"part":"vector-1"}]}
 ```
-`claims` (conceptual questions): one step per option, a coloured tick or cross and a reason of at most 10 words. The pinned diagram
+`claims` (conceptual questions): `verdict` "true" means **this option is one of the answers the question asks for** (the tick). For "choose the incorrect one" the incorrect options get `true` and the reason says why they are incorrect. One step per option, a coloured tick or cross and a reason of at most 10 words. The pinned diagram
 changes per option through `figure` (parameters merged into the base figure for that step only). At least one claim is true.
 
 ```json

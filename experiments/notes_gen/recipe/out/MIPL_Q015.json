@@ -1,0 +1,174 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q015",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Compare [[A|A]] and [[B|B]]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "When do [[R|sum and difference]] have equal lengths?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Square both sides",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "|\\mathbf{A}+\\mathbf{B}|^{2}-|\\mathbf{A}-\\mathbf{B}|^{2}"
+        },
+        {
+         "eq": "=(\\mathbf{A}+\\mathbf{B})\\cdot(\\mathbf{A}+\\mathbf{B})",
+         "op": "expand"
+        },
+        {
+         "eq": "\\quad-(\\mathbf{A}-\\mathbf{B})\\cdot(\\mathbf{A}-\\mathbf{B})",
+         "op": "expand"
+        },
+        {
+         "eq": "=4\\mathbf{A}\\cdot\\mathbf{B}",
+         "op": "simplify"
+        },
+        {
+         "eq": "|\\mathbf{A}+\\mathbf{B}|=|\\mathbf{A}-\\mathbf{B}|",
+         "op": "iff"
+        },
+        {
+         "eq": "\\mathbf{A}\\cdot\\mathbf{B}=0",
+         "op": "zero-condition"
+        }
+       ]
+      },
+      "beats": 6
+     }
+    }
+   ]
+  },
+  {
+   "title": "Option a",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[A|Equal nonzero lengths]] $\\textcolor{#C0392B}{\\times}$",
+       "Aligned equal arrows give unequal sum and difference."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 2,
+     "alpha": 0,
+     "beta": 0
+    }
+   }
+  },
+  {
+   "title": "Option b",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[B|Perpendicular arrows]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Their dot product is zero."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 3,
+     "alpha": 0,
+     "beta": 90
+    }
+   }
+  },
+  {
+   "title": "Option c",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[A|Equal lengths and parallel]] $\\textcolor{#C0392B}{\\times}$",
+       "Parallel nonzero arrows have nonzero dot product."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 2,
+     "alpha": 0,
+     "beta": 0
+    }
+   }
+  },
+  {
+   "title": "Option d",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[B|Either vector zero]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Both lengths then equal the surviving vector."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "A": 2,
+     "B": 0,
+     "alpha": 0,
+     "beta": 0
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "Options (b) and (d)"
+ },
+ "figure": {
+  "fig": "vector_add",
+  "params": {
+   "A": 2,
+   "B": 3,
+   "alpha": 0,
+   "beta": 90,
+   "mode": "parallelogram"
+  },
+  "caption": "Perpendicular arrows make sum and difference equally long."
+ }
+}

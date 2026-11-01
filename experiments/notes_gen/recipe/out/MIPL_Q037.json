@@ -1,0 +1,372 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q037",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[points|A to C]] spans the square.",
+       "[[curves|Sand diagonal]] crosses 50√2 m."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "When is [[curves|straight route]] faster?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Through sand",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "L_{\\mathrm{out}}",
+       "tokens": [
+        {
+         "sqrt": [
+          "2"
+         ]
+        },
+        "×",
+        {
+         "group": [
+          "S",
+          "−",
+          "s"
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "S",
+         "val": "100",
+         "c": 0
+        },
+        {
+         "sym": "s",
+         "val": "50",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 0
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "L_{\\mathrm{sand}}",
+       "tokens": [
+        {
+         "sqrt": [
+          "2"
+         ]
+        },
+        "×",
+        "s"
+       ],
+       "vars": [
+        {
+         "sym": "s",
+         "val": "50",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 1
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "t_s=\\frac{50\\sqrt{2}}{1}+\\frac{50\\sqrt{2}}{v}"
+        },
+        {
+         "eq": "t_s=50\\sqrt{2}\\left(1+\\frac{1}{v}\\right)",
+         "op": "simplify"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Outside detour",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "t_o=\\frac{2\\sqrt{25^2+75^2}}{1}"
+        },
+        {
+         "eq": "t_o=50\\sqrt{10}\\,\\mathrm{s}",
+         "op": "simplify"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare travel times",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "50\\sqrt2(1+\\frac1v)<50\\sqrt{10}"
+        },
+        {
+         "eq": "1+\\frac1v<\\sqrt5",
+         "op": "divide"
+        },
+        {
+         "eq": "v>\\frac1{\\sqrt5-1}",
+         "op": "solve"
+        },
+        {
+         "eq": "v>\\frac{\\sqrt5+1}{4}",
+         "op": "rationalise"
+        }
+       ]
+      },
+      "beats": 4
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "Straight route is strictly faster only when v>(√5+1)/4 m/s≈0.8090 m/s; at equality the routes tie, so the threshold is an infimum, not an attained smallest faster speed."
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 110,
+    "y": 110,
+    "xl": "x",
+    "yl": "y"
+   },
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ],
+     "dashed": false
+    },
+    {
+     "from": [
+      100,
+      0
+     ],
+     "to": [
+      100,
+      100
+     ],
+     "dashed": false
+    },
+    {
+     "from": [
+      100,
+      100
+     ],
+     "to": [
+      0,
+      100
+     ],
+     "dashed": false
+    },
+    {
+     "from": [
+      0,
+      100
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "dashed": false
+    },
+    {
+     "from": [
+      25,
+      25
+     ],
+     "to": [
+      75,
+      25
+     ],
+     "dashed": false,
+     "color": "ink"
+    },
+    {
+     "from": [
+      75,
+      25
+     ],
+     "to": [
+      75,
+      75
+     ],
+     "dashed": false,
+     "color": "ink"
+    },
+    {
+     "from": [
+      75,
+      75
+     ],
+     "to": [
+      25,
+      75
+     ],
+     "dashed": false,
+     "color": "ink"
+    },
+    {
+     "from": [
+      25,
+      75
+     ],
+     "to": [
+      25,
+      25
+     ],
+     "dashed": false,
+     "color": "ink"
+    }
+   ],
+   "curves": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       25
+      ],
+      [
+       75,
+       75
+      ],
+      [
+       100,
+       100
+      ]
+     ],
+     "color": "v",
+     "smooth": false,
+     "label": "diagonal"
+    },
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       75
+      ],
+      [
+       100,
+       100
+      ]
+     ],
+     "color": "amber",
+     "smooth": false,
+     "label": "detour"
+    }
+   ],
+   "points": [
+    {
+     "id": "A",
+     "at": [
+      0,
+      0
+     ],
+     "label": "A",
+     "pos": "sw"
+    },
+    {
+     "id": "C",
+     "at": [
+      100,
+      100
+     ],
+     "label": "C",
+     "pos": "ne"
+    },
+    {
+     "id": "P",
+     "at": [
+      25,
+      75
+     ],
+     "label": "P",
+     "pos": "nw"
+    }
+   ],
+   "texts": [
+    {
+     "at": [
+      45,
+      50
+     ],
+     "text": "sand 50 × 50",
+     "color": "amber"
+    }
+   ]
+  },
+  "caption": "Blue cuts through the sand; amber detours around its corner."
+ }
+}

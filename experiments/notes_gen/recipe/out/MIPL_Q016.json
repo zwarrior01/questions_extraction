@@ -1,0 +1,125 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q016",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[circle|Circular park]], $\\textcolor{#B7791F}{R=1000\\,\\mathrm m}$.",
+       "[[v|Cyclist]] $\\textcolor{#2F5BB7}{v=10\\,\\mathrm{m/s}}$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[a|Acceleration]] at R: magnitude and direction."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "a_c",
+       "tokens": [
+        {
+         "frac": [
+          [
+           "v^2"
+          ],
+          [
+           "R"
+          ]
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "v",
+         "val": "10",
+         "c": 0
+        },
+        {
+         "sym": "R",
+         "val": "1000",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "a_c",
+       "unit": "m/s²",
+       "lines": [
+        "(10^2)/(1000)",
+        "100/1000",
+        "1/10"
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Direction",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[a|Acceleration]] points towards centre O."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "dtheta": 0
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "0.10 m/s²"
+ },
+ "figure": {
+  "fig": "circular_motion",
+  "params": {
+   "R": 1000,
+   "v": 10,
+   "full": true,
+   "dtheta": 0
+  },
+  "caption": "At R, acceleration is radially inward, toward O."
+ }
+}

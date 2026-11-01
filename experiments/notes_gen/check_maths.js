@@ -681,6 +681,10 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     const rng = { lhs: 'R', tokens: [{ frac: [['u^2', 'S'], ['g']] }], vars: [{ sym: 'u', val: '20' }, { sym: 'S', val: '1/2' }, { sym: 'g', val: '10' }] };
     const per = { lhs: 'T', tokens: ['2', 'π', { sqrt: [{ frac: [['l'], ['g']] }] }], vars: [{ sym: 'π', val: 'π' }, { sym: 'l', val: '4' }, { sym: 'g', val: '10' }] };
     [rng, per].forEach((c, i) => { ok(F.validate('formula_sub', c).length === 0, `formula_sub fraction case ${i}: ${F.validate('formula_sub', c)}`); frames('formula_sub', c, 4, `formula_sub fraction ${i}`); });
+    const grp = { lhs: 'd', tokens: [{ group: [{ frac: [['S', '−', 's'], ['2']] }], pow: 2 }, '+', { group: ['S', '+', 's'], pow: 2 }], vars: [{ sym: 'S', val: '5' }, { sym: 's', val: '3' }] };
+    ok(F.validate('formula_sub', grp).length === 0, 'formula_sub: bracketed groups with a power validate: ' + F.validate('formula_sub', grp));
+    frames('formula_sub', grp, 5, 'formula_sub group');
+    ok(F.validate('formula_sub', { tokens: [{ group: [], pow: 2 }], vars: [{ sym: 'x', val: '1' }] }).length > 0, 'formula_sub: an empty group is rejected');
     ok(F.validate('formula_sub', { tokens: [{ frac: [['x'], []] }], vars: [{ sym: 'x', val: '1' }] }).length > 0, 'formula_sub: an empty fraction side is rejected');
     ok(F.validate('formula_sub', { tokens: [{ frac: [['x'], ['y']] }], vars: [{ sym: 'x', val: '1' }] }).length === 0, 'formula_sub: a symbol in the fraction need not be listed (y is an operator token)');
     ok(F.validate('formula_sub', { tokens: [{ frac: [['x'], ['x']] }], vars: [{ sym: 'z', val: '1' }] }).length > 0, 'formula_sub: an unused var in a fraction is rejected');
@@ -695,6 +699,8 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     const pi = [{ lhs: 'V', unit: 'm³', lines: ['π × 2^2 × 3', 'π × 4 × 3', '12π'] }, { lines: ['(1/3) × π × 3^2 × 2', '6π'] }, { lines: ['(2π)^2', '4π^2'] }];
     pi.forEach((c, i) => { ok(F.validate('calc_lines', c).length === 0, `calc_lines π/power case ${i} validates: ${F.validate('calc_lines', c)}`); frames('calc_lines', c, 6, `calc_lines pi ${i}`); });
     [{ lines: ['π × 2', '2'] }, { lines: ['π + 1', '1'] }, { lines: ['2^5', '32'] }, { lines: ['π × 2^2', '2π'] }].forEach((c, i) => ok(F.validate('calc_lines', c).length > 0, `calc_lines π/power bad case ${i} is refused`));
+    [{ lines: ['√25 × 2', '5 × 2', '10'] }, { lines: ['√(9/4) + 1', '3/2 + 1', '5/2'] }, { lines: ['√(3^2 + 4^2)', '√(9 + 16)', '√25', '5'] }].forEach((c, i) => { ok(F.validate('calc_lines', c).length === 0, `calc_lines sqrt case ${i}: ${F.validate('calc_lines', c)}`); frames('calc_lines', c, 6, `calc_lines sqrt ${i}`); });
+    [{ lines: ['√2', '1.41'] }, { lines: ['√5 × 2', '2'] }, { lines: ['√(−4)', '2'] }].forEach((c, i) => ok(F.validate('calc_lines', c).length > 0, `calc_lines sqrt bad case ${i} is refused`));
     const bad = [{ lines: ['1+1', '3'] }, { lines: ['1/0', '1'] }, { lines: ['2x', '2'] }, { lines: ['1'] }, { lines: ['(1+1', '2'] }, { lines: ['2×(−1)', '2'] }];
     bad.forEach((c, i) => ok(F.validate('calc_lines', c).length > 0, `calc_lines bad case ${i} is refused`));
     ok(F.families.calc_lines.animate.scroll === true, 'calc_lines: keeps scroll animation');
@@ -713,6 +719,9 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     [{ lines: [{ eq: 'a=' }] }, { lines: [{ eq: 'a' }, { eq: '\\frac{a' }] }, { lines: [{ eq: 'a' }, { eq: '\\foo{a}' }] }, { lines: [{ eq: 'a' }, { eq: 'b', op: 'a very long operation label' }] },
         { lines: [{ eq: 'a' }, { eq: 'x'.repeat(95) }] }, { lines: [{ eq: 'a' }, { eq: 'b#' }] }].forEach((c, i) =>
         ok(i === 0 ? F.validate('derive_steps', c).length === 1 : F.validate('derive_steps', c).length > 0, `derive_steps bad case ${i}`));
+    const vecs = { lines: [{ eq: '\\mathbf{A}\\cdot\\mathbf{B}=AB\\cos\\theta' }, { eq: '\\vec{r}=r\\hat{r}', op: 'resolve' }, { eq: '\\dot{\\theta}=\\omega', op: 'rate' }, { eq: '\\text{speed}=\\frac{d}{t}', op: 'define' }] };
+    ok(F.validate('derive_steps', vecs).length === 0, 'derive_steps: bold, vec, hat, dot and text validate: ' + F.validate('derive_steps', vecs));
+    frames('derive_steps', vecs, 8, 'derive_steps accents');
     const draw = at => F.render('derive_steps', { lines: chain, at }, { id: 't' });
     ok(!draw(0.2).includes('data-figpart="t:answer"') && draw(9).includes('data-figpart="t:answer"'), 'derive_steps: the result box comes last');
     ok(draw(2.6).includes('separate') && !draw(0.2).includes('separate'), 'derive_steps: an operation label comes in with its line');

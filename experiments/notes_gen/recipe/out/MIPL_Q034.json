@@ -1,0 +1,369 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q034",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|River]] $\\textcolor{#2F5BB7}{3\\,\\mathrm{m/s}}$ east.",
+       "[[vector-2|Swimmer]] $\\textcolor{#B7791F}{4\\,\\mathrm{m/s}}$ in water."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Compare [[vector-3|resultants]] for two headings."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Heading north",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "v",
+       "tokens": [
+        {
+         "sqrt": [
+          {
+           "group": [
+            "v_r"
+           ],
+           "pow": 2
+          },
+          "+",
+          {
+           "group": [
+            "v_s"
+           ],
+           "pow": 2
+          }
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "v_r",
+         "val": "3",
+         "c": 0
+        },
+        {
+         "sym": "v_s",
+         "val": "4",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 0
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "v",
+       "unit": "m/s",
+       "lines": [
+        "√(3^2 + 4^2)",
+        "√25",
+        "5"
+       ]
+      },
+      "beats": 3
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "\\cos\\theta",
+       "tokens": [
+        {
+         "frac": [
+          [
+           "v_s"
+          ],
+          [
+           "v"
+          ]
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "v_s",
+         "val": "4",
+         "c": 1
+        },
+        {
+         "sym": "v",
+         "val": "5",
+         "c": 2
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\cos\\theta=\\frac{4}{5}"
+        },
+        {
+         "eq": "\\theta=36.87",
+         "op": "east of north"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Aim upstream",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "v_{s,E}=-v_r"
+        },
+        {
+         "eq": "v_{s,E}=-3\\ \\mathrm{m/s}",
+         "op": "cancel flow"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "v_{s,N}=\\sqrt{v_s^2-v_r^2}"
+        },
+        {
+         "eq": "v_{s,N}=\\sqrt{4^2-3^2}"
+        },
+        {
+         "eq": "v_{s,N}=\\sqrt{7}\\ \\mathrm{m/s}",
+         "op": "simplify"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "river",
+       "name": "river",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        0
+       ],
+       "color": "v"
+      },
+      {
+       "label": "swimmer",
+       "name": "swimmer",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        -3,
+        2.64575
+       ],
+       "color": "amber"
+      },
+      {
+       "label": "result",
+       "name": "result",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        2.64575
+       ],
+       "color": "green"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Time comparison",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-3|Northward speeds]]: 4 versus $\\sqrt 7$ m/s.",
+       "[[vector-2|Heading north]] reaches the far bank sooner."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "label": "river",
+       "name": "river",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        0
+       ],
+       "color": "v"
+      },
+      {
+       "label": "swimmer",
+       "name": "swimmer",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0,
+        4
+       ],
+       "color": "amber"
+      },
+      {
+       "label": "result",
+       "name": "result",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        4
+       ],
+       "color": "green"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "Heading north: 5 m/s, 36.87° east of north. Opposite B: aim 48.59° west of north, ground speed √7≈2.65 m/s north. Heading north crosses faster."
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "river",
+     "name": "river",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      0
+     ],
+     "color": "v"
+    },
+    {
+     "label": "swimmer",
+     "name": "swimmer",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      4
+     ],
+     "color": "amber"
+    },
+    {
+     "label": "result",
+     "name": "result",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      3,
+      4
+     ],
+     "color": "green"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 5,
+    "y": 5,
+    "xl": "East",
+    "yl": "North"
+   },
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": 53.13,
+     "to": 90,
+     "r": 34,
+     "label": "36.9°"
+    }
+   ]
+  },
+  "caption": "River flows east; swimming north yields northeast ground velocity."
+ }
+}

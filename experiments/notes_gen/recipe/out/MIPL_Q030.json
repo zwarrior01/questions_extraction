@@ -1,0 +1,84 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q030",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[launch|Gun]] fires with speed $\\textcolor{#2F5BB7}{v_0}$.",
+       "[[path|Target]] lies $\\textcolor{#7A4FB0}{\\Delta x}$ beyond R."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Find the [[launch|height]] sufficient at 45°."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use the 45° trajectory",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "y=x\\tan\\theta-\\frac{gx^{2}}{2v_0^{2}\\cos^{2}\\theta}"
+        },
+        {
+         "eq": "-h=x-\\frac{x^{2}}{R}",
+         "op": "45 degrees"
+        },
+        {
+         "eq": "h=\\frac{x^{2}}{R}-x",
+         "op": "rearrange"
+        },
+        {
+         "eq": "x=R+\\Delta x",
+         "op": "target"
+        },
+        {
+         "eq": "h=\\Delta x(1+\\frac{\\Delta x}{R})",
+         "op": "substitute"
+        }
+       ]
+      },
+      "beats": 5
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "A 45° launch reaches x=R+Δx when h=Δx(1+Δx/R). This is sufficient, not the true minimum height."
+ },
+ "figure": {
+  "fig": "projectile",
+  "params": {
+   "v0": 20,
+   "theta": 45,
+   "h0": 12.5,
+   "g": 10,
+   "mode": "plain",
+   "values": false
+  },
+  "caption": "A 45° example: raising launch point extends horizontal reach."
+ }
+}

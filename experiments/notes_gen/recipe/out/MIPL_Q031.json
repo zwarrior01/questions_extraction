@@ -1,0 +1,233 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q031",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[axes|Plane]] is inclined by $\\textcolor{#B7791F}{\\alpha}$.",
+       "[[vector-1|Launch]] makes β with the plane."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Find [[points|plane range]], flight time and optimal β."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Perpendicular displacement",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "0=u\\sin\\beta\\,T-\\frac12g\\cos\\alpha\\,T^{2}"
+        },
+        {
+         "eq": "T=\\frac{2u\\sin\\beta}{g\\cos\\alpha}",
+         "op": "solve"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Along the plane",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "L=u\\cos\\beta\\,T-\\frac12g\\sin\\alpha\\,T^{2}"
+        },
+        {
+         "eq": "L=\\frac{2u^{2}\\sin\\beta\\cos(\\alpha+\\beta)}{g\\cos^{2}\\alpha}",
+         "op": "substitute"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Maximise the range",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\sin\\beta\\cos(\\alpha+\\beta)=\\frac{\\sin(\\alpha+2\\beta)-\\sin\\alpha}{2}"
+        },
+        {
+         "eq": "\\alpha+2\\beta=\\frac{\\pi}{2}",
+         "op": "maximum"
+        },
+        {
+         "eq": "\\beta=\\frac{\\pi}{4}-\\frac{\\alpha}{2}",
+         "op": "solve"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "T=2u sinβ/(g cosα); plane range L=2u² sinβ cos(α+β)/(g cos²α); optimal β=45°−α/2."
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "u",
+     "name": "u",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0.9,
+      2.3
+     ],
+     "color": "v"
+    },
+    {
+     "label": "g",
+     "name": "g",
+     "from": [
+      2.8,
+      2
+     ],
+     "to": [
+      2.8,
+      1.25
+     ],
+     "color": "amber"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 6,
+    "y": 3,
+    "xl": "x",
+    "yl": "y"
+   },
+   "lines": [
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      5.8,
+      2.3
+     ],
+     "dashed": false,
+     "color": "ink"
+    }
+   ],
+   "curves": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       1.4
+      ],
+      [
+       1.8,
+       2.1
+      ],
+      [
+       2.8,
+       2.3
+      ],
+      [
+       3.8,
+       2.1
+      ],
+      [
+       4.7,
+       1.86
+      ]
+     ],
+     "color": "v"
+    }
+   ],
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": 0,
+     "to": 22,
+     "r": 28,
+     "label": "α"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": 22,
+     "to": 70,
+     "r": 46,
+     "label": "β"
+    }
+   ],
+   "points": [
+    {
+     "id": "P",
+     "at": [
+      4.7,
+      1.86
+     ],
+     "label": "P",
+     "pos": "se"
+    }
+   ]
+  },
+  "caption": "Inclined plane meets a projectile launched β above the slope."
+ }
+}

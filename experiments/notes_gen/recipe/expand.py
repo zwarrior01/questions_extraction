@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(MAIN, "backend", ".env")); load_dotenv(os.path.join(MAIN, ".env"))
 from openai import OpenAI
 MODEL, TRIES = "gpt-5.6-terra", 3
+USAGE = {"calls": 0, "tokens": 0}
 HEX = ["#2F5BB7", "#B7791F", "#7A4FB0", "#C0392B", "#1E7B4E"]   # blue amber purple red green, the order of `colour` 0 to 4
 
 EXPAND = """You write the working for ONE calculation step of a physics solution as blocks for a drawing tool. Return ONLY JSON:
@@ -49,31 +50,68 @@ Results of earlier steps (use exactly these symbols and values; never invent a n
 
 Blocks you may use, in the order that teaches best (usually formula first, then arithmetic):
  formula_sub {{"lhs":"R2/R1","tokens":[...],"vars":[{{"sym":"S2","val":"1","c":1}},...]}}  - formula, then the same formula with values dropped in.
-   tokens: var names ("r", "r^2"), operators ("+","−","×","/"), plain numbers ("1/2"), {{"frac":[[...],[...]]}}, {{"sqrt":[...]}}. Constants (π) are vars. c = colour 0-4 of the variable.
+   tokens: var names ("r", "r^2"), operators ("+","−","×","/"), plain numbers ("1/2"), {{"frac":[[...],[...]]}}, {{"sqrt":[...]}}, {{"group":[...],"pow":2}} (brackets with a power, e.g. a fraction squared). Constants (π) are vars. c = colour 0-4 of the variable.
    Every letter in tokens must be a var. At most 8 vars.
- calc_lines {{"lhs":"2θ₁","unit":"","lines":["2×15","30"]}}  - 2 to 6 lines; line 1 = numbers put in, each next line one step further, last = value. Numbers, π, + − × ÷ /, brackets, ^2..^4 only; every line has the same value.
+ calc_lines {{"lhs":"2θ₁","unit":"","lines":["2×15","30"]}}  - 2 to 6 lines; line 1 = numbers put in, each next line one step further, last = value. Numbers, π, + − × ÷ /, brackets, ^2..^4, and √ of a perfect square (√25, √(9/4)) only; every line has the same value. A root that is not exact cannot be written: end with a formula_sub instead.
  frac_div {{"n":"1","d":"1/2","lhs":"R2/R1"}}  - a number over a fraction (or fraction over fraction), shown as flip and multiply.
+ derive_steps {{"lines":[{{"eq":"\\frac{{dv}}{{dt}}=-kv^{{2}}"}},{{"eq":"\\frac{{dv}}{{v^{{2}}}}=-k\\,dt","op":"separate"}}]}}  - symbolic algebra or calculus: 2 to 6 equations in a LaTeX subset (\\frac \\sqrt ^ _ \\int \\sin \\cos \\theta \\vec \\hat \\mathbf), each after the first with an op label (<=14 chars), each line following from the one above.
  trig_value {{"fn":"sin","angle":30}} or {{"fn":"acos","value":"0"}}  - the unit-circle reading of a standard-angle value (0, 30, 45, 60, 90 and multiples).
-Use only what the step needs. Do not round. Write negatives in brackets."""
+Use only what the step needs. Do not round. Write negatives in brackets.
+Values in vars are numbers, fractions, decimals (at most 4 significant digits, e.g. "0.03385") or π multiples ("2π"); never an expression like 5π^2/1458.
+Rules: formula_sub needs at least ONE var with a number as its value; if the step has no numbers (symbols only) use derive_steps instead, never formula_sub.
+A function value such as sin θ is a var with its value (e.g. {{"sym":"S","val":"1/2"}}), never a token "sinθ". Every var must appear in tokens, and every letter in tokens must be a var.
+Use exactly the colour c given for each variable and each earlier result."""
 
 DERIVE_CHECK = """Check a derivation line by line. Each line is written in LaTeX, and each line after the first names the operation applied to the line above.
 Context: {context}
 Lines: {lines}
 For every line after the first say whether it follows correctly from the line above by that operation (algebra and calculus both; limits applied correctly,
-constants of integration may be dropped in definite integrals). Also say whether the LAST line is a correct final result of the whole chain.
+constants of integration may be dropped in definite integrals; a trivial root such as T = 0 may be left out when the context asks for a nonzero time or length). Also say whether the LAST line is a correct result of THIS chain. The chain may be only one part of a longer
+solution, so the last line need not be the final answer of the whole question; judge only whether it is correctly obtained and is what the chain set out to find.
 Return ONLY JSON: {{"steps":[{{"line":2,"ok":true,"reason":"<=12 words"}}, ...],"final_ok":true,"final_reason":"<=15 words"}}"""
 
 CHECK = """Two answers to the same physics question. A is the list of results from the worked solution (the last relevant one is its answer): {a}   B: {b}
-Does the working end in the same quantity as B (same value and same units, equivalent form, e.g. 20/10 = 2, 200 cm/s = 2 m/s, 12π = 37.7 within rounding)?
+Do the results of the working agree with B (for a calculation, same quantity; for true/false claims, the true option is the one B names) (same value and same units, equivalent form, e.g. 20/10 = 2, 200 cm/s = 2 m/s, 12π = 37.7 within rounding)?
 Return ONLY JSON: {{"same":true|false,"reason":"<=15 words","display":"the neatest form to show"}}"""
+
+
+def as_float(t):
+    """'25/71442π^2', '12π', '1/2', '0.0338' -> float, or None when it is not a plain number."""
+    import math
+    m = re.fullmatch(r"\s*(-?)\s*(\d+(?:\.\d+)?)?(?:/(\d+(?:\.\d+)?))?\s*(π(?:\^(\d))?)?\s*", str(t).replace("−", "-"))
+    if not m or not (m.group(2) or m.group(4)):
+        return None
+    v = float(m.group(2) or 1) / float(m.group(3) or 1)
+    if m.group(4):
+        v *= math.pi ** int(m.group(5) or 1)
+    return -v if m.group(1) else v
+
+
+def same_value(a, b):
+    if str(a) == str(b):
+        return True
+    x, y = as_float(a), as_float(b)
+    return x is not None and y is not None and abs(x - y) <= 1e-3 * max(abs(x), abs(y), 1e-12)
 
 
 def call(client, prompt, effort="low"):
     r = client.chat.completions.create(model=MODEL, reasoning_effort=effort, max_completion_tokens=6000,
                                        messages=[{"role": "user", "content": prompt}])
+    USAGE["calls"] += 1; USAGE["tokens"] += (r.usage.total_tokens if r.usage else 0)
     t = r.choices[0].message.content or ""
     m = re.search(r"\{.*\}", t, re.S)
-    return json.loads(m.group(0)) if m else {}
+    if not m:
+        return {}
+    raw = m.group(0)
+    try:
+        # LaTeX in JSON strings: \theta, \frac, \nu, \rho start with a valid JSON escape letter and would be silently turned into a tab, a form feed...
+        # so make every run of backslashes in front of a letter exactly one escaped backslash first
+        return json.loads(re.sub(r"\\+(?=[A-Za-z])", lambda x: "\\\\", raw))
+    except ValueError:
+        try:
+            return json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', raw))
+        except ValueError:
+            return {}   # malformed JSON counts as an empty answer: the caller asks again
 
 
 def node_validate(blocks):
@@ -133,7 +171,7 @@ def expand_calc(client, recipe, step):
     formula = next(s for s in recipe["steps"] if s["kind"] == "formula")
     prompt = EXPAND.format(question=recipe["question"], latex=formula["latex"], why=formula.get("why", ""),
                            variables=json.dumps([{k: v[k] for k in ("sym", "meaning", "val", "unit", "colour")} for v in recipe["variables"] if v["role"] != "find"], ensure_ascii=False),
-                           constants=json.dumps(recipe.get("constants", []), ensure_ascii=False), find=f"{find['sym']} ({find['meaning']}, unit {find['unit']})")
+                           constants=json.dumps(recipe.get("constants", []), ensure_ascii=False), find=f"{find['sym']} ({find['meaning']}, unit {find.get('unit', '')})")
     err = ""
     for a in range(TRIES):
         out = call(client, prompt + (f"\n\nYour last answer was refused: {err}\nFix it." if err else ""))
@@ -165,7 +203,7 @@ def expand_work(client, recipe, step, earlier):
         bad = [f"block {i + 1} ({b.get('tool')}): {'; '.join(r['errors'])}" for i, (b, r) in enumerate(zip(blocks, res)) if r["errors"]] + static_check(blocks, recipe)
         vals = [r["value"] for r in res if r["value"] and "value" in r["value"]]
         gv = step.get("gives") or []
-        if len(gv) == 1 and gv[0].get("val") and vals and not bad and not any(b.get("tool") == "trig_value" for b in blocks) and str(vals[-1]["value"]) != str(gv[0]["val"]):
+        if len(gv) == 1 and gv[0].get("val") and vals and not bad and not any(b.get("tool") == "trig_value" for b in blocks) and not same_value(vals[-1]["value"], gv[0]["val"]):
             bad = [f"the working ends in {vals[-1]['value']} but the recipe says {gv[0]['sym']} = {gv[0]['val']}"]
         if not bad:
             return blocks, (vals[-1]["value"] if vals else None), a + 1
@@ -181,7 +219,7 @@ def build(recipe, client):
     find = [v for v in recipe["variables"] if v["role"] == "find"]
     steps, results, known, meta = [], [], [], {"tries": []}
     steps.append(withfig({"title": "Given", "blocks": [{"tool": "text", "data": {"lines": recipe.get("given_lines") or [
-        (f"[[{v['part']}|{v['sym']}]] " if v.get("part") else "") + "$\\textcolor{%s}{%s=%s\\ \\mathrm{%s}}$" % (HEX[v["colour"]], v["sym"], v["val"], v["unit"]) for v in given]}}]}, "given"))
+        (f"[[{v['part']}|{v['sym']}]] " if v.get("part") else "") + "$\\textcolor{%s}{%s=%s\\ \\mathrm{%s}}$" % (HEX[v["colour"]], v["sym"], v["val"], v.get("unit", "")) for v in given]}}]}, "given"))
     steps.append(withfig({"title": "Find", "blocks": [{"tool": "text", "data": {"lines": recipe.get("find_lines") or [
         (f"[[{v['part']}|{v['sym']}]] " if v.get("part") else "") + r"$\textcolor{%s}{%s=\;?}$" % (HEX[v["colour"]], v["sym"]) for v in find]}}]}, "find"))
     for n, s in enumerate(recipe["steps"]):
@@ -221,16 +259,18 @@ def build(recipe, client):
                 if c.get("figure"):
                     st["figure"] = {"params": c["figure"]}
                 steps.append(st)
-            results.append({"step": "claims", "value": ", ".join(c.get("label", "") for c in s["claims"] if c["verdict"] == "true")})
+            results.append({"step": "claims", "true": [c.get("label", "") + ": " + c["text"] for c in s["claims"] if c["verdict"] == "true"], "false": [c.get("label", "") + ": " + c["text"] for c in s["claims"] if c["verdict"] != "true"]})
         elif s["kind"] == "text":
+            if not s.get("result"):
+                results.append({"step": s.get("title"), "text": s["lines"]})
             steps.append(dict({"title": s.get("title", ""), "blocks": [{"tool": "text", "data": {"lines": s["lines"]}}]
                                + ([mk(b) for b in s.get("blocks", [])]) + s.get("raw_blocks", [])}, **extra))
             if s.get("result"):
                 results.append({"step": s.get("title"), "value": s["result"]})
-    chk = call(client, CHECK.format(a=json.dumps(results, ensure_ascii=False) + " for " + ", ".join(f"{v['sym']} ({v['meaning']}, {v['unit']})" for v in find), b=recipe["answer"]["text"]))
+    chk = call(client, CHECK.format(a=json.dumps(results, ensure_ascii=False) + " for " + ", ".join(f"{v['sym']} ({v['meaning']}, {v.get('unit', '')})" for v in find), b=recipe["answer"]["text"]))
     meta["answer_check"] = chk
     spec = {"schema": "qx-solution", "schema_version": "3.2", "question_id": recipe["qid"], "steps": steps,
-            "answer": {"text": recipe["answer"]["text"] if meta.get("derive_checks") else (chk.get("display") or recipe["answer"]["text"])}}
+            "answer": {"text": (chk.get("display") or recipe["answer"]["text"]) if {x["kind"] for x in recipe["steps"]} <= {"formula", "calculate", "work"} else recipe["answer"]["text"]}}
     if recipe.get("figure"):
         spec["figure"] = recipe["figure"]
     return spec, meta

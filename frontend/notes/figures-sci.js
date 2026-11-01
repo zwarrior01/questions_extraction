@@ -598,6 +598,7 @@
         row: (xs, o = {}) => ({ k: 'row', xs, o }),
         gap: (w, up, dn) => ({ k: 'g', w, up: up || 0, dn: dn || 0 }),
         minus: (o = {}) => ({ k: 'm', o }),
+        acc: (b, kind, o = {}) => ({ k: 'c', b, kind, o }),   // an accent over a node: vec (arrow), hat, dot
         int: (lo, hi, o = {}) => ({ k: 'i', lo, hi, o })   // an integral sign with its limits stacked beside it
     };
     R.exact = (str, o = {}) => {
@@ -621,6 +622,7 @@
             case 'r': { const m = R.measure(n.x, s); return { w: m.w + 0.8 * s, up: m.up + 0.22 * s, dn: m.dn }; }
             case 's': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: Math.max(a.up, 0.42 * s + e.up), dn: a.dn }; }
             case 'b': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: a.up, dn: Math.max(a.dn, 0.2 * s + e.dn) }; }
+            case 'c': { const m = R.measure(n.b, s); return { w: m.w, up: Math.max(m.up, 0.74 * s) + 0.3 * s, dn: m.dn }; }
             case 'i': { const g = 0.52 * s, hi = n.hi ? R.measure(n.hi, s * 0.6) : { w: 0, up: 0, dn: 0 }, lo = n.lo ? R.measure(n.lo, s * 0.6) : { w: 0, up: 0, dn: 0 };
                 return { w: g + Math.max(hi.w, lo.w) + 0.12 * s, up: Math.max(1.2 * s, 0.82 * s + hi.up), dn: Math.max(0.6 * s, 0.72 * s + lo.dn) }; }
         }
@@ -646,6 +648,13 @@
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
             case 'b': { const a = R.draw(n.b, x, y, s, col, o), e = R.draw(n.e, x + a.w + 0.04 * s, y + 0.2 * s, s * 0.62, col, o);
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
+            case 'c': { const m = R.measure(n.b, s), b = R.draw(n.b, x, y, s, col, o), top = y - Math.max(m.up, 0.74 * s) - 0.1 * s, sw = Math.max(1.4, 0.07 * s), cx = x + m.w / 2;
+                let g = '';
+                if (n.kind === 'hat') g = `<path d="M${num(cx - 0.22 * s, 1)} ${num(top, 1)} L${num(cx, 1)} ${num(top - 0.2 * s, 1)} L${num(cx + 0.22 * s, 1)} ${num(top, 1)}" fill="none" stroke="${col}" stroke-width="${num(sw, 2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${num(o, 2)}"/>`;
+                else if (n.kind === 'dot') g = `<circle cx="${num(cx, 1)}" cy="${num(top - 0.08 * s, 1)}" r="${num(0.07 * s, 1)}" fill="${col}" opacity="${num(o, 2)}"/>`;
+                else if (n.kind === 'bar') g = line(x + 0.05 * s, top - 0.05 * s, x + m.w - 0.05 * s, top - 0.05 * s, col, sw).replace('/>', ` opacity="${num(o, 2)}"/>`);
+                else g = `<path d="M${num(x + 0.06 * s, 1)} ${num(top - 0.06 * s, 1)} H${num(x + m.w - 0.04 * s, 1)} M${num(x + m.w - 0.2 * s, 1)} ${num(top - 0.2 * s, 1)} L${num(x + m.w - 0.04 * s, 1)} ${num(top - 0.06 * s, 1)} L${num(x + m.w - 0.2 * s, 1)} ${num(top + 0.08 * s, 1)}" fill="none" stroke="${col}" stroke-width="${num(sw, 2)}" stroke-linecap="round" stroke-linejoin="round" opacity="${num(o, 2)}"/>`;
+                return { svg: b.svg + g, w: m.w }; }
             case 'i': { const m = R.measure(n, s), g = 0.52 * s;
                 const sign = `<path d="M${num(x + 0.4 * s, 1)} ${num(y - 1.05 * s, 1)} C${num(x + 0.24 * s, 1)} ${num(y - 1.25 * s, 1)} ${num(x + 0.24 * s, 1)} ${num(y - 0.8 * s, 1)} ${num(x + 0.24 * s, 1)} ${num(y - 0.3 * s, 1)} L${num(x + 0.24 * s, 1)} ${num(y + 0.3 * s, 1)} C${num(x + 0.24 * s, 1)} ${num(y + 0.75 * s, 1)} ${num(x + 0.06 * s, 1)} ${num(y + 0.55 * s, 1)} ${num(x + 0.02 * s, 1)} ${num(y + 0.4 * s, 1)}" fill="none" stroke="${col}" stroke-width="${num(Math.max(1.8, 0.1 * s), 2)}" stroke-linecap="round" opacity="${num(o, 2)}"/>`;
                 const hi = n.hi ? R.draw(n.hi, x + g * 1.0, y - 0.82 * s, s * 0.6, col, o).svg : '', lo = n.lo ? R.draw(n.lo, x + g * 0.3, y + 0.72 * s, s * 0.6, col, o).svg : '';
@@ -1144,12 +1153,12 @@
     const FSZ = 26, FCOLN = 5;
     // tokens: a var name ("r", "r^2"), an operator ("+", "×", "/", "1/2"), {frac:[num, den]} or {sqrt:[tokens]}; each var is a "mark" that drops from the formula into the values line
     const fTokBase = t => String(t).replace(/\^[2-4]$/, '');
-    function fLeaves(toks, out = []) { toks.forEach(t => { if (t && typeof t === 'object') { if (t.frac) { fLeaves(t.frac[0], out); fLeaves(t.frac[1], out); } else if (t.sqrt) fLeaves(t.sqrt, out); } else out.push(t); }); return out; }
+    function fLeaves(toks, out = []) { toks.forEach(t => { if (t && typeof t === 'object') { if (t.frac) { fLeaves(t.frac[0], out); fLeaves(t.frac[1], out); } else if (t.sqrt) fLeaves(t.sqrt, out); else if (t.group) fLeaves(t.group, out); } else out.push(t); }); return out; }
     function formulaPlan(p) {
         const vars = p.vars.map((v, i) => ({ sym: String(v.sym), val: String(v.val), c: v.c != null ? v.c : i % FCOL.length }));
         const by = {}; vars.forEach(v => { by[v.sym] = v; });
         const one = t => { const m = /^(.+)\^([2-4])$/.exec(String(t)); return by[t] ? { sym: by[t] } : m && by[m[1]] ? { sym: by[m[1]], pow: m[2] } : { op: String(t) }; };
-        const map = ts => ts.map(t => (t && typeof t === 'object' ? (t.frac ? { frac: [map(t.frac[0]), map(t.frac[1])] } : { sqrt: map(t.sqrt) }) : one(t)));
+        const map = ts => ts.map(t => (t && typeof t === 'object' ? (t.frac ? { frac: [map(t.frac[0]), map(t.frac[1])] } : t.group ? { group: map(t.group), pow: t.pow ? String(t.pow) : '' } : { sqrt: map(t.sqrt) }) : one(t)));
         return { vars, toks: map(p.tokens), lhs: p.lhs == null ? '' : String(p.lhs) };
     }
     const symBase = (sym, color) => { const m = /^([A-Za-zα-ωΑ-Ω]+)_(\w+)$/.exec(sym); return m ? R.sub(R.t(m[1], { color }), R.t(m[2], { color }), { color }) : R.t(sym, { color }); };
@@ -1171,6 +1180,10 @@
                 place(N, x + (W - N.w) / 2, -(ax + g + N.dn)); place(D, x + (W - D.w) / 2, -ax + g + D.up);
                 items.push({ kind: 'line', x1: x + 0.06 * S, x2: x + W - 0.06 * S, dy: -ax });
                 up = Math.max(up, ax + g + N.dn + N.up); dn = Math.max(dn, D.up + D.dn + g - ax); x += W; prevFactor = true;
+            } else if (t.group) {
+                join();
+                const G = formulaSeq(t.group, second, cnt), lp = R.t('(', { color: C.ink }), rp = t.pow ? R.sup(R.t(')', { color: C.ink }), R.t(t.pow, { color: C.ink }), { color: C.ink }) : R.t(')', { color: C.ink });
+                add(lp); place(G, x, 0); up = Math.max(up, G.up); dn = Math.max(dn, G.dn); x += G.w; add(rp); prevFactor = true;
             } else if (t.sqrt) {
                 join();
                 const I = formulaSeq(t.sqrt, second, cnt);
@@ -1203,7 +1216,7 @@
         subjects: ['Maths', 'Physics', 'Chemistry'],
         params: {
             lhs: { type: 'string', desc: 'left side, e.g. "A·B", "v", "F"' },
-            tokens: { type: 'array', required: true, desc: 'the right side in order. A var name ("r", or "r^2" for a power 2 to 4), an operator ("+", "−", "×", "/"), a plain number ("1/2", "2"), a stacked fraction {"frac":[[tokens],[tokens]]} or a root {"sqrt":[tokens]}. Two factors side by side are a product. A constant such as π is a var too: {sym:"π", val:"π"}' },
+            tokens: { type: 'array', required: true, desc: 'the right side in order. A var name ("r", or "r^2" for a power 2 to 4), an operator ("+", "−", "×", "/"), a plain number ("1/2", "2"), a stacked fraction {"frac":[[tokens],[tokens]]}, a root {"sqrt":[tokens]} or a bracketed group with a power {"group":[tokens],"pow":2}. Two factors side by side are a product. A constant such as π is a var too: {sym:"π", val:"π"}' },
             vars: { type: 'array', required: true, desc: 'each symbol with its value: {sym:"A_x", val:"1"}; "_" makes a subscript; a value may be -sqrt2/2, 3/4, 2.5 or π; negative values go in brackets. Optional c picks the colour (0 blue, 1 amber, 2 purple, 3 red, 4 green)' },
             title: { type: 'string', desc: 'a short heading, e.g. "Scalar product from components"' },
             at: { type: 'number', min: 0, desc: 'Play time, s' }
@@ -1212,9 +1225,9 @@
         example: { lhs: 'A·B', title: 'Scalar product from components', tokens: ['A_x', 'B_x', '+', 'A_y', 'B_y'], vars: [{ sym: 'A_x', val: '1' }, { sym: 'B_x', val: '1' }, { sym: 'A_y', val: '1' }, { sym: 'B_y', val: '-1' }] },
         validate(p) {
             const e = [];
-            const depth = (ts, d) => ts.reduce((m, t) => Math.max(m, t && typeof t === 'object' ? depth(t.frac ? t.frac[0].concat(t.frac[1]) : t.sqrt || [], d + 1) : d), d);
-            const okTok = t => typeof t === 'string' || typeof t === 'number' || (t && typeof t === 'object' && ((Array.isArray(t.frac) && t.frac.length === 2 && t.frac.every(Array.isArray) && t.frac.every(a => a.length)) || (Array.isArray(t.sqrt) && t.sqrt.length)));
-            const bad = ts => ts.some(t => !okTok(t) || (t && typeof t === 'object' && (t.frac ? t.frac.some(bad) : bad(t.sqrt))));
+            const depth = (ts, d) => ts.reduce((m, t) => Math.max(m, t && typeof t === 'object' ? depth(t.frac ? t.frac[0].concat(t.frac[1]) : t.sqrt || t.group || [], d + 1) : d), d);
+            const okTok = t => typeof t === 'string' || typeof t === 'number' || (t && typeof t === 'object' && ((Array.isArray(t.frac) && t.frac.length === 2 && t.frac.every(Array.isArray) && t.frac.every(a => a.length)) || (Array.isArray(t.sqrt) && t.sqrt.length) || (Array.isArray(t.group) && t.group.length && (t.pow == null || /^[2-4]$/.test(String(t.pow))))));
+            const bad = ts => ts.some(t => !okTok(t) || (t && typeof t === 'object' && (t.frac ? t.frac.some(bad) : bad(t.sqrt || t.group))));
             if (!Array.isArray(p.tokens) || !p.tokens.length) return ['tokens must be a list'];
             if (bad(p.tokens)) return ['a token must be a name, an operator, {"frac":[[…],[…]]} or {"sqrt":[…]}'];
             if (depth(p.tokens, 0) > 2) e.push('fractions and roots go two deep at most');
@@ -1273,6 +1286,10 @@
     const qAdd = (a, b) => { if (a.n !== 0n && b.n !== 0n && a.p !== b.p) throw new Error('a term with π and a term without π cannot be added into one number'); return qMake(a.n * b.d + b.n * a.d, a.d * b.d, a.n === 0n ? b.p : a.p); };
     const qMul = (a, b) => qMake(a.n * b.n, a.d * b.d, a.p + b.p);
     const qNeg = a => ({ n: -a.n, d: a.d, p: a.p }), qInv = a => qMake(a.d, a.n, -a.p);
+    const isqrtB = n => { if (n < 2n) return n; let x = n, y = (x + 1n) / 2n; while (y < x) { x = y; y = (x + n / x) / 2n; } return x; };
+    const qSqrt = a => { if (a.n < 0n) throw new Error('square root of a negative number'); if (a.p % 2) throw new Error('only roots of perfect squares can be written in a calc line');
+        const n = isqrtB(a.n), d = isqrtB(a.d); if (n * n !== a.n || d * d !== a.d) throw new Error('only roots of perfect squares can be written in a calc line (√' + qStr0(a) + ' is not exact)'); return qMake(n, d, a.p / 2); };
+    const qStr0 = q => (q.d === 1n ? q.n.toString() : q.n + '/' + q.d);
     const qPow = (a, k) => { let r = qMake(1n, 1n, 0); for (let i = 0; i < k; i++) r = qMul(r, a); return r; };
     function calcTokens(str) {
         const out = [], src = String(str).replace(/\s+/g, ' ').trim(); let i = 0;
@@ -1283,10 +1300,11 @@
             if (m) { out.push({ k: 'num', v: m[0] }); i += m[0].length; continue; }
             if ('+()/^'.includes(c)) { out.push({ k: c }); i++; continue; }
             if (c === 'π') { out.push({ k: 'pi' }); i++; continue; }
+            if (c === '√') { out.push({ k: 'sqrt' }); i++; continue; }
             if (c === '-' || c === '−') { out.push({ k: '-' }); i++; continue; }
             if (c === '×' || c === '*' || c === '·') { out.push({ k: '*' }); i++; continue; }
             if (c === '÷') { out.push({ k: '÷' }); i++; continue; }
-            throw new Error(`"${c}" is not allowed in a calc line (numbers, π, + − × ÷ / ^ and brackets only)`);
+            throw new Error(`"${c}" is not allowed in a calc line (numbers, π, √ of a perfect square, + − × ÷ / ^ and brackets only)`);
         }
         return out;
     }
@@ -1309,6 +1327,7 @@
         function atom() {
             if (peek() === 'num') { const v = t[i++].v; return { t: 'num', v, val: dec(v) }; }
             if (peek() === 'pi') { i++; return { t: 'pi', val: qMake(1n, 1n, 1) }; }
+            if (peek() === 'sqrt') { i++; const a = atom(); return { t: 'sqrt', a, val: qSqrt(a.val) }; }
             if (peek() === '(') { i++; const e = expr(); if (peek() !== ')') throw new Error('a bracket is not closed'); i++; return { t: 'par', a: e, val: e.val }; }
             throw new Error(`unexpected ${peek() == null ? 'end of line' : '"' + peek() + '"'} in "${str}"`);
         }
@@ -1321,6 +1340,7 @@
         switch (n.t) {
             case 'num': return R.t(n.v, col);
             case 'pi': return R.t('π', col);
+            case 'sqrt': return R.sqrt(n.a.t === 'par' ? calcNode(n.a.a, o, 'in') : calcNode(n.a, o), col);
             case 'pow': { const b = ['num', 'pi', 'par'].includes(n.a.t) ? calcNode(n.a, o) : calcNode({ t: 'par', a: n.a, val: n.a.val }, o); return R.sup(b, R.t(n.e, col), col); }
             case 'neg': return R.row([R.minus(col), R.gap(0.08), calcNode(n.a, o)], col);
             case 'par': return top === 'frac' ? calcNode(n.a, o, 'in') : R.row([R.t('(', col), calcNode(n.a, o, 'in'), R.t(')', col)], col);
@@ -1479,6 +1499,7 @@
     // A derivation (calculus, algebra) written as a chain of equations; each new line comes in under the last with a short operation label
     // and its new parts in amber. Lines are written in a small LaTeX subset: \frac{}{} \sqrt{} ^{} _{} \int_{lo}^{hi} \ln \sin \cos \tan, greek names, + - = ( ) | /
     const DVG = { theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', omega: 'ω', mu: 'μ', pi: 'π', phi: 'φ', tau: 'τ', lambda: 'λ', sigma: 'σ', rho: 'ρ', epsilon: 'ε', Delta: 'Δ', infty: '∞', to: '→', cdot: '·', times: '×', pm: '±', hbar: 'ħ' };
+    const DVO = { Rightarrow: '⇒', implies: '⇒', iff: '⇔', rightarrow: '→', approx: '≈', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', propto: '∝', sim: '∼', div: '÷' };
     const DVF = ['sin', 'cos', 'tan', 'ln', 'log', 'exp'];
     function dvParse(src, flags) {
         const st = { n: 0, leaves: [], flags };
@@ -1506,6 +1527,11 @@
                     const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i)), name = m[1]; i += m[0].length;
                     if (name === ',' || name === ';' || name === ' ') { nodes.push(R.gap(0.15)); continue; }
                     if (name === 'left' || name === 'right') continue;
+                    if (name === 'quad' || name === 'qquad') { nodes.push(R.gap(name === 'quad' ? 0.7 : 1.4)); continue; }
+                    if (DVO[name]) { op(DVO[name]); continue; }
+                    if (name === 'dfrac' || name === 'tfrac') { const [a, j] = arg(s, i), [b, k] = arg(s, j); i = k; nodes.push(R.frac(row(a), row(b))); continue; }
+                    if (['mathbf', 'mathrm', 'mathit', 'boldsymbol', 'text', 'textbf', 'operatorname'].includes(name)) { const [a, j] = arg(s, i); i = j; nodes.push(row(a)); continue; }
+                    if (['vec', 'hat', 'dot', 'bar', 'overrightarrow'].includes(name)) { const [a, j] = arg(s, i); i = j; nodes.push(R.acc(row(a), name === 'overrightarrow' ? 'vec' : name)); continue; }
                     if (name === 'frac') { const [a, j] = arg(s, i), [b, k] = arg(s, j); i = k; nodes.push(R.frac(row(a), row(b))); continue; }
                     if (name === 'sqrt') { const [a, j] = arg(s, i); i = j; nodes.push(R.sqrt(row(a))); continue; }
                     if (name === 'int') {
@@ -1529,13 +1555,14 @@
                 if (c === '{') { const [a, j] = group(s, i); i = j; nodes.push(row(a)); continue; }
                 const num0 = /^[0-9]+(?:\.[0-9]+)?/.exec(s.slice(i));
                 if (num0) { nodes.push(R.t(num0[0], hl(num0[0]))); i += num0[0].length; continue; }
-                if (c === '=' || c === '+') { op(c); i++; continue; }
+                if (c === '=' || c === '+' || c === '<' || c === '>') { op(c); i++; continue; }
                 if (c === '-') {
                     const prev = s.slice(0, i).trim().slice(-1), unary = !prev || '=+-(*'.includes(prev);
                     if (unary) nodes.push(R.minus(hl('-'))); else { st.n++; st.leaves.push('-'); const o = flags && flags[st.n - 1] ? { color: POWC } : {}; nodes.push(R.row([R.gap(0.28), R.minus(o), R.gap(0.28)])); }
                     i++; continue;
                 }
                 if (c === '/') { nodes.push(R.row([R.gap(0.1), R.t('/', hl('/')), R.gap(0.1)])); i++; continue; }
+                if (c === ',' || c === ';' || c === ':') { nodes.push(R.t(c, hl(c)), R.gap(0.2)); i++; continue; }
                 if ('()[]|'.includes(c)) { nodes.push(R.t(c, hl(c))); i++; continue; }
                 if (/[A-Za-z]/.test(c)) { nodes.push(R.t(c, hl(c))); i++; continue; }
                 if ('°′″'.includes(c)) { nodes.push(R.t(c, hl(c))); i++; continue; }

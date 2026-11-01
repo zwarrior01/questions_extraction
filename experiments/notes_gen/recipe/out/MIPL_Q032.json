@@ -1,0 +1,222 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q032",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|Impact]] arrives vertically at v₀.",
+       "[[axes|Plane]] tilts down by θ."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Find [[points|second impact distance]] along the plane."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bounce components",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "u_{s}=v_0\\sin\\theta"
+        },
+        {
+         "eq": "u_{n}=v_0\\cos\\theta",
+         "op": "resolve"
+        },
+        {
+         "eq": "T=\\frac{2u_{n}}{g\\cos\\theta}",
+         "op": "normal flight"
+        },
+        {
+         "eq": "T=\\frac{2v_0}{g}",
+         "op": "substitute"
+        }
+       ]
+      },
+      "beats": 4
+     }
+    }
+   ]
+  },
+  {
+   "title": "Along-slope flight",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "L=u_sT+\\frac12g\\sin\\theta\\,T^{2}"
+        },
+        {
+         "eq": "L=\\frac{4v_0^{2}\\sin\\theta}{g}",
+         "op": "substitute"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "Second impact distance along the plane: L=4v₀² sinθ/g (ideal elastic reflection)."
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "incident",
+     "name": "incident",
+     "from": [
+      0,
+      2
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "color": "v"
+    },
+    {
+     "label": "rebound",
+     "name": "rebound",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1.25,
+      1.25
+     ],
+     "color": "amber"
+    },
+    {
+     "label": "g",
+     "name": "g",
+     "from": [
+      2.7,
+      0.7
+     ],
+     "to": [
+      2.7,
+      0.1
+     ],
+     "color": "red"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 6,
+    "y": 3,
+    "xl": "x",
+    "yl": "y"
+   },
+   "lines": [
+    {
+     "from": [
+      -1,
+      0.4
+     ],
+     "to": [
+      5,
+      -2
+     ],
+     "dashed": false,
+     "color": "ink"
+    }
+   ],
+   "curves": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0.55
+      ],
+      [
+       2,
+       0.65
+      ],
+      [
+       3,
+       0.05
+      ],
+      [
+       4,
+       -1.6
+      ]
+     ],
+     "color": "amber"
+    }
+   ],
+   "points": [
+    {
+     "id": "P",
+     "at": [
+      0,
+      0
+     ],
+     "label": "P",
+     "pos": "nw"
+    },
+    {
+     "id": "Q",
+     "at": [
+      4,
+      -1.6
+     ],
+     "label": "Q",
+     "pos": "se"
+    }
+   ],
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": -22,
+     "to": 0,
+     "r": 30,
+     "label": "θ"
+    }
+   ]
+  },
+  "caption": "Elastic bounce reverses the normal velocity component."
+ }
+}

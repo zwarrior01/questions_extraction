@@ -1,0 +1,298 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q033",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-2|Bike]] first moves north at 5 m/s.",
+       "[[vector-3|Relative rain]] tilts 45° at 10 m/s."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Recover [[vector-1|ground rain]] speed and direction."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "First observation",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "v_N",
+       "tokens": [
+        "u_1"
+       ],
+       "vars": [
+        {
+         "sym": "u_1",
+         "val": "5",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 1
+     }
+    }
+   ]
+  },
+  {
+   "title": "Second observation",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "v_N-u_2",
+       "tokens": [
+        "v_N",
+        "−",
+        "u_2"
+       ],
+       "vars": [
+        {
+         "sym": "v_N",
+         "val": "5",
+         "c": 0
+        },
+        {
+         "sym": "u_2",
+         "val": "10",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "downward relative speed",
+       "unit": "m/s",
+       "lines": [
+        "5×1",
+        "5"
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Ground frame",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "\\sqrt{v_N^2+v_z^2}",
+       "tokens": [
+        {
+         "sqrt": [
+          "v_N",
+          "^2",
+          "+",
+          "v_z",
+          "^2"
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "v_N",
+         "val": "5",
+         "c": 0
+        },
+        {
+         "sym": "v_z",
+         "val": "5",
+         "c": 0
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\sqrt{v_N^2+v_z^2}=\\sqrt{5^2+5^2}"
+        },
+        {
+         "eq": "\\sqrt{v_N^2+v_z^2}=5\\sqrt{2}\\ \\mathrm{m/s}",
+         "op": "simplify"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "\\frac{v_N}{v_z}",
+       "tokens": [
+        {
+         "frac": [
+          [
+           "v_N"
+          ],
+          [
+           "v_z"
+          ]
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "v_N",
+         "val": "5",
+         "c": 0
+        },
+        {
+         "sym": "v_z",
+         "val": "5",
+         "c": 0
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "tan",
+       "angle": 45
+      },
+      "beats": 2
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "5 m/s ≠ 5√2 m/s"
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "rain",
+     "name": "rain",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      2,
+      -2
+     ],
+     "color": "v"
+    },
+    {
+     "label": "bike",
+     "name": "bike",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      4,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "label": "relative",
+     "name": "relative",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      -2,
+      -2
+     ],
+     "color": "green"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 5,
+    "y": 3,
+    "xl": "North",
+    "yl": "Up"
+   },
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": -135,
+     "to": -90,
+     "r": 34,
+     "label": "45°"
+    }
+   ],
+   "texts": [
+    {
+     "at": [
+      1,
+      -2.4
+     ],
+     "text": "ground rain",
+     "color": "v"
+    },
+    {
+     "at": [
+      -2,
+      -2.4
+     ],
+     "text": "seen at 10 m/s",
+     "color": "green"
+    }
+   ]
+  },
+  "caption": "Rain is vertical relative to the 5 m/s bike, tilted at 10 m/s."
+ }
+}

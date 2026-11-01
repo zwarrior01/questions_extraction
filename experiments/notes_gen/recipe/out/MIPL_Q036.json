@@ -1,0 +1,343 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q036",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|Radial unit]] points outward.",
+       "[[vector-2|Azimuthal unit]] is perpendicular."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Transform bases; derive [[vector-3|velocity]] and [[vector-4|acceleration]]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Invert the rotated basis",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|Radial]] $\\hat i=\\cos\\theta\\hat r-\\sin\\theta\\hat\\theta$.",
+       "[[vector-2|Azimuthal]] $\\hat j=\\sin\\theta\\hat r+\\cos\\theta\\hat\\theta$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Orthonormal unit vectors",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\hat r\\cdot\\hat r=\\cos^2\\theta+\\sin^2\\theta"
+        },
+        {
+         "eq": "\\hat r\\cdot\\hat r=1",
+         "op": "identity"
+        },
+        {
+         "eq": "\\hat\\theta\\cdot\\hat\\theta=\\sin^2\\theta+\\cos^2\\theta"
+        },
+        {
+         "eq": "\\hat\\theta\\cdot\\hat\\theta=1",
+         "op": "identity"
+        }
+       ]
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\hat r\\cdot\\hat\\theta=-\\cos\\theta\\sin\\theta+\\sin\\theta\\cos\\theta"
+        },
+        {
+         "eq": "\\hat r\\cdot\\hat\\theta=0",
+         "op": "cancel"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rate of radial basis",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\hat r=\\cos\\theta\\hat i+\\sin\\theta\\hat j"
+        },
+        {
+         "eq": "\\frac{d\\hat r}{dt}=\\omega(-\\sin\\theta\\hat i+\\cos\\theta\\hat j)",
+         "op": "differentiate"
+        },
+        {
+         "eq": "\\frac{d\\hat r}{dt}=\\omega\\hat\\theta",
+         "op": "identify"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rate of azimuthal basis",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\hat\\theta=-\\sin\\theta\\hat i+\\cos\\theta\\hat j"
+        },
+        {
+         "eq": "\\frac{d\\hat\\theta}{dt}=-\\omega(\\cos\\theta\\hat i+\\sin\\theta\\hat j)",
+         "op": "differentiate"
+        },
+        {
+         "eq": "\\frac{d\\hat\\theta}{dt}=-\\omega\\hat r",
+         "op": "identify"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Spiral scale",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[curves|Spiral]] $\\mathbf r=a\\theta\\hat r$; θ dimensionless.",
+       "Hence $[a]=L$ (length)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Spiral velocity",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\mathbf r=a\\theta\\hat r"
+        },
+        {
+         "eq": "\\mathbf v=a\\dot\\theta\\hat r+a\\theta\\frac{d\\hat r}{dt}",
+         "op": "differentiate"
+        },
+        {
+         "eq": "\\mathbf v=a\\omega(\\hat r+\\theta\\hat\\theta)",
+         "op": "substitute"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Spiral acceleration",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\mathbf v=a\\omega\\hat r+a\\theta\\omega\\hat\\theta"
+        },
+        {
+         "eq": "\\mathbf a=a(\\dot\\omega-\\theta\\omega^{2})\\hat r+a(2\\omega^{2}+\\theta\\dot\\omega)\\hat\\theta",
+         "op": "differentiate"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "î=cosθ r̂−sinθ θ̂, ĵ=sinθ r̂+cosθ θ̂; both unit and perpendicular; ṙ̂=ω θ̂, θ̂-dot=−ω r̂; [a]=L; v=aω(r̂+θ θ̂); acceleration=a[(ω̇−θω²)r̂+(2ω²+θω̇)θ̂]."
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "rhat",
+     "name": "rhat",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1.5,
+      1.3
+     ],
+     "color": "v"
+    },
+    {
+     "label": "thetahat",
+     "name": "thetahat",
+     "from": [
+      1.5,
+      1.3
+     ],
+     "to": [
+      0.7,
+      2.22
+     ],
+     "color": "amber"
+    },
+    {
+     "label": "velocity",
+     "name": "velocity",
+     "from": [
+      1.5,
+      1.3
+     ],
+     "to": [
+      2.45,
+      2
+     ],
+     "color": "green"
+    },
+    {
+     "label": "acceleration",
+     "name": "acceleration",
+     "from": [
+      1.5,
+      1.3
+     ],
+     "to": [
+      1,
+      0.6
+     ],
+     "color": "red"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 4,
+    "y": 4,
+    "xl": "x",
+    "yl": "y",
+    "origin": "O"
+   },
+   "curves": [
+    {
+     "points": [
+      [
+       0.2,
+       0.1
+      ],
+      [
+       0.6,
+       0.3
+      ],
+      [
+       1.1,
+       0.7
+      ],
+      [
+       1.5,
+       1.3
+      ],
+      [
+       1.5,
+       2.2
+      ],
+      [
+       0.9,
+       3.1
+      ]
+     ],
+     "color": "v"
+    }
+   ],
+   "points": [
+    {
+     "id": "P",
+     "at": [
+      1.5,
+      1.3
+     ],
+     "label": "P",
+     "pos": "se"
+    }
+   ],
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": 0,
+     "to": 40.9,
+     "r": 30,
+     "label": "θ"
+    }
+   ]
+  },
+  "caption": "Radial and azimuthal unit vectors rotate with the particle."
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q013",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[trace|Position]] varies nonlinearly with time."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Which proposed [[trace|average relations]] are incorrect?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Option a",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[trace|Endpoint velocities give average velocity]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Cubic motion: average 4, endpoint mean 6."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "texts": [
+      {
+       "at": [
+        0.6,
+        8
+       ],
+       "text": "4 ≠ 6"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Option b",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[trace|Displacement divided by elapsed time]] $\\textcolor{#C0392B}{\\times}$",
+       "This is average velocity by definition."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "texts": [
+      {
+       "at": [
+        0.5,
+        8
+       ],
+       "text": "Δx/Δt"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Option c",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[trace|Endpoint velocity mean times Δt]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Fails for nonuniformly varying acceleration."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "texts": [
+      {
+       "at": [
+        0.4,
+        8
+       ],
+       "text": "nonlinear x(t)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "Option d",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[trace|Velocity change divided by elapsed time]] $\\textcolor{#C0392B}{\\times}$",
+       "This is average acceleration by definition."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "texts": [
+      {
+       "at": [
+        0.4,
+        8
+       ],
+       "text": "Δv/Δt"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "True options: (a) and (c)"
+ },
+ "figure": {
+  "fig": "motion_plot",
+  "params": {
+   "x": {
+    "label": "time t",
+    "min": 0,
+    "max": 2.5
+   },
+   "y": {
+    "label": "position x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "id": "trace",
+     "fn": "t*t*t",
+     "from": 0,
+     "to": 2,
+     "color": "v"
+    }
+   ],
+   "points": [
+    {
+     "id": "p0",
+     "at": [
+      0,
+      0
+     ],
+     "label": "t₁"
+    },
+    {
+     "id": "p2",
+     "at": [
+      2,
+      8
+     ],
+     "label": "t₂"
+    }
+   ]
+  },
+  "caption": "A curved position–time plot defeats endpoint averaging."
+ }
+}

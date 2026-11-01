@@ -1,0 +1,207 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q035",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|Running velocity]] adds horizontally.",
+       "[[vector-2|Throw velocity]] has two components."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Find [[vector-3|effective angle]], time and range."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Spectator's launch",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\mathbf v=u\\hat i+v_0(\\cos\\theta\\hat i+\\sin\\theta\\hat j)"
+        },
+        {
+         "eq": "\\mathbf v=(u+v_0\\cos\\theta)\\hat i+v_0\\sin\\theta\\hat j",
+         "op": "collect"
+        },
+        {
+         "eq": "\\phi=\\tan^{-1}\\frac{v_0\\sin\\theta}{u+v_0\\cos\\theta}",
+         "op": "direction"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Flight time",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "0=v_0\\sin\\theta\\,T-\\frac12gT^{2}"
+        },
+        {
+         "eq": "T=\\frac{2v_0\\sin\\theta}{g}",
+         "op": "solve"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Range",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "R=(u+v_0\\cos\\theta)T"
+        },
+        {
+         "eq": "R=\\frac{2v_0\\sin\\theta(u+v_0\\cos\\theta)}{g}",
+         "op": "substitute"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "φ=atan[v₀sinθ/(u+v₀cosθ)]; T=2v₀sinθ/g; R=2v₀sinθ(u+v₀cosθ)/g, assuming running along the throw's horizontal direction."
+ },
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "label": "run",
+     "name": "run",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1.2,
+      0
+     ],
+     "color": "amber"
+    },
+    {
+     "label": "throw",
+     "name": "throw",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1,
+      1.732
+     ],
+     "color": "v"
+    },
+    {
+     "label": "ground",
+     "name": "ground",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      2.2,
+      1.732
+     ],
+     "color": "green"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 4,
+    "y": 3,
+    "xl": "x",
+    "yl": "y"
+   },
+   "curves": [
+    {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1.4
+      ],
+      [
+       2.2,
+       1.73
+      ],
+      [
+       3.3,
+       1.4
+      ],
+      [
+       4.4,
+       0
+      ]
+     ],
+     "color": "green"
+    }
+   ],
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": 0,
+     "to": 38.2,
+     "r": 33,
+     "label": "φ"
+    }
+   ]
+  },
+  "caption": "Illustrative velocity triangle; numeric arrow lengths are schematic."
+ }
+}
