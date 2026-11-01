@@ -72,7 +72,7 @@ differentiate, substitute, simplify, solve. The tool animates what changed from 
 line to the next (moved term, new factor). The checker verifies every line follows
 from the line above (symbolic equivalence), so a wrong step is rejected.
 
-## 5. Verify step (new, optional)
+## 5. Verify step (new, optional, shown to the student)
 
 - `substitute`: put the answer back into the starting equation and show both sides equal.
 - `dimensions`: units of both sides cancelled to the same unit (tool `dim_check`).
@@ -80,12 +80,17 @@ from the line above (symbolic equivalence), so a wrong step is rejected.
 
 ## 6. Answer check (no answer key needed)
 
+Decided: the cheap LLM is the checker, not new code. No training needed, a fixed prompt.
+
 1. The expander returns its own final answer.
-2. Exact compare first in code (20/10 equals 2). Only if that cannot decide
-   (different units or form, 200 cm/s vs 2 m/s) the cheap model judges equivalence.
-3. Mismatch: send back with both answers. Two mismatches: flag for a human.
-4. Known gap: a wrong formula chosen by ChatGPT passes all checks. Mitigation:
-   human spot-check of a sample, or a stronger model reviewing only the formula choice.
+2. The cheap model compares it with ChatGPT's answer: same value, same units, equivalent
+   form (20/10 = 2, 200 cm/s = 2 m/s). It returns `same | different` plus a short reason,
+   and the preferred form to display (2 m/s, not 20/10).
+3. `different`: send back with both answers. Two mismatches: flag for a human.
+4. Free check we already have: `calc_lines` refuses a line whose value differs from the
+   line above. It stays as a safety net, no new code.
+5. Known gap: a wrong formula chosen by ChatGPT passes all checks. Mitigation: human
+   spot-check of a sample, or a stronger model reviewing only the formula choice.
 
 ## 7. Conceptual questions (hybrid)
 
@@ -104,4 +109,4 @@ The expander only writes those blocks.
 
 ## 9. Still to build
 
-`derive_steps`, `dim_check`, the expander prompt, the answer comparer, graph linked to steps.
+`derive_steps`, `dim_check`, the expander prompt, the comparer prompt, graph linked to steps.
