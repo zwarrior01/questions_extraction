@@ -473,9 +473,13 @@
                     return `${side(unparen(n.n))}/${side(unparen(n.d))}`;
                 }
                 const inner = Object.assign({}, ctx, { depth: (ctx.depth || 0) + 1 });
-                // two levels at full size (readable on a phone); a thicker bar, and air between the bar and each side
-                const style = (ctx.depth || 0) <= 1 ? 0 : 1;
-                return `\\genfrac{}{}{${FRAC.bar}}{${style}}{${tex1(unparen(n.n), inner)}${FRAC.under}}{${FRAC.over}${tex1(unparen(n.d), inner)}}`;
+                const top = tex1(unparen(n.n), inner), bot = tex1(unparen(n.d), inner);
+                // a fraction made of fractions (p/q ÷ r/s): its own bar is the main one, much longer and thicker with more air,
+                // and the fractions inside keep full-size numbers but thin short bars, so the eye sees which bar divides what
+                if ((ctx.depth || 0) === 0 && (hasFrac(n.n) || hasFrac(n.d)))
+                    return `\\genfrac{}{}{${FRAC.main}}{0}{${FRAC.pad}${top}${FRAC.pad}${FRAC.mainUnder}}{${FRAC.mainOver}${FRAC.pad}${bot}${FRAC.pad}}`;
+                if ((ctx.depth || 0) > 0) return `\\genfrac{}{}{${FRAC.inner}}{0}{${top}${FRAC.under}}{${FRAC.over}${bot}}`;   // full-size numbers, a thin bar
+                return `\\genfrac{}{}{${FRAC.bar}}{0}{${top}${FRAC.under}}{${FRAC.over}${bot}}`;
             }
             case 'pow': {
                 const b = strip(n.b);
@@ -514,7 +518,17 @@
 
     // the look of a stacked fraction: bar thickness, and invisible struts that keep the numerator above and the
     // denominator below the bar by at least this much (KaTeX's own default is a 0.04em bar with tight spacing)
-    const FRAC = { bar: '0.08em', under: '\\rule[-0.2em]{0pt}{0.2em}', over: '\\rule{0pt}{0.84em}' };
+    const FRAC = { bar: '0.08em', under: '\\rule[-0.2em]{0pt}{0.2em}', over: '\\rule{0pt}{0.84em}',
+        // a fraction of fractions: the main bar, the gap around it, how far it reaches past the inner fractions, and their bars
+        main: '0.13em', mainUnder: '\\rule[-0.38em]{0pt}{0.38em}', mainOver: '\\rule{0pt}{1.3em}', pad: '\\mkern14mu', inner: '0.05em' };
+    // is there a stacked fraction in it (not inside a power, where fractions are written a/b)?
+    function hasFrac(n) {
+        const s = strip(n);
+        if (!s || typeof s !== 'object') return false;
+        if (s.t === 'frac' && s.style === 'stack') return true;
+        if (s.t === 'pow') return hasFrac(s.b);
+        return children(s).some(hasFrac);
+    }
 
     function tagged(key, idx, body, isValue) {
         const safe = String(key).replace(/[^A-Za-z0-9_']/g, '').replace(/'/g, 'p');

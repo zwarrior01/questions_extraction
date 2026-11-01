@@ -4,8 +4,8 @@ const X = require(path.join(__dirname, '..', '..', 'frontend', 'shared', 'qxexpr
 let pass = 0, fail = 0;
 const ok = (c, msg) => { if (c) pass++; else { fail++; console.log('FAIL', msg); } };
 // fractions are written \genfrac{}{}{bar}{0|1}{num + strut}{strut + den}; compare them in the short \dfrac / \frac form
-const short = t => typeof t !== "string" ? t : t.split(X.FRAC.under).join('').split(X.FRAC.over).join('')
-    .split(`\\genfrac{}{}{${X.FRAC.bar}}{0}`).join('\\dfrac').split(`\\genfrac{}{}{${X.FRAC.bar}}{1}`).join('\\frac');
+const short = t => typeof t !== "string" ? t : t.replace(/\\rule(\[[^\]]*\])?\{0pt\}\{[^}]*\}/g, '').split('\\mkern14mu').join('')
+    .replace(/\\genfrac\{\}\{\}\{[^}]*\}\{0\}/g, '\\dfrac').replace(/\\genfrac\{\}\{\}\{[^}]*\}\{1\}/g, '\\frac');
 const eq = (a, b, msg) => ok(short(a) === b, `${msg}\n   got:  ${short(a)}\n   want: ${b}`);
 const near = (a, b, msg) => ok(Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b)), `${msg}: ${a} vs ${b}`);
 
@@ -18,6 +18,7 @@ eq(X.tex('a/bc'), '\\dfrac{a}{b c}', 'a tight product stays under the bar');
 eq(X.tex('1/2 mv^2'), '\\dfrac{1}{2}\\,m v^{2}', 'a spaced product sits beside the fraction');
 eq(X.tex('a + b/c'), 'a + \\dfrac{b}{c}', 'only b/c is a fraction');
 eq(X.tex('(a/b)/(c/d)'), '\\dfrac{\\dfrac{a}{b}}{\\dfrac{c}{d}}', 'a fraction of fractions');
+ok(X.tex('(a/b)/(c/d)').startsWith(`\\genfrac{}{}{${X.FRAC.main}}{0}`) && X.tex('(a/b)/(c/d)').includes(`{${X.FRAC.inner}}{0}`), 'the main bar is thicker than the inner bars');
 eq(X.tex('1/(1/2)'), '\\dfrac{1}{\\dfrac{1}{2}}', '1 over a half');
 eq(X.tex('frac(1, u) + frac(1, v)'), '\\dfrac{1}{u} + \\dfrac{1}{v}', 'frac( , ) call');
 eq(X.tex('\\frac{a+b}{c}'), '\\dfrac{a + b}{c}', 'TeX \\frac still works');

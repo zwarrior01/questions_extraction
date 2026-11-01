@@ -136,15 +136,14 @@
             s.blocks.forEach(b => {
                 if (b.t === 'math') body += `<div class="math-block">${k(b.tex, true)}</div>`;
                 if (b.t === 'mq') body += mqHTML(b.spec);
-                if (b.t === 'work') body += `<div class="work${b.solo ? ' solo' : ''}">${b.rows.map((r, j) => `<div class="row r-${r.kind}${r.check && !r.check.ok ? ' check-bad' : ''}" style="--i:${j}">
+                if (b.t === 'work') body += `<div class="wtrack"><div class="work${b.solo ? ' solo' : ''}">${b.rows.map((r, j) => `<div class="row r-${r.kind}${r.check && !r.check.ok ? ' check-bad' : ''}" style="--i:${j}">
                     ${b.solo ? '' : `<div class="lhs">${r.lhs ? k(r.lhs) : ''}</div><div class="op">${r.op ? k(r.op) : ''}</div>`}
-                    <div class="rhs">${k(r.rhs, false)}</div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div>`).join('')}</div>`;
+                    <div class="rhs">${k(r.rhs, false)}</div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div>`).join('')}</div></div>`;
             });
             if (s.points) body += `<ul class="points">${s.points.map(p => `<li>${rich(p)}</li>`).join('')}</ul>`;
             if (s.compare) body += `<div class="compare-wrap"><table class="compare"><thead><tr><th></th>${s.compare.cols.map(c => `<th scope="col">${rich(c)}</th>`).join('')}</tr></thead><tbody>${s.compare.rows.map(r => `<tr><th scope="row">${rich(r[0])}</th>${r.slice(1).map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
             if (s.kind === 'answer' && s.answerMath) body += `<div class="answer-math">${k(s.answerMath, true)}</div>`;
-            const moving = s.blocks.some(b => b.t === 'work' && b.rows.some(r => r.moves));
-            return `<li class="step k-${esc(s.kind)}" data-i="${i}" id="s${i + 1}"${moving ? ' style="--gap:1150ms"' : ''}>
+            return `<li class="step k-${esc(s.kind)}" data-i="${i}" id="s${i + 1}">
                 <div class="step-head"><span class="num" aria-hidden="true">${i + 1}</span>
                 <div class="step-title"><span class="kind">${esc(s.label)}</span>${s.title ? `<h2>${rich(s.title)}</h2>` : ''}</div></div>
                 <div class="body">${body}</div></li>`;
@@ -205,7 +204,6 @@
             const s = P.steps[i];
             current = s;
             stepEls.forEach((el, j) => { el.classList.toggle('active', j === i); el.classList.toggle('seen', j < i); });
-            if (!stepEls[i].classList.contains('play')) play(stepEls[i]);
             // a find quantity shows its value on its chip once the answer is reached
             const done = P.steps.slice(0, i + 1).some(x => x.kind === 'answer');
             host.querySelectorAll('.chip.find').forEach(ch => {
@@ -219,34 +217,70 @@
             drawFigure(fig);
             if (focusKey) focusQuantity(focusKey), focusQuantity(focusKey);
         }
-        /* play a step: CSS runs the rows, morphs and strikes; each piece that crosses "=" or joins a fraction
-           flies here from where it was in the line above (data-mvo -> data-mvi), and the place it left fades */
-        const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function play(el) {
-            if (el.getAnimations) el.getAnimations({ subtree: true }).forEach(a => { if (!(typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation)) a.cancel(); });   // flights from the last play
-            el.classList.remove('play'); void el.offsetWidth; el.classList.add('play');
-            if (still() || !el.animate) return;
-            const gap = parseFloat(getComputedStyle(el).getPropertyValue('--gap')) || 420;
-            // while pieces move, lines may draw outside their own box (a line that is too wide scrolls again after)
-            const rowsN = el.querySelectorAll('.row').length;
-            el.classList.add('flying');
-            clearTimeout(el._flyEnd);
-            el._flyEnd = setTimeout(() => el.classList.remove('flying'), rowsN * gap + 1600);
-            el.querySelectorAll('[data-mvi]').forEach(to => {
-                const from = el.querySelector(`[data-mvo="${to.dataset.mvi}"]`), row = to.closest('.row');
-                if (!from || !row) return;
-                const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-                const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
-                const delay = (parseFloat(row.style.getPropertyValue('--i')) || 0) * gap + 250;
-                const turn = to.querySelector('.qx-turn') ? ' rotateX(180deg)' : '';   // a fraction turned upside down flips over as it flies
-                to.animate([{ transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }, { transform: `translate(${dx}px, ${dy}px)`, opacity: 1, offset: 0.06 },
-                    { transform: `translate(${dx / 2}px, ${dy / 2}px)${turn}`, opacity: 1, offset: 0.5 }, { transform: 'none', opacity: 1 }],
-                    { duration: turn ? 1100 : 850, delay, easing: 'cubic-bezier(.3, .7, .2, 1)', fill: 'backwards' });
-                from.animate([{ opacity: 1 }, { opacity: .3 }], { duration: 400, delay, fill: 'forwards' });
+        /* The working follows the scroll. A work block holds still under the figure while each of its lines takes RANGE px of
+           scroll: the line comes in, its values drop into place, an old piece shrinks into its result, a term flies to its
+           new place, a pair is struck out. Its amber mark stays while it is the newest line and fades as the next one comes.
+           Every movement is a paused animation whose time is set from the scroll, so scrolling back plays it backwards. */
+        const RANGE = 110, T = 1000;   // px of scroll per line; one line's animations run over T (in) and T more (settle)
+        const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate;
+        const tracks = [...host.querySelectorAll('.wtrack')].map(el => ({ el, work: el.querySelector('.work'), rows: [...el.querySelectorAll('.row')], anims: null, pinned: false }));
+        function rowAnims(tr) {
+            const A = tr.rows.map(() => []);
+            const add = (i, el, keys) => { const a = el.animate(keys, { duration: 2 * T, fill: 'both', easing: 'linear' }); a.pause(); A[i].push(a); };
+            const box = r => [r.left + r.width / 2, r.top + r.height / 2];
+            tr.rows.forEach((row, i) => {
+                [...row.children].forEach(c => add(i, c, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none', offset: 0.18 }, { opacity: 1, transform: 'none' }]));
+                row.querySelectorAll('.qx-val').forEach(v => add(i, v, [{ opacity: 0, transform: 'translateY(-16px)' }, { opacity: 0, transform: 'translateY(-16px)', offset: 0.08 },
+                    { opacity: 1, transform: 'none', offset: 0.3 }, { opacity: 1, transform: 'none' }]));
+                row.querySelectorAll('.qx-from').forEach(f => add(i, f, [{ opacity: 0, transform: 'translate(-50%, -50%) scale(1)' }, { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: 0.08 },
+                    { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: 0.24 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(.3)', offset: 0.4 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(.3)' }]));
+                row.querySelectorAll('.qx-to').forEach(t => add(i, t, [{ opacity: 0, transform: 'scale(.35)' }, { opacity: 0, transform: 'scale(.35)', offset: 0.26 },
+                    { opacity: 1, transform: 'none', offset: 0.44 }, { opacity: 1, transform: 'none' }]));
+                row.querySelectorAll('.qx-new').forEach(n => add(i, n, [{ backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }, { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent', offset: 0.3 },
+                    { backgroundColor: 'var(--change)', boxShadow: '0 0 0 3px var(--change)', offset: 0.45 }, { backgroundColor: 'var(--change)', boxShadow: '0 0 0 3px var(--change)', offset: 0.6 },
+                    { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent', offset: 0.95 }, { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' }]));
+                row.querySelectorAll('.qx-cancel').forEach(c => {
+                    add(i, c, [{ backgroundColor: 'transparent' }, { backgroundColor: 'var(--accent-soft)', offset: 0.12 }, { backgroundColor: 'var(--accent-soft)', offset: 0.42 }, { backgroundColor: 'transparent', offset: 0.6 }, { backgroundColor: 'transparent' }]);
+                    const line = c.querySelector('svg line');
+                    if (line) add(i, line, [{ strokeDasharray: '90', strokeDashoffset: '90' }, { strokeDasharray: '90', strokeDashoffset: '90', offset: 0.2 }, { strokeDasharray: '90', strokeDashoffset: '0', offset: 0.42 }, { strokeDasharray: '90', strokeDashoffset: '0' }]);
+                });
+                row.querySelectorAll('[data-mvi]').forEach(to => {
+                    const from = tr.work.querySelector(`[data-mvo="${to.dataset.mvi}"]`);
+                    if (!from) return;
+                    const [ax, ay] = box(from.getBoundingClientRect()), [bx, by] = box(to.getBoundingClientRect()), dx = ax - bx, dy = ay - by;
+                    const turn = to.querySelector('.qx-turn') ? ' rotateX(180deg)' : '';   // a fraction turned upside down flips over as it flies
+                    add(i, to, [{ opacity: 0, transform: `translate(${dx}px, ${dy}px)` }, { opacity: 1, transform: `translate(${dx}px, ${dy}px)`, offset: 0.06 },
+                        { opacity: 1, transform: `translate(${dx / 2}px, ${dy / 2}px)${turn}`, offset: 0.24 }, { opacity: 1, transform: 'none', offset: 0.42 }, { opacity: 1, transform: 'none' }]);
+                    add(i, from, [{ opacity: 1 }, { opacity: 1, offset: 0.06 }, { opacity: 0.3, offset: 0.24 }, { opacity: 0.3 }]);
+                });
+                if (i > 0) tr.rows[i - 1].querySelectorAll('.qx-gone').forEach(g => add(i, g, [{ opacity: 1 }, { opacity: 1, offset: 0.1 }, { opacity: 0.3, offset: 0.3 }, { opacity: 0.3 }]));
             });
-            el.querySelectorAll('.qx-gone').forEach(g => {
-                const row = g.closest('.row');
-                g.animate([{ opacity: 1 }, { opacity: .3 }], { duration: 400, delay: ((parseFloat(row.style.getPropertyValue('--i')) || 0) + 1) * gap + 250, fill: 'forwards' });
+            return A;
+        }
+        // size each track: a block that fits below the reading line holds still while its lines come in
+        function sizeTracks(top) {
+            const room = innerHeight - top - 24;
+            tracks.forEach(tr => {
+                if (tr.anims) tr.anims.flat().forEach(a => a.cancel());
+                tr.anims = null;
+                tr.el.style.height = '';
+                const h = tr.work.offsetHeight;
+                tr.pinned = h <= room && tr.rows.length > 1;
+                tr.el.classList.toggle('pinned', tr.pinned);
+                if (tr.pinned) tr.el.style.height = `${h + (tr.rows.length - 1) * RANGE}px`;
+            });
+        }
+        function scrubRows(top) {
+            const reveal = Math.max(top + 60, innerHeight * 0.78);   // a block too tall to hold still: its lines come in as they pass here
+            tracks.forEach(tr => {
+                if (still()) { tr.rows.forEach(r => r.classList.remove('wait')); return; }
+                if (!tr.anims) { tr.el.classList.add('flying'); tr.anims = rowAnims(tr); }
+                const base = tr.pinned ? (top + 8 - tr.el.getBoundingClientRect().top) / RANGE + 1 : null;
+                tr.rows.forEach((row, i) => {
+                    const p = tr.pinned ? base - i : (reveal - row.getBoundingClientRect().top) / RANGE;
+                    const t = Math.max(0, Math.min(2, p)) * T;
+                    tr.anims[i].forEach(a => { if (a.currentTime !== t) a.currentTime = t; });
+                });
             });
         }
 
@@ -277,7 +311,9 @@
         }
 
         function pick() {
-            scrubPics(readTop());
+            const top = readTop();
+            scrubPics(top);
+            scrubRows(top);
             const stage = host.querySelector('.stage');
             const wide = matchMedia('(min-width: 960px)').matches;
             const line = wide ? innerHeight * 0.4 : Math.min(innerHeight * 0.8, stage.getBoundingClientRect().bottom + 90);
@@ -290,17 +326,15 @@
         const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; pick(); }); } };
         addEventListener('scroll', onScroll, { passive: true });
         addEventListener('resize', onScroll);
-        // tap a step to make it the current one; tap the current one again to play it again
-        stepEls.forEach((el, j) => el.addEventListener('click', e => {
-            if (e.target.closest('[data-key]')) return;
-            if (j === active) play(el); else activate(j);
-        }));
+        // tap a step to make it the current one (its figure parts light up)
+        stepEls.forEach((el, j) => el.addEventListener('click', e => { if (!e.target.closest('[data-key]')) activate(j); }));
         drawFigure(null);
         if (!hasFig && !P.chips.length) host.querySelector('.stage').hidden = true;
-        sizePics();
-        addEventListener('resize', sizePics);
+        const resize = () => { sizePics(); sizeTracks(readTop()); };
+        resize();
+        addEventListener('resize', resize);
         pick();
-        return { prepared: P, destroy() { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener('resize', sizePics); } };
+        return { prepared: P, destroy() { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener('resize', resize); } };
     }
 
     const api = { prepare, mount, richText };
