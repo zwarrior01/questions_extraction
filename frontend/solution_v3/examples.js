@@ -84,8 +84,7 @@
                     say: 'Only $θ$ changes between the two throws. $u$ and $g$ stay the same.' },
                 { kind: 'work', title: 'Divide one range by the other', say: '$u^2$ and $g$ cancel, so only the sines are left.',
                     lines: ['R_2/R_1 = (u^2 sin 2θ_2 / g)/(u^2 sin 2θ_1 / g)', '= sin 2θ_2 / sin 2θ_1', { sub: ['theta_1', 'theta_2'] },
-                        '= sin 90° / sin 30°', '= 1/(1/2)', '= 2'], fig: { light: ['path', 'others'] },
-                    maths: { tool: 'frac_div', params: { n: '1', d: '1/2', lhs: 'R₂/R₁' } } },
+                        '= sin 90° / sin 30°', '= 1/(1/2)', '= 1 × 2/1', '= 2'], fig: { light: ['path', 'others'] } },
                 { kind: 'work', title: 'Twice the first range', lines: ['R_2 = 2 × R_1', { sub: ['R_1'] }, '= 100 "m"'], fig: { light: ['others'] } },
                 { kind: 'answer', math: 'R_2 = 100 "m"', say: 'Option **C**. At $45°$ the range is the largest possible for this speed.' }
             ]
