@@ -784,7 +784,7 @@
             if (t.inverse && (t.requested === 'asin' || t.requested === 'acos')) {
                 const o = ph(time, 0.1, 0.5), sin = t.requested === 'asin';
                 circ += (sin ? line(cx - r - 8, cy - Y, cx + r + 8, cy - Y, RESC, 1.6, '5 4') : line(cx + X, cy - r - 8, cx + X, cy + r + 8, RESC, 1.6, '5 4')).replace('/>', ` opacity="${num(o, 2)}"/>`)
-                    + drawR(R.exact(t.value), sin ? cx - r - 8 : cx + X + 5, sin ? cy - Y - 4 : cy - r - 12, 13, RESC, o);
+                    + drawR(R.exact(t.value), sin ? cx - r - 8 : cx + X + 5, sin ? cy - Y - 4 : cy + r + 24, 13, RESC, o);   // acos: label at the foot of the line, clear of the y-axis name
             }
             body += sciPart(id, 'circle', circ);
             body += sciPart(id, 'point', trigSweep(cx, cy, r, t.angle, T.sweep));
