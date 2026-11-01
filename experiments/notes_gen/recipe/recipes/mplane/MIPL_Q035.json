@@ -1,0 +1,229 @@
+{
+  "qid": "MIPL_Q035",
+  "kind": "derivation",
+  "question": "A cricket fielder can throw the cricket ball with a speed $v_o$. If he throws the ball while running with speed $u$ at an angle $\\theta$ to the horizontal, find (a) the effective angle to the horizontal at which the ball is projected in air as seen by a spectator. (b) what will be time of flight? (c) what is the distance (horizontal range) from the point of projection at which the ball will land?",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "label": "run",
+          "name": "run",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            1.2,
+            0
+          ],
+          "color": "amber"
+        },
+        {
+          "label": "throw",
+          "name": "throw",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            1,
+            1.732
+          ],
+          "color": "v"
+        },
+        {
+          "label": "ground",
+          "name": "ground",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            2.2,
+            1.732
+          ],
+          "color": "green"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 4,
+        "y": 3,
+        "xl": "x",
+        "yl": "y"
+      },
+      "curves": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1.4
+            ],
+            [
+              2.2,
+              1.73
+            ],
+            [
+              3.3,
+              1.4
+            ],
+            [
+              4.4,
+              0
+            ]
+          ],
+          "color": "green"
+        }
+      ],
+      "arcs": [
+        {
+          "at": [
+            0,
+            0
+          ],
+          "from": 0,
+          "to": 38.2,
+          "r": 33,
+          "label": "φ"
+        }
+      ]
+    },
+    "caption": "Ground launch speed is the vector sum of running and throwing."
+  },
+  "variables": [
+    {
+      "id": "u",
+      "sym": "u",
+      "meaning": "fielder horizontal running speed",
+      "val": "",
+      "role": "given",
+      "colour": 1,
+      "part": "vector-1",
+      "unit": "m/s"
+    },
+    {
+      "id": "u0",
+      "sym": "v_0",
+      "meaning": "throw speed relative to runner",
+      "val": "",
+      "role": "given",
+      "colour": 0,
+      "part": "vector-2",
+      "unit": "m/s"
+    },
+    {
+      "id": "th",
+      "sym": "\\theta",
+      "meaning": "throw angle relative to horizontal",
+      "val": "",
+      "role": "given",
+      "colour": 0,
+      "part": "vector-2",
+      "unit": "rad"
+    },
+    {
+      "id": "g",
+      "sym": "g",
+      "meaning": "gravitational acceleration",
+      "val": "",
+      "role": "given",
+      "colour": 3,
+      "part": "curves",
+      "unit": "m/s²"
+    },
+    {
+      "id": "phi",
+      "sym": "\\phi",
+      "meaning": "spectator launch angle",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-3",
+      "unit": "rad"
+    },
+    {
+      "id": "T",
+      "sym": "T",
+      "meaning": "flight time",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "curves",
+      "unit": "s"
+    },
+    {
+      "id": "R",
+      "sym": "R",
+      "meaning": "horizontal range",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "curves",
+      "unit": "m"
+    }
+  ],
+  "given_lines": [
+    "[[vector-1|Running velocity]] adds horizontally.",
+    "[[vector-2|Throw velocity]] has two components."
+  ],
+  "find_lines": [
+    "Find [[vector-3|effective angle]], time and range."
+  ],
+  "steps": [
+    {
+      "kind": "derive",
+      "title": "Spectator's launch",
+      "chain": [
+        {
+          "eq": "\\mathbf v=u\\hat i+v_0(\\cos\\theta\\hat i+\\sin\\theta\\hat j)"
+        },
+        {
+          "eq": "\\mathbf v=(u+v_0\\cos\\theta)\\hat i+v_0\\sin\\theta\\hat j",
+          "op": "collect"
+        },
+        {
+          "eq": "\\phi=\\tan^{-1}\\frac{v_0\\sin\\theta}{u+v_0\\cos\\theta}",
+          "op": "direction"
+        }
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Flight time",
+      "chain": [
+        {
+          "eq": "0=v_0\\sin\\theta\\,T-\\frac12gT^{2}"
+        },
+        {
+          "eq": "T=\\frac{2v_0\\sin\\theta}{g}",
+          "op": "solve"
+        }
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Range",
+      "chain": [
+        {
+          "eq": "R=(u+v_0\\cos\\theta)T"
+        },
+        {
+          "eq": "R=\\frac{2v_0\\sin\\theta(u+v_0\\cos\\theta)}{g}",
+          "op": "substitute"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "φ=atan[v₀sinθ/(u+v₀cosθ)]; T=2v₀sinθ/g; R=2v₀sinθ(u+v₀cosθ)/g, assuming running along the throw's horizontal direction."
+  }
+}

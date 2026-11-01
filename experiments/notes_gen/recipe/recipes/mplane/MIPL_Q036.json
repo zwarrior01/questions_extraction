@@ -1,0 +1,293 @@
+{
+  "qid": "MIPL_Q036",
+  "kind": "derivation",
+  "question": "Motion in two dimensions, in a plane can be studied by expressing position, velocity and acceleration as vectors in Cartesian co-ordinates $\\mathbf{A}=A_x\\hat{i}+A_y\\hat{j}$ where $\\hat{i}$ and $\\hat{j}$ are unit vector along $x$ and $y$ directions, respectively and $A_x$ and $A_y$ are corresponding components of $\\mathbf{A}$ (Fig. 4.9). Motion can also be studied by expressing vectors in circular polar co-ordinates as $\\mathbf{A}=A_r\\hat{r}+A_\\theta\\hat{\\theta}$ where $\\hat{r}=\\dfrac{\\mathbf{r}}{r}=\\cos\\theta\\hat{i}+\\sin\\theta\\hat{j}$ and $\\hat{\\theta}=-\\sin\\theta\\hat{i}+\\cos\\theta\\hat{j}$ are unit vectors along direction in which ‘r’ and ‘$\\theta$’ are increasing. (a) Express $\\hat{i}$ and $\\hat{j}$ in terms of $\\hat{r}$ and $\\hat{\\theta}$. (b) Show that both $\\hat{r}$ and $\\hat{\\theta}$ are unit vectors and are perpendicular to each other. (c) Show that $\\dfrac{d}{dt}(\\hat{r})=\\omega\\hat{\\theta}$ where $\\omega=\\dfrac{d\\theta}{dt}$ and $\\dfrac{d}{dt}(\\hat{\\theta})=-\\omega\\hat{r}$ (d) For a particle moving along a spiral given by $\\mathbf{r}=a\\theta\\hat{r}$, where $a=1$ (unit), find dimensions of ‘a’. (e) Find velocity and acceleration in polar vector representation for particle moving along spiral described in (d) above.",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "label": "rhat",
+          "name": "rhat",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            1.5,
+            1.3
+          ],
+          "color": "v"
+        },
+        {
+          "label": "thetahat",
+          "name": "thetahat",
+          "from": [
+            1.5,
+            1.3
+          ],
+          "to": [
+            0.7,
+            2.22
+          ],
+          "color": "amber"
+        },
+        {
+          "label": "velocity",
+          "name": "velocity",
+          "from": [
+            1.5,
+            1.3
+          ],
+          "to": [
+            2.45,
+            2
+          ],
+          "color": "green"
+        },
+        {
+          "label": "acceleration",
+          "name": "acceleration",
+          "from": [
+            1.5,
+            1.3
+          ],
+          "to": [
+            1,
+            0.6
+          ],
+          "color": "red"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 4,
+        "y": 4,
+        "xl": "x",
+        "yl": "y",
+        "origin": "O"
+      },
+      "curves": [
+        {
+          "points": [
+            [
+              0.2,
+              0.1
+            ],
+            [
+              0.6,
+              0.3
+            ],
+            [
+              1.1,
+              0.7
+            ],
+            [
+              1.5,
+              1.3
+            ],
+            [
+              1.5,
+              2.2
+            ],
+            [
+              0.9,
+              3.1
+            ]
+          ],
+          "color": "v"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "at": [
+            1.5,
+            1.3
+          ],
+          "label": "P",
+          "pos": "se"
+        }
+      ],
+      "arcs": [
+        {
+          "at": [
+            0,
+            0
+          ],
+          "from": 0,
+          "to": 40.9,
+          "r": 30,
+          "label": "θ"
+        }
+      ]
+    },
+    "caption": "Radial and azimuthal unit vectors rotate with the particle."
+  },
+  "variables": [
+    {
+      "id": "th",
+      "sym": "\\theta",
+      "meaning": "polar angle",
+      "val": "",
+      "role": "given",
+      "colour": 1,
+      "part": "axes",
+      "unit": "rad"
+    },
+    {
+      "id": "om",
+      "sym": "\\omega",
+      "meaning": "angular speed",
+      "val": "",
+      "role": "given",
+      "colour": 2,
+      "part": "vector-2",
+      "unit": "rad/s"
+    },
+    {
+      "id": "a",
+      "sym": "a",
+      "meaning": "spiral length scale",
+      "val": "1",
+      "role": "given",
+      "colour": 0,
+      "part": "curves",
+      "unit": "length unit"
+    },
+    {
+      "id": "R",
+      "sym": "\\mathbf r",
+      "meaning": "spiral position",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-1",
+      "unit": "m"
+    },
+    {
+      "id": "vel",
+      "sym": "\\mathbf v",
+      "meaning": "spiral velocity",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-3",
+      "unit": "m/s"
+    },
+    {
+      "id": "acc",
+      "sym": "\\mathbf a",
+      "meaning": "spiral acceleration",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-4",
+      "unit": "m/s²"
+    }
+  ],
+  "given_lines": [
+    "[[vector-1|Radial unit]] points outward.",
+    "[[vector-2|Azimuthal unit]] is perpendicular."
+  ],
+  "find_lines": [
+    "Transform bases; derive [[vector-3|velocity]] and [[vector-4|acceleration]]."
+  ],
+  "steps": [
+    {
+      "kind": "text",
+      "title": "Invert the rotated basis",
+      "lines": [
+        "[[vector-1|Radial]] $\\hat i=\\cos\\theta\\hat r-\\sin\\theta\\hat\\theta$.",
+        "[[vector-2|Azimuthal]] $\\hat j=\\sin\\theta\\hat r+\\cos\\theta\\hat\\theta$."
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Orthonormal unit vectors",
+      "goal": "verify |rhat|²=cos²θ+sin²θ=1, |thetahat|²=1 and rhat·thetahat=0",
+      "variables": [
+        "th"
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Rate of radial basis",
+      "chain": [
+        {
+          "eq": "\\hat r=\\cos\\theta\\hat i+\\sin\\theta\\hat j"
+        },
+        {
+          "eq": "\\frac{d\\hat r}{dt}=\\omega(-\\sin\\theta\\hat i+\\cos\\theta\\hat j)",
+          "op": "differentiate"
+        },
+        {
+          "eq": "\\frac{d\\hat r}{dt}=\\omega\\hat\\theta",
+          "op": "identify"
+        }
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Rate of azimuthal basis",
+      "chain": [
+        {
+          "eq": "\\hat\\theta=-\\sin\\theta\\hat i+\\cos\\theta\\hat j"
+        },
+        {
+          "eq": "\\frac{d\\hat\\theta}{dt}=-\\omega(\\cos\\theta\\hat i+\\sin\\theta\\hat j)",
+          "op": "differentiate"
+        },
+        {
+          "eq": "\\frac{d\\hat\\theta}{dt}=-\\omega\\hat r",
+          "op": "identify"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "Spiral scale",
+      "lines": [
+        "[[curves|Spiral]] $\\mathbf r=a\\theta\\hat r$; θ dimensionless.",
+        "Hence $[a]=L$ (length)."
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Spiral velocity",
+      "chain": [
+        {
+          "eq": "\\mathbf r=a\\theta\\hat r"
+        },
+        {
+          "eq": "\\mathbf v=a\\dot\\theta\\hat r+a\\theta\\frac{d\\hat r}{dt}",
+          "op": "differentiate"
+        },
+        {
+          "eq": "\\mathbf v=a\\omega(\\hat r+\\theta\\hat\\theta)",
+          "op": "substitute"
+        }
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Spiral acceleration",
+      "chain": [
+        {
+          "eq": "\\mathbf v=a\\omega\\hat r+a\\theta\\omega\\hat\\theta"
+        },
+        {
+          "eq": "\\mathbf a=a(\\dot\\omega-\\theta\\omega^{2})\\hat r+a(2\\omega^{2}+\\theta\\dot\\omega)\\hat\\theta",
+          "op": "differentiate"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "î=cosθ r̂−sinθ θ̂, ĵ=sinθ r̂+cosθ θ̂; both unit and perpendicular; ṙ̂=ω θ̂, θ̂-dot=−ω r̂; [a]=L; v=aω(r̂+θ θ̂); acceleration=a[(ω̇−θω²)r̂+(2ω²+θω̇)θ̂]."
+  }
+}

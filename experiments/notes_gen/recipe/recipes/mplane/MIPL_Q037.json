@@ -1,0 +1,306 @@
+{
+  "qid": "MIPL_Q037",
+  "kind": "derivation",
+  "question": "A man wants to reach from A to the opposite corner of the square C (Fig. 4.10). The sides of the square are 100 m. A central square of 50m $\\times$ 50m is filled with sand. Outside this square, he can walk at a speed 1 m/s. In the central square, he can walk only at a speed of $v$ m/s ($v<1$). What is the smallest value of $v$ for which he can reach faster via a straight path through the sand than any path in the square outside the sand?",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 110,
+        "y": 110,
+        "xl": "x",
+        "yl": "y"
+      },
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            100,
+            0
+          ],
+          "dashed": false
+        },
+        {
+          "from": [
+            100,
+            0
+          ],
+          "to": [
+            100,
+            100
+          ],
+          "dashed": false
+        },
+        {
+          "from": [
+            100,
+            100
+          ],
+          "to": [
+            0,
+            100
+          ],
+          "dashed": false
+        },
+        {
+          "from": [
+            0,
+            100
+          ],
+          "to": [
+            0,
+            0
+          ],
+          "dashed": false
+        },
+        {
+          "from": [
+            25,
+            25
+          ],
+          "to": [
+            75,
+            25
+          ],
+          "dashed": false,
+          "color": "ink"
+        },
+        {
+          "from": [
+            75,
+            25
+          ],
+          "to": [
+            75,
+            75
+          ],
+          "dashed": false,
+          "color": "ink"
+        },
+        {
+          "from": [
+            75,
+            75
+          ],
+          "to": [
+            25,
+            75
+          ],
+          "dashed": false,
+          "color": "ink"
+        },
+        {
+          "from": [
+            25,
+            75
+          ],
+          "to": [
+            25,
+            25
+          ],
+          "dashed": false,
+          "color": "ink"
+        }
+      ],
+      "curves": [
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              75,
+              75
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "color": "v",
+          "smooth": false,
+          "label": "diagonal"
+        },
+        {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              75
+            ],
+            [
+              100,
+              100
+            ]
+          ],
+          "color": "amber",
+          "smooth": false,
+          "label": "detour"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "at": [
+            0,
+            0
+          ],
+          "label": "A",
+          "pos": "sw"
+        },
+        {
+          "id": "C",
+          "at": [
+            100,
+            100
+          ],
+          "label": "C",
+          "pos": "ne"
+        },
+        {
+          "id": "P",
+          "at": [
+            25,
+            75
+          ],
+          "label": "P",
+          "pos": "nw"
+        }
+      ],
+      "texts": [
+        {
+          "at": [
+            45,
+            50
+          ],
+          "text": "sand 50 × 50",
+          "color": "amber"
+        }
+      ]
+    },
+    "caption": "Blue cuts through the sand; amber detours around its corner."
+  },
+  "variables": [
+    {
+      "id": "side",
+      "sym": "S",
+      "meaning": "outer square side",
+      "val": "100",
+      "role": "given",
+      "colour": 0,
+      "part": "points",
+      "unit": "m"
+    },
+    {
+      "id": "sand",
+      "sym": "s",
+      "meaning": "sand square side",
+      "val": "50",
+      "role": "given",
+      "colour": 1,
+      "part": "curves",
+      "unit": "m"
+    },
+    {
+      "id": "fast",
+      "sym": "u",
+      "meaning": "outside speed",
+      "val": "1",
+      "role": "given",
+      "colour": 2,
+      "part": "curves",
+      "unit": "m/s"
+    },
+    {
+      "id": "slow",
+      "sym": "v",
+      "meaning": "speed in sand",
+      "val": "v",
+      "role": "given",
+      "colour": 3,
+      "part": "curves",
+      "unit": "m/s"
+    },
+    {
+      "id": "crit",
+      "sym": "v_c",
+      "meaning": "threshold for faster diagonal",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "curves",
+      "unit": "m/s"
+    }
+  ],
+  "given_lines": [
+    "[[points|A to C]] spans the square.",
+    "[[curves|Sand diagonal]] crosses 50√2 m."
+  ],
+  "find_lines": [
+    "When is [[curves|straight route]] faster?"
+  ],
+  "steps": [
+    {
+      "kind": "work",
+      "title": "Through sand",
+      "goal": "calculate outside diagonal sections total 50sqrt2 m and sand segment 50sqrt2 m; time t_s=50sqrt2(1+1/v)",
+      "variables": [
+        "side",
+        "sand",
+        "fast",
+        "slow"
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Outside detour",
+      "goal": "two corner segments length sqrt(25²+75²) each; fastest outside path time t_o=50sqrt10 s",
+      "variables": [
+        "side",
+        "sand",
+        "fast"
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Compare travel times",
+      "chain": [
+        {
+          "eq": "50\\sqrt2(1+\\frac1v)<50\\sqrt{10}"
+        },
+        {
+          "eq": "1+\\frac1v<\\sqrt5",
+          "op": "divide"
+        },
+        {
+          "eq": "v>\\frac1{\\sqrt5-1}",
+          "op": "solve"
+        },
+        {
+          "eq": "v>\\frac{\\sqrt5+1}{4}",
+          "op": "rationalise"
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Straight route is strictly faster only when v>(√5+1)/4 m/s≈0.8090 m/s; at equality the routes tie, so the threshold is an infimum, not an attained smallest faster speed."
+  }
+}
