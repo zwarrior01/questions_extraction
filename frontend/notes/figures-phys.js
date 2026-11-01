@@ -2127,7 +2127,8 @@
             r: { type: 'number', min: 0.01, desc: 'radius, m (with values: true)' },
             s: { type: 'number', min: 0, desc: 'arc length, m (plane)' },
             A: { type: 'number', min: 0, desc: 'area on the sphere, m² (solid)' },
-            values: { type: 'boolean', desc: 'true: numbers instead of the symbols r, ds, dA' }
+            values: { type: 'boolean', desc: 'true: numbers instead of the symbols r, ds, dA' },
+            unit: { type: 'string', desc: 'length unit of r and s written on the picture (default m), e.g. cm' }
         },
         parts: 'radius, arc, angle, cone, patch',
         example: { mode: 'plane' },
@@ -2147,12 +2148,12 @@
         },
         validate(p) { return checkParams(this.params, p); },
         render(p, id, label) {
-            const vals = p.values && p.r;
+            const vals = p.values && p.r, u = p.unit || 'm';
             if (p.mode !== 'solid') {
                 const th = vals && p.s != null ? clamp(p.s / p.r, 0.05, 2.6) : 0.5, O = [90, 210], R = 300;
                 const E = a => [O[0] + R * Math.cos(a), O[1] - R * Math.sin(a)], A1 = E(0.04), A2 = E(0.04 + th);
-                let body = part(id, 'radius', `${ln(O[0], O[1], A1[0], A1[1], 'ink', 2)}${ln(O[0], O[1], A2[0], A2[1], 'ink', 2)}${tx((O[0] + A2[0]) / 2 - 6, (O[1] + A2[1]) / 2 - 10, vals ? `r = ${fmt(p.r, 'm')}` : 'r', { anchor: 'end', size: 21 })}`);
-                body += part(id, 'arc', `${arc(O[0], O[1], R, 0.04 * 180 / Math.PI, (0.04 + th) * 180 / Math.PI, 'v', 2.4)}${tx(O[0] + (R + 14) * Math.cos(0.04 + th / 2), O[1] - (R + 14) * Math.sin(0.04 + th / 2) + 6, vals ? `s = ${fmt(p.s, 'm')}` : 'ds', { size: 21, color: 'v' })}`);
+                let body = part(id, 'radius', `${ln(O[0], O[1], A1[0], A1[1], 'ink', 2)}${ln(O[0], O[1], A2[0], A2[1], 'ink', 2)}${tx((O[0] + A2[0]) / 2 - 6, (O[1] + A2[1]) / 2 - 10, vals ? `r = ${fmt(p.r, u)}` : 'r', { anchor: 'end', size: 21 })}`);
+                body += part(id, 'arc', `${arc(O[0], O[1], R, 0.04 * 180 / Math.PI, (0.04 + th) * 180 / Math.PI, 'v', 2.4)}${tx(O[0] + (R + 14) * Math.cos(0.04 + th / 2), O[1] - (R + 14) * Math.sin(0.04 + th / 2) + 6, vals ? `s = ${fmt(p.s, u)}` : 'ds', { size: 21, color: 'v' })}`);
                 body += part(id, 'angle', `${arc(O[0], O[1], 42, 0.04 * 180 / Math.PI, (0.04 + th) * 180 / Math.PI, 'a', 1.8)}${tx(O[0] + 50 * Math.cos(0.04 + th / 2) + 4, O[1] - 50 * Math.sin(0.04 + th / 2) + 6, vals ? 'θ' : 'dθ', { size: 20, color: 'a' })}`);
                 body += tx(O[0] - 12, O[1] + 6, 'O', { anchor: 'end', size: 20 }) + tx(280, 252, vals ? 'θ = s/r radian' : 'dθ = ds/r radian', { anchor: 'middle', size: 20 });
                 return figure(id, 560, 270, body, label, key([['radius', 'radius r'], ['arc', 'arc ds'], ['angle', 'angle dθ']]));
@@ -2161,9 +2162,9 @@
             const O = [80, 150], cx = 400, h = 92, w = 30, bulge = 18;
             const TL = [cx - w, O[1] - h], BL = [cx - w, O[1] + h], TR = [cx + w, O[1] - h + 22], BR = [cx + w, O[1] + h - 22];
             const patch = `M${TL[0]},${TL[1]} Q${TL[0] + bulge * 2},${O[1]} ${BL[0]},${BL[1]} Q${cx},${BL[1] + 6} ${BR[0]},${BR[1]} Q${BR[0] + bulge * 2},${O[1]} ${TR[0]},${TR[1]} Q${cx},${TL[1] - 2} ${TL[0]},${TL[1]} Z`;
-            let body = part(id, 'patch', `<path d="${patch}" style="fill:rgba(110,180,230,.25);stroke:var(--ink)" stroke-width="1.8"/>${tx(cx + 2, O[1] - h + 54, vals ? `A = ${fmt(p.A, 'm²')}` : 'dA', { anchor: 'middle', size: 20 })}`);
+            let body = part(id, 'patch', `<path d="${patch}" style="fill:rgba(110,180,230,.25);stroke:var(--ink)" stroke-width="1.8"/>${tx(cx + 2, O[1] - h + 54, vals ? `A = ${fmt(p.A, u + '²')}` : 'dA', { anchor: 'middle', size: 20 })}`);
             body += part(id, 'cone', [TL, BL, TR, BR].map(q => ln(O[0], O[1], q[0], q[1], 'ink', 1.6)).join('') + ln(O[0], O[1], cx + w + 24, O[1], 'pencil', 1.3, '6 5')
-                + tx((O[0] + TL[0]) / 2, (O[1] + TL[1]) / 2 - 10, vals ? `r = ${fmt(p.r, 'm')}` : 'r', { anchor: 'middle', size: 21 }));
+                + tx((O[0] + TL[0]) / 2, (O[1] + TL[1]) / 2 - 10, vals ? `r = ${fmt(p.r, u)}` : 'r', { anchor: 'middle', size: 21 }));
             const k = 0.3, q = (P) => [O[0] + (P[0] - O[0]) * k, O[1] + (P[1] - O[1]) * k];
             body += part(id, 'angle', `<path d="M${q(TL).join(',')} L${q(TR).join(',')} L${q(BR).join(',')} L${q(BL).join(',')} Z" style="fill:rgba(220,90,70,.18);stroke:var(--fig-a)" stroke-width="1.6"/>${tx(q(TL)[0] + 22, q(TL)[1] + 30, vals ? 'Ω' : 'dΩ', { size: 20, color: 'a' })}`);
             body += tx(O[0] - 12, O[1] + 6, 'O', { anchor: 'end', size: 20 }) + tx(280, 284, vals ? 'Ω = A/r² steradian' : 'dΩ = dA/r² steradian', { anchor: 'middle', size: 20 });

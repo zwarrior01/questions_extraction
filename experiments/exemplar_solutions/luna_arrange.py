@@ -66,7 +66,12 @@ def check(chapter, number):
 
 def ask(client, messages):
     t0 = time.time()
-    resp = client.chat.completions.create(model=MODEL, messages=messages, response_format={"type": "json_object"})
+    for wait in (0, 1):   # a call that hangs (one took 10 minutes in the pilot) is cut at 3 minutes and tried once more
+        try:
+            resp = client.with_options(timeout=180).chat.completions.create(model=MODEL, messages=messages, response_format={"type": "json_object"})
+            break
+        except Exception as e:
+            if wait or "timed out" not in str(e).lower() and "timeout" not in type(e).__name__.lower(): raise
     text = resp.choices[0].message.content or ""
     u = resp.usage
     return text, {"in": getattr(u, "prompt_tokens", 0), "out": getattr(u, "completion_tokens", 0), "s": round(time.time() - t0, 1)}

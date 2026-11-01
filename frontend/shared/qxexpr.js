@@ -449,6 +449,7 @@
                 return i === 0 ? (op === '-' ? '-' : op ? op + ' ' : '') + body : ` ${op || '+'} ${body}`;
             }).join('');
             case 'mul': {
+                const isVal = x => x && x.t === 'q' && x.val;
                 let s = '';
                 n.fs.forEach((f, i) => {
                     let body = go(f.x);
@@ -458,6 +459,8 @@
                         if (f.op === '×') s += ' \\times ';
                         else if (f.op === '·') s += ' \\cdot ';
                         else if (numberish(a) && numberish(b) && !needsParenAsFactor(f.x, false)) s += ' \\times ';
+                        // a value put in for a symbol is a number even when it ends in a unit or is a fraction: r θ -> 31.0 cm × π/6
+                        else if ((isVal(prev) || numberish(a)) && (isVal(f.x) || numberish(b)) && (isVal(prev) || isVal(f.x))) s += ' \\times ';
                         else if (f.op === 'sp' && (strip(f.x).t === 'text' || strip(prev).t === 'frac' || strip(f.x).t === 'frac' || strip(prev).t === 'text')) s += '\\,';
                         else if (f.op === 'sp' && strip(prev).t === 'fn') s += '\\,';
                         else s += ' ';
@@ -847,6 +850,9 @@
         const rows = [], problems = [], equations = [];
         let last = null, lastRel = null;   // the side the chain ended on, and the last whole equation
         let lastVal = null, lhsKey = null;
+        // a value found here and used later keeps its unrounded form: the last value before the first ≈ of its chain
+        let exactVal = null, rounded = false;
+        const shown = {};
         const value = a => { try { return evaluate(a, scope); } catch (e) { return null; } };
         const checkAgainst = (row, rhsAst, op, msgLeft) => {
             const v = value(rhsAst);
@@ -856,6 +862,7 @@
                 if (!ok) problems.push(`"${plain(rhsAst)}" is ${fmt(v)} but ${msgLeft} ${fmt(lastVal)}`);
             }
             if (v != null) lastVal = v;
+            if (op === '≈') rounded = true; else if (!rounded && v != null) exactVal = v;
         };
         const addRow = (lhsAst, op, rhsAst, kind, note) => {
             const row = { kind, note: note || '', opText: op, lhsAst, rhsAst, check: null };
@@ -907,7 +914,7 @@
                     markChanges(lastRel.items[1], ast.items[1]);
                 }
                 const lhs = ast.items[0];
-                lastVal = value(lhs);
+                lastVal = value(lhs); exactVal = null; rounded = false;
                 if (lastVal == null && ast.items.length === 2) equations.push(ast);
                 lhsKey = strip(lhs).t === 'sym' ? strip(lhs).key : null;
                 const row = { kind: 'start', note: L.note || '', opText: ast.ops[0], lhsAst: lhs, rhsAst: ast.items[1], check: null };
@@ -922,7 +929,10 @@
             }
         });
         // the unknown: a find quantity, or the letter an equation was solved for, takes the last value found for it
-        if (lhsKey && lastVal != null && (quantities[lhsKey] ? quantities[lhsKey].find : equations.length > 0)) scope[lhsKey] = lastVal;
+        if (lhsKey && lastVal != null && (quantities[lhsKey] ? quantities[lhsKey].find : equations.length > 0)) {
+            scope[lhsKey] = exactVal != null ? exactVal : lastVal;   // later steps use the unrounded value
+            shown[lhsKey] = lastVal;                                  // the answer is checked against the rounded one written
+        }
         let verified = 0;
         equations.forEach(eq => {   // each equation in the working must be true for the answer
             const a = value(eq.items[0]), b = value(eq.items[1]);
@@ -937,7 +947,7 @@
             return { kind: r.kind, note: r.note, op: RELS[r.opText] || r.opText, opText: r.opText, lhs, rhs, check: r.check,
                 moves: /qx-morph|data-mv|qx-cancel/.test(lhs + rhs) };
         });
-        return { rows: out, problems, scope, value: lastVal, verified };
+        return { rows: out, problems, scope, shown, value: lastVal, verified };
     }
 
     function valueAst(q, noUnit) {

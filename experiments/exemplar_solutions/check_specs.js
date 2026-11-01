@@ -37,6 +37,10 @@ function checkSpec(spec, proc, question) {
         .forEach(t => (String(t).match(/\$[^$]+\$/g) || []).forEach(m => texs.push(P.texOf(m.slice(1, -1), { inline: true }))));
     texs.filter(Boolean).forEach(t => { try { katex.renderToString(t, { throwOnError: true, strict: 'ignore', trust: true }); } catch (e) { problems.push(`KaTeX: ${e.message}`); } });
     problems.push(...P.problems.splice(0));
+    // sentences must be finished (Luna once stopped mid-word: "... in each side. He")
+    spec.steps.forEach((st, i) => [st.say].concat(st.points || []).filter(Boolean).forEach(t => {
+        if (!/[.!?:;)\]"'*$]\s*$/.test(String(t).trim())) problems.push(`step ${i + 1}: unfinished sentence "${String(t).slice(-60)}"`);
+    }));
     // the same answer as the procedure
     if (question.options && question.options.length) {
         const want = String(proc.answer || '').split(/[\s,]+/).filter(Boolean).map(l => l.charCodeAt(0) - 97).sort();

@@ -1402,6 +1402,7 @@ Params:
 - `s`: number, ≥ 0: arc length, m (plane)
 - `A`: number, ≥ 0: area on the sphere, m² (solid)
 - `values`: boolean: true: numbers instead of the symbols r, ds, dA
+- `unit`: string: length unit of r and s written on the picture (default m), e.g. cm
 Example: `{"mode":"plane"}`
 
 ### `vernier_caliper` — Vernier callipers: main scale, vernier scale, least count and zero error (plays)

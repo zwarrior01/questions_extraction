@@ -21,7 +21,7 @@
         const colour = X.colourIndex(Q);
         const problems = [];
         let checked = 0;
-        const scope = {};
+        const scope = {}, shown = {};   // shown: the rounded value each found quantity was written as
         Object.keys(Q).forEach(k => {
             const q = Q[k];
             if (q.value != null && !q.find) { try { scope[k] = X.evaluate(X.valueAst(q)); } catch (e) { /* words, no number */ } }
@@ -50,7 +50,7 @@
             if (st.lines) {
                 try {
                     const r = X.chain(st.lines, Q, { q: colour, scope });
-                    Object.assign(scope, r.scope);
+                    Object.assign(scope, r.scope); Object.assign(shown, r.shown);
                     r.rows.forEach(row => { if (row.check) checked++; });
                     checked += r.verified || 0;
                     r.problems.forEach(p => problems.push(`${spec.id} step ${si + 1}: ${p}`));
@@ -68,9 +68,9 @@
         // the answer: a find quantity's worked value must match what the answer step says
         steps.filter(s => s.kind === 'answer').forEach(() => {
             Object.keys(Q).filter(k => Q[k].find && Q[k].value != null).forEach(k => {
-                const want = X.evaluate(X.valueAst(Q[k]));
-                if (scope[k] == null) problems.push(`${spec.id}: the working never finds ${k}`);
-                else if (Math.abs(scope[k] - want) > 0.006 * Math.max(1, Math.abs(want))) problems.push(`${spec.id}: the working gives ${k} = ${+(scope[k] / (Q[k].unit ? X.unitFactor(Q[k].unit) : 1)).toPrecision(6)} ${Q[k].unit || ''} but the answer says ${Q[k].value}`);
+                const want = X.evaluate(X.valueAst(Q[k])), got = shown[k] != null ? shown[k] : scope[k];   // the rounded value the working wrote
+                if (got == null) problems.push(`${spec.id}: the working never finds ${k}`);
+                else if (Math.abs(got - want) > 0.006 * Math.max(1, Math.abs(want))) problems.push(`${spec.id}: the working gives ${k} = ${+(got / (Q[k].unit ? X.unitFactor(Q[k].unit) : 1)).toPrecision(6)} ${Q[k].unit || ''} but the answer says ${Q[k].value}`);
                 else checked++;
             });
         });
@@ -296,9 +296,12 @@
                 if (still()) { tr.rows.forEach(r => r.classList.remove('wait')); return; }
                 if (!tr.anims) { tr.el.classList.add('flying'); tr.anims = rowAnims(tr); tr.cur = tr.rows.map(() => 0); }
                 const base = tr.pinned ? (top + 8 - tr.el.getBoundingClientRect().top) / RANGE + 1 : null;
+                // at the very bottom of the page there is no more scroll to give: a block on screen shows all its lines
+                const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && tr.el.getBoundingClientRect().top < innerHeight;
                 tr.want = tr.rows.map((row, i) => {
                     // a row is display: contents (no box of its own), so read its first cell
-                    const p = tr.pinned ? base - i : (reveal - row.firstElementChild.getBoundingClientRect().top) / RANGE;
+                    const raw = tr.pinned ? base - i : (reveal - row.firstElementChild.getBoundingClientRect().top) / RANGE;
+                    const p = atEnd ? Math.max(1, raw) : raw;
                     // once scrolled to, a line's moves run to the end (T); the amber settling after it follows the scroll
                     return p <= 0.05 ? 0 : Math.max(1, Math.min(2, p)) * T;
                 });
@@ -388,7 +391,12 @@
         stepEls.forEach((el, j) => el.addEventListener('click', e => { if (!e.target.closest('[data-key]')) activate(j); }));
         drawFigure(null);
         if (!hasFig && !P.chips.length) host.querySelector('.stage').hidden = true;
-        const resize = () => { sizePics(); sizeTracks(stuckTop()); onScroll(); };
+        // options side by side only while every one fits its half; otherwise one under another
+        const fitOptions = () => host.querySelectorAll('.options').forEach(ol => {
+            ol.classList.remove('one-col');
+            if ([...ol.querySelectorAll('li > span')].some(sp => sp.scrollWidth > sp.clientWidth + 1)) ol.classList.add('one-col');
+        });
+        const resize = () => { fitOptions(); sizePics(); sizeTracks(stuckTop()); onScroll(); };
         resize();
         addEventListener('resize', resize);
         pick();

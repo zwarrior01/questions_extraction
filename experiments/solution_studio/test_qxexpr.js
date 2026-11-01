@@ -148,5 +148,15 @@ for (const bad of ['(a+b', 'a +', '\\foo{x}', 'x^', '"abc', 'a $ b', '']) {
     ok(has(r.rows[1].rhs, 'htmlData{mvi='), 'a divisor comes up as a factor');
 }
 
+{   // a found value is rounded for the answer, but later lines use it unrounded (area 163.62 shown as 164, then its error)
+    const Q = { l: { value: '16.2', unit: 'cm' }, b: { value: '10.1', unit: 'cm' }, A: { find: true } };
+    const r = X.chain(['A = l × b', { sub: true }, '= 163.62 "cm^2"', '≈ 164 "cm^2"'], Q);
+    ok(Math.abs(r.scope.A - 0.016362) < 1e-9, 'later steps get the unrounded value');
+    ok(Math.abs(r.shown.A - 0.0164) < 1e-9, 'the answer is checked against the rounded value');
+    const Q2 = Object.assign({}, Q, { A: { find: true, value: '164', unit: 'cm^2' }, d: { find: true } });
+    const r2 = X.chain(['d = A × 0.1/16.2', { sub: { A: '163.62 "cm^2"' } }, '≈ 1.01 "cm^2"'], Q2, { scope: r.scope });
+    ok(!r2.problems.length, 'a later step may write the unrounded value: ' + r2.problems.join('; '));
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
