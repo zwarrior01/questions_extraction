@@ -483,7 +483,53 @@ window.SOLUTION_V2 = {
           "id": "MIPL_Q005R:s4"
         },
         {
-          "title": "Compare the two ranges",
+          "title": "Write the ratio",
+          "lines": [
+            "R₂ / R₁ = sin 2θ₂ / sin 2θ₁"
+          ],
+          "focus": [
+            "R1",
+            "R2"
+          ],
+          "math": {
+            "tool": "formula_sub",
+            "params": {
+              "lhs": "R₂/R₁",
+              "tokens": [
+                {
+                  "frac": [
+                    [
+                      "S_2"
+                    ],
+                    [
+                      "S_1"
+                    ]
+                  ]
+                }
+              ],
+              "vars": [
+                {
+                  "sym": "S_2",
+                  "val": "1",
+                  "c": 0
+                },
+                {
+                  "sym": "S_1",
+                  "val": "1/2",
+                  "c": 1
+                }
+              ]
+            },
+            "bindings": {
+              "0": "R2",
+              "1": "R1"
+            }
+          },
+          "phase": "Formula → values",
+          "id": "MIPL_Q005R:s5"
+        },
+        {
+          "title": "Divide by a fraction",
           "lines": [],
           "focus": [
             "R1",
@@ -498,11 +544,13 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Calculate",
-          "id": "MIPL_Q005R:s5"
+          "id": "MIPL_Q005R:s6"
         },
         {
           "title": "Put in the known range",
-          "lines": [],
+          "lines": [
+            "R₂ = R₁ × (R₂ / R₁)"
+          ],
           "focus": [
             "R1",
             "R2"
@@ -514,22 +562,28 @@ window.SOLUTION_V2 = {
               "tokens": [
                 "R_1",
                 "×",
-                "2"
+                "k"
               ],
               "vars": [
                 {
                   "sym": "R_1",
                   "val": "50",
                   "c": 0
+                },
+                {
+                  "sym": "k",
+                  "val": "2",
+                  "c": 1
                 }
               ]
             },
             "bindings": {
-              "0": "R1"
+              "0": "R1",
+              "1": "R2"
             }
           },
-          "phase": "Substitute",
-          "id": "MIPL_Q005R:s6"
+          "phase": "Formula → values",
+          "id": "MIPL_Q005R:s7"
         },
         {
           "title": "Double 50 metres",
@@ -549,7 +603,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Calculate",
-          "id": "MIPL_Q005R:s7"
+          "id": "MIPL_Q005R:s8"
         },
         {
           "title": "Answer",
@@ -562,7 +616,7 @@ window.SOLUTION_V2 = {
           ],
           "math": null,
           "phase": "Answer",
-          "id": "MIPL_Q005R:s8"
+          "id": "MIPL_Q005R:s9"
         }
       ]
     },
