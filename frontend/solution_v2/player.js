@@ -9,11 +9,22 @@ const qty=id=>lesson.quantities.find(q=>q.id===id);
 function rich(s){return E(s).replace(/\{([A-Za-z0-9_]+)\|([^}]+)\}/g,(_,id,label)=>{const q=qty(id);return `<button class="quantity" data-link="${id}" style="--q:${q.color}">${label}</button>`;});}
 function mathText(s){return T.rich(s).replace(/<math /g,'<span class="formula-slot"><math ').replace(/<\/math>/g,'</math></span>');}
 function stop(){cancelAnimationFrame(raf);playing=false;$('#play').textContent='▶︎ Play transition';$('#play').setAttribute('aria-pressed','false');}
-function go(n){stop();index=Math.max(0,Math.min(lesson.scenes.length-1,n));progress=0;focused='';renderScene();}
+/* Scroll drives the lesson: the figure and the scene pin together, and each scene owns L pixels of scroll.
+   The first 70% of those pixels play its transition (progress 0 to 1), the rest holds the finished scene before the next one. */
+const L=380,HOLD=.7;
+const trackTop=()=>$('#track').getBoundingClientRect().top+scrollY;
+const sceneY=n=>trackTop()+n*L+2;
+function sizeTrack(){$('#track').style.height=(lesson.scenes.length*L+innerHeight)+'px';}
+function setPos(i,p){const moved=i!==index;if(moved){stop();index=i;focused='';}progress=p;if(moved)renderScene();else renderFrame();}
+let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const u=Math.max(0,(scrollY-trackTop())/L),n=lesson.scenes.length,i=Math.min(n-1,Math.floor(u)),p=Math.min(1,Math.max(0,(u-i)/HOLD));
+ if(i!==index||Math.abs(p-progress)>.004)setPos(i,Math.round(p*1000)/1000);});}
+function go(n){n=Math.max(0,Math.min(lesson.scenes.length-1,n));const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ scrollTo({top:sceneY(n),behavior:reduce||Math.abs(n-index)>1?'auto':'smooth'});}
 function load(){stop();lesson=lessons.find(l=>l.id===location.hash.slice(1))||lessons[0];index=0;progress=0;focused='';
  document.title=lesson.title+' · Solution v2';$('#title').textContent=lesson.title;$('#meta').textContent=`Physics 11 · Exemplar ${lesson.question.number} · ${lesson.family}`;
  $('#source').innerHTML=mathText(lesson.question.text)+(lesson.question.options?.length?'<ol type="a">'+lesson.question.options.map(o=>'<li>'+mathText(o)+'</li>').join('')+'</ol>':'');
- $('#question').open=false;$('#model').textContent=lesson.note;
+ $('#question').open=false;$('#model').textContent=lesson.note;$('#ledger').parentElement.querySelector('.model-note')?.remove();if(lesson.note)$('#ledger').insertAdjacentHTML('beforebegin','<p class="model-note"><strong>Assumptions.</strong> '+E(lesson.note)+'</p>');sizeTrack();
  $('#legend').innerHTML=lesson.quantities.map(q=>`<button class="quantity" data-link="${q.id}" style="--q:${q.color}" aria-label="Highlight ${E(q.label)}">${E(q.label)}</button>`).join('');
  $('#stages').innerHTML=lesson.scenes.map((s,i)=>`<button data-scene="${i}" aria-label="Scene ${i+1}: ${E(s.title)}">${i+1} ${E(s.phase)}</button>`).join('');
  $('#stages').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.scene));
@@ -22,7 +33,7 @@ function load(){stop();lesson=lessons.find(l=>l.id===location.hash.slice(1))||le
  $('#ledger').querySelectorAll('[data-ledger]').forEach(b=>b.onclick=()=>{go(+b.dataset.ledger);$('#scene').scrollIntoView({block:'start'});});
  renderScene();window.scrollTo(0,0);
 }
-function renderScene(){const s=current();$('#phase').textContent=s.phase;$('#scene-title').textContent=s.title;$('#lines').innerHTML=s.lines.map(l=>'<p>'+rich(l)+'</p>').join('');
+function renderScene(){const s=current();$('#pin').classList.toggle('compact',!!s.math);$('#phase').textContent=s.phase;$('#scene-title').textContent=s.title;$('#lines').innerHTML=s.lines.map(l=>'<p>'+rich(l)+'</p>').join('');
  $('#counter').textContent=`${index+1} / ${lesson.scenes.length}`;
  $('#stages').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',i===index?'step':'false');});
  const active=$('#stages [aria-current=step]');$('#stages').scrollLeft=Math.max(0,active.offsetLeft-$('#stages').offsetLeft-15);
@@ -74,6 +85,6 @@ $('#diagram').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&
 $('#example-list').innerHTML=lessons.map(l=>`<a href="#${l.id}"><small>${E(l.family)} · ${l.question.number}</small>${E(l.title)}</a>`).join('');
 $('#coverage').innerHTML=coverage.map(c=>`<p><strong>${c.number}</strong> · ${E(c.flow)}${c.needsFigure?' · inspect source figure':''}${c.sample?' · authored':' · routing only'}</p>`).join('');
 $('#browse').onclick=()=>{$('#examples').showModal();stop();};$('#close').onclick=()=>$('#examples').close();$('#examples').addEventListener('close',()=>$('#browse').focus());$('#example-list').onclick=e=>{if(e.target.closest('a'))$('#examples').close();};
-window.addEventListener('hashchange',load);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.addEventListener('hashchange',load);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{sizeTrack();onScroll();});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.V2Player={go,load,get state(){return{lesson:lesson.id,index,progress,focused,playing};}};load();
 })();
