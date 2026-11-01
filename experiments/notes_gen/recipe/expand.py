@@ -56,6 +56,13 @@ Blocks you may use, in the order that teaches best (usually formula first, then 
  trig_value {{"fn":"sin","angle":30}} or {{"fn":"acos","value":"0"}}  - the unit-circle reading of a standard-angle value (0, 30, 45, 60, 90 and multiples).
 Use only what the step needs. Do not round. Write negatives in brackets."""
 
+DERIVE_CHECK = """Check a derivation line by line. Each line is written in LaTeX, and each line after the first names the operation applied to the line above.
+Context: {context}
+Lines: {lines}
+For every line after the first say whether it follows correctly from the line above by that operation (algebra and calculus both; limits applied correctly,
+constants of integration may be dropped in definite integrals). Also say whether the LAST line is a correct final result of the whole chain.
+Return ONLY JSON: {{"steps":[{{"line":2,"ok":true,"reason":"<=12 words"}}, ...],"final_ok":true,"final_reason":"<=15 words"}}"""
+
 CHECK = """Two answers to the same physics question. A is the list of results from the worked solution (the last relevant one is its answer): {a}   B: {b}
 Does the working end in the same quantity as B (same value and same units, equivalent form, e.g. 20/10 = 2, 200 cm/s = 2 m/s, 12π = 37.7 within rounding)?
 Return ONLY JSON: {{"same":true|false,"reason":"<=15 words","display":"the neatest form to show"}}"""
@@ -88,7 +95,7 @@ def flat(ts):
 def beats(b):
     p = b["params"]
     return {"calc_lines": len(p.get("lines", [])), "formula_sub": len([t for t in flat(p.get("tokens", [])) if re.sub(r"\^[2-4]$", "", str(t)) in {v["sym"] for v in p.get("vars", [])}]),
-            "frac_div": 4, "trig_value": 2}.get(b["tool"], 2)
+            "frac_div": 4, "trig_value": 2, "derive_steps": len(p.get("lines", []))}.get(b["tool"], 2)
 
 
 def static_check(blocks, recipe):
@@ -193,6 +200,28 @@ def build(recipe, client):
                 if not any(v["sym"] == g["sym"] for v in recipe["variables"]):
                     recipe["variables"].append({"id": g["sym"], "sym": g["sym"], "meaning": g.get("meaning", ""), "val": "", "unit": "", "role": "derived", "colour": g.get("colour", 0)})
             steps.append(dict({"title": s.get("title", "Work"), "blocks": [mk(b) for b in blocks]}, **extra))
+        elif s["kind"] == "derive":
+            res = node_validate([{"tool": "derive_steps", "params": {"lines": s["chain"]}}])[0]
+            if res["errors"]:
+                raise RuntimeError("derive chain refused: " + "; ".join(res["errors"]))
+            chk = call(client, DERIVE_CHECK.format(context=s.get("context", recipe["question"]), lines=json.dumps(s["chain"], ensure_ascii=False)), "medium")
+            meta.setdefault("derive_checks", []).append(chk)
+            bad = [x for x in chk.get("steps", []) if not x.get("ok")]
+            if bad or not chk.get("final_ok", False):
+                raise RuntimeError("derive chain failed the check: " + json.dumps(chk, ensure_ascii=False))
+            results.append({"step": s.get("title"), "value": s["chain"][-1]["eq"]})
+            steps.append(dict({"title": s.get("title", "Derive"), "blocks": [mk({"tool": "derive_steps", "params": {"lines": s["chain"]}})]}, **extra))
+        elif s["kind"] == "claims":
+            # conceptual: one step per option, tick or cross + a very short reason, the diagram stays pinned and changes per option
+            for c in s["claims"]:
+                ok = c["verdict"] == "true"
+                mark = r"\textcolor{%s}{\checkmark}" % HEX[4] if ok else r"\textcolor{%s}{\times}" % HEX[3]
+                st = {"title": c.get("label", "Option"), "blocks": [{"tool": "text", "data": {"lines": [
+                    (f"[[{c['part']}|{c['text']}]]" if c.get("part") else c["text"]) + f" ${mark}$", c["reason"]]}}]}
+                if c.get("figure"):
+                    st["figure"] = {"params": c["figure"]}
+                steps.append(st)
+            results.append({"step": "claims", "value": ", ".join(c.get("label", "") for c in s["claims"] if c["verdict"] == "true")})
         elif s["kind"] == "text":
             steps.append(dict({"title": s.get("title", ""), "blocks": [{"tool": "text", "data": {"lines": s["lines"]}}]
                                + ([mk(b) for b in s.get("blocks", [])]) + s.get("raw_blocks", [])}, **extra))
@@ -201,7 +230,7 @@ def build(recipe, client):
     chk = call(client, CHECK.format(a=json.dumps(results, ensure_ascii=False) + " for " + ", ".join(f"{v['sym']} ({v['meaning']}, {v['unit']})" for v in find), b=recipe["answer"]["text"]))
     meta["answer_check"] = chk
     spec = {"schema": "qx-solution", "schema_version": "3.2", "question_id": recipe["qid"], "steps": steps,
-            "answer": {"text": chk.get("display") or recipe["answer"]["text"]}}
+            "answer": {"text": recipe["answer"]["text"] if meta.get("derive_checks") else (chk.get("display") or recipe["answer"]["text"])}}
     if recipe.get("figure"):
         spec["figure"] = recipe["figure"]
     return spec, meta

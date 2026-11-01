@@ -1,0 +1,70 @@
+{
+ "qid": "TEST_DER_BAD",
+ "kind": "derivation",
+ "question": "A particle moves on a line with a = -k v^2 and initial speed u. Find v as a function of t.",
+ "variables": [
+  {
+   "id": "u",
+   "sym": "u",
+   "meaning": "initial speed",
+   "val": "",
+   "unit": "m/s",
+   "role": "given",
+   "colour": 0
+  },
+  {
+   "id": "k",
+   "sym": "k",
+   "meaning": "constant",
+   "val": "",
+   "unit": "",
+   "role": "given",
+   "colour": 1
+  },
+  {
+   "id": "v",
+   "sym": "v",
+   "meaning": "speed at time t",
+   "val": "",
+   "unit": "m/s",
+   "role": "find",
+   "colour": 4
+  }
+ ],
+ "given_lines": [
+  "$\\textcolor{#2F5BB7}{u}$ is the speed at $t=0$; $\\textcolor{#B7791F}{a=-kv^{2}}$"
+ ],
+ "find_lines": [
+  "$v(t)=\\;?$"
+ ],
+ "steps": [
+  {
+   "kind": "derive",
+   "title": "Derive v(t)",
+   "chain": [
+    {
+     "eq": "\\frac{dv}{dt}=-kv^{2}"
+    },
+    {
+     "eq": "\\frac{dv}{v^{2}}=-k\\,dt",
+     "op": "separate"
+    },
+    {
+     "eq": "\\int_{u}^{v}\\frac{dv}{v^{2}}=-k\\int_{0}^{t}dt",
+     "op": "integrate"
+    },
+    {
+     "eq": "-\\frac{1}{v}+\\frac{1}{u}=-kt",
+     "op": "limits"
+    },
+    {
+     "eq": "v=\\frac{u}{1-kut}",
+     "op": "solve"
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "v(t) = u/(1 + k u t)"
+ }
+}

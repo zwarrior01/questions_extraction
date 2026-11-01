@@ -1,0 +1,71 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_DER",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#2F5BB7}{u}$ is the speed at $t=0$; $\\textcolor{#B7791F}{a=-kv^{2}}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$v(t)=\\;?$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Derive v(t)",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\frac{dv}{dt}=-kv^{2}"
+        },
+        {
+         "eq": "\\frac{dv}{v^{2}}=-k\\,dt",
+         "op": "separate"
+        },
+        {
+         "eq": "\\int_{u}^{v}\\frac{dv}{v^{2}}=-k\\int_{0}^{t}dt",
+         "op": "integrate"
+        },
+        {
+         "eq": "-\\frac{1}{v}+\\frac{1}{u}=-kt",
+         "op": "limits"
+        },
+        {
+         "eq": "v=\\frac{u}{1+kut}",
+         "op": "solve"
+        }
+       ]
+      },
+      "beats": 5
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "v(t) = u/(1 + k u t)"
+ }
+}

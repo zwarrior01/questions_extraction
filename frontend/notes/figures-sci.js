@@ -597,7 +597,8 @@
         sub: (b, e, o = {}) => ({ k: 'b', b, e, o }),
         row: (xs, o = {}) => ({ k: 'row', xs, o }),
         gap: (w, up, dn) => ({ k: 'g', w, up: up || 0, dn: dn || 0 }),
-        minus: (o = {}) => ({ k: 'm', o })
+        minus: (o = {}) => ({ k: 'm', o }),
+        int: (lo, hi, o = {}) => ({ k: 'i', lo, hi, o })   // an integral sign with its limits stacked beside it
     };
     R.exact = (str, o = {}) => {
         let s = String(str).replace(/−/g, '-').replace(/\s+/g, '').replace(/√\(?(\d+)\)?/g, 'sqrt$1').replace(/sqrt\((\d+)\)/g, 'sqrt$1');
@@ -620,6 +621,8 @@
             case 'r': { const m = R.measure(n.x, s); return { w: m.w + 0.8 * s, up: m.up + 0.22 * s, dn: m.dn }; }
             case 's': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: Math.max(a.up, 0.42 * s + e.up), dn: a.dn }; }
             case 'b': { const a = R.measure(n.b, s), e = R.measure(n.e, s * 0.62); return { w: a.w + e.w + 0.04 * s, up: a.up, dn: Math.max(a.dn, 0.2 * s + e.dn) }; }
+            case 'i': { const g = 0.52 * s, hi = n.hi ? R.measure(n.hi, s * 0.6) : { w: 0, up: 0, dn: 0 }, lo = n.lo ? R.measure(n.lo, s * 0.6) : { w: 0, up: 0, dn: 0 };
+                return { w: g + Math.max(hi.w, lo.w) + 0.12 * s, up: Math.max(1.2 * s, 0.82 * s + hi.up), dn: Math.max(0.6 * s, 0.72 * s + lo.dn) }; }
         }
         return { w: 0, up: 0, dn: 0 };
     };
@@ -643,6 +646,10 @@
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
             case 'b': { const a = R.draw(n.b, x, y, s, col, o), e = R.draw(n.e, x + a.w + 0.04 * s, y + 0.2 * s, s * 0.62, col, o);
                 return { svg: a.svg + e.svg, w: a.w + e.w + 0.04 * s }; }
+            case 'i': { const m = R.measure(n, s), g = 0.52 * s;
+                const sign = `<path d="M${num(x + 0.4 * s, 1)} ${num(y - 1.05 * s, 1)} C${num(x + 0.24 * s, 1)} ${num(y - 1.25 * s, 1)} ${num(x + 0.24 * s, 1)} ${num(y - 0.8 * s, 1)} ${num(x + 0.24 * s, 1)} ${num(y - 0.3 * s, 1)} L${num(x + 0.24 * s, 1)} ${num(y + 0.3 * s, 1)} C${num(x + 0.24 * s, 1)} ${num(y + 0.75 * s, 1)} ${num(x + 0.06 * s, 1)} ${num(y + 0.55 * s, 1)} ${num(x + 0.02 * s, 1)} ${num(y + 0.4 * s, 1)}" fill="none" stroke="${col}" stroke-width="${num(Math.max(1.8, 0.1 * s), 2)}" stroke-linecap="round" opacity="${num(o, 2)}"/>`;
+                const hi = n.hi ? R.draw(n.hi, x + g * 1.0, y - 0.82 * s, s * 0.6, col, o).svg : '', lo = n.lo ? R.draw(n.lo, x + g * 0.3, y + 0.72 * s, s * 0.6, col, o).svg : '';
+                return { svg: sign + hi + lo, w: m.w }; }
         }
         return { svg: '', w: 0 };
     };
@@ -1465,6 +1472,145 @@
                 body += sciPart(id, 'answer', ans, op2(fin));
             }
             return sciWrap(id, W, H, rect(1, 1, 398, H - 2, 'none', C.faint, 1.5, ' rx="12"') + body, label || '1/(1/2)');
+        }
+    });
+
+    /* ================================================================ derive_steps */
+    // A derivation (calculus, algebra) written as a chain of equations; each new line comes in under the last with a short operation label
+    // and its new parts in amber. Lines are written in a small LaTeX subset: \frac{}{} \sqrt{} ^{} _{} \int_{lo}^{hi} \ln \sin \cos \tan, greek names, + - = ( ) | /
+    const DVG = { theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', omega: 'ω', mu: 'μ', pi: 'π', phi: 'φ', tau: 'τ', lambda: 'λ', sigma: 'σ', rho: 'ρ', epsilon: 'ε', Delta: 'Δ', infty: '∞', to: '→', cdot: '·', times: '×', pm: '±', hbar: 'ħ' };
+    const DVF = ['sin', 'cos', 'tan', 'ln', 'log', 'exp'];
+    function dvParse(src, flags) {
+        const st = { n: 0, leaves: [], flags };
+        const hl = txt => { const idx = st.n++; st.leaves.push(txt); return flags && flags[idx] ? { color: POWC } : {}; };
+        function group(s, i) {   // s[i] is "{": return [inner, indexAfter]
+            let d = 0, j = i;
+            for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}') { d--; if (!d) break; } }
+            if (d) throw new Error('a { is not closed in "' + s + '"');
+            return [s.slice(i + 1, j), j + 1];
+        }
+        function arg(s, i) {   // the argument after ^ _ \frac: a {group} or one character / one \command
+            while (s[i] === ' ') i++;
+            if (s[i] === '{') return group(s, i);
+            if (s[i] === '\\') { const m = /^\\[A-Za-z]+/.exec(s.slice(i)); return [m ? m[0] : s.slice(i, i + 2), i + (m ? m[0].length : 2)]; }
+            if (i >= s.length) throw new Error('^ or _ needs something after it in "' + s + '"');
+            return [s[i], i + 1];
+        }
+        function row(s) {
+            const nodes = []; let i = 0;
+            const op = txt => nodes.push(R.row([R.gap(0.28), R.t(txt, hl(txt)), R.gap(0.28)]));
+            while (i < s.length) {
+                const c = s[i];
+                if (c === ' ') { i++; continue; }
+                if (c === '\\') {
+                    const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i)), name = m[1]; i += m[0].length;
+                    if (name === ',' || name === ';' || name === ' ') { nodes.push(R.gap(0.15)); continue; }
+                    if (name === 'left' || name === 'right') continue;
+                    if (name === 'frac') { const [a, j] = arg(s, i), [b, k] = arg(s, j); i = k; nodes.push(R.frac(row(a), row(b))); continue; }
+                    if (name === 'sqrt') { const [a, j] = arg(s, i); i = j; nodes.push(R.sqrt(row(a))); continue; }
+                    if (name === 'int') {
+                        let lo = null, hi = null;
+                        for (let t = 0; t < 2; t++) {
+                            if (s[i] === '_' && !lo) { const [a, j] = arg(s, i + 1); i = j; lo = row(a); }
+                            else if (s[i] === '^' && !hi) { const [a, j] = arg(s, i + 1); i = j; hi = row(a); }
+                        }
+                        st.n++; st.leaves.push('∫'); nodes.push(R.int(lo, hi, flags && flags[st.n - 1] ? { color: POWC } : {})); continue;
+                    }
+                    if (DVF.includes(name)) { nodes.push(R.t(name, hl(name)), R.gap(0.12)); continue; }
+                    if (DVG[name]) { const g = DVG[name]; if (name === 'to' || name === 'pm' || name === 'times' || name === 'cdot') op(g); else nodes.push(R.t(g, hl(g))); continue; }
+                    throw new Error('\\' + name + ' is not supported');
+                }
+                if (c === '^' || c === '_') {
+                    const [a, j] = arg(s, i + 1); i = j;
+                    const base = nodes.pop() || R.t('', {});
+                    nodes.push(c === '^' ? R.sup(base, row(a)) : R.sub(base, row(a)));
+                    continue;
+                }
+                if (c === '{') { const [a, j] = group(s, i); i = j; nodes.push(row(a)); continue; }
+                const num0 = /^[0-9]+(?:\.[0-9]+)?/.exec(s.slice(i));
+                if (num0) { nodes.push(R.t(num0[0], hl(num0[0]))); i += num0[0].length; continue; }
+                if (c === '=' || c === '+') { op(c); i++; continue; }
+                if (c === '-') {
+                    const prev = s.slice(0, i).trim().slice(-1), unary = !prev || '=+-(*'.includes(prev);
+                    if (unary) nodes.push(R.minus(hl('-'))); else { st.n++; st.leaves.push('-'); const o = flags && flags[st.n - 1] ? { color: POWC } : {}; nodes.push(R.row([R.gap(0.28), R.minus(o), R.gap(0.28)])); }
+                    i++; continue;
+                }
+                if (c === '/') { nodes.push(R.row([R.gap(0.1), R.t('/', hl('/')), R.gap(0.1)])); i++; continue; }
+                if ('()[]|'.includes(c)) { nodes.push(R.t(c, hl(c))); i++; continue; }
+                if (/[A-Za-z]/.test(c)) { nodes.push(R.t(c, hl(c))); i++; continue; }
+                if ('°′″'.includes(c)) { nodes.push(R.t(c, hl(c))); i++; continue; }
+                throw new Error('"' + c + '" is not supported in a derive line');
+            }
+            return R.row(nodes);
+        }
+        const node = row(String(src));
+        return { node, leaves: st.leaves };
+    }
+    // which leaves of line b are new compared with line a (longest common subsequence of the leaf lists)
+    function dvNew(a, b) {
+        const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+        for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+        const flags = new Array(b.length).fill(true); let i = 0, j = 0;
+        while (i < a.length && j < b.length) { if (a[i] === b[j]) { flags[j] = false; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+        return flags;
+    }
+    function dvPlan(lines) {
+        const plain = lines.map(l => dvParse(l.eq)), out = [];
+        lines.forEach((l, i) => {
+            const flags = i ? dvNew(plain[i - 1].leaves, plain[i].leaves) : null;
+            out.push({ ink: plain[i].node, hot: flags ? dvParse(l.eq, flags).node : plain[i].node, op: l.op || '' });
+        });
+        return out;
+    }
+    const DVS = 25;
+    F.register('derive_steps', {
+        title: 'A derivation as a chain of equations, each line from the one above with its operation named',
+        use_when: 'Calculus and algebra derivations: separate the variables, integrate with limits, apply the limits, solve for the result, differentiate to check. Each line slides in under the last with a short label (separate, integrate, limits, solve) and the parts that changed in amber; the last line is the result, boxed in green. Lines are written in a small LaTeX subset: \\frac{a}{b}, \\sqrt{x}, x^{2}, x_{1}, \\int_{0}^{t}, \\ln, \\sin, greek letters (\\theta), + - = ( ). Each line must follow from the one above; the tool checks only that the lines can be written, so the content is checked separately.',
+        subjects: ['Maths', 'Physics', 'Chemistry'],
+        params: {
+            lines: { type: 'array', required: true, desc: '2 to 6 items {eq, op}: eq the equation in the LaTeX subset, op a label of up to 14 characters such as "separate", "integrate", "limits", "solve" (the first line has none)' },
+            at: { type: 'number', min: 0, desc: 'Play time, s' }
+        },
+        parts: 'lines, answer',
+        example: { lines: [{ eq: '\\frac{dv}{dt}=-kv^{2}' }, { eq: '\\frac{dv}{v^{2}}=-k\\,dt', op: 'separate' }, { eq: '-\\frac{1}{v}+\\frac{1}{u}=-kt', op: 'integrate' }, { eq: 'v=\\frac{u}{1+kut}', op: 'solve' }] },
+        validate(p) {
+            if (!Array.isArray(p.lines) || p.lines.length < 2 || p.lines.length > 6) return ['lines must be a list of 2 to 6 lines'];
+            const e = [];
+            p.lines.forEach((l, i) => {
+                if (!l || typeof l.eq !== 'string' || !l.eq.trim()) { e.push(`line ${i + 1} needs an eq`); return; }
+                if (l.eq.length > 90) e.push(`line ${i + 1} is longer than 90 characters; split it into two lines`);
+                if (l.op != null && String(l.op).length > 14) e.push(`line ${i + 1}: op "${l.op}" is longer than 14 characters`);
+                try { dvParse(l.eq); } catch (x) { e.push(`line ${i + 1}: ${x.message}`); }
+            });
+            return e;
+        },
+        animate: { param: 'at', end: p => 0.4 + (p.lines.length - 1) * 1.2 + 1.2, label: 't', scroll: true },
+        compute(p) { return { lines: p.lines.length, leaves: dvParse(p.lines[p.lines.length - 1].eq).leaves.length }; },
+        readout(p) { return [['result', p.lines[p.lines.length - 1].eq, 'good']]; },
+        render(p, id, label) {
+            const n = p.lines.length, W = 400, time = p.at == null ? 0.4 + (n - 1) * 1.2 + 1.2 : p.at, plan = dvPlan(p.lines);
+            const widest = Math.max(...plan.map(r => R.measure(r.ink, DVS).w)), k = widest > 356 ? 356 / widest : 1, s = DVS * k;
+            const ox = Math.max(18, (W - widest * k) / 2), M = plan.map(r => R.measure(r.ink, s)), pad = 8, CAP = 32;
+            const ys = []; let yy = 20;
+            M.forEach((m, i) => { yy += (i ? CAP : 0) + Math.max(m.up, 0.74 * s) + pad; ys.push(yy); yy += Math.max(m.dn, 0.2 * s) + pad + 10; });
+            const H = Math.round(yy - 10 + 16);
+            let body = '';
+            for (let i = 0; i < n; i++) {
+                const t0 = 0.4 + (i - 1) * 1.2, a = i === 0 ? ph(time, 0, 0.5) : ph(time, t0 + 0.2, t0 + 0.9), e = ease(a);
+                if (!a) continue;
+                const last = i === n - 1, yFinal = ys[i], y = i === 0 ? yFinal : lerp(ys[i - 1] + (yFinal - ys[i - 1]) * 0.25, yFinal, e);
+                const nextA = i < n - 1 ? ph(time, 0.4 + i * 1.2 + 0.2, 0.4 + i * 1.2 + 0.9) : 0;
+                const dim = 1 - 0.35 * nextA, up = Math.max(M[i].up, 0.74 * s), dn = Math.max(M[i].dn, 0.2 * s), top = y - up - pad, bh = up + dn + 2 * pad;
+                let g = '';
+                if (last && a >= 1) g += rect(ox - 10, top, widest * k + 20, bh, '#E5F5EC', RESC, 1.4, ' rx="8"');
+                const hot = i > 0 && !last, done = a >= 1 && last;
+                const ink = last && a >= 1 ? RESC : C.ink;
+                if (hot && nextA < 1) g += R.draw(plan[i].hot, ox, y, s, ink, (1 - nextA) * 1).svg;
+                if (!hot || nextA > 0) g += R.draw(plan[i].ink, ox, y, s, ink, hot ? nextA : 1).svg;
+                if (i > 0 && plan[i].op) g += sciSlot(ox, top - 6, '↓ ' + plan[i].op, 220, { size: 13, color: POWC, weight: 700 });
+                body += sciPart(id, last ? 'answer' : 'lines', g, ` opacity="${num(a * dim, 3)}"`);
+            }
+            return sciWrap(id, W, H, rect(1, 1, 398, H - 2, 'none', C.faint, 1.5, ' rx="12"') + body, label || 'Derivation');
         }
     });
 

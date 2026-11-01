@@ -702,6 +702,23 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(!draw(0.2).includes('data-figpart="t:answer"') && draw(9).includes('data-figpart="t:answer"'), 'calc_lines: the answer box comes last');
 }
 
+// derive_steps: a chain of equations written in a small LaTeX subset, new parts marked, last line boxed
+{
+    const chain = [{ eq: '\\frac{dv}{dt}=-kv^{2}' }, { eq: '\\frac{dv}{v^{2}}=-k\\,dt', op: 'separate' }, { eq: '\\int_{u}^{v}\\frac{dv}{v^{2}}=-k\\int_{0}^{t}dt', op: 'integrate' },
+        { eq: '-\\frac{1}{v}+\\frac{1}{u}=-kt', op: 'limits' }, { eq: 'v=\\frac{u}{1+kut}', op: 'solve' }];
+    const cases = [{ lines: chain }, { lines: [{ eq: '(a+b)^{3}' }, { eq: 'a^{3}+3a^{2}b+3ab^{2}+b^{3}', op: 'expand' }] },
+        { lines: [{ eq: 'x=\\frac{-b\\pm\\sqrt{b^{2}-4ac}}{2a}' }, { eq: '\\theta=\\sin^{-1}x', op: 'invert' }] },
+        { lines: [{ eq: '\\int x^{2}dx' }, { eq: '\\frac{x^{3}}{3}+C', op: 'integrate' }] }];
+    cases.forEach((c, i) => { ok(F.validate('derive_steps', c).length === 0, `derive_steps case ${i}: ${F.validate('derive_steps', c)}`); frames('derive_steps', c, 8, `derive_steps ${i}`); });
+    [{ lines: [{ eq: 'a=' }] }, { lines: [{ eq: 'a' }, { eq: '\\frac{a' }] }, { lines: [{ eq: 'a' }, { eq: '\\foo{a}' }] }, { lines: [{ eq: 'a' }, { eq: 'b', op: 'a very long operation label' }] },
+        { lines: [{ eq: 'a' }, { eq: 'x'.repeat(95) }] }, { lines: [{ eq: 'a' }, { eq: 'b#' }] }].forEach((c, i) =>
+        ok(i === 0 ? F.validate('derive_steps', c).length === 1 : F.validate('derive_steps', c).length > 0, `derive_steps bad case ${i}`));
+    const draw = at => F.render('derive_steps', { lines: chain, at }, { id: 't' });
+    ok(!draw(0.2).includes('data-figpart="t:answer"') && draw(9).includes('data-figpart="t:answer"'), 'derive_steps: the result box comes last');
+    ok(draw(2.6).includes('separate') && !draw(0.2).includes('separate'), 'derive_steps: an operation label comes in with its line');
+    ok(F.families.derive_steps.animate.scroll === true, 'derive_steps: keeps scroll animation');
+}
+
 // frac_div: a fraction over a fraction, flipped, moved up as a product, multiplied across, simplified
 {
     const cases = [['1', '1/2', '2'], ['3/4', '5/6', '9/10'], ['2', '1/3', '6'], ['1/2', '3', '1/6'], ['6', '4', '3/2'], ['5/8', '5/8', '1'], ['12/5', '4/15', '9']];
