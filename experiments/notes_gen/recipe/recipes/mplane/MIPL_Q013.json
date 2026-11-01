@@ -1,0 +1,138 @@
+{
+  "qid": "MIPL_Q013",
+  "kind": "conceptual",
+  "question": "Following are four different relations about displacement, velocity and acceleration for the motion of a particle in general. Choose the incorrect one(s) : (a) $\\mathbf{v}_{av}=\\frac{1}{2}[\\mathbf{v}(t_1)+\\mathbf{v}(t_2)]$ (b) $\\mathbf{v}_{av}=\\frac{\\mathbf{r}(t_2)-\\mathbf{r}(t_1)}{t_2-t_1}$ (c) $\\mathbf{r}(t_2)-\\mathbf{r}(t_1)=\\frac{1}{2}[\\mathbf{v}(t_1)+\\mathbf{v}(t_2)](t_2-t_1)$ (d) $\\mathbf{a}_{av}=\\frac{\\mathbf{v}(t_2)-\\mathbf{v}(t_1)}{t_2-t_1}$",
+  "figure": {
+    "fig": "motion_plot",
+    "params": {
+      "x": {
+        "label": "time t",
+        "min": 0,
+        "max": 2.5
+      },
+      "y": {
+        "label": "position x",
+        "min": 0,
+        "max": 10
+      },
+      "curves": [
+        {
+          "id": "trace",
+          "fn": "t*t*t",
+          "from": 0,
+          "to": 2,
+          "color": "v"
+        }
+      ],
+      "points": [
+        {
+          "id": "p0",
+          "at": [
+            0,
+            0
+          ],
+          "label": "t₁"
+        },
+        {
+          "id": "p2",
+          "at": [
+            2,
+            8
+          ],
+          "label": "t₂"
+        }
+      ]
+    },
+    "caption": "A curved position–time plot defeats endpoint averaging."
+  },
+  "variables": [],
+  "given_lines": [
+    "[[trace|Position]] varies nonlinearly with time."
+  ],
+  "find_lines": [
+    "Which proposed [[trace|average relations]] are incorrect?"
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Check each relation",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "Endpoint velocities give average velocity",
+          "verdict": "true",
+          "reason": "Cubic motion: average 4, endpoint mean 6.",
+          "part": "trace",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0.6,
+                  8
+                ],
+                "text": "4 ≠ 6"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "Displacement divided by elapsed time",
+          "verdict": "false",
+          "reason": "This is average velocity by definition.",
+          "part": "trace",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0.5,
+                  8
+                ],
+                "text": "Δx/Δt"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "Endpoint velocity mean times Δt",
+          "verdict": "true",
+          "reason": "Fails for nonuniformly varying acceleration.",
+          "part": "trace",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0.4,
+                  8
+                ],
+                "text": "nonlinear x(t)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "Velocity change divided by elapsed time",
+          "verdict": "false",
+          "reason": "This is average acceleration by definition.",
+          "part": "trace",
+          "figure": {
+            "texts": [
+              {
+                "at": [
+                  0.4,
+                  8
+                ],
+                "text": "Δv/Δt"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Incorrect options: (a) and (c)"
+  }
+}

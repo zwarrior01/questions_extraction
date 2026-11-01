@@ -1,0 +1,114 @@
+{
+  "qid": "MIPL_Q011",
+  "kind": "conceptual",
+  "question": "Two particles are projected in air with speed $v_o$ at angles $\\theta_1$ and $\\theta_2$ (both acute) to the horizontal, respectively. If the height reached by the first particle is greater than that of the second, then tick the right choices (a) angle of projection : $\\theta_1>\\theta_2$ (b) time of flight : $T_1>T_2$ (c) horizontal range : $R_1>R_2$ (d) total energy : $U_1>U_2$.",
+  "figure": {
+    "fig": "projectile",
+    "params": {
+      "v0": 20,
+      "theta": 60,
+      "compare": [
+        30
+      ],
+      "g": 10,
+      "mode": "plain",
+      "values": false
+    },
+    "caption": "Same launch speed: 60° rises higher than 30°."
+  },
+  "variables": [
+    {
+      "id": "u",
+      "sym": "v_0",
+      "meaning": "common launch speed",
+      "val": "v_0",
+      "role": "given",
+      "colour": 0,
+      "part": "launch"
+    },
+    {
+      "id": "th1",
+      "sym": "θ_1",
+      "meaning": "higher launch angle",
+      "val": "60",
+      "role": "given",
+      "colour": 0,
+      "part": "path"
+    },
+    {
+      "id": "th2",
+      "sym": "θ_2",
+      "meaning": "lower launch angle",
+      "val": "30",
+      "role": "given",
+      "colour": 1,
+      "part": "others"
+    }
+  ],
+  "given_lines": [
+    "[[path|First arc]] reaches higher.",
+    "[[others|Second arc]] has lower peak."
+  ],
+  "find_lines": [
+    "Compare time, range, and energy of [[path|both flights]]."
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Choose every necessity",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "θ₁ > θ₂",
+          "verdict": "true",
+          "reason": "For acute angles, height increases with sin²θ.",
+          "part": "launch",
+          "figure": {
+            "compare": [
+              30
+            ]
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "T₁ > T₂",
+          "verdict": "true",
+          "reason": "Flight time increases with sinθ.",
+          "part": "path",
+          "figure": {
+            "compare": [
+              30
+            ]
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "R₁ > R₂",
+          "verdict": "false",
+          "reason": "Complementary angles have equal horizontal ranges.",
+          "part": "others",
+          "figure": {
+            "compare": [
+              30
+            ]
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "U₁ > U₂",
+          "verdict": "false",
+          "reason": "Equal speeds alone do not imply greater energy.",
+          "part": "launch",
+          "figure": {
+            "compare": [
+              30
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Options (a) and (b)"
+  }
+}

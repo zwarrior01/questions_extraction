@@ -1,0 +1,97 @@
+{
+  "qid": "MIPL_Q014",
+  "kind": "conceptual",
+  "question": "For a particle performing uniform circular motion, choose the correct statement(s) from the following: (a) Magnitude of particle velocity (speed) remains constant. (b) Particle velocity remains directed perpendicular to radius vector. (c) Direction of acceleration keeps changing as particle moves. (d) Angular momentum is constant in magnitude but direction keeps changing.",
+  "figure": {
+    "fig": "circular_motion",
+    "params": {
+      "R": 2,
+      "v": 3,
+      "full": true,
+      "dtheta": 50
+    },
+    "caption": "Tangent velocity and inward acceleration rotate together."
+  },
+  "variables": [
+    {
+      "id": "v",
+      "sym": "v",
+      "meaning": "speed",
+      "val": "3",
+      "role": "given",
+      "colour": 0,
+      "part": "v"
+    },
+    {
+      "id": "R",
+      "sym": "R",
+      "meaning": "orbit radius",
+      "val": "2",
+      "role": "given",
+      "colour": 1,
+      "part": "r"
+    }
+  ],
+  "given_lines": [
+    "[[circle|Circular path]] has unchanging radius.",
+    "[[v|Velocity]] stays tangent."
+  ],
+  "find_lines": [
+    "Identify true [[a|acceleration]] and momentum statements."
+  ],
+  "steps": [
+    {
+      "kind": "claims",
+      "title": "Examine a full revolution",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "Speed remains constant",
+          "verdict": "true",
+          "reason": "Uniform means unchanged speed.",
+          "part": "v",
+          "figure": {
+            "full": true,
+            "dtheta": 30
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "Velocity perpendicular to radius",
+          "verdict": "true",
+          "reason": "Tangents meet radii at right angles.",
+          "part": "r",
+          "figure": {
+            "full": true,
+            "dtheta": 60
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "Acceleration direction continually changes",
+          "verdict": "true",
+          "reason": "Inward direction rotates with position.",
+          "part": "a",
+          "figure": {
+            "full": true,
+            "dtheta": 90
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "Angular momentum direction keeps changing",
+          "verdict": "false",
+          "reason": "Planar circular momentum stays normal to the plane.",
+          "part": "circle",
+          "figure": {
+            "full": true,
+            "dtheta": 120
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Options (a), (b), (c)"
+  }
+}

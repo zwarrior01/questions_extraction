@@ -1,0 +1,100 @@
+{
+  "qid": "MIPL_Q015",
+  "kind": "conceptual",
+  "question": "For two vectors $\\mathbf{A}$ and $\\mathbf{B}$, $|\\mathbf{A}+\\mathbf{B}|=|\\mathbf{A}-\\mathbf{B}|$ is always true when (a) $|\\mathbf{A}|=|\\mathbf{B}|\\ne 0$ (b) $\\mathbf{A}\\perp\\mathbf{B}$ (c) $|\\mathbf{A}|=|\\mathbf{B}|\\ne 0$ and $\\mathbf{A}$ and $\\mathbf{B}$ are parallel or anti parallel (d) when either $|\\mathbf{A}|$ or $|\\mathbf{B}|$ is zero.",
+  "figure": {
+    "fig": "vector_add",
+    "params": {
+      "A": 2,
+      "B": 3,
+      "alpha": 0,
+      "beta": 90,
+      "mode": "parallelogram"
+    },
+    "caption": "Perpendicular arrows make sum and difference equally long."
+  },
+  "variables": [],
+  "given_lines": [
+    "Compare [[A|A]] and [[B|B]]."
+  ],
+  "find_lines": [
+    "When do [[R|sum and difference]] have equal lengths?"
+  ],
+  "steps": [
+    {
+      "kind": "work",
+      "title": "Square both sides",
+      "goal": "derive |A+B|²−|A−B|²=4A·B and zero-condition",
+      "variables": [],
+      "gives": [
+        {
+          "sym": "D",
+          "meaning": "difference of squared lengths",
+          "val": "0",
+          "colour": 4
+        }
+      ]
+    },
+    {
+      "kind": "claims",
+      "title": "Test every condition",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "Equal nonzero lengths",
+          "verdict": "false",
+          "reason": "Aligned equal arrows give unequal sum and difference.",
+          "part": "A",
+          "figure": {
+            "A": 2,
+            "B": 2,
+            "alpha": 0,
+            "beta": 0
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "Perpendicular arrows",
+          "verdict": "true",
+          "reason": "Their dot product is zero.",
+          "part": "B",
+          "figure": {
+            "A": 2,
+            "B": 3,
+            "alpha": 0,
+            "beta": 90
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "Equal lengths and parallel",
+          "verdict": "false",
+          "reason": "Parallel nonzero arrows have nonzero dot product.",
+          "part": "A",
+          "figure": {
+            "A": 2,
+            "B": 2,
+            "alpha": 0,
+            "beta": 0
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "Either vector zero",
+          "verdict": "true",
+          "reason": "Both lengths then equal the surviving vector.",
+          "part": "B",
+          "figure": {
+            "A": 2,
+            "B": 0,
+            "alpha": 0,
+            "beta": 0
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Options (b) and (d)"
+  }
+}

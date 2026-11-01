@@ -1,0 +1,100 @@
+{
+  "qid": "MIPL_Q010",
+  "kind": "conceptual",
+  "question": "It is found that $|\\mathbf{A}+\\mathbf{B}|=|\\mathbf{A}|$.This necessarily implies, (a) $\\mathbf{B}=0$ (b) $\\mathbf{A},\\mathbf{B}$ are antiparallel (c) $\\mathbf{A},\\mathbf{B}$ are perpendicular (d) $\\mathbf{A}\\cdot\\mathbf{B}\\leq 0$",
+  "figure": {
+    "fig": "vector_add",
+    "params": {
+      "A": 2,
+      "B": 2,
+      "alpha": 0,
+      "beta": 120,
+      "mode": "parallelogram"
+    },
+    "caption": "Resultant and A have equal lengths, though B is nonzero."
+  },
+  "variables": [],
+  "given_lines": [
+    "[[A|A]] and [[B|B]] form an obtuse angle."
+  ],
+  "find_lines": [
+    "Which relation follows from [[R|equal magnitudes]]?"
+  ],
+  "steps": [
+    {
+      "kind": "work",
+      "title": "Square both sides",
+      "goal": "expand |A+B|²=|A|² to obtain A·B=−|B|²/2 ≤0",
+      "variables": [],
+      "gives": [
+        {
+          "sym": "D",
+          "meaning": "sign of A dot B",
+          "val": "-2",
+          "colour": 4
+        }
+      ]
+    },
+    {
+      "kind": "claims",
+      "title": "Test consequences",
+      "claims": [
+        {
+          "label": "Option a",
+          "text": "B must vanish",
+          "verdict": "false",
+          "reason": "Two equal nonzero arrows can sum to A.",
+          "part": "B",
+          "figure": {
+            "A": 2,
+            "B": 2,
+            "alpha": 0,
+            "beta": 120
+          }
+        },
+        {
+          "label": "Option b",
+          "text": "A and B antiparallel",
+          "verdict": "false",
+          "reason": "An obtuse 120° angle also works.",
+          "part": "A",
+          "figure": {
+            "A": 2,
+            "B": 2,
+            "alpha": 0,
+            "beta": 120
+          }
+        },
+        {
+          "label": "Option c",
+          "text": "A and B perpendicular",
+          "verdict": "false",
+          "reason": "The 120° counterexample is not perpendicular.",
+          "part": "B",
+          "figure": {
+            "A": 2,
+            "B": 2,
+            "alpha": 0,
+            "beta": 120
+          }
+        },
+        {
+          "label": "Option d",
+          "text": "A·B ≤ 0",
+          "verdict": "true",
+          "reason": "Squared magnitudes require a nonpositive dot product.",
+          "part": "R",
+          "figure": {
+            "A": 2,
+            "B": 2,
+            "alpha": 0,
+            "beta": 120
+          }
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Option (d): A·B = −|B|²/2 ≤ 0"
+  }
+}
