@@ -1,0 +1,268 @@
+{
+  "qid": "MIPL_Q025",
+  "kind": "numerical",
+  "question": "(a) Earth can be thought of as a sphere of radius $6400\\ \\mathrm{km}$. Any object (or a person) is performing circular motion around the axis of earth due to earth’s rotation (period 1 day). What is acceleration of object on the surface of the earth (at equator) towards its centre? what is it at latitude $\\theta$? How does these accelerations compare with $g = 9.8\\ \\mathrm{m/s^2}$? (b) Earth also moves in circular orbit around sun once every year with an orbital radius of $1.5 \\times 10^{11}\\ \\mathrm{m}$. What is the acceleration of earth (or any object on the surface of the earth) towards the centre of the sun? How does this acceleration compare with $g = 9.8\\ \\mathrm{m/s^2}$? $\\left(\\text{Hint : acceleration} = \\frac{V^2}{R} = \\frac{4\\pi^2 R}{T^2}\\right)$",
+  "figure": {
+    "fig": "vector_diagram",
+    "params": {
+      "vectors": [
+        {
+          "name": "equator",
+          "label": "equator",
+          "from": [
+            1.5,
+            0
+          ],
+          "to": [
+            0.9,
+            0
+          ],
+          "color": "v"
+        },
+        {
+          "name": "latitude",
+          "label": "latitude",
+          "from": [
+            1.05,
+            1.05
+          ],
+          "to": [
+            0.6,
+            1.05
+          ],
+          "color": "amber"
+        },
+        {
+          "name": "orbit",
+          "label": "orbit",
+          "from": [
+            7,
+            0
+          ],
+          "to": [
+            6,
+            0
+          ],
+          "color": "green"
+        }
+      ],
+      "values": false,
+      "axes": {
+        "at": [
+          0,
+          0
+        ],
+        "x": 8.5,
+        "y": 3,
+        "xl": "x",
+        "yl": "y"
+      },
+      "circles": [
+        {
+          "at": [
+            0,
+            0
+          ],
+          "r": 1.5
+        },
+        {
+          "at": [
+            5.5,
+            0
+          ],
+          "r": 1.5
+        }
+      ],
+      "points": [
+        {
+          "id": "E",
+          "at": [
+            0,
+            0
+          ],
+          "label": "Earth axis",
+          "pos": "s"
+        },
+        {
+          "id": "S",
+          "at": [
+            5.5,
+            0
+          ],
+          "label": "Sun",
+          "pos": "s"
+        }
+      ],
+      "texts": [
+        {
+          "at": [
+            0.3,
+            2
+          ],
+          "text": "daily rotation",
+          "size": 13
+        },
+        {
+          "at": [
+            5.5,
+            2
+          ],
+          "text": "annual orbit",
+          "size": 13
+        }
+      ]
+    },
+    "caption": "Schematic only: rotation and orbit use different scales."
+  },
+  "variables": [
+    {
+      "id": "Re",
+      "sym": "R_E",
+      "meaning": "earth radius",
+      "val": "6400000",
+      "role": "given",
+      "colour": 0,
+      "part": "circle",
+      "unit": "m"
+    },
+    {
+      "id": "Td",
+      "sym": "T_d",
+      "meaning": "daily rotation period",
+      "val": "86400",
+      "role": "given",
+      "colour": 1,
+      "part": "circle",
+      "unit": "s"
+    },
+    {
+      "id": "Ro",
+      "sym": "R_o",
+      "meaning": "earth orbit radius",
+      "val": "150000000000",
+      "role": "given",
+      "colour": 0,
+      "part": "circle",
+      "unit": "m"
+    },
+    {
+      "id": "Ty",
+      "sym": "T_y",
+      "meaning": "year period",
+      "val": "31536000",
+      "role": "given",
+      "colour": 1,
+      "part": "circle",
+      "unit": "s"
+    },
+    {
+      "id": "g",
+      "sym": "g",
+      "meaning": "gravity reference",
+      "val": "9.8",
+      "role": "given",
+      "colour": 2,
+      "part": "axes",
+      "unit": "m/s²"
+    },
+    {
+      "id": "theta",
+      "sym": "θ",
+      "meaning": "latitude",
+      "val": "θ",
+      "role": "given",
+      "colour": 3,
+      "part": "points",
+      "unit": "rad"
+    },
+    {
+      "id": "ae",
+      "sym": "a_E",
+      "meaning": "equatorial centripetal acceleration",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-1",
+      "unit": "m/s²"
+    },
+    {
+      "id": "as",
+      "sym": "a_S",
+      "meaning": "earth orbital acceleration",
+      "val": "",
+      "role": "find",
+      "colour": 4,
+      "part": "vector-3",
+      "unit": "m/s²"
+    }
+  ],
+  "given_lines": [
+    "[[vector-1|Equator]] turns once per day.",
+    "[[vector-3|Earth orbit]] completes each year."
+  ],
+  "find_lines": [
+    "Compare [[vector-1|spin]] and [[vector-3|orbit]] accelerations."
+  ],
+  "steps": [
+    {
+      "kind": "work",
+      "title": "Equator",
+      "goal": "evaluate 4π²R_E/T_d² and its ratio to 9.8",
+      "variables": [
+        "Re",
+        "Td",
+        "g"
+      ],
+      "gives": [
+        {
+          "sym": "a_E",
+          "meaning": "equator acceleration magnitude",
+          "val": "0.0338464",
+          "colour": 4
+        }
+      ]
+    },
+    {
+      "kind": "derive",
+      "title": "Latitude",
+      "chain": [
+        {
+          "eq": "r=R_E\\cos\\theta"
+        },
+        {
+          "eq": "a_{axis}=\\frac{4\\pi^{2}R_E\\cos\\theta}{T_d^{2}}",
+          "op": "substitute"
+        },
+        {
+          "eq": "a_{rad}=a_{axis}\\cos\\theta",
+          "op": "project"
+        },
+        {
+          "eq": "a_{rad}=a_E\\cos^{2}\\theta",
+          "op": "simplify"
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "title": "Annual orbit",
+      "goal": "evaluate 4π²R_o/T_y² and divide by g=9.8",
+      "variables": [
+        "Ro",
+        "Ty",
+        "g"
+      ],
+      "gives": [
+        {
+          "sym": "a_S",
+          "meaning": "sunward orbital acceleration",
+          "val": "0.0059544",
+          "colour": 4
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "text": "Equator ≈0.03385 m/s² (0.00345 g), toward Earth's axis. At latitude θ: |a|≈0.03385 cosθ m/s², with Earth-centre radial component ≈0.03385 cos²θ. Annual sunward a≈0.00595 m/s² (0.000608 g)."
+  }
+}
