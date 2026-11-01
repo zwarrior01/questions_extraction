@@ -38,6 +38,7 @@ function renderScene(){const s=current();$('#pin').classList.toggle('compact',!!
  $('#stages').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',i===index?'step':'false');});
  const active=$('#stages [aria-current=step]');$('#stages').scrollLeft=Math.max(0,active.offsetLeft-$('#stages').offsetLeft-15);
  $('#prev').disabled=index===0;$('#next').textContent=index===lesson.scenes.length-1?'Next example →':'Next scene →';
+ $('#endnext').hidden=index!==lesson.scenes.length-1;
  $('#claim').innerHTML=s.claim?`<div class="claim"><strong>${E(s.claim.label)}</strong><span class="verdict pending">Test the claim →</span></div>`:'';
  $('#matching').innerHTML=s.match?`<div class="match-pair"><strong>Column I (${s.match.left})</strong><span id="match-result">θ = ?</span></div>`:'';
  $('#status').textContent='';renderFrame();
@@ -79,7 +80,7 @@ function play(){if(playing){stop();return;}if(matchMedia('(prefers-reduced-motio
  const duration=current().math?Math.max(3,F.families[current().math.tool].animate.end(current().math.params)):3;
  const tick=now=>{if(!playing)return;progress=Math.min(1,progress+(now-last)/(1000*duration));last=now;renderFrame();if(progress===1){stop();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);
 }
-$('#scrub').oninput=e=>{stop();progress=+e.target.value/100;renderFrame();};$('#play').onclick=play;$('#finish').onclick=()=>{stop();progress=1;renderFrame();};$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>{if(index<lesson.scenes.length-1)go(index+1);else location.hash=lessons[(lessons.indexOf(lesson)+1)%lessons.length].id;};
+$('#scrub').oninput=e=>{stop();progress=+e.target.value/100;renderFrame();};$('#play').onclick=play;$('#finish').onclick=()=>{stop();progress=1;renderFrame();};$('#prev').onclick=()=>go(index-1);$('#endnext').onclick=()=>{location.hash=lessons[(lessons.indexOf(lesson)+1)%lessons.length].id;};$('#next').onclick=()=>{if(index<lesson.scenes.length-1)go(index+1);else location.hash=lessons[(lessons.indexOf(lesson)+1)%lessons.length].id;};
 document.addEventListener('click',e=>{const text=e.target.closest('[data-link]'),fig=e.target.closest('#diagram [data-quantity]'),math=e.target.closest('#math [data-q]');if(text)link(text.dataset.link,false);else if(fig)link(fig.dataset.quantity,true);else if(math)link(math.dataset.q,false);});
 $('#diagram').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.quantity){e.preventDefault();link(e.target.dataset.quantity,true);}});
 $('#example-list').innerHTML=lessons.map(l=>`<a href="#${l.id}"><small>${E(l.family)} · ${l.question.number}</small>${E(l.title)}</a>`).join('');
