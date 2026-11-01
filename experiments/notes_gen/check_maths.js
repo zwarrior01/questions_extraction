@@ -671,6 +671,12 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     ok(F.validate('formula_sub', { tokens: ['x'], vars: [{ sym: 'y', val: '1' }] }).length > 0, 'formula_sub: an unused var is rejected');
     ok(F.validate('formula_sub', { tokens: ['x'], vars: [{ sym: 'x', val: 'abc' }] }).length > 0, 'formula_sub: a bad value is rejected');
     ok(F.validate('formula_sub', { tokens: ['x', '+', '1'], vars: [{ sym: 'x', val: '2' }, { sym: 'x', val: '3' }] }).length > 0, 'formula_sub: a symbol listed twice is rejected');
+    // powers and constants: V = π r² h
+    const cyl = { lhs: 'V', tokens: ['π', 'r^2', 'h'], vars: [{ sym: 'π', val: 'π' }, { sym: 'r', val: '2' }, { sym: 'h', val: '3' }] };
+    ok(F.validate('formula_sub', cyl).length === 0, 'formula_sub: power and π validate: ' + F.validate('formula_sub', cyl));
+    frames('formula_sub', cyl, 4, 'formula_sub cylinder');
+    ok(F.validate('formula_sub', { tokens: ['r^2'], vars: [{ sym: 'q', val: '2' }] }).length > 0, 'formula_sub: a power of an unknown symbol is rejected');
+    ok(texts(F.render('formula_sub', Object.assign({}, cyl, { at: 9 }), { id: 't' })).includes('>(</text>'), 'formula_sub: a value with a power is bracketed');
 }
 
 // calc_lines: a calculation worked line by line; every line must keep the value of the first (exact rationals)
@@ -678,6 +684,9 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     const good = [{ lhs: 'A·B', lines: ['1×1 + 1×(−1)', '1 − 1', '0'] }, { lhs: 'R₂', unit: 'm', lines: ['50 × 1/(1/2)', '50 × 2', '100'] },
         { lines: ['(3/4) + (1/4)', '4/4', '1'] }, { lines: ['2.5 × 60', '150'] }, { lines: ['−3 × (−4)', '12'] }, { lines: ['(1)(−1) + 2', '1'] }];
     good.forEach((c, i) => { ok(F.validate('calc_lines', c).length === 0, `calc_lines good case ${i} validates: ${F.validate('calc_lines', c)}`); frames('calc_lines', c, 4 + 1.2 * c.lines.length, `calc_lines ${i}`); });
+    const pi = [{ lhs: 'V', unit: 'm³', lines: ['π × 2^2 × 3', 'π × 4 × 3', '12π'] }, { lines: ['(1/3) × π × 3^2 × 2', '6π'] }, { lines: ['(2π)^2', '4π^2'] }];
+    pi.forEach((c, i) => { ok(F.validate('calc_lines', c).length === 0, `calc_lines π/power case ${i} validates: ${F.validate('calc_lines', c)}`); frames('calc_lines', c, 6, `calc_lines pi ${i}`); });
+    [{ lines: ['π × 2', '2'] }, { lines: ['π + 1', '1'] }, { lines: ['2^5', '32'] }, { lines: ['π × 2^2', '2π'] }].forEach((c, i) => ok(F.validate('calc_lines', c).length > 0, `calc_lines π/power bad case ${i} is refused`));
     const bad = [{ lines: ['1+1', '3'] }, { lines: ['1/0', '1'] }, { lines: ['2x', '2'] }, { lines: ['1'] }, { lines: ['(1+1', '2'] }, { lines: ['2×(−1)', '2'] }];
     bad.forEach((c, i) => ok(F.validate('calc_lines', c).length > 0, `calc_lines bad case ${i} is refused`));
     ok(F.families.calc_lines.animate.scroll === true, 'calc_lines: keeps scroll animation');

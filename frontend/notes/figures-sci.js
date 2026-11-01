@@ -1137,11 +1137,13 @@
     function formulaPlan(p) {
         const vars = p.vars.map((v, i) => ({ sym: String(v.sym), val: String(v.val), c: v.c != null ? v.c : i % FCOL.length }));
         const by = {}; vars.forEach(v => { by[v.sym] = v; });
-        const toks = p.tokens.map(t => (by[t] ? { sym: by[t] } : { op: String(t) }));
+        const toks = p.tokens.map(t => { const m = /^(.+)\^([2-4])$/.exec(String(t)); return by[t] ? { sym: by[t] } : m && by[m[1]] ? { sym: by[m[1]], pow: m[2] } : { op: String(t) }; });
         return { vars, toks, lhs: p.lhs == null ? '' : String(p.lhs) };
     }
-    const symNode = (sym, color) => { const m = /^([A-Za-zα-ωΑ-Ω]+)_(\w+)$/.exec(sym); return m ? R.sub(R.t(m[1], { color }), R.t(m[2], { color }), { color }) : R.t(sym, { color }); };
-    const valNode = (val, color) => (/^[-−]/.test(val) ? R.row([R.t('(', { color }), R.exact(val, { color }), R.t(')', { color })]) : R.exact(val, { color }));
+    const symBase = (sym, color) => { const m = /^([A-Za-zα-ωΑ-Ω]+)_(\w+)$/.exec(sym); return m ? R.sub(R.t(m[1], { color }), R.t(m[2], { color }), { color }) : R.t(sym, { color }); };
+    const symNode = (sym, color, pow) => (pow ? R.sup(symBase(sym, color), R.t(pow, { color }), { color }) : symBase(sym, color));
+    const valBase = (val, color) => (/π/.test(val) ? R.t(val, { color }) : R.exact(val, { color }));
+    const valNode = (val, color, pow) => { const br = pow || /^[-−]/.test(val), b = br ? R.row([R.t('(', { color }), valBase(val, color), R.t(')', { color })]) : valBase(val, color); return pow ? R.sup(b, R.t(pow, { color }), { color }) : b; };
     const FSZ = 26;
     function formulaRows(plan) {
         const mk = second => {
@@ -1152,7 +1154,7 @@
                 if (t.sym) {
                     if (prevSym) nodes.push(second ? R.row([R.gap(0.2), R.t('×', { color: C.pencil }), R.gap(0.2)]) : R.gap(0.1));
                     marks.push({ i, at: nodes.length });
-                    nodes.push(second ? valNode(t.sym.val, FCOL[t.sym.c]) : symNode(t.sym.sym, FCOL[t.sym.c]));
+                    nodes.push(second ? valNode(t.sym.val, FCOL[t.sym.c], t.pow) : symNode(t.sym.sym, FCOL[t.sym.c], t.pow));
                     prevSym = true;
                 } else {
                     nodes.push(R.gap(0.3), R.t(t.op, { color: C.ink }), R.gap(0.3)); prevSym = false;
@@ -1169,7 +1171,7 @@
         subjects: ['Maths', 'Physics', 'Chemistry'],
         params: {
             lhs: { type: 'string', desc: 'left side, e.g. "A·B", "v", "F"' },
-            tokens: { type: 'array', required: true, desc: 'the right side in order; a symbol that is in vars, or an operator such as "+", "−", "×", "/". Two symbols side by side are a product' },
+            tokens: { type: 'array', required: true, desc: 'the right side in order; a symbol that is in vars ("r", or "r^2" for a power 2 to 4), or an operator such as "+", "−", "×", "/". Two symbols side by side are a product. A constant such as π is a var too: {sym:"π", val:"π"}' },
             vars: { type: 'array', required: true, desc: 'each symbol with its value: {sym:"A_x", val:"1"}; "_" makes a subscript; a value may be -sqrt2/2, 3/4 or 2.5; negative values go in brackets. Optional c picks the colour (0 blue, 1 amber, 2 purple, 3 red, 4 green)' },
             title: { type: 'string', desc: 'a short heading, e.g. "Scalar product from components"' },
             at: { type: 'number', min: 0, desc: 'Play time, s' }
@@ -1183,18 +1185,19 @@
             p.vars.forEach(v => {
                 if (!v || typeof v.sym !== 'string' || !/^[A-Za-zα-ωΑ-Ω]+(?:_\w+)?$/.test(v.sym)) e.push('each var needs a sym like "v", "A_x" or "θ"');
                 else if (typeof v.val !== 'string' && typeof v.val !== 'number') e.push(`${v.sym} needs a val`);
-                else if (!/^[-−]?(?:sqrt\d+|√\d+|[0-9.]+)(?:\^-?\d+)?(?:\/(?:sqrt\d+|√\d+|[0-9.]+))?$/.test(String(v.val).replace(/\s+/g, ''))) e.push(`${v.sym}: val "${v.val}" is not a number, fraction or root`);
+                else if (!/^[-−]?(?:sqrt\d+|√\d+|[0-9.]+)(?:\^-?\d+)?(?:\/(?:sqrt\d+|√\d+|[0-9.]+))?$|^\d*(?:\.\d+)?π$/.test(String(v.val).replace(/\s+/g, ''))) e.push(`${v.sym}: val "${v.val}" is not a number, fraction or root`);
                 if (v && v.c != null && !(v.c >= 0 && v.c <= 4)) e.push('c must be 0 to 4');
             });
             if (!e.length) {
                 const names = new Set(p.vars.map(v => v.sym));
                 if (names.size !== p.vars.length) e.push('a symbol is listed twice');
-                if (!p.tokens.some(t => names.has(t))) e.push('no token is one of the vars');
-                p.vars.forEach(v => { if (!p.tokens.includes(v.sym)) e.push(`${v.sym} is never used in tokens`); });
+                const base = t => String(t).replace(/\^[2-4]$/, '');
+                if (!p.tokens.some(t => names.has(base(t)))) e.push('no token is one of the vars');
+                p.vars.forEach(v => { if (!p.tokens.some(t => base(t) === v.sym)) e.push(`${v.sym} is never used in tokens`); });
             }
             return e;
         },
-        animate: { param: 'at', end: p => 1.2 + p.tokens.filter(t => p.vars.some(v => v.sym === t)).length * 0.5 + 0.6, label: 't', scroll: true },
+        animate: { param: 'at', end: p => 1.2 + p.tokens.filter(t => p.vars.some(v => v.sym === String(t).replace(/\^[2-4]$/, ''))).length * 0.5 + 0.6, label: 't', scroll: true },
         compute(p) { const pl = formulaPlan(p); return { symbols: pl.vars.length, values: pl.vars.map(v => v.sym + '=' + v.val) }; },
         readout(p) { return p.vars.map(v => [v.sym, String(v.val), 'good']); },
         render(p, id, label) {
@@ -1228,9 +1231,12 @@
     // A calculation written the way it is on paper: each line is the line above, worked one step further, and its value never
     // changes. Every line is evaluated exactly (BigInt fractions) when the tool is validated, so a line that changed the answer is refused.
     const gcdB = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a || 1n; };
-    const qMake = (n, d) => { if (d === 0n) throw new Error('division by zero'); if (d < 0n) { n = -n; d = -d; } const g = gcdB(n, d); return { n: n / g, d: d / g }; };
-    const qAdd = (a, b) => qMake(a.n * b.d + b.n * a.d, a.d * b.d), qMul = (a, b) => qMake(a.n * b.n, a.d * b.d);
-    const qNeg = a => ({ n: -a.n, d: a.d }), qInv = a => qMake(a.d, a.n);
+    // a value is a rational times a power of π: { n, d, p } = n/d · π^p, so 12π and 4π/3 are exact and π is never rounded
+    const qMake = (n, d, p) => { if (d === 0n) throw new Error('division by zero'); if (d < 0n) { n = -n; d = -d; } const g = gcdB(n, d); return { n: n / g, d: d / g, p: n === 0n ? 0 : (p || 0) }; };
+    const qAdd = (a, b) => { if (a.n !== 0n && b.n !== 0n && a.p !== b.p) throw new Error('a term with π and a term without π cannot be added into one number'); return qMake(a.n * b.d + b.n * a.d, a.d * b.d, a.n === 0n ? b.p : a.p); };
+    const qMul = (a, b) => qMake(a.n * b.n, a.d * b.d, a.p + b.p);
+    const qNeg = a => ({ n: -a.n, d: a.d, p: a.p }), qInv = a => qMake(a.d, a.n, -a.p);
+    const qPow = (a, k) => { let r = qMake(1n, 1n, 0); for (let i = 0; i < k; i++) r = qMul(r, a); return r; };
     function calcTokens(str) {
         const out = [], src = String(str).replace(/\s+/g, ' ').trim(); let i = 0;
         while (i < src.length) {
@@ -1238,11 +1244,12 @@
             if (c === ' ') { i++; continue; }
             const m = /^\d+(?:\.\d+)?/.exec(src.slice(i));
             if (m) { out.push({ k: 'num', v: m[0] }); i += m[0].length; continue; }
-            if ('+()/'.includes(c)) { out.push({ k: c }); i++; continue; }
+            if ('+()/^'.includes(c)) { out.push({ k: c }); i++; continue; }
+            if (c === 'π') { out.push({ k: 'pi' }); i++; continue; }
             if (c === '-' || c === '−') { out.push({ k: '-' }); i++; continue; }
             if (c === '×' || c === '*' || c === '·') { out.push({ k: '*' }); i++; continue; }
             if (c === '÷') { out.push({ k: '÷' }); i++; continue; }
-            throw new Error(`"${c}" is not allowed in a calc line (numbers, + − × ÷ / and brackets only)`);
+            throw new Error(`"${c}" is not allowed in a calc line (numbers, π, + − × ÷ / ^ and brackets only)`);
         }
         return out;
     }
@@ -1250,30 +1257,34 @@
     function calcParse(str) {
         const t = calcTokens(str); let i = 0;
         const peek = () => (i < t.length ? t[i].k : null);
-        const dec = v => { const [a, b = ''] = v.split('.'); return qMake(BigInt(a + b), 10n ** BigInt(b.length)); };
+        const dec = v => { const [a, b = ''] = v.split('.'); return qMake(BigInt(a + b), 10n ** BigInt(b.length), 0); };
         function expr() { let a = term(); const kids = [a];
             while (peek() === '+' || peek() === '-') { const op = t[i++].k; const b = term(); kids.push({ t: 'op', op }, b); a = { t: 'bin', op, a, b, val: op === '+' ? qAdd(a.val, b.val) : qAdd(a.val, qNeg(b.val)) }; }
             return kids.length === 1 ? kids[0] : { t: 'sum', kids, val: a.val }; }
         function term() { let a = unary(); const kids = [a];
-            while (peek() === '*' || peek() === '÷' || peek() === '(') {
-                const op = peek() === '(' ? 'imp' : t[i++].k, b = unary();
+            while (peek() === '*' || peek() === '÷' || peek() === '(' || peek() === 'pi') {
+                const op = peek() === '(' || peek() === 'pi' ? 'imp' : t[i++].k, b = unary();
                 kids.push({ t: 'op', op }, b); a = { t: 'bin', op, a, b, val: op === '÷' ? qMul(a.val, qInv(b.val)) : qMul(a.val, b.val) }; }
             return kids.length === 1 ? kids[0] : { t: 'prod', kids, val: a.val }; }
         function unary() { if (peek() === '-') { i++; const a = unary(); return { t: 'neg', a, val: qNeg(a.val) }; } return frac(); }
-        function frac() { const a = atom(); if (peek() === '/') { i++; const b = atom(); return { t: 'frac', a, b, val: qMul(a.val, qInv(b.val)) }; } return a; }
+        function pow() { const a = atom(); if (peek() !== '^') return a; i++; if (peek() !== 'num') throw new Error('^ needs a whole number after it, e.g. 2^2'); const v = t[i++].v; if (!/^[2-4]$/.test(v)) throw new Error('powers 2 to 4 only'); return { t: 'pow', a, e: v, val: qPow(a.val, +v) }; }
+        function frac() { const a = pow(); if (peek() === '/') { i++; const b = pow(); return { t: 'frac', a, b, val: qMul(a.val, qInv(b.val)) }; } return a; }
         function atom() {
             if (peek() === 'num') { const v = t[i++].v; return { t: 'num', v, val: dec(v) }; }
+            if (peek() === 'pi') { i++; return { t: 'pi', val: qMake(1n, 1n, 1) }; }
             if (peek() === '(') { i++; const e = expr(); if (peek() !== ')') throw new Error('a bracket is not closed'); i++; return { t: 'par', a: e, val: e.val }; }
             throw new Error(`unexpected ${peek() == null ? 'end of line' : '"' + peek() + '"'} in "${str}"`);
         }
         const e = expr(); if (i < t.length) throw new Error(`cannot read "${str}" after ${i} items`);
         return e;
     }
-    const qStr = q => (q.d === 1n ? q.n.toString() : q.n + '/' + q.d);
+    const qStr = q => (q.d === 1n ? q.n.toString() : q.n + '/' + q.d) + (q.p ? 'π' + (q.p === 1 ? '' : '^' + q.p) : '');
     function calcNode(n, o, top) {
         const col = o && o.color ? { color: o.color } : {};
         switch (n.t) {
             case 'num': return R.t(n.v, col);
+            case 'pi': return R.t('π', col);
+            case 'pow': { const b = ['num', 'pi', 'par'].includes(n.a.t) ? calcNode(n.a, o) : calcNode({ t: 'par', a: n.a, val: n.a.val }, o); return R.sup(b, R.t(n.e, col), col); }
             case 'neg': return R.row([R.minus(col), R.gap(0.08), calcNode(n.a, o)], col);
             case 'par': return top === 'frac' ? calcNode(n.a, o, 'in') : R.row([R.t('(', col), calcNode(n.a, o, 'in'), R.t(')', col)], col);
             case 'frac': return R.frac(calcNode(n.a, o, 'frac'), calcNode(n.b, o, 'frac'), col);
@@ -1299,7 +1310,7 @@
             if (!Array.isArray(p.lines) || p.lines.length < 2 || p.lines.length > 6) return ['lines must be a list of 2 to 6 lines'];
             try {
                 const vals = p.lines.map(l => calcParse(l).val);
-                const bad = vals.findIndex(v => v.n !== vals[0].n || v.d !== vals[0].d);
+                const bad = vals.findIndex(v => v.n !== vals[0].n || v.d !== vals[0].d || v.p !== vals[0].p);
                 if (bad > 0) return [`line ${bad + 1} ("${p.lines[bad]}") equals ${qStr(vals[bad])} but line 1 equals ${qStr(vals[0])}`];
             } catch (x) { return [x.message]; }
             return [];
