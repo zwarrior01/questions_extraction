@@ -120,7 +120,11 @@ h1 { margin: 0 0 10px; font: 700 clamp(22px, 5.4vw, 30px)/1.2 var(--font-head); 
 
 /* a maths tool (eqmotion, long division, figure tools): its picture stays pinned under the figure while it plays */
 .mq { position: relative; }
-.mq-pin { position: sticky; top: var(--read-top, 70px); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.mq-pin { position: sticky; top: var(--read-top, 70px); background: var(--paper); border-radius: 12px; padding: 4px 0; }
+/* the tools keep their drawing but take this page's look: no cream sheet behind them, and the page's maths type
+   instead of the notebook handwriting (the sheet is the first rect each tool draws) */
+.mq-art svg > rect:first-of-type[style*="FFF8DC"] { fill: transparent !important; }
+.mq-art svg[data-fig], .mq-art svg[data-fig] text, .mq-art svg[data-fig] tspan, .stage-fig svg[data-fig], .stage-fig svg[data-fig] text, .stage-fig svg[data-fig] tspan { font-family: 'KaTeX_Main', 'STIX Two Text', 'Times New Roman', serif !important; }
 .mq-art svg { display: block; width: 100%; height: auto; max-height: calc(100vh - var(--read-top, 70px) - 64px); margin: 0 auto; }
 .mq-cap { margin: 6px 4px 0; font-size: 13.5px; color: var(--muted); }
 .mq-err { color: var(--bad); margin: 0; }
