@@ -1,0 +1,412 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q027R",
+ "source": {
+  "source_key": "recipe:MIPL_Q027",
+  "authorship": "Expanded from a recipe by the cheap model; checked by the tools."
+ },
+ "meta": {
+  "title": "MIPL_Q027 (recipe)",
+  "chip": "Physics · Class 11 · recipe test",
+  "subject": "Physics",
+  "chapter": "Recipe test",
+  "class": 11
+ },
+ "question": {
+  "type": "numerical",
+  "stem": [
+   "If $|\\mathbf{A}| = 2$ and $|\\mathbf{B}| = 4$, then match the relations in column I with the angle $\\theta$ between $\\mathbf{A}$ and $\\mathbf{B}$ in column II. Column I (a) $\\mathbf{A}.\\mathbf{B} = 0$ (b) $\\mathbf{A}.\\mathbf{B} = +8$ (c) $\\mathbf{A}.\\mathbf{B} = 4$ (d) $\\mathbf{A}.\\mathbf{B} = -8$ (a) $\\theta = 0$ (b) $\\theta = 90^\\circ$ (c) $\\theta = 180^\\circ$ (d) $\\theta = 60^\\circ$"
+  ],
+  "answer": "(a)→(b), (b)→(a), (c)→(d), (d)→(c)"
+ },
+ "ask": "If $|\\mathbf{A}| = 2$ and $|\\mathbf{B}| = 4$, then match the relations in column I with the angle $\\theta$ between $\\mathbf{A}$ and $\\mathbf{B}$ in column II. Column I (a) $\\mathbf{A}.\\mathbf{B} = 0$ (b) $\\mathbf{A}.\\mathbf{B} = +8$ (c) $\\mathbf{A}.\\mathbf{B} = 4$ (d) $\\mathbf{A}.\\mathbf{B} = -8$ (a) $\\theta = 0$ (b) $\\theta = 90^\\circ$ (c) $\\theta = 180^\\circ$ (d) $\\theta = 60^\\circ$",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|A]]=2; [[vector-2|B]]=4."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Match each dot product to [[axes|angle θ]]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Relate angle and product",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "A·B/cosθ",
+       "tokens": [
+        "A",
+        "×",
+        "B"
+       ],
+       "vars": [
+        {
+         "sym": "A",
+         "val": "2",
+         "c": 0
+        },
+        {
+         "sym": "B",
+         "val": "4",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "A·B/cosθ",
+       "unit": "",
+       "lines": [
+        "2×4",
+        "8"
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "(a) → (b)",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|A·B=0 gives θ=90°]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Cosine must vanish."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "name": "A",
+       "label": "A",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2,
+        0
+       ],
+       "color": "v"
+      },
+      {
+       "name": "B",
+       "label": "B",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2.4492935982947064e-16,
+        4
+       ],
+       "color": "amber"
+      }
+     ],
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": 0,
+       "to": 90,
+       "r": 34,
+       "label": "90°"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "(b) → (a)",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|A·B=8 gives θ=0°]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Cosine equals one."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "name": "A",
+       "label": "A",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2,
+        0
+       ],
+       "color": "v"
+      },
+      {
+       "name": "B",
+       "label": "B",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        4,
+        0
+       ],
+       "color": "amber"
+      }
+     ],
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": 0,
+       "to": 0,
+       "r": 34,
+       "label": "0°"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "(c) → (d)",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|A·B=4 gives θ=60°]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Cosine equals one half."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "name": "A",
+       "label": "A",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2,
+        0
+       ],
+       "color": "v"
+      },
+      {
+       "name": "B",
+       "label": "B",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2.0000000000000004,
+        3.4641016151377544
+       ],
+       "color": "amber"
+      }
+     ],
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": 0,
+       "to": 60,
+       "r": 34,
+       "label": "60°"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "title": "(d) → (c)",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[vector-1|A·B=−8 gives θ=180°]] $\\textcolor{#1E7B4E}{\\checkmark}$",
+       "Cosine equals negative one."
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "vectors": [
+      {
+       "name": "A",
+       "label": "A",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2,
+        0
+       ],
+       "color": "v"
+      },
+      {
+       "name": "B",
+       "label": "B",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        -4,
+        4.898587196589413e-16
+       ],
+       "color": "amber"
+      }
+     ],
+     "arcs": [
+      {
+       "at": [
+        0,
+        0
+       ],
+       "from": 0,
+       "to": 180,
+       "r": 34,
+       "label": "180°"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "text": "(a)→(b), (b)→(a), (c)→(d), (d)→(c)"
+ },
+ "plan": "",
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "name": "A",
+     "label": "A",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      2,
+      0
+     ],
+     "color": "v"
+    },
+    {
+     "name": "B",
+     "label": "B",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      2.4492935982947064e-16,
+      4
+     ],
+     "color": "amber"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 5,
+    "y": 4,
+    "xl": "X",
+    "yl": "Y"
+   },
+   "arcs": [
+    {
+     "at": [
+      0,
+      0
+     ],
+     "from": 0,
+     "to": 90,
+     "r": 34,
+     "label": "θ"
+    }
+   ]
+  },
+  "caption": "Dot product measures the cosine of the angle."
+ },
+ "computed": {
+  "built_by": "recipe-expander",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ },
+ "legend": [
+  {
+   "part": "vector-1",
+   "label": "A",
+   "colour": "#2F5BB7"
+  },
+  {
+   "part": "vector-2",
+   "label": "B",
+   "colour": "#B7791F"
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q024R",
+ "source": {
+  "source_key": "recipe:MIPL_Q024",
+  "authorship": "Expanded from a recipe by the cheap model; checked by the tools."
+ },
+ "meta": {
+  "title": "MIPL_Q024 (recipe)",
+  "chip": "Physics · Class 11 · recipe test",
+  "subject": "Physics",
+  "chapter": "Recipe test",
+  "class": 11
+ },
+ "question": {
+  "type": "numerical",
+  "stem": [
+   "A fighter plane is flying horizontally at an altitude of $1.5\\ \\mathrm{km}$ with speed $720\\ \\mathrm{km/h}$. At what angle of sight (w.r.t. horizontal) when the target is seen, should the pilot drop the bomb in order to attack the target?"
+  ],
+  "answer": "23.2°"
+ },
+ "ask": "A fighter plane is flying horizontally at an altitude of $1.5\\ \\mathrm{km}$ with speed $720\\ \\mathrm{km/h}$. At what angle of sight (w.r.t. horizontal) when the target is seen, should the pilot drop the bomb in order to attack the target?",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[points|Plane]] $\\textcolor{#2F5BB7}{h=1500\\,\\mathrm m}$.",
+       "[[vector-1|Speed]] $\\textcolor{#B7791F}{u=200\\,\\mathrm{m/s}}$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Angle of [[points|target sightline]] below horizontal?"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Free fall time",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "h=\\frac{1}{2}gt^{2}"
+        },
+        {
+         "eq": "t^{2}=\\frac{2h}{g}",
+         "op": "rearrange"
+        },
+        {
+         "eq": "t=\\sqrt{\\frac{2h}{g}}",
+         "op": "square root"
+        }
+       ]
+      },
+      "beats": 3
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "t",
+       "tokens": [
+        {
+         "sqrt": [
+          {
+           "frac": [
+            [
+             "2",
+             "×",
+             "h"
+            ],
+            [
+             "g"
+            ]
+           ]
+          }
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "h",
+         "val": "1500",
+         "c": 0
+        },
+        {
+         "sym": "g",
+         "val": "9.8",
+         "c": 2
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Lead distance",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "x",
+       "tokens": [
+        "u",
+        "×",
+        "t"
+       ],
+       "vars": [
+        {
+         "sym": "u",
+         "val": "200",
+         "c": 1
+        },
+        {
+         "sym": "t",
+         "val": "17.5",
+         "c": 2
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "x",
+       "unit": "m",
+       "lines": [
+        "200×17.5",
+        "3500"
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Angle of depression",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "\\tan\\phi",
+       "tokens": [
+        {
+         "frac": [
+          [
+           "h"
+          ],
+          [
+           "x"
+          ]
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "h",
+         "val": "1500",
+         "c": 0
+        },
+        {
+         "sym": "x",
+         "val": "3500",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "derive_steps",
+      "params": {
+       "lines": [
+        {
+         "eq": "\\phi=\\tan^{-1}\\left(\\frac{1500}{3500}\\right)"
+        },
+        {
+         "eq": "\\phi=\\tan^{-1}\\left(\\frac{3}{7}\\right)",
+         "op": "simplify"
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "\\phi",
+       "unit": "^\\circ",
+       "lines": [
+        "23.19859051364818",
+        "23.19859051364818"
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "23.2°"
+ },
+ "plan": "",
+ "figure": {
+  "fig": "vector_diagram",
+  "params": {
+   "vectors": [
+    {
+     "name": "plane",
+     "label": "plane",
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      1.2,
+      3
+     ],
+     "color": "v"
+    }
+   ],
+   "values": false,
+   "axes": {
+    "at": [
+     0,
+     0
+    ],
+    "x": 8,
+    "y": 4,
+    "xl": "x",
+    "yl": "y"
+   },
+   "points": [
+    {
+     "id": "P",
+     "at": [
+      0,
+      3
+     ],
+     "label": "Plane P",
+     "pos": "nw"
+    },
+    {
+     "id": "T",
+     "at": [
+      7,
+      0
+     ],
+     "label": "Target T",
+     "pos": "se"
+    }
+   ],
+   "lines": [
+    {
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      7,
+      0
+     ],
+     "dashed": true,
+     "color": "amber"
+    },
+    {
+     "from": [
+      0,
+      3
+     ],
+     "to": [
+      7,
+      3
+     ],
+     "dashed": true,
+     "color": "ink"
+    },
+    {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "dashed": true,
+     "color": "v"
+    }
+   ],
+   "curves": [
+    {
+     "points": [
+      [
+       0,
+       3
+      ],
+      [
+       1.75,
+       2.8125
+      ],
+      [
+       3.5,
+       2.25
+      ],
+      [
+       5.25,
+       1.3125
+      ],
+      [
+       7,
+       0
+      ]
+     ],
+     "color": "v"
+    }
+   ],
+   "arcs": [
+    {
+     "at": [
+      0,
+      3
+     ],
+     "from": -23.2,
+     "to": 0,
+     "r": 36,
+     "label": "φ"
+    }
+   ],
+   "texts": [
+    {
+     "at": [
+      0.3,
+      1.5
+     ],
+     "text": "h = 1.5 km",
+     "color": "v"
+    },
+    {
+     "at": [
+      3,
+      -0.4
+     ],
+     "text": "x ≈ 3.5 km",
+     "color": "amber"
+    }
+   ]
+  },
+  "caption": "The sightline angles down towards the impact point."
+ },
+ "computed": {
+  "built_by": "recipe-expander",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ },
+ "legend": [
+  {
+   "part": "points",
+   "label": "h",
+   "colour": "#2F5BB7"
+  },
+  {
+   "part": "vector-1",
+   "label": "u",
+   "colour": "#B7791F"
+  },
+  {
+   "part": "curves",
+   "label": "g",
+   "colour": "#7A4FB0"
+  },
+  {
+   "part": "curves",
+   "label": "t",
+   "colour": "#7A4FB0"
+  },
+  {
+   "part": "points",
+   "label": "x",
+   "colour": "#B7791F"
+  },
+  {
+   "part": "points",
+   "label": "φ",
+   "colour": "#1E7B4E"
+  }
+ ]
+}

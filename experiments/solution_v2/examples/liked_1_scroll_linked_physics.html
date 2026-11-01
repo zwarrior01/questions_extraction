@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>SadhanaPath | Scroll-linked Physics</title>
+<style>
+:root{--bg:#f4f7fc;--paper:#fff;--ink:#142440;--muted:#64748b;--edge:#dce5f0;--blue:#2c5be6;--teal:#079a88;--coral:#e86a40;--violet:#8c5ade}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--bg);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+#sd-lesson{margin:auto;max-width:1100px;overflow:hidden;border-radius:18px;border:1px solid var(--edge);background:var(--paper);box-shadow:0 12px 35px #28466912}
+#sd-lesson button{font:inherit;cursor:pointer}#sd-lesson .head{padding:18px 18px 14px;border-bottom:1px solid var(--edge)}#sd-lesson .eyebrow{font-size:10px;font-weight:900;letter-spacing:.09em;color:#6e80a0}
+#sd-lesson .brand{font-size:19px;font-weight:900;letter-spacing:-.04em;margin:2px 0 10px}#sd-lesson .tabs{display:flex;gap:8px}
+#sd-lesson .tab{flex:1;border:1px solid var(--edge);background:#fff;padding:11px 9px;color:#4b6181;font-weight:800;border-radius:11px;font-size:12px}
+#sd-lesson .tab[aria-selected=true]{background:#e9efff;border-color:#9cafed;color:#244fb9}
+#sd-lesson .problem{padding:13px 18px 12px;border-bottom:1px solid var(--edge)}#sd-lesson .problem b{display:block;font-size:16px;letter-spacing:-.03em;margin-bottom:5px}
+#sd-lesson .problem p{font-size:12px;line-height:1.65;margin:0;color:#586c84}
+#sd-lesson .workbench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+#sd-lesson .visual{background:#f4f8ff;border-right:1px solid var(--edge);min-width:0}
+#sd-lesson .art-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 0;font-weight:800;font-size:12px;color:#38506f}
+#sd-lesson .stepbadge{border-radius:99px;background:white;border:1px solid #d7e4f5;padding:4px 9px;font-size:10px;white-space:nowrap}
+#sd-lesson svg{width:100%;height:auto;display:block;max-height:360px;touch-action:pan-y}
+#sd-lesson svg [data-key]{cursor:pointer;transition:opacity .2s,filter .2s}#sd-lesson svg [data-key].dim{opacity:.31}#sd-lesson svg [data-key].lit{opacity:1;filter:drop-shadow(0 0 5px #f4b34290)}
+#sd-lesson svg [data-key].lit .stroke{stroke-width:5}
+#sd-lesson .legend{padding:0 12px 11px;display:flex;flex-wrap:wrap;gap:6px}
+#sd-lesson .chip{border-radius:99px;border:1px solid #dce4ee;background:white;color:#485d79;padding:5px 8px;font-size:10px;font-weight:800}
+#sd-lesson .chip.on{background:#e3ecff;border-color:#91ade9;color:#264eb3}
+#sd-lesson .sliders{border-top:1px solid #dce5f0;padding:9px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#sd-lesson .slider-line{display:flex;justify-content:space-between;gap:5px;font-size:11px;font-weight:800}
+#sd-lesson input[type=range]{width:100%;accent-color:#315bdc;min-width:0}
+#sd-lesson .story-wrap{min-width:0;display:flex;flex-direction:column}
+#sd-lesson .story-head{padding:11px 14px;border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;gap:7px;align-items:center;font-size:11px;font-weight:800}
+#sd-lesson .story-head span:last-child{color:#5674b2;font-size:10px}
+#sd-lesson .story{height:460px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scroll-behavior:auto;position:relative}
+#sd-lesson .scene{scroll-snap-align:start;min-height:460px;padding:28px 23px 17px;border-bottom:1px solid #e9eff7;display:flex;flex-direction:column;justify-content:center}
+#sd-lesson .seq{font-weight:900;font-size:10px;letter-spacing:.1em;color:#7488a7}
+#sd-lesson .scene h3{font-size:24px;line-height:1.17;letter-spacing:-.05em;margin:13px 0}
+#sd-lesson .scene p{font-size:14px;line-height:1.8;color:#42536b;margin:0 0 12px}
+#sd-lesson .term{display:inline;border:none;padding:1px 4px;border-radius:5px;background:#e8effe;color:#2151c0;font-weight:850;line-height:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+#sd-lesson .term.lit{background:#c8dcff;box-shadow:0 0 0 2px #c8dcff}
+#sd-lesson .eq{font-size:18px;font-weight:850;line-height:1.6;letter-spacing:-.02em;color:#224da7;background:#ebf2ff;border:1px solid #d6e4fa;padding:13px 12px;border-radius:12px;margin:8px 0}
+#sd-lesson .hint{font-size:12px;color:#71819b;line-height:1.6;margin-top:12px}
+#sd-lesson .mini-result{display:block;background:#e9f8f3;border:1px solid #c1ebdb;color:#116e5d;border-radius:12px;padding:12px;margin-top:10px;font-weight:750}
+#sd-lesson .controls{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:6px;border-top:1px solid var(--edge)}
+#sd-lesson .nav{background:white;border:1px solid var(--edge);border-radius:9px;padding:8px 12px;color:#355275;font-weight:800;font-size:12px}
+#sd-lesson .nav:disabled{opacity:.35}#sd-lesson .nav.primary{background:#285adf;border-color:#285adf;color:white}#sd-lesson .range-info{font-size:11px;color:#607591;font-weight:800}
+@media(max-width:690px){body{padding:0;background:white}#sd-lesson{border:0;box-shadow:none;border-radius:0}#sd-lesson .workbench{display:block}#sd-lesson .visual{border-right:0;border-bottom:1px solid var(--edge)}#sd-lesson .visual svg{max-height:265px}#sd-lesson .story{height:324px}#sd-lesson .scene{min-height:324px;padding:14px 16px 11px}#sd-lesson .scene h3{font-size:20px;margin:8px 0}#sd-lesson .scene p{font-size:12px;line-height:1.65;margin-bottom:7px}#sd-lesson .eq{font-size:15px;padding:8px;margin:5px 0}#sd-lesson .hint{font-size:10px;margin-top:6px}#sd-lesson .head{padding:13px}#sd-lesson .problem{padding:9px 13px}#sd-lesson .sliders{padding:6px 12px}#sd-lesson .art-head{padding:7px 11px 0}#sd-lesson .legend{padding:0 10px 7px}}
+</style></head><body>
+<div id="sd-lesson">
+ <header class="head"><div class="eyebrow">SADHANAPATH · LINKED VISUAL SOLUTIONS</div><div class="brand">Scroll the explanation. Watch the physics respond.</div><div class="tabs" role="tablist"><button class="tab" aria-selected="true" data-problem="incline">5.41 · Friction on incline</button><button class="tab" aria-selected="false" data-problem="ellipse">5.38 · Elliptical motion</button></div></header>
+ <div class="problem"><b id="sd-problem-name"></b><p id="sd-problem-prompt"></p></div>
+ <div class="workbench">
+   <section class="visual"><div class="art-head"><span id="sd-art-label">LIVE FREE-BODY DIAGRAM</span><span class="stepbadge" id="sd-art-step">01 / 09</span></div><svg id="sd-drawing" viewBox="0 0 600 365" aria-label="Interactive diagram linked to solution steps"></svg><div class="legend" id="sd-legend"></div><div class="sliders" id="sd-sliders"></div></section>
+   <section class="story-wrap"><div class="story-head"><span>SCROLL THE EXPLANATION ↓</span><span>Tap highlighted terms ↔ diagram</span></div><div class="story" id="sd-story"></div><div class="controls"><button id="sd-prev" class="nav">← Previous</button><span class="range-info" id="sd-progress">1 / 9</span><button id="sd-next" class="nav primary">Next step →</button></div></section>
+ </div>
+</div>
+<script>
+(()=>{
+ const root=document.querySelector('#sd-lesson');if(root.dataset.ready)return;root.dataset.ready='yes';
+ const $=s=>root.querySelector(s), $$=s=>Array.from(root.querySelectorAll(s));
+ let current='incline',stage=0,focusTerm='',alpha=35,mu=.4,phase=.7,anim=null,locked=false;
+ const mass=5,g=9.8,accel=2,A=4,B=2.5,omega=1.4,ellmass=1.2;
+ const tr=(key,label)=>`<button class="term" data-key="${key}" title="Highlight ${label} in diagram">${label}</button>`;
+ const solutions={
+ incline:{name:'Exemplar 5.41 — the full 4-part inclined-plane problem',prompt:'A box of mass m rests on a rough incline of coefficient μ. Derive (a) the angle when sliding starts, (b) the downhill resultant for α greater than that angle, (c) the upward applied force needed for rest or constant upward speed, and (d) the force required for upward acceleration a.',label:'LIVE FREE-BODY DIAGRAM',steps:[
+ {title:'1. Name the body and the slope',desc:`Our ${tr('mass','box of mass m')} lies on a plane inclined at ${tr('angle','angle α')}. Keep the axes parallel and perpendicular to the surface; this makes Newton’s laws much easier to apply.`,eq:'Choose + along the plane, upward.',keys:['mass','angle']},
+ {title:'2. Split the weight into two parts',desc:`The ${tr('weight','weight mg')} acts vertically downward. Relative to the slope, it has a ${tr('parallel','downhill component')} mg sin α and a perpendicular component mg cos α.`,eq:'W∥ = mg sin α     |     W⊥ = mg cos α',keys:['weight','parallel']},
+ {title:'3. Determine the contact forces',desc:`The plane pushes the block with a ${tr('normal','normal reaction N')}. Because the box does not accelerate through the surface, N balances mg cos α. The limiting ${tr('friction','friction')} is μN.`,eq:'N = mg cos α     |     fₘₐₓ = μmg cos α',keys:['normal','friction']},
+ {title:'4. Part (a): find the critical angle',desc:`At the instant the ${tr('mass','block')} is about to slide down, the ${tr('parallel','downhill weight component')} exactly equals the maximum ${tr('friction','uphill friction')}. Cancel mg from both sides.`,eq:'mg sin θ = μmg cos θ  ⇒  tan θ = μ',note:'Therefore θ = arctan(μ).',keys:['parallel','friction','angle']},
+ {title:'5. Part (b): after slipping begins',desc:`For α > θ, the ${tr('parallel','downhill pull')} wins. Kinetic ${tr('friction','friction')} acts uphill, opposing the actual downward motion. Subtract opposing forces along the plane.`,eq:'Fnet,down = mg(sin α − μ cos α)',note:'Here the problem uses the same coefficient μ in its friction model.',keys:['parallel','friction']},
+ {title:'6. Part (c): hold the box at rest',desc:`An external ${tr('push','upward force F')} can prevent sliding. At the smallest holding force, ${tr('friction','friction')} is already acting uphill at its limit, helping F balance gravity.`,eq:'Fmin,hold = mg(sin α − μ cos α)',note:'Static equilibrium permits a range of applied forces, not just one.',keys:['push','friction','parallel']},
+ {title:'7. Part (c): move upward steadily',desc:`Now the ${tr('mass','box')} travels up at constant speed. The ${tr('friction','friction arrow reverses')} and points downhill. The applied ${tr('push','force F')} must balance both gravity’s downhill component and friction.`,eq:'Fsteady,up = mg(sin α + μ cos α)',keys:['push','friction','parallel']},
+ {title:'8. Part (d): accelerate uphill',desc:`To increase upward speed, the ${tr('push','applied force')} must exceed the resistances by ma. Watch the ${tr('accel','acceleration arrow')} pointing uphill.`,eq:'F − mg sin α − μmg cos α = ma',note:'So F = ma + mg(sin α + μ cos α).',keys:['push','accel','friction']},
+ {title:'9. Check with actual numbers',desc:`Change α and μ using the sliders. All the quantities mapped to ${tr('weight','weight')}, ${tr('normal','normal force')}, ${tr('friction','friction')}, and ${tr('push','applied force')} update consistently.`,eq:'Fup = m[a + g(sin α + μ cos α)]',keys:['mass','weight','normal','friction','push','accel'],numeric:true}
+ ]},
+ ellipse:{name:'Exemplar 5.38 — ellipse, calculus and a central force',prompt:'A particle moves according to r(t) = A cos(ωt) î + B sin(ωt) ĵ. Prove that its path is an ellipse and derive the force vector F = −mω²r.',label:'POSITION, VELOCITY & FORCE',steps:[
+ {title:'1. Start with the moving position',desc:`The glowing ${tr('point','particle P')} is at x = A cos(ωt), y = B sin(ωt). The blue ${tr('position','position vector r')} runs from the origin O to P. Drag the phase slider to follow its path.`,eq:'r(t) = A cos(ωt) î + B sin(ωt) ĵ',keys:['point','position']},
+ {title:'2. Eliminate time',desc:`Divide the x coordinate by ${tr('axisA','A')} and y coordinate by ${tr('axisB','B')}. Squaring and adding eliminates ωt through sin² + cos² = 1.`,eq:'(x/A)² + (y/B)² = cos²(ωt) + sin²(ωt)',keys:['axisA','axisB','point']},
+ {title:'3. Recognize the shape',desc:`The result is an ${tr('path','ellipse')} centered at O. Its semi-axes are ${tr('axisA','A')} horizontally and ${tr('axisB','B')} vertically. A and B need not be equal.`,eq:'x²/A² + y²/B² = 1',keys:['path','axisA','axisB']},
+ {title:'4. Differentiate the position',desc:`Velocity is tangent to the ${tr('path','trajectory')}, not necessarily directed toward the origin. Watch the violet ${tr('velocity','tangent velocity arrow')} at the moving ${tr('point','point P')}.`,eq:'v = −Aω sin(ωt) î + Bω cos(ωt) ĵ',keys:['velocity','point']},
+ {title:'5. Differentiate once again',desc:`Acceleration is the derivative of the ${tr('velocity','velocity vector')}. Differentiating the sine and cosine terms again makes both components proportional to the negative ${tr('position','position vector')}.`,eq:'a = −Aω² cos(ωt) î − Bω² sin(ωt) ĵ',keys:['velocity','position','force']},
+ {title:'6. Connect the force to the geometry',desc:`Newton’s second law gives ${tr('force','F = ma')}. The orange ${tr('force','force arrow')} points from the particle back toward the center O at every location along the orbit.`,eq:'a = −ω²r    ⇒    F = −mω²r',keys:['force','position','point']},
+ {title:'7. Why this is not uniform circular motion',desc:`Even with constant ω, an ${tr('path','elliptical path')} has a changing distance from O. Since the ${tr('force','force magnitude')} is mω²|r|, the force is stronger farther from the center.`,eq:'|F| = mω²√(A²cos²(ωt) + B²sin²(ωt))',keys:['force','path','point'],numeric:true}
+ ]}
+ };
+ const arrows=`<defs><marker id="sd-tip-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c5be6"/></marker><marker id="sd-tip-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e86a40"/></marker><marker id="sd-tip-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#079a88"/></marker><marker id="sd-tip-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8c5ade"/></marker></defs>`;
+ const vec=(x,y,dx,dy,color,txt,tx,ty,key)=>`<g data-key="${key}"><path class="stroke" d="M${x.toFixed(1)} ${y.toFixed(1)}l${dx.toFixed(1)} ${dy.toFixed(1)}" stroke="${({blue:'#2c5be6',coral:'#e86a40',teal:'#079a88',violet:'#8c5ade'})[color]}" stroke-width="3.4" stroke-linecap="round" fill="none" marker-end="url(#sd-tip-${color})"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="15" font-weight="900" fill="${({blue:'#2c5be6',coral:'#e86a40',teal:'#079a88',violet:'#8c5ade'})[color]}">${txt}</text></g>`;
+ const rad=x=>x*Math.PI/180;
+ function drawIncline(){
+  const ang=rad(alpha),ex=96+355*Math.cos(ang),ey=310-355*Math.sin(ang),bx=96+208*Math.cos(ang)-32*Math.sin(ang),by=310-208*Math.sin(ang)-32*Math.cos(ang);
+  const upx=Math.cos(ang),upy=-Math.sin(ang),nx=-Math.sin(ang),ny=-Math.cos(ang),frDown=stage===6||stage>=7;
+  const W=mass*g,normal=W*Math.cos(ang),fr=mu*normal,critical=Math.atan(mu)*180/Math.PI;
+  const Fdown=W*Math.sin(ang)-fr,Fup=W*Math.sin(ang)+fr,Facc=Fup+mass*accel;
+  const forceCurrent=stage<5?0:stage===5?Fdown:stage===6?Fup:Facc;
+  const baseline=`<path d="M96 310L${ex.toFixed(1)} ${ey.toFixed(1)}L${ex.toFixed(1)} 310Z" fill="#dae7f9" stroke="none"/><path d="M96 310L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="#829bb9" stroke-width="6" stroke-linecap="round"/><path d="M78 310H570" stroke="#a7b7cb" stroke-width="2"/>`;
+  const angleMark=`<g data-key="angle"><path d="M145 310 A49 49 0 0 0 ${96+49*Math.cos(ang)} ${310-49*Math.sin(ang)}" fill="none" stroke="#8c5ade" stroke-width="3"/><text x="158" y="292" font-size="16" font-weight="900" fill="#8c5ade">α = ${alpha}°</text></g>`;
+  const block=`<g data-key="mass" transform="translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${-alpha})"><rect x="-46" y="-29" width="92" height="58" rx="9" fill="#3161d7" stroke="#1d46a5" stroke-width="2"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="900" fill="white">m</text></g>`;
+  let content= arrows+`<rect width="600" height="365" fill="#f4f8ff"/>${baseline}${angleMark}${block}`;
+  content+=vec(bx,by,0,85,'coral','mg',bx+8,by+90,'weight');
+  content+=vec(bx-9,by-3,nx*91,ny*91,'teal','N',bx+nx*103-15,by+ny*103,'normal');
+  if(stage>=1)content+=vec(bx,by, -upx*77,-upy*77,'coral','mg sin α',bx-upx*120-10,by-upy*90+10,'parallel');
+  if(stage>=2)content+=vec(bx+10,by+12,upx*(frDown?-70:72),upy*(frDown?-70:72),'violet','f',bx+(frDown?-upx*95:upx*95),by+(frDown?-upy*95:upy*95)+15,'friction');
+  if(stage>=5)content+=vec(bx+18,by-12,upx*130,upy*130,'blue','F',bx+upx*136+10,by+upy*136,'push');
+  if(stage>=7)content+=vec(bx+30,by-30,upx*90,upy*90,'teal','a',bx+upx*112+12,by+upy*112-14,'accel');
+  content+=`<rect x="12" y="13" width="210" height="41" rx="10" fill="white" stroke="#dbe6f4"/><text x="24" y="31" font-size="13" font-weight="850" fill="#3a5577">θcritical = ${critical.toFixed(1)}°</text><text x="24" y="46" font-size="12" fill="#66829e">α > θcrit: downhill tendency</text>`;
+  return content;
+ }
+ function drawEllipse(){
+  const cx=300,cy=184,rx=185,ry=116,x=cx+rx*Math.cos(phase),y=cy-ry*Math.sin(phase),vx=-rx*Math.sin(phase),vy=-ry*Math.cos(phase),mag=Math.hypot(vx,vy),vfac=69/mag;
+  const rReal=Math.hypot(A*Math.cos(phase),B*Math.sin(phase)),fmag=ellmass*omega*omega*rReal;
+  return arrows+`<rect width="600" height="365" fill="#f4f8ff"/><path d="M45 184H554M300 26V337" stroke="#afbed3" stroke-width="1.6" stroke-dasharray="4 6"/><text x="555" y="202" font-size="14" font-weight="850" fill="#667f9c">x</text><text x="311" y="25" font-size="14" font-weight="850" fill="#667f9c">y</text>
+   <g data-key="path"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#a0b2d3" stroke-width="3" stroke-dasharray="7 6"/></g>
+   <g data-key="axisA"><path d="M300 195H485" stroke="#2c5be6" stroke-width="3"/><text x="394" y="215" font-size="15" font-weight="850" fill="#2c5be6">A</text></g>
+   <g data-key="axisB"><path d="M290 184V68" stroke="#079a88" stroke-width="3"/><text x="271" y="118" font-size="15" font-weight="850" fill="#079a88">B</text></g>
+   <g data-key="position"><path class="stroke" d="M300 184L${x.toFixed(2)} ${y.toFixed(2)}" stroke="#2c5be6" stroke-width="3.8" fill="none" marker-end="url(#sd-tip-blue)"/><text x="${(cx+x)/2+9}" y="${(cy+y)/2-9}" fill="#2454ce" font-size="17" font-weight="900">r</text></g>
+   <g data-key="point"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="#126bbf" stroke="white" stroke-width="3"/><text x="${x+14}" y="${y-12}" font-size="16" font-weight="850" fill="#174886">P</text></g>
+   ${stage>=3?vec(x,y,vx*vfac,vy*vfac,'violet','v',x+vx*vfac+10,y+vy*vfac-6,'velocity'):''}
+   ${stage>=4?vec(x,y,(cx-x)*.38,(cy-y)*.38,'coral',stage>=5?'F':'a',x+(cx-x)*.45+8,y+(cy-y)*.45-7,'force'):''}
+   <circle cx="300" cy="184" r="4.5" fill="#294364"/><text x="307" y="201" font-size="13" fill="#5a7694">O</text>
+   <rect x="12" y="12" width="200" height="52" rx="10" fill="white" stroke="#dbe6f4"/><text x="24" y="34" font-size="13" font-weight="850" fill="#3a5577">φ = ${phase.toFixed(2)} rad</text><text x="24" y="51" font-size="12" fill="#66829e">|F| = ${fmag.toFixed(2)} N</text>`;
+ }
+ function renderSliders(){const target=$('#sd-sliders');if(current==='incline'){target.innerHTML=`<label><div class="slider-line"><span>Incline α</span><span>${alpha}°</span></div><input type="range" min="35" max="60" step="1" value="${alpha}" data-input="alpha"></label><label><div class="slider-line"><span>Friction μ</span><span>${mu.toFixed(2)}</span></div><input type="range" min="0.15" max="0.60" step="0.05" value="${mu}" data-input="mu"></label>`}else{target.innerHTML=`<label style="grid-column:span 2"><div class="slider-line"><span>Move the particle (phase ωt)</span><span>${phase.toFixed(2)} rad</span></div><input type="range" min="0" max="6.28" step="0.05" value="${phase}" data-input="phase"></label>`}}
+ const items={incline:[['mass','Box / m'],['angle','Slope / α'],['weight','Weight / mg'],['normal','Reaction / N'],['parallel','Downhill / mg sin α'],['friction','Friction / f'],['push','Pull / F'],['accel','Acceleration / a']],ellipse:[['point','Particle / P'],['position','Position / r'],['path','Orbit / ellipse'],['axisA','Semi-axis A'],['axisB','Semi-axis B'],['velocity','Velocity / v'],['force','Force / F']]};
+ function renderLegend(){ $('#sd-legend').innerHTML=items[current].map(([k,v])=>`<button class="chip" data-key="${k}">${v}</button>`).join('') }
+ function numericBlock(){if(current==='incline'){const an=rad(alpha),N=mass*g*Math.cos(an),fr=mu*N,down=mass*g*Math.sin(an),fmin=down-fr,fup=down+fr,fac=fup+mass*accel;return `<div class="mini-result">Example only: m = 5 kg, a = 2 m/s², g = 9.8 m/s².<br>N = ${N.toFixed(2)} N; friction = ${fr.toFixed(2)} N.<br>Hold at minimum: ${fmin.toFixed(2)} N · Steady uphill: ${fup.toFixed(2)} N · Accelerate uphill: ${fac.toFixed(2)} N.</div>`;}let rr=Math.hypot(A*Math.cos(phase),B*Math.sin(phase)),f=ellmass*omega*omega*rr;return `<div class="mini-result">Illustration values: A = 4 m, B = 2.5 m, m = 1.2 kg, ω = 1.4 s⁻¹.<br>Distance |r| = ${rr.toFixed(2)} m · Force magnitude = ${f.toFixed(2)} N, directed toward O.</div>`;}
+ function renderStory(){const d=solutions[current]; $('#sd-problem-name').textContent=d.name;$('#sd-problem-prompt').textContent=d.prompt;$('#sd-art-label').textContent=d.label;$('#sd-story').innerHTML=d.steps.map((s,i)=>`<article class="scene" data-stage="${i}"><div class="seq">SCENE ${String(i+1).padStart(2,'0')} / ${String(d.steps.length).padStart(2,'0')} · SCROLL TO ADVANCE</div><h3>${s.title}</h3><p>${s.desc}</p><div class="eq">${s.eq}</div>${s.note?`<div class="hint">${s.note}</div>`:''}${s.numeric?numericBlock():''}</article>`).join('');}
+ function highlight(){const d=solutions[current],keys=d.steps[stage].keys,active=focusTerm?[focusTerm]:keys;$$('[data-key]').forEach(e=>{let on=active.includes(e.dataset.key);e.classList.toggle('lit',on);e.classList.toggle('dim',!on&&e.closest('svg')!==null);if(e.classList.contains('chip'))e.classList.toggle('on',on)});}
+ function renderDiagram(){ $('#sd-drawing').innerHTML=current==='incline'?drawIncline():drawEllipse(); $('#sd-art-step').textContent=String(stage+1).padStart(2,'0')+' / '+String(solutions[current].steps.length).padStart(2,'0'); $('#sd-progress').textContent=(stage+1)+' / '+solutions[current].steps.length; $('#sd-prev').disabled=stage===0; $('#sd-next').disabled=stage===solutions[current].steps.length-1;highlight() }
+ function renderAll(){renderStory();renderSliders();renderLegend();renderDiagram(); $('#sd-story').scrollTop=0;}
+ function goto(n){ const d=solutions[current];stage=Math.min(d.steps.length-1,Math.max(0,n));focusTerm='';const story=$('#sd-story'),scenes=$$('.scene');story.scrollTo({top:scenes[stage].offsetTop-scenes[0].offsetTop,behavior:'auto'});renderDiagram(); }
+ function focus(key,mayScroll){if(!key)return;const sol=solutions[current],s=sol.steps[stage];if(mayScroll&&!s.keys.includes(key)){let target=sol.steps.findIndex(st=>st.keys.includes(key));if(target>=0)goto(target)}focusTerm=key;highlight();}
+ $$('.tab').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.problem;stage=0;focusTerm='';$$('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===b)));renderAll()}));
+ $('#sd-prev').addEventListener('click',()=>goto(stage-1));$('#sd-next').addEventListener('click',()=>goto(stage+1));
+ $('#sd-sliders').addEventListener('input',e=>{if(!e.target.matches('input'))return;const key=e.target.dataset.input;if(key==='alpha')alpha=+e.target.value;else if(key==='mu')mu=+e.target.value;else phase=+e.target.value;e.target.closest('label').querySelector('.slider-line span:last-child').textContent=key==='alpha'?alpha+'°':key==='mu'?mu.toFixed(2):phase.toFixed(2)+' rad';renderDiagram();$$('.mini-result').forEach(node=>node.outerHTML=numericBlock())});
+ const story=$('#sd-story');let queued=false;story.addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;const sc=$$('.scene');if(!sc.length)return;let best=0,dist=Infinity;const first=sc[0].offsetTop;sc.forEach((el,i)=>{const d=Math.abs(el.offsetTop-first-story.scrollTop);if(d<dist){dist=d;best=i}});if(best!==stage){stage=best;focusTerm='';renderDiagram()}})},{passive:true});
+ root.addEventListener('click',e=>{const node=e.target.closest('[data-key]');if(!node||node.closest('.tab'))return;focus(node.dataset.key,node.closest('svg')!==null||node.classList.contains('chip'))});
+ root.addEventListener('pointerover',e=>{const node=e.target.closest('[data-key]');if(node&&!focusTerm){focusTerm=node.dataset.key;highlight()}});
+ root.addEventListener('pointerout',e=>{const node=e.target.closest('[data-key]');if(node&&focusTerm===node.dataset.key){focusTerm='';highlight()}});
+ renderAll();
+})();
+</script>
+</body></html>

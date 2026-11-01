@@ -1,0 +1,292 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "MIPL_Q005R",
+ "source": {
+  "source_key": "csv:motion_in_a_plane_pilot:4.5",
+  "authorship": "Worked independently in this session; no supplied key or external solutions used.",
+  "exemplar_number": "4.5",
+  "subtopic_id": "419cb7d1-e9db-4ab9-a417-66a93542ebc5"
+ },
+ "meta": {
+  "title": "Change the angle, keep the launch speed (from a recipe)",
+  "chip": "Physics · Class 11 · Exemplar 4.5",
+  "subject": "Physics",
+  "chapter": "Motion In A Plane",
+  "class": 11
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The horizontal range of a projectile fired at an angle of $15°$ is 50 m.",
+   "If it is fired with the same speed at an angle of $45°$, its range will",
+   "be"
+  ],
+  "options": [
+   {
+    "text": "60 m",
+    "why_wrong": "Adding 10 m to the given 50 m has no basis in the range law. The angle change must be handled through sin 2θ."
+   },
+   {
+    "text": "71 m",
+    "why_wrong": "This can result from mistaking $\\sin30^\\circ$ for $\\frac{1}{\\sqrt2}$. Its exact value is $\\frac{1}{2}$."
+   },
+   {
+    "text": "100 m"
+   },
+   {
+    "text": "141 m",
+    "why_wrong": "This can result from using $\\sqrt2$ in place of $\\sin90^\\circ$. A sine cannot exceed 1; the exact value here is 1."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the range at 45° when the same launch speed gives 50 m at 15°.",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[path|Launch 1]] $\\textcolor{#2F5BB7}{\\;\\theta_1=15^\\circ,\\; R_1=50\\ \\mathrm{m}}$",
+       "Same speed $u$, level ground."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "[[others|Launch 2]] $\\textcolor{#B7791F}{\\;\\theta_2=45^\\circ,\\; R_2=\\,?}$"
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$R=\\dfrac{u^2\\sin2\\theta}{g}$",
+       "$\\dfrac{\\textcolor{#B7791F}{R_2}}{\\textcolor{#2F5BB7}{R_1}}=\\dfrac{\\textcolor{#B7791F}{\\sin2\\theta_2}}{\\textcolor{#2F5BB7}{\\sin2\\theta_1}}$"
+      ]
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Launch 1",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "2θ₁",
+       "unit": "°",
+       "lines": [
+        "2×15",
+        "30"
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "sin",
+       "angle": 30
+      },
+      "beats": 2
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Launch 2",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "2θ₂",
+       "unit": "°",
+       "lines": [
+        "2×45",
+        "90"
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "trig_value",
+      "params": {
+       "fn": "sin",
+       "angle": 90
+      },
+      "beats": 2
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "R_2/R_1",
+       "tokens": [
+        "S_2",
+        "/",
+        "S_1"
+       ],
+       "vars": [
+        {
+         "sym": "S_2",
+         "val": "1",
+         "c": 1
+        },
+        {
+         "sym": "S_1",
+         "val": "1/2",
+         "c": 0
+        }
+       ]
+      },
+      "beats": 2
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "frac_div",
+      "params": {
+       "n": "1",
+       "d": "1/2",
+       "lhs": "R_2/R_1"
+      },
+      "beats": 4
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "R_2",
+       "tokens": [
+        "R_1",
+        "×",
+        "2"
+       ],
+       "vars": [
+        {
+         "sym": "R_1",
+         "val": "50",
+         "c": 0
+        }
+       ]
+      },
+      "beats": 1
+     }
+    },
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "R_2",
+       "unit": "m",
+       "lines": [
+        "50×2",
+        "100"
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ],
+   "figure": {
+    "params": {
+     "compare": [
+      45
+     ]
+    }
+   }
+  }
+ ],
+ "answer": {
+  "option": 3,
+  "note": "Assumptions: uniform gravity, no air resistance, and equal launch and landing heights."
+ },
+ "plan": "Same speed: the range changes only through sin 2θ.",
+ "mistake": "Using sin θ where the level-ground range formula requires sin 2θ.",
+ "remember": "At a fixed launch speed and equal endpoint heights, only the factor sin 2θ changes with the angle.",
+ "figure": {
+  "fig": "projectile",
+  "params": {
+   "v0": 20,
+   "theta": 15,
+   "mode": "plain",
+   "values": false
+  },
+  "caption": "Same speed, two launch angles."
+ },
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "d68085b079ba53bbf2284eff6f94386c",
+  "quantities": {},
+  "tools": [
+   "maths",
+   "text"
+  ]
+ }
+}
