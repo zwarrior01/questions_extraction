@@ -25,6 +25,8 @@
             question: 'Solve $3x + 7 = 22$.',
             q: { x: { name: 'the number we want', find: true, value: '5' } },
             steps: [
+                { kind: 'idea', title: 'Watch the pieces move', say: 'Scroll slowly: each piece travels to its new place.',
+                    maths: { eq: '3x + 7 = 22', solve: 'x' } },
                 { kind: 'work', title: 'Move 7 to the other side', say: 'A term that crosses $=$ changes its sign.',
                     lines: ['3x + 7 = 22', '3x = 22 - 7', '3x = 15'] },
                 { kind: 'work', title: 'Move the 3 that multiplies x', say: 'A number multiplying the whole side goes under the other side.',
@@ -38,9 +40,13 @@
             question: 'Find $5/6 + 1/4$. Then write $18/24$ in its lowest terms.',
             q: { y: { name: 'the sum', find: true, value: '13/12' }, z: { name: '18/24 in lowest terms', find: true, value: '3/4' } },
             steps: [
+                { kind: 'idea', title: 'The common denominator is the LCM of 6 and 4',
+                    maths: { tool: 'hcf_lcm', params: { a: 6, b: 4 }, caption: 'LCM = 2 × 2 × 3 = 12' } },
+                { kind: 'idea', title: 'Cut both into twelfths, then count', maths: { tool: 'fraction_bar', params: { a: 5, b: 6, c: 1, d: 4, mode: 'add' } } },
                 { kind: 'work', title: 'Make the denominators the same, then add the tops', say: '$12$ is the smallest number that both $6$ and $4$ divide.',
                     lines: ['y = 5/6 + 1/4', '= 10/12 + 3/12', '= (10 + 3)/12', '= 13/12'] },
-                { kind: 'work', title: 'Lowest terms: cancel the common factor', lines: ['z = 18/24', '= 3/4'] },
+                { kind: 'work', title: '13/12 as a mixed number', maths: { eq: '13/12', mixed: true } },
+                { kind: 'work', title: 'Lowest terms: cancel the common factor', lines: ['z = 18/24', '= 3/4'], maths: { eq: '18/24' } },
                 { kind: 'answer', math: ['y = 13/12', 'z = 3/4'] }
             ]
         },
@@ -78,7 +84,8 @@
                     say: 'Only $θ$ changes between the two throws. $u$ and $g$ stay the same.' },
                 { kind: 'work', title: 'Divide one range by the other', say: '$u^2$ and $g$ cancel, so only the sines are left.',
                     lines: ['R_2/R_1 = (u^2 sin 2θ_2 / g)/(u^2 sin 2θ_1 / g)', '= sin 2θ_2 / sin 2θ_1', { sub: ['theta_1', 'theta_2'] },
-                        '= sin 90° / sin 30°', '= 1/(1/2)', '= 2'], fig: { light: ['path', 'others'] } },
+                        '= sin 90° / sin 30°', '= 1/(1/2)', '= 2'], fig: { light: ['path', 'others'] },
+                    maths: { tool: 'frac_div', params: { n: '1', d: '1/2', lhs: 'R₂/R₁' } } },
                 { kind: 'work', title: 'Twice the first range', lines: ['R_2 = 2 × R_1', { sub: ['R_1'] }, '= 100 "m"'], fig: { light: ['others'] } },
                 { kind: 'answer', math: 'R_2 = 100 "m"', say: 'Option **C**. At $45°$ the range is the largest possible for this speed.' }
             ]
@@ -129,7 +136,8 @@
                 { kind: 'formula', title: 'Molarity is moles of solute per litre of solution', math: ['M = n/V "(in litres)"'] },
                 { kind: 'work', title: 'Moles of NaCl', lines: ['n = m/M_m', { sub: true }, '= 0.1 "mol"'] },
                 { kind: 'work', title: 'Volume in litres', lines: ['V = 500 "mL"', '= 500/1000 "L"', '= 0.5 "L"'] },
-                { kind: 'work', title: 'Molarity', lines: ['M = n/V', { sub: { n: '0.1 "mol"', V: '0.5 "L"' } }, '= 0.2 "mol L^-1"'] },
+                { kind: 'work', title: 'Molarity', lines: ['M = n/V', { sub: { n: '0.1 "mol"', V: '0.5 "L"' } }, '= 0.2 "mol L^-1"'],
+                    maths: { longdiv: [1, 5], caption: '0.1 ÷ 0.5 is the same as 1 ÷ 5' } },
                 { kind: 'answer', math: 'M = 0.2 "mol L^-1"', say: 'Option **B**: a $0.2 "M"$ solution.' }
             ]
         },

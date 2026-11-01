@@ -319,9 +319,9 @@
 
         let root;
         const t0 = peek();
-        if (t0.k === 'rel') {   // a continued line: "= 2 × 50"
+        if (t0.k === 'rel') {   // a continued line: "= 2 × 50" (or the sign alone, for text such as "crosses $=$")
             next();
-            root = { t: 'cont', op: t0.v, x: relation() };
+            root = peek().k === 'end' ? { t: 'cont', op: t0.v, x: null } : { t: 'cont', op: t0.v, x: relation() };
         } else root = relation();
         if (peek().k !== 'end') throw err(`"${peek().v}" is not expected here`, text, peek().at);
         return root;
@@ -352,7 +352,8 @@
             case 'fn': return [n.pow, n.base, n.arg].filter(Boolean);
             case 'sqrt': return [n.x, n.n].filter(Boolean);
             case 'call': return n.args;
-            case 'cont': case 'paren': case 'grp': case 'abs': case 'deg': case 'fact': case 'pct': case 'acc': case 'cancel': case 'box': case 'q': return [n.x];
+            case 'cont': return n.x ? [n.x] : [];
+            case 'paren': case 'grp': case 'abs': case 'deg': case 'fact': case 'pct': case 'acc': case 'cancel': case 'box': case 'q': return [n.x];
             default: return [];
         }
     }
@@ -431,7 +432,7 @@
             }
             case 'text': return texText(n.s, ctx.script);
             case 'grp': return go(n.x);
-            case 'cont': return `${RELS[n.op]} ${go(n.x)}`;
+            case 'cont': return n.x ? `${RELS[n.op]} ${go(n.x)}` : RELS[n.op];
             case 'rel': return n.items.map((x, i) => (i ? ` ${RELS[n.ops[i - 1]]} ` : '') + go(x)).join('');
             case 'ratio': return n.items.map(x => go(x)).join(' : ');
             case 'add': return n.terms.map((t, i) => {
@@ -908,8 +909,10 @@
         });
         // the unknown: a find quantity, or the letter an equation was solved for, takes the last value found for it
         if (lhsKey && lastVal != null && (quantities[lhsKey] ? quantities[lhsKey].find : equations.length > 0)) scope[lhsKey] = lastVal;
+        let verified = 0;
         equations.forEach(eq => {   // each equation in the working must be true for the answer
             const a = value(eq.items[0]), b = value(eq.items[1]);
+            if (a != null && b != null) verified++;
             if (a != null && b != null && !close(a, b, eq.ops[0] === '≈' ? '≈' : '=', eq.items[1]) && !close(a, b, '≈', { t: 'x' }))
                 problems.push(`"${plain(eq)}" is not true: the left is ${fmt(a)}, the right ${fmt(b)}`);
         });
@@ -920,7 +923,7 @@
             return { kind: r.kind, note: r.note, op: RELS[r.opText] || r.opText, opText: r.opText, lhs, rhs, check: r.check,
                 moves: /qx-morph|data-mv|qx-cancel/.test(lhs + rhs) };
         });
-        return { rows: out, problems, scope, value: lastVal };
+        return { rows: out, problems, scope, value: lastVal, verified };
     }
 
     function valueAst(q, noUnit) {

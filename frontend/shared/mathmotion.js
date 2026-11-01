@@ -23,6 +23,8 @@
      QXMathMotion.scrubTool(tool, px, STEP)  -> the same for one picture inside a tool that scrolls freely
      QXMathMotion.check(spec)                -> [] or a list of problems (the build calls it through node)
      QXMathMotion.ready(specs, base)         -> loads the notes' maths figure files when a spec uses {tool}
+     QXMathMotion.engine(spec)               -> {n: moves, draw(p): SVG at progress p (0..n)} for a page that drives it itself
+                                                (the Solution Studio); spec._id names a figure tool's SVG
    Needs eqmotion.js and longdiv.js loaded first; figure tools need the notes' figure files (ready() loads them). */
 (function (root) {
     'use strict';
@@ -51,7 +53,7 @@
             let end = 0;
             try { end = a ? +a.end(Object.assign({}, params, { [a.param || 'at']: 0 })) || 0 : 0; } catch (e) { end = 0; }
             const n = end > 0 ? Math.max(1, spec.beats || Math.round(end / 1.5)) : 1;
-            return { n, draw: p => F.render(spec.tool, end > 0 ? Object.assign({}, params, { [a.param || 'at']: clamp(p / n, 0, 1) * end }) : params, { id: `mm${specs.indexOf(spec)}` }) };
+            return { n, draw: p => F.render(spec.tool, end > 0 ? Object.assign({}, params, { [a.param || 'at']: clamp(p / n, 0, 1) * end }) : params, { id: spec._id || `mm${specs.indexOf(spec)}` }) };
         }
         throw new Error('a maths spec needs eq, longdiv or tool');
     }
@@ -183,7 +185,7 @@
         for (const f of FILES) if (!(f === 'figures.js' && root.QXFigures)) await script(base + f);
     }
 
-    const api = { html, moves, scrub, scrubTool, bind, finish, check, ready, UPM };
+    const api = { html, moves, scrub, scrubTool, bind, finish, check, ready, engine, UPM };
     root.QXMathMotion = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

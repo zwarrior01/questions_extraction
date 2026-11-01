@@ -52,10 +52,17 @@
                     const r = X.chain(st.lines, Q, { q: colour, scope });
                     Object.assign(scope, r.scope);
                     r.rows.forEach(row => { if (row.check) checked++; });
+                    checked += r.verified || 0;
                     r.problems.forEach(p => problems.push(`${spec.id} step ${si + 1}: ${p}`));
                     out.blocks.push({ t: 'work', rows: r.rows, solo: r.rows.every(x => !x.lhs && !x.op) });
                 } catch (e) { problems.push(`${spec.id} step ${si + 1}: ${e.message}`); }
             }
+            // after the written lines: the maths tools (eqmotion, long division, any figure tool with Play), through QXMathMotion
+            if (st.maths) (Array.isArray(st.maths) ? st.maths : [st.maths]).forEach(m => {
+                const MM = root.QXMathMotion;
+                if (MM && MM.check) MM.check(m).forEach(e => problems.push(`${spec.id} step ${si + 1} maths: ${e}`));
+                out.blocks.push({ t: 'mq', spec: m });
+            });
             return out;
         });
         // the answer: a find quantity's worked value must match what the answer step says
@@ -88,6 +95,7 @@
     function mount(host, spec, deps) {
         const katex = deps.katex, F = deps.figures;
         const P = prepare(spec);
+        const MM = root.QXMathMotion, PX = 120, pics = [];   // maths tool pictures (see mqHTML)
         const k = (t, display) => katex.renderToString(t, KOPTS(!!display));
         const rich = s => richText(s, P.texOf, katex);
         if (P.problems.length && typeof console !== 'undefined') console.warn('Solution check:', P.problems);
@@ -111,12 +119,23 @@
             <ol class="steps">${P.steps.map((s, i) => stepHTML(s, i)).join('')}</ol>
             <p class="foot">${P.problems.length ? `<span class="verified bad">⚠ ${P.problems.length} line(s) failed the check</span>` : `<span class="verified">✓ ${P.checked} lines checked by putting the numbers back in</span>`}</p>`;
 
+        /* a maths tool plays with the scroll: its picture holds still under the figure while the page scrolls PX per
+           move, and scrolling back rewinds it (the wrapper is as tall as the picture plus that scroll) */
+        function mqHTML(m) {
+            const j = pics.length, sp = Object.assign({}, m, { _id: `sq${j}` });
+            let E = null, art;
+            try { E = MM.engine(sp); art = E.draw(0); } catch (e) { art = `<p class="mq-err">${esc(e.message)}</p>`; }
+            pics.push({ E, p: -1 });
+            return `<div class="mq" data-pic="${j}"><div class="mq-pin"><div class="mq-art">${art}</div>${m.caption ? `<p class="mq-cap">${rich(m.caption)}</p>` : ''}</div></div>`;
+        }
+
         function stepHTML(s, i) {
             let body = '';
             if (s.say) body += `<p class="say">${rich(s.say)}</p>`;
             if (s.facts) body += `<div class="facts">${s.facts.map((f, j) => `<button type="button" class="fact c${f.c}" style="--i:${j}" data-key="${esc(f.key)}"><span class="m">${k(f.tex)}</span><span class="what">${esc(f.what)}</span></button>`).join('')}</div>`;
             s.blocks.forEach(b => {
                 if (b.t === 'math') body += `<div class="math-block">${k(b.tex, true)}</div>`;
+                if (b.t === 'mq') body += mqHTML(b.spec);
                 if (b.t === 'work') body += `<div class="work${b.solo ? ' solo' : ''}">${b.rows.map((r, j) => `<div class="row r-${r.kind}${r.check && !r.check.ok ? ' check-bad' : ''}" style="--i:${j}">
                     ${b.solo ? '' : `<div class="lhs">${r.lhs ? k(r.lhs) : ''}</div><div class="op">${r.op ? k(r.op) : ''}</div>`}
                     <div class="rhs">${k(r.rhs, false)}</div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</div>`).join('')}</div>`;
@@ -231,7 +250,34 @@
             });
         }
 
+        // the reading line: just under the pinned figure on a phone, under the top bar on a wide screen
+        function readTop() {
+            const stage = host.querySelector('.stage'), bar = document.querySelector('.bar');
+            const wide = matchMedia('(min-width: 960px)').matches, barB = bar ? bar.getBoundingClientRect().bottom : 0;
+            if (wide || !stage || stage.hidden) return barB + 12;
+            return Math.max(barB, stage.getBoundingClientRect().bottom) + 10;
+        }
+        function sizePics() {
+            host.querySelectorAll('.mq').forEach(el => {
+                const P = pics[+el.dataset.pic];
+                if (!P || !P.E) return;
+                el.style.height = `${el.querySelector('.mq-pin').offsetHeight + P.E.n * PX}px`;
+            });
+        }
+        function scrubPics(top) {
+            host.style.setProperty('--read-top', `${Math.round(top)}px`);
+            host.querySelectorAll('.mq').forEach(el => {
+                const P = pics[+el.dataset.pic];
+                if (!P || !P.E) return;
+                const p = still() ? P.E.n : Math.max(0, Math.min(P.E.n, (top - el.getBoundingClientRect().top) / PX));
+                if (Math.abs(p - P.p) < 0.004) return;
+                P.p = p;
+                el.querySelector('.mq-art').innerHTML = P.E.draw(p);
+            });
+        }
+
         function pick() {
+            scrubPics(readTop());
             const stage = host.querySelector('.stage');
             const wide = matchMedia('(min-width: 960px)').matches;
             const line = wide ? innerHeight * 0.4 : Math.min(innerHeight * 0.8, stage.getBoundingClientRect().bottom + 90);
@@ -250,8 +296,11 @@
             if (j === active) play(el); else activate(j);
         }));
         drawFigure(null);
+        if (!hasFig && !P.chips.length) host.querySelector('.stage').hidden = true;
+        sizePics();
+        addEventListener('resize', sizePics);
         pick();
-        return { prepared: P, destroy() { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); } };
+        return { prepared: P, destroy() { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener('resize', sizePics); } };
     }
 
     const api = { prepare, mount, richText };

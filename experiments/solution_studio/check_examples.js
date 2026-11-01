@@ -3,10 +3,13 @@
 // figure params are valid, and every piece of TeX renders in KaTeX.
 const path = require('path');
 const FRONT = path.join(__dirname, '..', '..', 'frontend');
+global.window = globalThis;   // the maths tools register themselves on window
+const F = require(path.join(FRONT, 'notes', 'figures.js'));
+['math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js', 'figures-math5.js', 'figures-geom.js', 'figures-phys.js', 'figures-sci.js']
+    .forEach(f => require(path.join(FRONT, 'notes', f)));
+['eqmotion.js', 'longdiv.js', 'mathmotion.js'].forEach(f => require(path.join(FRONT, 'shared', f)));
 const S = require(path.join(FRONT, 'solution_v3', 'studio.js'));
 const EX = require(path.join(FRONT, 'solution_v3', 'examples.js'));
-const F = require(path.join(FRONT, 'notes', 'figures.js'));
-['figures-phys.js'].forEach(f => require(path.join(FRONT, 'notes', f)));
 let katex = null;
 try { katex = require(process.argv[2] || path.join(FRONT, 'shared', 'vendor', 'katex', 'katex.min.js')); } catch (e) { console.log('(KaTeX not loadable in Node, skipping the render check)'); }
 
@@ -14,7 +17,9 @@ let bad = 0, lines = 0;
 for (const spec of EX) {
     const P = S.prepare(spec);
     lines += P.checked;
-    P.problems.forEach(p => { bad++; console.log('FAIL', p); });
+    P.problems.splice(0).forEach(p => { bad++; console.log('FAIL', p); });
+    const mq = spec.steps.flatMap(st => [].concat(st.maths || []));
+    if (mq.length && !global.QXMathMotion) { bad++; console.log('FAIL mathmotion.js did not load'); }
     if (spec.figure) {
         const all = [spec.figure.params].concat(spec.steps.filter(s => s.fig && s.fig.params).map(s => Object.assign({}, spec.figure.params, s.fig.params)));
         all.forEach(p => F.validate(spec.figure.tool, p).forEach(e => { bad++; console.log('FAIL', spec.id, 'figure:', e); }));
@@ -33,7 +38,8 @@ for (const spec of EX) {
             catch (e) { bad++; console.log('FAIL', spec.id, 'KaTeX:', e.message, '\n   ', t); }
         });
     }
-    console.log(`${spec.id}: ${P.problems.length ? 'problems' : 'ok'} (${P.checked} checks)`);
+    P.problems.splice(0).forEach(p => { bad++; console.log('FAIL', p, '(found while drawing the text)'); });   // texOf adds them late
+    console.log(`${spec.id}: ${bad ? 'problems so far' : 'ok'} (${P.checked} checks)`);
 }
 console.log(`${EX.length} solutions, ${lines} line checks, ${bad} failures`);
 process.exit(bad ? 1 : 0);

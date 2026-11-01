@@ -14,7 +14,10 @@ body = re.search(r'<body>(.*)</body>', page, re.S).group(1)
 title = re.search(r'<title>.*?</title>', head).group(0)
 head = head.replace(title, '')
 (out / 'index.html').write_text(title + '\n' + head.strip() + '\n' + body.strip() + '\n')
-for f in ['shared/qxexpr.js', 'shared/vendor/katex/katex.min.js', 'shared/vendor/katex/katex.min.css', 'notes/figures.js', 'notes/figures-phys.js', 'notes/figures.css']:
+NOTES = ['figures.js', 'math-core.js', 'figures-math.js', 'figures-math2.js', 'figures-math3.js', 'figures-math4.js', 'figures-math5.js',
+         'figures-geom.js', 'figures-phys.js', 'figures-sci.js', 'figures.css']
+for f in ['shared/qxexpr.js', 'shared/eqmotion.js', 'shared/longdiv.js', 'shared/mathmotion.js', 'shared/vendor/katex/katex.min.js',
+          'shared/vendor/katex/katex.min.css'] + ['notes/' + n for n in NOTES]:
     (out / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(FRONT / f, out / f)
 (out / 'shared/vendor/katex/fonts').mkdir(exist_ok=True)
 for w in (FRONT / 'shared/vendor/katex/fonts').glob('*.woff2'): shutil.copy(w, out / 'shared/vendor/katex/fonts' / w.name)
