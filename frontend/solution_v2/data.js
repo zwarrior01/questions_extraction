@@ -45,7 +45,7 @@ window.SOLUTION_V2 = {
           "id": "theta",
           "label": "θ",
           "color": "#7546B8",
-          "home": 4
+          "home": 2
         }
       ],
       "answer": "90° · option (b)",
@@ -78,7 +78,51 @@ window.SOLUTION_V2 = {
           "id": "MIPL_Q001R:s1"
         },
         {
-          "title": "Use the components",
+          "title": "Plan: which formulas connect",
+          "lines": [],
+          "focus": [
+            "A",
+            "B",
+            "theta"
+          ],
+          "math": {
+            "tool": "formula_chain",
+            "params": {
+              "lhs": "cos θ",
+              "num": [
+                "AB"
+              ],
+              "den": [
+                "A",
+                "B"
+              ],
+              "slots": [
+                {
+                  "key": "AB",
+                  "label": "A·B",
+                  "formula": "A·B = A_x B_x + A_y B_y",
+                  "color": "#12717E"
+                },
+                {
+                  "key": "A",
+                  "label": "|A|",
+                  "formula": "|A| = √(A_x^2 + A_y^2)",
+                  "color": "#2F5BB7"
+                },
+                {
+                  "key": "B",
+                  "label": "|B|",
+                  "formula": "|B| = √(B_x^2 + B_y^2)",
+                  "color": "#9B5D12"
+                }
+              ]
+            }
+          },
+          "phase": "Formula",
+          "id": "MIPL_Q001R:s2"
+        },
+        {
+          "title": "① Find A·B",
           "lines": [
             "A · B = AₓBₓ + AᵧBᵧ"
           ],
@@ -130,10 +174,10 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Formula → values",
-          "id": "MIPL_Q001R:s2"
+          "id": "MIPL_Q001R:s3"
         },
         {
-          "title": "The product vanishes",
+          "title": "① A·B is zero",
           "lines": [],
           "focus": [
             "A",
@@ -152,13 +196,95 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Calculate",
-          "id": "MIPL_Q001R:s3"
+          "id": "MIPL_Q001R:s4"
+        },
+        {
+          "title": "② Find |A|",
+          "lines": [],
+          "focus": [
+            "A"
+          ],
+          "math": {
+            "tool": "derive_steps",
+            "params": {
+              "lines": [
+                {
+                  "eq": "|A|=\\sqrt{A_x^{2}+A_y^{2}}"
+                },
+                {
+                  "eq": "|A|=\\sqrt{1^{2}+1^{2}}",
+                  "op": "put in values"
+                },
+                {
+                  "eq": "|A|=\\sqrt{2}",
+                  "op": "simplify"
+                }
+              ]
+            }
+          },
+          "phase": "Formula → values",
+          "id": "MIPL_Q001R:s5"
+        },
+        {
+          "title": "③ Find |B|",
+          "lines": [],
+          "focus": [
+            "B"
+          ],
+          "math": {
+            "tool": "derive_steps",
+            "params": {
+              "lines": [
+                {
+                  "eq": "|B|=\\sqrt{B_x^{2}+B_y^{2}}"
+                },
+                {
+                  "eq": "|B|=\\sqrt{1^{2}+(-1)^{2}}",
+                  "op": "put in values"
+                },
+                {
+                  "eq": "|B|=\\sqrt{2}",
+                  "op": "simplify"
+                }
+              ]
+            }
+          },
+          "phase": "Formula → values",
+          "id": "MIPL_Q001R:s6"
+        },
+        {
+          "title": "Put them into cos θ",
+          "lines": [],
+          "focus": [
+            "A",
+            "B",
+            "theta"
+          ],
+          "math": {
+            "tool": "derive_steps",
+            "params": {
+              "lines": [
+                {
+                  "eq": "\\cos\\theta=\\frac{A\\cdot B}{|A||B|}"
+                },
+                {
+                  "eq": "\\cos\\theta=\\frac{0}{\\sqrt{2}\\,\\sqrt{2}}",
+                  "op": "put in values"
+                },
+                {
+                  "eq": "\\cos\\theta=\\frac{0}{2}=0",
+                  "op": "simplify"
+                }
+              ]
+            }
+          },
+          "phase": "Calculate",
+          "id": "MIPL_Q001R:s7"
         },
         {
           "title": "Read the angle",
           "lines": [
-            "cos θ = (A · B) / (|A||B|) = 0",
-            "Both vectors are nonzero."
+            "cos θ = 0"
           ],
           "focus": [
             "theta"
@@ -171,7 +297,7 @@ window.SOLUTION_V2 = {
             }
           },
           "phase": "Read angle",
-          "id": "MIPL_Q001R:s4"
+          "id": "MIPL_Q001R:s8"
         },
         {
           "title": "Answer",
@@ -185,7 +311,7 @@ window.SOLUTION_V2 = {
           "math": null,
           "phase": "Answer",
           "reveal": true,
-          "id": "MIPL_Q001R:s5"
+          "id": "MIPL_Q001R:s9"
         }
       ]
     },
