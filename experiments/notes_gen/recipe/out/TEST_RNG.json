@@ -1,0 +1,105 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_RNG",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#2F5BB7}{u=20\\ \\mathrm{m/s}}$",
+       "$\\textcolor{#C0392B}{S=1/2\\ \\mathrm{}}$",
+       "$\\textcolor{#B7791F}{g=10\\ \\mathrm{m/s²}}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#1E7B4E}{R=\\;?}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "R",
+       "tokens": [
+        {
+         "frac": [
+          [
+           "u^2",
+           "S"
+          ],
+          [
+           "g"
+          ]
+         ]
+        }
+       ],
+       "vars": [
+        {
+         "sym": "u",
+         "val": "20",
+         "c": 0
+        },
+        {
+         "sym": "S",
+         "val": "1/2",
+         "c": 3
+        },
+        {
+         "sym": "g",
+         "val": "10",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "R",
+       "unit": "m",
+       "lines": [
+        "(20^2 × 1/2)/10",
+        "(400 × 1/2)/10",
+        "200/10",
+        "20"
+       ]
+      },
+      "beats": 4
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "R = 20 m"
+ }
+}

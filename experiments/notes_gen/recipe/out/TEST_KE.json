@@ -1,0 +1,91 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_KE",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#2F5BB7}{m=3\\ \\mathrm{kg}}$",
+       "$\\textcolor{#B7791F}{v=4\\ \\mathrm{m/s}}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#1E7B4E}{K=\\;?}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "K",
+       "tokens": [
+        "1/2",
+        "m",
+        "v^2"
+       ],
+       "vars": [
+        {
+         "sym": "m",
+         "val": "3",
+         "c": 0
+        },
+        {
+         "sym": "v",
+         "val": "4",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 2
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "K",
+       "unit": "J",
+       "lines": [
+        "1/2 × 3 × 4^2",
+        "1/2 × 3 × 16",
+        "3/2 × 16",
+        "24"
+       ]
+      },
+      "beats": 4
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "K = 24 J"
+ }
+}

@@ -677,6 +677,14 @@ ok(F.validate('worked_steps', { steps: [{ say: '$96=2^5\\times3$', maths: { tool
     frames('formula_sub', cyl, 4, 'formula_sub cylinder');
     ok(F.validate('formula_sub', { tokens: ['r^2'], vars: [{ sym: 'q', val: '2' }] }).length > 0, 'formula_sub: a power of an unknown symbol is rejected');
     ok(texts(F.render('formula_sub', Object.assign({}, cyl, { at: 9 }), { id: 't' })).includes('>(</text>'), 'formula_sub: a value with a power is bracketed');
+    // stacked fractions and roots: R = u² sin2θ / g, T = 2π √(l/g)
+    const rng = { lhs: 'R', tokens: [{ frac: [['u^2', 'S'], ['g']] }], vars: [{ sym: 'u', val: '20' }, { sym: 'S', val: '1/2' }, { sym: 'g', val: '10' }] };
+    const per = { lhs: 'T', tokens: ['2', 'π', { sqrt: [{ frac: [['l'], ['g']] }] }], vars: [{ sym: 'π', val: 'π' }, { sym: 'l', val: '4' }, { sym: 'g', val: '10' }] };
+    [rng, per].forEach((c, i) => { ok(F.validate('formula_sub', c).length === 0, `formula_sub fraction case ${i}: ${F.validate('formula_sub', c)}`); frames('formula_sub', c, 4, `formula_sub fraction ${i}`); });
+    ok(F.validate('formula_sub', { tokens: [{ frac: [['x'], []] }], vars: [{ sym: 'x', val: '1' }] }).length > 0, 'formula_sub: an empty fraction side is rejected');
+    ok(F.validate('formula_sub', { tokens: [{ frac: [['x'], ['y']] }], vars: [{ sym: 'x', val: '1' }] }).length === 0, 'formula_sub: a symbol in the fraction need not be listed (y is an operator token)');
+    ok(F.validate('formula_sub', { tokens: [{ frac: [['x'], ['x']] }], vars: [{ sym: 'z', val: '1' }] }).length > 0, 'formula_sub: an unused var in a fraction is rejected');
+    ok(F.render('formula_sub', Object.assign({}, rng, { at: 9 }), { id: 't' }).split('data-figpart="t:values"').length > 3, 'formula_sub: a fraction drops its values');
 }
 
 // calc_lines: a calculation worked line by line; every line must keep the value of the first (exact rationals)

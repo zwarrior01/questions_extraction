@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_CYL",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#2F5BB7}{r=2\\ \\mathrm{m}}$",
+       "$\\textcolor{#B7791F}{h=3\\ \\mathrm{m}}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#1E7B4E}{V=\\;?}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "V",
+       "tokens": [
+        "π",
+        "r^2",
+        "h"
+       ],
+       "vars": [
+        {
+         "sym": "π",
+         "val": "π",
+         "c": 3
+        },
+        {
+         "sym": "r",
+         "val": "2",
+         "c": 0
+        },
+        {
+         "sym": "h",
+         "val": "3",
+         "c": 1
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "V",
+       "unit": "m³",
+       "lines": [
+        "π × 2^2 × 3",
+        "π × 4 × 3",
+        "12π"
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "12π m³ ≈ 37.7 m³"
+ }
+}

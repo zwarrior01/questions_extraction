@@ -1,0 +1,97 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "TEST_KIN",
+ "steps": [
+  {
+   "title": "Given",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#2F5BB7}{u=5\\ \\mathrm{m/s}}$",
+       "$\\textcolor{#B7791F}{a=2\\ \\mathrm{m/s²}}$",
+       "$\\textcolor{#7A4FB0}{t=4\\ \\mathrm{s}}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\textcolor{#1E7B4E}{v=\\;?}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Formula",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "formula_sub",
+      "params": {
+       "lhs": "v",
+       "tokens": [
+        "u",
+        "+",
+        "a",
+        "t"
+       ],
+       "vars": [
+        {
+         "sym": "u",
+         "val": "5",
+         "c": 0
+        },
+        {
+         "sym": "a",
+         "val": "2",
+         "c": 1
+        },
+        {
+         "sym": "t",
+         "val": "4",
+         "c": 2
+        }
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate",
+   "blocks": [
+    {
+     "tool": "maths",
+     "data": {
+      "tool": "calc_lines",
+      "params": {
+       "lhs": "v",
+       "unit": "m/s",
+       "lines": [
+        "5 + 2 × 4",
+        "5 + 8",
+        "13"
+       ]
+      },
+      "beats": 3
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "text": "v = 13 m/s"
+ }
+}
