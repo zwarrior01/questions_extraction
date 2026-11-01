@@ -49,20 +49,21 @@
     /* ---------------------------------------------------------------- linked maths: mark the two places */
     const bareTex = v => (v == null ? v : String(v).replace(/^\$+|\$+$/g, ''));
     // where sub first occurs in a source; a whole number never matches inside a longer one (96 is not in 1960)
-    function findIn(src, sub) {
-        const whole = /^\d+$/.test(sub);
-        let at = src.indexOf(sub);
-        while (at >= 0 && whole && (/\d/.test(src[at - 1] || '') || /\d/.test(src[at + sub.length] || ''))) at = src.indexOf(sub, at + 1);
-        return at;
+    function findIn(src, sub, last) {
+        const whole = /^\d+$/.test(sub), ok = at => !(whole && (/\d/.test(src[at - 1] || '') || /\d/.test(src[at + sub.length] || '')));
+        let at = src.indexOf(sub), found = -1;
+        while (at >= 0) { if (ok(at)) { found = at; if (!last) break; } at = src.indexOf(sub, at + 1); }
+        return found;
     }
     // wrap the first occurrence of tok in a "$…$" source line with \htmlClass{cls}: inside maths as it is, in words as
     // a small piece of maths; returns the new line, or null when tok is not there
-    function markLine(line, tok, cls, mathsOnly) {
-        const parts = String(line).split('$');
-        for (let i = 0; i < parts.length; i++) {
+    function markLine(line, tok, cls, mathsOnly, last) {
+        const parts = String(line).split('$'), order = parts.map((_, i) => i);
+        if (last) order.reverse();
+        for (const i of order) {
             const isMath = i % 2 === 1;
             if (mathsOnly && !isMath) continue;
-            const at = findIn(parts[i], tok);
+            const at = findIn(parts[i], tok, last);
             if (at < 0) continue;
             const wrapped = `\\htmlClass{${cls}}{${tok}}`;
             parts[i] = isMath ? parts[i].slice(0, at) + wrapped + parts[i].slice(at + tok.length)
@@ -78,10 +79,10 @@
         (S.steps || []).forEach(st => (st.blocks || []).forEach((b, j) => {
             if (b.tool !== 'maths' || !b.data || (b.data.in == null && b.data.out == null)) return;
             const k = ++linkN, d = b.data, before = st.blocks.slice(0, j).filter(x => x.tool === 'text');
-            const mark = (tok, cls, mathsOnly, sources) => {
+            const mark = (tok, cls, mathsOnly, sources, last) => {
                 for (const [obj, key, idx] of sources) {
                     const line = idx == null ? obj[key] : obj[key][idx];
-                    const nl = line == null ? null : markLine(line, tok, cls, mathsOnly);
+                    const nl = line == null ? null : markLine(line, tok, cls, mathsOnly, last);
                     if (nl != null) { if (idx == null) obj[key] = nl; else obj[key][idx] = nl; return true; }
                 }
                 return false;
@@ -89,8 +90,10 @@
             const lines = before.flatMap(x => x.data.lines.map((_, i) => [x.data, 'lines', i]));
             if (d.out != null && mark(bareTex(d.out), `mq-dst mqd-${k}`, true, lines)) d._dst = `mqd-${k}`;
             if (d.in != null) {
-                const srcs = [...lines, [S, 'ask'], ...(S.question.stem || []).map((_, i) => [S.question, 'stem', i])];
-                if (mark(bareTex(d.in), `mq-src mqs-${k}`, false, srcs)) d._src = `mqs-${k}`;
+                // the number to take is the newest one written: the last occurrence in the nearest line above the block, so a
+                // value that appears twice (0/AB = 0) is taken from the result, never from the expression it came from
+                const srcs = [...lines.slice().reverse(), [S, 'ask'], ...(S.question.stem || []).map((_, i) => [S.question, 'stem', i])];
+                if (mark(bareTex(d.in), `mq-src mqs-${k}`, false, srcs, true)) d._src = `mqs-${k}`;
             }
         }));
     }
