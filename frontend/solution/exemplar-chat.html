@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>NCERT Exemplar · Units and Measurement · Chat presentation</title>
+  <meta name="description" content="Ten interactive visual explanations for NCERT Exemplar Physics XI, Units and Measurement, questions 2.1–2.10.">
+  <script>
+  (function () {
+    try {
+      var u=new URLSearchParams(location.search), t=u.get("theme")||localStorage.getItem("qx_theme")||"system";
+      if (t==="system"||!["light","dark"].includes(t)) t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+      document.documentElement.setAttribute("data-theme",t);
+    } catch (_) { document.documentElement.setAttribute("data-theme","light"); }
+  })();
+  </script>
+  <link rel="stylesheet" href="exemplar-chat.css">
+  <script defer src="exemplar-chat.js"></script>
+</head>
+<body data-page="exemplar-chat">
+<main class="shell">
+  <nav class="toolbar" aria-label="Page controls">
+    <span class="crumb">Class 11 Physics / NCERT Exemplar / Units and Measurement</span>
+    <button type="button" id="theme-toggle" class="theme-toggle">☾ Dark</button>
+  </nav>
+
+  <p class="intro only-all">I would teach these as <strong>small visual discoveries</strong>, rather than presenting a formula, substituting numbers, and revealing the answer. The student should understand <em>why</em> an answer makes sense before memorising the rule.</p>
+  <p class="intro only-all">Here's how I'd actually present NCERT Exemplar questions 2.1–2.10. Some explanations are interactive so you can try them yourself.</p>
+
+  <section class="unit" data-q="2.1" id="q-2-1" aria-labelledby="q1-head">
+    <h2 id="q1-head">2.1 — Significant figures</h2>
+    <p class="prompt">The number of significant figures in 0.06900 is?</p>
+    <p>First, look at the number differently.</p>
+    <div class="display-panel">
+      <div class="digit-visual" aria-label="Zero point zero does not count; six nine zero zero are significant">
+        <span class="digit-placeholder">0.0</span><span class="digit-measured">6900</span>
+      </div>
+      <div class="legend-two">
+        <div><small>Position holders</small>Not significant</div>
+        <div><small>Measured digits</small>All significant</div>
+      </div>
+    </div>
+    <p>Imagine you're using an instrument. The zeros before 6 merely tell us how small the measured number is. But the two zeros after 9 tell us that the measurement was recorded to additional decimal places.</p>
+    <p>That's the difference between <strong>0.069</strong> and <strong>0.06900</strong>. Their numerical values are equal, but they communicate different precision.</p>
+    <p>So we count 6, 9, 0, 0.</p>
+    <p class="answer">Answer: (B) 4 significant figures.</p>
+  </section>
+
+  <section class="unit" data-q="2.2" id="q-2-2" aria-labelledby="q2-head">
+    <h2 id="q2-head">2.2 — Adding measured quantities</h2>
+    <p class="prompt">Find the sum of 436.32, 227.2 and 0.301 in appropriate significant figures.</p>
+    <p>Imagine three people measuring something using instruments of different precision. You combine their readings. Can the final answer legitimately claim more precision than the least precise reading?</p>
+    <div class="display-panel">
+      <p class="hint" style="font-weight:650;margin-top:0">Align decimal places</p>
+      <div class="sum-board" aria-label="436.32 plus 227.2 plus 0.301 equals 663.821">
+        <div>&nbsp;436.320</div><div>&nbsp;227.200</div><div>+&nbsp; 0.301</div><div class="total">663.821</div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="sum-conclusion"><span class="hint">Least precise measurement<br><strong style="color:var(--ink)">227.2 — tenths place</strong></span><span class="arrow" aria-hidden="true">↓</span><div style="text-align:center"><small class="hint">Report to tenths</small><br><strong style="color:var(--success)">663.8</strong></div></div>
+    </div>
+    <p>Notice that the limiting measurement is <strong>227.2</strong>, which is measured only to one decimal place as reported. For addition, we compare decimal places, not the total number of significant figures.</p>
+    <p class="answer">Answer: (C) 663.8.</p>
+  </section>
+
+  <section class="unit" data-q="2.3" id="q-2-3" aria-labelledby="q3-head">
+    <h2 id="q3-head">2.3 — Density and significant figures</h2>
+    <p class="prompt">A body has mass 4.237 g and volume 2.5 cm³. Find its density in correct significant figures.</p>
+    <p>Density answers a simple question: <em>How much mass is packed into each unit of volume?</em></p>
+    <div class="equation">ρ = <span class="fraction"><b>mass</b><b>volume</b></span> = <span class="fraction"><b>4.237</b><b>2.5</b></span></div>
+    <div class="equation">= 1.6948 g cm<sup>−3</sup></div>
+    <p>But should our answer really contain five significant figures?</p>
+    <div class="tile-grid">
+      <div class="tile"><span class="kicker">Mass</span><strong class="big">4.237 g</strong><span class="hint">4 significant figures</span></div>
+      <div class="tile"><span class="kicker">Volume</span><strong class="big">2.5 cm³</strong><span class="hint">2 significant figures</span></div>
+    </div>
+    <p>The volume is known only to two significant figures. Therefore, when dividing, we cannot claim a density more precise than those two figures.</p>
+    <div class="equation">1.6948 → <strong style="color:var(--success)">1.7 g cm<sup>−3</sup></strong></div>
+    <p class="answer">Answer: (C) 1.7 g cm<sup>−3</sup>.</p>
+  </section>
+
+  <section class="unit" data-q="2.4" id="q-2-4" aria-labelledby="q4-head">
+    <h2 id="q4-head">2.4 — Why can two different numbers round to the same value?</h2>
+    <p class="prompt">Round 2.745 and 2.735 to three significant figures.</p>
+    <p>This is a question where I would let students examine the rule visually.</p>
+    <div class="display-panel">
+      <p class="hint" style="margin:0 0 10px">Tap either number</p>
+      <div class="btn-grid" role="group" aria-label="Choose halfway rounding case">
+        <button type="button" class="btn" data-tie="2.745" aria-pressed="true">2.745</button>
+        <button type="button" class="btn" data-tie="2.735" aria-pressed="false">2.735</button>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 340 124" role="img" aria-label="A number exactly halfway between two rounding outcomes">
+          <line x1="44" y1="65" x2="296" y2="65" stroke="var(--line)" stroke-width="2"/>
+          <circle cx="44" cy="65" r="6" fill="var(--blue)"/>
+          <circle cx="296" cy="65" r="6" fill="var(--blue)"/>
+          <circle cx="170" cy="65" r="9" fill="var(--orange)"/>
+          <text id="tie-lower" x="44" y="94" text-anchor="middle" font-size="15">2.74</text>
+          <text id="tie-upper" x="296" y="94" text-anchor="middle" font-size="15">2.75</text>
+          <text id="tie-centre" x="170" y="32" text-anchor="middle" font-size="17" font-weight="700" class="orange">2.745</text>
+          <text x="170" y="114" font-size="12" text-anchor="middle">Exactly halfway</text>
+        </svg>
+      </div>
+      <p class="panel-center hint" id="tie-explanation" aria-live="polite">The retained digit is 4 — already even.</p>
+      <p class="panel-center" style="color:var(--success);font-size:1.55rem;font-weight:750;margin:5px 0 0" id="tie-answer">2.745 → 2.74</p>
+    </div>
+    <p>Here's the important part: when the discarded portion is <strong>exactly 5</strong>, with no following nonzero digits, NCERT uses the <em>round-to-even</em> convention.</p>
+    <p>For 2.745, the retained 4 is even, so we leave it at 2.74. For 2.735, the retained 3 is odd, so we increase it to 4.</p>
+    <p class="answer">Answer: (D) 2.74 and 2.74.</p>
+  </section>
+
+  <section class="unit" data-q="2.5" id="q-2-5" aria-labelledby="q5-head">
+    <h2 id="q5-head">2.5 — Area with measurement error</h2>
+    <p class="prompt">A rectangular sheet has length 16.2 cm and breadth 10.1 cm. Find the area with appropriate significant figures and error.</p>
+    <p>Before calculating, imagine a ruler placed along the two sides of the sheet. The edges of the rectangle are not known with infinite precision.</p>
+    <div class="display-panel svg-wrap">
+      <svg viewBox="0 0 340 214" role="img" aria-label="Rectangle of 16.2 by 10.1 centimetres with exaggerated uncertainty bands along two edges">
+        <rect x="63" y="36" width="233" height="132" rx="3" fill="var(--accent-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+        <rect x="296" y="36" width="9" height="141" fill="var(--orange)" fill-opacity=".25" stroke="var(--orange)" stroke-dasharray="3 3"/>
+        <rect x="63" y="168" width="242" height="9" fill="var(--orange)" fill-opacity=".25" stroke="var(--orange)" stroke-dasharray="3 3"/>
+        <text x="179" y="24" font-size="15" text-anchor="middle">16.2 ± 0.1 cm</text>
+        <text x="23" y="102" font-size="15" text-anchor="middle" transform="rotate(-90 23 102)">10.1 ± 0.1 cm</text>
+        <text x="180" y="95" text-anchor="middle" font-size="18" font-weight="750">Area = l × b</text>
+        <text x="180" y="119" text-anchor="middle" font-size="16">163.62 cm²</text>
+        <text x="174" y="202" text-anchor="middle" font-size="12">Orange bands: uncertainty (exaggerated)</text>
+      </svg>
+    </div>
+    <p>The nominal area is</p>
+    <div class="equation">A = 16.2 × 10.1 = 163.62 cm².</div>
+    <p>For the error, using the textbook's assumed ±0.1 cm uncertainty for each dimension:</p>
+    <div class="equation">ΔA ≈ bΔl + lΔb</div>
+    <div class="equation small">= 10.1(0.1) + 16.2(0.1)<br>= 2.63 cm².</div>
+    <p>Round the uncertainty to one significant figure, 3 cm², and the area to three significant figures, 164 cm².</p>
+    <div class="equation"><strong style="color:var(--success)">A = (164 ± 3) cm²</strong></div>
+    <p class="answer">Answer: (A).</p>
+    <p class="hint">The ±0.1 cm assumption follows the intended Exemplar convention; the question does not separately specify instrument tolerance.</p>
+  </section>
+
+  <section class="unit" data-q="2.6" id="q-2-6" aria-labelledby="q6-head">
+    <h2 id="q6-head">2.6 — Tension versus surface tension</h2>
+    <p class="prompt">Which pair does not have the same dimensional formula?</p>
+    <p>This is where I would use two physical pictures, because the names sound similar but the quantities are different.</p>
+    <div class="two-fig">
+      <div class="tile">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 160 96" role="img" aria-label="Rope under tensile force">
+            <line x1="25" y1="49" x2="137" y2="49" stroke="#bd934c" stroke-width="9" stroke-linecap="round"/>
+            <path d="M15 49 L39 49 M123 49 L147 49" stroke="var(--blue)" stroke-width="2.5"/>
+            <path d="M15 49 l9 -6 v12z M147 49 l-9 -6 v12z" fill="var(--blue)"/>
+            <text x="81" y="22" font-size="13" text-anchor="middle">Pulling a rope</text>
+            <text x="81" y="80" font-size="13" text-anchor="middle">Force</text>
+          </svg>
+        </div>
+        <strong>Tension</strong><div class="mini">Force measured in N</div><div class="dim">[MLT<sup>−2</sup>]</div>
+      </div>
+      <div class="tile">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 160 96" role="img" aria-label="Liquid interface showing surface tension per unit length">
+            <rect x="20" y="24" width="120" height="52" rx="5" fill="var(--accent-soft)" stroke="var(--blue)" stroke-width="2"/>
+            <path d="M23 30 H137" stroke="var(--orange)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M45 30 V10 M115 30 V10" stroke="var(--orange)" stroke-width="2"/>
+            <text x="80" y="58" font-size="13" text-anchor="middle">Liquid</text>
+            <text x="80" y="90" font-size="12" text-anchor="middle">Force per length</text>
+          </svg>
+        </div>
+        <strong>Surface tension</strong><div class="mini">Force per length, N/m</div><div class="dim">[MT<sup>−2</sup>]</div>
+      </div>
+    </div>
+    <p>A rope's tension is a force. Surface tension is force <strong>per unit length</strong> along a liquid surface. Dividing by length changes the dimension.</p>
+    <p>By comparison, work and torque share dimensions, angular momentum and Planck's constant share dimensions, and impulse and linear momentum share dimensions.</p>
+    <p class="answer">Answer: (C) Tension and surface tension.</p>
+  </section>
+
+  <section class="unit" data-q="2.7" id="q-2-7" aria-labelledby="q7-head">
+    <h2 id="q7-head">2.7 — How errors combine when multiplying</h2>
+    <p>This is one of the questions where interaction really helps.</p>
+    <p>Given</p>
+    <div class="equation">A = (2.5 ± 0.5) m s<sup>−1</sup></div>
+    <div class="equation">B = (0.10 ± 0.01) s</div>
+    <p>we want AB.</p>
+    <p>First calculate the ordinary value:</p>
+    <div class="equation">AB = 2.5(0.10) = 0.25 m.</div>
+    <p>But where does the uncertainty in 0.25 come from? Both measurements contribute.</p>
+    <div class="display-panel">
+      <h3 class="panel-heading">Explore the uncertainty</h3>
+      <p class="hint">Move either slider. See how much each measurement contributes to the total uncertainty in AB.</p>
+      <div class="control-row">
+        <label class="control-label" for="error-a"><span>Error in A (m/s)</span><output id="error-a-value" for="error-a">±0.50</output></label>
+        <input id="error-a" type="range" min="0" max=".5" step=".05" value=".5">
+      </div>
+      <div class="control-row">
+        <label class="control-label" for="error-b"><span>Error in B (s)</span><output id="error-b-value" for="error-b">±0.010</output></label>
+        <input id="error-b" type="range" min="0" max=".02" step=".005" value=".01">
+      </div>
+      <div class="panel-divider"></div>
+      <div class="barline"><span>Contribution from A</span><strong id="error-a-term">0.050 m</strong></div>
+      <div class="bartrack"><div class="barfill" id="error-a-fill" style="width:66.6667%"></div></div>
+      <div class="barline"><span>Contribution from B</span><strong id="error-b-term">0.025 m</strong></div>
+      <div class="bartrack"><div class="barfill orange" id="error-b-fill" style="width:33.3333%"></div></div>
+      <div class="value-card"><div class="kicker">Maximum first-order uncertainty</div><div class="value" id="product-error" aria-live="polite">±0.075 m</div><div class="mini">For the slider values shown</div></div>
+      <button type="button" class="btn btn-reset" id="reset-errors">Reset to question values</button>
+    </div>
+    <p>The calculation behind this visual is</p>
+    <div class="equation">Δ(AB) ≈ BΔA + AΔB.</div>
+    <p>For the original measurements:</p>
+    <div class="equation small">= 0.10(0.5) + 2.5(0.01)<br>= 0.050 + 0.025 = 0.075 m.</div>
+    <p>Rounding the uncertainty gives 0.08 m.</p>
+    <p class="answer">Answer: (A) (0.25 ± 0.08) m.</p>
+    <p>Notice what the sliders teach: even though one input has a smaller absolute uncertainty, both affect the final result according to how they enter the calculation.</p>
+  </section>
+
+  <section class="unit" data-q="2.8" id="q-2-8" aria-labelledby="q8-head">
+    <h2 id="q8-head">2.8 — Why √(AB) has half the percentage error</h2>
+    <p class="prompt">Given A = (1.0 ± 0.2) m and B = (2.0 ± 0.2) m, report √(AB).</p>
+    <p>I wouldn't begin with the error formula. I'd begin with geometry.</p>
+    <p>Imagine a rectangle with sides A and B. Its area is AB. Now draw a square with exactly the same area.</p>
+    <p><strong>What must the side of that square be?</strong> It must be √(AB).</p>
+    <div class="display-panel">
+      <h3 class="panel-heading">An equal-area square</h3>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 370 210" role="img" aria-label="A rectangle of area A times B beside a square with the same area; both update with sliders">
+          <rect id="rect-ab" x="30" y="30" width="64" height="128" fill="var(--accent-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+          <rect id="square-ab" x="218" y="30" width="90.51" height="90.51" fill="var(--success)" fill-opacity=".15" stroke="var(--success)" stroke-width="2.5"/>
+          <text x="62" y="21" font-size="14" text-anchor="middle">A × B</text>
+          <text x="264" y="21" font-size="14" text-anchor="middle">Square</text>
+          <text x="160" y="95" font-size="26" text-anchor="middle">=</text>
+          <text x="62" y="167" font-size="12" text-anchor="middle" id="rect-caption">2.00 m²</text>
+          <text x="263.25" y="138.5" font-size="12" text-anchor="middle" id="square-caption">√AB = 1.414 m</text>
+          <text x="185" y="201" font-size="12" text-anchor="middle">Both shapes have identical area</text>
+        </svg>
+      </div>
+      <div class="control-row">
+        <label class="control-label" for="side-a"><span>Side A</span><output id="side-a-value">1.0 m</output></label>
+        <input type="range" id="side-a" min="0.8" max="1.2" step="0.1" value="1">
+      </div>
+      <div class="control-row">
+        <label class="control-label" for="side-b"><span>Side B</span><output id="side-b-value">2.0 m</output></label>
+        <input type="range" id="side-b" min="1.8" max="2.2" step="0.1" value="2">
+      </div>
+      <div class="panel-divider"></div>
+      <div class="tile-grid">
+        <div><div class="mini">Square's side</div><div class="metric" id="square-side" style="font-size:1.3rem">1.4142 m</div></div>
+        <div><div class="mini">Approx. error</div><div class="metric" id="square-error" style="font-size:1.3rem">±0.2121 m</div></div>
+      </div>
+      <button type="button" class="btn btn-reset" id="reset-square">Reset to original values</button>
+    </div>
+    <p>Now that we can <em>see</em> what the square root represents, the mathematics is easier.</p>
+    <div class="equation">x = √(AB) = A<sup>½</sup>B<sup>½</sup></div>
+    <p>When a measured quantity is raised to a power, its fractional error gets multiplied by the magnitude of that power.</p>
+    <div class="equation small"><span class="fraction"><b>Δx</b><b>x</b></span> ≈ ½ <span class="fraction"><b>ΔA</b><b>A</b></span> + ½ <span class="fraction"><b>ΔB</b><b>B</b></span></div>
+    <p>For the given values:</p>
+    <div class="equation small">= ½ (0.2/1.0 + 0.2/2.0)<br>= 0.15</div>
+    <p>That is a <strong>15% fractional error</strong>, not an absolute error of 0.15 m.</p>
+    <p>The nominal side is √2 = 1.4142 m, so</p>
+    <div class="equation">Δx ≈ 1.4142(0.15) = 0.2121 m.</div>
+    <p>Hence, after appropriate rounding,</p>
+    <div class="equation"><strong style="color:var(--success)">x = (1.4 ± 0.2) m</strong></div>
+    <p class="answer">Answer: (D).</p>
+  </section>
+
+  <section class="unit" data-q="2.9" id="q-2-9" aria-labelledby="q9-head">
+    <h2 id="q9-head">2.9 — Which measurement is most precise?</h2>
+    <p class="prompt">5.00 mm, 5.00 cm, 5.00 m or 5.00 km?</p>
+    <p>All four have three significant figures. So why is one more precise?</p>
+    <p>The trick is to compare the <strong>size of the last reported digit</strong>, after converting to the same unit.</p>
+    <table class="data-table">
+      <thead><tr><th scope="col">Measurement</th><th scope="col">Last reported step</th></tr></thead>
+      <tbody>
+        <tr class="best"><td>5.00 mm</td><td>0.01 mm</td></tr>
+        <tr><td>5.00 cm</td><td>0.1 mm</td></tr>
+        <tr><td>5.00 m</td><td>10 mm</td></tr>
+        <tr><td>5.00 km</td><td>10,000 mm</td></tr>
+      </tbody>
+    </table>
+    <p>Imagine two rulers. One shows divisions a hundredth of a millimetre apart, while another only identifies intervals of 10 metres. Which allows finer readings?</p>
+    <p>That's what we mean by precision here: the measurement with the finest reported resolution.</p>
+    <p class="answer">Answer: (A) 5.00 mm.</p>
+  </section>
+
+  <section class="unit" data-q="2.10" id="q-2-10" aria-labelledby="q10-head">
+    <h2 id="q10-head">2.10 — Which measurement is most accurate?</h2>
+    <p class="prompt">The mean length of an object is 5 cm. Which is most accurate: 4.9, 4.805, 5.25 or 5.4 cm?</p>
+    <p>Now notice the difference. Unlike the previous question, we have a reference length: <strong>5 cm</strong>.</p>
+    <p>Accuracy asks: <em>How close did we get to that value?</em></p>
+    <div class="display-panel">
+      <h3 class="panel-heading">Hit the 5 cm target</h3>
+      <p class="hint">Choose a measurement and watch its distance from the reference value.</p>
+      <div class="btn-grid" role="group" aria-label="Select measured length">
+        <button type="button" class="btn" data-reading="4.9" aria-pressed="true">4.9 cm</button>
+        <button type="button" class="btn" data-reading="4.805" aria-pressed="false">4.805 cm</button>
+        <button type="button" class="btn" data-reading="5.25" aria-pressed="false">5.25 cm</button>
+        <button type="button" class="btn" data-reading="5.4" aria-pressed="false">5.4 cm</button>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 350 148" role="img" aria-label="Measured reading and five-centimetre reference on a common number line">
+          <line x1="35" y1="75" x2="315" y2="75" stroke="var(--line)" stroke-width="2"/>
+          <line x1="35" y1="69" x2="35" y2="81" stroke="var(--line)" stroke-width="1.5"/><text x="35" y="103" font-size="12" text-anchor="middle">4.75</text>
+          <line x1="128.33" y1="69" x2="128.33" y2="81" stroke="var(--line)" stroke-width="1.5"/><text x="128.33" y="103" font-size="12" text-anchor="middle">5.00</text>
+          <line x1="221.67" y1="69" x2="221.67" y2="81" stroke="var(--line)" stroke-width="1.5"/><text x="221.67" y="103" font-size="12" text-anchor="middle">5.25</text>
+          <line x1="315" y1="69" x2="315" y2="81" stroke="var(--line)" stroke-width="1.5"/><text x="315" y="103" font-size="12" text-anchor="middle">5.50</text>
+          <line x1="128.33" y1="32" x2="128.33" y2="89" stroke="var(--success)" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <line id="distance-line" x1="91" y1="75" x2="128.33" y2="75" stroke="var(--orange)" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="128.33" cy="75" r="6" fill="var(--success)"/>
+          <circle id="reading-point" cx="91" cy="75" r="8" fill="var(--orange)"/>
+          <text x="128.33" y="20" text-anchor="middle" font-size="13" class="green">Target</text>
+          <text x="91" y="51" text-anchor="middle" font-size="13" font-weight="700" class="orange" id="reading-label">4.9</text>
+          <text x="175" y="134" text-anchor="middle" font-size="12">Length (cm)</text>
+        </svg>
+      </div>
+      <div class="panel-center"><div class="metric-title">Absolute distance from 5 cm</div><div class="metric" id="absolute-distance" aria-live="polite">0.100 cm</div><div class="last-line" id="accuracy-note">Closest of the four measurements</div></div>
+    </div>
+    <p>Compare the errors:</p>
+    <div class="eq-rows" aria-label="Absolute deviations from five centimetres">
+      <div class="eq-row"><span class="label">|4.9 − 5|</span><span class="value">= 0.100</span></div>
+      <div class="eq-row"><span class="label">|4.805 − 5|</span><span class="value">= 0.195</span></div>
+      <div class="eq-row"><span class="label">|5.25 − 5|</span><span class="value">= 0.250</span></div>
+      <div class="eq-row"><span class="label">|5.4 − 5|</span><span class="value">= 0.400</span></div>
+    </div>
+    <p>4.805 has more decimal places than 4.9, but it lies farther from the reference.</p>
+    <p class="answer">Answer: (A) 4.9 cm.</p>
+  </section>
+
+  <section class="final-thought only-all" aria-labelledby="ending">
+    <h2 id="ending">The understanding I want the student to leave with</h2>
+    <p>Once these questions are completed, I would want the student to remember one distinction above everything else:</p>
+    <div class="target-grid">
+      <div class="target-card">
+        <h3>Precision</h3>
+        <svg viewBox="0 0 145 125" role="img" aria-label="Four shots tightly clustered away from the target centre">
+          <circle cx="72" cy="62" r="48" fill="none" stroke="var(--line)"/><circle cx="72" cy="62" r="29" fill="none" stroke="var(--line)"/><circle cx="72" cy="62" r="11" fill="none" stroke="var(--line)"/>
+          <circle cx="98" cy="33" r="4" fill="var(--blue)"/><circle cx="104" cy="40" r="4" fill="var(--blue)"/><circle cx="94" cy="39" r="4" fill="var(--blue)"/><circle cx="102" cy="30" r="4" fill="var(--blue)"/>
+        </svg>
+        <p>Readings can cluster closely, even away from the true value.</p>
+      </div>
+      <div class="target-card">
+        <h3>Accuracy</h3>
+        <svg viewBox="0 0 145 125" role="img" aria-label="Four shots scattered near the target centre">
+          <circle cx="72" cy="62" r="48" fill="none" stroke="var(--line)"/><circle cx="72" cy="62" r="29" fill="none" stroke="var(--line)"/><circle cx="72" cy="62" r="11" fill="none" stroke="var(--line)"/>
+          <circle cx="68" cy="55" r="4" fill="var(--success)"/><circle cx="76" cy="69" r="4" fill="var(--success)"/><circle cx="84" cy="58" r="4" fill="var(--success)"/><circle cx="62" cy="65" r="4" fill="var(--success)"/>
+        </svg>
+        <p>Readings close to the target are accurate.</p>
+      </div>
+    </div>
+    <p>This is the direction I'd take for SadhanaPath: <strong>a student first sees the physical idea, can manipulate the quantities, and then understands the mathematical rule.</strong> For numerical problems, the diagram, calculation, and explanation should respond to one another, rather than behave as three unrelated pieces of content.</p>
+  </section>
+
+  <footer class="footer">SadhanaPath · NCERT Exemplar Physics XI · An interactive in-chat teaching layout, available inside the existing solution WebView.</footer>
+</main>
+</body>
+</html>
