@@ -11,6 +11,7 @@
 @media(max-width:420px){.wrap{padding:0 12px 60px}.qcard{padding:18px 14px;border-radius:18px}.brand{font-size:13px}.topinner{gap:5px;padding:9px 11px}.top select{max-width:92px;font-size:12px}.qnum{font-size:23px}.qtext{font-size:14px}.visual{padding:8px}}
 @media(prefers-reduced-motion:no-preference){.qcard{transition:border-color .15s,box-shadow .15s}}@media print{.top,.controlpanel,.navfoot{display:none!important}.qcard{break-inside:avoid;box-shadow:none}}
 .studybar{display:flex;align-items:center;gap:12px;justify-content:space-between;color:var(--muted);font-size:12px;line-height:1.4}.studybar button{flex:none;font-size:12px;font-weight:760}.studybar b{color:var(--ink)}body.quick-mode .qcard .steps,body.quick-mode .qcard .panel{display:none}@media(max-width:390px){.studybar{align-items:flex-start;flex-direction:column}.studybar button{align-self:flex-end}}
+.option.altcorrect{background:var(--orangewash);border-color:var(--orange)}.option.conditional{border-style:dashed;border-color:var(--orange)}.optionnote{display:inline-block;margin-left:5px;font-size:11px;font-weight:650;color:var(--orange)}
 </style>
 </head><body>
 <header class="top"><div class="topinner">
@@ -271,7 +272,9 @@ function section(q){let i=+q.n.split(".")[1];return i<=12?"MCQ I":i<=18?"MCQ II"
 function correctLetters(s){return String(s||"").match(/\b[a-e]\b/g)||[]}
 function navCard(i){return '<div class="navfoot"><button type="button" data-go="'+Math.max(0,i-1)+'" '+(i===0?"disabled":"")+'>← Previous</button><button type="button" data-go="'+Math.min(43,i+1)+'" '+(i===43?"disabled":"")+'>Next →</button></div>'}
 function oneCard(q,i){const a=byNumber[q.n];const opts=correctLetters(a.answer);const v=visuals[q.n];const art=v&&namedTools[v[0]]?'<figure class="visual">'+namedTools[v[0]](v[1])+'<figcaption>'+escapeText(a.picture||"A visual guide to the principle in this question.")+'</figcaption></figure>':"";
-const optionHTML=q.options.map((op,j)=>'<div class="option '+(opts.includes("abcde"[j])?"key":"")+'"><span class="letter">'+("abcde"[j]||j+1).toUpperCase()+'</span><span>'+rich(op)+'</span></div>').join("");
+const alternatives={"2.15":["b"],"2.16":["a","d"]};
+const qualified={"2.13":["b"]};
+const optionHTML=q.options.map((op,j)=>{const letter="abcde"[j],alt=(alternatives[q.n]||[]).includes(letter),conditional=(qualified[q.n]||[]).includes(letter);const style=opts.includes(letter)?"key":alt?"altcorrect":conditional?"conditional":"";const qualification=alt?' <span class="optionnote">Also dimensionally valid</span>':conditional?' <span class="optionnote">Check v versus ν</span>':"";return '<div class="option '+style+'"><span class="letter">'+(letter||j+1).toUpperCase()+'</span><span>'+rich(op)+qualification+'</span></div>'}).join("");
 return '<article class="qcard" id="q-'+q.n+'" data-section="'+section(q)+'" data-search="'+escapeText((q.n+" "+q.text+" "+a.idea+" "+a.result).toLowerCase())+'"><div class="qtop"><span class="qnum">'+q.n+'</span><span class="tag">'+section(q)+'</span><span class="tag">'+escapeText(q.type==="mcq_multi"?"Multiple choice":q.type==="numerical"?"Calculation":q.type==="long"?"Long answer":q.type==="short"?"Explanation":"MCQ")+'</span></div>'+
 '<div class="qtext">'+rich(q.text)+'</div>'+ (optionHTML?'<div class="options">'+optionHTML+'</div>':"")+
 '<div class="idea"><span class="smalllabel">The key idea</span>'+plain(a.idea)+'</div>'+art+
