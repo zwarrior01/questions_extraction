@@ -99,7 +99,129 @@ function orbitComparison(d){let b='<circle cx="170" cy="88" r="26" fill="#91b1df
 function dilutionSteps(d){const titles=d.titles||["1 in 20","1 in 20","1 in 400"];let b="";titles.forEach((s,i)=>{let x=11+i*111;b+='<rect x="'+x+'" y="24" width="96" height="91" rx="12" fill="'+(i===2?"#ccefe1":"#dce8fb")+'"/>'+tx(x+48,64,s,"#315b90",14)+tx(x+48,91,i===2?"final":"dilution "+(i+1),"#007c71",11);if(i<2)b+=tx(x+103,72,"→","#6a88af",15)});b+=tx(170,153,"Oleic-acid fraction = 1/20 × 1/20","#008579",12);return svgFrame(b,"Two sequential twenty-fold dilutions")}
 function timeTravel(d){let b='<circle cx="47" cy="86" r="22" fill="#84a9de"/><path d="M80 86H262" stroke="#7197c8" stroke-width="3" stroke-dasharray="6 5"/><polygon points="265,86 250,77 250,95" fill="#7197c8"/><circle cx="294" cy="86" r="14" fill="#e0a978"/>'+tx(170,47,d.top||"distance / speed","#315b90",17)+tx(170,151,d.bottom||"t ≈ 3.33 × 10¹⁶ s","#008579",12);return svgFrame(b,"Light travel time across a very long distance")}
 function unitBridge(d){let b='<rect x="14" y="35" width="118" height="85" rx="14" fill="#dce9fc"/><rect x="208" y="35" width="118" height="85" rx="14" fill="#d6f3e8"/>'+tx(73,71,d.from||"SI","#315b90",17)+tx(73,97,d.left||"N/m²","#315b90",14)+tx(267,71,d.to||"CGS","#008579",17)+tx(267,97,d.right||"dyne/cm²","#008579",14)+tx(170,85,"×10","#b3662e",18)+tx(170,150,d.note||"1 N/m² = 10 dyne/cm²","#59708c",12);return svgFrame(b,"Convert unit numerator and denominator independently")}
-const namedTools={digitSignificance,additionColumns,densityFraction,tiesToEven,rectangleArea,dimensionCompare,relativeError,precisionRuler,dimlessArgument,distanceScale,vernierLeastCount,arcSector,solidAngleTile,orbitComparison,dilutionSteps,timeTravel,unitBridge};
+
+// Question-specific diagrams added to ensure every question has an explanatory visual.
+function fundamentalBasis(d){
+ let b='<path d="M56 121L56 38M56 121L177 121M56 121L111 79" fill="none" stroke="#527bc0" stroke-width="3"/>';
+ b+='<circle cx="56" cy="121" r="5" fill="#527bc0"/>'+tx(52,28,"M","#315b90",15)+tx(187,128,"L","#315b90",15)+tx(121,73,"T","#315b90",15);
+ b+='<rect x="192" y="17" width="137" height="126" rx="11" fill="#e0f3ed"/>';
+ b+=tx(201,41,"h = M L²/T","#137b73",12,"start")+tx(201,66,"c = L/T","#137b73",12,"start")+tx(201,91,"G = L³/(MT²)","#137b73",12,"start")+tx(201,119,"or use a mass","#a36432",12,"start");
+ b+=tx(129,155,"Three independent base dimensions","#54708d",11);
+ return svgFrame(b,"Independent dimensions M, L, T: Planck constant and light speed plus G or a mass")
+}
+function distanceTimeUnits(d){
+ let b='<rect x="9" y="16" width="153" height="112" rx="12" fill="#e4effe"/><rect x="178" y="16" width="153" height="112" rx="12" fill="#e1f4ec"/>';
+ b+='<circle cx="84" cy="61" r="30" fill="white" stroke="#6284bd" stroke-width="3"/><path d="M84 43V61L101 71" fill="none" stroke="#315b90" stroke-width="3"/>';
+ b+=tx(86,109,"second / year","#315b90",13);
+ b+='<path d="M198 64H310" stroke="#008579" stroke-width="4"/><polygon points="311,64 298,56 298,72" fill="#008579"/>';
+ b+=tx(254,40,"light travels", "#007f72",12)+tx(255,104,"light-year = distance","#007f72",12);
+ b+=tx(170,151,"Parsec is distance, too","#b06439",13);
+ return svgFrame(b,"Seconds and years are time units; light-years and parsecs are distances")
+}
+function unitScale(d){
+ let specs=[["1 m","#dbeafe"],["100 cm","#dff4ec"],["1000 mm","#fdf0d9"]],b="";
+ specs.forEach((r,i)=>{let x=9+112*i;b+='<rect x="'+x+'" y="31" width="99" height="76" rx="12" fill="'+r[1]+'"/>'+tx(x+49,70,r[0],i===1?"#007b71":"#315b90",19)});
+ b+='<path d="M20 123H320" stroke="#5476b2" stroke-width="3"/><path d="M20 117v12M320 117v12" stroke="#5476b2" stroke-width="2"/>';
+ b+=tx(170,153,"Same physical length; different numbers","#54708d",12);
+ return svgFrame(b,"A one-metre distance can be stated in metres, centimetres or millimetres")
+}
+function massSpectro(d){
+ let b='<rect x="10" y="17" width="320" height="128" rx="12" fill="#e9f1fc"/>';
+ for(let x=22;x<320;x+=24)for(let y=27;y<133;y+=25)b+='<circle cx="'+x+'" cy="'+y+'" r="1.3" fill="#9eb6d6"/>';
+ b+='<rect x="23" y="80" width="48" height="24" rx="5" fill="#315b90"/>'+tx(47,97,"ions","white",12);
+ b+='<path d="M71 92 Q134 33 202 92" fill="none" stroke="#007f73" stroke-width="4"/>';
+ b+='<path d="M71 92 Q174 -3 304 92" fill="none" stroke="#b36730" stroke-width="4"/>';
+ b+='<rect x="192" y="89" width="117" height="30" rx="5" fill="#e1e9f4" stroke="#7897bf"/>';
+ b+=tx(155,50,"lighter ion","#007f73",11)+tx(263,27,"heavier ion","#b36730",11);
+ b+=tx(249,108,"detector","#315b90",12)+tx(169,158,"r = mv/(qB) for equal speeds","#54708d",12);
+ return svgFrame(b,"Mass spectrometry separates ions using different bending radii")
+}
+function carbonAtomicMass(d){
+ let b='<circle cx="77" cy="80" r="58" fill="#e6effc" stroke="#97b4da" stroke-width="1.8"/>';
+ b+='<circle cx="77" cy="80" r="29" fill="#bcd6ec" stroke="#7a9fc6"/>';
+ const p=[[66,69],[86,67],[55,84],[76,83],[96,84],[67,99],[86,99]];
+ p.forEach((z,i)=>b+='<circle cx="'+z[0]+'" cy="'+z[1]+'" r="7" fill="'+(i%2?"#e19b64":"#517fc5")+'"/>');
+ b+=tx(77,20,"carbon-12","#315b90",13);
+ b+='<rect x="157" y="24" width="172" height="114" rx="13" fill="#e0f3eb"/>';
+ b+=tx(243,57,"1 u = ¹⁄₁₂ × mass(C-12)","#007f72",13);
+ b+=tx(243,86,"≈ 1.66054 × 10⁻²⁷ kg","#007f72",13);
+ b+=tx(243,114,"unit of mass, not energy","#a46335",11);
+ return svgFrame(b,"Unified atomic mass unit is one-twelfth of the mass of a carbon-12 atom")
+}
+function mechanicsBasis(d){
+ let b='';
+ [["M","mass"],["L","length"],["T","time"]].forEach((r,i)=>{let x=12+i*112;b+='<rect x="'+x+'" y="15" width="99" height="59" rx="12" fill="'+(i===1?"#e5f5e9":"#e4edfc")+'"/>'+tx(x+49,42,r[0],"#315b90",21)+tx(x+49,61,r[1],"#58728e",11)});
+ b+=tx(170,94,"↓ combine their powers ↓","#a36a35",13);
+ b+='<rect x="13" y="105" width="314" height="46" rx="11" fill="#e2f4ee"/>';
+ b+=tx(170,124,"v = L/T     F = ML/T²","#007a6f",13)+tx(170,142,"E = ML²/T²","#007a6f",13);
+ return svgFrame(b,"Mass, length and time combine to describe mechanical quantities")
+}
+function clockStability(d){
+ let b='';
+ const rows=[["wall clock","#a3b1c9","M34 32L50 32L64 32L86 32L110 32L130 32"],["stopwatch","#6286c8","M34 82L52 82L62 61L73 103L85 61L97 103L110 82L130 82"],["atomic","#008779","M34 133Q45 106 56 133T78 133T100 133T122 133"]];
+ rows.forEach((r,i)=>{let y=8+i*51;b+='<rect x="11" y="'+y+'" width="318" height="45" rx="8" fill="'+(i===2?"#e0f4ec":"#e5eefb")+'"/>'+tx(158,y+26,r[0],r[1],14);b+='<path d="'+r[2]+'" transform="translate(151 '+(i===0?0:i===1?0:0)+')" fill="none" stroke="'+r[1]+'" stroke-width="2.5"/>'});
+ b+=tx(170,166,"Atomic clocks use very stable transition frequencies","#007b70",10);
+ return svgFrame(b,"Atomic clock cycles provide a stable frequency reference")
+}
+function massUnitScaling(d){
+ let b='<rect x="14" y="14" width="312" height="62" rx="11" fill="#e6eefb"/>';
+ b+=tx(170,37,"F = M × L / T²","#315b90",20)+tx(170,62,"M = F × T² / L","#315b90",17);
+ b+='<path d="M170 77V97" stroke="#a16a39" stroke-width="3"/><polygon points="170,104 163,93 177,93" fill="#a16a39"/>';
+ b+='<rect x="14" y="108" width="312" height="49" rx="11" fill="#dff2e9"/>';
+ b+=tx(170,129,"100 N × (100 s)² / (10 m)","#00786e",15)+tx(170,148,"= 100,000 kg per new mass unit","#00786e",12);
+ return svgFrame(b,"Solve the force dimension formula for one new mass unit")
+}
+function unitsDimensionsMatrix(d){
+ let b='';
+ let specs=[["(a) angle","unit: rad","no dimensions"],["(b) relative density","no unit","no dimensions"],["(c) Planck constant","J·s","has dimensions"],["(d) π","no unit","no dimensions"]];
+ specs.forEach((r,i)=>{let x=7+(i%2)*169,y=8+Math.floor(i/2)*78;b+='<rect x="'+x+'" y="'+y+'" width="157" height="70" rx="10" fill="'+(i%2?"#e0f4ec":"#e6eefb")+'"/>';
+ b+=tx(x+10,y+19,r[0],"#315b90",12,"start")+tx(x+10,y+42,r[1],"#008174",12,"start")+tx(x+10,y+59,r[2],"#5b718c",11,"start")});
+ return svgFrame(b,"Four examples distinguish physical dimensions, units and pure constants")
+}
+function pipeFlowDimensions(d){
+ let b='<rect x="27" y="46" width="273" height="74" rx="12" fill="#dceaf7" stroke="#5384bd" stroke-width="2"/>';
+ for(let i=0;i<4;i++){let y=60+i*15;b+='<path d="M45 '+y+' H273" stroke="#16a3a3" stroke-width="2.5" stroke-dasharray="7 5"/><polygon points="273,'+y+' 265,'+(y-4)+' 265,'+(y+4)+'" fill="#16a3a3"/>';}
+ b+=tx(46,34,"pressure P₁","#315b90",13,"start")+tx(296,34,"P₂","#315b90",13,"end");
+ b+='<path d="M41 132H289M41 127V137M289 127V137" stroke="#ad7839" stroke-width="2"/>';
+ b+=tx(170,149,"length l","#a5662c",12)+tx(316,84,"r","#315b90",13);
+ b+=tx(170,163,"[Q] = L³/T on both sides","#008274",10);
+ return svgFrame(b,"Pressure difference drives fluid flow through a pipe of radius r and length l")
+}
+function shmDimensionalCheck(d){
+ let b='';
+ const specs=[["a","sin(2πt/T)","dimensionless ✓"],["b","sin(vt)","length if v=speed ✕"],["c","(a/T)sin(t/a)","two dimension errors ✕"],["d","sin/cos(2πt/T)","dimensionless ✓"]];
+ specs.forEach((r,i)=>{let y=9+i*37;b+='<rect x="7" y="'+y+'" width="326" height="32" rx="7" fill="'+(i===1||i===2?"#fff0e8":"#e1f4ec")+'"/>';
+ b+=tx(16,y+21,"("+r[0]+")","#315b90",12,"start")+tx(48,y+21,r[1],"#49637d",11,"start")+tx(326,y+21,r[2],i===1||i===2?"#a24c35":"#008174",10,"end")});
+ b+=tx(170,166,"Check whether printed v is velocity or Greek ν","#965b35",10);
+ return svgFrame(b,"Dimensional validity of four SHM expressions; v versus nu is ambiguous")
+}
+function atomNucleusScale(d){
+ let b='<circle cx="84" cy="84" r="60" fill="#dfedff" stroke="#5685bd" stroke-width="2"/>';
+ b+='<circle cx="84" cy="84" r="6" fill="#b36b42"/><circle cx="84" cy="84" r="30" fill="none" stroke="#8caadc" stroke-dasharray="4 4"/>';
+ b+=tx(84,17,"atom","#315b90",13)+tx(84,109,"nucleus","#b0693a",11);
+ b+='<path d="M151 83H183" stroke="#8d779c" stroke-width="2"/><polygon points="190,83 179,76 179,90" fill="#8d779c"/>';
+ b+=tx(260,54,"r(atom)/r(nucleus)","#315b90",12)+tx(260,81,"= 10⁵","#315b90",20)+tx(260,108,"volume ratio = 10¹⁵","#008174",12);
+ b+=tx(170,156,"Drawing is not to scale","#667d99",11);
+ return svgFrame(b,"An atom has around 100000 times the nuclear radius, and about 10 to the 15 times the volume")
+}
+function orbitalPeriodDerivation(d){
+ let b='<circle cx="79" cy="83" r="35" fill="#8eaddb"/><circle cx="79" cy="83" r="66" fill="none" stroke="#4978bc" stroke-width="2.5"/><circle cx="145" cy="83" r="7" fill="#dc925b"/>';
+ b+='<path d="M79 83L145 83" stroke="#af713e" stroke-width="2"/>'+tx(111,74,"r","#a76838",12)+tx(81,90,"M","#214984",15)+tx(79,113,"R","#315b90",12);
+ b+='<rect x="171" y="12" width="163" height="142" rx="12" fill="#e3f3ec"/>';
+ b+=tx(252,40,"T² ∝ r³/(GM)","#007e71",15)+tx(252,71,"g = GM/R²","#007e71",14)+tx(252,103,"GM = gR²","#007e71",14)+tx(252,138,"T = k√(r³/g)/R","#007e71",14);
+ return svgFrame(b,"Kepler period and planet surface gravity combine to give T proportional to square root of r cubed over g divided by R")
+}
+function starVsMarsResolution(d){
+ let b='<rect x="10" y="12" width="320" height="143" rx="12" fill="#e8f0fa"/>';
+ b+=tx(18,33,"After 100× magnification","#315b90",13,"start");
+ b+='<circle cx="55" cy="88" r="2.5" fill="#e79d56"/>'+tx(55,112,"star","#37578e",12)+tx(55,132,"0.0073′","#37578e",11);
+ b+='<path d="M113 50V128" stroke="#a46c38" stroke-dasharray="4 3" stroke-width="2"/>'+tx(113,42,"eye limit","#a46c38",11)+tx(113,143,"1′","#a46c38",11);
+ b+='<circle cx="254" cy="88" r="31" fill="#de9264" stroke="#a9653c" stroke-width="2"/>'+tx(254,135,"Mars: 27.5′","#37578e",12);
+ b+=tx(170,164,"Illustration not to linear angular scale","#687e99",10);
+ return svgFrame(b,"A distant star is below one arcminute resolution while Mars is visible as a disc after 100 times magnification")
+}
+
+const namedTools={fundamentalBasis,distanceTimeUnits,unitScale,massSpectro,carbonAtomicMass,mechanicsBasis,clockStability,massUnitScaling,unitsDimensionsMatrix,pipeFlowDimensions,shmDimensionalCheck,atomNucleusScale,orbitalPeriodDerivation,starVsMarsResolution,digitSignificance,additionColumns,densityFraction,tiesToEven,rectangleArea,dimensionCompare,relativeError,precisionRuler,dimlessArgument,distanceScale,vernierLeastCount,arcSector,solidAngleTile,orbitComparison,dilutionSteps,timeTravel,unitBridge};
 const visuals={
 "2.1":["digitSignificance",{}],"2.2":["additionColumns",{}],
 "2.3":["densityFraction",{label:"density",top:"4.237 g",bottom:"2.5 cm³",result:"ρ = 1.6948 → 1.7"}],
@@ -111,11 +233,11 @@ const visuals={
 "2.10":["precisionRuler",{title:"Which is nearest 5 cm?",note:"4.9 cm has the smallest absolute error"}],
 "2.11":["unitBridge",{}],
 "2.12":["dimensionCompare",{rows:[["energy","M L² T⁻²"],["P A½ T⁻¹","M L² T⁻²"]]}],
-"2.13":["dimlessArgument",{argument:"t/T",footer:"vt is not dimensionless if v = speed"}],
+"2.13":["shmDimensionalCheck",{}],
 "2.14":["dimensionCompare",{rows:[["P − Q","different units"],["P Q / R","valid product/ratio"]]}],
 "2.15":["dimensionCompare",{rows:[["Planck constant","M L² T⁻¹"],["angular impulse","M L² T⁻¹"],["angular momentum","M L² T⁻¹"]]}],
 "2.17":["dimensionCompare",{rows:[["force/area","M L⁻¹ T⁻²"],["energy/volume","M L⁻¹ T⁻²"]]}],
-"2.20":["distanceScale",{left:"atom",right:"nucleus",distance:"radius ratio = 10⁵",note:"volume ratio = (10⁵)³ = 10¹⁵"}],
+"2.20":["atomNucleusScale",{}],
 "2.23":["dimlessArgument",{argument:"θ",footer:"1, θ, θ² … must share the same dimensions"}],
 "2.25":["distanceScale",{left:"Earth",right:"Moon",distance:"60 Earth radii",note:"angular diameter ≈ 2/60 rad ≈ 1.9°"}],
 "2.27":["timeTravel",{}],"2.28":["vernierLeastCount",{}],
@@ -127,9 +249,20 @@ const visuals={
 "2.38":["relativeError",{rows:[["2 × 1%",2],["3 × 2%",6],["2.5 × 3%",7.5],["2 × 4%",8]],final:"2 + 6 + 7.5 + 8 = 23.5%"}],
 "2.39":["dimensionCompare",{rows:[["mass power","1 + 2 − 5 + 2 = 0"],["length power","2 + 4 − 6 = 0"],["time power","−2 − 2 + 4 = 0"]]}],
 "2.40":["dimensionCompare",{rows:[["Planck mass","√(hc/G)"],["Planck length","√(hG/c³)"],["Planck time","√(hG/c⁵)"]]}],
-"2.41":["orbitComparison",{}],"2.42":["dilutionSteps",{}],
-"2.43":["distanceScale",{left:"Sun",right:"star",distance:"2 parsecs",note:"100× still below 1 arcminute"}],
+"2.41":["orbitalPeriodDerivation",{}],"2.42":["dilutionSteps",{}],
+"2.43":["starVsMarsResolution",{}],
 "2.44":["unitBridge",{from:"mass",left:"1 u",to:"energy",right:"931.5 MeV",note:"mass × c² = energy; use precise constants"}]
+,
+"2.16":["fundamentalBasis",{}],
+"2.18":["distanceTimeUnits",{}],
+"2.19":["unitScale",{}],
+"2.21":["massSpectro",{}],
+"2.22":["carbonAtomicMass",{}],
+"2.24":["mechanicsBasis",{}],
+"2.26":["clockStability",{}],
+"2.30":["massUnitScaling",{}],
+"2.31":["unitsDimensionsMatrix",{}],
+"2.37":["pipeFlowDimensions",{}]
 };
 const notices={"2.13":"Existing key: (c). Printed (b) is also invalid if v means speed; see disagreement notes.","2.15":"Existing key: (d). Angular impulse (b) also has the correct dimensions.","2.16":"Existing key: (b). Electron or proton mass would also complete an independent basis.","2.44":"Intended result: 931.5 MeV. The question's rounded constants give 939.375 MeV."};
 function stepHTML(s){return String(s||"").split(/\n/).map(line=>{line=line.trim();if(!line)return "";if(line.startsWith("### "))return '<h3>'+plain(line.slice(4))+'</h3>';if(line.startsWith("> "))return '<div class="hint">'+plain(line.slice(2))+'</div>';if(line.startsWith("- "))return '<div class="step">• '+plain(line.slice(2))+'</div>';if(line.startsWith("|"))return '<div class="step">'+plain(line.replace(/\|/g," · "))+'</div>';if(line.startsWith("=")||line.startsWith("≈")||/^[A-Za-zΑ-ωΔρΩ√(\[][^:]*=/.test(line))return '<div class="eq plainmath">'+plain(line)+'</div>';return '<div class="step">'+plain(line)+'</div>'}).join("")}
