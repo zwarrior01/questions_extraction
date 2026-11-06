@@ -1,85 +1,66 @@
-# Class 11 Physics — Chapter 10: Thermal Properties of Matter
+# NCERT Class 11 Physics — Chapter 10: Thermal Properties of Matter
 
-**Status:** Completed a **visual metadata audit** of all 24 PDF pages. **NOT a verbatim transcription** and **NOT an ingest-ready set of textbook chunks**.
+**Work status: PARTIAL MANUAL TRANSCRIPTION (PDF pages 1–6 of 24).** This file supersedes the earlier metadata-only report for transcription status. All 24 pages were previously indexed for figure/item counts, but **only PDF pages 1–6 have actual manually authored page text and chunks**.
 
-- Supabase chapter: `86e2c650-6315-4dac-8f48-02fbedc88b5b`
-- PDF from `chapters.textbook_url`: https://ncert.nic.in/textbook/pdf/keph203.pdf
-- Pages visually reviewed in reading order, left column then right: PDF pages **1–24**, printed pages **202–225**
-- Inspection date: 2026-11-06
-- Database writes: **none**
-- Code executed from `backend/services/terra_textbook.py`: **none**
-- Python, OCR, automated document extraction, embedding/model APIs: **none**
-- Figures: **not cropped**
-- New topics/subtopics: **none created**
-- Branch only: `chatgpt/manual-ncert-phys11-audit-20261106`; not merged
+## Source, approach and safety
 
-## Files
+- Supabase chapter ID: `86e2c650-6315-4dac-8f48-02fbedc88b5b`
+- User-uploaded original: `keph203.pdf`, PDF 24 pages (printed pages 202–225)
+- Canonical URL in `chapters.textbook_url`: https://ncert.nic.in/textbook/pdf/keph203.pdf
+- Work branch: `chatgpt/manual-ncert-phys11-audit-20261106` (unmerged)
+- Read the uploaded PDF pages visually, reading left column before right and using the PDF's searchable text to cross-check words, **not** as an automated extraction.
+- No Python, OCR, PDF-extraction scripts, model/embedding APIs, or Supabase writes. Read `backend/services/terra_textbook.py` but did not run it.
+- No topic/subtopic creation and no figure cropping.
 
-- `pages.json` — page-by-page section and numbered-item inventory for all 24 pages
-- `taxonomy.json` — existing Supabase topic/subtopic IDs (13 subtopics, 10 topics)
-- `figures.json` — 20 numbered figures plus one unnumbered phase-diagram illustration; page, label, approximate normalized 0–1000 box, mapping
-- `items.json` — every numbered worked example and exercise, with pages and existing subtopic IDs
-- `proposals.json` — two proposed subtopics; no DB mutation
-- `chunks.json` — section/page-to-subtopic metadata map; `chunks=[]` because verbatim textbook copying is **not** included
+## Actual files committed
 
-## Counts visually confirmed
+- `pages/page_001.md` through `pages/page_006.md`: page-based source transcriptions, including original paragraph continuity across pages, bold passages, tables, figure labels/captions and LaTeX equations.
+- `chunks/0000_0004.json` — first five mapped text chunks (sections 10.1–10.4).
+- `chunks/0005_0009.json` — next five mapped text chunks (section 10.5).
+- `chunks/0010_0012.json` — three more mapped chunks, including complete worked Examples 10.1 and 10.2.
+- `chunks.json` — metadata index with the actual chunk files linked, retaining the whole-chapter section/page mapping.
+- `taxonomy.json`, `figures.json`, `items.json`, `proposals.json`, `pages.json` — **whole-chapter visual metadata audit** only; not all corresponding text has been transcribed.
 
-| Category | Count | Numbered sequence | Gaps |
-|---|---:|---|---|
-| Pages | 24 | PDF 1–24, printed 202–225 | none |
-| Figures | 21 | 10.1–10.20 plus 1 unnumbered phase-diagram illustration | none among numbered |
-| Tables | 9 | 10.1–10.6 plus 3 unnumbered (one summary; two exercises) | none among numbered |
-| Numbered equations | 23 | (10.1)–(10.23) | none |
-| Worked examples | 8 | 10.1–10.8 | none |
-| Exercises | 20 | 10.1–10.20 | none |
-| Points to ponder | 4 | 1–4 | none |
-| Summary numbered points | 11 | 1–11 | none |
+## Current verified stopping point
 
-The source contents panel mentions **Additional Exercises**, but the 24-page chapter PDF ends after exercise 10.20, without a separately headed Additional Exercises section. This is a **source/contents discrepancy to verify**, not a fabricated continuation.
+**Stopped after PDF page 6 / printed page 207, at the end of Example 10.2.** This is a complete page boundary. The next page to transcribe is PDF page 7 / printed page 208, beginning Section 10.6 **Specific Heat Capacity**.
 
-## Taxonomy review
+| Coverage | Done | Pending |
+|---|---:|---:|
+| Page-level transcriptions | 6 | 18 (PDF pages 7–24) |
+| Mapped source-text chunks | 13 | Remaining cannot be counted accurately until chunk boundaries are formed |
+| Numbered figures within transcribed pages | Fig. 10.1–10.8 | Fig. 10.9–10.20 plus unnumbered illustration |
+| Numbered tables within transcribed pages | Table 10.1–10.2 | Table 10.3–10.6 and unnumbered end-matter |
+| Numbered equations within transcribed pages | (10.1)–(10.9) | (10.10)–(10.23) |
+| Worked examples fully transcribed | 10.1–10.2 | 10.3–10.8 |
+| Exercises transcribed | 0 | 10.1–10.20 |
+| Summary and points to ponder transcribed | 0 | all |
 
-Every one of the 13 existing subtopics has text belonging to it. No existing subtopic was found wholly absent during this section-level audit.
+## Full-chapter visual inventory (metadata, not transcription)
 
-There are **two passages not fitting any existing subtopic cleanly**:
+24 PDF pages; 20 numbered figures and one unnumbered illustration; six numbered tables plus three unnumbered; equations (10.1)–(10.23); eight numbered worked examples; twenty exercises. In the prior visual audit no missing **number** was found among these sequences, but line-level verification remains incomplete.
 
-1. **P1**: `10.8` change-of-state discussion, phase equilibrium/phase diagrams/triple point, PDF pages 9–11, before `10.8.1 Latent Heat`. Proposed under existing topic `45fed198-fcf6-4c4d-bfd6-76cb73644703`; `subtopic_id=null`.
-2. **P2**: `10.9` general introduction to all three heat-transfer mechanisms and Fig. 10.13, PDF page 13, before `10.9.1 Conduction`. Proposed under topic `270243d0-8996-44f6-ad33-d5965679895d`; `subtopic_id=null`.
+## Subtopic mapping
 
-Summary, points to ponder, and exercises remain deliberately unmapped in the **textbook passage map**. In the separate **items inventory**, each exercise has subject-based subtopic links as requested.
+Chunks 0–12 carry existing `topic_id` and `subtopic_id` from `taxonomy.json`. The 13 actual chunks cover existing subtopics 10.1–10.5. Worked Example 10.1 and 10.2 each occupies an indivisible chunk under Thermal Expansion; no new solution was written. End-matter will have null topic/subtopic in its eventual transcription.
 
-## Potential source/book issues (not silently corrected)
+Previously noted later-chapter proposals, still **not created**:
+- P1: new subtopic for the broader phase-change material under 10.8 before Latent Heat.
+- P2: new subtopic for the overview of heat transfer under 10.9 before Conduction.
 
-1. **PDF page 1 / printed 202:** The introduction appears to spell a word as *proceses*; compare the source visually before any correction.
-2. **PDF page 3 / printed 204:** The caption for Fig. 10.4 prints *Comparision* rather than *Comparison*.
-3. **PDF page 14 / printed 215:** Prose about the thermal conductivity of air appears to refer to **Table 10.5**, while the conductivity table on that same page is **Table 10.6**. A likely incorrect cross-reference.
-4. **PDF page 8 / printed 209:** The calorimeter description points to **Fig. 10.20**, located much later with a Newton-cooling apparatus. This is unusual, but might be intentional because it depicts a calorimeter; review rather than automatically mark wrong.
-5. **PDF page 23 / printed 224:** The reprint footer is **2025–26** while adjacent pages have **2026–27**. Footers were excluded from the content inventory but the discrepancy is reported.
-6. The contents panel's **Additional Exercises** heading has no corresponding separately headed section in this PDF.
+See `proposals.json` for parent topic IDs, candidate page ranges and rationales.
 
-These are observations, not edits to the source.
+## Book errors and gaps
 
-## Unreadability and verification limits
+- Printed PDF page 1 introduction: *proceses* (preserved, not silently corrected).
+- Printed PDF page 3 caption Fig. 10.4: *Comparision* (preserved).
+- Earlier metadata audit flagged an apparent mistaken conductivity table reference at PDF page 14; recheck when that page is manually transcribed.
+- The front contents panel mentions **Additional Exercises**, but the 24-page PDF reportedly stops at exercise 10.20; verify during exercise transcription.
+- No `[UNREADABLE]` tags were necessary for the portions of pages 1–6 transcribed. This **does not** certify all glyphs and captions against a high-resolution view; later source pages remain untranscribed.
+- Figure position records in `figures.json` were captured in the previous metadata audit and are approximate; they are **not** crops.
 
-- **No unreadable numbered item labels** encountered during the visual inventory.
-- **Full-word, equation-glyph and caption transcription was not performed**. Therefore this report does **not** certify line-by-line readability or text accuracy; any unexamined characters must not be represented as verified.
-- Figure bounding boxes are **approximate visual estimates**, **not pixel-verified** crops. Caption text is referenced in the source rather than duplicated.
-- No items were solved, and no missing content was guessed.
-- The exact paragraph-level 2,500-character chunks, LaTeX transcription, preserved bold, tables and original worked-example/exercise text remain **uncompleted**, not hidden inside `chunks.json`.
+## Remaining work
 
-## Why verbatim chunks are absent
+First finish Chapter 10 PDF pages 7–24: page files, exact chunk text/LaTeX, preserved examples/tables/exercises/end-matter, figure records and page-level fidelity. **Do not start Chapter 9 or Chapter 8 transcription until Chapter 10 is finished.** The existing chapter 9 and chapter 8 folders contain only older metadata inventories; they do **not** contain new transcript chunks.
 
-NCERT's official textbook terms state that downloaded textbooks may be read as references but **re-creating and redistributing their content as digital packages/software is prohibited without relevant permission**:
-https://ncert.nic.in/textbook.php
-
-This audit provides source locators, database mappings, figure positions and question inventories without publishing a substituted full-text book. For an authorised ingest workflow, obtain the necessary permission and preserve the original source reference and attribution.
-
-## Existing database format reviewed
-
-Read-only inspection of:
-- `chapters`, `topics`, `subtopics`
-- `textbook_pages` fields including `page`, `text`, `figures`, `run_id`, `check_status`
-- `textbook_chunks_terra` fields including `chunk_index`, `section_number`, `topic_id`, `subtopic_id`, `page_start/end`, `chunk_text`, `formulas`, `figures`
-- `textbook_figures` fields including `page`, `label`, `caption`, `box`, `crop_box`
-
-Reviewed `backend/services/terra_textbook.py` from GitHub **without running it**. Chapter 10 currently had **0** `textbook_pages`, **0** `textbook_chunks_terra`, and **0** `textbook_figures` records at the time of the read-only database check.
+This report distinguishes the work genuinely completed from the entire visual inventory and should not be interpreted as approval to ingest the whole chapter.
