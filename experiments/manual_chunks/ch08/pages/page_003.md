@@ -4,9 +4,9 @@ The body develops internal restoring forces that are equal and opposite to the f
 
 The strain produced by a hydraulic pressure is called **volume strain** and is defined as the ratio of change in volume (ΔV) to the original volume (V ).
 
-\[
+$$
 \text{Volume strain}=\frac{\Delta V}{V}\tag{8.5}
-\]
+$$
 
 Since the strain is a ratio of change in dimension to the original dimension, it has no units or dimensional formula.
 
@@ -18,9 +18,9 @@ Thus,
 
 stress ∝ strain
 
-\[
+$$
 \text{stress}=k\times\text{strain}\tag{8.6}
-\]
+$$
 
 where k is the proportionality constant and is known as modulus of elasticity.
 
@@ -32,6 +32,6 @@ The relation between the stress and the strain for a given material under tensil
 
 **Fig. 8.2** A typical stress-strain curve for a metal.
 
-In the region from A to B, stress and strain are not proportional. Nevertheless, the body still returns to its original dimension when the load is removed. The point B in the curve is known as **yield point** (also known as elastic limit) and the corresponding stress is known as **yield strength** (σy) of the material.
+In the region from A to B, stress and strain are not proportional. Nevertheless, the body still returns to its original dimension when the load is removed. The point B in the curve is known as **yield point** (also known as **elastic limit**) and the corresponding stress is known as **yield strength** ($\sigma_y$) of the material.
 
-If the load is increased further, the stress developed exceeds the yield strength and strain increases rapidly even for a small change in the stress. The portion of the curve between B and D shows this. When the load is removed, say at some point C between B and D, the body does not regain its original dimension. In this case, even when the stress is zero, the strain is not zero. The material is said to have a **permanent set**. The deformation is said to be **plastic deformation**. The point D on the graph is the ultimate tensile strength (σu) of the material. Beyond this point, additional strain is produced even by a reduced applied force and fracture occurs at point E. If the ultimate strength and fracture points D and E are close, the material is said to be brittle. If they are far apart, the material is said to be ductile.
+If the load is increased further, the stress developed exceeds the yield strength and strain increases rapidly even for a small change in the stress. The portion of the curve between B and D shows this. When the load is removed, say at some point C between B and D, the body does not regain its original dimension. In this case, even when the stress is zero, the strain is not zero. The material is said to have a **permanent set**. The deformation is said to be **plastic deformation**. The point D on the graph is the **ultimate tensile strength** ($\sigma_u$) of the material. Beyond this point, additional strain is produced even by a reduced applied force and fracture occurs at point E. If the ultimate strength and fracture points D and E are close, the material is said to be **brittle**. If they are far apart, the material is said to be **ductile**.

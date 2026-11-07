@@ -8,45 +8,45 @@ The above activity shows that a hot body loses heat to its surroundings in the f
 
 According to Newton’s law of cooling, the rate of loss of heat, – dQ/dt of the body is directly proportional to the difference of temperature ΔT = (T₂–T₁) of the body and the surroundings. The law holds good only for small difference of temperature. Also, the loss of heat by radiation depends upon the nature of the surface of the body and the area of the exposed surface. We can write
 
-\[
+$$
 -\frac{dQ}{dt}=k(T_2-T_1)\tag{10.19}
-\]
+$$
 
 where k is a positive constant depending upon the area and nature of the surface of the body. Suppose a body of mass m and specific heat capacity s is at temperature T₂. Let T₁ be the temperature of the surroundings. If the temperature falls by a small amount dT₂ in time dt, then the amount of heat lost is
 
-\[
+$$
 dQ=ms\,dT_2
-\]
+$$
 
 ∴ Rate of loss of heat is given by
 
-\[
+$$
 \frac{dQ}{dt}=ms\frac{dT_2}{dt}\tag{10.20}
-\]
+$$
 
 From Eqs. (10.15) and (10.16) we have
 
-\[
+$$
 -ms\frac{dT_2}{dt}=k(T_2-T_1)
-\]
+$$
 
-\[
+$$
 \frac{dT_2}{T_2-T_1}=-\frac{k}{ms}dt=-Kdt\tag{10.21}
-\]
+$$
 
 where K = k/m s
 
 On integrating,
 
-\[
+$$
 \log_e(T_2-T_1)=-Kt+c\tag{10.22}
-\]
+$$
 
 or
 
-\[
+$$
 T_2=T_1+C'e^{-Kt};\quad\text{where }C'=e^c\tag{10.23}
-\]
+$$
 
 Equation (10.23) enables you to calculate the time of cooling of a body through a particular range of temperature.
 

@@ -1,23 +1,31 @@
 {
   "chapter_id": "86e2c650-6315-4dac-8f48-02fbedc88b5b",
-  "run_id": "manual-visual-user-upload-20261107",
+  "run_id": "manual-visual-20261107-fidelity-v2",
   "chunks": [
     {
       "chapter_id": "86e2c650-6315-4dac-8f48-02fbedc88b5b",
-      "run_id": "manual-visual-user-upload-20261107",
-      "source_model": "human-readable-manual-visual-no-api",
+      "run_id": "manual-visual-20261107-fidelity-v2",
+      "source_model": "manual-source-fidelity-review-20261107",
       "section_number": "10.5",
       "topic_id": "3fbd71bd-c358-48c7-ad54-ba26c055512f",
       "subtopic_id": "69442480-9c38-4add-9799-7127e47035aa",
       "proposal_id": null,
-      "summary": null,
-      "key_terms": null,
+      "summary": "Thermal Expansion",
+      "key_terms": [
+        "thermal stress"
+      ],
       "embedding": null,
       "chunk_index": 10,
       "page_start": 6,
       "page_end": 6,
-      "figures": null,
+      "figures": [
+        "Source plate p006"
+      ],
       "formulas": [
+        {
+          "latex": "\\Delta l=\\alpha_l l\\Delta T",
+          "number": null
+        },
         {
           "latex": "\\Delta V=(l+\\Delta l)^3-l^3\\simeq3l^2\\Delta l",
           "number": "10.7"
@@ -27,49 +35,132 @@
           "number": "10.8"
         },
         {
-          "latex": "\\alpha_V=3\\alpha_l",
+          "latex": "\\alpha_v=3\\alpha_l",
           "number": "10.9"
+        },
+        {
+          "latex": "\\frac{\\Delta l}{l}=\\alpha_l(\\mathrm{steel})\\Delta T=1.2\\times10^{-5}\\times10=1.2\\times10^{-4}.",
+          "number": null
+        },
+        {
+          "latex": "\\frac{\\Delta F}{A}=Y_{\\mathrm{steel}}\\left(\\frac{\\Delta l}{l}\\right)=2.4\\times10^7\\ \\mathrm{N\\ m}^{-2},",
+          "number": null
+        },
+        {
+          "latex": "\\Delta F=AY_{\\mathrm{steel}}\\left(\\frac{\\Delta l}{l}\\right)=2.4\\times10^7\\times40\\times10^{-4}\\simeq10^5\\ \\mathrm{N}.",
+          "number": null
+        },
+        {
+          "latex": "\\alpha_l(\\mathrm{steel})=1.2\\times10^{-5}\\ \\mathrm{K}^{-1}",
+          "number": null
+        },
+        {
+          "latex": "Y(\\mathrm{steel})=2\\times10^{11}\\ \\mathrm{N\\ m}^{-2}",
+          "number": null
         }
       ],
-      "chunk_text": "There is a simple relation between the coefficient of volume expansion (\\(\\alpha_V\\)) and coefficient of linear expansion (\\(\\alpha_l\\)). Imagine a cube of length, l, that expands equally in all directions, when its temperature increases by \\(\\Delta T\\). We have\n\n$$\\Delta l=\\alpha_l l\\Delta T$$\n\nso,\n\n$$\\Delta V=(l+\\Delta l)^3-l^3\\simeq3l^2\\Delta l\\tag{10.7}$$\n\nIn Equation (10.7), terms in \\((\\Delta l)^2\\) and \\((\\Delta l)^3\\) have been neglected since \\(\\Delta l\\) is small compared to \\(l\\). So\n\n$$\\Delta V=\\frac{3V\\Delta l}{l}=3V\\alpha_l\\Delta T\\tag{10.8}$$\n\nwhich gives\n\n$$\\alpha_V=3\\alpha_l\\tag{10.9}$$\n\nWhat happens by preventing the thermal expansion of a rod by fixing its ends rigidly? Clearly, the rod acquires a compressive strain due to the external forces provided by the rigid support at the ends. The corresponding stress set up in the rod is called **thermal stress**. For example, consider a steel rail of length 5 m and area of cross-section 40 cm² that is prevented from expanding while the temperature rises by 10 °C. The coefficient of linear expansion of steel is \\(\\alpha_l(\\mathrm{steel})=1.2\\times10^{-5}\\ \\mathrm{K}^{-1}\\). Thus, the compressive strain is\n\n$$\\frac{\\Delta l}{l}=\\alpha_l(\\mathrm{steel})\\Delta T=1.2\\times10^{-5}\\times10=1.2\\times10^{-4}.$$\n\nYoungs modulus of steel is \\(Y(\\mathrm{steel})=2\\times10^{11}\\ \\mathrm{N\\ m}^{-2}\\). Therefore, the thermal stress developed is\n\n$$\\frac{\\Delta F}{A}=Y_{\\mathrm{steel}}\\left(\\frac{\\Delta l}{l}\\right)=2.4\\times10^7\\ \\mathrm{N\\ m}^{-2},$$\n\nwhich corresponds to an external force of\n\n$$\\Delta F=AY_{\\mathrm{steel}}\\left(\\frac{\\Delta l}{l}\\right)=2.4\\times10^7\\times40\\times10^{-4}\\simeq10^5\\ \\mathrm{N}.$$\n\nIf two such steel rails, fixed at their outer ends, are in contact at their inner ends, a force of this magnitude can easily bend the rails."
+      "chunk_text": "There is a simple relation between the coefficient of volume expansion ($\\alpha_v$) and coefficient of linear expansion ($\\alpha_l$). Imagine a cube of length, l, that expands equally in all directions, when its temperature increases by $\\Delta T$. We have\n\n$$\\Delta l=\\alpha_l l\\Delta T$$\n\nso,\n\n$$\\Delta V=(l+\\Delta l)^3-l^3\\simeq3l^2\\Delta l\\tag{10.7}$$\n\nIn Equation (10.7), terms in $(\\Delta l)^2$ and $(\\Delta l)^3$ have been neglected since $\\Delta l$ is small compared to $l$. So\n\n$$\\Delta V=\\frac{3V\\Delta l}{l}=3V\\alpha_l\\Delta T\\tag{10.8}$$\n\nwhich gives\n\n$$\\alpha_v=3\\alpha_l\\tag{10.9}$$\n\nWhat happens by preventing the thermal expansion of a rod by fixing its ends rigidly? Clearly, the rod acquires a compressive strain due to the external forces provided by the rigid support at the ends. The corresponding stress set up in the rod is called **thermal stress**. For example, consider a steel rail of length 5 m and area of cross-section 40 cm² that is prevented from expanding while the temperature rises by 10 °C. The coefficient of linear expansion of steel is $\\alpha_l(\\mathrm{steel})=1.2\\times10^{-5}\\ \\mathrm{K}^{-1}$. Thus, the compressive strain is\n\n$$\\frac{\\Delta l}{l}=\\alpha_l(\\mathrm{steel})\\Delta T=1.2\\times10^{-5}\\times10=1.2\\times10^{-4}.$$\n\nYoungs modulus of steel is $Y(\\mathrm{steel})=2\\times10^{11}\\ \\mathrm{N\\ m}^{-2}$. Therefore, the thermal stress developed is\n\n$$\\frac{\\Delta F}{A}=Y_{\\mathrm{steel}}\\left(\\frac{\\Delta l}{l}\\right)=2.4\\times10^7\\ \\mathrm{N\\ m}^{-2},$$\n\nwhich corresponds to an external force of\n\n$$\\Delta F=AY_{\\mathrm{steel}}\\left(\\frac{\\Delta l}{l}\\right)=2.4\\times10^7\\times40\\times10^{-4}\\simeq10^5\\ \\mathrm{N}.$$\n\nIf two such steel rails, fixed at their outer ends, are in contact at their inner ends, a force of this magnitude can easily bend the rails.",
+      "source_section": "10.5",
+      "subtopic_key": "manual:69442480-9c38-4add-9799-7127e47035aa"
     },
     {
       "chapter_id": "86e2c650-6315-4dac-8f48-02fbedc88b5b",
-      "run_id": "manual-visual-user-upload-20261107",
-      "source_model": "human-readable-manual-visual-no-api",
+      "run_id": "manual-visual-20261107-fidelity-v2",
+      "source_model": "manual-source-fidelity-review-20261107",
       "section_number": "10.5",
       "topic_id": "3fbd71bd-c358-48c7-ad54-ba26c055512f",
       "subtopic_id": "69442480-9c38-4add-9799-7127e47035aa",
       "proposal_id": null,
-      "summary": null,
+      "summary": "Example 10.1: Thermal Expansion",
       "key_terms": null,
       "embedding": null,
       "chunk_index": 11,
       "page_start": 6,
       "page_end": 6,
       "figures": [
-        "Fig. 10.8"
+        "Fig. 10.8",
+        "Source plate p006"
       ],
-      "formulas": null,
-      "chunk_text": "**Example 10.1** Show that the coefficient of area expansion, \\((\\Delta A/A)/\\Delta T\\), of a rectangular sheet of the solid is twice its linear expansivity, \\(\\alpha_l\\).\n\n**Answer**\n\n$$\\Delta A_3=(\\Delta a)(\\Delta b),\\quad \\Delta A_1=a(\\Delta b),\\quad \\Delta A_2=b(\\Delta a)$$\n\n**Fig. 10.8**\n\nConsider a rectangular sheet of the solid material of length a and breadth b (Fig. 10.8 ). When the temperature increases by \\(\\Delta T\\), a increases by \\(\\Delta a=\\alpha_l a\\Delta T\\) and b increases by \\(\\Delta b=\\alpha_l b\\Delta T\\). From Fig. 10.8, the increase in area\n\n$$\\Delta A=\\Delta A_1+\\Delta A_2+\\Delta A_3$$\n\n$$\\Delta A=a\\Delta b+b\\Delta a+(\\Delta a)(\\Delta b)$$\n\n$$=a\\alpha_l b\\Delta T+b\\alpha_l a\\Delta T+(\\alpha_l)^2ab(\\Delta T)^2$$\n\n$$=\\alpha_l ab\\Delta T(2+\\alpha_l\\Delta T)=\\alpha_l A\\Delta T(2+\\alpha_l\\Delta T)$$\n\nSince \\(\\alpha_l\\simeq10^{-5}\\ \\mathrm{K}^{-1}\\), from Table 10.1, the product \\(\\alpha_l\\Delta T\\) for fractional temperature is small in comparision with 2 and may be neglected. Hence,\n\n$$\\frac{\\Delta A}{A}=2\\alpha_l\\Delta T.$$"
+      "formulas": [
+        {
+          "latex": "\\Delta A_3=(\\Delta a)(\\Delta b),\\quad \\Delta A_1=a(\\Delta b),\\quad \\Delta A_2=b(\\Delta a)",
+          "number": null
+        },
+        {
+          "latex": "\\Delta A=\\Delta A_1+\\Delta A_2+\\Delta A_3",
+          "number": null
+        },
+        {
+          "latex": "\\Delta A=a\\Delta b+b\\Delta a+(\\Delta a)(\\Delta b)",
+          "number": null
+        },
+        {
+          "latex": "=a\\alpha_l b\\Delta T+b\\alpha_l a\\Delta T+(\\alpha_l)^2ab(\\Delta T)^2",
+          "number": null
+        },
+        {
+          "latex": "=\\alpha_l ab\\Delta T(2+\\alpha_l\\Delta T)=\\alpha_l A\\Delta T(2+\\alpha_l\\Delta T)",
+          "number": null
+        },
+        {
+          "latex": "\\left(\\frac{\\Delta A}{A}\\right)\\frac{1}{\\Delta T}\\simeq2\\alpha_l",
+          "number": null
+        },
+        {
+          "latex": "\\Delta a=\\alpha_l a\\Delta T",
+          "number": null
+        },
+        {
+          "latex": "\\Delta b=\\alpha_l b\\Delta T",
+          "number": null
+        }
+      ],
+      "chunk_text": "**Example 10.1** Show that the coefficient of area expansion, $(\\Delta A/A)/\\Delta T$, of a rectangular sheet of the solid is twice its linear expansivity, $\\alpha_l$.\n\n**Answer**\n\n$$\\Delta A_3=(\\Delta a)(\\Delta b),\\quad \\Delta A_1=a(\\Delta b),\\quad \\Delta A_2=b(\\Delta a)$$\n\n**Fig. 10.8**\n\nConsider a rectangular sheet of the solid material of length a and breadth b (Fig. 10.8 ). When the temperature increases by $\\Delta T$, a increases by $\\Delta a=\\alpha_l a\\Delta T$ and b increases by $\\Delta b=\\alpha_l b\\Delta T$. From Fig. 10.8, the increase in area\n\n$$\\Delta A=\\Delta A_1+\\Delta A_2+\\Delta A_3$$\n\n$$\\Delta A=a\\Delta b+b\\Delta a+(\\Delta a)(\\Delta b)$$\n\n$$=a\\alpha_l b\\Delta T+b\\alpha_l a\\Delta T+(\\alpha_l)^2ab(\\Delta T)^2$$\n\n$$=\\alpha_l ab\\Delta T(2+\\alpha_l\\Delta T)=\\alpha_l A\\Delta T(2+\\alpha_l\\Delta T)$$\n\nSince $\\alpha_l\\simeq10^{-5}\\ \\mathrm{K}^{-1}$, from Table 10.1, the product $\\alpha_l\\Delta T$ for fractional temperature is small in comparision with 2 and may be neglected. Hence,\n\n$$\\left(\\frac{\\Delta A}{A}\\right)\\frac{1}{\\Delta T}\\simeq2\\alpha_l$$",
+      "source_section": "10.5",
+      "subtopic_key": "manual:69442480-9c38-4add-9799-7127e47035aa"
     },
     {
       "chapter_id": "86e2c650-6315-4dac-8f48-02fbedc88b5b",
-      "run_id": "manual-visual-user-upload-20261107",
-      "source_model": "human-readable-manual-visual-no-api",
+      "run_id": "manual-visual-20261107-fidelity-v2",
+      "source_model": "manual-source-fidelity-review-20261107",
       "section_number": "10.5",
       "topic_id": "3fbd71bd-c358-48c7-ad54-ba26c055512f",
       "subtopic_id": "69442480-9c38-4add-9799-7127e47035aa",
       "proposal_id": null,
-      "summary": null,
+      "summary": "Example 10.2: Thermal Expansion",
       "key_terms": null,
       "embedding": null,
       "chunk_index": 12,
       "page_start": 6,
       "page_end": 6,
-      "figures": null,
-      "formulas": null,
-      "chunk_text": "**Example 10.2** A blacksmith fixes iron ring on the rim of the wooden wheel of a horse cart. The diameter of the rim and the iron ring are 5.243 m and 5.231 m, respectively at 27 °C. To what temperature should the ring be heated so as to fit the rim of the wheel?\n\n**Answer**\n\nGiven, \\(T_1=27\\ ^\\circ\\mathrm{C}\\)\n\n$$L_{T_1}=5.231\\ \\mathrm{m},\\quad L_{T_2}=5.243\\ \\mathrm{m}$$\n\nSo,\n\n$$L_{T_2}=L_{T_1}\\left[1+\\alpha_l(T_2-T_1)\\right]$$\n\n$$5.243\\ \\mathrm{m}=5.231\\ \\mathrm{m}\\left[1+1.20\\times10^{-5}\\ \\mathrm{K}^{-1}(T_2-27\\ ^\\circ\\mathrm{C})\\right]$$\n\nor \\(T_2=218\\ ^\\circ\\mathrm{C}\\)."
+      "figures": [
+        "Source plate p006"
+      ],
+      "formulas": [
+        {
+          "latex": "L_{T_1}=5.231\\ \\mathrm{m},\\quad L_{T_2}=5.243\\ \\mathrm{m}",
+          "number": null
+        },
+        {
+          "latex": "L_{T_2}=L_{T_1}\\left[1+\\alpha_l(T_2-T_1)\\right]",
+          "number": null
+        },
+        {
+          "latex": "5.243\\ \\mathrm{m}=5.231\\ \\mathrm{m}\\left[1+1.20\\times10^{-5}\\ \\mathrm{K}^{-1}(T_2-27\\ ^\\circ\\mathrm{C})\\right]",
+          "number": null
+        },
+        {
+          "latex": "T_1=27\\ ^\\circ\\mathrm{C}",
+          "number": null
+        },
+        {
+          "latex": "T_2=218\\ ^\\circ\\mathrm{C}",
+          "number": null
+        }
+      ],
+      "chunk_text": "**Example 10.2** A blacksmith fixes iron ring on the rim of the wooden wheel of a horse cart. The diameter of the rim and the iron ring are 5.243 m and 5.231 m, respectively at 27 °C. To what temperature should the ring be heated so as to fit the rim of the wheel?\n\n**Answer**\n\nGiven, $T_1=27\\ ^\\circ\\mathrm{C}$\n\n$$L_{T_1}=5.231\\ \\mathrm{m},\\quad L_{T_2}=5.243\\ \\mathrm{m}$$\n\nSo,\n\n$$L_{T_2}=L_{T_1}\\left[1+\\alpha_l(T_2-T_1)\\right]$$\n\n$$5.243\\ \\mathrm{m}=5.231\\ \\mathrm{m}\\left[1+1.20\\times10^{-5}\\ \\mathrm{K}^{-1}(T_2-27\\ ^\\circ\\mathrm{C})\\right]$$\n\nor $T_2=218\\ ^\\circ\\mathrm{C}$.",
+      "source_section": "10.5",
+      "subtopic_key": "manual:69442480-9c38-4add-9799-7127e47035aa"
     }
   ]
 }

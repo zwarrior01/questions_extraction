@@ -6,7 +6,7 @@ holds true if fluid is incompressible. Practically speaking it holds for liquids
 
 4. The gauge pressure is the difference of the actual pressure and the atmospheric pressure.
 
-P – Pₐ = Pg
+P – Pₐ = $P_g$
 
 Many pressure-measuring devices measure the gauge pressure. These include the tyre pressure gauge and the blood pressure gauge (sphygmomanometer).
 
@@ -22,8 +22,8 @@ Many pressure-measuring devices measure the gauge pressure. These include the ty
 |---|---|---|---|---|
 | Pressure | P | [ML⁻¹T⁻²] | Pascal (Pa) | 1 atm = 1.013 × 10⁵ Pa. Scalar |
 | Density | ρ | [ML⁻³] | kg m⁻³ | Scalar |
-| Specific Gravity | No | No | No | [UNREADABLE] |
-| Co-efficient of viscosity | η | [ML⁻¹T⁻¹] | Pa s or poiseiulle (Pl) | Scalar |
+| Specific Gravity | No | No | | $\rho_{substance}/\rho_{water}$, Scalar |
+| Co-efficient of viscosity | η | [ML⁻¹T⁻¹] | Pa s or poiseiulles (Pl) | Scalar |
 | Surface Tension | S | [MT⁻²] | N m⁻¹ | Scalar |
 
 ## EXERCISES

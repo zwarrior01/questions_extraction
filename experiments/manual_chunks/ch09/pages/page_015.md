@@ -4,15 +4,15 @@ horizontal liquid film ending in bar free to slide over parallel guides Fig (9.1
 
 Suppose that we move the bar by a small distance d as shown. Since the area of the surface increases, the system now has more energy, this means that some work has been done against an internal force. Let this internal force be F, the work done by the applied force is F.d = Fd. From conservation of energy, this is stored as additional energy in the film. If the surface energy of the film is S per unit area, the extra area is 2dl. A film has two sides and the liquid in between, so there are two surfaces and the extra energy is
 
-\[
+$$
 S(2dl)=Fd\tag{9.19}
-\]
+$$
 
 Or,
 
-\[
+$$
 S=Fd/2dl=F/2l\tag{9.20}
-\]
+$$
 
 This quantity S is the magnitude of surface tension. It is equal to the surface energy per unit area of the liquid interface and is also equal to the force per unit length exerted by the fluid on the movable bar.
 

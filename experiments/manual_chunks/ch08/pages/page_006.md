@@ -24,11 +24,11 @@ Thus the cross-sectional area of the thighbone A = π × (2 × 10⁻²)² m² = 
 
 Using Eq. (9.8), the compression in each thighbone (ΔL) can be computed as
 
-\[
+$$
 \Delta L=[(F\times L)/(Y\times A)]
 =\frac{1078\times0.5}{9.4\times10^9\times1.26\times10^{-3}}
 =4.55\times10^{-5}\ \mathrm m\quad\text{or }4.55\times10^{-3}\ \mathrm{cm}
-\]
+$$
 
 This is a very small change! The fractional decrease in the thighbone is ΔL/L = 0.000091 or 0.0091%.
 
@@ -36,23 +36,23 @@ This is a very small change! The fractional decrease in the thighbone is ΔL/L =
 
 The ratio of shearing stress to the corresponding shearing strain is called the shear modulus of the material and is represented by G. It is also called the modulus of rigidity.
 
-G = shearing stress (σs)/shearing strain
+G = shearing stress ($\sigma_s$)/shearing strain
 
-\[
+$$
 G=\frac{F/A}{\Delta x/L}=\frac{F\times L}{A\times\Delta x}\tag{8.10}
-\]
+$$
 
 Similarly, from Eq. (9.4)
 
-\[
+$$
 G=(F/A)/\theta=\frac{F}{A\times\theta}\tag{8.11}
-\]
+$$
 
-The shearing stress σs can also be expressed as
+The shearing stress $\sigma_s$ can also be expressed as
 
-\[
+$$
 \sigma_s=G\times\theta\tag{8.12}
-\]
+$$
 
 SI unit of shear modulus is N m⁻² or Pa. The shear moduli of a few common materials are given in Table 9.2. It can be seen that shear modulus (or modulus of rigidity) is generally less than Young’s modulus (from Table 9.1). For most materials G ≈ Y/3.
 

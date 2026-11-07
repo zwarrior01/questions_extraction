@@ -10,17 +10,17 @@ P = Pₐ + ρgh
 
 ≈ 104 atm
 
-(b) Gauge pressure is P – Pₐ = ρgh = Pg
+(b) Gauge pressure is P – Pₐ = ρgh = $P_g$
 
-Pg = 1.03 × 10³ kg m⁻³ × 10 ms² × 1000 m
+$P_g$ = 1.03 × 10³ kg m⁻³ × 10 ms² × 1000 m
 
 = 103 × 10⁵ Pa
 
 ≈ 103 atm
 
-(c) The pressure outside the submarine is P = Pₐ + ρgh and the pressure inside it is Pₐ. Hence, the net pressure acting on the window is gauge pressure, Pg = ρgh. Since the area of the window is A = 0.04 m², the force acting on it is
+(c) The pressure outside the submarine is P = Pₐ + ρgh and the pressure inside it is Pₐ. Hence, the net pressure acting on the window is gauge pressure, $P_g$ = ρgh. Since the area of the window is A = 0.04 m², the force acting on it is
 
-F = Pg A = 103 × 10⁵ Pa × 0.04 m² = 4.12 × 10⁵ N
+F = $P_g$ A = 103 × 10⁵ Pa × 0.04 m² = 4.12 × 10⁵ N
 
 ### 9.2.4 Hydraulic Machines
 
@@ -28,9 +28,9 @@ Let us now consider what happens when we change the pressure on a fluid containe
 
 **Fig 9.6 (a)** Whenever external pressure is applied on any part of a fluid in a vessel, it is equally transmitted in all directions.
 
-This indicates that when the pressure on the cylinder was increased, it was distributed uniformly throughout. We can say whenever **external pressure is applied on any part of a fluid contained in a vessel, it is transmitted undiminished and equally in all directions.** This is another form of the Pascal’s law and it has many applications in daily life.
+This indicates that when the pressure on the cylinder was increased, it was distributed uniformly throughout. We can say **whenever external pressure is applied on any part of a fluid contained in a vessel, it is transmitted undiminished and equally in all directions. This is another form of the Pascal’s law and it has many applications in daily life.**
 
-A number of devices, such as hydraulic lift and hydraulic brakes, are based on the Pascal’s law. In these devices, fluids are used for transmitting pressure. In a hydraulic lift, as shown in Fig. 9.6 (b), two pistons are separated by the space filled with a liquid. A piston of small cross-section A₁ is used to exert a force F₁ directly on the liquid. The pressure P = F₁/A₁ is transmitted throughout the liquid to the larger cylinder attached with a larger piston of area A₂, which results in an upward force of P × A₂. Therefore, the piston is capable of supporting a large force (large weight of, say a car, or a truck, placed on the platform) F₂ = PA₂ = F₁ A₂/A₁. By changing the force at A₁, the platform can be moved up or down. Thus, the applied force has been increased by a factor of A₂/A₁ and this factor is the mechanical advantage of the device. The example below clarifies it.
+A number of devices, such as **hydraulic lift** and **hydraulic brakes**, are based on the Pascal’s law. In these devices, fluids are used for transmitting pressure. In a hydraulic lift, as shown in Fig. 9.6 (b), two pistons are separated by the space filled with a liquid. A piston of small cross-section A₁ is used to exert a force F₁ directly on the liquid. The pressure P = F₁/A₁ is transmitted throughout the liquid to the larger cylinder attached with a larger piston of area A₂, which results in an upward force of P × A₂. Therefore, the piston is capable of supporting a large force (large weight of, say a car, or a truck, placed on the platform) F₂ = PA₂ = F₁ A₂/A₁. By changing the force at A₁, the platform can be moved up or down. Thus, the applied force has been increased by a factor of A₂/A₁ and this factor is the mechanical advantage of the device. The example below clarifies it.
 
 **Fig 9.6 (b)** Schematic diagram illustrating the principle behind the hydraulic lift, a device used to lift heavy loads.
 

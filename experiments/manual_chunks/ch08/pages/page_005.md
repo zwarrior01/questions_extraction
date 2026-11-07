@@ -4,20 +4,20 @@ Therefore, these materials require a large force to produce small change in leng
 
 **Answer** We assume that the rod is held by a clamp at one end, and the force F is applied at the other end, parallel to the length of the rod. Then the stress on the rod is given by
 
-\[
+$$
 \text{Stress}=\frac FA=\frac F{\pi r^2}=
 \frac{100\times10^3\ \mathrm N}{3.14\times(10^{-2}\ \mathrm m)^2}
 =3.18\times10^8\ \mathrm{N\,m^{-2}}
-\]
+$$
 
 The elongation,
 
-\[
+$$
 \Delta L=\frac{(F/A)L}{Y}
 =\frac{(3.18\times10^8\ \mathrm{N\,m^{-2}})(1\mathrm m)}{2\times10^{11}\ \mathrm{N\,m^{-2}}}
 =1.59\times10^{-3}\ \mathrm m
 =1.59\ \mathrm{mm}
-\]
+$$
 
 The strain is given by
 
@@ -33,33 +33,33 @@ Strain = ΔL/L
 
 **Answer** The copper and steel wires are under a tensile stress because they have the same tension (equal to the load W) and the same area of cross-section A. From Eq. (8.7) we have stress = strain × Young’s modulus. Therefore
 
-\[
+$$
 W/A=Y_c\times(\Delta L_c/L_c)=Y_s\times(\Delta L_s/L_s)
-\]
+$$
 
 where the subscripts c and s refer to copper and stainless steel respectively. Or,
 
-\[
+$$
 \Delta L_c/\Delta L_s=(Y_s/Y_c)\times(L_c/L_s)
-\]
+$$
 
-Given Lc = 2.2 m, Ls = 1.6 m,
+Given $L_c$ = 2.2 m, $L_s$ = 1.6 m,
 
-From Table 9.1 Yc = 1.1 × 10¹¹ N.m⁻², and Ys = 2.0 × 10¹¹ N.m⁻².
+From Table 9.1 $Y_c$ = 1.1 × 10¹¹ N.m⁻², and $Y_s$ = 2.0 × 10¹¹ N.m⁻².
 
-ΔLc/ΔLs = (2.0 × 10¹¹/1.1 × 10¹¹) × (2.2/1.6) = 2.5.
+$\Delta L_c$/$\Delta L_s$ = (2.0 × 10¹¹/1.1 × 10¹¹) × (2.2/1.6) = 2.5.
 
 The total elongation is given to be
 
-ΔLc + ΔLs = 7.0 × 10⁻⁴ m
+$\Delta L_c$ + $\Delta L_s$ = 7.0 × 10⁻⁴ m
 
 Solving the above equations,
 
-ΔLc = 5.0 × 10⁻⁴ m, and ΔLs = 2.0 × 10⁻⁴ m.
+$\Delta L_c$ = 5.0 × 10⁻⁴ m, and $\Delta L_s$ = 2.0 × 10⁻⁴ m.
 
 Therefore
 
-W = (A × Yc × ΔLc)/Lc
+W = (A × $Y_c$ × $\Delta L_c$)/$L_c$
 
 = π (1.5 × 10⁻³)² × [(5.0 × 10⁻⁴ × 1.1 × 10¹¹)/2.2]
 

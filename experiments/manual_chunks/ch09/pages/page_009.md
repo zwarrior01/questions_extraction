@@ -8,33 +8,33 @@ Part of this work goes into changing the kinetic energy of the fluid, and part g
 
 The change in its kinetic energy is
 
-\[
+$$
 \Delta K=\frac12\rho\Delta V(v_2^2-v_1^2)
-\]
+$$
 
 We can employ the work – energy theorem (Chapter 6) to this volume of the fluid and this yields
 
-\[
+$$
 (P_1-P_2)\Delta V=\frac12\rho\Delta V(v_2^2-v_1^2)+\rho g\Delta V(h_2-h_1)
-\]
+$$
 
 We now divide each term by ΔV to obtain
 
-\[
+$$
 (P_1-P_2)=\frac12\rho(v_2^2-v_1^2)+\rho g(h_2-h_1)
-\]
+$$
 
 We can rearrange the above terms to obtain
 
-\[
+$$
 P_1+\frac12\rho v_1^2+\rho gh_1=P_2+\frac12\rho v_2^2+\rho gh_2\tag{9.12}
-\]
+$$
 
-This is Bernoulli’s equation. Since 1 and 2 refer to any two locations along the pipeline, we may write the expression in general as
+This is **Bernoulli’s equation**. Since 1 and 2 refer to any two locations along the pipeline, we may write the expression in general as
 
-\[
+$$
 P+\frac12\rho v^2+\rho gh=\mathrm{constant}\tag{9.13}
-\]
+$$
 
 **Fig. 9.9** The flow of an ideal fluid in a pipe of varying cross section. The fluid in a section of length v₁Δt moves to the section of length v₂Δt in time Δt.
 
@@ -56,6 +56,6 @@ The word efflux means fluid outflow. Torricelli discovered that the speed of eff
 
 v₁ A₁ = v₂ A₂
 
-\[
+$$
 v_2=\frac{A_1}{A_2}v_1
-\]
+$$

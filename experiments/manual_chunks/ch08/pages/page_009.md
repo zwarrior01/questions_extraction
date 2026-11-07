@@ -1,8 +1,8 @@
-Cranes used for lifting and moving heavy loads from one place to another have a thick metal rope to which the load is attached. The rope is pulled up using pulleys and motors. Suppose we want to make a crane, which has a lifting capacity of 10 tonnes or metric tons (1 metric ton = 1000 kg). How thick should the steel rope be? We obviously want that the load does not deform the rope permanently. Therefore, the extension should not exceed the elastic limit. From Table 8.1, we find that mild steel has a yield strength (σy) of about 300 × 10⁶ N m⁻². Thus, the area of cross-section (A) of the rope should at least be
+Cranes used for lifting and moving heavy loads from one place to another have a thick metal rope to which the load is attached. The rope is pulled up using pulleys and motors. Suppose we want to make a crane, which has a lifting capacity of 10 tonnes or metric tons (1 metric ton = 1000 kg). How thick should the steel rope be? We obviously want that the load does not deform the rope permanently. Therefore, the extension should not exceed the elastic limit. From Table 8.1, we find that mild steel has a yield strength ($\sigma_y$) of about 300 × 10⁶ N m⁻². Thus, the area of cross-section (A) of the rope should at least be
 
-\[
+$$
 A\geq W/\sigma_y=Mg/\sigma_y\tag{8.15}
-\]
+$$
 
 = (10⁴ kg × 9.8 m s⁻²)/(300 × 10⁶ N m⁻²)
 
@@ -12,9 +12,9 @@ corresponding to a radius of about 1 cm for a rope of circular cross-section. Ge
 
 A bridge has to be designed such that it can withstand the load of the flowing traffic, the force of winds and its own weight. Similarly, in the design of buildings the use of beams and columns is very common. In both the cases, the overcoming of the problem of bending of beam under a load is of prime importance. The beam should not bend too much or break. Let us consider the case of a beam loaded at the centre and supported near its ends as shown in Fig. 8.6. A bar of length l, breadth b, and depth d when loaded at the centre by a load W sags by an amount given by
 
-\[
+$$
 \delta=\frac{Wl^3}{4bd^3Y}\tag{8.16}
-\]
+$$
 
 **Fig. 8.6** A beam supported at the ends and loaded at the centre.
 

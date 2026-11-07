@@ -8,25 +8,25 @@ The normal force exerted by the fluid at a point may be measured. An idealised f
 
 **Fig. 9.1** (a) The force exerted by the liquid in the beaker on the submerged object or on the walls is normal (perpendicular) to the surface at all points. (b) An idealised device for measuring pressure.
 
-If F is the magnitude of this normal force on the piston of area A then the average pressure Pᵃᵛ is defined as the normal force acting per unit area.
+If F is the magnitude of this normal force on the piston of area A then the **average pressure** Pᵃᵛ is defined as the normal force acting per unit area.
 
-\[
+$$
 P_{\mathrm{av}}=\frac FA\tag{9.1}
-\]
+$$
 
 In principle, the piston area can be made arbitrarily small. The pressure is then defined in a limiting sense as
 
-\[
+$$
 P=\lim_{\Delta A\to0}\frac{\Delta F}{\Delta A}\tag{9.2}
-\]
+$$
 
 Pressure is a scalar quantity. We remind the reader that it is the component of the force normal to the area under consideration and not the (vector) force that appears in the numerator in Eqs. (9.1) and (9.2). Its dimensions are [ML⁻¹T⁻²]. The SI unit of pressure is N m⁻². It has been named as pascal (Pa) in honour of the French scientist Blaise Pascal (1623-1662) who carried out pioneering studies on fluid pressure. A common unit of pressure is the atmosphere (atm), i.e. the pressure exerted by the atmosphere at sea level (1 atm = 1.013 × 10⁵ Pa).
 
 Another quantity, that is indispensable in describing fluids, is the density ρ. For a fluid of mass m occupying volume V,
 
-\[
+$$
 \rho=\frac mV\tag{9.3}
-\]
+$$
 
 The dimensions of density are [ML⁻³]. Its SI unit is kg m⁻³. It is a positive scalar quantity. A liquid is largely incompressible and its density is therefore, nearly constant at all pressures. Gases, on the other hand exhibit a large variation in densities with pressure.
 
@@ -44,6 +44,6 @@ The density of water at 4 °C (277 K) is 1.0 × 10³ kg m⁻³. The relative den
 | Air | 1.29 |
 | Oxygen | 1.43 |
 | Hydrogen | 9.0 × 10⁻² |
-| Interstellar space | [UNREADABLE] |
+| Interstellar space | $\approx 10^{-20}$ |
 
 * STP means standard temperature (0°C) and 1 atm pressure.

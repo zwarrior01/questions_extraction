@@ -1,51 +1,17 @@
 # NCERT Class 11 Physics — Chapter 9: Mechanical Properties of Fluids
 
-**Status:** All **22/22 PDF pages** were manually transcribed and **68 mapped source-text chunks** committed. This is a **first-pass transcription**; line-by-line fidelity, mathematical notation and figure position QA remain outstanding, so do not ingest automatically.
+Reviewed text, mappings and image ingestion completed on 7 November 2026. Run: `manual-visual-20261107-fidelity-v2`. The branch remains unmerged.
 
-- Source: **user-uploaded** `keph202.pdf` (PDF pages 1–22; printed 180–201)
-- Supabase chapter: `a86895d0-746b-4822-854c-ac99a47a776b`
-- Branch: `chatgpt/manual-ncert-phys11-audit-20261106`, unmerged
-- `pages/page_001.md`–`page_022.md`: source page transcriptions, left then right column
-- `chunks/0000_0004.json` through `chunks/0063_0067.json`: 14 files, sequential `chunk_index` 0–67, 68 manually mapped source-text records; complete cross-page worked examples kept together
-- `chunks.json` is an **index** pointing to actual chunk JSON files; its own `chunks:[]` is intentionally empty
-- Existing topic and subtopic IDs from `taxonomy.json` only; **no Supabase writes, topic/subtopic creation, OCR, Python, scripts to extract PDFs, model or embedding APIs, crop operations, or merges**. Previously reviewed `backend/services/terra_textbook.py` without executing it.
+22/22 supplied PDF pages visually reviewed; **68 source-text chunks**, 10 complete worked examples and 20 original exercise statements. All numbered equation occurrences are represented (29). The longest chunk is 2,318 characters. No unreadable markers or unmapped instructional chunks remain.
 
-## Book inventory (visually checked)
-| Item | Count | Printed label sequence |
-|---|---:|---|
-| Pages | 22 | Printed 180–201 |
-| Figures | 21 | Fig. 9.1–9.21 |
-| Numbered tables | 3 | Table 9.1–9.3 |
-| Unnumbered summary table | 1 | Printed page 199 |
-| Numbered equations | 29 | (9.1)–(9.29) |
-| Worked examples | 10 | 9.1–9.10, all with original printed answers |
-| Exercises | 20 | 9.1–9.20, unsolved |
-| Summary points | 11 | 1–11 |
-| Points to ponder | 8 | 1–8 |
+**21 figure crops and 22 complete source-page scans** were uploaded to `textbook-figures`, downloaded publicly and SHA-256 verified. The chunks contain 116 valid image references. See [uploaded_images.json](uploaded_images.json) for URLs, hashes, crop rectangles and captions. All panels and captions are retained; the supplied PDFs are the source of the images.
 
-No printed numbering gaps were found in numbered equations, examples, figures, tables, or exercises. Source PDF contents panel lists 'Additional exercises' and 'Appendix' even though the supplied PDF stops at exercise 9.20.
+Both `textbook_chunks` and the reviewed `textbook_chunks_terra` run now contain these chunks, with page texts in `textbook_pages` and linked images in `textbook_figures`. Full readback checks match the local reviewed text and mappings. Existing active record IDs were retained. The earlier Terra runs were retained for reference.
 
-## Topic/subtopic mapping and proposals
-All existing named subtopics have represented text in the visually reviewed source. **Four genuinely unmapped substantial introductions** are preserved with `subtopic_id:null`, rather than forced:
+**Embeddings are pending because OPENAI_API_KEY is not configured.** No embedding or other model API was called. The new taxonomy concepts also need their name embeddings when that credential becomes available.
 
-- P1: pressure definition before Pascal’s law, parent §9.2
-- P2: Bernoulli equation and energy derivation before Torricelli and Dynamic Lift, parent §9.4
-- P3: general viscosity theory, fluid layers, shear rate, coefficient of viscosity **distinct from existing Stokes’ Law**, parent §9.5
-- P4: surface tension introductory phenomena, parent §9.6
+Corrections include the interstellar density ≈10⁻²⁰; the specific-gravity remark and blank Unit cell; the source spelling poiseiulles in the summary table; continuity/pressure/surface-tension subscripts; source-bold spans; and the printed calculation steps in Examples 9.8–9.9. Example 9.6 is mapped to Hydraulic Machines. Three substantial missing subtopics were created; the section 9.6 lead-in joins Surface Energy. Four crop rectangles were enlarged to retain captions.
 
-See `proposals.json` for exact existing parent topic UUIDs and supporting page ranges; **no records created**.
+Original source anomalies are preserved rather than silently corrected. These include the car-lift reference to Fig. 9.7, the capillary-pressure signs and zero/letter pressure labels, the printed unit inconsistencies in worked examples, and the source’s spelling. Metadata links the car-lift passage to the actual hydraulic-lift diagram, Fig. 9.6, while retaining the printed reference in the text.
 
-`SUMMARY`, `POINTS TO PONDER` and `EXERCISES` text chunks have null topic and subtopic IDs, as requested; `items.json` separately lists all worked examples and exercises with thematic subtopic mapping, without generating solutions.
-
-## Figures, unreadable passages, and QA limits
-
-`figures.json` contains the full figure label sequence, approximate 0–1000 full-page boxes, associated captions when printed (Fig. 9.20–9.21 are uncaptioned exercise diagrams). No figures were cropped. Fig. 9.8 belongs to Streamline Flow 9.3 rather than the adjacent Bernoulli heading, so the manifest was corrected to the subtopic illustrating actual content.
-
-- `[UNREADABLE]` occurs for the small **interstellar space** numerical density value in Table 9.1 (printed page 181) and a single unverified remark cell in the unnumbered physical-quantities summary table (printed page 199). These were not guessed.
-- The original PDF contains possible **sign/convention inconsistency** around Eqs. (9.27)–(9.29) and discussion of pressure across a curved meniscus: source signs were preserved; recheck before interpreting physical results.
-- Page 7 refers to “Fig 9.7” alongside a car lift, but that numbered figure is printed for streamline flow. Keep original cross-reference until a source-verified erratum is decided.
-- The source’s spelling (e.g. “spining”, “poiseiulle”, “disolved”, “Toricelli”) is retained; no silent corrections.
-- Some examples and tables carry symbols, signs, visually tiny subscripts, or units requiring second-pass fidelity verification. The `[UNREADABLE]` markers do not certify error-free remaining text.
-- The 2500-character target is **approximate**. Oversized indivisible original examples must remain whole. Full automatic size validation was intentionally not performed under the user’s no-scripts constraint.
-
-**Next chapter:** Chapter 8 (Mechanical Properties of Solids, user-uploaded `keph201.pdf`). Do not write to Supabase or merge this branch.
+See [quality_review.json](quality_review.json), the root [validation](../validation.json) and [database evidence](../database_verification.json). The [first-pass report](first_pass_report.md) is retained as historical context; its incomplete-status statements have been superseded by this report. This reviewed copy is not a guarantee of zero typographic errors.

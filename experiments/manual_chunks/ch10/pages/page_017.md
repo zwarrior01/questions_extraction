@@ -1,6 +1,6 @@
 ### 10.9.3 Radiation
 
-Conduction and convection require some material as a transport medium. These modes of heat transfer cannot operate between bodies separated by a distance in vacuum. But the earth does receive heat from the Sun across a huge distance. Similarly, we quickly feel the warmth of the fire nearby even though air conducts poorly and before convection takes some time to set in. The third mechanism for heat transfer needs no medium; it is called radiation and the energy so transferred by electromagnetic waves is called radiant energy. In an electromagnetic wave, electric and magnetic fields oscillate in space and time. Like any wave, electromagnetic waves can have different wavelengths and can travel in vacuum with the same speed, namely the speed of light i.e., 3 × 10⁸ m s⁻¹. You will learn these matters in more detail later, but you now know why heat transfer by radiation does not need any medium and why it is so fast. This is how heat is transferred to the earth from the Sun through empty space. All bodies emit radiant energy, whether they are solid, liquid or gas. The electromagnetic radiation emitted by a body by virtue of its temperature, like radiation by a red hot iron or light from a filament lamp is called **thermal radiation**.
+Conduction and convection require some material as a transport medium. These modes of heat transfer cannot operate between bodies separated by a distance in vacuum. But the earth does receive heat from the Sun across a huge distance. Similarly, we quickly feel the warmth of the fire nearby even though air conducts poorly and before convection takes some time to set in. The third mechanism for heat transfer needs no medium; it is called radiation and the energy so transferred by electromagnetic waves is called radiant energy. In an electromagnetic wave, electric and magnetic fields oscillate in space and time. Like any wave, electromagnetic waves can have different wavelengths and can travel in vacuum with the same speed, namely the speed of light i.e., 3 × 10⁸ m s⁻¹. You will learn these matters in more detail later, but you now know why heat transfer by radiation does not need any medium and why it is so fast. This is how heat is transferred to the earth from the Sun through empty space. All bodies emit radiant energy, whether they are solid, liquid or gas. The electromagnetic radiation emitted by a body by virtue of its temperature, like radiation by a red hot iron or light from a filament lamp is called thermal radiation.
 
 When this thermal radiation falls on other bodies, it is partly reflected and partly absorbed. The amount of heat that a body can absorb by radiation depends on the colour of the body.
 
@@ -14,10 +14,10 @@ We have so far not mentioned the wavelength content of thermal radiation. The im
 
 **Fig. 10.18:** Energy emitted versus wavelength for a blackbody at different temperatures
 
-Notice that the wavelength λₘ for which energy is the maximum decreases with increasing temperature. The relation between λₘ and T is given by what is known as Wien’s Displacement Law:
+Notice that the wavelength λₘ for which energy is the maximum decreases with increasing temperature. The relation between λₘ and T is given by what is known as **Wien’s Displacement Law**:
 
-\[
+$$
 \lambda_m T=\mathrm{constant}\tag{10.15}
-\]
+$$
 
 The value of the constant (Wien’s constant) is 2.9 × 10⁻³ m K. This law explains why the colour of a piece of iron heated in a hot flame first becomes dull red, then reddish yellow, and finally white hot. Wien’s law is useful for estimating the surface temperatures of celestial

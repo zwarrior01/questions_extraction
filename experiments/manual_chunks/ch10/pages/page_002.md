@@ -6,13 +6,13 @@ A measure of temperature is obtained using a thermometer. Many physical properti
 
 Thermometers are calibrated so that a numerical value may be assigned to a given temperature in an appropriate scale. For the definition of any standard scale, two fixed reference points are needed. Since all substances change dimensions with temperature, an absolute reference for expansion is not available. However, the necessary fixed points may be correlated to the physical phenomena that always occur at the same temperature. The ice point and the steam point of water are two convenient fixed points and are known as the freezing and boiling points, respectively. These two points are the temperatures at which pure water freezes and boils under standard pressure. The two familiar temperature scales are the Fahrenheit temperature scale and the Celsius temperature scale. The ice and steam point have values 32 °F and 212 °F, respectively, on the Fahrenheit scale and 0 °C and 100 °C on the Celsius scale. On the Fahrenheit scale, there are 180 equal intervals between two reference points, and on the Celsius scale, there are 100.
 
-**Fig. 10.1** A plot of Fahrenheit temperature (\(t_F\)) versus Celsius temperature (\(t_C\)).
+**Fig. 10.1** A plot of Fahrenheit temperature ($t_F$) versus Celsius temperature ($t_C$).
 
-A relationship for converting between the two scales may be obtained from a graph of Fahrenheit temperature (\(t_F\)) versus celsius temperature (\(t_C\)) in a straight line (Fig. 10.1), whose equation is
+A relationship for converting between the two scales may be obtained from a graph of Fahrenheit temperature ($t_F$) versus celsius temperature ($t_C$) in a straight line (Fig. 10.1), whose equation is
 
-\[
+$$
 \frac{t_F - 32}{180} = \frac{t_C}{100} \tag{10.1}
-\]
+$$
 
 ## 10.4 IDEAL-GAS EQUATION AND ABSOLUTE TEMPERATURE
 

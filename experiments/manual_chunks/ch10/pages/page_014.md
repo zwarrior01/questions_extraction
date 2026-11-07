@@ -1,10 +1,10 @@
-**Fig. 10.14** Steady state heat flow by conduction in a bar with its two ends maintained at temperatures Tᶜ and Tᴰ; (Tᶜ > Tᴰ).
+**Fig. 10.14** Steady state heat flow by conduction in a bar with its two ends maintained at temperatures $T_C$ and $T_D$; ($T_C$ > $T_D$).
 
-experimentally that in this steady state, the rate of flow of heat (or heat current) H is proportional to the temperature difference (Tᶜ – Tᴰ) and the area of cross-section A and is inversely proportional to the length L :
+experimentally that in this steady state, the rate of flow of heat (or heat current) H is proportional to the temperature difference ($T_C$ – $T_D$) and the area of cross-section A and is inversely proportional to the length L :
 
-\[
+$$
 H=KA\frac{T_C-T_D}{L}\tag{10.14}
-\]
+$$
 
 The constant of proportionality K is called the **thermal conductivity** of the material. The greater the value of K for a material, the more rapidly will it conduct heat. The SI unit of K is J s⁻¹ m⁻¹ K⁻¹ or W m⁻¹ K⁻¹. The thermal conductivities of various substances are listed in Table 10.6. These values vary slightly with temperature, but can be considered to be constant over a normal temperature range.
 

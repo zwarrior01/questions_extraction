@@ -12,7 +12,7 @@
 
 6. The pressure in a fluid varies with depth h according to the expression
 
-P = Pa + ρgh
+P = Pₐ + ρgh
 
 where ρ is the density of the fluid, assumed uniform.
 

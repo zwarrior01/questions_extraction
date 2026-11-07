@@ -14,15 +14,15 @@
 
 (b) We ignore the small height difference between the top and bottom sides in Eq. (9.12). The pressure difference between them is then
 
-\[
+$$
 \Delta P=\frac{\rho}{2}(v_2^2-v_1^2)
-\]
+$$
 
 where v₂ is the speed of air over the upper surface and v₁ is the speed under the bottom surface.
 
-\[
+$$
 (v_2-v_1)=\frac{2\Delta P}{\rho(v_2+v_1)}
-\]
+$$
 
 Taking the average speed
 
@@ -30,9 +30,9 @@ vₐᵥ = (v₂ + v₁)/2 = 960 km/h = 267 m s⁻¹,
 
 we have
 
-\[
+$$
 (v_2-v_1)/v_{\mathrm{av}}=\frac{\Delta P}{\rho v_{\mathrm{av}}^2}\approx0.08
-\]
+$$
 
 The speed above the wing needs to be only 8 % higher than that below.
 

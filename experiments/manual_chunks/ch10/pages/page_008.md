@@ -40,4 +40,4 @@ Final temperature = 23 °C
 
 Change in temperature (ΔT)=(100 °C-23°C)= 77 °C
 
-Let specific heat capacity of aluminium be sₐₗ.
+Let specific heat capacity of aluminium be $s_{Al}$.
