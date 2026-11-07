@@ -1,66 +1,58 @@
 # NCERT Class 11 Physics — Chapter 10: Thermal Properties of Matter
 
-**Work status: PARTIAL MANUAL TRANSCRIPTION (PDF pages 1–6 of 24).** This file supersedes the earlier metadata-only report for transcription status. All 24 pages were previously indexed for figure/item counts, but **only PDF pages 1–6 have actual manually authored page text and chunks**.
+**Status: all 24 PDF pages transcribed into page files and 71 mapped source-text chunks. Manual fidelity QC is still required; do not ingest without validation.**
 
-## Source, approach and safety
+- Source supplied by user: `keph203.pdf` (24 PDF pages; printed pages 202–225)
+- Supabase chapter: `86e2c650-6315-4dac-8f48-02fbedc88b5b`
+- Branch: `chatgpt/manual-ncert-phys11-audit-20261106`; separate, not merged
+- PDF pages completed, in reading order: **1–24 of 24**
+- Page transcripts: `pages/page_001.md` through `pages/page_024.md`
+- **71 chunks** indexed in `chunks.json` and stored in 18 files under `chunks/` (`chunk_index` 0–70)
+- Read visually, left column followed by right column; the PDF's text used only to confirm printed words
+- **No Python, OCR, extraction scripts, model/embedding APIs, or Supabase writes.** Read the repository's `backend/services/terra_textbook.py` without running it
+- No new topics or subtopics created. No figures cropped
 
-- Supabase chapter ID: `86e2c650-6315-4dac-8f48-02fbedc88b5b`
-- User-uploaded original: `keph203.pdf`, PDF 24 pages (printed pages 202–225)
-- Canonical URL in `chapters.textbook_url`: https://ncert.nic.in/textbook/pdf/keph203.pdf
-- Work branch: `chatgpt/manual-ncert-phys11-audit-20261106` (unmerged)
-- Read the uploaded PDF pages visually, reading left column before right and using the PDF's searchable text to cross-check words, **not** as an automated extraction.
-- No Python, OCR, PDF-extraction scripts, model/embedding APIs, or Supabase writes. Read `backend/services/terra_textbook.py` but did not run it.
-- No topic/subtopic creation and no figure cropping.
+## Visual source inventory
 
-## Actual files committed
+| Type | Count | Printed sequence / notes |
+|---|---:|---|
+| Pages | 24 | PDF 1–24, printed 202–225 |
+| Numbered figures | 20 | Fig. 10.1–10.20 |
+| Additional unnumbered figure | 1 | Triple-point phase diagrams, PDF page 10 |
+| Numbered tables | 6 | Table 10.1–10.6 |
+| Other tables | 3 | Unnumbered summary and exercise tables |
+| Numbered equations | 23 | (10.1)–(10.23) |
+| Worked examples | 8 | 10.1–10.8, question and printed answer each kept together in a chunk |
+| Exercises | 20 | 10.1–10.20, original questions, **not solved** |
+| Summary items | 11 | Printed pages 221–222 |
+| Points to ponder | 4 | Printed page 223 |
 
-- `pages/page_001.md` through `pages/page_006.md`: page-based source transcriptions, including original paragraph continuity across pages, bold passages, tables, figure labels/captions and LaTeX equations.
-- `chunks/0000_0004.json` — first five mapped text chunks (sections 10.1–10.4).
-- `chunks/0005_0009.json` — next five mapped text chunks (section 10.5).
-- `chunks/0010_0012.json` — three more mapped chunks, including complete worked Examples 10.1 and 10.2.
-- `chunks.json` — metadata index with the actual chunk files linked, retaining the whole-chapter section/page mapping.
-- `taxonomy.json`, `figures.json`, `items.json`, `proposals.json`, `pages.json` — **whole-chapter visual metadata audit** only; not all corresponding text has been transcribed.
+No gaps were found in the printed **figure, table, numbered-equation, example, or exercise numbering sequences**.
 
-## Current verified stopping point
+## Mapping
 
-**Stopped after PDF page 6 / printed page 207, at the end of Example 10.2.** This is a complete page boundary. The next page to transcribe is PDF page 7 / printed page 208, beginning Section 10.6 **Specific Heat Capacity**.
+All 13 existing Class 11 Physics Chapter 10 subtopics have represented material. Source chunks are mapped to existing Supabase IDs from `taxonomy.json`. Two passage groups remain intentionally `subtopic_id=null` and are documented in `proposals.json`:
 
-| Coverage | Done | Pending |
-|---|---:|---:|
-| Page-level transcriptions | 6 | 18 (PDF pages 7–24) |
-| Mapped source-text chunks | 13 | Remaining cannot be counted accurately until chunk boundaries are formed |
-| Numbered figures within transcribed pages | Fig. 10.1–10.8 | Fig. 10.9–10.20 plus unnumbered illustration |
-| Numbered tables within transcribed pages | Table 10.1–10.2 | Table 10.3–10.6 and unnumbered end-matter |
-| Numbered equations within transcribed pages | (10.1)–(10.9) | (10.10)–(10.23) |
-| Worked examples fully transcribed | 10.1–10.2 | 10.3–10.8 |
-| Exercises transcribed | 0 | 10.1–10.20 |
-| Summary and points to ponder transcribed | 0 | all |
+- **P1:** general §10.8 phase changes, melting/boiling/sublimation, phase equilibrium and triple point before existing §10.8.1 Latent Heat; under parent topic `45fed198-fcf6-4c4d-bfd6-76cb73644703`.
+- **P2:** §10.9 overview of heat transfer and Fig. 10.13 before existing §10.9.1 Conduction; under parent topic `270243d0-8996-44f6-ad33-d5965679895d`.
 
-## Full-chapter visual inventory (metadata, not transcription)
+All Summary, Points to ponder, and Exercises chunks have **null topic and subtopic**. The separate `items.json` indexes all exercises by the subtopics they test, without changing the textbook passage mapping.
 
-24 PDF pages; 20 numbered figures and one unnumbered illustration; six numbered tables plus three unnumbered; equations (10.1)–(10.23); eight numbered worked examples; twenty exercises. In the prior visual audit no missing **number** was found among these sequences, but line-level verification remains incomplete.
+## Fidelity notes and known issues
 
-## Subtopic mapping
+- The source's visible word **"proceses"** (printed p. 202), Fig. 10.4 caption **"Comparision"** (printed p. 204), **"Tungesten"** in Table 10.3, **"determinated"** and **"transfered"** near Example 10.3, and **"reveresed"** in §10.9.2 were preserved intentionally. No book wording was silently corrected.
+- In the conduction discussion on printed p. 215, the printed text refers to **Table 10.5** for the thermal conductivity of air even though the conductivity table is **10.6**. Retained verbatim.
+- In §10.10 on printed p. 220, the printed derivation says **"From Eqs. (10.15) and (10.16)"** where its immediate predecessor equations concern Newton cooling; retained.
+- The Contents panel lists **Additional Exercises** although this 24-page file ends at Exercise 10.20; no absent text was invented.
+- No `[UNREADABLE]` text markers were needed in the **manually transcribed passages**, but this does **not** mean character-for-character or LaTeX glyph fidelity has been exhaustively certified.
+- Figure captions in `figures.json` were filled from the user-uploaded source, with `caption=null` for standalone labels without a full caption; figure bboxes are **approximate 0–1000 page coordinates**, not pixel-verified.
+- Continuous worked examples were not split even when their printed text spans pages. Most other chunks use paragraph boundaries; an exceptionally long complete example may exceed the approximate 2,500-character target. **Chunk-length validation remains pending**.
+- The page files preserve the original physical page boundaries; the chunks carry cross-page continuity. All source words are copied to the best of visual reading; a rigorous second-pass visual diff for every equation, sign, symbol, subscript, unit, bold span and table cell remains an open QA step.
 
-Chunks 0–12 carry existing `topic_id` and `subtopic_id` from `taxonomy.json`. The 13 actual chunks cover existing subtopics 10.1–10.5. Worked Example 10.1 and 10.2 each occupies an indivisible chunk under Thermal Expansion; no new solution was written. End-matter will have null topic/subtopic in its eventual transcription.
+## Remaining and downstream
 
-Previously noted later-chapter proposals, still **not created**:
-- P1: new subtopic for the broader phase-change material under 10.8 before Latent Heat.
-- P2: new subtopic for the overview of heat transfer under 10.9 before Conduction.
+**Chapter 10 first-pass transcription is complete.** A fidelity verification pass and precise figure bounding-box check are still needed before any ingestion or publication. Do not treat `chunks.json` itself as the payload: its `chunks` property is an empty index placeholder; actual chunk records are in files under `chunks/`.
 
-See `proposals.json` for parent topic IDs, candidate page ranges and rationales.
+The same branch also contains metadata-only earlier audits for Chapters 9 and 8. Their actual source-text transcription must be done separately, after Chapter 10's page pass.
 
-## Book errors and gaps
-
-- Printed PDF page 1 introduction: *proceses* (preserved, not silently corrected).
-- Printed PDF page 3 caption Fig. 10.4: *Comparision* (preserved).
-- Earlier metadata audit flagged an apparent mistaken conductivity table reference at PDF page 14; recheck when that page is manually transcribed.
-- The front contents panel mentions **Additional Exercises**, but the 24-page PDF reportedly stops at exercise 10.20; verify during exercise transcription.
-- No `[UNREADABLE]` tags were necessary for the portions of pages 1–6 transcribed. This **does not** certify all glyphs and captions against a high-resolution view; later source pages remain untranscribed.
-- Figure position records in `figures.json` were captured in the previous metadata audit and are approximate; they are **not** crops.
-
-## Remaining work
-
-First finish Chapter 10 PDF pages 7–24: page files, exact chunk text/LaTeX, preserved examples/tables/exercises/end-matter, figure records and page-level fidelity. **Do not start Chapter 9 or Chapter 8 transcription until Chapter 10 is finished.** The existing chapter 9 and chapter 8 folders contain only older metadata inventories; they do **not** contain new transcript chunks.
-
-This report distinguishes the work genuinely completed from the entire visual inventory and should not be interpreted as approval to ingest the whole chapter.
+**No Supabase rows or storage objects were added or modified, and nothing was merged.**
