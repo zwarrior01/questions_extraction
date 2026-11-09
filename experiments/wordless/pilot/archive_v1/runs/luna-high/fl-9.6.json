@@ -1,0 +1,86 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.6",
+ "subject": "physics",
+ "question": "In a car lift compressed air exerts a force F₁ on a small piston having a radius of 5.0 cm. This pressure is transmitted to a second piston of radius 15 cm. If the mass of the car to be lifted is 1350 kg, calculate F₁. What is the pressure necessary to accomplish this task? (g = 9.8 m s⁻²)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "F1",
+   "symbol": "F_1",
+   "unit": "N",
+   "role": "find",
+   "quote": "calculate F₁"
+  },
+  {
+   "id": "r1",
+   "symbol": "r_1",
+   "unit": "cm",
+   "role": "given",
+   "value": "5.0",
+   "quote": "a radius of 5.0 cm"
+  },
+  {
+   "id": "r2",
+   "symbol": "r_2",
+   "unit": "cm",
+   "role": "given",
+   "value": "15",
+   "quote": "radius 15 cm"
+  },
+  {
+   "id": "m",
+   "symbol": "m",
+   "unit": "kg",
+   "role": "given",
+   "value": "1350",
+   "quote": "mass of the car to be lifted is 1350 kg"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "given",
+   "value": "9.8",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "F2",
+   "symbol": "F_2",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "P",
+   "symbol": "P",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "the pressure necessary to accomplish this task"
+  }
+ ],
+ "steps": [
+  {
+   "find": "F2",
+   "equation": "F2 = m*g"
+  },
+  {
+   "find": "P",
+   "equation": "P = F2/(pi*r2^2)"
+  },
+  {
+   "find": "F1",
+   "equation": "F1/(pi*r1^2) = P"
+  }
+ ],
+ "figure": {
+  "tool": "HydraulicLift",
+  "bind": {
+   "r_small": "r1",
+   "r_big": "r2",
+   "F_small": "F1",
+   "F_big": "F2",
+   "m_load": "m",
+   "P": "P"
+  }
+ }
+}

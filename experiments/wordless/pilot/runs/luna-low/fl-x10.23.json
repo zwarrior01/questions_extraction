@@ -1,0 +1,129 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-x10.23",
+ "subject": "physics",
+ "question": "A hot air balloon is a sphere of radius 8 m. The air inside is at a temperature of 60°C. How large a mass can the balloon lift when the outside temperature is 20°C? (Assume air is an ideal gas, R = 8.314 J mole⁻¹ K⁻¹, 1 atm = 1.013 × 10⁵ Pa; the membrane tension is 5 N m⁻¹.)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r",
+   "symbol": "r",
+   "unit": "m",
+   "role": "given",
+   "value": "8",
+   "quote": "radius 8 m"
+  },
+  {
+   "id": "Tin",
+   "symbol": "T_\\mathrm{in}",
+   "unit": "°C",
+   "role": "given",
+   "value": "60",
+   "quote": "60°C"
+  },
+  {
+   "id": "Tout",
+   "symbol": "T_\\mathrm{out}",
+   "unit": "°C",
+   "role": "given",
+   "value": "20",
+   "quote": "20°C"
+  },
+  {
+   "id": "Rgas",
+   "symbol": "R",
+   "unit": "J mol^-1 K^-1",
+   "role": "given",
+   "value": "8.314",
+   "quote": "R = 8.314 J mole⁻¹ K⁻¹"
+  },
+  {
+   "id": "Patm",
+   "symbol": "P_\\mathrm{atm}",
+   "unit": "Pa",
+   "role": "given",
+   "value": "1.013e5",
+   "quote": "1 atm = 1.013 × 10⁵ Pa"
+  },
+  {
+   "id": "tau",
+   "symbol": "\\tau",
+   "unit": "N m^-1",
+   "role": "given",
+   "value": "5",
+   "quote": "membrane tension is 5 N m⁻¹"
+  },
+  {
+   "id": "Mair",
+   "symbol": "M_\\mathrm{air}",
+   "unit": "kg mol^-1",
+   "role": "constant",
+   "value": "0.029"
+  },
+  {
+   "id": "Pout",
+   "symbol": "P_\\mathrm{out}",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "Pin",
+   "symbol": "P_\\mathrm{in}",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "V",
+   "symbol": "V",
+   "unit": "m^3",
+   "role": "intermediate"
+  },
+  {
+   "id": "rhoout",
+   "symbol": "\\rho_\\mathrm{out}",
+   "unit": "kg m^-3",
+   "role": "intermediate"
+  },
+  {
+   "id": "rhoin",
+   "symbol": "\\rho_\\mathrm{in}",
+   "unit": "kg m^-3",
+   "role": "intermediate"
+  },
+  {
+   "id": "mlift",
+   "symbol": "m_\\mathrm{lift}",
+   "unit": "kg",
+   "role": "find",
+   "quote": "How large a mass can the balloon lift",
+   "sig_figs": 2
+  }
+ ],
+ "steps": [
+  {
+   "find": "Pout",
+   "equation": "Pout = Patm"
+  },
+  {
+   "find": "Pin",
+   "equation": "Pin = Pout + 2*tau/r"
+  },
+  {
+   "find": "V",
+   "equation": "V = 4/3*pi*r^3"
+  },
+  {
+   "find": "rhoout",
+   "equation": "rhoout = Pout*Mair/(Rgas*Tout)"
+  },
+  {
+   "find": "rhoin",
+   "equation": "rhoin = Pin*Mair/(Rgas*Tin)"
+  },
+  {
+   "find": "mlift",
+   "equation": "mlift = (rhoout-rhoin)*V"
+  }
+ ],
+ "figure": null
+}

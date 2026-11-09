@@ -1,0 +1,119 @@
+<title>Fluids Lesson Player</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+/* layout: a dark chalkboard lesson - figure (live SVG) on the left, the working board on the right; one column on phones.
+   A deliberate single dark look, the same palette as the narrated videos. */
+:root {
+  color-scheme: dark;
+  --bg: #0f1117; --panel: #161a23; --panel2: #1c2130; --line: #2a3140; --ink: #e8e8e8; --muted: #8a8f98;
+  --blue: #58c4dd; --yellow: #ffd166; --green: #83c167; --violet: #c9b6ff; --orange: #f4a261; --pink: #f06595;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+html, body { background: var(--bg); color: var(--ink); }
+body { font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+#app { max-width: 1280px; margin: 0 auto; padding-block: 12px 150px; display: flex; flex-direction: column; gap: 12px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.tab { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; font: inherit; text-align: left; max-width: 260px; }
+.tab .tchip { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tab .tname { font-weight: 700; font-size: .95rem; }
+.tab.on { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.tab:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.lesson { display: flex; flex-direction: column; gap: 10px; }
+.lhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.chip { font-size: .75rem; border: 1px solid var(--blue); color: var(--blue); border-radius: 99px; padding: 1px 10px; }
+.ltitle { margin: 0; font-size: clamp(1.25rem, 3vw, 1.7rem); text-wrap: balance; }
+.stages { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.stages[hidden] { display: none; }
+.stages li { border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: 1px 12px; font-size: .85rem; }
+.stages li.on { border-color: var(--yellow); color: var(--yellow); }
+.stages li.done { border-color: var(--green); color: var(--green); }
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-weight: 700; max-width: 95ch; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.col-left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.figbox { position: relative; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fig-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fig-labels { position: absolute; inset: 0; pointer-events: none; }
+.fig-label { position: absolute; white-space: nowrap; font-size: clamp(12px, 2.1vw, 19px); transition: opacity .35s;
+  text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg), 0 0 2px var(--bg); }
+.fig-label.small { font-size: clamp(10px, 1.6vw, 14px); color: var(--muted); }
+.given { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+.given[hidden] { display: none; }
+.ghead { color: var(--green); font-weight: 700; }
+.grow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gsi { color: var(--green); }
+.garrow { color: var(--muted); }
+.grow.find { color: var(--yellow); font-weight: 700; }
+.gnote { color: var(--violet); font-size: .92rem; }
+.board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+  min-height: 220px; max-height: calc(100vh - 290px); overflow-y: auto; min-width: 0; position: sticky; top: 12px; }
+@media (max-width: 860px) { .board { max-height: none; position: static; } }
+.qcard { font-size: .95rem; }
+.board:empty::before { content: "The working appears here, step by step, as the teacher explains it."; color: var(--muted); font-size: .92rem; }
+.row { min-width: 0; }
+.row .math { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.row .math .katex-display { margin: 0; text-align: left; }
+.row .math .katex-display > .katex { text-align: left; }
+.row .math.boxed { border: 2px solid var(--yellow); border-radius: 8px; padding: 6px 10px; display: inline-block; max-width: 100%; }
+.row .note { color: var(--violet); font-size: .9rem; margin-left: 18px; }
+.row.work.old { opacity: .45; transition: opacity .4s; }
+.row.idea { color: var(--ink); padding-left: 10px; border-left: 3px solid var(--blue); overflow-x: auto; }
+.row.card { border: 1.5px solid var(--blue); border-radius: 10px; padding: 8px 12px; }
+.row.answer { border: 2px solid var(--yellow); color: var(--yellow); font-weight: 700; border-radius: 10px; padding: 8px 12px; align-self: flex-start; }
+.row.textrow { font-size: .95rem; }
+.row.fullhead { color: var(--muted); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.board.full .row.work { opacity: 1; }
+.row.terms { display: grid; gap: 6px; border: 1.5px solid var(--yellow); border-radius: 10px; padding: 10px 12px; }
+.term { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; }
+.tt { color: var(--yellow); }
+.ts { color: var(--ink); }
+.tfoot { color: var(--violet); font-size: .9rem; }
+.enter { animation: enter .45s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+.explore { background: var(--panel2); border: 1px solid var(--blue); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.explore[hidden] { display: none; }
+.exhead { color: var(--blue); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; }
+.exintro { color: var(--muted); font-size: .92rem; }
+.slider label { display: flex; justify-content: space-between; gap: 10px; font-size: .92rem; }
+.slider label b { color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slider input { width: 100%; accent-color: var(--yellow); }
+.readout { display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
+.warn { color: var(--pink); font-size: .9rem; }
+.bars { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+.bhead { font-size: .9rem; color: var(--muted); }
+.brow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: 190px; }
+.bcol { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; }
+.bname, .btot { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bstack { flex: 1; width: 64px; display: flex; flex-direction: column-reverse; border-bottom: 2px solid var(--muted); }
+.seg { width: 100%; transition: height .25s; }
+.seg.p, .bkey .p { background: var(--pink); } .seg.k, .bkey .k { background: var(--green); } .seg.u, .bkey .u { background: var(--blue); }
+.bkey { display: flex; gap: 8px; flex-wrap: wrap; font-size: .8rem; }
+.bkey span { color: var(--bg); padding: 0 8px; border-radius: 4px; font-weight: 700; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--bg) 92%, transparent); border-top: 1px solid var(--line);
+  backdrop-filter: blur(6px); padding: 8px max(14px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-right, 0px)); }
+.caption { max-width: 1280px; margin: 0 auto 6px; font-size: clamp(.92rem, 2.2vw, 1.05rem); color: var(--muted); max-height: 4.6em; overflow-y: auto; }
+.caption .w.said { color: var(--ink); }
+.caption .w.now { color: var(--yellow); }
+.controls { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; min-width: 44px; min-height: 40px; }
+.btn.play { background: var(--yellow); color: var(--bg); font-weight: 700; border-color: var(--yellow); }
+.explore-btn { border-color: var(--blue); color: var(--blue); }
+.explore-btn.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 30%, transparent); } }
+.pos { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.progress { flex: 1 1 120px; height: 6px; background: var(--panel2); border-radius: 99px; overflow: hidden; min-width: 80px; }
+.progress .bar { height: 100%; width: 0; background: var(--yellow); }
+select { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; min-height: 40px; max-width: 100%; }
+</style>
+<div id="app"></div>
+<script src="katex/katex.min.js"></script>
+<script src="lines.js"></script>
+<script src="figures.js"></script>
+<script src="lessons.js"></script>
+<script src="player.js"></script>

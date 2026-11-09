@@ -1,0 +1,23 @@
+{
+  "schema": "wsp-1",
+  "id": "example-room",
+  "subject": "physics",
+  "question": "A room is 5.0 m long, 4.0 m wide and 3.0 m high. The density of air is 1.2 kg m⁻³. Find the weight of the air in the room.",
+  "unit_mode": "si",
+  "quantities": [
+    {"id": "l", "symbol": "l", "unit": "m", "role": "given", "value": "5.0", "quote": "5.0 m long"},
+    {"id": "b", "symbol": "b", "unit": "m", "role": "given", "value": "4.0", "quote": "4.0 m wide"},
+    {"id": "h", "symbol": "h", "unit": "m", "role": "given", "value": "3.0", "quote": "3.0 m high"},
+    {"id": "rho", "symbol": "\\rho", "unit": "kg m^-3", "role": "given", "value": "1.2", "quote": "1.2 kg m⁻³"},
+    {"id": "g", "symbol": "g", "unit": "m s^-2", "role": "constant", "value": "9.8"},
+    {"id": "V", "symbol": "V", "unit": "m^3", "role": "intermediate"},
+    {"id": "m", "symbol": "m", "unit": "kg", "role": "intermediate"},
+    {"id": "W", "symbol": "W", "unit": "N", "role": "find", "quote": "weight of the air", "sig_figs": 2}
+  ],
+  "steps": [
+    {"find": "V", "equation": "V = l*b*h"},
+    {"find": "m", "equation": "m = rho*V"},
+    {"find": "W", "equation": "W = m*g"}
+  ],
+  "figure": null
+}

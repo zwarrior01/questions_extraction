@@ -1,0 +1,73 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.9",
+ "subject": "physics",
+ "question": "The terminal velocity of a copper ball of radius 2.0 mm falling through a tank of oil at 20°C is 6.5 cm s⁻¹. Compute the viscosity of the oil at 20°C. Density of oil is 1.5 × 10³ kg m⁻³, density of copper is 8.9 × 10³ kg m⁻³.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r",
+   "symbol": "r",
+   "unit": "mm",
+   "role": "given",
+   "value": "2.0",
+   "quote": "radius 2.0 mm"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "cm s^-1",
+   "role": "given",
+   "value": "6.5",
+   "quote": "6.5 cm s⁻¹"
+  },
+  {
+   "id": "rho_oil",
+   "symbol": "\\rho_{oil}",
+   "unit": "kg m^-3",
+   "role": "given",
+   "value": "1.5e3",
+   "quote": "Density of oil is 1.5 × 10³ kg m⁻³"
+  },
+  {
+   "id": "rho_copper",
+   "symbol": "\\rho_{copper}",
+   "unit": "kg m^-3",
+   "role": "given",
+   "value": "8.9e3",
+   "quote": "density of copper is 8.9 × 10³ kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "constant",
+   "value": "9.8"
+  },
+  {
+   "id": "eta",
+   "symbol": "\\eta",
+   "unit": "Pa s",
+   "role": "find",
+   "quote": "viscosity of the oil at 20°C",
+   "sig_figs": 2
+  }
+ ],
+ "steps": [
+  {
+   "find": "eta",
+   "equation": "v = 2*r^2*g*(rho_copper-rho_oil)/(9*eta)"
+  }
+ ],
+ "figure": {
+  "tool": "StokesBall",
+  "bind": {
+   "radius": "r",
+   "v": "v",
+   "rho_ball": "rho_copper",
+   "rho_fluid": "rho_oil",
+   "eta": "eta",
+   "g": "g"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "tool": "HotAirBalloon",
+  "summary": "a hot-air balloon (a sphere of hot air with a basket) in cooler outside air: lift from the density difference",
+  "draw": "A large spherical balloon envelope (a circle with a short neck at the bottom) above a small basket hung by ropes. Hot air inside: sparse particles (dots) inside the balloon; cooler air outside: denser dots around it. The radius drawn as a dimension line from the centre. The temperature inside written inside the balloon, the outside temperature in the outside air. An upward arrow for the lift (the load it can lift) from the basket area. The membrane tension shown as short arrows along the envelope. Atmospheric pressure labelled in the outside air.",
+  "size": [640, 440],
+  "slots": {
+   "r": {"unit": "m", "label": "radius of the balloon", "symbol": "r", "value": "8", "show": "always"},
+   "T_in": {"unit": "K", "label": "temperature of the air inside", "symbol": "T_i", "value": "333", "show": "always"},
+   "T_out": {"unit": "K", "label": "temperature of the air outside", "symbol": "T_o", "value": "293", "show": "always"},
+   "P_atm": {"unit": "Pa", "label": "atmospheric pressure", "symbol": "P_0", "value": "1.013\\times10^{5}", "show": "always"},
+   "tension": {"unit": "N m^-1", "label": "surface tension of the membrane", "symbol": "\\sigma", "value": "5", "show": "always"},
+   "rho_in": {"unit": "kg m^-3", "label": "density of the air inside", "symbol": "\\rho_i", "value": "1.06", "show": "always"},
+   "rho_out": {"unit": "kg m^-3", "label": "density of the air outside", "symbol": "\\rho_o", "value": "1.21", "show": "always"},
+   "m_lift": {"unit": "kg", "label": "mass the balloon can lift", "symbol": "m", "value": "3.1\\times10^{2}", "show": "always"}
+  }
+ },
+ {
+  "tool": "AirColumn",
+  "summary": "a column of the atmosphere above the ground: pressure and density fall with height",
+  "draw": "The ground at the bottom (a strip) and a tall column of air above it, shaded darker near the ground and fading upwards (density falls with height); air particles crowded near the ground and sparse higher up. A height marker: a dimension line from the ground up to a level h, with a dashed horizontal line at that level. The pressure at the ground and the pressure at height h labelled at their levels, the density at the ground near the bottom, g as a downward arrow at the side.",
+  "size": [560, 460],
+  "slots": {
+   "h": {"unit": "m", "label": "height above the ground", "symbol": "h", "value": "1.88\\times10^{4}", "show": "always"},
+   "p0": {"unit": "Pa", "label": "pressure at the ground", "symbol": "p_0", "value": "1.03\\times10^{5}", "show": "always"},
+   "p": {"unit": "Pa", "label": "pressure at height h", "symbol": "p", "value": "1.03\\times10^{4}", "show": "always"},
+   "rho0": {"unit": "kg m^-3", "label": "density of air at the ground", "symbol": "\\rho_0", "value": "1.29", "show": "always"},
+   "g": {"unit": "m s^-2", "label": "acceleration due to gravity", "symbol": "g", "value": "9.8", "show": "always"}
+  }
+ },
+ {
+  "tool": "EnergyLevels",
+  "summary": "the energy levels of the hydrogen atom (Bohr model) with one electron jump that emits (or absorbs) a photon",
+  "draw": "Horizontal lines for the levels n = 1 to 6 on an energy axis, spaced like hydrogen (E_n proportional to -1/n^2: n = 1 far below, the upper levels crowding together under the E = 0 line at the top). Each level marked n = 1, 2, 3 ... at its left end (small, as part of the drawing, not a slot). A vertical arrow for the electron's jump from the initial level down to the final level; a wavy photon leaving sideways from the middle of the jump. Energies of the two levels labelled at their right ends, the energy difference next to the arrow, the wavelength and frequency at the photon.",
+  "size": [600, 460],
+  "slots": {
+   "n_i": {"unit": "", "label": "initial level (quantum number)", "symbol": "n_i", "value": "5", "show": "always"},
+   "n_f": {"unit": "", "label": "final level (quantum number)", "symbol": "n_f", "value": "2", "show": "always"},
+   "E_i": {"unit": "J", "label": "energy of the initial level", "symbol": "E_i", "value": "-8.72\\times10^{-20}", "show": "always"},
+   "E_f": {"unit": "J", "label": "energy of the final level", "symbol": "E_f", "value": "-5.45\\times10^{-19}", "show": "always"},
+   "dE": {"unit": "J", "label": "energy of the emitted photon (the difference)", "symbol": "\\Delta E", "value": "4.58\\times10^{-19}", "show": "always"},
+   "lam": {"unit": "m", "label": "wavelength of the photon", "symbol": "\\lambda", "value": "4.34\\times10^{-7}", "show": "always"},
+   "nu": {"unit": "Hz", "label": "frequency of the photon", "symbol": "\\nu", "value": "6.91\\times10^{14}", "show": "always"}
+  }
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "schema": "wsp-1",
+ "id": "ch-2.16",
+ "subject": "chemistry",
+ "question": "A golf ball has a mass of 40g, and a speed of 45 m/s. If the speed can be measured within accuracy of 2%, calculate the uncertainty in the position.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "m",
+   "symbol": "m",
+   "unit": "g",
+   "role": "given",
+   "value": "40",
+   "quote": "40g"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "m s^-1",
+   "role": "given",
+   "value": "45",
+   "quote": "45 m/s"
+  },
+  {
+   "id": "accuracy",
+   "symbol": "\\%",
+   "unit": "%",
+   "role": "given",
+   "value": "2",
+   "quote": "2%"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "J s",
+   "role": "constant",
+   "value": "6.626e-34"
+  },
+  {
+   "id": "dv",
+   "symbol": "\\Delta v",
+   "unit": "m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "dp",
+   "symbol": "\\Delta p",
+   "unit": "kg m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "dx",
+   "symbol": "\\Delta x",
+   "unit": "m",
+   "role": "find",
+   "quote": "uncertainty in the position"
+  }
+ ],
+ "steps": [
+  {
+   "find": "dv",
+   "equation": "dv = accuracy*v"
+  },
+  {
+   "find": "dp",
+   "equation": "dp = m*dv"
+  },
+  {
+   "find": "dx",
+   "equation": "dx*dp = h/(4*pi)"
+  }
+ ],
+ "figure": {
+  "tool": "MovingBall",
+  "bind": {
+   "m": "m",
+   "v": "v",
+   "dv": "dv",
+   "dx": "dx"
+  }
+ }
+}

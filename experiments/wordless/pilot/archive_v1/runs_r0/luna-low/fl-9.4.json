@@ -1,0 +1,120 @@
+{
+  "schema": "wsp-1",
+  "id": "fl-9.4",
+  "subject": "physics",
+  "question": "At a depth of 1000 m in an ocean (a) what is the absolute pressure? (b) What is the gauge pressure? (c) Find the force acting on the window of area 20 cm × 20 cm of a submarine at this depth, the interior of which is maintained at sea-level atmospheric pressure. (The density of sea water is 1.03 × 10³ kg m⁻³, g = 10 m s⁻².)",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "d",
+      "symbol": "d",
+      "unit": "m",
+      "role": "given",
+      "value": "1000",
+      "quote": "1000 m"
+    },
+    {
+      "id": "rho",
+      "symbol": "\\rho",
+      "unit": "kg m^-3",
+      "role": "given",
+      "value": "1.03e3",
+      "quote": "1.03 × 10³ kg m⁻³"
+    },
+    {
+      "id": "g",
+      "symbol": "g",
+      "unit": "m s^-2",
+      "role": "given",
+      "value": "10",
+      "quote": "g = 10 m s⁻²"
+    },
+    {
+      "id": "Patm",
+      "symbol": "P_{\\mathrm{atm}}",
+      "unit": "Pa",
+      "role": "constant",
+      "value": "1.01e5"
+    },
+    {
+      "id": "w",
+      "symbol": "w",
+      "unit": "cm",
+      "role": "given",
+      "value": "20",
+      "quote": "20 cm"
+    },
+    {
+      "id": "h",
+      "symbol": "h",
+      "unit": "cm",
+      "role": "given",
+      "value": "20",
+      "quote": "20 cm"
+    },
+    {
+      "id": "A",
+      "symbol": "A",
+      "unit": "m^2",
+      "role": "intermediate"
+    },
+    {
+      "id": "P",
+      "symbol": "P",
+      "unit": "Pa",
+      "role": "find",
+      "part": "a",
+      "quote": "absolute pressure",
+      "sig_figs": 3
+    },
+    {
+      "id": "Pg",
+      "symbol": "P_g",
+      "unit": "Pa",
+      "role": "find",
+      "part": "b",
+      "quote": "gauge pressure",
+      "sig_figs": 3
+    },
+    {
+      "id": "F",
+      "symbol": "F",
+      "unit": "N",
+      "role": "find",
+      "part": "c",
+      "quote": "force acting on the window",
+      "sig_figs": 3
+    }
+  ],
+  "steps": [
+    {
+      "find": "P",
+      "equation": "P = Patm + rho*g*d"
+    },
+    {
+      "find": "Pg",
+      "equation": "Pg = P - Patm"
+    },
+    {
+      "find": "A",
+      "equation": "A = w*h"
+    },
+    {
+      "find": "F",
+      "equation": "F = Pg*A"
+    }
+  ],
+  "figure": {
+    "tool": "DepthPressure",
+    "bind": {
+      "depth": "d",
+      "rho": "rho",
+      "g": "g",
+      "P_surface": "Patm",
+      "P": "P",
+      "P_gauge": "Pg",
+      "area": "A",
+      "force": "F"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.7",
+ "subject": "physics",
+ "question": "A fully loaded Boeing aircraft has a mass of 3.3 × 10⁵ kg. Its total wing area is 500 m². It is in level flight with a speed of 960 km/h. (a) Estimate the pressure difference between the lower and upper surfaces of the wings (b) Estimate the fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface. [The density of air is ρ = 1.2 kg m⁻³]",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "m",
+   "symbol": "m",
+   "unit": "kg",
+   "role": "given",
+   "value": "3.3e5",
+   "quote": "3.3 × 10⁵ kg"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "given",
+   "value": "500",
+   "quote": "500 m²"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "km/h",
+   "role": "given",
+   "value": "960",
+   "quote": "960 km/h"
+  },
+  {
+   "id": "rho",
+   "symbol": "\\rho",
+   "unit": "kg m^-3",
+   "role": "given",
+   "value": "1.2",
+   "quote": "ρ = 1.2 kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "constant",
+   "value": "9.8"
+  },
+  {
+   "id": "W",
+   "symbol": "W",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "dP",
+   "symbol": "\\Delta P",
+   "unit": "Pa",
+   "role": "find",
+   "part": "a",
+   "quote": "pressure difference between the lower and upper surfaces"
+  },
+  {
+   "id": "frac",
+   "symbol": "\\Delta v/v",
+   "unit": "",
+   "role": "find",
+   "part": "b",
+   "quote": "fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface"
+  }
+ ],
+ "steps": [
+  {
+   "find": "W",
+   "equation": "W = m*g"
+  },
+  {
+   "find": "dP",
+   "equation": "dP*A = W"
+  },
+  {
+   "find": "frac",
+   "equation": "dP = 1/2*rho*((v*(1+frac))^2 - v^2)"
+  }
+ ],
+ "figure": {
+  "tool": "Wing",
+  "bind": {
+   "mass": "m",
+   "area": "A",
+   "v": "v",
+   "dP": "dP",
+   "weight": "W",
+   "frac": "frac"
+  }
+ }
+}

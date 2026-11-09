@@ -1,0 +1,78 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-x10.18",
+ "subject": "physics",
+ "question": "Two mercury droplets of radii 0.1 cm and 0.2 cm collapse into one single drop. What amount of energy is released? The surface tension of mercury T = 435.5 × 10⁻³ N m⁻¹.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r1",
+   "symbol": "r_1",
+   "unit": "cm",
+   "role": "given",
+   "value": "0.1",
+   "quote": "0.1 cm"
+  },
+  {
+   "id": "r2",
+   "symbol": "r_2",
+   "unit": "cm",
+   "role": "given",
+   "value": "0.2",
+   "quote": "0.2 cm"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "unit": "N m^-1",
+   "role": "given",
+   "value": "435.5e-3",
+   "quote": "T = 435.5 × 10⁻³ N m⁻¹"
+  },
+  {
+   "id": "R",
+   "symbol": "R",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "dA",
+   "symbol": "\\Delta A",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "E",
+   "symbol": "E",
+   "unit": "J",
+   "role": "find",
+   "quote": "What amount of energy is released?",
+   "sig_figs": 1
+  }
+ ],
+ "steps": [
+  {
+   "find": "R",
+   "equation": "R^3 = r1^3 + r2^3"
+  },
+  {
+   "find": "dA",
+   "equation": "dA = 4*pi*(r1^2 + r2^2 - R^2)"
+  },
+  {
+   "find": "E",
+   "equation": "E = T*dA"
+  }
+ ],
+ "figure": {
+  "tool": "Drops",
+  "bind": {
+   "r1": "r1",
+   "r2": "r2",
+   "R": "R",
+   "T": "T",
+   "dA": "dA",
+   "E": "E"
+  }
+ }
+}

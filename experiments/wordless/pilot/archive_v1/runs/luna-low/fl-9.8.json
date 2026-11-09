@@ -1,0 +1,84 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.8",
+ "subject": "physics",
+ "question": "A metal block of area 0.10 m² is connected to a 0.010 kg mass via a string that passes over an ideal pulley (considered massless and frictionless). A liquid with a film thickness of 0.30 mm is placed between the block and the table. When released the block moves to the right with a constant speed of 0.085 m s⁻¹. Find the coefficient of viscosity of the liquid.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "area",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "given",
+   "value": "0.10",
+   "quote": "0.10 m²"
+  },
+  {
+   "id": "m_hang",
+   "symbol": "m_{\\mathrm{hang}}",
+   "unit": "kg",
+   "role": "given",
+   "value": "0.010",
+   "quote": "0.010 kg"
+  },
+  {
+   "id": "thickness",
+   "symbol": "d",
+   "unit": "mm",
+   "role": "given",
+   "value": "0.30",
+   "quote": "0.30 mm"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "m s^-1",
+   "role": "given",
+   "value": "0.085",
+   "quote": "0.085 m s⁻¹"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "constant",
+   "value": "9.8"
+  },
+  {
+   "id": "force",
+   "symbol": "F",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "eta",
+   "symbol": "\\eta",
+   "unit": "Pa s",
+   "role": "find",
+   "quote": "coefficient of viscosity of the liquid",
+   "sig_figs": 2
+  }
+ ],
+ "steps": [
+  {
+   "find": "force",
+   "equation": "force = m_hang*g"
+  },
+  {
+   "find": "eta",
+   "equation": "force = eta*area*v/thickness"
+  }
+ ],
+ "figure": {
+  "tool": "ViscousPlate",
+  "bind": {
+   "area": "area",
+   "thickness": "thickness",
+   "v": "v",
+   "m_hang": "m_hang",
+   "g": "g",
+   "force": "force",
+   "eta": "eta"
+  }
+ }
+}

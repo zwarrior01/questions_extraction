@@ -1,0 +1,86 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.7",
+ "subject": "physics",
+ "question": "A fully loaded Boeing aircraft has a mass of 3.3 × 10⁵ kg. Its total wing area is 500 m². It is in level flight with a speed of 960 km/h. (a) Estimate the pressure difference between the lower and upper surfaces of the wings (b) Estimate the fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface. [The density of air is ρ = 1.2 kg m⁻³]",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "mass",
+   "symbol": "m",
+   "unit": "kg",
+   "role": "given",
+   "value": "3.3e5",
+   "quote": "3.3 × 10⁵ kg"
+  },
+  {
+   "id": "area",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "given",
+   "value": "500",
+   "quote": "500 m²"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "km/h",
+   "role": "given",
+   "value": "960",
+   "quote": "960 km/h"
+  },
+  {
+   "id": "rho",
+   "symbol": "\\rho",
+   "unit": "kg m^-3",
+   "role": "given",
+   "value": "1.2",
+   "quote": "ρ = 1.2 kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "constant",
+   "value": "9.8"
+  },
+  {
+   "id": "dP",
+   "symbol": "\\Delta P",
+   "unit": "Pa",
+   "role": "find",
+   "part": "a",
+   "quote": "pressure difference between the lower and upper surfaces of the wings",
+   "sig_figs": 2
+  },
+  {
+   "id": "frac",
+   "symbol": "f",
+   "unit": "",
+   "role": "find",
+   "part": "b",
+   "quote": "fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface",
+   "sig_figs": 2
+  }
+ ],
+ "steps": [
+  {
+   "find": "dP",
+   "equation": "dP*area = mass*g"
+  },
+  {
+   "find": "frac",
+   "equation": "dP = 0.5*rho*v^2*((1+frac)^2-1)"
+  }
+ ],
+ "figure": {
+  "tool": "Wing",
+  "bind": {
+   "mass": "mass",
+   "area": "area",
+   "v": "v",
+   "dP": "dP",
+   "frac": "frac"
+  }
+ }
+}

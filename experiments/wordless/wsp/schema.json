@@ -1,0 +1,201 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "wsp-1",
+ "title": "Wordless solution plan, version 1 (numerical questions)",
+ "description": "Written by the solving model. It lists the quantities and the equations in solving order; code does every rearrangement, substitution, calculation, unit conversion and check.",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "question",
+  "quantities",
+  "steps"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "wsp-1"
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "subject": {
+   "type": "string"
+  },
+  "chapter": {
+   "type": "string"
+  },
+  "question": {
+   "type": "string",
+   "minLength": 5,
+   "description": "the question text exactly as given"
+  },
+  "unit_mode": {
+   "enum": [
+    "si",
+    "as_given"
+   ],
+   "default": "si",
+   "description": "si: every value is converted to SI before calculating (physics, chemistry). as_given: keep the question's units (maths, or when all units already match)."
+  },
+  "quantities": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "symbol",
+     "unit",
+     "role"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,15}$",
+      "description": "name used in equations, e.g. r1, F2, rho_w"
+     },
+     "symbol": {
+      "type": "string",
+      "minLength": 1,
+      "description": "LaTeX symbol shown to students, e.g. r_1, \\rho_w, F_2"
+     },
+     "unit": {
+      "type": "string",
+      "description": "textbook unit: 'cm', 'm s^-2', 'kg m^-3', 'g/mol', 'km/h', '' if none"
+     },
+     "role": {
+      "enum": [
+       "given",
+       "constant",
+       "find",
+       "intermediate"
+      ]
+     },
+     "value": {
+      "type": [
+       "string",
+       "number"
+      ],
+      "description": "given and constant only: the number, e.g. '5.0', '1.03e3', '22/7'"
+     },
+     "quote": {
+      "type": "string",
+      "description": "exact text from the question where this quantity is given or asked, e.g. '5.0 cm'"
+     },
+     "part": {
+      "type": "string",
+      "description": "for multi-part questions: 'a', 'b', ..."
+     },
+     "sig_figs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "find only: significant figures for the answer"
+     },
+     "work_unit": {
+      "type": "string",
+      "description": "optional: unit to calculate in, instead of SI"
+     },
+     "allow_negative": {
+      "type": "boolean",
+      "description": "find/intermediate: true if the answer may be negative"
+     }
+    }
+   }
+  },
+  "steps": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "find",
+     "equation"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "find": {
+      "type": "string",
+      "description": "id of the quantity this equation gives (a find or an intermediate)"
+     },
+     "equation": {
+      "type": "string",
+      "description": "one equation with exactly one '=', using quantity ids, numbers, + - * / ^, sqrt, sin, cos, tan, exp, ln, log, pi"
+     },
+     "root": {
+      "enum": [
+       "larger",
+       "smaller"
+      ],
+      "description": "only if the equation has two valid answers"
+     }
+    }
+   }
+  },
+  "figure": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "tool",
+      "bind"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "tool": {
+       "type": "string"
+      },
+      "bind": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      },
+      "skip": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "options": {
+   "type": "array",
+   "description": "MCQ with numerical options only",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "value"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "string",
+       "number"
+      ]
+     },
+     "unit": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "answer_for_options": {
+   "type": "string",
+   "description": "MCQ: the find quantity whose value picks the option"
+  }
+ }
+}

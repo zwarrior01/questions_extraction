@@ -1,0 +1,83 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.1",
+ "subject": "physics",
+ "question": "The two thigh bones (femurs), each of cross-sectional area 10 cm² support the upper part of a human body of mass 40 kg. Estimate the average pressure sustained by the femurs.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "n_bones",
+   "symbol": "n_{\\mathrm{bones}}",
+   "unit": "",
+   "role": "given",
+   "value": "2",
+   "quote": "two thigh bones (femurs)"
+  },
+  {
+   "id": "A_each",
+   "symbol": "A_{\\mathrm{each}}",
+   "unit": "cm^2",
+   "role": "given",
+   "value": "10",
+   "quote": "10 cm²"
+  },
+  {
+   "id": "m",
+   "symbol": "m",
+   "unit": "kg",
+   "role": "given",
+   "value": "40",
+   "quote": "40 kg"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "constant",
+   "value": "9.8"
+  },
+  {
+   "id": "A_total",
+   "symbol": "A_{\\mathrm{total}}",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "W",
+   "symbol": "W",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "P",
+   "symbol": "P",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "average pressure sustained by the femurs",
+   "sig_figs": 1
+  }
+ ],
+ "steps": [
+  {
+   "find": "A_total",
+   "equation": "A_total = n_bones*A_each"
+  },
+  {
+   "find": "W",
+   "equation": "W = m*g"
+  },
+  {
+   "find": "P",
+   "equation": "P = W/A_total"
+  }
+ ],
+ "figure": {
+  "tool": "ForceOnArea",
+  "bind": {
+   "mass": "m",
+   "force": "W",
+   "area": "A_total",
+   "pressure": "P"
+  }
+ }
+}

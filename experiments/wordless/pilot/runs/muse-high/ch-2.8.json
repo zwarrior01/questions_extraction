@@ -1,0 +1,89 @@
+{
+ "schema": "wsp-1",
+ "id": "ch-2.8",
+ "subject": "chemistry",
+ "question": "When electromagnetic radiation of wavelength 300 nm falls on the surface of sodium, electrons are emitted with a kinetic energy of 1.68 × 10⁵ J mol⁻¹. What is the minimum energy needed to remove an electron from sodium? What is the maximum wavelength that will cause a photoelectron to be emitted?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "lam",
+   "symbol": "\\lambda",
+   "unit": "nm",
+   "role": "given",
+   "value": "300",
+   "quote": "300 nm"
+  },
+  {
+   "id": "KEmol",
+   "symbol": "KE_{mol}",
+   "unit": "J mol^-1",
+   "role": "given",
+   "value": "1.68e5",
+   "quote": "1.68 × 10⁵ J mol⁻¹"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "J s",
+   "role": "constant",
+   "value": "6.626e-34"
+  },
+  {
+   "id": "c",
+   "symbol": "c",
+   "unit": "m s^-1",
+   "role": "constant",
+   "value": "3.0e8"
+  },
+  {
+   "id": "NA",
+   "symbol": "N_A",
+   "unit": "mol^-1",
+   "role": "constant",
+   "value": "6.022e23"
+  },
+  {
+   "id": "Emol",
+   "symbol": "E_{mol}",
+   "unit": "J mol^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "W0mol",
+   "symbol": "W_0",
+   "unit": "J mol^-1",
+   "role": "find",
+   "quote": "minimum energy needed to remove an electron from sodium"
+  },
+  {
+   "id": "lam0",
+   "symbol": "\\lambda_0",
+   "unit": "nm",
+   "role": "find",
+   "quote": "maximum wavelength"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Emol",
+   "equation": "Emol = NA*h*c/lam"
+  },
+  {
+   "find": "W0mol",
+   "equation": "W0mol = Emol - KEmol"
+  },
+  {
+   "find": "lam0",
+   "equation": "lam0 = NA*h*c/W0mol"
+  }
+ ],
+ "figure": {
+  "tool": "Photons",
+  "bind": {
+   "lam": "lam",
+   "E_mol": "Emol",
+   "lam0": "lam0"
+  },
+  "skip": []
+ }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "wsp-1",
+  "id": "fl-9.10",
+  "subject": "physics",
+  "question": "The lower end of a capillary tube of diameter 2.00 mm is dipped 8.00 cm below the surface of water in a beaker. What is the pressure required in the tube in order to blow a hemispherical bubble at its end in water? The surface tension of water at temperature of the experiments is 7.30 × 10⁻² N m⁻¹. 1 atmospheric pressure = 1.01 × 10⁵ Pa, density of water = 1000 kg/m³, g = 9.80 m s⁻². Also calculate the excess pressure.",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "d",
+      "symbol": "d",
+      "unit": "mm",
+      "role": "given",
+      "value": "2.00",
+      "quote": "diameter 2.00 mm"
+    },
+    {
+      "id": "depth",
+      "symbol": "h",
+      "unit": "cm",
+      "role": "given",
+      "value": "8.00",
+      "quote": "8.00 cm below the surface"
+    },
+    {
+      "id": "T",
+      "symbol": "T",
+      "unit": "N m^-1",
+      "role": "given",
+      "value": "7.30e-2",
+      "quote": "7.30 × 10⁻² N m⁻¹"
+    },
+    {
+      "id": "P_atm",
+      "symbol": "P_{atm}",
+      "unit": "Pa",
+      "role": "given",
+      "value": "1.01e5",
+      "quote": "1 atmospheric pressure = 1.01 × 10⁵ Pa"
+    },
+    {
+      "id": "rho",
+      "symbol": "\\rho",
+      "unit": "kg m^-3",
+      "role": "given",
+      "value": "1000",
+      "quote": "density of water = 1000 kg/m³"
+    },
+    {
+      "id": "g",
+      "symbol": "g",
+      "unit": "m s^-2",
+      "role": "given",
+      "value": "9.80",
+      "quote": "g = 9.80 m s⁻²"
+    },
+    {
+      "id": "r",
+      "symbol": "r",
+      "unit": "m",
+      "role": "intermediate"
+    },
+    {
+      "id": "P_out",
+      "symbol": "P_{out}",
+      "unit": "Pa",
+      "role": "intermediate"
+    },
+    {
+      "id": "P_excess",
+      "symbol": "\\Delta P",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "excess pressure",
+      "sig_figs": 3
+    },
+    {
+      "id": "P_in",
+      "symbol": "P_{in}",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "pressure required in the tube",
+      "sig_figs": 3
+    }
+  ],
+  "steps": [
+    {
+      "find": "r",
+      "equation": "r = d/2"
+    },
+    {
+      "find": "P_out",
+      "equation": "P_out = P_atm + rho*g*depth"
+    },
+    {
+      "find": "P_excess",
+      "equation": "P_excess = 2*T/r"
+    },
+    {
+      "find": "P_in",
+      "equation": "P_in = P_out + P_excess"
+    }
+  ],
+  "figure": {
+    "tool": "TubeBubble",
+    "bind": {
+      "depth": "depth",
+      "radius": "r",
+      "T": "T",
+      "P_atm": "P_atm",
+      "rho": "rho",
+      "g": "g",
+      "P_out": "P_out",
+      "P_excess": "P_excess",
+      "P_in": "P_in"
+    },
+    "skip": []
+  }
+}

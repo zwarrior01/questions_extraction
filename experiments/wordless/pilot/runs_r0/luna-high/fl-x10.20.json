@@ -1,0 +1,54 @@
+{
+  "schema": "wsp-1",
+  "id": "fl-x10.20",
+  "subject": "physics",
+  "question": "The surface tension and vapour pressure of water at 20°C is 7.28 × 10⁻² N m⁻¹ and 2.33 × 10³ Pa, respectively. What is the radius of the smallest spherical water droplet which can form without evaporating at 20°C?",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "T",
+      "symbol": "\\gamma",
+      "unit": "N m^-1",
+      "role": "given",
+      "value": "7.28e-2",
+      "quote": "7.28 × 10⁻² N m⁻¹"
+    },
+    {
+      "id": "Pv",
+      "symbol": "P_v",
+      "unit": "Pa",
+      "role": "given",
+      "value": "2.33e3",
+      "quote": "2.33 × 10³ Pa"
+    },
+    {
+      "id": "r",
+      "symbol": "r",
+      "unit": "m",
+      "role": "find",
+      "quote": "radius of the smallest spherical water droplet which can form without evaporating",
+      "sig_figs": 3
+    }
+  ],
+  "steps": [
+    {
+      "find": "r",
+      "equation": "Pv = 2*T/r"
+    }
+  ],
+  "figure": {
+    "tool": "Drops",
+    "bind": {
+      "radius": "r",
+      "T": "T"
+    },
+    "skip": [
+      "r1",
+      "r2",
+      "R",
+      "dA",
+      "E",
+      "P_excess"
+    ]
+  }
+}

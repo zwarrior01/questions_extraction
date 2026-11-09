@@ -1,0 +1,80 @@
+{
+  "schema": "wsp-1",
+  "id": "fl-9.5",
+  "subject": "physics",
+  "question": "Two syringes of different cross-sections (without needles) filled with water are connected with a tightly fitted rubber tube filled with water. Diameters of the smaller piston and larger piston are 1.0 cm and 3.0 cm respectively. (a) Find the force exerted on the larger piston when a force of 10 N is applied to the smaller piston. (b) If the smaller piston is pushed in through 6.0 cm, how much does the larger piston move out?",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "d_small",
+      "symbol": "d_\\mathrm{small}",
+      "unit": "cm",
+      "role": "given",
+      "value": "1.0",
+      "quote": "1.0 cm"
+    },
+    {
+      "id": "d_big",
+      "symbol": "d_\\mathrm{big}",
+      "unit": "cm",
+      "role": "given",
+      "value": "3.0",
+      "quote": "3.0 cm"
+    },
+    {
+      "id": "F_small",
+      "symbol": "F_\\mathrm{small}",
+      "unit": "N",
+      "role": "given",
+      "value": "10",
+      "quote": "10 N"
+    },
+    {
+      "id": "x_small",
+      "symbol": "x_\\mathrm{small}",
+      "unit": "cm",
+      "role": "given",
+      "value": "6.0",
+      "quote": "6.0 cm"
+    },
+    {
+      "id": "F_big",
+      "symbol": "F_\\mathrm{big}",
+      "unit": "N",
+      "role": "find",
+      "part": "a",
+      "quote": "Find the force exerted on the larger piston",
+      "sig_figs": 2
+    },
+    {
+      "id": "x_big",
+      "symbol": "x_\\mathrm{big}",
+      "unit": "cm",
+      "role": "find",
+      "part": "b",
+      "quote": "how much does the larger piston move out?",
+      "sig_figs": 2
+    }
+  ],
+  "steps": [
+    {
+      "find": "F_big",
+      "equation": "F_small/d_small^2 = F_big/d_big^2"
+    },
+    {
+      "find": "x_big",
+      "equation": "d_small^2*x_small = d_big^2*x_big"
+    }
+  ],
+  "figure": {
+    "tool": "SyringePair",
+    "bind": {
+      "d_small": "d_small",
+      "d_big": "d_big",
+      "F_small": "F_small",
+      "F_big": "F_big",
+      "x_small": "x_small",
+      "x_big": "x_big"
+    }
+  }
+}

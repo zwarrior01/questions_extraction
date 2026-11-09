@@ -1,0 +1,22 @@
+{
+  "schema": "wsp-1",
+  "id": "example-water",
+  "subject": "chemistry",
+  "question": "Calculate the number of molecules present in 36 g of water. (Atomic masses: H = 1 u, O = 16 u; Avogadro constant 6.022 × 10²³ mol⁻¹)",
+  "unit_mode": "as_given",
+  "quantities": [
+    {"id": "m", "symbol": "m", "unit": "g", "role": "given", "value": "36", "quote": "36 g"},
+    {"id": "MH", "symbol": "M_\\mathrm{H}", "unit": "g/mol", "role": "given", "value": "1", "quote": "H = 1 u"},
+    {"id": "MO", "symbol": "M_\\mathrm{O}", "unit": "g/mol", "role": "given", "value": "16", "quote": "O = 16 u"},
+    {"id": "NA", "symbol": "N_A", "unit": "mol^-1", "role": "given", "value": "6.022e23", "quote": "6.022 × 10²³ mol⁻¹"},
+    {"id": "M", "symbol": "M", "unit": "g/mol", "role": "intermediate"},
+    {"id": "n", "symbol": "n", "unit": "mol", "role": "intermediate"},
+    {"id": "N", "symbol": "N", "unit": "", "role": "find", "quote": "number of molecules", "sig_figs": 4}
+  ],
+  "steps": [
+    {"find": "M", "equation": "M = 2*MH + MO"},
+    {"find": "n", "equation": "n = m/M"},
+    {"find": "N", "equation": "N = n*NA"}
+  ],
+  "figure": null
+}
