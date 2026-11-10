@@ -9,6 +9,8 @@
 //   <<key:tex>>  a group that FOLDS into the next line's {{key:...}} (e.g. 22/7 x 7^2 -> 154)
 //   ((r:7))      a value coloured like r, without a key (nothing flies to or from it)
 // Inside \\dfrac{..}{..} leave a space between a LaTeX brace and a mark: "{ {{pi:\\pi}} }", never "{{{".
+//
+// Moving through the steps has three forms (see the class): tap, snap and scroll. None of them needs a button.
 "use strict";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -124,56 +126,69 @@ class Chips {
 
 // ---------------------------------------------------------------- the player
 class Wordless {
-  constructor(root, problems) {
+  // nav: "tap"    one fixed screen; tap (or swipe left) for the next step, swipe right to go back (as in stories)
+  //      "snap"   one fixed screen; the page scroll is a stepper: every swipe or wheel notch snaps to the next step
+  //      "scroll" a normal page; the whole working is laid out (invisible) from the start so the page never changes
+  //               length, and each line appears when it scrolls up to the reading line (Scrollama-style reveal)
+  constructor(root, problems, nav = "tap") {
     this.root = root; this.problems = problems; this.instant = false; this.playing = false; this.speed = 1;
+    this.nav = ["tap", "snap", "scroll"].includes(nav) ? nav : "tap";
+    this.stage = this.nav !== "scroll";
+    root.classList.add("nav-" + this.nav, this.stage ? "staged" : "paged");
+    if (window.__QA) root.classList.add("qa");        // headless QA runs on virtual time, where CSS transitions never finish
+    if (this.nav === "snap") document.documentElement.classList.add("snapdoc");
+    if (this.stage) document.documentElement.classList.add("stagedoc");
     root.innerHTML = `
-      <nav class="tabs"></nav>
-      <div class="wrap">
-        <div class="left">
-          <div class="question"></div>
-          <div class="figbox"></div>
-          <div class="chips" aria-label="Given"></div>
-        </div>
-        <div class="right">
-          <div class="board"></div>
-        </div>
-      </div>
-      <div class="dock">
-        <div class="steps" role="tablist"></div>
-        <div class="ctl">
-          <button class="b back" aria-label="Previous step">◀</button>
-          <button class="b play" aria-label="Play">▶</button>
-          <button class="b fwd" aria-label="Next step">▶▶</button>
-          <button class="b again" aria-label="Replay this step">↺</button>
+      <div class="stage">
+        <nav class="tabs"></nav>
+        <div class="wrap">
+          <div class="left">
+            <div class="question"></div>
+            <div class="pin">
+              <div class="progress"></div>
+              <div class="figbox"></div>
+              <div class="chips" aria-label="Given"></div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="board"><div class="live"></div><div class="ghosts" aria-hidden="true"></div></div>
+            <div class="endcard"></div>
+            <div class="hint" aria-hidden="true">${this.nav === "tap" ? '<span class="tapring"></span>' : '<span class="chev">⌄</span>'}</div>
+          </div>
         </div>
       </div>
+      <div class="track" aria-hidden="true"></div>
       <div class="overlay" aria-hidden="true"></div>`;
     this.overlay = $(".overlay", root);
-    this.board = $(".board", root);
+    this.boardBox = $(".board", root);
+    this.board = $(".live", root);
+    this.ghosts = $(".ghosts", root);
+    this.pin = $(".pin", root);
+    const bar = $(".tabs", root);
+    if (window.HOME) { const h = mk("a", "b home", bar, "⌂"); h.href = window.HOME; h.setAttribute("aria-label", "all versions"); }
     if (problems.length > 6) {                // many problems: a picker with arrows
-      const nav = $(".tabs", root); nav.classList.add("picker");
-      const prev = mk("button", "b pk", nav, "‹"), sel = mk("select", "pksel", nav), next = mk("button", "b pk", nav, "›");
+      bar.classList.add("picker");
+      const prev = mk("button", "b pk", bar, "‹"), sel = mk("select", "pksel", bar), next = mk("button", "b pk", bar, "›");
       prev.setAttribute("aria-label", "previous problem"); next.setAttribute("aria-label", "next problem"); sel.setAttribute("aria-label", "problem");
       problems.forEach((P, i) => { const o = mk("option", null, sel, `${i + 1}. ${P.id}`); o.value = i; });
-      sel.onchange = () => { this.open(+sel.value); history.replaceState(null, "", "#" + this.P.id); };
+      sel.onchange = () => { this.open(+sel.value); history.replaceState(null, "", "#" + this.problems[+sel.value].id); };
       prev.onclick = () => { sel.value = Math.max(0, +sel.value - 1); sel.onchange(); };
       next.onclick = () => { sel.value = Math.min(problems.length - 1, +sel.value + 1); sel.onchange(); };
       this.picker = sel;
     }
     if (problems.length <= 6) problems.forEach((P, i) => {
-      const b = mk("button", "tab", $(".tabs", root));
+      const b = mk("button", "tab", bar);
       b.innerHTML = `<span class="tsub">${P.subject}</span>`;
       const t = mk("span", "tname", b); kt(t, P.tabTex);
       b.onclick = () => { this.open(i); history.replaceState(null, "", "#" + P.id); };
     });
-    $(".back", root).onclick = () => this.go(this.k - 1);
-    $(".fwd", root).onclick = () => this.next();
-    $(".again", root).onclick = () => this.go(this.k, true);
-    $(".play", root).onclick = () => (this.playing ? this.stop() : this.autoplay());
     document.addEventListener("keydown", (e) => {
-      if (e.code === "ArrowRight" || e.code === "Space") { e.preventDefault(); this.next(); }
-      if (e.code === "ArrowLeft") this.go(this.k - 1);
-    });
+      if (e.target.closest && e.target.closest("select")) return;
+      const fwd = ["ArrowRight", "Space", "Enter"].includes(e.code), back = e.code === "ArrowLeft";
+      if (this.nav === "tap" && (fwd || e.code === "ArrowDown" || e.code === "PageDown")) { e.preventDefault(); this.forward(); }
+      else if (this.nav === "tap" && (back || e.code === "ArrowUp" || e.code === "PageUp")) { e.preventDefault(); this.back(); }
+      else if (this.nav === "snap" && (fwd || back)) { e.preventDefault(); fwd ? this.forward() : this.back(); }
+    });                                     // scroll: arrows and space scroll the page the browser's own way
     const tick = () => { if (this.fig && this.fig.animated && this.state.show) this.fig.draw(this.state); };
     const loop = () => { tick(); requestAnimationFrame(loop); };
     if (window.__QA) setInterval(tick, 250); else requestAnimationFrame(loop);      // QA: 4 redraws a second is plenty
@@ -185,35 +200,184 @@ class Wordless {
       document.fonts.addEventListener("loadingdone", () => { redraw(); refit(); });
     }
     if (window.ResizeObserver) new ResizeObserver(redraw).observe($(".figbox", root));
-    // the dock is fixed and grows when the step icons wrap: keep room under the page so nothing hides behind it
-    const room = () => { root.style.paddingBottom = $(".dock", root).offsetHeight + 24 + "px"; };
-    if (window.ResizeObserver) new ResizeObserver(room).observe($(".dock", root));
-    room();
-    window.addEventListener("resize", refit);
     if (document.fonts) document.fonts.ready.then(refit);
+    // sizes come from the window height in px, set again only when the width changes: phone toolbars change the
+    // height while the page scrolls, and a step track that moved with them would lose its place
+    let w0 = window.innerWidth;
+    window.addEventListener("resize", () => {
+      refit();
+      if (Math.abs(window.innerWidth - w0) < 2) return;
+      w0 = window.innerWidth; this.layout();
+      if (this.nav === "snap") window.scrollTo(0, Math.max(0, this.k) * this.sh);
+    });
+    window.addEventListener("scroll", () => {
+      if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.onScroll(); });
+    }, { passive: true });
+    if (this.nav === "snap") {       // wheel or trackpad: one step per gesture (left to the browser, a small wheel turn
+      let acc = 0, last = 0, armed = true;          // snaps straight back to the same step)
+      window.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return;                      // pinch zoom
+        e.preventDefault();
+        const now = performance.now();
+        if (now - last > 220) { acc = 0; armed = true; }      // a pause ends the gesture (trackpads keep sending while they coast)
+        last = now; acc += e.deltaY;
+        if (!armed || Math.abs(acc) < 30) return;
+        armed = false;
+        acc > 0 ? this.forward() : this.back();
+      }, { passive: false });
+    }
     // linking: point at (or tap) any quantity -> every appearance of it lights up
     const hl = (e) => { const t = e.target.closest(".v"); this.root.dataset.hl = t ? varOf(t) || "" : ""; };
     root.addEventListener("pointerover", hl);
     root.addEventListener("pointerleave", () => (this.root.dataset.hl = ""));
     root.addEventListener("click", (e) => {
-      const q = e.target.closest(".question.compact"); if (q && !e.target.closest(".v")) { q.classList.remove("compact"); return; }
-      if (!e.target.closest(".v")) this.root.dataset.hl = ""; else hl(e);
+      const ui = e.target.closest("button, select, a, .tabs, .endcard");
+      if (ui) return;
+      const seg = e.target.closest(".progress i");
+      if (seg && this.stage) { this.toStep([...seg.parentNode.children].indexOf(seg)); return; }
+      const inBoard = e.target.closest(".board");
+      if (e.target.closest(".v") && !(this.nav === "tap" && inBoard)) { hl(e); return; }   // tap: the working is one big "next"
+      this.root.dataset.hl = "";
+      const q = e.target.closest(".question");
+      if (q && this.stage) { q.classList.toggle("open"); return; }
+      if (this.nav === "tap") this.forward();
     });
+    let sx = null, sy = 0;                  // tap: a sideways swipe moves a step (left = next, right = back)
+    root.addEventListener("touchstart", (e) => {
+      sx = this.nav === "tap" && !e.target.closest(".chips, .tabs") ? e.touches[0].clientX : null; sy = e.touches[0].clientY;
+    }, { passive: true });
+    root.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? this.forward() : this.back());
+    }, { passive: true });
   }
 
-  open(i) {
+  open(i) { this.ready = this.load(i); return this.ready; }
+
+  async load(i) {
     this.stop();
+    this.dgen = (this.dgen || 0) + 1; this.driving = false; this.want = -1;
+    this.i = i;
     this.P = this.problems[i];
     $$(".tab", this.root).forEach((t, j) => t.classList.toggle("on", i === j));
     if (this.picker) this.picker.value = i;
     this.styleVars();
     this.chips = new Chips($(".chips", this.root), this.P);
-    const sb = $(".steps", this.root); sb.innerHTML = "";
-    this.P.steps.forEach((s, j) => {
-      const d = mk("button", "dot", sb); d.innerHTML = ICONS[s.icon] || ICONS.compute; d.setAttribute("aria-label", "step " + (j + 1));
-      d.onclick = () => this.go(j);
-    });
-    this.go(-1);
+    this.endCard();
+    const pr = $(".progress", this.root); pr.innerHTML = "";
+    this.P.steps.forEach(() => mk("i", null, pr));
+    this.root.classList.remove("started");
+    $(".question", this.root).classList.remove("open");
+    window.scrollTo(0, 0);
+    this.layout();
+    await this.buildGhosts();
+    await this.go(-1);
+    const my = this.token;            // the Read step plays by itself: the coloured data invite the first move
+    if (!window.__QA) setTimeout(() => { if (my === this.token && this.k < 0) this.drive(0); }, 450);
+  }
+
+  layout() {           // px sizes from the window height (no vh units: see the resize note)
+    const H = window.innerHeight, tr = $(".track", this.root);
+    tr.innerHTML = ""; tr.style.height = "";
+    if (!this.P) return;
+    if (this.nav === "snap") {             // one snap point per step; the last one leaves a full screen below it
+      this.sh = Math.round(H * 0.42);
+      const n = this.P.steps.length;
+      for (let j = 0; j < n; j++) mk("div", "pt", tr).style.height = (j === n - 1 ? H : this.sh) + "px";
+    } else if (this.nav === "scroll") {    // every step that writes gets the same scroll distance (Scrollama-style steps)
+      tr.style.height = Math.round(H * 0.5) + "px";                       // and room to lift the last one to the reading line
+      this.root.style.setProperty("--stepH", Math.round(H * 0.26) + "px");
+    }
+  }
+
+  async buildGhosts() {   // scroll: lay the whole working out once; its copies hold every later step's place
+    this.ghostSet = null;
+    this.ghosts.innerHTML = "";
+    if (this.nav !== "scroll") return;
+    await this.go(this.P.steps.length - 1, false);
+    this.ghostSet = $$(".grp", this.board).map((g) => g.cloneNode(true));
+  }
+
+  endCard() {          // after the answer: the next problem (only when there is one)
+    const e = $(".endcard", this.root); e.innerHTML = "";
+    if (this.i + 1 >= this.problems.length) return;
+    const b = mk("button", "nextp", e); b.setAttribute("aria-label", "next problem");
+    mk("span", "arrow", b, "→");
+    const t = mk("span", "nname", b); const N = this.problems[this.i + 1];
+    if (N.tabTex) kt(t, N.tabTex); else t.textContent = N.id;
+    b.onclick = () => { this.open(this.i + 1); history.replaceState(null, "", "#" + this.problems[this.i].id); };
+  }
+
+  // ---------------- moving between steps
+  forward() {
+    if (!this.P) return;
+    const n = this.P.steps.length;
+    if (this.nav === "snap") return this.scrollToStep(Math.min(n - 1, Math.max(this.want, this.k) + 1));
+    if (this.busy) { this.skip = true; return; }       // a tap during an animation finishes it at once
+    this.drive(Math.min(n - 1, this.k + 1));
+  }
+
+  back() { this.toStep(Math.max(0, Math.min(this.want, this.k) - 1)); }
+
+  toStep(j) { if (this.nav === "snap") this.scrollToStep(j); else this.drive(j); }
+
+  scrollToStep(j) { window.scrollTo({ top: j * this.sh, behavior: "smooth" }); }
+
+  async drive(t) {     // reach step t: forward one step at a time (steps already left behind play at once), back by rebuilding
+    if (!this.P) return;
+    this.want = Math.max(0, Math.min(this.P.steps.length - 1, t));
+    if (this.want >= 1) this.root.classList.add("started");
+    if (this.driving) { if (this.want < this.k || this.want > this.k + 1) this.skip = true; return; }
+    this.driving = true;
+    const gen = this.dgen;
+    while (gen === this.dgen && this.want !== this.k) {
+      if (this.want < this.k) { await this.go(this.want, false); continue; }
+      const tok = this.token;
+      await this.next(this.rush(this.k + 1));
+      if (tok !== this.token) break;
+    }
+    if (gen === this.dgen) this.driving = false;
+  }
+
+  rush(j) {            // a step the reader has already gone past plays at once
+    if (this.nav === "snap") return this.want > j;
+    if (this.nav === "scroll") { const g = this.anchor(j); return !!g && g.getBoundingClientRect().bottom < this.viewTop() - 8; }
+    return false;
+  }
+
+  onScroll() {
+    if (!this.P || this.token === undefined) return;
+    if (this.nav === "snap") { this.drive(Math.round(window.scrollY / this.sh)); return; }
+    if (this.nav !== "scroll") return;
+    const rl = this.readLine();
+    let t = this.k;
+    for (let j = this.k + 1; j < this.P.steps.length; j++) {
+      const g = this.anchor(j);
+      if (g && g.getBoundingClientRect().top <= rl) t = j; else break;
+    }
+    if (t > Math.max(this.k, this.driving ? this.want : -1)) this.drive(t);   // reveal only: scrolling back keeps the working
+    else if (!this.driving) this.followFig();
+  }
+
+  side() { return this.pin.getBoundingClientRect().right <= this.boardBox.getBoundingClientRect().left; }   // laptop: side by side
+  viewTop() { return this.side() ? 0 : Math.max(0, this.pin.getBoundingClientRect().bottom); }
+  readLine() { const top = this.viewTop(); return top + 0.55 * Math.max(120, window.innerHeight - top); }
+  anchor(j) { return $(`.board .grp[data-step="${j}"]`, this.root); }
+
+  followFig() {        // scroll, reading back: the figure shows its state at the step on the reading line
+    if (!this.fig || this.busy || !this.snap) return;
+    const rl = this.readLine();
+    let j = 0;
+    for (const g of $$(".live > .grp", this.root)) if (g.getBoundingClientRect().top <= rl) j = +g.dataset.step;
+    if (j === this.viewing || !this.snap[j]) return;
+    this.viewing = j;
+    this.state = Object.assign({}, this.snap[j]); this.fig.draw(this.state); this.syncFig();
+  }
+
+  backToNow() {        // before playing on: the figure returns to the latest step
+    if (this.snap && this.viewing !== this.k && this.snap[this.k]) { this.state = Object.assign({}, this.snap[this.k]); if (this.fig) this.fig.draw(this.state); }
+    this.viewing = this.k;
   }
 
   styleVars() {        // one colour per quantity, used by text, chips, SVG and the highlight rule
@@ -240,6 +404,9 @@ class Wordless {
     q.innerHTML = html;
     this.chips.reset();
     this.board.innerHTML = "";
+    this.boardBox.scrollTop = 0;
+    this.ghosts.innerHTML = "";
+    if (this.ghostSet) this.ghostSet.forEach((g) => this.ghosts.appendChild(g.cloneNode(true)));
     this.lines = [];
     this.overlay.innerHTML = "";
     const fb = $(".figbox", this.root);
@@ -247,39 +414,43 @@ class Wordless {
     this.fig = P.figure && FIGS[P.figure.type] ? new FIGS[P.figure.type](fb, P) : null;
     if (!this.fig) { fb.innerHTML = ""; this.state = {}; }
     else { this.state = Object.assign(this.fig.defaults(), P.figure.state || {}); this.fig.draw(this.state); }
+    this.syncFig();
     const op = $(".options", this.root); if (op) op.remove();
     this.root.classList.remove("solved");
   }
 
-  // ---------------- navigation: go(k) rebuilds instantly up to step k-1, then plays step k
-  async go(k, replay = false) {
+  // ---------------- go(k) rebuilds up to step k-1 at once, then plays step k (or shows it at once)
+  async go(k, animate = true) {
     if (!this.P) return;
     k = Math.max(-1, Math.min(this.P.steps.length - 1, k));
     this.token = (this.token || 0) + 1;
     const my = this.token;
     this.reset();
+    this.snap = []; this.viewing = -1;
     this.instant = true;
-    for (let j = 0; j < k; j++) await this.runStep(j, my);       // everything before step k, instantly
-    this.instant = false;
+    for (let j = 0; j < k; j++) await this.runStep(j, my);
+    this.instant = !animate;
     this.k = k;
     this.markDots();
     if (k >= 0) await this.runStep(k, my);
-    if (my === this.token) this.markDots(true);
+    this.instant = false;
+    if (my === this.token) { this.markDots(true); this.viewing = k; }
   }
 
-  async next() {
-    if (!this.P) return;
-    if (this.busy) { this.skip = true; return; }       // a tap during an animation finishes it at once
-    if (this.k + 1 >= this.P.steps.length) return;
+  async next(rush = false) {
+    if (!this.P || this.k + 1 >= this.P.steps.length) return;
+    this.backToNow();
     this.k++;
+    this.viewing = this.k;
     this.markDots();
-    const my = this.token;
-    await this.runStep(this.k, my);
+    this.instant = rush;
+    await this.runStep(this.k, this.token);
+    this.instant = false;
     this.markDots(true);
   }
 
-  async autoplay() {
-    this.playing = true; $(".play", this.root).textContent = "❚❚"; $(".play", this.root).setAttribute("aria-label", "Pause");
+  async autoplay() {          // QA only (?auto): play every step in turn
+    this.playing = true;
     if (this.k + 1 >= this.P.steps.length) await this.go(-1);
     while (this.playing && this.k + 1 < this.P.steps.length) {
       await this.next();
@@ -289,23 +460,37 @@ class Wordless {
     this.stop();
   }
 
-  stop() { this.playing = false; const b = $(".play", this.root); if (b) { b.textContent = "▶"; b.setAttribute("aria-label", "Play"); } }
+  stop() { this.playing = false; }
 
-  markDots(done) {
-    $$(".dot", this.root).forEach((d, j) => { d.classList.toggle("now", j === this.k); d.classList.toggle("past", j < this.k || (done && j === this.k)); });
-    const cur = $(".dot.now", this.root), strip = $(".steps", this.root);
-    if (cur && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2;
-    this.root.classList.toggle("solved", this.k === this.P.steps.length - 1 && !!done);
+  markDots(done) {           // the step bar; "solved" shows the end card
+    const n = this.P.steps.length;
+    $$(".progress i", this.root).forEach((s, j) => {
+      s.classList.toggle("done", j < this.k || (j === this.k && !!done)); s.classList.toggle("now", j === this.k && !done);
+    });
+    this.root.classList.toggle("solved", this.k === n - 1 && !!done);
+    this.root.classList.toggle("busy", !done && this.k >= 0);
+    this.root.classList.toggle("pastread", this.k >= 1);
+    this.syncFig();
+    if (this.stage && this.k === n - 1 && done)          // the end card took room from the working: show its last line again
+      requestAnimationFrame(() => this.boardBox.scrollTo({ top: this.boardBox.scrollHeight, behavior: "smooth" }));
   }
+
+  syncFig() { this.root.classList.toggle("figon", !!(this.fig && this.state && this.state.show)); }   // the figure's box shows once it draws
 
   dur(ms) { return this.instant || this.skip ? 0 : ms / this.speed; }
 
   async runStep(j, my) {
-    this.busy = !this.instant; this.skip = false;
+    this.busy = !this.instant; this.skip = false; this.cur = j;
+    this.grp = mk("div", "grp", this.board); this.grp.dataset.step = j;      // everything this step writes in the working
+    const ghost = $(`.ghosts > .grp[data-step="${j}"]`, this.root);
+    if (ghost) { this.grp.style.minHeight = ghost.offsetHeight + "px"; ghost.remove(); }   // keeps its place while it fills
     for (const a of this.P.steps[j].acts) {
       if (my !== this.token) break;
       await this.act(a);
     }
+    if (my === this.token) this.snap[j] = Object.assign({}, this.state);
+    if (this.instant && this.stage) this.boardBox.scrollTop = this.boardBox.scrollHeight;
+    this.grp.style.minHeight = "";
     this.busy = false; this.skip = false;
   }
 
@@ -330,15 +515,8 @@ class Wordless {
     for (const m of ms) { m.classList.add("on"); if (!this.instant) await sleep(this.dur(260)); }
   }
 
-  compactQuestion() {        // phones: after reading, the question folds to two lines (tap to open) to make room
-    const q = $(".question", this.root);
-    if (window.innerWidth < 860) q.classList.add("compact");
-  }
-
   async doChips(ids) {
     const flights = [];
-    // the question stays open while its data fly out, then folds (phones)
-    setTimeout(() => this.compactQuestion(), this.instant ? 0 : this.dur(1400));
     for (const id of ids) {
       const known = this.P.given[id];
       const c = this.chips.add(id, known === undefined ? null : known[0], known === undefined ? "unknown" : "known", known === undefined ? undefined : known[1]);
@@ -355,6 +533,7 @@ class Wordless {
 
   doFig(vals, ms) {
     if (!this.fig) { Object.assign(this.state, vals); return Promise.resolve(); }
+    if (vals.show) this.root.classList.add("figon");
     if (this.instant || this.skip) { Object.assign(this.state, vals); this.fig.draw(this.state); return Promise.resolve(); }
     const from = {}; for (const k in vals) from[k] = this.state[k];
     const t0 = performance.now(), D = ms / this.speed;
@@ -372,22 +551,19 @@ class Wordless {
   async doLine(a) {
     const prev = a.from === "none" ? null : (typeof a.from === "number" ? this.lines[a.from] : [...this.lines].reverse().find((l) => !l.classList.contains("scratch")));
     if (a.op) {                                        // the operation applied to both sides, as a badge between lines
-      const op = mk("div", "op", this.board); kt(op, prep(a.op, this.P.vars));
+      const op = mk("div", "op", this.grp); kt(op, prep(a.op, this.P.vars));
       if (!this.instant) op.classList.add("pop");
     }
-    const L = mk("div", "line" + (a.scratch ? " scratch" : "") + (a.result ? " result" : ""), this.board);
+    const L = mk("div", "line" + (a.scratch ? " scratch" : "") + (a.result ? " result" : ""), this.grp);
     kt(L, prep(a.line, this.P.vars), true);
     L.dataset.tex = a.line;
     this.lines.push(L);
     this.fitLine(L);
     $$(".line:not(.scratch)", this.board).forEach((l) => l !== L && !a.scratch && l.classList.add("old"));
-    this.foldOld();
-    this.board.scrollTop = this.board.scrollHeight;
     if (this.instant) return;
-    if (window.innerWidth < 860) {               // phone: bring the new line into view above the dock
-      const r = L.getBoundingClientRect(), dock = $(".dock", this.root).getBoundingClientRect().top;
-      if (r.bottom > dock - 8) window.scrollBy(0, r.bottom - dock + 16);
-      await sleep(30);
+    if (this.stage) {                            // one screen: the working box scrolls to its newest line (the page never moves)
+      const bb = this.boardBox, top = bb.scrollHeight - bb.clientHeight;
+      if (top > bb.scrollTop + 1) { bb.scrollTo({ top, behavior: "smooth" }); await sleep(320); }
     }
     // what flies where
     const targets = $$("[class*='k-']", L).filter((e) => keyOf(e));
@@ -417,17 +593,6 @@ class Wordless {
     // auto-linking: every quantity in the new line glows together with its chip and its part of the diagram
     const ids = [...new Set($$(".v", L).map(varOf).filter(Boolean))];
     if (ids.length && !a.scratch) await this.doPulse(ids, 700);
-  }
-
-  foldOld() {            // phones: only the last 3 lines stay open, so the working sits right under the chips; "⋯" opens the rest
-    if (window.innerWidth >= 860 || this.board.classList.contains("unfolded")) return;
-    const items = [...this.board.children].filter((e) => !e.classList.contains("more"));
-    const keep = items.slice(-4);
-    items.forEach((e) => e.classList.toggle("folded", !keep.includes(e)));
-    let more = $(".more", this.board);
-    const n = items.length - keep.length;
-    if (n > 0 && !more) { more = mk("button", "more", null, "⋯"); more.setAttribute("aria-label", "show earlier lines"); this.board.prepend(more);
-      more.onclick = () => { this.board.classList.add("unfolded"); $$(".folded", this.board).forEach((e) => e.classList.remove("folded")); more.remove(); }; }
   }
 
   fitLine(L) {          // a line wider than the board shrinks (to 60 %) instead of being cut or scrolling sideways;
@@ -470,9 +635,8 @@ class Wordless {
     if (!this.instant) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); await sleep(this.dur(400)); }
   }
 
-  doOptions(opts) {          // MCQ with numerical options: cards under the chips
-    const box = mk("div", "options", null);
-    $(".chips", this.root).after(box);
+  doOptions(opts) {          // MCQ with numerical options: cards in the working (the pinned strip stays small)
+    const box = mk("div", "options", this.grp);
     for (const o of opts) {
       const c = mk("div", "opt", box); c.dataset.label = o.label;
       mk("span", "olab", c, "(" + o.label + ")");
@@ -484,6 +648,7 @@ class Wordless {
   async doChoose(label) {
     const c = $$(".options .opt", this.root).find((e) => e.dataset.label === label);
     if (!c) return;
+    if (this.nav !== "scroll") this.grp.appendChild(c.parentElement);     // the choice ends the working (scroll: it stays in place)
     $$(".options .opt", this.root).forEach((e) => e.classList.toggle("dim", e !== c));
     c.classList.add("chosen");
     if (!this.instant) { c.classList.add("pop"); await sleep(this.dur(600)); }
@@ -517,11 +682,15 @@ class Wordless {
       if (l.scrollWidth > l.clientWidth + 2) out.push("line too wide: " + l.textContent.slice(0, 30));
       const k = $(".katex", l); if (k && k.getBoundingClientRect().bottom > l.getBoundingClientRect().bottom + 2) out.push("line taller than its box: " + l.textContent.slice(0, 30));
     });
-    {                                                // nothing may stay hidden behind the fixed dock at the bottom of the page
-      const dockH = $(".dock", this.root).offsetHeight, end = document.documentElement.scrollHeight - dockH;
-      const low = $$(".left > *, .right > *", this.root).filter((e) => e.offsetHeight > 0)
-        .map((e) => e.getBoundingClientRect().bottom + window.scrollY);
-      if (low.length && Math.max(...low) > end + 1) out.push(`content hidden behind the dock (${Math.round(Math.max(...low) - end)} px)`);
+    {                                                // the pinned strip must leave room to read the working under it
+      if (this.stage) {                              // one screen: the working keeps a third of it; a laptop's left column fits
+        const bh = this.boardBox.getBoundingClientRect().height, L = $(".left", this.root);
+        if (bh < window.innerHeight * 0.3) out.push(`working area too small (${Math.round(bh)} of ${window.innerHeight} px)`);
+        if (this.side() && L.scrollHeight > L.clientHeight + 2) out.push(`left column overflows (${L.scrollHeight} > ${L.clientHeight} px)`);
+      } else {
+        const ph = this.pin.offsetHeight, max = this.side() ? window.innerHeight : window.innerHeight * 0.62;
+        if (ph > max) out.push(`pinned figure too tall (${ph} of ${window.innerHeight} px)`);
+      }
     }
     if (document.documentElement.scrollWidth > window.innerWidth + 1) {
       const wide = $$("body *").filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1 && !e.closest(".overlay"))
@@ -529,7 +698,7 @@ class Wordless {
         .map((e) => `${e.tagName.toLowerCase()}.${String(e.className.baseVal ?? e.className).split(" ").slice(0, 2).join(".")}@${Math.round(e.getBoundingClientRect().right)}`);
       out.push("page scrolls sideways: " + wide.join(", "));
       out.push("widths: doc " + document.documentElement.scrollWidth + " win " + window.innerWidth + " | " +
-        ["#app", ".tabs", ".wrap", ".left", ".chips", ".right", ".board", ".dock", ".steps", ".figbox", ".question"].map((q) => { const e = $(q); return e ? `${q}:${e.offsetWidth}/${e.scrollWidth}` : q + ":-"; }).join(" "));
+        ["#app", ".tabs", ".wrap", ".left", ".chips", ".right", ".board", ".pin", ".figbox", ".question"].map((q) => { const e = $(q); return e ? `${q}:${e.offsetWidth}/${e.scrollWidth}` : q + ":-"; }).join(" "));
     }
     return out;
   }

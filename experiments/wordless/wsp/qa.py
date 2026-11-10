@@ -13,6 +13,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 CHROME = os.environ.get("CHROME", os.path.expanduser("~/.cache/ms-playwright/chromium-1134/chrome-linux/chrome"))
+EXTRA = os.environ.get("QA_EXTRA", "")      # e.g. "&nav=snap": test one navigation form of the player
 FLAGS = ["--headless=new", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--hide-scrollbars"]
 
 
@@ -38,11 +39,11 @@ def shot(build, query, path, w=1280, h=900, budget=8000, phone=False):
 def check_problem(build, pid, n_steps):
     base = f"file://{os.path.abspath(build)}"
     out = {"id": pid}
-    a = _dump(f"{base}/test.html?p={pid}&auto=4", budget=6000 + 2500 * n_steps)
+    a = _dump(f"{base}/test.html?p={pid}&auto=4{EXTRA}", budget=6000 + 2500 * n_steps)
     out["autoplay"] = a
     last = n_steps - 1
-    out["desktop"] = _dump(f"{base}/test.html?p={pid}&step={last}&check=1")
-    out["phone"] = _dump(f"{base}/phone.html?p={pid}&step={last}&check=1", w=600, h=860, budget=14000)
+    out["desktop"] = _dump(f"{base}/test.html?p={pid}&step={last}&check=1{EXTRA}")
+    out["phone"] = _dump(f"{base}/phone.html?p={pid}&step={last}&check=1{EXTRA}", w=600, h=860, budget=14000)
     probs = []
     if not a or a.get("done") != n_steps:
         probs.append(f"autoplay stopped at {a and a.get('done')} of {n_steps}")

@@ -175,8 +175,11 @@ def solve_plan(plan, key=None, manifest=None):
                 printed = quote_unit(q["quote"], rec["given_value"])
                 if printed and dims(printed[1]) == dims(u) and (is_offset(printed[0]) != is_offset(q["unit"]) or
                                                                  abs((1 * printed[1]).to(u).magnitude - 1) > 1e-9):
-                    R.err("QUOTE_UNIT", where, f"the question prints this value in {printed[0]} ('{q['quote']}'), but the quantity's unit is '{q['unit']}'.",
-                          "Keep the value and its unit exactly as printed: the program converts units. (If the book's unit is a misprint, say so: a human decides.)")
+                    if q.get("misprint"):
+                        R.warn("BOOK_MISPRINT", where, f"printed '{q['quote']}' is used as '{q['unit']}': {q['misprint']}")
+                    else:
+                        R.err("QUOTE_UNIT", where, f"the question prints this value in {printed[0]} ('{q['quote']}'), but the quantity's unit is '{q['unit']}'.",
+                              "Keep the value and its unit exactly as printed: the program converts units. (If the book's unit is a misprint, add \"misprint\": \"<what is wrong>\" to the quantity: a human decides.)")
         elif role == "given":
             R.err("MISSING_QUOTE", where, "a given quantity needs the quote: the exact text in the question where it is given.",
                   "Example: \"quote\": \"5.0 cm\".")
