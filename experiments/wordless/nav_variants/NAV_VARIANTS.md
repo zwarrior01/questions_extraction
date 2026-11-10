@@ -1,6 +1,6 @@
 # How a student moves through a wordless solution (tried 2026-11-10)
 
-The player (`engine.js`) takes `nav`: `tap | snap | scroll` (and, from the next commit, `flow`). Build all of them
+The player (`engine.js`) takes `nav`: `flow` (default) `| tap | snap | scroll`. Build all of them
 side by side with `pilot/make_compare.py <out>` (landing page `pilot/landing.html`).
 
 | form | files | how | result |
@@ -19,3 +19,15 @@ Lessons:
 - headless QA runs on virtual time: CSS transitions never finish (QA mode turns them off).
 - Chrome headless: CDP `Input.synthesizeScrollGesture` does nothing here; raw `Input.dispatchTouchEvent` touches work (`qa/swipetest.py`).
 - with mandatory snap, a small mouse-wheel turn snaps straight back to the same point: take the wheel over.
+
+## flow: the owner's choice (2026-11-10)
+
+Owner: keep scrolling; scrolling up must never undo what is written; light background (colours hard to read on black);
+hide the question behind a small Q button once scrolling starts; give the screen to the working; figure stays fixed.
+
+- one fixed screen; the working box scrolls natively (reread). A fresh push down that starts at its end writes the next
+  step (wheel: one per gesture after a 220 ms pause; touch: swipe up while at the end). A push during an animation finishes it.
+- the question shows until the given chips have flown out of it, then hides behind Q (opens over the figure).
+- light theme is the default; `?theme=dark` / `window.THEME = "dark"` gives the first look. Quantity colours map to
+  deeper versions on the light page (`LIGHT` in engine.js); figure colours are CSS variables `--f-*` (figtools.js keeps
+  the dark values as fallbacks, so shapes are unchanged).

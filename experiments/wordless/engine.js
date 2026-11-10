@@ -109,6 +109,7 @@ class Chips {
     mk("span", "ceq", c, "=");
     const val = mk("span", "cval", c);
     this.el[id] = c;
+    this.reveal(c);
     c.dataset.unit = unit !== undefined ? unit : (v.unit || "");
     this.setValue(id, value, kind);
     return c;
@@ -121,8 +122,22 @@ class Chips {
     const u = c.dataset.unit;
     kt(val, `\\htmlClass{v v-${id} k-${id}}{${value}}${u ? "\\ " + u : ""}`);
   }
+  reveal(c) {        // phones: the chip row scrolls sideways; bring a new or changed chip into view before anything flies to it
+    const h = this.host;
+    if (h.scrollWidth <= h.clientWidth) return;
+    const l = c.offsetLeft, r = l + c.offsetWidth;          // the row is position:relative, so offsets are within it
+    if (r > h.scrollLeft + h.clientWidth - 12) h.scrollLeft = r - h.clientWidth + 28;
+    else if (l < h.scrollLeft) h.scrollLeft = Math.max(0, l - 8);
+  }
   valueEl(id) { const c = this.el[id]; return c && ($(".cval .enclosing", c) || $(".cval", c)); }
 }
+
+// the light page (the default) shows deeper versions of the quantity colours; a dark page (html.dark) keeps the originals
+const LIGHT = {
+  "#58c4dd": "#0a7ea4", "#4dd0a1": "#0f8a68", "#83c167": "#3f8a1f", "#ffd166": "#b07800", "#ff8c42": "#d35f00", "#f06595": "#c2255c",
+  "#b388ff": "#7048e8", "#ff6b6b": "#c92a2a", "#74c0fc": "#1971c2", "#c0eb75": "#5c940d", "#ffa8a8": "#c4513a", "#e9c46a": "#946200",
+  "#aab4c3": "#5f6b7a", "#3bc9db": "#0c8599", "#faa2c1": "#a61e4d", "#96f2d7": "#099268",
+};
 
 // ---------------------------------------------------------------- the player
 class Wordless {
@@ -130,9 +145,11 @@ class Wordless {
   //      "snap"   one fixed screen; the page scroll is a stepper: every swipe or wheel notch snaps to the next step
   //      "scroll" a normal page; the whole working is laid out (invisible) from the start so the page never changes
   //               length, and each line appears when it scrolls up to the reading line (Scrollama-style reveal)
+  //      "flow"   one fixed screen; the working box scrolls. Scrolling down at the end of the working writes the next
+  //               step; scrolling up only rereads (nothing is ever undone). The owner's choice (2026-11-10)
   constructor(root, problems, nav = "tap") {
     this.root = root; this.problems = problems; this.instant = false; this.playing = false; this.speed = 1;
-    this.nav = ["tap", "snap", "scroll"].includes(nav) ? nav : "tap";
+    this.nav = ["tap", "snap", "scroll", "flow"].includes(nav) ? nav : "flow";
     this.stage = this.nav !== "scroll";
     root.classList.add("nav-" + this.nav, this.stage ? "staged" : "paged");
     if (window.__QA) root.classList.add("qa");        // headless QA runs on virtual time, where CSS transitions never finish
@@ -145,7 +162,7 @@ class Wordless {
           <div class="left">
             <div class="question"></div>
             <div class="pin">
-              <div class="progress"></div>
+              <div class="pinbar"><button class="qbtn" aria-label="show the question" aria-expanded="false">Q</button><div class="progress"></div></div>
               <div class="figbox"></div>
               <div class="chips" aria-label="Given"></div>
             </div>
@@ -188,6 +205,8 @@ class Wordless {
       if (this.nav === "tap" && (fwd || e.code === "ArrowDown" || e.code === "PageDown")) { e.preventDefault(); this.forward(); }
       else if (this.nav === "tap" && (back || e.code === "ArrowUp" || e.code === "PageUp")) { e.preventDefault(); this.back(); }
       else if (this.nav === "snap" && (fwd || back)) { e.preventDefault(); fwd ? this.forward() : this.back(); }
+      else if (this.nav === "flow" && (fwd || e.code === "ArrowDown" || e.code === "PageDown")) { e.preventDefault(); this.atBottom() ? this.forward() : this.toBottom(); }
+      else if (this.nav === "flow" && (back || e.code === "ArrowUp" || e.code === "PageUp")) { e.preventDefault(); this.boardBox.scrollBy({ top: -160, behavior: "smooth" }); }
     });                                     // scroll: arrows and space scroll the page the browser's own way
     const tick = () => { if (this.fig && this.fig.animated && this.state.show) this.fig.draw(this.state); };
     const loop = () => { tick(); requestAnimationFrame(loop); };
@@ -226,20 +245,50 @@ class Wordless {
         acc > 0 ? this.forward() : this.back();
       }, { passive: false });
     }
+    if (this.nav === "flow") {       // wheel or trackpad: up and down move the working; a fresh push down at its end writes the next step
+      let acc = 0, last = 0, armed = true, fromEnd = false;
+      window.addEventListener("wheel", (e) => {
+        if (e.ctrlKey || !this.P) return;
+        const now = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 40 : 1), inBoard = this.boardBox.contains(e.target);
+        if (now - last > 220) { acc = 0; armed = true; fromEnd = this.atBottom(); }   // a pause ends a gesture (trackpads coast)
+        last = now;
+        if (dy < 0 || !fromEnd) {                  // reading back, or catching up to the end: the working box scrolls
+          if (!inBoard) { e.preventDefault(); this.boardBox.scrollBy(0, dy); }
+          return;
+        }
+        e.preventDefault(); acc += dy;
+        if (armed && acc > 30) { armed = false; this.forward(); }
+      }, { passive: false });
+      let ty = null, tEnd = false;                 // touch: the box scrolls itself; a swipe up at its end writes the next step
+      root.addEventListener("touchstart", (e) => { ty = e.target.closest(".chips, .tabs, .question") ? null : e.touches[0].clientY; tEnd = this.atBottom(); }, { passive: true });
+      root.addEventListener("touchend", (e) => {
+        if (ty === null) return;
+        const dy = ty - e.changedTouches[0].clientY, inBoard = this.boardBox.contains(e.target); ty = null;
+        if (dy > 40 && tEnd && this.atBottom()) this.forward();
+        else if (Math.abs(dy) > 40 && !inBoard) this.boardBox.scrollBy({ top: 2 * dy, behavior: "smooth" });
+      }, { passive: true });
+    }
     // linking: point at (or tap) any quantity -> every appearance of it lights up
     const hl = (e) => { const t = e.target.closest(".v"); this.root.dataset.hl = t ? varOf(t) || "" : ""; };
     root.addEventListener("pointerover", hl);
     root.addEventListener("pointerleave", () => (this.root.dataset.hl = ""));
     root.addEventListener("click", (e) => {
+      const q = $(".question", root);
+      if (e.target.closest(".qbtn")) { this.showQuestion(!q.classList.contains("open")); return; }
+      if (q.classList.contains("open") && this.root.classList.contains("qaway") && !e.target.closest(".question")) { this.showQuestion(false); return; }
       const ui = e.target.closest("button, select, a, .tabs, .endcard");
       if (ui) return;
       const seg = e.target.closest(".progress i");
+      if (seg && this.nav === "flow") {            // flow never undoes: a segment scrolls the working to that step
+        const g = this.anchor([...seg.parentNode.children].indexOf(seg));
+        if (g) this.boardBox.scrollTo({ top: g.offsetTop - 8, behavior: "smooth" });
+        return;
+      }
       if (seg && this.stage) { this.toStep([...seg.parentNode.children].indexOf(seg)); return; }
       const inBoard = e.target.closest(".board");
       if (e.target.closest(".v") && !(this.nav === "tap" && inBoard)) { hl(e); return; }   // tap: the working is one big "next"
       this.root.dataset.hl = "";
-      const q = e.target.closest(".question");
-      if (q && this.stage) { q.classList.toggle("open"); return; }
+      if (e.target.closest(".question") && this.stage) { if (this.root.classList.contains("qaway")) this.showQuestion(false); return; }
       if (this.nav === "tap") this.forward();
     });
     let sx = null, sy = 0;                  // tap: a sideways swipe moves a step (left = next, right = back)
@@ -267,8 +316,8 @@ class Wordless {
     this.endCard();
     const pr = $(".progress", this.root); pr.innerHTML = "";
     this.P.steps.forEach(() => mk("i", null, pr));
-    this.root.classList.remove("started");
-    $(".question", this.root).classList.remove("open");
+    this.root.classList.remove("started", "qaway");
+    this.showQuestion(false);
     window.scrollTo(0, 0);
     this.layout();
     await this.buildGhosts();
@@ -314,15 +363,30 @@ class Wordless {
     if (!this.P) return;
     const n = this.P.steps.length;
     if (this.nav === "snap") return this.scrollToStep(Math.min(n - 1, Math.max(this.want, this.k) + 1));
-    if (this.busy) { this.skip = true; return; }       // a tap during an animation finishes it at once
+    if (this.busy) { this.skip = true; return; }       // a tap (or push) during an animation finishes it at once
     this.drive(Math.min(n - 1, this.k + 1));
   }
 
-  back() { this.toStep(Math.max(0, Math.min(this.want, this.k) - 1)); }
+  back() {
+    if (this.nav === "flow") return this.boardBox.scrollBy({ top: -160, behavior: "smooth" });   // flow never undoes
+    this.toStep(Math.max(0, Math.min(this.want, this.k) - 1));
+  }
 
   toStep(j) { if (this.nav === "snap") this.scrollToStep(j); else this.drive(j); }
 
   scrollToStep(j) { window.scrollTo({ top: j * this.sh, behavior: "smooth" }); }
+
+  atBottom() { const b = this.boardBox; return b.scrollTop + b.clientHeight >= b.scrollHeight - 4; }
+  toBottom() { this.boardBox.scrollTo({ top: this.boardBox.scrollHeight, behavior: "smooth" }); }
+
+  showQuestion(on) {   // after the data have flown out, the question hides behind the Q button and opens over the figure
+    const q = $(".question", this.root), b = $(".qbtn", this.root);
+    if (on && this.root.classList.contains("qaway")) {
+      const st = $(".stage", this.root).getBoundingClientRect(), r = b.getBoundingClientRect(), p = this.pin.getBoundingClientRect();
+      q.style.top = r.bottom - st.top + 6 + "px"; q.style.left = p.left - st.left + "px"; q.style.width = p.width + "px";
+    }
+    q.classList.toggle("open", on); b.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
+  }
 
   async drive(t) {     // reach step t: forward one step at a time (steps already left behind play at once), back by rebuilding
     if (!this.P) return;
@@ -382,11 +446,13 @@ class Wordless {
 
   styleVars() {        // one colour per quantity, used by text, chips, SVG and the highlight rule
     let css = "";
+    const dark = document.documentElement.classList.contains("dark");
     for (const [id, v] of Object.entries(this.P.vars)) {
-      css += `.v-${id}{color:${v.color};--c:${v.color}}\n`;
-      css += `[data-hl="${id}"] .v-${id}{text-shadow:0 0 10px ${v.color},0 0 2px ${v.color};}\n`;
-      css += `[data-hl="${id}"] .chip.v-${id},[data-hl="${id}"] .mark.v-${id}{box-shadow:0 0 0 2px ${v.color},0 0 14px ${v.color}}\n`;
-      css += `[data-hl="${id}"] svg .v-${id}{filter:drop-shadow(0 0 6px ${v.color})}\n`;
+      const c = dark ? v.color : LIGHT[String(v.color).toLowerCase()] || v.color;
+      css += `.v-${id}{color:${c};--c:${c}}\n`;
+      css += `[data-hl="${id}"] .v-${id}{text-shadow:0 0 10px ${c},0 0 2px ${c};}\n`;
+      css += `[data-hl="${id}"] .chip.v-${id},[data-hl="${id}"] .mark.v-${id}{box-shadow:0 0 0 2px ${c},0 0 14px ${c}}\n`;
+      css += `[data-hl="${id}"] svg .v-${id}{filter:drop-shadow(0 0 6px ${c})}\n`;
     }
     let st = $("#varcss"); if (!st) { st = mk("style", null, document.head); st.id = "varcss"; }
     st.textContent = css;
@@ -470,6 +536,8 @@ class Wordless {
     this.root.classList.toggle("solved", this.k === n - 1 && !!done);
     this.root.classList.toggle("busy", !done && this.k >= 0);
     this.root.classList.toggle("pastread", this.k >= 1);
+    const away = this.k > 1 || (this.k === 1 && !!done);              // the data have flown out of the question
+    if (away !== this.root.classList.contains("qaway")) { this.root.classList.toggle("qaway", away); this.showQuestion(false); }
     this.syncFig();
     if (this.stage && this.k === n - 1 && done)          // the end card took room from the working: show its last line again
       requestAnimationFrame(() => this.boardBox.scrollTo({ top: this.boardBox.scrollHeight, behavior: "smooth" }));
@@ -609,7 +677,7 @@ class Wordless {
   async doDerive(a, kind) {
     const id = a.derive || a.answer;
     const had = this.chips.el[id];
-    if (!had) this.chips.add(id, a.value, kind, a.unit); else this.chips.setValue(id, a.value, kind, a.unit);
+    if (!had) this.chips.add(id, a.value, kind, a.unit); else { this.chips.setValue(id, a.value, kind, a.unit); this.chips.reveal(this.chips.el[id]); }
     if (a.fig) Object.assign(this.state, a.fig);
     if (this.instant) { if (this.fig) this.fig.draw(this.state); return; }
     const c = this.chips.el[id];

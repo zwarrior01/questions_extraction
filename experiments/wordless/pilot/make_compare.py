@@ -20,7 +20,7 @@ from wsp.cli import build          # noqa: E402
 
 S = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
 IDS = [q["id"] for q in json.load(open(os.path.join(W, "pilot", "questions.json")))]
-NAVS = {"tap": "Tap to continue", "snap": "Swipe pages", "scroll": "Reveal on scroll"}
+NAVS = {"flow": "Scroll Solutions", "tap": "Tap to continue", "snap": "Swipe pages", "scroll": "Reveal on scroll"}
 # pages published beside index.html get no document skeleton, and KaTeX refuses to run in quirks mode
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'

@@ -8,10 +8,21 @@
    A deliberate single dark look: colour is the language here (one colour per quantity), so the ground stays quiet.
    Two page forms: "staged" (tap, snap) is one fixed screen whose working box scrolls inside; "paged" (scroll) is a
    normal page with the figure pinned. */
-:root {
+:root {          /* light page (the owner found the colour code hard to read on black); html.dark keeps the first look */
+  color-scheme: light;
+  --bg: #eef1f5; --panel: #ffffff; --panel2: #f3f5f9; --line: #d3d9e2; --ink: #1c2330; --muted: #5e6776; --ok: #2f9e44; --hot: #e0a100;
+  --qink: #2a3240; --scratch: #6b7482; --shadow: 0 6px 24px rgba(28, 35, 48, .16);
+  /* figure colours (figtools.js reads these; its fallbacks are the dark values) */
+  --f-ink: #2b3340; --f-wall: #5b6575; --f-mute: #8a93a3; --f-water: #4a90d9; --f-watere: #1c6fc4; --f-solid: #a3adbb;
+  --f-ball: #9aa3b0; --f-light: #c8d1dc; --f-plate: #8d96a8; --f-hole: #ffffff; --f-dot: #b08900;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+html.dark {
   color-scheme: dark;
   --bg: #0e1016; --panel: #161a23; --panel2: #1c2130; --line: #2a3140; --ink: #e8e8e8; --muted: #8a8f98; --ok: #83c167; --hot: #ffd166;
-  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --qink: #c7ccd6; --scratch: #b9bfca; --shadow: 0 6px 24px rgba(0, 0, 0, .5);
+  --f-ink: #e8e8e8; --f-wall: #c9ced6; --f-mute: #8a8f98; --f-water: #2b6cb0; --f-watere: #63b3ed; --f-solid: #3a4256;
+  --f-ball: #c0c6cf; --f-light: #dfe6ef; --f-plate: #8d96a8; --f-hole: #0e1016; --f-dot: #fff3bf;
 }
 html, body { background: var(--bg); color: var(--ink); }
 body { font-family: var(--body); font-size: 16px; line-height: 1.5; margin: 0;
@@ -47,7 +58,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .staged .left, .staged .right { min-height: 0; }
 .staged .question { flex: 0 1 auto; min-height: 3.2em; overflow-y: auto; }
 .staged .board { flex: 1 1 auto; min-height: 0; overflow-y: hidden; }
-.nav-tap .board { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.nav-tap .board, .nav-flow .board { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 /* the step bar: one segment per step (tap a segment to go to that step on a staged page) */
 .progress { display: flex; gap: 3px; height: 4px; flex: 0 0 auto; }
 .progress i { flex: 1 1 0; border-radius: 2px; background: var(--line); transition: background .3s; position: relative; }
@@ -71,8 +82,17 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .nextp { display: flex; align-items: center; gap: 12px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
   padding: 10px 20px; font: inherit; cursor: pointer; min-height: 48px; }
 .nextp .arrow { color: var(--hot); font-size: 1.4rem; font-weight: 700; }
-.question { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-weight: 700; color: #c7ccd6;
-  transition: max-height .45s ease; }
+.question { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-weight: 700; color: var(--qink);
+  transition: max-height .45s ease, opacity .3s; }
+/* staged: once the data have flown out, the question hides behind the Q button and opens over the figure */
+.pinbar { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.pinbar .progress { flex: 1 1 auto; }
+.qbtn { display: none; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel);
+  color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
+.qaway .qbtn { display: inline-flex; align-items: center; justify-content: center; }
+.qbtn.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.staged.qaway .question:not(.open) { display: none; }
+.staged.qaway .question.open { position: absolute; z-index: 40; box-sizing: border-box; max-height: 60vh; overflow-y: auto; box-shadow: var(--shadow); }
 .mark { border-radius: 4px; padding: 0 2px; transition: color .4s, background .4s, box-shadow .3s; cursor: pointer; }
 .mark:not(.on) { color: inherit !important; }
 .mark.on { background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: inset 0 -2px 0 var(--c); }
@@ -109,9 +129,10 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .line { padding: 2px 0; min-width: 0; }          /* never clip: a fraction's denominator must stay whole; wide lines shrink (fitLine) */
 .line .katex-display { margin: .35em 0; text-align: left; }
 .line .katex-display > .katex { text-align: left; font-size: 1.18em; }
-.line.old { opacity: .5; transition: opacity .5s; }
+.line.old { opacity: .7; transition: opacity .5s; }
+html.dark .line.old { opacity: .5; }
 .line.scratch { opacity: .75; margin-left: 28px; }
-.line.scratch .katex-display > .katex { font-size: .92em; color: #b9bfca; }
+.line.scratch .katex-display > .katex { font-size: .92em; color: var(--scratch); }
 .line.result .katex-display > .katex { border: 2px solid var(--hot); border-radius: 10px; padding: 4px 10px; display: inline-block; }
 .tabs.picker { align-items: center; gap: 6px; }
 .pksel { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; min-height: 42px; max-width: 60vw; }
@@ -146,12 +167,11 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; width: 100%; max-width: 100%; min-width: 0;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .chip { flex: 0 0 auto; font-size: .92rem; padding: 4px 10px; }
-  .staged .question { flex: 0 0 auto; max-height: 34vh; }
+  .staged .question { flex: 0 0 auto; max-height: 40vh; }
   .staged .right { flex: 1 1 auto; }
-  /* staged: after the Read step the question folds to two lines (tap it to open) */
-  .staged.pastread .question:not(.open) { max-height: 3.4em; overflow: hidden; position: relative; padding-block: 8px; }
-  .staged.pastread .question:not(.open)::after { content: "⌄"; position: absolute; right: 10px; bottom: 0; color: var(--muted); }
-  .staged .question.open { max-height: 50vh; }
+  /* phones: a slim review bar, so the working gets the screen */
+  .staged .stage { gap: 6px; }
+  .staged .tabs .b, .staged .pksel { height: 34px; min-height: 34px; min-width: 34px; padding-block: 0; border-radius: 8px; }
 }
 </style>
 <div id="app"></div>
@@ -175,7 +195,8 @@ window.addEventListener("DOMContentLoaded", async () => {
       return { finished: new Promise((r) => setTimeout(r, (o.delay || 0) + o.duration)) };
     };
   }
-  const W = new Wordless(document.getElementById("app"), PROBLEMS, q.get("nav") || window.NAV || "tap");
+  if ((q.get("theme") || window.THEME) === "dark") document.documentElement.classList.add("dark");
+  const W = new Wordless(document.getElementById("app"), PROBLEMS, q.get("nav") || window.NAV || "flow");
   window.W = W;
   const id = q.get("p") || (location.hash || "").slice(1);
   await W.open(Math.max(0, PROBLEMS.findIndex((P) => P.id === id)));

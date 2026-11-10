@@ -7,7 +7,8 @@
 const NS = "http://www.w3.org/2000/svg";
 function sv(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 const P2 = (a) => a.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
-const INK = "#e8e8e8", WALL = "#c9ced6", MUTE = "#8a8f98", WATER = "#2b6cb0", WATERE = "#63b3ed", OIL = "#b7862b";
+// colours come from the page theme (--f-*), with the original dark-theme values as fallbacks
+const INK = "var(--f-ink, #e8e8e8)", WALL = "var(--f-wall, #c9ced6)", MUTE = "var(--f-mute, #8a8f98)", WATER = "var(--f-water, #2b6cb0)", WATERE = "var(--f-watere, #63b3ed)", OIL = "#b7862b";
 
 class FigBase {
   constructor(host, P, w, h) {
@@ -74,7 +75,7 @@ class FigBase {
     const ls = +(this.layer.style.getPropertyValue("--ls") || 1);
     if (failed && ls > 0.72) { this.layer.style.setProperty("--ls", (ls - 0.1).toFixed(2)); this._sig = null; this.declutter(); }
   }
-  arrow(x1, y1, x2, y2, cls, w = 5, head = 13, color = "var(--c, #fff)", op = 1) {
+  arrow(x1, y1, x2, y2, cls, w = 5, head = 13, color = "var(--c, var(--f-ink, #fff))", op = 1) {
     const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
     const h = Math.min(head, L * 0.45), bx = x2 - h * Math.cos(a), by = y2 - h * Math.sin(a);
     const g = sv("g", { class: cls || "", opacity: op }, this.g);
@@ -82,7 +83,7 @@ class FigBase {
     sv("polygon", { points: P2([[x2, y2], [bx + h * .55 * Math.sin(a), by - h * .55 * Math.cos(a)], [bx - h * .55 * Math.sin(a), by + h * .55 * Math.cos(a)]]), fill: color }, g);
     return g;
   }
-  dim(x1, y1, x2, y2, cls, color = "var(--c,#fff)") {
+  dim(x1, y1, x2, y2, cls, color = "var(--c, var(--f-ink, #fff))") {
     const g = sv("g", { class: cls || "" }, this.g), a = Math.atan2(y2 - y1, x2 - x1), h = 9;
     sv("line", { x1, y1, x2, y2, stroke: color, "stroke-width": 2.5 }, g);
     for (const [x, y, s] of [[x1, y1, 1], [x2, y2, -1]]) {
@@ -91,7 +92,7 @@ class FigBase {
     }
     return g;
   }
-  dashed(x1, y1, x2, y2, color = "#fff", op = .5) { sv("line", { x1, y1, x2, y2, stroke: color, "stroke-width": 2, "stroke-dasharray": "7 6", opacity: op }, this.g); }
+  dashed(x1, y1, x2, y2, color = "var(--f-ink, #fff)", op = .5) { sv("line", { x1, y1, x2, y2, stroke: color, "stroke-width": 2, "stroke-dasharray": "7 6", opacity: op }, this.g); }
   label(id, v, tex, x, y, ax = -50, ay = -50, op = 1, cls = "") {
     let e = this.labs[id];
     if (!e) { e = document.createElement("div"); this.layer.appendChild(e); this.labs[id] = e; }
@@ -242,7 +243,7 @@ class ForceOnArea extends FigBase {
     const cx = 250;
     const blk = sv("g", { class: this.cls("mass") }, this.g);
     sv("rect", { x: cx - 110, y: 60, width: 220, height: 110, rx: 10, fill: this.q("mass") ? "var(--c)" : "#ef476f", opacity: .75 }, blk);
-    sv("rect", { x: cx - 26, y: 170, width: 52, height: 160, fill: "#3a4256", stroke: WALL, "stroke-width": 3 }, this.g);
+    sv("rect", { x: cx - 26, y: 170, width: 52, height: 160, fill: "var(--f-solid, #3a4256)", stroke: WALL, "stroke-width": 3 }, this.g);
     sv("line", { x1: 60, y1: 330, x2: 460, y2: 330, stroke: MUTE, "stroke-width": 2 }, this.g);
     if (this.on(s, "area")) sv("ellipse", { cx, cy: 330, rx: 48, ry: 12, class: this.cls("area"), fill: "var(--c)", opacity: .85 }, this.g);
     if (this.on(s, "force")) this.arrow(cx + 160, 70, cx + 160, 300, this.cls("force"), 6, 15);
@@ -311,7 +312,7 @@ class Pipe extends FigBase {
     const tt = (performance.now() - this.t0) / 1000;
     for (const f of [-0.28, 0, 0.28]) for (let i = 0; i < 9; i++) {
       const u = ((i / 9 + tt * 0.05) % 1); const x = 30 + 660 * u;
-      sv("circle", { cx: x, cy: y + f * d(x), r: 3, fill: "#fff3bf", opacity: .8 }, this.g);
+      sv("circle", { cx: x, cy: y + f * d(x), r: 3, fill: "var(--f-dot, #fff3bf)", opacity: .8 }, this.g);
     }
     for (const [sl, x, D] of [["d1", 140, D1], ["d2", 560, D2]]) if (this.on(s, sl)) this.dim(x, y - D / 2, x, y + D / 2, this.cls(sl));
     for (const [sl, x, D] of [["r1", 140, D1], ["r2", 560, D2]]) if (this.on(s, sl)) this.dim(x, y, x, y + D / 2, this.cls(sl));
@@ -344,7 +345,7 @@ class StokesBall extends FigBase {
     this.liquid(x0, 60, x1 - x0, 350, this.q("rho_fluid") ? "var(--c)" : OIL, .35);
     if (this.q("rho_fluid")) this.g.lastChild.setAttribute("class", this.cls("rho_fluid"));
     this.walls([[x0, 40], [x0, 410], [x1, 410], [x1, 40]]);
-    sv("circle", { cx, cy, r: 26, class: this.cls("rho_ball") || this.cls("radius"), fill: this.q("rho_ball") ? "var(--c)" : "#c0c6cf" }, this.g);
+    sv("circle", { cx, cy, r: 26, class: this.cls("rho_ball") || this.cls("radius"), fill: this.q("rho_ball") ? "var(--c)" : "var(--f-ball, #c0c6cf)" }, this.g);
     if (this.on(s, "radius")) this.dim(cx, cy, cx + 26, cy, this.cls("radius"));
     if (this.on(s, "v")) this.arrow(cx - 70, cy - 40, cx - 70, cy + 50, this.cls("v"), 5, 12);
     if (this.on(s, "weight")) this.arrow(cx, cy + 30, cx, cy + 120, this.cls("weight"), 6, 14);
@@ -372,9 +373,9 @@ class ViscousPlate extends FigBase {
     this.begin();
     if (!s.show) return this.end();
     const ty = 240;
-    sv("rect", { x: 40, y: ty, width: 480, height: 18, fill: "#3a4256", stroke: WALL, "stroke-width": 2 }, this.g);
+    sv("rect", { x: 40, y: ty, width: 480, height: 18, fill: "var(--f-solid, #3a4256)", stroke: WALL, "stroke-width": 2 }, this.g);
     sv("rect", { x: 120, y: ty - 16, width: 300, height: 16, class: this.cls("eta"), fill: this.q("eta") ? "var(--c)" : OIL, opacity: .55 }, this.g);
-    sv("rect", { x: 140, y: ty - 76, width: 260, height: 60, rx: 6, fill: "#8d96a8", stroke: WALL, "stroke-width": 2 }, this.g);
+    sv("rect", { x: 140, y: ty - 76, width: 260, height: 60, rx: 6, fill: "var(--f-plate, #8d96a8)", stroke: WALL, "stroke-width": 2 }, this.g);
     if (this.on(s, "area")) sv("rect", { x: 140, y: ty - 22, width: 260, height: 6, class: this.cls("area"), fill: "var(--c)" }, this.g);
     sv("line", { x1: 400, y1: ty - 46, x2: 540, y2: ty - 46, stroke: INK, "stroke-width": 2 }, this.g);
     sv("circle", { cx: 548, cy: ty - 32, r: 16, fill: "none", stroke: WALL, "stroke-width": 3 }, this.g);
@@ -410,7 +411,7 @@ class Capillary extends FigBase {
     sv("path", { d: `M${cx - w / 2 + 2},${ys - rise} Q${cx},${ys - rise + 12} ${cx + w / 2 - 2},${ys - rise}`, fill: "none", stroke: WATERE, "stroke-width": 3 }, this.g);
     sv("line", { x1: cx - w / 2, y1: 40, x2: cx - w / 2, y2: ys + 50, stroke: WALL, "stroke-width": 3 }, this.g);
     sv("line", { x1: cx + w / 2, y1: 40, x2: cx + w / 2, y2: ys + 50, stroke: WALL, "stroke-width": 3 }, this.g);
-    this.dashed(70, ys, 400, ys, "#fff", .4);
+    this.dashed(70, ys, 400, ys, INK, .4);
     if (this.on(s, "height")) this.dim(cx + w / 2 + 24, ys, cx + w / 2 + 24, ys - rise, this.cls("height"));
     if (this.on(s, "radius")) this.dim(cx, 70, cx + w / 2, 70, this.cls("radius"));
     if (this.on(s, "T")) { this.arrow(cx - w / 2 + 2, ys - rise, cx - w / 2 - 30, ys - rise - 46, this.cls("T"), 3, 9); this.arrow(cx + w / 2 - 2, ys - rise, cx + w / 2 + 30, ys - rise - 46, this.cls("T"), 3, 9); }
@@ -436,13 +437,13 @@ class Drops extends FigBase {
     const ra = 40, rb = two ? 56 : 0, R = two ? Math.cbrt(ra ** 3 + rb ** 3) : ra;
     const cy = 190;
     const op1 = 1 - m * .75;
-    sv("circle", { cx: 130, cy, r: ra, class: this.cls("r1"), fill: "#c0c6cf", opacity: op1 }, this.g);
-    if (two) sv("circle", { cx: 270, cy, r: rb, class: this.cls("r2"), fill: "#c0c6cf", opacity: op1 }, this.g);
+    sv("circle", { cx: 130, cy, r: ra, class: this.cls("r1"), fill: "var(--f-ball, #c0c6cf)", opacity: op1 }, this.g);
+    if (two) sv("circle", { cx: 270, cy, r: rb, class: this.cls("r2"), fill: "var(--f-ball, #c0c6cf)", opacity: op1 }, this.g);
     if (this.on(s, "r1")) this.dim(130, cy, 130 + ra, cy, this.cls("r1"));
     if (two && this.on(s, "r2")) this.dim(270, cy, 270 + rb, cy, this.cls("r2"));
     if (m > 0) {
       this.arrow(345, cy, 395, cy, "", 4, 11, MUTE);
-      sv("circle", { cx: 490, cy, r: R, class: this.cls("R"), fill: "#c0c6cf", opacity: Math.min(1, m) }, this.g);
+      sv("circle", { cx: 490, cy, r: R, class: this.cls("R"), fill: "var(--f-ball, #c0c6cf)", opacity: Math.min(1, m) }, this.g);
       if (this.on(s, "R")) this.dim(490, cy, 490 + R, cy, this.cls("R"));
     }
     if (this.on(s, "T")) for (const a of [0.6, 2.4]) this.arrow(130 + ra * Math.cos(a) * 1.0, cy - ra * Math.sin(a), 130 + (ra + 30) * Math.cos(a), cy - (ra + 30) * Math.sin(a), this.cls("T"), 3, 8);
@@ -467,8 +468,8 @@ class TubeBubble extends FigBase {
     this.liquid(80, ys, 330, 290, this.q("rho") ? "var(--c)" : WATER, .45);
     if (this.q("rho")) this.g.lastChild.setAttribute("class", this.cls("rho"));
     this.walls([[80, 80], [80, 410], [410, 410], [410, 80]]);
-    sv("rect", { x: tx - w / 2, y: 40, width: w, height: yend - 40, fill: "#0e1016", stroke: WALL, "stroke-width": 3 }, this.g);
-    sv("path", { d: `M${tx - w / 2},${yend} A${w / 2 + 4},${w / 2 + 4} 0 0 0 ${tx + w / 2},${yend}`, class: this.cls("radius"), fill: "#dfe6ef", opacity: .9, stroke: this.q("radius") ? "var(--c)" : WALL, "stroke-width": 2.5 }, this.g);
+    sv("rect", { x: tx - w / 2, y: 40, width: w, height: yend - 40, fill: "var(--f-hole, #0e1016)", stroke: WALL, "stroke-width": 3 }, this.g);
+    sv("path", { d: `M${tx - w / 2},${yend} A${w / 2 + 4},${w / 2 + 4} 0 0 0 ${tx + w / 2},${yend}`, class: this.cls("radius"), fill: "var(--f-light, #dfe6ef)", opacity: .9, stroke: this.q("radius") ? "var(--c)" : WALL, "stroke-width": 2.5 }, this.g);
     if (this.on(s, "P_atm")) for (const x of [140, 330]) this.arrow(x, 60, x, ys - 6, this.cls("P_atm"), 4, 10);
     if (this.on(s, "depth")) this.dim(tx + 70, ys, tx + 70, yend, this.cls("depth"));
     if (this.on(s, "P_in")) this.arrow(tx, 50, tx, yend - 20, this.cls("P_in"), 4, 10);
@@ -498,7 +499,7 @@ class FloatingBlock extends FigBase {
     if (this.q("rho_fluid")) this.g.lastChild.setAttribute("class", this.cls("rho_fluid"));
     this.walls([[60, 150], [60, 390], [520, 390], [520, 150]]);
     const top = ys + sub - bh;
-    sv("rect", { x: bx, y: top, width: bw, height: bh, class: this.cls("rho_body"), fill: this.q("rho_body") ? "var(--c)" : "#dfe6ef", opacity: .75, stroke: WALL, "stroke-width": 2 }, this.g);
+    sv("rect", { x: bx, y: top, width: bw, height: bh, class: this.cls("rho_body"), fill: this.q("rho_body") ? "var(--c)" : "var(--f-light, #dfe6ef)", opacity: .75, stroke: WALL, "stroke-width": 2 }, this.g);
     sv("line", { x1: 60, y1: ys, x2: 520, y2: ys, stroke: WATERE, "stroke-width": 3 }, this.g);
     if (this.on(s, "fraction") || this.on(s, "V_sub")) {
       const sl = this.on(s, "fraction") ? "fraction" : "V_sub";
@@ -527,10 +528,10 @@ class Wing extends FigBase {
     for (const [y0, sp, up] of [[90, 1.6, 1], [125, 1.6, 1], [280, 1, 0], [320, 1, 0]]) {
       for (let i = 0; i < 10; i++) {
         const u = (i / 10 + tt * .06 * sp) % 1, x = 30 + 700 * u, b = Math.exp(-(((x - 410) / 180) ** 2));
-        sv("circle", { cx: x, cy: y0 + (up ? 38 * b : -6 * b), r: 3, fill: "#fff3bf", opacity: .75 }, this.g);
+        sv("circle", { cx: x, cy: y0 + (up ? 38 * b : -6 * b), r: 3, fill: "var(--f-dot, #fff3bf)", opacity: .75 }, this.g);
       }
     }
-    const wing = sv("polygon", { points: P2(Pf), class: this.cls("area"), fill: this.q("area") ? "var(--c)" : "#3a4256", "fill-opacity": this.q("area") ? .45 : 1, stroke: WALL, "stroke-width": 3 }, this.g);
+    const wing = sv("polygon", { points: P2(Pf), class: this.cls("area"), fill: this.q("area") ? "var(--c)" : "var(--f-solid, #3a4256)", "fill-opacity": this.q("area") ? .45 : 1, stroke: WALL, "stroke-width": 3 }, this.g);
     if (this.on(s, "dP")) for (const x of [320, 420, 520]) this.arrow(x, 300, x, 220, this.cls("dP"), 4, 11);
     if (this.on(s, "weight")) this.arrow(680, 150, 680, 330, this.cls("weight"), 6, 15);
     if (this.on(s, "v")) this.arrow(40, 200, 170, 200, this.cls("v"), 5, 12);
@@ -583,7 +584,7 @@ class Photons extends FigBase {
       sv("polyline", { points: P2(pts), fill: "none", class: cls, stroke: cls ? "var(--c)" : "#ffd166", "stroke-width": 3 }, this.g);
     }
     if (s.metal) {
-      sv("rect", { x: 560, y: 70, width: 40, height: 260, class: this.cls("W0"), fill: this.q("W0") ? "var(--c)" : "#8d96a8", opacity: .85 }, this.g);
+      sv("rect", { x: 560, y: 70, width: 40, height: 260, class: this.cls("W0"), fill: this.q("W0") ? "var(--c)" : "var(--f-plate, #8d96a8)", opacity: .85 }, this.g);
       if (this.on(s, "KE")) this.arrow(540, 230, 470, 300, this.cls("KE"), 4, 11);
       sv("circle", { cx: 548, cy: 222, r: 7, fill: "#58c4dd" }, this.g);
     }
