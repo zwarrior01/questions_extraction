@@ -31,6 +31,7 @@ question ──► solving model (any API model, prompt kit) ──► PLAN (JSO
 | `wsp/expr.py` | equation parsing (safe ast), display tree in the author's order, sympy conversion, unit check of every term, substitution, folding rounds, LaTeX with the player's marks |
 | `wsp/solve.py` | the checker/solver: precise errors `{code, where, message, hint}` |
 | `wsp/compile.py` | solved plan → player spec (read, given, convert, formula, rearrange, substitute, compute, answer, check, MCQ choice) |
+| `wsp/laws.py`, `laws/<subject>.json` | the plan map: names each equation from the law catalogue (numeric match, any arrangement or ids), builds the need tree (which step fills which unknown); `python -m wsp.laws report plans...` is the mining report (names found, unnamed equations, tree shapes) |
 | `wsp/colors.py` | one colour per quantity, the same symbol keeps its colour across a chapter (`chapters/<chapter>.colors.json`) |
 | `figtools.json` | figure tool manifest: tools, slots (example unit, label, shown always / when used), alternatives |
 | `figtools.js` | the 16 figure tools (browser), automatic label placement in the base class |
@@ -166,3 +167,22 @@ next to Sonnet and Haiku. Report: https://claude.ai/artifact/6cRXXJ4KdrdLUnriFou
   redundant unit line, a coarse value feeding later lines, content under the dock) all passed every check.
 - Never call `sympy.nsimplify` on a value (tiny numbers become 0). Never test a unit by its name text (`degree` is
   inside `degree_Celsius`).
+
+## The plan map: why each formula, why in this order (2026-11-11)
+
+Owner's point: the working used formulas without saying why. Every plan already holds the answer: each step's
+equation, which of its quantities are unknown, and which step finds each one. So code (no model call) builds:
+- the **need tree**: the asked formula with its unknowns as dashed holes; under each hole the formula that fills it,
+  down to formulas that use only given data (`laws.need_tree`). Numbers on the cards are the solving order.
+- **law names**: `laws/<subject>.json` lists laws with their forms and the kind of each quantity. A step matches a form
+  when its quantities pair one to one with the form's (same dimensions) and the two equations are the same relation
+  (tested numerically with the step's own solution). The model may add `"law"` to a step; it is used only when the
+  catalogue has no match, and is flagged LAW_NEW for a human to freeze. Pure sums/differences stay unnamed.
+- In the player: a "plan" step after Given builds the map backwards (asked formula first, holes pulse, the cards
+  that fill them drop in), then numbers pop in solving order. Each formula step opens with a purpose row
+  (number, law, → its result, → the step(s) it feeds, ◎ when it is asked). Holes become solid when found.
+  One-formula questions get no map, only the law name on their purpose row.
+
+Pilot: 66 of 71 equations named, the 5 unnamed are bookkeeping. Shapes in the 25: one formula 9, fan-in 9, several
+asked 8, same law twice 6, shared result 4, chains of 3-5 levels 3. To extend a subject: run the report on its plans,
+add the unnamed laws (name, kind, vars with units, forms), rerun.

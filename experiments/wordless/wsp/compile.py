@@ -12,7 +12,7 @@ from . import expr as X
 from .colors import ChapterColors
 from .units import unit_tex
 
-HOLD = {"read": 900, "given": 1200, "convert": 1200, "formula": 1500, "rearrange": 1700, "substitute": 1700,
+HOLD = {"read": 900, "given": 1200, "plan": 1400, "convert": 1200, "formula": 1500, "rearrange": 1700, "substitute": 1700,
         "compute": 1700, "answer": 1500, "check": 1800}
 
 
@@ -95,6 +95,11 @@ def compile_spec(model, manifest=None, colors_dir=None):
     if plan.get("options"):
         acts.append({"options": [{"label": o["label"], "tex": _opt_tex(o)} for o in plan["options"]]})
     out_steps.append({"icon": "given", "hold": HOLD["given"], "acts": acts})
+    # the plan map: the asked formula with its unknowns as holes, and under each hole the formula that fills it.
+    # Built backwards (what is asked -> what it needs), numbered forwards (the solving order)
+    plan_map = _plan_map(steps, Q)
+    if plan_map["rows"]:
+        out_steps.append({"icon": "plan", "hold": HOLD["plan"] + 250 * len(plan_map["rows"]), "acts": [{"plan": 1}]})
     # 3 conversions
     conv = [q for q in order if q.get("conv")]
     if conv:
@@ -106,7 +111,7 @@ def compile_spec(model, manifest=None, colors_dir=None):
             acts.append(a)
         out_steps.append({"icon": "convert", "hold": HOLD["convert"], "acts": acts})
     # 4 the steps
-    for s in steps:
+    for si, s in enumerate(steps):
         f = s["find"]
         q = Q[f]
         lhs = f"[[{f}]]"
@@ -115,6 +120,8 @@ def compile_spec(model, manifest=None, colors_dir=None):
         st = show_slots(eq_ids)
         if st:
             acts.append({"fig": st, "dur": 700})
+        if plan_map["rows"] or plan_map["cards"][si]["law"]:          # which law, and where its result goes
+            acts.insert(0, {"purpose": si})
         acts.append({"line": X.tex(s["L"]) + " = " + X.tex(s["R"]), "from": "none"})
         out_steps.append({"icon": "formula", "hold": HOLD["formula"], "acts": acts})
         if s["form"] != "direct":
@@ -172,8 +179,22 @@ def compile_spec(model, manifest=None, colors_dir=None):
     for qid, v in vars_.items():
         tab = tab.replace(f"[[{qid}]]", v["tex"])
     return {"id": plan["id"], "subject": plan.get("subject", ""), "tabTex": _sym_plain(tab, vars_), "question": plan["question"],
-            "marks": marks, "vars": vars_, "given": given, "figure": figure, "steps": out_steps,
+            "marks": marks, "vars": vars_, "given": given, "figure": figure, "plan": plan_map, "steps": out_steps,
             "answers": {k: {"tex": a["tex"], "unit": unit_tex(a["unit"]), "symbol": a["symbol"], "part": a["part"]} for k, a in model["answers"].items()}}
+
+
+def _plan_map(steps, Q):
+    """cards (one per step, in solving order) and the rows of the backward plan (None when there is one formula:
+    nothing to link, its card's name goes on the formula line)"""
+    from .laws import need_tree
+    rows, holes, feeds = need_tree(steps, Q)
+    cards = []
+    for j, s in enumerate(steps):
+        law = s.get("law") or {}
+        cards.append({"n": j + 1, "find": s["find"], "law": law.get("name"), "kind": law.get("kind"),
+                      "tex": X.tex(s["L"]) + " = " + X.tex(s["R"]), "holes": holes[j], "feeds": [k + 1 for k in feeds[j]],
+                      "goal": Q[s["find"]]["role"] == "find", "part": Q[s["find"]]["part"]})
+    return {"cards": cards, "rows": rows if len(steps) >= 2 else None}
 
 
 def _sym_plain(t, vars_):

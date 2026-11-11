@@ -62,8 +62,12 @@ equations (never declare it).
 ### steps: the equations, in solving order
 
 ```
-{"find": "<id>", "equation": "<one equation>"}            (optional "root": "larger" | "smaller")
+{"find": "<id>", "equation": "<one equation>", "law": "<short name>"}     (optional "root": "larger" | "smaller")
 ```
+
+- `"law"`: the short name of the law or definition the equation is, as the textbook names it (`"Bernoulli"`,
+  `"continuity"`, `"area of circle"`, `"ideal gas"`). Leave it out for bookkeeping (a sum, a difference, a total).
+  The page shows the student which law each step uses and which later step needs its result.
 
 - Each step finds ONE quantity (a find or an intermediate). Its equation must contain that quantity, and **every
   other quantity in it must already be known** (given, constant, or found in an earlier step).

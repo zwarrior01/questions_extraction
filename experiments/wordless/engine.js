@@ -10,7 +10,12 @@
 //   ((r:7))      a value coloured like r, without a key (nothing flies to or from it)
 // Inside \\dfrac{..}{..} leave a space between a LaTeX brace and a mark: "{ {{pi:\\pi}} }", never "{{{".
 //
-// Moving through the steps has three forms (see the class): tap, snap and scroll. None of them needs a button.
+// Moving through the steps has four forms (see the class): tap, snap, scroll and flow. None of them needs a button.
+//
+// The plan map (spec.plan) says WHY each formula is used and why in that order, still without words: the asked
+// formula comes first with its unknowns as dashed holes; under each hole, the formula that gives it (with the hole's
+// symbol and an arrow up); numbers give the solving order. Each step then opens with a purpose row: its number, the
+// law's name, its result and the step(s) it feeds. A hole turns solid when its value is found.
 "use strict";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -213,7 +218,7 @@ class Wordless {
     if (window.__QA) setInterval(tick, 250); else requestAnimationFrame(loop);      // QA: 4 redraws a second is plenty
     // labels are re-placed when the maths fonts arrive (labels get wider) and when the figure changes size
     const redraw = () => { if (this.fig && this.state) { this.fig._sig = null; this.fig.draw(this.state); } };
-    const refit = () => (this.lines || []).forEach((l) => this.fitLine(l));
+    const refit = () => [...(this.lines || []), ...(this.pfs || [])].forEach((l) => this.fitLine(l));
     if (document.fonts) {          // KaTeX fonts load lazily (when their glyphs first appear): re-place on every load
       document.fonts.ready.then(redraw);
       document.fonts.addEventListener("loadingdone", () => { redraw(); refit(); });
@@ -276,6 +281,8 @@ class Wordless {
       const q = $(".question", root);
       if (e.target.closest(".qbtn")) { this.showQuestion(!q.classList.contains("open")); return; }
       if (q.classList.contains("open") && this.root.classList.contains("qaway") && !e.target.closest(".question")) { this.showQuestion(false); return; }
+      const go = e.target.closest("[data-go]");
+      if (go) { this.showCard(+go.dataset.go); return; }       // a step number: the working scrolls back to its card in the plan
       const ui = e.target.closest("button, select, a, .tabs, .endcard");
       if (ui) return;
       const seg = e.target.closest(".progress i");
@@ -473,7 +480,7 @@ class Wordless {
     this.boardBox.scrollTop = 0;
     this.ghosts.innerHTML = "";
     if (this.ghostSet) this.ghostSet.forEach((g) => this.ghosts.appendChild(g.cloneNode(true)));
-    this.lines = [];
+    this.lines = []; this.pfs = []; this.planBox = null;
     this.overlay.innerHTML = "";
     const fb = $(".figbox", this.root);
     this.root.classList.toggle("nofig", !P.figure);
@@ -566,6 +573,8 @@ class Wordless {
   async act(a) {
     // order matters: a line, derive or convert may also carry chips / fig options, so they are matched first
     if (a.line !== undefined) return this.doLine(a);
+    if (a.plan) return this.doPlan();
+    if (a.purpose !== undefined) return this.doPurpose(a.purpose);
     if (a.derive) return this.doDerive(a, "derived");
     if (a.answer) return this.doDerive(a, "answer");
     if (a.convert) return this.doConvert(a);
@@ -665,12 +674,13 @@ class Wordless {
 
   fitLine(L) {          // a line wider than the board shrinks (to 60 %) instead of being cut or scrolling sideways;
     const k = $(".katex", L); if (!k) return;      // still too wide (phones): it breaks at its middle = or ≈ onto two rows
+    const base = +(L.dataset.fs || 1.18);          // (plan cards: smaller, inline maths)
     k.style.fontSize = "";
     let f = 1;
-    while (L.scrollWidth > L.clientWidth + 1 && f > 0.62) { f -= 0.06; k.style.fontSize = (1.18 * f).toFixed(3) + "em"; }
+    while (L.scrollWidth > L.clientWidth + 1 && f > 0.62) { f -= 0.06; k.style.fontSize = (base * f).toFixed(3) + "em"; }
     if (L.scrollWidth > L.clientWidth + 1 && L.dataset.tex && !L.dataset.split) {
       const two = splitRel(L.dataset.tex);
-      if (two) { L.dataset.split = 1; kt(L, prep(two, this.P.vars), true); this.fitLine(L); }
+      if (two) { L.dataset.split = 1; kt(L, prep(two, this.P.vars), !L.dataset.inline); if (L.marks) L.marks(); this.fitLine(L); }
     }
   }
 
@@ -679,7 +689,8 @@ class Wordless {
     const had = this.chips.el[id];
     if (!had) this.chips.add(id, a.value, kind, a.unit); else { this.chips.setValue(id, a.value, kind, a.unit); this.chips.reveal(this.chips.el[id]); }
     if (a.fig) Object.assign(this.state, a.fig);
-    if (this.instant) { if (this.fig) this.fig.draw(this.state); return; }
+    if (this.instant) { this.fillHoles(id); if (this.fig) this.fig.draw(this.state); return; }
+    this.fillHoles(id);
     const c = this.chips.el[id];
     const tgt = this.chips.valueEl(id);
     c.style.visibility = "hidden";
@@ -689,6 +700,89 @@ class Wordless {
     c.style.visibility = ""; c.classList.add("pop");
     if (a.fig) await this.doFig(a.fig, 900);
     if (kind === "answer") { c.classList.add("solvedchip"); await this.doPulse([id], 900); }
+  }
+
+  // ---------------- the plan map: why each formula, and why in this order
+  async doPlan() {          // built backwards (what is asked, then what each unknown needs), then numbered forwards
+    const P = this.P, M = P.plan, box = mk("div", "plan", this.grp);
+    this.planBox = box;
+    const anim = !this.instant;
+    for (const r of M.rows) {
+      const c = M.cards[r.n - 1];
+      const row = mk("div", "prow" + (r.depth ? " child" : "") + (r.ref ? " ref" : ""), box);
+      row.style.setProperty("--d", r.depth);
+      if (r.via) {                                   // the hole this row fills in the formula above it
+        const v = mk("span", "pvia", row);
+        kt(mk("span", null, v), `\\htmlClass{v v-${r.via} hole}{${P.vars[r.via].tex}}`);
+        mk("span", "parr", v, "↑");
+      }
+      if (r.ref) {                                   // already planned higher up: only its number
+        const n = mk("span", "pnum ref" + (anim ? " hid" : ""), row, String(r.n)); n.dataset.go = r.n; n.dataset.n = r.n;
+      } else {
+        const card = mk("div", "pcard", row); card.dataset.n = c.n; card.dataset.find = c.find;
+        const head = mk("div", "phead", card);
+        const n = mk("span", "pnum" + (anim ? " hid" : ""), head, String(c.n)); n.dataset.n = c.n;
+        if (c.law) mk("span", "plaw", head, c.law);
+        if (c.goal) head.insertAdjacentHTML("beforeend", GOAL);
+        const f = mk("div", "pf", card);
+        f.dataset.tex = c.tex; f.dataset.fs = "1"; f.dataset.inline = "1";
+        f.marks = () => {
+          c.holes.forEach((id) => $$(`.v-${id}`, f).forEach((e) => e.classList.add("hole")));
+          $$(`.v-${c.find}`, f).forEach((e) => e.classList.add("out"));
+        };
+        kt(f, prep(c.tex, P.vars)); f.marks();
+        this.pfs.push(f); this.fitLine(f);
+      }
+      if (!anim) continue;
+      row.classList.add("pop");
+      await this.follow();
+      await sleep(this.dur(r.ref ? 280 : 420));
+      const need = r.ref ? [] : $$(".pf .hole", row);
+      if (need.length) { need.forEach((e) => e.classList.add("need")); await sleep(this.dur(380)); }
+    }
+    if (!anim) return;
+    for (const c of M.cards) {                       // the solving order: deepest first, the asked formula last
+      const card = $(`.pcard[data-n="${c.n}"]`, box);
+      $$(`.pnum[data-n="${c.n}"]`, box).forEach((e) => { e.classList.remove("hid"); e.classList.add("pop"); });
+      if (card) card.classList.add("lit");
+      await sleep(this.dur(300));
+      if (card) card.classList.remove("lit");
+    }
+  }
+
+  doPurpose(j) {           // a step's first row: its number, the law, what it gives and where that goes
+    const P = this.P, c = P.plan.cards[j], row = mk("div", "purpose", this.grp);
+    if (P.plan.rows) { const n = mk("span", "pnum", row, String(c.n)); n.dataset.go = c.n; }
+    if (c.law) mk("span", "plaw", row, c.law);
+    mk("span", "parr", row, "→");
+    kt(mk("span", "psym", row), `\\htmlClass{v v-${c.find} hole}{${P.vars[c.find].tex}}`);
+    if (c.feeds.length) {
+      mk("span", "parr", row, "→");
+      c.feeds.forEach((k) => { const e = mk("span", "pnum to", row, String(k)); e.dataset.go = k; });
+    }
+    if (c.goal) row.insertAdjacentHTML("beforeend", GOAL);
+    if (this.planBox) $$(".pcard", this.planBox).forEach((e) => e.classList.toggle("now", +e.dataset.n === c.n));
+    if (!this.instant) row.classList.add("pop");
+  }
+
+  fillHoles(id) {          // a value is found: its holes in the plan (and in purpose rows) become solid
+    $$(`.board .hole.v-${id}`, this.root).forEach((e) => e.classList.add("filled"));
+    if (this.planBox) $$(`.pcard[data-find="${id}"]`, this.planBox).forEach((e) => { e.classList.remove("now"); e.classList.add("done"); });
+  }
+
+  showCard(n) {            // a step number was tapped: scroll the working back to that card and light it
+    const card = this.planBox && $(`.pcard[data-n="${n}"]`, this.planBox);
+    if (!card) return;
+    const bb = this.boardBox, top = bb.scrollTop + card.getBoundingClientRect().top - bb.getBoundingClientRect().top - 8;
+    if (this.stage) bb.scrollTo({ top, behavior: "smooth" }); else card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.remove("lit"); void card.offsetWidth; card.classList.add("lit");
+    setTimeout(() => card.classList.remove("lit"), 1400);
+  }
+
+  async follow() {         // one screen: the working box follows its newest row
+    if (!this.stage || this.instant) return;
+    const bb = this.boardBox, top = bb.scrollHeight - bb.clientHeight;
+    if (top > bb.scrollTop + 1) { bb.scrollTo({ top, behavior: this.skip ? "auto" : "smooth" }); await sleep(this.dur(260)); }
   }
 
   async doConvert(a) {
@@ -746,6 +840,11 @@ class Wordless {
         if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > -2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > -1) out.push("labels touch: " + labs[i].textContent + " | " + labs[j].textContent);
       }
     });
+    $$(".plan .prow, .purpose", this.root).forEach((r) => {
+      if (r.scrollWidth > r.clientWidth + 2) out.push("plan row too wide: " + r.textContent.slice(0, 30));
+    });
+    if (this.root.classList.contains("solved"))
+      $$(".plan .hole:not(.filled)", this.root).forEach((h) => out.push("plan hole never filled: " + varOf(h)));
     $$(".line", this.root).forEach((l) => {
       if (l.scrollWidth > l.clientWidth + 2) out.push("line too wide: " + l.textContent.slice(0, 30));
       const k = $(".katex", l); if (k && k.getBoundingClientRect().bottom > l.getBoundingClientRect().bottom + 2) out.push("line taller than its box: " + l.textContent.slice(0, 30));
@@ -773,7 +872,9 @@ class Wordless {
 }
 
 // step icons (no words): a small picture of what the step does
+const GOAL = '<svg class="goal" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg>';
 const ICONS = {
+  plan: '<svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2" y="16" width="8" height="5" rx="1"/><rect x="14" y="16" width="8" height="5" rx="1"/><path d="M12 8v4M6 12h12M6 12v4M18 12v4"/></svg>',
   read: '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   given: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
   figure: '<svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16z"/></svg>',

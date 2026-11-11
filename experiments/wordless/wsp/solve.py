@@ -506,6 +506,14 @@ def solve_plan(plan, key=None, manifest=None):
                     R.err("FIGURE_UNITS", f"figure.bind.{slot}", f"slot '{slot}' shows a {slots[slot]['label']} ({slots[slot]['unit']}), but '{qid}' is in {Q[qid]['unit'] or 'no units'}.",
                           "Bind each slot to a quantity of the same kind, or leave the slot out.")
             _figure_rules(R, Q, fig, tools[fig["tool"]])
+    # 9 - names and links: which law each equation is, and which step fills which unknown (the plan map)
+    try:
+        from .laws import name_steps
+        name_steps(steps, Q, syms, plan, R)
+    except Exception as e:                      # naming is never worth losing a solution: the cards stay unnamed
+        for s in steps:
+            s.setdefault("law", None)
+        R.warn("LAW_MATCH", "steps", f"law matching failed ({type(e).__name__}: {e})")
     R.model = {"plan": plan, "Q": Q, "steps": steps, "answers": answers, "chosen": chosen, "mode": mode}
     return R
 
