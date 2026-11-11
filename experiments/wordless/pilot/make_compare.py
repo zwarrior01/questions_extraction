@@ -56,6 +56,14 @@ def main():
                       'style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px">⌂</a>'
                       '<div id="app"></div>', 1)
     open(os.path.join(out, "buttons.html"), "w").write(page(old))
+    # a question straight from the database (pilot/db_sample/make_row.py), played from its stored row
+    db = os.path.join(W, "pilot", "db_sample", "out", "player", "problems.js")
+    if os.path.exists(db):
+        shutil.copy2(db, os.path.join(out, "problems_db.js"))
+        html = player.replace("<title>Wordless Solutions</title>", "<title>From the database</title>", 1)
+        html = html.replace('<script src="problems.js"></script>', '<script src="problems_db.js"></script>', 1)
+        html = html.replace(boot, '<script>window.NAV = "flow"; window.HOME = "index.html";</script>\n' + boot, 1)
+        open(os.path.join(out, "db.html"), "w").write(page(html))
     shutil.copy2(os.path.join(W, "pilot", "landing.html"), os.path.join(out, "index.html"))
     print("compare:", out)
 

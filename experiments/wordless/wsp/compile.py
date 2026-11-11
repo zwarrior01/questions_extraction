@@ -138,11 +138,12 @@ def compile_spec(model, manifest=None, colors_dir=None):
                 acts.append({"line": lhs + (r" \approx " if X.any_rounded(t) else " = ") + X.tex(t)})
             last = trees[-1]
             last_key = last.key
+            wt = Q[f]["sub_tex"] if q.get("ans_conv") else s["tex"]     # converted next: keep 4 figures until the last unit
             eqs = r" \approx " if s["rounded"] or X.any_rounded(last) else " = "
-            acts.append({"line": f"{lhs}{eqs}{{{{{last_key}:(({f}:{s['tex']}))}}}}" + (r"\ " + unit_tex(q["work"]) if unit_tex(q["work"]) else ""),
+            acts.append({"line": f"{lhs}{eqs}{{{{{last_key}:(({f}:{wt}))}}}}" + (r"\ " + unit_tex(q["work"]) if unit_tex(q["work"]) else ""),
                          "result": 1 if q["role"] == "find" else 0})
             kind = "answer" if q["role"] == "find" and not q.get("ans_conv") else "derive"
-            d = {kind: f, "value": s["tex"], "unit": unit_tex(q["work"]), "fromKey": last_key}
+            d = {kind: f, "value": wt, "unit": unit_tex(q["work"]), "fromKey": last_key}
             if f in bound:
                 d["fig"] = {"val_" + f: s["tex"], "unit_" + f: unit_tex(q["work"]), "ask_" + f: 0}
                 d["fig"].update(show_slots([f]))
@@ -152,7 +153,7 @@ def compile_spec(model, manifest=None, colors_dir=None):
             acts.append(d)
             if q.get("ans_conv"):
                 c = q["ans_conv"]
-                acts.append({"line": f"{lhs} = (({f}:{s['tex']}))" + (r"\ " + unit_tex(q["work"]) if unit_tex(q["work"]) else "") +
+                acts.append({"line": f"{lhs} = (({f}:{wt}))" + (r"\ " + unit_tex(q["work"]) if unit_tex(q["work"]) else "") +
                              f" = (({f}:{c['tex']}))\\ " + unit_tex(c["unit"]), "result": 1, "op": c["badge"]})
                 a = {"answer": f, "value": c["tex"], "unit": unit_tex(c["unit"])}
                 if f in bound:

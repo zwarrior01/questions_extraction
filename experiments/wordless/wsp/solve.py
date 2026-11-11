@@ -622,7 +622,7 @@ def answer_tex(v, sig, force=False):
             digits = len(t.replace("-", "").replace(".", "").lstrip("0"))
             if digits <= max(sig, 4):
                 return t, False
-    t = fmt(float(v), sig)
+    t = fmt(float(v), sig, keep_zeros=force)      # asked for 2 figures: 0.80, not 0.8
     return t, not X_same(tex_to_float(t), v)
 
 
