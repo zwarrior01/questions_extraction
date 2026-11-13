@@ -1,0 +1,228 @@
+{
+ "level": "C3",
+ "model": "C",
+ "items": [
+  {
+   "variant": "C3.1",
+   "item": {
+    "variant": "C3.1",
+    "question": "Air of density 1.2 kg m⁻³ flows over a horizontal model wing of plan area 0.80 m². Its speeds just above and below the wing are respectively 50 m s⁻¹ and 30 m s⁻¹. Treat these speeds as uniform over the area, neglect height differences and use Bernoulli’s equation. What upward lift follows from the pressure difference?",
+    "options": [
+     "768 N",
+     "1536 N",
+     "384 N",
+     "192 N"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Use Bernoulli to find the pressure difference and multiply by wing area.",
+     "The faster upper flow has lower static pressure.",
+     "Lift = ρ(vtop² − vbottom²)A/2.",
+     "The requested result is 768 N."
+    ],
+    "distractors": {
+     "2": "Omitting the one-half in kinetic pressure doubles the lift.",
+     "3": "Halving the two-surface pressure difference again underestimates lift.",
+     "4": "Squaring the speed difference instead of subtracting squared speeds gives this result."
+    },
+    "chunk_ids": [
+     "85e5eb6c-8e71-5fd6-bd0b-a0d413798d3a"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C3.1",
+     "subject": "physics",
+     "question": "Air of density 1.2 kg m⁻³ flows over a horizontal model wing of plan area 0.80 m². Its speeds just above and below the wing are respectively 50 m s⁻¹ and 30 m s⁻¹. Treat these speeds as uniform over the area, neglect height differences and use Bernoulli’s equation. What upward lift follows from the pressure difference?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1.2",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1.2 kg m⁻³"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.8",
+       "unit": "m^2",
+       "role": "given",
+       "quote": "0.80 m²"
+      },
+      {
+       "id": "vt",
+       "symbol": "vt",
+       "value": "50",
+       "unit": "m s^-1",
+       "role": "given",
+       "quote": "50 m s⁻¹"
+      },
+      {
+       "id": "vb",
+       "symbol": "vb",
+       "value": "30",
+       "unit": "m s^-1",
+       "role": "given",
+       "quote": "30 m s⁻¹"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "upward lift"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F=rho*(vt^2-vb^2)*A/2",
+       "law": "Bernoulli lift"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "768",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "1536",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "384",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "192",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Wing lift",
+     "ask": "Find the pressure-difference lift.",
+     "plan": "Use Bernoulli to find the pressure difference and multiply by wing area.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Use Bernoulli to find the pressure difference and multiply by wing area."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The faster upper flow has lower static pressure.",
+        "Lift = ρ(vtop² − vbottom²)A/2."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 768 N."
+       ]
+      }
+     ],
+     "mistake": "Omitting the one-half in kinetic pressure doubles the lift.",
+     "remember": "Use Bernoulli to find the pressure difference and multiply by wing area."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 768.0,
+      "unit": "N",
+      "tex": "768",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'Bernoulli lift' (F=rho*(vt^2-vb^2)*A/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C3.2",
+   "item": {
+    "variant": "C3.2",
+    "question": "A ball is held fixed in air flowing from left to right. In the plane of the drawing it spins clockwise. The spin drags nearby air in its direction of motion. Using the usual Bernoulli explanation of the Magnus effect, which pressure difference and transverse force are expected?",
+    "options": [
+     "Lower pressure above the ball and an upward force",
+     "Lower pressure below the ball and a downward force",
+     "Lower pressure above the ball and a downward force",
+     "Equal pressures above and below, with zero transverse force"
+    ],
+    "answer": 1,
+    "nature": "figure",
+    "difficulty": 3,
+    "explanation": [
+     "Compare the spin-induced motion at the top and bottom with the incident flow.",
+     "Clockwise spin assists rightward air motion at the top and opposes it at the bottom. Faster flow at the top gives lower pressure there.",
+     "The pressure is lower above and the transverse force is upward."
+    ],
+    "distractors": {
+     "2": "This reverses the surface motion associated with clockwise spin.",
+     "3": "A pressure deficit above produces an upward, rather than downward, resultant.",
+     "4": "Rotation breaks the top–bottom flow symmetry in this Magnus-effect model."
+    },
+    "chunk_ids": [
+     "85e5eb6c-8e71-5fd6-bd0b-a0d413798d3a"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Spinning ball direction",
+     "ask": "Determine the requested physical quantity or conclusion.",
+     "plan": "Compare the spin-induced motion at the top and bottom with the incident flow.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Compare the spin-induced motion at the top and bottom with the incident flow."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Clockwise spin assists rightward air motion at the top and opposes it at the bottom. Faster flow at the top gives lower pressure there."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The pressure is lower above and the transverse force is upward."
+       ]
+      }
+     ],
+     "mistake": "This reverses the surface motion associated with clockwise spin.",
+     "remember": "Compare the spin-induced motion at the top and bottom with the incident flow."
+    },
+    "figure_request": "A neutral ball with left-to-right incident flow arrows and a clockwise spin arrow; show neither asymmetric streamlines nor the lift direction.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
