@@ -379,7 +379,8 @@ one general tool can serve."""))
 
 # ---------------------------------------------------------------- blind solving (a second, separate session)
 def numeric(opts):
-    return all(re.match(r"\s*[-−]?\d", o) for o in opts)
+    import generate
+    return generate.numeric_options(opts)
 
 
 def cmd_blind_pack(slug):
