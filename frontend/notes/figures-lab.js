@@ -135,6 +135,53 @@
 
     });
 
+    /* ======================================================================
+       wire_load_tests: The same wire tested with two or three different loads, drawn side by side
+       brief: experiments/figkit/briefs/wire_load_tests.json
+       ====================================================================== */
+    D.register('wire_load_tests', {
+        title: "The same wire tested with two or three different loads, drawn side by side",
+        use_when: "One wire measured separately under different loads (Solids 8.5.1): its total length under each load, to find the natural length or Young's modulus from two readings. Not two wires: the same wire, separate tests.",
+        params: {
+            tests: {"type": "array", "required": true, "desc": "2–3 tests: {F (N) or m (kg), length (m, the measured total length)}"},
+            name: {"type": "string", "desc": "the wire's name or material, shown once"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "support, wire-<n>, load-<n>, length-<n>",
+        example: {"tests": [{"F": 300, "length": 1.23}, {"F": 900, "length": 1.29}]},
+        validate(p) {
+            const e = checkParams(this.params, p), ts = Array.isArray(p.tests) ? p.tests : [];
+            if (ts.length < 2 || ts.length > 3) e.push('tests needs 2–3 separate load measurements');
+            ts.forEach((t, i) => {
+                if (!t || !Number.isFinite(t.length) || t.length <= 0) e.push(`tests[${i}] needs positive measured length, m`);
+                if (!t || (t.F == null) === (t.m == null)) e.push(`tests[${i}] needs exactly one of F (N) or m (kg)`);
+                else if (!Number.isFinite(t.F == null ? t.m : t.F) || (t.F == null ? t.m : t.F) < 0) e.push(`tests[${i}] load must be finite and nonnegative`);
+            });
+            if (p.name && p.name.length > 25) e.push('use a material name of at most 25 characters');
+            return e;
+        },
+        render(p, id, label) {
+            const n = p.tests.length, PW = n === 2 ? 220 : 170, W = PW * n, H = 470, sub = ['₁', '₂', '₃'];
+            const lengths = p.tests.map(t => t.length), lo = Math.min(...lengths), hi = Math.max(...lengths);
+            let body = tx(W / 2, 28, p.name || 'same wire · separate tests', { anchor: 'middle', size: 20 });
+            p.tests.forEach((t, i) => {
+                const c = PW * (i + 0.5), x = c - 20, end = hi === lo ? 240 : 190 + 80 * (t.length - lo) / (hi - lo);
+                if (i) body += ln(PW * i, 48, PW * i, 432, 'pencil', 1, true);
+                body += tx(c, 68, `test ${sub[i]}`, { anchor: 'middle', size: 20 });
+                body += part(id, 'support', support(x - 33, 100, x + 33, 100, 'up'))
+                    + part(id, `wire-${i + 1}`, ln(x, 100, x, end, 'ink', 2.4));
+                body += part(id, `length-${i + 1}`, dimension(id, c + 42, end, c + 42, 100, `L${sub[i]}`, { off: 10, size: 20 })
+                    + ln(x + 6, end, c + 42, end, 'pencil', 1, true)
+                    + (p.values === false ? '' : tx(c, 420, giv(p, `L${sub[i]}`, t.length, 'm'), { anchor: 'middle', size: 19 })));
+                body += part(id, `load-${i + 1}`, t.F != null ? force(id, x, end, 0, 65, giv(p, `W${sub[i]}`, t.F, 'N'), 'a', { size: 19 })
+                    : load(x, end, '') + tx(c, end + 67, giv(p, `m${sub[i]}`, t.m, 'kg'), { anchor: 'middle', size: 19 }));
+            });
+            body += tx(W / 2, 451, 'length differences magnified', { anchor: 'middle', size: 17, color: 'pencil' });
+            return figure(id, W, H, body, label, key([['support', 'same fixed support in each test'], ...p.tests.flatMap((t, i) => [[`wire-${i + 1}`, 'same wire in a separate test'], [`load-${i + 1}`, 'test load'], [`length-${i + 1}`, 'measured total length']])]));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
