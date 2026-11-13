@@ -1,53 +1,72 @@
-# Figkit session — 2026-11-13
+# Figkit session 2 — 2026-11-13
 
-Base: `claude/question-factory` at `dfea4aa5bf9312117b6e00dd6dd665deced57156`.
-Work branch: `codex/figkit-2026-11-13`.
+Base: latest `claude/question-factory`, commit
+`0b709daa550e582c05bbebe013abf332eb504b29`.
+Branch: `codex/figkit-2026-11-13-2`.
 
-| Tool | Check rounds | Final official examples | Errors | Warnings |
+Read the complete current FIGKIT.md and REVIEW.md and all three session-1
+Reviewer sections before starting. Used bundled handwriting fonts throughout.
+No prior session changes were reapplied; the reviewed/promoted book tools were
+left untouched.
+
+| Tool | Check rounds | Final sheet examples | Errors | Warnings |
 |---|---:|---:|---:|---:|
-| pulley_wire | 3 | 9 | 0 | 0 |
-| rods_between_plates | 4 | 6 | 0 | 0 |
-| torsion_shaft | 4 | 9 | 0 | 1 |
+| string_drop | 2 | 9 | 0 | 0 |
+| wire_load_tests | 1 | 4 | 0 | 0 |
+| rotating_rod | 2 | 9 | 0 | 0 |
+| oblique_section | 4 | 9 | 0 | 0 |
+| rod_end_load | 4 | 12 | 0 | 0 |
+| columns_compare | 2 | 5 | 0 | 1 |
+| mountain_pair | 2 | 3 | 0 | 0 |
 
-Each final sheet was opened and inspected at phone/laptop widths. Each tool's
-review answers all fourteen REVIEW.md questions for every rendered example.
-Each tool and its review has its own `figkit: <tool>` commit.
+Each tool has a separate `figkit: <tool>` commit containing only its lab block
+and its review. Each final sheet was opened and inspected at 360 and 720 px,
+including every example. Individual reviews answer all fourteen questions and
+record corrections, warning dispositions and kit/check issues.
 
-Made a continuous wire over a supported pulley with proportional original
-lengths, two hanging loads, tension arrows and magnified end displacements;
-parallel/series composite rods with fixed supports, proportional widths/series
-lengths and compressive reactions; and a twisted circular shaft with original
-and helical surface lines, curved torque, free-end φ view and surface θ detail.
+Made: release/taut/lowest states for string and floor spring; independent tests
+of the same wire under different loads; rotating rod with centre/end axis and
+material element; inclined cross-section and resolved forces; oblique end load
+with optional deformation; qualitative column/end-profile comparisons; and
+paired mountains with independent givens and unknown schematic heights.
 
-Additional checks used copies of the original briefs outside the checkout,
-adding cases without removing or weakening any original examples. Rod checks
-covered one/three rods, unequal areas/lengths, optional Y/α, zero temperature rise
-and series symbols. Torsion checks covered a tiny given angle, a small given
-modulus and omitted angle/modulus. All supplemental checks had zero errors.
+All official brief checks were executed. Supplemental copies outside the
+checkout added symbols-only deformed rod and pure axial/shear deformation
+cases, and a three-column case at size limits with all end profiles. No original
+example, assertion or check was removed. The final rod and column sheets include
+these supplemental examples. Ten additional invalid-input cases confirmed
+rejection of bad array sizes, ambiguous loads, negative lengths, invalid column
+sizes/end types, missing/zero mountain data, impossible string geometry,
+zero stiffness and zero bar area. `git diff --check` passed.
 
-The one remaining warning is figkit failing to recognise `rad` as a unit; it is
-explained in torsion_shaft.md. No warnings were suppressed. No known clipping or
-overlapping labels remain in the inspected cases. The pulley extensions are
-magnified separately and the shaft's radius/angles are illustrative enlargements,
-as the drawings explicitly say; these pictures must not be used to measure the
-numeric answer. Tiny/large inputs beyond the inspected cases still merit normal
-review, particularly extreme nested rod dimensions, which figkit does not vary.
+The only remaining warning is the missing-values flag on columns_compare:
+its numeric params only set geometry, and it prints no numeric data. That is
+explained in its review. No warnings were hidden. Reference-tool findings were
+not changed; references were inspected for visual style, not treated as passing
+examples to copy indiscriminately.
 
-References inspected: kit_demo, hanging_wires, pulley_blocks, stress_body and
-shear_slab. Existing reference-tool findings are noted in the individual reviews;
-the reference tools and checking kit were left unchanged.
+No known unresolved layout issue remains in the inspected examples. These are
+question figures, not measurement drawings: string x and optional end-load
+deformations are illustrative, wire length differences are magnified, very small
+rod lengths retain a visible minimum, and mountain heights intentionally reveal
+no answer ratio. Nested inputs outside the explicit examples still warrant the
+usual review; figkit does not automatically vary nested arrays/objects.
 
-To reproduce on this machine, from experiments/figkit:
+Reproduction, from experiments/figkit on this environment:
 
 ```bash
 export PLAYWRIGHT_BROWSERS_PATH=/workspace/environment-setup/playwright
-./run.sh check pulley_wire --brief briefs/pulley_wire.json
-./run.sh check rods_between_plates --brief briefs/rods_between_plates.json
-./run.sh check torsion_shaft --brief briefs/torsion_shaft.json
+./run.sh check string_drop --brief briefs/string_drop.json
+./run.sh check wire_load_tests --brief briefs/wire_load_tests.json
+./run.sh check rotating_rod --brief briefs/rotating_rod.json
+./run.sh check oblique_section --brief briefs/oblique_section.json
+./run.sh check rod_end_load --brief briefs/rod_end_load.json
+./run.sh check columns_compare --brief briefs/columns_compare.json
+./run.sh check mountain_pair --brief briefs/mountain_pair.json
 ```
 
-Playwright Chromium was installed in that writable external cache because the
-default home cache is not writable. No run.sh or kit changes were needed.
-Generated reports/sheets remain in ignored out/ directories. Only the three new
-tool blocks in figures-lab.js and reviews/ were changed. Never ran promote;
-the book packs remain untouched.
+Supplemental briefs are `/workspace/environment-setup/rod-end-extended.json`
+and `/workspace/environment-setup/columns-extended.json`; pass their absolute
+paths to --brief to reproduce the expanded final sheets. Generated reports and
+screenshots stay in ignored out/ directories. Only the seven new lab blocks and
+reviews/ changed. Never ran promote or edited the book packs, kit, fonts or checks.
