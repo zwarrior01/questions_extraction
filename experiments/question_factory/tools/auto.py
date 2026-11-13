@@ -1,6 +1,7 @@
 """qf auto: one chapter end to end, with no API and nobody in the loop.
 
-  ./qf.sh auto <slug> [--rounds 3]     run (or resume) the chapter until it is reviewed and clean
+  ./qf.sh auto <slug> [--rounds 3] [--sets N]   run (or resume) the chapter until it is reviewed and clean;
+                                       --sets N: N questions per variant (sets 2..N reuse the pattern map)
   ./qf.sh auto <slug> --next           only say what the next step would be
   ./qf.sh auto usage                   the 5-hour and weekly allowances of both plans
 
@@ -112,6 +113,11 @@ def git(args, cwd, check=True):
 
 def fingerprint(question, options, answer):          # as export_intake.fingerprint
     return hashlib.sha256(json.dumps([question.strip(), [o.strip() for o in options], int(answer)], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def tg(x):
+    """a question's own name: its variant, or <variant>-s<k> in a later set (bank entries and export rows alike)"""
+    return x.get("tag") or x.get("variant")
 
 
 def rows(path):
@@ -386,8 +392,9 @@ class Chapter:
     def written(self):
         """map passes, every level passes, no drawing waits, and the bank is current and clean (the program's own runs)"""
         s = self.status()
+        waiting1 = s.get("figs_waiting", 0) - sum(x.get("figs_waiting", 0) for x in (s.get("sets") or {}).values())
         if not (s.get("started") and s.get("map") and s.get("levels_total") and s["levels_pass"] == s["levels_total"] == s["levels"]
-                and not s.get("figs_waiting")):
+                and not waiting1):
             return False, s
         return self.finalize() == 0, s
 
@@ -442,14 +449,14 @@ git: the program that started you commits. Read `experiments/question_factory/CO
 Questions to fix ({why}):
 {items}
 
-For each, edit its item in `experiments/question_factory/chapters/{slug}/drafts/<level>.json` (the level is the variant
-without its last part: C3.1 is in C3.json): rewrite the question, options, key, figure or solution as needed; a
-numerical's plan changes with its numbers. "drop" means: write a new question of the same variant.
+Each line names the question, the drafts file that holds it (in `experiments/question_factory/chapters/{slug}/drafts/`)
+and its variant: edit that variant's item in that file. Rewrite the question, options, key, figure or solution as
+needed; a numerical's plan changes with its numbers. "drop" means: write a new question of the same variant.
 If you are certain a point is wrong (the question is right as it is), leave that question unchanged and add
-{{"<variant>": "<why the question is right>"}} to `experiments/question_factory/chapters/{slug}/auto/disputes.json`
+{{"<question>": "<why the question is right>"}} to `experiments/question_factory/chapters/{slug}/auto/disputes.json`
 (create it if needed; keep earlier entries).
-Then, from `experiments/question_factory/`: `./qf.sh check level {slug} <level>` for every level you changed until it
-passes, and `./qf.sh finalize {slug}` (0 fail). Do not run the blind pack, render or export. Add a short entry to
+Then, from `experiments/question_factory/`: `./qf.sh check level {slug} <level> [--set k]` (as each line says) for every
+file you changed until it passes, and `./qf.sh finalize {slug}` (0 fail). Do not run the blind pack, render or export. Add a short entry to
 `chapters/{slug}/NOTES.md`."""
 
 BLIND = """# Blind solve: {n} questions
@@ -525,7 +532,7 @@ def step_review(ch, todo, logdir):
         if r.get("figure_png") and os.path.exists(os.path.join(ex, r["figure_png"])):
             fig = os.path.basename(r["figure_png"])
             shutil.copy2(os.path.join(ex, r["figure_png"]), os.path.join(folder, fig))
-        qs.append({"id": r["id"], "variant": r["variant"], "variant_name": r.get("variant_name", ""), "question": r["question"],
+        qs.append({"id": r["id"], "variant": tg(r), "variant_name": r.get("variant_name", ""), "question": r["question"],
                    "options": {str(i): r[f"option_{i}"] for i in range(1, 5)}, "answer": r["answer"],
                    "explanation": r.get("explanation", ""), "checked_working": r.get("checked_working", ""),
                    "wrong_options": r.get("wrong_options", ""), "figure": fig})
@@ -557,8 +564,36 @@ def step_review(ch, todo, logdir):
 
 
 def step_fix(ch, items, why, logdir):
-    lines = "\n".join(f"- {v}: {fb}" for v, fb in items)
-    codex(FIX.format(slug=ch.slug, why=why, items=lines), ch.wt, "fix", logdir, hours=4)
+    where = {tg(b): (b["level"], b.get("set", 1), b["variant"]) for b in ch.bank()}
+    def line(t, fb):
+        L, k, v = where.get(t, (t.rsplit(".", 1)[0], 1, t))
+        f, chk = (f"{L}.json", "") if k == 1 else (f"{L}-s{k}.json", f" --set {k}")
+        return f"- {t} (drafts/{f}, variant {v}; check with `./qf.sh check level {ch.slug} {L}{chk}`): {fb}"
+    codex(FIX.format(slug=ch.slug, why=why, items="\n".join(line(t, fb) for t, fb in items)), ch.wt, "fix", logdir, hours=4)
+
+
+MORE = """You are adding set {k} to the chapter `{slug}` of the question factory, unattended: never stop to ask; decide, and
+write the decision in NOTES.md. Do not run git: the program that started you commits.
+The chapter already has its pattern map and the questions of sets 1-{prev}. A new set gives every variant ONE MORE question,
+of the same form, difficulty and role, but a different situation, different numbers and different mistakes, so a
+student who solved the earlier sets still learns from it. Do not change the map or any earlier set.
+
+1. Read `experiments/question_factory/CODEX_FACTORY.md` (its rules apply) and, if a figure tool is missing,
+   `experiments/figkit/FIGKIT.md`. No new web search is needed: the references were used to build the map.
+2. From `experiments/question_factory/`, for EVERY level L of `chapters/{slug}/pattern_tree.json`:
+   `./qf.sh prompt level {slug} L --set {k}`, read `chapters/{slug}/prompts/level_L-s{k}.md` (it lists the earlier
+   questions of each variant), write `chapters/{slug}/drafts/L-s{k}.json`, then `./qf.sh check level {slug} L --set {k}`
+   until it passes. The check also refuses a question too close to an earlier one.
+3. `./qf.sh figures {slug}` must say 0 questions wait (reuse a tool, or make one with figkit), then
+   `./qf.sh finalize {slug}` must report 0 fail. Do not run the blind pack, render or export.
+4. Add a short entry for set {k} to `chapters/{slug}/NOTES.md`.
+{again}"""
+
+
+def set_written(ch, k):
+    s = ch.status()
+    st = (s.get("sets") or {}).get(str(k)) or (s.get("sets") or {}).get(k) or {}
+    return bool(st) and st.get("levels") == st.get("levels_pass") == s.get("levels_total") and not st.get("figs_waiting")
 
 
 def decide(ch, st):
@@ -566,12 +601,15 @@ def decide(ch, st):
     ok, s = ch.written()
     if not ok:
         return "make", s
+    for k in range(2, st.get("sets_wanted", 1) + 1):          # more questions for the same map, one set at a time
+        if not set_written(ch, k):
+            return "more", k
     bank = ch.bank()
     fresh = [b for b in bank if not b.get("blind")]
     if fresh:
-        return "blind", [b["variant"] for b in fresh]
+        return "blind", [tg(b) for b in fresh]
     disputed = st.setdefault("disputed", {})
-    dis = [b for b in bank if not b["blind"].get("agrees") and b["variant"] not in disputed]
+    dis = [b for b in bank if not b["blind"].get("agrees") and tg(b) not in disputed]
     if dis:
         return "fix-blind", dis
     if not ch.export_current():
@@ -579,13 +617,13 @@ def decide(ch, st):
     todo = ch.to_review()
     if todo:
         return "review", todo
-    fix = [r for r in ch.to_fix() if r["variant"] not in disputed]
+    fix = [r for r in ch.to_fix() if tg(r) not in disputed]
     if fix:
         return "fix-review", fix
     return "done", None
 
 
-def run(slug, max_rounds=3):
+def run(slug, max_rounds=3, sets=None):
     global LOG
     wt, br = worktree(slug)
     ch = Chapter(wt, slug)
@@ -595,6 +633,8 @@ def run(slug, max_rounds=3):
     LOG = os.path.join(logdir, "run.log")
     st = load(f"{ch.auto}/state.json") or {"started": now(), "steps": [], "make_tries": 0, "fix_rounds": 0, "disputed": {}}
     st.setdefault("usage_start", usage_line())
+    if sets:
+        st["sets_wanted"] = max(sets, st.get("sets_wanted", 1))
     log(f"{slug}: branch {br}, folder {wt}. {usage_line()}")
     commit(wt, br, slug, "bring the branch up to date")
     status, why = "running", ""
@@ -613,6 +653,18 @@ def run(slug, max_rounds=3):
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
                 res = f"writing session {st['make_tries']}: levels {'pass' if passed else 'do not all pass yet'}"
+            elif step == "more":
+                k = info
+                tries = st.setdefault("more_tries", {})
+                tries[str(k)] = tries.get(str(k), 0) + 1
+                if tries[str(k)] > 3:
+                    raise Stop(f"set {k} is still not complete after 3 writing sessions")
+                again = "" if tries[str(k)] == 1 else "\nA previous session stopped before the end: continue where the checks say.\n"
+                codex(MORE.format(slug=slug, k=k, prev=k - 1, again=again), wt, f"more-s{k}", logdir, hours=8)
+                keep_to_own_area(wt, slug, logdir)
+                passed, out = ch.recheck()
+                ch.finalize()
+                res = f"set {k}, writing session {tries[str(k)]}: " + ("written and checked" if set_written(ch, k) else "not complete yet")
             elif step == "blind":
                 st["blind_streak"] = st.get("blind_streak", 0) + 1
                 if st["blind_streak"] > 3:
@@ -623,23 +675,23 @@ def run(slug, max_rounds=3):
                     raise Stop(f"{max_rounds} fix rounds done and questions still need fixing")
                 st["fix_rounds"] += 1
                 if step == "fix-blind":
-                    items = [(b["variant"], "a blind solver (no key) got a different answer"
+                    items = [(tg(b), "a blind solver (no key) got a different answer"
                               + (f" (option {b['blind'].get('answer')})" if b["blind"].get("answer") else "")
                               + (f"; its doubt: {b['blind']['doubt']}" if b["blind"].get("doubt") else "")
                               + (f"; its plan did not solve: {b['blind']['why'][:300]}" if b["blind"].get("why") else "")
                               + ". Make the question unambiguous, or correct its key.") for b in info]
-                    before = {b["variant"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in info}
+                    before = {tg(b): fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in info}
                     why = "the blind solve disagreed"
                 else:
-                    items = [(r["variant"], f"[{r['verdict']}] {r['feedback']}" + (f" Figure: {r['figure_feedback']}" if r.get("figure_feedback") else ""))
+                    items = [(tg(r), f"[{r['verdict']}] {r['feedback']}" + (f" Figure: {r['figure_feedback']}" if r.get("figure_feedback") else ""))
                              for r in info]
-                    before = {r["variant"]: row_print(r) for r in info}
+                    before = {tg(r): row_print(r) for r in info}
                     why = "the reviewer's verdicts"
                 step_fix(ch, items, why, logdir)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
                 ch.finalize()
-                after = {b["variant"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in ch.bank()}
+                after = {tg(b): fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in ch.bank()}
                 disputes = load(f"{ch.auto}/disputes.json") or {}
                 for v in before:
                     if after.get(v) == before[v]:            # left unchanged: Codex disputes the point; Claude and the owner decide
@@ -693,19 +745,19 @@ def report(ch, br, st, status, why):
          f"**{status.upper()}**" + (f": {why}" if why else ""), "",
          f"- branch `{br}`, updated {now()}",
          f"- {len(bank)} questions; blind solve agrees on {agree}; review: {cnt['ok']} ok, {cnt['fix']} fix, {cnt['drop']} drop",
-         f"- fix rounds: {st.get('fix_rounds', 0)}; writing sessions: {st.get('make_tries', 0)}",
+         f"- questions per variant (sets): {max([b.get('set', 1) for b in bank] or [1])}; fix rounds: {st.get('fix_rounds', 0)}; writing sessions: {st.get('make_tries', 0)}",
          f"- new figure tools waiting for Claude's review and promotion: {', '.join(lab) if lab else 'none'}",
          f"- allowances at the start: {st.get('usage_start', '?')}",
          f"- allowances now: {st.get('usage_end', '?')}", ""]
     if st.get("disputed"):
         L += ["## Disputed (Codex left these unchanged; Claude and the owner decide)", ""]
         for v, reason in st["disputed"].items():
-            r = next((x for x in ver if x.get("variant") == v), {})
+            r = next((x for x in ver if tg(x) == v), {})
             L.append(f"- **{v}**: reviewer: {r.get('feedback', '') or '(blind solve disagreed)'} — Codex: {reason}")
         L.append("")
-    bad = [r for r in ver if (r.get("verdict") or "").strip().lower() in ("fix", "drop") and r.get("variant") not in st.get("disputed", {})]
+    bad = [r for r in ver if (r.get("verdict") or "").strip().lower() in ("fix", "drop") and tg(r) not in st.get("disputed", {})]
     if bad:
-        L += ["## Still marked fix or drop", ""] + [f"- **{r['variant']}** [{r['verdict']}]: {r['feedback']}" for r in bad] + [""]
+        L += ["## Still marked fix or drop", ""] + [f"- **{tg(r)}** [{r['verdict']}]: {r['feedback']}" for r in bad] + [""]
     L += ["## Steps", "", "| time | step | result |", "|---|---|---|"]
     L += [f"| {s['time']} | {s['step']} | {s['result'].replace('|', '/')} |" for s in st.get("steps", [])]
     sp = st.get("spent", [])
@@ -742,10 +794,11 @@ def main(argv):
         ch = Chapter(wt, slug)
         step, info = decide(ch, load(f"{ch.auto}/state.json") or {})
         print(step, json.dumps(info if not isinstance(info, list) or not info or not isinstance(info[0], dict)
-                                else [x.get("variant") for x in info], ensure_ascii=False)[:600])
+                                else [tg(x) for x in info], ensure_ascii=False)[:600])
         return
     rounds = int(argv[argv.index("--rounds") + 1]) if "--rounds" in argv else 3
-    sys.exit(0 if run(slug, rounds) in ("ready", "needs decision") else 1)
+    sets = int(argv[argv.index("--sets") + 1]) if "--sets" in argv else None
+    sys.exit(0 if run(slug, rounds, sets) in ("ready", "needs decision") else 1)
 
 
 if __name__ == "__main__":

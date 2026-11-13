@@ -66,6 +66,12 @@ For each question `./qf.sh figures <slug>` lists:
    in 1. Your tool stays in `figures-lab.js`: the reviewer promotes it after reading your review; until then the
    loader holds back the questions that use it, so make it well.
 
+## More questions: sets
+A chapter's first questions are set 1 (one per variant). Set k adds one more question per variant on the same map:
+`./qf.sh prompt level <slug> <L> --set k` lists the earlier questions of each variant; you write
+`drafts/<L>-s<k>.json` and `./qf.sh check level <slug> <L> --set k` checks it like any level and refuses a question too
+close to an earlier one (a reworded copy, or the same numbers). Never edit an earlier set's drafts unless a fix names them.
+
 ## Step 8: blind solve (a different session)
 The blind session solves `blind/BLIND.md` without seeing the keys, and `blind check` compares. A disagreement means
 the question is ambiguous, wrong, or the solver slipped: open the question in a writing session and fix the
