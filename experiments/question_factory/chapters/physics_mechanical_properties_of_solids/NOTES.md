@@ -43,3 +43,9 @@ Unattended decisions: used new applications, materials, measurements and error p
 All 23 `check level ... --set 2` commands pass. All 49 solution-page specifications pass. Inspected the 12 figures at 360/720 px and fixed a graph tick/caption overlap. Existing small captions in `shear_slab`/`beam_bending` and the `vertical_circle` point-label contact remain documented in `auto/set2_figure_review/REVIEW.md`. The repetition check initially counted matching-list labels as identical numerical data; the revised matching scenario includes an actual measured pillar compression.
 
 `figures` reports **0 questions waiting**; `finalize` reports **98 items, 0 fail after shuffling**. Hash comparisons confirm the map, all set-1 drafts/items and every set-1 bank question are unchanged (`auto/set2_preservation.json`). No unresolved content issue is known; independent blind solving remains. No git, blind pack, factory render or export was run.
+
+## Reviewer fix — B3.2-s2 — 2026-11-13
+
+Replaced B3.2's figure with an existing `lab_setup` schematic showing distinct masses (tray m₁ = 1.5 kg, object m₂ = 2.5 kg), distinct lengths (L₁ = 1.10 m, L₂ = 0.70 m), and the given areas. Removed the stray diameter note. Statement, options, key, solution and numerical plan are unchanged. Inspected the final drawing at 360/720 px; the unmodified figkit harness reports zero problems with its bundled fonts explicitly loaded. Evidence: `auto/B3.2-s2-fix/`.
+
+`check level physics_mechanical_properties_of_solids B3 --set 2`: 3/3 pass. `finalize physics_mechanical_properties_of_solids`: 98 items, 0 fail after shuffling. Nothing remains for this fix; no new factory issue. No git, blind pack, factory render or export was run.
