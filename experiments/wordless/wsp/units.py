@@ -81,7 +81,7 @@ def si_unit_str(u, declared=None):
     d = dims(u)
     if not d:
         return ""
-    if "[temperature]" in str(d) and len(d) == 1:
+    if d == dims(UREG.kelvin):                  # a temperature (not "per kelvin": K^-1 also has one dimension)
         return "K"
     if declared and not is_offset(declared) and abs((1 * u).to_base_units().magnitude - 1) < 1e-12:
         return declared.strip()
