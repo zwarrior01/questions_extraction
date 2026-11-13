@@ -1,0 +1,106 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_solids-B1.3",
+ "subject": "physics",
+ "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "aF",
+   "symbol": "\\delta F/F",
+   "value": "0.01",
+   "unit": "",
+   "role": "given",
+   "quote": "0.010"
+  },
+  {
+   "id": "aL",
+   "symbol": "\\delta L/L",
+   "value": "0.002",
+   "unit": "",
+   "role": "given",
+   "quote": "0.0020"
+  },
+  {
+   "id": "ad",
+   "symbol": "\\delta d/d",
+   "value": "0.005",
+   "unit": "",
+   "role": "given",
+   "quote": "0.0050"
+  },
+  {
+   "id": "r1",
+   "symbol": "r_1",
+   "value": "0.16",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.160 mm"
+  },
+  {
+   "id": "r2",
+   "symbol": "r_2",
+   "value": "0.66",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.660 mm"
+  },
+  {
+   "id": "u",
+   "symbol": "\\delta r",
+   "value": "0.005",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.0050 mm"
+  },
+  {
+   "id": "ax",
+   "symbol": "\\delta x/x",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "aY",
+   "symbol": "\\delta Y/Y",
+   "unit": "",
+   "role": "find",
+   "quote": "maximum fractional uncertainty in Young’s modulus"
+  }
+ ],
+ "steps": [
+  {
+   "find": "ax",
+   "equation": "ax=2*u/(r2-r1)",
+   "law": "uncertainty in a difference"
+  },
+  {
+   "find": "aY",
+   "equation": "aY=aF+aL+2*ad+ax",
+   "law": "maximum fractional uncertainty"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.032",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "0.042",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "0.037",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "0.0246",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "aY"
+}

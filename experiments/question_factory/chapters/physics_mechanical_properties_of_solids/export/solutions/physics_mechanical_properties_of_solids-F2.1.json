@@ -1,0 +1,105 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Beam sag ratio after changing span, breadth and depth",
+  "chip": "Physics · Mechanical Properties of Solids · Beam Deflection, Buckling, and I-Sections",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Beam Deflection, Buckling, and I-Sections"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A rectangular beam is simply supported at its ends and carries a load at its centre. In a second design, made from the same material and carrying the same central load, the span is 0.75 times, the breadth is 1.5 times and the vertical depth is 2.0 times the corresponding values in the first design. Assume small bending and neglect self-weight and buckling. What is the ratio of the central sag of the second design to that of the first?"
+  ],
+  "options": [
+   {
+    "text": "0.0625",
+    "why_wrong": "This treats the span dependence as linear rather than cubic."
+   },
+   {
+    "text": "0.0791",
+    "why_wrong": "Increasing breadth reduces sag; it does not increase it."
+   },
+   {
+    "text": "0.141",
+    "why_wrong": "This treats the depth dependence as linear rather than cubic."
+   },
+   {
+    "text": "0.0352"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "beam_bending",
+   "params": {
+    "W": 500,
+    "l": 1.2,
+    "b": 0.05,
+    "d": 0.08,
+    "Y": 200,
+    "values": false
+   }
+  }
+ },
+ "ask": "Find the sag ratio second/first.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Use central sag proportional to span cubed and inversely proportional to breadth times depth cubed.",
+       "Let r denote the requested ratio."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$r = \\frac{l^{3}}{b d^{3}}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "sag ratio second/first = 0.0352."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use central sag proportional to span cubed and inversely proportional to breadth times depth cubed.",
+ "mistake": "Treating depth as a linear dependence.",
+ "remember": "Increasing depth suppresses sag much more strongly than the same factor in breadth.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-F2.1",
+  "variant": "F2.1",
+  "role": "anchor"
+ }
+}

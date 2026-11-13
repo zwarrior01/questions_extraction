@@ -1,0 +1,124 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Young modulus from a calibrated stress-strain graph",
+  "chip": "Physics · Mechanical Properties of Solids · Stress-Strain Testing and the Elastic Region",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Stress-Strain Testing and the Elastic Region"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The graph shows tensile stress against longitudinal strain for a material in its linear elastic range. The marked end of the straight line has strain 2.0 × 10⁻³ and stress 3.0 × 10⁸ Pa. What is the Young’s modulus?"
+  ],
+  "options": [
+   {
+    "text": "3 × 10¹¹ Pa",
+    "why_wrong": "A slope is not twice the stress-to-strain ratio."
+   },
+   {
+    "text": "7.5 × 10¹⁰ Pa",
+    "why_wrong": "This incorrectly introduces a triangular-area factor into a slope calculation."
+   },
+   {
+    "text": "1.5 × 10⁸ Pa",
+    "why_wrong": "Ignoring the factor 10⁻³ on the strain scale makes the modulus a thousand times too small."
+   },
+   {
+    "text": "1.5 × 10¹¹ Pa"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "stress_strain",
+   "params": {
+    "curve": "points",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "straight": 1,
+    "x": {
+     "label": "ε (10⁻³)",
+     "max": 2.5,
+     "ticks": 1,
+     "scale": 0.001
+    },
+    "y": {
+     "label": "σ (10⁸ Pa)",
+     "max": 4,
+     "ticks": 1,
+     "scale": 100000000.0
+    },
+    "at": 2,
+    "grid": true
+   }
+  }
+ },
+ "ask": "Find the Young’s modulus.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The slope is stress divided by dimensionless strain; restore both axis scale factors."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\sigma = Y \\epsilon$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Young’s modulus = 1.5 × 10¹¹ Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The slope is stress divided by dimensionless strain; restore both axis scale factors.",
+ "mistake": "Ignoring axis scale factors.",
+ "remember": "A stress–strain slope has the units of stress.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-C1.1",
+  "variant": "C1.1",
+  "role": "anchor"
+ }
+}

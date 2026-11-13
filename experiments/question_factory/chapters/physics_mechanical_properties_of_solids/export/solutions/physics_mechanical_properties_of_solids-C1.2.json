@@ -1,0 +1,144 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Rank stiffness and strength separately from two curves",
+  "chip": "Physics · Mechanical Properties of Solids · Stress-Strain Testing and the Elastic Region",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Stress-Strain Testing and the Elastic Region"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The two tensile stress–strain curves are drawn on common axes with the same scales. The ends of the curves represent fracture. Which comparison of the initial Young’s modulus Y and ultimate tensile stress σᵤ is correct?"
+  ],
+  "options": [
+   {
+    "text": "P has larger Y and larger σᵤ",
+    "why_wrong": "The steeper initial slope of P does not give P the higher peak stress."
+   },
+   {
+    "text": "Q has larger Y and larger σᵤ",
+    "why_wrong": "Q reaches the higher peak but has the smaller initial slope."
+   },
+   {
+    "text": "Q has larger Y; P has larger σᵤ",
+    "why_wrong": "Both the slope and peak comparisons are reversed."
+   },
+   {
+    "text": "P has larger Y; Q has larger σᵤ"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "stress_strain",
+   "params": {
+    "curve": "points",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5.6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3.5,
+      5
+     ]
+    ],
+    "straight": 1,
+    "name": "P",
+    "also": {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "straight": 1,
+     "name": "Q"
+    },
+    "x": {
+     "label": "Strain",
+     "max": 7
+    },
+    "y": {
+     "label": "Stress",
+     "max": 8
+    }
+   }
+  }
+ },
+ "ask": "Determine the requested quantity or correct description.",
+ "steps": [
+  {
+   "title": "Compare initial slopes",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The initial straight part of P is steeper, so P has the larger Young’s modulus."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare maximum stresses",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The peak stress on Q is higher. Thus P has larger Y; Q has larger σᵤ."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Read stiffness from the initial slope and strength from the maximum vertical coordinate.",
+ "mistake": "Equating steepness with ultimate strength.",
+ "remember": "Stiffness and ultimate strength are independent comparisons.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-C1.2",
+  "variant": "C1.2",
+  "role": "read"
+ }
+}

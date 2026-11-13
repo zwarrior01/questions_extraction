@@ -1,0 +1,116 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Intermediate and bottom loads give unequal segment tensions",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Two identical light steel wires are joined vertically end to end, with the top fixed. Each wire has natural length 0.90 m, diameter 1.0 mm and Young’s modulus 2.0 × 10¹¹ Pa. A 3.0 kg mass hangs at their junction and a 5.0 kg mass at the bottom. Take g = 10 m s⁻² and assume linear elasticity. What is the total extension of the two wires?"
+  ],
+  "options": [
+   {
+    "text": "0.745 mm"
+   },
+   {
+    "text": "0.458 mm",
+    "why_wrong": "This includes the upper extension but omits the lower extension."
+   },
+   {
+    "text": "0.917 mm",
+    "why_wrong": "Giving the lower wire both weights overestimates its tension."
+   },
+   {
+    "text": "0.573 mm",
+    "why_wrong": "Giving both segments only the bottom weight misses the junction load on the upper segment."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "hanging_wires",
+   "params": {
+    "wires": [
+     {
+      "L": 0.9,
+      "d_mm": 1,
+      "material": "steel",
+      "name": "Upper",
+      "m": 3
+     },
+     {
+      "L": 0.9,
+      "d_mm": 1,
+      "material": "steel",
+      "name": "Lower",
+      "m": 5
+     }
+    ],
+    "g": 10
+   }
+  }
+ },
+ "ask": "Find the total extension.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The upper wire supports both masses, whereas the lower supports only the bottom mass."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$A = \\frac{\\pi d^{2}}{4}$",
+       "$x = \\frac{L g m_2 + L g \\left(m_1 + m_2\\right)}{A Y}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "total extension = 0.745 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The upper wire supports both masses, whereas the lower supports only the bottom mass.",
+ "mistake": "Giving every segment the bottom load only.",
+ "remember": "Find each segment’s tension before using its extension formula.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-B3.2",
+  "variant": "B3.2",
+  "role": "challenge"
+ }
+}
