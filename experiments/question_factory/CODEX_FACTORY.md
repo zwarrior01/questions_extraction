@@ -52,7 +52,9 @@ syllabus and SOURCES.md.
 - Figures: a tool's name and params (`./qf.sh tool list`, then `./qf.sh tool <name>` for its params). The figure
   shows the situation with the given values or symbols, never the answer, never the outcome asked about. When no
   tool can draw it faithfully: `"figure": {"needs_tool": "<what to draw>"}` and a stem complete in words.
-- When the options ARE objects (four columns, three wires), a figure draws each one, named by option number.
+- When the options ARE objects (four columns, three wires), a figure draws each one, named by option number
+  `(1)`-`(4)`. Such options (and Assertion-Reason's four standard ones) are never shuffled, so put the correct
+  option where you choose, not always first.
 
 ## Step 5: figures that no tool draws yet
 For each question `./qf.sh figures <slug>` lists:
