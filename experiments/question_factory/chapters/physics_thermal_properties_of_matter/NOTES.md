@@ -1,0 +1,42 @@
+# Thermal Properties of Matter — authoring notes
+
+## Completed work and decisions
+
+- Read CODEX_FACTORY.md completely, then FIGKIT.md (and its review checklist). Started the chapter from its initial unstarted state and completed factory steps 1–6. No git command, blind pack, render or export was run.
+- Used all six owner-provided reference sources and PROFILE.md. This chapter has NCERT textbook passages, tables and exercises; those passages, the supplied references and standard Class XI physics underpin the questions. No outside web collection was needed because the supplied references already cover the examined kinds.
+- Final map: five models, 20 levels, 80 variants, one authored MCQ per variant. The larger-than-typical map preserves separate practice for the breadth of the 322 reference questions: tape corrections, anisotropy, constrained composites, gas heat capacities, recoil energy, phase endpoints, series/parallel conduction, radial transport, shields and cooling approximations.
+- Every one of the 322 numbered questions is assigned exactly once in reference_map and the corresponding variant refs list. The five unnumbered model-guide summaries have separate model-overview assignments, giving 327 reference-map entries. The owner grouping input is null; the guide's five model headings supply the organization.
+- All 13 substantive subtopics are covered. The introductory motivation is explicitly excused, with its actual heat/temperature/transport concepts covered in the substantive subtopics.
+- Authored 80 four-option single-correct MCQs, including source forms originally supplied as integer answers. There are 36 numerical plans, five graph items, one assertion–reason and two statement items. Median stem length is 32 words, versus the source profile's 31. Difficulty spans 1–5, including composite constraints, inelastic collision energy, variable conduction, ice growth, radiation shields and exact radiative cooling.
+- All numerical keys and rounded numerical options are checked by the factory's equation solver. Original numerical data and wording were used. Every item has a worked solution and explanations for all three distractors.
+- Five figures reuse the existing graph tool: scale calibration, heating slopes, phase-change heating, blackbody spectra and logarithmic cooling. No lab figure tool or promotion is needed. The graph figures contain the supplied situation/data, without computed answers. No separate figure rendering was run, as instructed.
+- Retained write_drafts.py and additional_items.py as chapter-local authoring helpers. The JSON drafts and pattern tree are the factory inputs. The helpers evaluate declared equations with SymPy to format original options; qf independently validates the submitted plans.
+
+## Source uncertainties and corrections
+
+- Reference extracts are coverage evidence rather than reliable answer keys. Several contain date substitutions for fractions, missing graphs and truncated stems. JEE Main 31 is nearly unreadable and provisionally assigned to staged heating by its position and surviving fragments. JEE Main 32 is placed with gas path heat capacities because its surviving options concern adiabatic heat capacity. The original sheets would be needed to establish their exact intended forms.
+- The guide's single bimetal radius formula omits essential layer-thickness and elastic assumptions. The authored question tests the robust bending direction, rather than treating that formula as universal.
+- The supplied concentric-black-shell answer neglects radiation returned to the maintained inner shell. D3.4 explicitly balances that return and the outer surface's radiation: θ⁴ = a²T⁴/(a² + b²). The simplified θ = T√(a/b) is not used as an exact result.
+- The phase-diagram passage prints an erroneous water triple-point pressure (6.11 × 10⁻³ Pa). No item uses that value. The questions use the coexistence properties, not this transcription error.
+- Entropy and gas path heat capacity occur in the supplied NEET/Aakash/Main references but overlap adjacent thermodynamics content. The entropy item supplies ΔS = Q_rev/T explicitly; its remaining calculation is latent heat. The gas item distinguishes molar, mass-specific and path heat capacities using standard Class XI relations.
+- Exact logarithmic cooling and the mean-temperature approximation are separate variants. E2.4 explicitly requests the approximation, avoiding ambiguous competing interpretations of reference cooling-time answers.
+- Initial temperatures of an ice–pellet collision specify phase readiness rather than entering the numerical latent-energy calculation; an UNUSED_GIVEN warning on that temperature is expected and physically harmless.
+
+## Factory issues
+
+- With unit_mode as_given, products/ratios involving Celsius quantities can crash the checker with Pint OffsetUnitCalculusError. Normal SI mode handles Celsius inputs correctly, but a Celsius-valued find then crashes during answer conversion: factor_badge receives None (TypeError in experiments/wordless/wsp/solve.py). No solver or factory files were changed. The authored thermometry/mixing questions request absolute kelvin temperatures, and the successive-interval cooling question requests temperature excess in kelvin. Their ordinary physical equations and SI plans pass the existing checks.
+- The existing blackbody figure tool prints T₂ > T₁ even with values:false. It would disclose a temperature-ordering answer. The spectral item instead uses the documented general graph tool with blackbody-shaped Planck curves and P/Q labels, with no temperature-order annotation.
+- The thermal laws are mostly absent from the wordless solver's laws/physics.json catalogue, producing informational LAW_NEW warnings. The equations still receive unit, solve, back-substitution and answer-option checks. The catalogue was left untouched as required.
+- This environment provides python3, not an unqualified python executable.
+
+## Final verification
+
+Completed on 2026-11-13:
+
+- `./qf.sh check map physics_thermal_properties_of_matter`: 0 problems; 80 variants, 327 reference entries.
+- `./qf.sh check level physics_thermal_properties_of_matter all`: all 20 levels pass, 4/4 items per level (80/80 total).
+- `./qf.sh figures physics_thermal_properties_of_matter`: 0 questions wait for a drawing.
+- `./qf.sh finalize physics_thermal_properties_of_matter`: 80 items; 0 fail after shuffling. Final key distribution: 22, 23, 16, 19 across positions 1–4.
+- Additional chapter audit confirmed reference-map/variant-ref agreement, unique assignment of every reference, matching map/item nature and difficulty, and exactly one anchor per level.
+
+No authoring or validation step remains within the requested scope. Blind solving, rendering and export are left for the starting program.

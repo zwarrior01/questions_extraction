@@ -1,0 +1,472 @@
+{
+ "level": "A5",
+ "set": 1,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A5.1",
+   "set": 1,
+   "tag": "A5.1",
+   "item": {
+    "variant": "A5.1",
+    "question": "A 6.0 × 10⁻⁴ m³ flask is filled to its brim. Liquid and flask volume expansion coefficients are 9.0 × 10⁻⁴ K⁻¹ and 3.0 × 10⁻⁵ K⁻¹. For a 25 K rise, the first-order overflow volume is",
+    "options": [
+     "4.5 × 10⁻⁷ m³",
+     "1.31 × 10⁻⁵ m³",
+     "1.35 × 10⁻⁵ m³",
+     "1.39 × 10⁻⁵ m³"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Subtract the extra flask capacity from the liquid expansion.",
+     "ΔV_over = V₀(β_liquid − β_flask)ΔT.",
+     "The overflow volume is 1.31 × 10⁻⁵ m³."
+    ],
+    "distractors": {
+     "1": "This is the increase in flask capacity, not the overflow.",
+     "3": "The flask capacity also increases.",
+     "4": "Vessel expansion reduces overflow rather than increasing it."
+    },
+    "chunk_ids": [
+     "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+     "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+     "a5edab93-24ac-419d-9431-d786353dbc54",
+     "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+     "92669091-28ab-47fe-b0dd-2ef394d041fe",
+     "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+     "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+     "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.1",
+     "subject": "physics",
+     "question": "A 6.0 × 10⁻⁴ m³ flask is filled to its brim. Liquid and flask volume expansion coefficients are 9.0 × 10⁻⁴ K⁻¹ and 3.0 × 10⁻⁵ K⁻¹. For a 25 K rise, the first-order overflow volume is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "vol",
+       "symbol": "vol",
+       "value": "0.0006",
+       "unit": "m^3",
+       "quote": "6.0 × 10⁻⁴ m³",
+       "role": "given"
+      },
+      {
+       "id": "bl",
+       "symbol": "bl",
+       "value": "0.0009",
+       "unit": "K^-1",
+       "quote": "9.0 × 10⁻⁴ K⁻¹",
+       "role": "given"
+      },
+      {
+       "id": "bv",
+       "symbol": "bv",
+       "value": "3e-05",
+       "unit": "K^-1",
+       "quote": "3.0 × 10⁻⁵ K⁻¹",
+       "role": "given"
+      },
+      {
+       "id": "rise",
+       "symbol": "rise",
+       "value": "25",
+       "unit": "K",
+       "quote": "25 K",
+       "role": "given"
+      },
+      {
+       "id": "overflow",
+       "symbol": "overflow",
+       "unit": "m^3",
+       "role": "find",
+       "quote": "For a 25 K rise, the first-order overflow volume is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "overflow",
+       "equation": "overflow=vol*(bl-bv)*rise",
+       "law": "apparent expansion"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "4.5e-7",
+       "unit": "m^3"
+      },
+      {
+       "label": "b",
+       "value": "1.31e-5",
+       "unit": "m^3"
+      },
+      {
+       "label": "c",
+       "value": "1.35e-5",
+       "unit": "m^3"
+      },
+      {
+       "label": "d",
+       "value": "1.39e-5",
+       "unit": "m^3"
+      }
+     ],
+     "answer_for_options": "overflow"
+    },
+    "solution": {
+     "title": "Apparent overflow",
+     "ask": "Determine the requested apparent overflow.",
+     "plan": "Subtract the extra flask capacity from the liquid expansion.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "Subtract the extra flask capacity from the liquid expansion."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "ΔV_over = V₀(β_liquid − β_flask)ΔT."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "The overflow volume is 1.31 × 10⁻⁵ m³."
+       ]
+      }
+     ],
+     "mistake": "The flask capacity also increases.",
+     "remember": "Apparent expansion is liquid expansion relative to the vessel."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "overflow": {
+      "value": 1.305e-05,
+      "unit": "m^3",
+      "tex": "1.31\\times10^{-5}",
+      "part": null,
+      "symbol": "overflow"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (overflow)",
+      "message": "'apparent expansion' (overflow=vol*(bl-bv)*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.2",
+   "set": 1,
+   "tag": "A5.2",
+   "item": {
+    "variant": "A5.2",
+    "question": "A vessel is partly filled with a liquid. Its empty volume stays constant over a small temperature rise. If βₗ and βᵥ are the liquid and vessel volume coefficients, what initial filled fraction is required?",
+    "options": [
+     "βᵥ/βₗ",
+     "βₗ/βᵥ",
+     "1 − βᵥ/βₗ",
+     "1 − βₗ/βᵥ"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The empty volume equals vessel capacity minus liquid volume.",
+     "Constant empty volume requires βᵥVᵥ = βₗVₗ.",
+     "Hence the filled fraction Vₗ/Vᵥ = βᵥ/βₗ."
+    ],
+    "distractors": {
+     "2": "This reverses the ratio of the two expansion rates.",
+     "3": "This is the empty fraction, not the filled fraction.",
+     "4": "This reverses the ratio and then subtracts it from unity."
+    },
+    "chunk_ids": [
+     "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+     "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+     "a5edab93-24ac-419d-9431-d786353dbc54",
+     "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+     "92669091-28ab-47fe-b0dd-2ef394d041fe",
+     "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+     "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+     "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Constant empty volume",
+     "ask": "Determine the requested constant empty volume.",
+     "plan": "The empty volume equals vessel capacity minus liquid volume.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "The empty volume equals vessel capacity minus liquid volume."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "Constant empty volume requires βᵥVᵥ = βₗVₗ."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "Hence the filled fraction Vₗ/Vᵥ = βᵥ/βₗ."
+       ]
+      }
+     ],
+     "mistake": "This reverses the ratio of the two expansion rates.",
+     "remember": "Match the absolute volume changes when empty volume stays constant."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A5.3",
+   "set": 1,
+   "tag": "A5.3",
+   "item": {
+    "variant": "A5.3",
+    "question": "Assertion (A): A fixed mass of water contracts when warmed from 1 °C to 3 °C. Reason (R): Water’s density increases as its temperature approaches 4 °C from below.",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A",
+     "Both A and R are true but R is not the correct explanation of A",
+     "A is true but R is false",
+     "A is false but R is true"
+    ],
+    "answer": 1,
+    "nature": "assertion_reason",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Water has maximum density near 4 °C.",
+     "Between 1 °C and 3 °C, density increases, so V = m/ρ decreases.",
+     "Both statements are true, and the density increase explains the contraction."
+    ],
+    "distractors": {
+     "2": "The density increase directly explains the contraction.",
+     "3": "Water density increases over this interval.",
+     "4": "A fixed mass contracts when its density increases."
+    },
+    "chunk_ids": [
+     "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+     "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+     "a5edab93-24ac-419d-9431-d786353dbc54",
+     "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+     "92669091-28ab-47fe-b0dd-2ef394d041fe",
+     "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+     "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+     "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Water anomaly",
+     "ask": "Determine the requested water anomaly.",
+     "plan": "Water has maximum density near 4 °C.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "Water has maximum density near 4 °C."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "Between 1 °C and 3 °C, density increases, so V = m/ρ decreases."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "Both statements are true, and the density increase explains the contraction."
+       ]
+      }
+     ],
+     "mistake": "The density increase directly explains the volume decrease.",
+     "remember": "Water below 4 °C contracts on warming toward 4 °C."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A5.4",
+   "set": 1,
+   "tag": "A5.4",
+   "item": {
+    "variant": "A5.4",
+    "question": "A liquid has apparent volume expansion coefficients 4.6 × 10⁻⁴ K⁻¹ in vessel P and 4.9 × 10⁻⁴ K⁻¹ in vessel Q. If α_P = 2.0 × 10⁻⁵ K⁻¹, then α_Q is",
+    "options": [
+     "2 × 10⁻⁵ K⁻¹",
+     "3.33 × 10⁻⁶ K⁻¹",
+     "1 × 10⁻⁵ K⁻¹",
+     "3 × 10⁻⁵ K⁻¹"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For an isotropic vessel, the liquid’s real coefficient is β_app + 3α_vessel.",
+     "Equate the real liquid coefficients in the two vessels.",
+     "The linear expansion coefficient of Q is 1 × 10⁻⁵ K⁻¹."
+    ],
+    "distractors": {
+     "1": "Different apparent coefficients require different vessel coefficients.",
+     "2": "The conversion from volume to linear coefficient is made once.",
+     "4": "The vessel’s volume expansion coefficient is three times its linear coefficient."
+    },
+    "chunk_ids": [
+     "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+     "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+     "a5edab93-24ac-419d-9431-d786353dbc54",
+     "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+     "92669091-28ab-47fe-b0dd-2ef394d041fe",
+     "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+     "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+     "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.4",
+     "subject": "physics",
+     "question": "A liquid has apparent volume expansion coefficients 4.6 × 10⁻⁴ K⁻¹ in vessel P and 4.9 × 10⁻⁴ K⁻¹ in vessel Q. If α_P = 2.0 × 10⁻⁵ K⁻¹, then α_Q is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "bp",
+       "symbol": "bp",
+       "value": "0.00046",
+       "unit": "K^-1",
+       "quote": "4.6 × 10⁻⁴ K⁻¹",
+       "role": "given"
+      },
+      {
+       "id": "bq",
+       "symbol": "bq",
+       "value": "0.00049",
+       "unit": "K^-1",
+       "quote": "4.9 × 10⁻⁴ K⁻¹",
+       "role": "given"
+      },
+      {
+       "id": "ap",
+       "symbol": "ap",
+       "value": "2e-05",
+       "unit": "K^-1",
+       "quote": "2.0 × 10⁻⁵ K⁻¹",
+       "role": "given"
+      },
+      {
+       "id": "aq",
+       "symbol": "aq",
+       "unit": "K^-1",
+       "role": "find",
+       "quote": "0 × 10⁻⁵ K⁻¹, then α_Q is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "aq",
+       "equation": "bp+3*ap=bq+3*aq",
+       "law": "apparent expansion"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2e-5",
+       "unit": "K^-1"
+      },
+      {
+       "label": "b",
+       "value": "3.33e-6",
+       "unit": "K^-1"
+      },
+      {
+       "label": "c",
+       "value": "1e-5",
+       "unit": "K^-1"
+      },
+      {
+       "label": "d",
+       "value": "3e-5",
+       "unit": "K^-1"
+      }
+     ],
+     "answer_for_options": "aq"
+    },
+    "solution": {
+     "title": "Two apparent coefficients",
+     "ask": "Determine the requested two apparent coefficients.",
+     "plan": "For an isotropic vessel, the liquid’s real coefficient is β_app + 3α_vessel.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "For an isotropic vessel, the liquid’s real coefficient is β_app + 3α_vessel."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "Equate the real liquid coefficients in the two vessels."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "The linear expansion coefficient of Q is 1 × 10⁻⁵ K⁻¹."
+       ]
+      }
+     ],
+     "mistake": "The vessel’s volume expansion coefficient is three times its linear coefficient.",
+     "remember": "The same liquid has the same real expansion coefficient in both vessels."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "aq": {
+      "value": 1e-05,
+      "unit": "K^-1",
+      "tex": "1\\times10^{-5}",
+      "part": null,
+      "symbol": "aq"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (aq)",
+      "message": "'apparent expansion' (bp+3*ap=bq+3*aq) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

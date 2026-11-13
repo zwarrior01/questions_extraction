@@ -1,0 +1,424 @@
+{
+  "items": [
+    {
+      "variant": "A4.1",
+      "question": "A steel rod of cross-section 2.5 × 10⁻⁵ m² is held at fixed length and heated by 30 K. Take Y = 2.0 × 10¹¹ Pa and α = 1.2 × 10⁻⁵ K⁻¹. The compressive force is",
+      "options": [
+        "5400 N",
+        "1800 N",
+        "900 N",
+        "3600 N"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The elastic contraction must cancel the free thermal expansion.",
+        "Compressive stress = YαΔT and force = AYαΔT.",
+        "The compressive force is 1800 N."
+      ],
+      "distractors": {
+        "1": "The axial strain uses α, not the volume coefficient 3α.",
+        "3": "A factor one-half belongs to elastic energy, not force.",
+        "4": "The mechanical strain need only cancel the free thermal strain once."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-A4.1",
+        "subject": "physics",
+        "question": "A steel rod of cross-section 2.5 × 10⁻⁵ m² is held at fixed length and heated by 30 K. Take Y = 2.0 × 10¹¹ Pa and α = 1.2 × 10⁻⁵ K⁻¹. The compressive force is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "area",
+            "symbol": "area",
+            "value": "2.5e-05",
+            "unit": "m^2",
+            "quote": "2.5 × 10⁻⁵ m²",
+            "role": "given"
+          },
+          {
+            "id": "rise",
+            "symbol": "rise",
+            "value": "30",
+            "unit": "K",
+            "quote": "30 K",
+            "role": "given"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "200000000000.0",
+            "unit": "Pa",
+            "quote": "2.0 × 10¹¹ Pa",
+            "role": "given"
+          },
+          {
+            "id": "alpha",
+            "symbol": "alpha",
+            "value": "1.2e-05",
+            "unit": "K^-1",
+            "quote": "1.2 × 10⁻⁵ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "force",
+            "symbol": "force",
+            "unit": "N",
+            "role": "find",
+            "quote": "The compressive force is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "force",
+            "equation": "force=Y*area*alpha*rise",
+            "law": "thermal stress"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "5400",
+            "unit": "N"
+          },
+          {
+            "label": "b",
+            "value": "1800",
+            "unit": "N"
+          },
+          {
+            "label": "c",
+            "value": "900",
+            "unit": "N"
+          },
+          {
+            "label": "d",
+            "value": "3600",
+            "unit": "N"
+          }
+        ],
+        "answer_for_options": "force"
+      },
+      "solution": {
+        "title": "Thermal force",
+        "ask": "Determine the requested thermal force.",
+        "plan": "The elastic contraction must cancel the free thermal expansion.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "The elastic contraction must cancel the free thermal expansion."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Compressive stress = YαΔT and force = AYαΔT."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The compressive force is 1800 N."
+            ]
+          }
+        ],
+        "mistake": "A factor one-half belongs to elastic energy, not force.",
+        "remember": "A rigid constraint turns free thermal strain into elastic stress."
+      }
+    },
+    {
+      "variant": "A4.2",
+      "question": "Equal-area rods of length 0.60 m each are joined between rigid walls; buckling is prevented. Their (Y, α) values are (2.0 × 10¹¹ Pa, 1.0 × 10⁻⁵ K⁻¹) and (1.0 × 10¹¹ Pa, 2.4 × 10⁻⁵ K⁻¹). After heating by 40 K, the compressive stress is",
+      "options": [
+        "9.07 × 10⁷ Pa",
+        "4.53 × 10⁷ Pa",
+        "1.81 × 10⁸ Pa",
+        "1.36 × 10⁸ Pa"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Equal areas and axial equilibrium give a common compressive stress σ.",
+        "Zero total extension requires ΔT(α₁L₁ + α₂L₂) = σ(L₁/Y₁ + L₂/Y₂).",
+        "Solving the compatibility equation gives 9.07 × 10⁷ Pa."
+      ],
+      "distractors": {
+        "2": "Each rod contributes free expansion; omitting one underestimates the stress.",
+        "3": "The total elastic compliance is the sum, not half the sum.",
+        "4": "An arithmetic mean of moduli is not the series stiffness."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-A4.2",
+        "subject": "physics",
+        "question": "Equal-area rods of length 0.60 m each are joined between rigid walls; buckling is prevented. Their (Y, α) values are (2.0 × 10¹¹ Pa, 1.0 × 10⁻⁵ K⁻¹) and (1.0 × 10¹¹ Pa, 2.4 × 10⁻⁵ K⁻¹). After heating by 40 K, the compressive stress is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "length",
+            "symbol": "length",
+            "value": "0.6",
+            "unit": "m",
+            "quote": "0.60 m",
+            "role": "given"
+          },
+          {
+            "id": "Y1",
+            "symbol": "Y1",
+            "value": "200000000000.0",
+            "unit": "Pa",
+            "quote": "2.0 × 10¹¹ Pa",
+            "role": "given"
+          },
+          {
+            "id": "a1",
+            "symbol": "a1",
+            "value": "1e-05",
+            "unit": "K^-1",
+            "quote": "1.0 × 10⁻⁵ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "Y2",
+            "symbol": "Y2",
+            "value": "100000000000.0",
+            "unit": "Pa",
+            "quote": "1.0 × 10¹¹ Pa",
+            "role": "given"
+          },
+          {
+            "id": "a2",
+            "symbol": "a2",
+            "value": "2.4e-05",
+            "unit": "K^-1",
+            "quote": "2.4 × 10⁻⁵ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "rise",
+            "symbol": "rise",
+            "value": "40",
+            "unit": "K",
+            "quote": "40 K",
+            "role": "given"
+          },
+          {
+            "id": "stress",
+            "symbol": "stress",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "After heating by 40 K, the compressive stress is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "stress",
+            "equation": "stress*(length/Y1+length/Y2)=rise*(a1*length+a2*length)",
+            "law": "strain compatibility"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "9.07e7",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "4.53e7",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "1.81e8",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "1.36e8",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "stress"
+      },
+      "solution": {
+        "title": "Composite constraints",
+        "ask": "Determine the requested composite constraints.",
+        "plan": "Equal areas and axial equilibrium give a common compressive stress σ.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Equal areas and axial equilibrium give a common compressive stress σ."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Zero total extension requires ΔT(α₁L₁ + α₂L₂) = σ(L₁/Y₁ + L₂/Y₂)."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "Solving the compatibility equation gives 9.07 × 10⁷ Pa."
+            ]
+          }
+        ],
+        "mistake": "Each rod contributes free expansion; omitting one underestimates the stress.",
+        "remember": "In a series composite, add free expansions and elastic compliances."
+      }
+    },
+    {
+      "variant": "A4.3",
+      "question": "A uniform elastic rod is heated while its length is held fixed. If the temperature rise is doubled, with Y and α unchanged and buckling prevented, how does its elastic strain energy change?",
+      "options": [
+        "It becomes twice as large",
+        "It remains unchanged",
+        "It becomes eight times as large",
+        "It becomes four times as large"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The constraint produces mechanical strain of magnitude αΔT.",
+        "Elastic energy density is ½Y(αΔT)².",
+        "Doubling ΔT makes the stored elastic energy four times as large."
+      ],
+      "distractors": {
+        "1": "Elastic energy is quadratic in strain.",
+        "2": "Zero net length change does not mean zero mechanical strain.",
+        "3": "The rod volume is effectively constant here; no cubic factor appears."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Thermal elastic energy",
+        "ask": "Determine the requested thermal elastic energy.",
+        "plan": "The constraint produces mechanical strain of magnitude αΔT.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "The constraint produces mechanical strain of magnitude αΔT."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Elastic energy density is ½Y(αΔT)²."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "Doubling ΔT makes the stored elastic energy four times as large."
+            ]
+          }
+        ],
+        "mistake": "Elastic energy is quadratic in strain.",
+        "remember": "Separate mechanical strain from the net observed length change."
+      }
+    },
+    {
+      "variant": "A4.4",
+      "question": "A uniform rod rests freely on a frictionless surface and is heated uniformly. Which claim about the rod is incorrect?",
+      "options": [
+        "It can expand without an axial constraint force",
+        "Its Young’s modulus may depend on temperature",
+        "Its expansion necessarily produces axial compressive stress",
+        "Its length generally changes"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Uniform free expansion needs no axial reaction force.",
+        "Thermal stress appears when a constraint opposes the free thermal strain.",
+        "The claim that expansion necessarily produces axial compressive stress is incorrect."
+      ],
+      "distractors": {
+        "1": "A frictionless support permits unconstrained axial expansion.",
+        "2": "Elastic moduli are material properties that may vary with temperature.",
+        "4": "A freely heated rod generally increases in length."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Free expansion and modulus",
+        "ask": "Determine the requested free expansion and modulus.",
+        "plan": "Uniform free expansion needs no axial reaction force.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Uniform free expansion needs no axial reaction force."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Thermal stress appears when a constraint opposes the free thermal strain."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The claim that expansion necessarily produces axial compressive stress is incorrect."
+            ]
+          }
+        ],
+        "mistake": "A freely heated rod generally increases in length.",
+        "remember": "Free thermal expansion alone does not require axial stress."
+      }
+    }
+  ]
+}

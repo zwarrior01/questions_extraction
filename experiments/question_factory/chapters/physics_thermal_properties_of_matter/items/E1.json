@@ -1,0 +1,497 @@
+{
+ "level": "E1",
+ "set": 1,
+ "model": "E",
+ "items": [
+  {
+   "variant": "E1.1",
+   "set": 1,
+   "tag": "E1.1",
+   "item": {
+    "variant": "E1.1",
+    "question": "Two blackbody stars have radii in the ratio 3:2. Their peak wavelengths are 600 nm and 400 nm respectively. The ratio of the first star’s total luminosity to the second’s is",
+    "options": [
+     "1",
+     "0.444",
+     "11.4",
+     "0.198"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Use Wien’s law to convert the peak-wavelength ratio into the inverse temperature ratio.",
+     "Luminosity scales as R²T⁴.",
+     "The luminosity ratio is 0.444."
+    ],
+    "distractors": {
+     "1": "The total emitted power uses the fourth power of temperature.",
+     "3": "Wien’s law makes temperature inversely proportional to peak wavelength.",
+     "4": "This omits the emitting-area ratio."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E1.1",
+     "subject": "physics",
+     "question": "Two blackbody stars have radii in the ratio 3:2. Their peak wavelengths are 600 nm and 400 nm respectively. The ratio of the first star’s total luminosity to the second’s is",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "rf",
+       "symbol": "rf",
+       "value": "1.5",
+       "unit": "",
+       "quote": "3:2",
+       "role": "given"
+      },
+      {
+       "id": "lam1",
+       "symbol": "lam1",
+       "value": "600",
+       "unit": "nm",
+       "quote": "600 nm",
+       "role": "given"
+      },
+      {
+       "id": "lam2",
+       "symbol": "lam2",
+       "value": "400",
+       "unit": "nm",
+       "quote": "400 nm",
+       "role": "given"
+      },
+      {
+       "id": "ratio",
+       "symbol": "ratio",
+       "unit": "",
+       "role": "find",
+       "quote": "The ratio of the first star’s total luminosity to the second’s is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ratio",
+       "equation": "ratio=rf^2*(lam2/lam1)^4",
+       "law": "Wien and Stefan-Boltzmann laws"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.444",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "11.4",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.198",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "ratio"
+    },
+    "solution": {
+     "title": "Wien scaling",
+     "ask": "Determine the requested wien scaling.",
+     "plan": "Use Wien’s law to convert the peak-wavelength ratio into the inverse temperature ratio.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "Use Wien’s law to convert the peak-wavelength ratio into the inverse temperature ratio."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "Luminosity scales as R²T⁴."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "The luminosity ratio is 0.444."
+       ]
+      }
+     ],
+     "mistake": "Wien’s law makes temperature inversely proportional to peak wavelength.",
+     "remember": "A spectral peak determines temperature, while total luminosity also depends on area."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 0.4444444444444444,
+      "unit": "",
+      "tex": "0.444",
+      "part": null,
+      "symbol": "ratio"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'Wien and Stefan-Boltzmann laws' (ratio=rf^2*(lam2/lam1)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E1.2",
+   "set": 1,
+   "tag": "E1.2",
+   "item": {
+    "variant": "E1.2",
+    "question": "The entire spectral emissive-power curve of a black body is integrated over wavelength. If its absolute temperature is tripled, how does this integral change?",
+    "options": [
+     "It becomes eighty-one times as large",
+     "It becomes three times as large",
+     "It becomes nine times as large",
+     "It becomes two hundred forty-three times as large"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "The spectral integral is the total emitted power per unit area.",
+     "Stefan–Boltzmann law makes it proportional to T⁴.",
+     "Tripling temperature multiplies the integral by 3⁴, or eighty-one."
+    ],
+    "distractors": {
+     "2": "A linear change does not describe integrated blackbody emission.",
+     "3": "A squared law omits two temperature factors.",
+     "4": "The fifth power describes spectral peak height, not the area under the whole curve."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Area and peak",
+     "ask": "Determine the requested area and peak.",
+     "plan": "The spectral integral is the total emitted power per unit area.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "The spectral integral is the total emitted power per unit area."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "Stefan–Boltzmann law makes it proportional to T⁴."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "Tripling temperature multiplies the integral by 3⁴, or eighty-one."
+       ]
+      }
+     ],
+     "mistake": "A linear change does not describe integrated blackbody emission.",
+     "remember": "Distinguish spectral peak height from integrated emissive power."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E1.3",
+   "set": 1,
+   "tag": "E1.3",
+   "item": {
+    "variant": "E1.3",
+    "question": "The figure shows blackbody spectra P and Q on a common vertical scale. Which temperature ordering follows from their peak wavelengths?",
+    "options": [
+     "T_P < T_Q",
+     "T_P = T_Q",
+     "The ordering depends on their radii",
+     "T_P > T_Q"
+    ],
+    "answer": 4,
+    "nature": "graph",
+    "difficulty": 2,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "Wavelength / μm",
+       "min": 0,
+       "max": 2.5,
+       "ticks": 0.5
+      },
+      "y": {
+       "label": "Spectral power / arb. units",
+       "min": 0,
+       "max": 18,
+       "ticks": 3
+      },
+      "items": [
+       {
+        "id": "P",
+        "type": "curve",
+        "fn": "100/(x^5*(exp(8/(3*x))-1))",
+        "from": 0.06,
+        "to": 2.5,
+        "color": "a"
+       },
+       {
+        "id": "Q",
+        "type": "curve",
+        "fn": "100/(x^5*(exp(4/x)-1))",
+        "from": 0.06,
+        "to": 2.5,
+        "color": "v"
+       },
+       {
+        "id": "labelP",
+        "type": "text",
+        "at": [
+         0.72,
+         16
+        ],
+        "text": "P"
+       },
+       {
+        "id": "labelQ",
+        "type": "text",
+        "at": [
+         1.02,
+         2.8
+        ],
+        "text": "Q"
+       }
+      ]
+     },
+     "caption": "Given data"
+    },
+    "explanation": [
+     "Wien’s displacement law gives λ_peak T = constant.",
+     "The smaller peak wavelength therefore corresponds to the higher temperature.",
+     "Thus T_P > T_Q."
+    ],
+    "distractors": {
+     "1": "Peak wavelength varies inversely with temperature.",
+     "2": "Equal temperatures would give equal peak wavelengths.",
+     "3": "Blackbody peak wavelength depends on temperature, not radius."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Peak comparison",
+     "ask": "Determine the requested peak comparison.",
+     "plan": "Wien’s displacement law gives λ_peak T = constant.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "Wien’s displacement law gives λ_peak T = constant."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "The smaller peak wavelength therefore corresponds to the higher temperature."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "Thus T_P > T_Q."
+       ]
+      }
+     ],
+     "mistake": "Peak wavelength varies inversely with temperature.",
+     "remember": "Read temperature from peak position, not object size."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E1.4",
+   "set": 1,
+   "tag": "E1.4",
+   "item": {
+    "variant": "E1.4",
+    "question": "A black body has a peak emission wavelength of 720 nm at 4000 K. If its temperature rises to 6000 K, its new peak wavelength is",
+    "options": [
+     "720 nm",
+     "240 nm",
+     "480 nm",
+     "1080 nm"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The product of peak wavelength and absolute temperature is constant.",
+     "λ₂ = λ₁T₁/T₂.",
+     "The new peak wavelength is 480 nm."
+    ],
+    "distractors": {
+     "1": "The peak moves when temperature changes.",
+     "2": "Wien’s law uses the stated temperature ratio without another factor two.",
+     "4": "Peak wavelength decreases rather than increases with temperature."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E1.4",
+     "subject": "physics",
+     "question": "A black body has a peak emission wavelength of 720 nm at 4000 K. If its temperature rises to 6000 K, its new peak wavelength is",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "lam1",
+       "symbol": "lam1",
+       "value": "720",
+       "unit": "nm",
+       "quote": "720 nm",
+       "role": "given"
+      },
+      {
+       "id": "t1",
+       "symbol": "t1",
+       "value": "4000",
+       "unit": "K",
+       "quote": "4000 K",
+       "role": "given"
+      },
+      {
+       "id": "t2",
+       "symbol": "t2",
+       "value": "6000",
+       "unit": "K",
+       "quote": "6000 K",
+       "role": "given"
+      },
+      {
+       "id": "lam2",
+       "symbol": "lam2",
+       "unit": "nm",
+       "role": "find",
+       "quote": "If its temperature rises to 6000 K, its new peak wavelength is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "lam2",
+       "equation": "lam2*t2=lam1*t1",
+       "law": "Wien displacement law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "720",
+       "unit": "nm"
+      },
+      {
+       "label": "b",
+       "value": "240",
+       "unit": "nm"
+      },
+      {
+       "label": "c",
+       "value": "480",
+       "unit": "nm"
+      },
+      {
+       "label": "d",
+       "value": "1080",
+       "unit": "nm"
+      }
+     ],
+     "answer_for_options": "lam2"
+    },
+    "solution": {
+     "title": "Wien wavelength ratio",
+     "ask": "Determine the requested wien wavelength ratio.",
+     "plan": "The product of peak wavelength and absolute temperature is constant.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "The product of peak wavelength and absolute temperature is constant."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "λ₂ = λ₁T₁/T₂."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "The new peak wavelength is 480 nm."
+       ]
+      }
+     ],
+     "mistake": "Peak wavelength decreases rather than increases with temperature.",
+     "remember": "Hotter black bodies peak at shorter wavelengths."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "lam2": {
+      "value": 480.0,
+      "unit": "nm",
+      "tex": "480",
+      "part": null,
+      "symbol": "lam2"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (lam2)",
+      "message": "'Wien displacement law' (lam2*t2=lam1*t1) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

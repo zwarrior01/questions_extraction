@@ -1,0 +1,571 @@
+{
+  "items": [
+    {
+      "variant": "B2.1",
+      "question": "A 1.2 kW heater transfers 70% of its electrical energy to 0.75 kg of water. With c = 4.2 × 10³ J kg⁻¹ K⁻¹, the time for a 48 K rise is",
+      "options": [
+        "360 s",
+        "180 s",
+        "126 s",
+        "88.2 s"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Useful heating power is ηP.",
+        "Set ηPt = mcΔT and solve for t.",
+        "The heating time is 180 s."
+      ],
+      "distractors": {
+        "1": "The stated water mass already accounts for all the heated water.",
+        "3": "Ignoring losses treats all electrical power as useful heat.",
+        "4": "Multiplying by efficiency instead of dividing predicts faster heating with poorer efficiency."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "c896c6c9-643d-47b0-bcbf-6d9109fd5d35",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95",
+        "6b8d9963-f3de-4c6b-8b8d-3cce87643230",
+        "04b6c19a-a1ba-4e95-b8bb-a458acfb3b9e",
+        "8e09575b-6ba1-439e-be6f-713ab986009f",
+        "61d76227-43af-486a-9386-37a353d32482"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-B2.1",
+        "subject": "physics",
+        "question": "A 1.2 kW heater transfers 70% of its electrical energy to 0.75 kg of water. With c = 4.2 × 10³ J kg⁻¹ K⁻¹, the time for a 48 K rise is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "power",
+            "symbol": "power",
+            "value": "1.2",
+            "unit": "kW",
+            "quote": "1.2 kW",
+            "role": "given"
+          },
+          {
+            "id": "eff",
+            "symbol": "eff",
+            "value": "70",
+            "unit": "%",
+            "quote": "70%",
+            "role": "given"
+          },
+          {
+            "id": "mass",
+            "symbol": "mass",
+            "value": "0.75",
+            "unit": "kg",
+            "quote": "0.75 kg",
+            "role": "given"
+          },
+          {
+            "id": "cw",
+            "symbol": "cw",
+            "value": "4200",
+            "unit": "J kg^-1 K^-1",
+            "quote": "4.2 × 10³ J kg⁻¹ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "rise",
+            "symbol": "rise",
+            "value": "48",
+            "unit": "K",
+            "quote": "48 K",
+            "role": "given"
+          },
+          {
+            "id": "time",
+            "symbol": "time",
+            "unit": "s",
+            "role": "find",
+            "quote": "2 × 10³ J kg⁻¹ K⁻¹, the time for a 48 K rise is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "time",
+            "equation": "eff*power*time=mass*cw*rise",
+            "law": "energy balance"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "360",
+            "unit": "s"
+          },
+          {
+            "label": "b",
+            "value": "180",
+            "unit": "s"
+          },
+          {
+            "label": "c",
+            "value": "126",
+            "unit": "s"
+          },
+          {
+            "label": "d",
+            "value": "88.2",
+            "unit": "s"
+          }
+        ],
+        "answer_for_options": "time"
+      },
+      "solution": {
+        "title": "Heating efficiency and flow",
+        "ask": "Determine the requested heating efficiency and flow.",
+        "plan": "Useful heating power is ηP.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Useful heating power is ηP."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Set ηPt = mcΔT and solve for t."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The heating time is 180 s."
+            ]
+          }
+        ],
+        "mistake": "Ignoring losses treats all electrical power as useful heat.",
+        "remember": "Efficiency reduces the heating power available to the sample."
+      }
+    },
+    {
+      "variant": "B2.2",
+      "question": "A 0.020 kg pellet at 300 K stops in a target at 500 m s⁻¹. It retains 40% of its kinetic energy as heat. With melting point 600 K, c = 130 J kg⁻¹ K⁻¹ and L = 2.5 × 10⁴ J kg⁻¹, the melted mass is",
+      "options": [
+        "0.0088 kg",
+        "0.0044 kg",
+        "0.02 kg",
+        "0.015 kg"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Find the retained kinetic energy, then heat the entire pellet to its melting point.",
+        "Only the remaining energy supplies latent heat: ηmv²/2 = mc(T_m − T_i) + m_melt L.",
+        "The melted mass is 0.0088 kg."
+      ],
+      "distractors": {
+        "2": "The retained energy is already the useful fraction; it should not be halved again.",
+        "3": "Heating the pellet to its melting point consumes energy, leaving too little to melt it all.",
+        "4": "This assumes a melted fraction without subtracting the sensible-heating requirement."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "c896c6c9-643d-47b0-bcbf-6d9109fd5d35",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95",
+        "6b8d9963-f3de-4c6b-8b8d-3cce87643230",
+        "04b6c19a-a1ba-4e95-b8bb-a458acfb3b9e",
+        "8e09575b-6ba1-439e-be6f-713ab986009f",
+        "61d76227-43af-486a-9386-37a353d32482"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-B2.2",
+        "subject": "physics",
+        "question": "A 0.020 kg pellet at 300 K stops in a target at 500 m s⁻¹. It retains 40% of its kinetic energy as heat. With melting point 600 K, c = 130 J kg⁻¹ K⁻¹ and L = 2.5 × 10⁴ J kg⁻¹, the melted mass is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "mass",
+            "symbol": "mass",
+            "value": "0.02",
+            "unit": "kg",
+            "quote": "0.020 kg",
+            "role": "given"
+          },
+          {
+            "id": "initial",
+            "symbol": "initial",
+            "value": "300",
+            "unit": "K",
+            "quote": "300 K",
+            "role": "given"
+          },
+          {
+            "id": "speed",
+            "symbol": "speed",
+            "value": "500",
+            "unit": "m s^-1",
+            "quote": "500 m s⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "eff",
+            "symbol": "eff",
+            "value": "40",
+            "unit": "%",
+            "quote": "40%",
+            "role": "given"
+          },
+          {
+            "id": "mp",
+            "symbol": "mp",
+            "value": "600",
+            "unit": "K",
+            "quote": "600 K",
+            "role": "given"
+          },
+          {
+            "id": "cp",
+            "symbol": "cp",
+            "value": "130",
+            "unit": "J kg^-1 K^-1",
+            "quote": "130 J kg⁻¹ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "latent",
+            "symbol": "latent",
+            "value": "25000.0",
+            "unit": "J kg^-1",
+            "quote": "2.5 × 10⁴ J kg⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "heat",
+            "symbol": "heat",
+            "unit": "J",
+            "role": "intermediate"
+          },
+          {
+            "id": "melt",
+            "symbol": "melt",
+            "unit": "kg",
+            "role": "find",
+            "quote": "5 × 10⁴ J kg⁻¹, the melted mass is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "heat",
+            "equation": "heat=eff*mass*speed^2/2",
+            "law": "kinetic energy conversion"
+          },
+          {
+            "find": "melt",
+            "equation": "heat=mass*cp*(mp-initial)+melt*latent",
+            "law": "heating and fusion"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.0088",
+            "unit": "kg"
+          },
+          {
+            "label": "b",
+            "value": "0.0044",
+            "unit": "kg"
+          },
+          {
+            "label": "c",
+            "value": "0.02",
+            "unit": "kg"
+          },
+          {
+            "label": "d",
+            "value": "0.015",
+            "unit": "kg"
+          }
+        ],
+        "answer_for_options": "melt"
+      },
+      "solution": {
+        "title": "Impact and melting",
+        "ask": "Determine the requested impact and melting.",
+        "plan": "Find the retained kinetic energy, then heat the entire pellet to its melting point.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Find the retained kinetic energy, then heat the entire pellet to its melting point."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Only the remaining energy supplies latent heat: ηmv²/2 = mc(T_m − T_i) + m_melt L."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The melted mass is 0.0088 kg."
+            ]
+          }
+        ],
+        "mistake": "The retained energy is already the useful fraction; it should not be halved again.",
+        "remember": "Subtract sensible heating before assigning the remaining energy to fusion."
+      }
+    },
+    {
+      "variant": "B2.3",
+      "question": "An immersion heater supplies constant power P to a liquid in a room at T₀. Heat escapes at rate h(T − T₀). With constant heat capacity and no boiling, the limiting liquid temperature is",
+      "options": [
+        "T₀ + h/P",
+        "T₀ + P/(mc)",
+        "T₀ − P/h",
+        "T₀ + P/h"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "At the limiting temperature, the internal energy stops increasing.",
+        "Input power balances the loss: P = h(T − T₀).",
+        "The limiting temperature is T₀ + P/h."
+      ],
+      "distractors": {
+        "1": "The units of h/P are inverse temperature.",
+        "2": "P/(mc) is a temperature rate, not a temperature rise.",
+        "3": "A positive heater power raises the steady temperature above the surroundings."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "c896c6c9-643d-47b0-bcbf-6d9109fd5d35",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95",
+        "6b8d9963-f3de-4c6b-8b8d-3cce87643230",
+        "04b6c19a-a1ba-4e95-b8bb-a458acfb3b9e",
+        "8e09575b-6ba1-439e-be6f-713ab986009f",
+        "61d76227-43af-486a-9386-37a353d32482"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Heating against losses",
+        "ask": "Determine the requested heating against losses.",
+        "plan": "At the limiting temperature, the internal energy stops increasing.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "At the limiting temperature, the internal energy stops increasing."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Input power balances the loss: P = h(T − T₀)."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The limiting temperature is T₀ + P/h."
+            ]
+          }
+        ],
+        "mistake": "The units of h/P are inverse temperature.",
+        "remember": "Steady temperature balances powers; heat capacity sets the approach time."
+      }
+    },
+    {
+      "variant": "B2.4",
+      "question": "A 0.010 kg pellet at 0 °C embeds in 0.990 kg ice at 0 °C on a frictionless floor. Its initial speed is 100 m s⁻¹. Half the lost kinetic energy melts ice. With L = 3.3 × 10⁵ J kg⁻¹, the melted ice mass is",
+      "options": [
+        "3.75 × 10⁻⁵ kg",
+        "7.5 × 10⁻⁴ kg",
+        "7.5 × 10⁻⁵ kg",
+        "1.5 × 10⁻⁴ kg"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 5,
+      "figure": null,
+      "explanation": [
+        "Momentum conservation determines the final speed of the combined system.",
+        "Subtract final translational kinetic energy from the initial kinetic energy.",
+        "Half of this loss supplies latent heat; the melted ice mass is 7.5 × 10⁻⁵ kg."
+      ],
+      "distractors": {
+        "1": "The useful fraction has already been applied once.",
+        "2": "This is a power-of-ten error in converting latent energy into mass.",
+        "4": "Only half of the dissipated energy is assigned to melting."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "c896c6c9-643d-47b0-bcbf-6d9109fd5d35",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95",
+        "6b8d9963-f3de-4c6b-8b8d-3cce87643230",
+        "04b6c19a-a1ba-4e95-b8bb-a458acfb3b9e",
+        "8e09575b-6ba1-439e-be6f-713ab986009f",
+        "61d76227-43af-486a-9386-37a353d32482"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-B2.4",
+        "subject": "physics",
+        "question": "A 0.010 kg pellet at 0 °C embeds in 0.990 kg ice at 0 °C on a frictionless floor. Its initial speed is 100 m s⁻¹. Half the lost kinetic energy melts ice. With L = 3.3 × 10⁵ J kg⁻¹, the melted ice mass is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "m",
+            "symbol": "m",
+            "value": "0.01",
+            "unit": "kg",
+            "quote": "0.010 kg",
+            "role": "given"
+          },
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "0.99",
+            "unit": "kg",
+            "quote": "0.990 kg",
+            "role": "given"
+          },
+          {
+            "id": "zero",
+            "symbol": "zero",
+            "value": "0",
+            "unit": "°C",
+            "quote": "0 °C",
+            "role": "given"
+          },
+          {
+            "id": "u",
+            "symbol": "u",
+            "value": "100",
+            "unit": "m s^-1",
+            "quote": "100 m s⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "fraction",
+            "symbol": "fraction",
+            "value": "0.5",
+            "unit": "",
+            "quote": "Half",
+            "role": "given"
+          },
+          {
+            "id": "latent",
+            "symbol": "latent",
+            "value": "330000.0",
+            "unit": "J kg^-1",
+            "quote": "3.3 × 10⁵ J kg⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "m s^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "lost",
+            "symbol": "lost",
+            "unit": "J",
+            "role": "intermediate"
+          },
+          {
+            "id": "melt",
+            "symbol": "melt",
+            "unit": "kg",
+            "role": "find",
+            "quote": "3 × 10⁵ J kg⁻¹, the melted ice mass is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "v",
+            "equation": "(m+M)*v=m*u",
+            "law": "momentum conservation"
+          },
+          {
+            "find": "lost",
+            "equation": "lost=m*u^2/2-(m+M)*v^2/2",
+            "law": "kinetic energy loss"
+          },
+          {
+            "find": "melt",
+            "equation": "melt*latent=fraction*lost",
+            "law": "fusion"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3.75e-5",
+            "unit": "kg"
+          },
+          {
+            "label": "b",
+            "value": "7.5e-4",
+            "unit": "kg"
+          },
+          {
+            "label": "c",
+            "value": "7.5e-5",
+            "unit": "kg"
+          },
+          {
+            "label": "d",
+            "value": "1.5e-4",
+            "unit": "kg"
+          }
+        ],
+        "answer_for_options": "melt"
+      },
+      "solution": {
+        "title": "Collision heat after recoil",
+        "ask": "Determine the requested collision heat after recoil.",
+        "plan": "Momentum conservation determines the final speed of the combined system.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Momentum conservation determines the final speed of the combined system."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Subtract final translational kinetic energy from the initial kinetic energy."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "Half of this loss supplies latent heat; the melted ice mass is 7.5 × 10⁻⁵ kg."
+            ]
+          }
+        ],
+        "mistake": "Only half of the dissipated energy is assigned to melting.",
+        "remember": "Only dissipated kinetic energy becomes available for heating in an inelastic collision."
+      }
+    }
+  ]
+}

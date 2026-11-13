@@ -1,0 +1,360 @@
+{
+  "items": [
+    {
+      "variant": "B1.1",
+      "question": "A 0.24 kg calorimeter has specific heat 350 J kg⁻¹ K⁻¹. If water has specific heat 4.2 × 10³ J kg⁻¹ K⁻¹, the water equivalent of the calorimeter is",
+      "options": [
+        "0.002 kg",
+        "0.02 kg",
+        "0.2 kg",
+        "0.24 kg"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Water equivalent means the water mass with the same heat capacity.",
+        "Wc_water = m_cal c_cal.",
+        "The water equivalent is 0.02 kg."
+      ],
+      "distractors": {
+        "1": "This underestimates the calorimeter heat capacity by a factor ten.",
+        "3": "This is a factor-ten error in matching heat capacities.",
+        "4": "Equal mass does not imply equal heat capacity for different materials."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-B1.1",
+        "subject": "physics",
+        "question": "A 0.24 kg calorimeter has specific heat 350 J kg⁻¹ K⁻¹. If water has specific heat 4.2 × 10³ J kg⁻¹ K⁻¹, the water equivalent of the calorimeter is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "mass",
+            "symbol": "mass",
+            "value": "0.24",
+            "unit": "kg",
+            "quote": "0.24 kg",
+            "role": "given"
+          },
+          {
+            "id": "cc",
+            "symbol": "cc",
+            "value": "350",
+            "unit": "J kg^-1 K^-1",
+            "quote": "350 J kg⁻¹ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "cw",
+            "symbol": "cw",
+            "value": "4200",
+            "unit": "J kg^-1 K^-1",
+            "quote": "4.2 × 10³ J kg⁻¹ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "we",
+            "symbol": "we",
+            "unit": "kg",
+            "role": "find",
+            "quote": "2 × 10³ J kg⁻¹ K⁻¹, the water equivalent of the calorimeter is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "we",
+            "equation": "we*cw=mass*cc",
+            "law": "water equivalent"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.002",
+            "unit": "kg"
+          },
+          {
+            "label": "b",
+            "value": "0.02",
+            "unit": "kg"
+          },
+          {
+            "label": "c",
+            "value": "0.2",
+            "unit": "kg"
+          },
+          {
+            "label": "d",
+            "value": "0.24",
+            "unit": "kg"
+          }
+        ],
+        "answer_for_options": "we"
+      },
+      "solution": {
+        "title": "Heat capacity and water equivalent",
+        "ask": "Determine the requested heat capacity and water equivalent.",
+        "plan": "Water equivalent means the water mass with the same heat capacity.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Water equivalent means the water mass with the same heat capacity."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Wc_water = m_cal c_cal."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The water equivalent is 0.02 kg."
+            ]
+          }
+        ],
+        "mistake": "This is a factor-ten error in matching heat capacities.",
+        "remember": "Equal water equivalents represent equal heat capacities."
+      }
+    },
+    {
+      "variant": "B1.2",
+      "question": "Equal masses of P and Q receive equal constant heating powers without losses. Their temperature rises are plotted against time. What does the graph imply about their specific heats?",
+      "options": [
+        "c_Q = 2c_P",
+        "c_P = 2c_Q",
+        "c_P = c_Q",
+        "c_Q = 4c_P"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "t / s",
+            "min": 0,
+            "max": 12,
+            "ticks": 2
+          },
+          "y": {
+            "label": "ΔT / K",
+            "min": 0,
+            "max": 24,
+            "ticks": 4
+          },
+          "items": [
+            {
+              "id": "P",
+              "type": "line",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                10,
+                20
+              ],
+              "label": "P",
+              "color": "a"
+            },
+            {
+              "id": "Q",
+              "type": "line",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                10,
+                10
+              ],
+              "label": "Q",
+              "color": "v"
+            }
+          ]
+        },
+        "caption": "Given data"
+      },
+      "explanation": [
+        "For fixed power, dT/dt = P/(mc).",
+        "The graph shows that P warms twice as rapidly as Q.",
+        "With equal masses and powers, c_Q = 2c_P."
+      ],
+      "distractors": {
+        "2": "The larger slope corresponds to the smaller specific heat.",
+        "3": "Different slopes at equal mass and power exclude equal specific heats.",
+        "4": "The specific heat ratio is inverse to the slope ratio, without squaring."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Heating graph",
+        "ask": "Determine the requested heating graph.",
+        "plan": "For fixed power, dT/dt = P/(mc).",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "For fixed power, dT/dt = P/(mc)."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "The graph shows that P warms twice as rapidly as Q."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "With equal masses and powers, c_Q = 2c_P."
+            ]
+          }
+        ],
+        "mistake": "The larger slope corresponds to the smaller specific heat.",
+        "remember": "At equal mass and power, heating slope is inversely proportional to specific heat."
+      }
+    },
+    {
+      "variant": "B1.3",
+      "question": "Two equal masses of the same solid at T₁ and T₂ (T₂ > T₁) are placed in thermal contact in insulation. Its specific heat increases continuously with temperature. Relative to (T₁ + T₂)/2, the equilibrium temperature is",
+      "options": [
+        "Lower",
+        "Equal",
+        "Undetermined even if the heat capacity stays positive",
+        "Higher"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Conservation equates integrals of mc(T)dT on the two sides of equilibrium.",
+        "At the arithmetic mean, the hotter half-interval releases more energy than the colder half-interval absorbs.",
+        "The balance therefore occurs at a temperature higher than the arithmetic mean."
+      ],
+      "distractors": {
+        "1": "This would correspond to specific heat decreasing with temperature.",
+        "2": "The arithmetic mean requires constant specific heat for equal masses.",
+        "3": "Positive increasing specific heat fixes the direction of the inequality."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Variable specific heat",
+        "ask": "Determine the requested variable specific heat.",
+        "plan": "Conservation equates integrals of mc(T)dT on the two sides of equilibrium.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Conservation equates integrals of mc(T)dT on the two sides of equilibrium."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "At the arithmetic mean, the hotter half-interval releases more energy than the colder half-interval absorbs."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The balance therefore occurs at a temperature higher than the arithmetic mean."
+            ]
+          }
+        ],
+        "mistake": "This would correspond to specific heat decreasing with temperature.",
+        "remember": "When c grows with temperature, the hotter part carries greater thermal weight."
+      }
+    },
+    {
+      "variant": "B1.4",
+      "question": "For an ideal gas: I. Molar C_p − C_v = R. II. Along an adiabatic path with changing temperature, heat capacity δQ/dT is zero. III. Specific heat per kilogram equals molar heat capacity multiplied by molar mass. Which statements are correct?",
+      "options": [
+        "I and III only",
+        "I, II and III",
+        "I and II only",
+        "II and III only"
+      ],
+      "answer": 3,
+      "nature": "statements",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Mayer’s relation makes the difference of molar heat capacities equal to R.",
+        "Along an adiabatic path, δQ = 0; for nonzero dT this gives path heat capacity zero.",
+        "Specific heat per kilogram is molar heat capacity divided by molar mass, so III is false.",
+        "I and II only are correct."
+      ],
+      "distractors": {
+        "1": "The adiabatic statement is also correct, while the mass-conversion statement is false.",
+        "2": "The mass-conversion statement is false.",
+        "4": "Multiplying by molar mass does not convert a molar quantity to a quantity per kilogram."
+      },
+      "chunk_ids": [
+        "d76f1468-b71e-4ef1-8d10-05e05dd3aacf",
+        "4e9e60db-fe50-4c50-95a5-ac976b9fdeda",
+        "30ca762f-75a9-4d59-a9e5-353797819d7b",
+        "ed493143-bd7e-4bd0-a392-a2986101dd95"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Gas heat capacities",
+        "ask": "Determine the requested gas heat capacities.",
+        "plan": "Mayer’s relation makes the difference of molar heat capacities equal to R.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Mayer’s relation makes the difference of molar heat capacities equal to R."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Along an adiabatic path, δQ = 0; for nonzero dT this gives path heat capacity zero."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "Specific heat per kilogram is molar heat capacity divided by molar mass, so III is false."
+            ]
+          },
+          {
+            "title": "Step 4",
+            "lines": [
+              "I and II only are correct."
+            ]
+          }
+        ],
+        "mistake": "Multiplying by molar mass does not convert a molar quantity to a quantity per kilogram.",
+        "remember": "Heat capacity depends on the process; distinguish molar and mass-based units."
+      }
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "items": [
+    {
+      "variant": "A1.1",
+      "question": "A linear thermometer reads −12 at the ice point and 148 at the steam point. Its reading in a bath is 52. What is the bath temperature in K?",
+      "options": [
+        "40 K",
+        "313 K",
+        "325 K",
+        "333 K"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Compare fractions of the interval between the two fixed points.",
+        "(T − 273.15)/(373.15 − 273.15) = (52 + 12)/(148 + 12).",
+        "The bath temperature is 313 K."
+      ],
+      "distractors": {
+        "1": "This is the Celsius reading, not the requested absolute temperature.",
+        "3": "Adding 273.15 directly to the faulty reading treats it as a Celsius reading.",
+        "4": "This uses the complementary fraction of the calibration interval."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-A1.1",
+        "subject": "physics",
+        "question": "A linear thermometer reads −12 at the ice point and 148 at the steam point. Its reading in a bath is 52. What is the bath temperature in K?",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "lo",
+            "symbol": "lo",
+            "value": "-12",
+            "unit": "",
+            "quote": "−12",
+            "role": "given"
+          },
+          {
+            "id": "hi",
+            "symbol": "hi",
+            "value": "148",
+            "unit": "",
+            "quote": "148",
+            "role": "given"
+          },
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "52",
+            "unit": "",
+            "quote": "52",
+            "role": "given"
+          },
+          {
+            "id": "tlo",
+            "symbol": "tlo",
+            "value": "273.15",
+            "unit": "K",
+            "role": "constant"
+          },
+          {
+            "id": "thi",
+            "symbol": "thi",
+            "value": "373.15",
+            "unit": "K",
+            "role": "constant"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "unit": "K",
+            "role": "find",
+            "quote": "What is the bath temperature in K?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "T",
+            "equation": "(T-tlo)/(thi-tlo)=(r-lo)/(hi-lo)",
+            "law": "linear calibration"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "40",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "313",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "325",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "333",
+            "unit": "K"
+          }
+        ],
+        "answer_for_options": "T"
+      },
+      "solution": {
+        "title": "Linear calibration",
+        "ask": "Determine the requested linear calibration.",
+        "plan": "Compare fractions of the interval between the two fixed points.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Compare fractions of the interval between the two fixed points."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "(T − 273.15)/(373.15 − 273.15) = (52 + 12)/(148 + 12)."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The bath temperature is 313 K."
+            ]
+          }
+        ],
+        "mistake": "Adding 273.15 directly to the faulty reading treats it as a Celsius reading.",
+        "remember": "Calibrate the origin and the interval size separately."
+      }
+    },
+    {
+      "variant": "A1.2",
+      "question": "The graph shows calibration points of a linear temperature scale X against Celsius temperature. Which description correctly converts a temperature rise from Celsius degrees to X divisions?",
+      "options": [
+        "Multiply the rise by 2",
+        "Divide the rise by 2",
+        "Add 20 to the rise",
+        "Multiply by 2 and then add 20"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 2,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "θ / °C",
+            "min": 0,
+            "max": 50,
+            "ticks": 10
+          },
+          "y": {
+            "label": "X / divisions",
+            "min": 0,
+            "max": 120,
+            "ticks": 20
+          },
+          "items": [
+            {
+              "id": "calibration",
+              "type": "line",
+              "from": [
+                0,
+                20
+              ],
+              "to": [
+                40,
+                100
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "p",
+              "type": "point",
+              "at": [
+                0,
+                20
+              ]
+            },
+            {
+              "id": "q",
+              "type": "point",
+              "at": [
+                40,
+                100
+              ]
+            }
+          ]
+        },
+        "caption": "Given data"
+      },
+      "explanation": [
+        "Use the slope between the two calibration points.",
+        "The slope is (100 − 20)/(40 − 0) = 2 divisions per Celsius degree.",
+        "An interval has no zero offset: multiply the rise by 2."
+      ],
+      "distractors": {
+        "2": "This uses the reciprocal slope.",
+        "3": "The intercept affects readings, not temperature differences.",
+        "4": "Adding the intercept twice counts the origin in a temperature difference."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Temperature intervals and graph",
+        "ask": "Determine the requested temperature intervals and graph.",
+        "plan": "Use the slope between the two calibration points.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Use the slope between the two calibration points."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "The slope is (100 − 20)/(40 − 0) = 2 divisions per Celsius degree."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "An interval has no zero offset: multiply the rise by 2."
+            ]
+          }
+        ],
+        "mistake": "This uses the reciprocal slope.",
+        "remember": "Scale offsets cancel when taking differences."
+      }
+    },
+    {
+      "variant": "A1.3",
+      "question": "A fixed amount of dilute gas is sealed in a rigid bulb. Its pressure is plotted against Celsius temperature and extrapolated. Which conclusion about the straight line is correct?",
+      "options": [
+        "It passes through the Celsius origin",
+        "Its slope is independent of the gas amount",
+        "Its pressure becomes negative in a physically attainable equilibrium state",
+        "Its temperature-axis intercept is absolute zero"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "At fixed amount and volume, the ideal-gas equation gives P = nRT/V.",
+        "Absolute temperature vanishes at −273.15 °C in the extrapolated ideal relation.",
+        "The temperature-axis intercept is absolute zero."
+      ],
+      "distractors": {
+        "1": "At 0 °C the absolute temperature and the pressure are positive.",
+        "2": "The slope nR/V depends on the amount and volume.",
+        "3": "The extrapolation does not establish physically attainable negative absolute temperatures."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Gas thermometer and heat",
+        "ask": "Determine the requested gas thermometer and heat.",
+        "plan": "At fixed amount and volume, the ideal-gas equation gives P = nRT/V.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "At fixed amount and volume, the ideal-gas equation gives P = nRT/V."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Absolute temperature vanishes at −273.15 °C in the extrapolated ideal relation."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The temperature-axis intercept is absolute zero."
+            ]
+          }
+        ],
+        "mistake": "At 0 °C the absolute temperature and the pressure are positive.",
+        "remember": "Use absolute temperature in the ideal-gas equation."
+      }
+    },
+    {
+      "variant": "A1.4",
+      "question": "A small metal bead and a large water bath have reached thermal equilibrium. Which statement must be true, regardless of their masses and materials?",
+      "options": [
+        "They contain equal amounts of heat",
+        "Their specific heat capacities are equal",
+        "Their temperatures are equal",
+        "Their internal energies are equal"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "Thermal equilibrium means no net heat transfer caused by a temperature difference.",
+        "The criterion is equal temperature; total energy and heat capacity depend on material and amount.",
+        "Their temperatures are equal."
+      ],
+      "distractors": {
+        "1": "Heat denotes energy in transfer, not a stored amount in a body.",
+        "2": "Specific heat is a material property and need not match.",
+        "4": "Equal temperatures do not require equal internal energies."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Heat and temperature",
+        "ask": "Determine the requested heat and temperature.",
+        "plan": "Thermal equilibrium means no net heat transfer caused by a temperature difference.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Thermal equilibrium means no net heat transfer caused by a temperature difference."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "The criterion is equal temperature; total energy and heat capacity depend on material and amount."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "Their temperatures are equal."
+            ]
+          }
+        ],
+        "mistake": "Equal temperatures do not require equal internal energies.",
+        "remember": "Thermal equilibrium fixes temperature, not total thermal energy."
+      }
+    }
+  ]
+}

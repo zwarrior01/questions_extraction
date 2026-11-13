@@ -1,0 +1,356 @@
+{
+ "level": "D3",
+ "set": 1,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D3.1",
+   "set": 1,
+   "tag": "D3.1",
+   "item": {
+    "variant": "D3.1",
+    "question": "A star supplies irradiance 720 W m⁻² at distance d. If its radius stays fixed, its temperature increases by a factor 1.2 and the detector moves to 2d, the new irradiance is",
+    "options": [
+     "216 W m⁻²",
+     "373 W m⁻²",
+     "1490 W m⁻²",
+     "746 W m⁻²"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "At fixed source radius, luminosity scales as T⁴.",
+     "Irradiance is luminosity divided by 4πd².",
+     "The new irradiance is 373 W m⁻²."
+    ],
+    "distractors": {
+     "1": "The source emission scales as temperature to the fourth power.",
+     "3": "This includes the temperature change but omits inverse-square dilution.",
+     "4": "Doubling distance reduces irradiance by four, not two."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.1",
+     "subject": "physics",
+     "question": "A star supplies irradiance 720 W m⁻² at distance d. If its radius stays fixed, its temperature increases by a factor 1.2 and the detector moves to 2d, the new irradiance is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "s1",
+       "symbol": "s1",
+       "value": "720",
+       "unit": "W m^-2",
+       "quote": "720 W m⁻²",
+       "role": "given"
+      },
+      {
+       "id": "tf",
+       "symbol": "tf",
+       "value": "1.2",
+       "unit": "",
+       "quote": "1.2",
+       "role": "given"
+      },
+      {
+       "id": "df",
+       "symbol": "df",
+       "value": "2",
+       "unit": "",
+       "quote": "2d",
+       "role": "given"
+      },
+      {
+       "id": "s2",
+       "symbol": "s2",
+       "unit": "W m^-2",
+       "role": "find",
+       "quote": "2 and the detector moves to 2d, the new irradiance is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "s2",
+       "equation": "s2=s1*tf^4/df^2",
+       "law": "radiation dilution"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "216",
+       "unit": "W m^-2"
+      },
+      {
+       "label": "b",
+       "value": "373",
+       "unit": "W m^-2"
+      },
+      {
+       "label": "c",
+       "value": "1490",
+       "unit": "W m^-2"
+      },
+      {
+       "label": "d",
+       "value": "746",
+       "unit": "W m^-2"
+      }
+     ],
+     "answer_for_options": "s2"
+    },
+    "solution": {
+     "title": "Solar flux",
+     "ask": "Determine the requested solar flux.",
+     "plan": "At fixed source radius, luminosity scales as T⁴.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "At fixed source radius, luminosity scales as T⁴."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "Irradiance is luminosity divided by 4πd²."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "The new irradiance is 373 W m⁻²."
+       ]
+      }
+     ],
+     "mistake": "This includes the temperature change but omits inverse-square dilution.",
+     "remember": "Combine fourth-power source emission with inverse-square spatial dilution."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s2": {
+      "value": 373.248,
+      "unit": "W m^-2",
+      "tex": "373",
+      "part": null,
+      "symbol": "s2"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s2)",
+      "message": "'radiation dilution' (s2=s1*tf^4/df^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D3.2",
+   "set": 1,
+   "tag": "D3.2",
+   "item": {
+    "variant": "D3.2",
+    "question": "A rapidly rotating black spherical planet receives parallel stellar rays of irradiance S. Its surface temperature is uniform, internal heating is negligible and surrounding space is cold. Its equilibrium temperature is",
+    "options": [
+     "[S/(4σ)]¹ᐟ⁴",
+     "[S/σ]¹ᐟ⁴",
+     "[S/(2σ)]¹ᐟ⁴",
+     "[4S/σ]¹ᐟ⁴"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "The planet intercepts radiation over projected area πR².",
+     "It radiates from its full surface 4πR², so SπR² = 4πR²σT⁴.",
+     "The equilibrium temperature is [S/(4σ)]¹ᐟ⁴."
+    ],
+    "distractors": {
+     "2": "This uses projected area for emission as well as absorption.",
+     "3": "A sphere’s emitting area is four times its projected area, not twice.",
+     "4": "This reverses the ratio of absorbing and emitting areas."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Planet or heated shell",
+     "ask": "Determine the requested planet or heated shell.",
+     "plan": "The planet intercepts radiation over projected area πR².",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "The planet intercepts radiation over projected area πR²."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "It radiates from its full surface 4πR², so SπR² = 4πR²σT⁴."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "The equilibrium temperature is [S/(4σ)]¹ᐟ⁴."
+       ]
+      }
+     ],
+     "mistake": "This uses projected area for emission as well as absorption.",
+     "remember": "Use projected area for a beam and full exposed area for emission."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D3.3",
+   "set": 1,
+   "tag": "D3.3",
+   "item": {
+    "variant": "D3.3",
+    "question": "Two large parallel black plates at fixed temperatures exchange radiation in vacuum. A thin black shield is inserted between them. Neglect edge effects and let the shield reach equilibrium. The heat transfer rate becomes",
+    "options": [
+     "One-quarter its previous value",
+     "Twice its previous value",
+     "Equal to its previous value",
+     "Half its previous value"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 5,
+    "figure": null,
+    "explanation": [
+     "The shield emits from both faces; steady balance gives 2T_s⁴ = T_h⁴ + T_c⁴.",
+     "The hot-to-shield current is σA(T_h⁴ − T_s⁴).",
+     "Substitution gives half the original σA(T_h⁴ − T_c⁴)."
+    ],
+    "distractors": {
+     "1": "One black shield adds one radiation resistance, which doubles the total.",
+     "2": "Adding a shield reduces heat transfer rather than increasing it.",
+     "3": "An equilibrated shield changes the temperature drops and current."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Radiation shield and shells",
+     "ask": "Determine the requested radiation shield and shells.",
+     "plan": "The shield emits from both faces; steady balance gives 2T_s⁴ = T_h⁴ + T_c⁴.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "The shield emits from both faces; steady balance gives 2T_s⁴ = T_h⁴ + T_c⁴."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "The hot-to-shield current is σA(T_h⁴ − T_s⁴)."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "Substitution gives half the original σA(T_h⁴ − T_c⁴)."
+       ]
+      }
+     ],
+     "mistake": "One black shield adds one radiation resistance, which doubles the total.",
+     "remember": "A two-sided equilibrium radiation shield divides the fourth-power drop."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D3.4",
+   "set": 1,
+   "tag": "D3.4",
+   "item": {
+    "variant": "D3.4",
+    "question": "Concentric thin black spherical shells have radii a and b (a < b). The inner shell is maintained at T. The outer shell radiates from its outside into space at 0 K. Its equilibrium temperature θ satisfies",
+    "options": [
+     "θ⁴ = b²T⁴/(a² + b²)",
+     "θ⁴ = a⁴T⁴/b⁴",
+     "θ⁴ = a²T⁴/(a² + b²)",
+     "θ⁴ = a²T⁴/b²"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 5,
+    "figure": null,
+    "explanation": [
+     "The inner shell’s net delivery is 4πa²σ(T⁴ − θ⁴), including radiation returned by the outer shell.",
+     "The outer surface loses 4πb²σθ⁴ to space.",
+     "Equating these currents gives θ⁴ = a²T⁴/(a² + b²)."
+    ],
+    "distractors": {
+     "1": "This would make the outer shell too hot when b is much greater than a.",
+     "2": "This uses a fourth power of the radius ratio rather than balancing spherical surface areas.",
+     "4": "This neglects radiation returned to the inner shell by the outer shell."
+    },
+    "chunk_ids": [
+     "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+     "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+     "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Concentric radiating shells",
+     "ask": "Determine the requested concentric radiating shells.",
+     "plan": "The inner shell’s net delivery is 4πa²σ(T⁴ − θ⁴), including radiation returned by the outer shell.",
+     "steps": [
+      {
+       "title": "Step 1",
+       "lines": [
+        "The inner shell’s net delivery is 4πa²σ(T⁴ − θ⁴), including radiation returned by the outer shell."
+       ]
+      },
+      {
+       "title": "Step 2",
+       "lines": [
+        "The outer surface loses 4πb²σθ⁴ to space."
+       ]
+      },
+      {
+       "title": "Step 3",
+       "lines": [
+        "Equating these currents gives θ⁴ = a²T⁴/(a² + b²)."
+       ]
+      }
+     ],
+     "mistake": "This neglects radiation returned to the inner shell by the outer shell.",
+     "remember": "A radiative exchange balance includes the energy returned to the hotter object."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

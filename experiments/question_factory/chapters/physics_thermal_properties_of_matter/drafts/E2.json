@@ -1,0 +1,563 @@
+{
+  "items": [
+    {
+      "variant": "E2.1",
+      "question": "A body obeying Newton’s cooling law falls from 46 °C to 38 °C in 4.0 min in a room at 30 °C. Its temperature excess above the room after another 4.0 min is",
+      "options": [
+        "16 K",
+        "4 K",
+        "8 K",
+        "2 K"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Subtract room temperature before comparing cooling intervals.",
+        "The excess falls from 16 K to 8 K in one interval, so it halves again.",
+        "After the next interval the temperature excess is 4 K."
+      ],
+      "distractors": {
+        "1": "This reverses the decay factor and predicts warming.",
+        "3": "This is the excess at the start of the second interval.",
+        "4": "This applies two more intervals instead of one."
+      },
+      "chunk_ids": [
+        "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+        "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+        "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+        "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-E2.1",
+        "subject": "physics",
+        "question": "A body obeying Newton’s cooling law falls from 46 °C to 38 °C in 4.0 min in a room at 30 °C. Its temperature excess above the room after another 4.0 min is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "first",
+            "symbol": "first",
+            "value": "46",
+            "unit": "°C",
+            "quote": "46 °C",
+            "role": "given"
+          },
+          {
+            "id": "second",
+            "symbol": "second",
+            "value": "38",
+            "unit": "°C",
+            "quote": "38 °C",
+            "role": "given"
+          },
+          {
+            "id": "room",
+            "symbol": "room",
+            "value": "30",
+            "unit": "°C",
+            "quote": "30 °C",
+            "role": "given"
+          },
+          {
+            "id": "interval",
+            "symbol": "interval",
+            "value": "4",
+            "unit": "min",
+            "quote": "4.0 min",
+            "role": "given"
+          },
+          {
+            "id": "rate",
+            "symbol": "rate",
+            "unit": "min^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "factor",
+            "symbol": "factor",
+            "unit": "",
+            "role": "intermediate"
+          },
+          {
+            "id": "third",
+            "symbol": "third",
+            "unit": "K",
+            "role": "find",
+            "quote": "0 min is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "rate",
+            "equation": "rate=ln((first-room)/(second-room))/interval",
+            "law": "Newton cooling"
+          },
+          {
+            "find": "factor",
+            "equation": "factor=exp(-rate*interval)",
+            "law": "equal time intervals"
+          },
+          {
+            "find": "third",
+            "equation": "third=(second-room)*factor",
+            "law": "temperature excess"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "16",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "4",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "8",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "2",
+            "unit": "K"
+          }
+        ],
+        "answer_for_options": "third"
+      },
+      "solution": {
+        "title": "Successive equal intervals",
+        "ask": "Determine the requested successive equal intervals.",
+        "plan": "Subtract room temperature before comparing cooling intervals.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Subtract room temperature before comparing cooling intervals."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "The excess falls from 16 K to 8 K in one interval, so it halves again."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "After the next interval the temperature excess is 4 K."
+            ]
+          }
+        ],
+        "mistake": "This is the excess at the start of the second interval.",
+        "remember": "Equal times give equal ratios of excess temperature."
+      }
+    },
+    {
+      "variant": "E2.2",
+      "question": "A body obeys Newton’s cooling law with surroundings at 290 K. It cools from 310 K to 300 K in 180 s. Its time to cool from 300 K to 295 K is",
+      "options": [
+        "180 s",
+        "90 s",
+        "360 s",
+        "270 s"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For Newton cooling, t = ln(θ_initial/θ_final)/K.",
+        "Each interval halves the excess over the surroundings.",
+        "The two cooling intervals have equal duration: 180 s."
+      ],
+      "distractors": {
+        "2": "Halving the absolute temperature drop does not halve time when the excess also halves.",
+        "3": "Both intervals reduce excess by the same factor.",
+        "4": "This uses a mean-temperature estimate where the exact excess ratios already match."
+      },
+      "chunk_ids": [
+        "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+        "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+        "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+        "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-E2.2",
+        "subject": "physics",
+        "question": "A body obeys Newton’s cooling law with surroundings at 290 K. It cools from 310 K to 300 K in 180 s. Its time to cool from 300 K to 295 K is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "room",
+            "symbol": "room",
+            "value": "290",
+            "unit": "K",
+            "quote": "290 K",
+            "role": "given"
+          },
+          {
+            "id": "a",
+            "symbol": "a",
+            "value": "310",
+            "unit": "K",
+            "quote": "310 K",
+            "role": "given"
+          },
+          {
+            "id": "b",
+            "symbol": "b",
+            "value": "300",
+            "unit": "K",
+            "quote": "300 K",
+            "role": "given"
+          },
+          {
+            "id": "time1",
+            "symbol": "time1",
+            "value": "180",
+            "unit": "s",
+            "quote": "180 s",
+            "role": "given"
+          },
+          {
+            "id": "c",
+            "symbol": "c",
+            "value": "295",
+            "unit": "K",
+            "quote": "295 K",
+            "role": "given"
+          },
+          {
+            "id": "time2",
+            "symbol": "time2",
+            "unit": "s",
+            "role": "find",
+            "quote": "Its time to cool from 300 K to 295 K is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "time2",
+            "equation": "time2=time1*ln((b-room)/(c-room))/ln((a-room)/(b-room))",
+            "law": "integrated Newton cooling"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "180",
+            "unit": "s"
+          },
+          {
+            "label": "b",
+            "value": "90",
+            "unit": "s"
+          },
+          {
+            "label": "c",
+            "value": "360",
+            "unit": "s"
+          },
+          {
+            "label": "d",
+            "value": "270",
+            "unit": "s"
+          }
+        ],
+        "answer_for_options": "time2"
+      },
+      "solution": {
+        "title": "Cooling time",
+        "ask": "Determine the requested cooling time.",
+        "plan": "For Newton cooling, t = ln(θ_initial/θ_final)/K.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "For Newton cooling, t = ln(θ_initial/θ_final)/K."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "Each interval halves the excess over the surroundings."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The two cooling intervals have equal duration: 180 s."
+            ]
+          }
+        ],
+        "mistake": "Halving the absolute temperature drop does not halve time when the excess also halves.",
+        "remember": "The logarithm involves excess temperature, not absolute temperature."
+      }
+    },
+    {
+      "variant": "E2.3",
+      "question": "Equal-mass bodies P and Q cool under Newton’s law with the same heat-loss coefficient h. The plotted logarithms use θ = T − T_room. Which specific-heat relation follows from the slopes?",
+      "options": [
+        "c_Q = 2c_P",
+        "c_Q = c_P",
+        "c_Q = c_P/4",
+        "c_Q = c_P/2"
+      ],
+      "answer": 4,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "t / min",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "y": {
+            "label": "ln(θ / K)",
+            "min": 0,
+            "max": 4,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "P",
+              "type": "line",
+              "from": [
+                0,
+                3.6
+              ],
+              "to": [
+                5,
+                2.6
+              ],
+              "label": "P",
+              "color": "a"
+            },
+            {
+              "id": "Q",
+              "type": "line",
+              "from": [
+                0,
+                3.6
+              ],
+              "to": [
+                5,
+                1.6
+              ],
+              "label": "Q",
+              "color": "v"
+            }
+          ]
+        },
+        "caption": "Given data"
+      },
+      "explanation": [
+        "The slope of ln θ against time is −h/(mc).",
+        "The magnitude of Q’s slope is twice that of P.",
+        "At the same mass and h, c_Q = c_P/2."
+      ],
+      "distractors": {
+        "1": "A steeper cooling line means a smaller heat capacity.",
+        "2": "Equal heat capacities would give equal slopes.",
+        "3": "The heat capacity depends on the first power of the inverse slope, not its square."
+      },
+      "chunk_ids": [
+        "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+        "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+        "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+        "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Logarithmic cooling graph",
+        "ask": "Determine the requested logarithmic cooling graph.",
+        "plan": "The slope of ln θ against time is −h/(mc).",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "The slope of ln θ against time is −h/(mc)."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "The magnitude of Q’s slope is twice that of P."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "At the same mass and h, c_Q = c_P/2."
+            ]
+          }
+        ],
+        "mistake": "A steeper cooling line means a smaller heat capacity.",
+        "remember": "The magnitude of a log-cooling slope is inversely proportional to heat capacity."
+      }
+    },
+    {
+      "variant": "E2.4",
+      "question": "A liquid cools from 329 K to 327 K in 60 s in surroundings at 300 K. Using the mean-temperature approximation to Newton’s law, its time to cool from 315 K to 313 K is",
+      "options": [
+        "30 s",
+        "240 s",
+        "120 s",
+        "60 s"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Approximate each short-interval cooling rate by K times the mean temperature excess.",
+        "The mean excesses are 28 K and 14 K, while the temperature drops are equal.",
+        "The second cooling interval takes 120 s."
+      ],
+      "distractors": {
+        "1": "The smaller temperature excess makes cooling slower, not faster.",
+        "2": "The mean excess is halved, so the interval time doubles only once.",
+        "4": "Equal temperature drops take different times because the mean excess changes."
+      },
+      "chunk_ids": [
+        "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+        "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+        "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+        "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-E2.4",
+        "subject": "physics",
+        "question": "A liquid cools from 329 K to 327 K in 60 s in surroundings at 300 K. Using the mean-temperature approximation to Newton’s law, its time to cool from 315 K to 313 K is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "a",
+            "symbol": "a",
+            "value": "329",
+            "unit": "K",
+            "quote": "329 K",
+            "role": "given"
+          },
+          {
+            "id": "b",
+            "symbol": "b",
+            "value": "327",
+            "unit": "K",
+            "quote": "327 K",
+            "role": "given"
+          },
+          {
+            "id": "time1",
+            "symbol": "time1",
+            "value": "60",
+            "unit": "s",
+            "quote": "60 s",
+            "role": "given"
+          },
+          {
+            "id": "room",
+            "symbol": "room",
+            "value": "300",
+            "unit": "K",
+            "quote": "300 K",
+            "role": "given"
+          },
+          {
+            "id": "c",
+            "symbol": "c",
+            "value": "315",
+            "unit": "K",
+            "quote": "315 K",
+            "role": "given"
+          },
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "313",
+            "unit": "K",
+            "quote": "313 K",
+            "role": "given"
+          },
+          {
+            "id": "time2",
+            "symbol": "time2",
+            "unit": "s",
+            "role": "find",
+            "quote": "Using the mean-temperature approximation to Newton’s law, its time to cool from 315 K to 313 K is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "time2",
+            "equation": "time2=time1*(c-d)/(a-b)*((a+b)/2-room)/((c+d)/2-room)",
+            "law": "mean-temperature Newton cooling"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "30",
+            "unit": "s"
+          },
+          {
+            "label": "b",
+            "value": "240",
+            "unit": "s"
+          },
+          {
+            "label": "c",
+            "value": "120",
+            "unit": "s"
+          },
+          {
+            "label": "d",
+            "value": "60",
+            "unit": "s"
+          }
+        ],
+        "answer_for_options": "time2"
+      },
+      "solution": {
+        "title": "Mean-temperature cooling",
+        "ask": "Determine the requested mean-temperature cooling.",
+        "plan": "Approximate each short-interval cooling rate by K times the mean temperature excess.",
+        "steps": [
+          {
+            "title": "Step 1",
+            "lines": [
+              "Approximate each short-interval cooling rate by K times the mean temperature excess."
+            ]
+          },
+          {
+            "title": "Step 2",
+            "lines": [
+              "The mean excesses are 28 K and 14 K, while the temperature drops are equal."
+            ]
+          },
+          {
+            "title": "Step 3",
+            "lines": [
+              "The second cooling interval takes 120 s."
+            ]
+          }
+        ],
+        "mistake": "Equal temperature drops take different times because the mean excess changes.",
+        "remember": "For equal small temperature falls, time is inversely proportional to mean excess temperature."
+      }
+    }
+  ]
+}
