@@ -8,9 +8,9 @@ exported (fingerprints.json: nobody edited it after the checks) and its figure's
 waiting in figures-lab.js). Then, with --commit, in this order:
   1. intake patterns export/patterns.csv           the chapter's models > levels > variants into problem_patterns
   2. intake import <owner csv> <sheet>             the questions into intake's work sheet (solution ids <PREFIX>_Qnnn)
-  3. intake check, stub                            the solution files, with the question exactly as intake writes it
-  4. the factory's solution merged into each      (steps, why each wrong option is wrong, mistake, remember)
-  5. intake figure --render                        each figure's PNG into the question-media bucket
+  3. intake figure --render                        each figure's PNG into the question-media bucket
+  4. intake check, stub                            the solution files, with the question exactly as intake writes it
+  5. the factory's solution merged into each      (steps, why each wrong option is wrong, mistake, remember)
   6. intake check, then INTAKE_GENERATED=1 intake load   questions + published solutions + pattern links
 Needs the database: run it where the repository's .env has the Supabase keys (the owner's machine or the VPS).
 """
@@ -108,8 +108,14 @@ def main(slug, batch, prefix, commit):
         return
     sheet = os.path.join(SP, "intake", f"{batch}.csv")
     print("\n2. import"); run([py, INTAKE, "import", owner_csv, sheet, "--batch", batch, "--prefix", prefix])
-    print("\n3. check, stub"); run([py, INTAKE, "check", sheet]); run([py, INTAKE, "stub", sheet])
-    print("\n4. the factory's solutions")
+    # figures before the solution stubs: intake stubs only a question whose figure already has its PNG
+    print("\n3. figures"); run([py, INTAKE, "check", sheet])
+    # read the sheet whole first: each `intake figure` rewrites it, and a reader still open on it would drift
+    for s in list(csv.DictReader(open(sheet, newline="", encoding="utf-8"))):
+        if s["figure"] and not s["image_url"] and s["status"] != "loaded":
+            run([py, INTAKE, "figure", sheet, s["solution_id"], "--render"])
+    print("\n4. check, stub"); run([py, INTAKE, "check", sheet]); run([py, INTAKE, "stub", sheet])
+    print("\n5. the factory's solutions")
     srows = list(csv.DictReader(open(sheet, newline="", encoding="utf-8")))
     name = os.path.splitext(os.path.basename(owner_csv))[0]
     for s in srows:
@@ -127,11 +133,6 @@ def main(slug, batch, prefix, commit):
             json.dump(merged, fh, indent=1, ensure_ascii=False)
             fh.write("\n")
     print(f"  {len(srows)} solution files written")
-    print("\n5. figures"); run([py, INTAKE, "check", sheet])
-    # read the sheet whole first: each `intake figure` rewrites it, and a reader still open on it would drift
-    for s in list(csv.DictReader(open(sheet, newline="", encoding="utf-8"))):
-        if s["figure"] and not s["image_url"] and s["status"] != "loaded":
-            run([py, INTAKE, "figure", sheet, s["solution_id"], "--render"])
     print("\n6. check, load"); run([py, INTAKE, "check", sheet])
     run([py, INTAKE, "load", sheet], env={"INTAKE_GENERATED": "1"})
     print(f"\nLoaded. The work sheet is {os.path.relpath(sheet, REPO)}: commit it with the solution files.")
