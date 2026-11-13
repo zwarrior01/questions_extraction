@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Infer emitting level",
+  "chip": "Chemistry · Structure of Atom · Explanation of Line Spectrum of Hydrogen",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Explanation of Line Spectrum of Hydrogen"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A hydrogen atom emits a photon of wavelength λ in falling from n to n = 2. If R is the Rydberg wavenumber constant, n equals"
+  ],
+  "options": [
+   {
+    "text": "(1/4 − 1/(Rλ))⁻¹ᐟ²"
+   },
+   {
+    "text": "(1 − 1/(Rλ))⁻¹ᐟ²",
+    "why_wrong": "This treats the lower state as n = 1."
+   },
+   {
+    "text": "(1/4 + 1/(Rλ))⁻¹ᐟ²",
+    "why_wrong": "The inverse-square photon term must be subtracted when isolating 1/n²."
+   },
+   {
+    "text": "(4 − Rλ)¹ᐟ²",
+    "why_wrong": "This rearrangement loses the reciprocal dependence and the correct lower-state term."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Express the emitting principal quantum number in terms of λ and R.",
+ "steps": [
+  {
+   "title": "Use the lower state",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The Rydberg equation is 1/λ = R(1/4 − 1/n²)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Isolate the upper state",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Thus 1/n² = 1/4 − 1/(Rλ), giving n = (1/4 − 1/(Rλ))⁻¹ᐟ²."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Rearrange the inverse-square Rydberg equation before taking the square root.",
+ "mistake": "Taking a positive instead of negative inverse-square term.",
+ "remember": "The expression inside the root must be positive for a finite emitting level.",
+ "source": {
+  "factory_id": "chemistry_1_structure_of_atom-B3.1",
+  "variant": "B3.1",
+  "role": "anchor"
+ }
+}

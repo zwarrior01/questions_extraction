@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Inverse node count",
+  "chip": "Chemistry · Structure of Atom · Shapes of Atomic Orbitals",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Shapes of Atomic Orbitals"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A hydrogenic orbital has three angular nodes and one radial node. Which subshell does it belong to?"
+  ],
+  "options": [
+   {
+    "text": "Subshell 4f",
+    "why_wrong": "A 4f orbital has no radial nodes."
+   },
+   {
+    "text": "Subshell 5d",
+    "why_wrong": "A d orbital has two angular nodes, not three."
+   },
+   {
+    "text": "Subshell 6f",
+    "why_wrong": "A 6f orbital has two radial nodes."
+   },
+   {
+    "text": "Subshell 5f"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Identify the subshell from its node counts.",
+ "steps": [
+  {
+   "title": "Infer l",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The angular node count equals l, so three angular nodes mean l = 3, an f subshell."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Infer n",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "One radial node gives n − l − 1 = 1. With l = 3, n = 5, so the subshell is 5f."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use angular nodes to identify l before applying the radial-node relation.",
+ "mistake": "Equating total nodes with n.",
+ "remember": "Total nodes = n − 1; radial and angular nodes add.",
+ "source": {
+  "factory_id": "chemistry_1_structure_of_atom-E2.3",
+  "variant": "E2.3",
+  "role": "practice"
+ }
+}

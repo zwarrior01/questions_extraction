@@ -1,0 +1,88 @@
+{
+ "schema": "wsp-1",
+ "id": "chemistry_1_structure_of_atom-D1.2",
+ "subject": "chemistry",
+ "question": "A 25.0 g ball moves at 20.0 m s⁻¹ with velocity uncertainty 0.50%. Find its minimum position uncertainty. Take h = 6.60 × 10⁻³⁴ J s.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "mass",
+   "symbol": "mass",
+   "unit": "g",
+   "role": "given",
+   "value": "25.0",
+   "quote": "25.0 g"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "m s^-1",
+   "role": "given",
+   "value": "20.0",
+   "quote": "20.0 m s⁻¹"
+  },
+  {
+   "id": "acc",
+   "symbol": "acc",
+   "unit": "%",
+   "role": "given",
+   "value": ".50",
+   "quote": "0.50%"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "J s",
+   "role": "given",
+   "value": "6.60e-34",
+   "quote": "h = 6.60 × 10⁻³⁴ J s"
+  },
+  {
+   "id": "dv",
+   "symbol": "dv",
+   "unit": "m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "dx",
+   "symbol": "dx",
+   "unit": "m",
+   "role": "find",
+   "quote": "minimum position uncertainty"
+  }
+ ],
+ "steps": [
+  {
+   "find": "dv",
+   "equation": "dv = v*acc"
+  },
+  {
+   "find": "dx",
+   "equation": "dx*mass*dv = h/(4*pi)"
+  }
+ ],
+ "figure": null,
+ "answer_for_options": "dx",
+ "options": [
+  {
+   "label": "a",
+   "value": "2.1e-32",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "4.2e-32",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "2.1e-34",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "2.1e-35",
+   "unit": "m"
+  }
+ ]
+}
