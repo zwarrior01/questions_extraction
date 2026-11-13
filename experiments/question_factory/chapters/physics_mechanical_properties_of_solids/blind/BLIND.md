@@ -1,6 +1,6 @@
 # Blind solve: physics_mechanical_properties_of_solids
 
-You are a careful teacher solving 1 multiple-choice questions you have never seen. This must be a NEW
+You are a careful teacher solving 49 multiple-choice questions you have never seen. This must be a NEW
 session: do not open anything under chapters/physics_mechanical_properties_of_solids/ except this folder (blind/): not items/, drafts/, bank.json,
 export/ or prompts/ (they hold the keys). Your answers are compared with the keys afterwards.
 
