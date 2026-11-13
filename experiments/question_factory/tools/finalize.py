@@ -10,6 +10,15 @@ import sys
 from common import chapter_dir, dump, load
 from generate import check_item, figures
 
+
+def fixed_order(it):
+    """options that must stay where the writer put them: the four standard Assertion-Reason options, and options
+    a figure draws and names by number ("(1)" ... "(4)": shuffling would put the wrong option under each drawing)"""
+    if it.get("nature") == "assertion_reason" or "Assertion (A)" in it.get("question", ""):
+        return True
+    fig = json.dumps((it.get("figure") or {}).get("params", {}), ensure_ascii=False) if isinstance(it.get("figure"), dict) else ""
+    return all(f"({n})" in fig for n in range(1, 5))
+
 def run(slug):
     d = chapter_dir(slug)
     tree = load(f"{d}/pattern_tree.json")
@@ -31,14 +40,15 @@ def run(slug):
 
 
     keys = [(seed(r) % 4) + 1 for r in targets]
+    L = r"\(?[a-d1-4]\)?(?!\d|\.\d)"        # an option's label, never the first digit of a number ("is 3.82 × 10⁸")
     OPTREF = [(re.compile(p, re.I), r) for p, r in [
-        (r",?\s*(?:which is|as stated in|as in|given in|i\.e\.)\s+option\s*\(?[a-d1-4]\)?", ""),     # ", which is option (c)"
-        (r"\b(?:the )?correct (?:option|statement|answer|choice) is\s+option\s*\(?[a-d1-4]\)?\s*:\s*", "the answer: "),
-        (r"\b(?:the )?correct (?:option|statement|answer|choice) is\s+option\s*\(?[a-d1-4]\)?\s*,?\s*", "the answer is "),
+        (r",?\s*(?:which is|as stated in|as in|given in|i\.e\.)\s+option\s*" + L, ""),     # ", which is option (c)"
+        (r"\b(?:the )?correct (?:option|statement|answer|choice) is\s+option\s*" + L + r"\s*:\s*", "the answer: "),
+        (r"\b(?:the )?correct (?:option|statement|answer|choice) is\s+option\s*" + L + r"\s*,?\s*", "the answer is "),
         (r"\b(?:the )?correct (?:option|answer|choice) is\s*\([a-d1-4]\)\s*", "the answer is "),
-        (r"\b(?:the )?correct (?:option|answer|choice) is\s*\(?[a-d1-4]\)?(?=\s*(?:[:.,]|$))[:,]?\s*", "the answer is "),
+        (r"\b(?:the )?correct (?:option|answer|choice) is\s*" + L + r"(?=\s*(?:[:,]|\.(?!\d)|$))[:,]?\s*", "the answer is "),
         (r"\b(?:the )?correct (?:option|statement) is\b", "the answer is"),
-        (r"\boption\s*\(?[a-d1-4]\)?\s*[:,]?\s*", ""),
+        (r"\boption\s*" + L + r"\s*[:,]?\s*", ""),
     ]]
 
 
@@ -55,14 +65,15 @@ def run(slug):
     for r, k in zip(targets, keys):
         it = json.loads(json.dumps(r["item"]))
         old = it["answer"]
-        if it.get("nature") == "assertion_reason" or "Assertion (A)" in it.get("question", ""):
-            k = old                                                 # the four standard options keep their standard order
-        others = [i for i in range(1, 5) if i != old]
-        random.Random(seed(r)).shuffle(others)
-        perm = {}                                                   # new position -> old position
-        perm[k] = old
-        for pos in [p for p in range(1, 5) if p != k]:
-            perm[pos] = others.pop()
+        if fixed_order(it):                                         # kept exactly as written
+            perm = {p: p for p in range(1, 5)}
+        else:
+            others = [i for i in range(1, 5) if i != old]
+            random.Random(seed(r)).shuffle(others)
+            perm = {k: old}                                         # new position -> old position
+            for pos in [p for p in range(1, 5) if p != k]:
+                perm[pos] = others.pop()
+        k = next(p for p in range(1, 5) if perm[p] == old)
         it["options"] = [r["item"]["options"][perm[p] - 1] for p in range(1, 5)]
         it["answer"] = k
         dist = r["item"].get("distractors") or {}

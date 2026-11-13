@@ -60,6 +60,31 @@ def when(ts):
 
 
 LOG = None
+SPENT = []          # one entry per Codex session or Gemini call: minutes, tokens, allowances after it
+
+
+def spend(tool, tag, t0, tokens):
+    u = codex_usage() if tool == "codex" else agy_usage()
+    SPENT.append({"time": now(), "tool": tool, "tag": tag, "minutes": round((time.time() - t0) / 60, 1), "tokens": tokens,
+                  "5h_used": u["5h"][0] if u and "5h" in u else None, "week_used": u["week"][0] if u and "week" in u else None})
+
+
+def codex_tokens(events):
+    """input / cached / output tokens of a codex exec run, from its --json events"""
+    tot = {"input": 0, "cached": 0, "output": 0}
+    for line in open(events, errors="ignore"):
+        if '"usage"' not in line:
+            continue
+        try:
+            j = json.loads(line)
+        except ValueError:
+            continue
+        if j.get("type") == "turn.completed" and isinstance(j.get("usage"), dict):
+            u = j["usage"]
+            tot["input"] += u.get("input_tokens", 0)
+            tot["cached"] += u.get("cached_input_tokens", 0)
+            tot["output"] += u.get("output_tokens", 0)
+    return tot
 
 
 def log(msg):
@@ -186,6 +211,7 @@ def codex(prompt, cwd, tag, logdir, hours):
            "--json", "-o", last, "-"]
     for attempt in (1, 2):
         log(f"codex {tag}: started ({CODEX_MODEL}, {CODEX_EFFORT}); events in {events}")
+        t0 = time.time()
         with open(events, "a") as fh:
             try:
                 p = subprocess.run(cmd, input=prompt, stdout=fh, stderr=subprocess.STDOUT, text=True, timeout=hours * 3600, env=clean_env())
@@ -193,6 +219,7 @@ def codex(prompt, cwd, tag, logdir, hours):
             except subprocess.TimeoutExpired:
                 rc = "timeout"
         msg = open(last).read().strip() if os.path.exists(last) else ""
+        spend("codex", tag, t0, codex_tokens(events))
         if rc == 0:
             log(f"codex {tag}: finished. " + msg[:400].replace("\n", " "))
             return msg
@@ -248,6 +275,7 @@ def gemini_review(batch, subject, folder, logdir):
     settings = json.dumps({"permissions": {"allow": [f"read_file({folder})"]}})
     want = {q["id"] for q in batch}
     for attempt in (1, 2):
+        t0 = time.time()
         try:
             p = subprocess.run(["agy", "--model", GEMINI_MODEL, "--settings", settings, "--output-format", "json", "--json-schema", schema,
                                 "-p", prompt], capture_output=True, text=True, timeout=900, cwd=folder, env=clean_env())
@@ -256,14 +284,17 @@ def gemini_review(batch, subject, folder, logdir):
             out = ""
         with open(f"{logdir}/gemini.jsonl", "a") as fh:
             fh.write(json.dumps({"time": now(), "ids": sorted(want), "out": out[-20000:]}, ensure_ascii=False) + "\n")
-        res = None
+        res, tok = None, {}
         for line in out.splitlines()[::-1]:
             if line.startswith("{"):
                 try:
-                    res = (json.loads(line).get("structured_output") or {}).get("rows")
+                    j = json.loads(line)
+                    res, tok = (j.get("structured_output") or {}).get("rows"), j.get("usage") or {}
                     break
                 except ValueError:
                     continue
+        spend("gemini", f"review {len(want)}", t0, {"input": tok.get("input_tokens", 0), "cached": tok.get("cache_read_tokens", 0),
+                                                     "output": tok.get("output_tokens", 0) + tok.get("thinking_tokens", 0)})
         got = {r["id"]: r for r in res or [] if isinstance(r, dict) and r.get("id") in want}
         if set(got) == want:
             return got
@@ -617,6 +648,9 @@ def run(slug, max_rounds=3):
             elif step == "export":
                 rc1, o1 = ch.qf("render", slug, timeout=3600)
                 rc2, o2 = ch.qf("export", slug, timeout=3600)
+                # building the wordless solutions adds the chapter's symbols to the shared colour memory; the built
+                # solutions already carry their colours, so the shared file is put back (no clashes between chapter branches)
+                sh(["git", "checkout", "--", "experiments/wordless/chapters"], wt)
                 if rc2:
                     raise Stop("export failed: " + o2[-500:])
                 res = "render + export: " + " | ".join(l for l in (o1 + "\n" + o2).splitlines() if re.search(r"drawn|keep their|solutions|does not draw", l))[:400]
@@ -629,6 +663,8 @@ def run(slug, max_rounds=3):
                 status = "needs decision" if st["disputed"] else "ready"
                 break
             st["steps"].append({"time": now(), "step": step, "result": res})
+            st.setdefault("spent", []).extend(SPENT)
+            SPENT.clear()
             log(res)
             dump(f"{ch.auto}/state.json", st)
             commit(wt, br, slug, res[:120])
@@ -637,6 +673,8 @@ def run(slug, max_rounds=3):
     except Stop as e:
         status, why = "stopped", str(e)
         log(f"STOPPED: {why}")
+    st.setdefault("spent", []).extend(SPENT)
+    SPENT.clear()
     st["usage_end"] = usage_line()
     dump(f"{ch.auto}/state.json", st)
     report(ch, br, st, status, why)
@@ -670,6 +708,19 @@ def report(ch, br, st, status, why):
         L += ["## Still marked fix or drop", ""] + [f"- **{r['variant']}** [{r['verdict']}]: {r['feedback']}" for r in bad] + [""]
     L += ["## Steps", "", "| time | step | result |", "|---|---|---|"]
     L += [f"| {s['time']} | {s['step']} | {s['result'].replace('|', '/')} |" for s in st.get("steps", [])]
+    sp = st.get("spent", [])
+    if sp:
+        k = lambda n: f"{n / 1000:.0f}k" if n >= 1000 else str(n)
+        L += ["", "## Usage (every session)", "", "| time | tool | session | minutes | input (cached) | output | 5h used after | week used after |",
+              "|---|---|---|---|---|---|---|---|"]
+        L += [f"| {s['time']} | {s['tool']} | {s['tag']} | {s['minutes']} | {k(s['tokens'].get('input', 0))} ({k(s['tokens'].get('cached', 0))}) | "
+              f"{k(s['tokens'].get('output', 0))} | {s['5h_used']} % | {s['week_used']} % |" for s in sp]
+        for tool in ("codex", "gemini"):
+            t = [s for s in sp if s["tool"] == tool]
+            if t:
+                L.append(f"\n**{tool}**: {len(t)} sessions, {sum(s['minutes'] for s in t):.0f} minutes, "
+                         f"{k(sum(s['tokens'].get('input', 0) for s in t))} input ({k(sum(s['tokens'].get('cached', 0) for s in t))} cached), "
+                         f"{k(sum(s['tokens'].get('output', 0) for s in t))} output")
     L += ["", "## Next", "",
           "1. Claude checks the chapter (one question per model, every new figure tool) and promotes the lab tools.",
           f"2. The owner: `./qf.sh load {ch.slug} --batch <name> --prefix ABCD` (a dry run), then `--commit`."]
