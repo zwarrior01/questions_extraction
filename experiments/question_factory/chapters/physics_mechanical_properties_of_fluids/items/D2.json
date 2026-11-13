@@ -1,0 +1,495 @@
+{
+ "level": "D2",
+ "model": "D",
+ "items": [
+  {
+   "variant": "D2.1",
+   "item": {
+    "variant": "D2.1",
+    "question": "A tiny rigid sphere of radius 0.20 mm moves at 0.030 m s⁻¹ through a fluid of dynamic viscosity 0.50 Pa s. Assume creeping flow and negligible wall effects. What is the magnitude of the viscous drag?",
+    "options": [
+     "5.65487 × 10⁻⁵ N",
+     "0.000113097 N",
+     "2.82743 × 10⁻⁵ N",
+     "0.0565487 N"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "For creeping flow around a sphere use F = 6πηrv.",
+     "Convert the stated radius from millimetres to metres before substitution.",
+     "The requested result is 5.65487 × 10⁻⁵ N."
+    ],
+    "distractors": {
+     "2": "Using diameter as radius doubles Stokes drag.",
+     "3": "Halving a value already stated as a radius halves the drag.",
+     "4": "Using millimetres as metres overestimates the radius and drag one thousandfold."
+    },
+    "chunk_ids": [
+     "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.1",
+     "subject": "physics",
+     "question": "A tiny rigid sphere of radius 0.20 mm moves at 0.030 m s⁻¹ through a fluid of dynamic viscosity 0.50 Pa s. Assume creeping flow and negligible wall effects. What is the magnitude of the viscous drag?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "0.2",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.20 mm"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "value": "0.03",
+       "unit": "m s^-1",
+       "role": "given",
+       "quote": "0.030 m s⁻¹"
+      },
+      {
+       "id": "eta",
+       "symbol": "eta",
+       "value": "0.5",
+       "unit": "Pa s",
+       "role": "given",
+       "quote": "0.50 Pa s"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "viscous drag"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F=6*pi*eta*r*v",
+       "law": "Stokes law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "5.654866776e-05",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "0.0001130973355",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "2.827433388e-05",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "0.05654866776",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Stokes drag",
+     "ask": "Find the Stokes drag.",
+     "plan": "For creeping flow around a sphere use F = 6πηrv.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "For creeping flow around a sphere use F = 6πηrv."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Convert the stated radius from millimetres to metres before substitution."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 5.65487 × 10⁻⁵ N."
+       ]
+      }
+     ],
+     "mistake": "Using diameter as radius doubles Stokes drag.",
+     "remember": "For creeping flow around a sphere use F = 6πηrv."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 5.654866776461628e-05,
+      "unit": "N",
+      "tex": "5.65\\times10^{-5}",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.2",
+   "item": {
+    "variant": "D2.2",
+    "question": "A small sphere of radius 0.10 mm and density 7800 kg m⁻³ falls at terminal speed in a liquid of density 1200 kg m⁻³ and viscosity 0.30 Pa s. Take g = 10 m s⁻². Assume creeping flow and no wall effects. What is its terminal speed?",
+    "options": [
+     "0.000488889 m s^-1",
+     "0.000577778 m s^-1",
+     "0.00195556 m s^-1",
+     "0.000244444 m s^-1"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Balance the effective weight, including buoyancy, against Stokes drag.",
+     "The effective weight uses the density difference rather than the sphere density alone.",
+     "The resulting speed is 2r²(ρsphere − ρliquid)g/(9η).",
+     "The requested result is 0.000488889 m s^-1."
+    ],
+    "distractors": {
+     "2": "Neglecting buoyancy uses the full sphere density instead of the density difference.",
+     "3": "Using diameter in place of radius quadruples the speed.",
+     "4": "Dropping the factor of two in the terminal-speed expression halves the result."
+    },
+    "chunk_ids": [
+     "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.2",
+     "subject": "physics",
+     "question": "A small sphere of radius 0.10 mm and density 7800 kg m⁻³ falls at terminal speed in a liquid of density 1200 kg m⁻³ and viscosity 0.30 Pa s. Take g = 10 m s⁻². Assume creeping flow and no wall effects. What is its terminal speed?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "0.1",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.10 mm"
+      },
+      {
+       "id": "rs",
+       "symbol": "rs",
+       "value": "7800",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "7800 kg m⁻³"
+      },
+      {
+       "id": "rl",
+       "symbol": "rl",
+       "value": "1200",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1200 kg m⁻³"
+      },
+      {
+       "id": "eta",
+       "symbol": "eta",
+       "value": "0.3",
+       "unit": "Pa s",
+       "role": "given",
+       "quote": "0.30 Pa s"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "m s^-1",
+       "role": "find",
+       "quote": "terminal speed"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "v=2*r^2*(rs-rl)*g/(9*eta)",
+       "law": "terminal Stokes force balance"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.0004888888889",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "b",
+       "value": "0.0005777777778",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "c",
+       "value": "0.001955555556",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "d",
+       "value": "0.0002444444444",
+       "unit": "m s^-1"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "solution": {
+     "title": "Terminal settling",
+     "ask": "Find the terminal settling speed.",
+     "plan": "Balance the effective weight, including buoyancy, against Stokes drag.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Balance the effective weight, including buoyancy, against Stokes drag."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The effective weight uses the density difference rather than the sphere density alone.",
+        "The resulting speed is 2r²(ρsphere − ρliquid)g/(9η)."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 0.000488889 m s^-1."
+       ]
+      }
+     ],
+     "mistake": "Neglecting buoyancy uses the full sphere density instead of the density difference.",
+     "remember": "Balance the effective weight, including buoyancy, against Stokes drag."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 0.0004888888888888889,
+      "unit": "m s^-1",
+      "tex": "4.89\\times10^{-4}",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.3",
+   "item": {
+    "variant": "D2.3",
+    "question": "A rigid sphere of volume 40 cm³ and mass 12 g is released from rest, fully submerged in water. Its centre rises by 0.25 m while the sphere remains completely submerged. Ignore drag and added-mass effects. Water density is 1000 kg m⁻³ and g = 10 m s⁻². What is its speed at the end of this rise?",
+    "options": [
+     "3.41565 m s^-1",
+     "4.08248 m s^-1",
+     "2.41523 m s^-1",
+     "1.70783 m s^-1"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Apply work–energy using buoyancy minus weight throughout the rise.",
+     "The displaced volume is constant because the sphere never starts emerging.",
+     "The net work (ρV − m)gh becomes the sphere’s kinetic energy.",
+     "The requested result is 3.41565 m s^-1."
+    ],
+    "distractors": {
+     "2": "Using buoyant work alone neglects the negative work done by gravity.",
+     "3": "Omitting the one-half in kinetic energy reduces the speed by √2.",
+     "4": "Using only a quarter of the stated rise underestimates the gained kinetic energy."
+    },
+    "chunk_ids": [
+     "762dd695-4435-5a9f-8d8b-75e9ff97ff55",
+     "6035dcbc-f588-5e02-8bff-212ba273d770"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.3",
+     "subject": "physics",
+     "question": "A rigid sphere of volume 40 cm³ and mass 12 g is released from rest, fully submerged in water. Its centre rises by 0.25 m while the sphere remains completely submerged. Ignore drag and added-mass effects. Water density is 1000 kg m⁻³ and g = 10 m s⁻². What is its speed at the end of this rise?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "V",
+       "symbol": "V",
+       "value": "40",
+       "unit": "cm^3",
+       "role": "given",
+       "quote": "40 cm³"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "12",
+       "unit": "g",
+       "role": "given",
+       "quote": "12 g"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "value": "0.25",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.25 m"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "J",
+       "role": "intermediate"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "m s^-1",
+       "role": "find",
+       "quote": "speed at the end"
+      }
+     ],
+     "steps": [
+      {
+       "find": "W",
+       "equation": "W=(rho*V-m)*g*h",
+       "law": "net buoyant work"
+      },
+      {
+       "find": "v",
+       "equation": "v=sqrt(2*W/m)",
+       "law": "work energy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.415650255",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "b",
+       "value": "4.082482905",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "c",
+       "value": "2.415229458",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "d",
+       "value": "1.707825128",
+       "unit": "m s^-1"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "solution": {
+     "title": "Buoyant work during ascent",
+     "ask": "Find the speed after the submerged rise.",
+     "plan": "Apply work–energy using buoyancy minus weight throughout the rise.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Apply work–energy using buoyancy minus weight throughout the rise."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The displaced volume is constant because the sphere never starts emerging.",
+        "The net work (ρV − m)gh becomes the sphere’s kinetic energy."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 3.41565 m s^-1."
+       ]
+      }
+     ],
+     "mistake": "Using buoyant work alone neglects the negative work done by gravity.",
+     "remember": "Apply work–energy using buoyancy minus weight throughout the rise."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 3.415650255319866,
+      "unit": "m s^-1",
+      "tex": "3.42",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (W)",
+      "message": "'net buoyant work' (W=(rho*V-m)*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (v)",
+      "message": "'work energy' (v=sqrt(2*W/m)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
