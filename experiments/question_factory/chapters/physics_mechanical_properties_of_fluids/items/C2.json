@@ -1,0 +1,312 @@
+{
+ "level": "C2",
+ "model": "C",
+ "items": [
+  {
+   "variant": "C2.1",
+   "item": {
+    "variant": "C2.1",
+    "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
+    "options": [
+     "2 m",
+     "2.82843 m",
+     "1 m",
+     "4 m"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Find the outlet speed from depth and flight time from height above the floor.",
+     "The two heights have different roles: H − y sets the speed, while y sets the flight time.",
+     "The horizontal speed remains constant during flight.",
+     "The requested result is 2 m."
+    ],
+    "distractors": {
+     "2": "Using the fall height twice overestimates the flight time by √2.",
+     "3": "Omitting the factor of two from each square root halves the range.",
+     "4": "Counting both complementary holes’ ranges instead of one doubles the answer."
+    },
+    "chunk_ids": [
+     "37e30892-e380-55e4-aa90-2ec5becc5731"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.1",
+     "subject": "physics",
+     "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "H",
+       "symbol": "H",
+       "value": "2.5",
+       "unit": "m",
+       "role": "given",
+       "quote": "2.5 m"
+      },
+      {
+       "id": "y",
+       "symbol": "y",
+       "value": "0.5",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.50 m"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "m s^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "t",
+       "symbol": "t",
+       "unit": "s",
+       "role": "intermediate"
+      },
+      {
+       "id": "R",
+       "symbol": "R",
+       "unit": "m",
+       "role": "find",
+       "quote": "How far horizontally"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "v=sqrt(2*g*(H-y))",
+       "law": "Torricelli speed"
+      },
+      {
+       "find": "t",
+       "equation": "t=sqrt(2*y/g)",
+       "law": "vertical free fall"
+      },
+      {
+       "find": "R",
+       "equation": "R=v*t",
+       "law": "horizontal projectile motion"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "2.828427125",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "1",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "4",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "R"
+    },
+    "solution": {
+     "title": "Jet horizontal range",
+     "ask": "Find the jet’s horizontal range.",
+     "plan": "Find the outlet speed from depth and flight time from height above the floor.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Find the outlet speed from depth and flight time from height above the floor."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The two heights have different roles: H − y sets the speed, while y sets the flight time.",
+        "The horizontal speed remains constant during flight."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 2 m."
+       ]
+      }
+     ],
+     "mistake": "Using the fall height twice overestimates the flight time by √2.",
+     "remember": "Find the outlet speed from depth and flight time from height above the floor."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "R": {
+      "value": 2.0,
+      "unit": "m",
+      "tex": "2",
+      "part": null,
+      "symbol": "R"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'Torricelli speed' (v=sqrt(2*g*(H-y))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (t)",
+      "message": "'vertical free fall' (t=sqrt(2*y/g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (R)",
+      "message": "'horizontal projectile motion' (R=v*t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C2.2",
+   "item": {
+    "variant": "C2.2",
+    "question": "A large open tank has its water surface at height H above a level floor. Two small holes in a vertical wall lie at heights H/4 and 3H/4 above the floor. Each jet emerges horizontally. Neglect losses, air drag and level changes. How do their horizontal ranges compare?",
+    "options": [
+     "The two ranges are equal",
+     "The lower hole’s range is three times the upper hole’s",
+     "The upper hole’s range is three times the lower hole’s",
+     "The lower hole’s range is nine times the upper hole’s"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Combine efflux speed with the flight time to the floor.",
+     "At height y the range is 2√[y(H − y)], which is unchanged when y and H − y are interchanged.",
+     "The two ranges are equal."
+    ],
+    "distractors": {
+     "2": "The greater speed at the lower hole is offset by its shorter flight time.",
+     "3": "The longer flight from the upper hole is offset by its lower exit speed.",
+     "4": "Multiplying unequal height ratios directly ignores the square roots and their compensating effects."
+    },
+    "chunk_ids": [
+     "37e30892-e380-55e4-aa90-2ec5becc5731"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Complementary hole depths",
+     "ask": "Determine the requested physical quantity or conclusion.",
+     "plan": "Combine efflux speed with the flight time to the floor.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Combine efflux speed with the flight time to the floor."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "At height y the range is 2√[y(H − y)], which is unchanged when y and H − y are interchanged."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The two ranges are equal."
+       ]
+      }
+     ],
+     "mistake": "The greater speed at the lower hole is offset by its shorter flight time.",
+     "remember": "Combine efflux speed with the flight time to the floor."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.3",
+   "item": {
+    "variant": "C2.3",
+    "question": "A freely suspended vessel ejects a narrow water jet horizontally to the east through a side nozzle. At that instant, which horizontal force does the moving water exert on the vessel?",
+    "options": [
+     "A force toward the west",
+     "A force toward the east",
+     "Zero force because water is a fluid",
+     "A force vertically downward only"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Track the horizontal momentum carried away by the outgoing water.",
+     "The vessel accelerates the outgoing water eastward, so the water exerts a westward reaction on the vessel.",
+     "The horizontal reaction is toward the west."
+    ],
+    "distractors": {
+     "2": "This is the force of the vessel on the outgoing water, with the reaction reversed.",
+     "3": "A fluid can transfer momentum and exert a reaction force.",
+     "4": "Gravity does not account for the horizontal momentum flux."
+    },
+    "chunk_ids": [
+     "37e30892-e380-55e4-aa90-2ec5becc5731"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Jet reaction",
+     "ask": "Determine the requested physical quantity or conclusion.",
+     "plan": "Track the horizontal momentum carried away by the outgoing water.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Track the horizontal momentum carried away by the outgoing water."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The vessel accelerates the outgoing water eastward, so the water exerts a westward reaction on the vessel."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The horizontal reaction is toward the west."
+       ]
+      }
+     ],
+     "mistake": "This is the force of the vessel on the outgoing water, with the reaction reversed.",
+     "remember": "Track the horizontal momentum carried away by the outgoing water."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
