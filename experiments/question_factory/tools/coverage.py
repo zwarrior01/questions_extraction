@@ -1,6 +1,6 @@
 """Coverage audit: which kinds of real exam question does a chapter's pattern map cover, and which not.
 
-  python tools/coverage.py <slug> <refs folder> [--tree <pattern_tree.json>]
+  python tools/coverage.py <slug> <refs folder> [--dir <chapter folder>]
     -> <chapter>/auto/coverage_refs.json   every reference question placed in a variant (or none), by Gemini via agy
        <chapter>/auto/COVERAGE.md          per variant: how many references it serves; the uncovered kinds, grouped
 
@@ -55,8 +55,8 @@ def read_refs(folder):
     return out
 
 
-def main(slug, folder, tree_path=None):
-    d = chapter_dir(slug)
+def main(slug, folder, tree_path=None, d=None):
+    d = d or chapter_dir(slug)
     tree = load(tree_path or f"{d}/pattern_tree.json")
     ch = load(f"{d}/chapter.json") or {}
     variants = "\n".join(f"{v['code']}: {v['name']} ({v.get('form', '')[:160]})" for m in tree["models"] for lv in m["levels"] for v in lv["variants"])
@@ -119,4 +119,4 @@ def report(d, tree, rows, n):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(a[0], a[1], a[a.index("--tree") + 1] if "--tree" in a else None)
+    main(a[0], a[1], a[a.index("--tree") + 1] if "--tree" in a else None, a[a.index("--dir") + 1] if "--dir" in a else None)
