@@ -1,0 +1,90 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-C3.1-s2",
+ "subject": "physics",
+ "question": "A wind-tunnel aerofoil has plan area 0.45 m². Air density is 1.25 kg m⁻³, with uniform speeds 40 m s⁻¹ over its upper face and 24 m s⁻¹ below it. Assume a common Bernoulli constant for both flows, negligible height difference and negligible viscous losses. Find the upward pressure force on the aerofoil.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "area",
+   "symbol": "area",
+   "role": "given",
+   "value": "0.45",
+   "unit": "m^2",
+   "quote": "0.45 m²"
+  },
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "role": "given",
+   "value": "1.25",
+   "unit": "kg m^-3",
+   "quote": "1.25 kg m⁻³"
+  },
+  {
+   "id": "vu",
+   "symbol": "vu",
+   "role": "given",
+   "value": "40",
+   "unit": "m s^-1",
+   "quote": "40 m s⁻¹"
+  },
+  {
+   "id": "vl",
+   "symbol": "vl",
+   "role": "given",
+   "value": "24",
+   "unit": "m s^-1",
+   "quote": "24 m s⁻¹"
+  },
+  {
+   "id": "dp",
+   "symbol": "dp",
+   "role": "intermediate",
+   "unit": "Pa"
+  },
+  {
+   "id": "F",
+   "symbol": "F",
+   "role": "find",
+   "unit": "N",
+   "quote": "upward pressure force"
+  }
+ ],
+ "steps": [
+  {
+   "find": "dp",
+   "equation": "dp=rho*(vu^2-vl^2)/2",
+   "law": "Bernoulli"
+  },
+  {
+   "find": "F",
+   "equation": "F=dp*area",
+   "law": "pressure force"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "72",
+   "unit": "N"
+  },
+  {
+   "label": "b",
+   "value": "450",
+   "unit": "N"
+  },
+  {
+   "label": "c",
+   "value": "288",
+   "unit": "N"
+  },
+  {
+   "label": "d",
+   "value": "1420",
+   "unit": "N"
+  }
+ ],
+ "answer_for_options": "F"
+}

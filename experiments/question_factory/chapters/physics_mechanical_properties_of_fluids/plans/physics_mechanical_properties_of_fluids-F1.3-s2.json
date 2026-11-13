@@ -1,0 +1,106 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-F1.3-s2",
+ "subject": "physics",
+ "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "h",
+   "symbol": "h",
+   "role": "given",
+   "value": "0.35",
+   "unit": "m",
+   "quote": "0.35 m"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "role": "given",
+   "value": "12",
+   "unit": "μm",
+   "quote": "12 μm"
+  },
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "role": "given",
+   "value": "950",
+   "unit": "kg m^-3",
+   "quote": "950 kg m⁻³"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "role": "given",
+   "value": "0.030",
+   "unit": "N m^-1",
+   "quote": "0.030 N m⁻¹"
+  },
+  {
+   "id": "pa",
+   "symbol": "pa",
+   "role": "given",
+   "value": "90",
+   "unit": "kPa",
+   "quote": "90 kPa"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "role": "given",
+   "value": "9.8",
+   "unit": "m s^-2",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "ph",
+   "symbol": "ph",
+   "role": "intermediate",
+   "unit": "Pa"
+  },
+  {
+   "id": "p",
+   "symbol": "p",
+   "role": "find",
+   "unit": "Pa",
+   "quote": "absolute gas pressure"
+  }
+ ],
+ "steps": [
+  {
+   "find": "ph",
+   "equation": "ph=pa+rho*g*h",
+   "law": "hydrostatics"
+  },
+  {
+   "find": "p",
+   "equation": "p=ph+2*T/r",
+   "law": "Laplace pressure"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "98300",
+   "unit": "Pa"
+  },
+  {
+   "label": "b",
+   "value": "88300",
+   "unit": "Pa"
+  },
+  {
+   "label": "c",
+   "value": "103000",
+   "unit": "Pa"
+  },
+  {
+   "label": "d",
+   "value": "95000",
+   "unit": "Pa"
+  }
+ ],
+ "answer_for_options": "p"
+}

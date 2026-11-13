@@ -1,0 +1,82 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-F2.1-s2",
+ "subject": "physics",
+ "question": "In a microdroplet collector, 125 identical spherical oil drops of radius 0.10 mm merge into one sphere without loss of volume. The oil–air tension stays at 0.030 N m⁻¹. Ignore gravity, evaporation and all energy changes other than surface energy. How much surface energy is liberated?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "n",
+   "symbol": "n",
+   "role": "given",
+   "value": "125",
+   "unit": "",
+   "quote": "125 identical"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "role": "given",
+   "value": "0.10",
+   "unit": "mm",
+   "quote": "0.10 mm"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "role": "given",
+   "value": "0.030",
+   "unit": "N m^-1",
+   "quote": "0.030 N m⁻¹"
+  },
+  {
+   "id": "R",
+   "symbol": "R",
+   "role": "intermediate",
+   "unit": "m"
+  },
+  {
+   "id": "E",
+   "symbol": "E",
+   "role": "find",
+   "unit": "J",
+   "quote": "surface energy is liberated"
+  }
+ ],
+ "steps": [
+  {
+   "find": "R",
+   "equation": "R^3=n*r^3",
+   "law": "volume conservation"
+  },
+  {
+   "find": "E",
+   "equation": "E=4*pi*T*(n*r^2-R^2)",
+   "law": "surface energy"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "9.42e-08",
+   "unit": "J"
+  },
+  {
+   "label": "b",
+   "value": "3.77e-07",
+   "unit": "J"
+  },
+  {
+   "label": "c",
+   "value": "9.05e-8",
+   "unit": "J"
+  },
+  {
+   "label": "d",
+   "value": "4.67e-07",
+   "unit": "J"
+  }
+ ],
+ "answer_for_options": "E"
+}

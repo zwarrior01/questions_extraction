@@ -1,0 +1,114 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-B3.1-s2",
+ "subject": "physics",
+ "question": "A pumped cooling line carries oil of density 800 kg m⁻³. At a lower section of area 12 cm², the speed is 1.5 m s⁻¹ and absolute pressure is 150 kPa. Farther along, the line rises by 4.0 m and narrows to 6.0 cm². Treat the steady oil flow as incompressible and inviscid. With g = 9.8 m s⁻², determine the absolute pressure in the upper section.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "role": "given",
+   "value": "800",
+   "unit": "kg m^-3",
+   "quote": "800 kg m⁻³"
+  },
+  {
+   "id": "A1",
+   "symbol": "A1",
+   "role": "given",
+   "value": "12",
+   "unit": "cm^2",
+   "quote": "12 cm²"
+  },
+  {
+   "id": "v1",
+   "symbol": "v1",
+   "role": "given",
+   "value": "1.5",
+   "unit": "m s^-1",
+   "quote": "1.5 m s⁻¹"
+  },
+  {
+   "id": "p1",
+   "symbol": "p1",
+   "role": "given",
+   "value": "150",
+   "unit": "kPa",
+   "quote": "150 kPa"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "role": "given",
+   "value": "4.0",
+   "unit": "m",
+   "quote": "4.0 m"
+  },
+  {
+   "id": "A2",
+   "symbol": "A2",
+   "role": "given",
+   "value": "6.0",
+   "unit": "cm^2",
+   "quote": "6.0 cm²"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "role": "given",
+   "value": "9.8",
+   "unit": "m s^-2",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "v2",
+   "symbol": "v2",
+   "role": "intermediate",
+   "unit": "m s^-1"
+  },
+  {
+   "id": "p2",
+   "symbol": "p2",
+   "role": "find",
+   "unit": "kPa",
+   "quote": "absolute pressure in the upper section"
+  }
+ ],
+ "steps": [
+  {
+   "find": "v2",
+   "equation": "A1*v1=A2*v2",
+   "law": "continuity"
+  },
+  {
+   "find": "p2",
+   "equation": "p1+rho*v1^2/2=p2+rho*v2^2/2+rho*g*h",
+   "law": "Bernoulli"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "116",
+   "unit": "kPa"
+  },
+  {
+   "label": "b",
+   "value": "113",
+   "unit": "kPa"
+  },
+  {
+   "label": "c",
+   "value": "111",
+   "unit": "kPa"
+  },
+  {
+   "label": "d",
+   "value": "121",
+   "unit": "kPa"
+  }
+ ],
+ "answer_for_options": "p2"
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Finite enclosed gas feedback",
+  "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Capillary Rise"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An airtight ink vessel feeds a vertical capillary whose upper end is open to air at 96 kPa absolute. Initially a temporary stop keeps the capillary meniscus level with the vessel surface, and the vessel’s gas pocket occupies 0.80 cm³ at that same pressure. Remove the stop. Ink entering the tube expands the trapped gas by πr²h when the rise is h; vessel-level motion and meniscus volume are negligible. The expansion is isothermal. Tube radius is 0.30 mm, ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹ and liquid-side contact angle is 30°. Take g = 9.8 m s⁻² and a sufficiently long tube. What positive equilibrium rise h results?"
+  ],
+  "options": [
+   {
+    "text": "0.00884 m",
+    "why_wrong": "Counting half of the capillary pressure while ignoring gas expansion does not satisfy either pressure or volume balance."
+   },
+   {
+    "text": "0.00408 m",
+    "why_wrong": "Assigning the whole capillary pressure to gas expansion ignores the raised column’s weight."
+   },
+   {
+    "text": "0.00332 m"
+   },
+   {
+    "text": "0.0177 m",
+    "why_wrong": "Treating the sealed pocket as a vented atmosphere removes the pressure feedback."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the rise including expansion of the finite sealed gas pocket.",
+ "steps": [
+  {
+   "title": "Choose the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Couple Boyle’s law for the expanding sealed pocket to the hydrostatic and meniscus pressure balance."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "If the chamber gas pressure is pg, equilibrium gives pg = pa − 2T cos θ/r + ρgh.",
+       "Its final volume is V0 + πr²h, so pg(V0 + πr²h) = paV0.",
+       "Substitute pg and solve the coupled equation for its positive physical root."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "0.00332 m"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Couple Boyle’s law for the expanding sealed pocket to the hydrostatic and meniscus pressure balance.",
+ "mistake": "Assigning the whole capillary pressure to gas expansion ignores the raised column’s weight.",
+ "remember": "Couple Boyle’s law for the expanding sealed pocket to the hydrostatic and meniscus pressure balance.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_fluids-F3.3-s2",
+  "variant": "F3.3",
+  "role": "challenge"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-D3.2-s2",
+ "subject": "physics",
+ "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "role": "given",
+   "value": "1200",
+   "unit": "kg m^-3",
+   "quote": "1200 kg m⁻³"
+  },
+  {
+   "id": "eta",
+   "symbol": "eta",
+   "role": "given",
+   "value": "0.15",
+   "unit": "Pa s",
+   "quote": "0.15 Pa s"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "role": "given",
+   "value": "0.60",
+   "unit": "mm",
+   "quote": "0.60 mm"
+  },
+  {
+   "id": "L",
+   "symbol": "L",
+   "role": "given",
+   "value": "0.30",
+   "unit": "m",
+   "quote": "0.30 m"
+  },
+  {
+   "id": "mdot",
+   "symbol": "mdot",
+   "role": "given",
+   "value": "0.024",
+   "unit": "g s^-1",
+   "quote": "0.024 g s⁻¹"
+  },
+  {
+   "id": "Q",
+   "symbol": "Q",
+   "role": "intermediate",
+   "unit": "m^3 s^-1"
+  },
+  {
+   "id": "dp",
+   "symbol": "dp",
+   "role": "find",
+   "unit": "Pa",
+   "quote": "What pressure difference"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Q",
+   "equation": "Q=mdot/rho",
+   "law": "mass flow rate"
+  },
+  {
+   "find": "dp",
+   "equation": "Q=pi*r^4*dp/(8*eta*L)",
+   "law": "Poiseuille law"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "196000",
+   "unit": "Pa"
+  },
+  {
+   "label": "b",
+   "value": "55600",
+   "unit": "Pa"
+  },
+  {
+   "label": "c",
+   "value": "17700",
+   "unit": "Pa"
+  },
+  {
+   "label": "d",
+   "value": "0.00637",
+   "unit": "Pa"
+  }
+ ],
+ "answer_for_options": "dp"
+}

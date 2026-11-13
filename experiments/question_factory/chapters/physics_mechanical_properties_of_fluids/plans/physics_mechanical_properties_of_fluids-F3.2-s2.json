@@ -1,0 +1,122 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-F3.2-s2",
+ "subject": "physics",
+ "question": "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "pa",
+   "symbol": "pa",
+   "role": "given",
+   "value": "96",
+   "unit": "kPa",
+   "quote": "96 kPa"
+  },
+  {
+   "id": "V0",
+   "symbol": "V0",
+   "role": "given",
+   "value": "80",
+   "unit": "cm^3",
+   "quote": "80 cm³"
+  },
+  {
+   "id": "V1",
+   "symbol": "V1",
+   "role": "given",
+   "value": "78",
+   "unit": "cm^3",
+   "quote": "78 cm³"
+  },
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "role": "given",
+   "value": "800",
+   "unit": "kg m^-3",
+   "quote": "800 kg m⁻³"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "role": "given",
+   "value": "0.024",
+   "unit": "N m^-1",
+   "quote": "0.024 N m⁻¹"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "role": "given",
+   "value": "0.30",
+   "unit": "mm",
+   "quote": "0.30 mm"
+  },
+  {
+   "id": "theta",
+   "symbol": "theta",
+   "role": "given",
+   "value": "30",
+   "unit": "°",
+   "quote": "30°"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "role": "given",
+   "value": "9.8",
+   "unit": "m s^-2",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "pg",
+   "symbol": "pg",
+   "role": "intermediate",
+   "unit": "Pa"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "role": "find",
+   "unit": "m",
+   "quote": "How far above this surface"
+  }
+ ],
+ "steps": [
+  {
+   "find": "pg",
+   "equation": "pg*V1=pa*V0",
+   "law": "Boyle law"
+  },
+  {
+   "find": "h",
+   "equation": "rho*g*h=pg-pa+2*T*cos(theta)/r",
+   "law": "capillary hydrostatics"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.663",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "0.296",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "0.332",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "0.323",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "h"
+}
