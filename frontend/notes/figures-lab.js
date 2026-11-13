@@ -70,6 +70,65 @@
         }
     });
 
+    /* ======================================================================
+       pulley_wire: A wire or string over a fixed pulley with a load hanging from each end
+       brief: experiments/figkit/briefs/pulley_wire.json
+       ====================================================================== */
+    D.register('pulley_wire', {
+        title: "A wire or string over a fixed pulley with a load hanging from each end",
+        use_when: "A wire (elastic, e.g. steel) or a light string passing over a fixed smooth pulley with a load on each side: the tension is the same on both sides; each vertical portion stretches by TL/(AY). Elasticity (Solids 8.5.1), Atwood-type set-ups; the part over the pulley is not counted.",
+        params: {
+            L1: {"type": "number", "required": true, "min": 0.01, "desc": "length of the left vertical portion, m"},
+            L2: {"type": "number", "required": true, "min": 0.01, "desc": "length of the right vertical portion, m"},
+            m1: {"type": "number", "required": true, "min": 0, "desc": "mass on the left end, kg"},
+            m2: {"type": "number", "required": true, "min": 0, "desc": "mass on the right end, kg"},
+            d_mm: {"type": "number", "min": 0.01, "desc": "wire diameter, mm (shown when given)"},
+            material: {"type": "string", "desc": "wire material, e.g. steel (a name from the moduli table)"},
+            elastic: {"type": "boolean", "desc": "true (default): a wire that stretches, original end marks shown; false: a light inextensible string"},
+            tension: {"type": "boolean", "desc": "draw the tension arrows T on both sides (default true)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "support, pulley, wire, portion-1, portion-2, mass-1, mass-2, tension-1, tension-2, original",
+        example: {"L1": 0.8, "L2": 1.2, "m1": 6, "m2": 6, "d_mm": 1.5, "material": "steel"},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 500, cy = 130, cx = 250, lens = [p.L1, p.L2];
+            // A common length scale preserves the ratio. A smaller pulley lets
+            // a very short portion terminate clear of the wheel.
+            const sc = 220 / Math.max(...lens), r = D.clamp(Math.min(...lens) * sc / 2, 10, 42);
+            const stretched = p.elastic !== false && p.m1 > 0 && p.m2 > 0;
+            const ends = lens.map(L => cy + L * sc + (stretched ? Math.max(14, 18 * L / Math.max(...lens)) : 0));
+            const H = Math.max(...ends) + 132, subs = ['₁', '₂'];
+            let body = part(id, 'support', support(165, 52, 335, 52, 'up'))
+                + part(id, 'pulley', pulley(cx, cy, r, { mountY: 52 }));
+            const rope = ropeOver(cx, cy, r, ends[0], ends[1], { width: D.clamp(p.d_mm || 1.5, 2.2, 4) });
+            body += part(id, 'wire', rope.svg);
+            lens.forEach((L, i) => {
+                const side = i ? 1 : -1, x = cx + side * r, y = ends[i], orig = cy + L * sc;
+                const xd = x + side * 80;
+                body += part(id, `portion-${i + 1}`, dimension(id, xd, i ? orig : cy, xd, i ? cy : orig,
+                    D.given(p, `L${subs[i]}`, L, 'm'), { off: 14, size: 19 })
+                    + ln(x + side * 8, cy, xd, cy, 'pencil', 1, true)
+                    + ln(x + side * 8, orig, xd, orig, 'pencil', 1, true));
+                body += part(id, `mass-${i + 1}`, ln(x, y, x, y + 16, 'ink', 2.2)
+                    + load(x, y + 16, '')
+                    + tx(r < 30 ? x + side * 28 : x, y + 74, D.given(p, `m${subs[i]}`, i ? p.m2 : p.m1, 'kg'), { anchor: r < 30 ? (i ? 'start' : 'end') : 'middle', size: 20 }));
+                if (stretched) body += part(id, 'original', ln(x, orig, x + side * 20, orig, 'pencil', 1.4, true)
+                    + dimension(id, x + side * 50, orig, x + side * 50, y, '', { color: 'v' })
+                    + tx(x + side * 50, y + 18, `ΔL${subs[i]}`, { anchor: i ? 'start' : 'end', color: 'v', size: 18 }));
+                if (p.tension !== false && p.m1 > 0 && p.m2 > 0) body += part(id, `tension-${i + 1}`,
+                    force(id, x + side * 28, y + 30, 0, -48, 'T', 'green', { size: 19 }));
+            });
+            const info = [p.material ? D.esc(p.material) : '', p.d_mm != null ? D.given(p, 'd', p.d_mm, 'mm') : ''].filter(Boolean).join(' · ');
+            body += tx(W / 2, 26, info, { size: 19, anchor: 'middle' });
+            if (p.elastic !== false) body += tx(W / 2, H - 30, 'dashed: ends before stretching', { anchor: 'middle', color: 'pencil', size: 17 })
+                + tx(W / 2, H - 8, 'extensions magnified separately', { anchor: 'middle', color: 'pencil', size: 17 });
+            return figure(id, W, H, body, label, key([['support', 'fixed support'], ['pulley', 'smooth pulley'], ['wire', 'continuous wire or string'],
+                ['portion-1', 'left original length'], ['portion-2', 'right original length'], ['mass-1', 'left load'], ['mass-2', 'right load'],
+                ['tension-1', 'left tension'], ['tension-2', 'right tension'], ['original', 'ends before extension']]));
+        }
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
