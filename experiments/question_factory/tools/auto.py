@@ -131,6 +131,12 @@ def rows(path):
     return list(csv.DictReader(open(path, newline="", encoding="utf-8-sig"))) if os.path.exists(path) else []
 
 
+def whole(item):
+    """a question with everything a fix may change: explanation, reasons, solution, figure"""
+    return hashlib.sha256(json.dumps({k: item.get(k) for k in ("question", "options", "answer", "distractors", "explanation",
+                                                                "solution", "figure")}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def row_print(r):
     try:
         return fingerprint(r["question"], [r.get(f"option_{i}", "") for i in range(1, 5)], r["answer"])
@@ -418,8 +424,10 @@ class Chapter:
     def export_current(self):
         prints = load(f"{self.d}/export/fingerprints.json") or {}
         bank = self.bank()
+        exported = load(f"{self.auto}/exported_whole.json")       # explanations, reasons and solutions as last exported
         return bool(bank) and os.path.exists(f"{self.d}/export/questions.csv") and \
-            prints == {b["id"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in bank}
+            prints == {b["id"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in bank} and \
+            (exported is None or exported == {b["id"]: whole(b["item"]) for b in bank})
 
     def verified(self):
         """the review as it stands: {id: row} of export/questions.verified.csv whose question is unchanged since"""
@@ -735,22 +743,38 @@ def run(slug, max_rounds=3, sets=None):
                               + (f"; its doubt: {b['blind']['doubt']}" if b["blind"].get("doubt") else "")
                               + (f"; its plan did not solve: {b['blind']['why'][:300]}" if b["blind"].get("why") else "")
                               + ". Make the question unambiguous, or correct its key.") for b in info]
-                    before = {tg(b): fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in info}
+                    before = {tg(b): whole(b["item"]) for b in info}
                     why = "the blind solve disagreed"
                 else:
                     items = [(tg(r), f"[{r['verdict']}] {r['feedback']}" + (f" Figure: {r['figure_feedback']}" if r.get("figure_feedback") else ""))
                              for r in info]
-                    before = {tg(r): row_print(r) for r in info}
+                    bank_now = {tg(b): b for b in ch.bank()}
+                    before = {tg(r): whole(bank_now[tg(r)]["item"]) for r in info if tg(r) in bank_now}
                     why = "the reviewer's verdicts"
                 step_fix(ch, items, why, logdir)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
                 ch.finalize()
-                after = {tg(b): fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in ch.bank()}
+                bank_after = {tg(b): b for b in ch.bank()}
+                after = {t: whole(b["item"]) for t, b in bank_after.items()}
                 disputes = load(f"{ch.auto}/disputes.json") or {}
+                recheck = []
                 for v in before:
-                    if after.get(v) == before[v]:            # left unchanged: Codex disputes the point; Claude and the owner decide
+                    if after.get(v) == before[v]:            # left wholly unchanged: Codex disputes the point; Claude and the owner decide
                         st["disputed"][v] = disputes.get(v, "left unchanged without a reason")
+                    elif v in bank_after:                    # changed only in its explanation, reasons, solution or figure:
+                        recheck.append(bank_after[v]["id"])  # the question reads the same, so the reviewer looks again
+                if recheck:
+                    vp = f"{ch.d}/export/questions.verified.csv"
+                    vr = rows(vp)
+                    for r in vr:
+                        if r["id"] in recheck:
+                            r["verdict"] = ""
+                    if vr:
+                        with open(vp, "w", newline="", encoding="utf-8") as fh:
+                            w = csv.DictWriter(fh, fieldnames=list(vr[0]))
+                            w.writeheader()
+                            w.writerows(vr)
                 res = f"fix round {st['fix_rounds']} ({why}): {len(items)} questions; unchanged (disputed): {[v for v in before if v in st['disputed']]}"
             elif step == "benchmark":
                 d = ch.d
@@ -798,6 +822,7 @@ def run(slug, max_rounds=3, sets=None):
                 sh(["git", "checkout", "--", "experiments/wordless/chapters"], wt)
                 if rc2:
                     raise Stop("export failed: " + o2[-500:])
+                dump(f"{ch.auto}/exported_whole.json", {b["id"]: whole(b["item"]) for b in ch.bank()})
                 res = "render + export: " + " | ".join(l for l in (o1 + "\n" + o2).splitlines() if re.search(r"drawn|keep their|solutions|does not draw", l))[:400]
             elif step == "review":
                 res = step_review(ch, info, logdir)
