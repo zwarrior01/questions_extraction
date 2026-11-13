@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Viscous tube pressure loss",
+  "chip": "Physics · Mechanical Properties of Fluids · Viscosity and Shear Rate",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Viscosity and Shear Rate"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?"
+  ],
+  "options": [
+   {
+    "text": "1591.55 Pa",
+    "why_wrong": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop."
+   },
+   {
+    "text": "2.29183 × 10⁷ Pa",
+    "why_wrong": "Using mass flow numerically as volume flow fails to divide by density."
+   },
+   {
+    "text": "3183.1 Pa",
+    "why_wrong": "Dropping the factor of eight in the supplied law underestimates pressure loss."
+   },
+   {
+    "text": "25464.8 Pa"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the viscous pressure drop.",
+ "steps": [
+  {
+   "title": "Identify the physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Convert mass flow to volume flow, then rearrange the supplied capillary law."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Use Q = mass flow rate/ρ.",
+       "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
+       "Volume flow rate = 1 × 10⁻⁷ m³ s⁻¹."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The requested result is 25464.8 Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
+ "mistake": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
+ "remember": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_fluids-D3.2",
+  "variant": "D3.2",
+  "role": "challenge"
+ }
+}

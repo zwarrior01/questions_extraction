@@ -1,0 +1,101 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-B1.2",
+ "subject": "physics",
+ "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "As",
+   "symbol": "As",
+   "value": "4",
+   "unit": "cm^2",
+   "role": "given",
+   "quote": "4.0 cm²"
+  },
+  {
+   "id": "Al",
+   "symbol": "Al",
+   "value": "100",
+   "unit": "cm^2",
+   "role": "given",
+   "quote": "100 cm²"
+  },
+  {
+   "id": "Fs",
+   "symbol": "Fs",
+   "value": "80",
+   "unit": "N",
+   "role": "given",
+   "quote": "80 N"
+  },
+  {
+   "id": "xs",
+   "symbol": "xs",
+   "value": "25",
+   "unit": "cm",
+   "role": "given",
+   "quote": "25 cm"
+  },
+  {
+   "id": "Fl",
+   "symbol": "Fl",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "xl",
+   "symbol": "xl",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "W",
+   "symbol": "W",
+   "unit": "J",
+   "role": "find",
+   "quote": "useful output work"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Fl",
+   "equation": "Fl*As=Fs*Al",
+   "law": "equal pressure"
+  },
+  {
+   "find": "xl",
+   "equation": "As*xs=Al*xl",
+   "law": "volume conservation"
+  },
+  {
+   "find": "W",
+   "equation": "W=Fl*xl",
+   "law": "work"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2000",
+   "unit": "J"
+  },
+  {
+   "label": "b",
+   "value": "0.8",
+   "unit": "J"
+  },
+  {
+   "label": "c",
+   "value": "20",
+   "unit": "J"
+  },
+  {
+   "label": "d",
+   "value": "500",
+   "unit": "J"
+  }
+ ],
+ "answer_for_options": "W"
+}

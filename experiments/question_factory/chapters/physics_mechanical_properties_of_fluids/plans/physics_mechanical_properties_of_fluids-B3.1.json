@@ -1,0 +1,114 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-B3.1",
+ "subject": "physics",
+ "question": "Water flows steadily without appreciable viscosity through a pipe. At a lower section its area is 8.0 cm², speed 2.0 m s⁻¹ and absolute pressure 180 kPa. At a section 3.0 m higher its area is 4.0 cm². Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the absolute pressure at the upper section?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "A1",
+   "symbol": "A1",
+   "value": "8",
+   "unit": "cm^2",
+   "role": "given",
+   "quote": "8.0 cm²"
+  },
+  {
+   "id": "v1",
+   "symbol": "v1",
+   "value": "2",
+   "unit": "m s^-1",
+   "role": "given",
+   "quote": "2.0 m s⁻¹"
+  },
+  {
+   "id": "P1",
+   "symbol": "P1",
+   "value": "180",
+   "unit": "kPa",
+   "role": "given",
+   "quote": "180 kPa"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "value": "3",
+   "unit": "m",
+   "role": "given",
+   "quote": "3.0 m"
+  },
+  {
+   "id": "A2",
+   "symbol": "A2",
+   "value": "4",
+   "unit": "cm^2",
+   "role": "given",
+   "quote": "4.0 cm²"
+  },
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "value": "1000",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "1000 kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "v2",
+   "symbol": "v2",
+   "unit": "m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "P2",
+   "symbol": "P2",
+   "unit": "kPa",
+   "role": "find",
+   "quote": "absolute pressure at the upper section"
+  }
+ ],
+ "steps": [
+  {
+   "find": "v2",
+   "equation": "A1*v1=A2*v2",
+   "law": "continuity"
+  },
+  {
+   "find": "P2",
+   "equation": "P1+rho*v1^2/2=P2+rho*v2^2/2+rho*g*h",
+   "law": "Bernoulli"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "174",
+   "unit": "kPa"
+  },
+  {
+   "label": "b",
+   "value": "156",
+   "unit": "kPa"
+  },
+  {
+   "label": "c",
+   "value": "204",
+   "unit": "kPa"
+  },
+  {
+   "label": "d",
+   "value": "144",
+   "unit": "kPa"
+  }
+ ],
+ "answer_for_options": "P2"
+}

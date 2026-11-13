@@ -1,0 +1,98 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-D3.2",
+ "subject": "physics",
+ "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "value": "900",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "900 kg m⁻³"
+  },
+  {
+   "id": "eta",
+   "symbol": "eta",
+   "value": "0.2",
+   "unit": "Pa s",
+   "role": "given",
+   "quote": "0.20 Pa s"
+  },
+  {
+   "id": "L",
+   "symbol": "L",
+   "value": "0.5",
+   "unit": "m",
+   "role": "given",
+   "quote": "0.50 m"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "value": "1",
+   "unit": "mm",
+   "role": "given",
+   "quote": "1.0 mm"
+  },
+  {
+   "id": "mdot",
+   "symbol": "mdot",
+   "value": "0.09",
+   "unit": "g s^-1",
+   "role": "given",
+   "quote": "0.090 g s⁻¹"
+  },
+  {
+   "id": "Q",
+   "symbol": "Q",
+   "unit": "m^3 s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "dp",
+   "symbol": "dp",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "pressure drop ΔP"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Q",
+   "equation": "Q=mdot/rho",
+   "law": "mass to volume flow"
+  },
+  {
+   "find": "dp",
+   "equation": "dp=8*eta*L*Q/(pi*r^4)",
+   "law": "supplied Poiseuille law"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1591.55",
+   "unit": "Pa"
+  },
+  {
+   "label": "b",
+   "value": "2.29183e+07",
+   "unit": "Pa"
+  },
+  {
+   "label": "c",
+   "value": "3183.1",
+   "unit": "Pa"
+  },
+  {
+   "label": "d",
+   "value": "25464.8",
+   "unit": "Pa"
+  }
+ ],
+ "answer_for_options": "dp"
+}

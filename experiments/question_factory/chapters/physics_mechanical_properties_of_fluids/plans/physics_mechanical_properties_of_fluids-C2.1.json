@@ -1,0 +1,93 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-C2.1",
+ "subject": "physics",
+ "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "H",
+   "symbol": "H",
+   "value": "2.5",
+   "unit": "m",
+   "role": "given",
+   "quote": "2.5 m"
+  },
+  {
+   "id": "y",
+   "symbol": "y",
+   "value": "0.5",
+   "unit": "m",
+   "role": "given",
+   "quote": "0.50 m"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "t",
+   "symbol": "t",
+   "unit": "s",
+   "role": "intermediate"
+  },
+  {
+   "id": "R",
+   "symbol": "R",
+   "unit": "m",
+   "role": "find",
+   "quote": "How far horizontally"
+  }
+ ],
+ "steps": [
+  {
+   "find": "v",
+   "equation": "v=sqrt(2*g*(H-y))",
+   "law": "Torricelli speed"
+  },
+  {
+   "find": "t",
+   "equation": "t=sqrt(2*y/g)",
+   "law": "vertical free fall"
+  },
+  {
+   "find": "R",
+   "equation": "R=v*t",
+   "law": "horizontal projectile motion"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "2",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "4",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "2.23607",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "R"
+}

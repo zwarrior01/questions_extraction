@@ -1,0 +1,3397 @@
+{
+  "physics_mechanical_properties_of_fluids-A1.1": {
+    "answer": 4,
+    "reason": "Both liquids and gases flow to take their container’s shape, while gases are much more compressible than liquids.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-A1.2": {
+    "answer": 1,
+    "reason": "The orientation independence of normal force per unit area makes pressure a scalar despite the different directions of the resulting surface forces.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-A1.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A1.3",
+      "subject": "physics",
+      "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "F",
+          "symbol": "F",
+          "value": "180",
+          "unit": "N",
+          "role": "given",
+          "quote": "180 N"
+        },
+        {
+          "id": "n",
+          "symbol": "n",
+          "value": "3",
+          "unit": "",
+          "role": "given",
+          "quote": "3 circular pads"
+        },
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "1.5",
+          "unit": "cm",
+          "role": "given",
+          "quote": "1.5 cm"
+        },
+        {
+          "id": "A",
+          "symbol": "A",
+          "unit": "m^2",
+          "role": "intermediate"
+        },
+        {
+          "id": "P",
+          "symbol": "P",
+          "unit": "Pa",
+          "role": "find",
+          "quote": "average pressure"
+        }
+      ],
+      "steps": [
+        {
+          "find": "A",
+          "equation": "A = n*pi*r^2",
+          "law": "area of circle"
+        },
+        {
+          "find": "P",
+          "equation": "F = P*A",
+          "law": "pressure"
+        }
+      ],
+      "figure": {
+        "tool": "ForceOnArea",
+        "bind": {
+          "force": "F",
+          "area": "A",
+          "pressure": "P"
+        },
+        "skip": [
+          "mass"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "28294.2",
+          "unit": "Pa"
+        },
+        {
+          "label": "b",
+          "value": "84882.6",
+          "unit": "Pa"
+        },
+        {
+          "label": "c",
+          "value": "21220.7",
+          "unit": "Pa"
+        },
+        {
+          "label": "d",
+          "value": "254648",
+          "unit": "Pa"
+        }
+      ],
+      "answer_for_options": "P"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A2.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A2.1",
+      "subject": "physics",
+      "question": "A sealed tank contains oil of density 850 kg m⁻³. The gas above it is at an absolute pressure of 120 kPa. A sensor is 6.0 m vertically below the surface. Take g = 10 m s⁻². What absolute pressure does the sensor measure?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "850",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "850 kg m⁻³"
+        },
+        {
+          "id": "Ps",
+          "symbol": "Ps",
+          "value": "120",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "120 kPa"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "6.0",
+          "unit": "m",
+          "role": "given",
+          "quote": "6.0 m"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "P",
+          "symbol": "P",
+          "unit": "kPa",
+          "role": "find",
+          "quote": "What absolute pressure"
+        }
+      ],
+      "steps": [
+        {
+          "find": "P",
+          "equation": "P = Ps + rho*g*h",
+          "law": "hydrostatic pressure"
+        }
+      ],
+      "figure": {
+        "tool": "DepthPressure",
+        "bind": {
+          "depth": "h",
+          "rho": "rho",
+          "g": "g",
+          "P_surface": "Ps",
+          "P": "P"
+        },
+        "skip": [
+          "P_gauge",
+          "area",
+          "force"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "51",
+          "unit": "kPa"
+        },
+        {
+          "label": "b",
+          "value": "171",
+          "unit": "kPa"
+        },
+        {
+          "label": "c",
+          "value": "271",
+          "unit": "kPa"
+        },
+        {
+          "label": "d",
+          "value": "222",
+          "unit": "kPa"
+        }
+      ],
+      "answer_for_options": "P"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A2.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A2.2",
+      "subject": "physics",
+      "question": "A small horizontal inspection window of area 25 cm² is 8.0 m below the surface of a freshwater lake. The lake surface is at 100 kPa absolute pressure; the sealed chamber behind the window is at 110 kPa absolute pressure. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the magnitude of the net force on the window?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "A",
+          "symbol": "A",
+          "value": "25",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "25 cm²"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "8.0",
+          "unit": "m",
+          "role": "given",
+          "quote": "8.0 m"
+        },
+        {
+          "id": "Ps",
+          "symbol": "Ps",
+          "value": "100",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "100 kPa"
+        },
+        {
+          "id": "Pc",
+          "symbol": "Pc",
+          "value": "110",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "110 kPa"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "P",
+          "symbol": "P",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "F",
+          "symbol": "F",
+          "unit": "N",
+          "role": "find",
+          "quote": "magnitude of the net force"
+        }
+      ],
+      "steps": [
+        {
+          "find": "P",
+          "equation": "P = Ps + rho*g*h",
+          "law": "hydrostatic pressure"
+        },
+        {
+          "find": "F",
+          "equation": "F = (P-Pc)*A",
+          "law": "pressure force"
+        }
+      ],
+      "figure": {
+        "tool": "DepthPressure",
+        "bind": {
+          "depth": "h",
+          "rho": "rho",
+          "g": "g",
+          "P_surface": "Ps",
+          "P": "P",
+          "area": "A",
+          "force": "F"
+        },
+        "skip": [
+          "P_gauge"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "1.75 × 10⁶",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "450",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "200",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "175",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "F"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A2.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A2.3",
+      "subject": "physics",
+      "question": "An open vessel holds an upper oil layer 0.40 m thick, of density 800 kg m⁻³, above a water layer 0.60 m thick, of density 1000 kg m⁻³. Take g = 10 m s⁻². What gauge pressure acts at the bottom?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "ho",
+          "symbol": "ho",
+          "value": "0.40",
+          "unit": "m",
+          "role": "given",
+          "quote": "0.40 m"
+        },
+        {
+          "id": "ro",
+          "symbol": "ro",
+          "value": "800",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "800 kg m⁻³"
+        },
+        {
+          "id": "hw",
+          "symbol": "hw",
+          "value": "0.60",
+          "unit": "m",
+          "role": "given",
+          "quote": "0.60 m"
+        },
+        {
+          "id": "rw",
+          "symbol": "rw",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "P",
+          "symbol": "P",
+          "unit": "Pa",
+          "role": "find",
+          "quote": "What gauge pressure"
+        }
+      ],
+      "steps": [
+        {
+          "find": "P",
+          "equation": "P = ro*g*ho + rw*g*hw",
+          "law": "hydrostatic pressure"
+        }
+      ],
+      "figure": {
+        "tool": "DepthPressure",
+        "bind": {
+          "g": "g",
+          "P_gauge": "P"
+        },
+        "skip": [
+          "depth",
+          "rho",
+          "P_surface",
+          "P",
+          "area",
+          "force"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "9200",
+          "unit": "Pa"
+        },
+        {
+          "label": "b",
+          "value": "10000",
+          "unit": "Pa"
+        },
+        {
+          "label": "c",
+          "value": "8000",
+          "unit": "Pa"
+        },
+        {
+          "label": "d",
+          "value": "6000",
+          "unit": "Pa"
+        }
+      ],
+      "answer_for_options": "P"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A3.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A3.1",
+      "subject": "physics",
+      "question": "At one location a mercury barometer reads 0.72 m. A second barometer uses a liquid of density 900 kg m⁻³ instead of mercury of density 13600 kg m⁻³. Vapour pressures are negligible and g is the same. What height of the second liquid represents that atmospheric pressure?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "hm",
+          "symbol": "hm",
+          "value": "0.72",
+          "unit": "m",
+          "role": "given",
+          "quote": "0.72 m"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "900",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "900 kg m⁻³"
+        },
+        {
+          "id": "rm",
+          "symbol": "rm",
+          "value": "13600",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "13600 kg m⁻³"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "unit": "m",
+          "role": "find",
+          "quote": "What height"
+        }
+      ],
+      "steps": [
+        {
+          "find": "h",
+          "equation": "rm*hm = rho*h",
+          "law": "barometer pressure balance"
+        }
+      ],
+      "figure": {
+        "tool": "DepthPressure",
+        "bind": {
+          "depth": "h",
+          "rho": "rho"
+        },
+        "skip": [
+          "g",
+          "P_surface",
+          "P",
+          "P_gauge",
+          "area",
+          "force"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "1088",
+          "unit": "m"
+        },
+        {
+          "label": "b",
+          "value": "0.72",
+          "unit": "m"
+        },
+        {
+          "label": "c",
+          "value": "10.88",
+          "unit": "m"
+        },
+        {
+          "label": "d",
+          "value": "0.0476471",
+          "unit": "m"
+        }
+      ],
+      "answer_for_options": "h"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A3.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A3.2",
+      "subject": "physics",
+      "question": "An open U-tube contains mercury with water above it in the left arm and an immiscible test liquid above it in the right arm. The mercury interfaces are level. The water column is 18 cm high, while the test-liquid column is 24 cm high. Water density is 1000 kg m⁻³. What is the density of the test liquid?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "hw",
+          "symbol": "hw",
+          "value": "18",
+          "unit": "cm",
+          "role": "given",
+          "quote": "18 cm"
+        },
+        {
+          "id": "ht",
+          "symbol": "ht",
+          "value": "24",
+          "unit": "cm",
+          "role": "given",
+          "quote": "24 cm"
+        },
+        {
+          "id": "rw",
+          "symbol": "rw",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "unit": "kg m^-3",
+          "role": "find",
+          "quote": "density of the test liquid"
+        }
+      ],
+      "steps": [
+        {
+          "find": "rho",
+          "equation": "rw*hw = rho*ht",
+          "law": "hydrostatic pressure balance"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "750",
+          "unit": "kg m⁻³"
+        },
+        {
+          "label": "b",
+          "value": "1000",
+          "unit": "kg m⁻³"
+        },
+        {
+          "label": "c",
+          "value": "1333.33",
+          "unit": "kg m⁻³"
+        },
+        {
+          "label": "d",
+          "value": "10200",
+          "unit": "kg m⁻³"
+        }
+      ],
+      "answer_for_options": "rho"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A3.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-A3.3",
+      "subject": "physics",
+      "question": "A uniform-bore U-tube contains mercury (density 13600 kg m⁻³), water (1000 kg m⁻³) above the left mercury interface and an immiscible oil (750 kg m⁻³) above the right. Initially the interfaces are level, with water height 12 cm and oil height 16 cm. More liquid is added, equivalent to extra column heights of 8 cm of water and 4 cm of oil. Both arms remain open, vertical and uniform in area. What is the final vertical separation of the mercury interfaces?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "rm",
+          "symbol": "rm",
+          "value": "13600",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "13600 kg m⁻³"
+        },
+        {
+          "id": "rw",
+          "symbol": "rw",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "ro",
+          "symbol": "ro",
+          "value": "750",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "750 kg m⁻³"
+        },
+        {
+          "id": "hw",
+          "symbol": "hw",
+          "value": "12",
+          "unit": "cm",
+          "role": "given",
+          "quote": "12 cm"
+        },
+        {
+          "id": "ho",
+          "symbol": "ho",
+          "value": "16",
+          "unit": "cm",
+          "role": "given",
+          "quote": "16 cm"
+        },
+        {
+          "id": "dw",
+          "symbol": "dw",
+          "value": "8",
+          "unit": "cm",
+          "role": "given",
+          "quote": "8 cm"
+        },
+        {
+          "id": "doil",
+          "symbol": "doil",
+          "value": "4",
+          "unit": "cm",
+          "role": "given",
+          "quote": "4 cm"
+        },
+        {
+          "id": "d",
+          "symbol": "d",
+          "unit": "m",
+          "role": "find",
+          "quote": "final vertical separation"
+        }
+      ],
+      "steps": [
+        {
+          "find": "d",
+          "equation": "rw*(hw+dw) = ro*(ho+doil) + rm*d",
+          "law": "hydrostatic pressure balance"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "0.05",
+          "unit": "m"
+        },
+        {
+          "label": "b",
+          "value": "0.00183824",
+          "unit": "m"
+        },
+        {
+          "label": "c",
+          "value": "0.0147059",
+          "unit": "m"
+        },
+        {
+          "label": "d",
+          "value": "0.00367647",
+          "unit": "m"
+        }
+      ],
+      "answer_for_options": "d"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-A3.4": {
+    "answer": 4,
+    "reason": "The decrease of air density with altitude reduces the magnitude of the pressure gradient compared with a constant-density atmosphere.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-B1.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-B1.1",
+      "subject": "physics",
+      "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. A 240 N force is applied to the small piston. Neglect piston weights and friction. What load force can the large piston balance?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "rs",
+          "symbol": "rs",
+          "value": "2.0",
+          "unit": "cm",
+          "role": "given",
+          "quote": "2.0 cm"
+        },
+        {
+          "id": "rb",
+          "symbol": "rb",
+          "value": "10",
+          "unit": "cm",
+          "role": "given",
+          "quote": "10 cm"
+        },
+        {
+          "id": "Fs",
+          "symbol": "Fs",
+          "value": "240",
+          "unit": "N",
+          "role": "given",
+          "quote": "240 N"
+        },
+        {
+          "id": "As",
+          "symbol": "As",
+          "unit": "m^2",
+          "role": "intermediate"
+        },
+        {
+          "id": "Ab",
+          "symbol": "Ab",
+          "unit": "m^2",
+          "role": "intermediate"
+        },
+        {
+          "id": "Fb",
+          "symbol": "Fb",
+          "unit": "N",
+          "role": "find",
+          "quote": "What load force"
+        }
+      ],
+      "steps": [
+        {
+          "find": "As",
+          "equation": "As = pi*rs^2",
+          "law": "area of circle"
+        },
+        {
+          "find": "Ab",
+          "equation": "Ab = pi*rb^2",
+          "law": "area of circle"
+        },
+        {
+          "find": "Fb",
+          "equation": "Fs/As = Fb/Ab",
+          "law": "Pascal’s law"
+        }
+      ],
+      "figure": {
+        "tool": "HydraulicLift",
+        "bind": {
+          "r_small": "rs",
+          "r_big": "rb",
+          "A_small": "As",
+          "A_big": "Ab",
+          "F_small": "Fs",
+          "F_big": "Fb"
+        },
+        "skip": [
+          "d_small",
+          "d_big",
+          "m_load",
+          "P",
+          "x_small",
+          "x_big"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "150000",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "6000",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "1200",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "240",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "Fb"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-B1.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-B1.2",
+      "subject": "physics",
+      "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "As",
+          "symbol": "As",
+          "value": "4.0",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "4.0 cm²"
+        },
+        {
+          "id": "Ab",
+          "symbol": "Ab",
+          "value": "100",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "100 cm²"
+        },
+        {
+          "id": "Fs",
+          "symbol": "Fs",
+          "value": "80",
+          "unit": "N",
+          "role": "given",
+          "quote": "80 N"
+        },
+        {
+          "id": "xs",
+          "symbol": "xs",
+          "value": "25",
+          "unit": "cm",
+          "role": "given",
+          "quote": "25 cm"
+        },
+        {
+          "id": "Fb",
+          "symbol": "Fb",
+          "unit": "N",
+          "role": "intermediate"
+        },
+        {
+          "id": "xb",
+          "symbol": "xb",
+          "unit": "cm",
+          "role": "intermediate"
+        },
+        {
+          "id": "W",
+          "symbol": "W",
+          "unit": "J",
+          "role": "find",
+          "quote": "useful output work"
+        }
+      ],
+      "steps": [
+        {
+          "find": "Fb",
+          "equation": "Fs/As = Fb/Ab",
+          "law": "Pascal’s law"
+        },
+        {
+          "find": "xb",
+          "equation": "As*xs = Ab*xb",
+          "law": "volume conservation"
+        },
+        {
+          "find": "W",
+          "equation": "W = Fb*xb",
+          "law": "work"
+        }
+      ],
+      "figure": {
+        "tool": "HydraulicLift",
+        "bind": {
+          "A_small": "As",
+          "A_big": "Ab",
+          "F_small": "Fs",
+          "F_big": "Fb",
+          "x_small": "xs",
+          "x_big": "xb"
+        },
+        "skip": [
+          "r_small",
+          "r_big",
+          "d_small",
+          "d_big",
+          "m_load",
+          "P"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "2000",
+          "unit": "J"
+        },
+        {
+          "label": "b",
+          "value": "0.8",
+          "unit": "J"
+        },
+        {
+          "label": "c",
+          "value": "20",
+          "unit": "J"
+        },
+        {
+          "label": "d",
+          "value": "500",
+          "unit": "J"
+        }
+      ],
+      "answer_for_options": "W"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-B1.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-B1.3",
+      "subject": "physics",
+      "question": "The small piston of a hydraulic lift has area 5.0 cm² and is 1.5 m below a large piston of area 200 cm². Both outer faces experience the same atmospheric pressure. The liquid density is 900 kg m⁻³. The large piston supports a 3600 N load. Neglect piston weights and friction and take g = 10 m s⁻². What downward force must be applied to the small piston?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "As",
+          "symbol": "As",
+          "value": "5.0",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "5.0 cm²"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "1.5",
+          "unit": "m",
+          "role": "given",
+          "quote": "1.5 m"
+        },
+        {
+          "id": "Ab",
+          "symbol": "Ab",
+          "value": "200",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "200 cm²"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "900",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "900 kg m⁻³"
+        },
+        {
+          "id": "Fb",
+          "symbol": "Fb",
+          "value": "3600",
+          "unit": "N",
+          "role": "given",
+          "quote": "3600 N"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "Fs",
+          "symbol": "Fs",
+          "unit": "N",
+          "role": "find",
+          "quote": "What downward force"
+        }
+      ],
+      "steps": [
+        {
+          "find": "Fs",
+          "equation": "Fs/As = Fb/Ab + rho*g*h",
+          "law": "hydrostatic pressure balance"
+        }
+      ],
+      "figure": {
+        "tool": "HydraulicLift",
+        "bind": {
+          "A_small": "As",
+          "A_big": "Ab",
+          "F_small": "Fs",
+          "F_big": "Fb"
+        },
+        "skip": [
+          "r_small",
+          "r_big",
+          "d_small",
+          "d_big",
+          "m_load",
+          "P",
+          "x_small",
+          "x_big"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "83.25",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "96.75",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "3870",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "90",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "Fs"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-B2.1": {
+    "answer": 2,
+    "reason": "A streamline is tangent to the unique local velocity, so crossing streamlines would assign two directions to a nonzero velocity at one point.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-B2.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-B2.2",
+      "subject": "physics",
+      "question": "Water moves through a sprayer’s feed tube of internal diameter 1.2 cm at 0.80 m s⁻¹. It leaves through 36 identical circular holes, each of diameter 1.0 mm. Assume steady incompressible flow and identical outflow from every hole. What is the water speed at each exit?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "d",
+          "symbol": "d",
+          "value": "1.2",
+          "unit": "cm",
+          "role": "given",
+          "quote": "1.2 cm"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "value": "0.80",
+          "unit": "m s^-1",
+          "role": "given",
+          "quote": "0.80 m s⁻¹"
+        },
+        {
+          "id": "n",
+          "symbol": "n",
+          "value": "36",
+          "unit": "",
+          "role": "given",
+          "quote": "36 identical"
+        },
+        {
+          "id": "dh",
+          "symbol": "dh",
+          "value": "1.0",
+          "unit": "mm",
+          "role": "given",
+          "quote": "1.0 mm"
+        },
+        {
+          "id": "u",
+          "symbol": "u",
+          "unit": "m s^-1",
+          "role": "find",
+          "quote": "water speed at each exit"
+        }
+      ],
+      "steps": [
+        {
+          "find": "u",
+          "equation": "pi*d^2*v/4 = n*pi*dh^2*u/4",
+          "law": "continuity"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "0.266667",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "b",
+          "value": "115.2",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "c",
+          "value": "0.8",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "d",
+          "value": "3.2",
+          "unit": "m s⁻¹"
+        }
+      ],
+      "answer_for_options": "u"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-B2.3": {
+    "answer": 3,
+    "reason": "Continuity preserves volume flow rate regardless of pipe orientation, while the simple Bernoulli equation neglects viscous energy loss.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-B3.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-B3.1",
+      "subject": "physics",
+      "question": "Water flows steadily without appreciable viscosity through a pipe. At a lower section its area is 8.0 cm², speed 2.0 m s⁻¹ and absolute pressure 180 kPa. At a section 3.0 m higher its area is 4.0 cm². Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the absolute pressure at the upper section?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "A1",
+          "symbol": "A1",
+          "value": "8.0",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "8.0 cm²"
+        },
+        {
+          "id": "v1",
+          "symbol": "v1",
+          "value": "2.0",
+          "unit": "m s^-1",
+          "role": "given",
+          "quote": "2.0 m s⁻¹"
+        },
+        {
+          "id": "P1",
+          "symbol": "P1",
+          "value": "180",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "180 kPa"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "3.0",
+          "unit": "m",
+          "role": "given",
+          "quote": "3.0 m"
+        },
+        {
+          "id": "A2",
+          "symbol": "A2",
+          "value": "4.0",
+          "unit": "cm^2",
+          "role": "given",
+          "quote": "4.0 cm²"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "v2",
+          "symbol": "v2",
+          "unit": "m s^-1",
+          "role": "intermediate"
+        },
+        {
+          "id": "P2",
+          "symbol": "P2",
+          "unit": "kPa",
+          "role": "find",
+          "quote": "absolute pressure at the upper section"
+        }
+      ],
+      "steps": [
+        {
+          "find": "v2",
+          "equation": "A1*v1 = A2*v2",
+          "law": "continuity"
+        },
+        {
+          "find": "P2",
+          "equation": "P1 + rho*v1^2/2 = P2 + rho*v2^2/2 + rho*g*h",
+          "law": "Bernoulli"
+        }
+      ],
+      "figure": {
+        "tool": "Pipe",
+        "bind": {
+          "A1": "A1",
+          "A2": "A2",
+          "v1": "v1",
+          "v2": "v2",
+          "P1": "P1",
+          "P2": "P2"
+        },
+        "skip": [
+          "d1",
+          "d2",
+          "r1",
+          "r2",
+          "ratio"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "174",
+          "unit": "kPa"
+        },
+        {
+          "label": "b",
+          "value": "156",
+          "unit": "kPa"
+        },
+        {
+          "label": "c",
+          "value": "204",
+          "unit": "kPa"
+        },
+        {
+          "label": "d",
+          "value": "144",
+          "unit": "kPa"
+        }
+      ],
+      "answer_for_options": "P2"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-B3.2": {
+    "answer": 1,
+    "reason": "Replacing both absolute pressures by gauge pressures subtracts the same atmospheric constant from both sides of Bernoulli’s equation.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-B3.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-B3.3",
+      "subject": "physics",
+      "question": "For a steady, non-viscous incompressible flow along a horizontal streamline, the graph plots static pressure P against v². Marked points A and B have coordinates (25 m² s⁻², 80 kPa) and (100 m² s⁻², 50 kPa), respectively. What is the liquid density?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "s1",
+          "symbol": "s1",
+          "value": "25",
+          "unit": "m^2 s^-2",
+          "role": "given",
+          "quote": "25 m² s⁻²"
+        },
+        {
+          "id": "P1",
+          "symbol": "P1",
+          "value": "80",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "80 kPa"
+        },
+        {
+          "id": "s2",
+          "symbol": "s2",
+          "value": "100",
+          "unit": "m^2 s^-2",
+          "role": "given",
+          "quote": "100 m² s⁻²"
+        },
+        {
+          "id": "P2",
+          "symbol": "P2",
+          "value": "50",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "50 kPa"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "unit": "kg m^-3",
+          "role": "find",
+          "quote": "liquid density"
+        }
+      ],
+      "steps": [
+        {
+          "find": "rho",
+          "equation": "P1 + rho*s1/2 = P2 + rho*s2/2",
+          "law": "Bernoulli"
+        }
+      ],
+      "figure": {
+        "tool": "Pipe",
+        "bind": {
+          "P1": "P1",
+          "P2": "P2"
+        },
+        "skip": [
+          "d1",
+          "d2",
+          "r1",
+          "r2",
+          "A1",
+          "A2",
+          "v1",
+          "v2",
+          "ratio"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "800000",
+          "unit": "kg m⁻³"
+        },
+        {
+          "label": "b",
+          "value": "800",
+          "unit": "kg m⁻³"
+        },
+        {
+          "label": "c",
+          "value": "1600",
+          "unit": "kg m⁻³"
+        },
+        {
+          "label": "d",
+          "value": "400",
+          "unit": "kg m⁻³"
+        }
+      ],
+      "answer_for_options": "rho"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-C1.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-C1.1",
+      "subject": "physics",
+      "question": "A large open water tank has a small sharp-edged outlet 1.8 m below its free surface. Neglect viscosity, contraction and motion of the free surface. Take g = 10 m s⁻². What is the efflux speed just outside the outlet?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "1.8",
+          "unit": "m",
+          "role": "given",
+          "quote": "1.8 m"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "unit": "m s^-1",
+          "role": "find",
+          "quote": "efflux speed"
+        }
+      ],
+      "steps": [
+        {
+          "find": "v",
+          "equation": "v^2 = 2*g*h",
+          "law": "Torricelli’s law"
+        }
+      ],
+      "figure": {
+        "tool": "DepthPressure",
+        "bind": {
+          "depth": "h",
+          "g": "g"
+        },
+        "skip": [
+          "rho",
+          "P_surface",
+          "P",
+          "P_gauge",
+          "area",
+          "force"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "3",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "b",
+          "value": "6",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "c",
+          "value": "4.24264",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "d",
+          "value": "12",
+          "unit": "m s⁻¹"
+        }
+      ],
+      "answer_for_options": "v"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-C1.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-C1.2",
+      "subject": "physics",
+      "question": "Water in a large sealed reservoir has a gas pressure 24 kPa above the atmospheric pressure outside. A small outlet is 2.0 m below the free surface. Surface motion and losses are negligible. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the exit speed into the atmosphere?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "dP",
+          "symbol": "dP",
+          "value": "24",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "24 kPa"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "2.0",
+          "unit": "m",
+          "role": "given",
+          "quote": "2.0 m"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "unit": "m s^-1",
+          "role": "find",
+          "quote": "exit speed"
+        }
+      ],
+      "steps": [
+        {
+          "find": "v",
+          "equation": "dP + rho*g*h = rho*v^2/2",
+          "law": "Bernoulli"
+        }
+      ],
+      "figure": {
+        "tool": "DepthPressure",
+        "bind": {
+          "depth": "h",
+          "rho": "rho",
+          "g": "g"
+        },
+        "skip": [
+          "P_surface",
+          "P",
+          "P_gauge",
+          "area",
+          "force"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "9.38083",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "b",
+          "value": "6.32456",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "c",
+          "value": "6.9282",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "d",
+          "value": "6.63325",
+          "unit": "m s⁻¹"
+        }
+      ],
+      "answer_for_options": "v"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-C2.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-C2.1",
+      "subject": "physics",
+      "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "H",
+          "symbol": "H",
+          "value": "2.5",
+          "unit": "m",
+          "role": "given",
+          "quote": "2.5 m"
+        },
+        {
+          "id": "y",
+          "symbol": "y",
+          "value": "0.50",
+          "unit": "m",
+          "role": "given",
+          "quote": "0.50 m"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "unit": "m s^-1",
+          "role": "intermediate"
+        },
+        {
+          "id": "t",
+          "symbol": "t",
+          "unit": "s",
+          "role": "intermediate"
+        },
+        {
+          "id": "R",
+          "symbol": "R",
+          "unit": "m",
+          "role": "find",
+          "quote": "How far horizontally"
+        }
+      ],
+      "steps": [
+        {
+          "find": "v",
+          "equation": "v^2 = 2*g*(H-y)",
+          "law": "Torricelli’s law"
+        },
+        {
+          "find": "t",
+          "equation": "y = g*t^2/2",
+          "law": "free fall"
+        },
+        {
+          "find": "R",
+          "equation": "R = v*t",
+          "law": "horizontal motion"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "1",
+          "unit": "m"
+        },
+        {
+          "label": "b",
+          "value": "2",
+          "unit": "m"
+        },
+        {
+          "label": "c",
+          "value": "4",
+          "unit": "m"
+        },
+        {
+          "label": "d",
+          "value": "2.23607",
+          "unit": "m"
+        }
+      ],
+      "answer_for_options": "R"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-C2.2": {
+    "answer": 4,
+    "reason": "The range is proportional to the square root of the product of hole height and depth below the surface, which is unchanged when those two heights are exchanged.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-C2.3": {
+    "answer": 1,
+    "reason": "The eastward momentum carried by the ejected water produces an equal and opposite westward reaction on the vessel.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-C3.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-C3.1",
+      "subject": "physics",
+      "question": "Air of density 1.2 kg m⁻³ flows over a horizontal model wing of plan area 0.80 m². Its speeds just above and below the wing are respectively 50 m s⁻¹ and 30 m s⁻¹. Treat these speeds as uniform over the area, neglect height differences and use Bernoulli’s equation. What upward lift follows from the pressure difference?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1.2",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1.2 kg m⁻³"
+        },
+        {
+          "id": "A",
+          "symbol": "A",
+          "value": "0.80",
+          "unit": "m^2",
+          "role": "given",
+          "quote": "0.80 m²"
+        },
+        {
+          "id": "vt",
+          "symbol": "vt",
+          "value": "50",
+          "unit": "m s^-1",
+          "role": "given",
+          "quote": "50 m s⁻¹"
+        },
+        {
+          "id": "vb",
+          "symbol": "vb",
+          "value": "30",
+          "unit": "m s^-1",
+          "role": "given",
+          "quote": "30 m s⁻¹"
+        },
+        {
+          "id": "dP",
+          "symbol": "dP",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "F",
+          "symbol": "F",
+          "unit": "N",
+          "role": "find",
+          "quote": "What upward lift"
+        }
+      ],
+      "steps": [
+        {
+          "find": "dP",
+          "equation": "dP + rho*vb^2/2 = rho*vt^2/2",
+          "law": "Bernoulli"
+        },
+        {
+          "find": "F",
+          "equation": "F = dP*A",
+          "law": "pressure force"
+        }
+      ],
+      "figure": {
+        "tool": "Wing",
+        "bind": {
+          "area": "A",
+          "dP": "dP"
+        },
+        "skip": [
+          "mass",
+          "v",
+          "weight",
+          "frac"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "768",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "1536",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "192",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "1632",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "F"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-C3.2": {
+    "answer": 3,
+    "reason": "Clockwise rotation adds to the rightward flow above the ball, giving lower pressure there and a transverse force toward the top of the page.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-D1.1": {
+    "answer": 2,
+    "reason": "Warming normally decreases liquid viscosity and surface tension but increases dilute-gas viscosity.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-D1.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-D1.2",
+      "subject": "physics",
+      "question": "A flat plate of area 0.060 m² moves at 0.20 m s⁻¹ parallel to a stationary plate. The gap is 0.80 mm and is completely filled with oil of viscosity 0.40 Pa s. Assume a linear velocity profile and neglect edge effects. What steady tangential driving force is needed?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "A",
+          "symbol": "A",
+          "value": "0.060",
+          "unit": "m^2",
+          "role": "given",
+          "quote": "0.060 m²"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "value": "0.20",
+          "unit": "m s^-1",
+          "role": "given",
+          "quote": "0.20 m s⁻¹"
+        },
+        {
+          "id": "d",
+          "symbol": "d",
+          "value": "0.80",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.80 mm"
+        },
+        {
+          "id": "eta",
+          "symbol": "eta",
+          "value": "0.40",
+          "unit": "Pa s",
+          "role": "given",
+          "quote": "0.40 Pa s"
+        },
+        {
+          "id": "F",
+          "symbol": "F",
+          "unit": "N",
+          "role": "find",
+          "quote": "steady tangential driving force"
+        }
+      ],
+      "steps": [
+        {
+          "find": "F",
+          "equation": "F = eta*A*v/d",
+          "law": "Newton’s law of viscosity"
+        }
+      ],
+      "figure": {
+        "tool": "ViscousPlate",
+        "bind": {
+          "area": "A",
+          "thickness": "d",
+          "v": "v",
+          "force": "F",
+          "eta": "eta"
+        },
+        "skip": [
+          "m_hang",
+          "g"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "0.006",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "6",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "3",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "12",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "F"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-D1.3": {
+    "answer": 1,
+    "reason": "A fully resting Newtonian liquid has zero velocity gradient and therefore zero viscous shear stress, unlike a strained elastic solid.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-D2.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-D2.1",
+      "subject": "physics",
+      "question": "A tiny rigid sphere of radius 0.20 mm moves at 0.030 m s⁻¹ through a fluid of dynamic viscosity 0.50 Pa s. Assume creeping flow and negligible wall effects. What is the magnitude of the viscous drag?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.20",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.20 mm"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "value": "0.030",
+          "unit": "m s^-1",
+          "role": "given",
+          "quote": "0.030 m s⁻¹"
+        },
+        {
+          "id": "eta",
+          "symbol": "eta",
+          "value": "0.50",
+          "unit": "Pa s",
+          "role": "given",
+          "quote": "0.50 Pa s"
+        },
+        {
+          "id": "F",
+          "symbol": "F",
+          "unit": "N",
+          "role": "find",
+          "quote": "magnitude of the viscous drag"
+        }
+      ],
+      "steps": [
+        {
+          "find": "F",
+          "equation": "F = 6*pi*eta*r*v",
+          "law": "Stokes’ law"
+        }
+      ],
+      "figure": {
+        "tool": "StokesBall",
+        "bind": {
+          "radius": "r",
+          "v": "v",
+          "eta": "eta",
+          "drag": "F"
+        },
+        "skip": [
+          "rho_ball",
+          "rho_fluid",
+          "g",
+          "weight",
+          "buoyancy"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "2.82743 × 10⁻⁵",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "0.000113097",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "0.0565487",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "5.65487 × 10⁻⁵",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "F"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-D2.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-D2.2",
+      "subject": "physics",
+      "question": "A small sphere of radius 0.10 mm and density 7800 kg m⁻³ falls at terminal speed in a liquid of density 1200 kg m⁻³ and viscosity 0.30 Pa s. Take g = 10 m s⁻². Assume creeping flow and no wall effects. What is its terminal speed?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.10",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.10 mm"
+        },
+        {
+          "id": "rs",
+          "symbol": "rs",
+          "value": "7800",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "7800 kg m⁻³"
+        },
+        {
+          "id": "rf",
+          "symbol": "rf",
+          "value": "1200",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1200 kg m⁻³"
+        },
+        {
+          "id": "eta",
+          "symbol": "eta",
+          "value": "0.30",
+          "unit": "Pa s",
+          "role": "given",
+          "quote": "0.30 Pa s"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "unit": "m s^-1",
+          "role": "find",
+          "quote": "terminal speed"
+        }
+      ],
+      "steps": [
+        {
+          "find": "v",
+          "equation": "(4/3)*pi*r^3*rs*g = (4/3)*pi*r^3*rf*g + 6*pi*eta*r*v",
+          "law": "terminal force balance"
+        }
+      ],
+      "figure": {
+        "tool": "StokesBall",
+        "bind": {
+          "radius": "r",
+          "v": "v",
+          "rho_ball": "rs",
+          "rho_fluid": "rf",
+          "eta": "eta",
+          "g": "g"
+        },
+        "skip": [
+          "weight",
+          "buoyancy",
+          "drag"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "0.000244444",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "b",
+          "value": "0.000488889",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "c",
+          "value": "0.00195556",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "d",
+          "value": "0.000577778",
+          "unit": "m s⁻¹"
+        }
+      ],
+      "answer_for_options": "v"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-D2.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-D2.3",
+      "subject": "physics",
+      "question": "A rigid sphere of volume 40 cm³ and mass 12 g is released from rest, fully submerged in water. Its centre rises by 0.25 m while the sphere remains completely submerged. Ignore drag and added-mass effects. Water density is 1000 kg m⁻³ and g = 10 m s⁻². What is its speed at the end of this rise?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "V",
+          "symbol": "V",
+          "value": "40",
+          "unit": "cm^3",
+          "role": "given",
+          "quote": "40 cm³"
+        },
+        {
+          "id": "m",
+          "symbol": "m",
+          "value": "12",
+          "unit": "g",
+          "role": "given",
+          "quote": "12 g"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "0.25",
+          "unit": "m",
+          "role": "given",
+          "quote": "0.25 m"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "v",
+          "symbol": "v",
+          "unit": "m s^-1",
+          "role": "find",
+          "quote": "speed at the end of this rise"
+        }
+      ],
+      "steps": [
+        {
+          "find": "v",
+          "equation": "(rho*V*g-m*g)*h = m*v^2/2",
+          "law": "work–energy theorem"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "1.70783",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "b",
+          "value": "2.41523",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "c",
+          "value": "4.08248",
+          "unit": "m s⁻¹"
+        },
+        {
+          "label": "d",
+          "value": "3.41565",
+          "unit": "m s⁻¹"
+        }
+      ],
+      "answer_for_options": "v"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-D3.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-D3.1",
+      "subject": "physics",
+      "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "n",
+          "symbol": "n",
+          "value": "8",
+          "unit": "",
+          "role": "given",
+          "quote": "Eight identical"
+        },
+        {
+          "id": "v1",
+          "symbol": "v1",
+          "value": "0.40",
+          "unit": "mm s^-1",
+          "role": "given",
+          "quote": "0.40 mm s⁻¹"
+        },
+        {
+          "id": "k",
+          "symbol": "k",
+          "unit": "",
+          "role": "intermediate"
+        },
+        {
+          "id": "v2",
+          "symbol": "v2",
+          "unit": "mm s^-1",
+          "role": "find",
+          "quote": "new terminal speed"
+        }
+      ],
+      "steps": [
+        {
+          "find": "k",
+          "equation": "k^3 = n",
+          "law": "volume conservation"
+        },
+        {
+          "find": "v2",
+          "equation": "v2/v1 = k^2",
+          "law": "Stokes terminal speed scaling"
+        }
+      ],
+      "figure": {
+        "tool": "StokesBall",
+        "bind": {
+          "v": "v2"
+        },
+        "skip": [
+          "radius",
+          "rho_ball",
+          "rho_fluid",
+          "eta",
+          "g",
+          "weight",
+          "buoyancy",
+          "drag"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "0.4",
+          "unit": "mm s⁻¹"
+        },
+        {
+          "label": "b",
+          "value": "0.8",
+          "unit": "mm s⁻¹"
+        },
+        {
+          "label": "c",
+          "value": "1.6",
+          "unit": "mm s⁻¹"
+        },
+        {
+          "label": "d",
+          "value": "3.2",
+          "unit": "mm s⁻¹"
+        }
+      ],
+      "answer_for_options": "v2"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-D3.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-D3.2",
+      "subject": "physics",
+      "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "900",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "900 kg m⁻³"
+        },
+        {
+          "id": "eta",
+          "symbol": "eta",
+          "value": "0.20",
+          "unit": "Pa s",
+          "role": "given",
+          "quote": "0.20 Pa s"
+        },
+        {
+          "id": "L",
+          "symbol": "L",
+          "value": "0.50",
+          "unit": "m",
+          "role": "given",
+          "quote": "0.50 m"
+        },
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "1.0",
+          "unit": "mm",
+          "role": "given",
+          "quote": "1.0 mm"
+        },
+        {
+          "id": "mdot",
+          "symbol": "mdot",
+          "value": "0.090",
+          "unit": "g s^-1",
+          "role": "given",
+          "quote": "0.090 g s⁻¹"
+        },
+        {
+          "id": "Q",
+          "symbol": "Q",
+          "unit": "m^3 s^-1",
+          "role": "intermediate"
+        },
+        {
+          "id": "dP",
+          "symbol": "dP",
+          "unit": "Pa",
+          "role": "find",
+          "quote": "What pressure drop ΔP"
+        }
+      ],
+      "steps": [
+        {
+          "find": "Q",
+          "equation": "mdot = rho*Q",
+          "law": "mass flow rate"
+        },
+        {
+          "find": "dP",
+          "equation": "Q = pi*r^4*dP/(8*eta*L)",
+          "law": "Hagen–Poiseuille law"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "1591.55",
+          "unit": "Pa"
+        },
+        {
+          "label": "b",
+          "value": "2.29183 × 10⁷",
+          "unit": "Pa"
+        },
+        {
+          "label": "c",
+          "value": "3183.1",
+          "unit": "Pa"
+        },
+        {
+          "label": "d",
+          "value": "25464.8",
+          "unit": "Pa"
+        }
+      ],
+      "answer_for_options": "dP"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-D3.3": {
+    "answer": 2,
+    "reason": "At fixed density, viscosity and critical Reynolds number the critical speed is inversely proportional to characteristic length.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-E1.1": {
+    "answer": 1,
+    "reason": "At fixed volume and uniform surface tension a sphere minimizes surface area and hence surface energy.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-E1.2": {
+    "answer": 2,
+    "reason": "Surface tension and surface energy per unit area have equivalent SI units and energy scales with area, but the tension depends on the other substance at the interface.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-E2.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-E2.1",
+      "subject": "physics",
+      "question": "A rectangular wire frame carries a thin soap film. A movable straight side of length 5.0 cm is pulled quasistatically in its own plane. The film has surface tension 0.028 N m⁻¹ on each of its two surfaces. Neglect gravity and friction. What force is needed to hold the movable side?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "L",
+          "symbol": "L",
+          "value": "5.0",
+          "unit": "cm",
+          "role": "given",
+          "quote": "5.0 cm"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.028",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.028 N m⁻¹"
+        },
+        {
+          "id": "F",
+          "symbol": "F",
+          "unit": "N",
+          "role": "find",
+          "quote": "What force"
+        }
+      ],
+      "steps": [
+        {
+          "find": "F",
+          "equation": "F = 2*T*L",
+          "law": "surface tension force"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "0.28",
+          "unit": "N"
+        },
+        {
+          "label": "b",
+          "value": "0.0028",
+          "unit": "N"
+        },
+        {
+          "label": "c",
+          "value": "0.0014",
+          "unit": "N"
+        },
+        {
+          "label": "d",
+          "value": "0.0056",
+          "unit": "N"
+        }
+      ],
+      "answer_for_options": "F"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-E2.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-E2.2",
+      "subject": "physics",
+      "question": "A straight movable wire of length 8.0 cm bounds a soap film with two surfaces. Its surface tension remains 0.025 N m⁻¹ while the wire is moved outward quasistatically by 3.0 cm in the plane of the film. Neglect friction, gravity and temperature changes. What external work is done?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "L",
+          "symbol": "L",
+          "value": "8.0",
+          "unit": "cm",
+          "role": "given",
+          "quote": "8.0 cm"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.025",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.025 N m⁻¹"
+        },
+        {
+          "id": "x",
+          "symbol": "x",
+          "value": "3.0",
+          "unit": "cm",
+          "role": "given",
+          "quote": "3.0 cm"
+        },
+        {
+          "id": "dA",
+          "symbol": "dA",
+          "unit": "m^2",
+          "role": "intermediate"
+        },
+        {
+          "id": "W",
+          "symbol": "W",
+          "unit": "J",
+          "role": "find",
+          "quote": "What external work"
+        }
+      ],
+      "steps": [
+        {
+          "find": "dA",
+          "equation": "dA = 2*L*x",
+          "law": "two film surfaces"
+        },
+        {
+          "find": "W",
+          "equation": "W = T*dA",
+          "law": "surface energy"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "6 × 10⁻⁵",
+          "unit": "J"
+        },
+        {
+          "label": "b",
+          "value": "0.00012",
+          "unit": "J"
+        },
+        {
+          "label": "c",
+          "value": "0.00024",
+          "unit": "J"
+        },
+        {
+          "label": "d",
+          "value": "1.2",
+          "unit": "J"
+        }
+      ],
+      "answer_for_options": "W"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-E3.1": {
+    "answer": 3,
+    "reason": "Changing the angle through the liquid from obtuse to acute improves wetting and reverses the sign of the capillary displacement from depression to rise.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-E3.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-E3.2",
+      "subject": "physics",
+      "question": "At equilibrium a liquid meets a flat solid in air. The solid–air, solid–liquid and liquid–air interfacial tensions are respectively 0.060 N m⁻¹, 0.035 N m⁻¹ and 0.050 N m⁻¹. What is the contact angle in radians, measured through the liquid?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "Tsa",
+          "symbol": "Tsa",
+          "value": "0.060",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.060 N m⁻¹"
+        },
+        {
+          "id": "Tsl",
+          "symbol": "Tsl",
+          "value": "0.035",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.035 N m⁻¹"
+        },
+        {
+          "id": "Tla",
+          "symbol": "Tla",
+          "value": "0.050",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.050 N m⁻¹"
+        },
+        {
+          "id": "theta",
+          "symbol": "theta",
+          "unit": "rad",
+          "role": "find",
+          "quote": "contact angle in radians"
+        }
+      ],
+      "steps": [
+        {
+          "find": "theta",
+          "equation": "theta = acos((Tsa-Tsl)/Tla)",
+          "law": "Young’s equation"
+        }
+      ],
+      "figure": null,
+      "options": [
+        {
+          "label": "a",
+          "value": "2.0944",
+          "unit": "rad"
+        },
+        {
+          "label": "b",
+          "value": "1.5708",
+          "unit": "rad"
+        },
+        {
+          "label": "c",
+          "value": "0.523599",
+          "unit": "rad"
+        },
+        {
+          "label": "d",
+          "value": "1.0472",
+          "unit": "rad"
+        }
+      ],
+      "answer_for_options": "theta"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F1.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F1.1",
+      "subject": "physics",
+      "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.60",
+          "unit": "μm",
+          "role": "given",
+          "quote": "0.60 μm"
+        },
+        {
+          "id": "Pa",
+          "symbol": "Pa",
+          "value": "100",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "100 kPa"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.072",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.072 N m⁻¹"
+        },
+        {
+          "id": "dP",
+          "symbol": "dP",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "P",
+          "symbol": "P",
+          "unit": "Pa",
+          "role": "find",
+          "quote": "absolute pressure inside the drop"
+        }
+      ],
+      "steps": [
+        {
+          "find": "dP",
+          "equation": "dP = 2*T/r",
+          "law": "Laplace pressure"
+        },
+        {
+          "find": "P",
+          "equation": "P = Pa+dP"
+        }
+      ],
+      "figure": {
+        "tool": "Drops",
+        "bind": {
+          "r1": "r",
+          "T": "T",
+          "P_excess": "dP"
+        },
+        "skip": [
+          "r2",
+          "R",
+          "dA",
+          "E"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "580000",
+          "unit": "Pa"
+        },
+        {
+          "label": "b",
+          "value": "240000",
+          "unit": "Pa"
+        },
+        {
+          "label": "c",
+          "value": "170000",
+          "unit": "Pa"
+        },
+        {
+          "label": "d",
+          "value": "340000",
+          "unit": "Pa"
+        }
+      ],
+      "answer_for_options": "P"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F1.2": {
+    "answer": 2,
+    "reason": "A thin soap bubble has two liquid–air interfaces, so its excess pressure is twice that of a single-interface gas cavity of the same radius and tension.",
+    "doubt": ""
+  },
+  "physics_mechanical_properties_of_fluids-F1.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F1.3",
+      "subject": "physics",
+      "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "1.0",
+          "unit": "mm",
+          "role": "given",
+          "quote": "1.0 mm"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "value": "2.0",
+          "unit": "m",
+          "role": "given",
+          "quote": "2.0 m"
+        },
+        {
+          "id": "Pa",
+          "symbol": "Pa",
+          "value": "100",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "100 kPa"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.072",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.072 N m⁻¹"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "Po",
+          "symbol": "Po",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "dP",
+          "symbol": "dP",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "P",
+          "symbol": "P",
+          "unit": "Pa",
+          "role": "find",
+          "quote": "What absolute air pressure"
+        }
+      ],
+      "steps": [
+        {
+          "find": "Po",
+          "equation": "Po = Pa+rho*g*h",
+          "law": "hydrostatic pressure"
+        },
+        {
+          "find": "dP",
+          "equation": "dP = 2*T/r",
+          "law": "Laplace pressure"
+        },
+        {
+          "find": "P",
+          "equation": "P = Po+dP"
+        }
+      ],
+      "figure": {
+        "tool": "TubeBubble",
+        "bind": {
+          "depth": "h",
+          "radius": "r",
+          "T": "T",
+          "P_atm": "Pa",
+          "rho": "rho",
+          "g": "g",
+          "P_out": "Po",
+          "P_excess": "dP",
+          "P_in": "P"
+        },
+        "skip": []
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "20144",
+          "unit": "Pa"
+        },
+        {
+          "label": "b",
+          "value": "100144",
+          "unit": "Pa"
+        },
+        {
+          "label": "c",
+          "value": "120144",
+          "unit": "Pa"
+        },
+        {
+          "label": "d",
+          "value": "134400",
+          "unit": "Pa"
+        }
+      ],
+      "answer_for_options": "P"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F2.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F2.1",
+      "subject": "physics",
+      "question": "Twenty-seven identical spherical liquid drops of radius 0.20 mm coalesce into one spherical drop without losing liquid. Surface tension remains 0.050 N m⁻¹. Neglect other energy changes. How much surface energy is released?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "n",
+          "symbol": "n",
+          "value": "27",
+          "unit": "",
+          "role": "given",
+          "quote": "Twenty-seven identical"
+        },
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.20",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.20 mm"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.050",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.050 N m⁻¹"
+        },
+        {
+          "id": "R",
+          "symbol": "R",
+          "unit": "m",
+          "role": "intermediate"
+        },
+        {
+          "id": "dA",
+          "symbol": "dA",
+          "unit": "m^2",
+          "role": "intermediate"
+        },
+        {
+          "id": "E",
+          "symbol": "E",
+          "unit": "J",
+          "role": "find",
+          "quote": "How much surface energy is released"
+        }
+      ],
+      "steps": [
+        {
+          "find": "R",
+          "equation": "n*(4/3)*pi*r^3 = (4/3)*pi*R^3",
+          "law": "volume conservation"
+        },
+        {
+          "find": "dA",
+          "equation": "dA = n*4*pi*r^2 - 4*pi*R^2",
+          "law": "surface area of sphere"
+        },
+        {
+          "find": "E",
+          "equation": "E = T*dA",
+          "law": "surface energy"
+        }
+      ],
+      "figure": {
+        "tool": "Drops",
+        "bind": {
+          "r1": "r",
+          "R": "R",
+          "T": "T",
+          "dA": "dA",
+          "E": "E"
+        },
+        "skip": [
+          "r2",
+          "P_excess"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "4.52389 × 10⁻⁷",
+          "unit": "J"
+        },
+        {
+          "label": "b",
+          "value": "9.04779 × 10⁻⁷",
+          "unit": "J"
+        },
+        {
+          "label": "c",
+          "value": "2.26195 × 10⁻⁷",
+          "unit": "J"
+        },
+        {
+          "label": "d",
+          "value": "6.78584 × 10⁻⁷",
+          "unit": "J"
+        }
+      ],
+      "answer_for_options": "E"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F2.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F2.2",
+      "subject": "physics",
+      "question": "A spherical liquid drop of radius 1.5 mm is broken quasistatically into 125 identical spherical droplets. Surface tension is 0.040 N m⁻¹, the liquid volume is conserved and no other energy changes are included. What minimum work is required?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "R",
+          "symbol": "R",
+          "value": "1.5",
+          "unit": "mm",
+          "role": "given",
+          "quote": "1.5 mm"
+        },
+        {
+          "id": "n",
+          "symbol": "n",
+          "value": "125",
+          "unit": "",
+          "role": "given",
+          "quote": "125 identical"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.040",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.040 N m⁻¹"
+        },
+        {
+          "id": "r",
+          "symbol": "r",
+          "unit": "m",
+          "role": "intermediate"
+        },
+        {
+          "id": "dA",
+          "symbol": "dA",
+          "unit": "m^2",
+          "role": "intermediate"
+        },
+        {
+          "id": "W",
+          "symbol": "W",
+          "unit": "J",
+          "role": "find",
+          "quote": "What minimum work"
+        }
+      ],
+      "steps": [
+        {
+          "find": "r",
+          "equation": "(4/3)*pi*R^3 = n*(4/3)*pi*r^3",
+          "law": "volume conservation"
+        },
+        {
+          "find": "dA",
+          "equation": "dA = n*4*pi*r^2 - 4*pi*R^2",
+          "law": "surface area of sphere"
+        },
+        {
+          "find": "W",
+          "equation": "W = T*dA",
+          "law": "surface energy"
+        }
+      ],
+      "figure": {
+        "tool": "Drops",
+        "bind": {
+          "r1": "r",
+          "R": "R",
+          "T": "T"
+        },
+        "skip": [
+          "r2",
+          "dA",
+          "E",
+          "P_excess"
+        ]
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "1.13097 × 10⁻⁶",
+          "unit": "J"
+        },
+        {
+          "label": "b",
+          "value": "4.52389 × 10⁻⁶",
+          "unit": "J"
+        },
+        {
+          "label": "c",
+          "value": "9.04779 × 10⁻⁶",
+          "unit": "J"
+        },
+        {
+          "label": "d",
+          "value": "5.65487 × 10⁻⁶",
+          "unit": "J"
+        }
+      ],
+      "answer_for_options": "W"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F3.1": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F3.1",
+      "subject": "physics",
+      "question": "A clean vertical capillary of internal radius 0.40 mm dips into a large open liquid reservoir. The liquid has density 900 kg m⁻³, surface tension 0.032 N m⁻¹ and contact angle 60° through the liquid. Take g = 10 m s⁻². Neglect meniscus volume and reservoir-level change. What is the capillary rise above the reservoir surface?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.40",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.40 mm"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "900",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "900 kg m⁻³"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.032",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.032 N m⁻¹"
+        },
+        {
+          "id": "theta",
+          "symbol": "theta",
+          "value": "60",
+          "unit": "°",
+          "role": "given",
+          "quote": "60°"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "unit": "m",
+          "role": "find",
+          "quote": "capillary rise above the reservoir surface"
+        }
+      ],
+      "steps": [
+        {
+          "find": "h",
+          "equation": "2*pi*r*T*cos(theta) = rho*pi*r^2*h*g",
+          "law": "capillary force balance"
+        }
+      ],
+      "figure": {
+        "tool": "Capillary",
+        "bind": {
+          "radius": "r",
+          "height": "h",
+          "T": "T",
+          "angle": "theta",
+          "rho": "rho",
+          "g": "g"
+        },
+        "skip": []
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "8.88889 × 10⁻⁶",
+          "unit": "m"
+        },
+        {
+          "label": "b",
+          "value": "0.00888889",
+          "unit": "m"
+        },
+        {
+          "label": "c",
+          "value": "0.00444444",
+          "unit": "m"
+        },
+        {
+          "label": "d",
+          "value": "0.0177778",
+          "unit": "m"
+        }
+      ],
+      "answer_for_options": "h"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F3.2": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F3.2",
+      "subject": "physics",
+      "question": "A large water reservoir has an airtight lid pierced by a vertical capillary open to the outside atmosphere. A piston slowly compresses the trapped gas above the reservoir isothermally from 100 cm³ at 100 kPa to 99 cm³. The final reservoir surface is the height reference. The capillary radius is 0.50 mm, water surface tension is 0.072 N m⁻¹ and contact angle is zero. Outside pressure stays at 100 kPa. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume; the quoted gas volumes are actual equilibrium volumes. What is the final height of the capillary meniscus above the reservoir surface?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "V1",
+          "symbol": "V1",
+          "value": "100",
+          "unit": "cm^3",
+          "role": "given",
+          "quote": "100 cm³"
+        },
+        {
+          "id": "P1",
+          "symbol": "P1",
+          "value": "100",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "100 kPa"
+        },
+        {
+          "id": "V2",
+          "symbol": "V2",
+          "value": "99",
+          "unit": "cm^3",
+          "role": "given",
+          "quote": "99 cm³"
+        },
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.50",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.50 mm"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.072",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.072 N m⁻¹"
+        },
+        {
+          "id": "theta",
+          "symbol": "theta",
+          "value": "0",
+          "unit": "rad",
+          "role": "given",
+          "quote": "contact angle is zero"
+        },
+        {
+          "id": "Pa",
+          "symbol": "Pa",
+          "value": "100",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "Outside pressure stays at 100 kPa"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "P2",
+          "symbol": "P2",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "unit": "m",
+          "role": "find",
+          "quote": "final height of the capillary meniscus above the reservoir surface"
+        }
+      ],
+      "steps": [
+        {
+          "find": "P2",
+          "equation": "P1*V1 = P2*V2",
+          "law": "Boyle’s law"
+        },
+        {
+          "find": "h",
+          "equation": "P2 + 2*T*cos(theta)/r = Pa + rho*g*h",
+          "law": "capillary pressure balance"
+        }
+      ],
+      "figure": {
+        "tool": "Capillary",
+        "bind": {
+          "radius": "r",
+          "height": "h",
+          "T": "T",
+          "angle": "theta",
+          "rho": "rho",
+          "g": "g"
+        },
+        "skip": []
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "0.15861",
+          "unit": "m"
+        },
+        {
+          "label": "b",
+          "value": "0.12981",
+          "unit": "m"
+        },
+        {
+          "label": "c",
+          "value": "0.10101",
+          "unit": "m"
+        },
+        {
+          "label": "d",
+          "value": "0.0288",
+          "unit": "m"
+        }
+      ],
+      "answer_for_options": "h"
+    }
+  },
+  "physics_mechanical_properties_of_fluids-F3.3": {
+    "plan": {
+      "schema": "wsp-1",
+      "id": "physics_mechanical_properties_of_fluids-F3.3",
+      "subject": "physics",
+      "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
+      "unit_mode": "si",
+      "quantities": [
+        {
+          "id": "V0",
+          "symbol": "V0",
+          "value": "1.0",
+          "unit": "cm^3",
+          "role": "given",
+          "quote": "1.0 cm³"
+        },
+        {
+          "id": "Pa",
+          "symbol": "Pa",
+          "value": "100",
+          "unit": "kPa",
+          "role": "given",
+          "quote": "100 kPa"
+        },
+        {
+          "id": "r",
+          "symbol": "r",
+          "value": "0.50",
+          "unit": "mm",
+          "role": "given",
+          "quote": "0.50 mm"
+        },
+        {
+          "id": "T",
+          "symbol": "T",
+          "value": "0.072",
+          "unit": "N m^-1",
+          "role": "given",
+          "quote": "0.072 N m⁻¹"
+        },
+        {
+          "id": "theta",
+          "symbol": "theta",
+          "value": "0",
+          "unit": "rad",
+          "role": "given",
+          "quote": "contact angle is zero"
+        },
+        {
+          "id": "rho",
+          "symbol": "rho",
+          "value": "1000",
+          "unit": "kg m^-3",
+          "role": "given",
+          "quote": "1000 kg m⁻³"
+        },
+        {
+          "id": "g",
+          "symbol": "g",
+          "value": "10",
+          "unit": "m s^-2",
+          "role": "given",
+          "quote": "g = 10 m s⁻²"
+        },
+        {
+          "id": "dP",
+          "symbol": "dP",
+          "unit": "Pa",
+          "role": "intermediate"
+        },
+        {
+          "id": "h",
+          "symbol": "h",
+          "unit": "m",
+          "role": "find",
+          "quote": "final positive rise h"
+        }
+      ],
+      "steps": [
+        {
+          "find": "dP",
+          "equation": "dP = 2*T*cos(theta)/r",
+          "law": "Laplace pressure"
+        },
+        {
+          "find": "h",
+          "equation": "(Pa + rho*g*h - dP)*(V0 + pi*r^2*h) = Pa*V0",
+          "law": "Boyle’s law"
+        }
+      ],
+      "figure": {
+        "tool": "Capillary",
+        "bind": {
+          "radius": "r",
+          "height": "h",
+          "T": "T",
+          "angle": "theta",
+          "rho": "rho",
+          "g": "g"
+        },
+        "skip": []
+      },
+      "options": [
+        {
+          "label": "a",
+          "value": "0.00326016",
+          "unit": "m"
+        },
+        {
+          "label": "b",
+          "value": "0.00652032",
+          "unit": "m"
+        },
+        {
+          "label": "c",
+          "value": "0.0288",
+          "unit": "m"
+        },
+        {
+          "label": "d",
+          "value": "0.00163008",
+          "unit": "m"
+        }
+      ],
+      "answer_for_options": "h"
+    }
+  }
+}

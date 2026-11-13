@@ -1,0 +1,114 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-F3.2",
+ "subject": "physics",
+ "question": "A large water reservoir has an airtight lid pierced by a vertical capillary open to the outside atmosphere. A piston slowly compresses the trapped gas above the reservoir isothermally from 100 cm³ at 100 kPa to 99 cm³. The final reservoir surface is the height reference. The capillary radius is 0.50 mm, water surface tension is 0.072 N m⁻¹ and contact angle is zero. Outside pressure stays at 100 kPa. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume; the quoted gas volumes are actual equilibrium volumes. What is the final height of the capillary meniscus above the reservoir surface?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "V0",
+   "symbol": "V0",
+   "value": "100",
+   "unit": "cm^3",
+   "role": "given",
+   "quote": "100 cm³"
+  },
+  {
+   "id": "Pa",
+   "symbol": "Pa",
+   "value": "100",
+   "unit": "kPa",
+   "role": "given",
+   "quote": "100 kPa"
+  },
+  {
+   "id": "V1",
+   "symbol": "V1",
+   "value": "99",
+   "unit": "cm^3",
+   "role": "given",
+   "quote": "99 cm³"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "value": "0.5",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.50 mm"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "value": "0.072",
+   "unit": "N m^-1",
+   "role": "given",
+   "quote": "0.072 N m⁻¹"
+  },
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "value": "1000",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "1000 kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "Pg",
+   "symbol": "Pg",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "m",
+   "role": "find",
+   "quote": "final height of the capillary meniscus"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Pg",
+   "equation": "Pg*V1=Pa*V0",
+   "law": "Boyle law"
+  },
+  {
+   "find": "h",
+   "equation": "rho*g*h=Pg-Pa+2*T/r",
+   "law": "hydrostatics and capillary pressure"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.15861",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "0.12981",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "0.10101",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "0.0288",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "h"
+}

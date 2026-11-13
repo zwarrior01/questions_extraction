@@ -1,0 +1,94 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Finite enclosed gas feedback",
+  "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Capillary Rise"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?"
+  ],
+  "options": [
+   {
+    "text": "0.00326016 m"
+   },
+   {
+    "text": "0.00652032 m",
+    "why_wrong": "Doubling the positive root fails the coupled pressure–volume balance."
+   },
+   {
+    "text": "0.0288 m",
+    "why_wrong": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion."
+   },
+   {
+    "text": "0.00163008 m",
+    "why_wrong": "Halving the positive root fails the coupled pressure–volume balance."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Find the rise including reservoir-gas feedback.",
+ "steps": [
+  {
+   "title": "Identify the physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Couple the gas expansion to the hydrostatic and capillary pressure balance."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
+       "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The requested result is 0.00326016 m."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
+ "mistake": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",
+ "remember": "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_fluids-F3.3",
+  "variant": "F3.3",
+  "role": "challenge"
+ }
+}
