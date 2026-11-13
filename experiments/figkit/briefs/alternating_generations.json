@@ -1,0 +1,16 @@
+{
+ "tool": "alternating_generations",
+ "title": "Alternating multicellular plant generations",
+ "use_when": "Plant Kingdom NCERT Class 11 life-cycle patterns: show a haplodiplontic cycle with multicellular sporophyte and gametophyte, spores, gametes and zygote. Identify a missing meiosis or fertilisation transition without printing that answer.",
+ "situations": ["Plant Kingdom F2.1: identify X between diploid multicellular sporophyte and haploid spores"],
+ "must_show": ["Five ordered stages: sporophyte (2n), spores (n), gametophyte (n), gametes (n), zygote (2n)", "Clearly indicate both plant generations are multicellular", "Directed arrows form one complete loop; X labels the selected missing transition"],
+ "must_not_show": ["The name of the process selected as gap", "An answer key or computed value"],
+ "params": {"gap": {"type": "string", "required": true, "enum": ["spore_formation", "gamete_fusion"], "desc": "Which transition to replace by the letter X"}},
+ "parts": ["sporophyte", "spores", "gametophyte", "gametes", "zygote", "transitions", "gap"],
+ "examples": [
+  {"name": "F2.1 spore formation gap", "params": {"gap": "spore_formation"}},
+  {"name": "gamete fusion gap", "params": {"gap": "gamete_fusion"}}
+ ],
+ "similar_tools": ["kit_demo", "cycle"],
+ "notes": ["n and 2n denote relative ploidy, not chromosome counts. The cycle tool's six-stage rendition was too small and had measured text overlaps; this layout separates transitions from stages."]
+}

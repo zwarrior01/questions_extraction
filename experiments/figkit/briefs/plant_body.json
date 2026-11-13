@@ -1,0 +1,21 @@
+{
+ "tool": "plant_body",
+ "title": "Liverwort thallus and jointed horsetail shoot",
+ "use_when": "NCERT Class 11 Plant Kingdom sections 3.2 and 3.3: identify gemma cups and rhizoids on a Marchantia-like liverwort or recognise a jointed Equisetum shoot with terminal strobilus. Neutral labels keep identification questions unanswered.",
+ "situations": ["Plant Kingdom B2.2: dorsal gemma cup P and ventral rhizoids Q on a dichotomous liverwort thallus", "Plant Kingdom C1.2: jointed shoot with whorled branches and terminal strobilus P; identify the pteridophyte class"],
+ "must_show": ["Thallus: a flattened dichotomously lobed body, dorsal cups containing buds and fine unbranched rhizoids descending from its underside", "Horsetail: upright jointed axis, nodal scale-leaf collars, jointed branch whorls and a terminal strobilus", "Leader lines ending on requested structures, with readable neutral letters"],
+ "must_not_show": ["The genus, plant class, organ names or answer to either identification question", "True roots on the liverwort", "Flowers or seeds on the horsetail"],
+ "params": {
+  "kind": {"type": "string", "required": true, "enum": ["liverwort", "horsetail"], "desc": "Which complete plant body to draw; qualitative, not to scale"},
+  "labels": {"type": "boolean", "desc": "Show neutral letter leaders (default true)"}
+ },
+ "parts": ["body", "cups", "rhizoids", "axis", "branches", "strobilus", "labels"],
+ "examples": [
+  {"name": "B2.2 liverwort", "params": {"kind": "liverwort", "labels": true}},
+  {"name": "C1.2 horsetail", "params": {"kind": "horsetail", "labels": true}},
+  {"name": "unlabelled liverwort", "params": {"kind": "liverwort", "labels": false}},
+  {"name": "unlabelled horsetail", "params": {"kind": "horsetail", "labels": false}}
+ ],
+ "similar_tools": ["anatomy", "kit_demo"],
+ "notes": ["Qualitative whole-body sketches: no numeric scale or changing physical state. No quantitative values parameter is needed."]
+}
