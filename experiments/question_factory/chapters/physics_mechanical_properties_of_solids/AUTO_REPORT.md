@@ -1,17 +1,13 @@
 # Automatic run: Mechanical Properties of Solids
 
-**NEEDS DECISION**: the reviewer's verdicts
+**READY**
 
-- branch `codex/qf-physics_mechanical_properties_of_solids-2026-11-13`, updated 2026-11-13 20:43
-- 98 questions; blind solve agrees on 98; review: 97 ok, 1 fix, 0 drop
+- branch `codex/qf-physics_mechanical_properties_of_solids-2026-11-13`, updated 2026-11-13 20:45
+- 98 questions; blind solve agrees on 98; review: 98 ok, 0 fix, 0 drop
 - questions per variant (sets): 2; fix rounds: 1; writing sessions: 1
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 0% (resets Fri 13 Nov 21:27), week 40% (resets Mon 16 Nov 17:25); Gemini 5h 2% (resets Fri 13 Nov 21:22), week 1% (resets Fri 20 Nov 16:22)
-- allowances now: Codex 5h 50% (resets Fri 13 Nov 21:27), week 48% (resets Mon 16 Nov 17:25); Gemini 5h 16% (resets Fri 13 Nov 21:22), week 4% (resets Fri 20 Nov 16:22)
-
-## Disputed (Codex left these unchanged; Claude and the owner decide)
-
-- **B3.2-s2**: reviewer: The question statement, numerical values, and options are correct, but the figure has labeling errors that contradict the text. — Codex: left unchanged without a reason
+- allowances now: Codex 5h 53% (resets Fri 13 Nov 21:27), week 49% (resets Mon 16 Nov 17:25); Gemini 5h 18% (resets Fri 13 Nov 21:22), week 5% (resets Fri 20 Nov 16:22)
 
 ## Steps
 
