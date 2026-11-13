@@ -1,0 +1,128 @@
+{
+  "schema": "wsp-1",
+  "id": "fl-x10.22",
+  "subject": "physics",
+  "question": "Surface tension is exhibited by liquids due to force of attraction between molecules of the liquid. The surface tension decreases with increase in temperature and vanishes at boiling point. Given that the latent heat of vaporisation for water Lᵥ = 540 kcal kg⁻¹, the mechanical equivalent of heat J = 4.2 J cal⁻¹, density of water ρw = 10³ kg l⁻¹, Avogadro's number Nᴀ = 6.0 × 10²⁶ kmole⁻¹ and the molecular weight of water Mᴀ = 18 kg for 1 kmole. (a) Estimate the energy required for one molecule of water to evaporate. (b) Show that the inter-molecular distance for water is d = [(Mᴀ/Nᴀ) × (1/ρw)]^(1/3) and find its value. (c) 1 g of water in the vapor state at 1 atm occupies 1601 cm³. Estimate the intermolecular distance at boiling point, in the vapour state. (d) During vaporisation a molecule overcomes a force F, assumed constant, to go from an inter-molecular distance d to d′. Estimate the value of F. (e) Calculate F/d, which is a measure of the surface tension.",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "Lv",
+      "symbol": "L_v",
+      "unit": "kcal kg^-1",
+      "role": "given",
+      "value": "540",
+      "quote": "540 kcal kg⁻¹"
+    },
+    {
+      "id": "J",
+      "symbol": "J",
+      "unit": "J cal^-1",
+      "role": "given",
+      "value": "4.2",
+      "quote": "4.2 J cal⁻¹"
+    },
+    {
+      "id": "rho_w",
+      "symbol": "\\rho_w",
+      "unit": "kg l^-1",
+      "role": "given",
+      "value": "10^3",
+      "quote": "10³ kg l⁻¹"
+    },
+    {
+      "id": "NA",
+      "symbol": "N_A",
+      "unit": "kmol^-1",
+      "role": "given",
+      "value": "6.0e26",
+      "quote": "6.0 × 10²⁶ kmole⁻¹"
+    },
+    {
+      "id": "MA",
+      "symbol": "M_A",
+      "unit": "kg kmol^-1",
+      "role": "given",
+      "value": "18",
+      "quote": "18 kg for 1 kmole"
+    },
+    {
+      "id": "m_v",
+      "symbol": "m_v",
+      "unit": "g",
+      "role": "given",
+      "value": "1",
+      "quote": "1 g of water"
+    },
+    {
+      "id": "V_v",
+      "symbol": "V_v",
+      "unit": "cm^3",
+      "role": "given",
+      "value": "1601",
+      "quote": "1601 cm³"
+    },
+    {
+      "id": "E",
+      "symbol": "E",
+      "unit": "J",
+      "role": "find",
+      "part": "a",
+      "quote": "energy required for one molecule of water to evaporate"
+    },
+    {
+      "id": "d",
+      "symbol": "d",
+      "unit": "m",
+      "role": "find",
+      "part": "b",
+      "quote": "inter-molecular distance for water"
+    },
+    {
+      "id": "d_prime",
+      "symbol": "d'",
+      "unit": "m",
+      "role": "find",
+      "part": "c",
+      "quote": "intermolecular distance at boiling point, in the vapour state"
+    },
+    {
+      "id": "F",
+      "symbol": "F",
+      "unit": "N",
+      "role": "find",
+      "part": "d",
+      "quote": "Estimate the value of F"
+    },
+    {
+      "id": "S",
+      "symbol": "F/d",
+      "unit": "N m^-1",
+      "role": "find",
+      "part": "e",
+      "quote": "Calculate F/d, which is a measure of the surface tension"
+    }
+  ],
+  "steps": [
+    {
+      "find": "E",
+      "equation": "E = Lv*1000*J*MA/NA"
+    },
+    {
+      "find": "d",
+      "equation": "d = ((MA/NA)*(1/rho_w))^(1/3)"
+    },
+    {
+      "find": "d_prime",
+      "equation": "d_prime = (V_v*(MA/NA)/m_v)^(1/3)"
+    },
+    {
+      "find": "F",
+      "equation": "E = F*(d_prime-d)"
+    },
+    {
+      "find": "S",
+      "equation": "S = F/d"
+    }
+  ],
+  "figure": null
+}

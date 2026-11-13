@@ -1,0 +1,92 @@
+{
+  "schema": "wsp-1",
+  "id": "ch-2.8",
+  "subject": "chemistry",
+  "question": "When electromagnetic radiation of wavelength 300 nm falls on the surface of sodium, electrons are emitted with a kinetic energy of 1.68 × 10⁵ J mol⁻¹. What is the minimum energy needed to remove an electron from sodium? What is the maximum wavelength that will cause a photoelectron to be emitted?",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "given",
+      "value": "300",
+      "quote": "300 nm"
+    },
+    {
+      "id": "KE",
+      "symbol": "KE",
+      "unit": "J mol^-1",
+      "role": "given",
+      "value": "1.68e5",
+      "quote": "1.68 × 10⁵ J mol⁻¹"
+    },
+    {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "constant",
+      "value": "6.626e-34"
+    },
+    {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "constant",
+      "value": "2.998e8"
+    },
+    {
+      "id": "NA",
+      "symbol": "N_A",
+      "unit": "mol^-1",
+      "role": "constant",
+      "value": "6.022e23"
+    },
+    {
+      "id": "Eph",
+      "symbol": "E_{\\mathrm{ph}}",
+      "unit": "J mol^-1",
+      "role": "intermediate"
+    },
+    {
+      "id": "W0",
+      "symbol": "W_0",
+      "unit": "J mol^-1",
+      "role": "find",
+      "quote": "minimum energy needed to remove an electron from sodium",
+      "sig_figs": 3
+    },
+    {
+      "id": "lam0",
+      "symbol": "\\lambda_0",
+      "unit": "nm",
+      "role": "find",
+      "quote": "maximum wavelength that will cause a photoelectron to be emitted",
+      "sig_figs": 3
+    }
+  ],
+  "steps": [
+    {
+      "find": "Eph",
+      "equation": "Eph = h*c*NA/lam"
+    },
+    {
+      "find": "W0",
+      "equation": "Eph = W0 + KE"
+    },
+    {
+      "find": "lam0",
+      "equation": "W0 = h*c*NA/lam0"
+    }
+  ],
+  "figure": {
+    "tool": "Photons",
+    "bind": {
+      "lam": "lam",
+      "E_mol": "Eph",
+      "W0": "W0",
+      "KE": "KE",
+      "lam0": "lam0"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-x10.4",
+ "subject": "physics",
+ "question": "An ideal fluid flows through a pipe of circular cross-section made of two sections with diameters 2.5 cm and 3.75 cm. The ratio of the velocities in the two pipes is (a) 9:4 (b) 3:2 (c) √3:√2 (d) √2:√3",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "d1",
+   "symbol": "d_1",
+   "unit": "cm",
+   "role": "given",
+   "value": "2.5",
+   "quote": "2.5 cm"
+  },
+  {
+   "id": "d2",
+   "symbol": "d_2",
+   "unit": "cm",
+   "role": "given",
+   "value": "3.75",
+   "quote": "3.75 cm"
+  },
+  {
+   "id": "A1",
+   "symbol": "A_1",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "A2",
+   "symbol": "A_2",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "vr",
+   "symbol": "\\frac{v_1}{v_2}",
+   "unit": "",
+   "role": "find",
+   "quote": "The ratio of the velocities in the two pipes"
+  }
+ ],
+ "steps": [
+  {
+   "find": "A1",
+   "equation": "A1 = pi*d1^2/4"
+  },
+  {
+   "find": "A2",
+   "equation": "A2 = pi*d2^2/4"
+  },
+  {
+   "find": "vr",
+   "equation": "vr = A2/A1"
+  }
+ ],
+ "figure": {
+  "tool": "Pipe",
+  "bind": {
+   "d1": "d2",
+   "d2": "d1",
+   "ratio": "vr"
+  }
+ },
+ "options": [
+  {
+   "label": "a",
+   "value": "9:4"
+  },
+  {
+   "label": "b",
+   "value": "3:2"
+  },
+  {
+   "label": "c",
+   "value": "sqrt(3):sqrt(2)"
+  },
+  {
+   "label": "d",
+   "value": "sqrt(2):sqrt(3)"
+  }
+ ],
+ "answer_for_options": "vr"
+}

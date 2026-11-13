@@ -1,0 +1,836 @@
+{
+ "version": "ft-1",
+ "about": "Figure tools for wordless solutions. A plan binds its quantities to a tool's slots: \"figure\": {\"tool\": \"HydraulicLift\", \"bind\": {\"r_small\": \"r1\", ...}}. Each slot accepts one quantity of the same kind of unit as the slot's example unit. Leave out slots the question does not use. Use \"figure\": null when no tool fits. Slots marked alt_of are alternatives: bind only one of the two (e.g. a radius OR a diameter).",
+ "tools": {
+  "Cylinder": {
+   "summary": "a solid or container cylinder: radius, height, volume, base area, curved surface",
+   "slots": {
+    "radius": {
+     "unit": "m",
+     "label": "radius of the base",
+     "show": "always"
+    },
+    "diameter": {
+     "unit": "m",
+     "label": "diameter of the base",
+     "show": "always",
+     "alt_of": "radius"
+    },
+    "height": {
+     "unit": "m",
+     "label": "height",
+     "show": "always"
+    },
+    "volume": {
+     "unit": "m^3",
+     "label": "volume",
+     "show": "on_use",
+     "on_use_state": {
+      "stack": 1
+     }
+    },
+    "base_area": {
+     "unit": "m^2",
+     "label": "area of the base",
+     "show": "on_use",
+     "on_use_state": {
+      "base": 1
+     }
+    },
+    "surface_area": {
+     "unit": "m^2",
+     "label": "curved surface area",
+     "show": "on_use"
+    }
+   },
+   "state": {
+    "H": 210
+   }
+  },
+  "HydraulicLift": {
+   "summary": "two pistons joined by a liquid (hydraulic lift, press, brakes): forces, radii or diameters, areas, the common pressure, distances moved, a load on the big piston",
+   "slots": {
+    "r_small": {
+     "unit": "m",
+     "label": "radius of the small piston",
+     "show": "always"
+    },
+    "r_big": {
+     "unit": "m",
+     "label": "radius of the big piston",
+     "show": "always"
+    },
+    "d_small": {
+     "unit": "m",
+     "label": "diameter of the small piston",
+     "show": "always",
+     "alt_of": "r_small"
+    },
+    "d_big": {
+     "unit": "m",
+     "label": "diameter of the big piston",
+     "show": "always",
+     "alt_of": "r_big"
+    },
+    "A_small": {
+     "unit": "m^2",
+     "label": "area of the small piston",
+     "show": "on_use"
+    },
+    "A_big": {
+     "unit": "m^2",
+     "label": "area of the big piston",
+     "show": "on_use"
+    },
+    "F_small": {
+     "unit": "N",
+     "label": "force on the small piston",
+     "show": "always"
+    },
+    "F_big": {
+     "unit": "N",
+     "label": "force on (or weight held by) the big piston",
+     "show": "on_use"
+    },
+    "m_load": {
+     "unit": "kg",
+     "label": "mass of the load on the big piston",
+     "show": "always"
+    },
+    "P": {
+     "unit": "Pa",
+     "label": "pressure in the liquid (the same everywhere)",
+     "show": "on_use"
+    },
+    "x_small": {
+     "unit": "m",
+     "label": "distance the small piston moves",
+     "show": "on_use",
+     "on_use_state": {
+      "push": 1
+     }
+    },
+    "x_big": {
+     "unit": "m",
+     "label": "distance the big piston moves",
+     "show": "on_use",
+     "on_use_state": {
+      "push": 1
+     }
+    }
+   },
+   "order": [
+    [
+     "r_big",
+     ">",
+     "r_small"
+    ],
+    [
+     "d_big",
+     ">",
+     "d_small"
+    ],
+    [
+     "A_big",
+     ">",
+     "A_small"
+    ],
+    [
+     "F_big",
+     ">",
+     "F_small"
+    ],
+    [
+     "x_small",
+     ">",
+     "x_big"
+    ]
+   ]
+  },
+  "DepthPressure": {
+   "summary": "a liquid (or the air) in a tank with a point at a depth below the surface: depth, density, g, pressure on the surface, absolute and gauge pressure at the point, a window (area) on the wall and the force on it",
+   "slots": {
+    "depth": {
+     "unit": "m",
+     "label": "depth of the point below the surface",
+     "show": "always"
+    },
+    "rho": {
+     "unit": "kg m^-3",
+     "label": "density of the liquid",
+     "show": "always"
+    },
+    "g": {
+     "unit": "m s^-2",
+     "label": "acceleration due to gravity",
+     "show": "always"
+    },
+    "P_surface": {
+     "unit": "Pa",
+     "label": "pressure on the surface (atmospheric)",
+     "show": "always"
+    },
+    "P": {
+     "unit": "Pa",
+     "label": "absolute pressure at the point",
+     "show": "on_use"
+    },
+    "P_gauge": {
+     "unit": "Pa",
+     "label": "gauge pressure at the point",
+     "show": "on_use"
+    },
+    "area": {
+     "unit": "m^2",
+     "label": "area of a window on the wall at the point",
+     "show": "on_use"
+    },
+    "force": {
+     "unit": "N",
+     "label": "force on the window",
+     "show": "on_use"
+    }
+   },
+   "order": [
+    [
+     "P",
+     ">",
+     "P_surface"
+    ],
+    [
+     "P",
+     ">",
+     "P_gauge"
+    ]
+   ]
+  },
+  "ForceOnArea": {
+   "summary": "a weight pressing on a support of some cross-section area (bones, pillars, heels, a block on a table): mass, weight, area, pressure",
+   "slots": {
+    "mass": {
+     "unit": "kg",
+     "label": "mass pressing down",
+     "show": "always"
+    },
+    "force": {
+     "unit": "N",
+     "label": "force (weight) pressing down",
+     "show": "on_use"
+    },
+    "area": {
+     "unit": "m^2",
+     "label": "area that carries the force",
+     "show": "always"
+    },
+    "pressure": {
+     "unit": "Pa",
+     "label": "pressure on the area",
+     "show": "on_use"
+    }
+   }
+  },
+  "SyringePair": {
+   "summary": "two syringes of different widths joined by a tube of water: Pascal's law with forces and distances moved",
+   "slots": {
+    "d_small": {
+     "unit": "m",
+     "label": "diameter of the small piston",
+     "show": "always"
+    },
+    "d_big": {
+     "unit": "m",
+     "label": "diameter of the big piston",
+     "show": "always"
+    },
+    "r_small": {
+     "unit": "m",
+     "label": "radius of the small piston",
+     "show": "always",
+     "alt_of": "d_small"
+    },
+    "r_big": {
+     "unit": "m",
+     "label": "radius of the big piston",
+     "show": "always",
+     "alt_of": "d_big"
+    },
+    "F_small": {
+     "unit": "N",
+     "label": "force on the small piston",
+     "show": "always"
+    },
+    "F_big": {
+     "unit": "N",
+     "label": "force on the big piston",
+     "show": "on_use"
+    },
+    "x_small": {
+     "unit": "m",
+     "label": "distance the small piston is pushed in",
+     "show": "always",
+     "on_use_state": {
+      "push": 1
+     }
+    },
+    "x_big": {
+     "unit": "m",
+     "label": "distance the big piston moves out",
+     "show": "on_use",
+     "on_use_state": {
+      "push": 1
+     }
+    }
+   },
+   "order": [
+    [
+     "d_big",
+     ">",
+     "d_small"
+    ],
+    [
+     "r_big",
+     ">",
+     "r_small"
+    ],
+    [
+     "F_big",
+     ">",
+     "F_small"
+    ],
+    [
+     "x_small",
+     ">",
+     "x_big"
+    ]
+   ]
+  },
+  "Pipe": {
+   "summary": "liquid flowing through a pipe that changes width (continuity, Bernoulli, Venturi): widths, areas, speeds, pressures at two sections",
+   "slots": {
+    "d1": {
+     "unit": "m",
+     "label": "diameter of the wide section",
+     "show": "always"
+    },
+    "d2": {
+     "unit": "m",
+     "label": "diameter of the narrow section",
+     "show": "always"
+    },
+    "r1": {
+     "unit": "m",
+     "label": "radius of the wide section",
+     "show": "always",
+     "alt_of": "d1"
+    },
+    "r2": {
+     "unit": "m",
+     "label": "radius of the narrow section",
+     "show": "always",
+     "alt_of": "d2"
+    },
+    "A1": {
+     "unit": "m^2",
+     "label": "area of the wide section",
+     "show": "always",
+     "alt_of": "d1"
+    },
+    "A2": {
+     "unit": "m^2",
+     "label": "area of the narrow section",
+     "show": "always",
+     "alt_of": "d2"
+    },
+    "v1": {
+     "unit": "m/s",
+     "label": "speed in the wide section",
+     "show": "always"
+    },
+    "v2": {
+     "unit": "m/s",
+     "label": "speed in the narrow section",
+     "show": "always"
+    },
+    "P1": {
+     "unit": "Pa",
+     "label": "pressure in the wide section",
+     "show": "on_use"
+    },
+    "P2": {
+     "unit": "Pa",
+     "label": "pressure in the narrow section",
+     "show": "on_use"
+    },
+    "ratio": {
+     "unit": "",
+     "label": "a ratio of the two speeds (or areas)",
+     "show": "on_use"
+    }
+   },
+   "order": [
+    [
+     "d1",
+     ">",
+     "d2"
+    ],
+    [
+     "r1",
+     ">",
+     "r2"
+    ],
+    [
+     "A1",
+     ">",
+     "A2"
+    ],
+    [
+     "v2",
+     ">",
+     "v1"
+    ]
+   ]
+  },
+  "StokesBall": {
+   "summary": "a small sphere falling through a viscous liquid at its terminal velocity (Stokes' law): radius, densities, viscosity, terminal velocity, the three forces",
+   "slots": {
+    "radius": {
+     "unit": "m",
+     "label": "radius of the ball",
+     "show": "always"
+    },
+    "v": {
+     "unit": "m/s",
+     "label": "terminal velocity",
+     "show": "always"
+    },
+    "rho_ball": {
+     "unit": "kg m^-3",
+     "label": "density of the ball",
+     "show": "always"
+    },
+    "rho_fluid": {
+     "unit": "kg m^-3",
+     "label": "density of the liquid",
+     "show": "always"
+    },
+    "eta": {
+     "unit": "Pa s",
+     "label": "viscosity of the liquid",
+     "show": "always"
+    },
+    "g": {
+     "unit": "m s^-2",
+     "label": "acceleration due to gravity",
+     "show": "always"
+    },
+    "weight": {
+     "unit": "N",
+     "label": "weight of the ball",
+     "show": "on_use"
+    },
+    "buoyancy": {
+     "unit": "N",
+     "label": "buoyant force",
+     "show": "on_use"
+    },
+    "drag": {
+     "unit": "N",
+     "label": "viscous drag",
+     "show": "on_use"
+    }
+   }
+  },
+  "ViscousPlate": {
+   "summary": "a block or plate sliding at constant speed on a thin liquid film (pulled by a hanging mass over a pulley): area, film thickness, speed, force, viscosity",
+   "slots": {
+    "area": {
+     "unit": "m^2",
+     "label": "area of the block in contact with the film",
+     "show": "always"
+    },
+    "thickness": {
+     "unit": "m",
+     "label": "thickness of the liquid film",
+     "show": "always"
+    },
+    "v": {
+     "unit": "m/s",
+     "label": "speed of the block",
+     "show": "always"
+    },
+    "m_hang": {
+     "unit": "kg",
+     "label": "hanging mass",
+     "show": "always"
+    },
+    "g": {
+     "unit": "m s^-2",
+     "label": "acceleration due to gravity",
+     "show": "always"
+    },
+    "force": {
+     "unit": "N",
+     "label": "pulling force (= viscous force)",
+     "show": "on_use"
+    },
+    "eta": {
+     "unit": "Pa s",
+     "label": "viscosity of the liquid",
+     "show": "always"
+    }
+   }
+  },
+  "Capillary": {
+   "summary": "a thin tube dipped in a liquid with the liquid risen (or fallen) inside: radius, height of rise, surface tension, angle of contact, density",
+   "slots": {
+    "radius": {
+     "unit": "m",
+     "label": "radius of the tube",
+     "show": "always"
+    },
+    "height": {
+     "unit": "m",
+     "label": "height of rise",
+     "show": "always"
+    },
+    "T": {
+     "unit": "N/m",
+     "label": "surface tension",
+     "show": "always"
+    },
+    "angle": {
+     "unit": "degree",
+     "label": "angle of contact",
+     "show": "always"
+    },
+    "rho": {
+     "unit": "kg m^-3",
+     "label": "density of the liquid",
+     "show": "always"
+    },
+    "g": {
+     "unit": "m s^-2",
+     "label": "acceleration due to gravity",
+     "show": "always"
+    }
+   }
+  },
+  "Drops": {
+   "summary": "liquid drops: one or two small drops (merging into one big drop), radii, surface tension, surface area change, surface energy, excess pressure inside a drop",
+   "slots": {
+    "r1": {
+     "unit": "m",
+     "label": "radius of the first small drop",
+     "show": "always"
+    },
+    "r2": {
+     "unit": "m",
+     "label": "radius of the second small drop",
+     "show": "always"
+    },
+    "R": {
+     "unit": "m",
+     "label": "radius of the merged drop",
+     "show": "on_use",
+     "on_use_state": {
+      "merge": 1
+     }
+    },
+    "T": {
+     "unit": "N/m",
+     "label": "surface tension",
+     "show": "always"
+    },
+    "dA": {
+     "unit": "m^2",
+     "label": "decrease in surface area",
+     "show": "on_use"
+    },
+    "E": {
+     "unit": "J",
+     "label": "energy released",
+     "show": "on_use"
+    },
+    "P_excess": {
+     "unit": "Pa",
+     "label": "excess pressure inside a drop",
+     "show": "on_use"
+    }
+   },
+   "order": [
+    [
+     "R",
+     ">",
+     "r1"
+    ],
+    [
+     "R",
+     ">",
+     "r2"
+    ]
+   ]
+  },
+  "TubeBubble": {
+   "summary": "a tube dipped below a liquid surface with an air bubble blown at its lower end: depth, bubble radius, surface tension, outside pressure, pressure inside the bubble, excess pressure",
+   "slots": {
+    "depth": {
+     "unit": "m",
+     "label": "depth of the tube's end below the surface",
+     "show": "always"
+    },
+    "radius": {
+     "unit": "m",
+     "label": "radius of the bubble (or the tube)",
+     "show": "always"
+    },
+    "T": {
+     "unit": "N/m",
+     "label": "surface tension",
+     "show": "always"
+    },
+    "P_atm": {
+     "unit": "Pa",
+     "label": "atmospheric pressure on the surface",
+     "show": "always"
+    },
+    "rho": {
+     "unit": "kg m^-3",
+     "label": "density of the liquid",
+     "show": "always"
+    },
+    "g": {
+     "unit": "m s^-2",
+     "label": "acceleration due to gravity",
+     "show": "always"
+    },
+    "P_out": {
+     "unit": "Pa",
+     "label": "liquid pressure at the depth",
+     "show": "on_use"
+    },
+    "P_excess": {
+     "unit": "Pa",
+     "label": "excess pressure of the bubble",
+     "show": "on_use"
+    },
+    "P_in": {
+     "unit": "Pa",
+     "label": "pressure inside the bubble (in the tube)",
+     "show": "on_use"
+    }
+   },
+   "order": [
+    [
+     "P_in",
+     ">",
+     "P_out"
+    ]
+   ]
+  },
+  "FloatingBlock": {
+   "summary": "a block (iceberg, wood, ship) floating in a liquid with part submerged: densities, fraction (or volume) under the liquid",
+   "slots": {
+    "rho_body": {
+     "unit": "kg m^-3",
+     "label": "density of the floating body",
+     "show": "always"
+    },
+    "rho_fluid": {
+     "unit": "kg m^-3",
+     "label": "density of the liquid",
+     "show": "always"
+    },
+    "fraction": {
+     "unit": "",
+     "label": "fraction of the volume under the liquid",
+     "show": "always",
+     "found_state": {
+      "show_fraction": 1
+     }
+    },
+    "V": {
+     "unit": "m^3",
+     "label": "volume of the body",
+     "show": "always"
+    },
+    "V_sub": {
+     "unit": "m^3",
+     "label": "volume under the liquid",
+     "show": "on_use"
+    }
+   },
+   "order": [
+    [
+     "rho_fluid",
+     ">",
+     "rho_body"
+    ],
+    [
+     "V",
+     ">",
+     "V_sub"
+    ]
+   ]
+  },
+  "Wing": {
+   "summary": "an aircraft wing in an air stream: faster air over the top, pressure difference, lift balancing weight; mass, wing area, flight speed",
+   "slots": {
+    "mass": {
+     "unit": "kg",
+     "label": "mass of the aircraft",
+     "show": "always"
+    },
+    "area": {
+     "unit": "m^2",
+     "label": "wing area",
+     "show": "always"
+    },
+    "v": {
+     "unit": "m/s",
+     "label": "flight speed (average air speed)",
+     "show": "always"
+    },
+    "dP": {
+     "unit": "Pa",
+     "label": "pressure difference across the wing",
+     "show": "on_use"
+    },
+    "weight": {
+     "unit": "N",
+     "label": "weight of the aircraft",
+     "show": "on_use"
+    },
+    "frac": {
+     "unit": "",
+     "label": "fractional increase of the air speed on top",
+     "show": "on_use"
+    }
+   }
+  },
+  "Wave": {
+   "summary": "an electromagnetic (or any) wave: wavelength, frequency, wave speed, wavenumber",
+   "slots": {
+    "lam": {
+     "unit": "m",
+     "label": "wavelength",
+     "show": "always"
+    },
+    "nu": {
+     "unit": "Hz",
+     "label": "frequency",
+     "show": "always"
+    },
+    "c": {
+     "unit": "m/s",
+     "label": "speed of the wave",
+     "show": "always"
+    },
+    "wavenumber": {
+     "unit": "m^-1",
+     "label": "wavenumber (1 / wavelength)",
+     "show": "on_use"
+    }
+   }
+  },
+  "Photons": {
+   "summary": "light as photons from a source (lamp, bulb, radiation) hitting a metal surface: frequency, wavelength, photon energy, power, number of photons, energy per mole, work function, kinetic energy of the emitted electrons",
+   "slots": {
+    "nu": {
+     "unit": "Hz",
+     "label": "frequency of the light",
+     "show": "always"
+    },
+    "lam": {
+     "unit": "m",
+     "label": "wavelength of the light",
+     "show": "always"
+    },
+    "E": {
+     "unit": "J",
+     "label": "energy of one photon",
+     "show": "on_use"
+    },
+    "power": {
+     "unit": "W",
+     "label": "power of the source",
+     "show": "always"
+    },
+    "N": {
+     "unit": "s^-1",
+     "label": "photons emitted per second",
+     "show": "on_use"
+    },
+    "E_mol": {
+     "unit": "J/mol",
+     "label": "energy of one mole of photons",
+     "show": "on_use"
+    },
+    "W0": {
+     "unit": "J",
+     "label": "work function of the metal",
+     "show": "on_use",
+     "on_use_state": {
+      "metal": 1
+     }
+    },
+    "KE": {
+     "unit": "J",
+     "label": "kinetic energy of an emitted electron",
+     "show": "on_use",
+     "on_use_state": {
+      "metal": 1
+     }
+    },
+    "lam0": {
+     "unit": "m",
+     "label": "threshold wavelength",
+     "show": "on_use"
+    },
+    "nu0": {
+     "unit": "Hz",
+     "label": "threshold frequency",
+     "show": "on_use",
+     "on_use_state": {
+      "metal": 1
+     },
+     "alt_of": "lam0"
+    }
+   }
+  },
+  "MovingBall": {
+   "summary": "a moving particle or ball (electron, golf ball): mass, speed, momentum, de Broglie wavelength, uncertainty in speed and position",
+   "slots": {
+    "m": {
+     "unit": "kg",
+     "label": "mass",
+     "show": "always"
+    },
+    "v": {
+     "unit": "m/s",
+     "label": "speed",
+     "show": "always"
+    },
+    "p": {
+     "unit": "kg m/s",
+     "label": "momentum",
+     "show": "on_use"
+    },
+    "lam": {
+     "unit": "m",
+     "label": "de Broglie wavelength",
+     "show": "on_use"
+    },
+    "dv": {
+     "unit": "m/s",
+     "label": "uncertainty in speed",
+     "show": "on_use"
+    },
+    "dx": {
+     "unit": "m",
+     "label": "uncertainty in position",
+     "show": "on_use"
+    }
+   }
+  }
+ }
+}

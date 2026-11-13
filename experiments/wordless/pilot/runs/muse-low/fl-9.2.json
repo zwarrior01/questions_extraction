@@ -1,0 +1,61 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-9.2",
+ "subject": "physics",
+ "question": "What is the pressure on a swimmer 10 m below the surface of a lake?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "m",
+   "role": "given",
+   "value": "10",
+   "quote": "10 m"
+  },
+  {
+   "id": "rho",
+   "symbol": "\\rho",
+   "unit": "kg m^-3",
+   "role": "constant",
+   "value": "1000"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "constant",
+   "value": "9.8"
+  },
+  {
+   "id": "P0",
+   "symbol": "P_0",
+   "unit": "Pa",
+   "role": "constant",
+   "value": "1.013e5"
+  },
+  {
+   "id": "P",
+   "symbol": "P",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "pressure on a swimmer"
+  }
+ ],
+ "steps": [
+  {
+   "find": "P",
+   "equation": "P = P0 + rho*g*h"
+  }
+ ],
+ "figure": {
+  "tool": "DepthPressure",
+  "bind": {
+   "depth": "h",
+   "rho": "rho",
+   "g": "g",
+   "P_surface": "P0",
+   "P": "P"
+  }
+ }
+}

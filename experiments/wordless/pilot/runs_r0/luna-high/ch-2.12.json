@@ -1,0 +1,58 @@
+{
+  "schema": "wsp-1",
+  "id": "ch-2.12",
+  "subject": "chemistry",
+  "question": "What will be the wavelength of a ball of mass 0.1 kg moving with a velocity of 10 m s⁻¹?",
+  "unit_mode": "si",
+  "quantities": [
+    {
+      "id": "m",
+      "symbol": "m",
+      "unit": "kg",
+      "role": "given",
+      "value": "0.1",
+      "quote": "0.1 kg"
+    },
+    {
+      "id": "v",
+      "symbol": "v",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "10",
+      "quote": "10 m s⁻¹"
+    },
+    {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "constant",
+      "value": "6.626e-34"
+    },
+    {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "m",
+      "role": "find",
+      "quote": "wavelength"
+    }
+  ],
+  "steps": [
+    {
+      "find": "lam",
+      "equation": "lam = h/(m*v)"
+    }
+  ],
+  "figure": {
+    "tool": "MovingBall",
+    "bind": {
+      "m": "m",
+      "v": "v",
+      "lam": "lam"
+    },
+    "skip": [
+      "p",
+      "dv",
+      "dx"
+    ]
+  }
+}

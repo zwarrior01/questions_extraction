@@ -1,0 +1,20 @@
+{
+  "schema": "wsp-1",
+  "id": "example-press",
+  "subject": "physics",
+  "question": "The small piston of a hydraulic press has an area of 10 cm² and the large piston an area of 500 cm². A force of 200 N is applied on the small piston. (a) What force does the large piston exert? (b) If the small piston moves down 15 cm, how far does the large piston rise?",
+  "unit_mode": "si",
+  "quantities": [
+    {"id": "A1", "symbol": "A_1", "unit": "cm^2", "role": "given", "value": "10", "quote": "10 cm²"},
+    {"id": "A2", "symbol": "A_2", "unit": "cm^2", "role": "given", "value": "500", "quote": "500 cm²"},
+    {"id": "F1", "symbol": "F_1", "unit": "N", "role": "given", "value": "200", "quote": "200 N"},
+    {"id": "x1", "symbol": "x_1", "unit": "cm", "role": "given", "value": "15", "quote": "15 cm"},
+    {"id": "F2", "symbol": "F_2", "unit": "N", "role": "find", "part": "a", "quote": "What force does the large piston exert"},
+    {"id": "x2", "symbol": "x_2", "unit": "cm", "role": "find", "part": "b", "quote": "how far does the large piston rise"}
+  ],
+  "steps": [
+    {"find": "F2", "equation": "F1/A1 = F2/A2"},
+    {"find": "x2", "equation": "A1*x1 = A2*x2"}
+  ],
+  "figure": {"tool": "HydraulicLift", "bind": {"A_small": "A1", "A_big": "A2", "F_small": "F1", "F_big": "F2", "x_small": "x1", "x_big": "x2"}}
+}

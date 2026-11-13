@@ -1,0 +1,9 @@
+# Repairing a wordless solution plan
+
+The program checked your plan and found the problems listed below. Each has a code, where it is, what is wrong
+and a hint. Fix ALL of them and answer with the complete corrected plan: only the JSON object, nothing else.
+Do not change parts that are not mentioned unless a fix needs it. Never calculate numbers yourself.
+
+Problems:
+
+1. [UNITS_SCALE] steps[2] (lam0): the two sides of 'W0 = NA*h*c/lam0' are the same kind of quantity, but with the working units (NA in mol^-1, W0 in J/mol, c in m/s, h in J s, lam0 in nm) the right side comes out in units 1e+09 times the left side's, so the numbers would be wrong. Hint: Remove work_unit (the program works in SI and shows every answer in the find's own unit), or use "unit_mode": "si".

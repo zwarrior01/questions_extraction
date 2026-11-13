@@ -1,0 +1,28 @@
+{
+ "schema": "wsp-1",
+ "id": "2250b62c-d39b-4b52-8260-9714e92dc9fa",
+ "subject": "chemistry",
+ "chapter": "Structure of Atom",
+ "question": "A metal has a work function W₀ = 2.30 eV. It is irradiated with monochromatic light of wavelength λ = 400 nm. What is the maximum kinetic energy of the ejected photoelectrons? Given h = 6.626 × 10⁻³⁴ J s, c = 3.0 × 10⁸ m s⁻¹, 1 eV = 1.602 × 10⁻¹⁹ J.",
+ "unit_mode": "si",
+ "quantities": [
+  {"id": "W0", "symbol": "W_0", "unit": "eV", "role": "given", "value": "2.30", "quote": "2.30 eV"},
+  {"id": "lam", "symbol": "\\lambda", "unit": "nm", "role": "given", "value": "400", "quote": "400 nm"},
+  {"id": "h", "symbol": "h", "unit": "J s", "role": "given", "value": "6.626e-34", "quote": "6.626 × 10⁻³⁴ J s"},
+  {"id": "c", "symbol": "c", "unit": "m s^-1", "role": "given", "value": "3.0e8", "quote": "3.0 × 10⁸ m s⁻¹"},
+  {"id": "E", "symbol": "E", "unit": "J", "role": "intermediate"},
+  {"id": "K", "symbol": "K_{max}", "unit": "eV", "role": "find", "sig_figs": 2}
+ ],
+ "steps": [
+  {"find": "E", "equation": "E = h*c/lam", "law": "Planck"},
+  {"find": "K", "equation": "E = W0 + K", "law": "photoelectric equation"}
+ ],
+ "options": [
+  {"label": "a", "value": "2.30", "unit": "eV"},
+  {"label": "b", "value": "0.80", "unit": "eV"},
+  {"label": "c", "value": "5.40", "unit": "eV"},
+  {"label": "d", "value": "3.10", "unit": "eV"}
+ ],
+ "answer_for_options": "K",
+ "figure": null
+}

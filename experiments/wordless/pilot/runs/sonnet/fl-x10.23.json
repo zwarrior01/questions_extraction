@@ -1,0 +1,148 @@
+{
+ "schema": "wsp-1",
+ "id": "fl-x10.23",
+ "subject": "physics",
+ "question": "A hot air balloon is a sphere of radius 8 m. The air inside is at a temperature of 60°C. How large a mass can the balloon lift when the outside temperature is 20°C? (Assume air is an ideal gas, R = 8.314 J mole⁻¹ K⁻¹, 1 atm = 1.013 × 10⁵ Pa; the membrane tension is 5 N m⁻¹.)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r",
+   "symbol": "r",
+   "unit": "m",
+   "role": "given",
+   "value": "8",
+   "quote": "8 m"
+  },
+  {
+   "id": "Ti",
+   "symbol": "T_i",
+   "unit": "°C",
+   "role": "given",
+   "value": "60",
+   "quote": "60°C"
+  },
+  {
+   "id": "To",
+   "symbol": "T_o",
+   "unit": "°C",
+   "role": "given",
+   "value": "20",
+   "quote": "20°C"
+  },
+  {
+   "id": "R",
+   "symbol": "R",
+   "unit": "J mol^-1 K^-1",
+   "role": "given",
+   "value": "8.314",
+   "quote": "8.314 J mole⁻¹ K⁻¹"
+  },
+  {
+   "id": "Po",
+   "symbol": "P_o",
+   "unit": "Pa",
+   "role": "given",
+   "value": "1.013e5",
+   "quote": "1.013 × 10⁵ Pa"
+  },
+  {
+   "id": "S",
+   "symbol": "S",
+   "unit": "N m^-1",
+   "role": "given",
+   "value": "5",
+   "quote": "5 N m⁻¹"
+  },
+  {
+   "id": "M",
+   "symbol": "M",
+   "unit": "g/mol",
+   "role": "constant",
+   "value": "29"
+  },
+  {
+   "id": "V",
+   "symbol": "V",
+   "unit": "m^3",
+   "role": "intermediate"
+  },
+  {
+   "id": "dP",
+   "symbol": "\\Delta P",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "Pi",
+   "symbol": "P_i",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "n_i",
+   "symbol": "n_i",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "n_o",
+   "symbol": "n_o",
+   "unit": "mol",
+   "role": "intermediate"
+  },
+  {
+   "id": "m_i",
+   "symbol": "m_i",
+   "unit": "kg",
+   "role": "intermediate"
+  },
+  {
+   "id": "m_o",
+   "symbol": "m_o",
+   "unit": "kg",
+   "role": "intermediate"
+  },
+  {
+   "id": "m",
+   "symbol": "m",
+   "unit": "kg",
+   "role": "find",
+   "quote": "How large a mass can the balloon lift"
+  }
+ ],
+ "steps": [
+  {
+   "find": "V",
+   "equation": "V = 4/3*pi*r^3"
+  },
+  {
+   "find": "dP",
+   "equation": "dP = 2*S/r"
+  },
+  {
+   "find": "Pi",
+   "equation": "Pi = Po + dP"
+  },
+  {
+   "find": "n_i",
+   "equation": "Pi*V = n_i*R*Ti"
+  },
+  {
+   "find": "n_o",
+   "equation": "Po*V = n_o*R*To"
+  },
+  {
+   "find": "m_i",
+   "equation": "m_i = n_i*M"
+  },
+  {
+   "find": "m_o",
+   "equation": "m_o = n_o*M"
+  },
+  {
+   "find": "m",
+   "equation": "m = m_o - m_i"
+  }
+ ],
+ "figure": null
+}
