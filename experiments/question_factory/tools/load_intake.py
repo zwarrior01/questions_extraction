@@ -128,7 +128,8 @@ def main(slug, batch, prefix, commit):
             fh.write("\n")
     print(f"  {len(srows)} solution files written")
     print("\n5. figures"); run([py, INTAKE, "check", sheet])
-    for s in csv.DictReader(open(sheet, newline="", encoding="utf-8")):
+    # read the sheet whole first: each `intake figure` rewrites it, and a reader still open on it would drift
+    for s in list(csv.DictReader(open(sheet, newline="", encoding="utf-8"))):
         if s["figure"] and not s["image_url"] and s["status"] != "loaded":
             run([py, INTAKE, "figure", sheet, s["solution_id"], "--render"])
     print("\n6. check, load"); run([py, INTAKE, "check", sheet])
