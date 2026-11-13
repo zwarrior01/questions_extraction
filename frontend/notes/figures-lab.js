@@ -211,6 +211,98 @@
         }
     });
 
+    /* ======================================================================
+       torsion_shaft: A solid circular shaft fixed at one end and twisted at the other: twist angle and shear angle
+       brief: experiments/figkit/briefs/torsion_shaft.json
+       ====================================================================== */
+    D.register('torsion_shaft', {
+        title: "A solid circular shaft fixed at one end and twisted at the other: twist angle and shear angle",
+        use_when: "Torsion of a shaft (shear modulus): a torque at the free end twists it through φ; a line drawn along the surface becomes a helix at shear angle θ = rφ/L; energy stored ½τφ. Solids 8.5.2 (shear modulus), JEE-level torsion.",
+        params: {
+            r_mm: {"type": "number", "required": true, "min": 0.01, "desc": "radius of the shaft, mm"},
+            L: {"type": "number", "required": true, "min": 0.01, "desc": "length of the shaft, m"},
+            phi: {"type": "number", "min": 0, "max": 1.5, "desc": "twist angle of the free end, rad (shown when given)"},
+            G_Pa: {"type": "number", "min": 0, "desc": "shear modulus, Pa (shown when given)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "support, shaft, torque, line-before, line-after, shear-angle, twist-angle, r, L",
+        example: {"r_mm": 2, "L": 0.5, "phi": 0.1, "G_Pa": 80000000000.0},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            ['r_mm', 'L', 'phi', 'G_Pa'].forEach(k => {
+                if (p[k] != null && !Number.isFinite(p[k])) e.push(`${k} must be a finite number`);
+            });
+            if (p.G_Pa != null && p.G_Pa <= 0) e.push('G_Pa must be positive for a solid elastic shaft');
+            return e;
+        },
+        render(p, id, label) {
+            const W = 500, H = 550, cx = 163, bottom = 408;
+            // Axial and radial scales are separate, as in an engineering sketch.
+            // Both dimensions still respond to their inputs; the enlargement is labelled.
+            const h = D.clamp(220 * Math.sqrt(p.L / 0.5), 110, 280);
+            const rx = D.clamp(36 * Math.sqrt(p.r_mm / 2), 18, 60), ry = rx * 0.36, top = bottom - h;
+            const phi = p.phi == null ? 0.25 : p.phi, twist = phi === 0 ? 0 : phi + 0.4 * (1 - phi / 1.5);
+            const pts = Array.from({ length: 41 }, (_, i) => {
+                const u = i / 40, a = twist * u;
+                return [cx + rx * Math.sin(a), bottom - h * u + ry * Math.cos(a)];
+            });
+            const curved = (points, color, width, arrow) => `<path d="M${points.map(q => q.map(v => D.num(v, 2)).join(',')).join(' L')}" style="fill:none;stroke:${D.cvar(color)}" stroke-width="${width}" stroke-linecap="round"${arrow ? ` marker-end="url(#${id}-${color})"` : ''}/>`;
+            let body = part(id, 'shaft', D.cylinder(cx, top, h, rx, { ry }))
+                + part(id, 'support', support(cx - rx - 22, bottom + ry, cx + rx + 22, bottom + ry, 'down')
+                    + tx(cx, bottom + ry + 38, 'fixed end', { anchor: 'middle', size: 19 }));
+            body += part(id, 'L', dimension(id, 60, top, 60, bottom, 'L', { size: 21 })
+                + tx(20, 30, D.given(p, 'L', p.L, 'm'), { size: 20 }));
+            body += part(id, 'line-before', ln(cx, bottom + ry, cx, top + ry, 'pencil', 1.5, true));
+            body += part(id, 'line-after', D.poly(pts, 'v', 2.8));
+            // The actual free face carries both radii and their projected arc.
+            const wedge = Array.from({ length: 21 }, (_, i) => {
+                const a = twist * i / 20;
+                return [cx + rx * 0.65 * Math.sin(a), top + ry * 0.65 * Math.cos(a)];
+            });
+            body += part(id, 'twist-angle', ln(cx, top, cx, top + ry, 'pencil', 1.3, true)
+                + ln(cx, top, pts[40][0], pts[40][1], 'v', 1.8) + D.poly(wedge, 'v', 1.6));
+            if (phi !== 0) {
+                const torque = Array.from({ length: 45 }, (_, i) => {
+                    const a = -2.5 + 3.5 * i / 44;
+                    return [cx + (rx + 18) * Math.sin(a), top + (ry + 15) * Math.cos(a)];
+                });
+                body += part(id, 'torque', curved(torque, 'a', 2.8, true)
+                    + tx(cx + rx + 32, top - 18, 'τ', { color: 'a', size: 22 }));
+            }
+            // Circular end view: the same rotation as on the projected face.
+            const ex = 378, ey = 154, R = 52, end = [ex + R * Math.sin(twist), ey + R * Math.cos(twist)];
+            const faceArc = Array.from({ length: 25 }, (_, i) => {
+                const a = twist * i / 24;
+                return [ex + 32 * Math.sin(a), ey + 32 * Math.cos(a)];
+            });
+            body += part(id, 'twist-angle', D.ball(ex, ey, R, 'var(--paper)')
+                + ln(ex, ey, ex, ey + R, 'pencil', 1.5, true)
+                + ln(ex, ey, ...end, 'v', 2.4) + D.poly(faceArc, 'v', 1.8)
+                + (phi === 0 ? '' : ln(ex + 34 * Math.sin(twist / 2), ey + 34 * Math.cos(twist / 2), ex + 68 * Math.sin(twist / 2), ey + 68 * Math.cos(twist / 2), 'pencil', 1.1)
+                    + tx(ex + 82 * Math.sin(twist / 2), ey + 82 * Math.cos(twist / 2) + 6, 'φ', { size: 22, color: 'v', anchor: 'middle' }))
+                + tx(ex, 34, p.phi != null ? D.giv(p, 'φ', p.phi, 'rad') : 'φ', { anchor: 'middle', size: 20 })
+                + tx(ex, 262, 'free-end view', { anchor: 'middle', size: 18, color: 'pencil' }));
+            body += part(id, 'r', ln(ex, ey, ex - R, ey, 'ink', 1.6)
+                + tx(ex - R / 2, ey - 12, 'r', { anchor: 'middle', size: 20 })
+                + tx(20, 58, D.given(p, 'r', p.r_mm, 'mm'), { size: 20 }));
+            // Developed surface detail: the shear angle is between the old axial
+            // generatrix and the tangent to the displaced material line.
+            const bx = 334, by = 454, dh = 136;
+            const strain = p.r_mm * 0.001 * phi / p.L;
+            const dx = phi === 0 ? 0 : D.magnify(strain, 28, 66), theta = Math.atan2(dx, dh) * 180 / Math.PI;
+            body += part(id, 'line-before', ln(bx, by, bx, by - dh, 'pencil', 1.5, true));
+            body += part(id, 'line-after', ln(bx, by, bx + dx, by - dh, 'v', 2.8));
+            body += part(id, 'shear-angle', angleMark(bx, by, 39, 90 - theta, 90, '', { color: 'v' })
+                + tx(bx + 34, by - 25, 'θ', { color: 'v', size: 22 })
+                + tx(378, 295, 'surface detail', { anchor: 'middle', size: 18, color: 'pencil' }));
+            if (p.G_Pa != null) body += tx(W / 2, 492, D.giv(p, 'G', p.G_Pa / 1e9, 'GPa'), { anchor: 'middle', size: 20 });
+            body += tx(W / 2, 523, 'dashed: before · blue: after', { anchor: 'middle', color: 'pencil', size: 17 })
+                + tx(W / 2, 546, 'radius and angles magnified', { anchor: 'middle', color: 'pencil', size: 17 });
+            return figure(id, W, H, body, label, key([['support', 'fixed end'], ['shaft', 'solid circular shaft'], ['torque', 'applied torque'],
+                ['line-before', 'original surface line'], ['line-after', 'twisted surface line'], ['shear-angle', 'shear angle θ'], ['twist-angle', 'end rotation φ'], ['r', 'radius'], ['L', 'axial length']]));
+        }
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
