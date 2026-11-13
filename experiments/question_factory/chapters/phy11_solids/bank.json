@@ -3043,7 +3043,22 @@
     "answer_for_options": "dl_total"
    },
    "figure_request": "A single uniform wire passing over a smooth pulley, with equal masses hanging from its two ends; label the two vertical portions 0.80 m and 1.20 m and show symbolic extensions without displaying a numerical answer.",
-   "figure": null
+   "figure": {
+    "fig": "pulley_wire",
+    "params": {
+     "L1": 0.8,
+     "L2": 1.2,
+     "m1": 6,
+     "m2": 6,
+     "d_mm": 1.5,
+     "material": "steel",
+     "elastic": true,
+     "tension": true,
+     "values": true
+    },
+    "caption": "Equal 6.0 kg masses hang from a steel wire over a smooth pulley; the vertical portions are 0.80 m and 1.20 m, with symbolic extensions shown."
+   },
+   "figure_made_by": "pulley_wire (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -4332,7 +4347,25 @@
     "answer_for_options": "L0"
    },
    "figure_request": "Two side-by-side panels showing the same uniform wire tested separately: one under a 300 N downward tensile load with total length 1.230 m, and the other under a 900 N downward tensile load with total length 1.290 m. Show the measured total lengths but not the natural length.",
-   "figure": null
+   "figure": {
+    "fig": "wire_load_tests",
+    "params": {
+     "tests": [
+      {
+       "F": 300,
+       "length": 1.23
+      },
+      {
+       "F": 900,
+       "length": 1.29
+      }
+     ],
+     "name": "Uniform wire",
+     "values": true
+    },
+    "caption": "Same uniform wire tested separately under 300 N and 900 N tensile loads; measured total lengths are shown."
+   },
+   "figure_made_by": "wire_load_tests (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -4606,7 +4639,18 @@
     "answer_for_options": "S"
    },
    "figure_request": "A uniform tensile bar with an oblique internal plane; show the plane normal making an angle θ with the bar axis, and show the normal and tangential force components on the plane using symbols only, without numerical values.",
-   "figure": null
+   "figure": {
+    "fig": "oblique_section",
+    "params": {
+     "F": 20000,
+     "A_cm2": 4,
+     "theta": 30,
+     "components": true,
+     "values": false
+    },
+    "caption": "Uniform tensile bar with an oblique plane and symbolic normal and tangential force components"
+   },
+   "figure_made_by": "oblique_section (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -4918,7 +4962,19 @@
     "answer_for_options": "dL"
    },
    "figure_request": "A slender uniform rod rotating in a horizontal plane about its midpoint, with an element at radial distance r and outward centrifugal-force arrows on both halves; label ω, r and the midpoint, but show no numerical values or extension.",
-   "figure": null
+   "figure": {
+    "fig": "rotating_rod",
+    "params": {
+     "L": 1.2,
+     "axis": "centre",
+     "omega": 100,
+     "m": 3,
+     "element": true,
+     "values": false
+    },
+    "caption": "Uniform rod rotating about its midpoint, with a radial element and outward centrifugal-force arrows."
+   },
+   "figure_made_by": "rotating_rod (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -5657,7 +5713,20 @@
     "answer_for_options": "x"
    },
    "figure_request": "A fixed support with a slack elastic string and a mass released from rest h above the point where the string becomes taut; mark the taut position and the later maximum-extension position without giving the extension value.",
-   "figure": null
+   "figure": {
+    "fig": "string_drop",
+    "params": {
+     "h": 0.2,
+     "L0": 1.0,
+     "m": 0.5,
+     "k": 100,
+     "kind": "string",
+     "show": "all",
+     "values": false
+    },
+    "caption": "Mass released above the taut position and shown at its later lowest position."
+   },
+   "figure_made_by": "string_drop (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -6276,7 +6345,32 @@
     "answer_for_options": "beta_a"
    },
    "figure_request": "A schematic of two parallel rods, one steel and one aluminium, connected between the same two rigid plates; show the rod areas and compressive forces symbolically without displaying numerical values.",
-   "figure": null
+   "figure": {
+    "fig": "rods_between_plates",
+    "params": {
+     "arrangement": "parallel",
+     "rods": [
+      {
+       "name": "steel",
+       "material": "steel",
+       "Y": 200,
+       "A_cm2": 2,
+       "alpha": 1.2e-05
+      },
+      {
+       "name": "aluminium",
+       "material": "aluminium",
+       "Y": 70,
+       "A_cm2": 3
+      }
+     ],
+     "dT": 50,
+     "forces": true,
+     "values": false
+    },
+    "caption": "Steel and aluminium rods in parallel between rigid plates, with symbolic areas and compressive forces."
+   },
+   "figure_made_by": "rods_between_plates (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -7385,33 +7479,6 @@
     "answer_for_options": "G"
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "G": {
-      "value": 20000000.0,
-      "unit": "Pa",
-      "tex": "2\\times10^{7}",
-      "part": null,
-      "symbol": "G"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (gamma_s)",
-      "message": "'shearing strain' (gamma_s = dx/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (G)",
-      "message": "'shear modulus' (G = (F/A)/gamma_s) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -7511,6 +7578,33 @@
    "values": {
     "G": "2.0\\times10^{7} Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "G": {
+      "value": 20000000.0,
+      "unit": "Pa",
+      "tex": "2\\times10^{7}",
+      "part": null,
+      "symbol": "G"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (gamma_s)",
+      "message": "'shearing strain' (gamma_s = dx/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (G)",
+      "message": "'shear modulus' (G = (F/A)/gamma_s) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -7555,11 +7649,18 @@
    ],
    "plan": null,
    "figure_request": "A rubber rod fixed at one end, with an oblique applied force resolved into axial and tangential components; show the rod lengthening and its side faces shearing by relative sliding.",
-   "figure": null
-  },
-  "checks": {
-   "problems": [],
-   "solved": null
+   "figure": {
+    "fig": "rod_end_load",
+    "params": {
+     "theta": 45,
+     "body": "rod",
+     "components": true,
+     "deform": true,
+     "values": false
+    },
+    "caption": "Rod fixed at one end under an oblique force, showing axial extension and tangential shearing."
+   },
+   "figure_made_by": "rod_end_load (figkit, promoted)"
   },
   "blind": {
    "kind": "reason",
@@ -7568,6 +7669,10 @@
    "agrees": true,
    "reason": "The axial component produces longitudinal strain, the tangential component produces shear strain through relative face sliding, and both can occur simultaneously, while diameter change is lateral strain rather than shear strain.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7708,34 +7813,18 @@
     "answer_for_options": "U"
    },
    "figure_request": "A uniform solid cylindrical shaft fixed at one end and twisted at the other end by a torque, showing the radius, length and twist angle symbolically without displaying the calculated energy.",
-   "figure": null
-  },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "U": {
-      "value": 0.020096,
-      "unit": "J",
-      "tex": "0.0201",
-      "part": null,
-      "symbol": "U"
-     }
+   "figure": {
+    "fig": "torsion_shaft",
+    "params": {
+     "r_mm": 2,
+     "L": 0.5,
+     "phi": 0.1,
+     "G_Pa": 80000000000,
+     "values": false
     },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'elastic torsion' (T = G*pi*r^4*phi/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (U)",
-      "message": "'torsional elastic energy' (U = 0.5*T*phi) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
+    "caption": "Uniform solid shaft fixed at one end and twisted at the other by angle φ, with symbolic radius r and length L."
+   },
+   "figure_made_by": "torsion_shaft (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",
@@ -7866,6 +7955,33 @@
    },
    "values": {
     "U": "0.020 J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "U": {
+      "value": 0.020096,
+      "unit": "J",
+      "tex": "0.0201",
+      "part": null,
+      "symbol": "U"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'elastic torsion' (T = G*pi*r^4*phi/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (U)",
+      "message": "'torsional elastic energy' (U = 0.5*T*phi) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -9102,7 +9218,44 @@
    ],
    "plan": null,
    "figure_request": "Two side-by-side vertical columns carrying equal compressive loads: a short, thick column with distributed or flared ends remaining straight, and a longer, slender column with rounded ends bowing laterally.",
-   "figure": null
+   "figure": {
+    "fig": "columns_compare",
+    "params": {
+     "columns": [
+      {
+       "name": "(1)",
+       "h": 0.3,
+       "w": 0.2,
+       "ends": "distributed",
+       "buckled": false
+      },
+      {
+       "name": "(2)",
+       "h": 1,
+       "w": 0.1,
+       "ends": "rounded",
+       "buckled": false
+      },
+      {
+       "name": "(3)",
+       "h": 1,
+       "w": 0.1,
+       "ends": "distributed",
+       "buckled": false
+      },
+      {
+       "name": "(4)",
+       "h": 0.3,
+       "w": 0.1,
+       "ends": "rounded",
+       "buckled": false
+      }
+     ],
+     "W": true
+    },
+    "caption": "The four columns of the options under equal compressive loads"
+   },
+   "figure_made_by": "columns_compare (figkit, promoted)"
   },
   "blind": {
    "kind": "reason",
@@ -9270,7 +9423,26 @@
     "answer_for_options": "height_ratio"
    },
    "figure_request": "Two separately labelled mountains on planets P and Q, each with height h and a base region, showing the mountain's weight and the rock properties at the base; no numerical values or calculated heights.",
-   "figure": null
+   "figure": {
+    "fig": "mountain_pair",
+    "params": {
+     "a": {
+      "name": "P",
+      "sigma": 480000000,
+      "rho": 3000,
+      "g": 12
+     },
+     "b": {
+      "name": "Q",
+      "sigma": 300000000,
+      "rho": 2500,
+      "g": 8
+     },
+     "values": false
+    },
+    "caption": "Mountains P and Q with heights, weight, and base-rock properties shown symbolically."
+   },
+   "figure_made_by": "mountain_pair (figkit, promoted)"
   },
   "blind": {
    "kind": "plan",

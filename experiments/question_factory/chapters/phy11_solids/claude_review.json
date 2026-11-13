@@ -3,11 +3,12 @@
  "checked": {
   "A2.2": "Claude check OK: X brittle / Y ductile and the residual strain on unloading match the drawn curves.",
   "B3.2": "Claude check OK: T_C = 200 N, T_A = T_B = 110 N. Figure: the three wires are drawn as hatched walls (rod_forces 'walls'); understandable but should be plain wires.",
-  "C2.2": "Claude check OK: F_s = 2.4e4 N, alpha_Al = 2.4e-5 per K, beta = 7.2e-5 per K.",
+  "C2.2": "Claude check OK: the figure gives the steel data only; aluminium's alpha (asked) is not on it.",
   "D1.1": "Claude check OK: dR = R(p/B)/3 = 5.1e-8 m.",
   "E1.1": "Claude check OK after regeneration: now drawn with the shear-slab tool (an earlier version drew a cylinder for a block).",
   "F1.1": "Claude check OK: delta = W l^3 / (4 b d^3 Y) = 1.6e-4 m (NCERT Eq. 8.16).",
-  "F3.1": "Claude check OK after regenerating model F: h = sigma / (rho g) on two planets, ratio 8/9."
+  "F3.1": "Claude check OK after regenerating model F: h = sigma / (rho g) on two planets, ratio 8/9.",
+  "F2.2": "Claude check: the first attached figure drew only two columns, the long rounded one BUCKLED, with a caption saying it buckles: that is the answer. Attach rules now pass the brief's must_not_show, draw every option's object by its option number and keep captions neutral; redone automatically: four columns (1)-(4) in proportion, none buckled."
  },
  "history": [
   "B2.1 (first trial, medium effort): keyed answer wrong (true ratio 0.61 not offered). Fix: numericals carry a plan that code solves; writer effort high.",
@@ -16,6 +17,7 @@
   "B6.1: figure drew one wire tested twice as two wires in series. Level B6 regenerated; drawing is now a figure request.",
   "Model F sample (F3.1): invented a buckling 'scale estimate' outside NCERT. Model F regenerated with 'textbook physics only'; F3 regenerated again with a reviewer note.",
   "All explanations: named option letters that changed when options were shuffled. Fix: writer rule + cleaner in finalize.py.",
-  "Solver bug found: units 'per kelvin' (K^-1) were treated as kelvin. Fixed in wsp/units.py; the 50 earlier pilot plans still pass."
+  "Solver bug found: units 'per kelvin' (K^-1) were treated as kelvin. Fixed in wsp/units.py; the 50 earlier pilot plans still pass.",
+  "2026-11-13: the 10 figure requests answered by figkit tools (made by Codex, reviewed and promoted by Claude) and attached by attach_figures.py (Luna writes params, the library validates, leak checks). F2.2's first figure drew the answer (a buckled column): attach rules tightened."
  ]
 }

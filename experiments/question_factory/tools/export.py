@@ -71,7 +71,7 @@ def main(slug):
             dump(p, plan)
             plans.append(p)
         fig = it.get("figure") if isinstance(it.get("figure"), dict) else None
-        if it.get("figure_request"):
+        if it.get("figure_request") and not fig:          # a request answered by a new tool is history, not a request
             reqs.append({"id": b["id"], "variant": b["variant"], "drawing_needed": it["figure_request"]})
         png = os.path.join(d, "figs", b["variant"] + ".png")
         if fig and os.path.exists(png):
@@ -85,7 +85,7 @@ def main(slug):
             "explanation": "\n".join(it.get("explanation", [])), "checked_working": work,
             "wrong_options": "\n".join(f"({k}) {v}" for k, v in sorted((it.get("distractors") or {}).items())),
             "figure": json.dumps({"fig": fig["fig"], "params": fig.get("params", {})}, ensure_ascii=False) if fig else "",
-            "figure_caption": (fig or {}).get("caption", ""), "figure_request": it.get("figure_request", ""),
+            "figure_caption": (fig or {}).get("caption", ""), "figure_request": "" if fig else it.get("figure_request", ""),
             "review_page": f"{PAGE}#{b['variant']}" if PAGE else "",
             "code_check": "pass" if not b["checks"]["problems"] else "; ".join(b["checks"]["problems"]),
             "blind_solve": ("agrees" if bl.get("agrees") else "DISAGREES") + (" (own plan, solved by code)" if bl.get("kind") == "plan" else " (reasoned)") + (f"; doubt: {bl['doubt']}" if bl.get("doubt") else ""),

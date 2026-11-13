@@ -19,6 +19,7 @@ figures: `~/manim-test/.venv-shot/bin/python` with LD_LIBRARY_PATH for Chromium)
 | D2. blind solve | `blind.py <slug>` | `bank.json` gains `blind` (numericals: own plan solved by code) |
 | figures | `render_figs.py <slug>` | `figs/<variant>.png` (the app's own figure page) |
 | E. export | `export.py <slug>` (QF_REVIEW_URL=...) | `export/questions.csv`, `pattern_map.csv`, `figure_requests.csv`, `review/` |
+| F. figures for requests | `attach_figures.py <slug>` once figkit has promoted the tools | the question gets `figure`; then finalize, render_figs, export |
 
 Checks every question passes: four distinct options, one key, no "none of these"; a numerical's plan solves to the
 keyed option and no other option is within 2 %; the figure validates with the library itself and does not show the
