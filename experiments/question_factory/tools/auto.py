@@ -602,6 +602,28 @@ student who solved the earlier sets still learns from it. Do not change the map 
 {again}"""
 
 
+EXTEND = """You are extending the pattern map of the chapter `{slug}` of the question factory, unattended: never stop to
+ask; decide, and write the decision in NOTES.md. Do not run git: the program that started you commits.
+
+Real exam questions of this chapter (the owner's PYQs and Aakash, in `chapters/{slug}/refs/`) were sorted into the map's
+variants. These kinds of question have NO variant ({n} questions):
+{kinds}
+
+1. Read `experiments/question_factory/CODEX_FACTORY.md` (its rules apply).
+2. Group these kinds into new variants, each a real kind of exam question of this chapter (skip the unreadable ones and
+   kinds that belong to another chapter). Add them to `chapters/{slug}/pattern_tree.json`: into an existing model and
+   level where they fit (next free variant code), or as a new level of a fitting model (next free level code). Never
+   change, renumber or remove an existing model, level or variant: questions of them are already in use. Give each new
+   variant "extension": "exam" and, where the textbook passages do not cover it, a note "beyond the textbook passages"
+   in its description. Then `./qf.sh check map {slug}` until 0 problems.
+3. For each new variant write its question (set 1) by adding an item to that level's `drafts/<L>.json` (keep the
+   existing items as they are), then `./qf.sh check level {slug} <L>` until it passes. Use standard NCERT/exam physics,
+   chemistry or biology for these; keep the exam style of refs/PROFILE.md.
+4. `./qf.sh figures {slug}` must say 0 wait, and `./qf.sh finalize {slug}` 0 fail. Do not run the blind pack, render or
+   export. Add an entry to NOTES.md: the new variants and why.
+"""
+
+
 def set_written(ch, k):
     s = ch.status()
     st = (s.get("sets") or {}).get(str(k)) or (s.get("sets") or {}).get(k) or {}
@@ -638,6 +660,10 @@ def decide(ch, st):
     judged = {r["id"] for r in bench.get("judge", [])}
     if lib and any(tg(b) not in judged for b in ch.bank()):
         return "benchmark", lib
+    cov = load(f"{ch.auto}/coverage_refs.json") or []
+    none = [r for r in cov if r.get("fit") == "none" and not re.search(r"corrupt|unreadable|garbled", r.get("kind", ""), re.I)]
+    if lib and cov and not st.get("extended") and len(none) >= max(5, 0.08 * len(cov)):
+        return "extend", none
     low = [r for r in bench.get("judge", []) if r.get("realism", 5) <= 2 and r["id"] not in st.get("realism_fixed", [])]
     if low and st.get("realism_rounds", 0) < 1:
         return "fix-realism", low
@@ -730,6 +756,18 @@ def run(slug, max_rounds=3, sets=None):
                 J = b.get("judge", [])
                 res = (f"benchmark: realism {sum(r['realism'] for r in J) / max(1, len(J)):.2f} average over {len(J)}; "
                        f"{sum(1 for r in J if r['realism'] <= 2)} at 2 or below")
+            elif step == "extend":
+                st["extended"] = True
+                kinds = sorted({r["kind"].strip().rstrip(".") for r in info})
+                codex(EXTEND.format(slug=slug, n=len(info), kinds="\n".join(f"- {k}" for k in kinds)), wt, "make-extend", logdir, hours=6)
+                keep_to_own_area(wt, slug, logdir)
+                ch.recheck()
+                ch.finalize()
+                for f in ("coverage_refs.json",):                     # the map changed: sort the references again
+                    p = f"{ch.auto}/{f}"
+                    if os.path.exists(p):
+                        os.remove(p)
+                res = f"map extended for {len(info)} uncovered real questions ({len(kinds)} kinds)"
             elif step == "fix-realism":
                 st["realism_rounds"] = st.get("realism_rounds", 0) + 1
                 items = [(r["id"], "[realism] A NEET/JEE paper setter compared this with real exam questions of its kind and rated it "
