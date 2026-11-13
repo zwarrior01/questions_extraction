@@ -1,0 +1,520 @@
+{
+ "level": "A2",
+ "set": 2,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A2.1",
+   "set": 2,
+   "tag": "A2.1-s2",
+   "item": {
+    "variant": "A2.1",
+    "question": "In a vacuum-processing vessel, a stationary cleaning liquid of density 1100 kg m⁻³ has gas at 62 kPa absolute above its surface. A pressure probe lies 2.5 m vertically beneath that surface. With g = 9.8 m s⁻², what absolute pressure is recorded?",
+    "options": [
+     "64.8 kPa",
+     "26.9 kPa",
+     "89 kPa",
+     "35.1 kPa"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The surface pressure is already absolute, even though it is below ordinary atmospheric pressure.",
+     "At depth h, p = ps + ρgh.",
+     "89 kPa"
+    ],
+    "distractors": {
+     "1": "The hydrostatic contribution requires gravitational acceleration as well as density and depth.",
+     "2": "The hydrostatic increment alone is not the absolute pressure.",
+     "4": "Pressure increases rather than decreases below the liquid surface."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.1",
+     "subject": "physics",
+     "question": "In a vacuum-processing vessel, a stationary cleaning liquid of density 1100 kg m⁻³ has gas at 62 kPa absolute above its surface. A pressure probe lies 2.5 m vertically beneath that surface. With g = 9.8 m s⁻², what absolute pressure is recorded?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "role": "given",
+       "value": "1100",
+       "unit": "kg m^-3",
+       "quote": "1100 kg m⁻³"
+      },
+      {
+       "id": "ps",
+       "symbol": "ps",
+       "role": "given",
+       "value": "62",
+       "unit": "kPa",
+       "quote": "62 kPa"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "given",
+       "value": "2.5",
+       "unit": "m",
+       "quote": "2.5 m"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "role": "given",
+       "value": "9.8",
+       "unit": "m s^-2",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "role": "find",
+       "unit": "kPa",
+       "quote": "absolute pressure is recorded"
+      }
+     ],
+     "steps": [
+      {
+       "find": "p",
+       "equation": "p=ps+rho*g*h",
+       "law": "hydrostatics"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "64.8",
+       "unit": "kPa"
+      },
+      {
+       "label": "b",
+       "value": "26.9",
+       "unit": "kPa"
+      },
+      {
+       "label": "c",
+       "value": "89",
+       "unit": "kPa"
+      },
+      {
+       "label": "d",
+       "value": "35.1",
+       "unit": "kPa"
+      }
+     ],
+     "answer_for_options": "p"
+    },
+    "solution": {
+     "title": "Absolute versus gauge",
+     "ask": "Find the probe’s absolute pressure.",
+     "plan": "Add the liquid’s hydrostatic head to the stated absolute surface pressure.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Add the liquid’s hydrostatic head to the stated absolute surface pressure."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The surface pressure is already absolute, even though it is below ordinary atmospheric pressure.",
+        "At depth h, p = ps + ρgh."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "89 kPa"
+       ]
+      }
+     ],
+     "mistake": "The hydrostatic contribution requires gravitational acceleration as well as density and depth.",
+     "remember": "Add the liquid’s hydrostatic head to the stated absolute surface pressure."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 88.95,
+      "unit": "kPa",
+      "tex": "88.95",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A2.2",
+   "set": 2,
+   "tag": "A2.2-s2",
+   "item": {
+    "variant": "A2.2",
+    "question": "A submerged observation capsule has a horizontal ceiling window of area 40 cm², 5.0 m below the sea surface. Seawater density is 1020 kg m⁻³. The sea surface is at 98 kPa absolute, while the cabin is maintained at 125 kPa absolute. Taking g = 9.8 m s⁻², find the magnitude of the net pressure force on the window.",
+    "options": [
+     "308 N",
+     "91.9 N",
+     "1090 N",
+     "108 N"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Find the absolute seawater pressure at the ceiling.",
+     "The inward force is (po − pc)A; the window’s own weight is not a pressure force.",
+     "po = 1.48 × 10⁵ Pa",
+     "91.9 N"
+    ],
+    "distractors": {
+     "1": "Cabin overpressure reduces the inward force instead of increasing it.",
+     "3": "The pressure forces on the opposite faces oppose each other and must be subtracted.",
+     "4": "Using only the cabin overpressure omits the surrounding water column."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.2",
+     "subject": "physics",
+     "question": "A submerged observation capsule has a horizontal ceiling window of area 40 cm², 5.0 m below the sea surface. Seawater density is 1020 kg m⁻³. The sea surface is at 98 kPa absolute, while the cabin is maintained at 125 kPa absolute. Taking g = 9.8 m s⁻², find the magnitude of the net pressure force on the window.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "area",
+       "symbol": "area",
+       "role": "given",
+       "value": "40",
+       "unit": "cm^2",
+       "quote": "40 cm²"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "given",
+       "value": "5.0",
+       "unit": "m",
+       "quote": "5.0 m"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "role": "given",
+       "value": "1020",
+       "unit": "kg m^-3",
+       "quote": "1020 kg m⁻³"
+      },
+      {
+       "id": "pa",
+       "symbol": "pa",
+       "role": "given",
+       "value": "98",
+       "unit": "kPa",
+       "quote": "98 kPa"
+      },
+      {
+       "id": "pc",
+       "symbol": "pc",
+       "role": "given",
+       "value": "125",
+       "unit": "kPa",
+       "quote": "125 kPa"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "role": "given",
+       "value": "9.8",
+       "unit": "m s^-2",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "po",
+       "symbol": "po",
+       "role": "intermediate",
+       "unit": "Pa"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "role": "find",
+       "unit": "N",
+       "quote": "magnitude of the net pressure force"
+      }
+     ],
+     "steps": [
+      {
+       "find": "po",
+       "equation": "po=pa+rho*g*h",
+       "law": "hydrostatics"
+      },
+      {
+       "find": "F",
+       "equation": "F=(po-pc)*area",
+       "law": "pressure force"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "308",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "91.9",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "1090",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "108",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Net window force",
+     "ask": "Find the net pressure force on the ceiling window.",
+     "plan": "Calculate the outside pressure at depth and subtract cabin pressure before multiplying by area.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Calculate the outside pressure at depth and subtract cabin pressure before multiplying by area."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Find the absolute seawater pressure at the ceiling.",
+        "The inward force is (po − pc)A; the window’s own weight is not a pressure force.",
+        "po = 1.48 × 10⁵ Pa"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "91.9 N"
+       ]
+      }
+     ],
+     "mistake": "Cabin overpressure reduces the inward force instead of increasing it.",
+     "remember": "Calculate the outside pressure at depth and subtract cabin pressure before multiplying by area."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 91.92,
+      "unit": "N",
+      "tex": "91.92",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (F)",
+      "message": "'pressure force' (F=(po-pc)*area) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A2.3",
+   "set": 2,
+   "tag": "A2.3-s2",
+   "item": {
+    "variant": "A2.3",
+    "question": "A separation column open to air contains a 0.75 m layer of oil of density 760 kg m⁻³ floating on 0.25 m of brine of density 1200 kg m⁻³. For g = 9.8 m s⁻², what is the gauge pressure at the base of the brine?",
+    "options": [
+     "8530 Pa",
+     "2650 Pa",
+     "10700 Pa",
+     "19200 Pa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Atmospheric pressure cancels when gauge pressure is requested.",
+     "Add the two column contributions: p = ρo gho + ρb ghb.",
+     "8530 Pa"
+    ],
+    "distractors": {
+     "2": "Both overlying layers increase pressure downward, so their heads add.",
+     "3": "Pairing each density with the other layer’s thickness changes the column weights.",
+     "4": "Each density acts over only its own layer, not the full column height."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.3",
+     "subject": "physics",
+     "question": "A separation column open to air contains a 0.75 m layer of oil of density 760 kg m⁻³ floating on 0.25 m of brine of density 1200 kg m⁻³. For g = 9.8 m s⁻², what is the gauge pressure at the base of the brine?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "ho",
+       "symbol": "ho",
+       "role": "given",
+       "value": "0.75",
+       "unit": "m",
+       "quote": "0.75 m"
+      },
+      {
+       "id": "ro",
+       "symbol": "ro",
+       "role": "given",
+       "value": "760",
+       "unit": "kg m^-3",
+       "quote": "760 kg m⁻³"
+      },
+      {
+       "id": "hb",
+       "symbol": "hb",
+       "role": "given",
+       "value": "0.25",
+       "unit": "m",
+       "quote": "0.25 m"
+      },
+      {
+       "id": "rb",
+       "symbol": "rb",
+       "role": "given",
+       "value": "1200",
+       "unit": "kg m^-3",
+       "quote": "1200 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "role": "given",
+       "value": "9.8",
+       "unit": "m s^-2",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "role": "find",
+       "unit": "Pa",
+       "quote": "gauge pressure"
+      }
+     ],
+     "steps": [
+      {
+       "find": "p",
+       "equation": "p=g*(ro*ho+rb*hb)",
+       "law": "hydrostatics"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "8530",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "2650",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "10700",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "19200",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "p"
+    },
+    "solution": {
+     "title": "Layered liquid head",
+     "ask": "Find the gauge pressure at the bottom of the liquid layers.",
+     "plan": "Add the pressure increments of the separate immiscible layers.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Add the pressure increments of the separate immiscible layers."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Atmospheric pressure cancels when gauge pressure is requested.",
+        "Add the two column contributions: p = ρo gho + ρb ghb."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "8530 Pa"
+       ]
+      }
+     ],
+     "mistake": "Both overlying layers increase pressure downward, so their heads add.",
+     "remember": "Add the pressure increments of the separate immiscible layers."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 8526.0,
+      "unit": "Pa",
+      "tex": "8526",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'hydrostatics' (p=g*(ro*ho+rb*hb)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

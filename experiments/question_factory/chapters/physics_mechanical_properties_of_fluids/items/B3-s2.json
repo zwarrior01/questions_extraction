@@ -1,0 +1,483 @@
+{
+ "level": "B3",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B3.1",
+   "set": 2,
+   "tag": "B3.1-s2",
+   "item": {
+    "variant": "B3.1",
+    "question": "A pumped cooling line carries oil of density 800 kg m⁻³. At a lower section of area 12 cm², the speed is 1.5 m s⁻¹ and absolute pressure is 150 kPa. Farther along, the line rises by 4.0 m and narrows to 6.0 cm². Treat the steady oil flow as incompressible and inviscid. With g = 9.8 m s⁻², determine the absolute pressure in the upper section.",
+    "options": [
+     "116 kPa",
+     "111 kPa",
+     "113 kPa",
+     "121 kPa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Continuity determines the speed at the smaller upper section.",
+     "Both the height increase and the speed increase reduce static pressure.",
+     "v2 = 3 m s⁻¹",
+     "116 kPa"
+    ],
+    "distractors": {
+     "2": "Adding the speeds before squaring does not give the change in kinetic head.",
+     "3": "Omitting the factor one-half doubles the kinetic-head correction.",
+     "4": "Acceleration consumes pressure head; it does not add pressure at the narrow section."
+    },
+    "chunk_ids": [
+     "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.1",
+     "subject": "physics",
+     "question": "A pumped cooling line carries oil of density 800 kg m⁻³. At a lower section of area 12 cm², the speed is 1.5 m s⁻¹ and absolute pressure is 150 kPa. Farther along, the line rises by 4.0 m and narrows to 6.0 cm². Treat the steady oil flow as incompressible and inviscid. With g = 9.8 m s⁻², determine the absolute pressure in the upper section.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "role": "given",
+       "value": "800",
+       "unit": "kg m^-3",
+       "quote": "800 kg m⁻³"
+      },
+      {
+       "id": "A1",
+       "symbol": "A1",
+       "role": "given",
+       "value": "12",
+       "unit": "cm^2",
+       "quote": "12 cm²"
+      },
+      {
+       "id": "v1",
+       "symbol": "v1",
+       "role": "given",
+       "value": "1.5",
+       "unit": "m s^-1",
+       "quote": "1.5 m s⁻¹"
+      },
+      {
+       "id": "p1",
+       "symbol": "p1",
+       "role": "given",
+       "value": "150",
+       "unit": "kPa",
+       "quote": "150 kPa"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "role": "given",
+       "value": "4.0",
+       "unit": "m",
+       "quote": "4.0 m"
+      },
+      {
+       "id": "A2",
+       "symbol": "A2",
+       "role": "given",
+       "value": "6.0",
+       "unit": "cm^2",
+       "quote": "6.0 cm²"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "role": "given",
+       "value": "9.8",
+       "unit": "m s^-2",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "v2",
+       "symbol": "v2",
+       "role": "intermediate",
+       "unit": "m s^-1"
+      },
+      {
+       "id": "p2",
+       "symbol": "p2",
+       "role": "find",
+       "unit": "kPa",
+       "quote": "absolute pressure in the upper section"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v2",
+       "equation": "A1*v1=A2*v2",
+       "law": "continuity"
+      },
+      {
+       "find": "p2",
+       "equation": "p1+rho*v1^2/2=p2+rho*v2^2/2+rho*g*h",
+       "law": "Bernoulli"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "116",
+       "unit": "kPa"
+      },
+      {
+       "label": "b",
+       "value": "111",
+       "unit": "kPa"
+      },
+      {
+       "label": "c",
+       "value": "113",
+       "unit": "kPa"
+      },
+      {
+       "label": "d",
+       "value": "121",
+       "unit": "kPa"
+      }
+     ],
+     "answer_for_options": "p2"
+    },
+    "solution": {
+     "title": "Constricting rising pipe",
+     "ask": "Find the upper section’s absolute pressure.",
+     "plan": "Find the upper speed using continuity, then apply Bernoulli including gravitational head.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Find the upper speed using continuity, then apply Bernoulli including gravitational head."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Continuity determines the speed at the smaller upper section.",
+        "Both the height increase and the speed increase reduce static pressure.",
+        "v2 = 3 m s⁻¹"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "116 kPa"
+       ]
+      }
+     ],
+     "mistake": "Adding the speeds before squaring does not give the change in kinetic head.",
+     "remember": "Find the upper speed using continuity, then apply Bernoulli including gravitational head."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p2": {
+      "value": 115.94,
+      "unit": "kPa",
+      "tex": "116",
+      "part": null,
+      "symbol": "p2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (p2)",
+      "message": "'Bernoulli' (p1+rho*v1^2/2=p2+rho*v2^2/2+rho*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B3.2",
+   "set": 2,
+   "tag": "B3.2-s2",
+   "item": {
+    "variant": "B3.2",
+    "question": "Assertion (A): In a Bernoulli calculation between two stations, one may use an inlet pressure relative to 100 kPa and an outlet pressure relative to 95 kPa without any correction. Reason (R): Changing pressure from absolute to gauge form subtracts the chosen reference pressure.",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A",
+     "Both A and R are true but R is not the correct explanation of A",
+     "A is true but R is false",
+     "A is false but R is true"
+    ],
+    "answer": 4,
+    "nature": "assertion_reason",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Different pressure zeros subtract different constants at the two stations.",
+     "Their difference therefore changes by 5 kPa unless the references are reconciled.",
+     "The assertion is false; the reason correctly defines the reference subtraction.",
+     "A is false but R is true"
+    ],
+    "distractors": {
+     "1": "Different references do not cancel between the stations.",
+     "2": "The assertion is false because the two pressure zeros differ.",
+     "3": "Subtracting a reference is precisely how gauge pressure is defined."
+    },
+    "chunk_ids": [
+     "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Applicability and pressure reference",
+     "ask": "Judge whether pressures with different gauge references can be used together.",
+     "plan": "Check that both pressures use the same zero before using Bernoulli’s equation.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Check that both pressures use the same zero before using Bernoulli’s equation."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Different pressure zeros subtract different constants at the two stations.",
+        "Their difference therefore changes by 5 kPa unless the references are reconciled.",
+        "The assertion is false; the reason correctly defines the reference subtraction."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "A is false but R is true"
+       ]
+      }
+     ],
+     "mistake": "Different references do not cancel between the stations.",
+     "remember": "Check that both pressures use the same zero before using Bernoulli’s equation."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B3.3",
+   "set": 2,
+   "tag": "B3.3-s2",
+   "item": {
+    "variant": "B3.3",
+    "question": "A flow experiment records the straight-line graph shown for static pressure P against squared speed v² along one horizontal streamline of an ideal incompressible liquid. The marked readings are (10 m² s⁻², 72 kPa) and (50 m² s⁻², 48 kPa). What density is inferred from this graph?",
+    "options": [
+     "14400 kg m⁻³",
+     "12300 kg m⁻³",
+     "1200 kg m⁻³",
+     "960 kg m⁻³"
+    ],
+    "answer": 3,
+    "nature": "graph",
+    "difficulty": 3,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "v² (m² s⁻²)",
+       "min": 0,
+       "max": 60,
+       "ticks": 10
+      },
+      "y": {
+       "label": "P (kPa)",
+       "min": 0,
+       "max": 90,
+       "ticks": 10
+      },
+      "grid": true,
+      "items": [
+       {
+        "id": "trend",
+        "type": "line",
+        "from": [
+         0,
+         78
+        ],
+        "to": [
+         60,
+         42
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "a",
+        "type": "point",
+        "at": [
+         10,
+         72
+        ],
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "type": "point",
+        "at": [
+         50,
+         48
+        ],
+        "label": "B"
+       }
+      ]
+     },
+     "caption": "Static pressure along a horizontal streamline."
+    },
+    "explanation": [
+     "For horizontal flow, P = constant − ρv²/2.",
+     "The gradient is ΔP/Δ(v²) = −ρ/2; use the difference of the two plotted readings.",
+     "1200 kg m⁻³"
+    ],
+    "distractors": {
+     "1": "The line need not pass through the origin, so P/v² does not give its slope.",
+     "2": "The horizontal variable is squared speed; using a speed difference misreads the graph.",
+     "4": "Using the second horizontal coordinate instead of its change ignores the first reading."
+    },
+    "chunk_ids": [
+     "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.3",
+     "subject": "physics",
+     "question": "A flow experiment records the straight-line graph shown for static pressure P against squared speed v² along one horizontal streamline of an ideal incompressible liquid. The marked readings are (10 m² s⁻², 72 kPa) and (50 m² s⁻², 48 kPa). What density is inferred from this graph?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "x1",
+       "symbol": "x1",
+       "role": "given",
+       "value": "10",
+       "unit": "m^2 s^-2",
+       "quote": "10 m² s⁻²"
+      },
+      {
+       "id": "p1",
+       "symbol": "p1",
+       "role": "given",
+       "value": "72",
+       "unit": "kPa",
+       "quote": "72 kPa"
+      },
+      {
+       "id": "x2",
+       "symbol": "x2",
+       "role": "given",
+       "value": "50",
+       "unit": "m^2 s^-2",
+       "quote": "50 m² s⁻²"
+      },
+      {
+       "id": "p2",
+       "symbol": "p2",
+       "role": "given",
+       "value": "48",
+       "unit": "kPa",
+       "quote": "48 kPa"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "role": "find",
+       "unit": "kg m^-3",
+       "quote": "What density"
+      }
+     ],
+     "steps": [
+      {
+       "find": "rho",
+       "equation": "p1-p2=rho*(x2-x1)/2",
+       "law": "Bernoulli"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "14400",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "12300",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "1200",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "960",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "rho"
+    },
+    "solution": {
+     "title": "Pressure-speed plot",
+     "ask": "Infer liquid density from the plotted gradient.",
+     "plan": "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "For horizontal flow, P = constant − ρv²/2.",
+        "The gradient is ΔP/Δ(v²) = −ρ/2; use the difference of the two plotted readings."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "1200 kg m⁻³"
+       ]
+      }
+     ],
+     "mistake": "The line need not pass through the origin, so P/v² does not give its slope.",
+     "remember": "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rho": {
+      "value": 1200.0,
+      "unit": "kg m^-3",
+      "tex": "1200",
+      "part": null,
+      "symbol": "rho"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rho)",
+      "message": "'Bernoulli' (p1-p2=rho*(x2-x1)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

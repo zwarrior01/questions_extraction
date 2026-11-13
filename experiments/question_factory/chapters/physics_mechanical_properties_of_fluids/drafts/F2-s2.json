@@ -1,0 +1,284 @@
+{
+ "items": [
+  {
+   "variant": "F2.1",
+   "question": "In a microdroplet collector, 125 identical spherical oil drops of radius 0.10 mm merge into one sphere without loss of volume. The oil–air tension stays at 0.030 N m⁻¹. Ignore gravity, evaporation and all energy changes other than surface energy. How much surface energy is liberated?",
+   "options": [
+    "9.42 × 10⁻⁸ J",
+    "3.77 × 10⁻⁷ J",
+    "4.67 × 10⁻⁷ J",
+    "9.05 × 10⁻⁸ J"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Volume conservation fixes the final radius from R³ = nr³.",
+    "The decrease is T times the initial area 4πnr² minus the final area 4πR².",
+    "R = 5 × 10⁻⁴ m",
+    "3.77 × 10⁻⁷ J"
+   ],
+   "distractors": {
+    "1": "Using projected circular areas instead of spherical surface areas loses a factor of four.",
+    "3": "Leaving the merged drop at the original radius violates volume conservation.",
+    "4": "Subtracting one original drop’s area from the merged area omits the initial total area of all 125 drops."
+   },
+   "chunk_ids": [
+    "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+    "16bb0248-d088-52df-a334-918a2bb34ca4"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "F2.1-s2",
+    "subject": "physics",
+    "question": "In a microdroplet collector, 125 identical spherical oil drops of radius 0.10 mm merge into one sphere without loss of volume. The oil–air tension stays at 0.030 N m⁻¹. Ignore gravity, evaporation and all energy changes other than surface energy. How much surface energy is liberated?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "n",
+      "symbol": "n",
+      "role": "given",
+      "value": "125",
+      "unit": "",
+      "quote": "125 identical"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "role": "given",
+      "value": "0.10",
+      "unit": "mm",
+      "quote": "0.10 mm"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "role": "given",
+      "value": "0.030",
+      "unit": "N m^-1",
+      "quote": "0.030 N m⁻¹"
+     },
+     {
+      "id": "R",
+      "symbol": "R",
+      "role": "intermediate",
+      "unit": "m"
+     },
+     {
+      "id": "E",
+      "symbol": "E",
+      "role": "find",
+      "unit": "J",
+      "quote": "surface energy is liberated"
+     }
+    ],
+    "steps": [
+     {
+      "find": "R",
+      "equation": "R^3=n*r^3",
+      "law": "volume conservation"
+     },
+     {
+      "find": "E",
+      "equation": "E=4*pi*T*(n*r^2-R^2)",
+      "law": "surface energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "9.42e-08",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "3.77e-07",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "4.67e-07",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "9.05e-8",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "E"
+   },
+   "solution": {
+    "title": "Coalescence energy",
+    "ask": "Find the surface energy released when the oil drops merge.",
+    "plan": "Conserve liquid volume to determine the merged radius, then subtract final surface energy from initial energy.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Conserve liquid volume to determine the merged radius, then subtract final surface energy from initial energy."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Volume conservation fixes the final radius from R³ = nr³.",
+       "The decrease is T times the initial area 4πnr² minus the final area 4πR².",
+       "R = 5 × 10⁻⁴ m"
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "3.77 × 10⁻⁷ J"
+      ]
+     }
+    ],
+    "mistake": "Using projected circular areas instead of spherical surface areas loses a factor of four.",
+    "remember": "Conserve liquid volume to determine the merged radius, then subtract final surface energy from initial energy."
+   }
+  },
+  {
+   "variant": "F2.2",
+   "question": "A microfluidic atomiser divides an isolated spherical oil drop of radius 0.90 mm into 64 equal spherical droplets. Its surface tension is 0.028 N m⁻¹ and volume is conserved. Treat the process as quasistatic and include only the change in oil–air interfacial energy. What minimum work must the atomiser supply?",
+   "options": [
+    "8.55 × 10⁻⁷ J",
+    "1.8 × 10⁻⁵ J",
+    "2.14 × 10⁻⁷ J",
+    "6.41 × 10⁻⁵ J"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Each new radius follows nr³ = R³.",
+    "The required work is the positive increase T(4πnr² − 4πR²) of interfacial energy.",
+    "r = 2.25 × 10⁻⁴ m",
+    "8.55 × 10⁻⁷ J"
+   ],
+   "distractors": {
+    "2": "Assuming every daughter drop retains the parent radius violates volume conservation.",
+    "3": "Projected disc areas are one-quarter of the spherical interface areas.",
+    "4": "Surface energy uses the sum of individual areas, not the square of a sum of radii."
+   },
+   "chunk_ids": [
+    "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+    "16bb0248-d088-52df-a334-918a2bb34ca4"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "F2.2-s2",
+    "subject": "physics",
+    "question": "A microfluidic atomiser divides an isolated spherical oil drop of radius 0.90 mm into 64 equal spherical droplets. Its surface tension is 0.028 N m⁻¹ and volume is conserved. Treat the process as quasistatic and include only the change in oil–air interfacial energy. What minimum work must the atomiser supply?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "R",
+      "symbol": "R",
+      "role": "given",
+      "value": "0.90",
+      "unit": "mm",
+      "quote": "0.90 mm"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "role": "given",
+      "value": "64",
+      "unit": "",
+      "quote": "64 equal"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "role": "given",
+      "value": "0.028",
+      "unit": "N m^-1",
+      "quote": "0.028 N m⁻¹"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "role": "intermediate",
+      "unit": "m"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "role": "find",
+      "unit": "J",
+      "quote": "minimum work"
+     }
+    ],
+    "steps": [
+     {
+      "find": "r",
+      "equation": "n*r^3=R^3",
+      "law": "volume conservation"
+     },
+     {
+      "find": "W",
+      "equation": "W=4*pi*T*(n*r^2-R^2)",
+      "law": "surface energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "8.55e-07",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "1.8e-05",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "2.14e-07",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "6.41e-05",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "W"
+   },
+   "solution": {
+    "title": "Atomisation work",
+    "ask": "Find the minimum atomisation work.",
+    "plan": "Find the daughter radius by conserving volume, then calculate the increase of total surface area.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Find the daughter radius by conserving volume, then calculate the increase of total surface area."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Each new radius follows nr³ = R³.",
+       "The required work is the positive increase T(4πnr² − 4πR²) of interfacial energy.",
+       "r = 2.25 × 10⁻⁴ m"
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "8.55 × 10⁻⁷ J"
+      ]
+     }
+    ],
+    "mistake": "Assuming every daughter drop retains the parent radius violates volume conservation.",
+    "remember": "Find the daughter radius by conserving volume, then calculate the increase of total surface area."
+   }
+  }
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "level": "D3",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D3.1",
+   "set": 2,
+   "tag": "D3.1-s2",
+   "item": {
+    "variant": "D3.1",
+    "question": "A droplet collector combines 64 equal spherical oil droplets into one sphere without losing oil. Before collection each droplet settles at 0.18 mm s⁻¹ through a viscous liquid. Densities and viscosity stay fixed, and creeping-flow terminal motion applies to the original droplets and the final sphere. What is the final terminal speed?",
+    "options": [
+     "1.44 mm s⁻¹",
+     "737 mm s⁻¹",
+     "2.88 mm s⁻¹",
+     "0.0113 mm s⁻¹"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Conserving volume gives R/r = n^(1/3).",
+     "At fixed densities and viscosity, terminal speed is proportional to radius squared.",
+     "ratio = 4 ",
+     "2.88 mm s⁻¹"
+    ],
+    "distractors": {
+     "1": "The radius ratio is the cube root of the drop count, so the speed does not scale as its square root.",
+     "2": "The count is not the radius ratio; squaring it skips volume conservation.",
+     "4": "The larger sphere settles faster; inverting the radius-squared factor reverses the scaling."
+    },
+    "chunk_ids": [
+     "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.1",
+     "subject": "physics",
+     "question": "A droplet collector combines 64 equal spherical oil droplets into one sphere without losing oil. Before collection each droplet settles at 0.18 mm s⁻¹ through a viscous liquid. Densities and viscosity stay fixed, and creeping-flow terminal motion applies to the original droplets and the final sphere. What is the final terminal speed?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "n",
+       "symbol": "n",
+       "role": "given",
+       "value": "64",
+       "unit": "",
+       "quote": "64 equal"
+      },
+      {
+       "id": "v0",
+       "symbol": "v0",
+       "role": "given",
+       "value": "0.18",
+       "unit": "mm s^-1",
+       "quote": "0.18 mm s⁻¹"
+      },
+      {
+       "id": "ratio",
+       "symbol": "ratio",
+       "role": "intermediate",
+       "unit": ""
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "role": "find",
+       "unit": "mm s^-1",
+       "quote": "final terminal speed"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ratio",
+       "equation": "ratio^3=n",
+       "law": "volume conservation"
+      },
+      {
+       "find": "v",
+       "equation": "v=v0*ratio^2",
+       "law": "Stokes terminal speed"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.44",
+       "unit": "mm s^-1"
+      },
+      {
+       "label": "b",
+       "value": "737",
+       "unit": "mm s^-1"
+      },
+      {
+       "label": "c",
+       "value": "2.88",
+       "unit": "mm s^-1"
+      },
+      {
+       "label": "d",
+       "value": "0.0113",
+       "unit": "mm s^-1"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "solution": {
+     "title": "Coalescing terminal drops",
+     "ask": "Find the merged drop’s terminal speed.",
+     "plan": "Use volume conservation for the radius ratio, then the radius-squared terminal-speed law.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Use volume conservation for the radius ratio, then the radius-squared terminal-speed law."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Conserving volume gives R/r = n^(1/3).",
+        "At fixed densities and viscosity, terminal speed is proportional to radius squared.",
+        "ratio = 4 "
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "2.88 mm s⁻¹"
+       ]
+      }
+     ],
+     "mistake": "The radius ratio is the cube root of the drop count, so the speed does not scale as its square root.",
+     "remember": "Use volume conservation for the radius ratio, then the radius-squared terminal-speed law."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 2.88,
+      "unit": "mm s^-1",
+      "tex": "2.88",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'volume conservation' (ratio^3=n) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (v)",
+      "message": "'Stokes terminal speed' (v=v0*ratio^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D3.2",
+   "set": 2,
+   "tag": "D3.2-s2",
+   "item": {
+    "variant": "D3.2",
+    "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+    "options": [
+     "0.00637 Pa",
+     "17700 Pa",
+     "55600 Pa",
+     "1.96 × 10⁵ Pa"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
+     "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
+     "Q = 2 × 10⁻⁸ m^3 s⁻¹",
+     "17700 Pa"
+    ],
+    "distractors": {
+     "1": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared.",
+     "3": "Dropping π from the denominator overstates the required pressure.",
+     "4": "The pressure drop grows with tube length rather than inversely with it."
+    },
+    "chunk_ids": [
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
+     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.2",
+     "subject": "physics",
+     "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "role": "given",
+       "value": "1200",
+       "unit": "kg m^-3",
+       "quote": "1200 kg m⁻³"
+      },
+      {
+       "id": "eta",
+       "symbol": "eta",
+       "role": "given",
+       "value": "0.15",
+       "unit": "Pa s",
+       "quote": "0.15 Pa s"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "role": "given",
+       "value": "0.60",
+       "unit": "mm",
+       "quote": "0.60 mm"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "role": "given",
+       "value": "0.30",
+       "unit": "m",
+       "quote": "0.30 m"
+      },
+      {
+       "id": "mdot",
+       "symbol": "mdot",
+       "role": "given",
+       "value": "0.024",
+       "unit": "g s^-1",
+       "quote": "0.024 g s⁻¹"
+      },
+      {
+       "id": "Q",
+       "symbol": "Q",
+       "role": "intermediate",
+       "unit": "m^3 s^-1"
+      },
+      {
+       "id": "dp",
+       "symbol": "dp",
+       "role": "find",
+       "unit": "Pa",
+       "quote": "What pressure difference"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Q",
+       "equation": "Q=mdot/rho",
+       "law": "mass flow rate"
+      },
+      {
+       "find": "dp",
+       "equation": "Q=pi*r^4*dp/(8*eta*L)",
+       "law": "Poiseuille law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.00637",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "17700",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "55600",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "196000",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "dp"
+    },
+    "solution": {
+     "title": "Viscous tube pressure loss",
+     "ask": "Find the pressure difference required for the measured mass flow.",
+     "plan": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
+        "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
+        "Q = 2 × 10⁻⁸ m^3 s⁻¹"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "17700 Pa"
+       ]
+      }
+     ],
+     "mistake": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared.",
+     "remember": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dp": {
+      "value": 17683.882565766147,
+      "unit": "Pa",
+      "tex": "1.77\\times10^{4}",
+      "part": null,
+      "symbol": "dp"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Q)",
+      "message": "'mass flow rate' (Q=mdot/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (dp)",
+      "message": "'Poiseuille law' (Q=pi*r^4*dp/(8*eta*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D3.3",
+   "set": 2,
+   "tag": "D3.3-s2",
+   "item": {
+    "variant": "D3.3",
+    "question": "A full-size underwater probe and a geometrically similar model are tested in the same liquid at unchanged density and viscosity. The model is one-eighth as long as the probe. Suppose a flow transition occurs at the same Reynolds number Re = ρvL/η. How does the full-size probe’s transition speed compare with the model’s?",
+    "options": [
+     "It is eight times the model’s speed",
+     "It is one-eighth of the model’s speed",
+     "It is one-sixty-fourth of the model’s speed",
+     "It equals the model’s speed"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
+     "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed.",
+     "It is one-eighth of the model’s speed"
+    ],
+    "distractors": {
+     "1": "This assigns the higher critical speed to the larger rather than the smaller object.",
+     "3": "Reynolds number is linear in length, not proportional to length squared.",
+     "4": "Equal speeds with unequal lengths would give unequal Reynolds numbers."
+    },
+    "chunk_ids": [
+     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Wind tunnel similarity",
+     "ask": "Compare transition speeds at equal Reynolds number.",
+     "plan": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length.",
+     "steps": [
+      {
+       "title": "Choose the principle",
+       "lines": [
+        "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
+        "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "It is one-eighth of the model’s speed"
+       ]
+      }
+     ],
+     "mistake": "This assigns the higher critical speed to the larger rather than the smaller object.",
+     "remember": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

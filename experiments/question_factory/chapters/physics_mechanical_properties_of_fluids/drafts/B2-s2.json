@@ -1,0 +1,251 @@
+{
+ "items": [
+  {
+   "variant": "B2.1",
+   "question": "A dye trace in a steady liquid flow curves smoothly around an obstacle. At a marked point where the speed is nonzero, which statement correctly describes the local fluid velocity?",
+   "options": [
+    "It points along the tangent to the trace, and a distinct streamline cannot cross there with a different tangent",
+    "It points toward the centre of curvature of the trace",
+    "It points along the chord joining the ends of the whole trace",
+    "It can point along either of two crossing tangents at that instant"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "A streamline’s tangent gives the velocity direction at that location.",
+    "One nonzero velocity cannot have two different directions at a single point.",
+    "It points along the tangent to the trace, and a distinct streamline cannot cross there with a different tangent"
+   ],
+   "distractors": {
+    "2": "The direction toward the centre of curvature describes normal acceleration, not velocity.",
+    "3": "A global chord does not give the local tangent direction.",
+    "4": "A single-valued velocity rules out two crossing streamlines at a nonzero-speed point."
+   },
+   "chunk_ids": [
+    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Streamline interpretation",
+    "ask": "Identify the velocity direction at a point on the dye trace.",
+    "plan": "Use the local tangent definition of a streamline and the uniqueness of velocity.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Use the local tangent definition of a streamline and the uniqueness of velocity."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "A streamline’s tangent gives the velocity direction at that location.",
+       "One nonzero velocity cannot have two different directions at a single point."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "It points along the tangent to the trace, and a distinct streamline cannot cross there with a different tangent"
+      ]
+     }
+    ],
+    "mistake": "The direction toward the centre of curvature describes normal acceleration, not velocity.",
+    "remember": "Use the local tangent definition of a streamline and the uniqueness of velocity."
+   }
+  },
+  {
+   "variant": "B2.2",
+   "question": "A greenhouse misting head is supplied through a circular tube of internal diameter 0.80 cm. The average water speed in that tube is 150 cm s⁻¹. All the water leaves through 16 identical circular openings, each of diameter 0.50 mm. Flow is steady and incompressible, and the openings share it equally. What is the speed of water at each opening?",
+   "options": [
+    "24 m s⁻¹",
+    "3.66 × 10⁻⁴ m s⁻¹",
+    "0.0938 m s⁻¹",
+    "6 m s⁻¹"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The inlet flow equals the sum through all openings.",
+    "The common π/4 cancels: D²u = nd²v; convert the given length and speed units consistently.",
+    "24 m s⁻¹"
+   ],
+   "distractors": {
+    "2": "Reversing the inlet-to-outlet area ratio predicts slower flow through a much smaller total exit area.",
+    "3": "Reversing the total area ratio also places the number of outlets in the numerator.",
+    "4": "Mixing the diameter form for one area with the radius form for the other introduces a spurious factor of four."
+   },
+   "chunk_ids": [
+    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "B2.2-s2",
+    "subject": "physics",
+    "question": "A greenhouse misting head is supplied through a circular tube of internal diameter 0.80 cm. The average water speed in that tube is 150 cm s⁻¹. All the water leaves through 16 identical circular openings, each of diameter 0.50 mm. Flow is steady and incompressible, and the openings share it equally. What is the speed of water at each opening?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "D",
+      "symbol": "D",
+      "role": "given",
+      "value": "0.80",
+      "unit": "cm",
+      "quote": "0.80 cm"
+     },
+     {
+      "id": "u",
+      "symbol": "u",
+      "role": "given",
+      "value": "150",
+      "unit": "cm s^-1",
+      "quote": "150 cm s⁻¹"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "role": "given",
+      "value": "16",
+      "unit": "",
+      "quote": "16 identical"
+     },
+     {
+      "id": "d",
+      "symbol": "d",
+      "role": "given",
+      "value": "0.50",
+      "unit": "mm",
+      "quote": "0.50 mm"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "role": "find",
+      "unit": "m s^-1",
+      "quote": "speed of water at each opening"
+     }
+    ],
+    "steps": [
+     {
+      "find": "v",
+      "equation": "D^2*u=n*d^2*v",
+      "law": "continuity"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "24",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "b",
+      "value": "0.000366",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "c",
+      "value": "0.0938",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "d",
+      "value": "6",
+      "unit": "m s^-1"
+     }
+    ],
+    "answer_for_options": "v"
+   },
+   "solution": {
+    "title": "Multiple outlets",
+    "ask": "Find the exit speed through each opening.",
+    "plan": "Equate inlet volume flow to the combined volume flow through all the holes.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Equate inlet volume flow to the combined volume flow through all the holes."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "The inlet flow equals the sum through all openings.",
+       "The common π/4 cancels: D²u = nd²v; convert the given length and speed units consistently."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "24 m s⁻¹"
+      ]
+     }
+    ],
+    "mistake": "Reversing the inlet-to-outlet area ratio predicts slower flow through a much smaller total exit area.",
+    "remember": "Equate inlet volume flow to the combined volume flow through all the holes."
+   }
+  },
+  {
+   "variant": "B2.3",
+   "question": "An inclined pipe narrows smoothly during steady liquid flow. Consider these statements. I. At constant density, a smaller cross-sectional area requires a greater average speed. II. The equation ρAv = constant expresses mass conservation. III. Bernoulli’s equation expresses conservation of mass alone. IV. If density varies, Av must still be constant. Which statements are correct?",
+   "options": [
+    "I, II and III only",
+    "II and IV only",
+    "I and II only",
+    "I, III and IV only"
+   ],
+   "answer": 3,
+   "nature": "statements",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Mass conservation fixes ρAv, reducing to Av for constant density.",
+    "Bernoulli concerns mechanical energy; changing density need not preserve volume flow.",
+    "I and II only"
+   ],
+   "distractors": {
+    "1": "Bernoulli’s equation accounts for pressure work and kinetic and potential energy.",
+    "2": "Mass flow can remain constant while volume flow changes with density.",
+    "4": "The third statement misidentifies energy conservation and the fourth omits the density factor."
+   },
+   "chunk_ids": [
+    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+    "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Cause of faster flow",
+    "ask": "Select the correct statements about continuity and Bernoulli’s equation.",
+    "plan": "Keep the mass-flow constraint separate from the mechanical-energy relation.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Keep the mass-flow constraint separate from the mechanical-energy relation."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Mass conservation fixes ρAv, reducing to Av for constant density.",
+       "Bernoulli concerns mechanical energy; changing density need not preserve volume flow."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "I and II only"
+      ]
+     }
+    ],
+    "mistake": "Bernoulli’s equation accounts for pressure work and kinetic and potential energy.",
+    "remember": "Keep the mass-flow constraint separate from the mechanical-energy relation."
+   }
+  }
+ ]
+}

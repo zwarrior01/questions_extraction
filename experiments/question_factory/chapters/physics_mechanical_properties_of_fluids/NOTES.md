@@ -45,3 +45,12 @@ Independently solve the **25 changed questions** in `blind/pack.json`, then run 
 The old `blind/answers.json` is retained as prior-session history and does not answer the revised pack.
 After agreement, render/export; the export preserves the reviewer's earlier “ok” on unchanged rows,
 so only changed questions need another owner review. The revised blind solve and review remain outstanding.
+
+## Set 2 — 2026-11-13
+
+- Added 49 original questions across all 18 levels, one per existing variant, retaining each form, difficulty, role and chunk provenance. All 33 numerical keys were computed with the wordless solver; every item has a worked solution and three distractor explanations.
+- Decisions: vary the tested mistakes as well as context and values. New cases include below-atmospheric gas pressure opposing efflux, incompatible gauge-pressure references, cooling rather than heating, reversed incident flow in the Magnus diagram, and an obtuse equilibrium contact angle. Contact-angle answers remain in radians; the new numerical angle is not a special multiple of π. Gas/capillary combinations explicitly state isothermal behaviour and the relevant volume and level assumptions.
+- Reused `graph` for B3.3-s2 and `spin_in_flow` for C3.2-s2; no new figure tool was needed. The existing lab-tool promotion caveat for `spin_in_flow` still applies.
+- Validation: all 49 set-2 items pass the 18 level checks, including comparison with earlier questions. `figures` reports **0 questions wait for a drawing**. `finalize` reports **98 items; 0 fail after shuffling**.
+- Verified the map, earlier drafts/items/prompts, exports and blind materials are byte-for-byte unchanged. All 49 earlier bank records, including option orders and stored blind results, are unchanged.
+- No git, blind pack, render or export was run. Set 2's independent blind solve and subsequent review remain for the later workflow. No unresolved writing concerns or new factory issues.

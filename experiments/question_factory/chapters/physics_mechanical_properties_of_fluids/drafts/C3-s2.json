@@ -1,0 +1,214 @@
+{
+ "items": [
+  {
+   "variant": "C3.1",
+   "question": "A wind-tunnel aerofoil has plan area 0.45 m². Air density is 1.25 kg m⁻³, with uniform speeds 40 m s⁻¹ over its upper face and 24 m s⁻¹ below it. Assume a common Bernoulli constant for both flows, negligible height difference and negligible viscous losses. Find the upward pressure force on the aerofoil.",
+   "options": [
+    "72 N",
+    "450 N",
+    "1420 N",
+    "288 N"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The shared Bernoulli constant gives plower − pupper = ρ(vupper² − vlower²)/2.",
+    "Multiply this positive pressure difference by the plan area.",
+    "dp = 640 Pa",
+    "288 N"
+   ],
+   "distractors": {
+    "1": "The difference of speed squares is not the square of the speed difference.",
+    "2": "Neglecting the lower flow’s kinetic term overstates the pressure difference.",
+    "3": "Pressure difference must be multiplied by area, not divided by it."
+   },
+   "chunk_ids": [
+    "85e5eb6c-8e71-5fd6-bd0b-a0d413798d3a"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "C3.1-s2",
+    "subject": "physics",
+    "question": "A wind-tunnel aerofoil has plan area 0.45 m². Air density is 1.25 kg m⁻³, with uniform speeds 40 m s⁻¹ over its upper face and 24 m s⁻¹ below it. Assume a common Bernoulli constant for both flows, negligible height difference and negligible viscous losses. Find the upward pressure force on the aerofoil.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "area",
+      "symbol": "area",
+      "role": "given",
+      "value": "0.45",
+      "unit": "m^2",
+      "quote": "0.45 m²"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "role": "given",
+      "value": "1.25",
+      "unit": "kg m^-3",
+      "quote": "1.25 kg m⁻³"
+     },
+     {
+      "id": "vu",
+      "symbol": "vu",
+      "role": "given",
+      "value": "40",
+      "unit": "m s^-1",
+      "quote": "40 m s⁻¹"
+     },
+     {
+      "id": "vl",
+      "symbol": "vl",
+      "role": "given",
+      "value": "24",
+      "unit": "m s^-1",
+      "quote": "24 m s⁻¹"
+     },
+     {
+      "id": "dp",
+      "symbol": "dp",
+      "role": "intermediate",
+      "unit": "Pa"
+     },
+     {
+      "id": "F",
+      "symbol": "F",
+      "role": "find",
+      "unit": "N",
+      "quote": "upward pressure force"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dp",
+      "equation": "dp=rho*(vu^2-vl^2)/2",
+      "law": "Bernoulli"
+     },
+     {
+      "find": "F",
+      "equation": "F=dp*area",
+      "law": "pressure force"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "72",
+      "unit": "N"
+     },
+     {
+      "label": "b",
+      "value": "450",
+      "unit": "N"
+     },
+     {
+      "label": "c",
+      "value": "1420",
+      "unit": "N"
+     },
+     {
+      "label": "d",
+      "value": "288",
+      "unit": "N"
+     }
+    ],
+    "answer_for_options": "F"
+   },
+   "solution": {
+    "title": "Wing lift",
+    "ask": "Find the upward force produced by the pressure difference.",
+    "plan": "Find the pressure difference from the difference of squared speeds, then multiply by area.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Find the pressure difference from the difference of squared speeds, then multiply by area."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "The shared Bernoulli constant gives plower − pupper = ρ(vupper² − vlower²)/2.",
+       "Multiply this positive pressure difference by the plan area.",
+       "dp = 640 Pa"
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "288 N"
+      ]
+     }
+    ],
+    "mistake": "The difference of speed squares is not the square of the speed difference.",
+    "remember": "Find the pressure difference from the difference of squared speeds, then multiply by area."
+   }
+  },
+  {
+   "variant": "C3.2",
+   "question": "In the top view shown, a rough ball is fixed in a wind tunnel whose air moves from right to left. The ball rotates clockwise in the page, dragging nearby air with its surface. Under the usual Bernoulli model of the Magnus effect, which side has the greater air speed, and where is the transverse force directed?",
+   "options": [
+    "Upper side; toward the top of the page",
+    "Lower side; toward the top of the page",
+    "Upper side; toward the bottom of the page",
+    "Lower side; toward the bottom of the page"
+   ],
+   "answer": 4,
+   "nature": "figure",
+   "difficulty": 3,
+   "figure": {
+    "fig": "spin_in_flow",
+    "params": {
+     "flow": "left",
+     "spin": "cw"
+    },
+    "caption": "Top view: prescribed incident air and clockwise rotation."
+   },
+   "explanation": [
+    "Clockwise motion carries the lower surface leftward, adding to the incident flow there.",
+    "Air is faster and pressure lower on the lower side, so the transverse force points toward the bottom of the page.",
+    "Lower side; toward the bottom of the page"
+   ],
+   "distractors": {
+    "1": "At the upper surface clockwise rotation opposes the leftward incident flow.",
+    "2": "The lower speed increase gives lower pressure there, so the force points toward that side.",
+    "3": "This identifies the wrong side for the faster flow."
+   },
+   "chunk_ids": [
+    "85e5eb6c-8e71-5fd6-bd0b-a0d413798d3a"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Spinning ball direction",
+    "ask": "Identify the faster-flow side and the direction of transverse force.",
+    "plan": "Combine the surface motion with the incident flow, then direct the pressure force toward lower pressure.",
+    "steps": [
+     {
+      "title": "Choose the principle",
+      "lines": [
+       "Combine the surface motion with the incident flow, then direct the pressure force toward lower pressure."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Clockwise motion carries the lower surface leftward, adding to the incident flow there.",
+       "Air is faster and pressure lower on the lower side, so the transverse force points toward the bottom of the page."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "Lower side; toward the bottom of the page"
+      ]
+     }
+    ],
+    "mistake": "At the upper surface clockwise rotation opposes the leftward incident flow.",
+    "remember": "Combine the surface motion with the incident flow, then direct the pressure force toward lower pressure."
+   }
+  }
+ ]
+}
