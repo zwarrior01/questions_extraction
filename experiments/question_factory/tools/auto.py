@@ -39,7 +39,14 @@ RUNS = os.environ.get("QF_RUNS", os.path.expanduser("~/projects/qf_runs"))
 BASE = os.environ.get("QF_BASE", "claude/question-factory")
 CODEX_MODEL = os.environ.get("QF_CODEX_MODEL", "gpt-6.1-sol")
 CODEX_EFFORT = os.environ.get("QF_CODEX_EFFORT", "high")
+# who does what: the strongest settings write; fixes are targeted edits; the blind solver is a different model, so its
+# check is independent of the writer's habits
+ROLES = {"make": (CODEX_MODEL, CODEX_EFFORT), "more": (CODEX_MODEL, CODEX_EFFORT),
+         "fix": (os.environ.get("QF_FIX_MODEL", CODEX_MODEL), os.environ.get("QF_FIX_EFFORT", "medium")),
+         "blind": (os.environ.get("QF_BLIND_MODEL", "gpt-6.1-terra"), os.environ.get("QF_BLIND_EFFORT", "medium"))}
 GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")
+GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-medium")   # repetitive sorting work
+PARALLEL = int(os.environ.get("QF_PARALLEL", "4"))                                # Gemini calls at once
 FIVE_H_MAX, WEEK_MAX = 85, 90            # % of an allowance used: wait for the 5-hour reset / stop for the week
 BATCH = 6                                # questions per Gemini call
 NOKEYS = ("OPENAI_API_KEY", "OPENAI_BASE_URL", "GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI",
@@ -209,14 +216,15 @@ def gate(tool):
 # ---------------------------------------------------------------- the agents
 def codex(prompt, cwd, tag, logdir, hours):
     gate("codex")
+    model, effort = ROLES.get(tag.split("-")[0], (CODEX_MODEL, CODEX_EFFORT))
     stamp = dt.datetime.now().strftime("%m%d-%H%M")
     events, last = f"{logdir}/{stamp}-{tag}.jsonl", f"{logdir}/{stamp}-{tag}.last.md"
     cmd = ["codex", "exec", "--skip-git-repo-check", "-C", cwd, "-s", "workspace-write",
            "-c", "sandbox_workspace_write.network_access=true", "-c", 'forced_login_method="chatgpt"',
-           "-m", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"', "-c", 'web_search="live"',
+           "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-c", 'web_search="live"',
            "--json", "-o", last, "-"]
     for attempt in (1, 2):
-        log(f"codex {tag}: started ({CODEX_MODEL}, {CODEX_EFFORT}); events in {events}")
+        log(f"codex {tag}: started ({model}, {effort}); events in {events}")
         t0 = time.time()
         with open(events, "a") as fh:
             try:
@@ -437,7 +445,11 @@ commits each step and handles the branch. Ignore "commit" and "push" wherever th
 
 1. Read `experiments/question_factory/CODEX_FACTORY.md` completely, then `experiments/figkit/FIGKIT.md`.
 2. From `experiments/question_factory/`, `./qf.sh status {slug}` says where the chapter is. Do steps 1-6 of
-   CODEX_FACTORY.md from there (the slug is `{slug}`; step 2: search the web for the chapter's real exam questions).
+   CODEX_FACTORY.md from there (the slug is `{slug}`). Step 2: after `./qf.sh start`, `chapters/{slug}/refs/` usually
+   already holds the owner's reference questions (PYQ sheets with the owner's own models, and Aakash) and PROFILE.md:
+   build the map on them, place each in a variant, and match their style and difficulty mix. Search the web only for
+   kinds of question they lack. If the chapter has no textbook passages, write from the syllabus, the references and
+   standard NCERT content of the class, and say so in NOTES.md.
 3. You are done when `./qf.sh check level {slug} all` passes, `./qf.sh figures {slug}` says 0 questions wait, and
    `./qf.sh finalize {slug}` reports 0 fail. Do not run the blind pack, render or export: the program does them.
 4. Write `experiments/question_factory/chapters/{slug}/NOTES.md`: what you did, anything you are unsure of, factory issues.
@@ -510,7 +522,7 @@ def step_blind(ch, logdir):
     shutil.copy2(f"{ch.d}/blind/pack.json", room)
     shutil.copy2(os.path.join(ch.wt, "experiments", "wordless", "prompt", "SOLVER_PROMPT.md"), room)
     py = os.path.join(ch.F, ".venv", "bin", "python")
-    open(f"{room}/check_plans.py", "w").write(CHECK_PLANS.format(tools=os.path.join(ch.F, "tools"), subject=ch.chapter().get("subject", "physics")))
+    open(f"{room}/check_plans.py", "w").write(CHECK_PLANS.format(tools=os.path.join(ch.F, "tools"), subject=(ch.chapter().get("subject") or "physics").lower()))
     open(f"{room}/BLIND.md", "w").write(BLIND.format(n=len(pack), py=py))
     dump(f"{room}/answers.json", {})
     codex("Read BLIND.md in this folder and do exactly what it says.", room, "blind", logdir, hours=3)
@@ -620,6 +632,15 @@ def decide(ch, st):
     fix = [r for r in ch.to_fix() if tg(r) not in disputed]
     if fix:
         return "fix-review", fix
+    from common import refs_library
+    lib = refs_library(ch.slug)
+    bench = load(f"{ch.auto}/benchmark.json") or {}
+    judged = {r["id"] for r in bench.get("judge", [])}
+    if lib and any(tg(b) not in judged for b in ch.bank()):
+        return "benchmark", lib
+    low = [r for r in bench.get("judge", []) if r.get("realism", 5) <= 2 and r["id"] not in st.get("realism_fixed", [])]
+    if low and st.get("realism_rounds", 0) < 1:
+        return "fix-realism", low
     return "done", None
 
 
@@ -697,6 +718,32 @@ def run(slug, max_rounds=3, sets=None):
                     if after.get(v) == before[v]:            # left unchanged: Codex disputes the point; Claude and the owner decide
                         st["disputed"][v] = disputes.get(v, "left unchanged without a reason")
                 res = f"fix round {st['fix_rounds']} ({why}): {len(items)} questions; unchanged (disputed): {[v for v in before if v in st['disputed']]}"
+            elif step == "benchmark":
+                d = ch.d
+                for tool in ("coverage", "benchmark"):
+                    args = ([ch.slug, info, "--dir", d] if tool == "coverage" else [d, info, "--sets", ",".join(str(k) for k in sorted({b.get("set", 1) for b in ch.bank()}))])
+                    p = subprocess.run([os.path.join(ch.F, ".venv", "bin", "python"), os.path.join(ch.F, "tools", f"{tool}.py"), *args],
+                                       capture_output=True, text=True, cwd=ch.F, timeout=4 * 3600, env=clean_env())
+                    if p.returncode:
+                        raise Stop(f"{tool} failed: {(p.stdout + p.stderr)[-400:]}")
+                b = load(f"{ch.auto}/benchmark.json") or {}
+                J = b.get("judge", [])
+                res = (f"benchmark: realism {sum(r['realism'] for r in J) / max(1, len(J)):.2f} average over {len(J)}; "
+                       f"{sum(1 for r in J if r['realism'] <= 2)} at 2 or below")
+            elif step == "fix-realism":
+                st["realism_rounds"] = st.get("realism_rounds", 0) + 1
+                items = [(r["id"], "[realism] A NEET/JEE paper setter compared this with real exam questions of its kind and rated it "
+                          f"{r['realism']}/5: {r['note']} Tells: {'; '.join(r.get('tells', []))}. Rewrite it in real exam style "
+                          "(see refs/PROFILE.md and the real questions in refs/), keeping its variant, skill and difficulty.") for r in info]
+                step_fix(ch, items, "they read unlike real exam questions", logdir)
+                keep_to_own_area(wt, slug, logdir)
+                ch.recheck()
+                ch.finalize()
+                st.setdefault("realism_fixed", []).extend(r["id"] for r in info)
+                b = load(f"{ch.auto}/benchmark.json") or {}
+                b["judge"] = [r for r in b.get("judge", []) if r["id"] not in {x["id"] for x in info}]   # judged again after the rewrite
+                dump(f"{ch.auto}/benchmark.json", b)
+                res = f"realism round: {len(info)} questions rewritten in exam style"
             elif step == "export":
                 rc1, o1 = ch.qf("render", slug, timeout=3600)
                 rc2, o2 = ch.qf("export", slug, timeout=3600)

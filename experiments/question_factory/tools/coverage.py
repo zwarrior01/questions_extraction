@@ -70,13 +70,16 @@ def main(slug, folder, tree_path=None, d=None):
     os.makedirs(room, exist_ok=True)
     schema = os.path.join(room, "schema.json")
     dump(schema, SCHEMA)
-    for i in range(0, len(todo), 20):
-        batch = todo[i:i + 20]
+    import subprocess
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock = threading.Lock()
+
+    def one(batch):                       # classification is repetitive: the lighter Gemini, several calls at once
         prompt = TASK.format(chapter=ch.get("chapter", slug), variants=variants,
                              refs=json.dumps([{k: r[k] for k in ("id", "question", "options")} for r in batch], ensure_ascii=False))
         auto.gate("gemini")
-        import subprocess
-        p = subprocess.run(["agy", "--model", auto.GEMINI_MODEL, "--output-format", "json", "--json-schema", schema, "-p", prompt],
+        p = subprocess.run(["agy", "--model", auto.GEMINI_LIGHT, "--output-format", "json", "--json-schema", schema, "-p", prompt],
                            capture_output=True, text=True, timeout=900, cwd=room, env=auto.clean_env())
         rows = []
         for line in p.stdout.splitlines()[::-1]:
@@ -87,11 +90,15 @@ def main(slug, folder, tree_path=None, d=None):
                 except ValueError:
                     continue
         src = {r["id"]: r["source"] for r in batch}
-        for r in rows:
-            if r.get("ref") in src:
-                done[r["ref"]] = dict(r, source=src[r["ref"]])
-        print(f"{min(i + 20, len(todo))}/{len(todo)} classified", flush=True)
-        dump(f"{d}/auto/coverage_refs.json", list(done.values()))
+        with lock:
+            for r in rows:
+                if r.get("ref") in src:
+                    done[r["ref"]] = dict(r, source=src[r["ref"]])
+            dump(f"{d}/auto/coverage_refs.json", list(done.values()))
+            print(f"{len(done)}/{len(refs)} classified", flush=True)
+
+    with ThreadPoolExecutor(auto.PARALLEL) as ex:
+        list(ex.map(one, [todo[i:i + 20] for i in range(0, len(todo), 20)]))
     report(d, tree, list(done.values()), len(refs))
 
 

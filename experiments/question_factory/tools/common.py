@@ -20,6 +20,35 @@ except ImportError:
 MODEL = os.environ.get("QF_MODEL", "gpt-5.6-luna")
 
 
+BIOLOGY_UNITS = ("diversity in the living world", "structural organisation", "cell: structure", "cell structure",
+                 "plant physiology", "human physiology", "reproduction", "genetics and evolution", "biology in human welfare",
+                 "biotechnology", "ecology", "botany", "zoology", "biology")
+
+
+def canonical_subject(s):
+    """the database stores some chapters under a unit ("Chemistry 1", "DIVERSITY IN THE LIVING WORLD"): the subject proper"""
+    t = (s or "").strip().lower()
+    if "chem" in t:
+        return "Chemistry"
+    if "phys" in t and "physiology" not in t:
+        return "Physics"
+    if "math" in t:
+        return "Mathematics"
+    if any(t.startswith(u) or u in t for u in BIOLOGY_UNITS):
+        return "Biology"
+    return (s or "").strip().title()
+
+
+REFS_LIB = os.environ.get("QF_REFS", os.path.expanduser("~/projects/qf_refs"))
+
+
+def refs_library(slug):
+    """the owner's private reference folder for a chapter (tools/refs_library.py), or None"""
+    import glob as _g
+    hit = _g.glob(os.path.join(REFS_LIB, "*", slug))
+    return hit[0] if hit else None
+
+
 def chapter_dir(slug):
     d = os.path.join(HERE, "chapters", slug)
     os.makedirs(d, exist_ok=True)

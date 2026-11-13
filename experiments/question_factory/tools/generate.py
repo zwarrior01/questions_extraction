@@ -50,6 +50,10 @@ Writing rules
   LaTeX between $...$ only when an option is a formula that Unicode cannot write cleanly (e.g. "$\dfrac{Fl}{2AY}$").
   Numerical options: at most 3 significant figures, as in the book ("8.49 × 10⁴ Pa", "0.130 m", "9.38 m s⁻¹"), and
   numbers below 0.001 or of 10⁵ and above in × 10ⁿ form; angles as a multiple of π or in degrees when that is exact.
+- Exam style (NEET, JEE Main, JEE Advanced, as the chapter's real questions in refs/ show): a short, direct stem with
+  the data an exam gives (round values, standard symbols); state an assumption only when a real paper would ("Take
+  g = 10 m s⁻²", "neglect air resistance"), never a paragraph of conditions; no story beyond what the physics needs.
+  Mix the forms as the chapter's real questions do (refs/PROFILE.md), including some asked in the negative.
 - Statements questions: 3-4 numbered statements (I, II, III ...) in the stem; options are combinations.
   Assertion-reason: "Assertion (A): ... Reason (R): ..." with the four standard options in this order:
   "Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct
@@ -110,6 +114,11 @@ def figures(items):
     return {f["where"]: (errs.get(f["where"], []), res.get("texts", {}).get(f["where"], [])) for f in figs}
 
 
+SUBJECT = "physics"          # the solver's law catalogue; set from the chapter by qf.py
+STEM_MAX = None              # from the chapter's exam profile (refs/profile.json): real questions are this short
+STEM_MEDIAN = None
+
+
 def numbers(t):
     return set(re.findall(r"\d+(?:\.\d+)?", t or ""))
 
@@ -158,6 +167,10 @@ def check_item(it, key, fig_verdict):
     if it.get("solution") or os.environ.get("QF_STRICT"):     # the Codex factory requires the page's solution
         from solution32 import solution_problems
         P += solution_problems(it)
+    listed = it.get("nature") in ("statements", "assertion_reason", "match") or re.search(r"\n\s*(?:I{1,3}V?|[PQRS1-4])[.):]", it.get("question") or "")
+    if STEM_MAX and not listed and len((it.get("question") or "").split()) > STEM_MAX:
+        P.append(f"the stem has {len(it['question'].split())} words; real exam questions of this chapter have a median of {STEM_MEDIAN:.0f} "
+                 f"and rarely pass {STEM_MAX}: cut it to at most {STEM_MAX}, keeping only the data and the assumptions a real paper states")
     if it.get("nature") == "numerical" and "$" in (it.get("question") or ""):
         P.append("a numerical stem must be plain Unicode text, no LaTeX ($...$)")
     if isinstance(it.get("figure"), dict) and not it["figure"].get("needs_tool"):
@@ -185,7 +198,7 @@ def check_item(it, key, fig_verdict):
             P.append("a numerical question needs its plan")
         else:
             plan.update({"schema": "wsp-1", "id": key, "question": it["question"]})
-            plan.setdefault("subject", "physics")
+            plan.setdefault("subject", SUBJECT)
             plan["figure"] = None
             R = wsp_check(plan)
             rep = R.report()
