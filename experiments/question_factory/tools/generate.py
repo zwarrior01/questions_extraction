@@ -62,7 +62,9 @@ Writing rules
   "needs_tool" below. Prefer the tool made for the situation (stress_strain for stress-strain curves, hanging_wires
   for wires and loads, beam_bending, shear_slab, stress_body ...); use "graph" only for other graphs. The figure
   must not show the answer: when the tool would print the asked quantity, set "values": false (symbols only) or
-  leave that quantity out. If the question needs a drawing that none of the tools can make, write the stem so it
+  leave that quantity out. When the options ARE drawn objects, name each drawing by its option number "(1)"-"(4)";
+  such options (like Assertion-Reason's) are never shuffled, so put the correct one in any position, not always
+  first. If the question needs a drawing that none of the tools can make, write the stem so it
   is complete in words and set "figure": {"needs_tool": "<what should be drawn>"}. Otherwise "figure": null.
 - explanation: the worked solution in 2-6 short steps, each one line, LaTeX allowed between $...$; it ends with
   the correct value or statement itself. Never name an option by its letter or number ("option (b)", "option 2"):
@@ -163,7 +165,10 @@ def check_item(it, key, fig_verdict):
         P += [f"figure: {e}" for e in errs]
         keyed = opts[it["answer"] - 1]
         on_fig = " ".join(words)
-        leak = [n for n in numbers(keyed) - numbers(it["question"]) if len(n.replace(".", "")) >= 2 and re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", on_fig)]
+        # a mantissa ("1.5" of "1.5 × 10¹¹ Pa") gives the answer away only with its power of ten: a graph tick "1.5" alone does not
+        powers = {m: "10" + e for m, e in re.findall(r"(\d+(?:\.\d+)?)\s*×\s*10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", keyed)}
+        leak = [n for n in numbers(keyed) - numbers(it["question"]) if len(n.replace(".", "")) >= 2 and re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", on_fig)
+                and (n not in powers or powers[n] in on_fig)]
         wleak = [w for w in re.findall(r"[A-Za-z]{4,}", keyed.lower()) if w in on_fig.lower() and w not in (it["question"] or "").lower()
                  and all(w not in o.lower() for j, o in enumerate(opts) if j != it["answer"] - 1)]
         if leak or wleak:

@@ -648,6 +648,9 @@ def run(slug, max_rounds=3):
             elif step == "export":
                 rc1, o1 = ch.qf("render", slug, timeout=3600)
                 rc2, o2 = ch.qf("export", slug, timeout=3600)
+                # building the wordless solutions adds the chapter's symbols to the shared colour memory; the built
+                # solutions already carry their colours, so the shared file is put back (no clashes between chapter branches)
+                sh(["git", "checkout", "--", "experiments/wordless/chapters"], wt)
                 if rc2:
                     raise Stop("export failed: " + o2[-500:])
                 res = "render + export: " + " | ".join(l for l in (o1 + "\n" + o2).splitlines() if re.search(r"drawn|keep their|solutions|does not draw", l))[:400]
