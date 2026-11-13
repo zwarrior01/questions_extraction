@@ -1,0 +1,445 @@
+{
+ "items": [
+  {
+   "variant": "A2.1",
+   "question": "A sealed tank contains oil of density 850 kg m⁻³. The gas above it is at an absolute pressure of 120 kPa. A sensor is 6.0 m vertically below the surface. Take g = 10 m s⁻². What absolute pressure does the sensor measure?",
+   "options": [
+    "171 kPa",
+    "85.5 kPa",
+    "342 kPa",
+    "1710 kPa"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Add the liquid’s hydrostatic head to the given absolute surface pressure.",
+    "The pressure increase is ρgh; it depends on vertical depth, not the distance along a tank wall.",
+    "Use P = Ps + ρgh with pressure units converted consistently.",
+    "The requested result is 171 kPa."
+   ],
+   "distractors": {
+    "2": "Dividing the total pressure by two has no hydrostatic basis.",
+    "3": "Doubling both contributions invents an additional pressure head.",
+    "4": "Treating a depth in metres as ten times larger overestimates the pressure scale."
+   },
+   "chunk_ids": [
+    "6035dcbc-f588-5e02-8bff-212ba273d770",
+    "ba984c58-c01c-54b1-8a61-9f592890b891"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "A2.1",
+    "subject": "physics",
+    "question": "A sealed tank contains oil of density 850 kg m⁻³. The gas above it is at an absolute pressure of 120 kPa. A sensor is 6.0 m vertically below the surface. Take g = 10 m s⁻². What absolute pressure does the sensor measure?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "850",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "850 kg m⁻³"
+     },
+     {
+      "id": "Ps",
+      "symbol": "Ps",
+      "value": "120",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "120 kPa"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "6",
+      "unit": "m",
+      "role": "given",
+      "quote": "6.0 m"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "P",
+      "symbol": "P",
+      "unit": "kPa",
+      "role": "find",
+      "quote": "absolute pressure does the sensor measure"
+     }
+    ],
+    "steps": [
+     {
+      "find": "P",
+      "equation": "P=Ps+rho*g*h",
+      "law": "hydrostatic pressure"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "171",
+      "unit": "kPa"
+     },
+     {
+      "label": "b",
+      "value": "85.5",
+      "unit": "kPa"
+     },
+     {
+      "label": "c",
+      "value": "342",
+      "unit": "kPa"
+     },
+     {
+      "label": "d",
+      "value": "1710",
+      "unit": "kPa"
+     }
+    ],
+    "answer_for_options": "P"
+   },
+   "solution": {
+    "title": "Absolute versus gauge",
+    "ask": "Find the absolute pressure at the sensor.",
+    "plan": "Add the liquid’s hydrostatic head to the given absolute surface pressure.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Add the liquid’s hydrostatic head to the given absolute surface pressure."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "The pressure increase is ρgh; it depends on vertical depth, not the distance along a tank wall.",
+       "Use P = Ps + ρgh with pressure units converted consistently."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 171 kPa."
+      ]
+     }
+    ],
+    "mistake": "Dividing the total pressure by two has no hydrostatic basis.",
+    "remember": "Add the liquid’s hydrostatic head to the given absolute surface pressure."
+   }
+  },
+  {
+   "variant": "A2.2",
+   "question": "A small horizontal inspection window of area 25 cm² is 8.0 m below the surface of a freshwater lake. The lake surface is at 100 kPa absolute pressure; the sealed chamber behind the window is at 110 kPa absolute pressure. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the magnitude of the net force on the window?",
+   "options": [
+    "175 N",
+    "350 N",
+    "87.5 N",
+    "1.75 × 10⁶ N"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Find the external pressure, subtract the internal pressure, then multiply by area.",
+    "The horizontal window is at one depth, so its external pressure is uniform.",
+    "The opposing chamber pressure must be included: F = (Pout − Pin)A.",
+    "The requested result is 175 N."
+   ],
+   "distractors": {
+    "2": "Doubling the pressure difference does not account for the actual opposing pressure.",
+    "3": "The full pressure difference acts on the whole window, not half of it.",
+    "4": "Failing to convert square centimetres to square metres produces a factor of ten thousand error."
+   },
+   "chunk_ids": [
+    "6035dcbc-f588-5e02-8bff-212ba273d770"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "A2.2",
+    "subject": "physics",
+    "question": "A small horizontal inspection window of area 25 cm² is 8.0 m below the surface of a freshwater lake. The lake surface is at 100 kPa absolute pressure; the sealed chamber behind the window is at 110 kPa absolute pressure. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the magnitude of the net force on the window?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "A",
+      "symbol": "A",
+      "value": "25",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "25 cm²"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "8",
+      "unit": "m",
+      "role": "given",
+      "quote": "8.0 m"
+     },
+     {
+      "id": "Pa",
+      "symbol": "Pa",
+      "value": "100",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "100 kPa"
+     },
+     {
+      "id": "Pin",
+      "symbol": "Pin",
+      "value": "110",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "110 kPa"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "Pout",
+      "symbol": "Pout",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "F",
+      "symbol": "F",
+      "unit": "N",
+      "role": "find",
+      "quote": "net force on the window"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Pout",
+      "equation": "Pout=Pa+rho*g*h",
+      "law": "hydrostatic pressure"
+     },
+     {
+      "find": "F",
+      "equation": "F=(Pout-Pin)*A",
+      "law": "net pressure force"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "175",
+      "unit": "N"
+     },
+     {
+      "label": "b",
+      "value": "350",
+      "unit": "N"
+     },
+     {
+      "label": "c",
+      "value": "87.5",
+      "unit": "N"
+     },
+     {
+      "label": "d",
+      "value": "1750000",
+      "unit": "N"
+     }
+    ],
+    "answer_for_options": "F"
+   },
+   "solution": {
+    "title": "Net window force",
+    "ask": "Find the net force magnitude.",
+    "plan": "Find the external pressure, subtract the internal pressure, then multiply by area.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Find the external pressure, subtract the internal pressure, then multiply by area."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "The horizontal window is at one depth, so its external pressure is uniform.",
+       "The opposing chamber pressure must be included: F = (Pout − Pin)A."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 175 N."
+      ]
+     }
+    ],
+    "mistake": "Doubling the pressure difference does not account for the actual opposing pressure.",
+    "remember": "Find the external pressure, subtract the internal pressure, then multiply by area."
+   }
+  },
+  {
+   "variant": "A2.3",
+   "question": "An open vessel holds an upper oil layer 0.40 m thick, of density 800 kg m⁻³, above a water layer 0.60 m thick, of density 1000 kg m⁻³. Take g = 10 m s⁻². What gauge pressure acts at the bottom?",
+   "options": [
+    "9200 Pa",
+    "18400 Pa",
+    "4600 Pa",
+    "92000 Pa"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Add each layer’s own density × gravity × thickness.",
+    "Both layers contribute positive pressure head below the free surface.",
+    "Atmospheric pressure cancels because gauge pressure is requested.",
+    "The requested result is 9200 Pa."
+   ],
+   "distractors": {
+    "2": "There is no doubling of the sum of the two hydrostatic heads.",
+    "3": "Averaging the two pressure heads instead of adding them loses half the result.",
+    "4": "A tenfold length or density conversion error changes the pressure by ten."
+   },
+   "chunk_ids": [
+    "6035dcbc-f588-5e02-8bff-212ba273d770"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "A2.3",
+    "subject": "physics",
+    "question": "An open vessel holds an upper oil layer 0.40 m thick, of density 800 kg m⁻³, above a water layer 0.60 m thick, of density 1000 kg m⁻³. Take g = 10 m s⁻². What gauge pressure acts at the bottom?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "ho",
+      "symbol": "ho",
+      "value": "0.4",
+      "unit": "m",
+      "role": "given",
+      "quote": "0.40 m"
+     },
+     {
+      "id": "ro",
+      "symbol": "ro",
+      "value": "800",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "800 kg m⁻³"
+     },
+     {
+      "id": "hw",
+      "symbol": "hw",
+      "value": "0.6",
+      "unit": "m",
+      "role": "given",
+      "quote": "0.60 m"
+     },
+     {
+      "id": "rw",
+      "symbol": "rw",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "P",
+      "symbol": "P",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "gauge pressure"
+     }
+    ],
+    "steps": [
+     {
+      "find": "P",
+      "equation": "P=ro*g*ho+rw*g*hw",
+      "law": "layered hydrostatics"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "9200",
+      "unit": "Pa"
+     },
+     {
+      "label": "b",
+      "value": "18400",
+      "unit": "Pa"
+     },
+     {
+      "label": "c",
+      "value": "4600",
+      "unit": "Pa"
+     },
+     {
+      "label": "d",
+      "value": "92000",
+      "unit": "Pa"
+     }
+    ],
+    "answer_for_options": "P"
+   },
+   "solution": {
+    "title": "Layered liquid head",
+    "ask": "Find the bottom gauge pressure.",
+    "plan": "Add each layer’s own density × gravity × thickness.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Add each layer’s own density × gravity × thickness."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Both layers contribute positive pressure head below the free surface.",
+       "Atmospheric pressure cancels because gauge pressure is requested."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 9200 Pa."
+      ]
+     }
+    ],
+    "mistake": "There is no doubling of the sum of the two hydrostatic heads.",
+    "remember": "Add each layer’s own density × gravity × thickness."
+   }
+  }
+ ]
+}
