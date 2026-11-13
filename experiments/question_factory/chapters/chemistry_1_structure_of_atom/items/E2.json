@@ -1,0 +1,310 @@
+{
+ "level": "E2",
+ "set": 1,
+ "model": "E",
+ "items": [
+  {
+   "variant": "E2.1",
+   "set": 1,
+   "tag": "E2.1",
+   "item": {
+    "variant": "E2.1",
+    "question": "Which orbital has a nodal plane coinciding with the xy-plane but has nonzero probability density along the z-axis away from the nucleus?",
+    "options": [
+     "Orbital 2pₓ",
+     "Orbital 2pᵧ",
+     "Orbital 2p_z",
+     "Orbital 3d_z²"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "A p orbital has a nodal plane perpendicular to its lobe axis.",
+     "An xy nodal plane places the two lobes on the z-axis. The orbital is 2pz."
+    ],
+    "distractors": {
+     "1": "The 2px nodal plane is the yz-plane.",
+     "2": "The 2py nodal plane is the xz-plane.",
+     "4": "The dz² orbital has angular nodal cones and is not zero throughout the xy-plane."
+    },
+    "chunk_ids": [
+     "0de74606-4ff6-4488-8fad-8277af269415",
+     "14bb0bd5-a8ff-42e0-a70e-3c70e31d727c",
+     "293c1faa-a328-43ac-a69f-22a2b7199d39",
+     "54bb2b14-7e1e-451d-abd4-10fac0a8d8ac"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Orbital orientation",
+     "ask": "Identify the orbital from its nodal plane and axis behaviour.",
+     "plan": "Use the nodal plane to determine the direction of the p-orbital lobes.",
+     "steps": [
+      {
+       "title": "Locate the nodal plane",
+       "lines": [
+        "A p orbital has a nodal plane perpendicular to its lobe axis."
+       ]
+      },
+      {
+       "title": "Orient the lobes",
+       "lines": [
+        "An xy nodal plane places the two lobes on the z-axis. The orbital is 2pz."
+       ]
+      }
+     ],
+     "mistake": "Confusing axes with planes.",
+     "remember": "The pz orbital is zero throughout the xy-plane."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E2.2",
+   "set": 1,
+   "tag": "E2.2",
+   "item": {
+    "variant": "E2.2",
+    "question": "The plots show the same probability density |ψ|² for a hydrogenic s orbital; the lower plot enlarges the vertical scale. Which orbital is represented?",
+    "options": [
+     "The K-shell s orbital",
+     "The L-shell s orbital",
+     "The M-shell s orbital",
+     "The N-shell s orbital"
+    ],
+    "answer": 2,
+    "nature": "graph",
+    "difficulty": 3,
+    "figure": {
+     "fig": "panels",
+     "params": {
+      "columns": 1,
+      "letters": false,
+      "panels": [
+       {
+        "tool": "graph",
+        "caption": "Full density curve",
+        "params": {
+         "x": {
+          "label": "r/a₀",
+          "min": 0,
+          "max": 10,
+          "ticks": 2
+         },
+         "y": {
+          "label": "|ψ|²",
+          "min": 0,
+          "max": 0.13
+         },
+         "items": [
+          {
+           "id": "density",
+           "type": "curve",
+           "fn": "(1-x/2)^2*exp(-x)/8",
+           "from": 0,
+           "to": 10,
+           "color": "ink"
+          }
+         ]
+        }
+       },
+       {
+        "tool": "graph",
+        "caption": "Vertical scale × 30; upper part clipped",
+        "params": {
+         "x": {
+          "label": "r/a₀",
+          "min": 0,
+          "max": 10,
+          "ticks": 2
+         },
+         "y": {
+          "label": "|ψ|²",
+          "min": 0,
+          "max": 0.004333333333333333
+         },
+         "items": [
+          {
+           "id": "density",
+           "type": "curve",
+           "fn": "(1-x/2)^2*exp(-x)/8",
+           "from": 0,
+           "to": 10,
+           "color": "ink"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "caption": "Same density curve with two vertical scales; density units are arbitrary."
+    },
+    "explanation": [
+     "The curve reaches zero once at a finite nonzero radius and then has an outer maximum. There is one radial node.",
+     "For an s orbital l = 0, and radial nodes = n − 1. Therefore n = 2: the L-shell s orbital."
+    ],
+    "distractors": {
+     "1": "The 1s orbital has no radial node.",
+     "3": "The 3s orbital has two finite-radius radial nodes.",
+     "4": "The 4s orbital has three finite-radius radial nodes."
+    },
+    "chunk_ids": [
+     "0de74606-4ff6-4488-8fad-8277af269415",
+     "14bb0bd5-a8ff-42e0-a70e-3c70e31d727c",
+     "293c1faa-a328-43ac-a69f-22a2b7199d39",
+     "54bb2b14-7e1e-451d-abd4-10fac0a8d8ac"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Probability density graph",
+     "ask": "Identify the orbital from the probability-density plots.",
+     "plan": "Count finite-radius zeros, excluding the asymptotic approach to zero.",
+     "steps": [
+      {
+       "title": "Count radial nodes",
+       "lines": [
+        "The curve reaches zero once at a finite nonzero radius and then has an outer maximum. There is one radial node."
+       ]
+      },
+      {
+       "title": "Identify n",
+       "lines": [
+        "For an s orbital l = 0, and radial nodes = n − 1. Therefore n = 2: the L-shell s orbital."
+       ]
+      }
+     ],
+     "mistake": "Counting the origin as a radial node.",
+     "remember": "An ns orbital has n − 1 radial nodes."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E2.3",
+   "set": 1,
+   "tag": "E2.3",
+   "item": {
+    "variant": "E2.3",
+    "question": "A hydrogenic orbital has three angular nodes and one radial node. Which subshell does it belong to?",
+    "options": [
+     "Subshell 4f",
+     "Subshell 5d",
+     "Subshell 5f",
+     "Subshell 6f"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The angular node count equals l, so three angular nodes mean l = 3, an f subshell.",
+     "One radial node gives n − l − 1 = 1. With l = 3, n = 5, so the subshell is 5f."
+    ],
+    "distractors": {
+     "1": "A 4f orbital has no radial nodes.",
+     "2": "A d orbital has two angular nodes, not three.",
+     "4": "A 6f orbital has two radial nodes."
+    },
+    "chunk_ids": [
+     "0de74606-4ff6-4488-8fad-8277af269415",
+     "14bb0bd5-a8ff-42e0-a70e-3c70e31d727c",
+     "293c1faa-a328-43ac-a69f-22a2b7199d39",
+     "54bb2b14-7e1e-451d-abd4-10fac0a8d8ac"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Inverse node count",
+     "ask": "Identify the subshell from its node counts.",
+     "plan": "Use angular nodes to identify l before applying the radial-node relation.",
+     "steps": [
+      {
+       "title": "Infer l",
+       "lines": [
+        "The angular node count equals l, so three angular nodes mean l = 3, an f subshell."
+       ]
+      },
+      {
+       "title": "Infer n",
+       "lines": [
+        "One radial node gives n − l − 1 = 1. With l = 3, n = 5, so the subshell is 5f."
+       ]
+      }
+     ],
+     "mistake": "Equating total nodes with n.",
+     "remember": "Total nodes = n − 1; radial and angular nodes add."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E2.4",
+   "set": 1,
+   "tag": "E2.4",
+   "item": {
+    "variant": "E2.4",
+    "question": "Which statement about a real atomic wavefunction ψ and its probability interpretation is incorrect?",
+    "options": [
+     "ψ may change sign across a node",
+     "|ψ|² gives probability per unit volume",
+     "A negative ψ implies negative probability density",
+     "Probability in a small volume is approximately |ψ|²ΔV"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "A real wavefunction can be positive or negative, whereas its squared magnitude is always nonnegative.",
+     "|ψ|² is probability density, and |ψ|²ΔV is the probability in a sufficiently small volume. A negative ψ does not imply negative probability density."
+    ],
+    "distractors": {
+     "1": "The wavefunction sign can change across a node; this statement is valid.",
+     "2": "Probability per unit volume is precisely the meaning of probability density.",
+     "4": "For a sufficiently small volume element the density is approximately constant, making this relation valid."
+    },
+    "chunk_ids": [
+     "788fadd1-2e3e-431a-a9d1-60128541ac5d",
+     "031d751b-8d94-4469-82e1-fda66dd7328b",
+     "23d09075-735d-4ec9-bc3b-7cbb2e2af0d7",
+     "0de74606-4ff6-4488-8fad-8277af269415",
+     "14bb0bd5-a8ff-42e0-a70e-3c70e31d727c",
+     "293c1faa-a328-43ac-a69f-22a2b7199d39",
+     "54bb2b14-7e1e-451d-abd4-10fac0a8d8ac"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Wavefunction meaning",
+     "ask": "Identify the incorrect probability interpretation.",
+     "plan": "Test each statement using the distinction between a wavefunction and its squared magnitude.",
+     "steps": [
+      {
+       "title": "Separate amplitude and density",
+       "lines": [
+        "A real wavefunction can be positive or negative, whereas its squared magnitude is always nonnegative."
+       ]
+      },
+      {
+       "title": "Interpret probability",
+       "lines": [
+        "|ψ|² is probability density, and |ψ|²ΔV is the probability in a sufficiently small volume. A negative ψ does not imply negative probability density."
+       ]
+      }
+     ],
+     "mistake": "Treating a negative wavefunction as negative probability.",
+     "remember": "The sign of ψ is not the sign of a probability."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

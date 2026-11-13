@@ -1,0 +1,282 @@
+{
+  "items": [
+    {
+      "variant": "B1.1",
+      "question": "Let rH denote the radius of hydrogen’s second Bohr orbit and rLi that of the fourth orbit of Li²⁺. Which relation is correct?",
+      "options": [
+        "rLi = 4rH",
+        "rLi = 2rH/3",
+        "rLi = 4rH/3",
+        "rLi = rH/3"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "A hydrogen-like orbit has r = a₀n²/Z. Here Z is 1 for H and 3 for Li²⁺.",
+        "rLi/rH = (4²/3)/(2²/1) = 4/3. Thus rLi = 4rH/3."
+      ],
+      "distractors": {
+        "1": "This ignores the lithium nuclear charge.",
+        "2": "This treats radius as proportional to n instead of n².",
+        "4": "This changes Z but ignores the different orbit numbers."
+      },
+      "chunk_ids": [
+        "404cc1b7-b0bf-4457-a45b-f4ca07e62c50",
+        "9cf59f30-2e9a-4f9a-9fc7-42e3ec72e96f",
+        "694dffbd-c7d8-48de-890f-1b8c047ae4d8"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Radius comparison",
+        "ask": "Compare the radii of the specified Bohr orbits.",
+        "plan": "Form a ratio of n²/Z so that the Bohr radius cancels.",
+        "steps": [
+          {
+            "title": "Use nuclear charge",
+            "lines": [
+              "A hydrogen-like orbit has r = a₀n²/Z. Here Z is 1 for H and 3 for Li²⁺."
+            ]
+          },
+          {
+            "title": "Form the ratio",
+            "lines": [
+              "rLi/rH = (4²/3)/(2²/1) = 4/3. Thus rLi = 4rH/3."
+            ]
+          }
+        ],
+        "mistake": "Using n rather than n squared.",
+        "remember": "Use the nuclear charge Z, not the net ionic charge."
+      }
+    },
+    {
+      "variant": "B1.2",
+      "question": "Find the ionisation energy of a C⁵⁺ ion in its second excited state. The ground-state ionisation energy of hydrogen is 13.6 eV; atomic number of C = 6.",
+      "options": [
+        "490 eV",
+        "54.4 eV",
+        "37.8 eV",
+        "122 eV"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The second excited state is n = 3. For a one-electron ion, removal to n = ∞ needs I = IH Z²/n².",
+        "Use the nuclear charge Z = 6, not the ionic charge.",
+        "Second excited means n = 3, so I = 13.6 × 6²/3² eV.",
+        "The required value is 54.4 eV."
+      ],
+      "distractors": {
+        "1": "This uses the ground state rather than the specified excited state.",
+        "3": "This substitutes net ionic charge 5 for nuclear charge 6.",
+        "4": "This calls the second excited state n = 2."
+      },
+      "chunk_ids": [
+        "404cc1b7-b0bf-4457-a45b-f4ca07e62c50",
+        "9cf59f30-2e9a-4f9a-9fc7-42e3ec72e96f",
+        "694dffbd-c7d8-48de-890f-1b8c047ae4d8"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "atom-B1.2",
+        "subject": "chemistry",
+        "question": "Find the ionisation energy of a C⁵⁺ ion in its second excited state. The ground-state ionisation energy of hydrogen is 13.6 eV; atomic number of C = 6.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "z",
+            "symbol": "z",
+            "unit": "",
+            "role": "given",
+            "value": "6",
+            "quote": "atomic number of C = 6"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "unit": "",
+            "role": "given",
+            "value": "3",
+            "quote": "second excited state"
+          },
+          {
+            "id": "ih",
+            "symbol": "ih",
+            "unit": "eV",
+            "role": "given",
+            "value": "13.6",
+            "quote": "13.6 eV"
+          },
+          {
+            "id": "ion",
+            "symbol": "ion",
+            "unit": "eV",
+            "role": "find",
+            "quote": "ionisation energy of a C⁵⁺ ion"
+          }
+        ],
+        "steps": [
+          {
+            "find": "ion",
+            "equation": "ion = ih*z^2/n^2"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "ion",
+        "options": [
+          {
+            "label": "a",
+            "value": "490",
+            "unit": "eV"
+          },
+          {
+            "label": "b",
+            "value": "54.4",
+            "unit": "eV"
+          },
+          {
+            "label": "c",
+            "value": "37.8",
+            "unit": "eV"
+          },
+          {
+            "label": "d",
+            "value": "122",
+            "unit": "eV"
+          }
+        ]
+      },
+      "solution": {
+        "title": "Ionisation from an excited state",
+        "ask": "Find the ionisation energy from the second excited state.",
+        "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+        "steps": [
+          {
+            "title": "Use the relation",
+            "lines": [
+              "The second excited state is n = 3. For a one-electron ion, removal to n = ∞ needs I = IH Z²/n².",
+              "Use the nuclear charge Z = 6, not the ionic charge."
+            ]
+          },
+          {
+            "title": "Substitute the data",
+            "lines": [
+              "Second excited means n = 3, so I = 13.6 × 6²/3² eV."
+            ]
+          },
+          {
+            "title": "Evaluate the result",
+            "lines": [
+              "The required value is 54.4 eV."
+            ]
+          }
+        ],
+        "mistake": "Using ionic charge instead of nuclear charge for Z.",
+        "remember": "I = 13.6 Z^2/n^2 eV."
+      }
+    },
+    {
+      "variant": "B1.3",
+      "question": "Two hydrogen-like states have parameters (n, Z) and (2n, 2Z). How does the second orbital period compare with the first?",
+      "options": [
+        "It is halved",
+        "It doubles",
+        "It remains unchanged",
+        "It becomes four times as large"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Bohr radii obey r ∝ n²/Z and speeds obey v ∝ Z/n. Thus T = 2πr/v ∝ n³/Z².",
+        "Replacing n by 2n and Z by 2Z multiplies T by 2³/2² = 2. It doubles."
+      ],
+      "distractors": {
+        "1": "This reverses the period ratio.",
+        "3": "The speed is unchanged, but the radius is doubled.",
+        "4": "This changes the orbit number without including both powers of Z."
+      },
+      "chunk_ids": [
+        "404cc1b7-b0bf-4457-a45b-f4ca07e62c50",
+        "9cf59f30-2e9a-4f9a-9fc7-42e3ec72e96f",
+        "694dffbd-c7d8-48de-890f-1b8c047ae4d8"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Speed and period scaling",
+        "ask": "Compare the two orbital periods.",
+        "plan": "Express the orbital period as circumference divided by speed and combine the scalings.",
+        "steps": [
+          {
+            "title": "Combine the scalings",
+            "lines": [
+              "Bohr radii obey r ∝ n²/Z and speeds obey v ∝ Z/n. Thus T = 2πr/v ∝ n³/Z²."
+            ]
+          },
+          {
+            "title": "Apply both changes",
+            "lines": [
+              "Replacing n by 2n and Z by 2Z multiplies T by 2³/2² = 2. It doubles."
+            ]
+          }
+        ],
+        "mistake": "Applying the radius ratio to period.",
+        "remember": "Bohr orbital periods scale as n³/Z²."
+      }
+    },
+    {
+      "variant": "B1.4",
+      "question": "An electron has angular momentum 5ℏ in a Bohr orbit of He⁺. What is the angular momentum in the next higher allowed orbit?",
+      "options": [
+        "√30ℏ",
+        "10ℏ",
+        "6ℏ",
+        "5ℏ/2"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "For a Bohr orbit L = nℏ. The given angular momentum identifies n = 5.",
+        "The next allowed orbit is n = 6, so its angular momentum is 6ℏ."
+      ],
+      "distractors": {
+        "1": "√l(l+1)ℏ is the quantum orbital formula, not the Bohr orbit condition.",
+        "2": "A change of one orbit does not double angular momentum.",
+        "4": "Nuclear charge does not divide nℏ."
+      },
+      "chunk_ids": [
+        "404cc1b7-b0bf-4457-a45b-f4ca07e62c50",
+        "9cf59f30-2e9a-4f9a-9fc7-42e3ec72e96f",
+        "694dffbd-c7d8-48de-890f-1b8c047ae4d8"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Angular momentum quantisation",
+        "ask": "Find the angular momentum in the next Bohr orbit.",
+        "plan": "Identify the Bohr orbit number from its angular momentum.",
+        "steps": [
+          {
+            "title": "Use the Bohr condition",
+            "lines": [
+              "For a Bohr orbit L = nℏ. The given angular momentum identifies n = 5."
+            ]
+          },
+          {
+            "title": "Move one state upward",
+            "lines": [
+              "The next allowed orbit is n = 6, so its angular momentum is 6ℏ."
+            ]
+          }
+        ],
+        "mistake": "Omitting 2pi.",
+        "remember": "Bohr angular momentum is nℏ for every one-electron species."
+      }
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "items": [
+    {
+      "variant": "D1.1",
+      "question": "An electron’s velocity uncertainty is 2.00 × 10⁵ m s⁻¹. Find its minimum position uncertainty. Take mₑ = 9.10 × 10⁻³¹ kg and h = 6.60 × 10⁻³⁴ J s.",
+      "options": [
+        "0.577 nm",
+        "0.289 nm",
+        "3.63 nm",
+        "0.0289 nm"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Heisenberg’s inequality is Δx mΔv ≥ h/(4π).",
+        "The minimum Δx is the equality value h/(4πmΔv).",
+        "Δx = (6.60 × 10⁻³⁴)/[4π × (9.10 × 10⁻³¹) × (2.00 × 10⁵)] m; express the result in nm.",
+        "The required value is 0.289 nm."
+      ],
+      "distractors": {
+        "1": "This uses h/(2π) instead of h/(4π).",
+        "3": "This omits the factor 4π in the denominator.",
+        "4": "This introduces an incorrect power of ten in the length conversion."
+      },
+      "chunk_ids": [
+        "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+        "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+        "fb106d85-a589-4096-a388-c275b3cd18a7",
+        "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "atom-D1.1",
+        "subject": "chemistry",
+        "question": "An electron’s velocity uncertainty is 2.00 × 10⁵ m s⁻¹. Find its minimum position uncertainty. Take mₑ = 9.10 × 10⁻³¹ kg and h = 6.60 × 10⁻³⁴ J s.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "dv",
+            "symbol": "dv",
+            "unit": "m s^-1",
+            "role": "given",
+            "value": "2.00e5",
+            "quote": "2.00 × 10⁵ m s⁻¹"
+          },
+          {
+            "id": "mass",
+            "symbol": "mass",
+            "unit": "kg",
+            "role": "given",
+            "value": "9.10e-31",
+            "quote": "mₑ = 9.10 × 10⁻³¹ kg"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "J s",
+            "role": "given",
+            "value": "6.60e-34",
+            "quote": "h = 6.60 × 10⁻³⁴ J s"
+          },
+          {
+            "id": "dx",
+            "symbol": "dx",
+            "unit": "nm",
+            "role": "find",
+            "quote": "minimum position uncertainty"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dx",
+            "equation": "dx*mass*dv = h/(4*pi)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dx",
+        "options": [
+          {
+            "label": "a",
+            "value": "0.577",
+            "unit": "nm"
+          },
+          {
+            "label": "b",
+            "value": "0.289",
+            "unit": "nm"
+          },
+          {
+            "label": "c",
+            "value": "3.63",
+            "unit": "nm"
+          },
+          {
+            "label": "d",
+            "value": "0.0289",
+            "unit": "nm"
+          }
+        ]
+      },
+      "solution": {
+        "title": "Minimum uncertainty",
+        "ask": "Find the minimum position uncertainty.",
+        "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+        "steps": [
+          {
+            "title": "Use the relation",
+            "lines": [
+              "Heisenberg’s inequality is Δx mΔv ≥ h/(4π).",
+              "The minimum Δx is the equality value h/(4πmΔv)."
+            ]
+          },
+          {
+            "title": "Substitute the data",
+            "lines": [
+              "Δx = (6.60 × 10⁻³⁴)/[4π × (9.10 × 10⁻³¹) × (2.00 × 10⁵)] m; express the result in nm."
+            ]
+          },
+          {
+            "title": "Evaluate the result",
+            "lines": [
+              "The required value is 0.289 nm."
+            ]
+          }
+        ],
+        "mistake": "Using h rather than h/(4pi).",
+        "remember": "Dx m Dv >= h/(4pi)."
+      }
+    },
+    {
+      "variant": "D1.2",
+      "question": "A 25.0 g ball moves at 20.0 m s⁻¹ with velocity uncertainty 0.50%. Find its minimum position uncertainty. Take h = 6.60 × 10⁻³⁴ J s.",
+      "options": [
+        "2.1 × 10⁻³⁴ m",
+        "2.1 × 10⁻³⁵ m",
+        "2.1 × 10⁻³² m",
+        "4.2 × 10⁻³² m"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The absolute uncertainty is Δv = v × 0.50/100; convert the mass to kilograms.",
+        "The lower bound is Δx = h/(4πmΔv).",
+        "Δv = 20.0 × (0.50/100) m s⁻¹; insert this and m = 25.0 × 10⁻³ kg into h/(4πmΔv).",
+        "The required value is 2.1 × 10⁻³² m."
+      ],
+      "distractors": {
+        "1": "This treats 0.50% as a fraction 0.50.",
+        "2": "This treats the gram value as a kilogram value.",
+        "4": "This uses h/(2π) in place of h/(4π)."
+      },
+      "chunk_ids": [
+        "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+        "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+        "fb106d85-a589-4096-a388-c275b3cd18a7",
+        "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "atom-D1.2",
+        "subject": "chemistry",
+        "question": "A 25.0 g ball moves at 20.0 m s⁻¹ with velocity uncertainty 0.50%. Find its minimum position uncertainty. Take h = 6.60 × 10⁻³⁴ J s.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "mass",
+            "symbol": "mass",
+            "unit": "g",
+            "role": "given",
+            "value": "25.0",
+            "quote": "25.0 g"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "m s^-1",
+            "role": "given",
+            "value": "20.0",
+            "quote": "20.0 m s⁻¹"
+          },
+          {
+            "id": "acc",
+            "symbol": "acc",
+            "unit": "%",
+            "role": "given",
+            "value": ".50",
+            "quote": "0.50%"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "J s",
+            "role": "given",
+            "value": "6.60e-34",
+            "quote": "h = 6.60 × 10⁻³⁴ J s"
+          },
+          {
+            "id": "dv",
+            "symbol": "dv",
+            "unit": "m s^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "dx",
+            "symbol": "dx",
+            "unit": "m",
+            "role": "find",
+            "quote": "minimum position uncertainty"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dv",
+            "equation": "dv = v*acc"
+          },
+          {
+            "find": "dx",
+            "equation": "dx*mass*dv = h/(4*pi)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dx",
+        "options": [
+          {
+            "label": "a",
+            "value": "2.1e-34",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "2.1e-35",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "2.1e-32",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "4.2e-32",
+            "unit": "m"
+          }
+        ]
+      },
+      "solution": {
+        "title": "Percentage accuracy",
+        "ask": "Find the position bound from the percentage velocity uncertainty.",
+        "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+        "steps": [
+          {
+            "title": "Use the relation",
+            "lines": [
+              "The absolute uncertainty is Δv = v × 0.50/100; convert the mass to kilograms.",
+              "The lower bound is Δx = h/(4πmΔv)."
+            ]
+          },
+          {
+            "title": "Substitute the data",
+            "lines": [
+              "Δv = 20.0 × (0.50/100) m s⁻¹; insert this and m = 25.0 × 10⁻³ kg into h/(4πmΔv)."
+            ]
+          },
+          {
+            "title": "Evaluate the result",
+            "lines": [
+              "The required value is 2.1 × 10⁻³² m."
+            ]
+          }
+        ],
+        "mistake": "Treating percent as a fractional uncertainty without dividing by 100.",
+        "remember": "Dv = v accuracy/100."
+      }
+    },
+    {
+      "variant": "D1.3",
+      "question": "An electron and a proton have equal position uncertainties along x. Which statement about their minimum momentum uncertainties along x is correct?",
+      "options": [
+        "The proton has the smaller bound because it is heavier",
+        "Their lower bounds are equal",
+        "The electron’s lower bound is zero",
+        "Both lower bounds can vanish for improved instruments"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The uncertainty relation is Δx Δpx ≥ h/(4π). Its momentum bound contains no particle mass.",
+        "The same Δx therefore gives equal lower bounds h/(4πΔx) for both particles."
+      ],
+      "distractors": {
+        "1": "Mass enters a velocity bound, not the bound on momentum at fixed position uncertainty.",
+        "3": "A finite position uncertainty imposes a nonzero momentum bound.",
+        "4": "The bound is intrinsic and cannot be removed by better instruments."
+      },
+      "chunk_ids": [
+        "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+        "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+        "fb106d85-a589-4096-a388-c275b3cd18a7",
+        "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Physical interpretation",
+        "ask": "Compare the minimum momentum uncertainties.",
+        "plan": "Use momentum rather than velocity in the position-momentum uncertainty relation.",
+        "steps": [
+          {
+            "title": "Apply the correct pair",
+            "lines": [
+              "The uncertainty relation is Δx Δpx ≥ h/(4π). Its momentum bound contains no particle mass."
+            ]
+          },
+          {
+            "title": "Compare equal resolutions",
+            "lines": [
+              "The same Δx therefore gives equal lower bounds h/(4πΔx) for both particles."
+            ]
+          }
+        ],
+        "mistake": "Attributing the principle merely to poor instruments.",
+        "remember": "Equal Δx gives equal minimum Δp, regardless of mass."
+      }
+    }
+  ]
+}

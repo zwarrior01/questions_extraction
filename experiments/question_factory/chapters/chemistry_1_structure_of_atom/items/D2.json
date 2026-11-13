@@ -1,0 +1,208 @@
+{
+ "level": "D2",
+ "set": 1,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D2.1",
+   "set": 1,
+   "tag": "D2.1",
+   "item": {
+    "variant": "D2.1",
+    "question": "A neutron has momentum uncertainty 3.34 × 10⁻²⁵ kg m s⁻¹. Find its velocity uncertainty. Take neutron mass = 1.67 × 10⁻²⁷ kg.",
+    "options": [
+     "200 m s⁻¹",
+     "20.0 m s⁻¹",
+     "2000 m s⁻¹",
+     "400 m s⁻¹"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "For a fixed nonrelativistic mass, p = mv gives Δp = mΔv.",
+     "Divide the momentum uncertainty by the neutron mass.",
+     "Δv = (3.34 × 10⁻²⁵)/(1.67 × 10⁻²⁷) m s⁻¹.",
+     "The required value is 200 m s⁻¹."
+    ],
+    "distractors": {
+     "2": "This introduces a power-of-ten error in dividing the given quantities.",
+     "3": "This subtracts the exponents incorrectly.",
+     "4": "This adds an unjustified factor of two to Δp/m."
+    },
+    "chunk_ids": [
+     "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+     "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+     "fb106d85-a589-4096-a388-c275b3cd18a7",
+     "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.1",
+     "subject": "chemistry",
+     "question": "A neutron has momentum uncertainty 3.34 × 10⁻²⁵ kg m s⁻¹. Find its velocity uncertainty. Take neutron mass = 1.67 × 10⁻²⁷ kg.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "dp",
+       "symbol": "dp",
+       "unit": "kg m s^-1",
+       "role": "given",
+       "value": "3.34e-25",
+       "quote": "3.34 × 10⁻²⁵ kg m s⁻¹"
+      },
+      {
+       "id": "mass",
+       "symbol": "mass",
+       "unit": "kg",
+       "role": "given",
+       "value": "1.67e-27",
+       "quote": "1.67 × 10⁻²⁷ kg"
+      },
+      {
+       "id": "dv",
+       "symbol": "dv",
+       "unit": "m s^-1",
+       "role": "find",
+       "quote": "velocity uncertainty"
+      }
+     ],
+     "steps": [
+      {
+       "find": "dv",
+       "equation": "dp = mass*dv"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "dv",
+     "options": [
+      {
+       "label": "a",
+       "value": "200",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "b",
+       "value": "20",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "c",
+       "value": "2e+03",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "d",
+       "value": "400",
+       "unit": "m s^-1"
+      }
+     ]
+    },
+    "solution": {
+     "title": "Momentum to velocity",
+     "ask": "Find the velocity uncertainty.",
+     "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+     "steps": [
+      {
+       "title": "Use the relation",
+       "lines": [
+        "For a fixed nonrelativistic mass, p = mv gives Δp = mΔv.",
+        "Divide the momentum uncertainty by the neutron mass."
+       ]
+      },
+      {
+       "title": "Substitute the data",
+       "lines": [
+        "Δv = (3.34 × 10⁻²⁵)/(1.67 × 10⁻²⁷) m s⁻¹."
+       ]
+      },
+      {
+       "title": "Evaluate the result",
+       "lines": [
+        "The required value is 200 m s⁻¹."
+       ]
+      }
+     ],
+     "mistake": "Dividing by an incorrect mass power.",
+     "remember": "Dp = m Dv."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dv": {
+      "value": 200.0,
+      "unit": "m s^-1",
+      "tex": "200",
+      "part": null,
+      "symbol": "dv"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.2",
+   "set": 1,
+   "tag": "D2.2",
+   "item": {
+    "variant": "D2.2",
+    "question": "Particles P and Q have masses m and 2m. Both saturate ΔxΔp ≥ ℏ/2, while ΔvQ = 3ΔvP. Which relation holds between their position uncertainties?",
+    "options": [
+     "ΔxP = 3ΔxQ",
+     "ΔxP = 6ΔxQ",
+     "ΔxP = 2ΔxQ/3",
+     "ΔxP = ΔxQ/6"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "At saturation Δx = ℏ/(2mΔv), with Δp = mΔv for each particle.",
+     "The product mass × velocity uncertainty is six times larger for Q. Hence ΔxP = 6ΔxQ."
+    ],
+    "distractors": {
+     "1": "This includes the velocity uncertainty ratio but omits the mass ratio.",
+     "3": "This multiplies by mass rather than dividing by it in the position bound.",
+     "4": "This reverses the inverse scaling of the lower bound."
+    },
+    "chunk_ids": [
+     "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+     "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+     "fb106d85-a589-4096-a388-c275b3cd18a7",
+     "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Combined resolution",
+     "ask": "Compare position uncertainties at saturation of the uncertainty bound.",
+     "plan": "At saturation compare the products mΔv in the denominators.",
+     "steps": [
+      {
+       "title": "Use the equality bounds",
+       "lines": [
+        "At saturation Δx = ℏ/(2mΔv), with Δp = mΔv for each particle."
+       ]
+      },
+      {
+       "title": "Compare both changes",
+       "lines": [
+        "The product mass × velocity uncertainty is six times larger for Q. Hence ΔxP = 6ΔxQ."
+       ]
+      }
+     ],
+     "mistake": "Making position uncertainty independent of mass when velocity uncertainty is fixed.",
+     "remember": "A larger momentum uncertainty allows a smaller minimum position uncertainty."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

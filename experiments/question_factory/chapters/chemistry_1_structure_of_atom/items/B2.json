@@ -1,0 +1,418 @@
+{
+ "level": "B2",
+ "set": 1,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B2.1",
+   "set": 1,
+   "tag": "B2.1",
+   "item": {
+    "variant": "B2.1",
+    "question": "The third emission line of the Paschen series in hydrogen arises from which transition? Transitions are written as initial n → final n.",
+    "options": [
+     "n = 3 → 6",
+     "n = 5 → 3",
+     "n = 6 → 3",
+     "n = 6 → 2"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "All Paschen emission lines end at n = 3.",
+     "The first, second and third lines start at n = 4, 5 and 6, respectively. The transition is n = 6 → 3."
+    ],
+    "distractors": {
+     "1": "This is absorption rather than emission.",
+     "2": "This is the second Paschen line.",
+     "4": "Ending at n = 2 makes a Balmer line."
+    },
+    "chunk_ids": [
+     "399c9255-8fa1-446c-b2f9-4d66b4dc5bd2",
+     "9c50914c-9749-4098-b499-700e0ff3d0cf",
+     "e4cdcc71-b0d9-4103-b48e-009832187b7a",
+     "5f108c3a-5f83-40d6-a65f-fe1d826e9e89"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Series and line index",
+     "ask": "Identify the transition for the third Paschen line.",
+     "plan": "First identify the series lower level, then count upward from the next shell.",
+     "steps": [
+      {
+       "title": "Fix the lower level",
+       "lines": [
+        "All Paschen emission lines end at n = 3."
+       ]
+      },
+      {
+       "title": "Count the lines",
+       "lines": [
+        "The first, second and third lines start at n = 4, 5 and 6, respectively. The transition is n = 6 → 3."
+       ]
+      }
+     ],
+     "mistake": "Counting a series from the ground state regardless of its lower level.",
+     "remember": "The kth line has initial n = final n + k."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B2.2",
+   "set": 1,
+   "tag": "B2.2",
+   "item": {
+    "variant": "B2.2",
+    "question": "A Li²⁺ ion emits light in the transition n = 6 → 3. Find its wavelength. Take R = 1.10 × 10⁷ m⁻¹ and atomic number of Li = 3.",
+    "options": [
+     "1090 nm",
+     "364 nm",
+     "90.9 nm",
+     "121 nm"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Use the Rydberg relation 1/λ = RZ²(1/nf² − 1/ni²).",
+     "For Li²⁺ the nuclear charge is 3; use the square of that charge.",
+     "λ = 1/{(1.10 × 10⁷) × 3² × [1/3² − 1/6²]} m; convert the result to nm.",
+     "The required value is 121 nm."
+    ],
+    "distractors": {
+     "1": "This omits Z² and uses the hydrogen wavelength.",
+     "2": "This uses Z instead of Z².",
+     "3": "This neglects the inverse-square upper-state term."
+    },
+    "chunk_ids": [
+     "72f8cf5d-e052-46a9-bafd-7fa40fa87f68",
+     "8d3d3dd7-7bd5-4d1f-acc4-fc12e1f056d4"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.2",
+     "subject": "chemistry",
+     "question": "A Li²⁺ ion emits light in the transition n = 6 → 3. Find its wavelength. Take R = 1.10 × 10⁷ m⁻¹ and atomic number of Li = 3.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "ni",
+       "symbol": "ni",
+       "unit": "",
+       "role": "given",
+       "value": "6",
+       "quote": "n = 6 → 3"
+      },
+      {
+       "id": "nf",
+       "symbol": "nf",
+       "unit": "",
+       "role": "given",
+       "value": "3",
+       "quote": "n = 6 → 3"
+      },
+      {
+       "id": "z",
+       "symbol": "z",
+       "unit": "",
+       "role": "given",
+       "value": "3",
+       "quote": "atomic number of Li = 3"
+      },
+      {
+       "id": "ryd",
+       "symbol": "ryd",
+       "unit": "m^-1",
+       "role": "given",
+       "value": "1.10e7",
+       "quote": "R = 1.10 × 10⁷ m⁻¹"
+      },
+      {
+       "id": "lam",
+       "symbol": "lam",
+       "unit": "nm",
+       "role": "find",
+       "quote": "wavelength"
+      }
+     ],
+     "steps": [
+      {
+       "find": "lam",
+       "equation": "1/lam = ryd*z^2*(1/nf^2-1/ni^2)"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "lam",
+     "options": [
+      {
+       "label": "a",
+       "value": "1.09e+03",
+       "unit": "nm"
+      },
+      {
+       "label": "b",
+       "value": "364",
+       "unit": "nm"
+      },
+      {
+       "label": "c",
+       "value": "90.9",
+       "unit": "nm"
+      },
+      {
+       "label": "d",
+       "value": "121",
+       "unit": "nm"
+      }
+     ]
+    },
+    "solution": {
+     "title": "Rydberg wavelength",
+     "ask": "Find the emitted wavelength.",
+     "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+     "steps": [
+      {
+       "title": "Use the relation",
+       "lines": [
+        "Use the Rydberg relation 1/λ = RZ²(1/nf² − 1/ni²).",
+        "For Li²⁺ the nuclear charge is 3; use the square of that charge."
+       ]
+      },
+      {
+       "title": "Substitute the data",
+       "lines": [
+        "λ = 1/{(1.10 × 10⁷) × 3² × [1/3² − 1/6²]} m; convert the result to nm."
+       ]
+      },
+      {
+       "title": "Evaluate the result",
+       "lines": [
+        "The required value is 121 nm."
+       ]
+      }
+     ],
+     "mistake": "Omitting Z squared.",
+     "remember": "1/lambda = R Z^2 (1/nf^2 - 1/ni^2)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "lam": {
+      "value": 121.21212121212122,
+      "unit": "nm",
+      "tex": "121",
+      "part": null,
+      "symbol": "lam"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.3",
+   "set": 1,
+   "tag": "B2.3",
+   "item": {
+    "variant": "B2.3",
+    "question": "Which transition in Be³⁺ emits a photon with the same energy as n = 4 → 2 in He⁺? Atomic numbers: He = 2, Be = 4.",
+    "options": [
+     "n = 4 → 2",
+     "n = 8 → 4",
+     "n = 6 → 3",
+     "n = 8 → 2"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Photon energy is proportional to Z²(1/nf² − 1/ni²).",
+     "Doubling Z and doubling both orbit numbers leaves this factor unchanged. The matching transition is n = 8 → 4."
+    ],
+    "distractors": {
+     "1": "The same orbit numbers with doubled Z give four times the energy.",
+     "3": "Multiplying n by 3/2 does not compensate for doubling Z.",
+     "4": "Both orbit numbers must scale together to keep this energy unchanged."
+    },
+    "chunk_ids": [
+     "72f8cf5d-e052-46a9-bafd-7fa40fa87f68",
+     "8d3d3dd7-7bd5-4d1f-acc4-fc12e1f056d4"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Equal transition energies",
+     "ask": "Identify a transition with equal emitted photon energy.",
+     "plan": "Keep the charge-weighted inverse-square energy difference constant.",
+     "steps": [
+      {
+       "title": "Write the transition factor",
+       "lines": [
+        "Photon energy is proportional to Z²(1/nf² − 1/ni²)."
+       ]
+      },
+      {
+       "title": "Compare the charge scaling",
+       "lines": [
+        "Doubling Z and doubling both orbit numbers leaves this factor unchanged. The matching transition is n = 8 → 4."
+       ]
+      }
+     ],
+     "mistake": "Matching n without matching Z.",
+     "remember": "Equal Z/n ratios for both levels ensure equal transition energy."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B2.4",
+   "set": 1,
+   "tag": "B2.4",
+   "item": {
+    "variant": "B2.4",
+    "question": "A sample of hydrogen atoms is excited to n = 8. As the atoms undergo all possible radiative cascades, how many distinct lines can end at n = 3?",
+    "options": [
+     "5.00",
+     "28.0",
+     "4.00",
+     "7.00"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "A line ending at n = 3 can begin at any higher occupied level up to n = 8.",
+     "Count the distinct upper levels from n = 4 through n = 8, not every pair of levels.",
+     "N = 8 − 3, since the possible upper levels are 4, 5, 6, 7 and 8.",
+     "The required value is 5.00."
+    ],
+    "distractors": {
+     "2": "This counts all possible lines ending anywhere, not only those ending at n = 3.",
+     "3": "This omits the transition directly from the initially populated shell.",
+     "4": "This counts all Lyman endpoints rather than the specified series."
+    },
+    "chunk_ids": [
+     "e4cdcc71-b0d9-4103-b48e-009832187b7a",
+     "5f108c3a-5f83-40d6-a65f-fe1d826e9e89"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.4",
+     "subject": "chemistry",
+     "question": "A sample of hydrogen atoms is excited to n = 8. As the atoms undergo all possible radiative cascades, how many distinct lines can end at n = 3?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "ni",
+       "symbol": "ni",
+       "unit": "",
+       "role": "given",
+       "value": "8",
+       "quote": "n = 8"
+      },
+      {
+       "id": "nf",
+       "symbol": "nf",
+       "unit": "",
+       "role": "given",
+       "value": "3",
+       "quote": "n = 3"
+      },
+      {
+       "id": "count",
+       "symbol": "count",
+       "unit": "",
+       "role": "find",
+       "quote": "how many distinct lines"
+      }
+     ],
+     "steps": [
+      {
+       "find": "count",
+       "equation": "count = ni-nf"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "count",
+     "options": [
+      {
+       "label": "a",
+       "value": "5",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "28",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "4",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "7",
+       "unit": ""
+      }
+     ]
+    },
+    "solution": {
+     "title": "Cascade line count",
+     "ask": "Count the distinct lines ending at n = 3.",
+     "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+     "steps": [
+      {
+       "title": "Use the relation",
+       "lines": [
+        "A line ending at n = 3 can begin at any higher occupied level up to n = 8.",
+        "Count the distinct upper levels from n = 4 through n = 8, not every pair of levels."
+       ]
+      },
+      {
+       "title": "Substitute the data",
+       "lines": [
+        "N = 8 − 3, since the possible upper levels are 4, 5, 6, 7 and 8."
+       ]
+      },
+      {
+       "title": "Evaluate the result",
+       "lines": [
+        "The required value is 5.00."
+       ]
+      }
+     ],
+     "mistake": "Using the count of all pairs for a single series.",
+     "remember": "number in series = n_initial - n_final."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "count": {
+      "value": 5.0,
+      "unit": "",
+      "tex": "5",
+      "part": null,
+      "symbol": "count"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
