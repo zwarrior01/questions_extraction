@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "variant": "A2.1",
+      "question": "Match the test to the strain used to describe the stated change.\nP: A pillar of initial height 1.5 m shortens by 0.20 mm under an axial press.\nQ: The lid of a bonded block shifts sideways relative to its fixed base.\nR: A solid bead shrinks under liquid pressure from all directions.\nS: The width of a narrow tensile specimen decreases as it is stretched.\n1: Lateral strain. 2: Volume strain. 3: Shearing strain. 4: Longitudinal strain.",
+      "nature": "match",
+      "difficulty": 2,
+      "chunk_ids": [
+        "e3ad2de2-5ffc-44d5-924e-5203124ad6b7",
+        "d4e12923-41b5-4d1b-be84-8a865d4b1cd5",
+        "1467881c-ce2b-4312-8938-f807c97010a2",
+        "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+      ],
+      "figure": null,
+      "options": [
+        "P-4, Q-3, R-2, S-1",
+        "P-4, Q-1, R-2, S-3",
+        "P-2, Q-3, R-4, S-1",
+        "P-1, Q-3, R-2, S-4"
+      ],
+      "answer": 1,
+      "plan": null,
+      "distractors": {
+        "2": "Sideways sliding of opposite faces is shear, whereas narrowing across an axial pull is lateral contraction.",
+        "3": "Axial shortening uses longitudinal strain; all-round compression is described by volume strain.",
+        "4": "The pillar change is along the load and the width change is transverse to it."
+      },
+      "explanation": [
+        "Axial shortening is longitudinal strain; relative sideways shift is shear strain.",
+        "All-round shrinkage gives volume strain; transverse narrowing gives lateral strain.",
+        "P-4, Q-3, R-2, S-1."
+      ],
+      "solution": {
+        "title": "Match normal, tangential and hydraulic loading to strains",
+        "ask": "Choose the correct description.",
+        "plan": "Identify whether the measured change is axial, transverse, angular or volumetric.",
+        "steps": [
+          {
+            "title": "Resolve the directions",
+            "lines": [
+              "Axial shortening is longitudinal strain; relative sideways shift is shear strain."
+            ]
+          },
+          {
+            "title": "Complete the matching",
+            "lines": [
+              "All-round shrinkage gives volume strain; transverse narrowing gives lateral strain.",
+              "P-4, Q-3, R-2, S-1."
+            ]
+          }
+        ],
+        "mistake": "Sideways sliding of opposite faces is shear, whereas narrowing across an axial pull is lateral contraction.",
+        "remember": "The direction and type of deformation determine the strain to use."
+      }
+    },
+    {
+      "variant": "A2.2",
+      "question": "The initial gauge length marked on a polymer filament is 75 cm. During a tensile test the separation of the marks increases by 0.90 mm. What is the longitudinal strain between the marks?",
+      "nature": "numerical",
+      "difficulty": 1,
+      "chunk_ids": [
+        "e3ad2de2-5ffc-44d5-924e-5203124ad6b7"
+      ],
+      "figure": null,
+      "options": [
+        "1.2 × 10⁻⁵",
+        "0.012",
+        "1.2",
+        "0.0012"
+      ],
+      "answer": 4,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.2-s2",
+        "subject": "physics",
+        "question": "The initial gauge length marked on a polymer filament is 75 cm. During a tensile test the separation of the marks increases by 0.90 mm. What is the longitudinal strain between the marks?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "75",
+            "unit": "cm",
+            "role": "given",
+            "quote": "75 cm"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "value": "0.90",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.90 mm"
+          },
+          {
+            "id": "e",
+            "symbol": "\\epsilon",
+            "unit": "",
+            "role": "find",
+            "quote": "the longitudinal strain"
+          }
+        ],
+        "steps": [
+          {
+            "find": "e",
+            "equation": "e=x/L",
+            "law": "longitudinal strain"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.2e-05",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.012",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1.2",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.0012",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "e"
+      },
+      "distractors": {
+        "1": "Treating the centimetre gauge length as metres while converting the extension correctly makes strain 100 times too small.",
+        "2": "Dividing the printed millimetre value by the printed centimetre value without converting them overestimates strain tenfold.",
+        "3": "Expressing strain as extension in millimetres per length in metres leaves a hidden factor of 1000."
+      },
+      "explanation": [
+        "$\\epsilon=\\Delta L/L$.",
+        "Convert both measured lengths to metres before division.",
+        "The required value is 0.0012."
+      ],
+      "solution": {
+        "title": "Longitudinal strain from measured extension with mixed units",
+        "ask": "Find the longitudinal strain.",
+        "plan": "Put the gauge length and extension in the same unit before taking their ratio.",
+        "steps": [
+          {
+            "title": "Use the initial gauge length",
+            "lines": [
+              "$\\epsilon=\\Delta L/L$."
+            ]
+          },
+          {
+            "title": "Cancel the units",
+            "lines": [
+              "Convert both measured lengths to metres before division."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 0.0012."
+            ]
+          }
+        ],
+        "mistake": "Treating the centimetre gauge length as metres while converting the extension correctly makes strain 100 times too small.",
+        "remember": "Strain is dimensionless, so numerator and denominator must use the same length unit."
+      }
+    }
+  ]
+}

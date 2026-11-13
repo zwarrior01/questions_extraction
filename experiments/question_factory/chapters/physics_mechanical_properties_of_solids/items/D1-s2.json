@@ -1,0 +1,235 @@
+{
+ "level": "D1",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D1.1",
+   "set": 2,
+   "tag": "D1.1-s2",
+   "item": {
+    "variant": "D1.1",
+    "question": "A lead mounting slab is bonded to a rigid floor. Its vertical height and horizontal width are both 25 cm, and its thickness perpendicular to the width is 4.0 cm. A 6.0 kN force is spread uniformly over its top face and acts horizontally parallel to the width. Take the shear modulus as 5.6 GPa. In the small elastic shear range, what is the horizontal displacement of the top relative to the base?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "d4e12923-41b5-4d1b-be84-8a865d4b1cd5",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58"
+    ],
+    "figure": {
+     "fig": "shear_slab",
+     "params": {
+      "F": 6000,
+      "side": 0.25,
+      "thickness": 0.04,
+      "G": 5.6
+     }
+    },
+    "options": [
+     "0.0268 mm",
+     "0.00429 mm",
+     "0.0134 mm",
+     "0.167 mm"
+    ],
+    "answer": 1,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D1.1",
+     "subject": "physics",
+     "question": "A lead mounting slab is bonded to a rigid floor. Its vertical height and horizontal width are both 25 cm, and its thickness perpendicular to the width is 4.0 cm. A 6.0 kN force is spread uniformly over its top face and acts horizontally parallel to the width. Take the shear modulus as 5.6 GPa. In the small elastic shear range, what is the horizontal displacement of the top relative to the base?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "25",
+       "unit": "cm",
+       "role": "given",
+       "quote": "25 cm"
+      },
+      {
+       "id": "t",
+       "symbol": "t",
+       "value": "4.0",
+       "unit": "cm",
+       "role": "given",
+       "quote": "4.0 cm"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "value": "6.0",
+       "unit": "kN",
+       "role": "given",
+       "quote": "6.0 kN"
+      },
+      {
+       "id": "G",
+       "symbol": "G",
+       "value": "5.6",
+       "unit": "GPa",
+       "role": "given",
+       "quote": "5.6 GPa"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "the horizontal displacement of the top"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "x=F*L/(L*t*G)",
+       "law": "shear modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.0268",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "0.00429",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.0134",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "0.167",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "distractors": {
+     "2": "The loaded top area is width times thickness, not the square vertical side face.",
+     "3": "The force acts on the top face; adding the fixed base area incorrectly doubles the area used to calculate stress.",
+     "4": "The top is not a square of side equal to the thickness; this underestimates its area."
+    },
+    "explanation": [
+     "$A=L t$ is the top-face area; the displacement strain is $x/L$.",
+     "$G=(F/A)/(x/L)$ gives $x=FL/(AG)$.",
+     "The required value is 0.0268 mm."
+    ],
+    "solution": {
+     "title": "Displacement of slab top under tangential force",
+     "ask": "Find the horizontal displacement of the top.",
+     "plan": "Identify the area receiving the tangential force and the vertical separation of the moving faces.",
+     "steps": [
+      {
+       "title": "Choose the shear geometry",
+       "lines": [
+        "$A=L t$ is the top-face area; the displacement strain is $x/L$."
+       ]
+      },
+      {
+       "title": "Use the modulus",
+       "lines": [
+        "$G=(F/A)/(x/L)$ gives $x=FL/(AG)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.0268 mm."
+       ]
+      }
+     ],
+     "mistake": "The loaded top area is width times thickness, not the square vertical side face.",
+     "remember": "Shear area is the loaded face; strain uses the separation between sliding faces."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.026785714285714284,
+      "unit": "mm",
+      "tex": "0.0268",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'shear modulus' (x=F*L/(L*t*G)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D1.2",
+   "set": 2,
+   "tag": "D1.2-s2",
+   "item": {
+    "variant": "D1.2",
+    "question": "An instructor uses a steel wire, a rubber cord, a close-coiled spring and a liquid in a demonstration. Assess the claims.\nI. Easier stretching makes rubber’s Young’s modulus greater than steel’s.\nII. An ideal liquid at rest cannot maintain a tangential restoring stress.\nIII. An axial pull on a close-coiled spring mainly shears the material of its wire.\nIV. A liquid’s finite bulk modulus implies a finite static shear modulus.\nWhich claims are correct?",
+    "nature": "statements",
+    "difficulty": 2,
+    "chunk_ids": [
+     "33301266-9f6a-4818-b7bc-134f2c89ad58",
+     "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+    ],
+    "figure": null,
+    "options": [
+     "I and III only",
+     "II and IV only",
+     "I, II and III only",
+     "II and III only"
+    ],
+    "answer": 4,
+    "plan": null,
+    "distractors": {
+     "1": "Easy extension corresponds to a smaller Young’s modulus, and the liquid statement II is true.",
+     "2": "A finite resistance to volume change does not imply static resistance to shear.",
+     "3": "I reverses the steel–rubber modulus comparison."
+    },
+    "explanation": [
+     "Steel has the larger Young’s modulus; an ideal static liquid has zero shear modulus but can have finite bulk modulus.",
+     "The spring’s overall extension mainly involves shear of its coiled wire.",
+     "II and III only are correct."
+    ],
+    "solution": {
+     "title": "Compare axial elasticity, helical springs and ideal-fluid rigidity",
+     "ask": "Choose the correct description.",
+     "plan": "Distinguish bulk response, wire material deformation and the stiffness of an assembly.",
+     "steps": [
+      {
+       "title": "Check the materials",
+       "lines": [
+        "Steel has the larger Young’s modulus; an ideal static liquid has zero shear modulus but can have finite bulk modulus."
+       ]
+      },
+      {
+       "title": "Check the spring mechanism",
+       "lines": [
+        "The spring’s overall extension mainly involves shear of its coiled wire.",
+        "II and III only are correct."
+       ]
+      }
+     ],
+     "mistake": "Easy extension corresponds to a smaller Young’s modulus, and the liquid statement II is true.",
+     "remember": "The deformation of an assembly need not match the local deformation of its material."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

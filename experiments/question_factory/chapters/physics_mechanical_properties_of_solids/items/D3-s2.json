@@ -1,0 +1,228 @@
+{
+ "level": "D3",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D3.1",
+   "set": 2,
+   "tag": "D3.1-s2",
+   "item": {
+    "variant": "D3.1",
+    "question": "Three calibration fluids called Amber, Blue and Clear have bulk moduli 2.0 GPa, 0.80 GPa and 1.2 GPa respectively at the test temperature. Which sequence gives increasing compressibility?",
+    "nature": "concept",
+    "difficulty": 1,
+    "chunk_ids": [
+     "068d5b98-6f32-4b4c-ab71-2f664c93aaeb",
+     "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+    ],
+    "figure": null,
+    "options": [
+     "Blue < Clear < Amber",
+     "Clear < Amber < Blue",
+     "Amber < Clear < Blue",
+     "Amber < Blue < Clear"
+    ],
+    "answer": 3,
+    "plan": null,
+    "distractors": {
+     "1": "This places the smallest bulk modulus first, reversing the order of compressibility.",
+     "2": "Amber has the largest bulk modulus and therefore must be the least compressible.",
+     "4": "Blue has the smallest modulus and must be the most compressible, after Clear."
+    },
+    "explanation": [
+     "Compressibility is $\\kappa=1/B$.",
+     "The largest modulus belongs to Amber and the smallest to Blue.",
+     "Increasing compressibility is Amber < Clear < Blue."
+    ],
+    "solution": {
+     "title": "Compare compressibilities of named samples with supplied moduli",
+     "ask": "Choose the correct description.",
+     "plan": "Rank the reciprocal of each bulk modulus.",
+     "steps": [
+      {
+       "title": "Use the definition",
+       "lines": [
+        "Compressibility is $\\kappa=1/B$."
+       ]
+      },
+      {
+       "title": "Reverse the modulus ordering",
+       "lines": [
+        "The largest modulus belongs to Amber and the smallest to Blue.",
+        "Increasing compressibility is Amber < Clear < Blue."
+       ]
+      }
+     ],
+     "mistake": "This places the smallest bulk modulus first, reversing the order of compressibility.",
+     "remember": "A large bulk modulus means low compressibility."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D3.2",
+   "set": 2,
+   "tag": "D3.2-s2",
+   "item": {
+    "variant": "D3.2",
+    "question": "A small solid pressure marker is lowered from the surface into a tank of oil of constant density 8.0 × 10² kg m⁻³. The marker has bulk modulus 4.0 × 10⁸ Pa. Take g = 10 m s⁻², keep temperature constant and use the small-compression bulk law. What depth below the surface produces a volume decrease equal to 0.12% of its surface volume?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "068d5b98-6f32-4b4c-ab71-2f664c93aaeb",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "figure": null,
+    "options": [
+     "6000 m",
+     "0.6 m",
+     "180 m",
+     "60 m"
+    ],
+    "answer": 4,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.2",
+     "subject": "physics",
+     "question": "A small solid pressure marker is lowered from the surface into a tank of oil of constant density 8.0 × 10² kg m⁻³. The marker has bulk modulus 4.0 × 10⁸ Pa. Take g = 10 m s⁻², keep temperature constant and use the small-compression bulk law. What depth below the surface produces a volume decrease equal to 0.12% of its surface volume?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "\\rho",
+       "value": "8.0e2",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "8.0 × 10² kg m⁻³"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "4.0e8",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "4.0 × 10⁸ Pa"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "value": "0.12",
+       "unit": "%",
+       "role": "given",
+       "quote": "0.12%"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "m",
+       "role": "find",
+       "quote": "What depth below the surface produces a volume decrease equal to 0.12% of its surface volume?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "rho*g*h=B*f",
+       "law": "hydrostatics and bulk law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "6000",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "0.6",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "180",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "60",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "distractors": {
+     "1": "Using a percentage as an ordinary fraction makes the required pressure and depth 100 times too large.",
+     "2": "The percent unit already supplies the factor of one hundred; applying it twice makes the depth too small.",
+     "3": "The stated decrease is a volume fraction; treating it as a linear strain and tripling it overestimates depth."
+    },
+    "explanation": [
+     "$\\Delta p=\\rho gh$; surface pressure is already included in the reference volume.",
+     "$\\Delta p=Bf$, so $h=Bf/(\\rho g)$ with $f$ expressed as a fraction.",
+     "The required value is 60 m."
+    ],
+    "solution": {
+     "title": "Depth for a specified fractional volume compression",
+     "ask": "Find the depth below the surface.",
+     "plan": "Match the extra hydrostatic pressure at depth to the pressure needed for the specified volume fraction.",
+     "steps": [
+      {
+       "title": "Measure pressure from the surface",
+       "lines": [
+        "$\\Delta p=\\rho gh$; surface pressure is already included in the reference volume."
+       ]
+      },
+      {
+       "title": "Apply bulk compression",
+       "lines": [
+        "$\\Delta p=Bf$, so $h=Bf/(\\rho g)$ with $f$ expressed as a fraction."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 60 m."
+       ]
+      }
+     ],
+     "mistake": "Using a percentage as an ordinary fraction makes the required pressure and depth 100 times too large.",
+     "remember": "A change relative to the surface volume depends on the pressure increase from the surface."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 60.0,
+      "unit": "m",
+      "tex": "60",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'hydrostatics and bulk law' (rho*g*h=B*f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

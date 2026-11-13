@@ -1,0 +1,318 @@
+{
+ "level": "E1",
+ "set": 2,
+ "model": "E",
+ "items": [
+  {
+   "variant": "E1.1",
+   "set": 2,
+   "tag": "E1.1-s2",
+   "item": {
+    "variant": "E1.1",
+    "question": "A fine tension wire in a balance is loaded quasistatically from its unloaded state. It obeys Hooke’s law, and the final force is 75 N when its extension is 0.12 cm. What elastic energy has been stored in the wire?",
+    "nature": "numerical",
+    "difficulty": 1,
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "figure": null,
+    "options": [
+     "0.09 J",
+     "0.045 J",
+     "0.0045 J",
+     "4.5 J"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E1.1",
+     "subject": "physics",
+     "question": "A fine tension wire in a balance is loaded quasistatically from its unloaded state. It obeys Hooke’s law, and the final force is 75 N when its extension is 0.12 cm. What elastic energy has been stored in the wire?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "F",
+       "symbol": "F",
+       "value": "75",
+       "unit": "N",
+       "role": "given",
+       "quote": "75 N"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "value": "0.12",
+       "unit": "cm",
+       "role": "given",
+       "quote": "0.12 cm"
+      },
+      {
+       "id": "U",
+       "symbol": "U",
+       "unit": "J",
+       "role": "find",
+       "quote": "What elastic energy has been stored in the wire?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "U",
+       "equation": "U=F*x/2",
+       "law": "elastic work"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.09",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "0.045",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "0.0045",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "4.5",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "U"
+    },
+    "distractors": {
+     "1": "The final force was not present throughout loading; its mean value was one-half of its final value.",
+     "3": "Interpreting the extension in centimetres as millimetres makes the stored energy ten times too small.",
+     "4": "Using the printed centimetre value as a distance in metres makes the work 100 times too large."
+    },
+    "explanation": [
+     "In Hookean loading from zero, the mean force is half the final force.",
+     "$U=\\tfrac12 Fx$; convert the extension in cm to metres.",
+     "The required value is 0.045 J."
+    ],
+    "solution": {
+     "title": "Stored energy from final load and extension",
+     "ask": "Find the stored elastic energy.",
+     "plan": "Find the area under the straight force–extension line from zero load.",
+     "steps": [
+      {
+       "title": "Identify the average loading force",
+       "lines": [
+        "In Hookean loading from zero, the mean force is half the final force."
+       ]
+      },
+      {
+       "title": "Calculate the elastic work",
+       "lines": [
+        "$U=\\tfrac12 Fx$; convert the extension in cm to metres."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.045 J."
+       ]
+      }
+     ],
+     "mistake": "The final force was not present throughout loading; its mean value was one-half of its final value.",
+     "remember": "Elastic work during slow Hookean loading uses the mean force."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "U": {
+      "value": 0.045,
+      "unit": "J",
+      "tex": "0.045",
+      "part": null,
+      "symbol": "U"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (U)",
+      "message": "'elastic work' (U=F*x/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E1.2",
+   "set": 2,
+   "tag": "E1.2-s2",
+   "item": {
+    "variant": "E1.2",
+    "question": "A copper take-up wire in a measuring device has unloaded length 0.80 m, area 0.18 mm² and Young’s modulus 1.1 × 10¹¹ Pa. It already has an extension of 0.20 mm. It is pulled slowly until its extension is 0.50 mm, remaining linearly elastic. What extra work is supplied during this adjustment?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "figure": null,
+    "options": [
+     "0.00148 J",
+     "0.00371 J",
+     "0.0026 J",
+     "0.00606 J"
+    ],
+    "answer": 3,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E1.2",
+     "subject": "physics",
+     "question": "A copper take-up wire in a measuring device has unloaded length 0.80 m, area 0.18 mm² and Young’s modulus 1.1 × 10¹¹ Pa. It already has an extension of 0.20 mm. It is pulled slowly until its extension is 0.50 mm, remaining linearly elastic. What extra work is supplied during this adjustment?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "0.80",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.80 m"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.18",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "0.18 mm²"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "1.1e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.1 × 10¹¹ Pa"
+      },
+      {
+       "id": "x1",
+       "symbol": "x_1",
+       "value": "0.20",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.20 mm"
+      },
+      {
+       "id": "x2",
+       "symbol": "x_2",
+       "value": "0.50",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.50 mm"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "J",
+       "role": "find",
+       "quote": "What extra work is supplied during this adjustment?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "W",
+       "equation": "W=Y*A*(x2^2-x1^2)/(2*L)",
+       "law": "change in elastic energy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.00148",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "0.00371",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "0.0026",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "0.00606",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "W"
+    },
+    "distractors": {
+     "1": "Holding the force at its initial value underestimates work because the force rises during the adjustment.",
+     "2": "Holding the force at its final value overestimates work over the adjustment.",
+     "4": "The required change is the difference of squared extensions, not the square of their sum."
+    },
+    "explanation": [
+     "$k=YA/L$, and $U(x)=kx^2/2$.",
+     "$W=\\Delta U=YA(x_2^2-x_1^2)/(2L)$.",
+     "The required value is 0.0026 J."
+    ],
+    "solution": {
+     "title": "Energy added between two nonzero extensions",
+     "ask": "Find the extra work.",
+     "plan": "Subtract the stored energy at the initial extension from that at the final extension.",
+     "steps": [
+      {
+       "title": "Use the wire stiffness",
+       "lines": [
+        "$k=YA/L$, and $U(x)=kx^2/2$."
+       ]
+      },
+      {
+       "title": "Subtract the two energy states",
+       "lines": [
+        "$W=\\Delta U=YA(x_2^2-x_1^2)/(2L)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.0026 J."
+       ]
+      }
+     ],
+     "mistake": "Holding the force at its initial value underestimates work because the force rises during the adjustment.",
+     "remember": "For an already stretched wire, work added is a difference of energies."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 0.00259875,
+      "unit": "J",
+      "tex": "0.0026",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (W)",
+      "message": "'change in elastic energy' (W=Y*A*(x2^2-x1^2)/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

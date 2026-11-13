@@ -33,3 +33,13 @@ The wire-test figure rounds long measured lengths too coarsely for this experime
 `check map` reports 0 problems. All 49 items across all 23 levels pass `check level ... all`. `figures` reports 0 questions waiting. `finalize` produces 49 items with 0 failures after shuffling.
 
 No unresolved numerical or conceptual ambiguity is known from this writing review. Independent blind solving remains for the launcher's next stage. No git command, blind pack, factory render, or export was run.
+
+## Set 2 — 2026-11-13
+
+Added 49 questions across all 23 levels, one per existing variant, preserving each form, difficulty and role. Generated and read every set-2 prompt. All 35 numerical keys were calculated and checked through wordless plans; every question has a structured solution and three distractor explanations.
+
+Unattended decisions: used new applications, materials, measurements and error paths; compared equal-volume wires using lengths rather than areas; used unequal hanger segments and unequal constrained rods; tested axial compression in the Poisson-volume question; supplied initial tension rather than extension in the slider launch. Kept all necessary linearity, boundary, mass-conservation and energy assumptions explicit. Reused existing references and figure tools; no web search or new tool was needed.
+
+All 23 `check level ... --set 2` commands pass. All 49 solution-page specifications pass. Inspected the 12 figures at 360/720 px and fixed a graph tick/caption overlap. Existing small captions in `shear_slab`/`beam_bending` and the `vertical_circle` point-label contact remain documented in `auto/set2_figure_review/REVIEW.md`. The repetition check initially counted matching-list labels as identical numerical data; the revised matching scenario includes an actual measured pillar compression.
+
+`figures` reports **0 questions waiting**; `finalize` reports **98 items, 0 fail after shuffling**. Hash comparisons confirm the map, all set-1 drafts/items and every set-1 bank question are unchanged (`auto/set2_preservation.json`). No unresolved content issue is known; independent blind solving remains. No git, blind pack, factory render or export was run.

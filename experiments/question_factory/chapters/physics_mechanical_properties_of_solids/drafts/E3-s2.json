@@ -1,0 +1,289 @@
+{
+  "items": [
+    {
+      "variant": "E3.1",
+      "question": "A 15 g slider on a frictionless horizontal guide is attached to a light brass wire whose other end is fixed. The wire has unloaded length 0.90 m, area 0.12 mm² and Young’s modulus 9.0 × 10¹⁰ Pa. A catch holds the slider at rest with the wire under an axial tension of 6.0 N. The catch is released. Assume linear elasticity, negligible wire inertia and complete conversion of elastic energy to slider kinetic energy. What speed does the slider have as the wire first reaches its unloaded length?",
+      "nature": "numerical",
+      "difficulty": 4,
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3"
+      ],
+      "figure": null,
+      "options": [
+        "0.2 m s⁻¹",
+        "0.0141 m s⁻¹",
+        "19 m s⁻¹",
+        "0.447 m s⁻¹"
+      ],
+      "answer": 4,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E3.1-s2",
+        "subject": "physics",
+        "question": "A 15 g slider on a frictionless horizontal guide is attached to a light brass wire whose other end is fixed. The wire has unloaded length 0.90 m, area 0.12 mm² and Young’s modulus 9.0 × 10¹⁰ Pa. A catch holds the slider at rest with the wire under an axial tension of 6.0 N. The catch is released. Assume linear elasticity, negligible wire inertia and complete conversion of elastic energy to slider kinetic energy. What speed does the slider have as the wire first reaches its unloaded length?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "m",
+            "symbol": "m",
+            "value": "15",
+            "unit": "g",
+            "role": "given",
+            "quote": "15 g"
+          },
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "0.90",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.90 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "0.12",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "0.12 mm²"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "9.0e10",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "9.0 × 10¹⁰ Pa"
+          },
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "6.0",
+            "unit": "N",
+            "role": "given",
+            "quote": "6.0 N"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "m",
+            "role": "intermediate"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "m s^-1",
+            "role": "find",
+            "quote": "What speed does the slider have as the wire first reaches its unloaded length?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "x=F*L/(A*Y)",
+            "law": "Young modulus"
+          },
+          {
+            "find": "v",
+            "equation": "F*x/2=m*v^2/2",
+            "law": "conservation of mechanical energy"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.2",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "b",
+            "value": "0.0141",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "c",
+            "value": "19",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "d",
+            "value": "0.447",
+            "unit": "m s^-1"
+          }
+        ],
+        "answer_for_options": "v"
+      },
+      "distractors": {
+        "1": "This is the numerical value of speed squared; a square root is still needed to obtain speed.",
+        "2": "Using the printed gram mass as kilograms makes the inertia 1000 times too large.",
+        "3": "The elastic work is one-half force times extension, not one-half force times the full natural wire length."
+      },
+      "explanation": [
+        "$x=FL/(AY)$, so $U_i=Fx/2=F^2L/(2AY)$.",
+        "$U_f=0$, so $\\tfrac12mv^2=F^2L/(2AY)$ and $v=F\\sqrt{L/(AYm)}$.",
+        "The required value is 0.447 m s⁻¹."
+      ],
+      "solution": {
+        "title": "Release of stretched wire launches a small slider",
+        "ask": "Find the slider speed.",
+        "plan": "Infer the stored energy from the initial tension and wire stiffness, then transfer that energy to the slider.",
+        "steps": [
+          {
+            "title": "Find the initial extension",
+            "lines": [
+              "$x=FL/(AY)$, so $U_i=Fx/2=F^2L/(2AY)$."
+            ]
+          },
+          {
+            "title": "Evaluate the release state",
+            "lines": [
+              "$U_f=0$, so $\\tfrac12mv^2=F^2L/(2AY)$ and $v=F\\sqrt{L/(AYm)}$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 0.447 m s⁻¹."
+            ]
+          }
+        ],
+        "mistake": "This is the numerical value of speed squared; a square root is still needed to obtain speed.",
+        "remember": "Use energy transfer for the speed reached during release, rather than static force balance."
+      }
+    },
+    {
+      "variant": "E3.2",
+      "question": "A 0.080 kg instrument package is released from rest while attached to a slack vertical elastic safety cord with its top fixed. The package falls 0.12 m before the cord becomes taut. Beyond its natural length the cord has constant stiffness 160 N m⁻¹. Take g = 10 m s⁻² and neglect air resistance and energy loss. The cord remains elastic. What maximum extension beyond its natural length occurs?",
+      "nature": "numerical",
+      "difficulty": 5,
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3"
+      ],
+      "figure": null,
+      "options": [
+        "0.04 m",
+        "0.0346 m",
+        "0.01 m",
+        "0.0271 m"
+      ],
+      "answer": 1,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E3.2-s2",
+        "subject": "physics",
+        "question": "A 0.080 kg instrument package is released from rest while attached to a slack vertical elastic safety cord with its top fixed. The package falls 0.12 m before the cord becomes taut. Beyond its natural length the cord has constant stiffness 160 N m⁻¹. Take g = 10 m s⁻² and neglect air resistance and energy loss. The cord remains elastic. What maximum extension beyond its natural length occurs?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "m",
+            "symbol": "m",
+            "value": "0.080",
+            "unit": "kg",
+            "role": "given",
+            "quote": "0.080 kg"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "value": "0.12",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.12 m"
+          },
+          {
+            "id": "k",
+            "symbol": "k",
+            "value": "160",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "160 N m⁻¹"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "m",
+            "role": "find",
+            "quote": "What maximum extension beyond its natural length occurs?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "m*g*(h+x)=k*x^2/2",
+            "law": "energy at maximum extension"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.04",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "0.0346",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "0.01",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "0.0271",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "distractors": {
+        "2": "Gravity continues doing work while the cord stretches; omitting that work underestimates the maximum extension.",
+        "3": "The sudden-load extension from zero drop height ignores the energy acquired during the initial free fall.",
+        "4": "This follows from using kx² for elastic energy instead of one-half kx² and therefore underestimates the extension."
+      },
+      "explanation": [
+        "$mg(h+x)=\\tfrac12kx^2$.",
+        "$x=\\dfrac{mg+\\sqrt{(mg)^2+2kmgh}}{k}$; take the positive root.",
+        "The required value is 0.04 m."
+      ],
+      "solution": {
+        "title": "Falling mass caught by elastic string: maximum extension",
+        "ask": "Find the maximum extension.",
+        "plan": "At the lowest point the package is instantaneously at rest; account for gravity over both the slack fall and the elastic stretch.",
+        "steps": [
+          {
+            "title": "Set the energy change",
+            "lines": [
+              "$mg(h+x)=\\tfrac12kx^2$."
+            ]
+          },
+          {
+            "title": "Choose the physical root",
+            "lines": [
+              "$x=\\dfrac{mg+\\sqrt{(mg)^2+2kmgh}}{k}$; take the positive root."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 0.04 m."
+            ]
+          }
+        ],
+        "mistake": "Gravity continues doing work while the cord stretches; omitting that work underestimates the maximum extension.",
+        "remember": "Maximum extension is a turning point with zero speed, not generally a point of force balance."
+      }
+    }
+  ]
+}

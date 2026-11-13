@@ -1,0 +1,323 @@
+{
+  "items": [
+    {
+      "variant": "B5.1",
+      "question": "A 0.12 kg test mass whirls on a light metal wire in a vertical plane. At the bottom of its path its speed is 8.0 m s⁻¹. The wire’s unloaded length is 1.25 m, its area is 0.15 mm² and its Young’s modulus is 1.1 × 10¹¹ Pa. Take g = 10 m s⁻² and use the unloaded length as the circular radius to first order in the small elastic strain. What is the wire’s extension at that instant?",
+      "nature": "numerical",
+      "difficulty": 4,
+      "chunk_ids": [
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "figure": {
+        "fig": "vertical_circle",
+        "params": {
+          "L": 1.25,
+          "v0": 8,
+          "m": 0.12,
+          "g": 10,
+          "hints": false,
+          "values": true
+        }
+      },
+      "options": [
+        "0.375 mm",
+        "1.11 mm",
+        "0.556 mm",
+        "0.0909 mm"
+      ],
+      "answer": 3,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B5.1-s2",
+        "subject": "physics",
+        "question": "A 0.12 kg test mass whirls on a light metal wire in a vertical plane. At the bottom of its path its speed is 8.0 m s⁻¹. The wire’s unloaded length is 1.25 m, its area is 0.15 mm² and its Young’s modulus is 1.1 × 10¹¹ Pa. Take g = 10 m s⁻² and use the unloaded length as the circular radius to first order in the small elastic strain. What is the wire’s extension at that instant?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "m",
+            "symbol": "m",
+            "value": "0.12",
+            "unit": "kg",
+            "role": "given",
+            "quote": "0.12 kg"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "value": "8.0",
+            "unit": "m s^-1",
+            "role": "given",
+            "quote": "8.0 m s⁻¹"
+          },
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "1.25",
+            "unit": "m",
+            "role": "given",
+            "quote": "1.25 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "0.15",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "0.15 mm²"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "1.1e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "1.1 × 10¹¹ Pa"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "unit": "N",
+            "role": "intermediate"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "the wire’s extension"
+          }
+        ],
+        "steps": [
+          {
+            "find": "T",
+            "equation": "T-m*g=m*v^2/L",
+            "law": "radial Newton second law"
+          },
+          {
+            "find": "x",
+            "equation": "x=T*L/(A*Y)",
+            "law": "Young modulus"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.375",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "1.11",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.556",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.0909",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "distractors": {
+        "1": "At the bottom, tension must exceed the weight by the required inward force; subtracting weight gives the top-point relation.",
+        "2": "The tension is the force across one section; counting the support reaction again doubles the extension.",
+        "4": "Using static weight alone omits the radial acceleration of the moving mass."
+      },
+      "explanation": [
+        "$T-mg=mv^2/L$, so $T=mg+mv^2/L$.",
+        "$x=TL/(AY)$.",
+        "The required value is 0.556 mm."
+      ],
+      "solution": {
+        "title": "Wire at bottom of vertical circle: use weight plus centripetal force",
+        "ask": "Find the wire’s extension.",
+        "plan": "Find the bottom tension from radial dynamics before applying the elastic law.",
+        "steps": [
+          {
+            "title": "Resolve forces toward the centre",
+            "lines": [
+              "$T-mg=mv^2/L$, so $T=mg+mv^2/L$."
+            ]
+          },
+          {
+            "title": "Use this tension in the wire law",
+            "lines": [
+              "$x=TL/(AY)$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 0.556 mm."
+            ]
+          }
+        ],
+        "mistake": "At the bottom, tension must exceed the weight by the required inward force; subtracting weight gives the top-point relation.",
+        "remember": "The centripetal force is the net radial force, not an extra force added to the diagram."
+      }
+    },
+    {
+      "variant": "B5.2",
+      "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
+      "nature": "numerical",
+      "difficulty": 5,
+      "chunk_ids": [
+        "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+      ],
+      "figure": null,
+      "options": [
+        "0.0506 mm",
+        "0.0281 mm",
+        "0.0637 mm",
+        "0.0731 mm"
+      ],
+      "answer": 4,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B5.2-s2",
+        "subject": "physics",
+        "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "12",
+            "unit": "m",
+            "role": "given",
+            "quote": "12 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "0.40",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "0.40 mm²"
+          },
+          {
+            "id": "rho",
+            "symbol": "\\rho",
+            "value": "7.8e3",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "7.8 × 10³ kg m⁻³"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2.0e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "0.030",
+            "unit": "kg",
+            "role": "given",
+            "quote": "0.030 kg"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "the total extension"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)",
+            "law": "integrated longitudinal strain"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.0506",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.0281",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.0637",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.0731",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "distractors": {
+        "1": "Only the wire self-weight is averaged over height; halving the bottom probe’s constant tension contribution is incorrect.",
+        "2": "This includes wire self-weight but omits the probe’s tension contribution.",
+        "3": "The wire tension varies linearly with height, so its mean is one-half of its maximum self-weight contribution, not one-third."
+      },
+      "explanation": [
+        "At height $z$ above the bottom, $T(z)=Mg+\\rho A gz$.",
+        "$x=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$.",
+        "The required value is 0.0731 mm."
+      ],
+      "solution": {
+        "title": "Uniform massive hanging wire plus bottom load: integrate varying tension",
+        "ask": "Find the total extension.",
+        "plan": "Integrate the strain from a tension that grows with the weight of wire below the section.",
+        "steps": [
+          {
+            "title": "Write the varying tension",
+            "lines": [
+              "At height $z$ above the bottom, $T(z)=Mg+\\rho A gz$."
+            ]
+          },
+          {
+            "title": "Integrate along the natural length",
+            "lines": [
+              "$x=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 0.0731 mm."
+            ]
+          }
+        ],
+        "mistake": "Only the wire self-weight is averaged over height; halving the bottom probe’s constant tension contribution is incorrect.",
+        "remember": "A bottom load contributes constant tension; the wire’s own weight contributes a linear tension profile."
+      }
+    }
+  ]
+}

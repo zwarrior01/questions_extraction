@@ -1,0 +1,549 @@
+{
+ "level": "B1",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B1.1",
+   "set": 2,
+   "tag": "B1.1-s2",
+   "item": {
+    "variant": "B1.1",
+    "question": "A copper suspension filament in an instrument has unloaded length 85 cm and metal area 0.25 mm². A steady axial force of 11 N is applied. Take its Young’s modulus as 1.1 × 10¹¹ Pa. Ignore its weight and assume linear elasticity. What extension does the filament acquire?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "figure": null,
+    "options": [
+     "3.4 × 10⁻⁴ mm",
+     "34 mm",
+     "0.34 mm",
+     "3.4 × 10⁻⁷ mm"
+    ],
+    "answer": 3,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.1",
+     "subject": "physics",
+     "question": "A copper suspension filament in an instrument has unloaded length 85 cm and metal area 0.25 mm². A steady axial force of 11 N is applied. Take its Young’s modulus as 1.1 × 10¹¹ Pa. Ignore its weight and assume linear elasticity. What extension does the filament acquire?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "85",
+       "unit": "cm",
+       "role": "given",
+       "quote": "85 cm"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.25",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "0.25 mm²"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "value": "11",
+       "unit": "N",
+       "role": "given",
+       "quote": "11 N"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "1.1e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.1 × 10¹¹ Pa"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "What extension does the filament acquire?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "x=F*L/(A*Y)",
+       "law": "Young modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.00034",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "34",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.34",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "3.4e-07",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "distractors": {
+     "1": "Converting mm² with the length factor 10⁻³ rather than the area factor 10⁻⁶ makes the section area 1000 times too large.",
+     "2": "Using 85 as a length in metres instead of converting centimetres overestimates extension by 100.",
+     "4": "Using the numerical area in mm² as an SI area grossly overestimates stiffness."
+    },
+    "explanation": [
+     "$F/A=Yx/L$.",
+     "$x=FL/(AY)$, with all inputs in SI units.",
+     "The required value is 0.34 mm."
+    ],
+    "solution": {
+     "title": "Extension from tensile force, length, area and modulus",
+     "ask": "Find the extension.",
+     "plan": "Relate tensile stress to strain using the unloaded length.",
+     "steps": [
+      {
+       "title": "Write the longitudinal law",
+       "lines": [
+        "$F/A=Yx/L$."
+       ]
+      },
+      {
+       "title": "Isolate the extension",
+       "lines": [
+        "$x=FL/(AY)$, with all inputs in SI units."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.34 mm."
+       ]
+      }
+     ],
+     "mistake": "Converting mm² with the length factor 10⁻³ rather than the area factor 10⁻⁶ makes the section area 1000 times too large.",
+     "remember": "The original length belongs in the numerator of the extension formula."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.34,
+      "unit": "mm",
+      "tex": "0.34",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'Young modulus' (x=F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B1.2",
+   "set": 2,
+   "tag": "B1.2-s2",
+   "item": {
+    "variant": "B1.2",
+    "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "figure": {
+     "fig": "wire_load_tests",
+     "params": {
+      "tests": [
+       {
+        "F": 9,
+        "length": 1.2504
+       },
+       {
+        "F": 22.5,
+        "length": 1.251
+       }
+      ],
+      "name": "Alloy wire",
+      "values": false
+     }
+    },
+    "options": [
+     "6.25 × 10¹⁰ Pa",
+     "5.62 × 10¹⁰ Pa",
+     "4.02 × 10¹⁰ Pa",
+     "9.38 × 10¹⁰ Pa"
+    ],
+    "answer": 4,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.2",
+     "subject": "physics",
+     "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "1.25",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.25 m"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.30",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "0.30 mm²"
+      },
+      {
+       "id": "l1",
+       "symbol": "\\ell_1",
+       "value": "1.2504",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.2504 m"
+      },
+      {
+       "id": "l2",
+       "symbol": "\\ell_2",
+       "value": "1.2510",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.2510 m"
+      },
+      {
+       "id": "F1",
+       "symbol": "W_1",
+       "value": "9.0",
+       "unit": "N",
+       "role": "given",
+       "quote": "9.0 N"
+      },
+      {
+       "id": "F2",
+       "symbol": "W_2",
+       "value": "22.5",
+       "unit": "N",
+       "role": "given",
+       "quote": "22.5 N"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "What Young’s modulus follows from the change between the two trials?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Y",
+       "equation": "F2-F1=Y*A*(l2-l1)/L",
+       "law": "incremental Hooke law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "62500000000",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "56200000000",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "40200000000",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "93800000000",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "Y"
+    },
+    "distractors": {
+     "1": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
+     "2": "The length difference between trials must accompany the load difference; the larger trial’s total extension is a different change.",
+     "3": "Adding the two extensions incorrectly replaces their difference in the incremental test."
+    },
+    "explanation": [
+     "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$.",
+     "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$.",
+     "The required value is 9.38 × 10¹⁰ Pa."
+    ],
+    "solution": {
+     "title": "Infer modulus from two separate load-length tests",
+     "ask": "Find the Young’s modulus.",
+     "plan": "Subtract the two load–length equations so the natural-length offset cancels.",
+     "steps": [
+      {
+       "title": "Take corresponding differences",
+       "lines": [
+        "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$."
+       ]
+      },
+      {
+       "title": "Infer the material modulus",
+       "lines": [
+        "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 9.38 × 10¹⁰ Pa."
+       ]
+      }
+     ],
+     "mistake": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
+     "remember": "Use matching load and length differences from separate trials."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 93750000000.0,
+      "unit": "Pa",
+      "tex": "9.38\\times10^{10}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'incremental Hooke law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B1.3",
+   "set": 2,
+   "tag": "B1.3-s2",
+   "item": {
+    "variant": "B1.3",
+    "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+    "nature": "numerical",
+    "difficulty": 4,
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "figure": null,
+    "options": [
+     "0.036",
+     "0.0286",
+     "0.026",
+     "0.03"
+    ],
+    "answer": 1,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.3",
+     "subject": "physics",
+     "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r1",
+       "symbol": "r_1",
+       "value": "1.120",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.120 mm"
+      },
+      {
+       "id": "r2",
+       "symbol": "r_2",
+       "value": "1.920",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.920 mm"
+      },
+      {
+       "id": "dr",
+       "symbol": "\\delta r",
+       "value": "0.0040",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.0040 mm"
+      },
+      {
+       "id": "aF",
+       "symbol": "\\delta F/F",
+       "value": "0.015",
+       "unit": "",
+       "role": "given",
+       "quote": "0.015"
+      },
+      {
+       "id": "aL",
+       "symbol": "\\delta L/L",
+       "value": "0.0030",
+       "unit": "",
+       "role": "given",
+       "quote": "0.0030"
+      },
+      {
+       "id": "ad",
+       "symbol": "\\delta d/d",
+       "value": "0.0040",
+       "unit": "",
+       "role": "given",
+       "quote": "0.0040"
+      },
+      {
+       "id": "ax",
+       "symbol": "\\delta x/x",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "aY",
+       "symbol": "\\delta Y/Y",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ax",
+       "equation": "ax=2*dr/(r2-r1)",
+       "law": "uncertainty in a difference"
+      },
+      {
+       "find": "aY",
+       "equation": "aY=aF+aL+2*ad+ax",
+       "law": "worst-case fractional uncertainty"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.036",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.0286",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.026",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.03",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "aY"
+    },
+    "distractors": {
+     "2": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
+     "3": "Ignoring the two microscope uncertainties leaves out the extension error.",
+     "4": "A squared diameter doubles its fractional contribution; it does not halve it."
+    },
+    "explanation": [
+     "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$.",
+     "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$.",
+     "The required value is 0.036."
+    ],
+    "solution": {
+     "title": "Young modulus uncertainty from two extension-gauge readings",
+     "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
+     "plan": "Find the uncertainty of the difference of microscope readings, then add the fractional contributions in the modulus formula.",
+     "steps": [
+      {
+       "title": "Propagate the measured difference",
+       "lines": [
+        "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$."
+       ]
+      },
+      {
+       "title": "Propagate the modulus",
+       "lines": [
+        "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.036."
+       ]
+      }
+     ],
+     "mistake": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
+     "remember": "Offsets cancel in a difference, but independent worst-case absolute errors add."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "aY": {
+      "value": 0.036,
+      "unit": "",
+      "tex": "0.036",
+      "part": null,
+      "symbol": "\\delta Y/Y"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ax)",
+      "message": "'uncertainty in a difference' (ax=2*dr/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (aY)",
+      "message": "'worst-case fractional uncertainty' (aY=aF+aL+2*ad+ax) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -1,0 +1,248 @@
+{
+  "items": [
+    {
+      "variant": "D4.1",
+      "question": "An aluminium tension-test coupon has a circular gauge section of initial diameter 3.0 mm and Poisson’s ratio 0.33. Its measured longitudinal strain under a small axial load is 6.0 × 10⁻⁴. What decrease in diameter is expected in the linear elastic range?",
+      "nature": "numerical",
+      "difficulty": 2,
+      "chunk_ids": [
+        "2554abc6-2763-4532-a5d4-233c0f358c36"
+      ],
+      "figure": null,
+      "options": [
+        "0.0018 mm",
+        "1.96 × 10⁻⁴ mm",
+        "0.594 mm",
+        "5.94 × 10⁻⁴ mm"
+      ],
+      "answer": 4,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D4.1-s2",
+        "subject": "physics",
+        "question": "An aluminium tension-test coupon has a circular gauge section of initial diameter 3.0 mm and Poisson’s ratio 0.33. Its measured longitudinal strain under a small axial load is 6.0 × 10⁻⁴. What decrease in diameter is expected in the linear elastic range?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "3.0",
+            "unit": "mm",
+            "role": "given",
+            "quote": "3.0 mm"
+          },
+          {
+            "id": "nu",
+            "symbol": "\\nu",
+            "value": "0.33",
+            "unit": "",
+            "role": "given",
+            "quote": "0.33"
+          },
+          {
+            "id": "e",
+            "symbol": "\\epsilon",
+            "value": "6.0e-4",
+            "unit": "",
+            "role": "given",
+            "quote": "6.0 × 10⁻⁴"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What decrease in diameter is expected in the linear elastic range?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "x=nu*e*d",
+            "law": "Poisson ratio"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.0018",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.000196",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.594",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.000594",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "distractors": {
+        "1": "Using the longitudinal strain as the transverse strain omits Poisson’s ratio.",
+        "2": "Poisson’s ratio relates the two strains once; squaring it applies the contraction factor twice.",
+        "3": "Converting the computed metre change to millimetres twice overstates the contraction by 1000."
+      },
+      "explanation": [
+        "$|\\epsilon_{\\perp}|=\\nu\\epsilon_{\\parallel}$.",
+        "$|\\Delta d|=d\\nu\\epsilon_{\\parallel}$.",
+        "The required value is 5.94 × 10⁻⁴ mm."
+      ],
+      "solution": {
+        "title": "Lateral contraction from longitudinal strain and Poisson ratio",
+        "ask": "Find the decrease in diameter.",
+        "plan": "Use Poisson’s ratio to find the magnitude of transverse strain, then multiply by the initial diameter.",
+        "steps": [
+          {
+            "title": "Relate the strain magnitudes",
+            "lines": [
+              "$|\\epsilon_{\\perp}|=\\nu\\epsilon_{\\parallel}$."
+            ]
+          },
+          {
+            "title": "Recover the diameter change",
+            "lines": [
+              "$|\\Delta d|=d\\nu\\epsilon_{\\parallel}$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 5.94 × 10⁻⁴ mm."
+            ]
+          }
+        ],
+        "mistake": "Using the longitudinal strain as the transverse strain omits Poisson’s ratio.",
+        "remember": "Poisson’s ratio is a strain ratio, so a diameter is still needed for a dimensional contraction."
+      }
+    },
+    {
+      "variant": "D4.2",
+      "question": "A short aluminium rod is compressed axially between smooth platens. Its longitudinal shortening strain has magnitude 9.0 × 10⁻⁴, and its Poisson’s ratio is 0.33. The curved side is free. Neglect products of strains. What is the magnitude of the fractional decrease in the rod’s volume?",
+      "nature": "numerical",
+      "difficulty": 4,
+      "chunk_ids": [
+        "2554abc6-2763-4532-a5d4-233c0f358c36"
+      ],
+      "figure": null,
+      "options": [
+        "3.06 × 10⁻⁴",
+        "0.00149",
+        "5.94 × 10⁻⁴",
+        "2.97 × 10⁻⁴"
+      ],
+      "answer": 1,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D4.2-s2",
+        "subject": "physics",
+        "question": "A short aluminium rod is compressed axially between smooth platens. Its longitudinal shortening strain has magnitude 9.0 × 10⁻⁴, and its Poisson’s ratio is 0.33. The curved side is free. Neglect products of strains. What is the magnitude of the fractional decrease in the rod’s volume?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "e",
+            "symbol": "|\\epsilon_z|",
+            "value": "9.0e-4",
+            "unit": "",
+            "role": "given",
+            "quote": "9.0 × 10⁻⁴"
+          },
+          {
+            "id": "nu",
+            "symbol": "\\nu",
+            "value": "0.33",
+            "unit": "",
+            "role": "given",
+            "quote": "0.33"
+          },
+          {
+            "id": "f",
+            "symbol": "f",
+            "unit": "",
+            "role": "find",
+            "quote": "What is the magnitude of the fractional decrease in the rod’s volume?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "f",
+            "equation": "f=e*(1-2*nu)",
+            "law": "first-order volume strain"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.000306",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.00149",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "0.000594",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.000297",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "f"
+      },
+      "distractors": {
+        "2": "Axial compression produces lateral expansion; the lateral strains oppose the volume decrease rather than reinforcing it.",
+        "3": "This counts the lateral area increase alone and omits axial shortening.",
+        "4": "A single lateral strain is not the sum of all three signed normal strains."
+      },
+      "explanation": [
+        "$\\epsilon_z=-e$, while $\\epsilon_x=\\epsilon_y=\\nu e$.",
+        "$\\Delta V/V=\\epsilon_x+\\epsilon_y+\\epsilon_z=-e(1-2\\nu)$.",
+        "The decrease has magnitude e(1 − 2ν).",
+        "The required value is 3.06 × 10⁻⁴."
+      ],
+      "solution": {
+        "title": "Small volume strain from longitudinal and two lateral strains",
+        "ask": "Find the fractional decrease in volume.",
+        "plan": "Add the negative axial strain and the two positive transverse strains, then take the magnitude.",
+        "steps": [
+          {
+            "title": "Assign the strain signs",
+            "lines": [
+              "$\\epsilon_z=-e$, while $\\epsilon_x=\\epsilon_y=\\nu e$."
+            ]
+          },
+          {
+            "title": "Add the three first-order contributions",
+            "lines": [
+              "$\\Delta V/V=\\epsilon_x+\\epsilon_y+\\epsilon_z=-e(1-2\\nu)$.",
+              "The decrease has magnitude e(1 − 2ν)."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 3.06 × 10⁻⁴."
+            ]
+          }
+        ],
+        "mistake": "Axial compression produces lateral expansion; the lateral strains oppose the volume decrease rather than reinforcing it.",
+        "remember": "To first order, volume strain is the sum of three signed perpendicular strains."
+      }
+    }
+  ]
+}

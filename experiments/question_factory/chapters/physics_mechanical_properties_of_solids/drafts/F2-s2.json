@@ -1,0 +1,193 @@
+{
+  "items": [
+    {
+      "variant": "F2.1",
+      "question": "A model footbridge uses a rectangular beam supported at its ends with a load at midspan. A revised beam uses the same material and central load, but its span is 1.2 times, breadth 0.80 times and vertical depth 1.5 times the original values. Work in the small-bending regime and neglect beam weight and instability. What is the revised midspan sag divided by the original sag?",
+      "nature": "numerical",
+      "difficulty": 3,
+      "chunk_ids": [
+        "0cc593d3-1f06-4e3c-bd67-2370b08c1e17",
+        "ec7c97fd-7213-43f3-b11b-672b083976ed"
+      ],
+      "figure": {
+        "fig": "beam_bending",
+        "params": {
+          "W": 300,
+          "l": 1,
+          "b": 0.04,
+          "d": 0.06,
+          "Y": 200,
+          "values": false
+        }
+      },
+      "options": [
+        "0.41",
+        "1",
+        "1.56",
+        "0.64"
+      ],
+      "answer": 4,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F2.1-s2",
+        "subject": "physics",
+        "question": "A model footbridge uses a rectangular beam supported at its ends with a load at midspan. A revised beam uses the same material and central load, but its span is 1.2 times, breadth 0.80 times and vertical depth 1.5 times the original values. Work in the small-bending regime and neglect beam weight and instability. What is the revised midspan sag divided by the original sag?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "lr",
+            "symbol": "l_2/l_1",
+            "value": "1.2",
+            "unit": "",
+            "role": "given",
+            "quote": "1.2"
+          },
+          {
+            "id": "br",
+            "symbol": "b_2/b_1",
+            "value": "0.80",
+            "unit": "",
+            "role": "given",
+            "quote": "0.80"
+          },
+          {
+            "id": "dr",
+            "symbol": "d_2/d_1",
+            "value": "1.5",
+            "unit": "",
+            "role": "given",
+            "quote": "1.5"
+          },
+          {
+            "id": "q",
+            "symbol": "\\delta_2/\\delta_1",
+            "unit": "",
+            "role": "find",
+            "quote": "What is the revised midspan sag divided by the original sag?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "q",
+            "equation": "q=lr^3/(br*dr^3)",
+            "law": "beam-bending scaling"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.41",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1.56",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.64",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "q"
+      },
+      "distractors": {
+        "1": "Breadth reduces sag when increased; multiplying by its ratio reverses that dependence.",
+        "2": "The breadth enters to the first power, not the third power.",
+        "3": "This reverses the requested ratio of revised sag to original sag."
+      },
+      "explanation": [
+        "$\\delta=Wl^3/(4bd^3Y)$.",
+        "$\\delta_2/\\delta_1=(l_2/l_1)^3/[(b_2/b_1)(d_2/d_1)^3]$.",
+        "The required value is 0.64."
+      ],
+      "solution": {
+        "title": "Beam sag ratio after changing span, breadth and depth",
+        "ask": "Find the revised-to-original sag ratio.",
+        "plan": "Take a ratio of the sag law and cancel the unchanged material modulus and load.",
+        "steps": [
+          {
+            "title": "Use the beam relation",
+            "lines": [
+              "$\\delta=Wl^3/(4bd^3Y)$."
+            ]
+          },
+          {
+            "title": "Keep each geometric power",
+            "lines": [
+              "$\\delta_2/\\delta_1=(l_2/l_1)^3/[(b_2/b_1)(d_2/d_1)^3]$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 0.64."
+            ]
+          }
+        ],
+        "mistake": "Breadth reduces sag when increased; multiplying by its ratio reverses that dependence.",
+        "remember": "Span and vertical depth enter cubically; breadth enters linearly."
+      }
+    },
+    {
+      "variant": "F2.2",
+      "question": "A designer reviews a bridge beam and its supporting pillars. Judge the proposals using the textbook discussion.\nI. Replacing a solid rectangle by a suitable I-section can save material while retaining useful depth and load-bearing flanges.\nII. Raising a beam’s depth without considering sideways instability is always a safe design rule.\nIII. Pillars with suitably distributed ends may carry more load than comparable pillars with rounded ends.\nIV. The bending sag formula alone is sufficient to certify every beam against buckling.\nWhich proposals are correct?",
+      "nature": "statements",
+      "difficulty": 2,
+      "chunk_ids": [
+        "0cc593d3-1f06-4e3c-bd67-2370b08c1e17",
+        "76802d46-8e8c-41d9-b421-b70458a0b33d",
+        "bdcf3954-d158-4543-acc3-f09343f23c0c",
+        "ec7c97fd-7213-43f3-b11b-672b083976ed"
+      ],
+      "figure": null,
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and IV only",
+        "I, III and IV only"
+      ],
+      "answer": 1,
+      "plan": null,
+      "distractors": {
+        "2": "A deep thin beam can buckle; increasing depth does not remove the need to assess instability.",
+        "3": "II and IV both ignore the separate possibility of instability.",
+        "4": "The sag relation describes bending under its assumptions and is not a general buckling test."
+      },
+      "explanation": [
+        "I is supported by material-efficient I-section design, and III by the distributed-end pillar comparison.",
+        "A beam may buckle even if its calculated vertical sag is small, so II and IV are false.",
+        "I and III only are correct."
+      ],
+      "solution": {
+        "title": "I-section and column end distribution in engineering design",
+        "ask": "Choose the correct description.",
+        "plan": "Distinguish reduced bending from stability and compare the proposed structural shapes.",
+        "steps": [
+          {
+            "title": "Assess the useful shapes",
+            "lines": [
+              "I is supported by material-efficient I-section design, and III by the distributed-end pillar comparison."
+            ]
+          },
+          {
+            "title": "Reject unconditional stability claims",
+            "lines": [
+              "A beam may buckle even if its calculated vertical sag is small, so II and IV are false.",
+              "I and III only are correct."
+            ]
+          }
+        ],
+        "mistake": "A deep thin beam can buckle; increasing depth does not remove the need to assess instability.",
+        "remember": "Reducing sag and preventing instability are separate design requirements."
+      }
+    }
+  ]
+}

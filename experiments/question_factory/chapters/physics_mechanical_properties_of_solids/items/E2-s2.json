@@ -1,0 +1,294 @@
+{
+ "level": "E2",
+ "set": 2,
+ "model": "E",
+ "items": [
+  {
+   "variant": "E2.1",
+   "set": 2,
+   "tag": "E2.1-s2",
+   "item": {
+    "variant": "E2.1",
+    "question": "An aluminium tie is held at a small longitudinal strain of 3.0 × 10⁻⁴. Its Young’s modulus is 7.0 × 10¹⁰ Pa, and the response is Hookean. What is the stored elastic energy per unit initial volume?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "figure": null,
+    "options": [
+     "28400 J m⁻³",
+     "0.00315 J m⁻³",
+     "3150 J m⁻³",
+     "6300 J m⁻³"
+    ],
+    "answer": 3,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.1",
+     "subject": "physics",
+     "question": "An aluminium tie is held at a small longitudinal strain of 3.0 × 10⁻⁴. Its Young’s modulus is 7.0 × 10¹⁰ Pa, and the response is Hookean. What is the stored elastic energy per unit initial volume?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "e",
+       "symbol": "\\epsilon",
+       "value": "3.0e-4",
+       "unit": "",
+       "role": "given",
+       "quote": "3.0 × 10⁻⁴"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "7.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "7.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "u",
+       "symbol": "u",
+       "unit": "J m^-3",
+       "role": "find",
+       "quote": "What is the stored elastic energy per unit initial volume?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "u",
+       "equation": "u=Y*e^2/2",
+       "law": "elastic energy density"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "28400",
+       "unit": "J m^-3"
+      },
+      {
+       "label": "b",
+       "value": "0.00315",
+       "unit": "J m^-3"
+      },
+      {
+       "label": "c",
+       "value": "3150",
+       "unit": "J m^-3"
+      },
+      {
+       "label": "d",
+       "value": "6300",
+       "unit": "J m^-3"
+      }
+     ],
+     "answer_for_options": "u"
+    },
+    "distractors": {
+     "1": "The strain in the uniaxial energy formula is the longitudinal strain; replacing it by three times that value and squaring overcounts energy.",
+     "2": "Converting the modulus to MPa and then treating that numerical value as Pa makes it one million times too small.",
+     "4": "Omitting the factor one-half ignores the force increase from zero during loading."
+    },
+    "explanation": [
+     "$\\sigma=Y\\epsilon$.",
+     "$u=\\tfrac12\\sigma\\epsilon=\\tfrac12Y\\epsilon^2$.",
+     "The required value is 3150 J m⁻³."
+    ],
+    "solution": {
+     "title": "Energy density from strain and modulus",
+     "ask": "Find the elastic energy per unit initial volume.",
+     "plan": "Use the triangular area under the linear stress–strain line.",
+     "steps": [
+      {
+       "title": "Relate stress and strain",
+       "lines": [
+        "$\\sigma=Y\\epsilon$."
+       ]
+      },
+      {
+       "title": "Find the energy per volume",
+       "lines": [
+        "$u=\\tfrac12\\sigma\\epsilon=\\tfrac12Y\\epsilon^2$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 3150 J m⁻³."
+       ]
+      }
+     ],
+     "mistake": "The strain in the uniaxial energy formula is the longitudinal strain; replacing it by three times that value and squaring overcounts energy.",
+     "remember": "The area under a stress–strain loading curve is energy per unit volume."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "u": {
+      "value": 3150.0,
+      "unit": "J m^-3",
+      "tex": "3150",
+      "part": null,
+      "symbol": "u"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (u)",
+      "message": "'elastic energy density' (u=Y*e^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E2.2",
+   "set": 2,
+   "tag": "E2.2-s2",
+   "item": {
+    "variant": "E2.2",
+    "question": "Two light metal fibres in a force sensor are made from the same material. Fibre H has diameter 0.40 mm and fibre J has diameter 0.70 mm. Equal axial forces are applied, with both fibres in the linear range. What is the stored elastic energy per unit volume in H divided by that in J?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "figure": null,
+    "options": [
+     "3.06",
+     "0.107",
+     "88",
+     "9.38"
+    ],
+    "answer": 4,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.2",
+     "subject": "physics",
+     "question": "Two light metal fibres in a force sensor are made from the same material. Fibre H has diameter 0.40 mm and fibre J has diameter 0.70 mm. Equal axial forces are applied, with both fibres in the linear range. What is the stored elastic energy per unit volume in H divided by that in J?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "d1",
+       "symbol": "d_H",
+       "value": "0.40",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.40 mm"
+      },
+      {
+       "id": "d2",
+       "symbol": "d_J",
+       "value": "0.70",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.70 mm"
+      },
+      {
+       "id": "q",
+       "symbol": "u_H/u_J",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the stored elastic energy per unit volume in H divided by that in J?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "q",
+       "equation": "q=(d2/d1)^4",
+       "law": "energy-density scaling"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.06",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.107",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "88",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "9.38",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "q"
+    },
+    "distractors": {
+     "1": "This is the stress ratio; energy density at fixed modulus is proportional to stress squared.",
+     "2": "The thinner fibre has greater stress at equal force, so it has greater energy density, not smaller.",
+     "3": "Squaring the diameter factor twice after forming the fourth-power dependence overcounts the area effect."
+    },
+    "explanation": [
+     "$u=\\sigma^2/(2Y)$ and $\\sigma=F/A$.",
+     "$u_H/u_J=(A_J/A_H)^2=(d_J/d_H)^4$.",
+     "The required value is 9.38."
+    ],
+    "solution": {
+     "title": "Energy-density ratio under equal forces with unequal diameters",
+     "ask": "Find the energy-density ratio.",
+     "plan": "Use energy density proportional to stress squared and stress inversely proportional to area.",
+     "steps": [
+      {
+       "title": "Cancel the common material modulus",
+       "lines": [
+        "$u=\\sigma^2/(2Y)$ and $\\sigma=F/A$."
+       ]
+      },
+      {
+       "title": "Apply the diameter dependence",
+       "lines": [
+        "$u_H/u_J=(A_J/A_H)^2=(d_J/d_H)^4$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 9.38."
+       ]
+      }
+     ],
+     "mistake": "This is the stress ratio; energy density at fixed modulus is proportional to stress squared.",
+     "remember": "At equal force and modulus, elastic energy density varies as diameter to the power −4."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 9.37890625,
+      "unit": "",
+      "tex": "9.38",
+      "part": null,
+      "symbol": "u_H/u_J"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'energy-density scaling' (q=(d2/d1)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

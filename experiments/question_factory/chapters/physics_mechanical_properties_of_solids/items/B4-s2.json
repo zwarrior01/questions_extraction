@@ -1,0 +1,404 @@
+{
+ "level": "B4",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B4.1",
+   "set": 2,
+   "tag": "B4.1-s2",
+   "item": {
+    "variant": "B4.1",
+    "question": "A straight brass spacer is installed without stress between two immovable abutments. It has area 0.75 cm², Young’s modulus 9.0 × 10¹⁰ Pa and linear expansion coefficient 1.9 × 10⁻⁵ K⁻¹. Its temperature is raised by 40 K. A guide prevents buckling while permitting axial stress, and linear elasticity holds. What compressive force develops in the spacer?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "figure": {
+     "fig": "rods_between_plates",
+     "params": {
+      "arrangement": "series",
+      "rods": [
+       {
+        "name": "Brass",
+        "Y": 90,
+        "A_cm2": 0.75,
+        "L": 1,
+        "alpha": 1.9e-05
+       }
+      ],
+      "dT": 40,
+      "values": false
+     }
+    },
+    "options": [
+     "0 N",
+     "5130 N",
+     "15400 N",
+     "128 N"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B4.1",
+     "subject": "physics",
+     "question": "A straight brass spacer is installed without stress between two immovable abutments. It has area 0.75 cm², Young’s modulus 9.0 × 10¹⁰ Pa and linear expansion coefficient 1.9 × 10⁻⁵ K⁻¹. Its temperature is raised by 40 K. A guide prevents buckling while permitting axial stress, and linear elasticity holds. What compressive force develops in the spacer?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.75",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "0.75 cm²"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "9.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "9.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "alpha",
+       "symbol": "\\alpha",
+       "value": "1.9e-5",
+       "unit": "K^-1",
+       "role": "given",
+       "quote": "1.9 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "dT",
+       "symbol": "\\Delta T",
+       "value": "40",
+       "unit": "K",
+       "role": "given",
+       "quote": "40 K"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "What compressive force develops in the spacer?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F=Y*A*alpha*dT",
+       "law": "prevented thermal expansion"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "5130",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "15400",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "128",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "distractors": {
+     "1": "Fixed ends prevent the length change by developing stress; they do not eliminate the tendency to expand.",
+     "3": "The supplied coefficient is linear; tripling it uses the volume expansion coefficient in an axial constraint.",
+     "4": "Using only the coefficient for one kelvin ignores the full stated temperature rise."
+    },
+    "explanation": [
+     "$\\alpha\\Delta T-F/(AY)=0$.",
+     "$F=AY\\alpha\\Delta T$.",
+     "The required value is 5130 N."
+    ],
+    "solution": {
+     "title": "Heated straight rod with expansion prevented: compressive force",
+     "ask": "Find the compressive force.",
+     "plan": "Balance the free thermal strain by an equal compressive elastic strain.",
+     "steps": [
+      {
+       "title": "Impose the fixed-length condition",
+       "lines": [
+        "$\\alpha\\Delta T-F/(AY)=0$."
+       ]
+      },
+      {
+       "title": "Find the reaction magnitude",
+       "lines": [
+        "$F=AY\\alpha\\Delta T$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 5130 N."
+       ]
+      }
+     ],
+     "mistake": "Fixed ends prevent the length change by developing stress; they do not eliminate the tendency to expand.",
+     "remember": "Prevented linear thermal expansion gives compressive stress YαΔT."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 5130.0,
+      "unit": "N",
+      "tex": "5130",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'prevented thermal expansion' (F=Y*A*alpha*dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B4.2",
+   "set": 2,
+   "tag": "B4.2-s2",
+   "item": {
+    "variant": "B4.2",
+    "question": "A precision brace consists of rods R and S joined end to end between fixed walls, initially fitting without stress. R has length 0.40 m, area 1.0 cm², Young’s modulus 2.0 × 10¹¹ Pa and linear expansion coefficient 1.2 × 10⁻⁵ K⁻¹. S has length 0.80 m, area 2.0 cm², Young’s modulus 7.0 × 10¹⁰ Pa and coefficient 2.4 × 10⁻⁵ K⁻¹. Both are warmed by 25 K. The joint may move, the walls do not, buckling is suppressed and elasticity is linear. What is the common compressive force?",
+    "nature": "numerical",
+    "difficulty": 5,
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+    ],
+    "figure": {
+     "fig": "rods_between_plates",
+     "params": {
+      "arrangement": "series",
+      "rods": [
+       {
+        "name": "R",
+        "Y": 200,
+        "A_cm2": 1,
+        "L": 0.4,
+        "alpha": 1.2e-05
+       },
+       {
+        "name": "S",
+        "Y": 70,
+        "A_cm2": 2,
+        "L": 0.8,
+        "alpha": 2.4e-05
+       }
+      ],
+      "dT": 25
+     }
+    },
+    "options": [
+     "30000 N",
+     "10500 N",
+     "7780 N",
+     "1560 N"
+    ],
+    "answer": 3,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B4.2",
+     "subject": "physics",
+     "question": "A precision brace consists of rods R and S joined end to end between fixed walls, initially fitting without stress. R has length 0.40 m, area 1.0 cm², Young’s modulus 2.0 × 10¹¹ Pa and linear expansion coefficient 1.2 × 10⁻⁵ K⁻¹. S has length 0.80 m, area 2.0 cm², Young’s modulus 7.0 × 10¹⁰ Pa and coefficient 2.4 × 10⁻⁵ K⁻¹. Both are warmed by 25 K. The joint may move, the walls do not, buckling is suppressed and elasticity is linear. What is the common compressive force?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L1",
+       "symbol": "L_R",
+       "value": "0.40",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.40 m"
+      },
+      {
+       "id": "A1",
+       "symbol": "A_R",
+       "value": "1.0",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "1.0 cm²"
+      },
+      {
+       "id": "Y1",
+       "symbol": "Y_R",
+       "value": "2.0e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "a1",
+       "symbol": "\\alpha_R",
+       "value": "1.2e-5",
+       "unit": "K^-1",
+       "role": "given",
+       "quote": "1.2 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_S",
+       "value": "0.80",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.80 m"
+      },
+      {
+       "id": "A2",
+       "symbol": "A_S",
+       "value": "2.0",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "2.0 cm²"
+      },
+      {
+       "id": "Y2",
+       "symbol": "Y_S",
+       "value": "7.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "7.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "a2",
+       "symbol": "\\alpha_S",
+       "value": "2.4e-5",
+       "unit": "K^-1",
+       "role": "given",
+       "quote": "2.4 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "dT",
+       "symbol": "\\Delta T",
+       "value": "25",
+       "unit": "K",
+       "role": "given",
+       "quote": "25 K"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "the common compressive force"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F*(L1/(A1*Y1)+L2/(A2*Y2))=dT*(a1*L1+a2*L2)",
+       "law": "thermal compatibility"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "30000",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "10500",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "7780",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "1560",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "distractors": {
+     "1": "Both rods shorten elastically; omitting the compliance of S makes the predicted force too large.",
+     "2": "Ignoring the elastic shortening of R underestimates total compliance.",
+     "4": "The free thermal expansion of S also has to be cancelled; leaving it out underestimates the force."
+    },
+    "explanation": [
+     "The movable joint transmits a common force; the individual length changes need not vanish.",
+     "$F\\left(\\dfrac{L_R}{A_RY_R}+\\dfrac{L_S}{A_SY_S}\\right)=\\Delta T(\\alpha_R L_R+\\alpha_S L_S)$.",
+     "The required value is 7780 N."
+    ],
+    "solution": {
+     "title": "Two heated series rods between walls: common force from zero total extension",
+     "ask": "Find the common compressive force.",
+     "plan": "Equate the sum of free thermal expansions to the sum of elastic shortenings under the same force.",
+     "steps": [
+      {
+       "title": "Use series equilibrium",
+       "lines": [
+        "The movable joint transmits a common force; the individual length changes need not vanish."
+       ]
+      },
+      {
+       "title": "Impose zero net length change",
+       "lines": [
+        "$F\\left(\\dfrac{L_R}{A_RY_R}+\\dfrac{L_S}{A_SY_S}\\right)=\\Delta T(\\alpha_R L_R+\\alpha_S L_S)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 7780 N."
+       ]
+      }
+     ],
+     "mistake": "Both rods shorten elastically; omitting the compliance of S makes the predicted force too large.",
+     "remember": "Fixed walls constrain total length, while a free internal joint can move."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 7777.777777777777,
+      "unit": "N",
+      "tex": "7.78\\times10^{3}",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'thermal compatibility' (F*(L1/(A1*Y1)+L2/(A2*Y2))=dT*(a1*L1+a2*L2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

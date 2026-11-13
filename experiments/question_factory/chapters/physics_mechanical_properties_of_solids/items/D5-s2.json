@@ -1,0 +1,304 @@
+{
+ "level": "D5",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D5.1",
+   "set": 2,
+   "tag": "D5.1-s2",
+   "item": {
+    "variant": "D5.1",
+    "question": "A solid calibration pellet initially occupies 80 cm³. Increasing the surrounding liquid pressure uniformly by 12 MPa reduces its volume by 0.016 cm³ at fixed temperature. Assuming small elastic compression, what bulk modulus is inferred?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "figure": null,
+    "options": [
+     "6 × 10¹⁰ Pa",
+     "2400 Pa",
+     "1.8 × 10¹¹ Pa",
+     "2 × 10¹⁰ Pa"
+    ],
+    "answer": 1,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D5.1",
+     "subject": "physics",
+     "question": "A solid calibration pellet initially occupies 80 cm³. Increasing the surrounding liquid pressure uniformly by 12 MPa reduces its volume by 0.016 cm³ at fixed temperature. Assuming small elastic compression, what bulk modulus is inferred?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "V",
+       "symbol": "V",
+       "value": "80",
+       "unit": "cm^3",
+       "role": "given",
+       "quote": "80 cm³"
+      },
+      {
+       "id": "p",
+       "symbol": "\\Delta p",
+       "value": "12",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "12 MPa"
+      },
+      {
+       "id": "v",
+       "symbol": "|\\Delta V|",
+       "value": "0.016",
+       "unit": "cm^3",
+       "role": "given",
+       "quote": "0.016 cm³"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "what bulk modulus is inferred?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "B",
+       "equation": "B=p*V/v",
+       "law": "bulk modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "60000000000",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "2400",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "180000000000",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "20000000000",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "B"
+    },
+    "distractors": {
+     "2": "The modulus is pressure divided by fractional volume loss, not multiplied by it.",
+     "3": "The measured change is volumetric already; treating it as a change in one direction inserts an extra factor of three.",
+     "4": "Adding three identical volume changes counts the measured loss three times."
+    },
+    "explanation": [
+     "$|\\epsilon_V|=|\\Delta V|/V_0$.",
+     "$B=\\Delta p/|\\epsilon_V|=\\Delta p\\,V_0/|\\Delta V|$.",
+     "The required value is 6 × 10¹⁰ Pa."
+    ],
+    "solution": {
+     "title": "Bulk modulus from measured pressure and volume change",
+     "ask": "Find the bulk modulus.",
+     "plan": "Divide the pressure increment by the observed volume loss as a fraction of the initial volume.",
+     "steps": [
+      {
+       "title": "Calculate the measured volume strain",
+       "lines": [
+        "$|\\epsilon_V|=|\\Delta V|/V_0$."
+       ]
+      },
+      {
+       "title": "Infer resistance to compression",
+       "lines": [
+        "$B=\\Delta p/|\\epsilon_V|=\\Delta p\\,V_0/|\\Delta V|$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 6 × 10¹⁰ Pa."
+       ]
+      }
+     ],
+     "mistake": "The modulus is pressure divided by fractional volume loss, not multiplied by it.",
+     "remember": "Bulk modulus uses fractional, rather than absolute, volume change."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "B": {
+      "value": 60000000000.0,
+      "unit": "Pa",
+      "tex": "6\\times10^{10}",
+      "part": null,
+      "symbol": "B"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (B)",
+      "message": "'bulk modulus' (B=p*V/v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D5.2",
+   "set": 2,
+   "tag": "D5.2-s2",
+   "item": {
+    "variant": "D5.2",
+    "question": "An isothermal pressure test is planned for a liquid of bulk modulus 1.8 × 10⁹ Pa. The target volume loss is one part in 1500 of the initial volume. Using the small elastic compression law, what pressure increment is required?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "figure": null,
+    "options": [
+     "2.7 × 10¹² Pa",
+     "1.2 × 10⁶ Pa",
+     "3.6 × 10⁶ Pa",
+     "4 × 10⁵ Pa"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D5.2",
+     "subject": "physics",
+     "question": "An isothermal pressure test is planned for a liquid of bulk modulus 1.8 × 10⁹ Pa. The target volume loss is one part in 1500 of the initial volume. Using the small elastic compression law, what pressure increment is required?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "1.8e9",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.8 × 10⁹ Pa"
+      },
+      {
+       "id": "n",
+       "symbol": "n",
+       "value": "1500",
+       "unit": "",
+       "role": "given",
+       "quote": "1500"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "what pressure increment is required?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "p",
+       "equation": "p=B/n",
+       "law": "bulk compression"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2.7e+12",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "1200000",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "3600000",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "400000",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "p"
+    },
+    "distractors": {
+     "1": "One part in 1500 is a reciprocal fraction, not 1500 times the initial volume.",
+     "3": "The target is volume loss; it must not be tripled as if it were linear strain.",
+     "4": "Dividing the volume fraction by three gives a linear strain, which cannot be used directly in the bulk law."
+    },
+    "explanation": [
+     "$|\\Delta V|/V_0=1/n$.",
+     "$\\Delta p=B|\\Delta V|/V_0=B/n$.",
+     "The required value is 1.2 × 10⁶ Pa."
+    ],
+    "solution": {
+     "title": "Pressure increment for prescribed small fractional compression",
+     "ask": "Find the pressure increment.",
+     "plan": "Express the one-part-in statement as a volume fraction and multiply it by the bulk modulus.",
+     "steps": [
+      {
+       "title": "Identify the target fraction",
+       "lines": [
+        "$|\\Delta V|/V_0=1/n$."
+       ]
+      },
+      {
+       "title": "Use the pressure-volume relation",
+       "lines": [
+        "$\\Delta p=B|\\Delta V|/V_0=B/n$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 1.2 × 10⁶ Pa."
+       ]
+      }
+     ],
+     "mistake": "One part in 1500 is a reciprocal fraction, not 1500 times the initial volume.",
+     "remember": "Use the full fractional volume loss with the bulk modulus."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 1200000.0,
+      "unit": "Pa",
+      "tex": "1.2\\times10^{6}",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'bulk compression' (p=B/n) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

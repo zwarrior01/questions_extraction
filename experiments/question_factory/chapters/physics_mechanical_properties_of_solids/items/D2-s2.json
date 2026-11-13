@@ -1,0 +1,329 @@
+{
+ "level": "D2",
+ "set": 2,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D2.1",
+   "set": 2,
+   "tag": "D2.1-s2",
+   "item": {
+    "variant": "D2.1",
+    "question": "An aluminium calibration block of volume 1.5 L is placed in a pressure vessel. Its bulk modulus is 7.0 × 10¹⁰ Pa. The liquid pressure surrounding every face rises by 28 MPa at constant temperature. What volume is lost by the block, assuming small elastic compression?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "1467881c-ce2b-4312-8938-f807c97010a2",
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "figure": null,
+    "options": [
+     "0.2 cm³",
+     "0.6 cm³",
+     "1.8 cm³",
+     "6 × 10⁻⁷ cm³"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.1",
+     "subject": "physics",
+     "question": "An aluminium calibration block of volume 1.5 L is placed in a pressure vessel. Its bulk modulus is 7.0 × 10¹⁰ Pa. The liquid pressure surrounding every face rises by 28 MPa at constant temperature. What volume is lost by the block, assuming small elastic compression?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "V",
+       "symbol": "V",
+       "value": "1.5",
+       "unit": "L",
+       "role": "given",
+       "quote": "1.5 L"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "7.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "7.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "p",
+       "symbol": "\\Delta p",
+       "value": "28",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "28 MPa"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "cm^3",
+       "role": "find",
+       "quote": "What volume is lost by the block, assuming small elastic compression?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "v=V*p/B",
+       "law": "bulk compression"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.2",
+       "unit": "cm^3"
+      },
+      {
+       "label": "b",
+       "value": "0.6",
+       "unit": "cm^3"
+      },
+      {
+       "label": "c",
+       "value": "1.8",
+       "unit": "cm^3"
+      },
+      {
+       "label": "d",
+       "value": "6e-07",
+       "unit": "cm^3"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "distractors": {
+     "1": "The bulk law gives fractional volume change directly; dividing by three unnecessarily converts it to a linear strain.",
+     "3": "Multiplying a volumetric compression by three counts the directional changes twice.",
+     "4": "Treating the printed pressure in MPa as Pa underestimates compression by one million."
+    },
+    "explanation": [
+     "$|\\Delta V|/V=\\Delta p/B$.",
+     "$|\\Delta V|=V\\Delta p/B$, then express the result in cm³.",
+     "The required value is 0.6 cm³."
+    ],
+    "solution": {
+     "title": "Volume loss from pressure increment and bulk modulus",
+     "ask": "Find the volume lost.",
+     "plan": "Use the surrounding pressure increment with the bulk modulus to obtain fractional volume loss.",
+     "steps": [
+      {
+       "title": "Use the appropriate modulus",
+       "lines": [
+        "$|\\Delta V|/V=\\Delta p/B$."
+       ]
+      },
+      {
+       "title": "Scale by the initial volume",
+       "lines": [
+        "$|\\Delta V|=V\\Delta p/B$, then express the result in cm³."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.6 cm³."
+       ]
+      }
+     ],
+     "mistake": "The bulk law gives fractional volume change directly; dividing by three unnecessarily converts it to a linear strain.",
+     "remember": "Bulk modulus links all-round pressure to fractional volume change."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 0.6,
+      "unit": "cm^3",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'bulk compression' (v=V*p/B) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.2",
+   "set": 2,
+   "tag": "D2.2-s2",
+   "item": {
+    "variant": "D2.2",
+    "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+    "nature": "numerical",
+    "difficulty": 4,
+    "chunk_ids": [
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "figure": null,
+    "options": [
+     "880 kg m⁻³",
+     "854 kg m⁻³",
+     "907 kg m⁻³",
+     "967 kg m⁻³"
+    ],
+    "answer": 3,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.2",
+     "subject": "physics",
+     "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "\\rho_0",
+       "value": "8.8e2",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "8.8 × 10² kg m⁻³"
+      },
+      {
+       "id": "p",
+       "symbol": "\\Delta p",
+       "value": "48",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "48 MPa"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "1.6",
+       "unit": "GPa",
+       "role": "given",
+       "quote": "1.6 GPa"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "r",
+       "symbol": "\\rho_f",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "What final density does this model predict?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "f",
+       "equation": "f=p/B",
+       "law": "fractional volume loss"
+      },
+      {
+       "find": "r",
+       "equation": "r*(1-f)=rho",
+       "law": "mass conservation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "880",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "854",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "907",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "967",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "r"
+    },
+    "distractors": {
+     "1": "Unchanged mass does not imply unchanged density when the volume contracts.",
+     "2": "Compression reduces the volume; using a larger volume predicts the wrong direction of density change.",
+     "4": "The supplied bulk law already gives the total volume strain; multiplying it by three overcounts compression."
+    },
+    "explanation": [
+     "$V_f/V_0=1-\\Delta p/B$.",
+     "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$.",
+     "The required value is 907 kg m⁻³."
+    ],
+    "solution": {
+     "title": "Density after small uniform compression with mass conserved",
+     "ask": "Find the final density.",
+     "plan": "Find the remaining volume fraction, then conserve the mass of oil.",
+     "steps": [
+      {
+       "title": "Determine the volume ratio",
+       "lines": [
+        "$V_f/V_0=1-\\Delta p/B$."
+       ]
+      },
+      {
+       "title": "Conserve mass",
+       "lines": [
+        "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 907 kg m⁻³."
+       ]
+      }
+     ],
+     "mistake": "Unchanged mass does not imply unchanged density when the volume contracts.",
+     "remember": "For fixed mass, density varies inversely with volume."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 907.2164948453608,
+      "unit": "kg m^-3",
+      "tex": "907",
+      "part": null,
+      "symbol": "\\rho_f"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (f)",
+      "message": "'fractional volume loss' (f=p/B) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (r)",
+      "message": "'mass conservation' (r*(1-f)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -1,0 +1,282 @@
+{
+  "items": [
+    {
+      "variant": "C1.1",
+      "question": "A tensile test on an alloy gives the calibrated straight stress–strain line shown. Two points on it are (strain 4.0 × 10⁻⁴, stress 32 MPa) and (strain 1.0 × 10⁻³, stress 80 MPa). What is the Young’s modulus of the alloy?",
+      "nature": "numerical",
+      "difficulty": 2,
+      "chunk_ids": [
+        "6fa6615d-0668-4b09-a299-cc718986cb00",
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "figure": {
+        "fig": "stress_strain",
+        "params": {
+          "curve": "points",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              80
+            ]
+          ],
+          "straight": 1,
+          "x": {
+            "label": "ε (10⁻⁴)",
+            "max": 12,
+            "ticks": 4,
+            "scale": 0.0001
+          },
+          "y": {
+            "label": "σ (MPa)",
+            "max": 100,
+            "ticks": 20,
+            "scale": 1000000.0
+          },
+          "grid": true
+        }
+      },
+      "options": [
+        "3.43 × 10¹⁰ Pa",
+        "4.8 × 10¹⁰ Pa",
+        "80000 Pa",
+        "8 × 10¹⁰ Pa"
+      ],
+      "answer": 4,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "C1.1-s2",
+        "subject": "physics",
+        "question": "A tensile test on an alloy gives the calibrated straight stress–strain line shown. Two points on it are (strain 4.0 × 10⁻⁴, stress 32 MPa) and (strain 1.0 × 10⁻³, stress 80 MPa). What is the Young’s modulus of the alloy?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "e1",
+            "symbol": "\\epsilon_1",
+            "value": "4.0e-4",
+            "unit": "",
+            "role": "given",
+            "quote": "4.0 × 10⁻⁴"
+          },
+          {
+            "id": "e2",
+            "symbol": "\\epsilon_2",
+            "value": "1.0e-3",
+            "unit": "",
+            "role": "given",
+            "quote": "1.0 × 10⁻³"
+          },
+          {
+            "id": "s1",
+            "symbol": "\\sigma_1",
+            "value": "32",
+            "unit": "MPa",
+            "role": "given",
+            "quote": "32 MPa"
+          },
+          {
+            "id": "s2",
+            "symbol": "\\sigma_2",
+            "value": "80",
+            "unit": "MPa",
+            "role": "given",
+            "quote": "80 MPa"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "the Young’s modulus"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Y",
+            "equation": "Y=(s2-s1)/(e2-e1)",
+            "law": "slope of stress-strain line"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "34300000000",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "48000000000",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "80000",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "80000000000",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "Y"
+      },
+      "distractors": {
+        "1": "The slope uses the difference of strains, not their sum.",
+        "2": "Pairing the stress increment with the final strain uses inconsistent endpoints.",
+        "3": "The stress values are in MPa; reading them as Pa misses a factor of one million."
+      },
+      "explanation": [
+        "$\\Delta\\sigma=\\sigma_2-\\sigma_1$ and $\\Delta\\epsilon=\\epsilon_2-\\epsilon_1$.",
+        "$Y=\\Delta\\sigma/\\Delta\\epsilon$; convert MPa to Pa.",
+        "The required value is 8 × 10¹⁰ Pa."
+      ],
+      "solution": {
+        "title": "Young modulus from a calibrated stress-strain graph",
+        "ask": "Find the Young’s modulus.",
+        "plan": "Take the slope using two points and include the calibration factors on both axes.",
+        "steps": [
+          {
+            "title": "Read consistent increments",
+            "lines": [
+              "$\\Delta\\sigma=\\sigma_2-\\sigma_1$ and $\\Delta\\epsilon=\\epsilon_2-\\epsilon_1$."
+            ]
+          },
+          {
+            "title": "Find the straight-line slope",
+            "lines": [
+              "$Y=\\Delta\\sigma/\\Delta\\epsilon$; convert MPa to Pa."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 8 × 10¹⁰ Pa."
+            ]
+          }
+        ],
+        "mistake": "The slope uses the difference of strains, not their sum.",
+        "remember": "Young’s modulus is the physical slope after axis calibration."
+      }
+    },
+    {
+      "variant": "C1.2",
+      "question": "A laboratory obtains the two engineering tensile stress–strain curves K and M on common axes. Each curve stops at fracture. A designer needs both a large initial Young’s modulus and a large ultimate tensile stress. Which comparison follows from these tests?",
+      "nature": "graph",
+      "difficulty": 3,
+      "chunk_ids": [
+        "6fa6615d-0668-4b09-a299-cc718986cb00",
+        "a16d9682-933b-4cf5-92e4-f873cb94065e",
+        "838f1479-db82-4fa2-856e-a1c280781587"
+      ],
+      "figure": {
+        "fig": "stress_strain",
+        "params": {
+          "curve": "points",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              4.5
+            ],
+            [
+              2,
+              6.5
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              6.7
+            ]
+          ],
+          "straight": 1,
+          "name": "K",
+          "also": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                2.5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                5
+              ]
+            ],
+            "straight": 1,
+            "name": "M"
+          },
+          "x": {
+            "label": "Strain",
+            "max": 8
+          },
+          "y": {
+            "label": "Stress",
+            "max": 9
+          }
+        }
+      },
+      "options": [
+        "K has the larger modulus, but M has the larger ultimate stress",
+        "M has the larger modulus, but K has the larger ultimate stress",
+        "M has both the larger modulus and the larger ultimate stress",
+        "K has both the larger modulus and the larger ultimate stress"
+      ],
+      "answer": 4,
+      "plan": null,
+      "distractors": {
+        "1": "Ultimate stress is the curve’s peak height, not the strain reached at fracture.",
+        "2": "M has the smaller initial stress-to-strain slope.",
+        "3": "M extends farther before fracture but has both a smaller initial slope and a lower peak stress."
+      },
+      "explanation": [
+        "K rises more steeply from the origin, so K has the larger Young’s modulus.",
+        "K also reaches the higher maximum stress; M’s greater fracture strain does not reverse that comparison.",
+        "K has both the larger modulus and the larger ultimate stress."
+      ],
+      "solution": {
+        "title": "Rank stiffness and strength separately from two curves",
+        "ask": "Choose the correct description.",
+        "plan": "Compare initial slopes for stiffness and peak ordinates for tensile strength.",
+        "steps": [
+          {
+            "title": "Read the initial slopes",
+            "lines": [
+              "K rises more steeply from the origin, so K has the larger Young’s modulus."
+            ]
+          },
+          {
+            "title": "Read the peak heights",
+            "lines": [
+              "K also reaches the higher maximum stress; M’s greater fracture strain does not reverse that comparison.",
+              "K has both the larger modulus and the larger ultimate stress."
+            ]
+          }
+        ],
+        "mistake": "Ultimate stress is the curve’s peak height, not the strain reached at fracture.",
+        "remember": "Initial slope, peak stress and fracture strain measure different properties."
+      }
+    }
+  ]
+}

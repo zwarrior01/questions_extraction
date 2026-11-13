@@ -1,0 +1,179 @@
+{
+  "items": [
+    {
+      "variant": "F3.1",
+      "question": "For a rocky peak on a moon, use the chapter’s approximate condition that base shear stress equals ρgh. The rock density is 3.2 × 10³ kg m⁻³ and the critical shearing stress is 1.6 × 10⁸ Pa. Surface gravity is 4.0 m s⁻² and is treated as constant. What limiting height follows from this model?",
+      "nature": "numerical",
+      "difficulty": 2,
+      "chunk_ids": [
+        "292d1dd6-14b1-4119-aed7-667757af1f03"
+      ],
+      "figure": null,
+      "options": [
+        "12.5 km",
+        "3.12 km",
+        "50 km",
+        "0.0125 km"
+      ],
+      "answer": 1,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F3.1-s2",
+        "subject": "physics",
+        "question": "For a rocky peak on a moon, use the chapter’s approximate condition that base shear stress equals ρgh. The rock density is 3.2 × 10³ kg m⁻³ and the critical shearing stress is 1.6 × 10⁸ Pa. Surface gravity is 4.0 m s⁻² and is treated as constant. What limiting height follows from this model?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "rho",
+            "symbol": "\\rho",
+            "value": "3.2e3",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "3.2 × 10³ kg m⁻³"
+          },
+          {
+            "id": "s",
+            "symbol": "\\tau_c",
+            "value": "1.6e8",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "1.6 × 10⁸ Pa"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "4.0",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "4.0 m s⁻²"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "km",
+            "role": "find",
+            "quote": "What limiting height follows from this model?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "h",
+            "equation": "s=rho*g*h",
+            "law": "mountain-base shear estimate"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "12.5",
+            "unit": "km"
+          },
+          {
+            "label": "b",
+            "value": "3.12",
+            "unit": "km"
+          },
+          {
+            "label": "c",
+            "value": "50",
+            "unit": "km"
+          },
+          {
+            "label": "d",
+            "value": "0.0125",
+            "unit": "km"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "distractors": {
+        "2": "Counting the gravity factor twice underestimates the limiting height.",
+        "3": "Using stress divided by density alone omits gravity from the height estimate.",
+        "4": "The solved height in kilometres has been divided by 1000 a second time."
+      },
+      "explanation": [
+        "$\\tau_c=\\rho gh$.",
+        "$h=\\tau_c/(\\rho g)$, then convert metres to kilometres.",
+        "The required value is 12.5 km."
+      ],
+      "solution": {
+        "title": "Height bound from critical shearing stress, density and gravity",
+        "ask": "Find the limiting height.",
+        "plan": "Set the base shear estimate equal to the critical rock stress and solve for height.",
+        "steps": [
+          {
+            "title": "Use the limiting condition",
+            "lines": [
+              "$\\tau_c=\\rho gh$."
+            ]
+          },
+          {
+            "title": "Solve for the height bound",
+            "lines": [
+              "$h=\\tau_c/(\\rho g)$, then convert metres to kilometres."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 12.5 km."
+            ]
+          }
+        ],
+        "mistake": "Counting the gravity factor twice underestimates the limiting height.",
+        "remember": "At the same rock strength and density, lower gravity permits a greater height in this model."
+      }
+    },
+    {
+      "variant": "F3.2",
+      "question": "A student proposes using a rock sample under equal pressure on all faces to reproduce the stress state at the base of a dry, freestanding hill. Which limitation of this proposal matters in the chapter’s height estimate?",
+      "nature": "concept",
+      "difficulty": 2,
+      "chunk_ids": [
+        "292d1dd6-14b1-4119-aed7-667757af1f03"
+      ],
+      "figure": null,
+      "options": [
+        "Equal pressure produces the same shear stress as the weight of any hill",
+        "The laboratory pressure must always be zero because the sides of a hill are free",
+        "The hill’s density alone fixes its strength, so the loading arrangement is irrelevant",
+        "A hill has weight loading above and free sides, allowing a shear component that equal all-round pressure does not reproduce"
+      ],
+      "answer": 4,
+      "plan": null,
+      "distractors": {
+        "1": "Equal all-round pressure describes hydraulic compression and does not reproduce the hill’s nonuniform loading.",
+        "2": "Free sides do not remove the stress caused by the overlying weight at the base.",
+        "3": "Density determines weight per volume; the loading geometry and material failure strength also matter."
+      },
+      "explanation": [
+        "Equal pressure on all faces gives hydraulic compression.",
+        "The hill is loaded by overlying weight and has free sides, so its base experiences a shear component.",
+        "Equal all-round pressure does not reproduce the hill’s base stress state."
+      ],
+      "solution": {
+        "title": "Why mountain-base loading includes shear",
+        "ask": "Choose the correct description.",
+        "plan": "Compare the directions and boundary conditions of the two loading arrangements.",
+        "steps": [
+          {
+            "title": "Describe the laboratory state",
+            "lines": [
+              "Equal pressure on all faces gives hydraulic compression."
+            ]
+          },
+          {
+            "title": "Describe the hill state",
+            "lines": [
+              "The hill is loaded by overlying weight and has free sides, so its base experiences a shear component.",
+              "Equal all-round pressure does not reproduce the hill’s base stress state."
+            ]
+          }
+        ],
+        "mistake": "Equal all-round pressure describes hydraulic compression and does not reproduce the hill’s nonuniform loading.",
+        "remember": "Failure depends on the stress state as well as on the size of the applied load."
+      }
+    }
+  ]
+}

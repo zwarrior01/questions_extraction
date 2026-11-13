@@ -1,0 +1,226 @@
+{
+ "level": "C2",
+ "set": 2,
+ "model": "C",
+ "items": [
+  {
+   "variant": "C2.1",
+   "set": 2,
+   "tag": "C2.1-s2",
+   "item": {
+    "variant": "C2.1",
+    "question": "A quality-control report must distinguish loss of proportional response from loss of complete recovery, and greatest stress from final separation. For the metal specimen whose lettered tensile curve is shown, which report is correct?",
+    "nature": "graph",
+    "difficulty": 2,
+    "chunk_ids": [
+     "6fa6615d-0668-4b09-a299-cc718986cb00",
+     "7e1f9da8-f715-457b-b25f-237e6d7dc47e",
+     "a16d9682-933b-4cf5-92e4-f873cb94065e"
+    ],
+    "figure": {
+     "fig": "stress_strain",
+     "params": {
+      "curve": "metal",
+      "labels": false,
+      "regions": false
+     }
+    },
+    "options": [
+     "Proportionality and complete recovery both end at A; D is greatest stress and E is separation",
+     "Proportionality ends at A and complete recovery ends at B; D is greatest stress and E is separation",
+     "Proportionality ends at A and complete recovery ends at B; E is greatest stress and D is separation",
+     "Proportionality ends at B and complete recovery ends at C; D is greatest stress and E is separation"
+    ],
+    "answer": 2,
+    "plan": null,
+    "distractors": {
+     "1": "Between A and B the response is nonlinear but still recoverable; A and B mark different limits.",
+     "3": "D is the maximum-stress point, while E is the endpoint where the specimen fractures.",
+     "4": "A is the proportional limit and B is the elastic limit; C already lies in the plastic region."
+    },
+    "explanation": [
+     "OA is proportional; AB is nonlinear but recoverable. A is the proportional limit and B is the elastic limit.",
+     "D is the peak engineering stress and E is fracture.",
+     "Proportionality ends at A and complete recovery ends at B; D is greatest stress and E is separation."
+    ],
+    "solution": {
+     "title": "Proportional limit, yield, ultimate stress and fracture on metal curve",
+     "ask": "Choose the correct description.",
+     "plan": "Read the proportional and elastic limits separately, then compare the peak with the end of the curve.",
+     "steps": [
+      {
+       "title": "Distinguish the two limits",
+       "lines": [
+        "OA is proportional; AB is nonlinear but recoverable. A is the proportional limit and B is the elastic limit."
+       ]
+      },
+      {
+       "title": "Distinguish strength from fracture",
+       "lines": [
+        "D is the peak engineering stress and E is fracture.",
+        "Proportionality ends at A and complete recovery ends at B; D is greatest stress and E is separation."
+       ]
+      }
+     ],
+     "mistake": "Between A and B the response is nonlinear but still recoverable; A and B mark different limits.",
+     "remember": "Proportional limit, elastic limit, maximum stress and fracture are distinct landmarks."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.2",
+   "set": 2,
+   "tag": "C2.2-s2",
+   "item": {
+    "variant": "C2.2",
+    "question": "A 65 cm long alloy flexure is used as an axial tension element. Its specified elastic-limit stress is 1.8 × 10⁸ Pa and Young’s modulus is 9.0 × 10¹⁰ Pa. The stress–strain relation may be treated as linear all the way to that limit. What is the largest recoverable increase in its length?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "7e1f9da8-f715-457b-b25f-237e6d7dc47e"
+    ],
+    "figure": null,
+    "options": [
+     "130 mm",
+     "1.3 mm",
+     "0.0013 mm",
+     "13 mm"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.2",
+     "subject": "physics",
+     "question": "A 65 cm long alloy flexure is used as an axial tension element. Its specified elastic-limit stress is 1.8 × 10⁸ Pa and Young’s modulus is 9.0 × 10¹⁰ Pa. The stress–strain relation may be treated as linear all the way to that limit. What is the largest recoverable increase in its length?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "65",
+       "unit": "cm",
+       "role": "given",
+       "quote": "65 cm"
+      },
+      {
+       "id": "s",
+       "symbol": "\\sigma_e",
+       "value": "1.8e8",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.8 × 10⁸ Pa"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "9.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "9.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "What is the largest recoverable increase in its length?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "x=s*L/Y",
+       "law": "elastic-limit extension"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "130",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "1.3",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.0013",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "13",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "distractors": {
+     "1": "Using the centimetre length directly as metres makes the predicted extension 100 times too large.",
+     "3": "This value is the extension expressed in metres but has been labelled as millimetres.",
+     "4": "A one-power-of-ten error in the stress-to-modulus ratio makes the limit extension ten times too large."
+    },
+    "explanation": [
+     "$\\epsilon_{\\max}=\\sigma_e/Y$.",
+     "$x_{\\max}=L\\epsilon_{\\max}=L\\sigma_e/Y$.",
+     "The required value is 1.3 mm."
+    ],
+    "solution": {
+     "title": "Maximum recoverable extension from elastic limit and modulus",
+     "ask": "Find the largest recoverable increase in length.",
+     "plan": "Convert the maximum elastic stress into a strain and multiply by the original length.",
+     "steps": [
+      {
+       "title": "Find the recoverable strain bound",
+       "lines": [
+        "$\\epsilon_{\\max}=\\sigma_e/Y$."
+       ]
+      },
+      {
+       "title": "Convert strain to extension",
+       "lines": [
+        "$x_{\\max}=L\\epsilon_{\\max}=L\\sigma_e/Y$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 1.3 mm."
+       ]
+      }
+     ],
+     "mistake": "Using the centimetre length directly as metres makes the predicted extension 100 times too large.",
+     "remember": "A limiting stress becomes a limiting extension only after using modulus and length."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 1.3,
+      "unit": "mm",
+      "tex": "1.3",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'elastic-limit extension' (x=s*L/Y) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

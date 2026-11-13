@@ -1,0 +1,453 @@
+{
+ "level": "B2",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B2.1",
+   "set": 2,
+   "tag": "B2.1-s2",
+   "item": {
+    "variant": "B2.1",
+    "question": "Two replacement filaments are made of the same alloy. Filament B has 0.80 times the original length and 1.5 times the diameter of filament A, and carries 3.0 times its axial force. Both remain linearly elastic. What is the extension of B divided by that of A?",
+    "nature": "numerical",
+    "difficulty": 2,
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "figure": null,
+    "options": [
+     "1.67",
+     "5.4",
+     "0.356",
+     "1.07"
+    ],
+    "answer": 4,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.1",
+     "subject": "physics",
+     "question": "Two replacement filaments are made of the same alloy. Filament B has 0.80 times the original length and 1.5 times the diameter of filament A, and carries 3.0 times its axial force. Both remain linearly elastic. What is the extension of B divided by that of A?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "lr",
+       "symbol": "L_B/L_A",
+       "value": "0.80",
+       "unit": "",
+       "role": "given",
+       "quote": "0.80"
+      },
+      {
+       "id": "dr",
+       "symbol": "d_B/d_A",
+       "value": "1.5",
+       "unit": "",
+       "role": "given",
+       "quote": "1.5"
+      },
+      {
+       "id": "fr",
+       "symbol": "F_B/F_A",
+       "value": "3.0",
+       "unit": "",
+       "role": "given",
+       "quote": "3.0"
+      },
+      {
+       "id": "q",
+       "symbol": "x_B/x_A",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the extension of B divided by that of A?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "q",
+       "equation": "q=fr*lr/dr^2",
+       "law": "extension scaling"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.67",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "5.4",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.356",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "1.07",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "q"
+    },
+    "distractors": {
+     "1": "The extension is proportional to unloaded length, not inversely proportional to it.",
+     "2": "Increasing diameter reduces extension, so the area factor belongs in the denominator.",
+     "3": "The force also changes; omitting its factor underestimates the extension ratio."
+    },
+    "explanation": [
+     "$x_B/x_A=(F_B/F_A)(L_B/L_A)(A_A/A_B)$.",
+     "$A_B/A_A=(d_B/d_A)^2$, hence $x_B/x_A=f\\ell/r^2$.",
+     "The required value is 1.07."
+    ],
+    "solution": {
+     "title": "Extension ratio with force, length and diameter changed",
+     "ask": "Find the extension ratio.",
+     "plan": "Take the ratio of FL/(YA) and use area proportional to diameter squared.",
+     "steps": [
+      {
+       "title": "Eliminate the common modulus",
+       "lines": [
+        "$x_B/x_A=(F_B/F_A)(L_B/L_A)(A_A/A_B)$."
+       ]
+      },
+      {
+       "title": "Use diameters correctly",
+       "lines": [
+        "$A_B/A_A=(d_B/d_A)^2$, hence $x_B/x_A=f\\ell/r^2$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 1.07."
+       ]
+      }
+     ],
+     "mistake": "The extension is proportional to unloaded length, not inversely proportional to it.",
+     "remember": "Area ratios require the square of the diameter ratio."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 1.0666666666666667,
+      "unit": "",
+      "tex": "1.07",
+      "part": null,
+      "symbol": "x_B/x_A"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'extension scaling' (q=fr*lr/dr^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.2",
+   "set": 2,
+   "tag": "B2.2-s2",
+   "item": {
+    "variant": "B2.2",
+    "question": "Equal volumes of one metal are drawn into uniform wires U and V. Before loading, V is 1.5 times as long as U. Each is then given the same small absolute extension in the linear range. What is the tensile force in V divided by that in U?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "figure": null,
+    "options": [
+     "0.444",
+     "0.667",
+     "1.5",
+     "0.296"
+    ],
+    "answer": 1,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.2",
+     "subject": "physics",
+     "question": "Equal volumes of one metal are drawn into uniform wires U and V. Before loading, V is 1.5 times as long as U. Each is then given the same small absolute extension in the linear range. What is the tensile force in V divided by that in U?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "lr",
+       "symbol": "L_V/L_U",
+       "value": "1.5",
+       "unit": "",
+       "role": "given",
+       "quote": "1.5"
+      },
+      {
+       "id": "q",
+       "symbol": "F_V/F_U",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the tensile force in V divided by that in U?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "q",
+       "equation": "q=1/lr^2",
+       "law": "equal-volume wire scaling"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.444",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.667",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.5",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.296",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "q"
+    },
+    "distractors": {
+     "2": "This includes the longer length but ignores the reduction in area at fixed volume.",
+     "3": "The longer equal-volume wire is less stiff, not more stiff.",
+     "4": "Area is inversely proportional to length at fixed volume; adding another inverse length factor overcorrects."
+    },
+    "explanation": [
+     "$A_U L_U=A_V L_V$, so $A_V/A_U=L_U/L_V$.",
+     "$F=YAx/L$; equal $Y$ and $x$ give $F_V/F_U=(L_U/L_V)^2$.",
+     "The required value is 0.444."
+    ],
+    "solution": {
+     "title": "Equal material volume: force ratio for equal extension",
+     "ask": "Find the force ratio.",
+     "plan": "Use volume conservation to replace area, then compare the forces required for equal extensions.",
+     "steps": [
+      {
+       "title": "Conserve the metal volume",
+       "lines": [
+        "$A_U L_U=A_V L_V$, so $A_V/A_U=L_U/L_V$."
+       ]
+      },
+      {
+       "title": "Compare the stiffnesses",
+       "lines": [
+        "$F=YAx/L$; equal $Y$ and $x$ give $F_V/F_U=(L_U/L_V)^2$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.444."
+       ]
+      }
+     ],
+     "mistake": "This includes the longer length but ignores the reduction in area at fixed volume.",
+     "remember": "For equal material volumes, axial stiffness varies as the inverse square of length."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 0.4444444444444444,
+      "unit": "",
+      "tex": "0.444",
+      "part": null,
+      "symbol": "F_V/F_U"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'equal-volume wire scaling' (q=1/lr^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.3",
+   "set": 2,
+   "tag": "B2.3-s2",
+   "item": {
+    "variant": "B2.3",
+    "question": "A calibration jig pulls two different metal wires M and N with equal forces and records equal extensions. Their unloaded lengths are 60 cm and 100 cm respectively, while their diameters are 0.80 mm and 1.20 mm respectively. Assume small linear elastic strains. What is Y_M/Y_N?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "838f1479-db82-4fa2-856e-a1c280781587"
+    ],
+    "figure": null,
+    "options": [
+     "0.9",
+     "1.35",
+     "0.267",
+     "3.75"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.3",
+     "subject": "physics",
+     "question": "A calibration jig pulls two different metal wires M and N with equal forces and records equal extensions. Their unloaded lengths are 60 cm and 100 cm respectively, while their diameters are 0.80 mm and 1.20 mm respectively. Assume small linear elastic strains. What is Y_M/Y_N?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L1",
+       "symbol": "L_M",
+       "value": "60",
+       "unit": "cm",
+       "role": "given",
+       "quote": "60 cm"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_N",
+       "value": "100",
+       "unit": "cm",
+       "role": "given",
+       "quote": "100 cm"
+      },
+      {
+       "id": "d1",
+       "symbol": "d_M",
+       "value": "0.80",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.80 mm"
+      },
+      {
+       "id": "d2",
+       "symbol": "d_N",
+       "value": "1.20",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.20 mm"
+      },
+      {
+       "id": "q",
+       "symbol": "Y_M/Y_N",
+       "unit": "",
+       "role": "find",
+       "quote": "What is Y_M/Y_N?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "q",
+       "equation": "q=L1*d2^2/(L2*d1^2)",
+       "law": "equal-extension comparison"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.9",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.35",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.267",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3.75",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "q"
+    },
+    "distractors": {
+     "1": "The section area depends on diameter squared, not diameter.",
+     "3": "The diameter ratio has been placed the wrong way round after equating extensions.",
+     "4": "Inverting the length ratio conflicts with Y being proportional to L at fixed force, area and extension."
+    },
+    "explanation": [
+     "$FL_M/(A_M Y_M)=FL_N/(A_N Y_N)$.",
+     "$Y_M/Y_N=L_M d_N^2/(L_N d_M^2)$.",
+     "The required value is 1.35."
+    ],
+    "solution": {
+     "title": "Infer modulus ratio for unequal wires with equal extension",
+     "ask": "Find the modulus ratio Y_M/Y_N.",
+     "plan": "Equate the two extensions and cancel the common force.",
+     "steps": [
+      {
+       "title": "Equate elongations",
+       "lines": [
+        "$FL_M/(A_M Y_M)=FL_N/(A_N Y_N)$."
+       ]
+      },
+      {
+       "title": "Rearrange the material ratio",
+       "lines": [
+        "$Y_M/Y_N=L_M d_N^2/(L_N d_M^2)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 1.35."
+       ]
+      }
+     ],
+     "mistake": "The section area depends on diameter squared, not diameter.",
+     "remember": "Equal extension under equal force does not imply equal modulus when geometry differs."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 1.35,
+      "unit": "",
+      "tex": "1.35",
+      "part": null,
+      "symbol": "Y_M/Y_N"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'equal-extension comparison' (q=L1*d2^2/(L2*d1^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

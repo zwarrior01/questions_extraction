@@ -1,0 +1,337 @@
+{
+  "items": [
+    {
+      "variant": "F1.1",
+      "question": "A single vertical metal tether is to hold a stationary 650 kg service gondola. The tether material has yield strength 3.2 × 10⁸ Pa. The specified factor of safety on yield strength is 4.0, meaning allowable stress is the yield strength divided by this factor. Use g = 9.8 m s⁻² and neglect tether weight. What is the minimum load-bearing metal area?",
+      "nature": "numerical",
+      "difficulty": 3,
+      "chunk_ids": [
+        "9d37912b-c2dc-41eb-919a-6f192f121964",
+        "bdcf3954-d158-4543-acc3-f09343f23c0c"
+      ],
+      "figure": null,
+      "options": [
+        "19.9 mm²",
+        "318 mm²",
+        "79.6 mm²",
+        "8.12 mm²"
+      ],
+      "answer": 3,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.1-s2",
+        "subject": "physics",
+        "question": "A single vertical metal tether is to hold a stationary 650 kg service gondola. The tether material has yield strength 3.2 × 10⁸ Pa. The specified factor of safety on yield strength is 4.0, meaning allowable stress is the yield strength divided by this factor. Use g = 9.8 m s⁻² and neglect tether weight. What is the minimum load-bearing metal area?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "650",
+            "unit": "kg",
+            "role": "given",
+            "quote": "650 kg"
+          },
+          {
+            "id": "s",
+            "symbol": "\\sigma_y",
+            "value": "3.2e8",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "3.2 × 10⁸ Pa"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "value": "4.0",
+            "unit": "",
+            "role": "given",
+            "quote": "4.0"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "9.8",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 9.8 m s⁻²"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "unit": "mm^2",
+            "role": "find",
+            "quote": "What is the minimum load-bearing metal area?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "A",
+            "equation": "A=n*M*g/s",
+            "law": "yield-based safety factor"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "19.9",
+            "unit": "mm^2"
+          },
+          {
+            "label": "b",
+            "value": "318",
+            "unit": "mm^2"
+          },
+          {
+            "label": "c",
+            "value": "79.6",
+            "unit": "mm^2"
+          },
+          {
+            "label": "d",
+            "value": "8.12",
+            "unit": "mm^2"
+          }
+        ],
+        "answer_for_options": "A"
+      },
+      "distractors": {
+        "1": "Ignoring the safety factor sizes the tether only for the onset of yield.",
+        "2": "The safety factor applies once to allowable stress; applying it again to the load oversizes the area by another factor.",
+        "4": "Using the numerical mass as a force omits the conversion from kilograms to newtons."
+      },
+      "explanation": [
+        "$\\sigma_{\\rm allow}=\\sigma_y/n$.",
+        "$Mg/A\\leq\\sigma_{\\rm allow}$, so $A_{\\min}=nMg/\\sigma_y$.",
+        "The required value is 79.6 mm²."
+      ],
+      "solution": {
+        "title": "Minimum cable area with a stated factor of safety",
+        "ask": "Find the minimum load-bearing area.",
+        "plan": "Calculate the allowed working stress and require the load divided by area to stay below it.",
+        "steps": [
+          {
+            "title": "Find the design stress",
+            "lines": [
+              "$\\sigma_{\\rm allow}=\\sigma_y/n$."
+            ]
+          },
+          {
+            "title": "Apply the load constraint",
+            "lines": [
+              "$Mg/A\\leq\\sigma_{\\rm allow}$, so $A_{\\min}=nMg/\\sigma_y$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 79.6 mm²."
+            ]
+          }
+        ],
+        "mistake": "Ignoring the safety factor sizes the tether only for the onset of yield.",
+        "remember": "A safety factor on yield strength reduces the permitted working stress."
+      }
+    },
+    {
+      "variant": "F1.2",
+      "question": "A laboratory cuts an unused uniform wire into unequal pieces of lengths L/5 and 4L/5 without altering either cross-section or material. The pieces are separately tested in axial tension; self-weight and defects are neglected. How do the forces needed to break the two pieces compare?",
+      "nature": "concept",
+      "difficulty": 1,
+      "chunk_ids": [
+        "9d37912b-c2dc-41eb-919a-6f192f121964"
+      ],
+      "figure": null,
+      "options": [
+        "The longer piece needs four times the force",
+        "The shorter piece needs four times the force",
+        "The forces are equal",
+        "The shorter piece needs sixteen times the force"
+      ],
+      "answer": 3,
+      "plan": null,
+      "distractors": {
+        "1": "Breaking force depends on breaking stress and area, not on the specimen length.",
+        "2": "The shorter piece is stiffer, but greater stiffness does not mean a greater breaking force at the same area.",
+        "4": "A squared length ratio belongs to neither the section area nor the material breaking stress in this test."
+      },
+      "explanation": [
+        "The lengths differ, but the breaking stress and cross-sectional area are the same.",
+        "$F_{\\rm break}=\\sigma_{\\rm break}A$ for each piece.",
+        "The forces are equal."
+      ],
+      "solution": {
+        "title": "Breaking load after cutting a uniform wire into shorter lengths",
+        "ask": "Choose the correct description.",
+        "plan": "Compare the material breaking stress and the cross-sectional area of the two pieces.",
+        "steps": [
+          {
+            "title": "Identify what cutting changes",
+            "lines": [
+              "The lengths differ, but the breaking stress and cross-sectional area are the same."
+            ]
+          },
+          {
+            "title": "Compare breaking loads",
+            "lines": [
+              "$F_{\\rm break}=\\sigma_{\\rm break}A$ for each piece.",
+              "The forces are equal."
+            ]
+          }
+        ],
+        "mistake": "Breaking force depends on breaking stress and area, not on the specimen length.",
+        "remember": "Changing specimen length changes extension at a given load, not ideal breaking force at fixed area."
+      }
+    },
+    {
+      "variant": "F1.3",
+      "question": "A machine of mass 9.0 × 10³ kg rests equally on four identical short hollow steel legs. Each leg has outer diameter 8.0 cm and inner diameter 6.0 cm. Use Young’s modulus 2.0 × 10¹¹ Pa and g = 10 m s⁻². Neglect leg weight and buckling, and assume uniform elastic compression. What is the magnitude of the longitudinal strain in a leg?",
+      "nature": "numerical",
+      "difficulty": 3,
+      "chunk_ids": [
+        "76802d46-8e8c-41d9-b421-b70458a0b33d"
+      ],
+      "figure": null,
+      "options": [
+        "5.12 × 10⁻⁵",
+        "1.28 × 10⁻⁵",
+        "3.58 × 10⁻⁴",
+        "3.98 × 10⁻⁵"
+      ],
+      "answer": 1,
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.3-s2",
+        "subject": "physics",
+        "question": "A machine of mass 9.0 × 10³ kg rests equally on four identical short hollow steel legs. Each leg has outer diameter 8.0 cm and inner diameter 6.0 cm. Use Young’s modulus 2.0 × 10¹¹ Pa and g = 10 m s⁻². Neglect leg weight and buckling, and assume uniform elastic compression. What is the magnitude of the longitudinal strain in a leg?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "9.0e3",
+            "unit": "kg",
+            "role": "given",
+            "quote": "9.0 × 10³ kg"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "value": "4",
+            "unit": "",
+            "role": "given",
+            "quote": "four"
+          },
+          {
+            "id": "D",
+            "symbol": "D",
+            "value": "8.0",
+            "unit": "cm",
+            "role": "given",
+            "quote": "8.0 cm"
+          },
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "6.0",
+            "unit": "cm",
+            "role": "given",
+            "quote": "6.0 cm"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2.0e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "e",
+            "symbol": "\\epsilon",
+            "unit": "",
+            "role": "find",
+            "quote": "the longitudinal strain in a leg"
+          }
+        ],
+        "steps": [
+          {
+            "find": "e",
+            "equation": "e=4*M*g/(n*pi*(D^2-d^2)*Y)",
+            "law": "hollow-column compression"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "5.12e-05",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1.28e-05",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "0.000358",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "3.98e-05",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "e"
+      },
+      "distractors": {
+        "2": "The given sizes are diameters; using them as radii makes the annular area four times too large.",
+        "3": "The annular area is a difference of squared diameters, not the square of their difference.",
+        "4": "Using the hollow core’s circular area counts the space rather than the load-bearing metal."
+      },
+      "explanation": [
+        "$F=Mg/n$ and $A=\\pi(D^2-d^2)/4$.",
+        "$|\\epsilon|=F/(AY)=4Mg/[n\\pi(D^2-d^2)Y]$.",
+        "The required value is 5.12 × 10⁻⁵."
+      ],
+      "solution": {
+        "title": "Compression strain in identical hollow supporting columns",
+        "ask": "Find the longitudinal strain in a leg.",
+        "plan": "Share the weight equally, find the metal area of one hollow leg and divide its stress by Young’s modulus.",
+        "steps": [
+          {
+            "title": "Identify force and metal area",
+            "lines": [
+              "$F=Mg/n$ and $A=\\pi(D^2-d^2)/4$."
+            ]
+          },
+          {
+            "title": "Find compressive strain",
+            "lines": [
+              "$|\\epsilon|=F/(AY)=4Mg/[n\\pi(D^2-d^2)Y]$."
+            ]
+          },
+          {
+            "title": "Evaluate in consistent units",
+            "lines": [
+              "The required value is 5.12 × 10⁻⁵."
+            ]
+          }
+        ],
+        "mistake": "The given sizes are diameters; using them as radii makes the annular area four times too large.",
+        "remember": "A hollow column carries load through its annular metal section."
+      }
+    }
+  ]
+}

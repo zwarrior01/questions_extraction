@@ -1,0 +1,593 @@
+{
+ "level": "B3",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B3.1",
+   "set": 2,
+   "tag": "B3.1-s2",
+   "item": {
+    "variant": "B3.1",
+    "question": "An instrument hangs from two light wires joined end to end. The upper brass wire has length 0.60 m and diameter 0.80 mm; the lower aluminium wire has length 1.20 m and diameter 1.00 mm. A downward force of 18 N acts at the bottom, and the top end is fixed. Use Young’s moduli 9.0 × 10¹⁰ Pa for brass and 7.0 × 10¹⁰ Pa for aluminium. Both wires remain linearly elastic. What is their total extension?",
+    "nature": "numerical",
+    "difficulty": 3,
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+    ],
+    "figure": {
+     "fig": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 0.6,
+        "d_mm": 0.8,
+        "Y": 90,
+        "name": "Brass"
+       },
+       {
+        "L": 1.2,
+        "d_mm": 1,
+        "Y": 70,
+        "name": "Aluminium"
+       }
+      ],
+      "F": 18
+     }
+    },
+    "options": [
+     "0.632 mm",
+     "0.393 mm",
+     "0.316 mm",
+     "0.158 mm"
+    ],
+    "answer": 1,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.1",
+     "subject": "physics",
+     "question": "An instrument hangs from two light wires joined end to end. The upper brass wire has length 0.60 m and diameter 0.80 mm; the lower aluminium wire has length 1.20 m and diameter 1.00 mm. A downward force of 18 N acts at the bottom, and the top end is fixed. Use Young’s moduli 9.0 × 10¹⁰ Pa for brass and 7.0 × 10¹⁰ Pa for aluminium. Both wires remain linearly elastic. What is their total extension?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L1",
+       "symbol": "L_b",
+       "value": "0.60",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.60 m"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_a",
+       "value": "1.20",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.20 m"
+      },
+      {
+       "id": "d1",
+       "symbol": "d_b",
+       "value": "0.80",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.80 mm"
+      },
+      {
+       "id": "d2",
+       "symbol": "d_a",
+       "value": "1.00",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.00 mm"
+      },
+      {
+       "id": "Y1",
+       "symbol": "Y_b",
+       "value": "9.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "9.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "Y2",
+       "symbol": "Y_a",
+       "value": "7.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "7.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "value": "18",
+       "unit": "N",
+       "role": "given",
+       "quote": "18 N"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "What is their total extension?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "x=4*F/pi*(L1/(d1^2*Y1)+L2/(d2^2*Y2))",
+       "law": "series-wire extension"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.632",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "0.393",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.316",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "0.158",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "distractors": {
+     "2": "Counting only the lower aluminium wire ignores the extension of the brass suspension.",
+     "3": "The full force passes through both series wires; it is not shared equally between them.",
+     "4": "Using each diameter as its radius makes both cross-sectional areas four times too large."
+    },
+    "explanation": [
+     "A cut through either light wire transmits the same 18 N bottom force.",
+     "$x=\\dfrac{4F}{\\pi}\\left(\\dfrac{L_b}{d_b^2Y_b}+\\dfrac{L_a}{d_a^2Y_a}\\right)$.",
+     "The required value is 0.632 mm."
+    ],
+    "solution": {
+     "title": "Two end-to-end wires under a common tensile load: total extension",
+     "ask": "Find the total extension.",
+     "plan": "Use the same transmitted force in both wires and add their separate extensions.",
+     "steps": [
+      {
+       "title": "Find the loading",
+       "lines": [
+        "A cut through either light wire transmits the same 18 N bottom force."
+       ]
+      },
+      {
+       "title": "Add the series extensions",
+       "lines": [
+        "$x=\\dfrac{4F}{\\pi}\\left(\\dfrac{L_b}{d_b^2Y_b}+\\dfrac{L_a}{d_a^2Y_a}\\right)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.632 mm."
+       ]
+      }
+     ],
+     "mistake": "Counting only the lower aluminium wire ignores the extension of the brass suspension.",
+     "remember": "Series elements share force, while their extensions add."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.6316177598704075,
+      "unit": "mm",
+      "tex": "0.632",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'series-wire extension' (x=4*F/pi*(L1/(d1^2*Y1)+L2/(d2^2*Y2))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B3.2",
+   "set": 2,
+   "tag": "B3.2-s2",
+   "item": {
+    "variant": "B3.2",
+    "question": "A two-stage vertical hanger has its upper end fixed. Its upper light steel wire has length 1.10 m and area 0.50 mm²; its lower light steel wire has length 0.70 m and area 0.80 mm². A 1.5 kg tray is attached at their junction, and a 2.5 kg object hangs from the lower end. Take Y = 2.0 × 10¹¹ Pa and g = 10 m s⁻². In the linear range, what is the total downward displacement of the bottom end?",
+    "nature": "numerical",
+    "difficulty": 4,
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+    ],
+    "figure": {
+     "fig": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 1.1,
+        "d_mm": 0.7978845608028654,
+        "Y": 200,
+        "name": "Upper",
+        "m": 1.5
+       },
+       {
+        "L": 0.7,
+        "d_mm": 1.009253008808064,
+        "Y": 200,
+        "name": "Lower",
+        "m": 2.5
+       }
+      ],
+      "g": 10,
+      "values": false
+     }
+    },
+    "options": [
+     "0.274 mm",
+     "0.549 mm",
+     "0.45 mm",
+     "0.109 mm"
+    ],
+    "answer": 2,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.2",
+     "subject": "physics",
+     "question": "A two-stage vertical hanger has its upper end fixed. Its upper light steel wire has length 1.10 m and area 0.50 mm²; its lower light steel wire has length 0.70 m and area 0.80 mm². A 1.5 kg tray is attached at their junction, and a 2.5 kg object hangs from the lower end. Take Y = 2.0 × 10¹¹ Pa and g = 10 m s⁻². In the linear range, what is the total downward displacement of the bottom end?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L1",
+       "symbol": "L_u",
+       "value": "1.10",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.10 m"
+      },
+      {
+       "id": "A1",
+       "symbol": "A_u",
+       "value": "0.50",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "0.50 mm²"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_l",
+       "value": "0.70",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.70 m"
+      },
+      {
+       "id": "A2",
+       "symbol": "A_l",
+       "value": "0.80",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "0.80 mm²"
+      },
+      {
+       "id": "m1",
+       "symbol": "m_j",
+       "value": "1.5",
+       "unit": "kg",
+       "role": "given",
+       "quote": "1.5 kg"
+      },
+      {
+       "id": "m2",
+       "symbol": "m_b",
+       "value": "2.5",
+       "unit": "kg",
+       "role": "given",
+       "quote": "2.5 kg"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "2.0e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "Tu",
+       "symbol": "T_u",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "Tl",
+       "symbol": "T_l",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "what is the total downward displacement of the bottom end?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Tu",
+       "equation": "Tu=(m1+m2)*g",
+       "law": "equilibrium of upper wire"
+      },
+      {
+       "find": "Tl",
+       "equation": "Tl=m2*g",
+       "law": "equilibrium of lower wire"
+      },
+      {
+       "find": "x",
+       "equation": "x=Tu*L1/(A1*Y)+Tl*L2/(A2*Y)",
+       "law": "series extension"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.274",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "0.549",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.45",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "0.109",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "distractors": {
+     "1": "The upper wire supports the bottom object as well as the tray; using only the tray weight misses part of its load.",
+     "3": "The upper and lower tensions have been interchanged.",
+     "4": "The extension of the lower wire alone omits the downward motion of its junction with the upper wire."
+    },
+    "explanation": [
+     "$T_u=(m_j+m_b)g$ and $T_l=m_b g$.",
+     "$x=T_u L_u/(A_uY)+T_l L_l/(A_lY)$.",
+     "The required value is 0.549 mm."
+    ],
+    "solution": {
+     "title": "Intermediate and bottom loads give unequal segment tensions",
+     "ask": "Find the bottom-end displacement.",
+     "plan": "Find each tension from the masses below it, then sum the two elastic length changes.",
+     "steps": [
+      {
+       "title": "Identify supported masses",
+       "lines": [
+        "$T_u=(m_j+m_b)g$ and $T_l=m_b g$."
+       ]
+      },
+      {
+       "title": "Combine the deformations",
+       "lines": [
+        "$x=T_u L_u/(A_uY)+T_l L_l/(A_lY)$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 0.549 mm."
+       ]
+      }
+     ],
+     "mistake": "The upper wire supports the bottom object as well as the tray; using only the tray weight misses part of its load.",
+     "remember": "The tension in each hanging segment depends on everything below that segment."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.549375,
+      "unit": "mm",
+      "tex": "0.549",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Tu)",
+      "message": "'equilibrium of upper wire' (Tu=(m1+m2)*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (x)",
+      "message": "'series extension' (x=Tu*L1/(A1*Y)+Tl*L2/(A2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B3.3",
+   "set": 2,
+   "tag": "B3.3-s2",
+   "item": {
+    "variant": "B3.3",
+    "question": "A level equipment rail is hung symmetrically by three vertical wires with the same unloaded length. The two outer wires are aluminium with Y_a = 7.0 × 10¹⁰ Pa, and the central wire is brass with Y_b = 9.0 × 10¹⁰ Pa. A load is applied at the rail’s centre. The wire diameters are to be chosen so that each carries the same tension while the rigid rail stays horizontal. What must d_a/d_b be? Assume small elastic extensions and negligible wire weights.",
+    "nature": "numerical",
+    "difficulty": 4,
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+    ],
+    "figure": null,
+    "options": [
+     "1",
+     "2.27",
+     "1.13",
+     "1.29"
+    ],
+    "answer": 3,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.3",
+     "subject": "physics",
+     "question": "A level equipment rail is hung symmetrically by three vertical wires with the same unloaded length. The two outer wires are aluminium with Y_a = 7.0 × 10¹⁰ Pa, and the central wire is brass with Y_b = 9.0 × 10¹⁰ Pa. A load is applied at the rail’s centre. The wire diameters are to be chosen so that each carries the same tension while the rigid rail stays horizontal. What must d_a/d_b be? Assume small elastic extensions and negligible wire weights.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Ya",
+       "symbol": "Y_a",
+       "value": "7.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "7.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "Yb",
+       "symbol": "Y_b",
+       "value": "9.0e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "9.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "q",
+       "symbol": "d_a/d_b",
+       "unit": "",
+       "role": "find",
+       "quote": "What must d_a/d_b be? Assume small elastic extensions and negligible wire weights."
+      }
+     ],
+     "steps": [
+      {
+       "find": "q",
+       "equation": "q^2=Yb/Ya",
+       "law": "equal-extension compatibility"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "2.27",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.13",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "1.29",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "q"
+    },
+    "distractors": {
+     "1": "Equal diameters would give unequal stiffnesses because the material moduli differ.",
+     "2": "There are two outer wires, but equality is required for each individual tension; their areas must not be combined.",
+     "4": "This is the area ratio; the diameter ratio is its square root."
+    },
+    "explanation": [
+     "$x=TL/(AY)$; equal $x$, $T$ and $L$ require $A_aY_a=A_bY_b$.",
+     "$(d_a/d_b)^2=Y_b/Y_a$.",
+     "The required value is 1.13."
+    ],
+    "solution": {
+     "title": "Three symmetric supporting wires: diameter ratio for equal tension",
+     "ask": "Find the diameter ratio d_a/d_b.",
+     "plan": "A horizontal rigid rail imposes equal extensions, and equal tensions then require equal AY for each wire.",
+     "steps": [
+      {
+       "title": "Apply compatibility",
+       "lines": [
+        "$x=TL/(AY)$; equal $x$, $T$ and $L$ require $A_aY_a=A_bY_b$."
+       ]
+      },
+      {
+       "title": "Convert area to diameter",
+       "lines": [
+        "$(d_a/d_b)^2=Y_b/Y_a$."
+       ]
+      },
+      {
+       "title": "Evaluate in consistent units",
+       "lines": [
+        "The required value is 1.13."
+       ]
+      }
+     ],
+     "mistake": "Equal diameters would give unequal stiffnesses because the material moduli differ.",
+     "remember": "For equal length and extension, equal tensions require equal axial stiffness."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 1.1338934190276817,
+      "unit": "",
+      "tex": "1.13",
+      "part": null,
+      "symbol": "d_a/d_b"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'equal-extension compatibility' (q^2=Yb/Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
