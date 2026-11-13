@@ -1,0 +1,438 @@
+{
+ "items": [
+  {
+   "variant": "B1.1",
+   "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. Neglect piston weights and friction. What force on the small piston balances a 5000 N load on the large piston?",
+   "options": [
+    "200 N",
+    "1000 N",
+    "40 N",
+    "5000 N"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Equal pressures imply forces proportional to piston areas.",
+    "Write Fs/Fl = rs²/rl²; the ratio of radii must be squared.",
+    "The requested result is 200 N."
+   ],
+   "distractors": {
+    "2": "Using the radius ratio instead of the area ratio gives this larger force.",
+    "3": "Squaring the area ratio again exaggerates the mechanical advantage.",
+    "4": "Assigning equal forces confuses equal pressure with equal force."
+   },
+   "chunk_ids": [
+    "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "B1.1",
+    "subject": "physics",
+    "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. Neglect piston weights and friction. What force on the small piston balances a 5000 N load on the large piston?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "rs",
+      "symbol": "rs",
+      "value": "2",
+      "unit": "cm",
+      "role": "given",
+      "quote": "2.0 cm"
+     },
+     {
+      "id": "rl",
+      "symbol": "rl",
+      "value": "10",
+      "unit": "cm",
+      "role": "given",
+      "quote": "10 cm"
+     },
+     {
+      "id": "Fl",
+      "symbol": "Fl",
+      "value": "5000",
+      "unit": "N",
+      "role": "given",
+      "quote": "5000 N"
+     },
+     {
+      "id": "Fs",
+      "symbol": "Fs",
+      "unit": "N",
+      "role": "find",
+      "quote": "force on the small piston"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Fs",
+      "equation": "Fs*rl^2=Fl*rs^2",
+      "law": "Pascal law"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "200",
+      "unit": "N"
+     },
+     {
+      "label": "b",
+      "value": "1000",
+      "unit": "N"
+     },
+     {
+      "label": "c",
+      "value": "40",
+      "unit": "N"
+     },
+     {
+      "label": "d",
+      "value": "5000",
+      "unit": "N"
+     }
+    ],
+    "answer_for_options": "Fs"
+   },
+   "solution": {
+    "title": "Piston force ratio",
+    "ask": "Find the required input force.",
+    "plan": "Equal pressures imply forces proportional to piston areas.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Equal pressures imply forces proportional to piston areas."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Write Fs/Fl = rs²/rl²; the ratio of radii must be squared."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 200 N."
+      ]
+     }
+    ],
+    "mistake": "Using the radius ratio instead of the area ratio gives this larger force.",
+    "remember": "Equal pressures imply forces proportional to piston areas."
+   }
+  },
+  {
+   "variant": "B1.2",
+   "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+   "options": [
+    "20 J",
+    "500 J",
+    "0.8 J",
+    "2000 J"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Use Pascal’s law for force and volume conservation for displacement.",
+    "The force gain is offset by a smaller output displacement.",
+    "Multiply the output force by its rise; ideal input and output work agree.",
+    "The requested result is 20 J."
+   ],
+   "distractors": {
+    "2": "Multiplying the amplified force by the input stroke ignores the smaller output stroke.",
+    "3": "Reducing the input work by the area ratio counts the displacement reduction without the force gain.",
+    "4": "Treating centimetres as metres overestimates the work one hundredfold."
+   },
+   "chunk_ids": [
+    "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "B1.2",
+    "subject": "physics",
+    "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "As",
+      "symbol": "As",
+      "value": "4",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "4.0 cm²"
+     },
+     {
+      "id": "Al",
+      "symbol": "Al",
+      "value": "100",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "100 cm²"
+     },
+     {
+      "id": "Fs",
+      "symbol": "Fs",
+      "value": "80",
+      "unit": "N",
+      "role": "given",
+      "quote": "80 N"
+     },
+     {
+      "id": "xs",
+      "symbol": "xs",
+      "value": "25",
+      "unit": "cm",
+      "role": "given",
+      "quote": "25 cm"
+     },
+     {
+      "id": "Fl",
+      "symbol": "Fl",
+      "unit": "N",
+      "role": "intermediate"
+     },
+     {
+      "id": "xl",
+      "symbol": "xl",
+      "unit": "m",
+      "role": "intermediate"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "J",
+      "role": "find",
+      "quote": "useful output work"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Fl",
+      "equation": "Fl*As=Fs*Al",
+      "law": "equal pressure"
+     },
+     {
+      "find": "xl",
+      "equation": "As*xs=Al*xl",
+      "law": "volume conservation"
+     },
+     {
+      "find": "W",
+      "equation": "W=Fl*xl",
+      "law": "work"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "20",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "500",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "0.8",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "2000",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "W"
+   },
+   "solution": {
+    "title": "Displacement and work",
+    "ask": "Find the useful work delivered by the output piston.",
+    "plan": "Use Pascal’s law for force and volume conservation for displacement.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Use Pascal’s law for force and volume conservation for displacement."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "The force gain is offset by a smaller output displacement.",
+       "Multiply the output force by its rise; ideal input and output work agree."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 20 J."
+      ]
+     }
+    ],
+    "mistake": "Multiplying the amplified force by the input stroke ignores the smaller output stroke.",
+    "remember": "Use Pascal’s law for force and volume conservation for displacement."
+   }
+  },
+  {
+   "variant": "B1.3",
+   "question": "The small piston of a hydraulic lift has area 5.0 cm² and is 1.5 m below a large piston of area 200 cm². Both outer faces experience the same atmospheric pressure. The liquid density is 900 kg m⁻³. The large piston supports a 3600 N load. Neglect piston weights and friction and take g = 10 m s⁻². What downward force must be applied to the small piston?",
+   "options": [
+    "96.75 N",
+    "90 N",
+    "83.25 N",
+    "3870 N"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The lower piston requires a greater gauge pressure than the upper one.",
+    "At the output, gauge pressure is Fl/Al; add ρgh to obtain the input gauge pressure.",
+    "Multiply that pressure by the small piston area.",
+    "The requested result is 96.75 N."
+   ],
+   "distractors": {
+    "2": "Ignoring the elevation difference omits the liquid head.",
+    "3": "Subtracting the head reverses the pressure increase downward.",
+    "4": "Multiplying the required pressure by the large rather than small area overestimates input force."
+   },
+   "chunk_ids": [
+    "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f",
+    "6035dcbc-f588-5e02-8bff-212ba273d770"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "B1.3",
+    "subject": "physics",
+    "question": "The small piston of a hydraulic lift has area 5.0 cm² and is 1.5 m below a large piston of area 200 cm². Both outer faces experience the same atmospheric pressure. The liquid density is 900 kg m⁻³. The large piston supports a 3600 N load. Neglect piston weights and friction and take g = 10 m s⁻². What downward force must be applied to the small piston?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "As",
+      "symbol": "As",
+      "value": "5",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "5.0 cm²"
+     },
+     {
+      "id": "Al",
+      "symbol": "Al",
+      "value": "200",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "200 cm²"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "1.5",
+      "unit": "m",
+      "role": "given",
+      "quote": "1.5 m"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "900",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "900 kg m⁻³"
+     },
+     {
+      "id": "Fl",
+      "symbol": "Fl",
+      "value": "3600",
+      "unit": "N",
+      "role": "given",
+      "quote": "3600 N"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "Fs",
+      "symbol": "Fs",
+      "unit": "N",
+      "role": "find",
+      "quote": "downward force"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Fs",
+      "equation": "Fs/As=Fl/Al+rho*g*h",
+      "law": "Pascal and hydrostatic head"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "96.75",
+      "unit": "N"
+     },
+     {
+      "label": "b",
+      "value": "90",
+      "unit": "N"
+     },
+     {
+      "label": "c",
+      "value": "83.25",
+      "unit": "N"
+     },
+     {
+      "label": "d",
+      "value": "3870",
+      "unit": "N"
+     }
+    ],
+    "answer_for_options": "Fs"
+   },
+   "solution": {
+    "title": "Pistons at different heights",
+    "ask": "Find the input force with the height correction.",
+    "plan": "The lower piston requires a greater gauge pressure than the upper one.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "The lower piston requires a greater gauge pressure than the upper one."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "At the output, gauge pressure is Fl/Al; add ρgh to obtain the input gauge pressure.",
+       "Multiply that pressure by the small piston area."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 96.75 N."
+      ]
+     }
+    ],
+    "mistake": "Ignoring the elevation difference omits the liquid head.",
+    "remember": "The lower piston requires a greater gauge pressure than the upper one."
+   }
+  }
+ ]
+}
