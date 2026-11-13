@@ -1,0 +1,393 @@
+{
+ "level": "F1",
+ "model": "F",
+ "items": [
+  {
+   "variant": "F1.1",
+   "item": {
+    "variant": "F1.1",
+    "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
+    "options": [
+     "340000 Pa",
+     "240000 Pa",
+     "580000 Pa",
+     "170000 Pa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Add the single-interface excess pressure to the surrounding absolute pressure.",
+     "A liquid drop has one interface, so ΔP = 2T/r.",
+     "The requested result is 340000 Pa."
+    ],
+    "distractors": {
+     "2": "Reporting only excess pressure omits the surrounding atmospheric pressure.",
+     "3": "Using the two-interface soap-bubble formula doubles only the excess pressure.",
+     "4": "Halving the absolute pressure confuses the curvature factor with the total pressure."
+    },
+    "chunk_ids": [
+     "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F1.1",
+     "subject": "physics",
+     "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "0.6",
+       "unit": "μm",
+       "role": "given",
+       "quote": "0.60 μm"
+      },
+      {
+       "id": "Pa",
+       "symbol": "Pa",
+       "value": "100",
+       "unit": "kPa",
+       "role": "given",
+       "quote": "100 kPa"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "value": "0.072",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "0.072 N m⁻¹"
+      },
+      {
+       "id": "P",
+       "symbol": "P",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "absolute pressure inside"
+      }
+     ],
+     "steps": [
+      {
+       "find": "P",
+       "equation": "P=Pa+2*T/r",
+       "law": "Laplace pressure liquid drop"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "340000",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "240000",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "580000",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "170000",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "P"
+    },
+    "solution": {
+     "title": "Absolute drop pressure",
+     "ask": "Find the absolute pressure inside the drop.",
+     "plan": "Add the single-interface excess pressure to the surrounding absolute pressure.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Add the single-interface excess pressure to the surrounding absolute pressure."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "A liquid drop has one interface, so ΔP = 2T/r."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 340000 Pa."
+       ]
+      }
+     ],
+     "mistake": "Reporting only excess pressure omits the surrounding atmospheric pressure.",
+     "remember": "Add the single-interface excess pressure to the surrounding absolute pressure."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "P": {
+      "value": 340000.0,
+      "unit": "Pa",
+      "tex": "3.4\\times10^{5}",
+      "part": null,
+      "symbol": "P"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (P)",
+      "message": "'Laplace pressure liquid drop' (P=Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "F1.2",
+   "item": {
+    "variant": "F1.2",
+    "question": "A spherical liquid drop and a thin spherical soap bubble have the same radius and the same surface tension at each liquid–air interface. Neglect gravity and the film thickness. How does the bubble’s internal excess pressure compare with the drop’s?",
+    "options": [
+     "It is twice as large because the soap film has two interfaces",
+     "It is half as large because the bubble contains gas",
+     "It is the same because only the outer radius matters",
+     "It is four times as large because surface area is proportional to radius squared"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Count the curved interfaces that contribute to the pressure jump.",
+     "A drop has excess pressure 2T/r. A thin soap bubble has two nearly equal-radius interfaces and excess pressure 4T/r.",
+     "The bubble’s excess pressure is twice the drop’s."
+    ],
+    "distractors": {
+     "2": "The additional interface increases rather than halves the pressure jump.",
+     "3": "The number of interfaces matters as well as the radius.",
+     "4": "Area scaling does not replace the Laplace pressure balance."
+    },
+    "chunk_ids": [
+     "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Single versus double interfaces",
+     "ask": "Determine the requested physical quantity or conclusion.",
+     "plan": "Count the curved interfaces that contribute to the pressure jump.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Count the curved interfaces that contribute to the pressure jump."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "A drop has excess pressure 2T/r. A thin soap bubble has two nearly equal-radius interfaces and excess pressure 4T/r."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The bubble’s excess pressure is twice the drop’s."
+       ]
+      }
+     ],
+     "mistake": "The additional interface increases rather than halves the pressure jump.",
+     "remember": "Count the curved interfaces that contribute to the pressure jump."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "F1.3",
+   "item": {
+    "variant": "F1.3",
+    "question": "A slowly inflated air bubble is momentarily spherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+    "options": [
+     "120144 Pa",
+     "20144 Pa",
+     "100144 Pa",
+     "134400 Pa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
+     "An air bubble in bulk water has one interface, unlike a soap film bubble.",
+     "Use P = Pa + ρgh + 2T/r.",
+     "The requested result is 120144 Pa."
+    ],
+    "distractors": {
+     "2": "Omitting atmospheric pressure gives only gauge pressure.",
+     "3": "Omitting hydrostatic head treats a submerged bubble as one at the free surface.",
+     "4": "Using a radius one hundred times too small exaggerates the curvature pressure."
+    },
+    "chunk_ids": [
+     "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+     "4724af6f-fcc0-5b38-97f2-5778a190b3fc"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F1.3",
+     "subject": "physics",
+     "question": "A slowly inflated air bubble is momentarily spherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "1",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.0 mm"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "value": "2",
+       "unit": "m",
+       "role": "given",
+       "quote": "2.0 m"
+      },
+      {
+       "id": "Pa",
+       "symbol": "Pa",
+       "value": "100",
+       "unit": "kPa",
+       "role": "given",
+       "quote": "100 kPa"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "value": "0.072",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "0.072 N m⁻¹"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "P",
+       "symbol": "P",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "absolute air pressure"
+      }
+     ],
+     "steps": [
+      {
+       "find": "P",
+       "equation": "P=Pa+rho*g*h+2*T/r",
+       "law": "hydrostatic plus Laplace pressure"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "120144",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "20144",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "100144",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "134400",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "P"
+    },
+    "solution": {
+     "title": "Bubble at a submerged tube",
+     "ask": "Find the bubble’s absolute internal pressure.",
+     "plan": "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Add atmospheric pressure, liquid head and the single-interface curvature jump."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "An air bubble in bulk water has one interface, unlike a soap film bubble.",
+        "Use P = Pa + ρgh + 2T/r."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 120144 Pa."
+       ]
+      }
+     ],
+     "mistake": "Omitting atmospheric pressure gives only gauge pressure.",
+     "remember": "Add atmospheric pressure, liquid head and the single-interface curvature jump."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "P": {
+      "value": 120144.0,
+      "unit": "Pa",
+      "tex": "1.2\\times10^{5}",
+      "part": null,
+      "symbol": "P"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (P)",
+      "message": "'hydrostatic plus Laplace pressure' (P=Pa+rho*g*h+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
