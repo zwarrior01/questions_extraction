@@ -83,12 +83,23 @@ def main(slug, batch, prefix, commit):
     print(f"{len(keep)} rows to load, {len(held)} held back")
     for h in held:
         print(f"  held: {h[0]}  [{h[1]}]  {h[2]}")
+    # the bank's format: Unicode maths becomes LaTeX between $...$ (tools/latex.py checks every string with KaTeX and a round trip)
+    import latex
+    TEXT = ["question", "option_1", "option_2", "option_3", "option_4"]
+    conv = latex.convert_all([r[k] for r in keep for k in TEXT if r.get(k)])
+    kept_uni = sorted({t for t, (c, why) in conv.items() if why})
+    print(f"LaTeX: {sum(1 for t, (c, w) in conv.items() if c != t)} of {len(conv)} texts converted"
+          + (f"; {len(kept_uni)} kept in Unicode (check failed):" if kept_uni else ""))
+    for t in kept_uni:
+        print(f"  {conv[t][1]}  |  {t[:100]}")
     owner_csv = os.path.join(out, f"intake_{batch}.csv")
     with open(owner_csv, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=OWNER, extrasaction="ignore")
         w.writeheader()
         for r in keep:
-            w.writerow(dict({k: r.get(k, "") for k in OWNER}, notes=f"question factory {slug} {r['pattern']} ({r.get('role', '')})"))
+            row = dict({k: r.get(k, "") for k in OWNER}, notes=f"question factory {slug} {r['pattern']} ({r.get('role', '')})")
+            row.update({k: conv[r[k]][0] for k in TEXT if r.get(k)})
+            w.writerow(row)
     py = db_python()
     print(f"\n1. patterns ({'write' if commit else 'dry run'})")
     run([py, INTAKE, "patterns", os.path.join(out, "patterns.csv")] + ([] if commit else ["--dry-run"]))
