@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Longitudinal strain from measured extension with mixed units",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Stress and Longitudinal Strain",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Stress and Longitudinal Strain"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The initial gauge length marked on a polymer filament is 75 cm. During a tensile test the separation of the marks increases by 0.90 mm. What is the longitudinal strain between the marks?"
+  ],
+  "options": [
+   {
+    "text": "0.012",
+    "why_wrong": "Dividing the printed millimetre value by the printed centimetre value without converting them overestimates strain tenfold."
+   },
+   {
+    "text": "1.2",
+    "why_wrong": "Expressing strain as extension in millimetres per length in metres leaves a hidden factor of 1000."
+   },
+   {
+    "text": "0.0012"
+   },
+   {
+    "text": "1.2 × 10⁻⁵",
+    "why_wrong": "Treating the centimetre gauge length as metres while converting the extension correctly makes strain 100 times too small."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the longitudinal strain.",
+ "steps": [
+  {
+   "title": "Use the initial gauge length",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\epsilon=\\Delta L/L$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Cancel the units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Convert both measured lengths to metres before division."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.0012."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Put the gauge length and extension in the same unit before taking their ratio.",
+ "mistake": "Treating the centimetre gauge length as metres while converting the extension correctly makes strain 100 times too small.",
+ "remember": "Strain is dimensionless, so numerator and denominator must use the same length unit.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-A2.2-s2",
+  "variant": "A2.2",
+  "role": "practice"
+ }
+}

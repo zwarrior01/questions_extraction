@@ -1,0 +1,110 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Heated straight rod with expansion prevented: compressive force",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A straight brass spacer is installed without stress between two immovable abutments. It has area 0.75 cm², Young’s modulus 9.0 × 10¹⁰ Pa and linear expansion coefficient 1.9 × 10⁻⁵ K⁻¹. Its temperature is raised by 40 K. A guide prevents buckling while permitting axial stress, and linear elasticity holds. What compressive force develops in the spacer?"
+  ],
+  "options": [
+   {
+    "text": "128 N",
+    "why_wrong": "Using only the coefficient for one kelvin ignores the full stated temperature rise."
+   },
+   {
+    "text": "15400 N",
+    "why_wrong": "The supplied coefficient is linear; tripling it uses the volume expansion coefficient in an axial constraint."
+   },
+   {
+    "text": "5130 N"
+   },
+   {
+    "text": "0 N",
+    "why_wrong": "Fixed ends prevent the length change by developing stress; they do not eliminate the tendency to expand."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "rods_between_plates",
+   "params": {
+    "arrangement": "series",
+    "rods": [
+     {
+      "name": "Brass",
+      "Y": 90,
+      "A_cm2": 0.75,
+      "L": 1,
+      "alpha": 1.9e-05
+     }
+    ],
+    "dT": 40,
+    "values": false
+   }
+  }
+ },
+ "ask": "Find the compressive force.",
+ "steps": [
+  {
+   "title": "Impose the fixed-length condition",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\alpha\\Delta T-F/(AY)=0$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the reaction magnitude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$F=AY\\alpha\\Delta T$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 5130 N."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Balance the free thermal strain by an equal compressive elastic strain.",
+ "mistake": "Fixed ends prevent the length change by developing stress; they do not eliminate the tendency to expand.",
+ "remember": "Prevented linear thermal expansion gives compressive stress YαΔT.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-B4.1-s2",
+  "variant": "B4.1",
+  "role": "anchor"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_solids-B1.3-s2",
+ "subject": "physics",
+ "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r1",
+   "symbol": "r_1",
+   "value": "1.120",
+   "unit": "mm",
+   "role": "given",
+   "quote": "1.120 mm"
+  },
+  {
+   "id": "r2",
+   "symbol": "r_2",
+   "value": "1.920",
+   "unit": "mm",
+   "role": "given",
+   "quote": "1.920 mm"
+  },
+  {
+   "id": "dr",
+   "symbol": "\\delta r",
+   "value": "0.0040",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.0040 mm"
+  },
+  {
+   "id": "aF",
+   "symbol": "\\delta F/F",
+   "value": "0.015",
+   "unit": "",
+   "role": "given",
+   "quote": "0.015"
+  },
+  {
+   "id": "aL",
+   "symbol": "\\delta L/L",
+   "value": "0.0030",
+   "unit": "",
+   "role": "given",
+   "quote": "0.0030"
+  },
+  {
+   "id": "ad",
+   "symbol": "\\delta d/d",
+   "value": "0.0040",
+   "unit": "",
+   "role": "given",
+   "quote": "0.0040"
+  },
+  {
+   "id": "ax",
+   "symbol": "\\delta x/x",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "aY",
+   "symbol": "\\delta Y/Y",
+   "unit": "",
+   "role": "find",
+   "quote": "What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?"
+  }
+ ],
+ "steps": [
+  {
+   "find": "ax",
+   "equation": "ax=2*dr/(r2-r1)",
+   "law": "uncertainty in a difference"
+  },
+  {
+   "find": "aY",
+   "equation": "aY=aF+aL+2*ad+ax",
+   "law": "worst-case fractional uncertainty"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.026",
+   "unit": ""
+  },
+  {
+   "label": "b",
+   "value": "0.0286",
+   "unit": ""
+  },
+  {
+   "label": "c",
+   "value": "0.03",
+   "unit": ""
+  },
+  {
+   "label": "d",
+   "value": "0.036",
+   "unit": ""
+  }
+ ],
+ "answer_for_options": "aY"
+}

@@ -1,0 +1,133 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_solids-B3.2-s2",
+ "subject": "physics",
+ "question": "A two-stage vertical hanger has its upper end fixed. Its upper light steel wire has length 1.10 m and area 0.50 mm²; its lower light steel wire has length 0.70 m and area 0.80 mm². A 1.5 kg tray is attached at their junction, and a 2.5 kg object hangs from the lower end. Take Y = 2.0 × 10¹¹ Pa and g = 10 m s⁻². In the linear range, what is the total downward displacement of the bottom end?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "L1",
+   "symbol": "L_u",
+   "value": "1.10",
+   "unit": "m",
+   "role": "given",
+   "quote": "1.10 m"
+  },
+  {
+   "id": "A1",
+   "symbol": "A_u",
+   "value": "0.50",
+   "unit": "mm^2",
+   "role": "given",
+   "quote": "0.50 mm²"
+  },
+  {
+   "id": "L2",
+   "symbol": "L_l",
+   "value": "0.70",
+   "unit": "m",
+   "role": "given",
+   "quote": "0.70 m"
+  },
+  {
+   "id": "A2",
+   "symbol": "A_l",
+   "value": "0.80",
+   "unit": "mm^2",
+   "role": "given",
+   "quote": "0.80 mm²"
+  },
+  {
+   "id": "m1",
+   "symbol": "m_j",
+   "value": "1.5",
+   "unit": "kg",
+   "role": "given",
+   "quote": "1.5 kg"
+  },
+  {
+   "id": "m2",
+   "symbol": "m_b",
+   "value": "2.5",
+   "unit": "kg",
+   "role": "given",
+   "quote": "2.5 kg"
+  },
+  {
+   "id": "Y",
+   "symbol": "Y",
+   "value": "2.0e11",
+   "unit": "Pa",
+   "role": "given",
+   "quote": "2.0 × 10¹¹ Pa"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "Tu",
+   "symbol": "T_u",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "Tl",
+   "symbol": "T_l",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "x",
+   "symbol": "x",
+   "unit": "mm",
+   "role": "find",
+   "quote": "what is the total downward displacement of the bottom end?"
+  }
+ ],
+ "steps": [
+  {
+   "find": "Tu",
+   "equation": "Tu=(m1+m2)*g",
+   "law": "equilibrium of upper wire"
+  },
+  {
+   "find": "Tl",
+   "equation": "Tl=m2*g",
+   "law": "equilibrium of lower wire"
+  },
+  {
+   "find": "x",
+   "equation": "x=Tu*L1/(A1*Y)+Tl*L2/(A2*Y)",
+   "law": "series extension"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.45",
+   "unit": "mm"
+  },
+  {
+   "label": "b",
+   "value": "0.274",
+   "unit": "mm"
+  },
+  {
+   "label": "c",
+   "value": "0.549",
+   "unit": "mm"
+  },
+  {
+   "label": "d",
+   "value": "0.109",
+   "unit": "mm"
+  }
+ ],
+ "answer_for_options": "x"
+}

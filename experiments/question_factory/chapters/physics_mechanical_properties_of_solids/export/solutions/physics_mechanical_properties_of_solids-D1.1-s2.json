@@ -1,0 +1,102 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Displacement of slab top under tangential force",
+  "chip": "Physics · Mechanical Properties of Solids · Shearing Stress and Shearing Strain",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Shearing Stress and Shearing Strain"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A lead mounting slab is bonded to a rigid floor. Its vertical height and horizontal width are both 25 cm, and its thickness perpendicular to the width is 4.0 cm. A 6.0 kN force is spread uniformly over its top face and acts horizontally parallel to the width. Take the shear modulus as 5.6 GPa. In the small elastic shear range, what is the horizontal displacement of the top relative to the base?"
+  ],
+  "options": [
+   {
+    "text": "0.00429 mm",
+    "why_wrong": "The loaded top area is width times thickness, not the square vertical side face."
+   },
+   {
+    "text": "0.167 mm",
+    "why_wrong": "The top is not a square of side equal to the thickness; this underestimates its area."
+   },
+   {
+    "text": "0.0134 mm",
+    "why_wrong": "The force acts on the top face; adding the fixed base area incorrectly doubles the area used to calculate stress."
+   },
+   {
+    "text": "0.0268 mm"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "shear_slab",
+   "params": {
+    "F": 6000,
+    "side": 0.25,
+    "thickness": 0.04,
+    "G": 5.6
+   }
+  }
+ },
+ "ask": "Find the horizontal displacement of the top.",
+ "steps": [
+  {
+   "title": "Choose the shear geometry",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$A=L t$ is the top-face area; the displacement strain is $x/L$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use the modulus",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$G=(F/A)/(x/L)$ gives $x=FL/(AG)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.0268 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Identify the area receiving the tangential force and the vertical separation of the moving faces.",
+ "mistake": "The loaded top area is width times thickness, not the square vertical side face.",
+ "remember": "Shear area is the loaded face; strain uses the separation between sliding faces.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-D1.1-s2",
+  "variant": "D1.1",
+  "role": "anchor"
+ }
+}

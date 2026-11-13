@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Density after small uniform compression with mass conserved",
+  "chip": "Physics · Mechanical Properties of Solids · Bulk Modulus and Hydraulic Compression",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Bulk Modulus and Hydraulic Compression"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?"
+  ],
+  "options": [
+   {
+    "text": "854 kg m⁻³",
+    "why_wrong": "Compression reduces the volume; using a larger volume predicts the wrong direction of density change."
+   },
+   {
+    "text": "967 kg m⁻³",
+    "why_wrong": "The supplied bulk law already gives the total volume strain; multiplying it by three overcounts compression."
+   },
+   {
+    "text": "880 kg m⁻³",
+    "why_wrong": "Unchanged mass does not imply unchanged density when the volume contracts."
+   },
+   {
+    "text": "907 kg m⁻³"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the final density.",
+ "steps": [
+  {
+   "title": "Determine the volume ratio",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$V_f/V_0=1-\\Delta p/B$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conserve mass",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 907 kg m⁻³."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find the remaining volume fraction, then conserve the mass of oil.",
+ "mistake": "Unchanged mass does not imply unchanged density when the volume contracts.",
+ "remember": "For fixed mass, density varies inversely with volume.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-D2.2-s2",
+  "variant": "D2.2",
+  "role": "challenge"
+ }
+}

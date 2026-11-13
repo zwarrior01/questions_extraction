@@ -1,0 +1,123 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Young modulus from a calibrated stress-strain graph",
+  "chip": "Physics · Mechanical Properties of Solids · Stress-Strain Testing and the Elastic Region",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Stress-Strain Testing and the Elastic Region"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A tensile test on an alloy gives the calibrated straight stress–strain line shown. Two points on it are (strain 4.0 × 10⁻⁴, stress 32 MPa) and (strain 1.0 × 10⁻³, stress 80 MPa). What is the Young’s modulus of the alloy?"
+  ],
+  "options": [
+   {
+    "text": "80000 Pa",
+    "why_wrong": "The stress values are in MPa; reading them as Pa misses a factor of one million."
+   },
+   {
+    "text": "8 × 10¹⁰ Pa"
+   },
+   {
+    "text": "4.8 × 10¹⁰ Pa",
+    "why_wrong": "Pairing the stress increment with the final strain uses inconsistent endpoints."
+   },
+   {
+    "text": "3.43 × 10¹⁰ Pa",
+    "why_wrong": "The slope uses the difference of strains, not their sum."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "stress_strain",
+   "params": {
+    "curve": "points",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      10,
+      80
+     ]
+    ],
+    "straight": 1,
+    "x": {
+     "label": "ε (10⁻⁴)",
+     "max": 12,
+     "ticks": 4,
+     "scale": 0.0001
+    },
+    "y": {
+     "label": "σ (MPa)",
+     "max": 100,
+     "ticks": 20,
+     "scale": 1000000.0
+    },
+    "grid": true
+   }
+  }
+ },
+ "ask": "Find the Young’s modulus.",
+ "steps": [
+  {
+   "title": "Read consistent increments",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta\\sigma=\\sigma_2-\\sigma_1$ and $\\Delta\\epsilon=\\epsilon_2-\\epsilon_1$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the straight-line slope",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$Y=\\Delta\\sigma/\\Delta\\epsilon$; convert MPa to Pa."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 8 × 10¹⁰ Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Take the slope using two points and include the calibration factors on both axes.",
+ "mistake": "The slope uses the difference of strains, not their sum.",
+ "remember": "Young’s modulus is the physical slope after axis calibration.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-C1.1-s2",
+  "variant": "C1.1",
+  "role": "anchor"
+ }
+}

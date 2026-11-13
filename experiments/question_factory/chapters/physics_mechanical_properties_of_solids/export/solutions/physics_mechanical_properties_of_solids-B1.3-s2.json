@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Young modulus uncertainty from two extension-gauge readings",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?"
+  ],
+  "options": [
+   {
+    "text": "0.026",
+    "why_wrong": "Ignoring the two microscope uncertainties leaves out the extension error."
+   },
+   {
+    "text": "0.0286",
+    "why_wrong": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error."
+   },
+   {
+    "text": "0.03",
+    "why_wrong": "A squared diameter doubles its fractional contribution; it does not halve it."
+   },
+   {
+    "text": "0.036"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
+ "steps": [
+  {
+   "title": "Propagate the measured difference",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Propagate the modulus",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.036."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find the uncertainty of the difference of microscope readings, then add the fractional contributions in the modulus formula.",
+ "mistake": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
+ "remember": "Offsets cancel in a difference, but independent worst-case absolute errors add.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-B1.3-s2",
+  "variant": "B1.3",
+  "role": "challenge"
+ }
+}

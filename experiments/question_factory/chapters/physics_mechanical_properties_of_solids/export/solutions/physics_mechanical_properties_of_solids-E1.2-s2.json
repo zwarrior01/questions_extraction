@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Energy added between two nonzero extensions",
+  "chip": "Physics · Mechanical Properties of Solids · Elastic Potential Energy of a Stretched Wire",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Elastic Potential Energy of a Stretched Wire"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A copper take-up wire in a measuring device has unloaded length 0.80 m, area 0.18 mm² and Young’s modulus 1.1 × 10¹¹ Pa. It already has an extension of 0.20 mm. It is pulled slowly until its extension is 0.50 mm, remaining linearly elastic. What extra work is supplied during this adjustment?"
+  ],
+  "options": [
+   {
+    "text": "0.00606 J",
+    "why_wrong": "The required change is the difference of squared extensions, not the square of their sum."
+   },
+   {
+    "text": "0.00148 J",
+    "why_wrong": "Holding the force at its initial value underestimates work because the force rises during the adjustment."
+   },
+   {
+    "text": "0.0026 J"
+   },
+   {
+    "text": "0.00371 J",
+    "why_wrong": "Holding the force at its final value overestimates work over the adjustment."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the extra work.",
+ "steps": [
+  {
+   "title": "Use the wire stiffness",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$k=YA/L$, and $U(x)=kx^2/2$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Subtract the two energy states",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$W=\\Delta U=YA(x_2^2-x_1^2)/(2L)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.0026 J."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Subtract the stored energy at the initial extension from that at the final extension.",
+ "mistake": "Holding the force at its initial value underestimates work because the force rises during the adjustment.",
+ "remember": "For an already stretched wire, work added is a difference of energies.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-E1.2-s2",
+  "variant": "E1.2",
+  "role": "practice"
+ }
+}

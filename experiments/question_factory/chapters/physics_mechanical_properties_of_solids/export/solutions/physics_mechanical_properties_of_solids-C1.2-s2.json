@@ -1,0 +1,145 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Rank stiffness and strength separately from two curves",
+  "chip": "Physics · Mechanical Properties of Solids · Stress-Strain Testing and the Elastic Region",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Stress-Strain Testing and the Elastic Region"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A laboratory obtains the two engineering tensile stress–strain curves K and M on common axes. Each curve stops at fracture. A designer needs both a large initial Young’s modulus and a large ultimate tensile stress. Which comparison follows from these tests?"
+  ],
+  "options": [
+   {
+    "text": "M has the larger modulus, but K has the larger ultimate stress",
+    "why_wrong": "M has the smaller initial stress-to-strain slope."
+   },
+   {
+    "text": "M has both the larger modulus and the larger ultimate stress",
+    "why_wrong": "M extends farther before fracture but has both a smaller initial slope and a lower peak stress."
+   },
+   {
+    "text": "K has the larger modulus, but M has the larger ultimate stress",
+    "why_wrong": "Ultimate stress is the curve’s peak height, not the strain reached at fracture."
+   },
+   {
+    "text": "K has both the larger modulus and the larger ultimate stress"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "stress_strain",
+   "params": {
+    "curve": "points",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      4.5
+     ],
+     [
+      2,
+      6.5
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      6.7
+     ]
+    ],
+    "straight": 1,
+    "name": "K",
+    "also": {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       2.5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "straight": 1,
+     "name": "M"
+    },
+    "x": {
+     "label": "Strain",
+     "max": 8
+    },
+    "y": {
+     "label": "Stress",
+     "max": 9
+    }
+   }
+  }
+ },
+ "ask": "Choose the correct description.",
+ "steps": [
+  {
+   "title": "Read the initial slopes",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "K rises more steeply from the origin, so K has the larger Young’s modulus."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Read the peak heights",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "K also reaches the higher maximum stress; M’s greater fracture strain does not reverse that comparison.",
+       "K has both the larger modulus and the larger ultimate stress."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Compare initial slopes for stiffness and peak ordinates for tensile strength.",
+ "mistake": "Ultimate stress is the curve’s peak height, not the strain reached at fracture.",
+ "remember": "Initial slope, peak stress and fracture strain measure different properties.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-C1.2-s2",
+  "variant": "C1.2",
+  "role": "read"
+ }
+}

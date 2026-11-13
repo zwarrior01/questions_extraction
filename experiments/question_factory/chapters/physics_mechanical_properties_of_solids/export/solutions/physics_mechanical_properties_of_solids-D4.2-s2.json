@@ -1,0 +1,94 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Small volume strain from longitudinal and two lateral strains",
+  "chip": "Physics · Mechanical Properties of Solids · Poisson's Ratio and Lateral Strain",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Poisson's Ratio and Lateral Strain"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A short aluminium rod is compressed axially between smooth platens. Its longitudinal shortening strain has magnitude 9.0 × 10⁻⁴, and its Poisson’s ratio is 0.33. The curved side is free. Neglect products of strains. What is the magnitude of the fractional decrease in the rod’s volume?"
+  ],
+  "options": [
+   {
+    "text": "5.94 × 10⁻⁴",
+    "why_wrong": "This counts the lateral area increase alone and omits axial shortening."
+   },
+   {
+    "text": "2.97 × 10⁻⁴",
+    "why_wrong": "A single lateral strain is not the sum of all three signed normal strains."
+   },
+   {
+    "text": "0.00149",
+    "why_wrong": "Axial compression produces lateral expansion; the lateral strains oppose the volume decrease rather than reinforcing it."
+   },
+   {
+    "text": "3.06 × 10⁻⁴"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the fractional decrease in volume.",
+ "steps": [
+  {
+   "title": "Assign the strain signs",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\epsilon_z=-e$, while $\\epsilon_x=\\epsilon_y=\\nu e$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Add the three first-order contributions",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta V/V=\\epsilon_x+\\epsilon_y+\\epsilon_z=-e(1-2\\nu)$.",
+       "The decrease has magnitude e(1 − 2ν)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 3.06 × 10⁻⁴."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Add the negative axial strain and the two positive transverse strains, then take the magnitude.",
+ "mistake": "Axial compression produces lateral expansion; the lateral strains oppose the volume decrease rather than reinforcing it.",
+ "remember": "To first order, volume strain is the sum of three signed perpendicular strains.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-D4.2-s2",
+  "variant": "D4.2",
+  "role": "challenge"
+ }
+}

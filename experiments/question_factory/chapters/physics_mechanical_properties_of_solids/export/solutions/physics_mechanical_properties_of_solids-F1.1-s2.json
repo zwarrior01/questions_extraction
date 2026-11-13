@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Minimum cable area with a stated factor of safety",
+  "chip": "Physics · Mechanical Properties of Solids · Yield Strength, Cable Design, and Safety Facto",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Yield Strength, Cable Design, and Safety Factors"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A single vertical metal tether is to hold a stationary 650 kg service gondola. The tether material has yield strength 3.2 × 10⁸ Pa. The specified factor of safety on yield strength is 4.0, meaning allowable stress is the yield strength divided by this factor. Use g = 9.8 m s⁻² and neglect tether weight. What is the minimum load-bearing metal area?"
+  ],
+  "options": [
+   {
+    "text": "19.9 mm²",
+    "why_wrong": "Ignoring the safety factor sizes the tether only for the onset of yield."
+   },
+   {
+    "text": "8.12 mm²",
+    "why_wrong": "Using the numerical mass as a force omits the conversion from kilograms to newtons."
+   },
+   {
+    "text": "79.6 mm²"
+   },
+   {
+    "text": "318 mm²",
+    "why_wrong": "The safety factor applies once to allowable stress; applying it again to the load oversizes the area by another factor."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the minimum load-bearing area.",
+ "steps": [
+  {
+   "title": "Find the design stress",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\sigma_{\\rm allow}=\\sigma_y/n$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the load constraint",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$Mg/A\\leq\\sigma_{\\rm allow}$, so $A_{\\min}=nMg/\\sigma_y$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 79.6 mm²."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Calculate the allowed working stress and require the load divided by area to stay below it.",
+ "mistake": "Ignoring the safety factor sizes the tether only for the onset of yield.",
+ "remember": "A safety factor on yield strength reduces the permitted working stress.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-F1.1-s2",
+  "variant": "F1.1",
+  "role": "anchor"
+ }
+}

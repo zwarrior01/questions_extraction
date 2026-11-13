@@ -1,0 +1,116 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Intermediate and bottom loads give unequal segment tensions",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A two-stage vertical hanger has its upper end fixed. Its upper light steel wire has length 1.10 m and area 0.50 mm²; its lower light steel wire has length 0.70 m and area 0.80 mm². A 1.5 kg tray is attached at their junction, and a 2.5 kg object hangs from the lower end. Take Y = 2.0 × 10¹¹ Pa and g = 10 m s⁻². In the linear range, what is the total downward displacement of the bottom end?"
+  ],
+  "options": [
+   {
+    "text": "0.45 mm",
+    "why_wrong": "The upper and lower tensions have been interchanged."
+   },
+   {
+    "text": "0.274 mm",
+    "why_wrong": "The upper wire supports the bottom object as well as the tray; using only the tray weight misses part of its load."
+   },
+   {
+    "text": "0.549 mm"
+   },
+   {
+    "text": "0.109 mm",
+    "why_wrong": "The extension of the lower wire alone omits the downward motion of its junction with the upper wire."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "hanging_wires",
+   "params": {
+    "wires": [
+     {
+      "L": 1.1,
+      "d_mm": 0.7978845608028654,
+      "Y": 200,
+      "name": "Upper",
+      "m": 1.5
+     },
+     {
+      "L": 0.7,
+      "d_mm": 1.009253008808064,
+      "Y": 200,
+      "name": "Lower",
+      "m": 2.5
+     }
+    ],
+    "g": 10,
+    "values": false
+   }
+  }
+ },
+ "ask": "Find the bottom-end displacement.",
+ "steps": [
+  {
+   "title": "Identify supported masses",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$T_u=(m_j+m_b)g$ and $T_l=m_b g$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Combine the deformations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$x=T_u L_u/(A_uY)+T_l L_l/(A_lY)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.549 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find each tension from the masses below it, then sum the two elastic length changes.",
+ "mistake": "The upper wire supports the bottom object as well as the tray; using only the tray weight misses part of its load.",
+ "remember": "The tension in each hanging segment depends on everything below that segment.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-B3.2-s2",
+  "variant": "B3.2",
+  "role": "challenge"
+ }
+}
