@@ -18,6 +18,9 @@ Read CODEX_FACTORY.md first. Run through ./qf.sh (it sets up the Python environm
   ./qf.sh export <slug>                  export/: the CSVs, solutions, figures and REVIEW_PACK.md (committed)
   ./qf.sh load <slug> --batch <b> --prefix ABCD [--commit]
                                          after the owner's review: into Supabase through intake.py (dry run unless --commit)
+  ./qf.sh auto <slug> [--rounds 3] | --next | auto usage
+                                         all of it unattended: Codex writes, blind-solves and fixes, Gemini reviews
+                                         (tools/auto.py; its own worktree in ~/projects/qf_runs/<slug>)
 """
 import csv
 import glob
@@ -407,6 +410,9 @@ if __name__ == "__main__":
         cmd_render(a[1])
     elif c == "export":
         cmd_export(a[1])
+    elif c == "auto":
+        import auto
+        auto.main(a[1:])
     elif c == "load":
         cmd_load(a[1], opt("--batch") or die("--batch <name>"), opt("--prefix") or die("--prefix ABCD"), "--commit" in a)
     else:

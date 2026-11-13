@@ -1,0 +1,701 @@
+"""qf auto: one chapter end to end, with no API and nobody in the loop.
+
+  ./qf.sh auto <slug> [--rounds 3]     run (or resume) the chapter until it is reviewed and clean
+  ./qf.sh auto <slug> --next           only say what the next step would be
+  ./qf.sh auto usage                   the 5-hour and weekly allowances of both plans
+
+Codex (the ChatGPT plan, `codex exec`) writes the chapter, blind-solves it in a folder that holds no keys, and fixes
+what is found. Gemini (the Google AI Pro plan, `agy`) reviews every new or changed question with its figure, in
+place of the owner's ChatGPT paste. Between them this program runs the factory's own checks (check level, finalize,
+blind check, render, export), commits and pushes every step to the chapter's branch, waits when a plan's 5-hour
+allowance is nearly used, stops when a weekly one is, and writes chapters/<slug>/AUTO_REPORT.md.
+
+Neither tool can bill an API: API keys are removed from their environment and Codex is held to the ChatGPT login.
+Loading into Supabase stays the owner's step; new figure tools stay in the lab until Claude reviews and promotes
+them; a question Codex and the reviewer keep disagreeing on is left for Claude and the owner (a "dispute").
+
+The run has its own git worktree, ~/projects/qf_runs/<slug> (QF_RUNS), on the chapter's branch codex/qf-<slug>-<date>
+(an existing one is reused and merged with claude/question-factory first). Every step is decided from the chapter's
+files, so running it again resumes where it stopped.
+"""
+import csv
+import datetime as dt
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from common import REPO, dump, load      # noqa: E402
+
+RUNS = os.environ.get("QF_RUNS", os.path.expanduser("~/projects/qf_runs"))
+BASE = os.environ.get("QF_BASE", "claude/question-factory")
+CODEX_MODEL = os.environ.get("QF_CODEX_MODEL", "gpt-6.1-sol")
+CODEX_EFFORT = os.environ.get("QF_CODEX_EFFORT", "high")
+GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")
+FIVE_H_MAX, WEEK_MAX = 85, 90            # % of an allowance used: wait for the 5-hour reset / stop for the week
+BATCH = 6                                # questions per Gemini call
+NOKEYS = ("OPENAI_API_KEY", "OPENAI_BASE_URL", "GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI",
+          "GOOGLE_APPLICATION_CREDENTIALS", "ANTHROPIC_API_KEY")
+OWN = ["experiments/question_factory/chapters/{slug}", "frontend/notes/figures-lab.js", "experiments/figkit/briefs",
+       "experiments/figkit/reviews"]     # what a run may change (CODEX_FACTORY.md, Rules)
+
+
+class Stop(Exception):
+    pass
+
+
+def now():
+    return dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+
+
+def when(ts):
+    return dt.datetime.fromtimestamp(ts).strftime("%a %d %b %H:%M") if ts else "?"
+
+
+LOG = None
+
+
+def log(msg):
+    line = f"[{now()}] {msg}"
+    print(line, flush=True)
+    if LOG:
+        with open(LOG, "a") as fh:
+            fh.write(line + "\n")
+
+
+def clean_env():
+    return {k: v for k, v in os.environ.items() if k not in NOKEYS}
+
+
+def sh(cmd, cwd, timeout=None, check=False):
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    if check and p.returncode:
+        raise Stop(f"`{' '.join(cmd)}` failed: {(p.stderr or p.stdout).strip()[-600:]}")
+    return p
+
+
+def git(args, cwd, check=True):
+    return sh(["git"] + args, cwd, check=check).stdout.strip()
+
+
+def fingerprint(question, options, answer):          # as export_intake.fingerprint
+    return hashlib.sha256(json.dumps([question.strip(), [o.strip() for o in options], int(answer)], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def rows(path):
+    return list(csv.DictReader(open(path, newline="", encoding="utf-8-sig"))) if os.path.exists(path) else []
+
+
+def row_print(r):
+    try:
+        return fingerprint(r["question"], [r.get(f"option_{i}", "") for i in range(1, 5)], r["answer"])
+    except (KeyError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------- the two plans' allowances
+def _find(o, key):
+    if isinstance(o, dict):
+        if key in o:
+            return o[key]
+        for v in o.values():
+            r = _find(v, key)
+            if r is not None:
+                return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _find(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+def codex_usage():
+    """{"5h": (used %, reset time), "week": (...)} from the newest session Codex wrote (a window already reset counts 0)"""
+    files = sorted(glob.glob(os.path.expanduser("~/.codex/sessions/**/*.jsonl"), recursive=True), key=os.path.getmtime)[-4:]
+    rl = None
+    for f in files:
+        for line in open(f, errors="ignore"):
+            if '"rate_limits"' in line:
+                try:
+                    r = _find(json.loads(line), "rate_limits")
+                except ValueError:
+                    continue
+                if isinstance(r, dict) and r.get("primary"):
+                    rl = r
+    if not rl:
+        return None
+    out = {}
+    for k, name in (("primary", "5h"), ("secondary", "week")):
+        w = rl.get(k) or {}
+        reset = w.get("resets_at") or 0
+        out[name] = (w.get("used_percent", 0) if reset > time.time() else 0, reset)
+    return out
+
+
+def agy_usage():
+    """the Gemini models' allowance, from `agy -p /usage` (Gemini and the Claude/GPT models are counted apart)"""
+    try:
+        p = subprocess.run(["agy", "-p", "/usage"], capture_output=True, text=True, timeout=90, env=clean_env(), cwd=RUNS)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    out = {}
+    for line in p.stdout.splitlines():
+        m = re.match(r"Gemini Models\s+(Five Hour|Weekly) Limit Remaining\s+(\d+)%\s+(\S+)", line)
+        if m:
+            reset = dt.datetime.fromisoformat(m.group(3).replace("Z", "+00:00")).timestamp()
+            out["5h" if m.group(1) == "Five Hour" else "week"] = (100 - int(m.group(2)), reset)
+    return out or None
+
+
+def usage_line():
+    c, g = codex_usage(), agy_usage()
+    f = lambda u, k: f"{u[k][0]:.0f}% (resets {when(u[k][1])})" if u and k in u else "?"
+    return f"Codex 5h {f(c, '5h')}, week {f(c, 'week')}; Gemini 5h {f(g, '5h')}, week {f(g, 'week')}"
+
+
+def gate(tool):
+    """wait while the plan's 5-hour allowance is nearly used; stop when its weekly one is"""
+    while True:
+        u = codex_usage() if tool == "codex" else agy_usage()
+        if not u or "week" not in u:
+            return
+        if u["week"][0] >= WEEK_MAX:
+            raise Stop(f"{tool}: the weekly allowance is {u['week'][0]:.0f}% used (resets {when(u['week'][1])}); run again after that")
+        if u["5h"][0] < FIVE_H_MAX:
+            return
+        log(f"{tool}: the 5-hour allowance is {u['5h'][0]:.0f}% used; waiting until {when(u['5h'][1])}")
+        time.sleep(max(120, u["5h"][1] - time.time() + 120))
+
+
+# ---------------------------------------------------------------- the agents
+def codex(prompt, cwd, tag, logdir, hours):
+    gate("codex")
+    stamp = dt.datetime.now().strftime("%m%d-%H%M")
+    events, last = f"{logdir}/{stamp}-{tag}.jsonl", f"{logdir}/{stamp}-{tag}.last.md"
+    cmd = ["codex", "exec", "--skip-git-repo-check", "-C", cwd, "-s", "workspace-write",
+           "-c", "sandbox_workspace_write.network_access=true", "-c", 'forced_login_method="chatgpt"',
+           "-m", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"', "-c", 'web_search="live"',
+           "--json", "-o", last, "-"]
+    for attempt in (1, 2):
+        log(f"codex {tag}: started ({CODEX_MODEL}, {CODEX_EFFORT}); events in {events}")
+        with open(events, "a") as fh:
+            try:
+                p = subprocess.run(cmd, input=prompt, stdout=fh, stderr=subprocess.STDOUT, text=True, timeout=hours * 3600, env=clean_env())
+                rc = p.returncode
+            except subprocess.TimeoutExpired:
+                rc = "timeout"
+        msg = open(last).read().strip() if os.path.exists(last) else ""
+        if rc == 0:
+            log(f"codex {tag}: finished. " + msg[:400].replace("\n", " "))
+            return msg
+        tail = open(events, errors="ignore").read()[-3000:]
+        if "bwrap" in tail and ("uid map" in tail or "Permission denied" in tail):
+            raise Stop("Codex's sandbox (bubblewrap) cannot start on this server: AppArmor blocks it. The owner's one-time fix is in "
+                       "experiments/question_factory/README.md (Automatic runs).")
+        if attempt == 1 and re.search(r"usage limit|rate limit|too many requests", tail, re.I):
+            log(f"codex {tag}: stopped by the plan's limit; waiting, then trying again")
+            time.sleep(300)
+            gate("codex")
+            continue
+        raise Stop(f"codex {tag} ended with {rc}: {tail[-500:]}")
+    raise Stop(f"codex {tag}: stopped twice by the plan's limit")
+
+
+REVIEW_SCHEMA = {"type": "object", "required": ["rows"], "properties": {"rows": {"type": "array", "items": {
+    "type": "object", "required": ["id", "my_answer", "verdict", "feedback", "figure_feedback"],
+    "properties": {"id": {"type": "string"}, "my_answer": {"type": "integer"},
+                   "verdict": {"type": "string", "enum": ["ok", "fix", "drop"]},
+                   "feedback": {"type": "string"}, "figure_feedback": {"type": "string"}}}}}}
+
+REVIEW_TASK = """You are a senior {subject} teacher checking practice multiple-choice questions (Class 11-12: CBSE, JEE Main,
+NEET) before students see them. Do not run commands and do not edit files. A question with a figure names its image in
+"figure": open it from {folder} with your file-reading tool and look at it.
+
+For EVERY question below:
+1. Solve it yourself first, without looking at "answer", and put your option (1-4) in my_answer.
+2. Check that:
+   - the question is correct, complete and unambiguous: every number and every assumption it needs is stated;
+   - exactly one option is correct, and it is "answer";
+   - each wrong option is wrong for a real reason ("wrong_options" says which mistake gives it);
+   - the explanation is correct and leads to the answer;
+   - numbers are written as a textbook would (at most 3 significant figures; × 10ⁿ for very large or small values);
+   - the figure shows the question's situation, agrees with the text, is readable and does not give the answer away;
+   - it reads as an original question, not one copied from a book or a coaching site.
+3. verdict: "ok" when nothing a student or a teacher would object to; "fix" for a real problem; "drop" when the
+   question is not worth fixing. A style preference that changes neither correctness nor clarity is not a fix.
+4. feedback: for fix or drop, exactly what is wrong and how to fix it (values, wording); for ok, empty or one short note.
+   figure_feedback: only when the figure is wrong or unclear: what to change.
+
+Questions (JSON):
+{questions}
+"""
+
+
+def gemini_review(batch, subject, folder, logdir):
+    """one call for a few questions -> {id: {verdict, feedback, figure_feedback, my_answer}}"""
+    gate("gemini")
+    schema = os.path.join(folder, "schema.json")
+    dump(schema, REVIEW_SCHEMA)
+    prompt = REVIEW_TASK.format(subject=subject, folder=folder, questions=json.dumps(batch, ensure_ascii=False, indent=1))
+    settings = json.dumps({"permissions": {"allow": [f"read_file({folder})"]}})
+    want = {q["id"] for q in batch}
+    for attempt in (1, 2):
+        try:
+            p = subprocess.run(["agy", "--model", GEMINI_MODEL, "--settings", settings, "--output-format", "json", "--json-schema", schema,
+                                "-p", prompt], capture_output=True, text=True, timeout=900, cwd=folder, env=clean_env())
+            out = p.stdout
+        except subprocess.TimeoutExpired:
+            out = ""
+        with open(f"{logdir}/gemini.jsonl", "a") as fh:
+            fh.write(json.dumps({"time": now(), "ids": sorted(want), "out": out[-20000:]}, ensure_ascii=False) + "\n")
+        res = None
+        for line in out.splitlines()[::-1]:
+            if line.startswith("{"):
+                try:
+                    res = (json.loads(line).get("structured_output") or {}).get("rows")
+                    break
+                except ValueError:
+                    continue
+        got = {r["id"]: r for r in res or [] if isinstance(r, dict) and r.get("id") in want}
+        if set(got) == want:
+            return got
+        log(f"gemini: answered {len(got)} of {len(want)} questions (attempt {attempt})")
+    return got
+
+
+# ---------------------------------------------------------------- the chapter's branch and worktree
+def branch_for(slug):
+    git(["fetch", "-q", "origin"], REPO)
+    heads = git(["for-each-ref", "--sort=-committerdate", "--format=%(refname:short)", f"refs/remotes/origin/codex/qf-{slug}-20*"], REPO).split()
+    return (heads[0].split("/", 1)[1], True) if heads else (f"codex/qf-{slug}-{dt.date.today().isoformat()}", False)
+
+
+def worktree(slug):
+    wt = os.path.join(RUNS, slug)
+    if os.path.exists(wt):
+        br = git(["rev-parse", "--abbrev-ref", "HEAD"], wt)
+        git(["fetch", "-q", "origin"], wt)
+        if git(["ls-remote", "--heads", "origin", br], wt):
+            sh(["git", "merge", "-q", "--ff-only", f"origin/{br}"], wt)
+    else:
+        br, remote = branch_for(slug)
+        os.makedirs(RUNS, exist_ok=True)
+        if remote:
+            git(["worktree", "add", "-q", "-B", br, wt, f"origin/{br}"], REPO)
+        else:
+            git(["worktree", "add", "-q", "-b", br, wt, f"origin/{BASE}"], REPO)
+    m = sh(["git", "merge", "-q", "--no-edit", f"origin/{BASE}"], wt)
+    if m.returncode:
+        sh(["git", "merge", "--abort"], wt)
+        raise Stop(f"the branch {br} does not merge cleanly with {BASE}: {(m.stdout + m.stderr).strip()[-400:]}")
+    return wt, br
+
+
+def keep_to_own_area(wt, slug, logdir):
+    """a session may change only the chapter, the lab's tools and figkit's briefs/reviews: anything else is undone"""
+    own = [p.format(slug=slug) for p in OWN]
+    stray = []
+    for line in git(["status", "--porcelain"], wt).splitlines():
+        path = line[3:].split(" -> ")[-1].strip('"')
+        if not any(path == o or path.startswith(o.rstrip("/") + "/") for o in own):
+            stray.append((line[:2], path))
+    if stray:
+        with open(f"{logdir}/stray.diff", "a") as fh:
+            fh.write(git(["diff", "--", *[p for _, p in stray]], wt, check=False) + "\n")
+        for st, p in stray:
+            if st.strip() != "??":
+                sh(["git", "checkout", "--", p], wt)
+        log("outside the run's area (undone; untracked files left, diff in stray.diff): " + ", ".join(p for _, p in stray))
+    return stray
+
+
+def commit(wt, br, slug, msg):
+    paths = [p.format(slug=slug) for p in OWN if os.path.exists(os.path.join(wt, p.format(slug=slug)))]
+    sh(["git", "add", "-A", "--", *paths], wt, check=True)
+    if git(["diff", "--cached", "--name-only"], wt):
+        git(["commit", "-q", "-m", f"qf auto ({slug}): {msg}"], wt)
+    p = sh(["git", "push", "-q", "-u", "origin", br], wt)
+    if p.returncode:
+        log(f"push failed (the next step tries again): {p.stderr.strip()[-200:]}")
+
+
+# ---------------------------------------------------------------- where the chapter is
+class Chapter:
+    def __init__(self, wt, slug):
+        self.wt, self.slug = wt, slug
+        self.F = os.path.join(wt, "experiments", "question_factory")
+        self.d = os.path.join(self.F, "chapters", slug)
+        self.auto = os.path.join(self.d, "auto")
+
+    def qf(self, *args, timeout=3600):
+        p = sh(["./qf.sh", *args], self.F, timeout=timeout)
+        return p.returncode, (p.stdout + p.stderr).strip()
+
+    def status(self):
+        rc, out = self.qf("status", self.slug)
+        try:
+            return json.loads(out.split("\nnext:")[0][out.index("{"):])
+        except ValueError:
+            return {}
+
+    def bank(self):
+        return load(f"{self.d}/bank.json") or []
+
+    def chapter(self):
+        return load(f"{self.d}/chapter.json") or load(os.path.join(self.F, "db", "chapters", self.slug + ".json")) or {}
+
+    def written(self):
+        """map passes, every level passes, no drawing waits, and the bank is current and clean (the program's own runs)"""
+        s = self.status()
+        if not (s.get("started") and s.get("map") and s.get("levels_total") and s["levels_pass"] == s["levels_total"] == s["levels"]
+                and not s.get("figs_waiting")):
+            return False, s
+        return self.finalize() == 0, s
+
+    def recheck(self):
+        rc, out = self.qf("check", "level", self.slug, "all", timeout=7200)
+        return rc == 0, out
+
+    def finalize(self):
+        rc, out = self.qf("finalize", self.slug, timeout=3600)
+        m = re.search(r"(\d+) items; (\d+) fail", out)
+        return int(m.group(2)) if m else 999
+
+    def export_current(self):
+        prints = load(f"{self.d}/export/fingerprints.json") or {}
+        bank = self.bank()
+        return bool(bank) and os.path.exists(f"{self.d}/export/questions.csv") and \
+            prints == {b["id"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in bank}
+
+    def verified(self):
+        """the review as it stands: {id: row} of export/questions.verified.csv whose question is unchanged since"""
+        prints = load(f"{self.d}/export/fingerprints.json") or {}
+        return {r["id"]: r for r in rows(f"{self.d}/export/questions.verified.csv")
+                if (r.get("verdict") or "").strip() and prints.get(r["id"]) == row_print(r)}
+
+    def to_review(self):
+        v = self.verified()
+        return [r for r in rows(f"{self.d}/export/questions.csv") if r["id"] not in v and (r.get("verdict") or "").strip().lower() != "ok"]
+
+    def to_fix(self):
+        return [r for r in self.verified().values() if r["verdict"].strip().lower() in ("fix", "drop")]
+
+    def lab_tools(self):
+        return sorted({r["figure_tool"].split(" ")[0] for r in rows(f"{self.d}/export/questions.csv") if "waiting for review" in (r.get("figure_tool") or "")})
+
+
+# ---------------------------------------------------------------- the steps
+MAKE = """You are making the chapter `{slug}` of the question factory in this repository, unattended: never stop to ask a
+question; decide, and write the decision in NOTES.md. Do not run git (no commit, no push): the program that started you
+commits each step and handles the branch. Ignore "commit" and "push" wherever the handbooks say them.
+
+1. Read `experiments/question_factory/CODEX_FACTORY.md` completely, then `experiments/figkit/FIGKIT.md`.
+2. From `experiments/question_factory/`, `./qf.sh status {slug}` says where the chapter is. Do steps 1-6 of
+   CODEX_FACTORY.md from there (the slug is `{slug}`; step 2: search the web for the chapter's real exam questions).
+3. You are done when `./qf.sh check level {slug} all` passes, `./qf.sh figures {slug}` says 0 questions wait, and
+   `./qf.sh finalize {slug}` reports 0 fail. Do not run the blind pack, render or export: the program does them.
+4. Write `experiments/question_factory/chapters/{slug}/NOTES.md`: what you did, anything you are unsure of, factory issues.
+{again}"""
+
+FIX = """You are fixing questions of the chapter `{slug}` of the question factory, unattended: never stop to ask. Do not run
+git: the program that started you commits. Read `experiments/question_factory/CODEX_FACTORY.md` (its rules apply).
+
+Questions to fix ({why}):
+{items}
+
+For each, edit its item in `experiments/question_factory/chapters/{slug}/drafts/<level>.json` (the level is the variant
+without its last part: C3.1 is in C3.json): rewrite the question, options, key, figure or solution as needed; a
+numerical's plan changes with its numbers. "drop" means: write a new question of the same variant.
+If you are certain a point is wrong (the question is right as it is), leave that question unchanged and add
+{{"<variant>": "<why the question is right>"}} to `experiments/question_factory/chapters/{slug}/auto/disputes.json`
+(create it if needed; keep earlier entries).
+Then, from `experiments/question_factory/`: `./qf.sh check level {slug} <level>` for every level you changed until it
+passes, and `./qf.sh finalize {slug}` (0 fail). Do not run the blind pack, render or export. Add a short entry to
+`chapters/{slug}/NOTES.md`."""
+
+BLIND = """# Blind solve: {n} questions
+
+You are a careful teacher solving {n} multiple-choice questions you have never seen. Everything you need is in this
+folder: `pack.json` (the questions; a figure is given as the data it is drawn from) and `SOLVER_PROMPT.md`. Do not
+look for these questions anywhere else on this computer (other folders hold the keys). Work unattended: never ask.
+
+Write `answers.json` here: one entry per question id.
+- "numeric": true (the options are numbers): {{"plan": {{...}}}}, a solution plan in the format of `SOLVER_PROMPT.md`
+  (read it first). Never calculate: the program solves your plan and picks the option. Copy the question text exactly
+  into the plan's "question"; "options" lists the four options with labels "a"-"d" in order.
+- otherwise: {{"answer": <1-4>, "reason": "<one sentence>", "doubt": "<empty, or what is ambiguous or wrong>"}}
+
+Check your plans with `{py} check_plans.py`: it says, for each numeric question, whether your plan solves and which
+option it picks (it does not know the keys). Fix every plan that does not solve. Then stop.
+"""
+
+CHECK_PLANS = """import json, sys
+sys.path.insert(0, {tools!r})
+from generate import wsp_check
+pack = json.load(open("pack.json"))
+ans = json.load(open("answers.json"))
+for p in pack:
+    a = ans.get(p["id"])
+    if not a:
+        print(p["id"], "no answer yet")
+    elif p["numeric"]:
+        plan = dict(a.get("plan") or {{}}, question=p["question"], id=p["id"], schema="wsp-1")
+        plan.setdefault("subject", {subject!r})
+        plan["figure"] = None
+        R = wsp_check(plan)
+        rep = R.report()
+        if not rep["ok"]:
+            print(p["id"], "does not solve:", "; ".join(e["code"] + " at " + e["where"] + ": " + e["message"] + " " + e.get("hint", "") for e in rep["errors"]))
+        else:
+            print(p["id"], "solves to option", R.model.get("chosen"))
+    else:
+        print(p["id"], "answer", a.get("answer"))
+"""
+
+
+def step_blind(ch, logdir):
+    rc, out = ch.qf("blind", "pack", ch.slug)
+    pack = load(f"{ch.d}/blind/pack.json") or []
+    if "already has an agreeing" in out or not pack:
+        return "nothing to solve"
+    room = os.path.join(RUNS, ch.slug + ".blind")             # a folder with no keys in it
+    shutil.rmtree(room, ignore_errors=True)
+    os.makedirs(room)
+    shutil.copy2(f"{ch.d}/blind/pack.json", room)
+    shutil.copy2(os.path.join(ch.wt, "experiments", "wordless", "prompt", "SOLVER_PROMPT.md"), room)
+    py = os.path.join(ch.F, ".venv", "bin", "python")
+    open(f"{room}/check_plans.py", "w").write(CHECK_PLANS.format(tools=os.path.join(ch.F, "tools"), subject=ch.chapter().get("subject", "physics")))
+    open(f"{room}/BLIND.md", "w").write(BLIND.format(n=len(pack), py=py))
+    dump(f"{room}/answers.json", {})
+    codex("Read BLIND.md in this folder and do exactly what it says.", room, "blind", logdir, hours=3)
+    ans = load(f"{room}/answers.json") or {}
+    dump(f"{ch.d}/blind/answers.json", ans)
+    rc, out = ch.qf("blind", "check", ch.slug)
+    m = re.search(r"(\d+) agree, (\d+) disagree, (\d+) not answered", out)
+    return (f"{m.group(1)} agree, {m.group(2)} disagree, {m.group(3)} not answered" if m else out[-300:])
+
+
+def step_review(ch, todo, logdir):
+    ex = os.path.join(ch.d, "export")
+    folder = os.path.join(RUNS, ch.slug + ".review")
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(folder)
+    qs = []
+    for r in todo:
+        fig = None
+        if r.get("figure_png") and os.path.exists(os.path.join(ex, r["figure_png"])):
+            fig = os.path.basename(r["figure_png"])
+            shutil.copy2(os.path.join(ex, r["figure_png"]), os.path.join(folder, fig))
+        qs.append({"id": r["id"], "variant": r["variant"], "variant_name": r.get("variant_name", ""), "question": r["question"],
+                   "options": {str(i): r[f"option_{i}"] for i in range(1, 5)}, "answer": r["answer"],
+                   "explanation": r.get("explanation", ""), "checked_working": r.get("checked_working", ""),
+                   "wrong_options": r.get("wrong_options", ""), "figure": fig})
+    subject = ch.chapter().get("subject", "physics")
+    got = {}
+    for i in range(0, len(qs), BATCH):
+        got.update(gemini_review(qs[i:i + BATCH], subject, folder, logdir))
+    # the review file: every exported row, with this review's verdicts and the earlier unchanged ones
+    prev = ch.verified()
+    allrows = rows(f"{ex}/questions.csv")
+    for r in allrows:
+        g = got.get(r["id"])
+        if g:
+            fb = g["feedback"].strip()
+            v = g["verdict"]
+            if str(g.get("my_answer")) != str(r["answer"]).strip() and v == "ok":
+                v, fb = "fix", (f"The reviewer's own solution gave option {g.get('my_answer')}, not the key. Check the question; if the key "
+                                f"is right, make the question clear enough that no careful solver gets another option. " + fb).strip()
+            r["verdict"], r["feedback"], r["figure_feedback"] = v, fb, g["figure_feedback"].strip()
+        elif r["id"] in prev:
+            for k in ("verdict", "feedback", "figure_feedback"):
+                r[k] = prev[r["id"]].get(k, "")
+    with open(f"{ex}/questions.verified.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(allrows[0]))
+        w.writeheader()
+        w.writerows(allrows)
+    n = {k: sum(1 for g in got.values() if g["verdict"] == k) for k in ("ok", "fix", "drop")}
+    return f"Gemini reviewed {len(got)} of {len(todo)}: {n['ok']} ok, {n['fix']} fix, {n['drop']} drop"
+
+
+def step_fix(ch, items, why, logdir):
+    lines = "\n".join(f"- {v}: {fb}" for v, fb in items)
+    codex(FIX.format(slug=ch.slug, why=why, items=lines), ch.wt, "fix", logdir, hours=4)
+
+
+def decide(ch, st):
+    """the next step, from the chapter's files"""
+    ok, s = ch.written()
+    if not ok:
+        return "make", s
+    bank = ch.bank()
+    fresh = [b for b in bank if not b.get("blind")]
+    if fresh:
+        return "blind", [b["variant"] for b in fresh]
+    disputed = st.setdefault("disputed", {})
+    dis = [b for b in bank if not b["blind"].get("agrees") and b["variant"] not in disputed]
+    if dis:
+        return "fix-blind", dis
+    if not ch.export_current():
+        return "export", None
+    todo = ch.to_review()
+    if todo:
+        return "review", todo
+    fix = [r for r in ch.to_fix() if r["variant"] not in disputed]
+    if fix:
+        return "fix-review", fix
+    return "done", None
+
+
+def run(slug, max_rounds=3):
+    global LOG
+    wt, br = worktree(slug)
+    ch = Chapter(wt, slug)
+    logdir = os.path.join(RUNS, "logs", slug)
+    os.makedirs(logdir, exist_ok=True)
+    os.makedirs(ch.auto, exist_ok=True)
+    LOG = os.path.join(logdir, "run.log")
+    st = load(f"{ch.auto}/state.json") or {"started": now(), "steps": [], "make_tries": 0, "fix_rounds": 0, "disputed": {}}
+    st.setdefault("usage_start", usage_line())
+    log(f"{slug}: branch {br}, folder {wt}. {usage_line()}")
+    commit(wt, br, slug, "bring the branch up to date")
+    status, why = "running", ""
+    try:
+        for _ in range(60):
+            step, info = decide(ch, st)
+            log(f"next step: {step}")
+            if step != "blind":
+                st["blind_streak"] = 0
+            if step == "make":
+                if st["make_tries"] >= 3:
+                    raise Stop(f"the chapter is still not complete after 3 writing sessions: {json.dumps(info)}")
+                st["make_tries"] += 1
+                again = "" if st["make_tries"] == 1 else "\nA previous session stopped before the end: continue from `./qf.sh status`.\n"
+                codex(MAKE.format(slug=slug, again=again), wt, "make", logdir, hours=8)
+                keep_to_own_area(wt, slug, logdir)
+                passed, out = ch.recheck()
+                res = f"writing session {st['make_tries']}: levels {'pass' if passed else 'do not all pass yet'}"
+            elif step == "blind":
+                st["blind_streak"] = st.get("blind_streak", 0) + 1
+                if st["blind_streak"] > 3:
+                    raise Stop(f"3 blind sessions left questions unanswered: {info}")
+                res = "blind solve: " + step_blind(ch, logdir)
+            elif step in ("fix-blind", "fix-review"):
+                if st["fix_rounds"] >= max_rounds:
+                    raise Stop(f"{max_rounds} fix rounds done and questions still need fixing")
+                st["fix_rounds"] += 1
+                if step == "fix-blind":
+                    items = [(b["variant"], "a blind solver (no key) got a different answer"
+                              + (f" (option {b['blind'].get('answer')})" if b["blind"].get("answer") else "")
+                              + (f"; its doubt: {b['blind']['doubt']}" if b["blind"].get("doubt") else "")
+                              + (f"; its plan did not solve: {b['blind']['why'][:300]}" if b["blind"].get("why") else "")
+                              + ". Make the question unambiguous, or correct its key.") for b in info]
+                    before = {b["variant"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in info}
+                    why = "the blind solve disagreed"
+                else:
+                    items = [(r["variant"], f"[{r['verdict']}] {r['feedback']}" + (f" Figure: {r['figure_feedback']}" if r.get("figure_feedback") else ""))
+                             for r in info]
+                    before = {r["variant"]: row_print(r) for r in info}
+                    why = "the reviewer's verdicts"
+                step_fix(ch, items, why, logdir)
+                keep_to_own_area(wt, slug, logdir)
+                passed, out = ch.recheck()
+                ch.finalize()
+                after = {b["variant"]: fingerprint(b["item"]["question"], b["item"]["options"], b["item"]["answer"]) for b in ch.bank()}
+                disputes = load(f"{ch.auto}/disputes.json") or {}
+                for v in before:
+                    if after.get(v) == before[v]:            # left unchanged: Codex disputes the point; Claude and the owner decide
+                        st["disputed"][v] = disputes.get(v, "left unchanged without a reason")
+                res = f"fix round {st['fix_rounds']} ({why}): {len(items)} questions; unchanged (disputed): {[v for v in before if v in st['disputed']]}"
+            elif step == "export":
+                rc1, o1 = ch.qf("render", slug, timeout=3600)
+                rc2, o2 = ch.qf("export", slug, timeout=3600)
+                if rc2:
+                    raise Stop("export failed: " + o2[-500:])
+                res = "render + export: " + " | ".join(l for l in (o1 + "\n" + o2).splitlines() if re.search(r"drawn|keep their|solutions|does not draw", l))[:400]
+            elif step == "review":
+                res = step_review(ch, info, logdir)
+                left = ch.to_review()
+                if left and len(left) == len(info):
+                    raise Stop("Gemini returned no verdicts (see gemini.jsonl in the log folder)")
+            else:
+                status = "needs decision" if st["disputed"] else "ready"
+                break
+            st["steps"].append({"time": now(), "step": step, "result": res})
+            log(res)
+            dump(f"{ch.auto}/state.json", st)
+            commit(wt, br, slug, res[:120])
+        else:
+            raise Stop("too many steps")
+    except Stop as e:
+        status, why = "stopped", str(e)
+        log(f"STOPPED: {why}")
+    st["usage_end"] = usage_line()
+    dump(f"{ch.auto}/state.json", st)
+    report(ch, br, st, status, why)
+    commit(wt, br, slug, f"run {status}")
+    log(f"{status}. Report: {ch.d}/AUTO_REPORT.md")
+    return status
+
+
+def report(ch, br, st, status, why):
+    bank = ch.bank()
+    ver = rows(f"{ch.d}/export/questions.verified.csv")
+    cnt = {k: sum(1 for r in ver if (r.get("verdict") or "").strip().lower() == k) for k in ("ok", "fix", "drop")}
+    agree = sum(1 for b in bank if (b.get("blind") or {}).get("agrees"))
+    lab = ch.lab_tools()
+    L = [f"# Automatic run: {ch.chapter().get('chapter', ch.slug)}", "",
+         f"**{status.upper()}**" + (f": {why}" if why else ""), "",
+         f"- branch `{br}`, updated {now()}",
+         f"- {len(bank)} questions; blind solve agrees on {agree}; review: {cnt['ok']} ok, {cnt['fix']} fix, {cnt['drop']} drop",
+         f"- fix rounds: {st.get('fix_rounds', 0)}; writing sessions: {st.get('make_tries', 0)}",
+         f"- new figure tools waiting for Claude's review and promotion: {', '.join(lab) if lab else 'none'}",
+         f"- allowances at the start: {st.get('usage_start', '?')}",
+         f"- allowances now: {st.get('usage_end', '?')}", ""]
+    if st.get("disputed"):
+        L += ["## Disputed (Codex left these unchanged; Claude and the owner decide)", ""]
+        for v, reason in st["disputed"].items():
+            r = next((x for x in ver if x.get("variant") == v), {})
+            L.append(f"- **{v}**: reviewer: {r.get('feedback', '') or '(blind solve disagreed)'} — Codex: {reason}")
+        L.append("")
+    bad = [r for r in ver if (r.get("verdict") or "").strip().lower() in ("fix", "drop") and r.get("variant") not in st.get("disputed", {})]
+    if bad:
+        L += ["## Still marked fix or drop", ""] + [f"- **{r['variant']}** [{r['verdict']}]: {r['feedback']}" for r in bad] + [""]
+    L += ["## Steps", "", "| time | step | result |", "|---|---|---|"]
+    L += [f"| {s['time']} | {s['step']} | {s['result'].replace('|', '/')} |" for s in st.get("steps", [])]
+    L += ["", "## Next", "",
+          "1. Claude checks the chapter (one question per model, every new figure tool) and promotes the lab tools.",
+          f"2. The owner: `./qf.sh load {ch.slug} --batch <name> --prefix ABCD` (a dry run), then `--commit`."]
+    open(f"{ch.d}/AUTO_REPORT.md", "w").write("\n".join(L) + "\n")
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    if argv[0] == "usage":
+        print(usage_line())
+        return
+    slug = argv[0]
+    if "--next" in argv:
+        wt = os.path.join(RUNS, slug)
+        if not os.path.exists(wt):
+            print(f"no run folder yet: the first step makes {wt} and starts the writing session")
+            return
+        ch = Chapter(wt, slug)
+        step, info = decide(ch, load(f"{ch.auto}/state.json") or {})
+        print(step, json.dumps(info if not isinstance(info, list) or not info or not isinstance(info[0], dict)
+                                else [x.get("variant") for x in info], ensure_ascii=False)[:600])
+        return
+    rounds = int(argv[argv.index("--rounds") + 1]) if "--rounds" in argv else 3
+    sys.exit(0 if run(slug, rounds) in ("ready", "needs decision") else 1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
