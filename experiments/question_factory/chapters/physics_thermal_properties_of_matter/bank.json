@@ -2683,6 +2683,102 @@
      }
     ]
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-A4.2",
+    "subject": "physics",
+    "question": "Two rods, each 0.60 m long and of equal cross-sectional area, are joined end to end between rigid walls. Their Young’s moduli are 2.0 × 10¹¹ Pa and 1.0 × 10¹¹ Pa, and expansion coefficients are 1.0 × 10⁻⁵ K⁻¹ and 2.4 × 10⁻⁵ K⁻¹, respectively. For a temperature rise of 40 K, the compressive stress is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Y1",
+      "symbol": "Y_1",
+      "unit": "Pa",
+      "role": "given",
+      "value": "2.0e11",
+      "quote": "2.0 × 10¹¹ Pa"
+     },
+     {
+      "id": "Y2",
+      "symbol": "Y_2",
+      "unit": "Pa",
+      "role": "given",
+      "value": "1.0e11",
+      "quote": "1.0 × 10¹¹ Pa"
+     },
+     {
+      "id": "a1",
+      "symbol": "\\alpha_1",
+      "unit": "K^-1",
+      "role": "given",
+      "value": "1.0e-5",
+      "quote": "1.0 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "a2",
+      "symbol": "\\alpha_2",
+      "unit": "K^-1",
+      "role": "given",
+      "value": "2.4e-5",
+      "quote": "2.4 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "dt",
+      "symbol": "\\Delta T",
+      "unit": "K",
+      "role": "given",
+      "value": "40",
+      "quote": "40 K"
+     },
+     {
+      "id": "stress",
+      "symbol": "\\sigma",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "compressive stress"
+     }
+    ],
+    "steps": [
+     {
+      "find": "stress",
+      "equation": "(a1+a2)*dt = stress/Y1 + stress/Y2",
+      "law": "thermal expansion and elastic strain"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4.53e7",
+      "unit": "Pa"
+     },
+     {
+      "label": "b",
+      "value": "1.36e8",
+      "unit": "Pa"
+     },
+     {
+      "label": "c",
+      "value": "1.81e8",
+      "unit": "Pa"
+     },
+     {
+      "label": "d",
+      "value": "9.07e7",
+      "unit": "Pa"
+     }
+    ],
+    "answer_for_options": "stress"
+   },
+   "values": {
+    "stress": "9.07\\times10^{7} Pa"
+   }
   }
  },
  {
@@ -4799,6 +4895,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "At steady state, the heater power equals the heat-loss rate, so P = k(T − T₀).",
+   "doubt": ""
   }
  },
  {
@@ -5330,6 +5434,118 @@
      }
     ]
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-B3.1",
+    "subject": "physics",
+    "question": "A 0.12 kg metal block at 90 °C is placed in an insulated calorimeter containing 0.20 kg water at 20 °C. The calorimeter has heat capacity 60 J K⁻¹ initially at 20 °C. The equilibrium temperature is 24 °C. Taking the specific heat of water as 4200 J kg⁻¹ K⁻¹, the specific heat of the metal is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "m",
+      "symbol": "m",
+      "unit": "kg",
+      "role": "given",
+      "value": "0.12",
+      "quote": "0.12 kg"
+     },
+     {
+      "id": "tm",
+      "symbol": "T_m",
+      "unit": "°C",
+      "role": "given",
+      "value": "90",
+      "quote": "90 °C"
+     },
+     {
+      "id": "mw",
+      "symbol": "m_w",
+      "unit": "kg",
+      "role": "given",
+      "value": "0.20",
+      "quote": "0.20 kg"
+     },
+     {
+      "id": "tw",
+      "symbol": "T_w",
+      "unit": "°C",
+      "role": "given",
+      "value": "20",
+      "quote": "20 °C"
+     },
+     {
+      "id": "C",
+      "symbol": "C",
+      "unit": "J K^-1",
+      "role": "given",
+      "value": "60",
+      "quote": "60 J K⁻¹"
+     },
+     {
+      "id": "tf",
+      "symbol": "T_f",
+      "unit": "°C",
+      "role": "given",
+      "value": "24",
+      "quote": "24 °C"
+     },
+     {
+      "id": "cw",
+      "symbol": "c_w",
+      "unit": "J kg^-1 K^-1",
+      "role": "given",
+      "value": "4200",
+      "quote": "4200 J kg⁻¹ K⁻¹"
+     },
+     {
+      "id": "cm",
+      "symbol": "c_m",
+      "unit": "J kg^-1 K^-1",
+      "role": "find",
+      "quote": "specific heat of the metal"
+     }
+    ],
+    "steps": [
+     {
+      "find": "cm",
+      "equation": "m*cm*(tm-tf) = (mw*cw+C)*(tf-tw)",
+      "law": "calorimetry"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "455",
+      "unit": "J kg^-1 K^-1"
+     },
+     {
+      "label": "b",
+      "value": "424",
+      "unit": "J kg^-1 K^-1"
+     },
+     {
+      "label": "c",
+      "value": "429",
+      "unit": "J kg^-1 K^-1"
+     },
+     {
+      "label": "d",
+      "value": "909",
+      "unit": "J kg^-1 K^-1"
+     }
+    ],
+    "answer_for_options": "cm"
+   },
+   "values": {
+    "cm": "455 J kg^-1 K^-1"
+   }
   }
  },
  {
@@ -5510,6 +5726,97 @@
      }
     ]
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-B3.2",
+    "subject": "physics",
+    "question": "Equal masses of liquids P and Q at 293 K and 353 K, respectively, are mixed in an insulated vessel of negligible heat capacity. The mixture reaches 313 K. If their initial temperatures are interchanged, the final temperature is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "tP",
+      "symbol": "T_P",
+      "unit": "K",
+      "role": "given",
+      "value": "293",
+      "quote": "293 K"
+     },
+     {
+      "id": "tQ",
+      "symbol": "T_Q",
+      "unit": "K",
+      "role": "given",
+      "value": "353",
+      "quote": "353 K"
+     },
+     {
+      "id": "t1",
+      "symbol": "T_1",
+      "unit": "K",
+      "role": "given",
+      "value": "313",
+      "quote": "313 K"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "",
+      "role": "intermediate"
+     },
+     {
+      "id": "t2",
+      "symbol": "T_2",
+      "unit": "K",
+      "role": "find",
+      "quote": "final temperature"
+     }
+    ],
+    "steps": [
+     {
+      "find": "r",
+      "equation": "r*(t1-tP) = tQ-t1",
+      "law": "calorimetry"
+     },
+     {
+      "find": "t2",
+      "equation": "r*(tQ-t2) = t2-tP",
+      "law": "calorimetry"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "333",
+      "unit": "K"
+     },
+     {
+      "label": "b",
+      "value": "323",
+      "unit": "K"
+     },
+     {
+      "label": "c",
+      "value": "343",
+      "unit": "K"
+     },
+     {
+      "label": "d",
+      "value": "313",
+      "unit": "K"
+     }
+    ],
+    "answer_for_options": "t2"
+   },
+   "values": {
+    "t2": "333 K"
+   }
   }
  },
  {
@@ -5585,6 +5892,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "The measured heat gained is 90% of the metal’s heat loss, so neglecting the loss gives 0.90c.",
+   "doubt": ""
   }
  },
  {
@@ -5653,6 +5968,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "A thin copper vessel has low heat capacity and conducts heat well, promoting rapid thermal equilibrium.",
+   "doubt": ""
   }
  },
  {
@@ -7239,6 +7562,86 @@
       "message": "'entropy of reversible fusion' (entropy=mass*latent/temp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-B5.3",
+    "subject": "physics",
+    "question": "A mass of 27.3 g of ice melts reversibly at 273 K. If the latent heat of fusion of ice is 3.36 × 10⁵ J kg⁻¹, the increase in entropy of the ice is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "m",
+      "symbol": "m",
+      "unit": "g",
+      "role": "given",
+      "value": "27.3",
+      "quote": "27.3 g"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "unit": "K",
+      "role": "given",
+      "value": "273",
+      "quote": "273 K"
+     },
+     {
+      "id": "L",
+      "symbol": "L",
+      "unit": "J kg^-1",
+      "role": "given",
+      "value": "3.36e5",
+      "quote": "3.36 × 10⁵ J kg⁻¹"
+     },
+     {
+      "id": "S",
+      "symbol": "\\Delta S",
+      "unit": "J K^-1",
+      "role": "find",
+      "quote": "increase in entropy of the ice"
+     }
+    ],
+    "steps": [
+     {
+      "find": "S",
+      "equation": "S = m*L/T",
+      "law": "entropy of reversible melting"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "9.17e3",
+      "unit": "J K^-1"
+     },
+     {
+      "label": "b",
+      "value": "16.8",
+      "unit": "J K^-1"
+     },
+     {
+      "label": "c",
+      "value": "336",
+      "unit": "J K^-1"
+     },
+     {
+      "label": "d",
+      "value": "33.6",
+      "unit": "J K^-1"
+     }
+    ],
+    "answer_for_options": "S"
+   },
+   "values": {
+    "S": "33.6 J K^-1"
    }
   }
  },
@@ -13756,6 +14159,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "Radiated power and shell heat capacity both scale with surface area, so their temperature rates of cooling are equal.",
+   "doubt": ""
   }
  }
 ]
