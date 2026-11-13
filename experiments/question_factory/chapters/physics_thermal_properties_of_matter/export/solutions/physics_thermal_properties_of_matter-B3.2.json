@@ -12,28 +12,28 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Equal masses of liquids P and Q, with constant specific heats, at 20 °C and 80 °C mix to 40 °C. For equal masses of P at 80 °C and Q at 20 °C, what is the final temperature? Neglect vessel capacity and losses."
+   "Equal masses of liquids P and Q at 293 K and 353 K, respectively, are mixed in an insulated vessel of negligible heat capacity. The mixture reaches 313 K. If their initial temperatures are interchanged, the final temperature is"
   ],
   "options": [
    {
-    "text": "Outside the interval from 20 °C to 80 °C",
-    "why_wrong": "An isolated mixture without phase changes stays between its initial temperatures."
+    "text": "333 K"
    },
    {
-    "text": "Closer to 20 °C than to 80 °C",
-    "why_wrong": "The greater heat capacity now belongs to the hotter liquid."
+    "text": "323 K",
+    "why_wrong": "The arithmetic mean assumes equal specific heats."
    },
    {
-    "text": "Exactly midway between 20 °C and 80 °C",
-    "why_wrong": "The midpoint requires equal heat capacities."
+    "text": "343 K",
+    "why_wrong": "This assigns too much weight to the hotter liquid; the inferred heat-capacity ratio is two, not five."
    },
    {
-    "text": "Closer to 80 °C than to 20 °C"
+    "text": "313 K",
+    "why_wrong": "This retains the original equilibrium temperature despite interchanging the initial temperatures."
    }
   ],
-  "answer": 4
+  "answer": 1
  },
- "ask": "Determine the requested repeated mixing.",
+ "ask": "Find the equilibrium temperature after interchanging the initial temperatures.",
  "steps": [
   {
    "title": "Step 1",
@@ -42,7 +42,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The first mixture gives c_P(40 − 20) = c_Q(80 − 40), so c_P = 2c_Q."
+       "For equal masses, cₚ(313 − 293) = cᵩ(353 − 313), giving cₚ/cᵩ = 2."
       ]
      }
     }
@@ -55,7 +55,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "After swapping the initial temperatures, the higher-capacity liquid is the hotter one."
+       "After interchanging temperatures, 2(353 − T) = T − 293."
       ]
      }
     }
@@ -68,7 +68,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The final temperature is closer to 80 °C than to 20 °C."
+       "Solving this balance gives T = 333 K."
       ]
      }
     }
@@ -76,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "The first mixture gives c_P(40 − 20) = c_Q(80 − 40), so c_P = 2c_Q.",
- "mistake": "The greater heat capacity now belongs to the hotter liquid.",
- "remember": "Infer heat-capacity ratios before changing initial conditions.",
+ "plan": "Use the first heat balance to determine the ratio of specific heats, then apply it to the second mixture.",
+ "mistake": "Equal masses do not imply equal heat capacities.",
+ "remember": "Determine the heat-capacity ratio before changing the initial conditions.",
  "source": {
   "factory_id": "physics_thermal_properties_of_matter-B3.2",
   "variant": "B3.2",

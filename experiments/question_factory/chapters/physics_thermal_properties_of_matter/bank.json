@@ -2662,28 +2662,6 @@
     "remember": "In a series composite, add free expansions and elastic compliances."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "stress": {
-      "value": 90666666.66666667,
-      "unit": "Pa",
-      "tex": "9.07\\times10^{7}",
-      "part": null,
-      "symbol": "stress"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (stress)",
-      "message": "'strain compatibility' (stress*(length/Y1+length/Y2)=rise*(a1*length+a2*length)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -2778,6 +2756,28 @@
    },
    "values": {
     "stress": "9.07\\times10^{7} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "stress": {
+      "value": 90666666.66666667,
+      "unit": "Pa",
+      "tex": "9.07\\times10^{7}",
+      "part": null,
+      "symbol": "stress"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (stress)",
+      "message": "'strain compatibility' (stress*(length/Y1+length/Y2)=rise*(a1*length+a2*length)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -4892,10 +4892,6 @@
     "remember": "At steady state, heat input per second equals heat loss per second."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -4903,6 +4899,10 @@
    "agrees": true,
    "reason": "At steady state, the heater power equals the heat-loss rate, so P = k(T − T₀).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5413,28 +5413,6 @@
     "remember": "Include both water and calorimeter in the heat balance."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "cm": {
-      "value": 454.54545454545456,
-      "unit": "J kg^-1 K^-1",
-      "tex": "455",
-      "part": null,
-      "symbol": "cm"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (cm)",
-      "message": "'calorimetry' (mm*cm*(hot-final)=(mw*cw+cal)*(final-cold)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -5545,6 +5523,28 @@
    },
    "values": {
     "cm": "455 J kg^-1 K^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "cm": {
+      "value": 454.54545454545456,
+      "unit": "J kg^-1 K^-1",
+      "tex": "455",
+      "part": null,
+      "symbol": "cm"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (cm)",
+      "message": "'calorimetry' (mm*cm*(hot-final)=(mw*cw+cal)*(final-cold)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -5700,33 +5700,6 @@
     "remember": "Determine the heat-capacity ratio before changing the initial conditions."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "final": {
-      "value": 333.0,
-      "unit": "K",
-      "tex": "333",
-      "part": null,
-      "symbol": "final"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ratio)",
-      "message": "'calorimetry' (ratio*(first-cold)=hot-first) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (final)",
-      "message": "'calorimetry' (ratio*(hot-final)=final-cold) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -5817,6 +5790,33 @@
    "values": {
     "t2": "333 K"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "final": {
+      "value": 333.0,
+      "unit": "K",
+      "tex": "333",
+      "part": null,
+      "symbol": "final"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'calorimetry' (ratio*(first-cold)=hot-first) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (final)",
+      "message": "'calorimetry' (ratio*(hot-final)=final-cold) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -5889,10 +5889,6 @@
     "remember": "Unaccounted heat loss makes the measured specific heat of the hot metal too small."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -5900,6 +5896,10 @@
    "agrees": true,
    "reason": "The measured heat gained is 90% of the metal’s heat loss, so neglecting the loss gives 0.90c.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5965,10 +5965,6 @@
     "remember": "The inner vessel should conduct heat readily and absorb little heat."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -5976,6 +5972,10 @@
    "agrees": true,
    "reason": "A thin copper vessel has low heat capacity and conducts heat well, promoting rapid thermal equilibrium.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7542,28 +7542,6 @@
     "remember": "For a reversible isothermal transition, divide the latent heat absorbed by the absolute temperature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "entropy": {
-      "value": 33.6,
-      "unit": "J K^-1",
-      "tex": "33.6",
-      "part": null,
-      "symbol": "entropy"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (entropy)",
-      "message": "'entropy of reversible fusion' (entropy=mass*latent/temp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -7642,6 +7620,28 @@
    },
    "values": {
     "S": "33.6 J K^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "entropy": {
+      "value": 33.6,
+      "unit": "J K^-1",
+      "tex": "33.6",
+      "part": null,
+      "symbol": "entropy"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (entropy)",
+      "message": "'entropy of reversible fusion' (entropy=mass*latent/temp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -14156,10 +14156,6 @@
     "remember": "For equal-thickness thin shells, both radiating area and heat capacity have the same radius dependence."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14167,6 +14163,10 @@
    "agrees": true,
    "reason": "Radiated power and shell heat capacity both scale with surface area, so their temperature rates of cooling are equal.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  }
 ]

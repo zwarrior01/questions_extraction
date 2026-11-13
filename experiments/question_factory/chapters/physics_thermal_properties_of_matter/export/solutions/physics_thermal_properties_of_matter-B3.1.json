@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Calorimeter balance",
+  "title": "Specific heat by the method of mixtures",
   "chip": "Physics · Thermal Properties of Matter · Calorimetry",
   "subject": "Physics",
   "chapter": "Thermal Properties of Matter",
@@ -12,28 +12,28 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "In insulation, a 0.12 kg metal block at 90 °C is put into 0.20 kg water and a calorimeter at 20 °C; its heat capacity is 60 J K⁻¹. Equilibrium is 24 °C. Take c_water = 4200 J kg⁻¹ K⁻¹. The metal’s specific heat is"
+   "A 0.12 kg metal block at 90 °C is placed in an insulated calorimeter containing 0.20 kg water at 20 °C. The calorimeter has heat capacity 60 J K⁻¹ initially at 20 °C. The equilibrium temperature is 24 °C. Taking the specific heat of water as 4200 J kg⁻¹ K⁻¹, the specific heat of the metal is"
   ],
   "options": [
+   {
+    "text": "455 J kg⁻¹ K⁻¹"
+   },
    {
     "text": "424 J kg⁻¹ K⁻¹",
     "why_wrong": "The calorimeter absorbs heat as well as the water."
    },
    {
-    "text": "455 J kg⁻¹ K⁻¹"
+    "text": "429 J kg⁻¹ K⁻¹",
+    "why_wrong": "The metal cools to the final mixture temperature, not to the initial water temperature."
    },
    {
     "text": "909 J kg⁻¹ K⁻¹",
     "why_wrong": "This doubles the received energy without justification."
-   },
-   {
-    "text": "429 J kg⁻¹ K⁻¹",
-    "why_wrong": "The metal cools to the final mixture temperature, not to the initial water temperature."
    }
   ],
-  "answer": 2
+  "answer": 1
  },
- "ask": "Determine the requested calorimeter balance.",
+ "ask": "Find the specific heat of the metal.",
  "steps": [
   {
    "title": "Step 1",
@@ -42,7 +42,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "Assume negligible heat exchange with the surroundings."
+       "The water and calorimeter both warm through 24 − 20 = 4 K."
       ]
      }
     }
@@ -55,7 +55,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "m_m c_m(90 − 24) = (m_w c_w + C_cal)(24 − 20)."
+       "Thus 0.12cₘ(90 − 24) = (0.20 × 4200 + 60)(24 − 20)."
       ]
      }
     }
@@ -68,7 +68,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The metal specific heat is 455 J kg⁻¹ K⁻¹."
+       "Solving gives cₘ = 455 J kg⁻¹ K⁻¹."
       ]
      }
     }
@@ -76,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Assume negligible heat exchange with the surroundings.",
- "mistake": "The calorimeter absorbs heat as well as the water.",
- "remember": "Include the calorimeter in the heat gained.",
+ "plan": "Equate heat lost by the metal to heat gained by the water and calorimeter.",
+ "mistake": "Omitting the calorimeter underestimates the heat gained.",
+ "remember": "Include both water and calorimeter in the heat balance.",
  "source": {
   "factory_id": "physics_thermal_properties_of_matter-B3.1",
   "variant": "B3.1",

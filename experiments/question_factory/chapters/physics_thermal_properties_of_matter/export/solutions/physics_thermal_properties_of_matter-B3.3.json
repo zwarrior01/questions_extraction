@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Experimental choices and loss",
+  "title": "Heat-loss error in calorimetry",
   "chip": "Physics · Thermal Properties of Matter · Calorimetry",
   "subject": "Physics",
   "chapter": "Thermal Properties of Matter",
@@ -12,28 +12,28 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A hot metal sample is transferred into cooler water in a calorimeter. Some released energy escapes to the room. If this loss is ignored, how does the inferred specific heat compare with the true value?"
+   "In a method-of-mixtures experiment, 10% of the heat lost by a metal is transferred to the surroundings. If this loss is neglected, the calculated specific heat of the metal, whose true specific heat is c, is"
   ],
   "options": [
    {
-    "text": "It is unchanged",
-    "why_wrong": "The energy loss is absent from the assumed balance."
+    "text": "c",
+    "why_wrong": "Only 90% of the heat lost by the metal is measured, so the calculated specific heat changes."
    },
    {
-    "text": "It is underestimated"
+    "text": "1.10c",
+    "why_wrong": "Heat lost to the surroundings reduces the measured heat gain and cannot increase the calculated specific heat."
    },
    {
-    "text": "It is overestimated",
-    "why_wrong": "The unmeasured loss makes measured heat gain too small, not too large."
+    "text": "c/0.90",
+    "why_wrong": "Dividing by 0.90 corrects an underestimated measurement; it does not give the uncorrected result."
    },
    {
-    "text": "Its sign becomes negative",
-    "why_wrong": "Both observed temperature changes still correspond to a positive inferred heat capacity."
+    "text": "0.90c"
    }
   ],
-  "answer": 2
+  "answer": 4
  },
- "ask": "Determine the requested experimental choices and loss.",
+ "ask": "Express the calculated specific heat in terms of c.",
  "steps": [
   {
    "title": "Step 1",
@@ -42,7 +42,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The sample releases energy to both the measured contents and the surroundings."
+       "For a metal mass m cooling through ΔT, the true heat loss is mcΔT."
       ]
      }
     }
@@ -55,7 +55,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "Using only the measured heat gain undercounts the sample’s released energy for its observed temperature fall."
+       "The water and calorimeter receive 0.90mcΔT. Ignoring external loss gives mc_calculatedΔT = 0.90mcΔT."
       ]
      }
     }
@@ -68,7 +68,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The inferred specific heat is underestimated."
+       "Therefore c_calculated = 0.90c."
       ]
      }
     }
@@ -76,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "The sample releases energy to both the measured contents and the surroundings.",
- "mistake": "The unmeasured loss makes measured heat gain too small, not too large.",
- "remember": "Uncounted heat loss biases a hot sample’s inferred specific heat downward.",
+ "plan": "Compare the measured heat gain with the actual heat lost by the metal.",
+ "mistake": "Adding 10% reverses the direction of the error.",
+ "remember": "Unaccounted heat loss makes the measured specific heat of the hot metal too small.",
  "source": {
   "factory_id": "physics_thermal_properties_of_matter-B3.3",
   "variant": "B3.3",
