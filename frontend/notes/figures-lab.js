@@ -227,6 +227,50 @@
 
     });
 
+    /* ======================================================================
+       oblique_section: A bar under axial tension cut by an inclined plane: normal and tangential stress on the plane
+       brief: experiments/figkit/briefs/oblique_section.json
+       ====================================================================== */
+    D.register('oblique_section', {
+        title: "A bar under axial tension cut by an inclined plane: normal and tangential stress on the plane",
+        use_when: "Stress on an oblique section of a bar under axial load: the plane's normal makes θ with the bar axis; the force on the plane resolves into a normal part (F cos θ) and a tangential (shear) part (F sin θ); the plane's area is A/cos θ. JEE-level extension of Solids 8.2.",
+        params: {
+            F: {"type": "number", "required": true, "min": 0, "desc": "axial tensile force, N"},
+            A_cm2: {"type": "number", "min": 0, "desc": "cross-sectional area of the bar, cm² (shown when given)"},
+            theta: {"type": "number", "required": true, "min": 0, "max": 80, "desc": "angle between the plane's normal and the bar axis, degrees"},
+            components: {"type": "boolean", "desc": "draw the normal and tangential components on the plane (default true)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "bar, force-left, force-right, plane, normal, angle, normal-part, tangential-part",
+        example: {"F": 20000, "A_cm2": 4, "theta": 30},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (p.A_cm2 != null && p.A_cm2 <= 0) e.push('A_cm2 must be positive for a bar cross-section');
+            return e;
+        },
+        render(p, id, label) {
+            const W = 480, H = 540, a = deg(p.theta), c = Math.cos(a), s = Math.sin(a), half = clamp(23 * Math.sqrt((p.A_cm2 || 4) / 4), 16, 27), cut = half * Math.tan(a);
+            let body = part(id, 'bar', bar(70, 125, 410, 125, 2 * half));
+            body += part(id, 'plane', ln(240 - cut, 125 - half, 240 + cut, 125 + half, 'v', 3, true));
+            if (p.F > 0) body += part(id, 'force-left', force(id, 70, 125, -44, 0, '', 'a') + tx(43, 95, 'F', { anchor: 'middle', color: 'a', size: 21 }))
+                + part(id, 'force-right', force(id, 410, 125, 44, 0, '', 'a') + tx(437, 95, 'F', { anchor: 'middle', color: 'a', size: 21 }));
+            if (p.values !== false) body += tx(240, 32, giv(p, 'F', p.F / 1000, 'kN'), { anchor: 'middle', size: 21 });
+            if (p.A_cm2 != null) body += tx(240, 194, giv(p, 'A', p.A_cm2, 'cm²'), { anchor: 'middle', size: 20 });
+            body += tx(240, 228, 'force directions at the cut', { anchor: 'middle', color: 'pencil', size: 18 });
+            const x = 200, y = 375;
+            body += ln(x, y, 382, y, 'pencil', 1.2, true) + tx(390, y + 7, 'axis', { size: 18 });
+            body += part(id, 'normal', force(id, x, y, 118 * c, -118 * s, '', 'pencil') + tx(x + 118 * c + 16, y - 118 * s - 8, 'n', { size: 20 }));
+            body += part(id, 'angle', angleMark(x, y, 42, 0, p.theta, p.theta === 0 ? '' : 'θ', { color: 'ink', gap: 16, size: 21 })
+                + (p.values === false ? '' : tx(240, 500, giv(p, 'θ', p.theta, '°'), { anchor: 'middle', size: 20 })));
+            if (p.components !== false && p.F > 0) {
+                body += part(id, 'normal-part', force(id, x, y, 84 * c * c, -84 * c * s, '', 'a') + tx(x + 84 * c * c - 25 * s, y - 84 * c * s - 25 * c, 'Fₙ', { color: 'a', size: 20, anchor: 'middle' }));
+                if (p.theta > 0) body += part(id, 'tangential-part', force(id, x, y, 84 * s * s, 84 * s * c, 'Fₜ', 'green', { size: 20 }));
+            }
+            return figure(id, W, H, body, label, key([['bar', 'bar under axial tension'], ['force-left', 'left tensile load'], ['force-right', 'right tensile load'], ['plane', 'inclined section'], ['normal', 'section normal'], ['angle', 'angle to the bar axis'], ['normal-part', 'normal component'], ['tangential-part', 'tangential component']]));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
