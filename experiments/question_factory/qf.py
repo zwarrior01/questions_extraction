@@ -543,7 +543,7 @@ if __name__ == "__main__":
     elif c == "export":
         cmd_export(a[1])
     elif c == "queue":
-        import queue as _q
+        import qf_queue as _q
         _q.main(a[1:])
     elif c == "auto":
         import auto
