@@ -2,9 +2,9 @@
 
 80 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.21; 2: 8, 3: 52, 4: 15, 5: 5
+- realism (1-5): average 3.38; 3: 57, 4: 16, 5: 7
 - difficulty against the real ones: similar 49, easier 20, harder 11
-- exam fit: NEET 49, JEE Main 19, school only 9, JEE Advanced 3
+- exam fit: NEET 52, JEE Main 20, school only 6, JEE Advanced 2
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,10 +14,10 @@
 
 ## Most common tells
 
+- options not in exam style (2)
 - states many assumptions real papers leave implicit (2)
 - uses 'steady heat current' instead of 'rate of heat flow' (2)
 - options include repetitive variable assignment ('k_eq = ') (2)
-- uses non-standard phrasing 'temperature-fall rates' instead of 'rate of cooling' (2)
 - uses academic phrasing like 'first-order time loss' (1)
 - specifies an artificial time duration (8.0 × 10⁴ s) instead of standard periods like one day or one week (1)
 - vague phrasing 'correct at one temperature' rather than stating a reference temperature (1)
@@ -25,25 +25,25 @@
 - gives away the direction of error in the prompt by asking for 'overestimate' (1)
 - inconsistent option formats mixing standard decimal and scientific notation (1)
 - uses abstract phrasing 'held at fixed length' instead of physical boundary conditions like 'clamped between rigid walls' (1)
-- uses coordinate/tuple notation '(y, α) values are (...)' which is never used in indian competitive exams (1)
-- explicitly states 'buckling is prevented', an assumption real papers leave implicit (1)
-- clunky phrasing 'equal-area rods' instead of mentioning equal cross-sectional area (1)
 - states assumptions real papers leave implicit ('with y and α unchanged and buckling prevented') (1)
+- options are full complete sentences ('it becomes four times as large') rather than concise phrases ('four times' or 'quadruples') (1)
+- phrasing 'which claim about the rod is incorrect?' instead of standard 'which of the following statements is incorrect?' (1)
+- formal mechanics phrasing such as 'axial constraint force' (1)
 
 ## Lowest realism
 
-- A4.2 (2, similar, JEE Main): The underlying physics is classic JEE Main material, but computer-style tuple notation and explicit buckling disclaimers make it uncharacteristic of a real exam.
-- B2.3 (2, similar, NEET): The question tests standard steady-state heat balance but introduces undefined variables in the options and explicitly states assumptions that real exams leave implicit.
-- B3.1 (2, similar, NEET): This is a standard method-of-mixtures calorimetry problem marred by unnatural phrasing, sentence fragments, and ambiguous syntax that would not pass peer review for a real exam.
-- B3.2 (2, easier, school only): Offering qualitative interval options turns a standard quantitative mixture problem into an overly simple conceptual exercise uncharacteristic of NEET or JEE.
-- B5.3 (2, easier, school only): Handing the formula directly to the student reduces the question to basic division, making it unsuitable for competitive exams.
-- B3.3 (2, easier, school only): While testing a valid calorimetry error concept, the informal phrasing and absurd fourth option make it read like an introductory school worksheet rather than a competitive exam question.
-- B3.4 (2, harder, school only): The question addresses practical calorimeter construction principles, but the verbose functional stem and bizarre distractor of a clamped heat sink do not match any Indian exam style.
-- E3.4 (2, similar, JEE Advanced): The thin-shell cooling concept is a well-known JEE trick, but including 'to leading order in wall thickness' in an option introduces an academic perturbation style never found in JEE or NEET.
 - A3.3 (3, easier, NEET): The concept is standard for NEET, but the artificial time duration and explicit mention of 'first-order' time loss give away that it is a synthetic worksheet problem.
 - A3.4 (3, similar, NEET): While the tape measurement concept is classic NEET material, asking directly for the 'overestimate' removes the sign-trap, and specifying a 'rigid object' feels contrived.
 - A4.3 (3, easier, NEET): A basic scaling problem that fits NEET, but it over-hedges with explicit caveats and uses overly verbose option choices.
 - A4.4 (3, easier, NEET): A straightforward conceptual check on free thermal expansion lacking the deceptive numerical distractor trap typical of NEET/JEE questions on this topic.
+- A5.1 (3, similar, NEET): A standard liquid overflow numerical whose explicit 'first-order' qualifier and SI scientific notation mark it as textbook-derived rather than exam-authentic.
+- B2.2 (3, harder, JEE Main): While the two-stage calculation involving sensible heating followed by latent melting is authentic to JEE Main, the telegraphic phrasing and mass specification in kilograms make it read like a worksheet problem.
+- B2.4 (3, similar, JEE Main): The underlying physics combining completely inelastic collision momentum conservation with ice melting is authentic to JEE Main, but the phrasing and unit presentation are distinctly textbook-like.
+- B1.2 (3, similar, NEET): Tests the standard relation between heating curve slope and specific heat, but uses foreign worksheet phrasing rather than typical Indian exam language.
+- B1.3 (3, similar, JEE Advanced): Captures a classic JEE Advanced conceptual problem on temperature-dependent heat capacity, but is framed with awkward phrasing and an overly academic distractor.
+- B1.4 (3, harder, JEE Main): Combines three separate thermodynamic properties with pedantic textbook notation rather than standard Indian exam phrasing.
+- A2.2 (3, similar, NEET): A standard conceptual problem on thermal expansion and buoyancy that is hindered by defensive edge-case qualifications and unidiomatic phrasing.
+- A2.3 (3, similar, JEE Main): While the calculation is straightforward, the question uses advanced solid-state tensor terminology rather than standard Indian exam phrasing.
 
 ## Why generated questions were spotted (blind test)
 
