@@ -54,3 +54,9 @@ so only changed questions need another owner review. The revised blind solve and
 - Validation: all 49 set-2 items pass the 18 level checks, including comparison with earlier questions. `figures` reports **0 questions wait for a drawing**. `finalize` reports **98 items; 0 fail after shuffling**.
 - Verified the map, earlier drafts/items/prompts, exports and blind materials are byte-for-byte unchanged. All 49 earlier bank records, including option orders and stored blind results, are unchanged.
 - No git, blind pack, render or export was run. Set 2's independent blind solve and subsequent review remain for the later workflow. No unresolved writing concerns or new factory issues.
+
+## Set 2 review fix — 2026-11-13
+
+- Corrected C2.1-s2's 4.8 m distractor explanation: it uses the 2.4 m driving depth as both efflux head and fall height. Swapping the actual two distances leaves the range unchanged.
+- Validation: `./qf.sh check level physics_mechanical_properties_of_fluids C2 --set 2` passes 3 of 3; `./qf.sh finalize physics_mechanical_properties_of_fluids` reports 98 items, 0 fail after shuffling.
+- No unresolved issues for this correction. No git, blind pack, render or export was run.
