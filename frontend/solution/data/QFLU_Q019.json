@@ -1,0 +1,151 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLU_Q019",
+ "meta": {
+  "title": "Pressure-speed plot",
+  "chip": "Physics · Mechanical Properties of Fluids · Bernoulli’s Equation and Energy Conservation",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Bernoulli’s Equation and Energy Conservation"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "For a steady, non-viscous incompressible flow along a horizontal streamline, the graph plots static pressure P against $v^{2}$. Marked points A and B have coordinates ($25\\,\\text{m}^{2}\\,\\text{s}^{-2}$, $80\\,\\text{kPa}$) and ($100\\,\\text{m}^{2}\\,\\text{s}^{-2}$, $50\\,\\text{kPa}$), respectively. What is the liquid density?"
+  ],
+  "options": [
+   {
+    "text": "$800\\,\\text{kg}\\,\\text{m}^{-3}$"
+   },
+   {
+    "text": "$8 \\times 10^{5}\\,\\text{kg}\\,\\text{m}^{-3}$",
+    "why_wrong": "Treating kilopascals as an additional factor of one thousand overestimates density."
+   },
+   {
+    "text": "$1600\\,\\text{kg}\\,\\text{m}^{-3}$",
+    "why_wrong": "Doubling the kinetic factor again overestimates density."
+   },
+   {
+    "text": "$400\\,\\text{kg}\\,\\text{m}^{-3}$",
+    "why_wrong": "Equating slope magnitude directly to density omits the factor of two."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "v² (m² s⁻²)",
+     "min": 0,
+     "max": 125,
+     "ticks": 25
+    },
+    "y": {
+     "label": "P (kPa)",
+     "min": 0,
+     "max": 100,
+     "ticks": 20
+    },
+    "grid": true,
+    "items": [
+     {
+      "type": "line",
+      "from": [
+       25,
+       80
+      ],
+      "to": [
+       100,
+       50
+      ]
+     },
+     {
+      "type": "point",
+      "at": [
+       25,
+       80
+      ],
+      "label": "A"
+     },
+     {
+      "type": "point",
+      "at": [
+       100,
+       50
+      ],
+      "label": "B"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Find density from the graph slope.",
+ "steps": [
+  {
+   "title": "Identify the physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Convert the plotted pressure difference from kPa to Pa.",
+       "Use ρ = 2(PA − PB)/(vB² − vA²)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The requested result is 800 kg m⁻³."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2.",
+ "mistake": "Equating slope magnitude directly to density omits the factor of two.",
+ "remember": "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids:physics_mechanical_properties_of_fluids-B3.3",
+  "explanation": "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2.\nConvert the plotted pressure difference from kPa to Pa.\nUse ρ = 2(PA − PB)/(vB² − vA²).\nThe requested result is 800 kg m⁻³.",
+  "factory_id": "physics_mechanical_properties_of_fluids-B3.3",
+  "variant": "B3.3",
+  "role": "practice"
+ },
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "4731fc967b8199deeeaa526c1ee345f3",
+  "quantities": {},
+  "tools": [
+   "text"
+  ]
+ }
+}
