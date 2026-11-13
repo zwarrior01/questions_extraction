@@ -8016,7 +8016,7 @@
             let body = part(id, 'ceiling', ceiling(50, 250, y0)), y = y0, yOrig = y0, orig = '';
             ws.forEach((w, i) => {
                 const len = w.L * sc + magnify(c.wires[i].strain, 2, 14) * (c.wires[i].T > 0 ? 1 : 0), wd = clamp(w.d_mm * 1.3, 2, 6);
-                body += part(id, `wire-${i + 1}`, `${ln(x, y, x, y + len, i % 2 ? 'amber' : 'ink', wd)}${tx(x + 22, y + len / 2 - 4, one(p, 'L', w.L, 'm'), { size: 19 })}${tx(x + 22, y + len / 2 + 20, w.name || (w.material || ''), { size: 19 })}`);
+                body += part(id, `wire-${i + 1}`, `${ln(x, y, x, y + len, i % 2 ? 'amber' : 'ink', wd)}${tx(x + 22, y + len / 2 - 4, one(p, `L${ws.length > 1 ? sub[i] : ''}`, w.L, 'm'), { size: 19 })}${tx(x + 22, y + len / 2 + 20, w.name || (w.material || ''), { size: 19 })}`);
                 // the tension: the wire pulls up on whatever hangs from it
                 if (c.wires[i].T > 0) body += part(id, `tension-${i + 1}`, `${arr(id, x - 16, y + len - 6, x - 16, y + len - 6 - clamp(18 + 10 * Math.log10(c.wires[i].T + 1), 22, 60), 'green', 2.4)}${tx(x - 24, y + len - 26, `T${ws.length > 1 ? sub[i] : ''}`, { size: 18, color: 'green', anchor: 'end' })}`);
                 yOrig += w.L * sc;
@@ -8024,7 +8024,7 @@
                 y += len;
                 if (typeof w.m === 'number') {
                     const k = on[i] != null ? on[i] : 1;
-                    if (k > 0.01) body += part(id, `mass-${i + 1}`, `<g transform="translate(0 ${num(-(1 - k) * 40, 1)})" opacity="${num(0.3 + 0.7 * k, 2)}">${box(x - 18, y, 36, 22)}${tx(x + 30, y + 18, one(p, 'm', w.m, 'kg'), { size: 19 })}</g>`);
+                    if (k > 0.01) body += part(id, `mass-${i + 1}`, `<g transform="translate(0 ${num(-(1 - k) * 40, 1)})" opacity="${num(0.3 + 0.7 * k, 2)}">${box(x - 18, y, 36, 22)}${tx(x + 30, y + 18, one(p, `m${ws.filter(v => typeof v.m === 'number').length > 1 ? sub[i] : ''}`, w.m, 'kg'), { size: 19 })}</g>`);
                     else body += box(x - 18, y, 36, 22, null, true);
                     y += 22; yOrig += 22;
                 }
@@ -8037,7 +8037,11 @@
                 const r = c.wires[0].stress / (p.yield_MPa * 1e6);
                 body += part(id, 'yield', meter(300, 110, 200, r / 1.5, `stress ÷ yield: ${sig(r)}`, { limit: 1 / 1.5, color: 'v' }) + tx(300 + 200 / 1.5, 148, 'yield', { anchor: 'middle', size: 15 }));
             }
-            body += tx(W - 12, 30, `${p.values === false ? 'd' : `d = ${gnum(ws[0].d_mm)} mm`}${ws.every(w => w.d_mm === ws[0].d_mm) ? '' : ' …'}`, { anchor: 'end', size: 18, color: 'pencil' });
+            // the diameter: one label when the wires share it, else one per wire (d₁, d₂ …), never a cut-off "d …"
+            const dSame = ws.every(w => w.d_mm === ws[0].d_mm);
+            const dLab = dSame ? (p.values === false ? 'd' : `d = ${gnum(ws[0].d_mm)} mm`)
+                : ws.map((w, i) => (p.values === false ? `d${sub[i]}` : `d${sub[i]} = ${gnum(w.d_mm)} mm`)).join(',  ');
+            body += tx(W - 12, 30, dLab, { anchor: 'end', size: 18, color: 'pencil' });
             body += tx(W - 12, H - 8, 'extension magnified', { anchor: 'end', size: 15, color: 'pencil' });
             return figure(id, W, H, body, label, key([['ceiling', 'rigid support'], ...ws.map((w, i) => [`wire-${i + 1}`, w.name || `wire ${i + 1}`]), ...ws.map((w, i) => [`mass-${i + 1}`, `mass ${i + 1}`]), ['load', 'load W'],
                 ...ws.map((w, i) => [`tension-${i + 1}`, `tension in ${w.name || `wire ${i + 1}`}`]), ['original', 'where the ends were before stretching'], ['yield', 'stress against the yield strength']]));
