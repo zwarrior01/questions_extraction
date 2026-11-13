@@ -40,3 +40,7 @@ Completed on 2026-11-13:
 - Additional chapter audit confirmed reference-map/variant-ref agreement, unique assignment of every reference, matching map/item nature and difficulty, and exactly one anchor per level.
 
 No authoring or validation step remains within the requested scope. Blind solving, rendering and export are left for the starting program.
+
+## Exam-style revisions — 2026-11-13
+
+Rewrote A4.2, B2.3, B3.1–B3.4, B5.3 and E3.4 against the reference profile. Replaced tuple-style rod data, undefined option symbols, fragmented calorimetry wording, qualitative mixing intervals, the supplied entropy formula, implausible calorimeter distractors and perturbation terminology. B3.2 now requires a two-stage numerical heat balance; B3.3 quantifies the heat-loss bias. Updated options, distractors, solutions and numerical plans where needed, preserving variant skills and difficulty ratings. All five affected level checks pass (4/4 each); finalization reports 80 items and 0 fail after shuffling. No disputes or new factory issues. No remaining work in this repair scope; no git, blind pack, render or export commands were run.

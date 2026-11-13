@@ -9,7 +9,7 @@
    "tag": "B3.1",
    "item": {
     "variant": "B3.1",
-    "question": "In insulation, a 0.12 kg metal block at 90 °C is put into 0.20 kg water and a calorimeter at 20 °C; its heat capacity is 60 J K⁻¹. Equilibrium is 24 °C. Take c_water = 4200 J kg⁻¹ K⁻¹. The metal’s specific heat is",
+    "question": "A 0.12 kg metal block at 90 °C is placed in an insulated calorimeter containing 0.20 kg water at 20 °C. The calorimeter has heat capacity 60 J K⁻¹ initially at 20 °C. The equilibrium temperature is 24 °C. Taking the specific heat of water as 4200 J kg⁻¹ K⁻¹, the specific heat of the metal is",
     "options": [
      "429 J kg⁻¹ K⁻¹",
      "455 J kg⁻¹ K⁻¹",
@@ -21,9 +21,9 @@
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "Assume negligible heat exchange with the surroundings.",
-     "m_m c_m(90 − 24) = (m_w c_w + C_cal)(24 − 20).",
-     "The metal specific heat is 455 J kg⁻¹ K⁻¹."
+     "The water and calorimeter both warm through 24 − 20 = 4 K.",
+     "Thus 0.12cₘ(90 − 24) = (0.20 × 4200 + 60)(24 − 20).",
+     "Solving gives cₘ = 455 J kg⁻¹ K⁻¹."
     ],
     "distractors": {
      "1": "The metal cools to the final mixture temperature, not to the initial water temperature.",
@@ -38,7 +38,7 @@
      "schema": "wsp-1",
      "id": "B3.1",
      "subject": "physics",
-     "question": "In insulation, a 0.12 kg metal block at 90 °C is put into 0.20 kg water and a calorimeter at 20 °C; its heat capacity is 60 J K⁻¹. Equilibrium is 24 °C. Take c_water = 4200 J kg⁻¹ K⁻¹. The metal’s specific heat is",
+     "question": "A 0.12 kg metal block at 90 °C is placed in an insulated calorimeter containing 0.20 kg water at 20 °C. The calorimeter has heat capacity 60 J K⁻¹ initially at 20 °C. The equilibrium temperature is 24 °C. Taking the specific heat of water as 4200 J kg⁻¹ K⁻¹, the specific heat of the metal is",
      "unit_mode": "si",
      "quantities": [
       {
@@ -102,7 +102,7 @@
        "symbol": "cm",
        "unit": "J kg^-1 K^-1",
        "role": "find",
-       "quote": "The metal’s specific heat is"
+       "quote": "the specific heat of the metal is"
       }
      ],
      "steps": [
@@ -138,31 +138,31 @@
      "answer_for_options": "cm"
     },
     "solution": {
-     "title": "Calorimeter balance",
-     "ask": "Determine the requested calorimeter balance.",
-     "plan": "Assume negligible heat exchange with the surroundings.",
+     "title": "Specific heat by the method of mixtures",
+     "ask": "Find the specific heat of the metal.",
+     "plan": "Equate heat lost by the metal to heat gained by the water and calorimeter.",
      "steps": [
       {
        "title": "Step 1",
        "lines": [
-        "Assume negligible heat exchange with the surroundings."
+        "The water and calorimeter both warm through 24 − 20 = 4 K."
        ]
       },
       {
        "title": "Step 2",
        "lines": [
-        "m_m c_m(90 − 24) = (m_w c_w + C_cal)(24 − 20)."
+        "Thus 0.12cₘ(90 − 24) = (0.20 × 4200 + 60)(24 − 20)."
        ]
       },
       {
        "title": "Step 3",
        "lines": [
-        "The metal specific heat is 455 J kg⁻¹ K⁻¹."
+        "Solving gives cₘ = 455 J kg⁻¹ K⁻¹."
        ]
       }
      ],
-     "mistake": "The calorimeter absorbs heat as well as the water.",
-     "remember": "Include the calorimeter in the heat gained."
+     "mistake": "Omitting the calorimeter underestimates the heat gained.",
+     "remember": "Include both water and calorimeter in the heat balance."
     }
    },
    "problems": [],
@@ -193,62 +193,167 @@
    "tag": "B3.2",
    "item": {
     "variant": "B3.2",
-    "question": "Equal masses of liquids P and Q, with constant specific heats, at 20 °C and 80 °C mix to 40 °C. For equal masses of P at 80 °C and Q at 20 °C, what is the final temperature? Neglect vessel capacity and losses.",
+    "question": "Equal masses of liquids P and Q at 293 K and 353 K, respectively, are mixed in an insulated vessel of negligible heat capacity. The mixture reaches 313 K. If their initial temperatures are interchanged, the final temperature is",
     "options": [
-     "Closer to 80 °C than to 20 °C",
-     "Closer to 20 °C than to 80 °C",
-     "Exactly midway between 20 °C and 80 °C",
-     "Outside the interval from 20 °C to 80 °C"
+     "333 K",
+     "313 K",
+     "323 K",
+     "343 K"
     ],
     "answer": 1,
     "nature": "concept",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "The first mixture gives c_P(40 − 20) = c_Q(80 − 40), so c_P = 2c_Q.",
-     "After swapping the initial temperatures, the higher-capacity liquid is the hotter one.",
-     "The final temperature is closer to 80 °C than to 20 °C."
+     "For equal masses, cₚ(313 − 293) = cᵩ(353 − 313), giving cₚ/cᵩ = 2.",
+     "After interchanging temperatures, 2(353 − T) = T − 293.",
+     "Solving this balance gives T = 333 K."
     ],
     "distractors": {
-     "2": "The greater heat capacity now belongs to the hotter liquid.",
-     "3": "The midpoint requires equal heat capacities.",
-     "4": "An isolated mixture without phase changes stays between its initial temperatures."
+     "2": "This retains the original equilibrium temperature despite interchanging the initial temperatures.",
+     "3": "The arithmetic mean assumes equal specific heats.",
+     "4": "This assigns too much weight to the hotter liquid; the inferred heat-capacity ratio is two, not five."
     },
     "chunk_ids": [
      "6985d565-ce37-45a7-9137-ebbe6668fdf2",
      "2bce44aa-b1f5-42c9-9684-83a77d875379"
     ],
-    "plan": null,
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.2",
+     "subject": "physics",
+     "question": "Equal masses of liquids P and Q at 293 K and 353 K, respectively, are mixed in an insulated vessel of negligible heat capacity. The mixture reaches 313 K. If their initial temperatures are interchanged, the final temperature is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "cold",
+       "symbol": "cold",
+       "unit": "K",
+       "role": "given",
+       "quote": "293 K",
+       "value": "293"
+      },
+      {
+       "id": "hot",
+       "symbol": "hot",
+       "unit": "K",
+       "role": "given",
+       "quote": "353 K",
+       "value": "353"
+      },
+      {
+       "id": "first",
+       "symbol": "first",
+       "unit": "K",
+       "role": "given",
+       "quote": "313 K",
+       "value": "313"
+      },
+      {
+       "id": "ratio",
+       "symbol": "ratio",
+       "unit": "",
+       "role": "intermediate",
+       "quote": ""
+      },
+      {
+       "id": "final",
+       "symbol": "final",
+       "unit": "K",
+       "role": "find",
+       "quote": "the final temperature is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ratio",
+       "equation": "ratio*(first-cold)=hot-first",
+       "law": "calorimetry"
+      },
+      {
+       "find": "final",
+       "equation": "ratio*(hot-final)=final-cold",
+       "law": "calorimetry"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "333",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "313",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "323",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "343",
+       "unit": "K"
+      }
+     ],
+     "answer_for_options": "final"
+    },
     "solution": {
      "title": "Repeated mixing",
-     "ask": "Determine the requested repeated mixing.",
-     "plan": "The first mixture gives c_P(40 − 20) = c_Q(80 − 40), so c_P = 2c_Q.",
+     "ask": "Find the equilibrium temperature after interchanging the initial temperatures.",
+     "plan": "Use the first heat balance to determine the ratio of specific heats, then apply it to the second mixture.",
      "steps": [
       {
        "title": "Step 1",
        "lines": [
-        "The first mixture gives c_P(40 − 20) = c_Q(80 − 40), so c_P = 2c_Q."
+        "For equal masses, cₚ(313 − 293) = cᵩ(353 − 313), giving cₚ/cᵩ = 2."
        ]
       },
       {
        "title": "Step 2",
        "lines": [
-        "After swapping the initial temperatures, the higher-capacity liquid is the hotter one."
+        "After interchanging temperatures, 2(353 − T) = T − 293."
        ]
       },
       {
        "title": "Step 3",
        "lines": [
-        "The final temperature is closer to 80 °C than to 20 °C."
+        "Solving this balance gives T = 333 K."
        ]
       }
      ],
-     "mistake": "The greater heat capacity now belongs to the hotter liquid.",
-     "remember": "Infer heat-capacity ratios before changing initial conditions."
+     "mistake": "Equal masses do not imply equal heat capacities.",
+     "remember": "Determine the heat-capacity ratio before changing the initial conditions."
     }
    },
    "problems": [],
-   "solved": null,
+   "solved": {
+    "answers": {
+     "final": {
+      "value": 333.0,
+      "unit": "K",
+      "tex": "333",
+      "part": null,
+      "symbol": "final"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'calorimetry' (ratio*(first-cold)=hot-first) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (final)",
+      "message": "'calorimetry' (ratio*(hot-final)=final-cold) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
    "round": "codex"
   },
   {
@@ -257,26 +362,26 @@
    "tag": "B3.3",
    "item": {
     "variant": "B3.3",
-    "question": "A hot metal sample is transferred into cooler water in a calorimeter. Some released energy escapes to the room. If this loss is ignored, how does the inferred specific heat compare with the true value?",
+    "question": "In a method-of-mixtures experiment, 10% of the heat lost by a metal is transferred to the surroundings. If this loss is neglected, the calculated specific heat of the metal, whose true specific heat is c, is",
     "options": [
-     "It is overestimated",
-     "It is unchanged",
-     "Its sign becomes negative",
-     "It is underestimated"
+     "c",
+     "c/0.90",
+     "1.10c",
+     "0.90c"
     ],
     "answer": 4,
     "nature": "concept",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "The sample releases energy to both the measured contents and the surroundings.",
-     "Using only the measured heat gain undercounts the sample’s released energy for its observed temperature fall.",
-     "The inferred specific heat is underestimated."
+     "For a metal mass m cooling through ΔT, the true heat loss is mcΔT.",
+     "The water and calorimeter receive 0.90mcΔT. Ignoring external loss gives mc_calculatedΔT = 0.90mcΔT.",
+     "Therefore c_calculated = 0.90c."
     ],
     "distractors": {
-     "1": "The unmeasured loss makes measured heat gain too small, not too large.",
-     "2": "The energy loss is absent from the assumed balance.",
-     "3": "Both observed temperature changes still correspond to a positive inferred heat capacity."
+     "1": "Only 90% of the heat lost by the metal is measured, so the calculated specific heat changes.",
+     "2": "Dividing by 0.90 corrects an underestimated measurement; it does not give the uncorrected result.",
+     "3": "Heat lost to the surroundings reduces the measured heat gain and cannot increase the calculated specific heat."
     },
     "chunk_ids": [
      "6985d565-ce37-45a7-9137-ebbe6668fdf2",
@@ -284,31 +389,31 @@
     ],
     "plan": null,
     "solution": {
-     "title": "Experimental choices and loss",
-     "ask": "Determine the requested experimental choices and loss.",
-     "plan": "The sample releases energy to both the measured contents and the surroundings.",
+     "title": "Heat-loss error in calorimetry",
+     "ask": "Express the calculated specific heat in terms of c.",
+     "plan": "Compare the measured heat gain with the actual heat lost by the metal.",
      "steps": [
       {
        "title": "Step 1",
        "lines": [
-        "The sample releases energy to both the measured contents and the surroundings."
+        "For a metal mass m cooling through ΔT, the true heat loss is mcΔT."
        ]
       },
       {
        "title": "Step 2",
        "lines": [
-        "Using only the measured heat gain undercounts the sample’s released energy for its observed temperature fall."
+        "The water and calorimeter receive 0.90mcΔT. Ignoring external loss gives mc_calculatedΔT = 0.90mcΔT."
        ]
       },
       {
        "title": "Step 3",
        "lines": [
-        "The inferred specific heat is underestimated."
+        "Therefore c_calculated = 0.90c."
        ]
       }
      ],
-     "mistake": "The unmeasured loss makes measured heat gain too small, not too large.",
-     "remember": "Uncounted heat loss biases a hot sample’s inferred specific heat downward."
+     "mistake": "Adding 10% reverses the direction of the error.",
+     "remember": "Unaccounted heat loss makes the measured specific heat of the hot metal too small."
     }
    },
    "problems": [],
@@ -321,26 +426,25 @@
    "tag": "B3.4",
    "item": {
     "variant": "B3.4",
-    "question": "Which construction best suits a mixing calorimeter intended to reach a uniform measured temperature quickly while exchanging little energy with the room?",
+    "question": "Which of the following is most suitable for the inner vessel of a calorimeter enclosed in an insulating jacket?",
     "options": [
-     "An insulating inner vessel with a massive metal outer wall",
-     "A thin conducting vessel continuously clamped to a room-temperature heat sink",
-     "A thin conducting inner vessel inside an insulating jacket",
-     "A thick conducting vessel directly exposed to room air"
+     "A thick copper vessel",
+     "A thin glass vessel",
+     "A thin copper vessel",
+     "A thick glass vessel"
     ],
     "answer": 3,
     "nature": "concept",
     "difficulty": 1,
     "figure": null,
     "explanation": [
-     "The inner vessel should rapidly equilibrate with its contents while contributing a small heat capacity.",
-     "An insulating outer jacket reduces heat exchange with the surroundings.",
-     "A thin conducting inner vessel inside an insulating jacket meets both requirements."
+     "Copper conducts heat well, allowing the vessel and contents to reach a common temperature rapidly.",
+     "Thin walls keep the mass and hence the heat capacity small. A thin copper vessel is therefore suitable."
     ],
     "distractors": {
-     "1": "An insulating inner vessel delays thermal equilibration with its contents.",
-     "2": "A heat sink promotes the very energy exchange that the calorimeter should suppress.",
-     "4": "A massive exposed vessel absorbs more energy and loses more to the surroundings."
+     "1": "A thick copper vessel has unnecessary heat capacity and absorbs more heat.",
+     "2": "Glass conducts heat poorly, delaying equilibrium between the vessel and its contents.",
+     "4": "Thick glass combines poor thermal conductivity with a larger heat capacity."
     },
     "chunk_ids": [
      "6985d565-ce37-45a7-9137-ebbe6668fdf2",
@@ -349,30 +453,24 @@
     "plan": null,
     "solution": {
      "title": "Calorimeter construction",
-     "ask": "Determine the requested calorimeter construction.",
-     "plan": "The inner vessel should rapidly equilibrate with its contents while contributing a small heat capacity.",
+     "ask": "Select the most suitable inner vessel.",
+     "plan": "Choose a vessel with good thermal conductivity and small heat capacity.",
      "steps": [
       {
        "title": "Step 1",
        "lines": [
-        "The inner vessel should rapidly equilibrate with its contents while contributing a small heat capacity."
+        "Copper conducts heat well, allowing the vessel and contents to reach a common temperature rapidly."
        ]
       },
       {
        "title": "Step 2",
        "lines": [
-        "An insulating outer jacket reduces heat exchange with the surroundings."
-       ]
-      },
-      {
-       "title": "Step 3",
-       "lines": [
-        "A thin conducting inner vessel inside an insulating jacket meets both requirements."
+        "Thin walls keep the mass and hence the heat capacity small. A thin copper vessel is therefore suitable."
        ]
       }
      ],
-     "mistake": "A massive exposed vessel absorbs more energy and loses more to the surroundings.",
-     "remember": "Good internal thermal contact and good external insulation serve different purposes."
+     "mistake": "An insulating inner vessel delays equilibration; insulation is provided by the outer jacket.",
+     "remember": "The inner vessel should conduct heat readily and absorb little heat."
     }
    },
    "problems": [],
