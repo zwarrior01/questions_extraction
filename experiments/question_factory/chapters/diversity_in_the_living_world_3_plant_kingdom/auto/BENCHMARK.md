@@ -2,9 +2,9 @@
 
 57 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.67; 2: 4, 3: 24, 4: 16, 5: 13
-- difficulty against the real ones: similar 32, easier 19, harder 6
-- exam fit: NEET 49, school only 8
+- realism (1-5): average 3.82; 3: 25, 4: 17, 5: 15
+- difficulty against the real ones: similar 35, easier 16, harder 6
+- exam fit: NEET 52, school only 5
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -32,10 +32,6 @@
 
 ## Lowest realism
 
-- A1.3 (2, easier, school only): The question superfluously includes 'non-flagellated' in defining isogamy and includes an incongruous distractor from vegetative reproduction.
-- C2.1 (2, easier, school only): Trivially easy and uncompetitive due to absurd distractors like 'Flowers and fruits' that would never appear in a serious entrance examination.
-- D4.3 (2, easier, school only): Reads like a classroom comprehension exercise with dysfunctional distractors, one of which directly contradicts the premise in the stem.
-- F1.3 (2, easier, school only): The question attempts to test the concept of phylogenetic classification but is undermined by naive distractors and imprecise terminology that confuse the definition with evidence.
 - B2.2 (3, easier, NEET): A standard Marchantia diagram-labeling question marred by clumsy stem phrasing and easily eliminated distractors.
 - B2.3 (3, similar, NEET): Targets a valid NCERT comparative concept but uses artificial paired options with non-dispersal structures as distractors.
 - B3.1 (3, harder, NEET): Accurately tests the sequence of moss gametophyte development but relies on a clunky, reading-comprehension style stem.
@@ -44,6 +40,10 @@
 - A4.1 (3, harder, NEET): While the core concept of algal hydrocolloids is a NEET staple, the opening clause adds artificial narrative framing that real exam papers omit.
 - A1.1 (3, easier, NEET): The question tests relevant NCERT content, but revealing the proteinaceous core in the stem simplifies it compared to standard pyrenoid questions.
 - A2.1 (3, easier, NEET): Providing both fucoxanthin and mannitol in the stem overdetermines the class and reduces the question to a simple textbook recall item.
+- D1.2 (3, easier, NEET): The phrase 'conifer leaf combination' reads like an informal worksheet prompt, and using diametrically opposite features makes eliminating incorrect options trivial.
+- D1.3 (3, similar, NEET): It tests a legitimate NCERT morphology line, but uses clumsy worksheet phrasing instead of the standard NEET '...respectively' construction.
+- D2.2 (3, similar, NEET): The question defines the morphological condition in plain words within the stem rather than testing student knowledge of Pinus, relying on artificial distractors like 'bisexual cones'.
+- C1.1 (3, easier, NEET): Tests core pteridophyte distinguishing traits from NCERT, but uses a spoon-fed riddle format ending in a colon typical of textbook worksheets.
 
 ## Why generated questions were spotted (blind test)
 
