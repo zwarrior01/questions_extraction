@@ -8096,6 +8096,89 @@
 
     /* @@MORE@@ */
 
-    F.phys = { fmt };
+    /* ======================================================================
+       The drawing kit for new tools (F.draw): every helper above, plus a few general apparatus pieces, so a tool
+       written in another file (figures-phys-ext.js, figures-lab.js) looks exactly like the ones here. Documented
+       in experiments/figkit/FIGKIT.md; each piece is drawn in the kit_demo tool (figures-lab.js).
+       ====================================================================== */
+    // a pulley: rim, a hub and (mountY) its bracket up to a support at that height
+    function pulley(cx, cy, r, o = {}) {
+        let s = '';
+        if (o.mountY != null) s += ln(cx, cy, cx, o.mountY, 'ink', 3) + `<path d="M${num(cx - 7, 1)},${num(o.mountY, 1)} L${num(cx + 7, 1)},${num(o.mountY, 1)} L${num(cx, 1)},${num(cy - r * 0.35, 1)} Z" style="fill:var(--ink)" opacity="0.85"/>`;
+        s += `<circle cx="${num(cx, 1)}" cy="${num(cy, 1)}" r="${num(r, 1)}" style="fill:var(--paper, #FCFAF4);stroke:var(--ink)" stroke-width="2.4"/>`
+            + `<circle cx="${num(cx, 1)}" cy="${num(cy, 1)}" r="${num(r * 0.72, 1)}" style="fill:none;stroke:var(--pencil)" stroke-width="1.1"/>`
+            + `<circle cx="${num(cx, 1)}" cy="${num(cy, 1)}" r="${num(Math.max(2.5, r * 0.16), 1)}" style="fill:var(--ink)"/>`;
+        return s;
+    }
+    // a rope or wire over the top of a pulley, hanging straight down on both sides to yL and yR:
+    // returns {svg, left: [x, yL], right: [x, yR]} so loads can be hung at the ends
+    function ropeOver(cx, cy, r, yL, yR, o = {}) {
+        const c = o.color || 'ink', w = o.width || 2.2, xl = cx - r, xr = cx + r;
+        const s = `<path d="M${num(xl, 1)},${num(yL, 1)} L${num(xl, 1)},${num(cy, 1)} A${num(r, 1)},${num(r, 1)} 0 0 1 ${num(xr, 1)},${num(cy, 1)} L${num(xr, 1)},${num(yR, 1)}" style="fill:none;stroke:${cvar(c)}" stroke-width="${w}" stroke-linecap="round"/>`;
+        return { svg: s, left: [xl, yL], right: [xr, yR] };
+    }
+    // a solid bar (rod, beam, plank) of thickness t between two points, at any angle
+    function bar(x1, y1, x2, y2, t = 12, o = {}) {
+        const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * t / 2, ny = (x2 - x1) / L * t / 2;
+        return quad([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]], o.fill || 'var(--fig-box, #9CCBEA)', o.color || 'ink', o.width || 1.8, o.dash);
+    }
+    // a fixed support: a line with hatching on the side away from the body (side: up, down, left, right)
+    function support(x1, y1, x2, y2, side = 'up', c = 'ink') {
+        const L = Math.hypot(x2 - x1, y2 - y1) || 1, n = Math.max(2, Math.floor(L / 14));
+        const hx = { up: 6, down: -6, left: -9, right: 9 }[side], hy = { up: -9, down: 9, left: 6, right: -6 }[side];
+        let h = '';
+        for (let k = 0; k <= n; k++) {
+            const x = x1 + (x2 - x1) * (k / n), y = y1 + (y2 - y1) * (k / n);
+            h += `<line x1="${num(x, 1)}" y1="${num(y, 1)}" x2="${num(x + hx, 1)}" y2="${num(y + hy, 1)}"/>`;
+        }
+        return `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${cvar(c)}" stroke-width="2.4" stroke-linecap="round"/><g style="stroke:${cvar(c)}" stroke-width="1.2">${h}</g>`;
+    }
+    // a hanging load: a hook ring at (x, y) where the rope ends, the block under it, its label to the right
+    function load(x, y, label, o = {}) {
+        const w = o.w || 34, h = o.h || 26;
+        return `<circle cx="${num(x, 1)}" cy="${num(y + 3, 1)}" r="3" style="fill:none;stroke:var(--ink)" stroke-width="1.6"/>` + box(x - w / 2, y + 6, w, h)
+            + (label ? tx(x + w / 2 + 8, y + 6 + h * 0.7, label, { size: o.size || 19 }) : '');
+    }
+    // a force: an arrow from (x, y) along (dx, dy), its label just past the tip (or placed by a labelPlacer: o.place)
+    function force(id, x, y, dx, dy, label, c = 'a', o = {}) {
+        let s = arr(id, x, y, x + dx, y + dy, c, o.width || 2.8, o.dash);
+        if (o.place) o.place.segment(x, y, x + dx, y + dy);
+        if (label) {
+            const L = Math.hypot(dx, dy) || 1, gap = o.gap || 14, size = o.size || 20;
+            if (o.place) { const q = o.place.label([[x + dx, y + dy]], label, size, gap); s += tx(q.x, q.y, label, { anchor: q.anchor, size, color: c }); }
+            else s += tx(x + dx + dx / L * gap, y + dy + dy / L * gap + 7, label, { size, color: c, anchor: Math.abs(dx) < L * 0.35 ? 'middle' : dx > 0 ? 'start' : 'end' });
+        }
+        return s;
+    }
+    // a dimension: heads at both ends, its label at the middle pushed off to one side (off > 0: right of the
+    // direction of travel, i.e. below a left-to-right line, left of a top-to-bottom line)
+    function dimension(id, x1, y1, x2, y2, label, o = {}) {
+        const off = o.off != null ? o.off : 14, L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
+        const mx = (x1 + x2) / 2 + nx * off, my = (y1 + y2) / 2 + ny * off + 6, vertical = Math.abs(nx) > 0.7;
+        return dim(id, x1, y1, x2, y2, o.color || 'ink', o.width || 1.5)
+            + (label ? tx(mx, my, label, { size: o.size || 18, color: o.color, anchor: vertical ? (nx > 0 ? 'start' : 'end') : 'middle' }) : '');
+    }
+    // an angle mark: an arc from a0 to a1 (degrees, anticlockwise from +x, y up) with its label on the bisector
+    function angleMark(cx, cy, r, a0, a1, label, o = {}) {
+        const m = deg((a0 + a1) / 2), rr = r + (o.gap || 14);
+        return arc(cx, cy, r, a0, a1, o.color || 'ink', 1.6)
+            + (label ? tx(cx + rr * Math.cos(m), cy - rr * Math.sin(m) + 6, label, { size: o.size || 18, anchor: 'middle', color: o.color }) : '');
+    }
+    F.draw = {
+        // the frame and text
+        figure, key, tx, R, given, giv, fmt, sig, gnum, VALUES,
+        // lines, shapes, arrows
+        ln, arr, dim, arc, rightMark, poly, shade, quad, box, ball, cylinder, coil, scaled, part,
+        // supports and apparatus
+        ground, wall, ceiling, support, pulley, ropeOver, bar, load, force, dimension, angleMark, meter,
+        // graphs
+        frame, niceTicks,
+        // motion and live notes
+        ease, easeIO, loadAt, loadEnd, magnify, upTo, chips, chose, CHOOSE, T_PARAM, RELEASE,
+        // numbers and data
+        clamp, G, MODULI, modulusOf, labelPlacer: F.kit.labelPlacer, textBox: F.kit.textBox, num, deg, cvar, esc, richText, checkParams,
+        register: reg
+    };
+    F.phys = { fmt, kit: F.draw };
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
 })(typeof window !== 'undefined' ? window : globalThis);

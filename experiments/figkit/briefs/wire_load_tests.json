@@ -1,0 +1,100 @@
+{
+ "tool": "wire_load_tests",
+ "pack": "phys",
+ "status": "open",
+ "title": "The same wire tested with two or three different loads, drawn side by side",
+ "use_when": "One wire measured separately under different loads (Solids 8.5.1): its total length under each load, to find the natural length or Young's modulus from two readings. Not two wires: the same wire, separate tests.",
+ "situations": [
+  "Solids B6.1: the same wire is 1.230 m long under 300 N and 1.290 m under 900 N; find the natural length."
+ ],
+ "must_show": [
+  "2–3 panels side by side, each with the same support and the same wire (the same material and colour)",
+  "the load in each panel (a force W or a mass)",
+  "the measured total length in each panel as a dimension line",
+  "a clear visual sign that the panels are separate tests (labels 'test 1', 'test 2' or a divider)"
+ ],
+ "must_not_show": [
+  "the natural length or the extension",
+  "two wires hung one below the other"
+ ],
+ "params": {
+  "tests": {
+   "type": "array",
+   "required": true,
+   "desc": "2–3 tests: {F (N) or m (kg), length (m, the measured total length)}"
+  },
+  "name": {
+   "type": "string",
+   "desc": "the wire's name or material, shown once"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "support",
+  "wire-<n>",
+  "load-<n>",
+  "length-<n>"
+ ],
+ "examples": [
+  {
+   "name": "B6.1 question",
+   "params": {
+    "tests": [
+     {
+      "F": 300,
+      "length": 1.23
+     },
+     {
+      "F": 900,
+      "length": 1.29
+     }
+    ]
+   }
+  },
+  {
+   "name": "three masses",
+   "params": {
+    "tests": [
+     {
+      "m": 1,
+      "length": 2.002
+     },
+     {
+      "m": 2,
+      "length": 2.004
+     },
+     {
+      "m": 3,
+      "length": 2.006
+     }
+    ],
+    "name": "copper"
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "tests": [
+     {
+      "F": 300,
+      "length": 1.23
+     },
+     {
+      "F": 900,
+      "length": 1.29
+     }
+    ],
+    "values": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "hanging_wires"
+ ],
+ "notes": [
+  "The longer measured length must look longer, but magnified: real differences are tiny; keep the same top and show the bottom ends at visibly different heights."
+ ]
+}

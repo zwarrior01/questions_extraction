@@ -1,0 +1,96 @@
+{
+ "tool": "columns_compare",
+ "pack": "phys",
+ "status": "open",
+ "title": "Two to four columns under the same load: height, thickness and end shape compared (buckling)",
+ "use_when": "Columns and pillars (Solids 8.6): a slender column (tall, thin) with rounded ends buckles sideways under a load a short thick column with distributed (flared) ends carries; compare columns by height, thickness and end type.",
+ "situations": [
+  "Solids F2.2: four columns of the same material and load (short/thick or long/slender, rounded or distributed ends): which buckles."
+ ],
+ "must_show": [
+  "2–4 columns standing on the same floor with the same load W on top (arrows)",
+  "each column's height and thickness drawn to scale, its end type drawn (rounded or flared/distributed)",
+  "a letter or name under each (P, Q, R, S)",
+  "optional: a buckled (bowed) outline for a column marked buckled"
+ ],
+ "must_not_show": [
+  "which one buckles, unless the param says to draw it (questions never do)"
+ ],
+ "params": {
+  "columns": {
+   "type": "array",
+   "required": true,
+   "desc": "2–4 columns: {name, h (relative height 0.3–1), w (relative thickness 0.05–0.3), ends: rounded | distributed | flat, buckled (bool)}"
+  },
+  "W": {
+   "type": "boolean",
+   "desc": "draw the same load arrow W on every column (default true)"
+  }
+ },
+ "parts": [
+  "floor",
+  "column-<n>",
+  "load-<n>",
+  "name-<n>"
+ ],
+ "examples": [
+  {
+   "name": "F2.2 question",
+   "params": {
+    "columns": [
+     {
+      "name": "P",
+      "h": 0.4,
+      "w": 0.25,
+      "ends": "distributed"
+     },
+     {
+      "name": "Q",
+      "h": 0.4,
+      "w": 0.25,
+      "ends": "rounded"
+     },
+     {
+      "name": "R",
+      "h": 1,
+      "w": 0.08,
+      "ends": "distributed"
+     },
+     {
+      "name": "S",
+      "h": 1,
+      "w": 0.08,
+      "ends": "rounded"
+     }
+    ]
+   }
+  },
+  {
+   "name": "two, one buckled",
+   "params": {
+    "columns": [
+     {
+      "name": "A",
+      "h": 0.5,
+      "w": 0.2,
+      "ends": "flat"
+     },
+     {
+      "name": "B",
+      "h": 1,
+      "w": 0.06,
+      "ends": "rounded",
+      "buckled": true
+     }
+    ]
+   }
+  }
+ ],
+ "similar_tools": [
+  "pillar (one pillar, rounded or distributed ends)",
+  "beam_section"
+ ],
+ "notes": [
+  "No values on this figure: it is qualitative."
+ ]
+}

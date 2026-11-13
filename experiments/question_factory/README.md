@@ -28,3 +28,8 @@ stop checking that model, fix the cause, regenerate the model). `claude_review.j
 Pilot: Physics 11 Mechanical Properties of Solids (`chapters/phy11_solids`): 6 models, 19 levels, 44 variants
 (all 24 subtopics, all 15 of the owner's variations, 51 reference questions placed); 44 MCQs, 44/44 code checks and
 blind solves agree, 28 wordless solutions (QA clean), 10 drawings requested for new figure tools.
+
+## Figures the tools cannot draw yet
+The writer asks for them (`figure_request`); they become briefs for new general tools, made with
+`experiments/figkit` (the figure studio: Codex makes a tool, figkit checks it, Claude reviews and promotes it
+into `frontend/notes/figures-phys-ext.js`). The Solids pilot's 10 requests are briefs in `experiments/figkit/briefs/`.

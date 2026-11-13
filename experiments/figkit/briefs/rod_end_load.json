@@ -1,0 +1,95 @@
+{
+ "tool": "rod_end_load",
+ "pack": "phys",
+ "status": "open",
+ "title": "A rod or block fixed at one end, pulled at the other by an oblique force split into axial and shear parts",
+ "use_when": "Deformation under an oblique force: the part of the force along the rod stretches it (longitudinal strain), the part along the end face shears it (shear strain). Solids 8.2 (longitudinal and shearing stress), concept questions on which kind of strain each part causes.",
+ "situations": [
+  "Solids E1.2: a rubber rod fixed at one end, its free end pulled by a force with an axial and a tangential component: which strains occur."
+ ],
+ "must_show": [
+  "the fixed end (hatched support) and the rod or block",
+  "the applied force at the free end at angle θ to the axis",
+  "its two components: along the axis and along the end face (dashed, with symbols)",
+  "optional (deform: true): the stretched and sheared outline, dashed original shape"
+ ],
+ "must_not_show": [
+  "any statement about which strain occurs (that is the question)"
+ ],
+ "params": {
+  "theta": {
+   "type": "number",
+   "required": true,
+   "min": 0,
+   "max": 90,
+   "desc": "angle of the force to the rod's axis, degrees"
+  },
+  "body": {
+   "type": "string",
+   "enum": [
+    "rod",
+    "block"
+   ],
+   "desc": "a round rod or a rectangular block (default rod)"
+  },
+  "F": {
+   "type": "number",
+   "min": 0,
+   "desc": "the force, N (shown when given)"
+  },
+  "components": {
+   "type": "boolean",
+   "desc": "draw the axial and tangential parts (default true)"
+  },
+  "deform": {
+   "type": "boolean",
+   "desc": "draw the deformed shape over the dashed original (default false)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "support",
+  "body",
+  "force",
+  "axial-part",
+  "shear-part",
+  "original",
+  "deformed"
+ ],
+ "examples": [
+  {
+   "name": "E1.2 question",
+   "params": {
+    "theta": 35,
+    "body": "rod"
+   }
+  },
+  {
+   "name": "block, deformed",
+   "params": {
+    "theta": 50,
+    "body": "block",
+    "deform": true
+   }
+  },
+  {
+   "name": "with value",
+   "params": {
+    "theta": 30,
+    "F": 200,
+    "values": true
+   }
+  }
+ ],
+ "similar_tools": [
+  "shear_slab",
+  "stress_body",
+  "kit_demo (support, bar, force, angleMark)"
+ ],
+ "notes": [
+  "Deformation exaggerated and labelled 'deformation magnified'."
+ ]
+}

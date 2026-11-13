@@ -1,0 +1,92 @@
+{
+ "tool": "oblique_section",
+ "pack": "phys",
+ "status": "open",
+ "title": "A bar under axial tension cut by an inclined plane: normal and tangential stress on the plane",
+ "use_when": "Stress on an oblique section of a bar under axial load: the plane's normal makes θ with the bar axis; the force on the plane resolves into a normal part (F cos θ) and a tangential (shear) part (F sin θ); the plane's area is A/cos θ. JEE-level extension of Solids 8.2.",
+ "situations": [
+  "Solids B7.1: a bar of area 4.0 cm² carries 20 kN axial tension; a plane whose normal makes 30° with the axis: σ_n + τ."
+ ],
+ "must_show": [
+  "the bar with the axial forces F at both ends (pulling outwards)",
+  "the inclined plane drawn across the bar (a dashed or shaded section)",
+  "the plane's normal n and the angle θ between n and the bar axis",
+  "the normal and tangential component arrows on the plane, with symbols (F_n, F_t or σ, τ)"
+ ],
+ "must_not_show": [
+  "the stresses' values",
+  "numbers when values is false"
+ ],
+ "params": {
+  "F": {
+   "type": "number",
+   "required": true,
+   "min": 0,
+   "desc": "axial tensile force, N"
+  },
+  "A_cm2": {
+   "type": "number",
+   "min": 0,
+   "desc": "cross-sectional area of the bar, cm² (shown when given)"
+  },
+  "theta": {
+   "type": "number",
+   "required": true,
+   "min": 0,
+   "max": 80,
+   "desc": "angle between the plane's normal and the bar axis, degrees"
+  },
+  "components": {
+   "type": "boolean",
+   "desc": "draw the normal and tangential components on the plane (default true)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "bar",
+  "force-left",
+  "force-right",
+  "plane",
+  "normal",
+  "angle",
+  "normal-part",
+  "tangential-part"
+ ],
+ "examples": [
+  {
+   "name": "B7.1 question",
+   "params": {
+    "F": 20000,
+    "A_cm2": 4,
+    "theta": 30
+   }
+  },
+  {
+   "name": "45 degrees, symbols",
+   "params": {
+    "F": 20000,
+    "theta": 45,
+    "values": false
+   }
+  },
+  {
+   "name": "no components",
+   "params": {
+    "F": 5000,
+    "theta": 20,
+    "components": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "stress_body (a body under stress)",
+  "kit_demo panel 'bar' (bar, force, angleMark)"
+ ],
+ "notes": [
+  "θ = 0 is a cross-section square to the axis (no tangential part).",
+  "Draw the plane's tilt from θ, so 45° looks like 45°."
+ ]
+}

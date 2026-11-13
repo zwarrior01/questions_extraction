@@ -1,0 +1,110 @@
+{
+ "tool": "string_drop",
+ "pack": "phys",
+ "status": "open",
+ "title": "A mass falls on an elastic string (or onto a spring): release, taut and lowest positions",
+ "use_when": "Energy with an elastic string or spring: a mass released from rest a height h above the point where the string becomes taut (or above a spring) falls, the string stretches to a maximum extension x where the mass stops for an instant. mg(h + x) = ½kx². Solids C1 (elastic energy), Work-Energy.",
+ "situations": [
+  "Solids C1.3: 0.50 kg on a slack elastic string, released 0.20 m above where the string becomes taut, k = 100 N/m: maximum extension."
+ ],
+ "must_show": [
+  "the fixed support and the string (slack at release: drawn wavy or looped)",
+  "the mass at three positions: release, string just taut (natural length), lowest point (maximum extension); faded or dashed copies for the earlier positions",
+  "h between release and taut positions, x between taut and lowest positions, as dimension lines"
+ ],
+ "must_not_show": [
+  "the value of x (the answer)",
+  "numbers when values is false"
+ ],
+ "params": {
+  "h": {
+   "type": "number",
+   "required": true,
+   "min": 0,
+   "desc": "fall before the string becomes taut, m"
+  },
+  "L0": {
+   "type": "number",
+   "min": 0.01,
+   "desc": "natural length of the string, m (shown when given)"
+  },
+  "m": {
+   "type": "number",
+   "min": 0,
+   "desc": "mass, kg"
+  },
+  "k": {
+   "type": "number",
+   "min": 0,
+   "desc": "force constant of the string, N/m (shown when given)"
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "string",
+    "spring"
+   ],
+   "desc": "an elastic string hanging from a support, or a spring standing on the floor that the mass falls on (default string)"
+  },
+  "show": {
+   "type": "string",
+   "enum": [
+    "all",
+    "release",
+    "taut",
+    "lowest"
+   ],
+   "desc": "which positions (default all)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "support",
+  "string",
+  "mass-release",
+  "mass-taut",
+  "mass-lowest",
+  "h",
+  "x"
+ ],
+ "examples": [
+  {
+   "name": "C1.3 question",
+   "params": {
+    "h": 0.2,
+    "m": 0.5,
+    "k": 100
+   }
+  },
+  {
+   "name": "spring on the floor",
+   "params": {
+    "h": 0.5,
+    "m": 2,
+    "k": 400,
+    "kind": "spring"
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "h": 0.2,
+    "m": 0.5,
+    "k": 100,
+    "values": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "spring_block",
+  "free_fall_energy",
+  "hanging_wires",
+  "kit_demo (coil, load, dimension)"
+ ],
+ "notes": [
+  "x is not given (it is the answer): draw the lowest position at a sensible place and label it x, never a number."
+ ]
+}

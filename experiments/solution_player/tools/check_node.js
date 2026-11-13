@@ -17,7 +17,7 @@ const path = require('path');
 const NOTES = path.join(__dirname, '..', '..', '..', 'frontend', 'notes');
 const F = require(path.join(NOTES, 'figures.js'));
 ['figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js',
-    'figures-phys.js', 'figures-chem.js'].forEach(f => require(path.join(NOTES, f)));
+    'figures-phys.js', 'figures-phys-ext.js', 'figures-chem.js'].forEach(f => require(path.join(NOTES, f)));
 const C = require(path.join(NOTES, 'chem-core.js'));
 // maths: the shared engines and the notes' maths figure packs, exactly what the page loads
 const SHARED = path.join(NOTES, '..', 'shared');

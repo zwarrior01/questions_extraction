@@ -198,7 +198,7 @@
 
     /* ---------------------------------------------------------------- loading */
     const FIG_FILES = ['figures.js', 'figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js',
-        'figures-bio-cell.js', 'figures-phys.js', 'explainers-chem-data.js', 'chem-core.js', 'figures-chem.js'];
+        'figures-bio-cell.js', 'figures-phys.js', 'figures-phys-ext.js', 'explainers-chem-data.js', 'chem-core.js', 'figures-chem.js'];
     const CHEM_FILES = ['explainers-chem-data.js', 'chem-core.js'];
     const loaded = {};
     const script = src => loaded[src] || (loaded[src] = new Promise((ok, no) => {

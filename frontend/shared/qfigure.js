@@ -10,7 +10,7 @@
 (function () {
     'use strict';
     const FILES = ['figures.js', 'figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js',
-        'figures-bio-cell.js', 'figures-phys.js', 'explainers-chem-data.js', 'chem-core.js', 'figures-chem.js'];
+        'figures-bio-cell.js', 'figures-phys.js', 'figures-phys-ext.js', 'explainers-chem-data.js', 'chem-core.js', 'figures-chem.js'];
     const FONTS = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap';
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 

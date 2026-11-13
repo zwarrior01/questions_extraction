@@ -1,0 +1,97 @@
+{
+ "tool": "torsion_shaft",
+ "pack": "phys",
+ "status": "open",
+ "title": "A solid circular shaft fixed at one end and twisted at the other: twist angle and shear angle",
+ "use_when": "Torsion of a shaft (shear modulus): a torque at the free end twists it through φ; a line drawn along the surface becomes a helix at shear angle θ = rφ/L; energy stored ½τφ. Solids 8.5.2 (shear modulus), JEE-level torsion.",
+ "situations": [
+  "Solids E1.3: a steel shaft, radius 2.0 mm, length 0.50 m, twisted through 0.10 rad, G = 8.0 × 10¹⁰ Pa: energy stored."
+ ],
+ "must_show": [
+  "the shaft as a cylinder fixed (hatched) at one end",
+  "the torque at the free end (a curved arrow, τ)",
+  "a surface line straight before (dashed) and slanted after (solid) the twist, with the shear angle θ",
+  "the twist angle φ on the free end face, between two radii",
+  "r and L marked"
+ ],
+ "must_not_show": [
+  "the energy or torque values worked out",
+  "numbers when values is false"
+ ],
+ "params": {
+  "r_mm": {
+   "type": "number",
+   "required": true,
+   "min": 0.01,
+   "desc": "radius of the shaft, mm"
+  },
+  "L": {
+   "type": "number",
+   "required": true,
+   "min": 0.01,
+   "desc": "length of the shaft, m"
+  },
+  "phi": {
+   "type": "number",
+   "min": 0,
+   "max": 1.5,
+   "desc": "twist angle of the free end, rad (shown when given)"
+  },
+  "G_Pa": {
+   "type": "number",
+   "min": 0,
+   "desc": "shear modulus, Pa (shown when given)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "support",
+  "shaft",
+  "torque",
+  "line-before",
+  "line-after",
+  "shear-angle",
+  "twist-angle",
+  "r",
+  "L"
+ ],
+ "examples": [
+  {
+   "name": "E1.3 question",
+   "params": {
+    "r_mm": 2,
+    "L": 0.5,
+    "phi": 0.1,
+    "G_Pa": 80000000000.0
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "r_mm": 2,
+    "L": 0.5,
+    "phi": 0.1,
+    "values": false
+   }
+  },
+  {
+   "name": "big twist",
+   "params": {
+    "r_mm": 10,
+    "L": 1,
+    "phi": 0.8
+   }
+  }
+ ],
+ "similar_tools": [
+  "shear_slab",
+  "D.cylinder",
+  "kit_demo (support, angleMark, arc)"
+ ],
+ "notes": [
+  "Exaggerate the twist so it can be seen (label 'twist magnified'); φ drawn on the end face as an angle between two radii."
+ ]
+}

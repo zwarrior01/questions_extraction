@@ -1,0 +1,89 @@
+{
+ "tool": "mountain_pair",
+ "pack": "phys",
+ "status": "open",
+ "title": "Two mountains side by side (two planets or two rocks): height, density, g and the limit at the base",
+ "use_when": "Comparing the highest possible mountains (Solids 8.6: h_max = σ/(ρg)) on two planets or of two rock types: each mountain with its g, rock density and the critical stress of its base.",
+ "situations": [
+  "Solids F3.1: planets P and Q with different σ, ρ and g: ratio of the greatest heights."
+ ],
+ "must_show": [
+  "two mountains side by side on their own ground lines, named (P, Q)",
+  "under each: its g, ρ and σ (given values) or symbols",
+  "the base region of each (the rock that fails)",
+  "the height h of each as a dimension line, symbol only"
+ ],
+ "must_not_show": [
+  "h_max values or their ratio",
+  "numbers when values is false"
+ ],
+ "params": {
+  "a": {
+   "type": "object",
+   "required": true,
+   "desc": "first mountain: {name, sigma (critical stress, N/m²), rho (kg/m³), g (m/s²)}"
+  },
+  "b": {
+   "type": "object",
+   "required": true,
+   "desc": "second mountain, the same fields"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "mountain-a",
+  "mountain-b",
+  "base-a",
+  "base-b",
+  "h-a",
+  "h-b",
+  "data-a",
+  "data-b"
+ ],
+ "examples": [
+  {
+   "name": "F3.1 question",
+   "params": {
+    "a": {
+     "name": "P",
+     "sigma": 480000000.0,
+     "rho": 3000,
+     "g": 12
+    },
+    "b": {
+     "name": "Q",
+     "sigma": 300000000.0,
+     "rho": 2500,
+     "g": 8
+    }
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "a": {
+     "name": "P",
+     "sigma": 480000000.0,
+     "rho": 3000,
+     "g": 12
+    },
+    "b": {
+     "name": "Q",
+     "sigma": 300000000.0,
+     "rho": 2500,
+     "g": 8
+    },
+    "values": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "mountain (one mountain growing until its base gives)"
+ ],
+ "notes": [
+  "The two heights may be drawn equal (the answer is their ratio): never draw them to the true h_max."
+ ]
+}

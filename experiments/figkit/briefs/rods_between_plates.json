@@ -1,0 +1,125 @@
+{
+ "tool": "rods_between_plates",
+ "pack": "phys",
+ "status": "open",
+ "title": "Rods held between rigid walls or plates, side by side or end to end (thermal stress, composite bars)",
+ "use_when": "Composite rods between rigid supports: rods in parallel between two plates share the load (same strain); rods end to end between two walls carry the same force (strains add up). Heating with expansion prevented gives thermal stress YαΔT. Solids C2 (thermal stress), composite bars.",
+ "situations": [
+  "Solids C2.2: steel (2.0 cm²) and aluminium (3.0 cm²) rods side by side between two rigid plates, heated 50 K, expansion prevented: α of aluminium from the total force."
+ ],
+ "must_show": [
+  "the two rigid supports (hatched)",
+  "1–3 rods with their names and areas, side by side ('parallel') or end to end ('series')",
+  "the temperature rise ΔT (a small heat sign or 'ΔT = 50 K')",
+  "the forces the walls exert on the rods (compressive, arrows pointing into the rods), symbols only"
+ ],
+ "must_not_show": [
+  "the forces' values or the stress values",
+  "numbers when values is false"
+ ],
+ "params": {
+  "arrangement": {
+   "type": "string",
+   "required": true,
+   "enum": [
+    "parallel",
+    "series"
+   ],
+   "desc": "side by side between two plates, or end to end between two walls"
+  },
+  "rods": {
+   "type": "array",
+   "required": true,
+   "desc": "1–3 rods: {name, material or Y (GPa), A_cm2 (area, cm²), L (m, length, series only), alpha (per K, optional)}"
+  },
+  "dT": {
+   "type": "number",
+   "desc": "temperature rise, K (shown when given)"
+  },
+  "forces": {
+   "type": "boolean",
+   "desc": "draw the walls' compressive forces (default true)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "wall-left",
+  "wall-right",
+  "rod-<n>",
+  "force-<n>",
+  "heat"
+ ],
+ "examples": [
+  {
+   "name": "C2.2 question",
+   "params": {
+    "arrangement": "parallel",
+    "rods": [
+     {
+      "name": "steel",
+      "material": "steel",
+      "A_cm2": 2
+     },
+     {
+      "name": "aluminium",
+      "material": "aluminium",
+      "A_cm2": 3
+     }
+    ],
+    "dT": 50
+   }
+  },
+  {
+   "name": "series, two rods",
+   "params": {
+    "arrangement": "series",
+    "rods": [
+     {
+      "name": "copper",
+      "material": "copper",
+      "A_cm2": 1,
+      "L": 0.5
+     },
+     {
+      "name": "steel",
+      "material": "steel",
+      "A_cm2": 1,
+      "L": 0.3
+     }
+    ],
+    "dT": 40
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "arrangement": "parallel",
+    "rods": [
+     {
+      "name": "steel",
+      "material": "steel",
+      "A_cm2": 2
+     },
+     {
+      "name": "aluminium",
+      "material": "aluminium",
+      "A_cm2": 3
+     }
+    ],
+    "dT": 50,
+    "values": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "stress_body",
+  "kit_demo (support, bar, force)"
+ ],
+ "notes": [
+  "Thicker rods (bigger area) drawn thicker.",
+  "Use different fills or labels for different materials, from the palette."
+ ]
+}

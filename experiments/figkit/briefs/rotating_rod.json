@@ -1,0 +1,97 @@
+{
+ "tool": "rotating_rod",
+ "pack": "phys",
+ "status": "open",
+ "title": "A rod spinning in a horizontal plane about an axis through its centre (or one end)",
+ "use_when": "A rotating rod is stretched by the inward (centripetal) pull it needs: the tension is largest at the axis and zero at the free ends; a small element at distance r, thickness dr. JEE-level: extension of a rotating rod (Solids + circular motion).",
+ "situations": [
+  "Solids B7.2: a steel rod 1.20 m, 3.0 kg, spinning at 100 rad/s about a vertical axis through its centre: the increase in length."
+ ],
+ "must_show": [
+  "the rod seen from above, with the axis (a dot with a small circle or the axis line) at its centre or end",
+  "the angular speed ω as a curved arrow",
+  "an element at distance r from the axis, with r and dr marked",
+  "outward arrows suggesting each half is stretched (optional: tension largest at the axis)"
+ ],
+ "must_not_show": [
+  "the extension or the tension values"
+ ],
+ "params": {
+  "L": {
+   "type": "number",
+   "required": true,
+   "min": 0.01,
+   "desc": "length of the rod, m"
+  },
+  "axis": {
+   "type": "string",
+   "enum": [
+    "centre",
+    "end"
+   ],
+   "desc": "where the axis is (default centre)"
+  },
+  "omega": {
+   "type": "number",
+   "min": 0,
+   "desc": "angular speed, rad/s (shown when given)"
+  },
+  "m": {
+   "type": "number",
+   "min": 0,
+   "desc": "mass of the rod, kg (shown when given)"
+  },
+  "element": {
+   "type": "boolean",
+   "desc": "draw the element at r with dr (default true)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "rod",
+  "axis",
+  "omega",
+  "element",
+  "r",
+  "stretch"
+ ],
+ "examples": [
+  {
+   "name": "B7.2 question",
+   "params": {
+    "L": 1.2,
+    "axis": "centre",
+    "omega": 100,
+    "m": 3
+   }
+  },
+  {
+   "name": "about one end",
+   "params": {
+    "L": 0.8,
+    "axis": "end",
+    "omega": 20
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "L": 1.2,
+    "omega": 100,
+    "values": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "circular_motion",
+  "rotating_objects",
+  "kit_demo panel 'bar'"
+ ],
+ "notes": [
+  "A view from above: no gravity arrows.",
+  "The element and r are measured from the axis."
+ ]
+}

@@ -12,7 +12,7 @@ const path = require('path'), fs = require('fs');
 const REPO = path.join(__dirname, '..', '..');
 const N = f => path.join(REPO, 'frontend', 'notes', f);
 const F = require(N('figures.js'));
-['figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js', 'figures-phys.js', 'figures-chem.js'].forEach(f => require(N(f)));
+['figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js', 'figures-phys.js', 'figures-phys-ext.js', 'figures-chem.js'].forEach(f => require(N(f)));
 const { chromium } = require('playwright');
 const css = () => fs.readFileSync(N('notes.css'), 'utf8') + fs.readFileSync(N('figures.css'), 'utf8');
 const scripts = () => ['figures.js', 'figures-phys.js', 'figures-chem.js'].map(f => `<script>${fs.readFileSync(N(f), 'utf8')}</script>`).join('')

@@ -1,0 +1,123 @@
+{
+ "tool": "pulley_wire",
+ "pack": "phys",
+ "status": "open",
+ "title": "A wire or string over a fixed pulley with a load hanging from each end",
+ "use_when": "A wire (elastic, e.g. steel) or a light string passing over a fixed smooth pulley with a load on each side: the tension is the same on both sides; each vertical portion stretches by TL/(AY). Elasticity (Solids 8.5.1), Atwood-type set-ups; the part over the pulley is not counted.",
+ "situations": [
+  "Solids B3.3: steel wire, d = 1.5 mm, over a smooth pulley, 6.0 kg on each end, vertical portions 0.80 m and 1.20 m: total extension."
+ ],
+ "must_show": [
+  "the support and the pulley with its bracket",
+  "the wire over the pulley (it must wrap over the top of the wheel)",
+  "the two vertical portions with their lengths (dimension lines beside them)",
+  "a load on each end with its mass",
+  "tension arrows (green, T) at the loads, optional",
+  "dashed marks where the ends were before stretching when the wire is elastic (extension magnified)"
+ ],
+ "must_not_show": [
+  "the extension or any worked-out value",
+  "numbers when values is false"
+ ],
+ "params": {
+  "L1": {
+   "type": "number",
+   "required": true,
+   "min": 0.01,
+   "desc": "length of the left vertical portion, m"
+  },
+  "L2": {
+   "type": "number",
+   "required": true,
+   "min": 0.01,
+   "desc": "length of the right vertical portion, m"
+  },
+  "m1": {
+   "type": "number",
+   "required": true,
+   "min": 0,
+   "desc": "mass on the left end, kg"
+  },
+  "m2": {
+   "type": "number",
+   "required": true,
+   "min": 0,
+   "desc": "mass on the right end, kg"
+  },
+  "d_mm": {
+   "type": "number",
+   "min": 0.01,
+   "desc": "wire diameter, mm (shown when given)"
+  },
+  "material": {
+   "type": "string",
+   "desc": "wire material, e.g. steel (a name from the moduli table)"
+  },
+  "elastic": {
+   "type": "boolean",
+   "desc": "true (default): a wire that stretches, original end marks shown; false: a light inextensible string"
+  },
+  "tension": {
+   "type": "boolean",
+   "desc": "draw the tension arrows T on both sides (default true)"
+  },
+  "values": {
+   "type": "boolean",
+   "desc": "false: show symbols only (L, m, θ) instead of the given numbers"
+  }
+ },
+ "parts": [
+  "support",
+  "pulley",
+  "wire",
+  "portion-1",
+  "portion-2",
+  "mass-1",
+  "mass-2",
+  "tension-1",
+  "tension-2",
+  "original"
+ ],
+ "examples": [
+  {
+   "name": "B3.3 question",
+   "params": {
+    "L1": 0.8,
+    "L2": 1.2,
+    "m1": 6,
+    "m2": 6,
+    "d_mm": 1.5,
+    "material": "steel"
+   }
+  },
+  {
+   "name": "symbols only",
+   "params": {
+    "L1": 0.8,
+    "L2": 1.2,
+    "m1": 6,
+    "m2": 6,
+    "values": false
+   }
+  },
+  {
+   "name": "string, unequal",
+   "params": {
+    "L1": 1.0,
+    "L2": 0.6,
+    "m1": 2,
+    "m2": 5,
+    "elastic": false
+   }
+  }
+ ],
+ "similar_tools": [
+  "hanging_wires (a wire under a load, the original-end marks, magnify)",
+  "pulley_blocks (pulleys and blocks)",
+  "kit_demo panel 'pulley' (pulley, ropeOver, load)"
+ ],
+ "notes": [
+  "Draw the portions in proportion to L1 and L2 (scaled to the figure), so the longer portion looks longer.",
+  "With unequal masses and a fixed pulley the system accelerates; the figure only draws, it does not need to show motion."
+ ]
+}

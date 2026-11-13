@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>figkit harness</title>
+<!-- figkit, the browser half: draws one figure exactly as a question shows it (white card, the app's fonts and
+     colours) and measures it. figkit.py serves the repository root and drives this page with Playwright. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap">
+<style>
+  body { margin: 0; background: #fff; }
+  /* the white card of frontend/shared/qfigure.js, so the figure looks as it will in a question */
+  .qxf { --ink:#22357A; --pencil:#6B6F7A; --paper:#FFFFFF; --sticky:#FFF4B8; --fig-v:#2B59C3; --fig-a:#D0442F;
+    --amber:#A86A12; --green:#1E7B4E; --red:#C0392B; --fig-pos:rgba(30,150,90,.28); --fig-neg:rgba(210,60,50,.26);
+    color-scheme: light; background: #fff; padding: 10px 12px; box-sizing: border-box; }
+  .qxf svg { display: block; width: 100%; height: auto; }
+</style>
+<script src="../../frontend/notes/figures.js"></script>
+<script src="../../frontend/notes/figures-bio.js"></script>
+<script src="../../frontend/notes/figures-bio-diversity.js"></script>
+<script src="../../frontend/notes/figures-bio-physiology.js"></script>
+<script src="../../frontend/notes/figures-bio-art.js"></script>
+<script src="../../frontend/notes/figures-bio-cell.js"></script>
+<script src="../../frontend/notes/figures-phys.js"></script>
+<script src="../../frontend/notes/figures-phys-ext.js"></script>
+<script src="../../frontend/notes/figures-lab.js"></script>
+<script src="../../frontend/notes/explainers-chem-data.js"></script>
+<script src="../../frontend/notes/chem-core.js"></script>
+<script src="../../frontend/notes/figures-chem.js"></script>
+</head>
+<body>
+<figure class="qxf" id="host"></figure>
+<script>
+'use strict';
+const F = window.QXFigures;
+const host = document.getElementById('host');
+const COLOR_LIT = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
+
+// numbers as a figure might print them: 3 and 2 significant figures, plain and × 10ⁿ (Unicode superscripts)
+const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+function shapes(v) {
+    if (typeof v !== 'number' || !isFinite(v) || v === 0) return [];
+    const a = Math.abs(v), out = new Set();
+    [2, 3].forEach(p => {
+        if (a >= 1e4 || a < 1e-2) {
+            let e = Math.floor(Math.log10(a)), m = +(v / 10 ** e).toPrecision(p);
+            if (Math.abs(m) >= 10) { m /= 10; e += 1; }
+            out.add(`${m} × 10${String(e).split('').map(c => SUP[c]).join('')}`);
+        } else out.add(String(+v.toPrecision(p)));
+    });
+    return [...out].filter(s => s.replace(/[^\d]/g, '').length >= 2);   // single digits match too much
+}
+function leaves(o, out = []) {
+    if (typeof o === 'number') out.push(o);
+    else if (Array.isArray(o)) o.forEach(x => leaves(x, out));
+    else if (o && typeof o === 'object') Object.values(o).forEach(x => leaves(x, out));
+    return out;
+}
+const strokeOnly = el => {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'line' || tag === 'polyline') return true;
+    if (tag !== 'path' && tag !== 'circle' && tag !== 'ellipse' && tag !== 'rect' && tag !== 'polygon') return false;
+    const cs = getComputedStyle(el), f = cs.fill;
+    return (f === 'none' || f === 'transparent' || /rgba\([^)]*,\s*0\)/.test(f)) && cs.stroke !== 'none';
+};
+
+async function draw(spec, width) {
+    host.style.width = width + 'px';
+    const t0 = performance.now();
+    let html;
+    try { html = F.render(spec.fig, spec.params || {}, { id: 'fk' }); }
+    catch (e) { return { error: e.message }; }
+    const ms = performance.now() - t0;
+    const again = F.render(spec.fig, spec.params || {}, { id: 'fk' });
+    host.innerHTML = html;
+    await document.fonts.ready;
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const svg = host.querySelector('svg');
+    if (!svg) return { error: 'no svg drawn' };
+    const sr = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, k = sr.width / (vb.width || sr.width);
+    const hidden = el => { for (let e = el; e && e !== svg; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.08) return true; } return false; };
+    const texts = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && !hidden(t)).map(t => {
+        const r = t.getBoundingClientRect(), fs = parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) || 16;
+        return { s: t.textContent.replace(/\s+/g, ' ').trim(), x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, px: +(fs * k).toFixed(1), el: t };
+    });
+    const problems = [];
+    // 1. labels touching each other
+    for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+        const a = texts[i], b = texts[j];
+        const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+        if (w > 1 && h > 1) {
+            const area = w * h, small = Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
+            if (area > 0.12 * small) problems.push({ kind: 'labels_overlap', severity: 'error', what: `"${a.s}" and "${b.s}" overlap` });
+        }
+    }
+    // 2. labels cut off at the edge of the figure
+    texts.forEach(a => {
+        if (a.x0 < sr.left - 1 || a.x1 > sr.right + 1 || a.y0 < sr.top - 1 || a.y1 > sr.bottom + 1)
+            problems.push({ kind: 'label_clipped', severity: 'error', what: `"${a.s}" runs outside the figure` });
+    });
+    // 3. text too small at this width
+    texts.forEach(a => {
+        if (a.px < 9) problems.push({ kind: 'text_tiny', severity: 'error', what: `"${a.s}" is ${a.px}px at ${width}px wide` });
+        else if (a.px < 9.5 && width <= 400) problems.push({ kind: 'text_small', severity: 'warning', what: `"${a.s}" is ${a.px}px on a phone` });
+    });
+    // 4. a line drawn through a label
+    texts.forEach(a => {
+        const w = a.x1 - a.x0, h = a.y1 - a.y0;
+        if (w < 4 || h < 4) return;
+        let hits = 0, n = 0;
+        for (let i = 1; i <= 5; i++) for (let j = 1; j <= 3; j++) {
+            n++;
+            const x = a.x0 + w * (0.08 + 0.84 * (i - 1) / 4), y = a.y0 + h * (0.25 + 0.5 * (j - 1) / 2);
+            if (document.elementsFromPoint(x, y).some(e => svg.contains(e) && e !== svg && !e.closest('text') && !e.closest('marker') && strokeOnly(e))) hits++;
+        }
+        if (hits >= 3) problems.push({ kind: 'line_through_label', severity: 'warning', what: `a line runs through "${a.s}" (${hits}/${n} points)` });
+    });
+    // 5. colours written as literals (they ignore the page's theme)
+    const lits = new Set();
+    svg.querySelectorAll('*').forEach(e => {
+        ['fill', 'stroke', 'style', 'stop-color', 'color'].forEach(at => {
+            const v = e.getAttribute(at);
+            if (!v) return;
+            const bare = v.replace(/var\(--[\w-]+\s*,\s*[^)]*\)/g, '');
+            (bare.match(COLOR_LIT) || []).forEach(c => { if (!/^#fff(fff)?$/i.test(c)) lits.add(c); });
+        });
+    });
+    if (lits.size) problems.push({ kind: 'literal_colour', severity: 'warning', what: `colours not from the palette: ${[...lits].slice(0, 5).join(', ')}` });
+    // 6. answers on the figure: numbers the tool computes must stay in the readout
+    let computed = [];
+    const fam = F.families[spec.fig];
+    if (fam && typeof fam.compute === 'function') { try { computed = leaves(fam.compute(spec.params || {})); } catch (e) { /* drawn already */ } }
+    // the numbers written on the figure, as whole tokens ("37.86" is not "37"; "2.0 × 10¹¹" is one number)
+    const NUMTOK = /\d+(?:\.\d+)?(?:\s*×\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g;
+    const onFig = new Set(texts.flatMap(a => (a.s.match(NUMTOK) || []).map(x => x.replace(/\s+/g, ' '))));
+    const shown = s => onFig.has(s) || onFig.has(s.replace(/\.0$/, ''));
+    const given = new Set(leaves(spec.params || {}).flatMap(shapes));
+    computed.flatMap(shapes).forEach(s => {
+        if (!given.has(s) && shown(s)) problems.push({ kind: 'answer_on_figure', severity: 'error', what: `the figure prints ${s}, a value the tool works out (keep worked-out values in the readout)` });
+    });
+    // 7. values: false must hide the given numbers
+    if (spec.params && spec.params.values === false) {
+        leaves(spec.params).flatMap(shapes).forEach(s => { if (shown(s)) problems.push({ kind: 'value_shown', severity: 'error', what: `values: false, but ${s} is written on the figure` }); });
+    }
+    // 8. layout: drawing inside the frame, not lost in empty space
+    let bb = null;
+    try { bb = svg.getBBox(); } catch (e) { /* empty */ }
+    if (bb && vb.width) {
+        if (bb.x < vb.x - 2 || bb.y < vb.y - 2 || bb.x + bb.width > vb.x + vb.width + 2 || bb.y + bb.height > vb.y + vb.height + 2)
+            problems.push({ kind: 'outside_frame', severity: 'warning', what: 'part of the drawing is outside the viewBox (cut off)' });
+        const fill = (bb.width * bb.height) / (vb.width * vb.height);
+        if (fill < 0.3) problems.push({ kind: 'empty_space', severity: 'warning', what: `the drawing fills only ${Math.round(fill * 100)} % of its frame: tighten the viewBox` });
+    }
+    if (html !== again) problems.push({ kind: 'not_deterministic', severity: 'error', what: 'drawing the same params twice gave different svg' });
+    if (ms > 80) problems.push({ kind: 'slow', severity: 'warning', what: `render took ${Math.round(ms)} ms` });
+    const parts = [...new Set([...svg.querySelectorAll('[data-figpart]')].map(e => e.dataset.figpart.split(':').slice(1).join(':')))];
+    return { problems, parts, texts: texts.map(a => ({ s: a.s, px: a.px })), ms: Math.round(ms), height: Math.round(host.getBoundingClientRect().height) };
+}
+window.FK = { draw };
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
