@@ -134,6 +134,15 @@ def numbers(t):
     return set(re.findall(r"\d+(?:\.\d+)?", t or ""))
 
 
+# an option that IS a number (with its unit): "6 m s⁻¹", "3 × 10⁶ Pa", "45°" — not "4p < 5s" or "1s² 2s²", which start
+# with a digit but are not quantities the solver can check
+NUMERIC = re.compile(r"\s*[-−]?\d+(?:\.\d+)?(?:\s*×\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s|$|°|%)")
+
+
+def numeric_options(opts):
+    return all(NUMERIC.match(o) for o in opts)
+
+
 def sig_figs(o):
     """significant figures of an option's leading number (trailing zeros of a whole number do not count); None if none"""
     m = re.match(r"\s*[-−]?(\d+(?:\.\d+)?)", o)
@@ -197,7 +206,7 @@ def check_item(it, key, fig_verdict):
                  and all(w not in o.lower() for j, o in enumerate(opts) if j != it["answer"] - 1)]
         if leak or wleak:
             P.append(f"the figure shows the answer ({', '.join(leak + wleak)}): hide it (values false, or leave it out)")
-    numeric = all(re.match(r"\s*[-−]?\d", o) for o in opts)          # options are numbers: code must solve it
+    numeric = numeric_options(opts)                                 # options are numbers: code must solve it
     if numeric:
         P += option_style(opts)
     if isinstance(it.get("figure"), dict) and it["figure"].get("needs_tool"):

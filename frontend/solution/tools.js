@@ -221,6 +221,11 @@
             style('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap');
         }
         for (const f of fig ? FIG_FILES : chem ? CHEM_FILES : []) await script(base + f);   // in order: each file extends the ones before it
+        // the chemistry figures read the element data (atoms, configurations)
+        if (fig && window.QXFigures && QXFigures.chem && QXFigures.chem.setData && !window.QXTools.elements) {
+            try { QXFigures.chem.setData(await (await fetch(base + 'data/elements.json')).json()); window.QXTools.elements = true; }
+            catch (e) { console.warn('element data not loaded', e); }
+        }
     }
 
     /* ---------------------------------------------------------------- api */
