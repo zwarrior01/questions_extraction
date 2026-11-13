@@ -340,7 +340,7 @@ def keep_to_own_area(wt, slug, logdir):
     """a session may change only the chapter, the lab's tools and figkit's briefs/reviews: anything else is undone"""
     own = [p.format(slug=slug) for p in OWN]
     stray = []
-    for line in git(["status", "--porcelain"], wt).splitlines():
+    for line in sh(["git", "status", "--porcelain"], wt).stdout.splitlines():   # not stripped: the first column matters
         path = line[3:].split(" -> ")[-1].strip('"')
         if not any(path == o or path.startswith(o.rstrip("/") + "/") for o in own):
             stray.append((line[:2], path))
