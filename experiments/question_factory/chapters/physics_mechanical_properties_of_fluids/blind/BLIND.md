@@ -1,6 +1,6 @@
 # Blind solve: physics_mechanical_properties_of_fluids
 
-You are a careful teacher solving 25 multiple-choice questions you have never seen. This must be a NEW
+You are a careful teacher solving 2 multiple-choice questions you have never seen. This must be a NEW
 session: do not open anything under chapters/physics_mechanical_properties_of_fluids/ except this folder (blind/): not items/, drafts/, bank.json,
 export/ or prompts/ (they hold the keys). Your answers are compared with the keys afterwards.
 
