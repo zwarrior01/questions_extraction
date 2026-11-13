@@ -42,3 +42,9 @@ No authoring blocker remains. Independent blind solving is still required in its
 - The source data issues above are intake/reference issues. All source rows were retained and flagged; no checker was disabled or modified.
 - The generic numerical-option heuristic initially interpreted an orbital sequence beginning with “4p” as scalar numerical answers. The final orbital-order options use explicit energy expressions E(4p), E(5s), etc., making the quantities being compared clear. Every final scalar numerical item carries a plan.
 - The stock figkit browser harness omits elements.json initialisation and figures.css. This produced a browser-only chemistry-data error and missing graph strokes during initial inspection, although the Node factory figure validator passed. The chapter-local inspect_figures.py loads the existing stylesheet and initialises the existing element data before applying unchanged figkit measurements. See figure_review/REVIEW.md for the evidence and the final clean results.
+
+## Reviewer fix — A2.4 (2026-11-14)
+
+- Added explicit ink horizontal and vertical axis lines to A2.4's graph items, extending to the existing arrowheads. The metal line meets the horizontal axis at νₓ; question, options, key and solution remain unchanged.
+- Inspected the individual figure at 360 px and 720 px with CSS axis strokes deliberately disabled: continuous axes, connected arrowheads and clear intercept; zero measurement problems at both widths.
+- `./qf.sh check level chemistry_1_structure_of_atom A2`: 4 of 4 pass. `./qf.sh finalize chemistry_1_structure_of_atom`: 57 items, 0 fail after shuffling. No remaining issue for this fix; no git, blind pack, chapter render or export run.
