@@ -371,6 +371,54 @@
 
     });
 
+    /* ======================================================================
+       mountain_pair: Two mountains side by side (two planets or two rocks): height, density, g and the limit at the base
+       brief: experiments/figkit/briefs/mountain_pair.json
+       ====================================================================== */
+    D.register('mountain_pair', {
+        title: "Two mountains side by side (two planets or two rocks): height, density, g and the limit at the base",
+        use_when: "Comparing the highest possible mountains (Solids 8.6: h_max = σ/(ρg)) on two planets or of two rock types: each mountain with its g, rock density and the critical stress of its base.",
+        params: {
+            a: {"type": "object", "required": true, "desc": "first mountain: {name, sigma (critical stress, N/m²), rho (kg/m³), g (m/s²)}"},
+            b: {"type": "object", "required": true, "desc": "second mountain, the same fields"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "mountain-a, mountain-b, base-a, base-b, h-a, h-b, data-a, data-b",
+        example: {"a": {"name": "P", "sigma": 480000000.0, "rho": 3000, "g": 12}, "b": {"name": "Q", "sigma": 300000000.0, "rho": 2500, "g": 8}},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            ['a', 'b'].forEach(k => {
+                const q = p[k];
+                if (!q || typeof q !== 'object' || Array.isArray(q)) { e.push(`${k} must describe a mountain`); return; }
+                ['sigma', 'rho', 'g'].forEach(field => { if (!Number.isFinite(q[field]) || q[field] <= 0) e.push(`${k}.${field} must be positive and finite, in the brief's SI units`); });
+                if (typeof q.name !== 'string' || !q.name.length || q.name.length > 10) e.push(`${k}.name needs 1–10 characters`);
+            });
+            return e;
+        },
+        render(p, id, label) {
+            const W = 500, H = 510;
+            let body = ln(250, 65, 250, 456, 'pencil', 1, true);
+            ['a', 'b'].forEach((k, i) => {
+                const q = p[k], off = i * 250, sub = i ? '_b' : '_a';
+                const pts = [[70, 300], [86, 255], [110, 192], [141, 100], [164, 172], [184, 235], [212, 300]].map(([x, y]) => [x + off, y]);
+                body += part(id, `mountain-${k}`, tx(off + 141, 43, q.name, { size: 23, anchor: 'middle' })
+                    + quad(pts, 'var(--sticky-gray, #D9D2C3)', 'ink', 2.4)
+                    + poly([[off + 141, 100], [off + 149, 152], [off + 139, 181]], 'pencil', 1.2));
+                body += part(id, `base-${k}`, quad([[off + 77, 281], [off + 203, 281], [off + 212, 300], [off + 70, 300]], 'var(--fig-box, #9CCBEA)', 'ink', 1.3)
+                    + support(off + 65, 300, off + 228, 300, 'down')
+                    + tx(off + 141, 337, 'base rock', { size: 17, color: 'pencil', anchor: 'middle' }));
+                body += part(id, `h-${k}`, dimension(id, off + 56, 100, off + 56, 300, `h${sub}`, { off: 14, size: 21 })
+                    + ln(off + 58, 100, off + 130, 100, 'pencil', 1, true));
+                body += part(id, `data-${k}`, tx(off + 27, 374, giv(p, `σ${sub}`, q.sigma, 'Pa'), { size: 19 })
+                    + tx(off + 27, 407, giv(p, `ρ${sub}`, q.rho, 'kg/m³'), { size: 19 })
+                    + tx(off + 27, 440, giv(p, `g${sub}`, q.g, 'm/s²'), { size: 19 }));
+            });
+            body += tx(W / 2, 489, 'heights schematic', { size: 17, color: 'pencil', anchor: 'middle' });
+            return figure(id, W, H, body, label, key(['a', 'b'].flatMap(k => [[`mountain-${k}`, p[k].name], [`base-${k}`, 'base rock'], [`h-${k}`, 'unknown limiting height'], [`data-${k}`, 'given material and gravity data']])));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
