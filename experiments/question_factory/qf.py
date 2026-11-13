@@ -309,7 +309,7 @@ def chapter_context(slug):
     prof = load(f"{d}/refs/profile.json")
     if prof and prof.get("stem_words"):
         sw = prof["stem_words"]
-        generate.STEM_MAX = max(30, round(1.6 * sw["q3"]))
+        generate.STEM_MAX = max(28, round(1.4 * sw["q3"]))
         generate.STEM_MEDIAN = sw["median"]
 
 

@@ -78,6 +78,17 @@ def call(prompt, schema, room):
     return []
 
 
+SUPS = dict(zip("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+"))
+
+
+def plain(t):
+    """the references are in an extraction's plain notation (10^5, m s^-1); ours are in Unicode: the blind test shows
+    both the same way, so notation cannot give either away"""
+    import re as _re
+    t = _re.sub("[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+", lambda m: "^" + "".join(SUPS[c] for c in m.group(0)), t or "")
+    return t.replace("×", "x").replace("−", "-").replace("’", "'").replace("$", "").replace("\\", "")
+
+
 def ours(d, sets):
     rows = list(csv.DictReader(open(os.path.join(d, "export", "questions.csv"), newline="", encoding="utf-8")))
     return [{"id": r.get("tag") or r["variant"], "variant": r["variant"],
@@ -138,7 +149,7 @@ def main(d, folder, sets=(1,)):
             for j, (kind, q) in enumerate(batch):
                 k = f"Q{j + 1}"
                 truth[k] = (kind, q["id"])
-                items.append({"id": k, "question": q["question"], "options": q["options"]})
+                items.append({"id": k, "question": plain(q["question"]), "options": [plain(o) for o in q["options"]]})
             for r in call(BLIND.format(subject=SUBJ, n=len(items), items=json.dumps(items, ensure_ascii=False)), BLIND_SCHEMA, room):
                 if r.get("id") in truth:
                     kind, qid = truth[r["id"]]
