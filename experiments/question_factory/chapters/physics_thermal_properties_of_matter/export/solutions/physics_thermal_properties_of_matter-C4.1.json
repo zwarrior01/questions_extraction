@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Variable conduction",
+  "chip": "Physics · Thermal Properties of Matter · Conduction",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Conduction"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An insulated rod of length L and area A has k(x) = k₀(1 + x/L). With end temperature difference ΔT, which steady heat current follows from Fourier’s law?"
+  ],
+  "options": [
+   {
+    "text": "k₀AΔT/(2L)",
+    "why_wrong": "This treats the entire rod as though it had twice its actual resistance scale."
+   },
+   {
+    "text": "k₀AΔT/(L ln 2)"
+   },
+   {
+    "text": "2k₀AΔT/L",
+    "why_wrong": "Using only the conductivity at the far end ignores the other sections."
+   },
+   {
+    "text": "k₀AΔT ln 2/L",
+    "why_wrong": "The integral supplies ln 2 in resistance, so it divides the heat current."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Determine the requested variable conduction.",
+ "steps": [
+  {
+   "title": "Step 1",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The same current crosses every section; an element has dR = dx/[Ak(x)]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 2",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Integrating from 0 to L gives R = L ln 2/(Ak₀)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 3",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Hence H = ΔT/R = k₀AΔT/(L ln 2)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The same current crosses every section; an element has dR = dx/[Ak(x)].",
+ "mistake": "The integral supplies ln 2 in resistance, so it divides the heat current.",
+ "remember": "Add local resistances when conductivity varies along the path.",
+ "source": {
+  "factory_id": "physics_thermal_properties_of_matter-C4.1",
+  "variant": "C4.1",
+  "role": "anchor"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-B5.1",
+ "subject": "physics",
+ "question": "A 0.025 kg ice sample at −8 °C becomes water at 20 °C. With c_ice = 2100 J kg⁻¹ K⁻¹, c_water = 4200 J kg⁻¹ K⁻¹ and L = 3.36 × 10⁵ J kg⁻¹, the required heat is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "mass",
+   "symbol": "mass",
+   "value": "0.025",
+   "unit": "kg",
+   "quote": "0.025 kg",
+   "role": "given"
+  },
+  {
+   "id": "ti",
+   "symbol": "ti",
+   "value": "-8",
+   "unit": "°C",
+   "quote": "−8 °C",
+   "role": "given"
+  },
+  {
+   "id": "tf",
+   "symbol": "tf",
+   "value": "20",
+   "unit": "°C",
+   "quote": "20 °C",
+   "role": "given"
+  },
+  {
+   "id": "ci",
+   "symbol": "ci",
+   "value": "2100",
+   "unit": "J kg^-1 K^-1",
+   "quote": "2100 J kg⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "cw",
+   "symbol": "cw",
+   "value": "4200",
+   "unit": "J kg^-1 K^-1",
+   "quote": "4200 J kg⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "latent",
+   "symbol": "latent",
+   "value": "336000.0",
+   "unit": "J kg^-1",
+   "quote": "3.36 × 10⁵ J kg⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "zero",
+   "symbol": "zero",
+   "value": "0",
+   "unit": "°C",
+   "role": "constant"
+  },
+  {
+   "id": "heat",
+   "symbol": "heat",
+   "unit": "J",
+   "role": "find",
+   "quote": "36 × 10⁵ J kg⁻¹, the required heat is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "heat",
+   "equation": "heat=mass*(ci*(zero-ti)+latent+cw*(tf-zero))",
+   "law": "staged heating and fusion"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2940",
+   "unit": "J"
+  },
+  {
+   "label": "b",
+   "value": "10900",
+   "unit": "J"
+  },
+  {
+   "label": "c",
+   "value": "8400",
+   "unit": "J"
+  },
+  {
+   "label": "d",
+   "value": "10500",
+   "unit": "J"
+  }
+ ],
+ "answer_for_options": "heat"
+}

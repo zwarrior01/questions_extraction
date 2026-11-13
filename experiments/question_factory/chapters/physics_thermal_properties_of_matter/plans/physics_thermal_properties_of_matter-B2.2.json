@@ -1,0 +1,114 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-B2.2",
+ "subject": "physics",
+ "question": "A 0.020 kg pellet at 300 K stops in a target at 500 m s⁻¹. It retains 40% of its kinetic energy as heat. With melting point 600 K, c = 130 J kg⁻¹ K⁻¹ and L = 2.5 × 10⁴ J kg⁻¹, the melted mass is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "mass",
+   "symbol": "mass",
+   "value": "0.02",
+   "unit": "kg",
+   "quote": "0.020 kg",
+   "role": "given"
+  },
+  {
+   "id": "initial",
+   "symbol": "initial",
+   "value": "300",
+   "unit": "K",
+   "quote": "300 K",
+   "role": "given"
+  },
+  {
+   "id": "speed",
+   "symbol": "speed",
+   "value": "500",
+   "unit": "m s^-1",
+   "quote": "500 m s⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "eff",
+   "symbol": "eff",
+   "value": "40",
+   "unit": "%",
+   "quote": "40%",
+   "role": "given"
+  },
+  {
+   "id": "mp",
+   "symbol": "mp",
+   "value": "600",
+   "unit": "K",
+   "quote": "600 K",
+   "role": "given"
+  },
+  {
+   "id": "cp",
+   "symbol": "cp",
+   "value": "130",
+   "unit": "J kg^-1 K^-1",
+   "quote": "130 J kg⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "latent",
+   "symbol": "latent",
+   "value": "25000.0",
+   "unit": "J kg^-1",
+   "quote": "2.5 × 10⁴ J kg⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "heat",
+   "symbol": "heat",
+   "unit": "J",
+   "role": "intermediate"
+  },
+  {
+   "id": "melt",
+   "symbol": "melt",
+   "unit": "kg",
+   "role": "find",
+   "quote": "5 × 10⁴ J kg⁻¹, the melted mass is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "heat",
+   "equation": "heat=eff*mass*speed^2/2",
+   "law": "kinetic energy conversion"
+  },
+  {
+   "find": "melt",
+   "equation": "heat=mass*cp*(mp-initial)+melt*latent",
+   "law": "heating and fusion"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.02",
+   "unit": "kg"
+  },
+  {
+   "label": "b",
+   "value": "0.0044",
+   "unit": "kg"
+  },
+  {
+   "label": "c",
+   "value": "0.0088",
+   "unit": "kg"
+  },
+  {
+   "label": "d",
+   "value": "0.015",
+   "unit": "kg"
+  }
+ ],
+ "answer_for_options": "melt"
+}

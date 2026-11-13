@@ -1,0 +1,110 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-B4.2",
+ "subject": "physics",
+ "question": "In an insulated vessel of negligible heat capacity, 0.040 kg ice at −10 °C mixes with 0.20 kg water at 50 °C. Take c_ice = 2100, c_water = 4200 J kg⁻¹ K⁻¹ and L = 3.36 × 10⁵ J kg⁻¹. The final temperature in K is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "mi",
+   "symbol": "mi",
+   "value": "0.04",
+   "unit": "kg",
+   "quote": "0.040 kg",
+   "role": "given"
+  },
+  {
+   "id": "ti",
+   "symbol": "ti",
+   "value": "-10",
+   "unit": "°C",
+   "quote": "−10 °C",
+   "role": "given"
+  },
+  {
+   "id": "mw",
+   "symbol": "mw",
+   "value": "0.2",
+   "unit": "kg",
+   "quote": "0.20 kg",
+   "role": "given"
+  },
+  {
+   "id": "tw",
+   "symbol": "tw",
+   "value": "50",
+   "unit": "°C",
+   "quote": "50 °C",
+   "role": "given"
+  },
+  {
+   "id": "ci",
+   "symbol": "ci",
+   "value": "2100",
+   "unit": "J kg^-1 K^-1",
+   "quote": "c_ice = 2100",
+   "role": "given"
+  },
+  {
+   "id": "cw",
+   "symbol": "cw",
+   "value": "4200",
+   "unit": "J kg^-1 K^-1",
+   "quote": "c_water = 4200 J kg⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "latent",
+   "symbol": "latent",
+   "value": "336000.0",
+   "unit": "J kg^-1",
+   "quote": "3.36 × 10⁵ J kg⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "zero",
+   "symbol": "zero",
+   "value": "0",
+   "unit": "°C",
+   "role": "constant"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "unit": "K",
+   "role": "find",
+   "quote": "The final temperature in K is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "T",
+   "equation": "mw*cw*(tw-T)=mi*ci*(zero-ti)+mi*latent+mi*cw*(T-zero)",
+   "law": "calorimetry with fusion"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "273",
+   "unit": "K"
+  },
+  {
+   "label": "b",
+   "value": "314",
+   "unit": "K"
+  },
+  {
+   "label": "c",
+   "value": "301",
+   "unit": "K"
+  },
+  {
+   "label": "d",
+   "value": "323",
+   "unit": "K"
+  }
+ ],
+ "answer_for_options": "T"
+}

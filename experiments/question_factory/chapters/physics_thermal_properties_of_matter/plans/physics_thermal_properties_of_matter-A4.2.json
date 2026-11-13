@@ -1,0 +1,95 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-A4.2",
+ "subject": "physics",
+ "question": "Equal-area rods of length 0.60 m each are joined between rigid walls; buckling is prevented. Their (Y, α) values are (2.0 × 10¹¹ Pa, 1.0 × 10⁻⁵ K⁻¹) and (1.0 × 10¹¹ Pa, 2.4 × 10⁻⁵ K⁻¹). After heating by 40 K, the compressive stress is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "length",
+   "symbol": "length",
+   "value": "0.6",
+   "unit": "m",
+   "quote": "0.60 m",
+   "role": "given"
+  },
+  {
+   "id": "Y1",
+   "symbol": "Y1",
+   "value": "200000000000.0",
+   "unit": "Pa",
+   "quote": "2.0 × 10¹¹ Pa",
+   "role": "given"
+  },
+  {
+   "id": "a1",
+   "symbol": "a1",
+   "value": "1e-05",
+   "unit": "K^-1",
+   "quote": "1.0 × 10⁻⁵ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "Y2",
+   "symbol": "Y2",
+   "value": "100000000000.0",
+   "unit": "Pa",
+   "quote": "1.0 × 10¹¹ Pa",
+   "role": "given"
+  },
+  {
+   "id": "a2",
+   "symbol": "a2",
+   "value": "2.4e-05",
+   "unit": "K^-1",
+   "quote": "2.4 × 10⁻⁵ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "rise",
+   "symbol": "rise",
+   "value": "40",
+   "unit": "K",
+   "quote": "40 K",
+   "role": "given"
+  },
+  {
+   "id": "stress",
+   "symbol": "stress",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "After heating by 40 K, the compressive stress is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "stress",
+   "equation": "stress*(length/Y1+length/Y2)=rise*(a1*length+a2*length)",
+   "law": "strain compatibility"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.36e8",
+   "unit": "Pa"
+  },
+  {
+   "label": "b",
+   "value": "4.53e7",
+   "unit": "Pa"
+  },
+  {
+   "label": "c",
+   "value": "1.81e8",
+   "unit": "Pa"
+  },
+  {
+   "label": "d",
+   "value": "9.07e7",
+   "unit": "Pa"
+  }
+ ],
+ "answer_for_options": "stress"
+}

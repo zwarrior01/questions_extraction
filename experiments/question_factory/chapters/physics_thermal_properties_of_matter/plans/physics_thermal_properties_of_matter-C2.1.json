@@ -1,0 +1,90 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-C2.1",
+ "subject": "physics",
+ "question": "Two insulated rods in series have thermal resistances 3.0 K W⁻¹ and 5.0 K W⁻¹. The first touches a 390 K reservoir, the second a 310 K reservoir. Their steady junction temperature is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r1",
+   "symbol": "r1",
+   "value": "3",
+   "unit": "K W^-1",
+   "quote": "3.0 K W⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "r2",
+   "symbol": "r2",
+   "value": "5",
+   "unit": "K W^-1",
+   "quote": "5.0 K W⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "hot",
+   "symbol": "hot",
+   "value": "390",
+   "unit": "K",
+   "quote": "390 K",
+   "role": "given"
+  },
+  {
+   "id": "cold",
+   "symbol": "cold",
+   "value": "310",
+   "unit": "K",
+   "quote": "310 K",
+   "role": "given"
+  },
+  {
+   "id": "H",
+   "symbol": "H",
+   "unit": "W",
+   "role": "intermediate"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "unit": "K",
+   "role": "find",
+   "quote": "Their steady junction temperature is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "H",
+   "equation": "H=(hot-cold)/(r1+r2)",
+   "law": "series thermal resistance"
+  },
+  {
+   "find": "T",
+   "equation": "T=hot-H*r1",
+   "law": "temperature drop"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "340",
+   "unit": "K"
+  },
+  {
+   "label": "b",
+   "value": "375",
+   "unit": "K"
+  },
+  {
+   "label": "c",
+   "value": "360",
+   "unit": "K"
+  },
+  {
+   "label": "d",
+   "value": "350",
+   "unit": "K"
+  }
+ ],
+ "answer_for_options": "T"
+}

@@ -1,0 +1,101 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-E2.1",
+ "subject": "physics",
+ "question": "A body obeying Newton’s cooling law falls from 46 °C to 38 °C in 4.0 min in a room at 30 °C. Its temperature excess above the room after another 4.0 min is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "first",
+   "symbol": "first",
+   "value": "46",
+   "unit": "°C",
+   "quote": "46 °C",
+   "role": "given"
+  },
+  {
+   "id": "second",
+   "symbol": "second",
+   "value": "38",
+   "unit": "°C",
+   "quote": "38 °C",
+   "role": "given"
+  },
+  {
+   "id": "room",
+   "symbol": "room",
+   "value": "30",
+   "unit": "°C",
+   "quote": "30 °C",
+   "role": "given"
+  },
+  {
+   "id": "interval",
+   "symbol": "interval",
+   "value": "4",
+   "unit": "min",
+   "quote": "4.0 min",
+   "role": "given"
+  },
+  {
+   "id": "rate",
+   "symbol": "rate",
+   "unit": "min^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "factor",
+   "symbol": "factor",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "third",
+   "symbol": "third",
+   "unit": "K",
+   "role": "find",
+   "quote": "0 min is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "rate",
+   "equation": "rate=ln((first-room)/(second-room))/interval",
+   "law": "Newton cooling"
+  },
+  {
+   "find": "factor",
+   "equation": "factor=exp(-rate*interval)",
+   "law": "equal time intervals"
+  },
+  {
+   "find": "third",
+   "equation": "third=(second-room)*factor",
+   "law": "temperature excess"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2",
+   "unit": "K"
+  },
+  {
+   "label": "b",
+   "value": "16",
+   "unit": "K"
+  },
+  {
+   "label": "c",
+   "value": "8",
+   "unit": "K"
+  },
+  {
+   "label": "d",
+   "value": "4",
+   "unit": "K"
+  }
+ ],
+ "answer_for_options": "third"
+}

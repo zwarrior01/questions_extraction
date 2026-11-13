@@ -1,0 +1,106 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-C2.3",
+ "subject": "physics",
+ "question": "An insulating wall has area 0.80 m², thickness 0.040 m and k = 0.030 W m⁻¹ K⁻¹. With faces at 30 °C and 0 °C, its steady heat leak melts ice at its melting point. For L = 3.36 × 10⁵ J kg⁻¹, the melting rate is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "area",
+   "symbol": "area",
+   "value": "0.8",
+   "unit": "m^2",
+   "quote": "0.80 m²",
+   "role": "given"
+  },
+  {
+   "id": "length",
+   "symbol": "length",
+   "value": "0.04",
+   "unit": "m",
+   "quote": "0.040 m",
+   "role": "given"
+  },
+  {
+   "id": "k",
+   "symbol": "k",
+   "value": "0.03",
+   "unit": "W m^-1 K^-1",
+   "quote": "0.030 W m⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "hot",
+   "symbol": "hot",
+   "value": "30",
+   "unit": "°C",
+   "quote": "30 °C",
+   "role": "given"
+  },
+  {
+   "id": "cold",
+   "symbol": "cold",
+   "value": "0",
+   "unit": "°C",
+   "quote": "0 °C",
+   "role": "given"
+  },
+  {
+   "id": "latent",
+   "symbol": "latent",
+   "value": "336000.0",
+   "unit": "J kg^-1",
+   "quote": "3.36 × 10⁵ J kg⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "H",
+   "symbol": "H",
+   "unit": "W",
+   "role": "intermediate"
+  },
+  {
+   "id": "rate",
+   "symbol": "rate",
+   "unit": "kg s^-1",
+   "role": "find",
+   "quote": "36 × 10⁵ J kg⁻¹, the melting rate is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "H",
+   "equation": "H=k*area*(hot-cold)/length",
+   "law": "Fourier conduction"
+  },
+  {
+   "find": "rate",
+   "equation": "rate=H/latent",
+   "law": "latent heat"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "5.36e-5",
+   "unit": "kg s^-1"
+  },
+  {
+   "label": "b",
+   "value": "2.68e-5",
+   "unit": "kg s^-1"
+  },
+  {
+   "label": "c",
+   "value": "1.07e-4",
+   "unit": "kg s^-1"
+  },
+  {
+   "label": "d",
+   "value": "8.57e-8",
+   "unit": "kg s^-1"
+  }
+ ],
+ "answer_for_options": "rate"
+}

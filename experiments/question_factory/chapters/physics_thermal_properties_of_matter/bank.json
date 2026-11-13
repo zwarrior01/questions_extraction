@@ -157,28 +157,6 @@
     "remember": "Calibrate the origin and the interval size separately."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 313.15,
-      "unit": "K",
-      "tex": "313",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'linear calibration' ((T-tlo)/(thi-tlo)=(r-lo)/(hi-lo)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -270,6 +248,28 @@
    },
    "values": {
     "T": "313 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 313.15,
+      "unit": "K",
+      "tex": "313",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'linear calibration' ((T-tlo)/(thi-tlo)=(r-lo)/(hi-lo)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -395,10 +395,6 @@
     "remember": "Scale offsets cancel when taking differences."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -406,6 +402,10 @@
    "agrees": true,
    "reason": "The calibration line rises by two X divisions per Celsius degree.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -482,10 +482,6 @@
     "remember": "Use absolute temperature in the ideal-gas equation."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -493,6 +489,10 @@
    "agrees": true,
    "reason": "At fixed volume ideal-gas pressure extrapolates to zero at absolute zero.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -569,10 +569,6 @@
     "remember": "Thermal equilibrium fixes temperature, not total thermal energy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -580,6 +576,10 @@
    "agrees": true,
    "reason": "Thermal equilibrium requires equal temperatures.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -728,28 +728,6 @@
     "remember": "Holes expand on uniform heating just like the missing material."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "inc": {
-      "value": 9.6e-05,
-      "unit": "m",
-      "tex": "9.6\\times10^{-5}",
-      "part": null,
-      "symbol": "inc"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (inc)",
-      "message": "'linear expansion' (inc=d*alpha*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -827,6 +805,28 @@
    },
    "values": {
     "dd": "9.6\\times10^{-5} m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "inc": {
+      "value": 9.6e-05,
+      "unit": "m",
+      "tex": "9.6\\times10^{-5}",
+      "part": null,
+      "symbol": "inc"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (inc)",
+      "message": "'linear expansion' (inc=d*alpha*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -906,10 +906,6 @@
     "remember": "Floating depends on the density ratio, not on one expansion coefficient alone."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -917,6 +913,10 @@
    "agrees": true,
    "reason": "The liquid density decreases faster, so a larger fraction must be displaced to support the same weight.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -1065,28 +1065,6 @@
     "remember": "For anisotropic expansion, add the three principal coefficients."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "beta": {
-      "value": 6e-05,
-      "unit": "K^-1",
-      "tex": "6\\times10^{-5}",
-      "part": null,
-      "symbol": "beta"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (beta)",
-      "message": "'volume expansion' (beta=ax+ay+az) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -1164,6 +1142,28 @@
    },
    "values": {
     "beta": "6\\times10^{-5} K^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "beta": {
+      "value": 6e-05,
+      "unit": "K^-1",
+      "tex": "6\\times10^{-5}",
+      "part": null,
+      "symbol": "beta"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (beta)",
+      "message": "'volume expansion' (beta=ax+ay+az) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -1297,28 +1297,6 @@
     "remember": "A fractional change is dimensionless; a percentage must first be divided by one hundred."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "fraction": {
-      "value": 0.0009,
-      "unit": "",
-      "tex": "9\\times10^{-4}",
-      "part": null,
-      "symbol": "fraction"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (fraction)",
-      "message": "'isotropic expansion' (fraction=3*strain) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -1376,6 +1354,28 @@
    },
    "values": {
     "r": "9\\times10^{-4} "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "fraction": {
+      "value": 0.0009,
+      "unit": "",
+      "tex": "9\\times10^{-4}",
+      "part": null,
+      "symbol": "fraction"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (fraction)",
+      "message": "'isotropic expansion' (fraction=3*strain) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -1525,28 +1525,6 @@
     "remember": "Compensation equates absolute changes, not fractional changes."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "l2": {
-      "value": 0.5,
-      "unit": "m",
-      "tex": "0.5",
-      "part": null,
-      "symbol": "l2"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (l2)",
-      "message": "'differential expansion' (a1*l1=a2*l2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -1624,6 +1602,28 @@
    },
    "values": {
     "L": "0.5 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "l2": {
+      "value": 0.5,
+      "unit": "m",
+      "tex": "0.5",
+      "part": null,
+      "symbol": "l2"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (l2)",
+      "message": "'differential expansion' (a1*l1=a2*l2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -1703,10 +1703,6 @@
     "remember": "The higher-expansion layer becomes the outer arc on heating."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -1714,6 +1710,10 @@
    "agrees": true,
    "reason": "The layer with greater thermal expansion forms the longer outside arc.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -1862,28 +1862,6 @@
     "remember": "Heating a pendulum rod makes its clock lose time."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "loss": {
-      "value": 10.8,
-      "unit": "s",
-      "tex": "10.8",
-      "part": null,
-      "symbol": "loss"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (loss)",
-      "message": "'pendulum period' (loss=duration*alpha*rise/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -1961,6 +1939,28 @@
    },
    "values": {
     "loss": "10.8 s"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "loss": {
+      "value": 10.8,
+      "unit": "s",
+      "tex": "10.8",
+      "part": null,
+      "symbol": "loss"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (loss)",
+      "message": "'pendulum period' (loss=duration*alpha*rise/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -2118,28 +2118,6 @@
     "remember": "A contracted measuring scale overestimates a fixed length."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "error": {
-      "value": 0.0008,
-      "unit": "m",
-      "tex": "8\\times10^{-4}",
-      "part": null,
-      "symbol": "error"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (error)",
-      "message": "'tape correction' (error=reading*alpha*(caltemp-usetemp)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -2225,6 +2203,28 @@
    },
    "values": {
     "e": "8\\times10^{-4} m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "error": {
+      "value": 0.0008,
+      "unit": "m",
+      "tex": "8\\times10^{-4}",
+      "part": null,
+      "symbol": "error"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (error)",
+      "message": "'tape correction' (error=reading*alpha*(caltemp-usetemp)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -2382,28 +2382,6 @@
     "remember": "A rigid constraint turns free thermal strain into elastic stress."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "force": {
-      "value": 1800.0,
-      "unit": "N",
-      "tex": "1800",
-      "part": null,
-      "symbol": "force"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (force)",
-      "message": "'thermal stress' (force=Y*area*alpha*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -2489,6 +2467,28 @@
    },
    "values": {
     "F": "1800 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "force": {
+      "value": 1800.0,
+      "unit": "N",
+      "tex": "1800",
+      "part": null,
+      "symbol": "force"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (force)",
+      "message": "'thermal stress' (force=Y*area*alpha*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -2662,28 +2662,6 @@
     "remember": "In a series composite, add free expansions and elastic compliances."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "stress": {
-      "value": 90666666.66666667,
-      "unit": "Pa",
-      "tex": "9.07\\times10^{7}",
-      "part": null,
-      "symbol": "stress"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (stress)",
-      "message": "'strain compatibility' (stress*(length/Y1+length/Y2)=rise*(a1*length+a2*length)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -2778,6 +2756,28 @@
    "values": {
     "s": "9.07\\times10^{7} Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "stress": {
+      "value": 90666666.66666667,
+      "unit": "Pa",
+      "tex": "9.07\\times10^{7}",
+      "part": null,
+      "symbol": "stress"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (stress)",
+      "message": "'strain compatibility' (stress*(length/Y1+length/Y2)=rise*(a1*length+a2*length)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -2856,10 +2856,6 @@
     "remember": "Separate mechanical strain from the net observed length change."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -2867,6 +2863,10 @@
    "agrees": true,
    "reason": "The elastic strain doubles and strain energy is proportional to its square.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -2945,10 +2945,6 @@
     "remember": "Free thermal expansion alone does not require axial stress."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -2956,6 +2952,10 @@
    "agrees": true,
    "reason": "A freely expanding rod need not develop axial stress.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -3112,28 +3112,6 @@
     "remember": "Apparent expansion is liquid expansion relative to the vessel."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "overflow": {
-      "value": 1.305e-05,
-      "unit": "m^3",
-      "tex": "1.31\\times10^{-5}",
-      "part": null,
-      "symbol": "overflow"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (overflow)",
-      "message": "'apparent expansion' (overflow=vol*(bl-bv)*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -3220,6 +3198,28 @@
    "values": {
     "dv": "1.31\\times10^{-5} m^3"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "overflow": {
+      "value": 1.305e-05,
+      "unit": "m^3",
+      "tex": "1.31\\times10^{-5}",
+      "part": null,
+      "symbol": "overflow"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (overflow)",
+      "message": "'apparent expansion' (overflow=vol*(bl-bv)*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -3298,10 +3298,6 @@
     "remember": "Match the absolute volume changes when empty volume stays constant."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -3309,6 +3305,10 @@
    "agrees": true,
    "reason": "Equating vessel and liquid volume increases makes the filled fraction βᵥ/βₗ.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -3387,10 +3387,6 @@
     "remember": "Water below 4 °C contracts on warming toward 4 °C."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -3398,6 +3394,10 @@
    "agrees": true,
    "reason": "Increasing density at fixed mass means that the water volume decreases.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -3546,28 +3546,6 @@
     "remember": "The same liquid has the same real expansion coefficient in both vessels."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "aq": {
-      "value": 1e-05,
-      "unit": "K^-1",
-      "tex": "1\\times10^{-5}",
-      "part": null,
-      "symbol": "aq"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (aq)",
-      "message": "'apparent expansion' (bp+3*ap=bq+3*aq) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -3645,6 +3623,28 @@
    },
    "values": {
     "b": "1\\times10^{-5} K^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "aq": {
+      "value": 1e-05,
+      "unit": "K^-1",
+      "tex": "1\\times10^{-5}",
+      "part": null,
+      "symbol": "aq"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (aq)",
+      "message": "'apparent expansion' (bp+3*ap=bq+3*aq) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -3790,28 +3790,6 @@
     "remember": "Equal water equivalents represent equal heat capacities."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "we": {
-      "value": 0.02,
-      "unit": "kg",
-      "tex": "0.02",
-      "part": null,
-      "symbol": "we"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (we)",
-      "message": "'water equivalent' (we*cw=mass*cc) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -3889,6 +3867,28 @@
    },
    "values": {
     "w": "0.02 kg"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "we": {
+      "value": 0.02,
+      "unit": "kg",
+      "tex": "0.02",
+      "part": null,
+      "symbol": "we"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (we)",
+      "message": "'water equivalent' (we*cw=mass*cc) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -4011,10 +4011,6 @@
     "remember": "At equal mass and power, heating slope is inversely proportional to specific heat."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -4022,6 +4018,10 @@
    "agrees": true,
    "reason": "Q has half the temperature-rise slope, so its specific heat is twice P’s.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -4096,10 +4096,6 @@
     "remember": "When c grows with temperature, the hotter part carries greater thermal weight."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -4107,6 +4103,10 @@
    "agrees": true,
    "reason": "The hotter half has greater heat capacity and therefore shifts equilibrium above the arithmetic mean.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -4188,10 +4188,6 @@
     "remember": "Heat capacity depends on the process; distinguish molar and mass-based units."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -4199,6 +4195,10 @@
    "agrees": true,
    "reason": "Molar heat capacity divided by molar mass gives specific heat per kilogram.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -4365,28 +4365,6 @@
     "remember": "Efficiency reduces the heating power available to the sample."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "time": {
-      "value": 180.0,
-      "unit": "s",
-      "tex": "180",
-      "part": null,
-      "symbol": "time"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (time)",
-      "message": "'energy balance' (eff*power*time=mass*cw*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -4480,6 +4458,28 @@
    },
    "values": {
     "t": "180 s"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "time": {
+      "value": 180.0,
+      "unit": "s",
+      "tex": "180",
+      "part": null,
+      "symbol": "time"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (time)",
+      "message": "'energy balance' (eff*power*time=mass*cw*rise) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -4674,33 +4674,6 @@
     "remember": "Subtract sensible heating before assigning the remaining energy to fusion."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "melt": {
-      "value": 0.0088,
-      "unit": "kg",
-      "tex": "0.0088",
-      "part": null,
-      "symbol": "melt"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (heat)",
-      "message": "'kinetic energy conversion' (heat=eff*mass*speed^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (melt)",
-      "message": "'heating and fusion' (heat=mass*cp*(mp-initial)+melt*latent) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -4811,6 +4784,33 @@
    "values": {
     "x": "0.0088 kg"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "melt": {
+      "value": 0.0088,
+      "unit": "kg",
+      "tex": "0.0088",
+      "part": null,
+      "symbol": "melt"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (heat)",
+      "message": "'kinetic energy conversion' (heat=eff*mass*speed^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (melt)",
+      "message": "'heating and fusion' (heat=mass*cp*(mp-initial)+melt*latent) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -4891,10 +4891,6 @@
     "remember": "Steady temperature balances powers; heat capacity sets the approach time."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -4902,6 +4898,10 @@
    "agrees": true,
    "reason": "At the limiting temperature input power equals h(T − T₀).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5098,43 +5098,6 @@
     "remember": "Only dissipated kinetic energy becomes available for heating in an inelastic collision."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "melt": {
-      "value": 7.5e-05,
-      "unit": "kg",
-      "tex": "7.5\\times10^{-5}",
-      "part": null,
-      "symbol": "melt"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "UNUSED_GIVEN",
-      "where": "quantity 'zero'",
-      "message": "the given 'zero' is not used in any equation."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (v)",
-      "message": "'momentum conservation' ((m+M)*v=m*u) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (lost)",
-      "message": "'kinetic energy loss' (lost=m*u^2/2-(m+M)*v^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (melt)",
-      "message": "'fusion' (melt*latent=fraction*lost) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -5237,6 +5200,43 @@
    },
    "values": {
     "x": "7.5\\times10^{-5} kg"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "melt": {
+      "value": 7.5e-05,
+      "unit": "kg",
+      "tex": "7.5\\times10^{-5}",
+      "part": null,
+      "symbol": "melt"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'zero'",
+      "message": "the given 'zero' is not used in any equation."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'momentum conservation' ((m+M)*v=m*u) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (lost)",
+      "message": "'kinetic energy loss' (lost=m*u^2/2-(m+M)*v^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (melt)",
+      "message": "'fusion' (melt*latent=fraction*lost) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -5412,28 +5412,6 @@
     "remember": "Include the calorimeter in the heat gained."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "cm": {
-      "value": 454.54545454545456,
-      "unit": "J kg^-1 K^-1",
-      "tex": "455",
-      "part": null,
-      "symbol": "cm"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (cm)",
-      "message": "'calorimetry' (mm*cm*(hot-final)=(mw*cw+cal)*(final-cold)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -5544,6 +5522,28 @@
    "values": {
     "cm": "455 J kg^-1 K^-1"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "cm": {
+      "value": 454.54545454545456,
+      "unit": "J kg^-1 K^-1",
+      "tex": "455",
+      "part": null,
+      "symbol": "cm"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (cm)",
+      "message": "'calorimetry' (mm*cm*(hot-final)=(mw*cw+cal)*(final-cold)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -5616,10 +5616,6 @@
     "remember": "Infer heat-capacity ratios before changing initial conditions."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -5627,6 +5623,10 @@
    "agrees": true,
    "reason": "The first mixture implies P has twice Q’s specific heat, so the second equilibrium lies nearer P’s initial temperature.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5699,10 +5699,6 @@
     "remember": "Uncounted heat loss biases a hot sample’s inferred specific heat downward."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -5710,6 +5706,10 @@
    "agrees": true,
    "reason": "Ignoring the escaping energy attributes too little heat to the metal.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5782,10 +5782,6 @@
     "remember": "Good internal thermal contact and good external insulation serve different purposes."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -5793,6 +5789,10 @@
    "agrees": true,
    "reason": "The conducting inner vessel promotes uniform temperature and the jacket reduces heat exchange.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5965,28 +5965,6 @@
     "remember": "Ice remaining at equilibrium fixes the temperature at the melting point."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "remain": {
-      "value": 0.055,
-      "unit": "kg",
-      "tex": "0.055",
-      "part": null,
-      "symbol": "remain"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (remain)",
-      "message": "'partial fusion' ((mi-remain)*latent=mw*cw*(hot-zero)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -6088,6 +6066,28 @@
    },
    "values": {
     "x": "0.055 kg"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "remain": {
+      "value": 0.055,
+      "unit": "kg",
+      "tex": "0.055",
+      "part": null,
+      "symbol": "remain"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (remain)",
+      "message": "'partial fusion' ((mi-remain)*latent=mw*cw*(hot-zero)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -6276,28 +6276,6 @@
     "remember": "Check melting first, then include the heat capacity of the melted ice."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 300.65,
-      "unit": "K",
-      "tex": "301",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'calorimetry with fusion' (mw*cw*(tw-T)=mi*ci*(zero-ti)+mi*latent+mi*cw*(T-zero)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -6414,6 +6392,28 @@
    },
    "values": {
     "T": "301 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 300.65,
+      "unit": "K",
+      "tex": "301",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'calorimetry with fusion' (mw*cw*(tw-T)=mi*ci*(zero-ti)+mi*latent+mi*cw*(T-zero)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -6587,28 +6587,6 @@
     "remember": "Include both condensation and cooling of the condensate."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ms": {
-      "value": 0.015434871376071866,
-      "unit": "kg",
-      "tex": "0.0154",
-      "part": null,
-      "symbol": "ms"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ms)",
-      "message": "'steam condensation' (ms*(latent+cw*(ts-tf))=mw*cw*(tf-tw)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -6711,6 +6689,28 @@
    "values": {
     "ms": "0.0154 kg"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ms": {
+      "value": 0.015434871376071866,
+      "unit": "kg",
+      "tex": "0.0154",
+      "part": null,
+      "symbol": "ms"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ms)",
+      "message": "'steam condensation' (ms*(latent+cw*(ts-tf))=mw*cw*(tf-tw)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -6789,10 +6789,6 @@
     "remember": "Test phase endpoints before assuming that all the steam condenses."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -6800,6 +6796,10 @@
    "agrees": true,
    "reason": "Only part of the steam must condense to melt the ice and heat the resulting water to 100 °C.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -6983,28 +6983,6 @@
     "remember": "Add sensible heat separately on each side of a phase transition."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "heat": {
-      "value": 10920.0,
-      "unit": "J",
-      "tex": "1.09\\times10^{4}",
-      "part": null,
-      "symbol": "heat"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (heat)",
-      "message": "'staged heating and fusion' (heat=mass*(ci*(zero-ti)+latent+cw*(tf-zero))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -7114,6 +7092,28 @@
    "values": {
     "Q": "1.09\\times10^{4} J"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "heat": {
+      "value": 10920.0,
+      "unit": "J",
+      "tex": "1.09\\times10^{4}",
+      "part": null,
+      "symbol": "heat"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (heat)",
+      "message": "'staged heating and fusion' (heat=mass*(ci*(zero-ti)+latent+cw*(tf-zero))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -7196,10 +7196,6 @@
     "remember": "Coexisting phases share equilibrium temperature and pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -7207,6 +7203,10 @@
    "agrees": true,
    "reason": "Phases in mutual equilibrium share temperature and pressure.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7359,28 +7359,6 @@
     "remember": "Divide reversible latent heat by the absolute transition temperature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "entropy": {
-      "value": 30.0,
-      "unit": "J K^-1",
-      "tex": "30",
-      "part": null,
-      "symbol": "entropy"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (entropy)",
-      "message": "'entropy of reversible fusion' (entropy=mass*latent/temp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -7458,6 +7436,28 @@
    },
    "values": {
     "S": "30 J K^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "entropy": {
+      "value": 30.0,
+      "unit": "J K^-1",
+      "tex": "30",
+      "part": null,
+      "symbol": "entropy"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (entropy)",
+      "message": "'entropy of reversible fusion' (entropy=mass*latent/temp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -7680,10 +7680,6 @@
     "remember": "A phase change at fixed pressure appears as a constant-temperature interval."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -7691,6 +7687,10 @@
    "agrees": true,
    "reason": "The first horizontal plateau is melting at constant temperature.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7848,28 +7848,6 @@
     "remember": "Heat current grows with area and temperature drop and decreases with length."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "H": {
-      "value": 7.2,
-      "unit": "W",
-      "tex": "7.2",
-      "part": null,
-      "symbol": "H"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (H)",
-      "message": "'Fourier conduction' (H=k*area*drop/length) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -7956,6 +7934,28 @@
    "values": {
     "H": "7.2 W"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "H": {
+      "value": 7.2,
+      "unit": "W",
+      "tex": "7.2",
+      "part": null,
+      "symbol": "H"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (H)",
+      "message": "'Fourier conduction' (H=k*area*drop/length) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -8035,10 +8035,6 @@
     "remember": "At fixed volume, a uniform rod’s thermal resistance scales as length squared."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8046,6 +8042,10 @@
    "agrees": true,
    "reason": "At constant volume area falls threefold while length increases threefold, making conductance one-ninth.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8125,10 +8125,6 @@
     "remember": "Distinguish the source of fluid motion in natural and forced convection."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8136,6 +8132,10 @@
    "agrees": true,
    "reason": "The fan drives forced convection without requiring buoyancy.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8293,28 +8293,6 @@
     "remember": "A uniform insulated rod has a linear steady temperature profile."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 375.0,
-      "unit": "K",
-      "tex": "375",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'linear temperature profile' (T=hot-(hot-cold)*x/length) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -8400,6 +8378,28 @@
    },
    "values": {
     "T": "375 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 375.0,
+      "unit": "K",
+      "tex": "375",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'linear temperature profile' (T=hot-(hot-cold)*x/length) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -8566,33 +8566,6 @@
     "remember": "In series, temperature drops are proportional to thermal resistances."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 360.0,
-      "unit": "K",
-      "tex": "360",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (H)",
-      "message": "'series thermal resistance' (H=(hot-cold)/(r1+r2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (T)",
-      "message": "'temperature drop' (T=hot-H*r1) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -8679,6 +8652,33 @@
    "values": {
     "T": "360 K"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 360.0,
+      "unit": "K",
+      "tex": "360",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (H)",
+      "message": "'series thermal resistance' (H=(hot-cold)/(r1+r2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (T)",
+      "message": "'temperature drop' (T=hot-H*r1) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -8755,10 +8755,6 @@
     "remember": "Parallel conductivity is weighted by cross-sectional area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8766,6 +8762,10 @@
    "agrees": true,
    "reason": "Parallel equal-area slabs have the arithmetic mean conductivity.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8947,33 +8947,6 @@
     "remember": "A heat current divided by latent heat gives a phase-change mass rate."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rate": {
-      "value": 5.357142857142857e-05,
-      "unit": "kg s^-1",
-      "tex": "5.36\\times10^{-5}",
-      "part": null,
-      "symbol": "rate"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (H)",
-      "message": "'Fourier conduction' (H=k*area*(hot-cold)/length) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (rate)",
-      "message": "'latent heat' (rate=H/latent) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -9076,6 +9049,33 @@
    "values": {
     "r": "5.36\\times10^{-5} kg s^-1"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rate": {
+      "value": 5.357142857142857e-05,
+      "unit": "kg s^-1",
+      "tex": "5.36\\times10^{-5}",
+      "part": null,
+      "symbol": "rate"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (H)",
+      "message": "'Fourier conduction' (H=k*area*(hot-cold)/length) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (rate)",
+      "message": "'latent heat' (rate=H/latent) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -9152,10 +9152,6 @@
     "remember": "Use the full combined length when defining equivalent conductivity."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9163,6 +9159,10 @@
    "agrees": true,
    "reason": "Adding the two series thermal resistances gives an equivalent conductivity of 2k.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9333,28 +9333,6 @@
     "remember": "Junction temperatures are weighted by conductance, not resistance."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 330.0,
-      "unit": "K",
-      "tex": "330",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'junction energy balance' ((g1+g2+g3)*T=g1*t1+g2*t2+g3*t3) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -9457,6 +9435,28 @@
    "values": {
     "T": "330 K"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 330.0,
+      "unit": "K",
+      "tex": "330",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'junction energy balance' ((g1+g2+g3)*T=g1*t1+g2*t2+g3*t3) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -9533,10 +9533,6 @@
     "remember": "A branch between equal-temperature nodes carries no steady heat current."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9544,6 +9540,10 @@
    "agrees": true,
    "reason": "Symmetry makes the temperatures at Q and S equal.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9620,10 +9620,6 @@
     "remember": "Combine thermal resistances before using the reservoir temperature difference."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9631,6 +9627,10 @@
    "agrees": true,
    "reason": "The thermal resistance falls from 3R to 3R/2.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9707,10 +9707,6 @@
     "remember": "Steady current conservation does not imply a uniform local heat flux."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9718,6 +9714,10 @@
    "agrees": true,
    "reason": "Energy conservation requires the same total heat current through every cross-section.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9800,10 +9800,6 @@
     "remember": "Add local resistances when conductivity varies along the path."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9811,6 +9807,10 @@
    "agrees": true,
    "reason": "Integrating the local thermal resistance gives L ln 2/(k₀A).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9893,10 +9893,6 @@
     "remember": "Radial thermal resistance requires the area at each radius."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9904,6 +9900,10 @@
    "agrees": true,
    "reason": "Integrating radial resistance dr/(4πkr²) gives the stated expression.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10064,28 +10064,6 @@
     "remember": "Ice growth slows because the conducting path becomes longer."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "t2": {
-      "value": 10.0,
-      "unit": "h",
-      "tex": "10",
-      "part": null,
-      "symbol": "t2"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (t2)",
-      "message": "'conductive freezing' (t2/t1=(c^2-b^2)/(b^2-a^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -10172,6 +10150,28 @@
    "values": {
     "u": "10 h"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t2": {
+      "value": 10.0,
+      "unit": "h",
+      "tex": "10",
+      "part": null,
+      "symbol": "t2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (t2)",
+      "message": "'conductive freezing' (t2/t1=(c^2-b^2)/(b^2-a^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -10254,10 +10254,6 @@
     "remember": "Integrate k(T)dT when conductivity depends on temperature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10265,6 +10261,10 @@
    "agrees": true,
    "reason": "Fourier’s law gives a constant gradient of T² when k is proportional to T.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10341,10 +10341,6 @@
     "remember": "A cavity opening can be nearly black even when its walls are imperfect absorbers."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10352,6 +10348,10 @@
    "agrees": true,
    "reason": "Repeated reflections give radiation many chances to be absorbed.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10428,10 +10428,6 @@
     "remember": "Zero net exchange does not mean zero emission."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10439,6 +10435,10 @@
    "agrees": true,
    "reason": "Bodies above absolute zero emit, including in equilibrium, and radiation travels through vacuum.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10577,28 +10577,6 @@
     "remember": "At each wavelength, absorption, reflection and transmission fractions sum to one."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "a": {
-      "value": 0.6,
-      "unit": "",
-      "tex": "0.6",
-      "part": null,
-      "symbol": "a"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (a)",
-      "message": "'radiant energy conservation' (a=1-r-t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -10664,6 +10642,28 @@
    },
    "values": {
     "a": "0.6 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "a": {
+      "value": 0.6,
+      "unit": "",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "a"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (a)",
+      "message": "'radiant energy conservation' (a=1-r-t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -10741,10 +10741,6 @@
     "remember": "Compare emission and absorption at the same temperature and wavelength."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10752,6 +10748,10 @@
    "agrees": true,
    "reason": "For opaque equilibrium surfaces higher reflectivity means lower absorptivity and emissivity.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10903,28 +10903,6 @@
     "remember": "Distinguish emitted power from net radiative heat loss."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "power": {
-      "value": 42.525,
-      "unit": "W",
-      "tex": "42.5",
-      "part": null,
-      "symbol": "power"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (power)",
-      "message": "'Stefan-Boltzmann law' (power=em*sigma*area*T^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11011,6 +10989,28 @@
    "values": {
     "P": "42.5 W"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "power": {
+      "value": 42.525,
+      "unit": "W",
+      "tex": "42.5",
+      "part": null,
+      "symbol": "power"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (power)",
+      "message": "'Stefan-Boltzmann law' (power=em*sigma*area*T^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -11084,10 +11084,6 @@
     "remember": "Apply emissivity, area and temperature factors separately."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11095,6 +11091,10 @@
    "agrees": true,
    "reason": "Stefan–Boltzmann power scales as emissivity times radius squared times temperature to the fourth.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11246,28 +11246,6 @@
     "remember": "Subtract absolute-temperature fourth powers before comparing net losses."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p2": {
-      "value": 64.0,
-      "unit": "W",
-      "tex": "64",
-      "part": null,
-      "symbol": "p2"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (p2)",
-      "message": "'net Stefan-Boltzmann law' (p2/p1=(t2^4-ts^4)/(t1^4-ts^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11354,6 +11332,28 @@
    "values": {
     "Q": "64 W"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p2": {
+      "value": 64.0,
+      "unit": "W",
+      "tex": "64",
+      "part": null,
+      "symbol": "p2"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p2)",
+      "message": "'net Stefan-Boltzmann law' (p2/p1=(t2^4-ts^4)/(t1^4-ts^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -11427,10 +11427,6 @@
     "remember": "Stefan’s constant converts a fourth-power temperature into radiant power per area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11438,6 +11434,10 @@
    "agrees": true,
    "reason": "Dividing emitted power per area by temperature to the fourth gives W m⁻² K⁻⁴.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11581,28 +11581,6 @@
     "remember": "Combine fourth-power source emission with inverse-square spatial dilution."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "s2": {
-      "value": 373.248,
-      "unit": "W m^-2",
-      "tex": "373",
-      "part": null,
-      "symbol": "s2"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (s2)",
-      "message": "'radiation dilution' (s2=s1*tf^4/df^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11680,6 +11658,28 @@
    "values": {
     "J": "373 W m^-2"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s2": {
+      "value": 373.248,
+      "unit": "W m^-2",
+      "tex": "373",
+      "part": null,
+      "symbol": "s2"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s2)",
+      "message": "'radiation dilution' (s2=s1*tf^4/df^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -11753,10 +11753,6 @@
     "remember": "Use projected area for a beam and full exposed area for emission."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11764,6 +11760,10 @@
    "agrees": true,
    "reason": "The absorbed cross-sectional power balances emission over the whole spherical surface.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11837,10 +11837,6 @@
     "remember": "A two-sided equilibrium radiation shield divides the fourth-power drop."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11848,6 +11844,10 @@
    "agrees": true,
    "reason": "The shield introduces two equal radiative temperature-to-the-fourth drops in series.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11921,10 +11921,6 @@
     "remember": "A radiative exchange balance includes the energy returned to the hotter object."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11932,6 +11928,10 @@
    "agrees": true,
    "reason": "The outer shell balances absorption from the inner shell and its own emission from both surfaces.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -12075,28 +12075,6 @@
     "remember": "A spectral peak determines temperature, while total luminosity also depends on area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ratio": {
-      "value": 0.4444444444444444,
-      "unit": "",
-      "tex": "0.444",
-      "part": null,
-      "symbol": "ratio"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ratio)",
-      "message": "'Wien and Stefan-Boltzmann laws' (ratio=rf^2*(lam2/lam1)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -12179,6 +12157,28 @@
    "values": {
     "R": "0.444 "
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ratio": {
+      "value": 0.4444444444444444,
+      "unit": "",
+      "tex": "0.444",
+      "part": null,
+      "symbol": "ratio"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'Wien and Stefan-Boltzmann laws' (ratio=rf^2*(lam2/lam1)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -12252,10 +12252,6 @@
     "remember": "Distinguish spectral peak height from integrated emissive power."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -12263,6 +12259,10 @@
    "agrees": true,
    "reason": "The integrated blackbody emission is proportional to the fourth power of temperature.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -12389,10 +12389,6 @@
     "remember": "Read temperature from peak position, not object size."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -12400,6 +12396,10 @@
    "agrees": true,
    "reason": "P peaks at a shorter wavelength, corresponding to a higher temperature by Wien’s law.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -12543,28 +12543,6 @@
     "remember": "Hotter black bodies peak at shorter wavelengths."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "lam2": {
-      "value": 480.0,
-      "unit": "nm",
-      "tex": "480",
-      "part": null,
-      "symbol": "lam2"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (lam2)",
-      "message": "'Wien displacement law' (lam2*t2=lam1*t1) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -12642,6 +12620,28 @@
    },
    "values": {
     "x": "480 nm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "lam2": {
+      "value": 480.0,
+      "unit": "nm",
+      "tex": "480",
+      "part": null,
+      "symbol": "lam2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (lam2)",
+      "message": "'Wien displacement law' (lam2*t2=lam1*t1) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -12817,38 +12817,6 @@
     "remember": "Equal times give equal ratios of excess temperature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "third": {
-      "value": 4.0,
-      "unit": "K",
-      "tex": "4",
-      "part": null,
-      "symbol": "third"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rate)",
-      "message": "'Newton cooling' (rate=ln((first-room)/(second-room))/interval) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (factor)",
-      "message": "'equal time intervals' (factor=exp(-rate*interval)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (third)",
-      "message": "'temperature excess' (third=(second-room)*factor) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -12926,6 +12894,38 @@
    },
    "values": {
     "x": "4 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "third": {
+      "value": 4.0,
+      "unit": "K",
+      "tex": "4",
+      "part": null,
+      "symbol": "third"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rate)",
+      "message": "'Newton cooling' (rate=ln((first-room)/(second-room))/interval) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (factor)",
+      "message": "'equal time intervals' (factor=exp(-rate*interval)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (third)",
+      "message": "'temperature excess' (third=(second-room)*factor) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -13087,28 +13087,6 @@
     "remember": "The logarithm involves excess temperature, not absolute temperature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "time2": {
-      "value": 180.0,
-      "unit": "s",
-      "tex": "180",
-      "part": null,
-      "symbol": "time2"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (time2)",
-      "message": "'integrated Newton cooling' (time2=time1*ln((b-room)/(c-room))/ln((a-room)/(b-room))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13202,6 +13180,28 @@
    },
    "values": {
     "u": "180 s"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "time2": {
+      "value": 180.0,
+      "unit": "s",
+      "tex": "180",
+      "part": null,
+      "symbol": "time2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (time2)",
+      "message": "'integrated Newton cooling' (time2=time1*ln((b-room)/(c-room))/ln((a-room)/(b-room))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -13324,10 +13324,6 @@
     "remember": "The magnitude of a log-cooling slope is inversely proportional to heat capacity."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13335,6 +13331,10 @@
    "agrees": true,
    "reason": "Q’s logarithmic cooling slope has twice the magnitude, implying half the specific heat.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13503,28 +13503,6 @@
     "remember": "For equal small temperature falls, time is inversely proportional to mean excess temperature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "time2": {
-      "value": 120.0,
-      "unit": "s",
-      "tex": "120",
-      "part": null,
-      "symbol": "time2"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (time2)",
-      "message": "'mean-temperature Newton cooling' (time2=time1*(c-d)/(a-b)*((a+b)/2-room)/((c+d)/2-room)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13627,6 +13605,28 @@
    "values": {
     "u": "120 s"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "time2": {
+      "value": 120.0,
+      "unit": "s",
+      "tex": "120",
+      "part": null,
+      "symbol": "time2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (time2)",
+      "message": "'mean-temperature Newton cooling' (time2=time1*(c-d)/(a-b)*((a+b)/2-room)/((c+d)/2-room)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -13705,10 +13705,6 @@
     "remember": "A heat-loss rate and a temperature-fall rate are different quantities."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13716,6 +13712,10 @@
    "agrees": true,
    "reason": "Radiating area divided by heat capacity scales inversely with sphere radius.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13794,10 +13794,6 @@
     "remember": "Newton’s radiative limit is a small fractional absolute-temperature excess."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13805,6 +13801,10 @@
    "agrees": true,
    "reason": "A small temperature excess permits linearizing the fourth-power difference.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13883,10 +13883,6 @@
     "remember": "Integrated radiative cooling into cold space scales with inverse initial temperature cubed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13894,6 +13890,10 @@
    "agrees": true,
    "reason": "Integrating the fourth-power cooling law gives a time proportional to the inverse cube of the initial temperature.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13972,10 +13972,6 @@
     "remember": "At fixed shell thickness, both radiating area and heat capacity scale with radius squared."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -13983,6 +13979,10 @@
    "agrees": true,
    "reason": "For thin shells both radiating area and heat capacity scale as radius squared.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  }
 ]

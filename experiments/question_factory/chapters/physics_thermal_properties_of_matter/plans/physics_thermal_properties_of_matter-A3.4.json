@@ -1,0 +1,79 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-A3.4",
+ "subject": "physics",
+ "question": "A metal tape is calibrated at 30 °C and used at 10 °C. It reads 2.00 m for a rigid object. With α = 2.0 × 10⁻⁵ K⁻¹, the magnitude of the length overestimate is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "caltemp",
+   "symbol": "caltemp",
+   "value": "30",
+   "unit": "°C",
+   "quote": "30 °C",
+   "role": "given"
+  },
+  {
+   "id": "usetemp",
+   "symbol": "usetemp",
+   "value": "10",
+   "unit": "°C",
+   "quote": "10 °C",
+   "role": "given"
+  },
+  {
+   "id": "reading",
+   "symbol": "reading",
+   "value": "2.0",
+   "unit": "m",
+   "quote": "2.00 m",
+   "role": "given"
+  },
+  {
+   "id": "alpha",
+   "symbol": "alpha",
+   "value": "2e-05",
+   "unit": "K^-1",
+   "quote": "2.0 × 10⁻⁵ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "error",
+   "symbol": "error",
+   "unit": "m",
+   "role": "find",
+   "quote": "0 × 10⁻⁵ K⁻¹, the magnitude of the length overestimate is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "error",
+   "equation": "error=reading*alpha*(caltemp-usetemp)",
+   "law": "tape correction"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "4e-4",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "8e-5",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "0.0016",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "8e-4",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "error"
+}
