@@ -1,0 +1,412 @@
+{
+ "level": "D3",
+ "model": "D",
+ "items": [
+  {
+   "variant": "D3.1",
+   "item": {
+    "variant": "D3.1",
+    "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
+    "options": [
+     "1.6 mm s^-1",
+     "3.2 mm s^-1",
+     "0.8 mm s^-1",
+     "0.4 mm s^-1"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Conserve volume to get the new radius, then use terminal speed proportional to radius squared.",
+     "The radius increases by the cube root of the number of drops.",
+     "The speed gain is the square of that radius factor.",
+     "The requested result is 1.6 mm s^-1."
+    ],
+    "distractors": {
+     "2": "Scaling speed with volume rather than radius squared gives an excessive gain.",
+     "3": "Scaling speed only with radius misses the second power.",
+     "4": "Leaving speed unchanged ignores the increase in drop radius."
+    },
+    "chunk_ids": [
+     "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.1",
+     "subject": "physics",
+     "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "n",
+       "symbol": "n",
+       "value": "8",
+       "unit": "",
+       "role": "given",
+       "quote": "Eight identical"
+      },
+      {
+       "id": "v0",
+       "symbol": "v0",
+       "value": "0.4",
+       "unit": "mm s^-1",
+       "role": "given",
+       "quote": "0.40 mm s⁻¹"
+      },
+      {
+       "id": "k",
+       "symbol": "k",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "mm s^-1",
+       "role": "find",
+       "quote": "new terminal speed"
+      }
+     ],
+     "steps": [
+      {
+       "find": "k",
+       "equation": "k=n^(1/3)",
+       "law": "volume conservation radius ratio"
+      },
+      {
+       "find": "v",
+       "equation": "v=v0*k^2",
+       "law": "Stokes terminal speed scaling"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.6",
+       "unit": "mm s^-1"
+      },
+      {
+       "label": "b",
+       "value": "3.2",
+       "unit": "mm s^-1"
+      },
+      {
+       "label": "c",
+       "value": "0.8",
+       "unit": "mm s^-1"
+      },
+      {
+       "label": "d",
+       "value": "0.4",
+       "unit": "mm s^-1"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "solution": {
+     "title": "Coalescing terminal drops",
+     "ask": "Find the terminal speed after coalescence.",
+     "plan": "Conserve volume to get the new radius, then use terminal speed proportional to radius squared.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Conserve volume to get the new radius, then use terminal speed proportional to radius squared."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "The radius increases by the cube root of the number of drops.",
+        "The speed gain is the square of that radius factor."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 1.6 mm s^-1."
+       ]
+      }
+     ],
+     "mistake": "Scaling speed with volume rather than radius squared gives an excessive gain.",
+     "remember": "Conserve volume to get the new radius, then use terminal speed proportional to radius squared."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 1.6,
+      "unit": "mm s^-1",
+      "tex": "1.6",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (k)",
+      "message": "'volume conservation radius ratio' (k=n^(1/3)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (v)",
+      "message": "'Stokes terminal speed scaling' (v=v0*k^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D3.2",
+   "item": {
+    "variant": "D3.2",
+    "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+    "options": [
+     "25464.8 Pa",
+     "1591.55 Pa",
+     "2.29183 × 10⁷ Pa",
+     "3183.1 Pa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
+     "Use Q = mass flow rate/ρ.",
+     "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
+     "The requested result is 25464.8 Pa."
+    ],
+    "distractors": {
+     "2": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
+     "3": "Using mass flow numerically as volume flow fails to divide by density.",
+     "4": "Dropping the factor of eight in the supplied law underestimates pressure loss."
+    },
+    "chunk_ids": [
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
+     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.2",
+     "subject": "physics",
+     "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "900",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "900 kg m⁻³"
+      },
+      {
+       "id": "eta",
+       "symbol": "eta",
+       "value": "0.2",
+       "unit": "Pa s",
+       "role": "given",
+       "quote": "0.20 Pa s"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "0.5",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.50 m"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "1",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.0 mm"
+      },
+      {
+       "id": "mdot",
+       "symbol": "mdot",
+       "value": "0.09",
+       "unit": "g s^-1",
+       "role": "given",
+       "quote": "0.090 g s⁻¹"
+      },
+      {
+       "id": "Q",
+       "symbol": "Q",
+       "unit": "m^3 s^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "dp",
+       "symbol": "dp",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "pressure drop ΔP"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Q",
+       "equation": "Q=mdot/rho",
+       "law": "mass to volume flow"
+      },
+      {
+       "find": "dp",
+       "equation": "dp=8*eta*L*Q/(pi*r^4)",
+       "law": "supplied Poiseuille law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "25464.79089",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "1591.549431",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "22918311.81",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "3183.098862",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "dp"
+    },
+    "solution": {
+     "title": "Viscous tube pressure loss",
+     "ask": "Find the viscous pressure drop.",
+     "plan": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Convert mass flow to volume flow, then rearrange the supplied capillary law."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Use Q = mass flow rate/ρ.",
+        "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 25464.8 Pa."
+       ]
+      }
+     ],
+     "mistake": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
+     "remember": "Convert mass flow to volume flow, then rearrange the supplied capillary law."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dp": {
+      "value": 25464.790894703252,
+      "unit": "Pa",
+      "tex": "2.55\\times10^{4}",
+      "part": null,
+      "symbol": "dp"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Q)",
+      "message": "'mass to volume flow' (Q=mdot/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (dp)",
+      "message": "'supplied Poiseuille law' (dp=8*eta*L*Q/(pi*r^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D3.3",
+   "item": {
+    "variant": "D3.3",
+    "question": "A scale model car is tested in a wind tunnel using the same gas at the same density and viscosity as for the full-size car. Its characteristic length is one-fifth of the full-size length. Assume similar flow patterns require equal Reynolds number Re = ρvL/η. How must the model’s wind speed compare with the full-size speed?",
+    "options": [
+     "It must be five times as large",
+     "It must be one-fifth as large",
+     "It must be the same",
+     "It must be twenty-five times as large"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Hold Reynolds number fixed while changing only speed and characteristic length.",
+     "With identical gas properties, the product vL must remain constant.",
+     "The model speed must be five times the full-size speed."
+    ],
+    "distractors": {
+     "2": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
+     "3": "Equal speeds cannot compensate for the shorter model length.",
+     "4": "Reynolds number depends on length to the first power, not its square."
+    },
+    "chunk_ids": [
+     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Wind tunnel similarity",
+     "ask": "Determine the requested physical quantity or conclusion.",
+     "plan": "Hold Reynolds number fixed while changing only speed and characteristic length.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Hold Reynolds number fixed while changing only speed and characteristic length."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "With identical gas properties, the product vL must remain constant."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The model speed must be five times the full-size speed."
+       ]
+      }
+     ],
+     "mistake": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
+     "remember": "Hold Reynolds number fixed while changing only speed and characteristic length."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
