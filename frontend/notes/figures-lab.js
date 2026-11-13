@@ -129,6 +129,88 @@
         }
     });
 
+    /* ======================================================================
+       rods_between_plates: Rods held between rigid walls or plates, side by side or end to end (thermal stress, composite bars)
+       brief: experiments/figkit/briefs/rods_between_plates.json
+       ====================================================================== */
+    D.register('rods_between_plates', {
+        title: "Rods held between rigid walls or plates, side by side or end to end (thermal stress, composite bars)",
+        use_when: "Composite rods between rigid supports: rods in parallel between two plates share the load (same strain); rods end to end between two walls carry the same force (strains add up). Heating with expansion prevented gives thermal stress YαΔT. Solids C2 (thermal stress), composite bars.",
+        params: {
+            arrangement: {"type": "string", "required": true, "enum": ["parallel", "series"], "desc": "side by side between two plates, or end to end between two walls"},
+            rods: {"type": "array", "required": true, "desc": "1–3 rods: {name, material or Y (GPa), A_cm2 (area, cm²), L (m, length, series only), alpha (per K, optional)}"},
+            dT: {"type": "number", "desc": "temperature rise, K (shown when given)"},
+            forces: {"type": "boolean", "desc": "draw the walls' compressive forces (default true)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "wall-left, wall-right, rod-<n>, force-<n>, heat",
+        example: {"arrangement": "parallel", "rods": [{"name": "steel", "material": "steel", "A_cm2": 2}, {"name": "aluminium", "material": "aluminium", "A_cm2": 3}], "dT": 50},
+        validate(p) {
+            const e = checkParams(this.params, p), rs = Array.isArray(p.rods) ? p.rods : [];
+            if (rs.length < 1 || rs.length > 3) e.push('rods needs 1–3 entries');
+            rs.forEach((r, i) => {
+                if (!r || typeof r !== 'object') { e.push(`rods[${i}] must be an object`); return; }
+                if (!Number.isFinite(r.A_cm2) || r.A_cm2 <= 0) e.push(`rods[${i}] needs positive A_cm2, in cm²`);
+                if (p.arrangement === 'series' && (!Number.isFinite(r.L) || r.L <= 0)) e.push(`rods[${i}] needs positive L, in m, for series`);
+                if (r.Y != null && (!Number.isFinite(r.Y) || r.Y <= 0)) e.push(`rods[${i}].Y must be positive, in GPa`);
+                if (r.alpha != null && (!Number.isFinite(r.alpha) || r.alpha < 0)) e.push(`rods[${i}].alpha must be nonnegative, in K⁻¹`);
+                if (!r.material && !r.Y) e.push(`rods[${i}] needs material or Y (GPa)`);
+                if (String(r.name || r.material || '').length > 18) e.push(`rods[${i}] needs a short name (at most 18 characters)`);
+            });
+            if (p.arrangement === 'parallel' && rs.some(r => r && r.L != null) && rs.some(r => !r || r.L !== rs[0].L)) e.push('parallel rods span the same plates: give equal L values or omit L');
+            return e;
+        },
+        render(p, id, label) {
+            const W = 480, rs = p.rods, n = rs.length, sub = ['₁', '₂', '₃'];
+            const parallel = p.arrangement === 'parallel', rich = rs.some(r => r.Y != null && r.alpha != null);
+            const pitch = parallel ? (rich ? 166 : 138) : (rich ? 140 : 112);
+            const H = parallel ? 120 + n * pitch : Math.max(400, 110 + n * pitch);
+            const maxA = Math.max(...rs.map(r => r.A_cm2));
+            const thick = r => 30 * Math.sqrt(r.A_cm2 / maxA);
+            const rodName = (r, i) => D.esc(r.name || r.material || `rod ${sub[i]}`);
+            const extra = (r, i) => [r.Y != null ? D.given(p, `Y${sub[i]}`, r.Y, 'GPa') : '', r.alpha != null ? D.given(p, `α${sub[i]}`, r.alpha * 1e6, '× 10⁻⁶ K⁻¹') : ''].filter(Boolean);
+            let body = part(id, 'heat', tx(W / 2, 32, p.dT != null ? D.given(p, 'ΔT', p.dT, 'K') : 'ΔT', { anchor: 'middle', color: 'a', size: 21 }));
+            if (parallel) {
+                body += part(id, 'wall-left', support(84, 65, 84, H - 50, 'left'))
+                    + part(id, 'wall-right', support(396, 65, 396, H - 50, 'right'));
+                rs.forEach((r, i) => {
+                    const y = 115 + i * pitch, t = thick(r);
+                    body += part(id, `rod-${i + 1}`, bar(84, y, 396, y, t, { fill: D.cvar(i === 1 ? 'amber' : 'v') })
+                        + tx(240, y - 35, rodName(r, i), { size: 21, anchor: 'middle' })
+                        + tx(240, y + 43, D.given(p, `A${sub[i]}`, r.A_cm2, 'cm²'), { size: 20, anchor: 'middle' })
+                        + extra(r, i).map((text, j) => tx(240, y + 69 + j * 26, text, { size: 18, anchor: 'middle' })).join(''));
+                    if (p.forces !== false && p.dT !== 0) body += part(id, `force-${i + 1}`,
+                        force(id, 84, y, 54, 0, '', 'a') + force(id, 396, y, -54, 0, '', 'a')
+                        + tx(114, y - 21, `F${sub[i]}`, { anchor: 'middle', color: 'a', size: 19 })
+                        + tx(366, y - 21, `F${sub[i]}`, { anchor: 'middle', color: 'a', size: 19 }));
+                });
+            } else {
+                const top = 85, bottom = H - 52, total = rs.reduce((a, r) => a + r.L, 0);
+                body += part(id, 'wall-left', support(110, top, 220, top, 'up'))
+                    + part(id, 'wall-right', support(110, bottom, 220, bottom, 'down'));
+                let y = top;
+                rs.forEach((r, i) => {
+                    const end = y + (bottom - top) * r.L / total, mid = (y + end) / 2, ly = 110 + i * pitch;
+                    body += part(id, `rod-${i + 1}`, bar(165, y, 165, end, thick(r), { fill: D.cvar(i === 1 ? 'amber' : 'v') })
+                        + D.poly([[165 + thick(r) / 2 + 4, mid], [214, mid], [236, ly + 12]], 'pencil', 1.1)
+                        + tx(250, ly, rodName(r, i), { size: 21 })
+                        + tx(250, ly + 26, D.given(p, `A${sub[i]}`, r.A_cm2, 'cm²'), { size: 20 })
+                        + tx(250, ly + 52, D.given(p, `L${sub[i]}`, r.L, 'm'), { size: 20 })
+                        + extra(r, i).map((text, j) => tx(250, ly + 78 + j * 24, text, { size: 17 })).join('')
+                        + dimension(id, 90, y, 90, end, `L${sub[i]}`, { off: 14, size: 19 }));
+                    y = end;
+                });
+                if (p.forces !== false && p.dT !== 0) body += part(id, 'force-1', force(id, 165, top, 0, 46, '', 'a')
+                    + tx(127, top + 34, 'F', { anchor: 'end', color: 'a', size: 20 }))
+                    + part(id, `force-${n}`, force(id, 165, bottom, 0, -46, '', 'a')
+                    + tx(127, bottom - 24, 'F', { anchor: 'end', color: 'a', size: 20 }));
+            }
+            body += tx(W / 2, H - 12, 'rigid supports · expansion prevented', { size: 17, color: 'pencil', anchor: 'middle' });
+            return figure(id, W, H, body, label, key([['wall-left', parallel ? 'left fixed plate' : 'upper fixed wall'], ['wall-right', parallel ? 'right fixed plate' : 'lower fixed wall'],
+                ...rs.map((r, i) => [`rod-${i + 1}`, r.name || r.material || 'rod']), ...rs.map((r, i) => [`force-${i + 1}`, 'compressive support reaction']), ['heat', 'temperature rise']]));
+        }
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
