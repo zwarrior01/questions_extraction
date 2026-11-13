@@ -125,6 +125,7 @@ object), `pencil` (guides, notes, dashed originals).
 | a size tied to a param that has nothing to do with it (the pulley wheel shrank with the shorter rope) | fixed sizes for fixed things; clamp a drawn length to a visible minimum instead |
 | two captions stacked so one read as belonging to the other panel | every caption sits right above (or below) its own panel, the same way for all panels |
 | with values false, a corner list of bare symbols that are already on the drawing | in symbols-only mode, write a symbol once, where it belongs |
+| symbols with subscripts a, b while the objects are named P, Q (the question writes h_P) | symbols follow the names the params give, the way the question writes them |
 | a note touching the bottom edge, unseen because the machine lacked the handwriting font | figkit now carries the fonts (`fonts/`) and fails when they do not load: never trust a sheet drawn in another font |
 
 ## Running figkit

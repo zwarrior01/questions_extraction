@@ -40,3 +40,7 @@ warnings or checker changes.
 ## Warning disposition
 
 None.
+
+## Reviewer (Claude), 2026-11-13
+
+Approved. Reviewer fix: the symbols used the subscripts a and b while the mountains are named P and Q; they now take the names (h_P, σ_P, g_P), as the question writes them.

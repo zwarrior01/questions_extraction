@@ -44,3 +44,7 @@ unchanged. No warnings or check changes for this tool.
 ## Warning disposition
 
 None.
+
+## Reviewer (Claude), 2026-11-13
+
+Approved as made. View from above, axis, ω, element at r with dr, outward stretch arrows; about-one-end case right.

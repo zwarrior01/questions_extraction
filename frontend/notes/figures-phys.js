@@ -64,6 +64,8 @@
     const G = 9.8;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+    // a unit after its number: "1.5 m", but "30°" (degree, minute and second signs sit on the number)
+    const unitTail = unit => (unit ? (/^[°′″]/.test(unit) ? unit : ` ${unit}`) : '');
     /* ---- numbers for readouts: about 3 significant figures, a real minus sign ---- */
     const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
     function fmt(v, unit) {
@@ -75,7 +77,7 @@
             const e = Math.floor(Math.log10(a));
             s = `${num(v / 10 ** e, 2)} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
         } else s = a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : num(v, 2);
-        return s.replace(/^-/, '−') + (unit ? ` ${unit}` : '');
+        return s.replace(/^-/, '−') + unitTail(unit);
     }
     // a given value on the figure ("F = 50 N"), or just the symbol when values are hidden
     const given = (p, sym, v, unit) => (p.values === false ? sym : `${sym} = ${fmt(v, unit)}`);
@@ -7032,7 +7034,7 @@
             if (Math.abs(m) >= 10) { m /= 10; e += 1; }
             s = `${m.toFixed(2)} × 10${sup(e)}`;
         } else s = String(+v.toPrecision(3));
-        return s.replace(/^-/, '−') + (unit ? ` ${unit}` : '');
+        return s.replace(/^-/, '−') + unitTail(unit);
     }
     // a given value as the book writes it: 9.0 × 10⁴ N, 1.5 m, 0.25 cm
     function gnum(v) {
@@ -7044,7 +7046,7 @@
         }
         return String(+v.toPrecision(4)).replace(/^-/, '−');
     }
-    const giv = (p, sym, v, unit) => (p.values === false || v == null ? sym : `${sym} = ${gnum(v)}${unit ? ` ${unit}` : ''}`);
+    const giv = (p, sym, v, unit) => (p.values === false || v == null ? sym : `${sym} = ${gnum(v)}${unitTail(unit)}`);
     // a strain of 10⁻⁶ … 10⁻¹ drawn as lo … hi px
     const magnify = (strain, lo, hi) => { const a = Math.abs(strain); return a > 0 ? lo + (hi - lo) * clamp((Math.log10(a) + 6) / 5, 0, 1) : 0; };
     // a slider from 0 to a round number about twice the value, in steps that land on the value

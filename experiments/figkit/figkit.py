@@ -154,6 +154,9 @@ def check(tool, brief=None, quiet=False):
         for pt in json.load(open(brief)).get("parts", []):
             if pt not in nh["info"].get("parts", []):
                 errors.append(f"the brief's part '{pt}' is not in the tool's parts")
+    # a tool that writes no numbers at all (a qualitative figure) needs no values switch
+    if not any(re.search(r"\d", t["s"]) for r in results for t in r.get("texts", [])):
+        warnings = [w for w in warnings if not w.startswith('no "values" param')]
     errors, warnings = group(errors), group(warnings)
     sheet = contact_sheet(tool, results, os.path.join(out, "sheet.png"))
     report = {"tool": tool, "brief": brief, "errors": errors, "warnings": warnings, "examples": [e["name"] for e in nh["examples"]],

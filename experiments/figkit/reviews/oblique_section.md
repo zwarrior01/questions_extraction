@@ -47,3 +47,7 @@ It was fixed through visual inspection. Reference-tool findings left unchanged.
 ## Warning disposition
 
 None.
+
+## Reviewer (Claude), 2026-11-13
+
+Approved. The tangential part's direction checked (down-right for a 30° normal) and the cut's tilt follows θ. Reviewer fix in the kit: '30 °' is now '30°' for every tool.

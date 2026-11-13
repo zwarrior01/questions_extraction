@@ -43,3 +43,7 @@ and numeric result readouts were not copied or modified.
 ## Warning disposition
 
 - no "values" param: a question must be able to show symbols instead of numbers (values: false); use D.VALUES
+
+## Reviewer (Claude), 2026-11-13
+
+Approved as made. Its one warning (no values switch) was right to explain: the figure prints no numbers; figkit now drops that warning for figures without numbers.
