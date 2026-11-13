@@ -1,4 +1,21 @@
-# Question factory: chapter → grouped MCQs → checks → review → (later) Supabase
+# Question factory: chapter → grouped MCQs → checks → review → Supabase
+
+## Without any API (Codex): the owner's flow
+1. Codex: "Read `experiments/question_factory/CODEX_TASK_CHAPTER.md` on branch `claude/question-factory` and do it for
+   chapter <name>." Codex builds the pattern map, writes and checks every question (numericals solved by code,
+   figures by the figure library, worked solutions by the solution page's own checks), makes missing figure tools
+   with figkit, and stops at the blind pack.
+2. Codex, a NEW session: CODEX_TASK_BLIND.md for that chapter (it solves without the keys; then render + export).
+3. ChatGPT, a new chat: paste `chapters/<slug>/export/REVIEW_PACK.md`, upload `questions.csv` and `figs/`; commit
+   the returned file as `export/questions.verified.csv`.
+4. Rows marked `fix`: Codex with CODEX_TASK_FIX.md, then 2 and 3 again (only changed rows need review).
+5. New figure tools: Claude reviews and promotes them (until then the loader holds those rows back).
+6. On the VPS: `./qf.sh load <slug> --batch <name> --prefix ABCD` (dry run), then with `--commit`.
+Codex's handbook: CODEX_FACTORY.md. Chapters it can make: `./qf.sh chapters` (data in db/, refreshed by
+`tools/export_db.py`). Sources to search: SOURCES.md.
+
+## With the API (Luna): the pilot's way
+
 
 Owner's project (2026-11-13). Pick a chapter; Luna 5.6 writes MCQs from the chapter's pattern map; code and a blind
 solver check every question; Claude checks one question per model; the set goes to a Google Sheet for the owner's

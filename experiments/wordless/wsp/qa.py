@@ -13,6 +13,13 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 CHROME = os.environ.get("CHROME", os.path.expanduser("~/.cache/ms-playwright/chromium-1134/chrome-linux/chrome"))
+if not os.path.exists(CHROME):            # another machine: the Chromium that Playwright installed
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as _p:
+            CHROME = _p.chromium.executable_path
+    except Exception:
+        pass
 EXTRA = os.environ.get("QA_EXTRA", "")      # e.g. "&nav=snap": test one navigation form of the player
 FLAGS = ["--headless=new", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", "--hide-scrollbars"]
 

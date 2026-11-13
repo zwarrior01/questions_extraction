@@ -20,8 +20,21 @@ from generate import WSP, wsp_check
 sys.path.insert(0, WSP)
 from wsp.cli import build                                     # noqa: E402
 
-REVIEW_COLS = ["reviewer_feedback", "feedback_is_valid", "correction", "verdict", "notes"]
+# the reviewer (the owner's ChatGPT check) fills these: verdict ok | fix | drop; what is wrong; the figure
+REVIEW_COLS = ["verdict", "feedback", "figure_feedback"]
+INTAKE = ["subject", "class", "chapter", "chapter_id", "subtopic", "subtopic_id", "question_type", "pattern"]
 PAGE = os.environ.get("QF_REVIEW_URL", "")          # the published review page, linked from every row
+
+
+def lab_tools():
+    """tools that exist only in figures-lab.js (made in this run, not yet reviewed and promoted)"""
+    import subprocess
+    from common import REPO
+    js = ("const F=require('./frontend/notes/figures.js');require('./frontend/notes/figures-phys.js');"
+          "require('./frontend/notes/figures-phys-ext.js');const a=new Set(Object.keys(F.families));"
+          "require('./frontend/notes/figures-lab.js');console.log(JSON.stringify(Object.keys(F.families).filter(k=>!a.has(k))))")
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=REPO)
+    return set(json.loads(out.stdout or "[]"))
 
 
 def empty_step(plan):
@@ -52,13 +65,15 @@ def working(plan):
 def main(slug):
     d = chapter_dir(slug)
     out = os.path.join(d, "export")
-    if os.path.exists(out):
-        shutil.rmtree(out)
+    # clear only what this export makes: the reviewer's questions.verified.csv and the last fingerprints stay
+    for sub in ("review", "figs", "solutions"):
+        shutil.rmtree(os.path.join(out, sub), ignore_errors=True)
     os.makedirs(os.path.join(out, "review", "figs"))
     bank, tree, ch = load(f"{d}/bank.json"), load(f"{d}/pattern_tree.json"), load(f"{d}/chapter.json")
     subs = {s["id"]: s["name"] for t in ch["topics"] for s in t["subtopics"]}
     review = (load(f"{d}/claude_review.json") or {}).get("checked", {})
     rows, plans, reqs = [], [], []
+    LAB = lab_tools()
     for b in bank:
         it = b["item"]
         plan = it.get("plan") if isinstance(it.get("plan"), dict) else None
@@ -76,15 +91,23 @@ def main(slug):
         png = os.path.join(d, "figs", b["variant"] + ".png")
         if fig and os.path.exists(png):
             shutil.copy2(png, os.path.join(out, "review", "figs", b["variant"] + ".png"))
+            os.makedirs(os.path.join(out, "figs"), exist_ok=True)
+            shutil.copy2(png, os.path.join(out, "figs", b["variant"] + ".png"))
         rows.append({
-            "id": b["id"], "model": b["model"], "model_name": b["model_name"], "level": b["level"], "level_name": b["level_name"],
+            "id": b["id"], "subject": ch["subject"], "class": ch.get("class", ""), "chapter": ch["chapter"], "chapter_id": ch["chapter_id"],
+            "subtopic": subs.get((b["subtopic_ids"] or [""])[0], ""), "subtopic_id": (b["subtopic_ids"] or [""])[0],
+            "question_type": "mcq", "pattern": b["variant"],
+            "model": b["model"], "model_name": b["model_name"], "level": b["level"], "level_name": b["level_name"],
             "variant": b["variant"], "variant_name": b["variant_name"], "role": b["role"], "nature": it.get("nature"),
             "difficulty": it.get("difficulty"), "subtopics": "; ".join(subs.get(s, s) for s in b["subtopic_ids"]),
             "question": it["question"], **{f"option_{i + 1}": o for i, o in enumerate(it["options"])},
             "answer": it["answer"], "answer_text": it["options"][it["answer"] - 1],
-            "explanation": "\n".join(it.get("explanation", [])), "checked_working": work,
+            "explanation": "\n".join(it.get("explanation") or [l for st in (it.get("solution") or {}).get("steps", []) for l in st.get("lines", [])]),
+            "checked_working": work,
             "wrong_options": "\n".join(f"({k}) {v}" for k, v in sorted((it.get("distractors") or {}).items())),
             "figure": json.dumps({"fig": fig["fig"], "params": fig.get("params", {})}, ensure_ascii=False) if fig else "",
+            "figure_png": f"figs/{b['variant']}.png" if fig else "",
+            "figure_tool": (fig["fig"] + (" (new: waiting for review)" if fig["fig"] in LAB else "")) if fig else "",
             "figure_caption": (fig or {}).get("caption", ""), "figure_request": "" if fig else it.get("figure_request", ""),
             "review_page": f"{PAGE}#{b['variant']}" if PAGE else "",
             "code_check": "pass" if not b["checks"]["problems"] else "; ".join(b["checks"]["problems"]),

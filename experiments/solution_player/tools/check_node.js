@@ -18,6 +18,8 @@ const NOTES = path.join(__dirname, '..', '..', '..', 'frontend', 'notes');
 const F = require(path.join(NOTES, 'figures.js'));
 ['figures-bio.js', 'figures-bio-diversity.js', 'figures-bio-physiology.js', 'figures-bio-art.js', 'figures-bio-cell.js',
     'figures-phys.js', 'figures-phys-ext.js', 'figures-chem.js'].forEach(f => require(path.join(NOTES, f)));
+// QX_LAB=1 (the question factory only): tools still being made in figures-lab.js count too; loads never set it
+if (process.env.QX_LAB === '1') require(path.join(NOTES, 'figures-lab.js'));
 const C = require(path.join(NOTES, 'chem-core.js'));
 // maths: the shared engines and the notes' maths figure packs, exactly what the page loads
 const SHARED = path.join(NOTES, '..', 'shared');

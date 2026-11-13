@@ -13,7 +13,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 from common import REPO, ask_json, chapter_dir, dump, load
 
-WSP = os.path.expanduser("~/manim-test/wordless")
+# the wordless solver: the repository's copy (experiments/wordless); QF_WSP points elsewhere if needed
+WSP = os.environ.get("QF_WSP") or os.path.join(REPO, "experiments", "wordless")
 sys.path.insert(0, WSP)
 from wsp.cli import check as wsp_check                   # noqa: E402
 
@@ -63,7 +64,13 @@ Writing rules
 - explanation: the worked solution in 2-6 short steps, each one line, LaTeX allowed between $...$; it ends with
   the correct value or statement itself. Never name an option by its letter or number ("option (b)", "option 2"):
   the options are shuffled afterwards.
-- distractors: for each wrong option, the mistake that gives it.
+- distractors: for each wrong option, the mistake that gives it (one sentence, at most 300 characters: the student
+  reads it as "why this option is wrong").
+- solution: the worked solution the student reads after answering (the app's "Check solution" page):
+  {"title": what the question is about (at most 80 characters), "ask": what is asked, one plain sentence,
+   "plan": how to attack it, one sentence, "steps": 2-5 steps, each {"title": at most 80 characters, "lines":
+   1-4 short lines, one idea each, LaTeX between $...$}, "mistake": the most common wrong path, "remember": one
+   line to take away}. The last step ends with the correct value or statement itself, never an option's number.
 - Numerical questions ALSO carry "plan": the solution plan in the format below. A program solves the plan exactly
   and checks that it picks your keyed option, so never do arithmetic in your head: write the equations, the
   program does the numbers. In the plan: "question" is your stem copied exactly; every given quantity's "quote" is
@@ -74,7 +81,8 @@ Writing rules
 Answer with ONE JSON object:
 {"items": [{"variant": "B2.1", "question": "...", "options": ["...", "...", "...", "..."], "answer": 1,
   "nature": "numerical", "difficulty": 3, "figure": null, "explanation": ["...", "..."],
-  "distractors": {"2": "...", "3": "...", "4": "..."}, "chunk_ids": ["..."], "plan": {...} or null}]}
+  "distractors": {"2": "...", "3": "...", "4": "..."}, "chunk_ids": ["..."], "plan": {...} or null,
+  "solution": {"title": "...", "ask": "...", "plan": "...", "steps": [{"title": "...", "lines": ["..."]}], "mistake": "...", "remember": "..."}}]}
 "answer" is the position (1-4) of the correct option in YOUR list. Write an item for EVERY variant of the level."""
 
 
@@ -86,7 +94,8 @@ def figures(items):
             for k, it in items.items() if isinstance(it.get("figure"), dict) and not it["figure"].get("needs_tool")]
     if not figs:
         return {}
-    out = subprocess.run(["node", CHECK_NODE], input=json.dumps(figs), capture_output=True, text=True, timeout=180)
+    out = subprocess.run(["node", CHECK_NODE], input=json.dumps(figs), capture_output=True, text=True, timeout=180,
+                         env=dict(os.environ, QX_LAB="1"))          # tools still in the lab count while a chapter is made
     if out.returncode:
         return {f["where"]: ([f"figure check failed: {out.stderr.strip()[-200:]}"], []) for f in figs}
     res = json.loads(out.stdout)
@@ -114,8 +123,11 @@ def check_item(it, key, fig_verdict):
         P.append("an option is 'none/all of these' or 'both ... and ...': write a real option")
     if not it.get("question") or len(it["question"]) < 25:
         P.append("the stem is missing or too short")
-    if not it.get("explanation"):
-        P.append("no explanation")
+    if not it.get("explanation") and not it.get("solution"):
+        P.append("no solution")
+    if it.get("solution") or os.environ.get("QF_STRICT"):     # the Codex factory requires the page's solution
+        from solution32 import solution_problems
+        P += solution_problems(it)
     if it.get("nature") == "numerical" and "$" in (it.get("question") or ""):
         P.append("a numerical stem must be plain Unicode text, no LaTeX ($...$)")
     if isinstance(it.get("figure"), dict) and not it["figure"].get("needs_tool"):

@@ -2,7 +2,8 @@
 import os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KX = os.path.expanduser("~/manim-test/webplayer/vendor/package/dist")
+# KaTeX: the copy kept in the repository (vendor/katex), so the player builds on any machine
+KX = os.environ.get("KATEX_DIST") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "katex")
 
 
 def main(out):

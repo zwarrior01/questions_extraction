@@ -9,9 +9,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # ex
 PROJ = os.path.expanduser("~/projects/questions_extraction")                  # .env lives in the main checkout
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, REPO)
-from dotenv import load_dotenv                                                # noqa: E402
-load_dotenv(os.path.join(PROJ, ".env"))
-load_dotenv(os.path.join(PROJ, "backend", ".env"))
+try:                                          # keys for the API mode and the database; the Codex mode needs neither
+    from dotenv import load_dotenv            # noqa: E402
+    load_dotenv(os.path.join(PROJ, ".env"))
+    load_dotenv(os.path.join(PROJ, "backend", ".env"))
+    load_dotenv(os.path.join(REPO, ".env"))
+except ImportError:
+    pass
 
 MODEL = os.environ.get("QF_MODEL", "gpt-5.6-luna")
 

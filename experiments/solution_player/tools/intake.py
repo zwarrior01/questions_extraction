@@ -66,6 +66,8 @@ OPTION_TYPES = {"mcq", "statements", "assertion_reason", "match"}
 DB_TYPE = {"mcq": "mcq", "statements": "mcq", "assertion_reason": "mcq", "match": "mtf", "true_false": "tof", "open": "theory"}
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 SHORT = re.compile(r"^[A-Z]{4}_Q\d{3}$")
+# INTAKE_GENERATED=1: the rows come from the question factory (experiments/question_factory): marked AI-generated
+GENERATED = os.environ.get("INTAKE_GENERATED") == "1"
 
 
 # ---------------------------------------------------------------- the sheet (CSV)
@@ -599,10 +601,10 @@ def db_row(r, spec):
         "subtopic_id": r["subtopic_id"], "batch": r["batch"], "media_url": r["image_url"] or None,
         **({"figure_spec": figure_of(r)} if r["figure"] else {}),   # only when there is one: loads work before the migration
         **({"difficulty_level": int(r["difficulty"])} if r["difficulty"] else {}),
-        "is_ai_generated": False, "explanation": None, "verified": True,
+        "is_ai_generated": GENERATED, "explanation": None, "verified": True,
         "verification_data": {"status": "passed", "history": [], "remarks": f"Loaded by intake.py from {r['key']}; the explanation is the "
                               f"published solution in question_solutions ({r['solution_id']})." + (" Official key." if pyq else "")},
-        "sources": [{"type": "pyq" if pyq else "blueprint", "title": r["notes"][:200], "source_key": r["key"]}]}
+        "sources": [{"type": "pyq" if pyq else ("generated" if GENERATED else "blueprint"), "title": r["notes"][:200], "source_key": r["key"]}]}
 
 
 def cmd_load(path, dry=False):
