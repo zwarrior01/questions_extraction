@@ -182,6 +182,51 @@
 
     });
 
+    /* ======================================================================
+       rotating_rod: A rod spinning in a horizontal plane about an axis through its centre (or one end)
+       brief: experiments/figkit/briefs/rotating_rod.json
+       ====================================================================== */
+    D.register('rotating_rod', {
+        title: "A rod spinning in a horizontal plane about an axis through its centre (or one end)",
+        use_when: "A rotating rod is stretched by the inward (centripetal) pull it needs: the tension is largest at the axis and zero at the free ends; a small element at distance r, thickness dr. JEE-level: extension of a rotating rod (Solids + circular motion).",
+        params: {
+            L: {"type": "number", "required": true, "min": 0.01, "desc": "length of the rod, m"},
+            axis: {"type": "string", "enum": ["centre", "end"], "desc": "where the axis is (default centre)"},
+            omega: {"type": "number", "min": 0, "desc": "angular speed, rad/s (shown when given)"},
+            m: {"type": "number", "min": 0, "desc": "mass of the rod, kg (shown when given)"},
+            element: {"type": "boolean", "desc": "draw the element at r with dr (default true)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "rod, axis, omega, element, r, stretch",
+        example: {"L": 1.2, "axis": "centre", "omega": 100, "m": 3},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 460, H = 400, len = clamp(p.L * 250, 170, 310), left = (W - len) / 2, right = left + len, y = 210;
+            const ax = p.axis === 'end' ? left : W / 2, e = ax + 0.65 * (right - ax), dr = 22;
+            let body = tx(W / 2, 30, 'view from above', { size: 19, anchor: 'middle', color: 'pencil' });
+            body += part(id, 'rod', bar(left, y, right, y, 18))
+                + part(id, 'axis', ball(ax, y, 7, 'var(--paper)') + ball(ax, y, 2.5, 'var(--ink)')
+                    + tx(ax, y + 40, 'axis', { anchor: 'middle', size: 18 }));
+            if (p.omega !== 0) {
+                const pts = Array.from({ length: 41 }, (_, i) => { const a = deg(35 + 280 * i / 40); return [ax + 54 * Math.cos(a), y - 54 * Math.sin(a)]; });
+                body += part(id, 'omega', `<path d="M${pts.map(q => q.map(v => num(v, 2)).join(',')).join(' L')}" style="fill:none;stroke:${cvar('ink')}" stroke-width="2.6" marker-end="url(#${id}-ink)"/>`);
+                if (p.m !== 0) body += part(id, 'stretch', arr(id, right - 12, y, right + 30, y, 'v', 2.8)
+                    + (p.axis === 'end' ? '' : arr(id, left + 12, y, left - 30, y, 'v', 2.8)));
+            }
+            body += part(id, 'omega', tx(clamp(ax, 140, 310), 111, giv(p, 'ω', p.omega, 'rad/s'), { anchor: 'middle', size: 20 }));
+            if (p.element !== false) {
+                body += part(id, 'element', box(e - dr / 2, y - 12, dr, 24, 'var(--sticky, #FFF4B8)')
+                    + dimension(id, e - dr / 2, 166, e + dr / 2, 166, 'dr', { off: -18, size: 20 }));
+                body += part(id, 'r', dimension(id, ax, 290, e, 290, 'r', { off: 21, size: 21 })
+                    + ln(ax, 264, ax, 294, 'pencil', 1, true) + ln(e, y + 17, e, 294, 'pencil', 1, true));
+            }
+            body += part(id, 'rod', dimension(id, left, 348, right, 348, giv(p, 'L', p.L, 'm'), { off: 20, size: 20 }));
+            if (p.m != null) body += tx(W - 22, 70, giv(p, 'm', p.m, 'kg'), { anchor: 'end', size: 19 });
+            return figure(id, W, H, body, label, key([['rod', 'rotating rod'], ['axis', 'rotation axis normal to the page'], ['omega', 'angular speed'], ['element', 'small material element'], ['r', 'distance from the axis'], ['stretch', 'outward displacement of the free ends']]));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
