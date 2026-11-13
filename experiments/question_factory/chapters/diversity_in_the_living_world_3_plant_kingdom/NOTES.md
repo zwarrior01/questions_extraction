@@ -33,3 +33,9 @@
 ## Handoff
 
 No git, blind pack, chapter render, or export commands have been run. The launching program owns these later steps. No authoring work remains within steps 1–6. Blind solving, rendering/export and reviewer promotion are the subsequent handoff steps.
+
+## Realism fixes — 2026-11-14
+
+- Rewrote A1.3, C2.1, D4.3 and F1.3 using the supplied exam profile and reference questions, preserving their variants, skills, nature and difficulty. Replaced weak distractors with gamete-trait comparisons, prothallus generation/independence alternatives, vessel/ovule combinations and an ancestry-versus-resemblance grouping. Updated keys, explanations, distractor reasons and worked solutions consistently.
+- Required level checks passed: A1, C2, D4 and F1 each **3 of 3 pass**. Finalize: **57 items; 0 fail after shuffling**.
+- No disputes, unresolved issues or further authoring work for these fixes. No git, blind pack, render or export commands were run.
