@@ -15,6 +15,7 @@ waiting in figures-lab.js). Then, with --commit, in this order:
 Needs the database: run it where the repository's .env has the Supabase keys (the owner's machine or the VPS).
 """
 import csv
+import glob
 import json
 import os
 import subprocess
@@ -60,8 +61,13 @@ def main(slug, batch, prefix, commit):
     prints = load(os.path.join(out, "fingerprints.json"), {})
     bank = {b["id"]: b for b in load(f"{d}/bank.json")}
     lab = lab_tools()
+    # a question already loaded (by any earlier batch: the first set, before more sets were added) is never loaded again
+    loaded = {s["key"].rsplit(":", 1)[-1] for f in glob.glob(os.path.join(SP, "intake", "*.csv"))
+              for s in csv.DictReader(open(f, newline="", encoding="utf-8")) if s.get("status") == "loaded" and s.get("key", "").startswith("csv:")}
     keep, held = [], []
     for r in rows:
+        if r["id"] in loaded:
+            continue
         v = (r.get("verdict") or "").strip().lower()
         if v != "ok":
             held.append((r["id"], v or "no verdict", (r.get("feedback") or "")[:120]))
@@ -80,7 +86,7 @@ def main(slug, batch, prefix, commit):
             held.append((r["id"], "solution does not build", "; ".join(P)[:120]))
             continue
         keep.append(r)
-    print(f"{len(keep)} rows to load, {len(held)} held back")
+    print(f"{len(keep)} rows to load, {len(held)} held back" + (f", {sum(1 for r in rows if r['id'] in loaded)} already loaded" if loaded else ""))
     for h in held:
         print(f"  held: {h[0]}  [{h[1]}]  {h[2]}")
     # the bank's format: Unicode maths becomes LaTeX between $...$ (tools/latex.py checks every string with KaTeX and a round trip)

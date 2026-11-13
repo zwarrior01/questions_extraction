@@ -20,7 +20,9 @@ folder with no keys, and fixes; Gemini 3.8 Flash (`agy`, the Google AI Pro plan)
 and its figure, writing `export/questions.verified.csv`. Each step is committed and pushed to the chapter's branch; the
 run lives in its own worktree (`~/projects/qf_runs/<slug>`), logs in `~/projects/qf_runs/logs/<slug>/`, and ends with
 `chapters/<slug>/AUTO_REPORT.md`. Run it again to resume. `./qf.sh auto <slug> --next` says what it would do next;
-`./qf.sh auto usage` shows both plans' 5-hour and weekly allowances (it waits above 85 % of a 5-hour one and stops above
+`./qf.sh auto <slug> --sets N` gives every variant N questions: sets 2..N reuse the chapter's map (no new web search or
+map), and only the new questions are blind-solved, reviewed and, at load, inserted (a question already loaded is never
+loaded again). `./qf.sh auto usage` shows both plans' 5-hour and weekly allowances (it waits above 85 % of a 5-hour one and stops above
 90 % of a weekly one). Long runs: `nohup ./qf.sh auto <slug> > /dev/null 2>&1 &`.
 No API is ever billed: API keys are removed from both tools' environment and Codex is held to the ChatGPT login.
 A question Codex leaves unchanged against a reviewer's or the blind solver's point is a "dispute" for Claude and the

@@ -80,7 +80,7 @@ def main(slug):
 REVIEW = """# Review pack: {subject}, {chapter} ({n} questions)
 
 Paste this whole file into a NEW ChatGPT chat, then upload `questions.csv` and the images in `figs/` (each image is
-named after the question's `variant` column; `figure_png` names it).
+named after the question's `tag` column; `figure_png` names it).
 
 ## Your job
 You are a senior {subject} teacher checking practice MCQs before students see them. For EVERY row of

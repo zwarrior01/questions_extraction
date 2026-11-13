@@ -7,8 +7,9 @@ Read CODEX_FACTORY.md first. Run through ./qf.sh (it sets up the Python environm
   ./qf.sh status <slug>                  what is done, and the next command
   ./qf.sh prompt map <slug>              -> prompts/map.md        you write chapters/<slug>/pattern_tree.json
   ./qf.sh check map <slug>               coverage and consistency of the pattern map
-  ./qf.sh prompt level <slug> <level>    -> prompts/level_<L>.md  you write chapters/<slug>/drafts/<L>.json
-  ./qf.sh check level <slug> <L|all>     every question checked (numericals solved by code, figures, solutions)
+  ./qf.sh prompt level <slug> <level> [--set k]   -> prompts/level_<L>.md  you write chapters/<slug>/drafts/<L>.json
+                                         (set k > 1: one more question per variant in drafts/<L>-s<k>.json, unlike earlier sets)
+  ./qf.sh check level <slug> <L|all> [--set k]    every question checked (numericals solved by code, figures, solutions)
   ./qf.sh tool <name>                    one figure tool's documentation (params, parts, example)
   ./qf.sh figures <slug>                 questions waiting for a drawing no tool makes yet
   ./qf.sh finalize <slug>                options shuffled, bank.json
@@ -53,6 +54,53 @@ def tree_levels(tree):
     return [(m, lv) for m in tree["models"] for lv in m["levels"]]
 
 
+# ---------------------------------------------------------------- sets: more questions for the same pattern map
+# Set 1 is a chapter's first question per variant (files <L>.json, ids <slug>-<variant>). Each later set k adds one
+# more question per variant (files <L>-s<k>.json, tag and id <variant>-s<k>), checked, solved and reviewed the same way.
+def setname(L, k):
+    return L if k == 1 else f"{L}-s{k}"
+
+
+def tag(variant, k):
+    return variant if k == 1 else f"{variant}-s{k}"
+
+
+def sets_of(d):
+    ks = {1}
+    for f in glob.glob(f"{d}/items/*-s*.json") + glob.glob(f"{d}/drafts/*-s*.json"):
+        m = re.search(r"-s(\d+)\.json$", f)
+        if m:
+            ks.add(int(m.group(1)))
+    return sorted(ks)
+
+
+def earlier(d, L, k):
+    """{variant: [questions of sets before k]}: what a new set must not repeat"""
+    out = {}
+    for j in range(1, k):
+        for r in (load(f"{d}/items/{setname(L, j)}.json") or {}).get("items", []):
+            if r.get("item"):
+                out.setdefault(r["variant"], []).append(r["item"])
+    return out
+
+
+def repeats(it, before):
+    """problems when a new set's question is too close to an earlier one of its variant"""
+    import difflib
+    P = []
+    q = re.sub(r"\s+", " ", (it.get("question") or "").lower())
+    nums = sorted(re.findall(r"\d+(?:\.\d+)?", q))
+    for old in before:
+        o = re.sub(r"\s+", " ", (old.get("question") or "").lower())
+        if difflib.SequenceMatcher(None, q, o).ratio() > 0.75:
+            P.append("too close to an earlier set's question of this variant: write a different situation, not a reworded copy")
+            break
+        if len(nums) >= 2 and nums == sorted(re.findall(r"\d+(?:\.\d+)?", o)):
+            P.append("uses the same numbers as an earlier set's question of this variant: choose a different situation and numbers")
+            break
+    return P
+
+
 # ---------------------------------------------------------------- where a chapter is
 def stage(slug):
     d = os.path.join(HERE, "chapters", slug)
@@ -70,6 +118,16 @@ def stage(slug):
                 s["levels"] += 1
                 s["levels_pass"] += all(r.get("item") and not r["problems"] for r in it["items"])
                 s["figs_waiting"] += sum(1 for r in it["items"] if (r.get("item") or {}).get("figure_request") and not (r.get("item") or {}).get("figure"))
+        for k in sets_of(d)[1:]:
+            n = p = fw = 0
+            for L in levels:
+                it = load(f"{d}/items/{setname(L, k)}.json")
+                if it:
+                    n += 1
+                    p += all(r.get("item") and not r["problems"] for r in it["items"])
+                    fw += sum(1 for r in it["items"] if (r.get("item") or {}).get("figure_request") and not (r.get("item") or {}).get("figure"))
+            s["figs_waiting"] += fw
+            s.setdefault("sets", {})[k] = {"levels": n, "levels_pass": p, "figs_waiting": fw}
     if s["bank"]:
         b = load(f"{d}/bank.json")
         s["blind"] = sum(1 for x in b if (x.get("blind") or {}).get("agrees"))
@@ -169,7 +227,7 @@ def subject_tools(subject):
     return [t for t in out if t["tool"] not in ("kit_demo", "lab_setup", "portrait")]
 
 
-def cmd_prompt_level(slug, L):
+def cmd_prompt_level(slug, L, k=1):
     import generate
     d = chapter_dir(slug)
     tree, ch = load(f"{d}/pattern_tree.json"), load(f"{d}/chapter.json")
@@ -178,48 +236,65 @@ def cmd_prompt_level(slug, L):
     tools = subject_tools(ch["subject"])
     compact = [{"tool": t["tool"], "title": t["title"]} for t in tools]
     user = generate.level_input(lv, m, ch, compact)
-    text = ["# Write the questions of one level", "",
-            f"You are the writer described below. WRITE `experiments/question_factory/chapters/{slug}/drafts/{L}.json` as "
-            "{\"items\": [...]} (one item per variant), then run `./qf.sh check level " + slug + " " + L + "` and fix every problem "
+    name, opt = setname(L, k), ("" if k == 1 else f" --set {k}")
+    text = ["# Write the questions of one level" + ("" if k == 1 else f" (set {k})"), "",
+            f"You are the writer described below. WRITE `experiments/question_factory/chapters/{slug}/drafts/{name}.json` as "
+            "{\"items\": [...]} (one item per variant), then run `./qf.sh check level " + slug + " " + L + opt + "` and fix every problem "
             "it lists, until the level passes. Figure tools: the list below gives names and titles only; read a tool's "
             "params with `./qf.sh tool <name>` before you use it. Write numbers in Unicode, never compute an answer in your head: "
             "a numerical's plan is solved by the program.", "", "## Instructions", "", generate.SYSTEM, "",
             "# The plan format (numerical questions)", "", generate.PLAN_FORMAT, "", "## This level", "", user]
+    if k > 1:
+        before = earlier(d, L, k)
+        text += ["", f"## Set {k}: questions already written for these variants", "",
+                 "Each variant below already has the questions listed. Write ONE NEW question per variant, of the same form, "
+                 "difficulty and role, that a student who solved the earlier ones still learns from: a different situation "
+                 "(objects, context, what is given and what is asked within the variant's form), different numbers, and "
+                 "wrong options built from different mistakes where the variant allows. Never reword an earlier question.", "",
+                 json.dumps({v: [{"question": it["question"], "options": it["options"]} for it in its] for v, its in before.items()},
+                            ensure_ascii=False, indent=1)]
     os.makedirs(f"{d}/prompts", exist_ok=True)
-    open(f"{d}/prompts/level_{L}.md", "w").write("\n".join(text))
-    print(f"wrote chapters/{slug}/prompts/level_{L}.md ({len(''.join(text)) // 1000} k characters)")
+    open(f"{d}/prompts/level_{name}.md", "w").write("\n".join(text))
+    print(f"wrote chapters/{slug}/prompts/level_{name}.md ({len(''.join(text)) // 1000} k characters)")
 
 
-def cmd_check_level(slug, which):
+def cmd_check_level(slug, which, k=None):
+    """k None: set 1 for one level; every set present for "all". New sets are also checked against earlier ones."""
     import generate
     d = chapter_dir(slug)
     tree = load(f"{d}/pattern_tree.json")
     levels = [lv for _, lv in tree_levels(tree)] if which == "all" else [lv for _, lv in tree_levels(tree) if lv["code"] == which]
+    ks = [k] if k else (sets_of(d) if which == "all" else [1])
     bad = 0
-    for lv in levels:
-        dr = load(f"{d}/drafts/{lv['code']}.json")
-        if not dr:
-            if which != "all":
-                die(f"no drafts/{lv['code']}.json")
-            continue
-        want = [v["code"] for v in lv["variants"]]
-        items = {it.get("variant"): it for it in dr.get("items", []) if isinstance(it, dict)}
-        verdict = generate.figures({k: items[k] for k in want if k in items})
-        rows = []
-        for v in want:
-            it = items.get(v)
-            if not it:
-                rows.append({"variant": v, "item": None, "problems": ["no item for this variant"], "solved": None, "round": None})
+    for kk in ks:
+        for lv in levels:
+            name = setname(lv["code"], kk)
+            dr = load(f"{d}/drafts/{name}.json")
+            if not dr:
+                if which != "all":
+                    die(f"no drafts/{name}.json")
                 continue
-            P, solved = generate.check_item(it, v, verdict)
-            rows.append({"variant": v, "item": it, "problems": P, "solved": solved, "round": "codex"})
-        model = next(m["code"] for m, l in tree_levels(tree) if l["code"] == lv["code"])
-        dump(f"{d}/items/{lv['code']}.json", {"level": lv["code"], "model": model, "items": rows, "usage": []})
-        for r in rows:
-            if r["problems"]:
-                bad += 1
-                print(f"{r['variant']}: " + "; ".join(r["problems"]))
-        print(f"{lv['code']}: {sum(1 for r in rows if not r['problems'])} of {len(rows)} pass")
+            want = [v["code"] for v in lv["variants"]]
+            items = {it.get("variant"): it for it in dr.get("items", []) if isinstance(it, dict)}
+            verdict = generate.figures({x: items[x] for x in want if x in items})
+            before = earlier(d, lv["code"], kk) if kk > 1 else {}
+            rows = []
+            for v in want:
+                it = items.get(v)
+                if not it:
+                    rows.append({"variant": v, "set": kk, "tag": tag(v, kk), "item": None, "problems": ["no item for this variant"],
+                                 "solved": None, "round": None})
+                    continue
+                P, solved = generate.check_item(it, v, verdict)
+                P += repeats(it, before.get(v, []))
+                rows.append({"variant": v, "set": kk, "tag": tag(v, kk), "item": it, "problems": P, "solved": solved, "round": "codex"})
+            model = next(m["code"] for m, l in tree_levels(tree) if l["code"] == lv["code"])
+            dump(f"{d}/items/{name}.json", {"level": lv["code"], "set": kk, "model": model, "items": rows, "usage": []})
+            for r in rows:
+                if r["problems"]:
+                    bad += 1
+                    print(f"{r['tag']}: " + "; ".join(r["problems"]))
+            print(f"{name}: {sum(1 for r in rows if not r['problems'])} of {len(rows)} pass")
     sys.exit(1 if bad else 0)
 
 
@@ -237,7 +312,7 @@ def cmd_figures(slug):
             it = r.get("item") or {}
             if it.get("figure_request") and not it.get("figure"):
                 n += 1
-                print(f"{r['variant']}: {it['figure_request']}")
+                print(f"{r.get('tag', r['variant'])}: {it['figure_request']}")
     print(f"{n} questions wait for a drawing." + ("" if not n else """
 For each: if a tool (./qf.sh tool list) can draw it faithfully, put {"fig", "params"} in the item's "figure" in its
 drafts file (and drop "needs_tool"), then ./qf.sh check level. If none can, make the tool with figkit
@@ -304,7 +379,7 @@ def cmd_blind_check(slug):
             rep = R.report()
             if not rep["ok"]:
                 b["blind"] = {"kind": "plan", "ok": False, "why": "; ".join(e["code"] + ": " + e["message"] for e in rep["errors"])[:600], "plan": plan}
-                print(f"{b['variant']}: blind plan does not solve: {b['blind']['why'][:200]}")
+                print(f"{b.get('tag', b['variant'])}: blind plan does not solve: {b['blind']['why'][:200]}")
                 dis += 1
                 continue
             pick = "abcd".index(R.model["chosen"]) + 1 if R.model.get("chosen") else None
@@ -318,7 +393,7 @@ def cmd_blind_check(slug):
             agree += 1
         else:
             dis += 1
-            print(f"{b['variant']}: DISAGREES" + (f" (doubt: {a.get('doubt')})" if a.get("doubt") else ""))
+            print(f"{b.get('tag', b['variant'])}: DISAGREES" + (f" (doubt: {a.get('doubt')})" if a.get("doubt") else ""))
     dump(f"{d}/bank.json", bank)
     print(f"{agree} agree, {dis} disagree, {miss} not answered")
     sys.exit(1 if dis or miss else 0)
@@ -338,7 +413,7 @@ def cmd_render(slug):
         for r in load(f)["items"]:
             it = r.get("item") or {}
             if isinstance(it.get("figure"), dict) and it["figure"].get("fig"):
-                jobs.append((r["variant"], {"fig": it["figure"]["fig"], "params": it["figure"].get("params", {})}))
+                jobs.append((r.get("tag", r["variant"]), {"fig": it["figure"]["fig"], "params": it["figure"].get("params", {})}))
 
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
@@ -390,11 +465,11 @@ if __name__ == "__main__":
     elif c == "prompt" and a[1] == "map":
         cmd_prompt_map(a[2])
     elif c == "prompt" and a[1] == "level":
-        cmd_prompt_level(a[2], a[3])
+        cmd_prompt_level(a[2], a[3], int(opt("--set") or 1))
     elif c == "check" and a[1] == "map":
         cmd_check_map(a[2])
     elif c == "check" and a[1] == "level":
-        cmd_check_level(a[2], a[3] if len(a) > 3 else "all")
+        cmd_check_level(a[2], a[3] if len(a) > 3 and not a[3].startswith("--") else "all", int(opt("--set")) if opt("--set") else None)
     elif c == "tool":
         cmd_tool(a[1])
     elif c == "figures":
