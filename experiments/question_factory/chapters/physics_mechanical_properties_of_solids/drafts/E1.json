@@ -1,0 +1,262 @@
+{
+  "items": [
+    {
+      "variant": "E1.1",
+      "question": "A light wire is stretched slowly from its natural length. When the extension reaches 0.80 mm, the tensile force is 120 N. The wire obeys Hooke’s law throughout. What elastic potential energy is stored?",
+      "options": [
+        "0.096 J",
+        "0.024 J",
+        "48 J",
+        "0.048 J"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "The force rises linearly from zero, so the work is the triangular area under the force–extension graph.",
+        "$U = \\frac{F x}{2}$",
+        "stored energy = 0.048 J."
+      ],
+      "distractors": {
+        "1": "This applies the final force over the entire extension instead of the increasing force.",
+        "2": "The triangular-area half factor has been applied twice.",
+        "3": "This treats the extension in millimetres as though it were in metres."
+      },
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E1.1",
+        "subject": "physics",
+        "question": "A light wire is stretched slowly from its natural length. When the extension reaches 0.80 mm, the tensile force is 120 N. The wire obeys Hooke’s law throughout. What elastic potential energy is stored?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "x",
+            "symbol": "x",
+            "value": "0.8",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.80 mm"
+          },
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "120",
+            "unit": "N",
+            "role": "given",
+            "quote": "120 N"
+          },
+          {
+            "id": "U",
+            "symbol": "U",
+            "unit": "J",
+            "role": "find",
+            "quote": "What elastic potential energy is stored?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "U",
+            "equation": "U=F*x/2",
+            "law": "elastic work"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.096",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "0.024",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "48",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "0.048",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "U"
+      },
+      "solution": {
+        "title": "Stored energy from final load and extension",
+        "ask": "Find the stored energy.",
+        "plan": "The force rises linearly from zero, so the work is the triangular area under the force–extension graph.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "The force rises linearly from zero, so the work is the triangular area under the force–extension graph."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$U = \\frac{F x}{2}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "stored energy = 0.048 J."
+            ]
+          }
+        ],
+        "mistake": "Using final force through whole extension.",
+        "remember": "For gradual linear stretching, stored energy is half the final force times extension."
+      }
+    },
+    {
+      "variant": "E1.2",
+      "question": "A steel wire of natural length 1.5 m and cross-sectional area 0.50 mm² has Young’s modulus 2.0 × 10¹¹ Pa. It is stretched slowly from an extension of 0.30 mm to an extension of 0.90 mm, entirely within the linear elastic range. What additional work is done on the wire?",
+      "options": [
+        "0.027 J",
+        "0.048 J",
+        "0.024 J",
+        "0.012 J"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Subtract the initial stored energy from the final stored energy.",
+        "$U = \\frac{A Y \\left(- x_1^{2} + x_2^{2}\\right)}{2 L}$",
+        "additional work = 0.024 J."
+      ],
+      "distractors": {
+        "1": "This includes energy already stored before the second stage.",
+        "2": "This omits the half factor in elastic energy.",
+        "4": "This treats the second stage as stretching from the natural length by only the extension increment."
+      },
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E1.2",
+        "subject": "physics",
+        "question": "A steel wire of natural length 1.5 m and cross-sectional area 0.50 mm² has Young’s modulus 2.0 × 10¹¹ Pa. It is stretched slowly from an extension of 0.30 mm to an extension of 0.90 mm, entirely within the linear elastic range. What additional work is done on the wire?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "1.5",
+            "unit": "m",
+            "role": "given",
+            "quote": "1.5 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "0.5",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "0.50 mm²"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "x1",
+            "symbol": "x1",
+            "value": "0.3",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.30 mm"
+          },
+          {
+            "id": "x2",
+            "symbol": "x2",
+            "value": "0.9",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.90 mm"
+          },
+          {
+            "id": "U",
+            "symbol": "U",
+            "unit": "J",
+            "role": "find",
+            "quote": "What additional work is done on the wire?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "U",
+            "equation": "U=Y*A*(x2^2-x1^2)/(2*L)",
+            "law": "change in elastic energy"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.027",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "0.048",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "0.024",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "0.012",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "U"
+      },
+      "solution": {
+        "title": "Energy added between two nonzero extensions",
+        "ask": "Find the additional work.",
+        "plan": "Subtract the initial stored energy from the final stored energy.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Subtract the initial stored energy from the final stored energy."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$U = \\frac{A Y \\left(- x_1^{2} + x_2^{2}\\right)}{2 L}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "additional work = 0.024 J."
+            ]
+          }
+        ],
+        "mistake": "Squaring the difference of extensions.",
+        "remember": "A change of squared extension is not the square of a change in extension."
+      }
+    }
+  ]
+}

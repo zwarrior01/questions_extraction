@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "variant": "A2.1",
+      "question": "Match each loading situation to the corresponding response.\nP: A straight rod pulled axially. Q: Opposite faces of a slab acted on by tangential forces. R: A sphere surrounded by a liquid under increased pressure. S: A wire becoming thinner as it lengthens.\n1: Volume strain. 2: Lateral strain. 3: Longitudinal strain. 4: Shearing strain.",
+      "options": [
+        "P-3, Q-4, R-1, S-2",
+        "P-4, Q-3, R-1, S-2",
+        "P-3, Q-1, R-4, S-2",
+        "P-3, Q-4, R-2, S-1"
+      ],
+      "answer": 1,
+      "nature": "match",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Axial loading changes length; tangential loading shears opposite faces.",
+        "All-round pressure changes volume; thinning is lateral strain. The matching is P-3, Q-4, R-1, S-2."
+      ],
+      "distractors": {
+        "2": "Axial and tangential loading have been interchanged.",
+        "3": "All-round compression and shear have been interchanged.",
+        "4": "Volume strain and lateral strain are different fractional changes."
+      },
+      "chunk_ids": [
+        "e3ad2de2-5ffc-44d5-924e-5203124ad6b7",
+        "d4e12923-41b5-4d1b-be84-8a865d4b1cd5",
+        "1467881c-ce2b-4312-8938-f807c97010a2",
+        "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Match normal, tangential and hydraulic loading to strains",
+        "ask": "Determine the requested quantity or correct description.",
+        "plan": "Identify which dimension changes in each situation.",
+        "steps": [
+          {
+            "title": "Follow the force directions",
+            "lines": [
+              "Axial loading changes length; tangential loading shears opposite faces."
+            ]
+          },
+          {
+            "title": "Identify the other changes",
+            "lines": [
+              "All-round pressure changes volume; thinning is lateral strain. The matching is P-3, Q-4, R-1, S-2."
+            ]
+          }
+        ],
+        "mistake": "Using the wrong modulus.",
+        "remember": "The type of deformation determines the relevant elastic constant."
+      }
+    },
+    {
+      "variant": "A2.2",
+      "question": "A wire initially 1.8 m long extends by 0.54 mm under a small tensile load. What is its longitudinal strain?",
+      "options": [
+        "1.5 × 10⁻⁴",
+        "3 × 10⁻⁴",
+        "0.003",
+        "0.3"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "Divide the extension by the original length, using consistent units.",
+        "$\\epsilon = \\frac{x}{L}$",
+        "longitudinal strain = 3 × 10⁻⁴."
+      ],
+      "distractors": {
+        "1": "The original wire length is counted twice.",
+        "3": "A length-conversion error leaves the strain ten times too large.",
+        "4": "Treating the extension in millimetres as metres makes the strain a thousand times too large."
+      },
+      "chunk_ids": [
+        "e3ad2de2-5ffc-44d5-924e-5203124ad6b7"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.2",
+        "subject": "physics",
+        "question": "A wire initially 1.8 m long extends by 0.54 mm under a small tensile load. What is its longitudinal strain?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "1.8",
+            "unit": "m",
+            "role": "given",
+            "quote": "1.8 m"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "value": "0.54",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.54 mm"
+          },
+          {
+            "id": "e",
+            "symbol": "e",
+            "unit": "",
+            "role": "find",
+            "quote": "What is its longitudinal strain?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "e",
+            "equation": "e=x/L",
+            "law": "longitudinal strain"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.00015",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.0003",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "0.003",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.3",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "e"
+      },
+      "solution": {
+        "title": "Longitudinal strain from measured extension with mixed units",
+        "ask": "Find the longitudinal strain.",
+        "plan": "Divide the extension by the original length, using consistent units.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Divide the extension by the original length, using consistent units."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$\\epsilon = \\frac{x}{L}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "longitudinal strain = 3 × 10⁻⁴."
+            ]
+          }
+        ],
+        "mistake": "Using final length in the denominator.",
+        "remember": "Longitudinal strain is dimensionless."
+      }
+    }
+  ]
+}

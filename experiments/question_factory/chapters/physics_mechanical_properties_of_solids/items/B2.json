@@ -1,0 +1,452 @@
+{
+ "level": "B2",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B2.1",
+   "item": {
+    "variant": "B2.1",
+    "question": "Two wires P and Q are made from the same material and remain linearly elastic. Q has 3 times the length and 2 times the diameter of P. The tensile force on Q is 2 times that on P. What is the ratio of the extension of Q to that of P?",
+    "options": [
+     "0.375",
+     "1.5",
+     "3",
+     "0.167"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Use extension proportional to force times length divided by diameter squared.",
+     "Let r denote the requested ratio.",
+     "$r = \\frac{f l}{d^{2}}$",
+     "extension ratio Q/P = 1.5."
+    ],
+    "distractors": {
+     "1": "A larger force produces more extension, not less.",
+     "3": "Using diameter rather than its square overestimates the ratio.",
+     "4": "Making extension inversely proportional to length reverses its dependence."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.1",
+     "subject": "physics",
+     "question": "Two wires P and Q are made from the same material and remain linearly elastic. Q has 3 times the length and 2 times the diameter of P. The tensile force on Q is 2 times that on P. What is the ratio of the extension of Q to that of P?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "l",
+       "symbol": "l",
+       "value": "3",
+       "unit": "",
+       "role": "given",
+       "quote": "3 times the length"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "value": "2",
+       "unit": "",
+       "role": "given",
+       "quote": "2 times the diameter"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "value": "2",
+       "unit": "",
+       "role": "given",
+       "quote": "2 times that on P"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the ratio of the extension of Q to that of P?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "r",
+       "equation": "r=f*l/d^2",
+       "law": "extension scaling"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.375",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.5",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "3",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.167",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "r"
+    },
+    "solution": {
+     "title": "Extension ratio with force, length and diameter changed",
+     "ask": "Find the extension ratio Q/P.",
+     "plan": "Use extension proportional to force times length divided by diameter squared.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "Use extension proportional to force times length divided by diameter squared.",
+        "Let r denote the requested ratio."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$r = \\frac{f l}{d^{2}}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "extension ratio Q/P = 1.5."
+       ]
+      }
+     ],
+     "mistake": "Treating diameter as area.",
+     "remember": "For a circular wire, area is proportional to diameter squared."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 1.5,
+      "unit": "",
+      "tex": "1.5",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'extension scaling' (r=f*l/d^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.2",
+   "item": {
+    "variant": "B2.2",
+    "question": "Two uniform wires P and Q have the same material and the same volume before loading. The cross-sectional area of Q is 2.5 times that of P. They are stretched by the same small amount. What is the ratio of the force on Q to that on P?",
+    "options": [
+     "6.25",
+     "2.5",
+     "0.16",
+     "0.4"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Equal volume makes length inversely proportional to area; stiffness YA/L therefore grows as area squared.",
+     "Let r denote the requested ratio.",
+     "$r = a^{2}$",
+     "force ratio Q/P = 6.25."
+    ],
+    "distractors": {
+     "2": "This keeps the original lengths equal instead of keeping volumes equal.",
+     "3": "This inverts the requested force ratio.",
+     "4": "This both inverts the ratio and misses the length change."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.2",
+     "subject": "physics",
+     "question": "Two uniform wires P and Q have the same material and the same volume before loading. The cross-sectional area of Q is 2.5 times that of P. They are stretched by the same small amount. What is the ratio of the force on Q to that on P?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "a",
+       "symbol": "a",
+       "value": "2.5",
+       "unit": "",
+       "role": "given",
+       "quote": "2.5 times"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the ratio of the force on Q to that on P?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "r",
+       "equation": "r=a^2",
+       "law": "fixed volume wire stiffness"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "6.25",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "2.5",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.16",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.4",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "r"
+    },
+    "solution": {
+     "title": "Equal material volume: force ratio for equal extension",
+     "ask": "Find the force ratio Q/P.",
+     "plan": "Equal volume makes length inversely proportional to area; stiffness YA/L therefore grows as area squared.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "Equal volume makes length inversely proportional to area; stiffness YA/L therefore grows as area squared.",
+        "Let r denote the requested ratio."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$r = a^{2}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "force ratio Q/P = 6.25."
+       ]
+      }
+     ],
+     "mistake": "Holding length fixed when volume is fixed.",
+     "remember": "At fixed volume, wire stiffness is proportional to area squared."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 6.25,
+      "unit": "",
+      "tex": "6.25",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'fixed volume wire stiffness' (r=a^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B2.3",
+   "item": {
+    "variant": "B2.3",
+    "question": "Two light uniform wires P and Q stretch equally under the same axial tensile load. Their original lengths are 1.2 m and 0.90 m, and their cross-sectional areas are 1.5 mm² and 2.4 mm², respectively. Both remain linearly elastic. What is the ratio Y_P/Y_Q of their Young’s moduli?",
+    "options": [
+     "0.469",
+     "1.33",
+     "1.6",
+     "2.13"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Set FL/(AY) equal for the two wires and cancel their common force.",
+     "Let r denote the requested ratio.",
+     "$r = \\frac{A_2 L_1}{A_1 L_2}$",
+     "modulus ratio Y_P/Y_Q = 2.13."
+    ],
+    "distractors": {
+     "1": "The requested modulus ratio has been inverted.",
+     "2": "Ignoring the unequal areas loses the area factor.",
+     "3": "Ignoring the unequal lengths loses the length factor."
+    },
+    "chunk_ids": [
+     "838f1479-db82-4fa2-856e-a1c280781587"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.3",
+     "subject": "physics",
+     "question": "Two light uniform wires P and Q stretch equally under the same axial tensile load. Their original lengths are 1.2 m and 0.90 m, and their cross-sectional areas are 1.5 mm² and 2.4 mm², respectively. Both remain linearly elastic. What is the ratio Y_P/Y_Q of their Young’s moduli?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L1",
+       "symbol": "L1",
+       "value": "1.2",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.2 m"
+      },
+      {
+       "id": "L2",
+       "symbol": "L2",
+       "value": "0.9",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.90 m"
+      },
+      {
+       "id": "A1",
+       "symbol": "A1",
+       "value": "1.5",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "1.5 mm²"
+      },
+      {
+       "id": "A2",
+       "symbol": "A2",
+       "value": "2.4",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "2.4 mm²"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the ratio Y_P/Y_Q of their Young’s moduli?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "r",
+       "equation": "r=L1*A2/(L2*A1)",
+       "law": "equal extension"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.469",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.33",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.6",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "2.13",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "r"
+    },
+    "solution": {
+     "title": "Infer modulus ratio for unequal wires with equal extension",
+     "ask": "Find the modulus ratio Y_P/Y_Q.",
+     "plan": "Set FL/(AY) equal for the two wires and cancel their common force.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "Set FL/(AY) equal for the two wires and cancel their common force.",
+        "Let r denote the requested ratio."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$r = \\frac{A_2 L_1}{A_1 L_2}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "modulus ratio Y_P/Y_Q = 2.13."
+       ]
+      }
+     ],
+     "mistake": "Inverting the material ratio.",
+     "remember": "Equal extension alone does not imply equal modulus."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 2.1333333333333333,
+      "unit": "",
+      "tex": "2.13",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'equal extension' (r=L1*A2/(L2*A1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -1,0 +1,469 @@
+{
+  "items": [
+    {
+      "variant": "B1.1",
+      "question": "A straight steel tie of original length 1.6 m and cross-sectional area 2.0 mm² carries a steady axial tensile force of 150 N. Its Young’s modulus is 2.0 × 10¹¹ Pa. Neglect its weight and assume linear elasticity. What is its extension?",
+      "options": [
+        "0.3 mm",
+        "0.06 mm",
+        "0.6 mm",
+        "1.2 mm"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Use longitudinal stress divided by longitudinal strain to relate the load and extension.",
+        "$Y = \\frac{F L}{A x}$",
+        "extension = 0.6 mm."
+      ],
+      "distractors": {
+        "1": "Doubling the section area incorrectly halves the extension.",
+        "2": "An area conversion error makes the extension ten times too small.",
+        "4": "Adding the end force and the support reaction doubles the extension."
+      },
+      "chunk_ids": [
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.1",
+        "subject": "physics",
+        "question": "A straight steel tie of original length 1.6 m and cross-sectional area 2.0 mm² carries a steady axial tensile force of 150 N. Its Young’s modulus is 2.0 × 10¹¹ Pa. Neglect its weight and assume linear elasticity. What is its extension?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "1.6",
+            "unit": "m",
+            "role": "given",
+            "quote": "1.6 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "2",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "2.0 mm²"
+          },
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "150",
+            "unit": "N",
+            "role": "given",
+            "quote": "150 N"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What is its extension?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "Y=F*L/(A*x)",
+            "law": "Young modulus"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.3",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.06",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.6",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "1.2",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "solution": {
+        "title": "Extension from tensile force, length, area and modulus",
+        "ask": "Find the extension.",
+        "plan": "Use longitudinal stress divided by longitudinal strain to relate the load and extension.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Use longitudinal stress divided by longitudinal strain to relate the load and extension."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$Y = \\frac{F L}{A x}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "extension = 0.6 mm."
+            ]
+          }
+        ],
+        "mistake": "Forgetting the original length.",
+        "remember": "A longer wire extends more under the same force, area and material."
+      }
+    },
+    {
+      "variant": "B1.2",
+      "question": "The same light wire is tested separately under two loads. Its natural length is 2.0 m and its area is 0.40 mm². The total length is l₁ = 2.0006 m at load W₁ = 24 N and l₂ = 2.0018 m at load W₂ = 72 N. Both tests are in the linear elastic range. What is its Young’s modulus?",
+      "options": [
+        "1 × 10¹¹ Pa",
+        "2 × 10¹¹ Pa",
+        "3 × 10¹¹ Pa",
+        "4 × 10¹¹ Pa"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": {
+        "fig": "wire_load_tests",
+        "params": {
+          "tests": [
+            {
+              "F": 24,
+              "length": 2.0006
+            },
+            {
+              "F": 72,
+              "length": 2.0018
+            }
+          ],
+          "name": "Same wire",
+          "values": false
+        }
+      },
+      "explanation": [
+        "Subtract the two readings to remove the common natural-length offset.",
+        "$W_2-W_1=\\frac{YA(\\ell_2-\\ell_1)}{L}$",
+        "Young’s modulus = 2 × 10¹¹ Pa."
+      ],
+      "distractors": {
+        "1": "An extra factor of two in the stiffness halves the inferred modulus.",
+        "3": "Using the whole larger load with the change in extension overestimates the modulus.",
+        "4": "The load increment is the difference of the loads, not their sum."
+      },
+      "chunk_ids": [
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.2",
+        "subject": "physics",
+        "question": "The same light wire is tested separately under two loads. Its natural length is 2.0 m and its area is 0.40 mm². The total length is l₁ = 2.0006 m at load W₁ = 24 N and l₂ = 2.0018 m at load W₂ = 72 N. Both tests are in the linear elastic range. What is its Young’s modulus?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "2",
+            "unit": "m",
+            "role": "given",
+            "quote": "2.0 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "0.4",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "0.40 mm²"
+          },
+          {
+            "id": "l1",
+            "symbol": "l1",
+            "value": "2.0006",
+            "unit": "m",
+            "role": "given",
+            "quote": "2.0006 m"
+          },
+          {
+            "id": "l2",
+            "symbol": "l2",
+            "value": "2.0018",
+            "unit": "m",
+            "role": "given",
+            "quote": "2.0018 m"
+          },
+          {
+            "id": "F1",
+            "symbol": "W_1",
+            "value": "24",
+            "unit": "N",
+            "role": "given",
+            "quote": "24 N"
+          },
+          {
+            "id": "F2",
+            "symbol": "W_2",
+            "value": "72",
+            "unit": "N",
+            "role": "given",
+            "quote": "72 N"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "What is its Young’s modulus?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Y",
+            "equation": "F2-F1=Y*A*(l2-l1)/L",
+            "law": "incremental Hooke law"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1e+11",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "2e+11",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "3e+11",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "4e+11",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "Y"
+      },
+      "solution": {
+        "title": "Infer modulus from two separate load-length tests",
+        "ask": "Find the Young’s modulus.",
+        "plan": "Subtract the two readings to remove the common natural-length offset.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Subtract the two readings to remove the common natural-length offset."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$W_2-W_1=\\frac{YA(\\ell_2-\\ell_1)}{L}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Young’s modulus = 2 × 10¹¹ Pa."
+            ]
+          }
+        ],
+        "mistake": "Using total loaded length as extension.",
+        "remember": "The slope of force against extension is YA/L."
+      }
+    },
+    {
+      "variant": "B1.3",
+      "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
+      "options": [
+        "0.032",
+        "0.042",
+        "0.037",
+        "0.0246"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The extension is x = r₂ − r₁. Its maximum absolute uncertainty is the sum of the two reading uncertainties.",
+        "$\\frac{\\delta x}{x}=\\frac{2\\delta r}{r_2-r_1}$",
+        "$\\frac{\\delta Y}{Y}=\\frac{\\delta F}{F}+\\frac{\\delta L}{L}+2\\frac{\\delta d}{d}+\\frac{\\delta x}{x}$",
+        "Maximum fractional uncertainty = 0.042."
+      ],
+      "distractors": {
+        "1": "This counts the uncertainty of only one gauge reading when the extension is a difference of two readings.",
+        "3": "The diameter is squared in the area, so its fractional uncertainty must be counted twice.",
+        "4": "Adding uncertainties in quadrature is not the requested worst-case bound."
+      },
+      "chunk_ids": [
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.3",
+        "subject": "physics",
+        "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "aF",
+            "symbol": "\\delta F/F",
+            "value": "0.01",
+            "unit": "",
+            "role": "given",
+            "quote": "0.010"
+          },
+          {
+            "id": "aL",
+            "symbol": "\\delta L/L",
+            "value": "0.002",
+            "unit": "",
+            "role": "given",
+            "quote": "0.0020"
+          },
+          {
+            "id": "ad",
+            "symbol": "\\delta d/d",
+            "value": "0.005",
+            "unit": "",
+            "role": "given",
+            "quote": "0.0050"
+          },
+          {
+            "id": "r1",
+            "symbol": "r_1",
+            "value": "0.16",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.160 mm"
+          },
+          {
+            "id": "r2",
+            "symbol": "r_2",
+            "value": "0.66",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.660 mm"
+          },
+          {
+            "id": "u",
+            "symbol": "\\delta r",
+            "value": "0.005",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.0050 mm"
+          },
+          {
+            "id": "ax",
+            "symbol": "\\delta x/x",
+            "unit": "",
+            "role": "intermediate"
+          },
+          {
+            "id": "aY",
+            "symbol": "\\delta Y/Y",
+            "unit": "",
+            "role": "find",
+            "quote": "maximum fractional uncertainty in Young’s modulus"
+          }
+        ],
+        "steps": [
+          {
+            "find": "ax",
+            "equation": "ax=2*u/(r2-r1)",
+            "law": "uncertainty in a difference"
+          },
+          {
+            "find": "aY",
+            "equation": "aY=aF+aL+2*ad+ax",
+            "law": "maximum fractional uncertainty"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.032",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.042",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "0.037",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.0246",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "aY"
+      },
+      "solution": {
+        "title": "Young’s modulus: uncertainty from two gauge readings",
+        "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
+        "plan": "Find the uncertainty in the difference of the gauge readings, then propagate the errors in Y = 4FL/(πd²x).",
+        "steps": [
+          {
+            "title": "Measure the extension",
+            "lines": [
+              "The extension is x = r₂ − r₁. Its maximum absolute uncertainty is the sum of the two reading uncertainties."
+            ]
+          },
+          {
+            "title": "Find the extension uncertainty",
+            "lines": [
+              "$\\frac{\\delta x}{x}=\\frac{2\\delta r}{r_2-r_1}$"
+            ]
+          },
+          {
+            "title": "Propagate the modulus uncertainty",
+            "lines": [
+              "$\\frac{\\delta Y}{Y}=\\frac{\\delta F}{F}+\\frac{\\delta L}{L}+2\\frac{\\delta d}{d}+\\frac{\\delta x}{x}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Maximum fractional uncertainty = 0.042."
+            ]
+          }
+        ],
+        "mistake": "Using the uncertainty of only one gauge reading, or counting the diameter contribution only once.",
+        "remember": "Worst-case uncertainties add; a measured difference contains uncertainty from both readings."
+      }
+    }
+  ]
+}

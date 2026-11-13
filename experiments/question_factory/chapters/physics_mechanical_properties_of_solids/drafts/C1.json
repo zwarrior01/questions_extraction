@@ -1,0 +1,265 @@
+{
+  "items": [
+    {
+      "variant": "C1.1",
+      "question": "The graph shows tensile stress against longitudinal strain for a material in its linear elastic range. The marked end of the straight line has strain 2.0 × 10⁻³ and stress 3.0 × 10⁸ Pa. What is the Young’s modulus?",
+      "options": [
+        "1.5 × 10⁸ Pa",
+        "1.5 × 10¹¹ Pa",
+        "7.5 × 10¹⁰ Pa",
+        "3 × 10¹¹ Pa"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": {
+        "fig": "stress_strain",
+        "params": {
+          "curve": "points",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "straight": 1,
+          "x": {
+            "label": "ε (10⁻³)",
+            "max": 2.5,
+            "ticks": 1,
+            "scale": 0.001
+          },
+          "y": {
+            "label": "σ (10⁸ Pa)",
+            "max": 4,
+            "ticks": 1,
+            "scale": 100000000.0
+          },
+          "at": 2,
+          "grid": true
+        }
+      },
+      "explanation": [
+        "The slope is stress divided by dimensionless strain; restore both axis scale factors.",
+        "$\\sigma = Y \\epsilon$",
+        "Young’s modulus = 1.5 × 10¹¹ Pa."
+      ],
+      "distractors": {
+        "1": "Ignoring the factor 10⁻³ on the strain scale makes the modulus a thousand times too small.",
+        "3": "This incorrectly introduces a triangular-area factor into a slope calculation.",
+        "4": "A slope is not twice the stress-to-strain ratio."
+      },
+      "chunk_ids": [
+        "6fa6615d-0668-4b09-a299-cc718986cb00",
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "C1.1",
+        "subject": "physics",
+        "question": "The graph shows tensile stress against longitudinal strain for a material in its linear elastic range. The marked end of the straight line has strain 2.0 × 10⁻³ and stress 3.0 × 10⁸ Pa. What is the Young’s modulus?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "e",
+            "symbol": "e",
+            "value": "0.002",
+            "unit": "",
+            "role": "given",
+            "quote": "2.0 × 10⁻³"
+          },
+          {
+            "id": "s",
+            "symbol": "s",
+            "value": "3e8",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "3.0 × 10⁸ Pa"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "What is the Young’s modulus?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Y",
+            "equation": "s=Y*e",
+            "law": "slope of stress-strain graph"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.5e+08",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "1.5e+11",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "7.5e+10",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "3e+11",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "Y"
+      },
+      "solution": {
+        "title": "Young modulus from a calibrated stress-strain graph",
+        "ask": "Find the Young’s modulus.",
+        "plan": "The slope is stress divided by dimensionless strain; restore both axis scale factors.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "The slope is stress divided by dimensionless strain; restore both axis scale factors."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$\\sigma = Y \\epsilon$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Young’s modulus = 1.5 × 10¹¹ Pa."
+            ]
+          }
+        ],
+        "mistake": "Ignoring axis scale factors.",
+        "remember": "A stress–strain slope has the units of stress."
+      }
+    },
+    {
+      "variant": "C1.2",
+      "question": "The two tensile stress–strain curves are drawn on common axes with the same scales. The ends of the curves represent fracture. Which comparison of the initial Young’s modulus Y and ultimate tensile stress σᵤ is correct?",
+      "options": [
+        "P has larger Y; Q has larger σᵤ",
+        "Q has larger Y; P has larger σᵤ",
+        "P has larger Y and larger σᵤ",
+        "Q has larger Y and larger σᵤ"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "stress_strain",
+        "params": {
+          "curve": "points",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5.6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3.5,
+              5
+            ]
+          ],
+          "straight": 1,
+          "name": "P",
+          "also": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "straight": 1,
+            "name": "Q"
+          },
+          "x": {
+            "label": "Strain",
+            "max": 7
+          },
+          "y": {
+            "label": "Stress",
+            "max": 8
+          }
+        }
+      },
+      "explanation": [
+        "The initial straight part of P is steeper, so P has the larger Young’s modulus.",
+        "The peak stress on Q is higher. Thus P has larger Y; Q has larger σᵤ."
+      ],
+      "distractors": {
+        "2": "Both the slope and peak comparisons are reversed.",
+        "3": "The steeper initial slope of P does not give P the higher peak stress.",
+        "4": "Q reaches the higher peak but has the smaller initial slope."
+      },
+      "chunk_ids": [
+        "6fa6615d-0668-4b09-a299-cc718986cb00",
+        "a16d9682-933b-4cf5-92e4-f873cb94065e",
+        "838f1479-db82-4fa2-856e-a1c280781587"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Rank stiffness and strength separately from two curves",
+        "ask": "Determine the requested quantity or correct description.",
+        "plan": "Read stiffness from the initial slope and strength from the maximum vertical coordinate.",
+        "steps": [
+          {
+            "title": "Compare initial slopes",
+            "lines": [
+              "The initial straight part of P is steeper, so P has the larger Young’s modulus."
+            ]
+          },
+          {
+            "title": "Compare maximum stresses",
+            "lines": [
+              "The peak stress on Q is higher. Thus P has larger Y; Q has larger σᵤ."
+            ]
+          }
+        ],
+        "mistake": "Equating steepness with ultimate strength.",
+        "remember": "Stiffness and ultimate strength are independent comparisons."
+      }
+    }
+  ]
+}

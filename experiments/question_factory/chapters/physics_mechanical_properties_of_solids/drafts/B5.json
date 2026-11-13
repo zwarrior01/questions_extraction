@@ -1,0 +1,325 @@
+{
+  "items": [
+    {
+      "variant": "B5.1",
+      "question": "A 0.40 kg bead attached to a light steel wire moves in a vertical circle. At the lowest point its speed is 6.0 m s⁻¹. The wire’s natural length is 0.80 m, its cross-sectional area is 0.30 mm² and its Young’s modulus is 2.0 × 10¹¹ Pa. Take g = 10 m s⁻². The wire remains linearly elastic; use the natural length as the circle radius to first order. What is the extension at the lowest point?",
+      "options": [
+        "0.0533 mm",
+        "0.187 mm",
+        "0.293 mm",
+        "0.24 mm"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": {
+        "fig": "vertical_circle",
+        "params": {
+          "L": 0.8,
+          "v0": 6,
+          "m": 0.4,
+          "g": 10,
+          "hints": false,
+          "values": true
+        }
+      },
+      "explanation": [
+        "At the bottom the tension must support the weight and also supply the inward centripetal force.",
+        "$T - g m = \\frac{m v^{2}}{L}$",
+        "$x = \\frac{L T}{A Y}$",
+        "extension = 0.293 mm."
+      ],
+      "distractors": {
+        "1": "This treats the moving bead as a static hanging load.",
+        "2": "This subtracts weight when it must be added to the required centripetal force.",
+        "4": "This uses centripetal force alone and omits the bead’s weight."
+      },
+      "chunk_ids": [
+        "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B5.1",
+        "subject": "physics",
+        "question": "A 0.40 kg bead attached to a light steel wire moves in a vertical circle. At the lowest point its speed is 6.0 m s⁻¹. The wire’s natural length is 0.80 m, its cross-sectional area is 0.30 mm² and its Young’s modulus is 2.0 × 10¹¹ Pa. Take g = 10 m s⁻². The wire remains linearly elastic; use the natural length as the circle radius to first order. What is the extension at the lowest point?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "m",
+            "symbol": "m",
+            "value": "0.4",
+            "unit": "kg",
+            "role": "given",
+            "quote": "0.40 kg"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "value": "6",
+            "unit": "m s^-1",
+            "role": "given",
+            "quote": "6.0 m s⁻¹"
+          },
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "0.8",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.80 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "0.3",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "0.30 mm²"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "unit": "N",
+            "role": "intermediate"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What is the extension at the lowest point?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "T",
+            "equation": "T-m*g=m*v^2/L",
+            "law": "radial Newton law"
+          },
+          {
+            "find": "x",
+            "equation": "x=T*L/(A*Y)",
+            "law": "Young modulus"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.0533",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.187",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.293",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.24",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "solution": {
+        "title": "Wire at bottom of vertical circle: use weight plus centripetal force",
+        "ask": "Find the extension.",
+        "plan": "At the bottom the tension must support the weight and also supply the inward centripetal force.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "At the bottom the tension must support the weight and also supply the inward centripetal force."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$T - g m = \\frac{m v^{2}}{L}$",
+              "$x = \\frac{L T}{A Y}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "extension = 0.293 mm."
+            ]
+          }
+        ],
+        "mistake": "Using centripetal force alone.",
+        "remember": "At the bottom, tension exceeds the weight."
+      }
+    },
+    {
+      "variant": "B5.2",
+      "question": "A uniform vertical steel wire of natural length 8.0 m and cross-sectional area 2.0 mm² is fixed at its top and carries a 0.20 kg mass at its lower end. Its density is 7.8 × 10³ kg m⁻³ and Young’s modulus is 2.0 × 10¹¹ Pa. Take g = 10 m s⁻², include the wire’s own weight, neglect lateral strain and assume linear elasticity. What is the total extension?",
+      "options": [
+        "0.0462 mm",
+        "0.0525 mm",
+        "0.04 mm",
+        "0.065 mm"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 5,
+      "figure": null,
+      "explanation": [
+        "At distance y above the bottom, tension is Mg + ρAgy; integrate T/(AY) along the natural length.",
+        "$x = \\frac{\\frac{A L^{2} g \\rho}{2} + L M g}{A Y}$",
+        "total extension = 0.0525 mm."
+      ],
+      "distractors": {
+        "1": "The tension varies linearly, so its average self-weight contribution is one half, not one quarter.",
+        "3": "This neglects the wire’s own weight.",
+        "4": "Using top tension everywhere doubles the self-weight contribution."
+      },
+      "chunk_ids": [
+        "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B5.2",
+        "subject": "physics",
+        "question": "A uniform vertical steel wire of natural length 8.0 m and cross-sectional area 2.0 mm² is fixed at its top and carries a 0.20 kg mass at its lower end. Its density is 7.8 × 10³ kg m⁻³ and Young’s modulus is 2.0 × 10¹¹ Pa. Take g = 10 m s⁻², include the wire’s own weight, neglect lateral strain and assume linear elasticity. What is the total extension?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "8",
+            "unit": "m",
+            "role": "given",
+            "quote": "8.0 m"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "2",
+            "unit": "mm^2",
+            "role": "given",
+            "quote": "2.0 mm²"
+          },
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "0.2",
+            "unit": "kg",
+            "role": "given",
+            "quote": "0.20 kg"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "7800",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "7.8 × 10³ kg m⁻³"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What is the total extension?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "x=(M*g*L+rho*A*g*L^2/2)/(A*Y)",
+            "law": "integrated tensile strain"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.0462",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.0525",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.04",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.065",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "solution": {
+        "title": "Uniform massive hanging wire plus bottom load: integrate varying tension",
+        "ask": "Find the total extension.",
+        "plan": "At distance y above the bottom, tension is Mg + ρAgy; integrate T/(AY) along the natural length.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "At distance y above the bottom, tension is Mg + ρAgy; integrate T/(AY) along the natural length."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$x = \\frac{\\frac{A L^{2} g \\rho}{2} + L M g}{A Y}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "total extension = 0.0525 mm."
+            ]
+          }
+        ],
+        "mistake": "Using top tension for the entire wire.",
+        "remember": "Self-weight adds the same extension as half the wire’s weight applied at the bottom."
+      }
+    }
+  ]
+}

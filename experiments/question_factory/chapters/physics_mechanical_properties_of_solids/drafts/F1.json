@@ -1,0 +1,335 @@
+{
+  "items": [
+    {
+      "variant": "F1.1",
+      "question": "A crane cable must support a stationary 1.6 × 10³ kg load. The steel yield strength is 2.4 × 10⁸ Pa. The design requires a factor of safety of 5.0 on yield strength, so working stress may not exceed one-fifth of that strength. Take g = 10 m s⁻², ignore cable weight and assume uniform axial stress. What is the minimum total load-bearing metal area?",
+      "options": [
+        "13.3 mm²",
+        "667 mm²",
+        "333 mm²",
+        "66.7 mm²"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Set the working stress equal to the yield strength divided by the specified safety factor.",
+        "$\\frac{M g}{A} = \\frac{s}{n}$",
+        "minimum metal area = 333 mm²."
+      ],
+      "distractors": {
+        "1": "This raises the allowed stress instead of reducing it.",
+        "2": "This applies an additional factor of two not specified by the design.",
+        "4": "This ignores the factor of safety."
+      },
+      "chunk_ids": [
+        "9d37912b-c2dc-41eb-919a-6f192f121964",
+        "bdcf3954-d158-4543-acc3-f09343f23c0c"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.1",
+        "subject": "physics",
+        "question": "A crane cable must support a stationary 1.6 × 10³ kg load. The steel yield strength is 2.4 × 10⁸ Pa. The design requires a factor of safety of 5.0 on yield strength, so working stress may not exceed one-fifth of that strength. Take g = 10 m s⁻², ignore cable weight and assume uniform axial stress. What is the minimum total load-bearing metal area?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "1600",
+            "unit": "kg",
+            "role": "given",
+            "quote": "1.6 × 10³ kg"
+          },
+          {
+            "id": "s",
+            "symbol": "s",
+            "value": "2.4e8",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.4 × 10⁸ Pa"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "value": "5",
+            "unit": "",
+            "role": "given",
+            "quote": "5.0"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "unit": "mm^2",
+            "role": "find",
+            "quote": "What is the minimum total load-bearing metal area?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "A",
+            "equation": "M*g/A=s/n",
+            "law": "safe axial stress"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "13.3",
+            "unit": "mm^2"
+          },
+          {
+            "label": "b",
+            "value": "667",
+            "unit": "mm^2"
+          },
+          {
+            "label": "c",
+            "value": "333",
+            "unit": "mm^2"
+          },
+          {
+            "label": "d",
+            "value": "66.7",
+            "unit": "mm^2"
+          }
+        ],
+        "answer_for_options": "A"
+      },
+      "solution": {
+        "title": "Minimum cable area with a stated factor of safety",
+        "ask": "Find the minimum metal area.",
+        "plan": "Set the working stress equal to the yield strength divided by the specified safety factor.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Set the working stress equal to the yield strength divided by the specified safety factor."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$\\frac{M g}{A} = \\frac{s}{n}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "minimum metal area = 333 mm²."
+            ]
+          }
+        ],
+        "mistake": "Applying safety factor to the load in reverse.",
+        "remember": "A larger safety factor requires a larger load-bearing area."
+      }
+    },
+    {
+      "variant": "F1.2",
+      "question": "A uniform wire with negligible self-weight is tested in axial tension. Another specimen is made by cutting an unused identical wire into three equal lengths. The cutting does not damage or change the cross-section of a specimen. Compared with the original wire, what is the breaking force of one short specimen?",
+      "options": [
+        "It is unchanged",
+        "It is one-third as large",
+        "It is three times as large",
+        "It is nine times as large"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "Breaking force equals breaking stress times cross-sectional area.",
+        "Neither material nor area changes on cutting. The breaking force is unchanged."
+      ],
+      "distractors": {
+        "2": "Shortening the wire does not reduce its cross-section or its breaking stress.",
+        "3": "A shorter wire is stiffer but does not gain a larger breaking force in this model.",
+        "4": "The squared length dependence of stiffness at fixed volume does not apply to cutting at fixed area."
+      },
+      "chunk_ids": [
+        "9d37912b-c2dc-41eb-919a-6f192f121964"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Breaking load after cutting a uniform wire into shorter lengths",
+        "ask": "Determine the requested quantity or correct description.",
+        "plan": "Compare the material breaking stress and the section area.",
+        "steps": [
+          {
+            "title": "Use the breaking criterion",
+            "lines": [
+              "Breaking force equals breaking stress times cross-sectional area."
+            ]
+          },
+          {
+            "title": "Compare specimens",
+            "lines": [
+              "Neither material nor area changes on cutting. The breaking force is unchanged."
+            ]
+          }
+        ],
+        "mistake": "Making breaking load proportional to length.",
+        "remember": "Breaking force depends on area and material, whereas extension also depends on length."
+      }
+    },
+    {
+      "variant": "F1.3",
+      "question": "A platform of mass 2.4 × 10⁴ kg is supported equally by 6 identical short hollow steel columns. Each column has outer radius 5.0 cm and inner radius 3.0 cm. Young’s modulus is 2.0 × 10¹¹ Pa. Take g = 10 m s⁻², neglect column weight and buckling, and assume uniform linear elastic compression. What is the magnitude of the longitudinal strain in each column?",
+      "options": [
+        "3.98 × 10⁻⁵",
+        "2.55 × 10⁻⁵",
+        "2.39 × 10⁻⁴",
+        "1.59 × 10⁻⁴"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Divide the platform weight equally among the columns and use each annular area.",
+        "$\\epsilon = \\frac{M g}{\\pi Y n \\left(R^{2} - r^{2}\\right)}$",
+        "compressive strain magnitude = 3.98 × 10⁻⁵."
+      ],
+      "distractors": {
+        "2": "This fills the hollow centre with imaginary load-bearing material.",
+        "3": "This makes one column support the whole platform.",
+        "4": "The annular area is not the area of a circle with radius equal to wall thickness."
+      },
+      "chunk_ids": [
+        "76802d46-8e8c-41d9-b421-b70458a0b33d"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.3",
+        "subject": "physics",
+        "question": "A platform of mass 2.4 × 10⁴ kg is supported equally by 6 identical short hollow steel columns. Each column has outer radius 5.0 cm and inner radius 3.0 cm. Young’s modulus is 2.0 × 10¹¹ Pa. Take g = 10 m s⁻², neglect column weight and buckling, and assume uniform linear elastic compression. What is the magnitude of the longitudinal strain in each column?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "M",
+            "symbol": "M",
+            "value": "24000",
+            "unit": "kg",
+            "role": "given",
+            "quote": "2.4 × 10⁴ kg"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "value": "6",
+            "unit": "",
+            "role": "given",
+            "quote": "6 identical"
+          },
+          {
+            "id": "R",
+            "symbol": "R",
+            "value": "5",
+            "unit": "cm",
+            "role": "given",
+            "quote": "5.0 cm"
+          },
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "3",
+            "unit": "cm",
+            "role": "given",
+            "quote": "3.0 cm"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "e",
+            "symbol": "e",
+            "unit": "",
+            "role": "find",
+            "quote": "What is the magnitude of the longitudinal strain in each column?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "e",
+            "equation": "e=M*g/(n*pi*(R^2-r^2)*Y)",
+            "law": "hollow-column compression"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3.98e-05",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "2.55e-05",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "0.000239",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.000159",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "e"
+      },
+      "solution": {
+        "title": "Compression strain in identical hollow supporting columns",
+        "ask": "Find the compressive strain magnitude.",
+        "plan": "Divide the platform weight equally among the columns and use each annular area.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Divide the platform weight equally among the columns and use each annular area."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$\\epsilon = \\frac{M g}{\\pi Y n \\left(R^{2} - r^{2}\\right)}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "compressive strain magnitude = 3.98 × 10⁻⁵."
+            ]
+          }
+        ],
+        "mistake": "Using the solid outer circular area.",
+        "remember": "A hollow circular cross-section has area π(R² − r²)."
+      }
+    }
+  ]
+}

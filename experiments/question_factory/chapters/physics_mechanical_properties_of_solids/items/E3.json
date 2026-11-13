@@ -1,0 +1,330 @@
+{
+ "level": "E3",
+ "model": "E",
+ "items": [
+  {
+   "variant": "E3.1",
+   "item": {
+    "variant": "E3.1",
+    "question": "A light steel wire of natural length 1.2 m and area 0.20 mm² is fixed at one end and attached at the other end to a 0.020 kg slider on a smooth horizontal track. The wire has Young’s modulus 2.0 × 10¹¹ Pa and is stretched by 1.2 mm, then released from rest. Assume linear elasticity, negligible wire inertia and no losses. What is the slider’s speed when the wire first regains its natural length?",
+    "options": [
+     "0.775 m s⁻¹",
+     "1.55 m s⁻¹",
+     "2.19 m s⁻¹",
+     "1.1 m s⁻¹"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "The stored elastic energy becomes the slider’s kinetic energy at zero extension.",
+     "$\\frac{A Y x^{2}}{2 L} = \\frac{m v^{2}}{2}$",
+     "slider speed = 1.55 m s⁻¹."
+    ],
+    "distractors": {
+     "1": "An extra factor of four in the kinetic-energy coefficient halves the speed.",
+     "3": "This omits the half factor in the initial elastic energy.",
+     "4": "This halves the correct initial stored energy."
+    },
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E3.1",
+     "subject": "physics",
+     "question": "A light steel wire of natural length 1.2 m and area 0.20 mm² is fixed at one end and attached at the other end to a 0.020 kg slider on a smooth horizontal track. The wire has Young’s modulus 2.0 × 10¹¹ Pa and is stretched by 1.2 mm, then released from rest. Assume linear elasticity, negligible wire inertia and no losses. What is the slider’s speed when the wire first regains its natural length?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "1.2",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.2 m"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.2",
+       "unit": "mm^2",
+       "role": "given",
+       "quote": "0.20 mm²"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "0.02",
+       "unit": "kg",
+       "role": "given",
+       "quote": "0.020 kg"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "2e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "value": "1.2",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.2 mm"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "m s^-1",
+       "role": "find",
+       "quote": "What is the slider’s speed when the wire first regains its natural length?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "Y*A*x^2/(2*L)=m*v^2/2",
+       "law": "energy conservation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.775",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "b",
+       "value": "1.55",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "c",
+       "value": "2.19",
+       "unit": "m s^-1"
+      },
+      {
+       "label": "d",
+       "value": "1.1",
+       "unit": "m s^-1"
+      }
+     ],
+     "answer_for_options": "v"
+    },
+    "solution": {
+     "title": "Release of stretched wire launches a small slider",
+     "ask": "Find the slider speed.",
+     "plan": "The stored elastic energy becomes the slider’s kinetic energy at zero extension.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "The stored elastic energy becomes the slider’s kinetic energy at zero extension."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$\\frac{A Y x^{2}}{2 L} = \\frac{m v^{2}}{2}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "slider speed = 1.55 m s⁻¹."
+       ]
+      }
+     ],
+     "mistake": "Using force balance during release.",
+     "remember": "Use energy conservation when the elastic force varies with position."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 1.5491933384829668,
+      "unit": "m s^-1",
+      "tex": "1.55",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'energy conservation' (Y*A*x^2/(2*L)=m*v^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E3.2",
+   "item": {
+    "variant": "E3.2",
+    "question": "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?",
+    "options": [
+     "0.131 m",
+     "0.11 m",
+     "0.02 m",
+     "0.0881 m"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 5,
+    "figure": null,
+    "explanation": [
+     "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension.",
+     "$g m \\left(h + x\\right) = \\frac{k x^{2}}{2}$",
+     "maximum extension = 0.131 m."
+    ],
+    "distractors": {
+     "2": "This omits gravitational work while the string stretches.",
+     "3": "Static force balance does not give the lowest point reached during a fall.",
+     "4": "This doubles the elastic-energy coefficient."
+    },
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E3.2",
+     "subject": "physics",
+     "question": "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "0.15",
+       "unit": "kg",
+       "role": "given",
+       "quote": "0.15 kg"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "value": "0.3",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.30 m"
+      },
+      {
+       "id": "k",
+       "symbol": "k",
+       "value": "75",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "75 N m⁻¹"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "m",
+       "role": "find",
+       "quote": "What is the maximum extension beyond its natural length?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "m*g*(h+x)=k*x^2/2",
+       "law": "energy conservation",
+       "root": "larger"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.131",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "0.11",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "0.02",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "0.0881",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "solution": {
+     "title": "Falling mass caught by elastic string: maximum extension",
+     "ask": "Find the maximum extension.",
+     "plan": "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$g m \\left(h + x\\right) = \\frac{k x^{2}}{2}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "maximum extension = 0.131 m."
+       ]
+      }
+     ],
+     "mistake": "Omitting gravity during the extension.",
+     "remember": "The total gravitational fall is the slack-fall distance plus the extension."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.13135528725660045,
+      "unit": "m",
+      "tex": "0.131",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'energy conservation' (m*g*(h+x)=k*x^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -1,0 +1,487 @@
+{
+  "items": [
+    {
+      "variant": "B3.1",
+      "question": "A copper wire of length 1.4 m is joined end to end to a steel wire of length 0.80 m. Both have diameter 1.2 mm. The upper end is fixed and a downward force of 60 N acts at the bottom. Young’s moduli are 1.1 × 10¹¹ Pa for copper and 2.0 × 10¹¹ Pa for steel. Neglect wire weights and assume linear elasticity. What is the total extension?",
+      "options": [
+        "0.887 mm",
+        "0.675 mm",
+        "0.584 mm",
+        "1.77 mm"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": {
+        "fig": "hanging_wires",
+        "params": {
+          "wires": [
+            {
+              "L": 1.4,
+              "d_mm": 1.2,
+              "material": "copper",
+              "name": "Copper"
+            },
+            {
+              "L": 0.8,
+              "d_mm": 1.2,
+              "material": "steel",
+              "name": "Steel"
+            }
+          ],
+          "F": 60
+        }
+      },
+      "explanation": [
+        "Both segments carry the same force; calculate their extensions with their own moduli and add.",
+        "$A = \\frac{\\pi d^{2}}{4}$",
+        "$x = \\frac{F L_1}{A Y_1} + \\frac{F L_2}{A Y_2}$",
+        "total extension = 0.887 mm."
+      ],
+      "distractors": {
+        "2": "This omits the steel segment’s extension.",
+        "3": "Using steel’s modulus for both segments underestimates the copper extension.",
+        "4": "Equal and opposite external forces do not double the tension."
+      },
+      "chunk_ids": [
+        "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.1",
+        "subject": "physics",
+        "question": "A copper wire of length 1.4 m is joined end to end to a steel wire of length 0.80 m. Both have diameter 1.2 mm. The upper end is fixed and a downward force of 60 N acts at the bottom. Young’s moduli are 1.1 × 10¹¹ Pa for copper and 2.0 × 10¹¹ Pa for steel. Neglect wire weights and assume linear elasticity. What is the total extension?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L1",
+            "symbol": "L1",
+            "value": "1.4",
+            "unit": "m",
+            "role": "given",
+            "quote": "1.4 m"
+          },
+          {
+            "id": "L2",
+            "symbol": "L2",
+            "value": "0.8",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.80 m"
+          },
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "1.2",
+            "unit": "mm",
+            "role": "given",
+            "quote": "1.2 mm"
+          },
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "60",
+            "unit": "N",
+            "role": "given",
+            "quote": "60 N"
+          },
+          {
+            "id": "Y1",
+            "symbol": "Y1",
+            "value": "1.1e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "1.1 × 10¹¹ Pa"
+          },
+          {
+            "id": "Y2",
+            "symbol": "Y2",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "unit": "m^2",
+            "role": "intermediate"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What is the total extension?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "A",
+            "equation": "A=pi*d^2/4",
+            "law": "circle area"
+          },
+          {
+            "find": "x",
+            "equation": "x=F*L1/(A*Y1)+F*L2/(A*Y2)",
+            "law": "series extension"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.887",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.675",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.584",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "1.77",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "solution": {
+        "title": "Two end-to-end wires under a common tensile load: total extension",
+        "ask": "Find the total extension.",
+        "plan": "Both segments carry the same force; calculate their extensions with their own moduli and add.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Both segments carry the same force; calculate their extensions with their own moduli and add."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$A = \\frac{\\pi d^{2}}{4}$",
+              "$x = \\frac{F L_1}{A Y_1} + \\frac{F L_2}{A Y_2}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "total extension = 0.887 mm."
+            ]
+          }
+        ],
+        "mistake": "Using one average modulus.",
+        "remember": "Series extensions add; the force is common only when there is no intervening load."
+      }
+    },
+    {
+      "variant": "B3.2",
+      "question": "Two identical light steel wires are joined vertically end to end, with the top fixed. Each wire has natural length 0.90 m, diameter 1.0 mm and Young’s modulus 2.0 × 10¹¹ Pa. A 3.0 kg mass hangs at their junction and a 5.0 kg mass at the bottom. Take g = 10 m s⁻² and assume linear elasticity. What is the total extension of the two wires?",
+      "options": [
+        "0.573 mm",
+        "0.917 mm",
+        "0.458 mm",
+        "0.745 mm"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": {
+        "fig": "hanging_wires",
+        "params": {
+          "wires": [
+            {
+              "L": 0.9,
+              "d_mm": 1,
+              "material": "steel",
+              "name": "Upper",
+              "m": 3
+            },
+            {
+              "L": 0.9,
+              "d_mm": 1,
+              "material": "steel",
+              "name": "Lower",
+              "m": 5
+            }
+          ],
+          "g": 10
+        }
+      },
+      "explanation": [
+        "The upper wire supports both masses, whereas the lower supports only the bottom mass.",
+        "$A = \\frac{\\pi d^{2}}{4}$",
+        "$x = \\frac{L g m_2 + L g \\left(m_1 + m_2\\right)}{A Y}$",
+        "total extension = 0.745 mm."
+      ],
+      "distractors": {
+        "1": "Giving both segments only the bottom weight misses the junction load on the upper segment.",
+        "2": "Giving the lower wire both weights overestimates its tension.",
+        "3": "This includes the upper extension but omits the lower extension."
+      },
+      "chunk_ids": [
+        "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.2",
+        "subject": "physics",
+        "question": "Two identical light steel wires are joined vertically end to end, with the top fixed. Each wire has natural length 0.90 m, diameter 1.0 mm and Young’s modulus 2.0 × 10¹¹ Pa. A 3.0 kg mass hangs at their junction and a 5.0 kg mass at the bottom. Take g = 10 m s⁻² and assume linear elasticity. What is the total extension of the two wires?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "0.9",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.90 m"
+          },
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "1",
+            "unit": "mm",
+            "role": "given",
+            "quote": "1.0 mm"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "m1",
+            "symbol": "m1",
+            "value": "3",
+            "unit": "kg",
+            "role": "given",
+            "quote": "3.0 kg"
+          },
+          {
+            "id": "m2",
+            "symbol": "m2",
+            "value": "5",
+            "unit": "kg",
+            "role": "given",
+            "quote": "5.0 kg"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "unit": "m^2",
+            "role": "intermediate"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What is the total extension of the two wires?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "A",
+            "equation": "A=pi*d^2/4",
+            "law": "circle area"
+          },
+          {
+            "find": "x",
+            "equation": "x=((m1+m2)*g*L+m2*g*L)/(A*Y)",
+            "law": "segment tensions and extensions"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.573",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.917",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.458",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.745",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "solution": {
+        "title": "Intermediate and bottom loads give unequal segment tensions",
+        "ask": "Find the total extension.",
+        "plan": "The upper wire supports both masses, whereas the lower supports only the bottom mass.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "The upper wire supports both masses, whereas the lower supports only the bottom mass."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$A = \\frac{\\pi d^{2}}{4}$",
+              "$x = \\frac{L g m_2 + L g \\left(m_1 + m_2\\right)}{A Y}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "total extension = 0.745 mm."
+            ]
+          }
+        ],
+        "mistake": "Giving every segment the bottom load only.",
+        "remember": "Find each segment’s tension before using its extension formula."
+      }
+    },
+    {
+      "variant": "B3.3",
+      "question": "A horizontal rigid bar is supported symmetrically by three vertical light wires of equal natural length. The two outer wires are copper, with Y_c = 1.1 × 10¹¹ Pa, and the middle wire is steel, with Y_s = 2.0 × 10¹¹ Pa. Their diameters are chosen so that all three tensions are equal when the bar remains horizontal. What is d_c/d_s?",
+      "options": [
+        "0.742",
+        "0.55",
+        "1.35",
+        "1.82"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "A horizontal displacement gives equal extensions; equal lengths and tensions require AY to be equal.",
+        "Let r denote the requested ratio.",
+        "$Y_c r^{2} = Y_s$",
+        "diameter ratio d_c/d_s = 1.35."
+      ],
+      "distractors": {
+        "1": "This reverses which material needs the larger diameter.",
+        "2": "This inverts the modulus ratio and omits the square root.",
+        "4": "This uses the required area ratio as though it were the diameter ratio."
+      },
+      "chunk_ids": [
+        "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.3",
+        "subject": "physics",
+        "question": "A horizontal rigid bar is supported symmetrically by three vertical light wires of equal natural length. The two outer wires are copper, with Y_c = 1.1 × 10¹¹ Pa, and the middle wire is steel, with Y_s = 2.0 × 10¹¹ Pa. Their diameters are chosen so that all three tensions are equal when the bar remains horizontal. What is d_c/d_s?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Yc",
+            "symbol": "Yc",
+            "value": "1.1e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "Y_c = 1.1 × 10¹¹ Pa"
+          },
+          {
+            "id": "Ys",
+            "symbol": "Ys",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "Y_s = 2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "r",
+            "symbol": "r",
+            "unit": "",
+            "role": "find",
+            "quote": "What is d_c/d_s?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "r",
+            "equation": "r^2*Yc=Ys",
+            "law": "equal extensions and tensions"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.742",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.55",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1.35",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "1.82",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "r"
+      },
+      "solution": {
+        "title": "Three symmetric supporting wires: diameter ratio for equal tension",
+        "ask": "Find the diameter ratio d_c/d_s.",
+        "plan": "A horizontal displacement gives equal extensions; equal lengths and tensions require AY to be equal.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "A horizontal displacement gives equal extensions; equal lengths and tensions require AY to be equal.",
+              "Let r denote the requested ratio."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$Y_c r^{2} = Y_s$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "diameter ratio d_c/d_s = 1.35."
+            ]
+          }
+        ],
+        "mistake": "Assuming equal diameter implies equal tension.",
+        "remember": "For equal lengths, equal extension and tension imply d²Y is constant."
+      }
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+ "level": "F3",
+ "model": "F",
+ "items": [
+  {
+   "variant": "F3.1",
+   "item": {
+    "variant": "F3.1",
+    "question": "Use the textbook estimate that the shear stress at a mountain base is approximately ρgh. A rock has critical shearing stress 2.1 × 10⁸ Pa and density 2.8 × 10³ kg m⁻³. Take g = 10 m s⁻². In this estimate, what maximum height is possible before the base starts to flow?",
+    "options": [
+     "7.5 km",
+     "3.75 km",
+     "15 km",
+     "0.75 km"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Set the approximate base shear stress equal to the critical shearing stress.",
+     "$s = g h \\rho$",
+     "maximum estimated height = 7.5 km."
+    ],
+    "distractors": {
+     "2": "Doubling the estimated base stress halves the allowable height.",
+     "3": "Halving the estimated base stress doubles the allowable height.",
+     "4": "An extra factor of ten in the weight stress makes the height too small."
+    },
+    "chunk_ids": [
+     "292d1dd6-14b1-4119-aed7-667757af1f03"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F3.1",
+     "subject": "physics",
+     "question": "Use the textbook estimate that the shear stress at a mountain base is approximately ρgh. A rock has critical shearing stress 2.1 × 10⁸ Pa and density 2.8 × 10³ kg m⁻³. Take g = 10 m s⁻². In this estimate, what maximum height is possible before the base starts to flow?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "s",
+       "symbol": "s",
+       "value": "2.1e8",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.1 × 10⁸ Pa"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "2800",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "2.8 × 10³ kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "km",
+       "role": "find",
+       "quote": "In this estimate, what maximum height is possible before the base starts to flow?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "s=rho*g*h",
+       "law": "mountain shear-strength estimate"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "7.5",
+       "unit": "km"
+      },
+      {
+       "label": "b",
+       "value": "3.75",
+       "unit": "km"
+      },
+      {
+       "label": "c",
+       "value": "15",
+       "unit": "km"
+      },
+      {
+       "label": "d",
+       "value": "0.75",
+       "unit": "km"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Height bound from critical shearing stress, density and gravity",
+     "ask": "Find the maximum estimated height.",
+     "plan": "Set the approximate base shear stress equal to the critical shearing stress.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "Set the approximate base shear stress equal to the critical shearing stress."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$s = g h \\rho$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "maximum estimated height = 7.5 km."
+       ]
+      }
+     ],
+     "mistake": "Using bulk modulus as failure stress.",
+     "remember": "This height is a strength-based estimate, not a uniform hydraulic compression calculation."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 7.5,
+      "unit": "km",
+      "tex": "7.5",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "F3.2",
+   "item": {
+    "variant": "F3.2",
+    "question": "Why does the textbook estimate of the maximum mountain height use the shearing strength of rock rather than treating the entire mountain as a sample under uniform hydraulic pressure?",
+    "options": [
+     "Its vertical loading and free sides produce a shear component near the base",
+     "The mountain is equally compressed on every exposed face",
+     "Shearing strength and bulk modulus always have equal values",
+     "Gravity produces no stress at the base of a mountain"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The weight acts through the base while the sides are free; the stresses are not uniform in every direction.",
+     "The resulting shear component can make the base rock flow, so its shearing strength limits the estimate."
+    ],
+    "distractors": {
+     "2": "The lateral mountain surfaces are free rather than uniformly compressed.",
+     "3": "A modulus and a failure strength are distinct material properties.",
+     "4": "The overlying weight produces substantial stress at the base."
+    },
+    "chunk_ids": [
+     "292d1dd6-14b1-4119-aed7-667757af1f03"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Why mountain-base loading includes shear",
+     "ask": "Why does the textbook estimate of the maximum mountain height use the shearing strength of rock rather than treating the entire mountain as a sample under uniform hydraulic pressure?",
+     "plan": "Compare the mountain’s loading with pressure acting normally on every face.",
+     "steps": [
+      {
+       "title": "Identify the loading geometry",
+       "lines": [
+        "The weight acts through the base while the sides are free; the stresses are not uniform in every direction."
+       ]
+      },
+      {
+       "title": "Identify the limiting response",
+       "lines": [
+        "The resulting shear component can make the base rock flow, so its shearing strength limits the estimate."
+       ]
+      }
+     ],
+     "mistake": "Treating the mountain as uniformly pressurised on all surfaces.",
+     "remember": "All-round pressure and loading with free lateral surfaces are different stress states."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

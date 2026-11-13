@@ -1,0 +1,195 @@
+{
+  "items": [
+    {
+      "variant": "D1.1",
+      "question": "A square slab is fixed firmly to a horizontal floor. Its height and width are each 0.40 m, and its thickness is 0.080 m. A force of 24 kN acts uniformly and tangentially along the top face, parallel to the width. Its shear modulus is 3.0 GPa. Assume small elastic shear. What is the sideways displacement of the top face?",
+      "options": [
+        "0.1 mm",
+        "0.02 mm",
+        "0.2 mm",
+        "0.01 mm"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": {
+        "fig": "shear_slab",
+        "params": {
+          "F": 24000,
+          "side": 0.4,
+          "thickness": 0.08,
+          "G": 3
+        }
+      },
+      "explanation": [
+        "The loaded top-face area is width times thickness, and shear strain is top displacement divided by height.",
+        "$G = \\frac{F}{t x}$",
+        "top displacement = 0.1 mm."
+      ],
+      "distractors": {
+        "2": "Using the large front-face area in place of the top-face area underestimates displacement.",
+        "3": "Adding equal opposing tangential forces doubles the internal shear force incorrectly.",
+        "4": "A force conversion error makes the displacement ten times too small."
+      },
+      "chunk_ids": [
+        "d4e12923-41b5-4d1b-be84-8a865d4b1cd5",
+        "33301266-9f6a-4818-b7bc-134f2c89ad58"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D1.1",
+        "subject": "physics",
+        "question": "A square slab is fixed firmly to a horizontal floor. Its height and width are each 0.40 m, and its thickness is 0.080 m. A force of 24 kN acts uniformly and tangentially along the top face, parallel to the width. Its shear modulus is 3.0 GPa. Assume small elastic shear. What is the sideways displacement of the top face?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L",
+            "symbol": "L",
+            "value": "0.4",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.40 m"
+          },
+          {
+            "id": "t",
+            "symbol": "t",
+            "value": "0.08",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.080 m"
+          },
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "24",
+            "unit": "kN",
+            "role": "given",
+            "quote": "24 kN"
+          },
+          {
+            "id": "G",
+            "symbol": "G",
+            "value": "3",
+            "unit": "GPa",
+            "role": "given",
+            "quote": "3.0 GPa"
+          },
+          {
+            "id": "x",
+            "symbol": "x",
+            "unit": "mm",
+            "role": "find",
+            "quote": "What is the sideways displacement of the top face?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "x",
+            "equation": "G=F*L/(L*t*x)",
+            "law": "shear modulus"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.1",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "0.02",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "0.2",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "0.01",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "x"
+      },
+      "solution": {
+        "title": "Displacement of slab top under tangential force",
+        "ask": "Find the top displacement.",
+        "plan": "The loaded top-face area is width times thickness, and shear strain is top displacement divided by height.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "The loaded top-face area is width times thickness, and shear strain is top displacement divided by height."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$G = \\frac{F}{t x}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "top displacement = 0.1 mm."
+            ]
+          }
+        ],
+        "mistake": "Using side area instead of loaded face.",
+        "remember": "For shear use the area parallel to the tangential force, not the large front face."
+      }
+    },
+    {
+      "variant": "D1.2",
+      "question": "Consider the following statements about elastic response at ordinary temperatures.\nI. Steel has a larger Young’s modulus than rubber.\nII. Stretching a close-coiled helical metal spring mainly involves shear deformation of its wire.\nIII. An ideal liquid can sustain a nonzero shear stress in static equilibrium.\nWhich statements are correct?",
+      "options": [
+        "I and II only",
+        "I and III only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": 1,
+      "nature": "statements",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Steel has the larger Young’s modulus. Extending a close-coiled helical spring mainly twists its wire, causing shear strain. I and II are true.",
+        "An ideal liquid has zero static shear modulus and cannot sustain a nonzero static shear stress. III is false. The correct set is I and II only."
+      ],
+      "distractors": {
+        "2": "The spring statement is true, and the static-liquid statement is false.",
+        "3": "The Young’s-modulus comparison is true, and the static-liquid statement is false.",
+        "4": "An ideal liquid cannot sustain a nonzero static shear stress."
+      },
+      "chunk_ids": [
+        "33301266-9f6a-4818-b7bc-134f2c89ad58",
+        "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Choose the relevant elastic response",
+        "ask": "Which statements about the three responses are correct?",
+        "plan": "Distinguish resistance to axial strain, torsion of spring wire, and static fluid rigidity.",
+        "steps": [
+          {
+            "title": "Compare the solids",
+            "lines": [
+              "Steel has the larger Young’s modulus. Extending a close-coiled helical spring mainly twists its wire, causing shear strain. I and II are true."
+            ]
+          },
+          {
+            "title": "Test the liquid statement",
+            "lines": [
+              "An ideal liquid has zero static shear modulus and cannot sustain a nonzero static shear stress. III is false. The correct set is I and II only."
+            ]
+          }
+        ],
+        "mistake": "Applying Young’s modulus to every kind of deformation.",
+        "remember": "A helical spring’s extension involves shear in its wire; a liquid has no static shear rigidity."
+      }
+    }
+  ]
+}

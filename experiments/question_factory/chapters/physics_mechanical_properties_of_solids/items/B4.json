@@ -1,0 +1,383 @@
+{
+ "level": "B4",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B4.1",
+   "item": {
+    "variant": "B4.1",
+    "question": "A straight steel rod is stress-free when fitted exactly between two rigid supports. Its cross-sectional area is 1.8 cm², Young’s modulus is 2.0 × 10¹¹ Pa and linear expansion coefficient is 1.2 × 10⁻⁵ K⁻¹. Its temperature rises by 35 K. The supports do not move, buckling is prevented and elasticity remains linear. What is the magnitude of the compressive force?",
+    "options": [
+     "30200 N",
+     "7560 N",
+     "1510 N",
+     "15100 N"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "rods_between_plates",
+     "params": {
+      "arrangement": "series",
+      "rods": [
+       {
+        "name": "Steel",
+        "Y": 200,
+        "A_cm2": 1.8,
+        "L": 1,
+        "alpha": 1.2e-05
+       }
+      ],
+      "dT": 35,
+      "values": false
+     }
+    },
+    "explanation": [
+     "The mechanical compressive strain cancels the free thermal strain αΔT.",
+     "$F = A Y \\alpha \\Delta T$",
+     "compressive force = 15100 N."
+    ],
+    "distractors": {
+     "1": "Adding equal forces from the two supports doubles the internal force incorrectly.",
+     "2": "The full thermal strain must be cancelled, not half of it.",
+     "3": "A factor-of-ten area conversion error underestimates the force."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B4.1",
+     "subject": "physics",
+     "question": "A straight steel rod is stress-free when fitted exactly between two rigid supports. Its cross-sectional area is 1.8 cm², Young’s modulus is 2.0 × 10¹¹ Pa and linear expansion coefficient is 1.2 × 10⁻⁵ K⁻¹. Its temperature rises by 35 K. The supports do not move, buckling is prevented and elasticity remains linear. What is the magnitude of the compressive force?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "1.8",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "1.8 cm²"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "2e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "alpha",
+       "symbol": "alpha",
+       "value": "1.2e-5",
+       "unit": "K^-1",
+       "role": "given",
+       "quote": "1.2 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "dT",
+       "symbol": "dT",
+       "value": "35",
+       "unit": "K",
+       "role": "given",
+       "quote": "35 K"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "What is the magnitude of the compressive force?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F=Y*A*alpha*dT",
+       "law": "prevented thermal strain"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.02e+04",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "7.56e+03",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "1.51e+03",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "1.51e+04",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Heated straight rod with expansion prevented: compressive force",
+     "ask": "Find the compressive force.",
+     "plan": "The mechanical compressive strain cancels the free thermal strain αΔT.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "The mechanical compressive strain cancels the free thermal strain αΔT."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$F = A Y \\alpha \\Delta T$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "compressive force = 15100 N."
+       ]
+      }
+     ],
+     "mistake": "Using free thermal expansion despite fixed ends.",
+     "remember": "Zero net length change can coexist with nonzero thermal stress."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 15120.0,
+      "unit": "N",
+      "tex": "1.51\\times10^{4}",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'prevented thermal strain' (F=Y*A*alpha*dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B4.2",
+   "item": {
+    "variant": "B4.2",
+    "question": "Two rods P and Q, each 0.75 m long and of area 2.0 cm², are joined end to end between rigid walls. Initially they fit without stress. Their Young’s moduli are Y_P = 2.0 × 10¹¹ Pa and Y_Q = 1.0 × 10¹¹ Pa; their linear expansion coefficients are α_P = 1.0 × 10⁻⁵ K⁻¹ and α_Q = 2.4 × 10⁻⁵ K⁻¹. Both are heated by 30 K. The walls stay fixed, the joint can move, buckling is prevented and both rods remain linearly elastic. What is the common compressive force?",
+    "options": [
+     "9600 N",
+     "40800 N",
+     "13600 N",
+     "4000 N"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 5,
+    "figure": {
+     "fig": "rods_between_plates",
+     "params": {
+      "arrangement": "series",
+      "rods": [
+       {
+        "name": "P",
+        "Y": 200,
+        "A_cm2": 2,
+        "L": 0.75,
+        "alpha": 1e-05
+       },
+       {
+        "name": "Q",
+        "Y": 100,
+        "A_cm2": 2,
+        "L": 0.75,
+        "alpha": 2.4e-05
+       }
+      ],
+      "dT": 30
+     }
+    },
+    "explanation": [
+     "The free expansions add, and the two elastic compressions must cancel their sum under a common force.",
+     "$F \\left(\\frac{L}{A Y_2} + \\frac{L}{A Y_1}\\right) = \\Delta T \\left(L \\alpha_1 + L \\alpha_2\\right)$",
+     "common compressive force = 13600 N."
+    ],
+    "distractors": {
+     "1": "This counts the thermal expansion of Q only.",
+     "2": "This attributes all mechanical compression to P and ignores Q’s compliance.",
+     "4": "This counts the thermal expansion of P only."
+    },
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B4.2",
+     "subject": "physics",
+     "question": "Two rods P and Q, each 0.75 m long and of area 2.0 cm², are joined end to end between rigid walls. Initially they fit without stress. Their Young’s moduli are Y_P = 2.0 × 10¹¹ Pa and Y_Q = 1.0 × 10¹¹ Pa; their linear expansion coefficients are α_P = 1.0 × 10⁻⁵ K⁻¹ and α_Q = 2.4 × 10⁻⁵ K⁻¹. Both are heated by 30 K. The walls stay fixed, the joint can move, buckling is prevented and both rods remain linearly elastic. What is the common compressive force?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "0.75",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.75 m"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "2",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "2.0 cm²"
+      },
+      {
+       "id": "Y1",
+       "symbol": "Y1",
+       "value": "2e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "Y_P = 2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "Y2",
+       "symbol": "Y2",
+       "value": "1e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "Y_Q = 1.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "a1",
+       "symbol": "a1",
+       "value": "1e-5",
+       "unit": "K^-1",
+       "role": "given",
+       "quote": "α_P = 1.0 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "a2",
+       "symbol": "a2",
+       "value": "2.4e-5",
+       "unit": "K^-1",
+       "role": "given",
+       "quote": "α_Q = 2.4 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "dT",
+       "symbol": "dT",
+       "value": "30",
+       "unit": "K",
+       "role": "given",
+       "quote": "30 K"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "What is the common compressive force?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F*(L/(A*Y1)+L/(A*Y2))=dT*(a1*L+a2*L)",
+       "law": "thermal compatibility"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "9.6e+03",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "4.08e+04",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "1.36e+04",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "4e+03",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Two heated series rods between walls: common force from zero total extension",
+     "ask": "Find the common compressive force.",
+     "plan": "The free expansions add, and the two elastic compressions must cancel their sum under a common force.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "The free expansions add, and the two elastic compressions must cancel their sum under a common force."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$F \\left(\\frac{L}{A Y_2} + \\frac{L}{A Y_1}\\right) = \\Delta T \\left(L \\alpha_1 + L \\alpha_2\\right)$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "common compressive force = 13600 N."
+       ]
+      }
+     ],
+     "mistake": "Setting each rod extension separately to zero.",
+     "remember": "A fixed total length does not require each constituent rod to keep its own length."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 13600.0,
+      "unit": "N",
+      "tex": "13600",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'thermal compatibility' (F*(L/(A*Y1)+L/(A*Y2))=dT*(a1*L+a2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

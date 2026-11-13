@@ -1,0 +1,299 @@
+{
+ "level": "D4",
+ "model": "D",
+ "items": [
+  {
+   "variant": "D4.1",
+   "item": {
+    "variant": "D4.1",
+    "question": "A uniform cylindrical rod has initial diameter 4.0 mm and Poisson’s ratio 0.28. It is pulled within its linear elastic range until its longitudinal strain is 1.5 × 10⁻³. What is the magnitude of the decrease in diameter?",
+    "options": [
+     "8.4 × 10⁻⁴ mm",
+     "0.00168 mm",
+     "0.0214 mm",
+     "0.00336 mm"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The magnitude of the lateral strain is Poisson’s ratio times longitudinal strain.",
+     "$\\frac{x}{d} = \\epsilon \\nu$",
+     "diameter decrease = 0.00168 mm."
+    ],
+    "distractors": {
+     "1": "This uses the radius while reporting a diameter decrease.",
+     "3": "This inverts Poisson’s ratio in the lateral-strain relation.",
+     "4": "This adds an extra factor of two for diameter even though the fractional strains are equal."
+    },
+    "chunk_ids": [
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D4.1",
+     "subject": "physics",
+     "question": "A uniform cylindrical rod has initial diameter 4.0 mm and Poisson’s ratio 0.28. It is pulled within its linear elastic range until its longitudinal strain is 1.5 × 10⁻³. What is the magnitude of the decrease in diameter?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "d",
+       "symbol": "d",
+       "value": "4",
+       "unit": "mm",
+       "role": "given",
+       "quote": "4.0 mm"
+      },
+      {
+       "id": "nu",
+       "symbol": "nu",
+       "value": "0.28",
+       "unit": "",
+       "role": "given",
+       "quote": "0.28"
+      },
+      {
+       "id": "e",
+       "symbol": "e",
+       "value": "0.0015",
+       "unit": "",
+       "role": "given",
+       "quote": "1.5 × 10⁻³"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "What is the magnitude of the decrease in diameter?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "x/d=nu*e",
+       "law": "Poisson ratio"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.00084",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "0.00168",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.0214",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "0.00336",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "solution": {
+     "title": "Lateral contraction from longitudinal strain and Poisson ratio",
+     "ask": "Find the diameter decrease.",
+     "plan": "The magnitude of the lateral strain is Poisson’s ratio times longitudinal strain.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "The magnitude of the lateral strain is Poisson’s ratio times longitudinal strain."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$\\frac{x}{d} = \\epsilon \\nu$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "diameter decrease = 0.00168 mm."
+       ]
+      }
+     ],
+     "mistake": "Inverting the strain ratio.",
+     "remember": "The fractional change in radius equals that in diameter."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.00168,
+      "unit": "mm",
+      "tex": "0.00168",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'Poisson ratio' (x/d=nu*e) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D4.2",
+   "item": {
+    "variant": "D4.2",
+    "question": "A cylindrical wire is pulled axially, producing a longitudinal strain of 2.0 × 10⁻³. Its Poisson’s ratio is 0.30. Neglect terms quadratic or higher in strain. What is the fractional increase in its volume?",
+    "options": [
+     "8 × 10⁻⁴",
+     "0.0014",
+     "0.0032",
+     "0.002"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Add one longitudinal and two lateral strains; each lateral strain is −νε.",
+     "Write f = ΔV/V for the fractional volume increase.",
+     "$f = \\epsilon \\left(1 - 2 \\nu\\right)$",
+     "fractional volume increase = 8 × 10⁻⁴."
+    ],
+    "distractors": {
+     "2": "This counts contraction in only one transverse direction.",
+     "3": "This treats lateral contraction as lateral expansion.",
+     "4": "This ignores both transverse contractions."
+    },
+    "chunk_ids": [
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D4.2",
+     "subject": "physics",
+     "question": "A cylindrical wire is pulled axially, producing a longitudinal strain of 2.0 × 10⁻³. Its Poisson’s ratio is 0.30. Neglect terms quadratic or higher in strain. What is the fractional increase in its volume?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "e",
+       "symbol": "e",
+       "value": "0.002",
+       "unit": "",
+       "role": "given",
+       "quote": "2.0 × 10⁻³"
+      },
+      {
+       "id": "nu",
+       "symbol": "nu",
+       "value": "0.3",
+       "unit": "",
+       "role": "given",
+       "quote": "0.30"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "unit": "",
+       "role": "find",
+       "quote": "What is the fractional increase in its volume?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "f",
+       "equation": "f=e*(1-2*nu)",
+       "law": "first-order volume strain"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.0008",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.0014",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.0032",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.002",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "f"
+    },
+    "solution": {
+     "title": "Small volume strain from longitudinal and two lateral strains",
+     "ask": "Find the fractional volume increase.",
+     "plan": "Add one longitudinal and two lateral strains; each lateral strain is −νε.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "Add one longitudinal and two lateral strains; each lateral strain is −νε.",
+        "Write f = ΔV/V for the fractional volume increase."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$f = \\epsilon \\left(1 - 2 \\nu\\right)$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "fractional volume increase = 8 × 10⁻⁴."
+       ]
+      }
+     ],
+     "mistake": "Counting lateral strain once.",
+     "remember": "To first order, fractional volume change is the sum of the three perpendicular normal strains."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "f": {
+      "value": 0.0008,
+      "unit": "",
+      "tex": "8\\times10^{-4}",
+      "part": null,
+      "symbol": "f"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (f)",
+      "message": "'first-order volume strain' (f=e*(1-2*nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

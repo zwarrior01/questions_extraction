@@ -1,0 +1,221 @@
+{
+ "level": "D3",
+ "model": "D",
+ "items": [
+  {
+   "variant": "D3.1",
+   "item": {
+    "variant": "D3.1",
+    "question": "At the same temperature, three samples have bulk moduli B_P = 0.90 GPa, B_Q = 1.8 GPa and B_R = 3.6 GPa. Which order lists their compressibilities from greatest to least?",
+    "options": [
+     "P > Q > R",
+     "R > Q > P",
+     "Q > P > R",
+     "P > R > Q"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "Compressibility is the reciprocal of bulk modulus.",
+     "The smallest modulus gives the greatest compressibility. The order is P > Q > R."
+    ],
+    "distractors": {
+     "2": "This ranks bulk modulus rather than its reciprocal.",
+     "3": "P is more compressible than Q because its bulk modulus is smaller.",
+     "4": "Q is more compressible than R because its bulk modulus is smaller."
+    },
+    "chunk_ids": [
+     "068d5b98-6f32-4b4c-ab71-2f664c93aaeb",
+     "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Compare compressibilities of named samples with supplied moduli",
+     "ask": "At the same temperature, three samples have bulk moduli B_P = 0.90 GPa, B_Q = 1.8 GPa and B_R = 3.6 GPa. Which order lists their compressibilities from greatest to least?",
+     "plan": "Rank the reciprocals of the supplied bulk moduli.",
+     "steps": [
+      {
+       "title": "Take the reciprocal relation",
+       "lines": [
+        "Compressibility is the reciprocal of bulk modulus."
+       ]
+      },
+      {
+       "title": "Rank the samples",
+       "lines": [
+        "The smallest modulus gives the greatest compressibility. The order is P > Q > R."
+       ]
+      }
+     ],
+     "mistake": "Ranking compressibility with modulus.",
+     "remember": "High bulk modulus means low compressibility."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D3.2",
+   "item": {
+    "variant": "D3.2",
+    "question": "A small rubber sphere is lowered slowly from the surface into water. Its bulk modulus is 1.5 × 10⁹ Pa. Take water density as 1.0 × 10³ kg m⁻³ and g = 10 m s⁻², both constant with depth. The sphere stays at the same temperature and obeys the small-compression bulk law. At what depth will its volume be 0.080% less than its surface volume?",
+    "options": [
+     "240 m",
+     "120 m",
+     "12000 m",
+     "1.2 m"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The extra pressure at depth is ρgh; atmospheric pressure already acts at the reference surface.",
+     "$g h \\rho = B f$",
+     "depth = 120 m."
+    ],
+    "distractors": {
+     "1": "Doubling the pressure contribution doubles the depth incorrectly.",
+     "3": "This treats the numerical percentage as a pure fraction.",
+     "4": "This converts the percentage to a fraction twice."
+    },
+    "chunk_ids": [
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "068d5b98-6f32-4b4c-ab71-2f664c93aaeb",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.2",
+     "subject": "physics",
+     "question": "A small rubber sphere is lowered slowly from the surface into water. Its bulk modulus is 1.5 × 10⁹ Pa. Take water density as 1.0 × 10³ kg m⁻³ and g = 10 m s⁻², both constant with depth. The sphere stays at the same temperature and obeys the small-compression bulk law. At what depth will its volume be 0.080% less than its surface volume?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "1.5e9",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.5 × 10⁹ Pa"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1.0 × 10³ kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "value": "0.08",
+       "unit": "%",
+       "role": "given",
+       "quote": "0.080%"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "m",
+       "role": "find",
+       "quote": "At what depth will its volume be 0.080% less than its surface volume?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "rho*g*h=B*f",
+       "law": "hydrostatic pressure and bulk strain"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "240",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "120",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "1.2e+04",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "1.2",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Depth for a specified fractional volume compression",
+     "ask": "Find the depth.",
+     "plan": "The extra pressure at depth is ρgh; atmospheric pressure already acts at the reference surface.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "The extra pressure at depth is ρgh; atmospheric pressure already acts at the reference surface."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$g h \\rho = B f$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "depth = 120 m."
+       ]
+      }
+     ],
+     "mistake": "Using absolute pressure instead of increment.",
+     "remember": "Volume changes relative to the surface depend on the pressure increment."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 120.0,
+      "unit": "m",
+      "tex": "120",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'hydrostatic pressure and bulk strain' (rho*g*h=B*f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -1,0 +1,310 @@
+{
+ "level": "D2",
+ "model": "D",
+ "items": [
+  {
+   "variant": "D2.1",
+   "item": {
+    "variant": "D2.1",
+    "question": "A solid sample has initial volume 240 cm³ and bulk modulus 8.0 × 10¹⁰ Pa. Its surrounding pressure is increased uniformly by 16 MPa. Assume small elastic compression. What is the magnitude of its volume decrease?",
+    "options": [
+     "0.024 cm³",
+     "0.096 cm³",
+     "0.0048 cm³",
+     "0.048 cm³"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Use the pressure increment and the initial volume in the bulk-modulus relation.",
+     "$p = \\frac{B x}{V}$",
+     "volume decrease = 0.048 cm³."
+    ],
+    "distractors": {
+     "1": "An unnecessary factor of two halves the inferred volume loss.",
+     "2": "Doubling the initial volume doubles the volume loss.",
+     "3": "A pressure-prefix error makes the loss ten times too small."
+    },
+    "chunk_ids": [
+     "1467881c-ce2b-4312-8938-f807c97010a2",
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.1",
+     "subject": "physics",
+     "question": "A solid sample has initial volume 240 cm³ and bulk modulus 8.0 × 10¹⁰ Pa. Its surrounding pressure is increased uniformly by 16 MPa. Assume small elastic compression. What is the magnitude of its volume decrease?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "V",
+       "symbol": "V",
+       "value": "240",
+       "unit": "cm^3",
+       "role": "given",
+       "quote": "240 cm³"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "8e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "8.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "value": "16",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "16 MPa"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "cm^3",
+       "role": "find",
+       "quote": "What is the magnitude of its volume decrease?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "p=B*x/V",
+       "law": "bulk modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.024",
+       "unit": "cm^3"
+      },
+      {
+       "label": "b",
+       "value": "0.096",
+       "unit": "cm^3"
+      },
+      {
+       "label": "c",
+       "value": "0.0048",
+       "unit": "cm^3"
+      },
+      {
+       "label": "d",
+       "value": "0.048",
+       "unit": "cm^3"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "solution": {
+     "title": "Volume loss from pressure increment and bulk modulus",
+     "ask": "Find the volume decrease.",
+     "plan": "Use the pressure increment and the initial volume in the bulk-modulus relation.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "Use the pressure increment and the initial volume in the bulk-modulus relation."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$p = \\frac{B x}{V}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "volume decrease = 0.048 cm³."
+       ]
+      }
+     ],
+     "mistake": "Using Young modulus for all-round compression.",
+     "remember": "A positive pressure increment produces a negative volume change; a loss magnitude is positive."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.048,
+      "unit": "cm^3",
+      "tex": "0.048",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'bulk modulus' (p=B*x/V) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.2",
+   "item": {
+    "variant": "D2.2",
+    "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
+    "options": [
+     "52500 kg m⁻³",
+     "1120 kg m⁻³",
+     "1070 kg m⁻³",
+     "1030 kg m⁻³"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
+     "Here ρᵢ and ρ_f are the initial and final densities, respectively.",
+     "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$",
+     "final density = 1070 kg m⁻³."
+    ],
+    "distractors": {
+     "1": "The lost fraction is not the remaining fraction of volume.",
+     "2": "This counts the volume contraction three times.",
+     "4": "This multiplies density by the volume fraction instead of dividing by it."
+    },
+    "chunk_ids": [
+     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.2",
+     "subject": "physics",
+     "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rho",
+       "symbol": "\\rho_i",
+       "value": "1050",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1.05 × 10³ kg m⁻³"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "value": "24",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "24 MPa"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "value": "1.2",
+       "unit": "GPa",
+       "role": "given",
+       "quote": "1.2 GPa"
+      },
+      {
+       "id": "r",
+       "symbol": "\\rho_f",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "What is its final density?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "r",
+       "equation": "r*(1-p/B)=rho",
+       "law": "mass conservation under compression"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "5.25e+04",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "1.12e+03",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "1.07e+03",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "1.03e+03",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "r"
+    },
+    "solution": {
+     "title": "Density after small uniform compression with mass conserved",
+     "ask": "Find the final density.",
+     "plan": "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
+        "Here ρᵢ and ρ_f are the initial and final densities, respectively."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "final density = 1070 kg m⁻³."
+       ]
+      }
+     ],
+     "mistake": "Treating density change as a volume increase.",
+     "remember": "For conserved mass, final density is initial density divided by the remaining volume fraction."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 1071.4285714285713,
+      "unit": "kg m^-3",
+      "tex": "1.07\\times10^{3}",
+      "part": null,
+      "symbol": "\\rho_f"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'mass conservation under compression' (r*(1-p/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

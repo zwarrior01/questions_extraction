@@ -1,0 +1,219 @@
+{
+ "level": "C2",
+ "model": "C",
+ "items": [
+  {
+   "variant": "C2.1",
+   "item": {
+    "variant": "C2.1",
+    "question": "For the schematic metal stress–strain curve, identify in order the proportional limit, yield point, ultimate tensile strength point and fracture point. Use the lettered landmarks on the graph.",
+    "options": [
+     "A → B → D → E",
+     "B → A → D → E",
+     "A → B → E → D",
+     "A → C → D → E"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 2,
+    "figure": {
+     "fig": "stress_strain",
+     "params": {
+      "curve": "metal",
+      "labels": false,
+      "regions": false
+     }
+    },
+    "explanation": [
+     "A ends the initial proportional region; B marks yielding in this schematic curve.",
+     "D is the maximum stress and E ends the curve at fracture. The sequence is A → B → D → E."
+    ],
+    "distractors": {
+     "2": "The proportional limit precedes the yield point.",
+     "3": "The end of the curve is fracture; ultimate strength is the earlier peak.",
+     "4": "C is already beyond the yield point in the plastic region."
+    },
+    "chunk_ids": [
+     "6fa6615d-0668-4b09-a299-cc718986cb00",
+     "7e1f9da8-f715-457b-b25f-237e6d7dc47e",
+     "a16d9682-933b-4cf5-92e4-f873cb94065e"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Proportional limit, yield, ultimate stress and fracture on metal curve",
+     "ask": "Determine the requested quantity or correct description.",
+     "plan": "Trace the curve in increasing strain and distinguish peak stress from the end of the curve.",
+     "steps": [
+      {
+       "title": "Locate the elastic landmarks",
+       "lines": [
+        "A ends the initial proportional region; B marks yielding in this schematic curve."
+       ]
+      },
+      {
+       "title": "Locate strength and fracture",
+       "lines": [
+        "D is the maximum stress and E ends the curve at fracture. The sequence is A → B → D → E."
+       ]
+      }
+     ],
+     "mistake": "Calling fracture the maximum stress.",
+     "remember": "The ultimate stress occurs at the peak, before fracture for this ductile metal."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "C2.2",
+   "item": {
+    "variant": "C2.2",
+    "question": "A steel wire is 2.4 m long. Its tensile elastic limit is 6.0 × 10⁸ Pa and its Young’s modulus is 2.0 × 10¹¹ Pa. Assume the stress–strain relation is linear up to that limit. What is its greatest extension without permanent deformation?",
+    "options": [
+     "3.6 mm",
+     "14.4 mm",
+     "0.72 mm",
+     "7.2 mm"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "At the elastic limit, the strain equals the limit stress divided by Young’s modulus.",
+     "$\\sigma = \\frac{Y x}{L}$",
+     "greatest recoverable extension = 7.2 mm."
+    ],
+    "distractors": {
+     "1": "Inserting an energy factor of two halves a strain obtained from Hooke’s law.",
+     "2": "Doubling the original length doubles the extension incorrectly.",
+     "3": "A power-of-ten error makes the extension ten times too small."
+    },
+    "chunk_ids": [
+     "7e1f9da8-f715-457b-b25f-237e6d7dc47e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.2",
+     "subject": "physics",
+     "question": "A steel wire is 2.4 m long. Its tensile elastic limit is 6.0 × 10⁸ Pa and its Young’s modulus is 2.0 × 10¹¹ Pa. Assume the stress–strain relation is linear up to that limit. What is its greatest extension without permanent deformation?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "2.4",
+       "unit": "m",
+       "role": "given",
+       "quote": "2.4 m"
+      },
+      {
+       "id": "s",
+       "symbol": "s",
+       "value": "6e8",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "6.0 × 10⁸ Pa"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "2e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "mm",
+       "role": "find",
+       "quote": "What is its greatest extension without permanent deformation?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "s=Y*x/L",
+       "law": "elastic limit"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.6",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "14.4",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "0.72",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "7.2",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "solution": {
+     "title": "Maximum recoverable extension from elastic limit and modulus",
+     "ask": "Find the greatest recoverable extension.",
+     "plan": "At the elastic limit, the strain equals the limit stress divided by Young’s modulus.",
+     "steps": [
+      {
+       "title": "Physical model",
+       "lines": [
+        "At the elastic limit, the strain equals the limit stress divided by Young’s modulus."
+       ]
+      },
+      {
+       "title": "Apply the relations",
+       "lines": [
+        "$\\sigma = \\frac{Y x}{L}$"
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "greatest recoverable extension = 7.2 mm."
+       ]
+      }
+     ],
+     "mistake": "Confusing elastic limit with modulus.",
+     "remember": "Maximum elastic extension is proportional to the original length."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 7.2,
+      "unit": "mm",
+      "tex": "7.2",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'elastic limit' (s=Y*x/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

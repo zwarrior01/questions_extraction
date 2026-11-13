@@ -1,0 +1,232 @@
+{
+  "items": [
+    {
+      "variant": "E2.1",
+      "question": "A uniform steel wire has Young’s modulus 2.0 × 10¹¹ Pa. Its small longitudinal strain is 8.0 × 10⁻⁴ in the linear elastic range. What elastic energy is stored per unit initial volume?",
+      "options": [
+        "8 × 10⁷ J m⁻³",
+        "32000 J m⁻³",
+        "64000 J m⁻³",
+        "1.28 × 10⁵ J m⁻³"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Use energy per volume equal to half the stress times strain, with stress equal to Y times strain.",
+        "$u = \\frac{Y \\epsilon^{2}}{2}$",
+        "energy density = 64000 J m⁻³."
+      ],
+      "distractors": {
+        "1": "This drops one factor of strain.",
+        "2": "This applies the triangular-area half factor twice.",
+        "4": "This omits the half factor in the work integral."
+      },
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E2.1",
+        "subject": "physics",
+        "question": "A uniform steel wire has Young’s modulus 2.0 × 10¹¹ Pa. Its small longitudinal strain is 8.0 × 10⁻⁴ in the linear elastic range. What elastic energy is stored per unit initial volume?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "value": "2e11",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "2.0 × 10¹¹ Pa"
+          },
+          {
+            "id": "e",
+            "symbol": "e",
+            "value": "8e-4",
+            "unit": "",
+            "role": "given",
+            "quote": "8.0 × 10⁻⁴"
+          },
+          {
+            "id": "u",
+            "symbol": "u",
+            "unit": "J m^-3",
+            "role": "find",
+            "quote": "What elastic energy is stored per unit initial volume?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "u",
+            "equation": "u=Y*e^2/2",
+            "law": "elastic energy density"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "8e+07",
+            "unit": "J m^-3"
+          },
+          {
+            "label": "b",
+            "value": "3.2e+04",
+            "unit": "J m^-3"
+          },
+          {
+            "label": "c",
+            "value": "6.4e+04",
+            "unit": "J m^-3"
+          },
+          {
+            "label": "d",
+            "value": "1.28e+05",
+            "unit": "J m^-3"
+          }
+        ],
+        "answer_for_options": "u"
+      },
+      "solution": {
+        "title": "Energy density from strain and modulus",
+        "ask": "Find the energy density.",
+        "plan": "Use energy per volume equal to half the stress times strain, with stress equal to Y times strain.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "Use energy per volume equal to half the stress times strain, with stress equal to Y times strain."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$u = \\frac{Y \\epsilon^{2}}{2}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "energy density = 64000 J m⁻³."
+            ]
+          }
+        ],
+        "mistake": "Dropping the strain square.",
+        "remember": "Energy density in linear tension grows as strain squared."
+      }
+    },
+    {
+      "variant": "E2.2",
+      "question": "Two wires P and Q are made of the same material and carry equal tensile forces within the linear elastic range. The diameter of Q is 1.5 times the diameter of P. What is the ratio of stored elastic energy per unit volume in P to that in Q?",
+      "options": [
+        "1.5",
+        "5.06",
+        "2.25",
+        "0.198"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
+        "Let r denote the requested ratio.",
+        "$r = d^{4}$",
+        "energy-density ratio P/Q = 5.06."
+      ],
+      "distractors": {
+        "1": "Energy density is not proportional to a single power of diameter.",
+        "3": "This includes the area dependence but misses the second stress factor.",
+        "4": "This inverts the requested energy-density ratio."
+      },
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E2.2",
+        "subject": "physics",
+        "question": "Two wires P and Q are made of the same material and carry equal tensile forces within the linear elastic range. The diameter of Q is 1.5 times the diameter of P. What is the ratio of stored elastic energy per unit volume in P to that in Q?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "1.5",
+            "unit": "",
+            "role": "given",
+            "quote": "1.5 times"
+          },
+          {
+            "id": "r",
+            "symbol": "r",
+            "unit": "",
+            "role": "find",
+            "quote": "What is the ratio of stored elastic energy per unit volume in P to that in Q?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "r",
+            "equation": "r=d^4",
+            "law": "energy density scaling"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.5",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "5.06",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "2.25",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.198",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "r"
+      },
+      "solution": {
+        "title": "Energy-density ratio under equal forces with unequal diameters",
+        "ask": "Find the energy-density ratio P/Q.",
+        "plan": "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
+        "steps": [
+          {
+            "title": "Physical model",
+            "lines": [
+              "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
+              "Let r denote the requested ratio."
+            ]
+          },
+          {
+            "title": "Apply the relations",
+            "lines": [
+              "$r = d^{4}$"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "energy-density ratio P/Q = 5.06."
+            ]
+          }
+        ],
+        "mistake": "Using diameter squared rather than fourth power.",
+        "remember": "Under equal force, energy density varies as the inverse fourth power of diameter."
+      }
+    }
+  ]
+}
