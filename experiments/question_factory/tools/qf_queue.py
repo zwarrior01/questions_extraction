@@ -36,6 +36,14 @@ def main(argv):
             log(f"{slug}: run {attempt + 1}")
             with open(os.path.join(RUNS, "logs", f"{slug}.console.log"), "a") as fh:
                 subprocess.run(["./qf.sh", "auto", slug] + (["--sets", sets] if sets else []), cwd=HERE, stdout=fh, stderr=subprocess.STDOUT)
+            if os.path.exists(os.path.join(RUNS, slug + ".lock")):
+                try:
+                    pid = int(open(os.path.join(RUNS, slug + ".lock")).read())
+                    os.kill(pid, 0)
+                    log(f"{slug}: another queue is working on it; next chapter")
+                    break
+                except (OSError, ValueError):
+                    pass
             r = report(slug)
             head = re.search(r"\*\*([A-Z ]+)\*\*(.*)", r)
             status, why = (head.group(1), head.group(2)) if head else ("UNKNOWN", "")

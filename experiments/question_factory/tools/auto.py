@@ -680,8 +680,25 @@ def decide(ch, st):
     return "done", None
 
 
+def locked(slug):
+    """one run per chapter at a time (two queues may meet): True when another live run holds the chapter"""
+    lk = os.path.join(RUNS, slug + ".lock")
+    if os.path.exists(lk):
+        try:
+            os.kill(int(open(lk).read().strip()), 0)
+            return True
+        except (OSError, ValueError):
+            pass
+    os.makedirs(RUNS, exist_ok=True)
+    open(lk, "w").write(str(os.getpid()))
+    return False
+
+
 def run(slug, max_rounds=3, sets=None):
     global LOG
+    if locked(slug):
+        print(f"{slug}: another run is working on it; skipped")
+        return "busy"
     wt, br = worktree(slug)
     ch = Chapter(wt, slug)
     logdir = os.path.join(RUNS, "logs", slug)
