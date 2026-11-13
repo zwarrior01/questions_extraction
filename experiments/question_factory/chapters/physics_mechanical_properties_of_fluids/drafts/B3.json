@@ -1,0 +1,412 @@
+{
+ "items": [
+  {
+   "variant": "B3.1",
+   "question": "Water flows steadily without appreciable viscosity through a pipe. At a lower section its area is 8.0 cm², speed 2.0 m s⁻¹ and absolute pressure 180 kPa. At a section 3.0 m higher its area is 4.0 cm². Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the absolute pressure at the upper section?",
+   "options": [
+    "144 kPa",
+    "174 kPa",
+    "204 kPa",
+    "156 kPa"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Use continuity to obtain the higher speed, then apply Bernoulli with the elevation term.",
+    "The narrower section has higher speed and therefore a greater kinetic pressure term.",
+    "Both the speed increase and the height increase reduce its static pressure.",
+    "The requested result is 144 kPa."
+   ],
+   "distractors": {
+    "2": "Omitting the elevation head loses the pressure cost of rising.",
+    "3": "Reversing the elevation term makes pressure increase with height.",
+    "4": "Reversing the kinetic-energy difference gives the wrong speed correction."
+   },
+   "chunk_ids": [
+    "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "B3.1",
+    "subject": "physics",
+    "question": "Water flows steadily without appreciable viscosity through a pipe. At a lower section its area is 8.0 cm², speed 2.0 m s⁻¹ and absolute pressure 180 kPa. At a section 3.0 m higher its area is 4.0 cm². Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the absolute pressure at the upper section?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "A1",
+      "symbol": "A1",
+      "value": "8",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "8.0 cm²"
+     },
+     {
+      "id": "v1",
+      "symbol": "v1",
+      "value": "2",
+      "unit": "m s^-1",
+      "role": "given",
+      "quote": "2.0 m s⁻¹"
+     },
+     {
+      "id": "P1",
+      "symbol": "P1",
+      "value": "180",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "180 kPa"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "3",
+      "unit": "m",
+      "role": "given",
+      "quote": "3.0 m"
+     },
+     {
+      "id": "A2",
+      "symbol": "A2",
+      "value": "4",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "4.0 cm²"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "v2",
+      "symbol": "v2",
+      "unit": "m s^-1",
+      "role": "intermediate"
+     },
+     {
+      "id": "P2",
+      "symbol": "P2",
+      "unit": "kPa",
+      "role": "find",
+      "quote": "absolute pressure at the upper section"
+     }
+    ],
+    "steps": [
+     {
+      "find": "v2",
+      "equation": "A1*v1=A2*v2",
+      "law": "continuity"
+     },
+     {
+      "find": "P2",
+      "equation": "P1+rho*v1^2/2=P2+rho*v2^2/2+rho*g*h",
+      "law": "Bernoulli"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "144",
+      "unit": "kPa"
+     },
+     {
+      "label": "b",
+      "value": "174",
+      "unit": "kPa"
+     },
+     {
+      "label": "c",
+      "value": "204",
+      "unit": "kPa"
+     },
+     {
+      "label": "d",
+      "value": "156",
+      "unit": "kPa"
+     }
+    ],
+    "answer_for_options": "P2"
+   },
+   "solution": {
+    "title": "Constricting rising pipe",
+    "ask": "Find the upper-section pressure.",
+    "plan": "Use continuity to obtain the higher speed, then apply Bernoulli with the elevation term.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Use continuity to obtain the higher speed, then apply Bernoulli with the elevation term."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "The narrower section has higher speed and therefore a greater kinetic pressure term.",
+       "Both the speed increase and the height increase reduce its static pressure."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 144 kPa."
+      ]
+     }
+    ],
+    "mistake": "Omitting the elevation head loses the pressure cost of rising.",
+    "remember": "Use continuity to obtain the higher speed, then apply Bernoulli with the elevation term."
+   }
+  },
+  {
+   "variant": "B3.2",
+   "question": "Assertion (A): In applying Bernoulli’s equation between two points of the same liquid, both absolute pressures may be replaced by gauge pressures referred to the same atmosphere. Reason (R): Subtracting the same constant atmospheric pressure from both sides leaves the equation unchanged.",
+   "options": [
+    "A and R are true; R correctly explains A",
+    "A and R are true; R does not correctly explain A",
+    "A is true but R is false",
+    "A is false but R is true"
+   ],
+   "answer": 1,
+   "nature": "assertion_reason",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Compare the same equation before and after a common pressure offset.",
+    "Atmospheric pressure cancels only because the reference is the same at both points.",
+    "A and R are true; R correctly explains A."
+   ],
+   "distractors": {
+    "2": "The common offset is exactly the reason the substitution works.",
+    "3": "Subtracting a common constant leaves an equality unchanged.",
+    "4": "Gauge pressures with a common reference are valid in this Bernoulli difference."
+   },
+   "chunk_ids": [
+    "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Applicability and pressure reference",
+    "ask": "Determine the requested physical quantity or conclusion.",
+    "plan": "Compare the same equation before and after a common pressure offset.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Compare the same equation before and after a common pressure offset."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Atmospheric pressure cancels only because the reference is the same at both points."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "A and R are true; R correctly explains A."
+      ]
+     }
+    ],
+    "mistake": "The common offset is exactly the reason the substitution works.",
+    "remember": "Compare the same equation before and after a common pressure offset."
+   }
+  },
+  {
+   "variant": "B3.3",
+   "question": "For a steady, non-viscous incompressible flow along a horizontal streamline, the graph plots static pressure P against v². Marked points A and B have coordinates (25 m² s⁻², 80 kPa) and (100 m² s⁻², 50 kPa), respectively. What is the liquid density?",
+   "options": [
+    "800 kg m^-3",
+    "400 kg m^-3",
+    "800000 kg m^-3",
+    "1600 kg m^-3"
+   ],
+   "answer": 1,
+   "nature": "graph",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "v² (m² s⁻²)",
+      "min": 0,
+      "max": 125,
+      "ticks": 25
+     },
+     "y": {
+      "label": "P (kPa)",
+      "min": 0,
+      "max": 100,
+      "ticks": 20
+     },
+     "grid": true,
+     "items": [
+      {
+       "type": "line",
+       "from": [
+        25,
+        80
+       ],
+       "to": [
+        100,
+        50
+       ]
+      },
+      {
+       "type": "point",
+       "at": [
+        25,
+        80
+       ],
+       "label": "A"
+      },
+      {
+       "type": "point",
+       "at": [
+        100,
+        50
+       ],
+       "label": "B"
+      }
+     ]
+    },
+    "caption": "Static pressure versus speed squared at one height."
+   },
+   "explanation": [
+    "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2.",
+    "Convert the plotted pressure difference from kPa to Pa.",
+    "Use ρ = 2(PA − PB)/(vB² − vA²).",
+    "The requested result is 800 kg m^-3."
+   ],
+   "distractors": {
+    "2": "Equating slope magnitude directly to density omits the factor of two.",
+    "3": "Treating kilopascals as an additional factor of one thousand overestimates density.",
+    "4": "Doubling the kinetic factor again overestimates density."
+   },
+   "chunk_ids": [
+    "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "B3.3",
+    "subject": "physics",
+    "question": "For a steady, non-viscous incompressible flow along a horizontal streamline, the graph plots static pressure P against v². Marked points A and B have coordinates (25 m² s⁻², 80 kPa) and (100 m² s⁻², 50 kPa), respectively. What is the liquid density?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "x1",
+      "symbol": "x1",
+      "value": "25",
+      "unit": "m^2 s^-2",
+      "role": "given",
+      "quote": "25 m² s⁻²"
+     },
+     {
+      "id": "P1",
+      "symbol": "P1",
+      "value": "80",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "80 kPa"
+     },
+     {
+      "id": "x2",
+      "symbol": "x2",
+      "value": "100",
+      "unit": "m^2 s^-2",
+      "role": "given",
+      "quote": "100 m² s⁻²"
+     },
+     {
+      "id": "P2",
+      "symbol": "P2",
+      "value": "50",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "50 kPa"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "unit": "kg m^-3",
+      "role": "find",
+      "quote": "liquid density"
+     }
+    ],
+    "steps": [
+     {
+      "find": "rho",
+      "equation": "P1+rho*x1/2=P2+rho*x2/2",
+      "law": "Bernoulli graph slope"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "800",
+      "unit": "kg m^-3"
+     },
+     {
+      "label": "b",
+      "value": "400",
+      "unit": "kg m^-3"
+     },
+     {
+      "label": "c",
+      "value": "800000",
+      "unit": "kg m^-3"
+     },
+     {
+      "label": "d",
+      "value": "1600",
+      "unit": "kg m^-3"
+     }
+    ],
+    "answer_for_options": "rho"
+   },
+   "solution": {
+    "title": "Pressure-speed plot",
+    "ask": "Find density from the graph slope.",
+    "plan": "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Convert the plotted pressure difference from kPa to Pa.",
+       "Use ρ = 2(PA − PB)/(vB² − vA²)."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 800 kg m^-3."
+      ]
+     }
+    ],
+    "mistake": "Equating slope magnitude directly to density omits the factor of two.",
+    "remember": "For horizontal Bernoulli flow, the slope of P versus v² is −ρ/2."
+   }
+  }
+ ]
+}
