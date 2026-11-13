@@ -71,6 +71,43 @@
         }
     });
 
+    /* ======================================================================
+       spin_in_flow: A spinning ball in a uniform incident flow
+       brief: experiments/figkit/briefs/spin_in_flow.json
+       ====================================================================== */
+    D.register('spin_in_flow', {
+        title: "A spinning ball in a uniform incident flow",
+        use_when: "Mechanical Properties of Fluids: Bernoulli explanation of the Magnus effect. Show the given flow and spin, leaving pressure and transverse force for the student.",
+        params: {
+            flow: {"type": "string", "required": true, "enum": ["right", "left"], "desc": "incident air direction in the page"},
+            spin: {"type": "string", "required": true, "enum": ["cw", "ccw"], "desc": "rotation viewed in the page: clockwise or anticlockwise"}
+        },
+        parts: "ball, flow, spin",
+        example: {"flow": "right", "spin": "cw"},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 400, H = 260, right = p.flow === 'right';
+            const cx = right ? 260 : 140, cy = 135, radius = 64;
+            let body = part(id, 'ball', ball(cx, cy, radius, 'var(--sticky-gray, #D9D2C3)')
+                + tx(cx, 231, 'ball', { size: 20, anchor: 'middle' }));
+            const x0 = right ? 42 : 358, x1 = right ? 156 : 244;
+            body += part(id, 'flow', [103, 135, 167].map(y => arr(id, x0, y, x1, y, 'ink', 2.7)).join('')
+                + tx((x0 + x1) / 2, 66, 'incident air', { size: 19, anchor: 'middle' }));
+            // In SVG coordinates positive angle is clockwise. Keep this arrow inside
+            // the ball so it cannot be confused with flow deflection or a lift arrow.
+            const cw = p.spin === 'cw', pts = [];
+            for (let i = 0; i <= 36; i++) {
+                const angle = (cw ? -140 + 280 * i / 36 : 140 - 280 * i / 36) * Math.PI / 180;
+                pts.push([cx + 35 * Math.cos(angle), cy + 35 * Math.sin(angle)]);
+            }
+            const end = pts[pts.length - 1], before = pts[pts.length - 4];
+            body += part(id, 'spin', poly(pts.slice(0, -3), 'ink', 2.7)
+                + arr(id, before[0], before[1], end[0], end[1], 'ink', 2.7)
+                + tx(cx, 43, cw ? 'clockwise spin' : 'anticlockwise spin', { size: 19, anchor: 'middle' }));
+            return figure(id, W, H, body, label, key([['ball', 'ball'], ['flow', 'incident air'], ['spin', 'given rotation']]));
+        }
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;

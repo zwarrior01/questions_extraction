@@ -6,12 +6,12 @@
    "variant": "B1.1",
    "item": {
     "variant": "B1.1",
-    "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. Neglect piston weights and friction. What force on the small piston balances a 5000 N load on the large piston?",
+    "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. A 240 N force is applied to the small piston. Neglect piston weights and friction. What load force can the large piston balance?",
     "options": [
-     "200 N",
-     "1000 N",
-     "40 N",
-     "5000 N"
+     "6000 N",
+     "1200 N",
+     "240 N",
+     "150000 N"
     ],
     "answer": 1,
     "nature": "numerical",
@@ -19,13 +19,13 @@
     "figure": null,
     "explanation": [
      "Equal pressures imply forces proportional to piston areas.",
-     "Write Fs/Fl = rs²/rl²; the ratio of radii must be squared.",
-     "The requested result is 200 N."
+     "Write Fl/Fs = rl²/rs²; the ratio of radii must be squared.",
+     "The requested result is 6000 N."
     ],
     "distractors": {
-     "2": "Using the radius ratio instead of the area ratio gives this larger force.",
-     "3": "Squaring the area ratio again exaggerates the mechanical advantage.",
-     "4": "Assigning equal forces confuses equal pressure with equal force."
+     "2": "Using the radius ratio instead of its square underestimates the force gain.",
+     "3": "Assigning equal forces confuses equal pressure with equal force.",
+     "4": "Squaring the area ratio again exaggerates the force gain."
     },
     "chunk_ids": [
      "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
@@ -34,7 +34,7 @@
      "schema": "wsp-1",
      "id": "B1.1",
      "subject": "physics",
-     "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. Neglect piston weights and friction. What force on the small piston balances a 5000 N load on the large piston?",
+     "question": "A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. A 240 N force is applied to the small piston. Neglect piston weights and friction. What load force can the large piston balance?",
      "unit_mode": "si",
      "quantities": [
       {
@@ -54,24 +54,24 @@
        "quote": "10 cm"
       },
       {
-       "id": "Fl",
-       "symbol": "Fl",
-       "value": "5000",
-       "unit": "N",
-       "role": "given",
-       "quote": "5000 N"
-      },
-      {
        "id": "Fs",
        "symbol": "Fs",
+       "value": "240",
+       "unit": "N",
+       "role": "given",
+       "quote": "240 N"
+      },
+      {
+       "id": "Fl",
+       "symbol": "Fl",
        "unit": "N",
        "role": "find",
-       "quote": "force on the small piston"
+       "quote": "load force"
       }
      ],
      "steps": [
       {
-       "find": "Fs",
+       "find": "Fl",
        "equation": "Fs*rl^2=Fl*rs^2",
        "law": "Pascal law"
       }
@@ -80,30 +80,30 @@
      "options": [
       {
        "label": "a",
-       "value": "200",
+       "value": "6000",
        "unit": "N"
       },
       {
        "label": "b",
-       "value": "1000",
+       "value": "1200",
        "unit": "N"
       },
       {
        "label": "c",
-       "value": "40",
+       "value": "240",
        "unit": "N"
       },
       {
        "label": "d",
-       "value": "5000",
+       "value": "150000",
        "unit": "N"
       }
      ],
-     "answer_for_options": "Fs"
+     "answer_for_options": "Fl"
     },
     "solution": {
      "title": "Piston force ratio",
-     "ask": "Find the required input force.",
+     "ask": "Find the load force supported by the output piston.",
      "plan": "Equal pressures imply forces proportional to piston areas.",
      "steps": [
       {
@@ -115,36 +115,36 @@
       {
        "title": "Apply the model",
        "lines": [
-        "Write Fs/Fl = rs²/rl²; the ratio of radii must be squared."
+        "Write Fl/Fs = rl²/rs²; the ratio of radii must be squared."
        ]
       },
       {
        "title": "Conclude",
        "lines": [
-        "The requested result is 200 N."
+        "The requested result is 6000 N."
        ]
       }
      ],
-     "mistake": "Using the radius ratio instead of the area ratio gives this larger force.",
+     "mistake": "Using the radius ratio instead of its square underestimates the force gain.",
      "remember": "Equal pressures imply forces proportional to piston areas."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
-     "Fs": {
-      "value": 200.0,
+     "Fl": {
+      "value": 6000.0,
       "unit": "N",
-      "tex": "200",
+      "tex": "6000",
       "part": null,
-      "symbol": "Fs"
+      "symbol": "Fl"
      }
     },
     "chosen": "a",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (Fs)",
+      "where": "steps[0] (Fl)",
       "message": "'Pascal law' (Fs*rl^2=Fl*rs^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
@@ -296,7 +296,8 @@
        "title": "Apply the model",
        "lines": [
         "The force gain is offset by a smaller output displacement.",
-        "Multiply the output force by its rise; ideal input and output work agree."
+        "Multiply the output force by its rise; ideal input and output work agree.",
+        "Output force = 2000 N; Output rise = 0.01 m."
        ]
       },
       {

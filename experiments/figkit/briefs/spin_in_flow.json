@@ -1,0 +1,21 @@
+{
+ "tool":"spin_in_flow","pack":"phys","status":"draft",
+ "title":"A spinning ball in a uniform incident flow",
+ "use_when":"Mechanical Properties of Fluids: Bernoulli explanation of the Magnus effect. Show the given flow and spin, leaving pressure and transverse force for the student.",
+ "situations":["Mechanical Properties of Fluids C3.2: a fixed ball, left-to-right incident air and clockwise spin; infer the pressure difference and transverse force."],
+ "must_show":["one circular ball in side view","three equal incident-flow arrows upstream, pointing with the flow","an unambiguous clockwise or anticlockwise spin arrow centred on the ball"],
+ "must_not_show":["lift or pressure arrows","asymmetric streamlines or computed speeds","labels identifying the faster side"],
+ "params":{
+  "flow":{"type":"string","required":true,"enum":["right","left"],"desc":"incident air direction in the page"},
+  "spin":{"type":"string","required":true,"enum":["cw","ccw"],"desc":"rotation viewed in the page: clockwise or anticlockwise"}
+ },
+ "parts":["ball","flow","spin"],
+ "examples":[
+  {"name":"C3.2 rightward clockwise","params":{"flow":"right","spin":"cw"}},
+  {"name":"rightward anticlockwise","params":{"flow":"right","spin":"ccw"}},
+  {"name":"leftward clockwise","params":{"flow":"left","spin":"cw"}},
+  {"name":"leftward anticlockwise","params":{"flow":"left","spin":"ccw"}}
+ ],
+ "similar_tools":["axis_rotation","kit_demo","hanging_wires"],
+ "notes":["Fixed geometry: direction parameters reverse arrows without changing ball size. No numeric parameters or computed outcomes."]
+}

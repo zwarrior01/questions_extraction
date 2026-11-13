@@ -9,9 +9,9 @@
     "question": "A sealed tank contains oil of density 850 kg m⁻³. The gas above it is at an absolute pressure of 120 kPa. A sensor is 6.0 m vertically below the surface. Take g = 10 m s⁻². What absolute pressure does the sensor measure?",
     "options": [
      "171 kPa",
-     "85.5 kPa",
-     "342 kPa",
-     "1710 kPa"
+     "51 kPa",
+     "271 kPa",
+     "222 kPa"
     ],
     "answer": 1,
     "nature": "numerical",
@@ -24,9 +24,9 @@
      "The requested result is 171 kPa."
     ],
     "distractors": {
-     "2": "Dividing the total pressure by two has no hydrostatic basis.",
-     "3": "Doubling both contributions invents an additional pressure head.",
-     "4": "Treating a depth in metres as ten times larger overestimates the pressure scale."
+     "2": "Reporting only ρgh gives gauge pressure relative to the tank gas, rather than absolute pressure.",
+     "3": "Adding another atmosphere double-counts a reference pressure already included in the absolute surface pressure.",
+     "4": "Doubling the depth doubles the hydrostatic contribution without changing the surface pressure."
     },
     "chunk_ids": [
      "6035dcbc-f588-5e02-8bff-212ba273d770",
@@ -95,17 +95,17 @@
       },
       {
        "label": "b",
-       "value": "85.5",
+       "value": "51",
        "unit": "kPa"
       },
       {
        "label": "c",
-       "value": "342",
+       "value": "271",
        "unit": "kPa"
       },
       {
        "label": "d",
-       "value": "1710",
+       "value": "222",
        "unit": "kPa"
       }
      ],
@@ -136,7 +136,7 @@
        ]
       }
      ],
-     "mistake": "Dividing the total pressure by two has no hydrostatic basis.",
+     "mistake": "Reporting only ρgh gives gauge pressure relative to the tank gas, rather than absolute pressure.",
      "remember": "Add the liquid’s hydrostatic head to the given absolute surface pressure."
     }
    },
@@ -163,8 +163,8 @@
     "question": "A small horizontal inspection window of area 25 cm² is 8.0 m below the surface of a freshwater lake. The lake surface is at 100 kPa absolute pressure; the sealed chamber behind the window is at 110 kPa absolute pressure. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the magnitude of the net force on the window?",
     "options": [
      "175 N",
-     "350 N",
-     "87.5 N",
+     "450 N",
+     "200 N",
      "1.75 × 10⁶ N"
     ],
     "answer": 1,
@@ -178,9 +178,9 @@
      "The requested result is 175 N."
     ],
     "distractors": {
-     "2": "Doubling the pressure difference does not account for the actual opposing pressure.",
-     "3": "The full pressure difference acts on the whole window, not half of it.",
-     "4": "Failing to convert square centimetres to square metres produces a factor of ten thousand error."
+     "2": "Ignoring the chamber pressure gives the force on only the outer face.",
+     "3": "Using only the lake’s gauge head incorrectly assumes equal pressures in the chamber and outside atmosphere.",
+     "4": "Using square centimetres as square metres overestimates the window area ten thousandfold."
     },
     "chunk_ids": [
      "6035dcbc-f588-5e02-8bff-212ba273d770"
@@ -275,17 +275,17 @@
       },
       {
        "label": "b",
-       "value": "350",
+       "value": "450",
        "unit": "N"
       },
       {
        "label": "c",
-       "value": "87.5",
+       "value": "200",
        "unit": "N"
       },
       {
        "label": "d",
-       "value": "1750000",
+       "value": "1.75e+06",
        "unit": "N"
       }
      ],
@@ -306,7 +306,8 @@
        "title": "Apply the model",
        "lines": [
         "The horizontal window is at one depth, so its external pressure is uniform.",
-        "The opposing chamber pressure must be included: F = (Pout − Pin)A."
+        "The opposing chamber pressure must be included: F = (Pout − Pin)A.",
+        "External pressure = 180000 Pa."
        ]
       },
       {
@@ -316,7 +317,7 @@
        ]
       }
      ],
-     "mistake": "Doubling the pressure difference does not account for the actual opposing pressure.",
+     "mistake": "Ignoring the chamber pressure gives the force on only the outer face.",
      "remember": "Find the external pressure, subtract the internal pressure, then multiply by area."
     }
    },
@@ -349,9 +350,9 @@
     "question": "An open vessel holds an upper oil layer 0.40 m thick, of density 800 kg m⁻³, above a water layer 0.60 m thick, of density 1000 kg m⁻³. Take g = 10 m s⁻². What gauge pressure acts at the bottom?",
     "options": [
      "9200 Pa",
-     "18400 Pa",
-     "4600 Pa",
-     "92000 Pa"
+     "10000 Pa",
+     "8000 Pa",
+     "6000 Pa"
     ],
     "answer": 1,
     "nature": "numerical",
@@ -364,9 +365,9 @@
      "The requested result is 9200 Pa."
     ],
     "distractors": {
-     "2": "There is no doubling of the sum of the two hydrostatic heads.",
-     "3": "Averaging the two pressure heads instead of adding them loses half the result.",
-     "4": "A tenfold length or density conversion error changes the pressure by ten."
+     "2": "Treating both layers as water uses too large a density for the oil layer.",
+     "3": "Treating both layers as oil uses too small a density for the water layer.",
+     "4": "Omitting the overlying oil misses its pressure contribution."
     },
     "chunk_ids": [
      "6035dcbc-f588-5e02-8bff-212ba273d770"
@@ -442,17 +443,17 @@
       },
       {
        "label": "b",
-       "value": "18400",
+       "value": "10000",
        "unit": "Pa"
       },
       {
        "label": "c",
-       "value": "4600",
+       "value": "8000",
        "unit": "Pa"
       },
       {
        "label": "d",
-       "value": "92000",
+       "value": "6000",
        "unit": "Pa"
       }
      ],
@@ -483,7 +484,7 @@
        ]
       }
      ],
-     "mistake": "There is no doubling of the sum of the two hydrostatic heads.",
+     "mistake": "Treating both layers as water uses too large a density for the oil layer.",
      "remember": "Add each layer’s own density × gravity × thickness."
     }
    },

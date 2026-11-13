@@ -6,8 +6,8 @@
    "options": [
     "768 N",
     "1536 N",
-    "384 N",
-    "192 N"
+    "192 N",
+    "1632 N"
    ],
    "answer": 1,
    "nature": "numerical",
@@ -21,8 +21,8 @@
    ],
    "distractors": {
     "2": "Omitting the one-half in kinetic pressure doubles the lift.",
-    "3": "Halving the two-surface pressure difference again underestimates lift.",
-    "4": "Squaring the speed difference instead of subtracting squared speeds gives this result."
+    "3": "Squaring the difference of speeds is not the difference of their squares.",
+    "4": "Adding the squared speeds instead of subtracting them treats both faces as contributing pressure deficits of the same sign."
    },
    "chunk_ids": [
     "85e5eb6c-8e71-5fd6-bd0b-a0d413798d3a"
@@ -95,12 +95,12 @@
      },
      {
       "label": "c",
-      "value": "384",
+      "value": "192",
       "unit": "N"
      },
      {
       "label": "d",
-      "value": "192",
+      "value": "1632",
       "unit": "N"
      }
     ],
@@ -137,27 +137,32 @@
   },
   {
    "variant": "C3.2",
-   "question": "A ball is held fixed in air flowing from left to right. In the plane of the drawing it spins clockwise. The spin drags nearby air in its direction of motion. Using the usual Bernoulli explanation of the Magnus effect, which pressure difference and transverse force are expected?",
+   "question": "Viewed from above, a ball is held fixed in air flowing from left to right. In the plane of the drawing it spins clockwise. The spin drags nearby air in its direction of motion. Using the usual Bernoulli explanation of the Magnus effect, which pressure difference and transverse force are expected?",
    "options": [
-    "Lower pressure above the ball and an upward force",
-    "Lower pressure below the ball and a downward force",
-    "Lower pressure above the ball and a downward force",
+    "Lower pressure above the ball and a force toward the top of the page",
+    "Lower pressure below the ball and a force toward the bottom of the page",
+    "Lower pressure above the ball and a force toward the bottom of the page",
     "Equal pressures above and below, with zero transverse force"
    ],
    "answer": 1,
    "nature": "figure",
    "difficulty": 3,
    "figure": {
-    "needs_tool": "A neutral ball with left-to-right incident flow arrows and a clockwise spin arrow; show neither asymmetric streamlines nor the lift direction."
+    "fig": "spin_in_flow",
+    "params": {
+     "flow": "right",
+     "spin": "cw"
+    },
+    "caption": "View from above: given incident flow and spin directions."
    },
    "explanation": [
     "Compare the spin-induced motion at the top and bottom with the incident flow.",
     "Clockwise spin assists rightward air motion at the top and opposes it at the bottom. Faster flow at the top gives lower pressure there.",
-    "The pressure is lower above and the transverse force is upward."
+    "The pressure is lower on the upper side of the drawing and the transverse force points toward the top of the page."
    ],
    "distractors": {
     "2": "This reverses the surface motion associated with clockwise spin.",
-    "3": "A pressure deficit above produces an upward, rather than downward, resultant.",
+    "3": "A pressure deficit on the upper side produces a force toward that side, rather than toward the bottom of the page.",
     "4": "Rotation breaks the top–bottom flow symmetry in this Magnus-effect model."
    },
    "chunk_ids": [
@@ -166,7 +171,7 @@
    "plan": null,
    "solution": {
     "title": "Spinning ball direction",
-    "ask": "Determine the requested physical quantity or conclusion.",
+    "ask": "Identify the correct conclusion about Spinning ball direction.",
     "plan": "Compare the spin-induced motion at the top and bottom with the incident flow.",
     "steps": [
      {
@@ -184,7 +189,7 @@
      {
       "title": "Conclude",
       "lines": [
-       "The pressure is lower above and the transverse force is upward."
+       "The pressure is lower on the upper side of the drawing and the transverse force points toward the top of the page."
       ]
      }
     ],
