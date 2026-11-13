@@ -71,6 +71,70 @@
         }
     });
 
+    /* ======================================================================
+       string_drop: A mass falls on an elastic string (or onto a spring): release, taut and lowest positions
+       brief: experiments/figkit/briefs/string_drop.json
+       ====================================================================== */
+    D.register('string_drop', {
+        title: "A mass falls on an elastic string (or onto a spring): release, taut and lowest positions",
+        use_when: "Energy with an elastic string or spring: a mass released from rest a height h above the point where the string becomes taut (or above a spring) falls, the string stretches to a maximum extension x where the mass stops for an instant. mg(h + x) = ½kx². Solids C1 (elastic energy), Work-Energy.",
+        params: {
+            h: {"type": "number", "required": true, "min": 0, "desc": "fall before the string becomes taut, m"},
+            L0: {"type": "number", "min": 0.01, "desc": "natural length of the string, m (shown when given)"},
+            m: {"type": "number", "min": 0, "desc": "mass, kg"},
+            k: {"type": "number", "min": 0, "desc": "force constant of the string, N/m (shown when given)"},
+            kind: {"type": "string", "enum": ["string", "spring"], "desc": "an elastic string hanging from a support, or a spring standing on the floor that the mass falls on (default string)"},
+            show: {"type": "string", "enum": ["all", "release", "taut", "lowest"], "desc": "which positions (default all)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "support, string, mass-release, mass-taut, mass-lowest, h, x",
+        example: {"h": 0.2, "m": 0.5, "k": 100},
+        validate(p) {
+            const e = checkParams(this.params, p);
+            if (p.k != null && p.k <= 0) e.push('k must be positive for an elastic restoring force');
+            if (p.m != null && p.m <= 0) e.push('give a positive falling mass m');
+            if (p.kind !== 'spring' && p.L0 != null && p.h >= p.L0) e.push('L0 must exceed h so release is below the fixed support');
+            return e;
+        },
+        render(p, id, label) {
+            const W = 440, H = 480, spring = p.kind === 'spring', x = 200, taut = 260;
+            const fall = p.h === 0 ? 0 : clamp(160 * p.h / (p.h + 0.2), 42, 150);
+            const ys = { release: taut - fall, taut, lowest: taut + 88 }, show = p.show || 'all';
+            let body = part(id, 'support', spring ? support(150, 396, 250, 396, 'down') : support(150, 62, 250, 62, 'up'));
+            // A vertical spring drawn with the same coil kit as the book tools.
+            const springAt = (y, dash) => `<g transform="translate(${x} 396) rotate(-90)"${dash ? ' opacity="0.38"' : ''}>${coil(0, 396 - y, 0, y === taut ? 7 : 4, 11)}</g>`;
+            if (spring) {
+                body += part(id, 'string', springAt(taut, true) + springAt(show === 'release' || show === 'taut' ? taut : ys.lowest, false));
+            } else {
+                const end = show === 'release' ? ys.release : show === 'taut' ? taut : ys.lowest;
+                if (fall > 0 && (show === 'all' || show === 'release')) {
+                    const pts = Array.from({ length: 51 }, (_, i) => [x + 12 * Math.sin(i * Math.PI / 5) * Math.sin(i * Math.PI / 50), 62 + (ys.release - 62) * i / 50]);
+                    body += part(id, 'string', `<g opacity="0.45">${poly(pts, 'pencil', 1.6, true)}</g>`);
+                }
+                if (show !== 'release' || fall === 0) body += part(id, 'string', ln(x, 62, x, end, 'ink', 2.3));
+                if (p.L0 != null) body += part(id, 'string', dimension(id, 85, 62, 85, taut, 'L₀', { size: 20 })
+                    + (p.values === false ? '' : tx(22, 56, giv(p, 'L₀', p.L0, 'm'), { size: 19 })));
+            }
+            ['release', 'taut', 'lowest'].forEach(stage => {
+                if (show !== 'all' && show !== stage) return;
+                if (stage === 'release' && fall === 0 && show === 'all') return;
+                const yy = ys[stage], old = stage !== 'lowest', by = spring ? yy - 28 : yy;
+                body += part(id, `mass-${stage}`, box(x - 21, by, 42, 28, undefined, old)
+                    + tx(270, by + 19, stage === 'taut' ? (fall === 0 ? 'release / taut' : spring ? 'first contact' : 'just taut') : stage, { size: 19, color: old ? 'pencil' : 'ink' }));
+                if (stage === 'lowest') body += tx(270, by + 48, p.m != null ? giv(p, 'm', p.m, 'kg') : 'm', { size: 20 });
+            });
+            body += part(id, 'h', dimension(id, 130, ys.release, 130, taut, '', { color: 'ink' })
+                + tx(106, (ys.release + taut) / 2 + 6, 'h', { size: 21, anchor: 'end' })
+                + (p.values === false ? '' : tx(22, 30, giv(p, 'h', p.h, 'm'), { size: 19 })));
+            body += part(id, 'x', dimension(id, 130, taut, 130, ys.lowest, 'x', { color: 'v', size: 22 }));
+            [ys.release, taut, ys.lowest].forEach(y => { body += ln(132, y, 177, y, 'pencil', 1.1, true); });
+            if (p.k != null) body += tx(245, 30, giv(p, 'k', p.k, 'N/m'), { size: 19 });
+            body += tx(W / 2, 453, 'positions shown schematically', { anchor: 'middle', color: 'pencil', size: 17 });
+            return figure(id, W, H, body, label, key([['support', 'fixed support'], ['string', spring ? 'spring' : 'elastic string'], ['mass-release', 'released from rest'], ['mass-taut', 'natural length reached'], ['mass-lowest', 'instantaneous lowest position'], ['h', 'initial fall'], ['x', 'unknown maximum deformation']]));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
