@@ -1,0 +1,463 @@
+{
+ "level": "C2",
+ "model": "C",
+ "items": [
+  {
+   "variant": "C2.1",
+   "item": {
+    "variant": "C2.1",
+    "question": "A steel rod of length 1.5 m and diameter 4.0 mm is fixed rigidly between two immovable supports. It is heated through 50 K. Take Y = 2.0 × 10¹¹ N m⁻² and α = 1.2 × 10⁻⁵ K⁻¹. The magnitude of the compressive force developed in the rod is",
+    "options": [
+     "1.5 × 10³ N",
+     "6.0 × 10³ N",
+     "2.1 × 10³ N",
+     "2.3 × 10³ N"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The free thermal strain is $\\epsilon_{th}=\\alpha\\Delta T=(1.2\\times10^{-5})(50)=6.0\\times10^{-4}$.",
+     "For complete constraint, the compressive stress is $\\sigma=Y\\epsilon_{th}$.",
+     "The cross-sectional area is $A=\\pi d^2/4$, so $F=YA\\epsilon_{th}\\approx1.5\\times10^3\\ \\text{N}$.",
+     "Therefore, the correct option is (a) 1.5 × 10³ N."
+    ],
+    "distractors": {
+     "2": "Using the diameter as the radius makes the area four times too large.",
+     "3": "Using 70 K instead of the temperature rise of 50 K gives 2.1 × 10³ N.",
+     "4": "Incorrectly retaining the rod length in the final force expression gives approximately 2.3 × 10³ N."
+    },
+    "chunk_ids": [
+     "e3ad2de2-5ffc-44d5-924e-5203124ad6b7",
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.1",
+     "subject": "physics",
+     "question": "A steel rod of length 1.5 m and diameter 4.0 mm is fixed rigidly between two immovable supports. It is heated through 50 K. Take Y = 2.0 × 10¹¹ N m⁻² and α = 1.2 × 10⁻⁵ K⁻¹. The magnitude of the compressive force developed in the rod is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "1.5",
+       "quote": "length 1.5 m"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "mm",
+       "role": "given",
+       "value": "4.0",
+       "quote": "diameter 4.0 mm"
+      },
+      {
+       "id": "dT",
+       "symbol": "\\Delta T",
+       "unit": "K",
+       "role": "given",
+       "value": "50",
+       "quote": "heated through 50 K"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Y = 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "alpha",
+       "symbol": "\\alpha",
+       "unit": "K^-1",
+       "role": "given",
+       "value": "1.2e-5",
+       "quote": "α = 1.2 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "epsilon",
+       "symbol": "\\epsilon_{th}",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "sigma",
+       "symbol": "\\sigma",
+       "unit": "N m^-2",
+       "role": "intermediate"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "magnitude of the compressive force developed in the rod"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A",
+       "equation": "A = pi*d^2/4",
+       "law": "area of circle"
+      },
+      {
+       "find": "epsilon",
+       "equation": "epsilon = alpha*dT",
+       "law": "thermal strain"
+      },
+      {
+       "find": "sigma",
+       "equation": "sigma = Y*epsilon",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "F",
+       "equation": "F = sigma*A",
+       "law": "stress definition"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.5e3",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "6.0e3",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "2.1e3",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "2.3e3",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 1507.9644737231008,
+      "unit": "N",
+      "tex": "1.51\\times10^{3}",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'L'",
+      "message": "the given 'L' is not used in any equation."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (epsilon)",
+      "message": "'thermal strain' (epsilon = alpha*dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (sigma)",
+      "message": "'Young's modulus' (sigma = Y*epsilon) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 2
+  },
+  {
+   "variant": "C2.2",
+   "item": {
+    "variant": "C2.2",
+    "question": "Two rods are mounted parallel between the same pair of rigid plates, with no initial stress. The plates prevent any longitudinal expansion when the assembly is heated through 50 K. The steel rod has area 2.0 cm², Yₛ = 2.0 × 10¹¹ N m⁻² and αₛ = 1.2 × 10⁻⁵ K⁻¹; the aluminium rod has area 3.0 cm² and Yₐ = 7.0 × 10¹⁰ N m⁻². If the total compressive force on the plates is 4.92 × 10⁴ N, take βₐ ≈ 3αₐ and determine the volume expansion coefficient of aluminium.",
+    "options": [
+     "3.6 × 10⁻⁵ K⁻¹",
+     "7.2 × 10⁻⁵ K⁻¹",
+     "2.4 × 10⁻⁵ K⁻¹",
+     "1.4 × 10⁻⁴ K⁻¹"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 4,
+    "explanation": [
+     "The steel thermal strain is $\\epsilon_s=\\alpha_s\\Delta T=6.0\\times10^{-4}$, giving $F_s=Y_s\\epsilon_sA_s=2.40\\times10^4\\ \\text{N}$.",
+     "Thus the aluminium rod carries $F_a=4.92\\times10^4-2.40\\times10^4=2.52\\times10^4\\ \\text{N}$.",
+     "Its strain is $\\epsilon_a=F_a/(Y_aA_a)=1.2\\times10^{-3}$, so $\\alpha_a=\\epsilon_a/\\Delta T=2.4\\times10^{-5}\\ \\text{K}^{-1}$.",
+     "Therefore $\\beta_a\\approx3\\alpha_a=7.2\\times10^{-5}\\ \\text{K}^{-1}$, so the correct option is (b) 7.2 × 10⁻⁵ K⁻¹."
+    ],
+    "distractors": {
+     "1": "Using the steel coefficient and multiplying by 3 gives 3.6 × 10⁻⁵ K⁻¹.",
+     "3": "Reporting the aluminium linear expansion coefficient instead of the volume coefficient omits the factor of 3.",
+     "4": "Treating the total force as the force in the aluminium rod, instead of subtracting the steel force, gives approximately 1.4 × 10⁻⁴ K⁻¹."
+    },
+    "chunk_ids": [
+     "e3ad2de2-5ffc-44d5-924e-5203124ad6b7",
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.2",
+     "subject": "physics",
+     "question": "Two rods are mounted parallel between the same pair of rigid plates, with no initial stress. The plates prevent any longitudinal expansion when the assembly is heated through 50 K. The steel rod has area 2.0 cm², Yₛ = 2.0 × 10¹¹ N m⁻² and αₛ = 1.2 × 10⁻⁵ K⁻¹; the aluminium rod has area 3.0 cm² and Yₐ = 7.0 × 10¹⁰ N m⁻². If the total compressive force on the plates is 4.92 × 10⁴ N, take βₐ ≈ 3αₐ and determine the volume expansion coefficient of aluminium.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "As",
+       "symbol": "A_s",
+       "unit": "cm^2",
+       "role": "given",
+       "value": "2.0",
+       "quote": "area 2.0 cm²"
+      },
+      {
+       "id": "Ys",
+       "symbol": "Y_s",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Yₛ = 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "alpha_s",
+       "symbol": "\\alpha_s",
+       "unit": "K^-1",
+       "role": "given",
+       "value": "1.2e-5",
+       "quote": "αₛ = 1.2 × 10⁻⁵ K⁻¹"
+      },
+      {
+       "id": "Aa",
+       "symbol": "A_a",
+       "unit": "cm^2",
+       "role": "given",
+       "value": "3.0",
+       "quote": "area 3.0 cm²"
+      },
+      {
+       "id": "Ya",
+       "symbol": "Y_a",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "7.0e10",
+       "quote": "Yₐ = 7.0 × 10¹⁰ N m⁻²"
+      },
+      {
+       "id": "dT",
+       "symbol": "\\Delta T",
+       "unit": "K",
+       "role": "given",
+       "value": "50",
+       "quote": "heated through 50 K"
+      },
+      {
+       "id": "Ftotal",
+       "symbol": "F_{total}",
+       "unit": "N",
+       "role": "given",
+       "value": "4.92e4",
+       "quote": "total compressive force on the plates is 4.92 × 10⁴ N"
+      },
+      {
+       "id": "epsilon_s",
+       "symbol": "\\epsilon_s",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "Fs",
+       "symbol": "F_s",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "Fa",
+       "symbol": "F_a",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "sigma_a",
+       "symbol": "\\sigma_a",
+       "unit": "N m^-2",
+       "role": "intermediate"
+      },
+      {
+       "id": "epsilon_a",
+       "symbol": "\\epsilon_a",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "alpha_a",
+       "symbol": "\\alpha_a",
+       "unit": "K^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "beta_a",
+       "symbol": "\\beta_a",
+       "unit": "K^-1",
+       "role": "find",
+       "quote": "volume expansion coefficient of aluminium"
+      }
+     ],
+     "steps": [
+      {
+       "find": "epsilon_s",
+       "equation": "epsilon_s = alpha_s*dT",
+       "law": "thermal strain"
+      },
+      {
+       "find": "Fs",
+       "equation": "Fs = Ys*epsilon_s*As",
+       "law": "thermal stress"
+      },
+      {
+       "find": "Fa",
+       "equation": "Fa = Ftotal-Fs"
+      },
+      {
+       "find": "sigma_a",
+       "equation": "sigma_a = Fa/Aa",
+       "law": "stress definition"
+      },
+      {
+       "find": "epsilon_a",
+       "equation": "epsilon_a = sigma_a/Ya",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "alpha_a",
+       "equation": "alpha_a = epsilon_a/dT",
+       "law": "linear expansion coefficient"
+      },
+      {
+       "find": "beta_a",
+       "equation": "beta_a = 3*alpha_a",
+       "law": "volume expansion coefficient"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.6e-5",
+       "unit": "K^-1"
+      },
+      {
+       "label": "b",
+       "value": "7.2e-5",
+       "unit": "K^-1"
+      },
+      {
+       "label": "c",
+       "value": "2.4e-5",
+       "unit": "K^-1"
+      },
+      {
+       "label": "d",
+       "value": "1.4e-4",
+       "unit": "K^-1"
+      }
+     ],
+     "answer_for_options": "beta_a"
+    },
+    "figure_request": "A schematic of two parallel rods, one steel and one aluminium, connected between the same two rigid plates; show the rod areas and compressive forces symbolically without displaying numerical values.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "beta_a": {
+      "value": 7.2e-05,
+      "unit": "K^-1",
+      "tex": "7.2\\times10^{-5}",
+      "part": null,
+      "symbol": "\\beta_a"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (epsilon_s)",
+      "message": "'thermal strain' (epsilon_s = alpha_s*dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Fs)",
+      "message": "'thermal stress' (Fs = Ys*epsilon_s*As) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[4] (epsilon_a)",
+      "message": "'Young's modulus' (epsilon_a = sigma_a/Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[5] (alpha_a)",
+      "message": "'linear expansion coefficient' (alpha_a = epsilon_a/dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[6] (beta_a)",
+      "message": "'volume expansion coefficient' (beta_a = 3*alpha_a) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 2
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write C2 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12762,
+   "out": 8885,
+   "s": 83.2,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:20"
+  },
+  {
+   "tag": "write C2 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 15600,
+   "out": 5884,
+   "s": 51.4,
+   "finish": "stop",
+   "at": "2026-11-13T09:10:12"
+  },
+  {
+   "tag": "write C2 r2",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 15514,
+   "out": 8112,
+   "s": 75.1,
+   "finish": "stop",
+   "at": "2026-11-13T09:11:27"
+  }
+ ]
+}

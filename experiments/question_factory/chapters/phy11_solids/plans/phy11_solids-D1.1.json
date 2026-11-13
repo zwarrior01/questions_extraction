@@ -1,0 +1,109 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-D1.1",
+ "subject": "physics",
+ "question": "A steel sphere of radius 10.0 cm is immersed in water at a depth of 25.0 m. Treat the pressure on it as uniform and equal to the water-column pressure at that depth. Neglect atmospheric pressure and take the density of water as 1.0 × 10³ kg m⁻³, g = 9.8 m s⁻², and the bulk modulus of steel as 1.6 × 10¹¹ Pa. The decrease in the radius of the sphere is approximately",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "R",
+   "symbol": "R",
+   "unit": "cm",
+   "role": "given",
+   "value": "10.0",
+   "quote": "10.0 cm"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "m",
+   "role": "given",
+   "value": "25.0",
+   "quote": "25.0 m"
+  },
+  {
+   "id": "rho",
+   "symbol": "\\rho",
+   "unit": "kg m^-3",
+   "role": "given",
+   "value": "1.0e3",
+   "quote": "1.0 × 10³ kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "given",
+   "value": "9.8",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "B",
+   "symbol": "B",
+   "unit": "Pa",
+   "role": "given",
+   "value": "1.6e11",
+   "quote": "1.6 × 10¹¹ Pa"
+  },
+  {
+   "id": "p",
+   "symbol": "p",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "eps",
+   "symbol": "\\epsilon_V",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "dr",
+   "symbol": "|\\Delta R|",
+   "unit": "m",
+   "role": "find",
+   "quote": "The decrease in the radius of the sphere"
+  }
+ ],
+ "steps": [
+  {
+   "find": "p",
+   "equation": "p = rho*g*h",
+   "law": "hydrostatic pressure"
+  },
+  {
+   "find": "eps",
+   "equation": "eps = p/B",
+   "law": "bulk modulus"
+  },
+  {
+   "find": "dr",
+   "equation": "dr = R*eps/3",
+   "law": "spherical volume strain"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "5.1e-6",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "1.5e-7",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "5.1e-8",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "1.0e-7",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "dr"
+}

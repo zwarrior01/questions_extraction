@@ -1,0 +1,736 @@
+{
+ "level": "B3",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B3.1",
+   "item": {
+    "variant": "B3.1",
+    "question": "Two wires are joined end to end and pulled by a load of 110 N. The copper wire has length 1.2 m, diameter 2.0 mm and Young’s modulus 1.1 × 10¹¹ N m⁻²; the steel wire has length 0.80 m, diameter 1.0 mm and Young’s modulus 2.0 × 10¹¹ N m⁻². Neglecting the weight of the wires, what is the total extension of the combination?",
+    "options": [
+     "9.42 × 10⁻⁴ m",
+     "2.36 × 10⁻⁴ m",
+     "3.82 × 10⁻⁴ m",
+     "2.04 × 10⁻³ m"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 1.2,
+        "d_mm": 2.0,
+        "material": "copper",
+        "name": "Copper",
+        "m": 0
+       },
+       {
+        "L": 0.8,
+        "d_mm": 1.0,
+        "material": "steel",
+        "name": "Steel",
+        "m": 0
+       }
+      ],
+      "F": 110,
+      "values": false,
+      "t": 0
+     },
+     "caption": "Two wires joined end to end and carrying a common axial load; dimensions and tensions are shown symbolically."
+    },
+    "explanation": [
+     "The tension is the same in both series wires: $F=110\\,\\text{N}$.",
+     "For each wire, $\\Delta L=FL/(AY)$ and $A=\\pi d^2/4$.",
+     "Thus, $\\Delta L_{total}=110(1.2)/(A_cY_c)+110(0.80)/(A_sY_s)=9.42\\times10^{-4}\\,\\text{m}$.",
+     "Therefore, the correct option is (a) 9.42 × 10⁻⁴ m."
+    ],
+    "distractors": {
+     "2": "Used the diameter itself as the radius while calculating each cross-sectional area.",
+     "3": "Calculated the extension of only the copper wire and omitted the steel wire’s extension.",
+     "4": "Used the total length of the combination for the extension of each individual wire."
+    },
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12",
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.1",
+     "subject": "physics",
+     "question": "Two wires are joined end to end and pulled by a load of 110 N. The copper wire has length 1.2 m, diameter 2.0 mm and Young’s modulus 1.1 × 10¹¹ N m⁻²; the steel wire has length 0.80 m, diameter 1.0 mm and Young’s modulus 2.0 × 10¹¹ N m⁻². Neglecting the weight of the wires, what is the total extension of the combination?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "given",
+       "value": "110",
+       "quote": "load of 110 N"
+      },
+      {
+       "id": "L_c",
+       "symbol": "L_c",
+       "unit": "m",
+       "role": "given",
+       "value": "1.2",
+       "quote": "length 1.2 m"
+      },
+      {
+       "id": "d_c",
+       "symbol": "d_c",
+       "unit": "mm",
+       "role": "given",
+       "value": "2.0",
+       "quote": "diameter 2.0 mm"
+      },
+      {
+       "id": "Y_c",
+       "symbol": "Y_c",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "1.1e11",
+       "quote": "Young’s modulus 1.1 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "L_s",
+       "symbol": "L_s",
+       "unit": "m",
+       "role": "given",
+       "value": "0.80",
+       "quote": "length 0.80 m"
+      },
+      {
+       "id": "d_s",
+       "symbol": "d_s",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.0",
+       "quote": "diameter 1.0 mm"
+      },
+      {
+       "id": "Y_s",
+       "symbol": "Y_s",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Young’s modulus 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "A_c",
+       "symbol": "A_c",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "A_s",
+       "symbol": "A_s",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "dl_c",
+       "symbol": "\\Delta L_c",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "dl_s",
+       "symbol": "\\Delta L_s",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "dl_total",
+       "symbol": "\\Delta L_{total}",
+       "unit": "m",
+       "role": "find",
+       "quote": "total extension of the combination"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A_c",
+       "equation": "A_c = pi*(d_c/2)^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "A_s",
+       "equation": "A_s = pi*(d_s/2)^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "dl_c",
+       "equation": "dl_c = F*L_c/(A_c*Y_c)",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "dl_s",
+       "equation": "dl_s = F*L_s/(A_s*Y_s)",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "dl_total",
+       "equation": "dl_total = dl_c + dl_s"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "9.42e-4",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "2.36e-4",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "3.82e-4",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "2.04e-3",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "dl_total"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dl_total": {
+      "value": 0.0009421972631040204,
+      "unit": "m",
+      "tex": "9.42\\times10^{-4}",
+      "part": null,
+      "symbol": "\\Delta L_{total}"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (dl_c)",
+      "message": "'Young's modulus' (dl_c = F*L_c/(A_c*Y_c)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (dl_s)",
+      "message": "'Young's modulus' (dl_s = F*L_s/(A_s*Y_s)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "B3.2",
+   "item": {
+    "variant": "B3.2",
+    "question": "A rigid horizontal bar AB of length 1.0 m is suspended from a ceiling by three vertical wires at A, at its midpoint C, and at B. Each wire is 1.0 m long and 2.0 mm in diameter. The wires at A and B are copper, with Young’s modulus 1.1 × 10¹¹ N m⁻², and the wire at C is steel, with Young’s modulus 2.0 × 10¹¹ N m⁻². A downward load of 420 N is applied at C. The bar remains horizontal and its own weight is negligible. The tension in the central steel wire is",
+    "options": [
+     "200 N",
+     "140 N",
+     "210 N",
+     "300 N"
+    ],
+    "answer": 1,
+    "nature": "figure",
+    "difficulty": 4,
+    "figure": {
+     "fig": "rod_forces",
+     "params": {
+      "length": 1.0,
+      "body": "bar",
+      "ends": [
+       "A",
+       "B"
+      ],
+      "points": [
+       {
+        "name": "C",
+        "at": 0.5,
+        "side": "above"
+       }
+      ],
+      "forces": [
+       {
+        "label": "T_A",
+        "name": "T_A",
+        "at": "A",
+        "mag": 1,
+        "dir": "up",
+        "unknown": true,
+        "color": "v"
+       },
+       {
+        "label": "T_C",
+        "name": "T_C",
+        "at": "C",
+        "mag": 1,
+        "dir": "up",
+        "unknown": true,
+        "color": "v"
+       },
+       {
+        "label": "T_B",
+        "name": "T_B",
+        "at": "B",
+        "mag": 1,
+        "dir": "up",
+        "unknown": true,
+        "color": "v"
+       },
+       {
+        "label": "W",
+        "name": "W",
+        "at": "C",
+        "mag": 420,
+        "dir": "down",
+        "value": "= 420 N",
+        "color": "a"
+       }
+      ],
+      "strings": [
+       {
+        "at": "A",
+        "angle": 0,
+        "length": 1.0,
+        "label": "copper"
+       },
+       {
+        "at": "C",
+        "angle": 0,
+        "length": 1.0,
+        "label": "steel"
+       },
+       {
+        "at": "B",
+        "angle": 0,
+        "length": 1.0,
+        "label": "copper"
+       }
+      ],
+      "walls": {
+       "sides": true
+      },
+      "values": false,
+      "hints": false,
+      "net": false
+     },
+     "caption": "Rigid bar supported by two outer copper wires and one central steel wire, with symbolic tension labels."
+    },
+    "explanation": [
+     "Since the bar remains horizontal, all three wires have equal extension; therefore tension is proportional to axial stiffness $AY/L$.",
+     "The central-to-outer tension ratio is $T_C/T_A=Y_s/Y_c=2.0/1.1=20/11$, while torque equilibrium about the midpoint gives $T_A=T_B$.",
+     "Force equilibrium gives $420=(2+20/11)T_A$, so $T_A=110\\,\\text{N}$.",
+     "Hence $T_C=(20/11)(110)=200\\,\\text{N}$, so the correct option is (a) 200 N."
+    ],
+    "distractors": {
+     "2": "Assumed that the 420 N load is shared equally among the three supporting wires.",
+     "3": "Divided the load equally between only the two outer wires and ignored the central wire’s support.",
+     "4": "Assumed that the central steel wire alone carries the applied load."
+    },
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12",
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.2",
+     "subject": "physics",
+     "question": "A rigid horizontal bar AB of length 1.0 m is suspended from a ceiling by three vertical wires at A, at its midpoint C, and at B. Each wire is 1.0 m long and 2.0 mm in diameter. The wires at A and B are copper, with Young’s modulus 1.1 × 10¹¹ N m⁻², and the wire at C is steel, with Young’s modulus 2.0 × 10¹¹ N m⁻². A downward load of 420 N is applied at C. The bar remains horizontal and its own weight is negligible. The tension in the central steel wire is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Lbar",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "1.0",
+       "quote": "length 1.0 m"
+      },
+      {
+       "id": "Lw",
+       "symbol": "l",
+       "unit": "m",
+       "role": "given",
+       "value": "1.0",
+       "quote": "Each wire is 1.0 m long"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "mm",
+       "role": "given",
+       "value": "2.0",
+       "quote": "2.0 mm in diameter"
+      },
+      {
+       "id": "Yc",
+       "symbol": "Y_c",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "1.1e11",
+       "quote": "Young’s modulus 1.1 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "Ys",
+       "symbol": "Y_s",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Young’s modulus 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "N",
+       "role": "given",
+       "value": "420",
+       "quote": "downward load of 420 N"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "r_sc",
+       "symbol": "r_{sc}",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "r_ob",
+       "symbol": "r_{ob}",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "TA",
+       "symbol": "T_A",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "TB",
+       "symbol": "T_B",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "TC",
+       "symbol": "T_C",
+       "unit": "N",
+       "role": "find",
+       "quote": "tension in the central steel wire"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A",
+       "equation": "A = pi*(d/2)^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "r_sc",
+       "equation": "r_sc = (A*Ys/Lw)/(A*Yc/Lw)",
+       "law": "equal-extension compatibility"
+      },
+      {
+       "find": "r_ob",
+       "equation": "r_ob = (Lbar/2)/(Lbar/2)",
+       "law": "torque equilibrium"
+      },
+      {
+       "find": "TA",
+       "equation": "W = (1+r_ob+r_sc)*TA",
+       "law": "force equilibrium"
+      },
+      {
+       "find": "TB",
+       "equation": "TB = r_ob*TA"
+      },
+      {
+       "find": "TC",
+       "equation": "TC = r_sc*TA"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "200",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "140",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "210",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "300",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "TC"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "TC": {
+      "value": 200.0,
+      "unit": "N",
+      "tex": "200",
+      "part": null,
+      "symbol": "T_C"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (r_sc)",
+      "message": "'equal-extension compatibility' (r_sc = (A*Ys/Lw)/(A*Yc/Lw)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (r_ob)",
+      "message": "'torque equilibrium' (r_ob = (Lbar/2)/(Lbar/2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (TA)",
+      "message": "'force equilibrium' (W = (1+r_ob+r_sc)*TA) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "B3.3",
+   "item": {
+    "variant": "B3.3",
+    "question": "A uniform steel wire of diameter 1.5 mm passes over a smooth, massless pulley. Equal masses of 6.0 kg hang from its ends, and the two vertical portions have lengths 0.80 m and 1.20 m. Taking g = 9.8 m s⁻² and Young’s modulus of steel as 2.0 × 10¹¹ N m⁻², and neglecting the extension of the portion in contact with the pulley, what is the sum of the extensions of the two vertical portions?",
+    "options": [
+     "3.33 × 10⁻⁴ m",
+     "2.00 × 10⁻⁴ m",
+     "1.33 × 10⁻⁴ m",
+     "8.33 × 10⁻⁵ m"
+    ],
+    "answer": 1,
+    "nature": "figure",
+    "difficulty": 3,
+    "explanation": [
+     "Because the equal masses are in equilibrium, the tension in each vertical portion is $T=mg=6.0\\times9.8=58.8\\,\\text{N}$.",
+     "The wire area is $A=\\pi(1.5\\times10^{-3}/2)^2$.",
+     "The extensions are $\\Delta L_1=TL_1/(AY)$ and $\\Delta L_2=TL_2/(AY)$.",
+     "Their sum is $\\Delta L_1+\\Delta L_2=3.33\\times10^{-4}\\,\\text{m}$, so the correct option is (a) 3.33 × 10⁻⁴ m."
+    ],
+    "distractors": {
+     "2": "Counted only the extension of the longer vertical portion.",
+     "3": "Counted only the extension of the shorter vertical portion.",
+     "4": "Used the diameter as the radius while calculating the wire’s cross-sectional area."
+    },
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12",
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.3",
+     "subject": "physics",
+     "question": "A uniform steel wire of diameter 1.5 mm passes over a smooth, massless pulley. Equal masses of 6.0 kg hang from its ends, and the two vertical portions have lengths 0.80 m and 1.20 m. Taking g = 9.8 m s⁻² and Young’s modulus of steel as 2.0 × 10¹¹ N m⁻², and neglecting the extension of the portion in contact with the pulley, what is the sum of the extensions of the two vertical portions?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "kg",
+       "role": "given",
+       "value": "6.0",
+       "quote": "Equal masses of 6.0 kg"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "unit": "m s^-2",
+       "role": "given",
+       "value": "9.8",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.5",
+       "quote": "diameter 1.5 mm"
+      },
+      {
+       "id": "L1",
+       "symbol": "L_1",
+       "unit": "m",
+       "role": "given",
+       "value": "0.80",
+       "quote": "lengths 0.80 m"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_2",
+       "unit": "m",
+       "role": "given",
+       "value": "1.20",
+       "quote": "1.20 m"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Young’s modulus of steel as 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "dl1",
+       "symbol": "\\Delta L_1",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "dl2",
+       "symbol": "\\Delta L_2",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "dl_total",
+       "symbol": "\\Delta L_{total}",
+       "unit": "m",
+       "role": "find",
+       "quote": "sum of the extensions of the two vertical portions"
+      }
+     ],
+     "steps": [
+      {
+       "find": "T",
+       "equation": "T = m*g",
+       "law": "equilibrium"
+      },
+      {
+       "find": "A",
+       "equation": "A = pi*(d/2)^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "dl1",
+       "equation": "dl1 = T*L1/(A*Y)",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "dl2",
+       "equation": "dl2 = T*L2/(A*Y)",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "dl_total",
+       "equation": "dl_total = dl1 + dl2"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.33e-4",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "2.00e-4",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "1.33e-4",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "8.33e-5",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "dl_total"
+    },
+    "figure_request": "A single uniform wire passing over a smooth pulley, with equal masses hanging from its two ends; label the two vertical portions 0.80 m and 1.20 m and show symbolic extensions without displaying a numerical answer.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dl_total": {
+      "value": 0.00033273993435745585,
+      "unit": "m",
+      "tex": "3.33\\times10^{-4}",
+      "part": null,
+      "symbol": "\\Delta L_{total}"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (dl1)",
+      "message": "'Young's modulus' (dl1 = T*L1/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (dl2)",
+      "message": "'Young's modulus' (dl2 = T*L2/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write B3 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12669,
+   "out": 15169,
+   "s": 132.0,
+   "finish": "stop",
+   "at": "2026-11-13T09:07:45"
+  }
+ ]
+}

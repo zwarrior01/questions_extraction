@@ -1,0 +1,101 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-E1.1",
+ "subject": "physics",
+ "question": "A rectangular slab is fixed at its lower edge. The distance between the fixed lower edge and the upper edge is 0.20 m, and the sheared side face parallel to the applied force has thickness 0.10 m. A tangential force of 1.2 × 10³ N acts along the upper edge, producing a sideways displacement of 0.60 mm. Assuming uniform shear, the shear modulus of the slab is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "N",
+   "role": "given",
+   "value": "1.2e3",
+   "quote": "1.2 × 10³ N"
+  },
+  {
+   "id": "L",
+   "symbol": "L",
+   "unit": "m",
+   "role": "given",
+   "value": "0.20",
+   "quote": "0.20 m"
+  },
+  {
+   "id": "t",
+   "symbol": "t",
+   "unit": "m",
+   "role": "given",
+   "value": "0.10",
+   "quote": "0.10 m"
+  },
+  {
+   "id": "dx",
+   "symbol": "\\Delta x",
+   "unit": "mm",
+   "role": "given",
+   "value": "0.60",
+   "quote": "0.60 mm"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "gamma_s",
+   "symbol": "\\gamma_s",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "G",
+   "symbol": "G",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "the shear modulus of the slab"
+  }
+ ],
+ "steps": [
+  {
+   "find": "A",
+   "equation": "A = L*t",
+   "law": "area of sheared face"
+  },
+  {
+   "find": "gamma_s",
+   "equation": "gamma_s = dx/L",
+   "law": "shearing strain"
+  },
+  {
+   "find": "G",
+   "equation": "G = (F/A)/gamma_s",
+   "law": "shear modulus"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.0e7",
+   "unit": "Pa"
+  },
+  {
+   "label": "b",
+   "value": "2.0e8",
+   "unit": "Pa"
+  },
+  {
+   "label": "c",
+   "value": "2.0e7",
+   "unit": "Pa"
+  },
+  {
+   "label": "d",
+   "value": "2.0e4",
+   "unit": "Pa"
+  }
+ ],
+ "answer_for_options": "G"
+}

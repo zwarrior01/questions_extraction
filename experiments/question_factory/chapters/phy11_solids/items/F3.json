@@ -1,0 +1,178 @@
+{
+ "level": "F3",
+ "model": "F",
+ "items": [
+  {
+   "variant": "F3.1",
+   "item": {
+    "variant": "F3.1",
+    "question": "Two isolated planets, P and Q, have mountains whose bases are supported by rocks of uniform density. For planet P, the critical shearing stress of the rock is 4.8 × 10⁸ N m⁻², its density is 3.0 × 10³ kg m⁻³, and g_P = 12 m s⁻². For planet Q, the corresponding values are 3.0 × 10⁸ N m⁻², 2.5 × 10³ kg m⁻³, and g_Q = 8.0 m s⁻². Assume that the base begins to flow when the approximate shear stress produced by the mountain's own weight reaches the critical shearing stress. If h_P and h_Q are the greatest possible heights, what is h_P/h_Q?",
+    "options": [
+     "9/8",
+     "8/9",
+     "4/3",
+     "2"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 5,
+    "explanation": [
+     "For each mountain, the limiting height is obtained by equating the base shear stress due to its weight to the critical shearing stress: $h = \\dfrac{\\sigma}{\\rho g}$.",
+     "Thus, $h_P = \\dfrac{4.8\\times10^8}{(3.0\\times10^3)(12)}$ and $h_Q = \\dfrac{3.0\\times10^8}{(2.5\\times10^3)(8.0)}$.",
+     "Therefore, $\\dfrac{h_P}{h_Q}=\\dfrac{8}{9}$."
+    ],
+    "distractors": {
+     "1": "The ratio was inverted after finding the two limiting heights.",
+     "3": "The different gravitational accelerations were omitted, using only σ/ρ.",
+     "4": "The gravitational-acceleration ratio was used in the wrong direction while combining the factors."
+    },
+    "chunk_ids": [
+     "292d1dd6-14b1-4119-aed7-667757af1f03"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F3.1",
+     "subject": "physics",
+     "question": "Two isolated planets, P and Q, have mountains whose bases are supported by rocks of uniform density. For planet P, the critical shearing stress of the rock is 4.8 × 10⁸ N m⁻², its density is 3.0 × 10³ kg m⁻³, and g_P = 12 m s⁻². For planet Q, the corresponding values are 3.0 × 10⁸ N m⁻², 2.5 × 10³ kg m⁻³, and g_Q = 8.0 m s⁻². Assume that the base begins to flow when the approximate shear stress produced by the mountain's own weight reaches the critical shearing stress. If h_P and h_Q are the greatest possible heights, what is h_P/h_Q?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "sigmaP",
+       "symbol": "\\sigma_P",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "4.8e8",
+       "quote": "4.8 × 10⁸ N m⁻²"
+      },
+      {
+       "id": "rhoP",
+       "symbol": "\\rho_P",
+       "unit": "kg m^-3",
+       "role": "given",
+       "value": "3.0e3",
+       "quote": "3.0 × 10³ kg m⁻³"
+      },
+      {
+       "id": "gP",
+       "symbol": "g_P",
+       "unit": "m s^-2",
+       "role": "given",
+       "value": "12",
+       "quote": "g_P = 12 m s⁻²"
+      },
+      {
+       "id": "sigmaQ",
+       "symbol": "\\sigma_Q",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "3.0e8",
+       "quote": "3.0 × 10⁸ N m⁻²"
+      },
+      {
+       "id": "rhoQ",
+       "symbol": "\\rho_Q",
+       "unit": "kg m^-3",
+       "role": "given",
+       "value": "2.5e3",
+       "quote": "2.5 × 10³ kg m⁻³"
+      },
+      {
+       "id": "gQ",
+       "symbol": "g_Q",
+       "unit": "m s^-2",
+       "role": "given",
+       "value": "8.0",
+       "quote": "g_Q = 8.0 m s⁻²"
+      },
+      {
+       "id": "hP",
+       "symbol": "h_P",
+       "unit": "m",
+       "role": "intermediate",
+       "quote": "greatest possible heights"
+      },
+      {
+       "id": "hQ",
+       "symbol": "h_Q",
+       "unit": "m",
+       "role": "intermediate",
+       "quote": "greatest possible heights"
+      },
+      {
+       "id": "height_ratio",
+       "symbol": "h_P/h_Q",
+       "unit": "",
+       "role": "find",
+       "quote": "what is h_P/h_Q?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "hP",
+       "equation": "hP = sigmaP/(rhoP*gP)",
+       "law": "mountain base shear stress"
+      },
+      {
+       "find": "hQ",
+       "equation": "hQ = sigmaQ/(rhoQ*gQ)",
+       "law": "mountain base shear stress"
+      },
+      {
+       "find": "height_ratio",
+       "equation": "height_ratio = hP/hQ"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "9/8"
+      },
+      {
+       "label": "b",
+       "value": "8/9"
+      },
+      {
+       "label": "c",
+       "value": "4/3"
+      },
+      {
+       "label": "d",
+       "value": "2"
+      }
+     ],
+     "answer_for_options": "height_ratio"
+    },
+    "figure_request": "Two separately labelled mountains on planets P and Q, each with height h and a base region, showing the mountain's weight and the rock properties at the base; no numerical values or calculated heights.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "height_ratio": {
+      "value": 0.8888888888888888,
+      "unit": "",
+      "tex": "0.889",
+      "part": null,
+      "symbol": "h_P/h_Q"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   },
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write F3 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12130,
+   "out": 3751,
+   "s": 34.7,
+   "finish": "stop",
+   "at": "2026-11-13T09:23:41"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B6.1",
+ "subject": "physics",
+ "question": "A uniform wire is separately subjected to tensile loads of 300 N and 900 N, remaining within its linear elastic range. Its measured total lengths are 1.230 m under 300 N and 1.290 m under 900 N. The natural (unloaded) length of the wire is:",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "F1",
+   "symbol": "F_1",
+   "unit": "N",
+   "role": "given",
+   "value": "300",
+   "quote": "300 N"
+  },
+  {
+   "id": "F2",
+   "symbol": "F_2",
+   "unit": "N",
+   "role": "given",
+   "value": "900",
+   "quote": "900 N"
+  },
+  {
+   "id": "Lt1",
+   "symbol": "L_{t1}",
+   "unit": "m",
+   "role": "given",
+   "value": "1.230",
+   "quote": "1.230 m"
+  },
+  {
+   "id": "Lt2",
+   "symbol": "L_{t2}",
+   "unit": "m",
+   "role": "given",
+   "value": "1.290",
+   "quote": "1.290 m"
+  },
+  {
+   "id": "k",
+   "symbol": "k",
+   "unit": "m N^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "L0",
+   "symbol": "L_0",
+   "unit": "m",
+   "role": "find",
+   "quote": "natural (unloaded) length of the wire"
+  }
+ ],
+ "steps": [
+  {
+   "find": "k",
+   "equation": "k = (Lt2 - Lt1)/(F2 - F1)",
+   "law": "linear load-extension relation"
+  },
+  {
+   "find": "L0",
+   "equation": "L0 = Lt1 - F1*k",
+   "law": "total length and extension"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.380",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "1.290",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "1.230",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "1.200",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "L0"
+}

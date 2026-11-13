@@ -1,0 +1,104 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B7.1",
+ "subject": "physics",
+ "question": "Figure shows a uniform tensile bar of cross-sectional area 4.0 cm² carrying an axial tensile force of 20 kN. An internal plane has its normal making 30° with the bar axis. If σ_n and τ denote the normal and tangential stresses on this plane, respectively, the value of σ_n + τ is closest to",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "kN",
+   "role": "given",
+   "value": "20",
+   "quote": "20 kN"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "cm^2",
+   "role": "given",
+   "value": "4.0",
+   "quote": "4.0 cm²"
+  },
+  {
+   "id": "theta",
+   "symbol": "θ",
+   "unit": "°",
+   "role": "given",
+   "value": "30",
+   "quote": "30°"
+  },
+  {
+   "id": "sigma",
+   "symbol": "σ",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "sigma_n",
+   "symbol": "σ_n",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "tau",
+   "symbol": "τ",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "S",
+   "symbol": "σ_n + τ",
+   "unit": "Pa",
+   "role": "find",
+   "quote": "the value of σ_n + τ",
+   "sig_figs": 3
+  }
+ ],
+ "steps": [
+  {
+   "find": "sigma",
+   "equation": "sigma = F/A",
+   "law": "stress"
+  },
+  {
+   "find": "sigma_n",
+   "equation": "sigma_n = sigma*cos(theta)^2",
+   "law": "normal stress on an inclined plane"
+  },
+  {
+   "find": "tau",
+   "equation": "tau = sigma*sin(theta)*cos(theta)",
+   "law": "shear stress on an inclined plane"
+  },
+  {
+   "find": "S",
+   "equation": "S = sigma_n + tau"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "37.5",
+   "unit": "MPa"
+  },
+  {
+   "label": "b",
+   "value": "68.3",
+   "unit": "MPa"
+  },
+  {
+   "label": "c",
+   "value": "50.0",
+   "unit": "MPa"
+  },
+  {
+   "label": "d",
+   "value": "59.2",
+   "unit": "MPa"
+  }
+ ],
+ "answer_for_options": "S"
+}

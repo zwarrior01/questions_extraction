@@ -1,0 +1,99 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-E2.1",
+ "subject": "physics",
+ "question": "A cylindrical wire of original length 1.5 m and original diameter 10.0 mm is stretched. Its elongation is +3.0 mm and its signed change in diameter is −0.0060 mm. The Poisson's ratio of the material is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "L0",
+   "symbol": "L_0",
+   "unit": "m",
+   "role": "given",
+   "value": "1.5",
+   "quote": "1.5 m"
+  },
+  {
+   "id": "d0",
+   "symbol": "d_0",
+   "unit": "mm",
+   "role": "given",
+   "value": "10.0",
+   "quote": "10.0 mm"
+  },
+  {
+   "id": "dchange",
+   "symbol": "\\Delta d",
+   "unit": "mm",
+   "role": "given",
+   "value": "-0.0060",
+   "quote": "−0.0060 mm"
+  },
+  {
+   "id": "dL",
+   "symbol": "\\Delta L",
+   "unit": "mm",
+   "role": "given",
+   "value": "3.0",
+   "quote": "+3.0 mm"
+  },
+  {
+   "id": "eps_lat",
+   "symbol": "\\varepsilon_{lat}",
+   "unit": "",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "eps_long",
+   "symbol": "\\varepsilon_{long}",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "nu",
+   "symbol": "\\nu",
+   "unit": "",
+   "role": "find",
+   "quote": "Poisson's ratio of the material",
+   "sig_figs": 2
+  }
+ ],
+ "steps": [
+  {
+   "find": "eps_lat",
+   "equation": "eps_lat = dchange/d0",
+   "law": "lateral strain"
+  },
+  {
+   "find": "eps_long",
+   "equation": "eps_long = dL/L0",
+   "law": "longitudinal strain"
+  },
+  {
+   "find": "nu",
+   "equation": "nu = -eps_lat/eps_long",
+   "law": "Poisson's ratio"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.30"
+  },
+  {
+   "label": "b",
+   "value": "0.00060"
+  },
+  {
+   "label": "c",
+   "value": "3.33"
+  },
+  {
+   "label": "d",
+   "value": "-0.30"
+  }
+ ],
+ "answer_for_options": "nu"
+}

@@ -1,0 +1,382 @@
+{
+ "level": "B7",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B7.1",
+   "item": {
+    "variant": "B7.1",
+    "question": "Figure shows a uniform tensile bar of cross-sectional area 4.0 cm² carrying an axial tensile force of 20 kN. An internal plane has its normal making 30° with the bar axis. If σ_n and τ denote the normal and tangential stresses on this plane, respectively, the value of σ_n + τ is closest to",
+    "options": [
+     "50.0 MPa",
+     "37.5 MPa",
+     "59.2 MPa",
+     "68.3 MPa"
+    ],
+    "answer": 3,
+    "nature": "figure",
+    "difficulty": 4,
+    "explanation": [
+     "The axial stress in the bar is σ = F/A = 20 kN/(4.0 cm²) = 50 MPa.",
+     "The normal stress on the inclined plane is σ_n = σ cos²30° = 37.5 MPa.",
+     "The tangential stress is τ = σ sin30° cos30° = 21.7 MPa.",
+     "Therefore, σ_n + τ = 37.5 + 21.7 = 59.2 MPa, so the correct option is 59.2 MPa."
+    ],
+    "distractors": {
+     "1": "Used the original axial stress F/A without resolving the stress on the inclined plane.",
+     "2": "Calculated only the normal stress σ cos²θ and omitted the tangential stress.",
+     "4": "Resolved the force components but divided both by the original cross-sectional area instead of the inclined area."
+    },
+    "chunk_ids": [
+     "b32a7b22-1e9e-4033-b237-799da286b04c"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B7.1",
+     "subject": "physics",
+     "question": "Figure shows a uniform tensile bar of cross-sectional area 4.0 cm² carrying an axial tensile force of 20 kN. An internal plane has its normal making 30° with the bar axis. If σ_n and τ denote the normal and tangential stresses on this plane, respectively, the value of σ_n + τ is closest to",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "kN",
+       "role": "given",
+       "value": "20",
+       "quote": "20 kN"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "cm^2",
+       "role": "given",
+       "value": "4.0",
+       "quote": "4.0 cm²"
+      },
+      {
+       "id": "theta",
+       "symbol": "θ",
+       "unit": "°",
+       "role": "given",
+       "value": "30",
+       "quote": "30°"
+      },
+      {
+       "id": "sigma",
+       "symbol": "σ",
+       "unit": "Pa",
+       "role": "intermediate"
+      },
+      {
+       "id": "sigma_n",
+       "symbol": "σ_n",
+       "unit": "Pa",
+       "role": "intermediate"
+      },
+      {
+       "id": "tau",
+       "symbol": "τ",
+       "unit": "Pa",
+       "role": "intermediate"
+      },
+      {
+       "id": "S",
+       "symbol": "σ_n + τ",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "the value of σ_n + τ",
+       "sig_figs": 3
+      }
+     ],
+     "steps": [
+      {
+       "find": "sigma",
+       "equation": "sigma = F/A",
+       "law": "stress"
+      },
+      {
+       "find": "sigma_n",
+       "equation": "sigma_n = sigma*cos(theta)^2",
+       "law": "normal stress on an inclined plane"
+      },
+      {
+       "find": "tau",
+       "equation": "tau = sigma*sin(theta)*cos(theta)",
+       "law": "shear stress on an inclined plane"
+      },
+      {
+       "find": "S",
+       "equation": "S = sigma_n + tau"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "50.0",
+       "unit": "MPa"
+      },
+      {
+       "label": "b",
+       "value": "37.5",
+       "unit": "MPa"
+      },
+      {
+       "label": "c",
+       "value": "59.2",
+       "unit": "MPa"
+      },
+      {
+       "label": "d",
+       "value": "68.3",
+       "unit": "MPa"
+      }
+     ],
+     "answer_for_options": "S"
+    },
+    "figure_request": "A uniform tensile bar with an oblique internal plane; show the plane normal making an angle θ with the bar axis, and show the normal and tangential force components on the plane using symbols only, without numerical values.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "S": {
+      "value": 59150635.09461097,
+      "unit": "Pa",
+      "tex": "5.92\\times10^{7}",
+      "part": null,
+      "symbol": "σ_n + τ"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (sigma_n)",
+      "message": "'normal stress on an inclined plane' (sigma_n = sigma*cos(theta)^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (tau)",
+      "message": "'shear stress on an inclined plane' (tau = sigma*sin(theta)*cos(theta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "B7.2",
+   "item": {
+    "variant": "B7.2",
+    "question": "A uniform steel rod of length 1.20 m and mass 3.0 kg rotates in a horizontal plane about an axis through its centre and perpendicular to its length. Its angular speed is 100 rad s⁻¹, its diameter is 4.0 mm, and Young’s modulus of steel is 2.0 × 10¹¹ N m⁻². Neglect any bending and take π = 3.14. The increase in the rod’s total length due to centrifugal tension is closest to",
+    "options": [
+     "0.716 mm",
+     "1.43 mm",
+     "2.86 mm",
+     "5.73 mm"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 5,
+    "explanation": [
+     "For either half, with half-length l = L/2 and linear density λ, the tension at radius r is $T(r)=\\frac{\\lambda\\omega^2}{2}(l^2-r^2)$ because it supports the outer part.",
+     "The extension of one half is $\\int_0^l\\frac{T(r)}{AY}\\,dr=\\frac{\\lambda\\omega^2l^3}{3AY}$, so both halves extend by $\\Delta L=\\frac{2\\lambda\\omega^2l^3}{3AY}$.",
+     "Using $\\lambda=M/(2l)$ and $A=\\pi d^2/4$ gives $\\Delta L=\\frac{M\\omega^2l^2}{3AY}=1.43\\times10^{-3}\\,\\text{m}$.",
+     "Hence the increase in total length is 1.43 mm, so the correct option is 1.43 mm."
+    ],
+    "distractors": {
+     "1": "Calculated the extension of only one half of the rod instead of adding the extensions of both halves.",
+     "3": "Inserted an extra factor of 2 while combining the extensions of the two halves.",
+     "4": "Used the total rod length as the radial half-length in the integration."
+    },
+    "chunk_ids": [
+     "b32a7b22-1e9e-4033-b237-799da286b04c",
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B7.2",
+     "subject": "physics",
+     "question": "A uniform steel rod of length 1.20 m and mass 3.0 kg rotates in a horizontal plane about an axis through its centre and perpendicular to its length. Its angular speed is 100 rad s⁻¹, its diameter is 4.0 mm, and Young’s modulus of steel is 2.0 × 10¹¹ N m⁻². Neglect any bending and take π = 3.14. The increase in the rod’s total length due to centrifugal tension is closest to",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "1.20",
+       "quote": "1.20 m"
+      },
+      {
+       "id": "M",
+       "symbol": "M",
+       "unit": "kg",
+       "role": "given",
+       "value": "3.0",
+       "quote": "3.0 kg"
+      },
+      {
+       "id": "omega",
+       "symbol": "ω",
+       "unit": "rad s^-1",
+       "role": "given",
+       "value": "100",
+       "quote": "100 rad s⁻¹"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "mm",
+       "role": "given",
+       "value": "4.0",
+       "quote": "4.0 mm"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "pi",
+       "symbol": "π",
+       "unit": "",
+       "role": "constant",
+       "value": "3.14",
+       "quote": "π = 3.14"
+      },
+      {
+       "id": "half",
+       "symbol": "l",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "area",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "lam",
+       "symbol": "λ",
+       "unit": "kg m^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "dL",
+       "symbol": "ΔL",
+       "unit": "m",
+       "role": "find",
+       "quote": "The increase in the rod’s total length due to centrifugal tension",
+       "sig_figs": 3
+      }
+     ],
+     "steps": [
+      {
+       "find": "half",
+       "equation": "half = L/2"
+      },
+      {
+       "find": "area",
+       "equation": "area = pi*d^2/4",
+       "law": "area of circle"
+      },
+      {
+       "find": "lam",
+       "equation": "lam = M/(2*half)",
+       "law": "linear mass density"
+      },
+      {
+       "find": "dL",
+       "equation": "dL = 2*lam*omega^2*half^3/(3*area*Y)",
+       "law": "axial deformation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.716",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "1.43",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "2.86",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "5.73",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "dL"
+    },
+    "figure_request": "A slender uniform rod rotating in a horizontal plane about its midpoint, with an element at radial distance r and outward centrifugal-force arrows on both halves; label ω, r and the midpoint, but show no numerical values or extension.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dL": {
+      "value": 0.0014331210191082802,
+      "unit": "m",
+      "tex": "0.00143",
+      "part": null,
+      "symbol": "ΔL"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (area)",
+      "message": "'area of circle' (area = pi*d^2/4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (lam)",
+      "message": "'linear mass density' (lam = M/(2*half)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (dL)",
+      "message": "'axial deformation' (dL = 2*lam*omega^2*half^3/(3*area*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write B7 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 13267,
+   "out": 9426,
+   "s": 95.7,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:33"
+  },
+  {
+   "tag": "write B7 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 14616,
+   "out": 1650,
+   "s": 13.1,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:46"
+  }
+ ]
+}

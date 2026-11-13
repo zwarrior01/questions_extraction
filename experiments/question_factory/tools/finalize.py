@@ -1,0 +1,90 @@
+"""Step D1: shuffle each item's options so the key is spread over (1)-(4) (models put the right answer first), keep
+the distractor notes and the plan's option labels in step, and re-check the plan in the new order.
+
+  python tools/finalize.py <slug>        -> chapters/<slug>/bank.json  (one list of items, in tree order)
+"""
+import json
+import random
+import sys
+
+from common import chapter_dir, dump, load
+from generate import check_item, figures
+
+slug = sys.argv[1]
+d = chapter_dir(slug)
+tree = load(f"{d}/pattern_tree.json")
+bank, rng = [], random.Random(20261113)
+order = [lv["code"] for m in tree["models"] for lv in m["levels"]]
+targets = []
+for code in order:
+    lv = load(f"{d}/items/{code}.json")
+    for r in lv["items"]:
+        if not r.get("item") or r["problems"]:
+            continue
+        targets.append(r)
+import hashlib
+import re
+
+
+def seed(r):          # per item: an unchanged question keeps its option order (and its blind solve) on every run
+    return int(hashlib.md5((r["variant"] + r["item"]["question"] + "|".join(r["item"]["options"])).encode()).hexdigest()[:8], 16)
+
+
+keys = [(seed(r) % 4) + 1 for r in targets]
+OPTREF = [(re.compile(p, re.I), r) for p, r in [
+    (r",?\s*(?:which is|as stated in|as in|given in|i\.e\.)\s+option\s*\(?[a-d1-4]\)?", ""),     # ", which is option (c)"
+    (r"\b(?:the )?correct (?:option|statement|answer|choice) is\s+option\s*\(?[a-d1-4]\)?\s*:\s*", "the answer: "),
+    (r"\b(?:the )?correct (?:option|statement|answer|choice) is\s+option\s*\(?[a-d1-4]\)?\s*,?\s*", "the answer is "),
+    (r"\b(?:the )?correct (?:option|answer|choice) is\s*\([a-d1-4]\)\s*", "the answer is "),
+    (r"\b(?:the )?correct (?:option|answer|choice) is\s*\(?[a-d1-4]\)?(?=\s*(?:[:.,]|$))[:,]?\s*", "the answer is "),
+    (r"\b(?:the )?correct (?:option|statement) is\b", "the answer is"),
+    (r"\boption\s*\(?[a-d1-4]\)?\s*[:,]?\s*", ""),
+]]
+
+
+def unoption(e):
+    for rx, rep in OPTREF:
+        e = rx.sub(rep, e)
+    e = re.sub(r"[,;]?\s*(?:so |hence,? |thus,? |therefore,? )?(?:the answer is|the answer:)\s*\.?$", ".", e)   # nothing left to say
+    e = re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s{2,}", " ", e)).strip()
+    if e in (".", "") or re.fullmatch(r"(?:so|hence|thus|therefore)[,.]?", e, re.I):
+        return ""
+    return e[:1].upper() + e[1:] if e else e
+old_bank = {b["variant"]: b for b in (load(f"{d}/bank.json") or [])}
+meta = {v["code"]: (m, lv, v) for m in tree["models"] for lv in m["levels"] for v in lv["variants"]}
+for r, k in zip(targets, keys):
+    it = json.loads(json.dumps(r["item"]))
+    old = it["answer"]
+    if it.get("nature") == "assertion_reason" or "Assertion (A)" in it.get("question", ""):
+        k = old                                                 # the four standard options keep their standard order
+    others = [i for i in range(1, 5) if i != old]
+    random.Random(seed(r)).shuffle(others)
+    perm = {}                                                   # new position -> old position
+    perm[k] = old
+    for pos in [p for p in range(1, 5) if p != k]:
+        perm[pos] = others.pop()
+    it["options"] = [r["item"]["options"][perm[p] - 1] for p in range(1, 5)]
+    it["answer"] = k
+    dist = r["item"].get("distractors") or {}
+    it["distractors"] = {str(p): dist.get(str(perm[p]), "") for p in range(1, 5) if p != k}
+    if isinstance(it.get("plan"), dict) and it["plan"].get("options"):
+        po = {o.get("label"): o for o in it["plan"]["options"]}
+        it["plan"]["options"] = [dict(po.get("abcd"[perm[p] - 1], {}), label="abcd"[p - 1]) for p in range(1, 5)]
+    it["explanation"] = [x for x in (unoption(e) for e in it.get("explanation", [])) if x]
+    m, lv, v = meta[r["variant"]]
+    bank.append({"id": f"{slug}-{r['variant']}", "variant": r["variant"], "level": lv["code"], "model": m["code"],
+                 "model_name": m["name"], "level_name": lv["name"], "variant_name": v["name"], "role": v["role"],
+                 "subtopic_ids": v.get("subtopic_ids", []), "item": it})
+for b in bank:                                                  # carry the blind solve over when nothing changed
+    o = old_bank.get(b["variant"])
+    if o and o.get("blind") and o["item"]["question"] == b["item"]["question"] and o["item"]["options"] == b["item"]["options"]:
+        b["blind"] = o["blind"]
+verdict = figures({b["id"]: b["item"] for b in bank})
+bad = 0
+for b in bank:
+    P, solved = check_item(b["item"], b["id"], verdict)
+    b["checks"] = {"problems": P, "solved": solved}
+    bad += bool(P)
+dump(f"{d}/bank.json", bank)
+import collections
+print(len(bank), "items;", bad, "fail after shuffling; key positions:", dict(collections.Counter(b["item"]["answer"] for b in bank)))

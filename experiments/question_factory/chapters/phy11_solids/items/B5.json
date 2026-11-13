@@ -1,0 +1,190 @@
+{
+ "level": "B5",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B5.1",
+   "item": {
+    "variant": "B5.1",
+    "question": "A circular steel cable has radius 5.0 mm, yield strength 3.0 × 10⁸ N m⁻² and breaking stress 9.0 × 10⁸ N m⁻². Taking π = 3.14, the maximum load that may be applied without permanent deformation is",
+    "options": [
+     "9.42 × 10⁴ N",
+     "1.18 × 10⁴ N",
+     "2.36 × 10⁴ N",
+     "7.07 × 10⁴ N"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Without permanent deformation, the maximum stress is the yield strength, so Fmax = σy A.",
+     "For the circular cable, A = πr² = 3.14 × (5.0 × 10⁻³)² m².",
+     "Therefore, Fmax = 3.0 × 10⁸ × 3.14 × (5.0 × 10⁻³)² = 2.36 × 10⁴ N."
+    ],
+    "distractors": {
+     "1": "Using the diameter as the radius makes the cross-sectional area four times too large, giving 9.42 × 10⁴ N.",
+     "2": "Using 2.5 mm as the radius instead of the stated 5.0 mm gives 1.18 × 10⁴ N.",
+     "4": "Using the breaking stress instead of the yield strength gives 7.07 × 10⁴ N."
+    },
+    "chunk_ids": [
+     "9d37912b-c2dc-41eb-919a-6f192f121964",
+     "7e1f9da8-f715-457b-b25f-237e6d7dc47e"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B5.1",
+     "subject": "physics",
+     "question": "A circular steel cable has radius 5.0 mm, yield strength 3.0 × 10⁸ N m⁻² and breaking stress 9.0 × 10⁸ N m⁻². Taking π = 3.14, the maximum load that may be applied without permanent deformation is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "mm",
+       "role": "given",
+       "value": "5.0",
+       "quote": "radius 5.0 mm"
+      },
+      {
+       "id": "sigma_y",
+       "symbol": "\\sigma_y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "3.0e8",
+       "quote": "yield strength 3.0 × 10⁸ N m⁻²"
+      },
+      {
+       "id": "sigma_b",
+       "symbol": "\\sigma_b",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "9.0e8",
+       "quote": "breaking stress 9.0 × 10⁸ N m⁻²"
+      },
+      {
+       "id": "pi",
+       "symbol": "\\pi",
+       "unit": "",
+       "role": "constant",
+       "value": "3.14",
+       "quote": "π = 3.14"
+      },
+      {
+       "id": "Fmax",
+       "symbol": "F_{\\max}",
+       "unit": "N",
+       "role": "find",
+       "quote": "maximum load that may be applied without permanent deformation"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Fmax",
+       "equation": "Fmax = sigma_y*pi*r^2",
+       "law": "stress = force/area"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "9.42e4",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "1.18e4",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "2.36e4",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "7.07e4",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "Fmax"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Fmax": {
+      "value": 23550.0,
+      "unit": "N",
+      "tex": "2.36\\times10^{4}",
+      "part": null,
+      "symbol": "F_{\\max}"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'sigma_b'",
+      "message": "the given 'sigma_b' is not used in any equation."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Fmax)",
+      "message": "'stress = force/area' (Fmax = sigma_y*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "B5.2",
+   "item": {
+    "variant": "B5.2",
+    "question": "A uniform cable has cross-sectional area A, yield stress σy and breaking stress σb. Its safety factor is 4 with respect to the yield stress. Two cables made of the same material have the same A but lengths L and 2L. Consider loads that keep the cables in their elastic ranges. Which of the following statements are correct?\n\nI. The safe stress for either cable is σy/4.\nII. The safe load for either cable is independent of its length.\nIII. The breaking load of the longer cable is twice that of the shorter cable.\nIV. For the same elastic load, the extension of the longer cable is twice that of the shorter cable.",
+    "options": [
+     "I and II only",
+     "I, II and IV only",
+     "I and III only",
+     "II, III and IV only"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Because the safety factor is specified with respect to yield stress, the safe stress is σy/4, so statement I is true.",
+     "Safe and breaking loads depend on stress and cross-sectional area, not cable length, so statement II is true and statement III is false.",
+     "For the same elastic load and area, extension is proportional to length; hence the longer cable extends twice as much, so statement IV is true.",
+     "Statements I, II and IV are correct."
+    ],
+    "distractors": {
+     "1": "This omits the fact that elastic extension is proportional to the cable length.",
+     "3": "This incorrectly assumes that breaking load is proportional to length and omits the correct length dependence of extension.",
+     "4": "This incorrectly makes the breaking load length-dependent and rejects the stated safety-factor relation."
+    },
+    "chunk_ids": [
+     "9d37912b-c2dc-41eb-919a-6f192f121964",
+     "7e1f9da8-f715-457b-b25f-237e6d7dc47e"
+    ],
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write B5 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12242,
+   "out": 7676,
+   "s": 71.2,
+   "finish": "stop",
+   "at": "2026-11-13T09:20:30"
+  }
+ ]
+}

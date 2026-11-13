@@ -1,0 +1,128 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B4.2",
+ "subject": "physics",
+ "question": "A uniform steel wire of length 100 m and radius 1.0 mm hangs vertically. It has density 7.80 × 10³ kg m⁻³ and Young's modulus 2.00 × 10¹¹ N m⁻². A tensile load of 100 N is applied at its lower end. What is the total extension of the wire due to the load and its own weight? Take g = 9.8 m s⁻².",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "L",
+   "symbol": "L",
+   "unit": "m",
+   "role": "given",
+   "value": "100",
+   "quote": "100 m"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "unit": "mm",
+   "role": "given",
+   "value": "1.0",
+   "quote": "radius 1.0 mm"
+  },
+  {
+   "id": "rho",
+   "symbol": "\\rho",
+   "unit": "kg m^-3",
+   "role": "given",
+   "value": "7.80e3",
+   "quote": "density 7.80 × 10³ kg m⁻³"
+  },
+  {
+   "id": "Y",
+   "symbol": "Y",
+   "unit": "N m^-2",
+   "role": "given",
+   "value": "2.00e11",
+   "quote": "Young's modulus 2.00 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "N",
+   "role": "given",
+   "value": "100",
+   "quote": "load of 100 N"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "given",
+   "value": "9.8",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "delta_F",
+   "symbol": "\\Delta L_F",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "delta_w",
+   "symbol": "\\Delta L_w",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "delta",
+   "symbol": "\\Delta L",
+   "unit": "m",
+   "role": "find",
+   "quote": "the total extension of the wire",
+   "sig_figs": 3
+  }
+ ],
+ "steps": [
+  {
+   "find": "A",
+   "equation": "A = pi*r^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "delta_F",
+   "equation": "delta_F = F*L/(A*Y)",
+   "law": "axial deformation"
+  },
+  {
+   "find": "delta_w",
+   "equation": "delta_w = rho*g*L^2/(2*Y)",
+   "law": "self-weight extension"
+  },
+  {
+   "find": "delta",
+   "equation": "delta = delta_F+delta_w"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.97e-2",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "1.78e-2",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "1.59e-2",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "6.56e-2",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "delta"
+}

@@ -1,0 +1,138 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B3.3",
+ "subject": "physics",
+ "question": "A uniform steel wire of diameter 1.5 mm passes over a smooth, massless pulley. Equal masses of 6.0 kg hang from its ends, and the two vertical portions have lengths 0.80 m and 1.20 m. Taking g = 9.8 m s⁻² and Young’s modulus of steel as 2.0 × 10¹¹ N m⁻², and neglecting the extension of the portion in contact with the pulley, what is the sum of the extensions of the two vertical portions?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "m",
+   "symbol": "m",
+   "unit": "kg",
+   "role": "given",
+   "value": "6.0",
+   "quote": "Equal masses of 6.0 kg"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "given",
+   "value": "9.8",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "d",
+   "symbol": "d",
+   "unit": "mm",
+   "role": "given",
+   "value": "1.5",
+   "quote": "diameter 1.5 mm"
+  },
+  {
+   "id": "L1",
+   "symbol": "L_1",
+   "unit": "m",
+   "role": "given",
+   "value": "0.80",
+   "quote": "lengths 0.80 m"
+  },
+  {
+   "id": "L2",
+   "symbol": "L_2",
+   "unit": "m",
+   "role": "given",
+   "value": "1.20",
+   "quote": "1.20 m"
+  },
+  {
+   "id": "Y",
+   "symbol": "Y",
+   "unit": "N m^-2",
+   "role": "given",
+   "value": "2.0e11",
+   "quote": "Young’s modulus of steel as 2.0 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "dl1",
+   "symbol": "\\Delta L_1",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "dl2",
+   "symbol": "\\Delta L_2",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "dl_total",
+   "symbol": "\\Delta L_{total}",
+   "unit": "m",
+   "role": "find",
+   "quote": "sum of the extensions of the two vertical portions"
+  }
+ ],
+ "steps": [
+  {
+   "find": "T",
+   "equation": "T = m*g",
+   "law": "equilibrium"
+  },
+  {
+   "find": "A",
+   "equation": "A = pi*(d/2)^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "dl1",
+   "equation": "dl1 = T*L1/(A*Y)",
+   "law": "Young's modulus"
+  },
+  {
+   "find": "dl2",
+   "equation": "dl2 = T*L2/(A*Y)",
+   "law": "Young's modulus"
+  },
+  {
+   "find": "dl_total",
+   "equation": "dl_total = dl1 + dl2"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "1.33e-4",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "3.33e-4",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "8.33e-5",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "2.00e-4",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "dl_total"
+}

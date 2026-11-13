@@ -1,0 +1,120 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-C2.1",
+ "subject": "physics",
+ "question": "A steel rod of length 1.5 m and diameter 4.0 mm is fixed rigidly between two immovable supports. It is heated through 50 K. Take Y = 2.0 × 10¹¹ N m⁻² and α = 1.2 × 10⁻⁵ K⁻¹. The magnitude of the compressive force developed in the rod is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "L",
+   "symbol": "L",
+   "unit": "m",
+   "role": "given",
+   "value": "1.5",
+   "quote": "length 1.5 m"
+  },
+  {
+   "id": "d",
+   "symbol": "d",
+   "unit": "mm",
+   "role": "given",
+   "value": "4.0",
+   "quote": "diameter 4.0 mm"
+  },
+  {
+   "id": "dT",
+   "symbol": "\\Delta T",
+   "unit": "K",
+   "role": "given",
+   "value": "50",
+   "quote": "heated through 50 K"
+  },
+  {
+   "id": "Y",
+   "symbol": "Y",
+   "unit": "N m^-2",
+   "role": "given",
+   "value": "2.0e11",
+   "quote": "Y = 2.0 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "alpha",
+   "symbol": "\\alpha",
+   "unit": "K^-1",
+   "role": "given",
+   "value": "1.2e-5",
+   "quote": "α = 1.2 × 10⁻⁵ K⁻¹"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "epsilon",
+   "symbol": "\\epsilon_{th}",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "sigma",
+   "symbol": "\\sigma",
+   "unit": "N m^-2",
+   "role": "intermediate"
+  },
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "N",
+   "role": "find",
+   "quote": "magnitude of the compressive force developed in the rod"
+  }
+ ],
+ "steps": [
+  {
+   "find": "A",
+   "equation": "A = pi*d^2/4",
+   "law": "area of circle"
+  },
+  {
+   "find": "epsilon",
+   "equation": "epsilon = alpha*dT",
+   "law": "thermal strain"
+  },
+  {
+   "find": "sigma",
+   "equation": "sigma = Y*epsilon",
+   "law": "Young's modulus"
+  },
+  {
+   "find": "F",
+   "equation": "F = sigma*A",
+   "law": "stress definition"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2.1e3",
+   "unit": "N"
+  },
+  {
+   "label": "b",
+   "value": "2.3e3",
+   "unit": "N"
+  },
+  {
+   "label": "c",
+   "value": "6.0e3",
+   "unit": "N"
+  },
+  {
+   "label": "d",
+   "value": "1.5e3",
+   "unit": "N"
+  }
+ ],
+ "answer_for_options": "F"
+}

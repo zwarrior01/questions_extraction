@@ -1,0 +1,93 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B3.2",
+ "subject": "physics",
+ "question": "A rigid horizontal bar AB of length 1.0 m is suspended from a ceiling by three vertical wires at A, at its midpoint C, and at B. Each wire is 1.0 m long and 2.0 mm in diameter. The wires at A and B are copper, with Young’s modulus 1.1 × 10¹¹ N m⁻², and the wire at C is steel, with Young’s modulus 2.0 × 10¹¹ N m⁻². A downward load of 420 N is applied at C. The bar remains horizontal and its own weight is negligible. The tension in the central steel wire is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "Ecu",
+   "symbol": "E_{\\mathrm{cu}}",
+   "unit": "Pa",
+   "role": "given",
+   "value": "1.1e11",
+   "quote": "1.1 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "Est",
+   "symbol": "E_{\\mathrm{st}}",
+   "unit": "Pa",
+   "role": "given",
+   "value": "2.0e11",
+   "quote": "2.0 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "N",
+   "role": "given",
+   "value": "420",
+   "quote": "420 N"
+  },
+  {
+   "id": "r",
+   "symbol": "r",
+   "unit": "",
+   "role": "intermediate"
+  },
+  {
+   "id": "Fcu",
+   "symbol": "F_{\\mathrm{cu}}",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "Fc",
+   "symbol": "F_C",
+   "unit": "N",
+   "role": "find",
+   "quote": "tension in the central steel wire"
+  }
+ ],
+ "steps": [
+  {
+   "find": "r",
+   "equation": "r = Est/Ecu",
+   "law": "Young's modulus and equal extension"
+  },
+  {
+   "find": "Fcu",
+   "equation": "F = 2*Fcu + r*Fcu",
+   "law": "force balance"
+  },
+  {
+   "find": "Fc",
+   "equation": "Fc = r*Fcu",
+   "law": "equal extension"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "300",
+   "unit": "N"
+  },
+  {
+   "label": "b",
+   "value": "200",
+   "unit": "N"
+  },
+  {
+   "label": "c",
+   "value": "210",
+   "unit": "N"
+  },
+  {
+   "label": "d",
+   "value": "140",
+   "unit": "N"
+  }
+ ],
+ "answer_for_options": "Fc"
+}

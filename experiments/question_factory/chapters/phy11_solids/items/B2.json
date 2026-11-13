@@ -1,0 +1,394 @@
+{
+ "level": "B2",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B2.1",
+   "item": {
+    "variant": "B2.1",
+    "question": "Two wires are under axial tension. Wire 1 is made of steel and has F₁ = 225 N, L₁ = 1.2 m, radius r₁ = 0.6 mm and Young’s modulus Y₁ = 2.0 × 10¹¹ N m⁻². Wire 2 is made of copper and has F₂ = 240 N, L₂ = 1.1 m, radius r₂ = 0.8 mm and Young’s modulus Y₂ = 1.1 × 10¹¹ N m⁻². Assuming both remain within the elastic limit, the ratio ΔL₁/ΔL₂ is",
+    "options": [
+     "1.00",
+     "0.75",
+     "1.82",
+     "3.64"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "From $Y=FL/(A\\Delta L)$ and $A=\\pi r^2$, the extension varies as $\\Delta L\\propto FL/(Yr^2)$ for cylindrical wires.",
+     "Therefore, $\\Delta L_1/\\Delta L_2=(F_1L_1Y_2r_2^2)/(F_2L_2Y_1r_1^2)$.",
+     "Substitution gives $\\Delta L_1/\\Delta L_2=1.00$. Therefore, the correct option is (a) 1.00."
+    ],
+    "distractors": {
+     "2": "Used the radii linearly instead of using their squares.",
+     "3": "Ignored the difference in Young’s moduli and treated the wires as having the same material.",
+     "4": "Inverted the Young’s modulus ratio."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "838f1479-db82-4fa2-856e-a1c280781587"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.1",
+     "subject": "physics",
+     "question": "Two wires are under axial tension. Wire 1 is made of steel and has F₁ = 225 N, L₁ = 1.2 m, radius r₁ = 0.6 mm and Young’s modulus Y₁ = 2.0 × 10¹¹ N m⁻². Wire 2 is made of copper and has F₂ = 240 N, L₂ = 1.1 m, radius r₂ = 0.8 mm and Young’s modulus Y₂ = 1.1 × 10¹¹ N m⁻². Assuming both remain within the elastic limit, the ratio ΔL₁/ΔL₂ is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "F1",
+       "symbol": "F_1",
+       "unit": "N",
+       "role": "given",
+       "value": "225",
+       "quote": "F₁ = 225 N"
+      },
+      {
+       "id": "L1",
+       "symbol": "L_1",
+       "unit": "m",
+       "role": "given",
+       "value": "1.2",
+       "quote": "L₁ = 1.2 m"
+      },
+      {
+       "id": "r1",
+       "symbol": "r_1",
+       "unit": "mm",
+       "role": "given",
+       "value": "0.6",
+       "quote": "r₁ = 0.6 mm"
+      },
+      {
+       "id": "Y1",
+       "symbol": "Y_1",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Y₁ = 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "F2",
+       "symbol": "F_2",
+       "unit": "N",
+       "role": "given",
+       "value": "240",
+       "quote": "F₂ = 240 N"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_2",
+       "unit": "m",
+       "role": "given",
+       "value": "1.1",
+       "quote": "L₂ = 1.1 m"
+      },
+      {
+       "id": "r2",
+       "symbol": "r_2",
+       "unit": "mm",
+       "role": "given",
+       "value": "0.8",
+       "quote": "r₂ = 0.8 mm"
+      },
+      {
+       "id": "Y2",
+       "symbol": "Y_2",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "1.1e11",
+       "quote": "Y₂ = 1.1 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "ext_ratio",
+       "symbol": "\\Delta L_1/\\Delta L_2",
+       "unit": "",
+       "role": "find",
+       "quote": "the ratio ΔL₁/ΔL₂"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ext_ratio",
+       "equation": "ext_ratio = (F1*L1*Y2*r2^2)/(F2*L2*Y1*r1^2)",
+       "law": "Young's modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.00"
+      },
+      {
+       "label": "b",
+       "value": "0.75"
+      },
+      {
+       "label": "c",
+       "value": "1.82"
+      },
+      {
+       "label": "d",
+       "value": "3.64"
+      }
+     ],
+     "answer_for_options": "ext_ratio"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ext_ratio": {
+      "value": 1.0,
+      "unit": "",
+      "tex": "1",
+      "part": null,
+      "symbol": "\\Delta L_1/\\Delta L_2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ext_ratio)",
+      "message": "'Young's modulus' (ext_ratio = (F1*L1*Y2*r2^2)/(F2*L2*Y1*r1^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  },
+  {
+   "variant": "B2.2",
+   "item": {
+    "variant": "B2.2",
+    "question": "Two cylindrical wires made of the same material each have volume 1.6 × 10⁻⁵ m³. Their radii are r₁ = 1.0 mm and r₂ = 2.0 mm. If they are to undergo the same extension ΔL, the ratio of required forces F₁/F₂ is",
+    "options": [
+     "0.0625",
+     "0.25",
+     "4",
+     "16"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For equal extension and the same material, $F=YA\\Delta L/L$, so $F_1/F_2=(A_1/L_1)/(A_2/L_2)$.",
+     "The equal-volume condition gives $A_1L_1=A_2L_2$, while $A=\\pi r^2$ for each cylindrical wire.",
+     "Hence $F_1/F_2=(r_1/r_2)^4=(1.0/2.0)^4=0.0625$. Therefore, the correct option is (a) 0.0625."
+    ],
+    "distractors": {
+     "2": "Used only the cross-sectional-area ratio and failed to account for the different lengths required by the fixed volume.",
+     "3": "Inverted the force ratio.",
+     "4": "Used the inverse fourth-power ratio, effectively interchanging the two wires."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B2.2",
+     "subject": "physics",
+     "question": "Two cylindrical wires made of the same material each have volume 1.6 × 10⁻⁵ m³. Their radii are r₁ = 1.0 mm and r₂ = 2.0 mm. If they are to undergo the same extension ΔL, the ratio of required forces F₁/F₂ is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "V",
+       "symbol": "V",
+       "unit": "m^3",
+       "role": "given",
+       "value": "1.6e-5",
+       "quote": "volume 1.6 × 10⁻⁵ m³"
+      },
+      {
+       "id": "r1",
+       "symbol": "r_1",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.0",
+       "quote": "r₁ = 1.0 mm"
+      },
+      {
+       "id": "r2",
+       "symbol": "r_2",
+       "unit": "mm",
+       "role": "given",
+       "value": "2.0",
+       "quote": "r₂ = 2.0 mm"
+      },
+      {
+       "id": "A1",
+       "symbol": "A_1",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "A2",
+       "symbol": "A_2",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "L1",
+       "symbol": "L_1",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "L2",
+       "symbol": "L_2",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "force_ratio",
+       "symbol": "F_1/F_2",
+       "unit": "",
+       "role": "find",
+       "quote": "the ratio of required forces F₁/F₂"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A1",
+       "equation": "A1 = pi*r1^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "A2",
+       "equation": "A2 = pi*r2^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "L1",
+       "equation": "L1 = V/A1",
+       "law": "volume of a wire"
+      },
+      {
+       "find": "L2",
+       "equation": "L2 = V/A2",
+       "law": "volume of a wire"
+      },
+      {
+       "find": "force_ratio",
+       "equation": "force_ratio = (A1/L1)/(A2/L2)",
+       "law": "Young's modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.0625"
+      },
+      {
+       "label": "b",
+       "value": "0.25"
+      },
+      {
+       "label": "c",
+       "value": "4"
+      },
+      {
+       "label": "d",
+       "value": "16"
+      }
+     ],
+     "answer_for_options": "force_ratio"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "force_ratio": {
+      "value": 0.0625,
+      "unit": "",
+      "tex": "0.0625",
+      "part": null,
+      "symbol": "F_1/F_2"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (L1)",
+      "message": "'volume of a wire' (L1 = V/A1) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (L2)",
+      "message": "'volume of a wire' (L2 = V/A2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[4] (force_ratio)",
+      "message": "'Young's modulus' (force_ratio = (A1/L1)/(A2/L2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  },
+  {
+   "variant": "B2.3",
+   "item": {
+    "variant": "B2.3",
+    "question": "Four circular wires P, Q, R and S are made with the following specifications:\nP: F = 100 N, L = 1.0 m, d = 2.0 mm, Y = 2.0 × 10¹¹ N m⁻²\nQ: F = 110 N, L = 1.0 m, d = 2.0 mm, Y = 1.1 × 10¹¹ N m⁻²\nR: F = 140 N, L = 1.0 m, d = 2.0 mm, Y = 7.0 × 10¹⁰ N m⁻²\nS: F = 100 N, L = 2.0 m, d = 4.0 mm, Y = 2.0 × 10¹¹ N m⁻²\nThe extension of wire P is ΔL₀. Match each wire in List I with its extension in List II.\n\nList I\nP. Wire P\nQ. Wire Q\nR. Wire R\nS. Wire S\n\nList II\n1. 0.5ΔL₀\n2. ΔL₀\n3. 2ΔL₀\n4. 4ΔL₀",
+    "options": [
+     "P-2, Q-3, R-4, S-1",
+     "P-2, Q-4, R-3, S-1",
+     "P-1, Q-3, R-4, S-2",
+     "P-3, Q-2, R-1, S-4"
+    ],
+    "answer": 1,
+    "nature": "match",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "For a circular wire, $\\Delta L=FL/(AY)$ and $A\\propto d^2$, so compare $FL/(Yd^2)$ for each wire.",
+     "Relative to P, Q has twice the extension, R has four times the extension, and S has half the extension.",
+     "Thus the matching is P-2, Q-3, R-4 and S-1. Therefore, the correct option is (a) P-2, Q-3, R-4, S-1."
+    ],
+    "distractors": {
+     "2": "Swapped Q and R by comparing their loads without correctly including the Young’s modulus values.",
+     "3": "Swapped P and S by not applying the squared diameter dependence together with the length dependence.",
+     "4": "Reversed the material effect, treating a larger Young’s modulus as producing a larger extension and misranking the wires."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "838f1479-db82-4fa2-856e-a1c280781587"
+    ],
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write B2 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 13401,
+   "out": 8684,
+   "s": 89.4,
+   "finish": "stop",
+   "at": "2026-11-13T09:02:07"
+  },
+  {
+   "tag": "write B2 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 15960,
+   "out": 2406,
+   "s": 20.3,
+   "finish": "stop",
+   "at": "2026-11-13T09:02:28"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "level": "F1",
+ "model": "F",
+ "items": [
+  {
+   "variant": "F1.1",
+   "item": {
+    "variant": "F1.1",
+    "question": "A steel beam is supported at its ends and loaded at its centre by 800 N. Its span is 2.0 m, breadth is 5.0 × 10⁻² m, and depth is 1.0 × 10⁻¹ m. For steel, Y = 2.0 × 10¹¹ N m⁻². The vertical deflection at the centre is",
+    "options": [
+     "1.6 × 10⁻⁴ m",
+     "1.6 × 10⁻³ m",
+     "1.6 × 10⁻⁵ m",
+     "6.4 × 10⁻⁴ m"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "beam_bending",
+     "params": {
+      "W": 800,
+      "l": 2,
+      "b": 0.05,
+      "d": 0.1,
+      "material": "steel",
+      "values": false
+     },
+     "caption": "A steel beam supported at its ends and loaded at the centre."
+    },
+    "explanation": [
+     "For a beam supported at its ends, $\\delta=\\dfrac{Wl^3}{4bd^3Y}$.",
+     "Substituting the given values gives $\\delta=\\dfrac{800(2.0)^3}{4(5.0\\times10^{-2})(1.0\\times10^{-1})^3(2.0\\times10^{11})}$.",
+     "Therefore, the vertical deflection is 1.6 × 10⁻⁴ m."
+    ],
+    "distractors": {
+     "2": "Used the depth only to the first power instead of using d³.",
+     "3": "Used the depth squared instead of the depth cubed.",
+     "4": "Omitted the factor 4 in the beam-deflection expression."
+    },
+    "chunk_ids": [
+     "ec7c97fd-7213-43f3-b11b-672b083976ed"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F1.1",
+     "subject": "physics",
+     "question": "A steel beam is supported at its ends and loaded at its centre by 800 N. Its span is 2.0 m, breadth is 5.0 × 10⁻² m, and depth is 1.0 × 10⁻¹ m. For steel, Y = 2.0 × 10¹¹ N m⁻². The vertical deflection at the centre is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "N",
+       "role": "given",
+       "value": "800",
+       "quote": "800 N"
+      },
+      {
+       "id": "l",
+       "symbol": "l",
+       "unit": "m",
+       "role": "given",
+       "value": "2.0",
+       "quote": "2.0 m"
+      },
+      {
+       "id": "b",
+       "symbol": "b",
+       "unit": "m",
+       "role": "given",
+       "value": "5.0e-2",
+       "quote": "5.0 × 10⁻² m"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "m",
+       "role": "given",
+       "value": "1.0e-1",
+       "quote": "1.0 × 10⁻¹ m"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Y = 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "delta",
+       "symbol": "\\delta",
+       "unit": "m",
+       "role": "find",
+       "quote": "vertical deflection at the centre"
+      }
+     ],
+     "steps": [
+      {
+       "find": "delta",
+       "equation": "delta = W*l^3/(4*b*d^3*Y)",
+       "law": "beam deflection"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.6e-4",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "1.6e-3",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "1.6e-5",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "6.4e-4",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "delta"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "delta": {
+      "value": 0.00016,
+      "unit": "m",
+      "tex": "1.6\\times10^{-4}",
+      "part": null,
+      "symbol": "\\delta"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (delta)",
+      "message": "'beam deflection' (delta = W*l^3/(4*b*d^3*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "F1.2",
+   "item": {
+    "variant": "F1.2",
+    "question": "A load-bearing beam is made with an I-shaped cross-section rather than a solid rectangular section having the same outer breadth and depth. The figure compares the sections. Which statement best explains the use of the I-section for resisting bending?",
+    "options": [
+     "It places much of the material far from the neutral axis, increasing bending stiffness while using less material than the solid section.",
+     "It places most of the material near the neutral axis, where it contributes most to bending stiffness.",
+     "It increases the Young's modulus of the material without changing the material used.",
+     "It eliminates tensile stress on one side of the beam, so bending cannot occur."
+    ],
+    "answer": 1,
+    "nature": "figure",
+    "difficulty": 2,
+    "figure": {
+     "fig": "beam_section",
+     "params": {
+      "shape": "i_section",
+      "b": 6,
+      "d": 12,
+      "web": 0.4,
+      "flange": 1,
+      "meter": true,
+      "values": false
+     },
+     "caption": "An I-section compared with a solid rectangular section of the same outer breadth and depth."
+    },
+    "explanation": [
+     "Bending stiffness increases when more material is distributed away from the neutral axis.",
+     "An I-section retains a large depth and load-bearing flanges while reducing the amount of material compared with a solid section.",
+     "Thus, the I-section places material far from the neutral axis and provides high bending stiffness with lower weight."
+    ],
+    "distractors": {
+     "2": "Reverses the effect of distance from the neutral axis on bending stiffness.",
+     "3": "Confuses a change in cross-sectional design with a change in Young's modulus.",
+     "4": "Incorrectly assumes that an I-section removes the tensile and compressive stresses produced by bending."
+    },
+    "chunk_ids": [
+     "ec7c97fd-7213-43f3-b11b-672b083976ed",
+     "0cc593d3-1f06-4e3c-bd67-2370b08c1e17"
+    ],
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write F1 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12523,
+   "out": 4724,
+   "s": 42.6,
+   "finish": "stop",
+   "at": "2026-11-13T09:20:02"
+  }
+ ]
+}

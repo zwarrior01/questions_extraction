@@ -1,0 +1,340 @@
+{
+ "level": "B1",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B1.1",
+   "item": {
+    "variant": "B1.1",
+    "question": "A uniform steel wire of radius 1.0 mm and length 2.0 m is pulled by a force of 1.0 kN. Its Young’s modulus is 2.0 × 10¹¹ N m⁻². Taking π = 3.14 and assuming elastic deformation, what extension does it undergo?",
+    "options": [
+     "0.80 mm",
+     "0.318 mm",
+     "3.18 mm",
+     "2003.18 mm"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The cross-sectional area is $A=\\pi r^2=3.14(1.0\\times10^{-3})^2\\ \\mathrm{m^2}$.",
+     "Using Young’s modulus, $\\Delta L=FL/(AY)=3.18\\times10^{-3}\\ \\mathrm{m}$.",
+     "Therefore, the extension is $3.18\\ \\mathrm{mm}$, which is option (c)."
+    ],
+    "distractors": {
+     "1": "Using the diameter as the radius makes the area four times too large, giving approximately 0.80 mm.",
+     "2": "Using a Young’s modulus ten times larger gives an extension of 0.318 mm.",
+     "4": "Adding the extension to the original length and reporting the final length gives 2003.18 mm."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "2c91ff0b-45e1-471b-ba33-18d7e34dbfe3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.1",
+     "subject": "physics",
+     "question": "A uniform steel wire of radius 1.0 mm and length 2.0 m is pulled by a force of 1.0 kN. Its Young’s modulus is 2.0 × 10¹¹ N m⁻². Taking π = 3.14 and assuming elastic deformation, what extension does it undergo?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.0",
+       "quote": "1.0 mm"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "2.0",
+       "quote": "2.0 m"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "kN",
+       "role": "given",
+       "value": "1.0",
+       "quote": "1.0 kN"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "pi",
+       "symbol": "\\pi",
+       "unit": "",
+       "role": "constant",
+       "value": "3.14",
+       "quote": "Taking π = 3.14"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "dL",
+       "symbol": "\\Delta L",
+       "unit": "m",
+       "role": "find",
+       "quote": "what extension does it undergo?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A",
+       "equation": "A = pi*r^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "dL",
+       "equation": "dL = F*L/(A*Y)",
+       "law": "Young's modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.80",
+       "unit": "mm"
+      },
+      {
+       "label": "b",
+       "value": "0.318",
+       "unit": "mm"
+      },
+      {
+       "label": "c",
+       "value": "3.18",
+       "unit": "mm"
+      },
+      {
+       "label": "d",
+       "value": "2003.18",
+       "unit": "mm"
+      }
+     ],
+     "answer_for_options": "dL"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dL": {
+      "value": 0.0031847133757961785,
+      "unit": "m",
+      "tex": "0.00318",
+      "part": null,
+      "symbol": "\\Delta L"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (A)",
+      "message": "'area of circle' (A = pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (dL)",
+      "message": "'Young's modulus' (dL = F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 2
+  },
+  {
+   "variant": "B1.2",
+   "item": {
+    "variant": "B1.2",
+    "question": "A steel wire of radius 1.0 mm and length 2.0 m is used as an equivalent spring. Its Young’s modulus is 2.0 × 10¹¹ N m⁻², and the wire is operated in its elastic region. Taking π = 3.14, what is its spring constant?",
+    "options": [
+     "3.14 × 10⁵ N m⁻¹",
+     "6.28 × 10⁵ N m⁻¹",
+     "1.26 × 10⁶ N m⁻¹",
+     "3.18 × 10¹⁶ N m⁻¹"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The cross-sectional area is $A=\\pi r^2=3.14(1.0\\times10^{-3})^2\\ \\mathrm{m^2}$.",
+     "For an elastic wire treated as a spring, $k=AY/L$.",
+     "Therefore, $k=3.14\\times10^5\\ \\mathrm{N\\,m^{-1}}$, which is option (a)."
+    ],
+    "distractors": {
+     "2": "Omitting the division by length gives k = AY = 6.28 × 10⁵ N m⁻¹, incorrectly making stiffness independent of length.",
+     "3": "Using the diameter as the radius makes the area four times too large, giving 1.26 × 10⁶ N m⁻¹.",
+     "4": "Using k = Y/(AL) instead of k = AY/L gives 3.18 × 10¹⁶ N m⁻¹."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "f0204e58-37d3-4b6f-876f-3109cc040c80"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.2",
+     "subject": "physics",
+     "question": "A steel wire of radius 1.0 mm and length 2.0 m is used as an equivalent spring. Its Young’s modulus is 2.0 × 10¹¹ N m⁻², and the wire is operated in its elastic region. Taking π = 3.14, what is its spring constant?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.0",
+       "quote": "1.0 mm"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "2.0",
+       "quote": "2.0 m"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "pi",
+       "symbol": "\\pi",
+       "unit": "",
+       "role": "constant",
+       "value": "3.14",
+       "quote": "Taking π = 3.14"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "k",
+       "symbol": "k",
+       "unit": "N m^-1",
+       "role": "find",
+       "quote": "what is its spring constant?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A",
+       "equation": "A = pi*r^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "k",
+       "equation": "k = A*Y/L",
+       "law": "axial stiffness"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3.14e5",
+       "unit": "N m^-1"
+      },
+      {
+       "label": "b",
+       "value": "6.28e5",
+       "unit": "N m^-1"
+      },
+      {
+       "label": "c",
+       "value": "1.26e6",
+       "unit": "N m^-1"
+      },
+      {
+       "label": "d",
+       "value": "3.18e16",
+       "unit": "N m^-1"
+      }
+     ],
+     "answer_for_options": "k"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "k": {
+      "value": 314000.0,
+      "unit": "N m^-1",
+      "tex": "3.14\\times10^{5}",
+      "part": null,
+      "symbol": "k"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (A)",
+      "message": "'area of circle' (A = pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (k)",
+      "message": "'axial stiffness' (k = A*Y/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write B1 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 13231,
+   "out": 6464,
+   "s": 62.8,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:00"
+  },
+  {
+   "tag": "write B1 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 15349,
+   "out": 2464,
+   "s": 18.7,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:18"
+  },
+  {
+   "tag": "write B1 r2",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 14225,
+   "out": 1807,
+   "s": 17.0,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:36"
+  }
+ ]
+}

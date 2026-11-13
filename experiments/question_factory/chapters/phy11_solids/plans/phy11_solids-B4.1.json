@@ -1,0 +1,136 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B4.1",
+ "subject": "physics",
+ "question": "A uniform steel rod of length 2.0 m and mass 3.0 kg hangs vertically from its upper end. The rod has a circular cross-section of diameter 4.0 mm, and a 6.0 kg mass is attached to its lower end. At a cross-section 0.75 m below the upper end, the tensile stress in the rod is (Take g = 9.8 m s⁻² and π = 22/7.)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "L",
+   "symbol": "L",
+   "unit": "m",
+   "role": "given",
+   "value": "2.0",
+   "quote": "2.0 m"
+  },
+  {
+   "id": "m_r",
+   "symbol": "m_r",
+   "unit": "kg",
+   "role": "given",
+   "value": "3.0",
+   "quote": "3.0 kg"
+  },
+  {
+   "id": "d",
+   "symbol": "d",
+   "unit": "mm",
+   "role": "given",
+   "value": "4.0",
+   "quote": "diameter 4.0 mm"
+  },
+  {
+   "id": "m_a",
+   "symbol": "m_a",
+   "unit": "kg",
+   "role": "given",
+   "value": "6.0",
+   "quote": "6.0 kg mass"
+  },
+  {
+   "id": "x",
+   "symbol": "x",
+   "unit": "m",
+   "role": "given",
+   "value": "0.75",
+   "quote": "0.75 m below the upper end"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "unit": "m s^-2",
+   "role": "given",
+   "value": "9.8",
+   "quote": "g = 9.8 m s⁻²"
+  },
+  {
+   "id": "pi",
+   "symbol": "\\pi",
+   "unit": "",
+   "role": "constant",
+   "value": "22/7",
+   "quote": "π = 22/7"
+  },
+  {
+   "id": "m_b",
+   "symbol": "m_b",
+   "unit": "kg",
+   "role": "intermediate"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "N",
+   "role": "intermediate"
+  },
+  {
+   "id": "sigma",
+   "symbol": "\\sigma",
+   "unit": "N m^-2",
+   "role": "find",
+   "quote": "the tensile stress in the rod",
+   "sig_figs": 3
+  }
+ ],
+ "steps": [
+  {
+   "find": "m_b",
+   "equation": "m_b = m_r*(L-x)/L"
+  },
+  {
+   "find": "A",
+   "equation": "A = pi*d^2/4",
+   "law": "area of circle"
+  },
+  {
+   "find": "F",
+   "equation": "F = (m_a+m_b)*g",
+   "law": "stress at a section"
+  },
+  {
+   "find": "sigma",
+   "equation": "sigma = F/A",
+   "law": "stress"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "7.02e6",
+   "unit": "N m^-2"
+  },
+  {
+   "label": "b",
+   "value": "4.77e6",
+   "unit": "N m^-2"
+  },
+  {
+   "label": "c",
+   "value": "6.14e6",
+   "unit": "N m^-2"
+  },
+  {
+   "label": "d",
+   "value": "1.53e6",
+   "unit": "N m^-2"
+  }
+ ],
+ "answer_for_options": "sigma"
+}

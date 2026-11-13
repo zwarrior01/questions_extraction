@@ -1,0 +1,111 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B2.2",
+ "subject": "physics",
+ "question": "Two cylindrical wires made of the same material each have volume 1.6 × 10⁻⁵ m³. Their radii are r₁ = 1.0 mm and r₂ = 2.0 mm. If they are to undergo the same extension ΔL, the ratio of required forces F₁/F₂ is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "V",
+   "symbol": "V",
+   "unit": "m^3",
+   "role": "given",
+   "value": "1.6e-5",
+   "quote": "volume 1.6 × 10⁻⁵ m³"
+  },
+  {
+   "id": "r1",
+   "symbol": "r_1",
+   "unit": "mm",
+   "role": "given",
+   "value": "1.0",
+   "quote": "r₁ = 1.0 mm"
+  },
+  {
+   "id": "r2",
+   "symbol": "r_2",
+   "unit": "mm",
+   "role": "given",
+   "value": "2.0",
+   "quote": "r₂ = 2.0 mm"
+  },
+  {
+   "id": "A1",
+   "symbol": "A_1",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "A2",
+   "symbol": "A_2",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "L1",
+   "symbol": "L_1",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "L2",
+   "symbol": "L_2",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "force_ratio",
+   "symbol": "F_1/F_2",
+   "unit": "",
+   "role": "find",
+   "quote": "the ratio of required forces F₁/F₂"
+  }
+ ],
+ "steps": [
+  {
+   "find": "A1",
+   "equation": "A1 = pi*r1^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "A2",
+   "equation": "A2 = pi*r2^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "L1",
+   "equation": "L1 = V/A1",
+   "law": "volume of a wire"
+  },
+  {
+   "find": "L2",
+   "equation": "L2 = V/A2",
+   "law": "volume of a wire"
+  },
+  {
+   "find": "force_ratio",
+   "equation": "force_ratio = (A1/L1)/(A2/L2)",
+   "law": "Young's modulus"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "0.0625"
+  },
+  {
+   "label": "b",
+   "value": "16"
+  },
+  {
+   "label": "c",
+   "value": "4"
+  },
+  {
+   "label": "d",
+   "value": "0.25"
+  }
+ ],
+ "answer_for_options": "force_ratio"
+}

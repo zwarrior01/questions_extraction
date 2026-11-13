@@ -1,0 +1,379 @@
+{
+ "level": "E1",
+ "model": "E",
+ "items": [
+  {
+   "variant": "E1.1",
+   "item": {
+    "variant": "E1.1",
+    "question": "A rectangular slab is fixed at its lower edge. The distance between the fixed lower edge and the upper edge is 0.20 m, and the sheared side face parallel to the applied force has thickness 0.10 m. A tangential force of 1.2 × 10³ N acts along the upper edge, producing a sideways displacement of 0.60 mm. Assuming uniform shear, the shear modulus of the slab is",
+    "options": [
+     "1.0 × 10⁷ Pa",
+     "2.0 × 10⁷ Pa",
+     "2.0 × 10⁸ Pa",
+     "2.0 × 10⁴ Pa"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "shear_slab",
+     "params": {
+      "F": 1200,
+      "side": 0.2,
+      "thickness": 0.1,
+      "G": 0.02,
+      "values": false
+     },
+     "caption": "A slab fixed at its lower edge and sheared by a tangential force along its upper edge."
+    },
+    "explanation": [
+     "The sheared face area is $A=(0.20)(0.10)=2.0\\times10^{-2}\\ \\text{m}^2$.",
+     "The shearing strain is $\\Delta x/L=(0.60\\times10^{-3})/0.20=3.0\\times10^{-3}$.",
+     "Thus, $G=(F/A)/(\\Delta x/L)=2.0\\times10^7\\ \\text{Pa}$; the shear modulus is 2.0 × 10⁷ Pa."
+    ],
+    "distractors": {
+     "1": "Used the thickness instead of the slab height in the shearing strain.",
+     "3": "Used an incorrect sheared-face area, smaller by a factor of ten.",
+     "4": "Treated 0.60 mm as 0.60 m instead of converting it to metres."
+    },
+    "chunk_ids": [
+     "d4e12923-41b5-4d1b-be84-8a865d4b1cd5",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E1.1",
+     "subject": "physics",
+     "question": "A rectangular slab is fixed at its lower edge. The distance between the fixed lower edge and the upper edge is 0.20 m, and the sheared side face parallel to the applied force has thickness 0.10 m. A tangential force of 1.2 × 10³ N acts along the upper edge, producing a sideways displacement of 0.60 mm. Assuming uniform shear, the shear modulus of the slab is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "given",
+       "value": "1.2e3",
+       "quote": "1.2 × 10³ N"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "0.20",
+       "quote": "0.20 m"
+      },
+      {
+       "id": "t",
+       "symbol": "t",
+       "unit": "m",
+       "role": "given",
+       "value": "0.10",
+       "quote": "0.10 m"
+      },
+      {
+       "id": "dx",
+       "symbol": "\\Delta x",
+       "unit": "mm",
+       "role": "given",
+       "value": "0.60",
+       "quote": "0.60 mm"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "gamma_s",
+       "symbol": "\\gamma_s",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "G",
+       "symbol": "G",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "the shear modulus of the slab"
+      }
+     ],
+     "steps": [
+      {
+       "find": "A",
+       "equation": "A = L*t",
+       "law": "area of sheared face"
+      },
+      {
+       "find": "gamma_s",
+       "equation": "gamma_s = dx/L",
+       "law": "shearing strain"
+      },
+      {
+       "find": "G",
+       "equation": "G = (F/A)/gamma_s",
+       "law": "shear modulus"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.0e7",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "2.0e7",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "2.0e8",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "2.0e4",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "G"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "G": {
+      "value": 20000000.0,
+      "unit": "Pa",
+      "tex": "2\\times10^{7}",
+      "part": null,
+      "symbol": "G"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (gamma_s)",
+      "message": "'shearing strain' (gamma_s = dx/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (G)",
+      "message": "'shear modulus' (G = (F/A)/gamma_s) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "E1.2",
+   "item": {
+    "variant": "E1.2",
+    "question": "A rubber rod is fixed at one end. Its free end is pulled by a force having an axial component along the rod and a tangential component parallel to a side face. The rod lengthens, and opposite side faces undergo relative displacement. Consider the following statements:\n\nI. The length change corresponds to longitudinal deformation.\nII. The relative sliding of opposite faces corresponds to shear deformation.\nIII. The change in diameter of the rod is the shearing strain.\nIV. The same loading arrangement can produce longitudinal and shear strain simultaneously.\n\nWhich of the following is correct?",
+    "options": [
+     "I and II only",
+     "I, II and IV only",
+     "I and III only",
+     "II, III and IV only"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 2,
+    "explanation": [
+     "A change in length is longitudinal deformation.",
+     "Relative displacement of opposite faces under a tangential force is shear deformation.",
+     "A change in diameter represents lateral deformation, not shearing strain.",
+     "Therefore, statements I, II and IV are correct."
+    ],
+    "distractors": {
+     "1": "Recognised the two deformation modes but omitted that they can occur simultaneously.",
+     "3": "Mistook the change in diameter for shear deformation and omitted simultaneous deformation.",
+     "4": "Included the incorrect identification of change in diameter as shearing strain."
+    },
+    "chunk_ids": [
+     "d4e12923-41b5-4d1b-be84-8a865d4b1cd5",
+     "fe3767d1-cc54-4bdf-a7bc-02bf50677325"
+    ],
+    "plan": null,
+    "figure_request": "A rubber rod fixed at one end, with an oblique applied force resolved into axial and tangential components; show the rod lengthening and its side faces shearing by relative sliding.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": 0
+  },
+  {
+   "variant": "E1.3",
+   "item": {
+    "variant": "E1.3",
+    "question": "A uniform solid circular steel shaft of radius 2.0 mm and length 0.50 m is twisted through 0.10 rad in the elastic range. Its shear modulus is 8.0 × 10¹⁰ Pa. Assume the usual small-twist elastic torsion law for a solid circular shaft and take π = 3.14. The elastic energy stored in the shaft is closest to",
+    "options": [
+     "4.0 × 10⁻¹ J",
+     "2.0 × 10⁻² J",
+     "4.0 × 10⁻² J",
+     "3.2 × 10⁻¹ J"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 4,
+    "explanation": [
+     "For a solid circular shaft, the torque is $T=G\\pi r^4\\phi/(2L)=0.402\\ \\text{N m}$.",
+     "The elastic torsional energy is $U=\\frac12T\\phi$.",
+     "Hence, $U=\\frac12(0.402)(0.10)=2.0\\times10^{-2}\\ \\text{J}$; the stored energy is 2.0 × 10⁻² J."
+    ],
+    "distractors": {
+     "1": "Used the calculated torque directly as the stored energy.",
+     "3": "Used $T\\phi$ instead of $\\frac12T\\phi$, omitting the factor of one-half.",
+     "4": "Used the diameter in place of the radius in the fourth-power torsional relation."
+    },
+    "chunk_ids": [
+     "33301266-9f6a-4818-b7bc-134f2c89ad58",
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E1.3",
+     "subject": "physics",
+     "question": "A uniform solid circular steel shaft of radius 2.0 mm and length 0.50 m is twisted through 0.10 rad in the elastic range. Its shear modulus is 8.0 × 10¹⁰ Pa. Assume the usual small-twist elastic torsion law for a solid circular shaft and take π = 3.14. The elastic energy stored in the shaft is closest to",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "mm",
+       "role": "given",
+       "value": "2.0",
+       "quote": "2.0 mm"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "0.50",
+       "quote": "0.50 m"
+      },
+      {
+       "id": "phi",
+       "symbol": "\\phi",
+       "unit": "rad",
+       "role": "given",
+       "value": "0.10",
+       "quote": "0.10 rad"
+      },
+      {
+       "id": "G",
+       "symbol": "G",
+       "unit": "Pa",
+       "role": "given",
+       "value": "8.0e10",
+       "quote": "8.0 × 10¹⁰ Pa"
+      },
+      {
+       "id": "pi",
+       "symbol": "\\pi",
+       "unit": "",
+       "role": "constant",
+       "value": "3.14",
+       "quote": "π = 3.14"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "unit": "N m",
+       "role": "intermediate"
+      },
+      {
+       "id": "U",
+       "symbol": "U",
+       "unit": "J",
+       "role": "find",
+       "quote": "the elastic energy stored in the shaft"
+      }
+     ],
+     "steps": [
+      {
+       "find": "T",
+       "equation": "T = G*pi*r^4*phi/(2*L)",
+       "law": "elastic torsion"
+      },
+      {
+       "find": "U",
+       "equation": "U = 0.5*T*phi",
+       "law": "torsional elastic energy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "4.0e-1",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "2.0e-2",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "4.0e-2",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "3.2e-1",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "U"
+    },
+    "figure_request": "A uniform solid cylindrical shaft fixed at one end and twisted at the other end by a torque, showing the radius, length and twist angle symbolically without displaying the calculated energy.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "U": {
+      "value": 0.020096,
+      "unit": "J",
+      "tex": "0.0201",
+      "part": null,
+      "symbol": "U"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'elastic torsion' (T = G*pi*r^4*phi/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (U)",
+      "message": "'torsional elastic energy' (U = 0.5*T*phi) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write E1 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 13721,
+   "out": 10068,
+   "s": 88.8,
+   "finish": "stop",
+   "at": "2026-11-13T09:25:53"
+  }
+ ]
+}

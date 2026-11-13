@@ -1,0 +1,408 @@
+{
+ "level": "C1",
+ "model": "C",
+ "items": [
+  {
+   "variant": "C1.1",
+   "item": {
+    "variant": "C1.1",
+    "question": "A steel wire has original length 2.0 m and cross-sectional area 2.0 × 10⁻⁶ m². Its Young’s modulus is 2.0 × 10¹¹ N m⁻². If it is stretched gradually through an extension of 1.0 mm, the elastic energy stored in it is (a) 0.050 J (b) 0.100 J (c) 0.200 J (d) 1.00 J",
+    "options": [
+     "0.050 J",
+     "0.100 J",
+     "0.200 J",
+     "1.00 J"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The final tension is $F=YA\\Delta L/L$ = 200 N.",
+     "For gradual loading, $U=\\frac12F\\Delta L$ = $\\frac12(200)(1.0\\times10^{-3})$ J.",
+     "Thus the stored elastic energy is 0.100 J, so the correct option is (b)."
+    ],
+    "distractors": {
+     "1": "Used an incorrect natural length, effectively doubling the denominator in the energy expression.",
+     "3": "Used $F\\Delta L$ instead of half of $F\\Delta L$ for gradual loading.",
+     "4": "Introduced a tenfold power-of-ten error in the cross-sectional area."
+    },
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C1.1",
+     "subject": "physics",
+     "question": "A steel wire has original length 2.0 m and cross-sectional area 2.0 × 10⁻⁶ m². Its Young’s modulus is 2.0 × 10¹¹ N m⁻². If it is stretched gradually through an extension of 1.0 mm, the elastic energy stored in it is (a) 0.050 J (b) 0.100 J (c) 0.200 J (d) 1.00 J",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "2.0",
+       "quote": "original length 2.0 m"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "given",
+       "value": "2.0e-6",
+       "quote": "cross-sectional area 2.0 × 10⁻⁶ m²"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Young’s modulus is 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "dl",
+       "symbol": "\\Delta L",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.0",
+       "quote": "extension of 1.0 mm"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "U",
+       "symbol": "U",
+       "unit": "J",
+       "role": "find",
+       "quote": "elastic energy stored in it"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F = Y*A*dl/L",
+       "law": "Young's modulus"
+      },
+      {
+       "find": "U",
+       "equation": "U = 1/2*F*dl",
+       "law": "elastic potential energy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.050",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "0.100",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "0.200",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "1.00",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "U"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "U": {
+      "value": 0.1,
+      "unit": "J",
+      "tex": "0.1",
+      "part": null,
+      "symbol": "U"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'Young's modulus' (F = Y*A*dl/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (U)",
+      "message": "'elastic potential energy' (U = 1/2*F*dl) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "C1.2",
+   "item": {
+    "variant": "C1.2",
+    "question": "Two wires, one steel and one aluminium, have the same original length and cross-sectional area. Each is stretched gradually through the same extension, within its elastic limit. Given Y_steel = 2.0 × 10¹¹ N m⁻² and Y_aluminium = 7.0 × 10¹⁰ N m⁻², the ratio of the work done for the steel wire to that for the aluminium wire is (a) 7:20 (b) 1:1 (c) 20:7 (d) 400:49",
+    "options": [
+     "7:20",
+     "1:1",
+     "20:7",
+     "400:49"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For a wire stretched by the same extension, $U=YA(\\Delta L)^2/(2L)$.",
+     "Since $A$, $L$ and $\\Delta L$ are identical, $U_{steel}/U_{aluminium}=Y_{steel}/Y_{aluminium}$ = $(2.0\\times10^{11})/(7.0\\times10^{10})$.",
+     "Therefore, the work ratio is 20:7, so the correct option is (c)."
+    ],
+    "distractors": {
+     "1": "Swapped the steel-to-aluminium modulus ratio.",
+     "2": "Assumed equal extensions require equal stored energies despite different stiffnesses.",
+     "4": "Squared the Young’s-modulus ratio, although energy at equal extension is proportional to Y."
+    },
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3",
+     "838f1479-db82-4fa2-856e-a1c280781587"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C1.2",
+     "subject": "physics",
+     "question": "Two wires, one steel and one aluminium, have the same original length and cross-sectional area. Each is stretched gradually through the same extension, within its elastic limit. Given Y_steel = 2.0 × 10¹¹ N m⁻² and Y_aluminium = 7.0 × 10¹⁰ N m⁻², the ratio of the work done for the steel wire to that for the aluminium wire is (a) 7:20 (b) 1:1 (c) 20:7 (d) 400:49",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Ys",
+       "symbol": "Y_{steel}",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.0e11",
+       "quote": "Y_steel = 2.0 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "Ya",
+       "symbol": "Y_{aluminium}",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "7.0e10",
+       "quote": "Y_aluminium = 7.0 × 10¹⁰ N m⁻²"
+      },
+      {
+       "id": "R",
+       "symbol": "U_{steel}/U_{aluminium}",
+       "unit": "",
+       "role": "find",
+       "quote": "ratio of the work done for the steel wire to that for the aluminium wire"
+      }
+     ],
+     "steps": [
+      {
+       "find": "R",
+       "equation": "R = Ys/Ya",
+       "law": "elastic potential energy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "7:20"
+      },
+      {
+       "label": "b",
+       "value": "1:1"
+      },
+      {
+       "label": "c",
+       "value": "20:7"
+      },
+      {
+       "label": "d",
+       "value": "400:49"
+      }
+     ],
+     "answer_for_options": "R"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "R": {
+      "value": 2.857142857142857,
+      "unit": "",
+      "tex": "2.86",
+      "part": null,
+      "symbol": "U_{steel}/U_{aluminium}"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (R)",
+      "message": "'elastic potential energy' (R = Ys/Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "C1.3",
+   "item": {
+    "variant": "C1.3",
+    "question": "A 0.50 kg mass is attached to one end of a slack elastic string whose other end is fixed. It is released from rest 0.20 m above the position at which the string would just become taut. The string has force constant 100 N m⁻¹. Taking g = 10 m s⁻², the maximum extension of the string beyond its natural length is (a) 0.10 m (b) 0.20 m (c) 0.14 m (d) 0.13 m",
+    "options": [
+     "0.10 m",
+     "0.20 m",
+     "0.14 m",
+     "0.13 m"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 5,
+    "explanation": [
+     "During the initial slack fall, the mass loses gravitational energy $mgh$; during the additional extension x, it loses $mgx$.",
+     "At maximum extension the speed is zero, so $mg(h+x)=\\frac12kx^2$.",
+     "Substituting the given values gives $5(0.20+x)=50x^2$, whose positive solution is $x=0.20$ m.",
+     "Hence the correct option is (b), 0.20 m."
+    ],
+    "distractors": {
+     "1": "Reported the total drop as the extension by using the final separation from the support as the string extension.",
+     "3": "Used only $mgh=\\frac12kx^2$, ignoring the additional gravitational energy lost while the string stretches.",
+     "4": "Omitted the factor 1/2 in the elastic energy while retaining the energy lost during the complete fall."
+    },
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C1.3",
+     "subject": "physics",
+     "question": "A 0.50 kg mass is attached to one end of a slack elastic string whose other end is fixed. It is released from rest 0.20 m above the position at which the string would just become taut. The string has force constant 100 N m⁻¹. Taking g = 10 m s⁻², the maximum extension of the string beyond its natural length is (a) 0.10 m (b) 0.20 m (c) 0.14 m (d) 0.13 m",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "kg",
+       "role": "given",
+       "value": "0.50",
+       "quote": "0.50 kg mass"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "m",
+       "role": "given",
+       "value": "0.20",
+       "quote": "0.20 m above the position at which the string would just become taut"
+      },
+      {
+       "id": "k",
+       "symbol": "k",
+       "unit": "N m^-1",
+       "role": "given",
+       "value": "100",
+       "quote": "force constant 100 N m⁻¹"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "unit": "m s^-2",
+       "role": "given",
+       "value": "10",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "m",
+       "role": "find",
+       "quote": "maximum extension of the string beyond its natural length"
+      }
+     ],
+     "steps": [
+      {
+       "find": "x",
+       "equation": "m*g*(h+x) = 1/2*k*x^2",
+       "law": "conservation of mechanical energy",
+       "root": "larger"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.10",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "0.20",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "0.14",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "0.13",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "x"
+    },
+    "figure_request": "A fixed support with a slack elastic string and a mass released from rest h above the point where the string becomes taut; mark the taut position and the later maximum-extension position without giving the extension value.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.2,
+      "unit": "m",
+      "tex": "0.2",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'conservation of mechanical energy' (m*g*(h+x) = 1/2*k*x^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write C1 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12449,
+   "out": 8055,
+   "s": 77.3,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:14"
+  }
+ ]
+}

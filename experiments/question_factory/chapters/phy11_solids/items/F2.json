@@ -1,0 +1,270 @@
+{
+ "level": "F2",
+ "model": "F",
+ "items": [
+  {
+   "variant": "F2.1",
+   "item": {
+    "variant": "F2.1",
+    "question": "A light horizontal bar is suspended at its ends by two identical strings. In case I, both strings are vertical. In case II, the strings are symmetric and each makes 30° with the vertical. A 600 N load acts at the centre of the bar in both cases. Neglect the mass of the bar. What is the ratio of the tension in each string in case II to that in each string in case I?",
+    "options": [
+     "1.1547",
+     "1.0000",
+     "0.8660",
+     "2.0000"
+    ],
+    "answer": 1,
+    "nature": "figure",
+    "difficulty": 3,
+    "figure": {
+     "fig": "rod_forces",
+     "params": {
+      "length": 2,
+      "angle": 0,
+      "body": "bar",
+      "ends": [
+       "A",
+       "B"
+      ],
+      "points": [
+       {
+        "name": "C",
+        "at": 1,
+        "side": "above"
+       }
+      ],
+      "forces": [
+       {
+        "label": "W",
+        "name": "W",
+        "at": "C",
+        "mag": 1,
+        "dir": "down",
+        "color": "v"
+       },
+       {
+        "label": "T₁",
+        "name": "T1",
+        "at": "A",
+        "mag": 1,
+        "angle": 60,
+        "unknown": true,
+        "color": "a"
+       },
+       {
+        "label": "T₂",
+        "name": "T2",
+        "at": "B",
+        "mag": 1,
+        "angle": 120,
+        "unknown": true,
+        "color": "a"
+       }
+      ],
+      "supports": [],
+      "strings": [
+       {
+        "at": "A",
+        "angle": 30,
+        "length": 1.2,
+        "label": "string 1"
+       },
+       {
+        "at": "B",
+        "angle": -30,
+        "length": 1.2,
+        "label": "string 2"
+       }
+      ],
+      "walls": {
+       "sides": true
+      },
+      "pivot": "C",
+      "net": false,
+      "build": false,
+      "values": false,
+      "hints": false
+     },
+     "caption": "Case II: a bar suspended symmetrically by two strings, each making 30° with the vertical, with a central downward load."
+    },
+    "explanation": [
+     "For vertical strings, equilibrium gives 2Tᵥ = W, so Tᵥ = W/2.",
+     "For the inclined strings, their vertical components support the load: 2Tᵢ cos 30° = W.",
+     "Thus Tᵢ/Tᵥ = 1/cos 30° = 1.1547; the required ratio is 1.1547."
+    ],
+    "distractors": {
+     "2": "Assumed that tilting the strings does not change their tensions, ignoring the reduced vertical components.",
+     "3": "Multiplied the tension by cos 30° instead of dividing by it, obtaining the vertical component.",
+     "4": "Used sin 30° for the vertical component, although the angle is measured from the vertical."
+    },
+    "chunk_ids": [
+     "0cc593d3-1f06-4e3c-bd67-2370b08c1e17"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F2.1",
+     "subject": "physics",
+     "question": "A light horizontal bar is suspended at its ends by two identical strings. In case I, both strings are vertical. In case II, the strings are symmetric and each makes 30° with the vertical. A 600 N load acts at the centre of the bar in both cases. Neglect the mass of the bar. What is the ratio of the tension in each string in case II to that in each string in case I?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "N",
+       "role": "given",
+       "value": "600",
+       "quote": "600 N load"
+      },
+      {
+       "id": "theta",
+       "symbol": "\\theta",
+       "unit": "°",
+       "role": "given",
+       "value": "30",
+       "quote": "30° with the vertical"
+      },
+      {
+       "id": "Tv",
+       "symbol": "T_{\\mathrm{I}}",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "Ti",
+       "symbol": "T_{\\mathrm{II}}",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "R",
+       "symbol": "R",
+       "unit": "",
+       "role": "find",
+       "quote": "ratio of the tension in each string in case II to that in each string in case I"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Tv",
+       "equation": "Tv = W/2",
+       "law": "equilibrium"
+      },
+      {
+       "find": "Ti",
+       "equation": "Ti = W/(2*cos(theta))",
+       "law": "equilibrium"
+      },
+      {
+       "find": "R",
+       "equation": "R = Ti/Tv"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.1547"
+      },
+      {
+       "label": "b",
+       "value": "1.0000"
+      },
+      {
+       "label": "c",
+       "value": "0.8660"
+      },
+      {
+       "label": "d",
+       "value": "2.0000"
+      }
+     ],
+     "answer_for_options": "R"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "R": {
+      "value": 1.1547005383792515,
+      "unit": "",
+      "tex": "1.15",
+      "part": null,
+      "symbol": "R"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Tv)",
+      "message": "'equilibrium' (Tv = W/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Ti)",
+      "message": "'equilibrium' (Ti = W/(2*cos(theta))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  },
+  {
+   "variant": "F2.2",
+   "item": {
+    "variant": "F2.2",
+    "question": "Four columns are made of the same material and carry the same compressive load. A distributed end is flared so that it spreads the load over a larger contact area, whereas a rounded end touches the support over a small area. Which column is most likely to buckle laterally or fail by bending?",
+    "options": [
+     "A 1 m long, 20 cm × 20 cm column with distributed ends",
+     "A 4 m long, 10 cm × 10 cm column with rounded ends",
+     "A 4 m long, 10 cm × 10 cm column with distributed ends",
+     "A 1 m long, 10 cm × 10 cm column with rounded ends"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 4,
+    "explanation": [
+     "A longer, thinner column is more slender and is therefore more susceptible to lateral buckling under compression.",
+     "Rounded ends support less load because the load is transmitted through a smaller contact area than with distributed ends.",
+     "Hence the 4 m long, 10 cm × 10 cm column with rounded ends is most likely to buckle or bend."
+    ],
+    "distractors": {
+     "1": "Focused on the presence of distributed ends but ignored that the column is short and has a much larger cross-section.",
+     "3": "Recognised the effect of length and slenderness but ignored that distributed ends improve load support compared with rounded ends.",
+     "4": "Focused on the rounded ends but ignored the much greater buckling tendency of the longer, slender column."
+    },
+    "chunk_ids": [
+     "76802d46-8e8c-41d9-b421-b70458a0b33d",
+     "0cc593d3-1f06-4e3c-bd67-2370b08c1e17"
+    ],
+    "plan": null,
+    "figure_request": "Two side-by-side vertical columns carrying equal compressive loads: a short, thick column with distributed or flared ends remaining straight, and a longer, slender column with rounded ends bowing laterally.",
+    "figure": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write F2 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12672,
+   "out": 7049,
+   "s": 65.7,
+   "finish": "stop",
+   "at": "2026-11-13T09:20:25"
+  },
+  {
+   "tag": "write F2 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 13872,
+   "out": 1461,
+   "s": 12.3,
+   "finish": "stop",
+   "at": "2026-11-13T09:20:38"
+  }
+ ]
+}

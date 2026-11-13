@@ -1,0 +1,353 @@
+{
+ "level": "E2",
+ "model": "E",
+ "items": [
+  {
+   "variant": "E2.1",
+   "item": {
+    "variant": "E2.1",
+    "question": "A cylindrical wire of original length 1.5 m and original diameter 10.0 mm is stretched. Its elongation is +3.0 mm and its signed change in diameter is −0.0060 mm. The Poisson's ratio of the material is",
+    "options": [
+     "0.30",
+     "−0.30",
+     "0.00060",
+     "3.33"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "stress_body",
+     "params": {
+      "kind": "tension",
+      "F": 1000,
+      "d_mm": 10.0,
+      "L": 1.5,
+      "material": "steel",
+      "values": false
+     },
+     "caption": "A cylindrical wire elongates and becomes slightly thinner under tension."
+    },
+    "explanation": [
+     "Lateral strain = $\\Delta d/d = -0.0060/10.0 = -0.00060$.",
+     "Longitudinal strain = $\\Delta L/L = 3.0/1500 = 0.0020$.",
+     "$\\nu = -(\\text{lateral strain})/(\\text{longitudinal strain}) = -(-0.00060)/0.0020 = 0.30$.",
+     "Therefore, the correct option is 0.30."
+    ],
+    "distractors": {
+     "2": "The negative sign in the definition of Poisson's ratio was omitted.",
+     "3": "Only the magnitude of the lateral strain, $\\Delta d/d$, was calculated.",
+     "4": "The ratio of longitudinal strain to lateral strain was used instead of its reciprocal."
+    },
+    "chunk_ids": [
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.1",
+     "subject": "physics",
+     "question": "A cylindrical wire of original length 1.5 m and original diameter 10.0 mm is stretched. Its elongation is +3.0 mm and its signed change in diameter is −0.0060 mm. The Poisson's ratio of the material is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L0",
+       "symbol": "L_0",
+       "unit": "m",
+       "role": "given",
+       "value": "1.5",
+       "quote": "1.5 m"
+      },
+      {
+       "id": "d0",
+       "symbol": "d_0",
+       "unit": "mm",
+       "role": "given",
+       "value": "10.0",
+       "quote": "10.0 mm"
+      },
+      {
+       "id": "dchange",
+       "symbol": "\\Delta d",
+       "unit": "mm",
+       "role": "given",
+       "value": "-0.0060",
+       "quote": "−0.0060 mm"
+      },
+      {
+       "id": "dL",
+       "symbol": "\\Delta L",
+       "unit": "mm",
+       "role": "given",
+       "value": "3.0",
+       "quote": "+3.0 mm"
+      },
+      {
+       "id": "eps_lat",
+       "symbol": "\\varepsilon_{lat}",
+       "unit": "",
+       "role": "intermediate",
+       "allow_negative": true
+      },
+      {
+       "id": "eps_long",
+       "symbol": "\\varepsilon_{long}",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "nu",
+       "symbol": "\\nu",
+       "unit": "",
+       "role": "find",
+       "quote": "Poisson's ratio of the material",
+       "sig_figs": 2
+      }
+     ],
+     "steps": [
+      {
+       "find": "eps_lat",
+       "equation": "eps_lat = dchange/d0",
+       "law": "lateral strain"
+      },
+      {
+       "find": "eps_long",
+       "equation": "eps_long = dL/L0",
+       "law": "longitudinal strain"
+      },
+      {
+       "find": "nu",
+       "equation": "nu = -eps_lat/eps_long",
+       "law": "Poisson's ratio"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.30"
+      },
+      {
+       "label": "b",
+       "value": "-0.30"
+      },
+      {
+       "label": "c",
+       "value": "0.00060"
+      },
+      {
+       "label": "d",
+       "value": "3.33"
+      }
+     ],
+     "answer_for_options": "nu"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "nu": {
+      "value": 0.3,
+      "unit": "",
+      "tex": "0.30",
+      "part": null,
+      "symbol": "\\nu"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (eps_lat)",
+      "message": "'lateral strain' (eps_lat = dchange/d0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (eps_long)",
+      "message": "'longitudinal strain' (eps_long = dL/L0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (nu)",
+      "message": "'Poisson's ratio' (nu = -eps_lat/eps_long) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  },
+  {
+   "variant": "E2.2",
+   "item": {
+    "variant": "E2.2",
+    "question": "For a homogeneous isotropic material, the bulk modulus is 1.40 × 10¹¹ N m⁻² and the shear modulus is 0.70 × 10¹¹ N m⁻². The Young's modulus of the material is",
+    "options": [
+     "1.80 × 10¹¹ N m⁻²",
+     "1.40 × 10¹¹ N m⁻²",
+     "2.52 × 10¹¹ N m⁻²",
+     "4.20 × 10¹¹ N m⁻²"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "For an isotropic material, Y = 9BG/(3B + G).",
+     "Substituting B = 1.40 × 10¹¹ N m⁻² and G = 0.70 × 10¹¹ N m⁻² gives Y = 1.80 × 10¹¹ N m⁻².",
+     "Therefore, the correct option is 1.80 × 10¹¹ N m⁻²."
+    ],
+    "distractors": {
+     "2": "The relation Y = 2G(1 + ν) was reduced incorrectly to Y = 2G.",
+     "3": "B and G were interchanged in the denominator, using 9BG/(3G + B).",
+     "4": "The special relation Y = 3B for ν = 0 was used without justification."
+    },
+    "chunk_ids": [
+     "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.2",
+     "subject": "physics",
+     "question": "For a homogeneous isotropic material, the bulk modulus is 1.40 × 10¹¹ N m⁻² and the shear modulus is 0.70 × 10¹¹ N m⁻². The Young's modulus of the material is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "B",
+       "symbol": "B",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "1.40e11",
+       "quote": "1.40 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "G",
+       "symbol": "G",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "0.70e11",
+       "quote": "0.70 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "find",
+       "quote": "Young's modulus of the material",
+       "sig_figs": 3
+      }
+     ],
+     "steps": [
+      {
+       "find": "Y",
+       "equation": "Y = 9*B*G/(3*B+G)",
+       "law": "relation among elastic moduli"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.80e11",
+       "unit": "N m^-2"
+      },
+      {
+       "label": "b",
+       "value": "1.40e11",
+       "unit": "N m^-2"
+      },
+      {
+       "label": "c",
+       "value": "2.52e11",
+       "unit": "N m^-2"
+      },
+      {
+       "label": "d",
+       "value": "4.20e11",
+       "unit": "N m^-2"
+      }
+     ],
+     "answer_for_options": "Y"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 180000000000.0,
+      "unit": "N m^-2",
+      "tex": "1.80\\times10^{11}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'relation among elastic moduli' (Y = 9*B*G/(3*B+G)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 0
+  },
+  {
+   "variant": "E2.3",
+   "item": {
+    "variant": "E2.3",
+    "question": "Which of the following statements about Poisson's ratio are correct?\n\nI. For an ordinary stable isotropic solid, Poisson's ratio is dimensionless and satisfies −1 < ν < 1/2.\nII. During ordinary tensile deformation, the lateral strain is opposite in sign to the longitudinal strain.\nIII. If Poisson's ratio is close to 1/2, the deformation is nearly incompressible; this does not imply that Young's modulus is zero.\nIV. A material with zero Poisson's ratio has no longitudinal strain when it is stretched.",
+    "options": [
+     "I and II only",
+     "I and IV only",
+     "II and III only",
+     "I, II and III only"
+    ],
+    "answer": 4,
+    "nature": "statements",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Statement I is correct because Poisson's ratio is a pure number and, for stable isotropic solids, lies between −1 and 1/2.",
+     "Statement II is correct because an ordinary stretched solid becomes thinner while its length increases.",
+     "Statement III is correct because ν close to 1/2 corresponds to nearly incompressible deformation, not zero Young's modulus.",
+     "Statement IV is false: ν = 0 means zero lateral strain, not zero longitudinal strain.",
+     "Thus, the correct choice is (d): I, II and III only."
+    ],
+    "distractors": {
+     "1": "This option omits the correct statement about nearly incompressible deformation.",
+     "2": "It incorrectly includes statement IV and omits the correct statements II and III.",
+     "3": "It omits statement I and does not include the complete set of correct statements."
+    },
+    "chunk_ids": [
+     "2554abc6-2763-4532-a5d4-233c0f358c36",
+     "068d5b98-6f32-4b4c-ab71-2f664c93aaeb",
+     "3d96e39c-524b-4bff-bc0f-f9fe68627a96"
+    ],
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": 0
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write E2 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12174,
+   "out": 8705,
+   "s": 80.1,
+   "finish": "stop",
+   "at": "2026-11-13T09:10:47"
+  },
+  {
+   "tag": "write E2 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 13234,
+   "out": 1200,
+   "s": 10.2,
+   "finish": "stop",
+   "at": "2026-11-13T09:10:57"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-B3.1",
+ "subject": "physics",
+ "question": "Two wires are joined end to end and pulled by a load of 110 N. The copper wire has length 1.2 m, diameter 2.0 mm and Young’s modulus 1.1 × 10¹¹ N m⁻²; the steel wire has length 0.80 m, diameter 1.0 mm and Young’s modulus 2.0 × 10¹¹ N m⁻². Neglecting the weight of the wires, what is the total extension of the combination?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "F",
+   "symbol": "F",
+   "unit": "N",
+   "role": "given",
+   "value": "110",
+   "quote": "load of 110 N"
+  },
+  {
+   "id": "L_c",
+   "symbol": "L_c",
+   "unit": "m",
+   "role": "given",
+   "value": "1.2",
+   "quote": "length 1.2 m"
+  },
+  {
+   "id": "d_c",
+   "symbol": "d_c",
+   "unit": "mm",
+   "role": "given",
+   "value": "2.0",
+   "quote": "diameter 2.0 mm"
+  },
+  {
+   "id": "Y_c",
+   "symbol": "Y_c",
+   "unit": "N m^-2",
+   "role": "given",
+   "value": "1.1e11",
+   "quote": "Young’s modulus 1.1 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "L_s",
+   "symbol": "L_s",
+   "unit": "m",
+   "role": "given",
+   "value": "0.80",
+   "quote": "length 0.80 m"
+  },
+  {
+   "id": "d_s",
+   "symbol": "d_s",
+   "unit": "mm",
+   "role": "given",
+   "value": "1.0",
+   "quote": "diameter 1.0 mm"
+  },
+  {
+   "id": "Y_s",
+   "symbol": "Y_s",
+   "unit": "N m^-2",
+   "role": "given",
+   "value": "2.0e11",
+   "quote": "Young’s modulus 2.0 × 10¹¹ N m⁻²"
+  },
+  {
+   "id": "A_c",
+   "symbol": "A_c",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "A_s",
+   "symbol": "A_s",
+   "unit": "m^2",
+   "role": "intermediate"
+  },
+  {
+   "id": "dl_c",
+   "symbol": "\\Delta L_c",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "dl_s",
+   "symbol": "\\Delta L_s",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "dl_total",
+   "symbol": "\\Delta L_{total}",
+   "unit": "m",
+   "role": "find",
+   "quote": "total extension of the combination"
+  }
+ ],
+ "steps": [
+  {
+   "find": "A_c",
+   "equation": "A_c = pi*(d_c/2)^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "A_s",
+   "equation": "A_s = pi*(d_s/2)^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "dl_c",
+   "equation": "dl_c = F*L_c/(A_c*Y_c)",
+   "law": "Young's modulus"
+  },
+  {
+   "find": "dl_s",
+   "equation": "dl_s = F*L_s/(A_s*Y_s)",
+   "law": "Young's modulus"
+  },
+  {
+   "find": "dl_total",
+   "equation": "dl_total = dl_c + dl_s"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "2.04e-3",
+   "unit": "m"
+  },
+  {
+   "label": "b",
+   "value": "2.36e-4",
+   "unit": "m"
+  },
+  {
+   "label": "c",
+   "value": "3.82e-4",
+   "unit": "m"
+  },
+  {
+   "label": "d",
+   "value": "9.42e-4",
+   "unit": "m"
+  }
+ ],
+ "answer_for_options": "dl_total"
+}

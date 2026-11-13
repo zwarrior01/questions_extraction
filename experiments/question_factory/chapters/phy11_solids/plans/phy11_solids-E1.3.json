@@ -1,0 +1,98 @@
+{
+ "schema": "wsp-1",
+ "id": "phy11_solids-E1.3",
+ "subject": "physics",
+ "question": "A uniform solid circular steel shaft of radius 2.0 mm and length 0.50 m is twisted through 0.10 rad in the elastic range. Its shear modulus is 8.0 × 10¹⁰ Pa. Assume the usual small-twist elastic torsion law for a solid circular shaft and take π = 3.14. The elastic energy stored in the shaft is closest to",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r",
+   "symbol": "r",
+   "unit": "mm",
+   "role": "given",
+   "value": "2.0",
+   "quote": "2.0 mm"
+  },
+  {
+   "id": "L",
+   "symbol": "L",
+   "unit": "m",
+   "role": "given",
+   "value": "0.50",
+   "quote": "0.50 m"
+  },
+  {
+   "id": "phi",
+   "symbol": "\\phi",
+   "unit": "rad",
+   "role": "given",
+   "value": "0.10",
+   "quote": "0.10 rad"
+  },
+  {
+   "id": "G",
+   "symbol": "G",
+   "unit": "Pa",
+   "role": "given",
+   "value": "8.0e10",
+   "quote": "8.0 × 10¹⁰ Pa"
+  },
+  {
+   "id": "pi",
+   "symbol": "\\pi",
+   "unit": "",
+   "role": "constant",
+   "value": "3.14",
+   "quote": "π = 3.14"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "unit": "N m",
+   "role": "intermediate"
+  },
+  {
+   "id": "U",
+   "symbol": "U",
+   "unit": "J",
+   "role": "find",
+   "quote": "the elastic energy stored in the shaft"
+  }
+ ],
+ "steps": [
+  {
+   "find": "T",
+   "equation": "T = G*pi*r^4*phi/(2*L)",
+   "law": "elastic torsion"
+  },
+  {
+   "find": "U",
+   "equation": "U = 0.5*T*phi",
+   "law": "torsional elastic energy"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "4.0e-1",
+   "unit": "J"
+  },
+  {
+   "label": "b",
+   "value": "3.2e-1",
+   "unit": "J"
+  },
+  {
+   "label": "c",
+   "value": "2.0e-2",
+   "unit": "J"
+  },
+  {
+   "label": "d",
+   "value": "4.0e-2",
+   "unit": "J"
+  }
+ ],
+ "answer_for_options": "U"
+}

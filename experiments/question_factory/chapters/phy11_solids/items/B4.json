@@ -1,0 +1,441 @@
+{
+ "level": "B4",
+ "model": "B",
+ "items": [
+  {
+   "variant": "B4.1",
+   "item": {
+    "variant": "B4.1",
+    "question": "A uniform steel rod of length 2.0 m and mass 3.0 kg hangs vertically from its upper end. The rod has a circular cross-section of diameter 4.0 mm, and a 6.0 kg mass is attached to its lower end. At a cross-section 0.75 m below the upper end, the tensile stress in the rod is (Take g = 9.8 m s⁻² and π = 22/7.)",
+    "options": [
+     "6.14 × 10⁶ N m⁻²",
+     "4.77 × 10⁶ N m⁻²",
+     "7.02 × 10⁶ N m⁻²",
+     "1.53 × 10⁶ N m⁻²"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 2.0,
+        "d_mm": 4.0,
+        "Y": 200.0,
+        "name": "Steel rod",
+        "m": 6.0
+       }
+      ],
+      "g": 9.8,
+      "values": false
+     },
+     "caption": "A uniform vertical steel rod with a point mass attached at its lower end."
+    },
+    "explanation": [
+     "The length of rod below the section is $2.0 - 0.75 = 1.25$ m, so its mass below the section is $3.0 × 1.25/2.0 = 1.875$ kg.",
+     "The tension at the section is $F = (6.0 + 1.875)g = 77.175$ N.",
+     "The cross-sectional area is $A = π(2.0 × 10⁻³)^2 = 1.257 × 10⁻⁵$ m².",
+     "Therefore, $σ = F/A = 6.14 × 10⁶$ N m⁻², so the correct option is 1: 6.14 × 10⁶ N m⁻²."
+    ],
+    "distractors": {
+     "2": "Uses only the attached mass and neglects the weight of the rod below the section.",
+     "3": "Uses the total mass of the rod and attached mass at every section, incorrectly assuming uniform stress.",
+     "4": "Uses the given diameter as the radius, making the cross-sectional area four times too large."
+    },
+    "chunk_ids": [
+     "b32a7b22-1e9e-4033-b237-799da286b04c",
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B4.1",
+     "subject": "physics",
+     "question": "A uniform steel rod of length 2.0 m and mass 3.0 kg hangs vertically from its upper end. The rod has a circular cross-section of diameter 4.0 mm, and a 6.0 kg mass is attached to its lower end. At a cross-section 0.75 m below the upper end, the tensile stress in the rod is (Take g = 9.8 m s⁻² and π = 22/7.)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "2.0",
+       "quote": "2.0 m"
+      },
+      {
+       "id": "m_r",
+       "symbol": "m_r",
+       "unit": "kg",
+       "role": "given",
+       "value": "3.0",
+       "quote": "3.0 kg"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "mm",
+       "role": "given",
+       "value": "4.0",
+       "quote": "diameter 4.0 mm"
+      },
+      {
+       "id": "m_a",
+       "symbol": "m_a",
+       "unit": "kg",
+       "role": "given",
+       "value": "6.0",
+       "quote": "6.0 kg mass"
+      },
+      {
+       "id": "x",
+       "symbol": "x",
+       "unit": "m",
+       "role": "given",
+       "value": "0.75",
+       "quote": "0.75 m below the upper end"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "unit": "m s^-2",
+       "role": "given",
+       "value": "9.8",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "pi",
+       "symbol": "\\pi",
+       "unit": "",
+       "role": "constant",
+       "value": "22/7",
+       "quote": "π = 22/7"
+      },
+      {
+       "id": "m_b",
+       "symbol": "m_b",
+       "unit": "kg",
+       "role": "intermediate"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "sigma",
+       "symbol": "\\sigma",
+       "unit": "N m^-2",
+       "role": "find",
+       "quote": "the tensile stress in the rod",
+       "sig_figs": 3
+      }
+     ],
+     "steps": [
+      {
+       "find": "m_b",
+       "equation": "m_b = m_r*(L-x)/L"
+      },
+      {
+       "find": "A",
+       "equation": "A = pi*d^2/4",
+       "law": "area of circle"
+      },
+      {
+       "find": "F",
+       "equation": "F = (m_a+m_b)*g",
+       "law": "stress at a section"
+      },
+      {
+       "find": "sigma",
+       "equation": "sigma = F/A",
+       "law": "stress"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "6.14e6",
+       "unit": "N m^-2"
+      },
+      {
+       "label": "b",
+       "value": "4.77e6",
+       "unit": "N m^-2"
+      },
+      {
+       "label": "c",
+       "value": "7.02e6",
+       "unit": "N m^-2"
+      },
+      {
+       "label": "d",
+       "value": "1.53e6",
+       "unit": "N m^-2"
+      }
+     ],
+     "answer_for_options": "sigma"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "sigma": {
+      "value": 6138920.454545454,
+      "unit": "N m^-2",
+      "tex": "6.14\\times10^{6}",
+      "part": null,
+      "symbol": "\\sigma"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (A)",
+      "message": "'area of circle' (A = pi*d^2/4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (F)",
+      "message": "'stress at a section' (F = (m_a+m_b)*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  },
+  {
+   "variant": "B4.2",
+   "item": {
+    "variant": "B4.2",
+    "question": "A uniform steel wire of length 100 m and radius 1.0 mm hangs vertically. It has density 7.80 × 10³ kg m⁻³ and Young's modulus 2.00 × 10¹¹ N m⁻². A tensile load of 100 N is applied at its lower end. What is the total extension of the wire due to the load and its own weight? Take g = 9.8 m s⁻².",
+    "options": [
+     "1.78 × 10⁻² m",
+     "1.59 × 10⁻² m",
+     "1.97 × 10⁻² m",
+     "6.56 × 10⁻² m"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 5,
+    "figure": {
+     "fig": "hanging_wires",
+     "params": {
+      "wires": [
+       {
+        "L": 100.0,
+        "d_mm": 2.0,
+        "Y": 200.0,
+        "name": "Steel wire",
+        "m": 0.0
+       }
+      ],
+      "F": 100.0,
+      "g": 9.8,
+      "values": false
+     },
+     "caption": "A uniform vertical wire carrying a lower-end tensile load; its distributed self-weight contributes to the extension."
+    },
+    "explanation": [
+     "The cross-sectional area is $A = πr² = π(1.0 × 10⁻³)^2$ m².",
+     "The extension due to the lower-end load is $ΔL_F = FL/(AY) = 1.59 × 10⁻²$ m.",
+     "For the wire's own weight, the tension decreases linearly from the top to the bottom, giving $ΔL_w = ρgL²/(2Y) = 1.91 × 10⁻³$ m.",
+     "Thus, $ΔL = ΔL_F + ΔL_w = 1.78 × 10⁻²$ m, so the correct option is 1: 1.78 × 10⁻² m."
+    ],
+    "distractors": {
+     "2": "Includes only the extension due to the applied lower-end load and neglects the wire's own weight.",
+     "3": "Uses the lower-end tension, including the entire wire's weight, for every element of the wire; this doubles the self-weight contribution.",
+     "4": "Treats the stated radius as the diameter, making the area one-fourth of its correct value for the load-induced extension."
+    },
+    "chunk_ids": [
+     "5d04330f-9040-4c8e-9d17-76c64dbebd12",
+     "b32a7b22-1e9e-4033-b237-799da286b04c"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B4.2",
+     "subject": "physics",
+     "question": "A uniform steel wire of length 100 m and radius 1.0 mm hangs vertically. It has density 7.80 × 10³ kg m⁻³ and Young's modulus 2.00 × 10¹¹ N m⁻². A tensile load of 100 N is applied at its lower end. What is the total extension of the wire due to the load and its own weight? Take g = 9.8 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "m",
+       "role": "given",
+       "value": "100",
+       "quote": "100 m"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "mm",
+       "role": "given",
+       "value": "1.0",
+       "quote": "radius 1.0 mm"
+      },
+      {
+       "id": "rho",
+       "symbol": "\\rho",
+       "unit": "kg m^-3",
+       "role": "given",
+       "value": "7.80e3",
+       "quote": "density 7.80 × 10³ kg m⁻³"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "N m^-2",
+       "role": "given",
+       "value": "2.00e11",
+       "quote": "Young's modulus 2.00 × 10¹¹ N m⁻²"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "given",
+       "value": "100",
+       "quote": "load of 100 N"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "unit": "m s^-2",
+       "role": "given",
+       "value": "9.8",
+       "quote": "g = 9.8 m s⁻²"
+      },
+      {
+       "id": "A",
+       "symbol": "A",
+       "unit": "m^2",
+       "role": "intermediate"
+      },
+      {
+       "id": "delta_F",
+       "symbol": "\\Delta L_F",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "delta_w",
+       "symbol": "\\Delta L_w",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "delta",
+       "symbol": "\\Delta L",
+       "unit": "m",
+       "role": "find",
+       "quote": "the total extension of the wire",
+       "sig_figs": 3
+      }
+     ],
+     "steps": [
+      {
+       "find": "A",
+       "equation": "A = pi*r^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "delta_F",
+       "equation": "delta_F = F*L/(A*Y)",
+       "law": "axial deformation"
+      },
+      {
+       "find": "delta_w",
+       "equation": "delta_w = rho*g*L^2/(2*Y)",
+       "law": "self-weight extension"
+      },
+      {
+       "find": "delta",
+       "equation": "delta = delta_F+delta_w"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.78e-2",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "1.59e-2",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "1.97e-2",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "6.56e-2",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "delta"
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "delta": {
+      "value": 0.017826494309189533,
+      "unit": "m",
+      "tex": "0.0178",
+      "part": null,
+      "symbol": "\\Delta L"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (delta_F)",
+      "message": "'axial deformation' (delta_F = F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (delta_w)",
+      "message": "'self-weight extension' (delta_w = rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": 1
+  }
+ ],
+ "usage": [
+  {
+   "tag": "write B4 r0",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 12883,
+   "out": 9489,
+   "s": 86.0,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:23"
+  },
+  {
+   "tag": "write B4 r1",
+   "model": "gpt-5.6-luna",
+   "effort": "high",
+   "in": 15800,
+   "out": 3892,
+   "s": 32.6,
+   "finish": "stop",
+   "at": "2026-11-13T09:09:56"
+  }
+ ]
+}
