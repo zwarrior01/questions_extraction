@@ -1,0 +1,257 @@
+{
+ "items": [
+  {
+   "variant": "C1.1",
+   "question": "A large open water tank has a small sharp-edged outlet 1.8 m below its free surface. Neglect viscosity, contraction and motion of the free surface. Take g = 10 m s⁻². What is the efflux speed just outside the outlet?",
+   "options": [
+    "6 m s^-1",
+    "4.24264 m s^-1",
+    "12 m s^-1",
+    "3 m s^-1"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Apply Bernoulli between the nearly stationary free surface and the atmospheric outlet.",
+    "Both points have atmospheric pressure, leaving v²/2 = gh.",
+    "The requested result is 6 m s^-1."
+   ],
+   "distractors": {
+    "2": "Omitting the factor of two in kinetic energy gives √(gh).",
+    "3": "Doubling the speed rather than its squared energy contribution overestimates it.",
+    "4": "Using one quarter of the available height gives half the correct speed."
+   },
+   "chunk_ids": [
+    "37e30892-e380-55e4-aa90-2ec5becc5731"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "C1.1",
+    "subject": "physics",
+    "question": "A large open water tank has a small sharp-edged outlet 1.8 m below its free surface. Neglect viscosity, contraction and motion of the free surface. Take g = 10 m s⁻². What is the efflux speed just outside the outlet?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "1.8",
+      "unit": "m",
+      "role": "given",
+      "quote": "1.8 m"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "unit": "m s^-1",
+      "role": "find",
+      "quote": "efflux speed"
+     }
+    ],
+    "steps": [
+     {
+      "find": "v",
+      "equation": "v=sqrt(2*g*h)",
+      "law": "Torricelli law"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "6",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "b",
+      "value": "4.242640687",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "c",
+      "value": "12",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "d",
+      "value": "3",
+      "unit": "m s^-1"
+     }
+    ],
+    "answer_for_options": "v"
+   },
+   "solution": {
+    "title": "Open tank efflux",
+    "ask": "Find the outlet speed.",
+    "plan": "Apply Bernoulli between the nearly stationary free surface and the atmospheric outlet.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Apply Bernoulli between the nearly stationary free surface and the atmospheric outlet."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Both points have atmospheric pressure, leaving v²/2 = gh."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 6 m s^-1."
+      ]
+     }
+    ],
+    "mistake": "Omitting the factor of two in kinetic energy gives √(gh).",
+    "remember": "Apply Bernoulli between the nearly stationary free surface and the atmospheric outlet."
+   }
+  },
+  {
+   "variant": "C1.2",
+   "question": "Water in a large sealed reservoir has a gas pressure 24 kPa above the atmospheric pressure outside. A small outlet is 2.0 m below the free surface. Surface motion and losses are negligible. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the exit speed into the atmosphere?",
+   "options": [
+    "9.38083 m s^-1",
+    "6.32456 m s^-1",
+    "6.9282 m s^-1",
+    "6.63325 m s^-1"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Convert the excess gas pressure into pressure head and add the gravitational contribution.",
+    "Only the pressure difference between the gas and the outlet enters Bernoulli.",
+    "Use v²/2 = ΔP/ρ + gh.",
+    "The requested result is 9.38083 m s^-1."
+   ],
+   "distractors": {
+    "2": "Ignoring the gas overpressure retains only the depth contribution.",
+    "3": "Ignoring the depth retains only the gas-pressure contribution.",
+    "4": "Omitting the factor of two gives too small a speed."
+   },
+   "chunk_ids": [
+    "37e30892-e380-55e4-aa90-2ec5becc5731",
+    "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "C1.2",
+    "subject": "physics",
+    "question": "Water in a large sealed reservoir has a gas pressure 24 kPa above the atmospheric pressure outside. A small outlet is 2.0 m below the free surface. Surface motion and losses are negligible. Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the exit speed into the atmosphere?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "dp",
+      "symbol": "dp",
+      "value": "24",
+      "unit": "kPa",
+      "role": "given",
+      "quote": "24 kPa"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "2",
+      "unit": "m",
+      "role": "given",
+      "quote": "2.0 m"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "unit": "m s^-1",
+      "role": "find",
+      "quote": "exit speed"
+     }
+    ],
+    "steps": [
+     {
+      "find": "v",
+      "equation": "v=sqrt(2*(dp/rho+g*h))",
+      "law": "pressurised efflux"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "9.38083152",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "b",
+      "value": "6.32455532",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "c",
+      "value": "6.92820323",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "d",
+      "value": "6.633249581",
+      "unit": "m s^-1"
+     }
+    ],
+    "answer_for_options": "v"
+   },
+   "solution": {
+    "title": "Pressurised tank",
+    "ask": "Find the pressurised efflux speed.",
+    "plan": "Convert the excess gas pressure into pressure head and add the gravitational contribution.",
+    "steps": [
+     {
+      "title": "Identify the physical model",
+      "lines": [
+       "Convert the excess gas pressure into pressure head and add the gravitational contribution."
+      ]
+     },
+     {
+      "title": "Apply the model",
+      "lines": [
+       "Only the pressure difference between the gas and the outlet enters Bernoulli.",
+       "Use v²/2 = ΔP/ρ + gh."
+      ]
+     },
+     {
+      "title": "Conclude",
+      "lines": [
+       "The requested result is 9.38083 m s^-1."
+      ]
+     }
+    ],
+    "mistake": "Ignoring the gas overpressure retains only the depth contribution.",
+    "remember": "Convert the excess gas pressure into pressure head and add the gravitational contribution."
+   }
+  }
+ ]
+}
