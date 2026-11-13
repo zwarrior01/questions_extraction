@@ -322,6 +322,55 @@
 
     });
 
+    /* ======================================================================
+       columns_compare: Two to four columns under the same load: height, thickness and end shape compared (buckling)
+       brief: experiments/figkit/briefs/columns_compare.json
+       ====================================================================== */
+    D.register('columns_compare', {
+        title: "Two to four columns under the same load: height, thickness and end shape compared (buckling)",
+        use_when: "Columns and pillars (Solids 8.6): a slender column (tall, thin) with rounded ends buckles sideways under a load a short thick column with distributed (flared) ends carries; compare columns by height, thickness and end type.",
+        params: {
+            columns: {"type": "array", "required": true, "desc": "2–4 columns: {name, h (relative height 0.3–1), w (relative thickness 0.05–0.3), ends: rounded | distributed | flat, buckled (bool)}"},
+            W: {"type": "boolean", "desc": "draw the same load arrow W on every column (default true)"}
+        },
+        parts: "floor, column-<n>, load-<n>, name-<n>",
+        example: {"columns": [{"name": "P", "h": 0.4, "w": 0.25, "ends": "distributed"}, {"name": "Q", "h": 0.4, "w": 0.25, "ends": "rounded"}, {"name": "R", "h": 1, "w": 0.08, "ends": "distributed"}, {"name": "S", "h": 1, "w": 0.08, "ends": "rounded"}]},
+        validate(p) {
+            const e = checkParams(this.params, p), cs = Array.isArray(p.columns) ? p.columns : [];
+            if (cs.length < 2 || cs.length > 4) e.push('columns needs 2–4 entries');
+            cs.forEach((c, i) => {
+                if (!c || !Number.isFinite(c.h) || c.h < 0.3 || c.h > 1 || !Number.isFinite(c.w) || c.w < 0.05 || c.w > 0.3) e.push(`columns[${i}] needs h in 0.3–1 and w in 0.05–0.3`);
+                if (!c || !['flat', 'rounded', 'distributed'].includes(c.ends)) e.push(`columns[${i}].ends must be flat, rounded or distributed`);
+                if (!c || typeof c.name !== 'string' || !c.name.length || c.name.length > 8) e.push(`columns[${i}] needs a short name, 1–8 characters`);
+                if (c && c.buckled != null && typeof c.buckled !== 'boolean') e.push(`columns[${i}].buckled must be boolean`);
+            });
+            return e;
+        },
+        render(p, id, label) {
+            const W = 500, H = 430, floor = 350, n = p.columns.length;
+            let body = part(id, 'floor', support(30, floor, W - 30, floor, 'down'));
+            p.columns.forEach((c, i) => {
+                const x = 35 + (W - 70) * (i + 0.5) / n, h = 220 * c.h, top = floor - h, half = 60 * c.w;
+                const outline = bent => {
+                    const side = sign => Array.from({ length: 81 }, (_, j) => {
+                        const u = j / 80, yy = top + h * u;
+                        let w = half;
+                        if (c.ends === 'rounded') { const t = Math.min(1, h * Math.min(u, 1 - u) / half); w *= Math.sqrt(Math.max(0, 1 - (1 - t) ** 2)); }
+                        if (c.ends === 'distributed') w += 8 * (Math.exp(-u * 20) + Math.exp(-(1 - u) * 20));
+                        return [x + (bent ? 20 * Math.sin(Math.PI * u) : 0) + sign * w, yy];
+                    });
+                    return [...side(-1), ...side(1).reverse()];
+                };
+                if (c.buckled) body += part(id, `column-${i + 1}`, quad(outline(false), 'none', 'pencil', 1.2, true));
+                body += part(id, `column-${i + 1}`, quad(outline(c.buckled), 'var(--fig-box, #9CCBEA)', 'ink', 2.2));
+                if (p.W !== false) body += part(id, `load-${i + 1}`, force(id, x, top - 50, 0, 50, '', 'a') + tx(x + 17, top - 25, 'W', { color: 'a', size: 21 }));
+                body += part(id, `name-${i + 1}`, tx(x, 394, c.name, { anchor: 'middle', size: 22 }));
+            });
+            return figure(id, W, H, body, label, key([['floor', 'common ground'], ...p.columns.flatMap((c, i) => [[`column-${i + 1}`, c.name], [`load-${i + 1}`, 'same compressive load'], [`name-${i + 1}`, 'column name']])]));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
