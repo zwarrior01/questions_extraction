@@ -1,0 +1,116 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOL_Q013",
+ "meta": {
+  "title": "Two end-to-end wires under a common tensile load: total extension",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A copper wire of length $1.4\\,\\text{m}$ is joined end to end to a steel wire of length $0.80\\,\\text{m}$. Both have diameter $1.2\\,\\text{mm}$. The upper end is fixed and a downward force of $60\\,\\text{N}$ acts at the bottom. Young’s moduli are $1.1 \\times 10^{11}\\,\\text{Pa}$ for copper and $2.0 \\times 10^{11}\\,\\text{Pa}$ for steel. Neglect wire weights and assume linear elasticity. What is the total extension?"
+  ],
+  "options": [
+   {
+    "text": "$1.77\\,\\text{mm}$",
+    "why_wrong": "Equal and opposite external forces do not double the tension."
+   },
+   {
+    "text": "$0.584\\,\\text{mm}$",
+    "why_wrong": "Using steel’s modulus for both segments underestimates the copper extension."
+   },
+   {
+    "text": "$0.887\\,\\text{mm}$"
+   },
+   {
+    "text": "$0.675\\,\\text{mm}$",
+    "why_wrong": "This omits the steel segment’s extension."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "hanging_wires",
+   "params": {
+    "wires": [
+     {
+      "L": 1.4,
+      "d_mm": 1.2,
+      "material": "copper",
+      "name": "Copper"
+     },
+     {
+      "L": 0.8,
+      "d_mm": 1.2,
+      "material": "steel",
+      "name": "Steel"
+     }
+    ],
+    "F": 60
+   }
+  }
+ },
+ "ask": "Find the total extension.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Both segments carry the same force; calculate their extensions with their own moduli and add."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$A = \\frac{\\pi d^{2}}{4}$",
+       "$x = \\frac{F L_1}{A Y_1} + \\frac{F L_2}{A Y_2}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "total extension = 0.887 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Both segments carry the same force; calculate their extensions with their own moduli and add.",
+ "mistake": "Using one average modulus.",
+ "remember": "Series extensions add; the force is common only when there is no intervening load.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids:physics_mechanical_properties_of_solids-B3.1",
+  "explanation": "Both segments carry the same force; calculate their extensions with their own moduli and add.\n$A = \\frac{\\pi d^{2}}{4}$\n$x = \\frac{F L_1}{A Y_1} + \\frac{F L_2}{A Y_2}$\nTotal extension = 0.887 mm.",
+  "factory_id": "physics_mechanical_properties_of_solids-B3.1",
+  "variant": "B3.1",
+  "role": "anchor"
+ }
+}

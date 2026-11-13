@@ -1,0 +1,104 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOL_Q027",
+ "meta": {
+  "title": "Displacement of slab top under tangential force",
+  "chip": "Physics · Mechanical Properties of Solids · Shearing Stress and Shearing Strain",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Shearing Stress and Shearing Strain"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A square slab is fixed firmly to a horizontal floor. Its height and width are each $0.40\\,\\text{m}$, and its thickness is $0.080\\,\\text{m}$. A force of $24\\,\\text{kN}$ acts uniformly and tangentially along the top face, parallel to the width. Its shear modulus is $3.0\\,\\text{GPa}$. Assume small elastic shear. What is the sideways displacement of the top face?"
+  ],
+  "options": [
+   {
+    "text": "$0.2\\,\\text{mm}$",
+    "why_wrong": "Adding equal opposing tangential forces doubles the internal shear force incorrectly."
+   },
+   {
+    "text": "$0.1\\,\\text{mm}$"
+   },
+   {
+    "text": "$0.02\\,\\text{mm}$",
+    "why_wrong": "Using the large front-face area in place of the top-face area underestimates displacement."
+   },
+   {
+    "text": "$0.01\\,\\text{mm}$",
+    "why_wrong": "A force conversion error makes the displacement ten times too small."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "shear_slab",
+   "params": {
+    "F": 24000,
+    "side": 0.4,
+    "thickness": 0.08,
+    "G": 3
+   }
+  }
+ },
+ "ask": "Find the top displacement.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The loaded top-face area is width times thickness, and shear strain is top displacement divided by height."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$G = \\frac{F}{t x}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "top displacement = 0.1 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The loaded top-face area is width times thickness, and shear strain is top displacement divided by height.",
+ "mistake": "Using side area instead of loaded face.",
+ "remember": "For shear use the area parallel to the tangential force, not the large front face.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids:physics_mechanical_properties_of_solids-D1.1",
+  "explanation": "The loaded top-face area is width times thickness, and shear strain is top displacement divided by height.\n$G = \\frac{F}{t x}$\nTop displacement = 0.1 mm.",
+  "factory_id": "physics_mechanical_properties_of_solids-D1.1",
+  "variant": "D1.1",
+  "role": "anchor"
+ }
+}

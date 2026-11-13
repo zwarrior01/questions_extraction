@@ -1,0 +1,108 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOL_Q009",
+ "meta": {
+  "title": "Young’s modulus: uncertainty from two gauge readings",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are $0.160\\,\\text{mm}$ and $0.660\\,\\text{mm}$. Each reading has a maximum absolute uncertainty of $0.0050\\,\\text{mm}$. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?"
+  ],
+  "options": [
+   {
+    "text": "0.032",
+    "why_wrong": "This counts the uncertainty of only one gauge reading when the extension is a difference of two readings."
+   },
+   {
+    "text": "0.042"
+   },
+   {
+    "text": "0.037",
+    "why_wrong": "The diameter is squared in the area, so its fractional uncertainty must be counted twice."
+   },
+   {
+    "text": "0.0246",
+    "why_wrong": "Adding uncertainties in quadrature is not the requested worst-case bound."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
+ "steps": [
+  {
+   "title": "Measure the extension",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The extension is x = r₂ − r₁. Its maximum absolute uncertainty is the sum of the two reading uncertainties."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the extension uncertainty",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\frac{\\delta x}{x}=\\frac{2\\delta r}{r_2-r_1}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Propagate the modulus uncertainty",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\frac{\\delta Y}{Y}=\\frac{\\delta F}{F}+\\frac{\\delta L}{L}+2\\frac{\\delta d}{d}+\\frac{\\delta x}{x}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Maximum fractional uncertainty = 0.042."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find the uncertainty in the difference of the gauge readings, then propagate the errors in Y = 4FL/(πd²x).",
+ "mistake": "Using the uncertainty of only one gauge reading, or counting the diameter contribution only once.",
+ "remember": "Worst-case uncertainties add; a measured difference contains uncertainty from both readings.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids:physics_mechanical_properties_of_solids-B1.3",
+  "explanation": "The extension is x = r₂ − r₁. Its maximum absolute uncertainty is the sum of the two reading uncertainties.\n$\\frac{\\delta x}{x}=\\frac{2\\delta r}{r_2-r_1}$\n$\\frac{\\delta Y}{Y}=\\frac{\\delta F}{F}+\\frac{\\delta L}{L}+2\\frac{\\delta d}{d}+\\frac{\\delta x}{x}$\nMaximum fractional uncertainty = 0.042.",
+  "factory_id": "physics_mechanical_properties_of_solids-B1.3",
+  "variant": "B1.3",
+  "role": "challenge"
+ }
+}

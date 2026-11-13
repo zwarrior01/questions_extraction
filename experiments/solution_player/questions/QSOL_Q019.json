@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOL_Q019",
+ "meta": {
+  "title": "Uniform massive hanging wire plus bottom load: integrate varying tension",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A uniform vertical steel wire of natural length $8.0\\,\\text{m}$ and cross-sectional area $2.0\\,\\text{mm}^{2}$ is fixed at its top and carries a $0.20\\,\\text{kg}$ mass at its lower end. Its density is $7.8 \\times 10^{3}\\,\\text{kg}\\,\\text{m}^{-3}$ and Young’s modulus is $2.0 \\times 10^{11}\\,\\text{Pa}$. Take g = $10\\,\\text{m}\\,\\text{s}^{-2}$, include the wire’s own weight, neglect lateral strain and assume linear elasticity. What is the total extension?"
+  ],
+  "options": [
+   {
+    "text": "$0.0525\\,\\text{mm}$"
+   },
+   {
+    "text": "$0.04\\,\\text{mm}$",
+    "why_wrong": "This neglects the wire’s own weight."
+   },
+   {
+    "text": "$0.065\\,\\text{mm}$",
+    "why_wrong": "Using top tension everywhere doubles the self-weight contribution."
+   },
+   {
+    "text": "$0.0462\\,\\text{mm}$",
+    "why_wrong": "The tension varies linearly, so its average self-weight contribution is one half, not one quarter."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Find the total extension.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At distance y above the bottom, tension is Mg + ρAgy; integrate T/(AY) along the natural length."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$x = \\frac{\\frac{A L^{2} g \\rho}{2} + L M g}{A Y}$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "total extension = 0.0525 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "At distance y above the bottom, tension is Mg + ρAgy; integrate T/(AY) along the natural length.",
+ "mistake": "Using top tension for the entire wire.",
+ "remember": "Self-weight adds the same extension as half the wire’s weight applied at the bottom.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids:physics_mechanical_properties_of_solids-B5.2",
+  "explanation": "At distance y above the bottom, tension is Mg + ρAgy; integrate T/(AY) along the natural length.\n$x = \\frac{\\frac{A L^{2} g \\rho}{2} + L M g}{A Y}$\nTotal extension = 0.0525 mm.",
+  "factory_id": "physics_mechanical_properties_of_solids-B5.2",
+  "variant": "B5.2",
+  "role": "challenge"
+ }
+}

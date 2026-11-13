@@ -1,0 +1,120 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOL_Q016",
+ "meta": {
+  "title": "Heated straight rod with expansion prevented: compressive force",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A straight steel rod is stress-free when fitted exactly between two rigid supports. Its cross-sectional area is $1.8\\,\\text{cm}^{2}$, Young’s modulus is $2.0 \\times 10^{11}\\,\\text{Pa}$ and linear expansion coefficient is $1.2 \\times 10^{-5}\\,\\text{K}^{-1}$. Its temperature rises by $35\\,\\text{K}$. The supports do not move, buckling is prevented and elasticity remains linear. What is the magnitude of the compressive force?"
+  ],
+  "options": [
+   {
+    "text": "$30200\\,\\text{N}$",
+    "why_wrong": "Adding equal forces from the two supports doubles the internal force incorrectly."
+   },
+   {
+    "text": "$7560\\,\\text{N}$",
+    "why_wrong": "The full thermal strain must be cancelled, not half of it."
+   },
+   {
+    "text": "$15100\\,\\text{N}$"
+   },
+   {
+    "text": "$1510\\,\\text{N}$",
+    "why_wrong": "A factor-of-ten area conversion error underestimates the force."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "rods_between_plates",
+   "params": {
+    "arrangement": "series",
+    "rods": [
+     {
+      "name": "Steel",
+      "Y": 200,
+      "A_cm2": 1.8,
+      "L": 1,
+      "alpha": 1.2e-05
+     }
+    ],
+    "dT": 35,
+    "values": false
+   }
+  }
+ },
+ "ask": "Find the compressive force.",
+ "steps": [
+  {
+   "title": "Physical model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The mechanical compressive strain cancels the free thermal strain αΔT."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$F = A Y \\alpha \\Delta T$"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "compressive force = 15100 N."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The mechanical compressive strain cancels the free thermal strain αΔT.",
+ "mistake": "Using free thermal expansion despite fixed ends.",
+ "remember": "Zero net length change can coexist with nonzero thermal stress.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids:physics_mechanical_properties_of_solids-B4.1",
+  "explanation": "The mechanical compressive strain cancels the free thermal strain αΔT.\n$F = A Y \\alpha \\Delta T$\nCompressive force = 15100 N.",
+  "factory_id": "physics_mechanical_properties_of_solids-B4.1",
+  "variant": "B4.1",
+  "role": "anchor"
+ },
+ "computed": {
+  "built_by": "solspec-3.2",
+  "source_hash": "36cd7f9b879a183a4a553f5492e2d901",
+  "quantities": {},
+  "tools": [
+   "text"
+  ]
+ }
+}
