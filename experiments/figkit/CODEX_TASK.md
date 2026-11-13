@@ -6,17 +6,25 @@ tools. A reviewer (Claude) checks your work afterwards and finishes what is not 
 for the reviewer.
 
 ## Setup
-- Work on a new branch from `claude/question-factory`: `codex/figkit-<date>`.
+- Work on a new branch from `claude/question-factory` (pull it first): `codex/figkit-<date>-2`.
 - Read, in this order and completely: `experiments/figkit/FIGKIT.md`, `experiments/figkit/REVIEW.md`.
 - From `experiments/figkit/`: `./run.sh check kit_demo` and `./run.sh check hanging_wires`, then open both
   `out/<tool>/sheet.png` files and look at them: that is the standard.
 
 ## The tools for this session
+Session 1 (2026-11-13: pulley_wire, rods_between_plates, torsion_shaft) is reviewed and promoted; read the
+"Reviewer" section at the end of `reviews/<tool>.md` for each, and the new rows of the mistakes table in
+FIGKIT.md: the reviewer had to fix those things, do not make them again.
+
 Make these, one at a time, in this order (each has a brief in `experiments/figkit/briefs/`):
 
-1. `pulley_wire`
-2. `rods_between_plates`
-3. `torsion_shaft`
+1. `string_drop`
+2. `wire_load_tests`
+3. `rotating_rod`
+4. `oblique_section`
+5. `rod_end_load`
+6. `columns_compare`
+7. `mountain_pair`
 
 For each tool:
 1. Read its brief and look at the sheets of its `similar_tools`.

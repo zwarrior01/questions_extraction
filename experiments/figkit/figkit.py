@@ -252,7 +252,11 @@ def promote(tool):
     e = e.replace("   Tools (each line: name, what it draws, where it came from):\n", "   Tools (each line: name, what it draws, where it came from):\n" + head_line, 1)
     open(EXT, "w").write(e)
     open(LAB, "w").write(s.replace(block, ""))
-    print(f"{tool}: moved to figures-phys-ext.js (the app loads it). Check it once more: figkit.py check {tool}")
+    after = check(tool, json.load(open(rev)).get("brief"), quiet=True)
+    if after["errors"]:
+        print(f"{tool}: moved, but it FAILS in figures-phys-ext.js: {after['errors'][:3]}")
+        sys.exit(1)
+    print(f"{tool}: moved to figures-phys-ext.js (the app loads it) and checked there: 0 errors")
 
 
 def calibrate():

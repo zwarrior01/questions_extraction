@@ -42,3 +42,7 @@ rescaling would be useful (given with 0.000012 K⁻¹ otherwise writes zero).
 Array fields are not automatically varied; supplemental examples checked one
 and three rods and custom properties. stress_body has existing book-mode label
 overlap and warnings; used only as a visual reference and left unchanged.
+
+## Reviewer (Claude), 2026-11-13
+
+Approved. Compressive reactions, thickness from area, series lengths are right. Reviewer fix: the rods were filled with the palette's 'v' (blue: the asked thing) and 'amber' (a second object); materials now use neutral fills.

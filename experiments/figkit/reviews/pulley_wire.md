@@ -42,3 +42,7 @@ None.
 The line-through-label check missed a caption crossing the other vertical rope
 path in round 2; visual inspection caught it. Existing pulley_blocks has baseline
 errors; it was used as a visual reference only and was not modified.
+
+## Reviewer (Claude), 2026-11-13
+
+Approved. Situation, proportions, tensions and the magnified stretch are right. Reviewer fix: the wheel's radius was tied to the shorter portion (a 1 cm portion shrank the wheel to a dot); the wheel is now fixed and a very short portion keeps a visible length.

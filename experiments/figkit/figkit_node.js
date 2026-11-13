@@ -32,7 +32,7 @@ const params = fam.params || {};
 Object.entries(params).forEach(([k, s]) => {
     if (!s || !s.type) err(`params.${k}: needs a type`);
     if (!s || !s.desc || s.desc.length < 8) err(`params.${k}: needs desc saying what it is, with its unit`);
-    if (s && s.type === 'number' && /\b(m|kg|N|s|Pa|K|J|mm|cm|GPa|MPa|deg|°)\b/.test(k + ' ' + (s.desc || '')) === false && !/ratio|count|number of|fraction|factor|scale|time|index/i.test(s.desc || ''))
+    if (s && s.type === 'number' && /\b(m|kg|N|s|Pa|K|J|W|mm|cm|km|GPa|MPa|kPa|rad|deg|Hz|mol|V|A|C|cm²|m²|m³|kg m⁻³|N m⁻¹|K⁻¹|per K)\b|°|cm²|m²|K⁻¹/.test(k + ' ' + (s.desc || '')) === false && !/ratio|count|number of|fraction|factor|scale|time|index/i.test(s.desc || ''))
         warn(`params.${k}: the desc does not name a unit (write it: "length, m")`);
 });
 if (!('values' in params) && /\d/.test(JSON.stringify(fam.example || {}))) warn('no "values" param: a question must be able to show symbols instead of numbers (values: false); use D.VALUES');

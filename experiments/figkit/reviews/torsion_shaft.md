@@ -62,3 +62,7 @@ cylinder helper supplies the shaft itself.
 
 Add rad to the recognised unit words. Existing shear_slab has tiny footer text
 and a clipped extreme thickness caption; it was a reference and left unchanged.
+
+## Reviewer (Claude), 2026-11-13
+
+Approved. The textbook torsion picture, with the twist direction matching the torque. Reviewer fixes: the last note touched the bottom edge with the real handwriting font (Codex's machine could not load it, so it measured a fallback font; the fonts are now bundled with figkit); 'free-end view' moved above its circle so each caption heads its own panel; with values false the corner list of bare symbols is no longer drawn (they are already on the drawing).

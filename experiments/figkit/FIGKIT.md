@@ -29,7 +29,9 @@ Before you start drawing, look at how the library draws similar things: the brie
 ## The contract
 
 A tool is one `D.register('<tool>', {...})` block in `frontend/notes/figures-lab.js`, between its banner
-comment and the next one (the skeleton from `new` has the right shape). Do not touch any other file of the
+comment and the next one (the skeleton from `new` has the right shape). Use the kit's pieces by the names the
+file unpacks at its top (`part`, `support`, `pulley` ...): the block is later moved unchanged to
+`figures-phys-ext.js`, which unpacks the same names. Do not touch any other file of the
 library; if the kit lacks something general, write it in the review under "kit requests" and draw it inside
 your tool for now.
 
@@ -119,6 +121,11 @@ object), `pencil` (guides, notes, dashed originals).
 | a 720-wide drawing whose text was 7 px on a phone | W 360–520, sizes 17–22 |
 | labels on top of each other at the narrow width | check the 360 px column of the sheet |
 | the answer printed on the figure | worked-out numbers only in `compute`/readout |
+| rods of two materials filled with `v` and `amber` (which mean "the asked thing" and "a second object") | materials get neutral fills: `var(--fig-box, #9CCBEA)`, `var(--sticky-gray, #D9D2C3)`, `var(--sticky, #FFF4B8)` |
+| a size tied to a param that has nothing to do with it (the pulley wheel shrank with the shorter rope) | fixed sizes for fixed things; clamp a drawn length to a visible minimum instead |
+| two captions stacked so one read as belonging to the other panel | every caption sits right above (or below) its own panel, the same way for all panels |
+| with values false, a corner list of bare symbols that are already on the drawing | in symbols-only mode, write a symbol once, where it belongs |
+| a note touching the bottom edge, unseen because the machine lacked the handwriting font | figkit now carries the fonts (`fonts/`) and fails when they do not load: never trust a sheet drawn in another font |
 
 ## Running figkit
 

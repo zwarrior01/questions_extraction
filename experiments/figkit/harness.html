@@ -6,7 +6,8 @@
 <title>figkit harness</title>
 <!-- figkit, the browser half: draws one figure exactly as a question shows it (white card, the app's fonts and
      colours) and measures it. figkit.py serves the repository root and drives this page with Playwright. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap">
+<!-- the app's handwriting fonts, kept locally so every machine measures the same text widths -->
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   body { margin: 0; background: #fff; }
   /* the white card of frontend/shared/qfigure.js, so the figure looks as it will in a question */
@@ -84,6 +85,8 @@ async function draw(spec, width) {
         return { s: t.textContent.replace(/\s+/g, ' ').trim(), x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, px: +(fs * k).toFixed(1), el: t };
     });
     const problems = [];
+    // 0. the handwriting font must be the app's (text widths depend on it)
+    if (!document.fonts.check('20px Caveat')) problems.push({ kind: 'font_missing', severity: 'error', what: 'the Caveat font did not load (experiments/figkit/fonts): text sizes and overlaps cannot be trusted' });
     // 1. labels touching each other
     for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
         const a = texts[i], b = texts[j];
