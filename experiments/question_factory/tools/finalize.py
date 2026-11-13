@@ -25,18 +25,21 @@ def run(slug):
     bank, rng = [], random.Random(20261113)
     order = [lv["code"] for m in tree["models"] for lv in m["levels"]]
     targets = []
-    for code in order:
-        lv = load(f"{d}/items/{code}.json")
-        for r in lv["items"]:
-            if not r.get("item") or r["problems"]:
-                continue
-            targets.append(r)
+    import glob
+    sets = sorted({1} | {int(f.rsplit("-s", 1)[1][:-5]) for f in glob.glob(f"{d}/items/*-s*.json")})
+    for k in sets:                                    # set 1 first, so the first questions keep their place
+        for code in order:
+            lv = load(f"{d}/items/{code if k == 1 else f'{code}-s{k}'}.json")
+            for r in (lv or {}).get("items", []):
+                if not r.get("item") or r["problems"]:
+                    continue
+                targets.append(dict(r, set=k, tag=r.get("tag") or (r["variant"] if k == 1 else f"{r['variant']}-s{k}")))
     import hashlib
     import re
 
 
     def seed(r):          # per item: an unchanged question keeps its option order (and its blind solve) on every run
-        return int(hashlib.md5((r["variant"] + r["item"]["question"] + "|".join(r["item"]["options"])).encode()).hexdigest()[:8], 16)
+        return int(hashlib.md5((r["tag"] + r["item"]["question"] + "|".join(r["item"]["options"])).encode()).hexdigest()[:8], 16)
 
 
     keys = [(seed(r) % 4) + 1 for r in targets]
@@ -60,7 +63,7 @@ def run(slug):
         if e in (".", "") or re.fullmatch(r"(?:so|hence|thus|therefore)[,.]?", e, re.I):
             return ""
         return e[:1].upper() + e[1:] if e else e
-    old_bank = {b["variant"]: b for b in (load(f"{d}/bank.json") or [])}
+    old_bank = {b.get("tag", b["variant"]): b for b in (load(f"{d}/bank.json") or [])}
     meta = {v["code"]: (m, lv, v) for m in tree["models"] for lv in m["levels"] for v in lv["variants"]}
     for r, k in zip(targets, keys):
         it = json.loads(json.dumps(r["item"]))
@@ -83,11 +86,11 @@ def run(slug):
             it["plan"]["options"] = [dict(po.get("abcd"[perm[p] - 1], {}), label="abcd"[p - 1]) for p in range(1, 5)]
         it["explanation"] = [x for x in (unoption(e) for e in it.get("explanation", [])) if x]
         m, lv, v = meta[r["variant"]]
-        bank.append({"id": f"{slug}-{r['variant']}", "variant": r["variant"], "level": lv["code"], "model": m["code"],
+        bank.append({"id": f"{slug}-{r['tag']}", "variant": r["variant"], "set": r["set"], "tag": r["tag"], "level": lv["code"], "model": m["code"],
                      "model_name": m["name"], "level_name": lv["name"], "variant_name": v["name"], "role": v["role"],
                      "subtopic_ids": v.get("subtopic_ids", []), "item": it})
     for b in bank:                                                  # carry the blind solve over when nothing changed
-        o = old_bank.get(b["variant"])
+        o = old_bank.get(b["tag"])
         if o and o.get("blind") and o["item"]["question"] == b["item"]["question"] and o["item"]["options"] == b["item"]["options"]:
             b["blind"] = o["blind"]
     verdict = figures({b["id"]: b["item"] for b in bank})

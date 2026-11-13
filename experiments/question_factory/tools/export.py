@@ -88,17 +88,18 @@ def main(slug):
         fig = it.get("figure") if isinstance(it.get("figure"), dict) else None
         if it.get("figure_request") and not fig:          # a request answered by a new tool is history, not a request
             reqs.append({"id": b["id"], "variant": b["variant"], "drawing_needed": it["figure_request"]})
-        png = os.path.join(d, "figs", b["variant"] + ".png")
+        t = b.get("tag", b["variant"])                       # the question's own name: its variant, plus -s<k> in a later set
+        png = os.path.join(d, "figs", t + ".png")
         if fig and os.path.exists(png):
-            shutil.copy2(png, os.path.join(out, "review", "figs", b["variant"] + ".png"))
+            shutil.copy2(png, os.path.join(out, "review", "figs", t + ".png"))
             os.makedirs(os.path.join(out, "figs"), exist_ok=True)
-            shutil.copy2(png, os.path.join(out, "figs", b["variant"] + ".png"))
+            shutil.copy2(png, os.path.join(out, "figs", t + ".png"))
         rows.append({
             "id": b["id"], "subject": ch["subject"], "class": ch.get("class", ""), "chapter": ch["chapter"], "chapter_id": ch["chapter_id"],
             "subtopic": subs.get((b["subtopic_ids"] or [""])[0], ""), "subtopic_id": (b["subtopic_ids"] or [""])[0],
             "question_type": "mcq", "pattern": b["variant"],
             "model": b["model"], "model_name": b["model_name"], "level": b["level"], "level_name": b["level_name"],
-            "variant": b["variant"], "variant_name": b["variant_name"], "role": b["role"], "nature": it.get("nature"),
+            "variant": b["variant"], "set": b.get("set", 1), "tag": t, "variant_name": b["variant_name"], "role": b["role"], "nature": it.get("nature"),
             "difficulty": it.get("difficulty"), "subtopics": "; ".join(subs.get(s, s) for s in b["subtopic_ids"]),
             "question": it["question"], **{f"option_{i + 1}": o for i, o in enumerate(it["options"])},
             "answer": it["answer"], "answer_text": it["options"][it["answer"] - 1],
@@ -106,13 +107,13 @@ def main(slug):
             "checked_working": work,
             "wrong_options": "\n".join(f"({k}) {v}" for k, v in sorted((it.get("distractors") or {}).items())),
             "figure": json.dumps({"fig": fig["fig"], "params": fig.get("params", {})}, ensure_ascii=False) if fig else "",
-            "figure_png": f"figs/{b['variant']}.png" if fig else "",
+            "figure_png": f"figs/{t}.png" if fig else "",
             "figure_tool": (fig["fig"] + (" (new: waiting for review)" if fig["fig"] in LAB else "")) if fig else "",
             "figure_caption": (fig or {}).get("caption", ""), "figure_request": "" if fig else it.get("figure_request", ""),
-            "review_page": f"{PAGE}#{b['variant']}" if PAGE else "",
+            "review_page": f"{PAGE}#{t}" if PAGE else "",
             "code_check": "pass" if not b["checks"]["problems"] else "; ".join(b["checks"]["problems"]),
             "blind_solve": ("agrees" if bl.get("agrees") else "DISAGREES") + (" (own plan, solved by code)" if bl.get("kind") == "plan" else " (reasoned)") + (f"; doubt: {bl['doubt']}" if bl.get("doubt") else ""),
-            **{c: "" for c in REVIEW_COLS}, "claude_check": review.get(b["variant"], "")})
+            **{c: "" for c in REVIEW_COLS}, "claude_check": review.get(t, "")})
     with open(os.path.join(out, "questions.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
@@ -165,12 +166,12 @@ def review_page(out, rows, tree, ch, solved):
             cards.append(f'<h3><span class="code">{lv["code"]}</span> {esc(lv["name"])}</h3>')
             for r in by.get(lv["code"], []):
                 opts = "".join(f'<li class="{"key" if i + 1 == int(r["answer"]) else ""}"><b>({i + 1})</b> <span class="tx">{esc(r[f"option_{i + 1}"])}</span></li>' for i in range(4))
-                fig = f'<img src="figs/{r["variant"]}.png" alt="figure for {r["variant"]}" loading="lazy">' if r["figure"] and os.path.exists(os.path.join(out, "review", "figs", r["variant"] + ".png")) else ""
+                fig = f'<img src="figs/{r["tag"]}.png" alt="figure for {r["tag"]}" loading="lazy">' if r["figure"] and os.path.exists(os.path.join(out, "review", "figs", r["tag"] + ".png")) else ""
                 req = f'<p class="req">Figure to make: {esc(r["figure_request"])}</p>' if r["figure_request"] else ""
                 play = f'<a class="play" href="player.html#{r["id"]}">Wordless solution →</a>' if r["id"] in solved else ""
                 ok = r["code_check"] == "pass" and r["blind_solve"].startswith("agrees")
-                cards.append(f'''<article class="q" id="{r["variant"]}">
-  <header><span class="code">{r["variant"]}</span> {esc(r["variant_name"])}<span class="tags"><i class="role {r["role"]}">{r["role"]}</i><i>{esc(r["nature"])}</i><i>difficulty {r["difficulty"]}</i><i class="{"ok" if ok else "bad"}">{"checks pass" if ok else "check!"}</i></span></header>
+                cards.append(f'''<article class="q" id="{r["tag"]}">
+  <header><span class="code">{r["tag"]}</span> {esc(r["variant_name"])}<span class="tags"><i class="role {r["role"]}">{r["role"]}</i><i>{esc(r["nature"])}</i><i>difficulty {r["difficulty"]}</i><i class="{"ok" if ok else "bad"}">{"checks pass" if ok else "check!"}</i></span></header>
   <p class="stem tx">{esc(r["question"])}</p>{fig}{req}
   <ol class="opts">{opts}</ol>
   <details><summary>Solution and checks</summary><div class="tx sol">{"<br>".join(esc(x) for x in r["explanation"].split(chr(10)))}</div>
