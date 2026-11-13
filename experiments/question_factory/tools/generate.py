@@ -21,7 +21,8 @@ from wsp.cli import check as wsp_check                   # noqa: E402
 KIT = open(os.path.join(WSP, "prompt", "SOLVER_PROMPT.md")).read()
 PLAN_FORMAT = KIT[KIT.index("## The plan"):KIT.index("### figure")] + KIT[KIT.index("### Example: example-mcq-height"):KIT.index("### Example: example-press")]
 CHECK_NODE = os.path.join(REPO, "experiments", "solution_player", "tools", "check_node.js")
-BANNED = re.compile(r"none of (these|the above)|all of (these|the above)|both \(?[a-d1-4]\)? and", re.I)
+# "both (a) and (b)" is banned; "Both A and R are true" (assertion-reason) is not
+BANNED = re.compile(r"none of (these|the above)|all of (these|the above)|both (?:\([a-d1-4]\)|options?\s*[a-d1-4]|[a-d1-4]\)) and", re.I)
 
 SYSTEM = r"""You write multiple-choice practice questions (one correct option of four) for Indian Class 11-12 students
 preparing for CBSE, JEE Main and NEET. Each question must read like a professionally edited exam question.
