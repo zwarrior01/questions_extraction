@@ -44,7 +44,9 @@ syllabus and SOURCES.md.
 - **Never do arithmetic for the key.** A question whose options are numbers carries a `plan` (the wordless solver's
   format, in the prompt); the program solves it and checks that exactly your keyed option is right and no other
   is within 2 %.
-- Numbers in Unicode (`2.0 × 10¹¹ N m⁻²`), no LaTeX in a numerical stem.
+- Numbers in Unicode (`2.0 × 10¹¹ N m⁻²`), no LaTeX in a numerical stem. Numerical options at most 3 significant
+  figures, as the book writes them (`8.49 × 10⁴ Pa`, not `84882.6 Pa`), with the plan's option values rounded the same.
+- State every assumption the answer needs (e.g. "the same Bernoulli constant above and below the wing").
 - Every item has its `solution` (title, ask, plan, 2-5 steps of 1-4 lines, mistake, remember) and a reason for
   every wrong option (`distractors`). Never name an option by its letter or number anywhere.
 - Figures: a tool's name and params (`./qf.sh tool list`, then `./qf.sh tool <name>` for its params). The figure

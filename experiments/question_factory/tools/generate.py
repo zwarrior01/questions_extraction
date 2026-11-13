@@ -21,7 +21,8 @@ from wsp.cli import check as wsp_check                   # noqa: E402
 KIT = open(os.path.join(WSP, "prompt", "SOLVER_PROMPT.md")).read()
 PLAN_FORMAT = KIT[KIT.index("## The plan"):KIT.index("### figure")] + KIT[KIT.index("### Example: example-mcq-height"):KIT.index("### Example: example-press")]
 CHECK_NODE = os.path.join(REPO, "experiments", "solution_player", "tools", "check_node.js")
-BANNED = re.compile(r"none of (these|the above)|all of (these|the above)|both \(?[a-d1-4]\)? and", re.I)
+# "both (a) and (b)" is banned; "Both A and R are true" (assertion-reason) is not
+BANNED = re.compile(r"none of (these|the above)|all of (these|the above)|both (?:\([a-d1-4]\)|options?\s*[a-d1-4]|[a-d1-4]\)) and", re.I)
 
 SYSTEM = r"""You write multiple-choice practice questions (one correct option of four) for Indian Class 11-12 students
 preparing for CBSE, JEE Main and NEET. Each question must read like a professionally edited exam question.
@@ -47,6 +48,8 @@ Writing rules
 - Text format: plain Unicode text for the stem, numbers and units: "2.0 × 10¹¹ N m⁻²", "Δl", "ρ", "θ", "r²",
   "1.5 mm". Do NOT use LaTeX in the stem of a numerical question. Options: plain Unicode too ("4.9 × 10⁻⁴ m");
   LaTeX between $...$ only when an option is a formula that Unicode cannot write cleanly (e.g. "$\dfrac{Fl}{2AY}$").
+  Numerical options: at most 3 significant figures, as in the book ("8.49 × 10⁴ Pa", "0.130 m", "9.38 m s⁻¹"), and
+  numbers below 0.001 or of 10⁵ and above in × 10ⁿ form; angles as a multiple of π or in degrees when that is exact.
 - Statements questions: 3-4 numbered statements (I, II, III ...) in the stem; options are combinations.
   Assertion-reason: "Assertion (A): ... Reason (R): ..." with the four standard options in this order:
   "Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct
@@ -109,6 +112,31 @@ def numbers(t):
     return set(re.findall(r"\d+(?:\.\d+)?", t or ""))
 
 
+def sig_figs(o):
+    """significant figures of an option's leading number (trailing zeros of a whole number do not count); None if none"""
+    m = re.match(r"\s*[-−]?(\d+(?:\.\d+)?)", o)
+    if not m:
+        return None
+    d = m.group(1)
+    if "." in d:
+        return len(d.replace(".", "").lstrip("0")) or 1
+    return len(d.lstrip("0").rstrip("0")) or 1
+
+
+def option_style(opts):
+    """problems with how numeric options are written: too many digits, long decimals instead of × 10ⁿ"""
+    P = []
+    whole = lambda o: re.match(r"\s*[-−]?\d{1,4}(?![\d.])(?!\s*×)", o)   # 1536 N is written as it is
+    long = [i + 1 for i, o in enumerate(opts) if (sig_figs(o) or 0) > 3 and not whole(o)]
+    if long:
+        P.append(f"option(s) {long} have more than 3 significant figures: round every numerical option to 3 at most "
+                 "(and its plan value to match), keeping wrong options clearly different")
+    tiny = [i + 1 for i, o in enumerate(opts) if re.match(r"\s*[-−]?0\.000", o) or re.match(r"\s*[-−]?\d{6,}(?![\d.]*\s*×)", o)]
+    if tiny:
+        P.append(f"option(s) {tiny}: write numbers below 0.001 or of 10⁵ and above as a × 10ⁿ")
+    return P
+
+
 def check_item(it, key, fig_verdict):
     """-> (problems, solved) for one written item; solved = the checker's report for a numerical"""
     P, solved = [], None
@@ -141,6 +169,8 @@ def check_item(it, key, fig_verdict):
         if leak or wleak:
             P.append(f"the figure shows the answer ({', '.join(leak + wleak)}): hide it (values false, or leave it out)")
     numeric = all(re.match(r"\s*[-−]?\d", o) for o in opts)          # options are numbers: code must solve it
+    if numeric:
+        P += option_style(opts)
     if isinstance(it.get("figure"), dict) and it["figure"].get("needs_tool"):
         it["figure_request"] = it.pop("figure")["needs_tool"]
         it["figure"] = None

@@ -414,8 +414,9 @@ def solve_plan(plan, key=None, manifest=None):
         if q["role"] != "find":
             continue
         v = q["work_value"]
-        f = exact_or_float((1 * q["wu"]).to(q["u"]).magnitude) if dims(q["u"]) and not is_offset(q["unit"]) else None
-        if q["unit"].strip() != q["work"].strip() and dims(q["u"]) and f != 1:       # 'N/m' vs 'N m^-1': no line
+        angle = q["work"] == "rad" and q["unit"].strip() not in ("rad", "radian", "radians", "")   # an angle asked in degrees
+        f = exact_or_float((1 * q["wu"]).to(q["u"]).magnitude) if (dims(q["u"]) or angle) and not is_offset(q["unit"]) else None
+        if q["unit"].strip() != q["work"].strip() and (dims(q["u"]) or angle) and f != 1:       # 'N/m' vs 'N m^-1': no line
             vd = convert_value(v, q["work"], q["unit"]) if is_offset(q["unit"]) else v * f
             t, rd = answer_tex(vd, q["ans_sig"], force=bool(q["sig"]))
             q["ans_conv"] = {"badge": factor_badge(f), "tex": t, "unit": q["unit"], "value": vd, "rounded": rd}
