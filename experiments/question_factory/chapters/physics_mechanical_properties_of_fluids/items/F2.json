@@ -1,0 +1,343 @@
+{
+ "level": "F2",
+ "model": "F",
+ "items": [
+  {
+   "variant": "F2.1",
+   "item": {
+    "variant": "F2.1",
+    "question": "Twenty-seven identical spherical liquid drops of radius 0.20 mm coalesce into one spherical drop without losing liquid. Surface tension remains 0.050 N m⁻¹. Neglect other energy changes. How much surface energy is released?",
+    "options": [
+     "4.52389 × 10⁻⁷ J",
+     "9.04779 × 10⁻⁷ J",
+     "6.78584 × 10⁻⁷ J",
+     "2.26195 × 10⁻⁷ J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Conserve volume to find the final radius, then calculate the lost interfacial area.",
+     "Each drop has one liquid–air interface.",
+     "The released energy is T × (initial total area − final area).",
+     "The requested result is 4.52389 × 10⁻⁷ J."
+    ],
+    "distractors": {
+     "2": "A two-surface soap-film factor is inappropriate for liquid drops.",
+     "3": "Counting the entire initial surface energy ignores the final drop’s remaining surface.",
+     "4": "Halving the single-interface energy change introduces an extra factor of two."
+    },
+    "chunk_ids": [
+     "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+     "16bb0248-d088-52df-a334-918a2bb34ca4"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F2.1",
+     "subject": "physics",
+     "question": "Twenty-seven identical spherical liquid drops of radius 0.20 mm coalesce into one spherical drop without losing liquid. Surface tension remains 0.050 N m⁻¹. Neglect other energy changes. How much surface energy is released?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "n",
+       "symbol": "n",
+       "value": "27",
+       "unit": "",
+       "role": "given",
+       "quote": "Twenty-seven"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "0.2",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.20 mm"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "value": "0.05",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "0.050 N m⁻¹"
+      },
+      {
+       "id": "R",
+       "symbol": "R",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "E",
+       "symbol": "E",
+       "unit": "J",
+       "role": "find",
+       "quote": "surface energy is released"
+      }
+     ],
+     "steps": [
+      {
+       "find": "R",
+       "equation": "R=r*n^(1/3)",
+       "law": "volume conservation"
+      },
+      {
+       "find": "E",
+       "equation": "E=4*pi*T*(n*r^2-R^2)",
+       "law": "surface energy decrease"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "4.523893421e-07",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "9.047786842e-07",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "6.785840132e-07",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "2.261946711e-07",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "E"
+    },
+    "solution": {
+     "title": "Coalescence energy",
+     "ask": "Find the surface energy released by coalescence.",
+     "plan": "Conserve volume to find the final radius, then calculate the lost interfacial area.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Conserve volume to find the final radius, then calculate the lost interfacial area."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Each drop has one liquid–air interface.",
+        "The released energy is T × (initial total area − final area)."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 4.52389 × 10⁻⁷ J."
+       ]
+      }
+     ],
+     "mistake": "A two-surface soap-film factor is inappropriate for liquid drops.",
+     "remember": "Conserve volume to find the final radius, then calculate the lost interfacial area."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "E": {
+      "value": 4.5238934211693024e-07,
+      "unit": "J",
+      "tex": "4.52\\times10^{-7}",
+      "part": null,
+      "symbol": "E"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (R)",
+      "message": "'volume conservation' (R=r*n^(1/3)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (E)",
+      "message": "'surface energy decrease' (E=4*pi*T*(n*r^2-R^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "F2.2",
+   "item": {
+    "variant": "F2.2",
+    "question": "A spherical liquid drop of radius 1.5 mm is broken quasistatically into 125 identical spherical droplets. Surface tension is 0.040 N m⁻¹, the liquid volume is conserved and no other energy changes are included. What minimum work is required?",
+    "options": [
+     "4.52389 × 10⁻⁶ J",
+     "5.65487 × 10⁻⁶ J",
+     "9.04779 × 10⁻⁶ J",
+     "1.13097 × 10⁻⁶ J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Find each smaller radius by conserving volume, then calculate the increase in area.",
+     "Use r = R/n^(1/3), not R/n.",
+     "Minimum work equals T times the added single-interface area.",
+     "The requested result is 4.52389 × 10⁻⁶ J."
+    ],
+    "distractors": {
+     "2": "Counting final surface energy without subtracting the original surface energy overestimates work.",
+     "3": "Treating every droplet as a two-interface soap bubble doubles the work.",
+     "4": "Using just the original surface energy misses the multiplicity-dependent area increase."
+    },
+    "chunk_ids": [
+     "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+     "16bb0248-d088-52df-a334-918a2bb34ca4"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "F2.2",
+     "subject": "physics",
+     "question": "A spherical liquid drop of radius 1.5 mm is broken quasistatically into 125 identical spherical droplets. Surface tension is 0.040 N m⁻¹, the liquid volume is conserved and no other energy changes are included. What minimum work is required?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "R",
+       "symbol": "R",
+       "value": "1.5",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.5 mm"
+      },
+      {
+       "id": "n",
+       "symbol": "n",
+       "value": "125",
+       "unit": "",
+       "role": "given",
+       "quote": "125 identical"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "value": "0.04",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "0.040 N m⁻¹"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "J",
+       "role": "find",
+       "quote": "minimum work"
+      }
+     ],
+     "steps": [
+      {
+       "find": "r",
+       "equation": "r=R/n^(1/3)",
+       "law": "volume conservation"
+      },
+      {
+       "find": "W",
+       "equation": "W=4*pi*T*(n*r^2-R^2)",
+       "law": "surface energy increase"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "4.523893421e-06",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "5.654866776e-06",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "9.047786842e-06",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "1.130973355e-06",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "W"
+    },
+    "solution": {
+     "title": "Atomisation work",
+     "ask": "Find the minimum atomisation work.",
+     "plan": "Find each smaller radius by conserving volume, then calculate the increase in area.",
+     "steps": [
+      {
+       "title": "Identify the physical model",
+       "lines": [
+        "Find each smaller radius by conserving volume, then calculate the increase in area."
+       ]
+      },
+      {
+       "title": "Apply the model",
+       "lines": [
+        "Use r = R/n^(1/3), not R/n.",
+        "Minimum work equals T times the added single-interface area."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "The requested result is 4.52389 × 10⁻⁶ J."
+       ]
+      }
+     ],
+     "mistake": "Counting final surface energy without subtracting the original surface energy overestimates work.",
+     "remember": "Find each smaller radius by conserving volume, then calculate the increase in area."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 4.523893421169302e-06,
+      "unit": "J",
+      "tex": "4.52\\times10^{-6}",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'volume conservation' (r=R/n^(1/3)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (W)",
+      "message": "'surface energy increase' (W=4*pi*T*(n*r^2-R^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
