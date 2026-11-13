@@ -635,9 +635,6 @@ def decide(ch, st):
     ok, s = ch.written()
     if not ok:
         return "make", s
-    for k in range(2, st.get("sets_wanted", 1) + 1):          # more questions for the same map, one set at a time
-        if not set_written(ch, k):
-            return "more", k
     bank = ch.bank()
     fresh = [b for b in bank if not b.get("blind")]
     if fresh:
@@ -667,6 +664,11 @@ def decide(ch, st):
     low = [r for r in bench.get("judge", []) if r.get("realism", 5) <= 2 and r["id"] not in st.get("realism_fixed", [])]
     if low and st.get("realism_rounds", 0) < 1:
         return "fix-realism", low
+    # more questions for the same map, one set at a time, after the earlier ones are reviewed and benchmarked, so a
+    # new set is written with what the benchmark found
+    for k in range(2, st.get("sets_wanted", 1) + 1):
+        if not set_written(ch, k):
+            return "more", k
     return "done", None
 
 
@@ -707,7 +709,13 @@ def run(slug, max_rounds=3, sets=None):
                 if tries[str(k)] > 3:
                     raise Stop(f"set {k} is still not complete after 3 writing sessions")
                 again = "" if tries[str(k)] == 1 else "\nA previous session stopped before the end: continue where the checks say.\n"
-                codex(MORE.format(slug=slug, k=k, prev=k - 1, again=again), wt, f"more-s{k}", logdir, hours=8)
+                lessons = ""
+                if os.path.exists(f"{ch.auto}/BENCHMARK.md"):
+                    lessons = ("\nWhat the benchmark against the chapter's real exam questions found in the earlier sets "
+                               f"(`chapters/{slug}/auto/BENCHMARK.md`): read it and write this set so these tells do not recur.\n"
+                               + "\n".join(l for l in open(f"{ch.auto}/BENCHMARK.md").read().splitlines()
+                                           if l.startswith("- ") and ("realism" in l or "(" in l))[:40 * 120] + "\n")
+                codex(MORE.format(slug=slug, k=k, prev=k - 1, again=again) + lessons, wt, f"more-s{k}", logdir, hours=8)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
                 ch.finalize()
@@ -815,6 +823,8 @@ def run(slug, max_rounds=3, sets=None):
     st["usage_end"] = usage_line()
     dump(f"{ch.auto}/state.json", st)
     report(ch, br, st, status, why)
+    if os.path.exists(f"{ch.d}/export/questions.csv"):   # the owner's review sheet (Accept column), also uploaded to Drive
+        sh([os.path.join(ch.F, ".venv", "bin", "python"), os.path.join(ch.F, "tools", "sheet_export.py"), ch.d], ch.F)
     commit(wt, br, slug, f"run {status}")
     log(f"{status}. Report: {ch.d}/AUTO_REPORT.md")
     return status
