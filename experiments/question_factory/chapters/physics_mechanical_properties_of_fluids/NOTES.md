@@ -24,8 +24,24 @@ The supplied Poiseuille law and Reynolds-number criterion are stated in their st
 1. The level prompt requires assertion–reason options beginning “Both A and R …”, but `tools/generate.py`'s BANNED regex rejects that same wording as a prohibited combined option. The three assertion–reason items retain the standard logical choices and order with equivalent wording beginning “A and R are true; …”. No checker was modified.
 2. A wordless plan with `theta = acos((Tsa-Tsl)/Tla)` and requested output unit `°` returned the radian number `1.0471975511965979` labelled as degrees, rather than converting to degrees. E3.2 explicitly asks for radians and uses `rad`, giving a correctly checked angle. No manual conversion was inserted into a plan and no solver code was changed. The given 60° angle in F3.1 is correctly converted on input.
 
+## Review fixes — 2026-11-13
+
+Pulled `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, then merged
+`origin/claude/question-factory` (`dad4e3b`) cleanly in merge commit `f127a50` before editing questions.
+The merge supplies the new numerical-option style check; no factory or solver code was edited during this fix round.
+
+- Fixed all 14 reviewer-marked variants: A1.3, A3.3, C1.2, C3.1, D2.1, D2.2, D2.3, D3.2, E3.2, F2.1, F2.2, F3.1, F3.2, F3.3.
+- Fixed 11 additional variants flagged by the new option check: A3.1, A3.2, B1.1, B1.3, B2.2, B3.3, C1.1, C2.1, E2.2, F1.1, F1.3.
+- Rounded numerical choices to at most three significant figures, used Unicode scientific notation for very small/large values, and updated matching plan values and worked conclusions. Wrong options remain distinct and more than 2% from the computed key. The equations and given quantities are unchanged.
+- C3.1 now explicitly assumes the upper and lower flows share a common Bernoulli constant (equal upstream total pressure); its explanation states why this permits the pressure comparison.
+- `./qf.sh check level physics_mechanical_properties_of_fluids all`: all 49 questions pass across all 18 levels, including every changed level (A1, A3, B1, B2, B3, C1, C2, C3, D2, D3, E2, E3, F1, F2, F3). The checked fixes were committed as `22b4834`.
+- `finalize`: 49 items, zero failures after shuffling. `blind pack`: exactly the 25 changed questions. All 24 unchanged bank records, option orders and agreeing blind solves are preserved exactly.
+- `export/questions.verified.csv` is byte-for-byte unchanged. No render, export or blind answer changes were made. No new factory issues or unresolved question-writing concerns arose.
+
 ## Next session
 
-STOPPED after packing. No independent blind answers, blind check, export, database load or figure promotion were performed in this writer session.
-
-Start a **new session** with `experiments/question_factory/CODEX_TASK_BLIND.md` for this chapter. It should independently solve the 49-question blind pack before any subsequent render/export/review/load steps. The independent solve and reviewer assessment remain outstanding; this writer's checks do not replace them.
+Start a **new session** with `experiments/question_factory/CODEX_TASK_BLIND.md` for this chapter.
+Independently solve the **25 changed questions** in `blind/pack.json`, then run the blind check.
+The old `blind/answers.json` is retained as prior-session history and does not answer the revised pack.
+After agreement, render/export; the export preserves the reviewer's earlier “ok” on unchanged rows,
+so only changed questions need another owner review. The revised blind solve and review remain outstanding.
