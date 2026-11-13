@@ -271,6 +271,57 @@
 
     });
 
+    /* ======================================================================
+       rod_end_load: A rod or block fixed at one end, pulled at the other by an oblique force split into axial and shear parts
+       brief: experiments/figkit/briefs/rod_end_load.json
+       ====================================================================== */
+    D.register('rod_end_load', {
+        title: "A rod or block fixed at one end, pulled at the other by an oblique force split into axial and shear parts",
+        use_when: "Deformation under an oblique force: the part of the force along the rod stretches it (longitudinal strain), the part along the end face shears it (shear strain). Solids 8.2 (longitudinal and shearing stress), concept questions on which kind of strain each part causes.",
+        params: {
+            theta: {"type": "number", "required": true, "min": 0, "max": 90, "desc": "angle of the force to the rod's axis, degrees"},
+            body: {"type": "string", "enum": ["rod", "block"], "desc": "a round rod or a rectangular block (default rod)"},
+            F: {"type": "number", "min": 0, "desc": "the force, N (shown when given)"},
+            components: {"type": "boolean", "desc": "draw the axial and tangential parts (default true)"},
+            deform: {"type": "boolean", "desc": "draw the deformed shape over the dashed original (default false)"},
+            values: {"type": "boolean", "desc": "false: show symbols only (L, m, θ) instead of the given numbers"}
+        },
+        parts: "support, body, force, axial-part, shear-part, original, deformed",
+        example: {"theta": 35, "body": "rod"},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 460, H = 460, x = 150, bottom = 370, y0 = 190, a = deg(p.theta), active = p.F !== 0;
+            const deform = p.deform === true && active, dx = deform ? 28 * Math.sin(a) : 0, dy = deform ? 20 * Math.cos(a) : 0;
+            const top = y0 - dy, tipX = x + dx, block = p.body === 'block';
+            const shape = (shift, yy, dash) => block ? quad([[x - 35, bottom], [x + 35, bottom], [x + 35 + shift, yy], [x - 35 + shift, yy]], dash ? 'none' : 'var(--fig-box, #9CCBEA)', dash ? 'pencil' : 'ink', 2, dash)
+                : cylinder(x, yy, bottom - yy, 35, { shift, ry: 13, dash });
+            let body = part(id, 'support', support(92, bottom + (block ? 0 : 13), 220, bottom + (block ? 0 : 13), 'down'));
+            if (deform) body += part(id, 'original', shape(0, y0, true));
+            body += part(id, 'body', part(id, deform ? 'deformed' : 'body', shape(dx, top, false)));
+            if (active) {
+                const fx = 110 * Math.sin(a), fy = 110 * Math.cos(a);
+                body += ln(tipX, top, tipX, top - 115, 'pencil', 1.1, true);
+                if (p.components !== false) {
+                    if (fy > 0.01) body += part(id, 'axial-part', force(id, tipX, top, 0, -fy, '', 'pencil', { dash: true })
+                        + tx(tipX - 20, top - fy / 2, 'F∥', { anchor: 'end', color: 'pencil', size: 20 }));
+                    if (fx > 0.01) body += part(id, 'shear-part', force(id, tipX, top - fy, fx, 0, '', 'pencil', { dash: true })
+                        + tx(tipX + fx / 2, top - fy + (fy < 10 ? 30 : -18), 'F⊥', { anchor: 'middle', color: 'pencil', size: 20 }));
+                }
+                body += part(id, 'force', force(id, tipX, top, fx, -fy, giv(p, 'F', p.F, 'N'), 'a', { size: 21 })
+                    + angleMark(tipX, top, 42, 90 - p.theta, 90, p.theta ? 'θ' : '', { size: 20 }));
+            }
+            if (deform) {
+                if (dy > 0.01) body += part(id, 'deformed', dimension(id, 65, top, 65, y0, '', { color: 'v' }) + tx(48, top + 12, 'ΔL', { anchor: 'end', color: 'v', size: 18 }));
+                if (dx > 0.01) body += part(id, 'deformed', dimension(id, x + 35, 75, x + 35 + dx, 75, 'Δx', { off: -45, color: 'v', size: 18 }));
+                body += tx(W / 2, 433, 'deformation magnified', { anchor: 'middle', color: 'pencil', size: 17 });
+            }
+            if (p.values !== false) body += tx(W - 25, 405, giv(p, 'θ', p.theta, '°'), { anchor: 'end', size: 20 });
+            if (!active) body += tx(W / 2, 70, giv(p, 'F', p.F, 'N'), { anchor: 'middle', size: 21 });
+            return figure(id, W, H, body, label, key([['support', 'fixed end'], ['body', 'rod or block'], ['force', 'oblique end load'], ['axial-part', 'component along the axis'], ['shear-part', 'component along the free face'], ['original', 'original outline'], ['deformed', 'displaced outline and change symbols']]));
+        }
+
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;
