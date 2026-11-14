@@ -2,9 +2,9 @@
 
 92 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.39; 1: 1, 2: 2, 3: 60, 4: 18, 5: 11
-- difficulty against the real ones: similar 54, easier 26, harder 12
-- exam fit: NEET 59, JEE Main 21, school only 10, JEE Advanced 2
+- realism (1-5): average 3.47; 3: 61, 4: 19, 5: 12
+- difficulty against the real ones: similar 55, easier 23, harder 14
+- exam fit: NEET 61, JEE Main 21, school only 8, JEE Advanced 2
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -32,9 +32,6 @@
 
 ## Lowest realism
 
-- A1.4-s2 (1, easier, school only): Testing that heat flows from hot to cold is middle-school science and far too elementary for a NEET or JEE paper.
-- D1.1-s2 (2, easier, school only): Tests basic surface emissivity qualitatively, but the absurd 'Neither radiates' distractor and elementary tone make it fit only junior school worksheets.
-- A1.2-s2 (2, easier, school only): Comparing a temperature interval using an additive offset alongside multiplicative ratios is physically inconsistent and typical of a flawed worksheet.
 - A3.3 (3, easier, NEET): The concept is standard for NEET, but the artificial time duration and explicit mention of 'first-order' time loss give away that it is a synthetic worksheet problem.
 - A3.4 (3, similar, NEET): While the tape measurement concept is classic NEET material, asking directly for the 'overestimate' removes the sign-trap, and specifying a 'rigid object' feels contrived.
 - A4.3 (3, easier, NEET): A basic scaling problem that fits NEET, but it over-hedges with explicit caveats and uses overly verbose option choices.
@@ -44,6 +41,9 @@
 - B2.4 (3, similar, JEE Main): The underlying physics combining completely inelastic collision momentum conservation with ice melting is authentic to JEE Main, but the phrasing and unit presentation are distinctly textbook-like.
 - B1.2 (3, similar, NEET): Tests the standard relation between heating curve slope and specific heat, but uses foreign worksheet phrasing rather than typical Indian exam language.
 - B1.3 (3, similar, JEE Advanced): Captures a classic JEE Advanced conceptual problem on temperature-dependent heat capacity, but is framed with awkward phrasing and an overly academic distractor.
+- B1.4 (3, harder, JEE Main): Combines three separate thermodynamic properties with pedantic textbook notation rather than standard Indian exam phrasing.
+- A2.2 (3, similar, NEET): A standard conceptual problem on thermal expansion and buoyancy that is hindered by defensive edge-case qualifications and unidiomatic phrasing.
+- A2.3 (3, similar, JEE Main): While the calculation is straightforward, the question uses advanced solid-state tensor terminology rather than standard Indian exam phrasing.
 
 ## Why generated questions were spotted (blind test)
 
