@@ -77,3 +77,8 @@ No authoring blocker remains. Independent blind solving is still required in its
 - `extend_exam.py` records the appended forms and questions. All nine new scalar numerical items are calculated and keyed by the wordless solver; `extension_numerical_checks.json` retains its reports. Concept questions use short direct MCQs, with one negative stem and no assertion-reason or matching additions, following refs/PROFILE.md. No new question requires a drawing.
 - Validation: `./qf.sh check map chemistry_1_structure_of_atom` reports 0 problems and all 30 subtopics covered; `./qf.sh check level chemistry_1_structure_of_atom all` passes all 76 questions in all 19 levels; `./qf.sh figures chemistry_1_structure_of_atom` reports 0 questions waiting; `./qf.sh finalize chemistry_1_structure_of_atom` reports 76 items and 0 fail after shuffling. Key positions are 24, 15, 23 and 14 respectively. Preservation checks and current totals are recorded in `extension_audit.json`.
 - No git commands, blind pack, chapter render, export, database load or publication were run. Existing reference provenance problems remain as documented above. No new factory issue or authoring blocker was found; later blind review remains the caller’s separate stage.
+
+## Reviewer fix — A1.5 (2026-11-14)
+
+- Replaced the programming-style wavelength option `4e+03 nm` with textbook notation `4 × 10³ nm`. Confirmed the draft explanation and worked solution already use lowercase λ throughout; preserved the numerical values, solver plan and key.
+- `./qf.sh check level chemistry_1_structure_of_atom A1`: 5 of 5 pass. `./qf.sh finalize chemistry_1_structure_of_atom`: 76 items, 0 fail after shuffling. No remaining issue for this fix; no git, blind pack, render or export run.
