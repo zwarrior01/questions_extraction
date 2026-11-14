@@ -199,3 +199,7 @@ Set 2 is incomplete: A3, A4, A6, B1, C3, C5, C6, D2 and E5 still need drafts and
 ### E1.4-s2 blind-solve fix
 
 Revised the item to ask only for the character Aristotle used to divide animals, avoiding the disputed combined attribution. Updated the options, key and solution. E1 set 2 passes 5/5; finalize reports 188 items and 0 failures. No new factory issues or unresolved uncertainty for this fix.
+
+### E4.3-s2 explanation fix
+
+Updated the explanation and worked solution to classify the groups in the options directly. E4 set 2 passes 3/3; finalize reports 188 items and 0 failures. No new factory issues or uncertainty for this fix.
