@@ -331,6 +331,123 @@
     "mistake": "Omitting atmospheric pressure gives only gauge pressure.",
     "remember": "Add atmospheric pressure, liquid head and the single-interface curvature jump."
    }
+  },
+  {
+   "variant": "F1.4",
+   "question": "Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.",
+   "options": [
+    "17 mm",
+    "13 mm",
+    "∛1853 mm",
+    "√119 mm"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.",
+    "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂².",
+    "13 mm."
+   ],
+   "distractors": {
+    "1": "Adding radii does not conserve the gas amount.",
+    "3": "Conserving gas volume instead of gas amount ignores the pressure change.",
+    "4": "Subtracting squared radii discards one bubble’s gas."
+   },
+   "chunk_ids": [
+    "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "F1.4",
+    "subject": "physics",
+    "question": "Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "r1",
+      "symbol": "r1",
+      "value": "5",
+      "unit": "mm",
+      "role": "given",
+      "quote": "5 mm"
+     },
+     {
+      "id": "r2",
+      "symbol": "r2",
+      "value": "12",
+      "unit": "mm",
+      "role": "given",
+      "quote": "12 mm"
+     },
+     {
+      "id": "R",
+      "symbol": "R",
+      "unit": "mm",
+      "role": "find",
+      "quote": "Find the final bubble radius."
+     }
+    ],
+    "steps": [
+     {
+      "find": "R",
+      "equation": "R=sqrt(r1^2+r2^2)",
+      "law": "Boyle law and soap-bubble pressure"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "17.0",
+      "unit": "mm"
+     },
+     {
+      "label": "b",
+      "value": "13.0",
+      "unit": "mm"
+     },
+     {
+      "label": "c",
+      "value": "12.282642359517341",
+      "unit": "mm"
+     },
+     {
+      "label": "d",
+      "value": "10.908712114635714",
+      "unit": "mm"
+     }
+    ],
+    "answer_for_options": "R"
+   },
+   "solution": {
+    "title": "Soap bubbles coalescing in vacuum",
+    "ask": "Find the final bubble radius..",
+    "plan": "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.",
+    "steps": [
+     {
+      "title": "Set up the physics",
+      "lines": [
+       "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum."
+      ]
+     },
+     {
+      "title": "Apply the relation",
+      "lines": [
+       "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂²."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "13 mm."
+      ]
+     }
+    ],
+    "mistake": "Adding radii does not conserve the gas amount.",
+    "remember": "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂²."
+   }
   }
  ]
 }

@@ -1,0 +1,472 @@
+{
+ "level": "A7",
+ "set": 1,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A7.1",
+   "set": 1,
+   "tag": "A7.1",
+   "item": {
+    "variant": "A7.1",
+    "question": "A block of density 900 kg m⁻³ floats wholly below the upper surface across an oil–water interface. Oil and water densities are 750 kg m⁻³ and 1000 kg m⁻³. What fraction of the block is in water?",
+    "options": [
+     "0.4",
+     "0.6",
+     "0.3",
+     "0.9"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Add the buoyancies contributed by the volumes in oil and water.",
+     "ρbodyV = ρoil(1 − f)V + ρwaterfV.",
+     "0.6."
+    ],
+    "distractors": {
+     "1": "This reports the fraction in the upper liquid.",
+     "3": "This uses half the required lower-layer volume.",
+     "4": "This incorrectly applies single-liquid flotation while ignoring oil buoyancy."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A7.1",
+     "subject": "physics",
+     "question": "A block of density 900 kg m⁻³ floats wholly below the upper surface across an oil–water interface. Oil and water densities are 750 kg m⁻³ and 1000 kg m⁻³. What fraction of the block is in water?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rb",
+       "symbol": "rb",
+       "value": "900",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "900 kg m⁻³"
+      },
+      {
+       "id": "ro",
+       "symbol": "ro",
+       "value": "750",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "750 kg m⁻³"
+      },
+      {
+       "id": "rw",
+       "symbol": "rw",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "unit": "",
+       "role": "find",
+       "quote": "What fraction of the block is in water?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "f",
+       "equation": "f=(rb-ro)/(rw-ro)",
+       "law": "two-liquid buoyancy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.4",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.6",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.3",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.9",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "f"
+    },
+    "solution": {
+     "title": "Block straddling two liquids",
+     "ask": "What fraction of the block is in water.",
+     "plan": "Add the buoyancies contributed by the volumes in oil and water.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Add the buoyancies contributed by the volumes in oil and water."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "ρbodyV = ρoil(1 − f)V + ρwaterfV."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "0.6."
+       ]
+      }
+     ],
+     "mistake": "This reports the fraction in the upper liquid.",
+     "remember": "ρbodyV = ρoil(1 − f)V + ρwaterfV."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "f": {
+      "value": 0.6,
+      "unit": "",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "f"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (f)",
+      "message": "'two-liquid buoyancy' (f=(rb-ro)/(rw-ro)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A7.2",
+   "set": 1,
+   "tag": "A7.2",
+   "item": {
+    "variant": "A7.2",
+    "question": "A sphere floats with one hemisphere in a liquid of density 600 kg m⁻³ and the other in a liquid of density 1000 kg m⁻³, entirely below the upper free surface. Find its density.",
+    "options": [
+     "600 kg m⁻³",
+     "1000 kg m⁻³",
+     "800 kg m⁻³",
+     "1600 kg m⁻³"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Each liquid displaces half the sphere volume.",
+     "The body density equals the volume-weighted mean of the two liquid densities.",
+     "800 kg m⁻³."
+    ],
+    "distractors": {
+     "1": "This uses only the upper liquid density.",
+     "2": "This uses only the lower liquid density.",
+     "4": "This adds densities without dividing by the two equal volume shares."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A7.2",
+     "subject": "physics",
+     "question": "A sphere floats with one hemisphere in a liquid of density 600 kg m⁻³ and the other in a liquid of density 1000 kg m⁻³, entirely below the upper free surface. Find its density.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r1",
+       "symbol": "r1",
+       "value": "600",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "600 kg m⁻³"
+      },
+      {
+       "id": "r2",
+       "symbol": "r2",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "Find its density."
+      }
+     ],
+     "steps": [
+      {
+       "find": "rho",
+       "equation": "rho=(r1+r2)/2",
+       "law": "two-liquid buoyancy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "600",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "1e+03",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "800",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "1.6e+03",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "rho"
+    },
+    "solution": {
+     "title": "Sphere equally divided by an interface",
+     "ask": "Find its density..",
+     "plan": "Each liquid displaces half the sphere volume.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Each liquid displaces half the sphere volume."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The body density equals the volume-weighted mean of the two liquid densities."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "800 kg m⁻³."
+       ]
+      }
+     ],
+     "mistake": "This uses only the upper liquid density.",
+     "remember": "The body density equals the volume-weighted mean of the two liquid densities."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rho": {
+      "value": 800.0,
+      "unit": "kg m^-3",
+      "tex": "800",
+      "part": null,
+      "symbol": "rho"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rho)",
+      "message": "'two-liquid buoyancy' (rho=(r1+r2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A7.3",
+   "set": 1,
+   "tag": "A7.3",
+   "item": {
+    "variant": "A7.3",
+    "question": "A vertical cylinder of area 20 cm² floats with 3 cm of its height in oil of density 800 kg m⁻³ and 2 cm in water of density 1000 kg m⁻³, entirely below the upper surface. Find its mass.",
+    "options": [
+     "40 g",
+     "48 g",
+     "100 g",
+     "88 g"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The cylinder mass equals the sum of the two displaced liquid masses.",
+     "m = A(ρoilhoil + ρwaterhwater).",
+     "88 g."
+    ],
+    "distractors": {
+     "1": "This counts only water displacement.",
+     "2": "This counts only oil displacement.",
+     "3": "This treats the entire cylinder as immersed in water."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A7.3",
+     "subject": "physics",
+     "question": "A vertical cylinder of area 20 cm² floats with 3 cm of its height in oil of density 800 kg m⁻³ and 2 cm in water of density 1000 kg m⁻³, entirely below the upper surface. Find its mass.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "20",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "20 cm²"
+      },
+      {
+       "id": "ho",
+       "symbol": "ho",
+       "value": "3",
+       "unit": "cm",
+       "role": "given",
+       "quote": "3 cm"
+      },
+      {
+       "id": "hw",
+       "symbol": "hw",
+       "value": "2",
+       "unit": "cm",
+       "role": "given",
+       "quote": "2 cm"
+      },
+      {
+       "id": "ro",
+       "symbol": "ro",
+       "value": "800",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "800 kg m⁻³"
+      },
+      {
+       "id": "rw",
+       "symbol": "rw",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "g",
+       "role": "find",
+       "quote": "Find its mass."
+      }
+     ],
+     "steps": [
+      {
+       "find": "m",
+       "equation": "m=A*(ro*ho+rw*hw)",
+       "law": "two-liquid buoyancy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "40",
+       "unit": "g"
+      },
+      {
+       "label": "b",
+       "value": "48",
+       "unit": "g"
+      },
+      {
+       "label": "c",
+       "value": "100",
+       "unit": "g"
+      },
+      {
+       "label": "d",
+       "value": "88",
+       "unit": "g"
+      }
+     ],
+     "answer_for_options": "m"
+    },
+    "solution": {
+     "title": "Interface cylinder mass",
+     "ask": "Find its mass..",
+     "plan": "The cylinder mass equals the sum of the two displaced liquid masses.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "The cylinder mass equals the sum of the two displaced liquid masses."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "m = A(ρoilhoil + ρwaterhwater)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "88 g."
+       ]
+      }
+     ],
+     "mistake": "This counts only water displacement.",
+     "remember": "m = A(ρoilhoil + ρwaterhwater)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "m": {
+      "value": 88.0,
+      "unit": "g",
+      "tex": "88",
+      "part": null,
+      "symbol": "m"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (m)",
+      "message": "'two-liquid buoyancy' (m=A*(ro*ho+rw*hw)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

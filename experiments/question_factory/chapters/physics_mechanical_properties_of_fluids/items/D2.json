@@ -497,6 +497,194 @@
     ]
    },
    "round": "codex"
+  },
+  {
+   "variant": "D2.4",
+   "set": 1,
+   "tag": "D2.4",
+   "item": {
+    "variant": "D2.4",
+    "question": "A tiny sphere of radius 0.10 mm and density 3000 kg m⁻³ sinks at terminal speed in a liquid of density 1000 kg m⁻³ and viscosity 0.010 Pa s. It takes 45 s to reach the bottom. Find the depth. Take g = 10 m s⁻².",
+    "options": [
+     "20 cm",
+     "30 cm",
+     "80 cm",
+     "10 cm"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "First balance effective weight against Stokes drag, then multiply terminal speed by time.",
+     "vterminal = 2r²(ρsphere − ρliquid)g/(9η).",
+     "The sphere moves at constant terminal speed, so depth = vterminalt.",
+     "20 cm."
+    ],
+    "distractors": {
+     "2": "Neglecting buoyancy replaces the density difference by the body density.",
+     "3": "Using the diameter as radius multiplies the depth by four.",
+     "4": "Omitting the factor two in terminal speed halves the depth."
+    },
+    "chunk_ids": [
+     "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.4",
+     "subject": "physics",
+     "question": "A tiny sphere of radius 0.10 mm and density 3000 kg m⁻³ sinks at terminal speed in a liquid of density 1000 kg m⁻³ and viscosity 0.010 Pa s. It takes 45 s to reach the bottom. Find the depth. Take g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "0.1",
+       "unit": "mm",
+       "role": "given",
+       "quote": "0.10 mm"
+      },
+      {
+       "id": "rs",
+       "symbol": "rs",
+       "value": "3000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "3000 kg m⁻³"
+      },
+      {
+       "id": "rl",
+       "symbol": "rl",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "eta",
+       "symbol": "eta",
+       "value": "0.01",
+       "unit": "Pa s",
+       "role": "given",
+       "quote": "0.010 Pa s"
+      },
+      {
+       "id": "t",
+       "symbol": "t",
+       "value": "45",
+       "unit": "s",
+       "role": "given",
+       "quote": "45 s"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "unit": "m s^-1",
+       "role": "intermediate"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "cm",
+       "role": "find",
+       "quote": "Find the depth."
+      }
+     ],
+     "steps": [
+      {
+       "find": "v",
+       "equation": "v=2*r^2*(rs-rl)*g/(9*eta)",
+       "law": "terminal Stokes balance"
+      },
+      {
+       "find": "h",
+       "equation": "h=v*t",
+       "law": "uniform motion"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "20",
+       "unit": "cm"
+      },
+      {
+       "label": "b",
+       "value": "30",
+       "unit": "cm"
+      },
+      {
+       "label": "c",
+       "value": "80",
+       "unit": "cm"
+      },
+      {
+       "label": "d",
+       "value": "10",
+       "unit": "cm"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Depth from terminal sinking time",
+     "ask": "Find the depth..",
+     "plan": "First balance effective weight against Stokes drag, then multiply terminal speed by time.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "First balance effective weight against Stokes drag, then multiply terminal speed by time."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "vterminal = 2r²(ρsphere − ρliquid)g/(9η).",
+        "The sphere moves at constant terminal speed, so depth = vterminalt."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "20 cm."
+       ]
+      }
+     ],
+     "mistake": "Neglecting buoyancy replaces the density difference by the body density.",
+     "remember": "vterminal = 2r²(ρsphere − ρliquid)g/(9η)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 20.0,
+      "unit": "cm",
+      "tex": "20",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'uniform motion' (h=v*t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

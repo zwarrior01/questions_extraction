@@ -314,6 +314,180 @@
    "problems": [],
    "solved": null,
    "round": "codex"
+  },
+  {
+   "variant": "C2.4",
+   "set": 1,
+   "tag": "C2.4",
+   "item": {
+    "variant": "C2.4",
+    "question": "A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",
+    "options": [
+     "16000 Pa",
+     "8000 Pa",
+     "4000 Pa",
+     "12000 Pa"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Only the stopped and reversed fractions transfer momentum to the mesh.",
+     "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
+     "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse).",
+     "12000 Pa."
+    ],
+    "distractors": {
+     "1": "This uses the full jet momentum flux as if all water stopped.",
+     "2": "This counts reversal as stopping and misses half the reflected momentum change.",
+     "3": "This includes only the stopped fraction."
+    },
+    "chunk_ids": [
+     "37e30892-e380-55e4-aa90-2ec5becc5731"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C2.4",
+     "subject": "physics",
+     "question": "A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "v",
+       "symbol": "v",
+       "value": "4",
+       "unit": "m s^-1",
+       "role": "given",
+       "quote": "4 m s⁻¹"
+      },
+      {
+       "id": "fp",
+       "symbol": "fp",
+       "value": "1/2",
+       "unit": "",
+       "role": "given",
+       "quote": "Half"
+      },
+      {
+       "id": "fs",
+       "symbol": "fs",
+       "value": "1/4",
+       "unit": "",
+       "role": "given",
+       "quote": "one quarter stops"
+      },
+      {
+       "id": "fr",
+       "symbol": "fr",
+       "value": "1/4",
+       "unit": "",
+       "role": "given",
+       "quote": "one quarter reverses"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "Find force per unit jet area."
+      }
+     ],
+     "steps": [
+      {
+       "find": "p",
+       "equation": "p=rho*v^2*(fs+2*fr)",
+       "law": "momentum flux"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.6e+04",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "8e+03",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "4e+03",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "1.2e+04",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "p"
+    },
+    "solution": {
+     "title": "Jet impact on a mesh",
+     "ask": "Find force per unit jet area..",
+     "plan": "Only the stopped and reversed fractions transfer momentum to the mesh.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Only the stopped and reversed fractions transfer momentum to the mesh."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
+        "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "12000 Pa."
+       ]
+      }
+     ],
+     "mistake": "This uses the full jet momentum flux as if all water stopped.",
+     "remember": "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 12000.0,
+      "unit": "Pa",
+      "tex": "12000",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'fp'",
+      "message": "the given 'fp' is not used in any equation."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'momentum flux' (p=rho*v^2*(fs+2*fr)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

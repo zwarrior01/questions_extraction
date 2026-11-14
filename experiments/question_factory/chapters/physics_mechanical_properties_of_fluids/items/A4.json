@@ -1,0 +1,310 @@
+{
+ "level": "A4",
+ "set": 1,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A4.1",
+   "set": 1,
+   "tag": "A4.1",
+   "item": {
+    "variant": "A4.1",
+    "question": "Equal masses of liquids of densities 800 kg m⁻³ and 1200 kg m⁻³ are mixed without volume change. What is the density of the mixture?",
+    "options": [
+     "480 kg m⁻³",
+     "1920 kg m⁻³",
+     "1200 kg m⁻³",
+     "960 kg m⁻³"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Add the volumes m/ρ of the equal masses before dividing total mass by total volume.",
+     "For equal masses, ρmix = 2ρ₁ρ₂/(ρ₁ + ρ₂).",
+     "960 kg m⁻³."
+    ],
+    "distractors": {
+     "1": "Counting only one mass in the numerator halves the result.",
+     "2": "Counting two masses but only one half of the total volume doubles the result.",
+     "3": "Using only the denser constituent overestimates the mixture density."
+    },
+    "chunk_ids": [
+     "59a78e51-00a0-59a2-be36-c455655da9ce"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A4.1",
+     "subject": "physics",
+     "question": "Equal masses of liquids of densities 800 kg m⁻³ and 1200 kg m⁻³ are mixed without volume change. What is the density of the mixture?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r1",
+       "symbol": "r1",
+       "value": "800",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "800 kg m⁻³"
+      },
+      {
+       "id": "r2",
+       "symbol": "r2",
+       "value": "1200",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1200 kg m⁻³"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "What is the density of the mixture?"
+      }
+     ],
+     "steps": [
+      {
+       "find": "rho",
+       "equation": "rho=2*r1*r2/(r1+r2)",
+       "law": "density and additive volumes"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "480",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "1.92e+03",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "1.2e+03",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "960",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "rho"
+    },
+    "solution": {
+     "title": "Equal-mass liquid mixture",
+     "ask": "What is the density of the mixture.",
+     "plan": "Add the volumes m/ρ of the equal masses before dividing total mass by total volume.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Add the volumes m/ρ of the equal masses before dividing total mass by total volume."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "For equal masses, ρmix = 2ρ₁ρ₂/(ρ₁ + ρ₂)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "960 kg m⁻³."
+       ]
+      }
+     ],
+     "mistake": "Counting only one mass in the numerator halves the result.",
+     "remember": "For equal masses, ρmix = 2ρ₁ρ₂/(ρ₁ + ρ₂)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rho": {
+      "value": 960.0,
+      "unit": "kg m^-3",
+      "tex": "960",
+      "part": null,
+      "symbol": "rho"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rho)",
+      "message": "'density and additive volumes' (rho=2*r1*r2/(r1+r2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A4.2",
+   "set": 1,
+   "tag": "A4.2",
+   "item": {
+    "variant": "A4.2",
+    "question": "A 6 kg mixture of liquids of densities 600 kg m⁻³ and 1200 kg m⁻³ has density 900 kg m⁻³. Volumes are additive. Find the mass of the lighter liquid.",
+    "options": [
+     "2 kg",
+     "4 kg",
+     "1 kg",
+     "3 kg"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Express the two component volumes in terms of their masses.",
+     "The total volume satisfies M/ρmix = m/ρ₁ + (M − m)/ρ₂.",
+     "2 kg."
+    ],
+    "distractors": {
+     "2": "This reports the mass of the denser component.",
+     "3": "This assigns only one sixth of the mixture mass to the lighter liquid.",
+     "4": "An arithmetic mean of densities incorrectly suggests equal masses."
+    },
+    "chunk_ids": [
+     "59a78e51-00a0-59a2-be36-c455655da9ce"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A4.2",
+     "subject": "physics",
+     "question": "A 6 kg mixture of liquids of densities 600 kg m⁻³ and 1200 kg m⁻³ has density 900 kg m⁻³. Volumes are additive. Find the mass of the lighter liquid.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "M",
+       "symbol": "M",
+       "value": "6",
+       "unit": "kg",
+       "role": "given",
+       "quote": "6 kg"
+      },
+      {
+       "id": "r1",
+       "symbol": "r1",
+       "value": "600",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "600 kg m⁻³"
+      },
+      {
+       "id": "r2",
+       "symbol": "r2",
+       "value": "1200",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1200 kg m⁻³"
+      },
+      {
+       "id": "rm",
+       "symbol": "rm",
+       "value": "900",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "900 kg m⁻³"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "kg",
+       "role": "find",
+       "quote": "Find the mass of the lighter liquid."
+      }
+     ],
+     "steps": [
+      {
+       "find": "m",
+       "equation": "M/rm=m/r1+(M-m)/r2",
+       "law": "additive volumes"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2",
+       "unit": "kg"
+      },
+      {
+       "label": "b",
+       "value": "4",
+       "unit": "kg"
+      },
+      {
+       "label": "c",
+       "value": "1",
+       "unit": "kg"
+      },
+      {
+       "label": "d",
+       "value": "3",
+       "unit": "kg"
+      }
+     ],
+     "answer_for_options": "m"
+    },
+    "solution": {
+     "title": "Mixture composition",
+     "ask": "Find the mass of the lighter liquid..",
+     "plan": "Express the two component volumes in terms of their masses.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Express the two component volumes in terms of their masses."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The total volume satisfies M/ρmix = m/ρ₁ + (M − m)/ρ₂."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "2 kg."
+       ]
+      }
+     ],
+     "mistake": "This reports the mass of the denser component.",
+     "remember": "The total volume satisfies M/ρmix = m/ρ₁ + (M − m)/ρ₂."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "m": {
+      "value": 2.0,
+      "unit": "kg",
+      "tex": "2",
+      "part": null,
+      "symbol": "m"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (m)",
+      "message": "'additive volumes' (M/rm=m/r1+(M-m)/r2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

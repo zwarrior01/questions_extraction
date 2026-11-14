@@ -244,6 +244,196 @@
     "mistake": "Using only one face misses half the area increase.",
     "remember": "External work equals surface tension times the increase of total surface area."
    }
+  },
+  {
+   "variant": "E2.3",
+   "question": "A steel needle can remain at rest on a water surface although steel is denser than water. Which explanation is correct?",
+   "options": [
+    "Its average material density falls below water density",
+    "The upward components of surface tension can supplement buoyancy",
+    "Its weight becomes zero at the water surface",
+    "Water pressure acts only upward on the needle"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Balance all vertical forces, including the contact-line surface force.",
+    "Upward surface-tension components and buoyancy together can balance the needle’s weight.",
+    "The upward components of surface tension can supplement buoyancy."
+   ],
+   "distractors": {
+    "1": "Resting at the surface does not change the needle material density.",
+    "3": "Gravity still acts on the needle; upward forces balance its weight.",
+    "4": "Liquid pressure acts normally on all wetted surfaces."
+   },
+   "chunk_ids": [
+    "c2034e38-24b3-503f-a470-93cede38bbef"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Dense object supported by surface tension",
+    "ask": "Identify the correct conclusion about dense object supported by surface tension.",
+    "plan": "Balance all vertical forces, including the contact-line surface force.",
+    "steps": [
+     {
+      "title": "Set up the physics",
+      "lines": [
+       "Balance all vertical forces, including the contact-line surface force."
+      ]
+     },
+     {
+      "title": "Apply the relation",
+      "lines": [
+       "Upward surface-tension components and buoyancy together can balance the needle’s weight."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "The upward components of surface tension can supplement buoyancy."
+      ]
+     }
+    ],
+    "mistake": "Resting at the surface does not change the needle material density.",
+    "remember": "Upward surface-tension components and buoyancy together can balance the needle’s weight."
+   }
+  },
+  {
+   "variant": "E2.4",
+   "question": "A spherical drop of density 2000 kg m⁻³ is half immersed in a liquid of density 1000 kg m⁻³. Surface tension 0.040 N m⁻¹ acts vertically upward along its equator. Find its equilibrium radius. Take g = 10 m s⁻².",
+   "options": [
+    "2 mm",
+    "√3 mm",
+    "√6 mm",
+    "2√2 mm"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Balance weight against buoyancy from the lower hemisphere and tension around the equator.",
+    "(4πr³/3)ρdropg = (2πr³/3)ρliquidg + 2πrS.",
+    "Cancel 2πr and solve for the positive radius.",
+    "2 mm."
+   ],
+   "distractors": {
+    "2": "Neglecting buoyancy underestimates the radius.",
+    "3": "Treating the whole drop as submerged overestimates buoyancy.",
+    "4": "Counting two tension interfaces doubles the squared radius."
+   },
+   "chunk_ids": [
+    "c2034e38-24b3-503f-a470-93cede38bbef"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "E2.4",
+    "subject": "physics",
+    "question": "A spherical drop of density 2000 kg m⁻³ is half immersed in a liquid of density 1000 kg m⁻³. Surface tension 0.040 N m⁻¹ acts vertically upward along its equator. Find its equilibrium radius. Take g = 10 m s⁻².",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "rd",
+      "symbol": "rd",
+      "value": "2000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "2000 kg m⁻³"
+     },
+     {
+      "id": "rl",
+      "symbol": "rl",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "S",
+      "symbol": "S",
+      "value": "0.04",
+      "unit": "N m^-1",
+      "role": "given",
+      "quote": "0.040 N m⁻¹"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "mm",
+      "role": "find",
+      "quote": "Find its equilibrium radius."
+     }
+    ],
+    "steps": [
+     {
+      "find": "r",
+      "equation": "r=sqrt(3*S/(2*g*(rd-rl/2)))",
+      "law": "vertical force equilibrium"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2.0",
+      "unit": "mm"
+     },
+     {
+      "label": "b",
+      "value": "1.7320508075688772",
+      "unit": "mm"
+     },
+     {
+      "label": "c",
+      "value": "2.449489742783178",
+      "unit": "mm"
+     },
+     {
+      "label": "d",
+      "value": "2.8284271247461903",
+      "unit": "mm"
+     }
+    ],
+    "answer_for_options": "r"
+   },
+   "solution": {
+    "title": "Partly immersed drop supported by tension",
+    "ask": "Find its equilibrium radius..",
+    "plan": "Balance weight against buoyancy from the lower hemisphere and tension around the equator.",
+    "steps": [
+     {
+      "title": "Set up the physics",
+      "lines": [
+       "Balance weight against buoyancy from the lower hemisphere and tension around the equator."
+      ]
+     },
+     {
+      "title": "Apply the relation",
+      "lines": [
+       "(4πr³/3)ρdropg = (2πr³/3)ρliquidg + 2πrS.",
+       "Cancel 2πr and solve for the positive radius."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "2 mm."
+      ]
+     }
+    ],
+    "mistake": "Neglecting buoyancy underestimates the radius.",
+    "remember": "(4πr³/3)ρdropg = (2πr³/3)ρliquidg + 2πrS."
+   }
   }
  ]
 }

@@ -301,6 +301,326 @@
     ]
    },
    "round": "codex"
+  },
+  {
+   "variant": "C1.3",
+   "set": 1,
+   "tag": "C1.3",
+   "item": {
+    "variant": "C1.3",
+    "question": "A cylindrical tank of area 0.10 m² contains water to depth 0.80 m. It drains through a bottom hole of area 1.0 cm². Find the ideal emptying time. Take g = 10 m s⁻².",
+    "options": [
+     "200 s",
+     "400 s",
+     "800 s",
+     "600 s"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The efflux speed decreases as the liquid height falls.",
+     "Continuity gives −A dh/dt = a√(2gh).",
+     "Integrating from H to zero yields t = (A/a)√(2H/g).",
+     "400 s."
+    ],
+    "distractors": {
+     "1": "Using the initial discharge rate throughout halves the time.",
+     "3": "Counting the integration factor twice doubles the time.",
+     "4": "A linear decrease of discharge speed gives an incorrect time."
+    },
+    "chunk_ids": [
+     "37e30892-e380-55e4-aa90-2ec5becc5731"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C1.3",
+     "subject": "physics",
+     "question": "A cylindrical tank of area 0.10 m² contains water to depth 0.80 m. It drains through a bottom hole of area 1.0 cm². Find the ideal emptying time. Take g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.1",
+       "unit": "m^2",
+       "role": "given",
+       "quote": "0.10 m²"
+      },
+      {
+       "id": "H",
+       "symbol": "H",
+       "value": "0.8",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.80 m"
+      },
+      {
+       "id": "a",
+       "symbol": "a",
+       "value": "1",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "1.0 cm²"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "t",
+       "symbol": "t",
+       "unit": "s",
+       "role": "find",
+       "quote": "Find the ideal emptying time."
+      }
+     ],
+     "steps": [
+      {
+       "find": "t",
+       "equation": "t=(A/a)*sqrt(2*H/g)",
+       "law": "force balance"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "200",
+       "unit": "s"
+      },
+      {
+       "label": "b",
+       "value": "400",
+       "unit": "s"
+      },
+      {
+       "label": "c",
+       "value": "800",
+       "unit": "s"
+      },
+      {
+       "label": "d",
+       "value": "600",
+       "unit": "s"
+      }
+     ],
+     "answer_for_options": "t"
+    },
+    "solution": {
+     "title": "Cylindrical tank emptying time",
+     "ask": "Find the ideal emptying time..",
+     "plan": "The efflux speed decreases as the liquid height falls.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "The efflux speed decreases as the liquid height falls."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Continuity gives −A dh/dt = a√(2gh).",
+        "Integrating from H to zero yields t = (A/a)√(2H/g)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "400 s."
+       ]
+      }
+     ],
+     "mistake": "Using the initial discharge rate throughout halves the time.",
+     "remember": "Continuity gives −A dh/dt = a√(2gh)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t": {
+      "value": 400.0,
+      "unit": "s",
+      "tex": "400",
+      "part": null,
+      "symbol": "t"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (t)",
+      "message": "'force balance' (t=(A/a)*sqrt(2*H/g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C1.4",
+   "set": 1,
+   "tag": "C1.4",
+   "item": {
+    "variant": "C1.4",
+    "question": "A cylindrical tank of area 0.020 m² holds water to height 0.50 m above its bottom outlet. Find the total kinetic energy carried out in ideal draining. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².",
+    "options": [
+     "50 J",
+     "12.5 J",
+     "25 J",
+     "100 J"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "In ideal efflux, the initial potential energy above the outlet becomes outgoing kinetic energy.",
+     "The liquid mass is ρAH and its initial centre of mass is H/2 above the outlet.",
+     "25 J."
+    ],
+    "distractors": {
+     "1": "Using H instead of H/2 for the centre-of-mass height doubles the energy.",
+     "2": "This halves the correct centre-of-mass potential energy.",
+     "4": "This includes the initial potential energy twice."
+    },
+    "chunk_ids": [
+     "37e30892-e380-55e4-aa90-2ec5becc5731"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C1.4",
+     "subject": "physics",
+     "question": "A cylindrical tank of area 0.020 m² holds water to height 0.50 m above its bottom outlet. Find the total kinetic energy carried out in ideal draining. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "0.02",
+       "unit": "m^2",
+       "role": "given",
+       "quote": "0.020 m²"
+      },
+      {
+       "id": "H",
+       "symbol": "H",
+       "value": "0.5",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.50 m"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "E",
+       "symbol": "E",
+       "unit": "J",
+       "role": "find",
+       "quote": "Find the total kinetic energy carried out in ideal draining."
+      }
+     ],
+     "steps": [
+      {
+       "find": "E",
+       "equation": "E=rho*A*g*H^2/2",
+       "law": "energy conservation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "50",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "12.5",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "25",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "100",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "E"
+    },
+    "solution": {
+     "title": "Energy available during efflux",
+     "ask": "Find the total kinetic energy carried out in ideal draining..",
+     "plan": "In ideal efflux, the initial potential energy above the outlet becomes outgoing kinetic energy.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "In ideal efflux, the initial potential energy above the outlet becomes outgoing kinetic energy."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The liquid mass is ρAH and its initial centre of mass is H/2 above the outlet."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "25 J."
+       ]
+      }
+     ],
+     "mistake": "Using H instead of H/2 for the centre-of-mass height doubles the energy.",
+     "remember": "The liquid mass is ρAH and its initial centre of mass is H/2 above the outlet."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "E": {
+      "value": 25.0,
+      "unit": "J",
+      "tex": "25",
+      "part": null,
+      "symbol": "E"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (E)",
+      "message": "'energy conservation' (E=rho*A*g*H^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

@@ -1,0 +1,178 @@
+{
+ "level": "A10",
+ "set": 1,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A10.1",
+   "set": 1,
+   "tag": "A10.1",
+   "item": {
+    "variant": "A10.1",
+    "question": "Two connected vertical vessels, each of area 100 cm², contain water at heights 60 cm and 20 cm above their common bottom. Find gravity’s work during equalization. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².",
+    "options": [
+     "8 J",
+     "4 J",
+     "2 J",
+     "16 J"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Gravity’s work equals the decrease in total liquid potential energy.",
+     "A uniform column of height h has energy ρgAh²/2.",
+     "The final equal height is (h₁ + h₂)/2; subtract final energy from initial energy.",
+     "4 J."
+    ],
+    "distractors": {
+     "1": "This omits the one-half from the column centre-of-mass height.",
+     "3": "This counts only half the actual energy decrease.",
+     "4": "This counts the full height difference for all the transferred liquid."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A10.1",
+     "subject": "physics",
+     "question": "Two connected vertical vessels, each of area 100 cm², contain water at heights 60 cm and 20 cm above their common bottom. Find gravity’s work during equalization. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "100",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "100 cm²"
+      },
+      {
+       "id": "h1",
+       "symbol": "h1",
+       "value": "60",
+       "unit": "cm",
+       "role": "given",
+       "quote": "60 cm"
+      },
+      {
+       "id": "h2",
+       "symbol": "h2",
+       "value": "20",
+       "unit": "cm",
+       "role": "given",
+       "quote": "20 cm"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "J",
+       "role": "find",
+       "quote": "Find gravity’s work during equalization."
+      }
+     ],
+     "steps": [
+      {
+       "find": "W",
+       "equation": "W=rho*g*A*(h1-h2)^2/4",
+       "law": "gravitational potential energy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "8",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "4",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "2",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "16",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "W"
+    },
+    "solution": {
+     "title": "Energy released in level equalization",
+     "ask": "Find gravity’s work during equalization..",
+     "plan": "Gravity’s work equals the decrease in total liquid potential energy.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Gravity’s work equals the decrease in total liquid potential energy."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "A uniform column of height h has energy ρgAh²/2.",
+        "The final equal height is (h₁ + h₂)/2; subtract final energy from initial energy."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "4 J."
+       ]
+      }
+     ],
+     "mistake": "This omits the one-half from the column centre-of-mass height.",
+     "remember": "A uniform column of height h has energy ρgAh²/2."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 4.0,
+      "unit": "J",
+      "tex": "4",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (W)",
+      "message": "'gravitational potential energy' (W=rho*g*A*(h1-h2)^2/4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

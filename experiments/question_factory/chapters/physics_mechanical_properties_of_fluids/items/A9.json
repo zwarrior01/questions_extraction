@@ -1,0 +1,434 @@
+{
+ "level": "A9",
+ "set": 1,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A9.1",
+   "set": 1,
+   "tag": "A9.1",
+   "item": {
+    "variant": "A9.1",
+    "question": "A tank accelerates horizontally with acceleration 10 m s⁻². Find the angle of its liquid free surface with the horizontal. Take g = 10 m s⁻².",
+    "options": [
+     "π/2 rad",
+     "π/4 rad",
+     "π/8 rad",
+     "3π/4 rad"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The free surface is perpendicular to the effective gravity vector in the tank frame.",
+     "Its slope magnitude is a/g, hence tan θ = a/g.",
+     "π/4 rad."
+    ],
+    "distractors": {
+     "1": "This doubles the correct tilt angle.",
+     "3": "This halves the correct tilt angle.",
+     "4": "This confuses the surface inclination with the sum of component angles."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A9.1",
+     "subject": "physics",
+     "question": "A tank accelerates horizontally with acceleration 10 m s⁻². Find the angle of its liquid free surface with the horizontal. Take g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "a",
+       "symbol": "a",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "acceleration 10 m s⁻²"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "theta",
+       "symbol": "theta",
+       "unit": "rad",
+       "role": "find",
+       "quote": "Find the angle of its liquid free surface with the horizontal."
+      }
+     ],
+     "steps": [
+      {
+       "find": "theta",
+       "equation": "theta=atan(a/g)",
+       "law": "effective gravity"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.5707963267948966",
+       "unit": "rad"
+      },
+      {
+       "label": "b",
+       "value": "0.7853981633974483",
+       "unit": "rad"
+      },
+      {
+       "label": "c",
+       "value": "0.39269908169872414",
+       "unit": "rad"
+      },
+      {
+       "label": "d",
+       "value": "2.356194490192345",
+       "unit": "rad"
+      }
+     ],
+     "answer_for_options": "theta"
+    },
+    "solution": {
+     "title": "Horizontally accelerated free surface",
+     "ask": "Find the angle of its liquid free surface with the horizontal..",
+     "plan": "The free surface is perpendicular to the effective gravity vector in the tank frame.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "The free surface is perpendicular to the effective gravity vector in the tank frame."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Its slope magnitude is a/g, hence tan θ = a/g."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "π/4 rad."
+       ]
+      }
+     ],
+     "mistake": "This doubles the correct tilt angle.",
+     "remember": "Its slope magnitude is a/g, hence tan θ = a/g."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "theta": {
+      "value": 0.7853981633974483,
+      "unit": "rad",
+      "tex": "0.785",
+      "part": null,
+      "symbol": "theta"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (theta)",
+      "message": "'effective gravity' (theta=atan(a/g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A9.2",
+   "set": 1,
+   "tag": "A9.2",
+   "item": {
+    "variant": "A9.2",
+    "question": "Water in a cylindrical vessel rotates steadily with the vessel about its vertical axis. The free surface is",
+    "options": [
+     "a plane inclined to the horizontal",
+     "a paraboloid of revolution with its lowest point on the axis",
+     "a cone with its vertex on the axis",
+     "a spherical surface with its centre above the liquid"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The radial pressure gradient supplies centripetal acceleration while the vertical gradient balances gravity.",
+     "Along the free surface, g dz = ω²r dr, so z − zaxis = ω²r²/(2g).",
+     "a paraboloid of revolution with its lowest point on the axis."
+    ],
+    "distractors": {
+     "1": "The centrifugal acceleration varies with radius, so the slope is not constant.",
+     "3": "A cone has a constant radial slope, inconsistent with slope proportional to radius.",
+     "4": "The height is quadratic in radius and is not spherical."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Rotating liquid surface",
+     "ask": "Identify the correct conclusion about rotating liquid surface.",
+     "plan": "The radial pressure gradient supplies centripetal acceleration while the vertical gradient balances gravity.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "The radial pressure gradient supplies centripetal acceleration while the vertical gradient balances gravity."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Along the free surface, g dz = ω²r dr, so z − zaxis = ω²r²/(2g)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "a paraboloid of revolution with its lowest point on the axis."
+       ]
+      }
+     ],
+     "mistake": "The centrifugal acceleration varies with radius, so the slope is not constant.",
+     "remember": "Along the free surface, g dz = ω²r dr, so z − zaxis = ω²r²/(2g)."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A9.3",
+   "set": 1,
+   "tag": "A9.3",
+   "item": {
+    "variant": "A9.3",
+    "question": "A U-tube rotates steadily at 10 rad s⁻¹ about a vertical axis through one limb. The other limb is 20 cm from the axis. Find the liquid-level difference. Take g = 10 m s⁻².",
+    "options": [
+     "40 cm",
+     "5 cm",
+     "80 cm",
+     "20 cm"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Balance the radial centrifugal pressure difference with the vertical hydrostatic head.",
+     "The outer limb is higher by Δh = ω²r²/(2g).",
+     "20 cm."
+    ],
+    "distractors": {
+     "1": "Omitting the factor one half doubles the level difference.",
+     "2": "Using half the stated radius reduces the head by four.",
+     "3": "Using twice the angular speed quadruples the head."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A9.3",
+     "subject": "physics",
+     "question": "A U-tube rotates steadily at 10 rad s⁻¹ about a vertical axis through one limb. The other limb is 20 cm from the axis. Find the liquid-level difference. Take g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "w",
+       "symbol": "w",
+       "value": "10",
+       "unit": "rad s^-1",
+       "role": "given",
+       "quote": "10 rad s⁻¹"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "20",
+       "unit": "cm",
+       "role": "given",
+       "quote": "20 cm"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "cm",
+       "role": "find",
+       "quote": "Find the liquid-level difference."
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "h=w^2*r^2/(2*g)",
+       "law": "rotating hydrostatic equilibrium"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "40",
+       "unit": "cm"
+      },
+      {
+       "label": "b",
+       "value": "5",
+       "unit": "cm"
+      },
+      {
+       "label": "c",
+       "value": "80",
+       "unit": "cm"
+      },
+      {
+       "label": "d",
+       "value": "20",
+       "unit": "cm"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Rotating U-tube level difference",
+     "ask": "Find the liquid-level difference..",
+     "plan": "Balance the radial centrifugal pressure difference with the vertical hydrostatic head.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Balance the radial centrifugal pressure difference with the vertical hydrostatic head."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The outer limb is higher by Δh = ω²r²/(2g)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "20 cm."
+       ]
+      }
+     ],
+     "mistake": "Omitting the factor one half doubles the level difference.",
+     "remember": "The outer limb is higher by Δh = ω²r²/(2g)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 20.0,
+      "unit": "cm",
+      "tex": "20",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'rotating hydrostatic equilibrium' (h=w^2*r^2/(2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A9.4",
+   "set": 1,
+   "tag": "A9.4",
+   "item": {
+    "variant": "A9.4",
+    "question": "A uniform fluid sphere has density ρ, radius R and zero surface pressure. If G is the gravitational constant, its pressure at radius r < R is",
+    "options": [
+     "(2πGρ²/3)(R² − r²)",
+     "(2πGρ²/3)r²",
+     "(2πGρ²/3)(R − r)²",
+     "(4πGρ²/3)(R² − r²)"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Only the mass enclosed within radius r contributes to gravity there.",
+     "g(r) = 4πGρr/3 and dp/dr = −ρg(r).",
+     "Integrating from r to R with p(R) = 0 gives p(r) = (2πGρ²/3)(R² − r²).",
+     "(2πGρ²/3)(R² − r²)."
+    ],
+    "distractors": {
+     "2": "Pressure must decrease toward the surface and vanish there.",
+     "3": "Squaring the depth assumes the wrong radial gravitational field.",
+     "4": "Integrating the radial factor r introduces a factor one half."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Self-gravitating fluid sphere",
+     "ask": "Identify the correct conclusion about self-gravitating fluid sphere.",
+     "plan": "Only the mass enclosed within radius r contributes to gravity there.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Only the mass enclosed within radius r contributes to gravity there."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "g(r) = 4πGρr/3 and dp/dr = −ρg(r).",
+        "Integrating from r to R with p(R) = 0 gives p(r) = (2πGρ²/3)(R² − r²)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "(2πGρ²/3)(R² − r²)."
+       ]
+      }
+     ],
+     "mistake": "Pressure must decrease toward the surface and vanish there.",
+     "remember": "g(r) = 4πGρr/3 and dp/dr = −ρg(r)."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

@@ -558,6 +558,168 @@
    "problems": [],
    "solved": null,
    "round": "codex"
+  },
+  {
+   "variant": "A3.5",
+   "set": 1,
+   "tag": "A3.5",
+   "item": {
+    "variant": "A3.5",
+    "question": "An air bubble reaches the surface of a lake with three times its bottom volume at constant temperature. Atmospheric pressure is 1.0 × 10⁵ Pa and water density is 1000 kg m⁻³. Find the depth. Take g = 10 m s⁻².",
+    "options": [
+     "40 m",
+     "10 m",
+     "20 m",
+     "30 m"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Apply Boyle’s law to the absolute pressures at the bottom and surface.",
+     "The bottom pressure is three times atmospheric pressure.",
+     "Hence ρgh = (3 − 1)pₐ.",
+     "20 m."
+    ],
+    "distractors": {
+     "1": "This uses twice the actual pressure difference.",
+     "2": "Using pₐ as the pressure difference ignores one atmospheric-pressure contribution.",
+     "4": "Using bottom absolute pressure as gauge pressure gives an excessive depth."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A3.5",
+     "subject": "physics",
+     "question": "An air bubble reaches the surface of a lake with three times its bottom volume at constant temperature. Atmospheric pressure is 1.0 × 10⁵ Pa and water density is 1000 kg m⁻³. Find the depth. Take g = 10 m s⁻².",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "k",
+       "symbol": "k",
+       "value": "3",
+       "unit": "",
+       "role": "given",
+       "quote": "three times"
+      },
+      {
+       "id": "p",
+       "symbol": "p",
+       "value": "100000.0",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.0 × 10⁵ Pa"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "m",
+       "role": "find",
+       "quote": "Find the depth."
+      }
+     ],
+     "steps": [
+      {
+       "find": "h",
+       "equation": "p*k=p+rho*g*h",
+       "law": "Boyle law and hydrostatic pressure"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "40",
+       "unit": "m"
+      },
+      {
+       "label": "b",
+       "value": "10",
+       "unit": "m"
+      },
+      {
+       "label": "c",
+       "value": "20",
+       "unit": "m"
+      },
+      {
+       "label": "d",
+       "value": "30",
+       "unit": "m"
+      }
+     ],
+     "answer_for_options": "h"
+    },
+    "solution": {
+     "title": "Isothermal rising bubble",
+     "ask": "Find the depth..",
+     "plan": "Apply Boyle’s law to the absolute pressures at the bottom and surface.",
+     "steps": [
+      {
+       "title": "Set up the physics",
+       "lines": [
+        "Apply Boyle’s law to the absolute pressures at the bottom and surface."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The bottom pressure is three times atmospheric pressure.",
+        "Hence ρgh = (3 − 1)pₐ."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "20 m."
+       ]
+      }
+     ],
+     "mistake": "This uses twice the actual pressure difference.",
+     "remember": "The bottom pressure is three times atmospheric pressure."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 20.0,
+      "unit": "m",
+      "tex": "20",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'Boyle law and hydrostatic pressure' (p*k=p+rho*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

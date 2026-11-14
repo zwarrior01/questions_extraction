@@ -60,3 +60,61 @@ so only changed questions need another owner review. The revised blind solve and
 - Corrected C2.1-s2's 4.8 m distractor explanation: it uses the 2.4 m driving depth as both efflux head and fall height. Swapping the actual two distances leaves the range unchanged.
 - Validation: `./qf.sh check level physics_mechanical_properties_of_fluids C2 --set 2` passes 3 of 3; `./qf.sh finalize physics_mechanical_properties_of_fluids` reports 98 items, 0 fail after shuffling.
 - No unresolved issues for this correction. No git, blind pack, render or export was run.
+
+## Exam-map extension — 2026-11-14
+
+Added 63 exam variants and 63 original set-1 questions. The map now has 6 unchanged models, 26 levels and 112 variants. New levels A4–A11 collect skills that had no suitable existing level; existing levels receive only the next free variant codes. Every addition has `extension: "exam"`; descriptions explicitly say "beyond the textbook passages" when the supplied passages do not teach the extension.
+
+Decisions were made unattended as requested. The chapter-local references were absent initially; the owner’s source mirror was found at `/home/san/projects/qf_refs/physics/physics_mechanical_properties_of_fluids/`. Its CSV extracts and PROFILE.md were brought into the ignored refs directory and read. Original source wording and numerical data were not copied. New ordinary stems are at most 49 words, consistent with the profile.
+
+### New variants and grouping decisions
+
+Near-duplicate labels in the supplied list share a variant when they use the same equation and reasoning. Forward and inverse uses of Archimedes’ principle, iceberg/ice/block exposed fractions, repeated acceleration questions, and repeated connected-vessel energy questions are grouped accordingly. Distinct measurement methods, physical mechanisms and boundary conditions retain separate variants.
+
+| Level | Added variants and examined skills |
+|---|---|
+| A1 | `A1.4` Scalars and vectors; `A1.5` Dimensions of fluid quantities; `A1.6` Pressure-time and viscosity dimensions |
+| A2 | `A2.4` Hydrostatic paradox; `A2.5` Mercury column bottom force |
+| A3 | `A3.5` Isothermal rising bubble |
+| A4 | `A4.1` Equal-mass liquid mixture; `A4.2` Mixture composition |
+| A5 | `A5.1` Apparent weight and partial immersion; `A5.2` Solid relative density from weight loss; `A5.3` Liquid density from weight losses; `A5.4` Equal apparent weights; `A5.5` Internal cavity volume; `A5.6` Wax density with a sinker; `A5.7` Wire extension and buoyancy; `A5.8` Beaker scale reaction; `A5.9` Net force and sinking |
+| A6 | `A6.1` Exposed fraction and body density; `A6.2` Density from two immersion fractions; `A6.3` Additional load for complete immersion; `A6.4` Block edge from added immersion; `A6.5` Hydrometer immersion depths; `A6.6` Flotation in an accelerating lift; `A6.7` Direction of buoyancy; `A6.8` Floating apparent weight; `A6.9` Heating water beneath floating wood; `A6.10` Orientation and displaced volume; `A6.11` Balloon mass release |
+| A7 | `A7.1` Block straddling two liquids; `A7.2` Sphere equally divided by an interface; `A7.3` Interface cylinder mass |
+| A8 | `A8.1` Melting ice in different liquids; `A8.2` Ice containing an air cavity; `A8.3` Ice with a dense inclusion; `A8.4` Stones unloaded from a boat; `A8.5` Coin falls off a floating block |
+| A9 | `A9.1` Horizontally accelerated free surface; `A9.2` Rotating liquid surface; `A9.3` Rotating U-tube level difference; `A9.4` Self-gravitating fluid sphere |
+| A10 | `A10.1` Energy released in level equalization |
+| A11 | `A11.1` Floating-cylinder oscillations |
+| B1 | `B1.4` Hydraulic lift principle |
+| B2 | `B2.4` Ideal-fluid characteristics |
+| B3 | `B3.4` Venturi-meter principle; `B3.5` Atomizer and energy conservation; `B3.6` Siphon cavitation limit; `B3.7` Hydroelectric output power |
+| C1 | `C1.3` Cylindrical tank emptying time; `C1.4` Energy available during efflux |
+| C2 | `C2.4` Jet impact on a mesh |
+| D1 | `D1.4` Balloon deflation dimensions |
+| D2 | `D2.4` Depth from terminal sinking time |
+| D3 | `D3.4` Reynolds criterion and laminar conditions |
+| E1 | `E1.3` Impurities and surface tension; `E1.4` Insects and surface support; `E1.5` Phase viscosity and impurity statements; `E1.6` Oleic-acid monolayer thickness |
+| E2 | `E2.3` Dense object supported by surface tension; `E2.4` Partly immersed drop supported by tension |
+| F1 | `F1.4` Soap bubbles coalescing in vacuum |
+| F3 | `F3.4` Wicks and ploughed soil; `F3.5` Meniscus differential equation |
+
+### Reference decisions and exclusions
+
+`extension_coverage.json` records every decision against the original audit, with source question IDs and the resulting variant. It covers 102 formerly unplaced reference questions. Their mappings were appended to `reference_map` (138 mappings total) and to the new variants’ `refs`. The historical auto/coverage_refs.json was retained as the original audit.
+
+The audit contains 114 unplaced rows: the supplied 111 kinds plus three additional already-corrupted rows. Twelve audit rows are excluded (nine from the supplied list):
+
+- Five bulk-modulus/volume-strain questions: ANC_CH09_005 and JM_CH09_003, 005, 011, 018. Their principal skill belongs to Mechanical Properties of Solids.
+- JM_CH09_019: latent-heat calorimetry belongs to Thermal Properties of Matter.
+- JM_CH09_077 and 089: the required statements are missing.
+- AAK_PHY_P03_CH10_SECA_Q005: the confined-gas comparison has no confinement geometry, volume or temperature; the printed pressure comparison cannot be inferred from the available text. No physical setup was invented to repair it.
+- JM_CH09_004, 064 and 070: unreadable answer-key fragments/corrupted text already outside the supplied list.
+
+The balloon question keeps constant volume explicit so buoyancy is unchanged. Vertical-acceleration flotation uses the same effective gravity in both weight and pressure. Siphon height includes both kinetic head and vapour pressure. Isothermal bubble coalescence conserves gas amount through pV, rather than bubble volume. The deflation-dimensional question supplies an independent inverse-area dependence because dimensional analysis alone cannot fix four exponents from three dimensions. Meniscus curvature is explicitly restricted to small slopes. These are standard exam extensions, marked where they exceed the textbook passages.
+
+### Validation and preservation
+
+Final validation: `./qf.sh check map physics_mechanical_properties_of_fluids` reports **0 problems**, with all 17 subtopics covered and 138 reference mappings. All **23 affected set-1 level checks pass**, including the final editorial revisions. `./qf.sh figures physics_mechanical_properties_of_fluids` reports **0 questions wait for a drawing**. `./qf.sh finalize physics_mechanical_properties_of_fluids` reports **161 items; 0 fail after shuffling**. There are 35 new numerical questions, 17 conceptual questions, 7 assertion–reason questions, 3 statement questions and 1 matching question. Numerical keys were computed with the repository wordless solver, including exact-radical/π choices represented numerically in plans. Each question has a worked solution and three distractor explanations. The existing assertion–reason wording convention (“A and R are true; …”) is retained because the previously documented factory ban rejects “Both … and …” in options.
+
+All original model, level and variant records and every earlier draft item were compared with an initial snapshot and are unchanged. All **98 earlier bank records**, including option orders, checks and any stored blind results, are identical to the initial snapshot. Existing set-2 drafts, exports and blind materials are unchanged. No new question requires an unavailable drawing: all are complete in words and use no diagram-dependent data. No git, blind pack, render or export was run. Independent blind solving and subsequent review remain for the program’s later workflow.
+
+No unresolved writing concerns or new factory issues remain for this extension. Only the requested new variants receive set-1 questions; the earlier set-2 drafts are preserved rather than expanded.
