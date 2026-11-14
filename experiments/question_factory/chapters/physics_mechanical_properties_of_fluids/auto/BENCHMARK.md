@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-98 generated questions judged side by side with real ones of the same kind (Gemini).
+161 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 2.85; 1: 6, 2: 16, 3: 63, 4: 13
-- difficulty against the real ones: similar 46, easier 29, harder 23
-- exam fit: NEET 52, school only 17, JEE Main 17, none 7, JEE Advanced 5
+- realism (1-5): average 3.06; 1: 6, 2: 19, 3: 98, 4: 35, 5: 3
+- difficulty against the real ones: similar 80, easier 48, harder 33
+- exam fit: NEET 94, JEE Main 28, school only 23, JEE Advanced 9, none 7
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,9 +14,10 @@
 
 ## Most common tells
 
-- states many assumptions real papers leave implicit (24)
-- unusually long stem (8)
-- options not in exam style (4)
+- states many assumptions real papers leave implicit (28)
+- unusually long stem (9)
+- options not in exam style (8)
+- imperative phrasing ('find the...') typical of textbook exercises (2)
 - unusual terminology ('simple bernoulli equation') (1)
 - states pedantic conditions real papers leave implicit ('with no leaks') (1)
 - reads like a textbook conceptual check (1)
@@ -28,7 +29,6 @@
 - uses engineering terminology ('static pressure') rather than ncert's standard 'pressure' (1)
 - coordinates are stated explicitly in the stem instead of being read from the graph (1)
 - states many assumptions real papers leave implicit ('neglect viscosity, contraction and motion of the free surface') (1)
-- uses fluid engineering terminology ('sharp-edged outlet', 'contraction') absent from neet/jee (1)
 
 ## Lowest realism
 
