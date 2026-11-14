@@ -34,3 +34,7 @@
 - **Percent output scaling in the wordless solver:** a dimensionless efficiency find declared with unit `%` was returned as value `0.3` with unit `%`, although the physical efficiency is 30%. The checker accepted the matching `0.3 %` option. The solver's answer-unit conversion in `experiments/wordless/wsp/solve.py` skips dimensionless scaled units. Fixed E3.1 by posing and answering the efficiency as the dimensionless fraction `0.3`, with a matching unitless equation plan and distractors. No solver or factory files were changed. Percentage *givens* in F3.1/F3.2 convert correctly.
 - **Fraction-option detection gap:** the factory's numeric-options regex does not classify options such as `1/2` or `1/3` as numbers. Supplied equation plans anyway for A2.2 and F2.3, so their keys are checked rather than relying on that detection gap.
 - Environment has `python3`, not `python`; factory commands use qf.sh and its supplied virtual environment.
+
+## Blind-disagreement review
+
+- Reviewed B2.2, E1.1, E1.2 and E2.1; their keyed answers are correct. Recorded the calculations and graph ordering in `auto/disputes.json`. No draft changes were needed.
