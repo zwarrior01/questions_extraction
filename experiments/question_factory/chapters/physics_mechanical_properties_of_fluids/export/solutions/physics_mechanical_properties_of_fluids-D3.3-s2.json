@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Wind tunnel similarity",
+  "title": "Reynolds-number comparison",
   "chip": "Physics · Mechanical Properties of Fluids · Streamline Flow",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,64 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A full-size underwater probe and a geometrically similar model are tested in the same liquid at unchanged density and viscosity. The model is one-eighth as long as the probe. Suppose a flow transition occurs at the same Reynolds number Re = ρvL/η. How does the full-size probe’s transition speed compare with the model’s?"
+   "A liquid of density ρ and viscosity η has critical speed v in a pipe of diameter d. For a liquid of density 2ρ and viscosity 3η in a pipe of diameter 3d, the critical speed is"
   ],
   "options": [
    {
-    "text": "It is one-sixty-fourth of the model’s speed",
-    "why_wrong": "Reynolds number is linear in length, not proportional to length squared."
+    "text": "v",
+    "why_wrong": "The viscosity and diameter factors cancel, but the doubled density still matters."
    },
    {
-    "text": "It equals the model’s speed",
-    "why_wrong": "Equal speeds with unequal lengths would give unequal Reynolds numbers."
+    "text": "v/2"
    },
    {
-    "text": "It is one-eighth of the model’s speed"
+    "text": "2v",
+    "why_wrong": "This inverts the required critical-speed ratio."
    },
    {
-    "text": "It is eight times the model’s speed",
-    "why_wrong": "This assigns the higher critical speed to the larger rather than the smaller object."
+    "text": "9v/2",
+    "why_wrong": "This treats pipe diameter as directly proportional to critical speed."
    }
   ],
-  "answer": 3
+  "answer": 2
  },
- "ask": "Compare transition speeds at equal Reynolds number.",
+ "ask": "Compare the critical speeds for the two pipe flows.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Write the dependence",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+       "Critical speed is proportional to η/(ρd)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Form the ratio",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
-       "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed."
+       "The speed ratio is 3/(2 × 3)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Conclude",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "It is one-eighth of the model’s speed"
+       "The critical speed is v/2."
       ]
      }
     }
@@ -77,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length.",
- "mistake": "This assigns the higher critical speed to the larger rather than the smaller object.",
- "remember": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length.",
+ "plan": "Keep the critical Reynolds number fixed while changing density, viscosity and diameter.",
+ "mistake": "This inverts the required critical-speed ratio.",
+ "remember": "Larger pipe diameter and greater density both reduce critical speed.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-D3.3-s2",
   "variant": "D3.3",

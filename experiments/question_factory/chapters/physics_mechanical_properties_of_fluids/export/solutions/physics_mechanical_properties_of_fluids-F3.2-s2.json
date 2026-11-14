@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Compressed gas over reservoir",
+  "title": "Capillary rise above compressed air",
   "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,78 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?"
+   "A sealed water vessel feeds a vertical capillary open to the atmosphere. Its trapped air is compressed isothermally from 1001 cm³ at atmospheric pressure to 1000 cm³. Find the capillary rise above the final water level. (Pₐ = 10⁵ Pa, r = 0.20 mm, T = 0.040 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)"
   ],
   "options": [
    {
-    "text": "0.663 m",
-    "why_wrong": "Two pressure contributions do not justify doubling their sum."
+    "text": "3.0 cm",
+    "why_wrong": "This subtracts the gas overpressure from the capillary contribution."
    },
    {
-    "text": "0.296 m",
-    "why_wrong": "The concave meniscus adds to the gas-pressure rise rather than opposing it."
+    "text": "5.0 cm"
    },
    {
-    "text": "0.332 m"
+    "text": "1.0 cm",
+    "why_wrong": "This ignores the pressure difference across the meniscus."
    },
    {
-    "text": "0.323 m",
-    "why_wrong": "Applying an extra gas-volume factor to the height counts the isothermal compression twice."
+    "text": "4.0 cm",
+    "why_wrong": "This ignores the trapped-air compression."
    }
   ],
-  "answer": 3
+  "answer": 2
  },
- "ask": "Find the rise after isothermal compression of the chamber gas.",
+ "ask": "Find the rise above the reservoir surface.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Find the gas pressure",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction."
+       "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Find the capillary pressure",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Boyle’s law gives the final absolute chamber-gas pressure pg.",
-       "Liquid just below the meniscus is at pa − 2T cos θ/r.",
-       "The pressure difference between chamber liquid and meniscus is ρgh."
+       "For zero contact angle, 2T/r = 400 Pa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Evaluate the intermediate quantities",
+   "title": "Balance the liquid column",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "pg = 98500 Pa"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Result",
-   "blocks": [
-    {
-     "tool": "text",
-     "data": {
-      "lines": [
-       "0.332 m"
+       "ρgh = 100 + 400 = 500 Pa; the rise is 5.0 cm."
       ]
      }
     }
@@ -91,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction.",
- "mistake": "The concave meniscus adds to the gas-pressure rise rather than opposing it.",
- "remember": "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction.",
+ "plan": "Use Boyle’s law and add the gas overpressure to the capillary pressure.",
+ "mistake": "This ignores the pressure difference across the meniscus.",
+ "remember": "Gas overpressure and wetting capillarity both raise the liquid in the open tube.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-F3.2-s2",
   "variant": "F3.2",

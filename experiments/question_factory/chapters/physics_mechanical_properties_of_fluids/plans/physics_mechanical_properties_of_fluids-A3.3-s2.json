@@ -2,101 +2,123 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-A3.3-s2",
  "subject": "physics",
- "question": "An open U-gauge of uniform bore contains mercury of density 13600 kg m⁻³. Initially its two interfaces are level beneath 15 cm of brine (1200 kg m⁻³) on the left and 20 cm of oil (900 kg m⁻³) on the right. Further additions occupy lengths 5.0 cm of brine and 12 cm of oil in their respective arms. The added liquids stay in their own arms. What final vertical separation develops between the mercury interfaces?",
+ "question": "A uniform U-tube of area 2.0 cm² contains mercury beneath water and oil columns of heights 13.6 cm and 17 cm. Water (40.8 cm³) and oil (17 cm³) are added to their respective arms. Find the final mercury-level difference. (Relative densities: mercury 13.6, oil 0.80.)",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "rm",
-   "symbol": "rm",
+   "id": "A",
+   "symbol": "A",
+   "value": "2.0",
+   "unit": "cm^2",
    "role": "given",
-   "value": "13600",
-   "unit": "kg m^-3",
-   "quote": "13600 kg m⁻³"
+   "quote": "2.0 cm²"
   },
   {
-   "id": "rb",
-   "symbol": "rb",
-   "role": "given",
-   "value": "1200",
-   "unit": "kg m^-3",
-   "quote": "1200 kg m⁻³"
-  },
-  {
-   "id": "ro",
-   "symbol": "ro",
-   "role": "given",
-   "value": "900",
-   "unit": "kg m^-3",
-   "quote": "900 kg m⁻³"
-  },
-  {
-   "id": "hb",
-   "symbol": "hb",
-   "role": "given",
-   "value": "15",
+   "id": "hw",
+   "symbol": "hw",
+   "value": "13.6",
    "unit": "cm",
-   "quote": "15 cm"
+   "role": "given",
+   "quote": "13.6 cm"
   },
   {
    "id": "ho",
    "symbol": "ho",
-   "role": "given",
-   "value": "20",
+   "value": "17",
    "unit": "cm",
-   "quote": "20 cm"
+   "role": "given",
+   "quote": "17 cm"
   },
   {
-   "id": "ab",
-   "symbol": "ab",
+   "id": "Vw",
+   "symbol": "Vw",
+   "value": "40.8",
+   "unit": "cm^3",
    "role": "given",
-   "value": "5.0",
-   "unit": "cm",
-   "quote": "5.0 cm"
+   "quote": "40.8 cm³"
   },
   {
-   "id": "ao",
-   "symbol": "ao",
+   "id": "Vo",
+   "symbol": "Vo",
+   "value": "17",
+   "unit": "cm^3",
    "role": "given",
-   "value": "12",
-   "unit": "cm",
-   "quote": "12 cm"
+   "quote": "17 cm³"
+  },
+  {
+   "id": "sm",
+   "symbol": "sm",
+   "value": "13.6",
+   "unit": "",
+   "role": "given",
+   "quote": "mercury 13.6"
+  },
+  {
+   "id": "so",
+   "symbol": "so",
+   "value": "0.80",
+   "unit": "",
+   "role": "given",
+   "quote": "oil 0.80"
+  },
+  {
+   "id": "Hw",
+   "symbol": "Hw",
+   "unit": "m",
+   "role": "intermediate"
+  },
+  {
+   "id": "Ho",
+   "symbol": "Ho",
+   "unit": "m",
+   "role": "intermediate"
   },
   {
    "id": "d",
    "symbol": "d",
+   "unit": "cm",
    "role": "find",
-   "unit": "m",
-   "quote": "final vertical separation"
+   "quote": "final mercury-level difference"
   }
  ],
  "steps": [
   {
+   "find": "Hw",
+   "equation": "Hw=hw+Vw/A",
+   "law": "volume conservation"
+  },
+  {
+   "find": "Ho",
+   "equation": "Ho=ho+Vo/A",
+   "law": "volume conservation"
+  },
+  {
    "find": "d",
-   "equation": "rm*d=ro*(ho+ao)-rb*(hb+ab)",
-   "law": "hydrostatics"
+   "equation": "sm*d=Hw-so*Ho",
+   "law": "hydrostatic balance"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "0.0124",
-   "unit": "m"
+   "value": "1.5",
+   "unit": "cm"
   },
   {
    "label": "b",
-   "value": "0.00353",
-   "unit": "m"
+   "value": "0.50",
+   "unit": "cm"
   },
   {
    "label": "c",
-   "value": "0.00794",
-   "unit": "m"
+   "value": "2.0",
+   "unit": "cm"
   },
   {
    "label": "d",
-   "value": "0.00378",
-   "unit": "m"
+   "value": "1.0",
+   "unit": "cm"
   }
  ],
  "answer_for_options": "d"

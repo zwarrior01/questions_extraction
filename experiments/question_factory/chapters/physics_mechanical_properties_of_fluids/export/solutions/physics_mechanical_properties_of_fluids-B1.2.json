@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Displacement and work",
+  "title": "Work delivered by a hydraulic press",
   "chip": "Physics · Mechanical Properties of Fluids · Hydraulic Machines",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression."
+   "The piston radii of an ideal hydraulic press are 1.0 cm and 4.0 cm. A force of 100 N acts on the smaller piston while the larger piston rises by 5.0 cm. The work done on the load is"
   ],
   "options": [
    {
-    "text": "2000 J",
-    "why_wrong": "Treating centimetres as metres overestimates the work one hundredfold."
+    "text": "160 J",
+    "why_wrong": "No extra factor of two enters the work done against a constant load."
    },
    {
-    "text": "0.8 J",
-    "why_wrong": "Reducing the input work by the area ratio counts the displacement reduction without the force gain."
+    "text": "80 J"
    },
    {
-    "text": "20 J"
+    "text": "20 J",
+    "why_wrong": "This uses the radius ratio as the force multiplication factor."
    },
    {
-    "text": "500 J",
-    "why_wrong": "Multiplying the amplified force by the input stroke ignores the smaller output stroke."
+    "text": "5.0 J",
+    "why_wrong": "This multiplies the input force by the output displacement."
    }
   ],
-  "answer": 3
+  "answer": 2
  },
- "ask": "Find the useful work delivered by the output piston.",
+ "ask": "Find the work done while the load rises.",
  "steps": [
   {
-   "title": "Identify the physical model",
+   "title": "Find the load",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Use Pascal’s law for force and volume conservation for displacement."
+       "The area ratio is 16, so the load is 1600 N."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Check the displacements",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The force gain is offset by a smaller output displacement.",
-       "Multiply the output force by its rise; ideal input and output work agree.",
-       "Output force = 2000 N; Output rise = 0.01 m."
+       "Volume conservation gives small-piston travel x = 16h = 0.80 m."
       ]
      }
     }
    ]
   },
   {
-   "title": "Conclude",
+   "title": "Find the work",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The requested result is 20 J."
+       "W = 1600 × 0.050 = 80 J, equal to the input work 100 × 0.80."
       ]
      }
     }
@@ -78,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Use Pascal’s law for force and volume conservation for displacement.",
- "mistake": "Multiplying the amplified force by the input stroke ignores the smaller output stroke.",
- "remember": "Use Pascal’s law for force and volume conservation for displacement.",
+ "plan": "Use the area ratio to find the load and then multiply by its rise.",
+ "mistake": "This multiplies the input force by the output displacement.",
+ "remember": "A hydraulic press multiplies force by reducing displacement in the same ratio.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-B1.2",
   "variant": "B1.2",

@@ -2,32 +2,62 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-A1.3",
  "subject": "physics",
- "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
+ "question": "A light cylindrical vessel of radius 10 cm contains water to a depth of 20 cm. It rests on four circular feet, each of radius 0.50 cm. Find the average pressure on the floor. (ρwater = 1000 kg m⁻³, g = 10 m s⁻².)",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "F",
-   "symbol": "F",
-   "value": "180",
-   "unit": "N",
+   "id": "R",
+   "symbol": "R",
+   "value": "10",
+   "unit": "cm",
    "role": "given",
-   "quote": "180 N"
+   "quote": "10 cm"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "value": "20",
+   "unit": "cm",
+   "role": "given",
+   "quote": "20 cm"
   },
   {
    "id": "n",
    "symbol": "n",
-   "value": "3",
+   "value": "4",
    "unit": "",
    "role": "given",
-   "quote": "3 circular pads"
+   "quote": "four circular feet"
   },
   {
    "id": "r",
    "symbol": "r",
-   "value": "1.5",
+   "value": "0.50",
    "unit": "cm",
    "role": "given",
-   "quote": "1.5 cm"
+   "quote": "0.50 cm"
+  },
+  {
+   "id": "rho",
+   "symbol": "rho",
+   "value": "1000",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "1000 kg m⁻³"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "W",
+   "symbol": "W",
+   "unit": "N",
+   "role": "intermediate"
   },
   {
    "id": "A",
@@ -36,8 +66,8 @@
    "role": "intermediate"
   },
   {
-   "id": "P",
-   "symbol": "P",
+   "id": "p",
+   "symbol": "p",
    "unit": "Pa",
    "role": "find",
    "quote": "average pressure"
@@ -45,13 +75,18 @@
  ],
  "steps": [
   {
-   "find": "A",
-   "equation": "A=n*pi*r^2",
-   "law": "total circular area"
+   "find": "W",
+   "equation": "W=rho*pi*R^2*h*g",
+   "law": "weight"
   },
   {
-   "find": "P",
-   "equation": "F=P*A",
+   "find": "A",
+   "equation": "A=n*pi*r^2",
+   "law": "area of circle"
+  },
+  {
+   "find": "p",
+   "equation": "p=W/A",
    "law": "pressure"
   }
  ],
@@ -59,24 +94,24 @@
  "options": [
   {
    "label": "a",
-   "value": "8.49e4",
+   "value": "2e3",
    "unit": "Pa"
   },
   {
    "label": "b",
-   "value": "2.12e4",
+   "value": "5e4",
    "unit": "Pa"
   },
   {
    "label": "c",
-   "value": "2.55e5",
+   "value": "8e5",
    "unit": "Pa"
   },
   {
    "label": "d",
-   "value": "2.83e4",
+   "value": "2e5",
    "unit": "Pa"
   }
  ],
- "answer_for_options": "P"
+ "answer_for_options": "p"
 }

@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Applicability and pressure reference",
+  "title": "Gauge pressure in an efflux calculation",
   "chip": "Physics · Mechanical Properties of Fluids · Bernoulli’s Equation and Energy Conservation",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Assertion (A): In a Bernoulli calculation between two stations, one may use an inlet pressure relative to 100 kPa and an outlet pressure relative to 95 kPa without any correction. Reason (R): Changing pressure from absolute to gauge form subtracts the chosen reference pressure."
+   "Assertion (A): In calculating efflux speed from an open tank, the pressures at the free surface and the outlet may both be taken as zero. Reason (R): A common atmospheric pressure cancels from Bernoulli’s equation."
   ],
   "options": [
    {
-    "text": "Both A and R are true and R is the correct explanation of A",
-    "why_wrong": "Different references do not cancel between the stations."
+    "text": "Both A and R are true and R is the correct explanation of A"
    },
    {
     "text": "Both A and R are true but R is not the correct explanation of A",
-    "why_wrong": "The assertion is false because the two pressure zeros differ."
+    "why_wrong": "The common-pressure cancellation directly explains why both pressures can be set to zero."
    },
    {
     "text": "A is true but R is false",
-    "why_wrong": "Subtracting a reference is precisely how gauge pressure is defined."
+    "why_wrong": "The same atmospheric pressure does cancel from the two sides."
    },
    {
-    "text": "A is false but R is true"
+    "text": "A is false but R is true",
+    "why_wrong": "Taking a common pressure zero is valid for these two points."
    }
   ],
-  "answer": 4
+  "answer": 1
  },
- "ask": "Judge whether pressures with different gauge references can be used together.",
+ "ask": "Judge the assertion and its reason.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Identify the pressures",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Check that both pressures use the same zero before using Bernoulli’s equation."
+       "At the free surface and the freely emerging jet, absolute pressure equals atmospheric pressure."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Choose a common zero",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Different pressure zeros subtract different constants at the two stations.",
-       "Their difference therefore changes by 5 kPa unless the references are reconciled.",
-       "The assertion is false; the reason correctly defines the reference subtraction."
+       "Subtracting the same Pₐ at both points gives zero gauge pressures without changing Bernoulli’s equation."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Judge the statements",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "A is false but R is true"
+       "Both A and R are true and R is the correct explanation of A."
       ]
      }
     }
@@ -78,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Check that both pressures use the same zero before using Bernoulli’s equation.",
- "mistake": "Different references do not cancel between the stations.",
- "remember": "Check that both pressures use the same zero before using Bernoulli’s equation.",
+ "plan": "Check whether both points have the same atmospheric pressure reference.",
+ "mistake": "The common-pressure cancellation directly explains why both pressures can be set to zero.",
+ "remember": "Use the same reference pressure at every point in Bernoulli’s equation.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-B3.2-s2",
   "variant": "B3.2",

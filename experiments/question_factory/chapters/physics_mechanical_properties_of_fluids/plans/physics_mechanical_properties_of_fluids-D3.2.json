@@ -2,48 +2,56 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-D3.2",
  "subject": "physics",
- "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+ "question": "Two horizontal capillaries of lengths 20 cm and 40 cm and radii 1.0 mm and 2.0 mm are connected in series. A liquid of viscosity 0.10 Pa s flows steadily with mean speed 0.10 m s⁻¹ in the narrower tube. The total pressure drop is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "rho",
-   "symbol": "rho",
-   "value": "900",
-   "unit": "kg m^-3",
+   "id": "L1",
+   "symbol": "L1",
+   "value": "20",
+   "unit": "cm",
    "role": "given",
-   "quote": "900 kg m⁻³"
+   "quote": "20 cm"
   },
   {
-   "id": "eta",
-   "symbol": "eta",
-   "value": "0.2",
-   "unit": "Pa s",
+   "id": "L2",
+   "symbol": "L2",
+   "value": "40",
+   "unit": "cm",
    "role": "given",
-   "quote": "0.20 Pa s"
+   "quote": "40 cm"
   },
   {
-   "id": "L",
-   "symbol": "L",
-   "value": "0.5",
-   "unit": "m",
-   "role": "given",
-   "quote": "0.50 m"
-  },
-  {
-   "id": "r",
-   "symbol": "r",
-   "value": "1",
+   "id": "r1",
+   "symbol": "r1",
+   "value": "1.0",
    "unit": "mm",
    "role": "given",
    "quote": "1.0 mm"
   },
   {
-   "id": "mdot",
-   "symbol": "mdot",
-   "value": "0.09",
-   "unit": "g s^-1",
+   "id": "r2",
+   "symbol": "r2",
+   "value": "2.0",
+   "unit": "mm",
    "role": "given",
-   "quote": "0.090 g s⁻¹"
+   "quote": "2.0 mm"
+  },
+  {
+   "id": "eta",
+   "symbol": "eta",
+   "value": "0.10",
+   "unit": "Pa s",
+   "role": "given",
+   "quote": "0.10 Pa s"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "value": "0.10",
+   "unit": "m s^-1",
+   "role": "given",
+   "quote": "0.10 m s⁻¹"
   },
   {
    "id": "Q",
@@ -52,45 +60,67 @@
    "role": "intermediate"
   },
   {
+   "id": "p1",
+   "symbol": "p1",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
+   "id": "p2",
+   "symbol": "p2",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
    "id": "dp",
    "symbol": "dp",
    "unit": "Pa",
    "role": "find",
-   "quote": "pressure drop ΔP"
+   "quote": "total pressure drop"
   }
  ],
  "steps": [
   {
    "find": "Q",
-   "equation": "Q=mdot/rho",
-   "law": "mass to volume flow"
+   "equation": "Q=pi*r1^2*v",
+   "law": "continuity"
+  },
+  {
+   "find": "p1",
+   "equation": "p1=8*eta*L1*Q/(pi*r1^4)",
+   "law": "Poiseuille law"
+  },
+  {
+   "find": "p2",
+   "equation": "p2=8*eta*L2*Q/(pi*r2^4)",
+   "law": "Poiseuille law"
   },
   {
    "find": "dp",
-   "equation": "dp=8*eta*L*Q/(pi*r^4)",
-   "law": "supplied Poiseuille law"
+   "equation": "dp=p1+p2",
+   "law": "pressure drops in series"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "1590",
+   "value": "32000",
    "unit": "Pa"
   },
   {
    "label": "b",
-   "value": "3180",
+   "value": "24000",
    "unit": "Pa"
   },
   {
    "label": "c",
-   "value": "2.29e7",
+   "value": "18000",
    "unit": "Pa"
   },
   {
    "label": "d",
-   "value": "2.55e4",
+   "value": "16000",
    "unit": "Pa"
   }
  ],

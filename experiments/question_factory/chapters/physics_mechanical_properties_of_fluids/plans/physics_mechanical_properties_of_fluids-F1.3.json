@@ -2,32 +2,40 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-F1.3",
  "subject": "physics",
- "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+ "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
  "unit_mode": "si",
  "quantities": [
   {
    "id": "r",
    "symbol": "r",
-   "value": "1",
+   "value": "0.020",
    "unit": "mm",
    "role": "given",
-   "quote": "1.0 mm"
+   "quote": "0.020 mm"
   },
   {
    "id": "h",
    "symbol": "h",
-   "value": "2",
-   "unit": "m",
+   "value": "50",
+   "unit": "cm",
    "role": "given",
-   "quote": "2.0 m"
+   "quote": "50 cm"
   },
   {
    "id": "Pa",
    "symbol": "Pa",
-   "value": "100",
-   "unit": "kPa",
+   "value": "1e5",
+   "unit": "Pa",
    "role": "given",
-   "quote": "100 kPa"
+   "quote": "10⁵ Pa"
+  },
+  {
+   "id": "T",
+   "symbol": "T",
+   "value": "0.050",
+   "unit": "N m^-1",
+   "role": "given",
+   "quote": "0.050 N m⁻¹"
   },
   {
    "id": "rho",
@@ -38,14 +46,6 @@
    "quote": "1000 kg m⁻³"
   },
   {
-   "id": "T",
-   "symbol": "T",
-   "value": "0.072",
-   "unit": "N m^-1",
-   "role": "given",
-   "quote": "0.072 N m⁻¹"
-  },
-  {
    "id": "g",
    "symbol": "g",
    "value": "10",
@@ -54,40 +54,51 @@
    "quote": "g = 10 m s⁻²"
   },
   {
+   "id": "dp",
+   "symbol": "dp",
+   "unit": "Pa",
+   "role": "intermediate"
+  },
+  {
    "id": "P",
    "symbol": "P",
    "unit": "Pa",
    "role": "find",
-   "quote": "absolute air pressure"
+   "quote": "absolute pressure"
   }
  ],
  "steps": [
   {
+   "find": "dp",
+   "equation": "dp=2*T/r",
+   "law": "Laplace pressure"
+  },
+  {
    "find": "P",
-   "equation": "P=Pa+rho*g*h+2*T/r",
-   "law": "hydrostatic plus Laplace pressure"
+   "equation": "P=Pa+rho*g*h+dp",
+   "law": "hydrostatics"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "2.01e4",
+   "value": "1.00e4",
    "unit": "Pa"
   },
   {
    "label": "b",
-   "value": "1.34e5",
+   "value": "1.05e5",
    "unit": "Pa"
   },
   {
    "label": "c",
-   "value": "1.00e5",
+   "value": "1.10e5",
    "unit": "Pa"
   },
   {
    "label": "d",
-   "value": "1.20e5",
+   "value": "1.15e5",
    "unit": "Pa"
   }
  ],

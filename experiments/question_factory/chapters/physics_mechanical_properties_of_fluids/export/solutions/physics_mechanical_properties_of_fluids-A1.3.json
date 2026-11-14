@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Pressure and area",
+  "title": "Pressure beneath a water vessel",
   "chip": "Physics · Mechanical Properties of Fluids · Fluid Pressure and Density",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?"
+   "A light cylindrical vessel of radius 10 cm contains water to a depth of 20 cm. It rests on four circular feet, each of radius 0.50 cm. Find the average pressure on the floor. (ρwater = 1000 kg m⁻³, g = 10 m s⁻².)"
   ],
   "options": [
    {
-    "text": "8.49 × 10⁴ Pa"
+    "text": "2.0 × 10³ Pa",
+    "why_wrong": "This uses the vessel’s base area instead of the feet’s contact area."
    },
    {
-    "text": "2.12 × 10⁴ Pa",
-    "why_wrong": "Using diameter as radius quadruples the assumed contact area."
+    "text": "5.0 × 10⁴ Pa",
+    "why_wrong": "This divides the load among the feet twice."
    },
    {
-    "text": "2.55 × 10⁵ Pa",
-    "why_wrong": "Applying the whole load to one pad’s area neglects the other two contacts."
+    "text": "8.0 × 10⁵ Pa",
+    "why_wrong": "This assigns the entire load to just one foot."
    },
    {
-    "text": "2.83 × 10⁴ Pa",
-    "why_wrong": "Using one pad’s share of the load with the total area counts load sharing twice."
+    "text": "2.0 × 10⁵ Pa"
    }
   ],
-  "answer": 1
+  "answer": 4
  },
- "ask": "Find the average contact pressure.",
+ "ask": "Find the mean pressure over the four feet.",
  "steps": [
   {
-   "title": "Identify the physical model",
+   "title": "Find the load",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Sum the contact areas before applying pressure = normal force/area."
+       "The light vessel contributes negligible weight: W = ρπR²hg."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Use all four contacts",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The total area is A = 3πr²; the stated radius must be used rather than its diameter.",
-       "The normal load is divided by this total area.",
-       "Total contact area = 0.00212058 m²."
+       "A = 4πr², so p = ρghR²/(4r²)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Conclude",
+   "title": "Evaluate",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The requested result is 8.49 × 10⁴ Pa."
+       "The radius ratio is 20 and π cancels: p = 2.0 × 10⁵ Pa."
       ]
      }
     }
@@ -78,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 1
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Sum the contact areas before applying pressure = normal force/area.",
- "mistake": "Applying the whole load to one pad’s area neglects the other two contacts.",
- "remember": "Sum the contact areas before applying pressure = normal force/area.",
+ "plan": "Divide the water’s weight by the combined contact area.",
+ "mistake": "This divides the load among the feet twice.",
+ "remember": "The supporting surface carries the full weight through the actual contact area.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-A1.3",
   "variant": "A1.3",

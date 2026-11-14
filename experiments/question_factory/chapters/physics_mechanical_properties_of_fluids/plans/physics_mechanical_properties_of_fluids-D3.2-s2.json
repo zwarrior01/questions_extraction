@@ -2,95 +2,111 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-D3.2-s2",
  "subject": "physics",
- "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+ "question": "Two horizontal capillaries (radii 0.50 mm, 1.0 mm; lengths 25 cm, 50 cm) are connected in parallel. Their combined flow enters through a tube of radius 1.5 mm at mean speed 1.0 cm s⁻¹. For liquid viscosity 0.20 Pa s, the pressure drop across either capillary is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "rho",
-   "symbol": "rho",
+   "id": "r1",
+   "symbol": "r1",
+   "value": "0.50",
+   "unit": "mm",
    "role": "given",
-   "value": "1200",
-   "unit": "kg m^-3",
-   "quote": "1200 kg m⁻³"
+   "quote": "0.50 mm"
+  },
+  {
+   "id": "r2",
+   "symbol": "r2",
+   "value": "1.0",
+   "unit": "mm",
+   "role": "given",
+   "quote": "1.0 mm"
+  },
+  {
+   "id": "L1",
+   "symbol": "L1",
+   "value": "25",
+   "unit": "cm",
+   "role": "given",
+   "quote": "25 cm"
+  },
+  {
+   "id": "L2",
+   "symbol": "L2",
+   "value": "50",
+   "unit": "cm",
+   "role": "given",
+   "quote": "50 cm"
+  },
+  {
+   "id": "R",
+   "symbol": "R",
+   "value": "1.5",
+   "unit": "mm",
+   "role": "given",
+   "quote": "1.5 mm"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "value": "1.0",
+   "unit": "cm s^-1",
+   "role": "given",
+   "quote": "1.0 cm s⁻¹"
   },
   {
    "id": "eta",
    "symbol": "eta",
-   "role": "given",
-   "value": "0.15",
+   "value": "0.20",
    "unit": "Pa s",
-   "quote": "0.15 Pa s"
-  },
-  {
-   "id": "r",
-   "symbol": "r",
    "role": "given",
-   "value": "0.60",
-   "unit": "mm",
-   "quote": "0.60 mm"
-  },
-  {
-   "id": "L",
-   "symbol": "L",
-   "role": "given",
-   "value": "0.30",
-   "unit": "m",
-   "quote": "0.30 m"
-  },
-  {
-   "id": "mdot",
-   "symbol": "mdot",
-   "role": "given",
-   "value": "0.024",
-   "unit": "g s^-1",
-   "quote": "0.024 g s⁻¹"
+   "quote": "0.20 Pa s"
   },
   {
    "id": "Q",
    "symbol": "Q",
-   "role": "intermediate",
-   "unit": "m^3 s^-1"
+   "unit": "m^3 s^-1",
+   "role": "intermediate"
   },
   {
    "id": "dp",
    "symbol": "dp",
-   "role": "find",
    "unit": "Pa",
-   "quote": "What pressure difference"
+   "role": "find",
+   "quote": "pressure drop across either capillary"
   }
  ],
  "steps": [
   {
    "find": "Q",
-   "equation": "Q=mdot/rho",
-   "law": "mass flow rate"
+   "equation": "Q=pi*R^2*v",
+   "law": "volume flow rate"
   },
   {
    "find": "dp",
-   "equation": "Q=pi*r^4*dp/(8*eta*L)",
-   "law": "Poiseuille law"
+   "equation": "Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)",
+   "law": "Poiseuille law and continuity"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "196000",
+   "value": "144000",
    "unit": "Pa"
   },
   {
    "label": "b",
-   "value": "55600",
+   "value": "16000",
    "unit": "Pa"
   },
   {
    "label": "c",
-   "value": "17700",
+   "value": "48000",
    "unit": "Pa"
   },
   {
    "label": "d",
-   "value": "0.00637",
+   "value": "72000",
    "unit": "Pa"
   }
  ],

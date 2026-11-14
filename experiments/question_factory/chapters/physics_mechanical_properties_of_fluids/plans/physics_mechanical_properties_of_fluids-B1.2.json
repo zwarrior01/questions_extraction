@@ -2,50 +2,50 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-B1.2",
  "subject": "physics",
- "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+ "question": "The piston radii of an ideal hydraulic press are 1.0 cm and 4.0 cm. A force of 100 N acts on the smaller piston while the larger piston rises by 5.0 cm. The work done on the load is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "As",
-   "symbol": "As",
-   "value": "4",
-   "unit": "cm^2",
-   "role": "given",
-   "quote": "4.0 cm²"
-  },
-  {
-   "id": "Al",
-   "symbol": "Al",
-   "value": "100",
-   "unit": "cm^2",
-   "role": "given",
-   "quote": "100 cm²"
-  },
-  {
-   "id": "Fs",
-   "symbol": "Fs",
-   "value": "80",
-   "unit": "N",
-   "role": "given",
-   "quote": "80 N"
-  },
-  {
-   "id": "xs",
-   "symbol": "xs",
-   "value": "25",
+   "id": "rs",
+   "symbol": "rs",
+   "value": "1.0",
    "unit": "cm",
    "role": "given",
-   "quote": "25 cm"
+   "quote": "1.0 cm"
   },
   {
-   "id": "Fl",
-   "symbol": "Fl",
+   "id": "rl",
+   "symbol": "rl",
+   "value": "4.0",
+   "unit": "cm",
+   "role": "given",
+   "quote": "4.0 cm"
+  },
+  {
+   "id": "F",
+   "symbol": "F",
+   "value": "100",
+   "unit": "N",
+   "role": "given",
+   "quote": "100 N"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "value": "5.0",
+   "unit": "cm",
+   "role": "given",
+   "quote": "5.0 cm"
+  },
+  {
+   "id": "L",
+   "symbol": "L",
    "unit": "N",
    "role": "intermediate"
   },
   {
-   "id": "xl",
-   "symbol": "xl",
+   "id": "x",
+   "symbol": "x",
    "unit": "m",
    "role": "intermediate"
   },
@@ -54,23 +54,23 @@
    "symbol": "W",
    "unit": "J",
    "role": "find",
-   "quote": "useful output work"
+   "quote": "work done on the load"
   }
  ],
  "steps": [
   {
-   "find": "Fl",
-   "equation": "Fl*As=Fs*Al",
-   "law": "equal pressure"
+   "find": "L",
+   "equation": "L=F*rl^2/rs^2",
+   "law": "Pascal law"
   },
   {
-   "find": "xl",
-   "equation": "As*xs=Al*xl",
+   "find": "x",
+   "equation": "rs^2*x=rl^2*h",
    "law": "volume conservation"
   },
   {
    "find": "W",
-   "equation": "W=Fl*xl",
+   "equation": "W=L*h",
    "law": "work"
   }
  ],
@@ -78,12 +78,12 @@
  "options": [
   {
    "label": "a",
-   "value": "2000",
+   "value": "160",
    "unit": "J"
   },
   {
    "label": "b",
-   "value": "0.8",
+   "value": "80",
    "unit": "J"
   },
   {
@@ -93,7 +93,7 @@
   },
   {
    "label": "d",
-   "value": "500",
+   "value": "5",
    "unit": "J"
   }
  ],

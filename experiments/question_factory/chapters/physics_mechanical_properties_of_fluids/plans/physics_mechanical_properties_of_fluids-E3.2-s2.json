@@ -2,69 +2,61 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-E3.2-s2",
  "subject": "physics",
- "question": "A coating is chosen for which the solid–air, solid–liquid and liquid–air tensions are 0.020 N m⁻¹, 0.056 N m⁻¹ and 0.060 N m⁻¹, respectively. Assume a smooth homogeneous solid and equilibrium at the contact line. What is the contact angle in radians, measured inside the liquid?",
+ "question": "For a liquid on a solid, the solid–liquid tension exceeds the solid–air tension by 0.030 N m⁻¹. If the liquid–air tension is 0.060 N m⁻¹, the equilibrium contact angle is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "Tsa",
-   "symbol": "Tsa",
-   "role": "given",
-   "value": "0.020",
+   "id": "D",
+   "symbol": "T_{sl}-T_{sa}",
+   "value": "0.030",
    "unit": "N m^-1",
-   "quote": "0.020 N m⁻¹"
+   "role": "given",
+   "quote": "0.030 N m⁻¹"
   },
   {
-   "id": "Tsl",
-   "symbol": "Tsl",
-   "role": "given",
-   "value": "0.056",
-   "unit": "N m^-1",
-   "quote": "0.056 N m⁻¹"
-  },
-  {
-   "id": "Tla",
-   "symbol": "Tla",
-   "role": "given",
+   "id": "T",
+   "symbol": "T_{la}",
    "value": "0.060",
    "unit": "N m^-1",
+   "role": "given",
    "quote": "0.060 N m⁻¹"
   },
   {
    "id": "theta",
    "symbol": "theta",
+   "unit": "°",
    "role": "find",
-   "unit": "rad",
-   "quote": "contact angle in radians"
+   "quote": "contact angle"
   }
  ],
  "steps": [
   {
    "find": "theta",
-   "equation": "theta=acos((Tsa-Tsl)/Tla)",
-   "law": "Young equilibrium"
+   "equation": "theta=acos(-D/T)",
+   "law": "Young equation"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "0.927",
-   "unit": "rad"
+   "value": "90",
+   "unit": "°"
   },
   {
    "label": "b",
-   "value": "1.88",
-   "unit": "rad"
+   "value": "60",
+   "unit": "°"
   },
   {
    "label": "c",
-   "value": "2.21",
-   "unit": "rad"
+   "value": "150",
+   "unit": "°"
   },
   {
    "label": "d",
-   "value": "1.23",
-   "unit": "rad"
+   "value": "120",
+   "unit": "°"
   }
  ],
  "answer_for_options": "theta"

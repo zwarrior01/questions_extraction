@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Wind tunnel similarity",
+  "title": "Critical-speed scaling",
   "chip": "Physics · Mechanical Properties of Fluids · Streamline Flow",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,63 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A scale model car is tested in a wind tunnel using the same gas at the same density and viscosity as for the full-size car. Its characteristic length is one-fifth of the full-size length. Assume the onset of turbulence occurs at the same critical Reynolds number Re = ρvL/η. How must the model’s critical wind speed compare with the full-size critical speed?"
+   "A liquid flows through a pipe of radius r with critical speed v. If the pipe radius is doubled and the liquid viscosity is tripled without changing its density, the new critical speed is"
   ],
   "options": [
    {
-    "text": "It must be one-fifth as large",
-    "why_wrong": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number."
+    "text": "3v/2"
    },
    {
-    "text": "It must be five times as large"
+    "text": "2v/3",
+    "why_wrong": "This reverses the ratio of the viscosity and radius changes."
    },
    {
-    "text": "It must be twenty-five times as large",
-    "why_wrong": "Reynolds number depends on length to the first power, not its square."
+    "text": "v/6",
+    "why_wrong": "Viscosity increases the critical speed; it does not enter inversely."
    },
    {
-    "text": "It must be the same",
-    "why_wrong": "Equal speeds cannot compensate for the shorter model length."
+    "text": "6v",
+    "why_wrong": "Doubling the radius lowers the critical speed instead of raising it."
    }
   ],
-  "answer": 2
+  "answer": 1
  },
- "ask": "Identify the correct conclusion about Wind tunnel similarity.",
+ "ask": "Find the changed critical speed.",
  "steps": [
   {
-   "title": "Identify the physical model",
+   "title": "Use the critical Reynolds number",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Hold Reynolds number fixed while changing only speed and characteristic length."
+       "The critical speed is proportional to η/(ρr)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Apply the changes",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "With identical gas properties, the product vL must remain constant."
+       "Viscosity contributes a factor 3 and radius contributes a factor 1/2."
       ]
      }
     }
    ]
   },
   {
-   "title": "Conclude",
+   "title": "Combine the factors",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The model speed must be five times the full-size speed."
+       "The new critical speed is 3v/2."
       ]
      }
     }
@@ -76,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Hold Reynolds number fixed while changing only speed and characteristic length.",
- "mistake": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
- "remember": "Hold Reynolds number fixed while changing only speed and characteristic length.",
+ "plan": "Compare critical speeds at the same limiting Reynolds number.",
+ "mistake": "Viscosity increases the critical speed; it does not enter inversely.",
+ "remember": "At fixed critical Reynolds number, speed scales as viscosity divided by density and pipe radius.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-D3.3",
   "variant": "D3.3",

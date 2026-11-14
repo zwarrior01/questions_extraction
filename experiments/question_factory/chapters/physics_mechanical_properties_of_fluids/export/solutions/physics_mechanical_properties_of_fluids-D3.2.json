@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Viscous tube pressure loss",
+  "title": "Pressure loss through capillaries in series",
   "chip": "Physics · Mechanical Properties of Fluids · Viscosity and Shear Rate",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?"
+   "Two horizontal capillaries of lengths 20 cm and 40 cm and radii 1.0 mm and 2.0 mm are connected in series. A liquid of viscosity 0.10 Pa s flows steadily with mean speed 0.10 m s⁻¹ in the narrower tube. The total pressure drop is"
   ],
   "options": [
    {
-    "text": "1590 Pa",
-    "why_wrong": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop."
+    "text": "32000 Pa",
+    "why_wrong": "This assumes equal pressure drops across the two unequal capillaries."
    },
    {
-    "text": "3180 Pa",
-    "why_wrong": "Dropping the factor of eight in the supplied law underestimates pressure loss."
+    "text": "24000 Pa",
+    "why_wrong": "This uses a squared radius dependence for resistance instead of the fourth power."
    },
    {
-    "text": "2.29 × 10⁷ Pa",
-    "why_wrong": "Using mass flow numerically as volume flow fails to divide by density."
+    "text": "18000 Pa"
    },
    {
-    "text": "2.55 × 10⁴ Pa"
+    "text": "16000 Pa",
+    "why_wrong": "This omits the pressure drop in the wider capillary."
    }
   ],
-  "answer": 4
+  "answer": 3
  },
- "ask": "Find the viscous pressure drop.",
+ "ask": "Find the total pressure drop across both tubes.",
  "steps": [
   {
-   "title": "Identify the physical model",
+   "title": "Find the first pressure drop",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Convert mass flow to volume flow, then rearrange the supplied capillary law."
+       "Q = πr₁²v, so ΔP₁ = 8ηL₁v/r₁² = 16000 Pa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Compare tube resistances",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Use Q = mass flow rate/ρ.",
-       "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
-       "Volume flow rate = 1 × 10⁻⁷ m³ s⁻¹."
+       "ΔP₂/ΔP₁ = (L₂/L₁)(r₁/r₂)⁴ = 1/8, giving ΔP₂ = 2000 Pa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Conclude",
+   "title": "Add the drops",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The requested result is 2.55 × 10⁴ Pa."
+       "The total pressure drop is 16000 + 2000 = 18000 Pa."
       ]
      }
     }
@@ -78,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 3
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
- "mistake": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
- "remember": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
+ "plan": "Use the common volume flow and add the two Poiseuille pressure drops.",
+ "mistake": "This omits the pressure drop in the wider capillary.",
+ "remember": "Capillaries in series carry the same volume flow, and their pressure drops add.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-D3.2",
   "variant": "D3.2",

@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Pressure and area",
+  "title": "Pressure beneath a circular seat",
   "chip": "Physics · Mechanical Properties of Fluids · Fluid Pressure and Density",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "An exhibition platform bears on 4 circular feet, each of radius 2.4 cm. Its total downward normal load is 640 N, shared equally among the feet. Find the average pressure over all the contacts."
+   "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)"
   ],
   "options": [
    {
-    "text": "88400 Pa"
+    "text": "24000 Pa"
    },
    {
-    "text": "3.54 × 10⁵ Pa",
-    "why_wrong": "Multiplying the total load by the number of feet counts the load repeatedly."
+    "text": "72000 Pa",
+    "why_wrong": "This uses the area of only one leg."
    },
    {
-    "text": "22100 Pa",
-    "why_wrong": "Using twice the stated radius as the contact radius quadruples the assumed area."
+    "text": "18000 Pa",
+    "why_wrong": "This distributes the load over four leg ends instead of three."
    },
    {
-    "text": "2120 Pa",
-    "why_wrong": "Using circumference or a length instead of contact area loses one power of radius."
+    "text": "1200 Pa",
+    "why_wrong": "This uses a linear radius ratio instead of the area ratio."
    }
   ],
   "answer": 1
  },
- "ask": "Find the mean pressure on the combined foot contacts.",
+ "ask": "Find the pressure over the three leg ends.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Calculate the load",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Add the circular contact areas and divide the total normal load by their sum."
+       "W = ρπR²tg; the light legs add negligible weight."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Use the contact area",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Each foot has area πr²; the load is spread over nπr².",
-       "Use p = F/(nπr²) with the radius in metres.",
-       "area = 0.00724 m²"
+       "p = W/(3πr²) = (ρtg/3)(R/r)²."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Evaluate",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "88400 Pa"
+       "Using R/r = 20 gives p = 24000 Pa."
       ]
      }
     }
@@ -84,9 +82,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Add the circular contact areas and divide the total normal load by their sum.",
- "mistake": "Using twice the stated radius as the contact radius quadruples the assumed area.",
- "remember": "Add the circular contact areas and divide the total normal load by their sum.",
+ "plan": "Find the seat’s weight and divide by the total area of the leg ends.",
+ "mistake": "This uses the area of only one leg.",
+ "remember": "Circular contact areas depend on the square of the radius.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-A1.3-s2",
   "variant": "A1.3",

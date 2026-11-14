@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Viscous tube pressure loss",
+  "title": "Pressure loss in parallel capillaries",
   "chip": "Physics · Mechanical Properties of Fluids · Viscosity and Shear Rate",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,65 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?"
+   "Two horizontal capillaries (radii 0.50 mm, 1.0 mm; lengths 25 cm, 50 cm) are connected in parallel. Their combined flow enters through a tube of radius 1.5 mm at mean speed 1.0 cm s⁻¹. For liquid viscosity 0.20 Pa s, the pressure drop across either capillary is"
   ],
   "options": [
    {
-    "text": "1.96 × 10⁵ Pa",
-    "why_wrong": "The pressure drop grows with tube length rather than inversely with it."
+    "text": "1.44 × 10⁵ Pa",
+    "why_wrong": "This sends the entire inlet flow through the narrower capillary instead of dividing the flow."
    },
    {
-    "text": "55600 Pa",
-    "why_wrong": "Dropping π from the denominator overstates the required pressure."
+    "text": "16000 Pa"
    },
    {
-    "text": "17700 Pa"
+    "text": "48000 Pa",
+    "why_wrong": "This uses the squared radius ratio when splitting the branch flows instead of the fourth power."
    },
    {
-    "text": "0.00637 Pa",
-    "why_wrong": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared."
+    "text": "72000 Pa",
+    "why_wrong": "This divides the total flow equally between the capillaries despite their different resistances."
    }
   ],
-  "answer": 3
+  "answer": 2
  },
- "ask": "Find the pressure difference required for the measured mass flow.",
+ "ask": "Find the common pressure drop across the capillaries.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Compare the branch flows",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
+       "Both capillaries have the same pressure drop.",
+       "Q₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Use the inlet flow",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
-       "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
-       "Q = 2 × 10⁻⁸ m^3 s⁻¹"
+       "Q = πR²v, hence Q₁ = πR²v/9.",
+       "Since R = 3r₁, the mean speed in the narrower capillary equals v."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Find the common pressure drop",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "17700 Pa"
+       "ΔP = 8ηL₁v/r₁² = 16000 Pa."
       ]
      }
     }
@@ -78,15 +78,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference.",
- "mistake": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared.",
- "remember": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference.",
+ "plan": "Add the two Poiseuille volume flows and equate their sum to the inlet flow.",
+ "mistake": "Parallel capillaries have a common pressure drop; their volume flows add.",
+ "remember": "In parallel flow, add Poiseuille conductances rather than pressure drops.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-D3.2-s2",
   "variant": "D3.2",

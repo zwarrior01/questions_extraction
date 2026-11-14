@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Bubble at a submerged tube",
+  "title": "Depth from bubble pressure",
   "chip": "Physics · Mechanical Properties of Fluids · Drops and Bubbles",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?"
+   "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)"
   ],
   "options": [
    {
-    "text": "98300 Pa"
+    "text": "0.50 m",
+    "why_wrong": "This halves the water head even though no factor two enters hydrostatics."
    },
    {
-    "text": "88300 Pa",
-    "why_wrong": "The gas pressure exceeds the external liquid pressure; subtracting curvature reverses the jump."
+    "text": "3.0 m",
+    "why_wrong": "This adds the bubble excess pressure instead of subtracting it."
    },
    {
-    "text": "1.03 × 10⁵ Pa",
-    "why_wrong": "A gas bubble in bulk liquid has one interface, so 4T/r double-counts curvature."
+    "text": "2.0 m",
+    "why_wrong": "This assigns the whole gauge pressure to the water head."
    },
    {
-    "text": "95000 Pa",
-    "why_wrong": "The surrounding liquid pressure at the injection tip also includes hydrostatic head."
+    "text": "1.0 m"
    }
   ],
-  "answer": 1
+  "answer": 4
  },
- "ask": "Find the absolute pressure needed in the submerged bubble.",
+ "ask": "Find the tube-end depth.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Find capillary pressure",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
+       "The single-interface excess pressure is 2T/r = 10000 Pa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Find the water head",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "First determine liquid pressure at the submerged tip.",
-       "The single curved interface requires a further gas overpressure 2T/r.",
-       "ph = 93300 Pa"
+       "ρgh = 120000 − 100000 − 10000 = 10000 Pa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Calculate depth",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "98300 Pa"
+       "h = 1.0 m."
       ]
      }
     }
@@ -78,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 1
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Add atmospheric pressure, liquid head and the single-interface curvature pressure.",
- "mistake": "The surrounding liquid pressure at the injection tip also includes hydrostatic head.",
- "remember": "Add atmospheric pressure, liquid head and the single-interface curvature pressure.",
+ "plan": "Subtract atmospheric and capillary pressures before finding the water head.",
+ "mistake": "This halves the water head even though no factor two enters hydrostatics.",
+ "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-F1.3-s2",
   "variant": "F1.3",
