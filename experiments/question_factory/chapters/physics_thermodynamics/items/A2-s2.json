@@ -1,0 +1,407 @@
+{
+ "level": "A2",
+ "set": 2,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A2.1",
+   "set": 2,
+   "tag": "A2.1-s2",
+   "item": {
+    "variant": "A2.1",
+    "question": "An ideal gas in a sealed rigid vessel is heated from 27 °C to 127 °C. If its initial pressure is 120 kPa, its final pressure is",
+    "options": [
+     "160 kPa",
+     "90 kPa",
+     "240 kPa",
+     "480 kPa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "In kelvin the temperatures are 300 K and 400 K.",
+     "At fixed volume P/T is constant, so the final pressure is 160 kPa."
+    ],
+    "distractors": {
+     "2": "This reverses the temperature ratio.",
+     "3": "This assumes the absolute temperature doubles.",
+     "4": "This uses the Celsius temperatures as a ratio."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.1",
+     "subject": "physics",
+     "question": "An ideal gas in a sealed rigid vessel is heated from 27 °C to 127 °C. If its initial pressure is 120 kPa, its final pressure is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Ti",
+       "symbol": "Ti",
+       "unit": "°C",
+       "role": "given",
+       "value": "27",
+       "quote": "27 °C"
+      },
+      {
+       "id": "Tf",
+       "symbol": "Tf",
+       "unit": "°C",
+       "role": "given",
+       "value": "127",
+       "quote": "127 °C"
+      },
+      {
+       "id": "Pi",
+       "symbol": "Pi",
+       "unit": "kPa",
+       "role": "given",
+       "value": "120",
+       "quote": "120 kPa"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "kPa",
+       "role": "find",
+       "quote": "final pressure"
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=Pi*Tf/Ti"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "160",
+       "unit": "kPa"
+      },
+      {
+       "label": "b",
+       "value": "90",
+       "unit": "kPa"
+      },
+      {
+       "label": "c",
+       "value": "240",
+       "unit": "kPa"
+      },
+      {
+       "label": "d",
+       "value": "480",
+       "unit": "kPa"
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Pressure in a rigid vessel",
+     "ask": "Find the final pressure.",
+     "plan": "Convert temperatures to kelvin and use the gas law.",
+     "steps": [
+      {
+       "title": "Absolute temperatures",
+       "lines": [
+        "27 °C = 300 K and 127 °C = 400 K."
+       ]
+      },
+      {
+       "title": "Pressure",
+       "lines": [
+        "P final = 120 × 400/300 = 160 kPa."
+       ]
+      }
+     ],
+     "mistake": "Temperature ratios must use the absolute scale.",
+     "remember": "For fixed gas in a rigid vessel, P/T is constant."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 159.9800099950025,
+      "unit": "kPa",
+      "tex": "160",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A2.2",
+   "set": 2,
+   "tag": "A2.2-s2",
+   "item": {
+    "variant": "A2.2",
+    "question": "The P–T graph shows two isochores for equal moles of an ideal gas. At T₀, their pressures are 2P₀ and P₀, respectively. The ratio of the volumes V₁/V₂ is",
+    "options": [
+     "1/2",
+     "2",
+     "1",
+     "1/4"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 3,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "T/T₀",
+       "min": 0,
+       "max": 4,
+       "ticks": 1
+      },
+      "y": {
+       "label": "P/P₀",
+       "min": 0,
+       "max": 7,
+       "ticks": 1
+      },
+      "items": [
+       {
+        "id": "one",
+        "type": "line",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         3,
+         6
+        ],
+        "label": "1",
+        "color": "ink"
+       },
+       {
+        "id": "two",
+        "type": "line",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         3,
+         3
+        ],
+        "label": "2",
+        "color": "ink"
+       }
+      ]
+     },
+     "caption": "Isochores for equal gas samples"
+    },
+    "explanation": [
+     "The slopes are 2P₀/T₀ and P₀/T₀.",
+     "Since slope is nR/V, V₁/V₂ is the inverse slope ratio, 1/2."
+    ],
+    "distractors": {
+     "2": "This uses the slope ratio rather than its inverse.",
+     "3": "Different slopes imply different volumes for equal moles.",
+     "4": "This squares the inverse slope ratio."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A2.2-s2",
+     "subject": "physics",
+     "question": "The P–T graph shows two isochores for equal moles of an ideal gas. At T₀, their pressures are 2P₀ and P₀, respectively. The ratio of the volumes V₁/V₂ is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "r",
+       "symbol": "r",
+       "unit": "",
+       "role": "given",
+       "value": "2",
+       "quote": "2P₀"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "",
+       "role": "find",
+       "quote": "ratio"
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=1/r"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1/2",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "2",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "1/4",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Isochores on a pressure–temperature graph",
+     "ask": "Find the volume ratio.",
+     "plan": "Relate each isochore slope to the gas volume.",
+     "steps": [
+      {
+       "title": "Slope",
+       "lines": [
+        "P/T = nR/V for each isochore."
+       ]
+      },
+      {
+       "title": "Volume ratio",
+       "lines": [
+        "The first slope is twice the second, so V₁/V₂ = 1/2."
+       ]
+      }
+     ],
+     "mistake": "The steeper isochore corresponds to the smaller volume.",
+     "remember": "For equal moles, isochore slope is inversely proportional to volume."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A2.3",
+   "set": 2,
+   "tag": "A2.3-s2",
+   "item": {
+    "variant": "A2.3",
+    "question": "An ideal gas goes from A to B along the straight P–V path shown. If its temperature at A is T₀, what is the greatest temperature attained on the path?",
+    "options": [
+     "81T₀/56",
+     "9T₀/7",
+     "3T₀/2",
+     "9T₀/14"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 4,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "V/V₀",
+       "min": 0,
+       "max": 7,
+       "ticks": 1
+      },
+      "y": {
+       "label": "P/P₀",
+       "min": 0,
+       "max": 8,
+       "ticks": 1
+      },
+      "items": [
+       {
+        "id": "ab",
+        "type": "line",
+        "from": [
+         2,
+         7
+        ],
+        "to": [
+         6,
+         3
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "a",
+        "type": "point",
+        "at": [
+         2,
+         7
+        ],
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "type": "point",
+        "at": [
+         6,
+         3
+        ],
+        "label": "B"
+       }
+      ]
+     },
+     "caption": "Straight pressure–volume path"
+    },
+    "explanation": [
+     "Along AB, P/P₀ = 9 − V/V₀, so PV is greatest at V = 9V₀/2.",
+     "The maximum PV is 81P₀V₀/4, while at A it is 14P₀V₀; thus the maximum temperature is 81T₀/56."
+    ],
+    "distractors": {
+     "2": "This does not maximize the product of pressure and volume.",
+     "3": "This uses an incorrect maximum product.",
+     "4": "This underestimates the maximum product of pressure and volume."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Maximum temperature along a straight path",
+     "ask": "Find the greatest temperature in terms of the initial temperature.",
+     "plan": "Maximize PV and compare it with its value at A.",
+     "steps": [
+      {
+       "title": "Path",
+       "lines": [
+        "With v = V/V₀, P/P₀ = 9 − v."
+       ]
+      },
+      {
+       "title": "Maximum",
+       "lines": [
+        "v(9 − v) is greatest at v = 9/2, where PV = 81P₀V₀/4."
+       ]
+      },
+      {
+       "title": "Temperature ratio",
+       "lines": [
+        "At A, PV = 14P₀V₀, so the greatest temperature is 81T₀/56."
+       ]
+      }
+     ],
+     "mistake": "Maximum temperature depends on the product PV, not either variable alone.",
+     "remember": "For a fixed amount of ideal gas, T is proportional to PV."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

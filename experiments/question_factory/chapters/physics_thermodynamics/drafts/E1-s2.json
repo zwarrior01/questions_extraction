@@ -1,0 +1,282 @@
+{
+  "items": [
+    {
+      "variant": "E1.1",
+      "question": "A gas follows the cycle A→B→C→D→A shown. The net work done on the gas is",
+      "options": [
+        "−6P₀V₀",
+        "6P₀V₀",
+        "−3P₀V₀",
+        "12P₀V₀"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V/V₀",
+            "min": 0,
+            "max": 5,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P/P₀",
+            "min": 0,
+            "max": 4,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "l0",
+              "type": "line",
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                1,
+                3
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "l1",
+              "type": "line",
+              "from": [
+                1,
+                3
+              ],
+              "to": [
+                4,
+                3
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "l2",
+              "type": "line",
+              "from": [
+                4,
+                3
+              ],
+              "to": [
+                4,
+                1
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "l3",
+              "type": "line",
+              "from": [
+                4,
+                1
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                1
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                1,
+                3
+              ],
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "type": "point",
+              "at": [
+                4,
+                3
+              ],
+              "label": "C"
+            },
+            {
+              "id": "d",
+              "type": "point",
+              "at": [
+                4,
+                1
+              ],
+              "label": "D"
+            }
+          ]
+        },
+        "caption": "Pressure–volume cycle"
+      },
+      "explanation": [
+        "The cycle is clockwise and encloses area (3P₀ − P₀)(4V₀ − V₀) = 6P₀V₀.",
+        "The net work by the gas is positive, so work on the gas is −6P₀V₀."
+      ],
+      "distractors": {
+        "2": "This is work done by the gas.",
+        "3": "This incorrectly halves the rectangle area.",
+        "4": "This doubles the enclosed area and reverses the work convention."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Work in a rectangular cycle",
+        "ask": "Find the net work done on the gas.",
+        "plan": "Use the enclosed area and the cycle direction.",
+        "steps": [
+          {
+            "title": "Area",
+            "lines": [
+              "The area is (3 − 1)P₀ × (4 − 1)V₀ = 6P₀V₀."
+            ]
+          },
+          {
+            "title": "Sign",
+            "lines": [
+              "The cycle is clockwise, so work done on the gas is −6P₀V₀."
+            ]
+          }
+        ],
+        "mistake": "Work done on the gas is the negative of work done by it.",
+        "remember": "The direction of a P–V cycle fixes the work sign."
+      }
+    },
+    {
+      "variant": "E1.2",
+      "question": "A gas follows the figure-eight cycle shown. The left loop is traversed clockwise and the right loop anticlockwise. Each loop encloses area A on the P–V diagram. The net work done by the gas is",
+      "options": [
+        "zero",
+        "2A",
+        "−2A",
+        "A"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V",
+            "min": 0,
+            "max": 6
+          },
+          "y": {
+            "label": "P",
+            "min": 0,
+            "max": 6
+          },
+          "items": [
+            {
+              "id": "up",
+              "type": "curve",
+              "fn": "3+(x-3)*(x-1)*(5-x)/4",
+              "from": 1,
+              "to": 5,
+              "color": "ink"
+            },
+            {
+              "id": "low",
+              "type": "curve",
+              "fn": "3-(x-3)*(x-1)*(5-x)/4",
+              "from": 1,
+              "to": 5,
+              "color": "ink"
+            }
+          ]
+        },
+        "caption": "Two equal-area loops in a pressure–volume diagram"
+      },
+      "explanation": [
+        "The clockwise loop contributes +A to the work by the gas.",
+        "The anticlockwise loop contributes −A, so the net work is zero."
+      ],
+      "distractors": {
+        "2": "This adds the two magnitudes without their opposite signs.",
+        "3": "This assigns negative work to both loops.",
+        "4": "This counts only one loop."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Work in a crossing cycle",
+        "ask": "Find the net work done by the gas.",
+        "plan": "Add the oriented areas of the two loops.",
+        "steps": [
+          {
+            "title": "Signed areas",
+            "lines": [
+              "The left loop contributes +A and the right loop −A."
+            ]
+          },
+          {
+            "title": "Net work",
+            "lines": [
+              "The contributions cancel, so the net work is zero."
+            ]
+          }
+        ],
+        "mistake": "The two loop areas carry opposite signs.",
+        "remember": "A clockwise loop has positive work by the gas."
+      }
+    },
+    {
+      "variant": "E1.3",
+      "question": "A gas completes a cycle and delivers net work W. During one part of the cycle it absorbs heat Q. The total heat rejected in the remaining part is",
+      "options": [
+        "Q − W",
+        "Q + W",
+        "W − Q",
+        "Q"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The internal-energy change for the complete cycle is zero.",
+        "Thus net heat Q minus rejected heat equals W, so rejected heat is Q − W."
+      ],
+      "distractors": {
+        "2": "This reverses the sign of the work output.",
+        "3": "This reverses the sign of the rejected heat.",
+        "4": "This would require zero net work."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Heat balance of a cycle",
+        "ask": "Find the total heat rejected.",
+        "plan": "Use the first law over the complete cycle.",
+        "steps": [
+          {
+            "title": "Cycle",
+            "lines": [
+              "The internal energy returns to its initial value."
+            ]
+          },
+          {
+            "title": "Heat balance",
+            "lines": [
+              "Q − heat rejected = W, so heat rejected is Q − W."
+            ]
+          }
+        ],
+        "mistake": "Zero change in internal energy does not require zero work.",
+        "remember": "Net heat equals net work over a complete cycle."
+      }
+    }
+  ]
+}

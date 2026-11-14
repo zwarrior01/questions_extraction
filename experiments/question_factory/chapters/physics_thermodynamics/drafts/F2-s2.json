@@ -1,0 +1,288 @@
+{
+  "items": [
+    {
+      "variant": "F2.1",
+      "question": "A Carnot engine absorbs 600 J per cycle from a source at 227 °C and delivers 240 J of work. Its sink temperature is",
+      "options": [
+        "300 K",
+        "200 K",
+        "360 K",
+        "500 K"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The efficiency is 240/600 = 0.4.",
+        "The source is at 500 K, so the sink is at 0.6 × 500 K = 300 K."
+      ],
+      "distractors": {
+        "2": "This multiplies the source temperature by the efficiency.",
+        "3": "This treats rejected heat as a temperature.",
+        "4": "This sets the sink temperature equal to the source temperature."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F2.1-s2",
+        "subject": "physics",
+        "question": "A Carnot engine absorbs 600 J per cycle from a source at 227 °C and delivers 240 J of work. Its sink temperature is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Th",
+            "symbol": "Th",
+            "unit": "°C",
+            "role": "given",
+            "value": "227",
+            "quote": "227 °C"
+          },
+          {
+            "id": "Q",
+            "symbol": "Q",
+            "unit": "J",
+            "role": "given",
+            "value": "600",
+            "quote": "600 J"
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "unit": "J",
+            "role": "given",
+            "value": "240",
+            "quote": "240 J"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "K",
+            "role": "find",
+            "quote": "sink temperature"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=Th*(1-W/Q)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "300",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "200",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "360",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "500",
+            "unit": "K"
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Carnot sink temperature",
+        "ask": "Find the sink temperature.",
+        "plan": "Calculate efficiency and apply the Carnot relation in kelvin.",
+        "steps": [
+          {
+            "title": "Efficiency",
+            "lines": [
+              "η = 240/600 = 0.4."
+            ]
+          },
+          {
+            "title": "Temperature",
+            "lines": [
+              "T source = 500 K and T sink = (1 − η)T source = 300 K."
+            ]
+          }
+        ],
+        "mistake": "Celsius temperatures must be converted to the absolute scale.",
+        "remember": "Carnot efficiency uses absolute temperatures."
+      }
+    },
+    {
+      "variant": "F2.2",
+      "question": "A heat engine has a sink at temperature T. For its efficiency to be at least 60%, its source temperature must be at least",
+      "options": [
+        "5T/2",
+        "3T/2",
+        "5T/3",
+        "2T/5"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "No engine exceeds the Carnot efficiency at the same temperatures.",
+        "Thus 1 − T/Tₕ ≥ 3/5, requiring Tₕ ≥ 5T/2."
+      ],
+      "distractors": {
+        "2": "This does not satisfy the Carnot efficiency bound.",
+        "3": "This uses the efficiency in place of the rejected heat fraction.",
+        "4": "A source colder than the sink cannot power this engine."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Carnot efficiency bound",
+        "ask": "Find the minimum source temperature.",
+        "plan": "Apply the reversible efficiency bound.",
+        "steps": [
+          {
+            "title": "Bound",
+            "lines": [
+              "For any engine η ≤ 1 − T/Tₕ."
+            ]
+          },
+          {
+            "title": "Minimum",
+            "lines": [
+              "1 − T/Tₕ ≥ 3/5 requires Tₕ ≥ 5T/2."
+            ]
+          }
+        ],
+        "mistake": "A real engine cannot exceed the reversible efficiency.",
+        "remember": "The Carnot efficiency is the upper bound for fixed reservoirs."
+      }
+    },
+    {
+      "variant": "F2.3",
+      "question": "A Carnot engine operates between 800 K and 400 K and drives a Carnot refrigerator between 300 K and 400 K. If the refrigerator removes 900 J from its cold reservoir, the heat supplied to the engine is",
+      "options": [
+        "600 J",
+        "300 J",
+        "1200 J",
+        "1800 J"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The refrigerator COP is 300/(400 − 300) = 3, so it needs 300 J of work.",
+        "The engine efficiency is 1/2; its heat input is 600 J."
+      ],
+      "distractors": {
+        "2": "This is the work transferred to the refrigerator.",
+        "3": "This uses an incorrect refrigerator COP.",
+        "4": "This omits the engine efficiency or inverts it."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F2.3-s2",
+        "subject": "physics",
+        "question": "A Carnot engine operates between 800 K and 400 K and drives a Carnot refrigerator between 300 K and 400 K. If the refrigerator removes 900 J from its cold reservoir, the heat supplied to the engine is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Th",
+            "symbol": "Th",
+            "unit": "K",
+            "role": "given",
+            "value": "800",
+            "quote": "800 K"
+          },
+          {
+            "id": "Tm",
+            "symbol": "Tm",
+            "unit": "K",
+            "role": "given",
+            "value": "400",
+            "quote": "400 K"
+          },
+          {
+            "id": "Tc",
+            "symbol": "Tc",
+            "unit": "K",
+            "role": "given",
+            "value": "300",
+            "quote": "300 K"
+          },
+          {
+            "id": "Qc",
+            "symbol": "Qc",
+            "unit": "J",
+            "role": "given",
+            "value": "900",
+            "quote": "900 J"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "J",
+            "role": "find",
+            "quote": "heat supplied to the engine"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=Qc/((1-Tm/Th)*Tc/(Tm-Tc))"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "600",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "300",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "1200",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "1800",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Engine-driven refrigerator",
+        "ask": "Find the heat supplied to the engine.",
+        "plan": "Find the refrigerator work and then the engine heat input.",
+        "steps": [
+          {
+            "title": "Refrigerator",
+            "lines": [
+              "COP = 300/(400 − 300) = 3, so W = 900/3 = 300 J."
+            ]
+          },
+          {
+            "title": "Engine",
+            "lines": [
+              "η = 1 − 400/800 = 1/2, so heat input = 600 J."
+            ]
+          }
+        ],
+        "mistake": "The common quantity is the work output of the engine and input to the refrigerator.",
+        "remember": "Use each device’s own reservoir temperatures."
+      }
+    }
+  ]
+}

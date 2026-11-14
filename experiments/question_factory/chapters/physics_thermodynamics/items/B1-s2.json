@@ -1,0 +1,506 @@
+{
+ "level": "B1",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B1.1",
+   "set": 2,
+   "tag": "B1.1-s2",
+   "item": {
+    "variant": "B1.1",
+    "question": "The internal energy of a gas is 850 J. It is compressed by a piston doing 420 J of work on it, while 160 J of heat escapes. What is its final internal energy?",
+    "options": [
+     "1.11 × 10³ J",
+     "1.43 × 10³ J",
+     "270 J",
+     "690 J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Work done on the gas increases its energy; heat escaping decreases it.",
+     "U final = 850 + 420 − 160 = 1.11 × 10³ J."
+    ],
+    "distractors": {
+     "2": "This adds the escaping heat as if it entered the gas.",
+     "3": "This subtracts both transfers from the initial energy.",
+     "4": "This ignores the work done on the gas."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.1",
+     "subject": "physics",
+     "question": "The internal energy of a gas is 850 J. It is compressed by a piston doing 420 J of work on it, while 160 J of heat escapes. What is its final internal energy?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "U",
+       "symbol": "U",
+       "unit": "J",
+       "role": "given",
+       "value": "850",
+       "quote": "850 J"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "J",
+       "role": "given",
+       "value": "420",
+       "quote": "420 J"
+      },
+      {
+       "id": "H",
+       "symbol": "H",
+       "unit": "J",
+       "role": "given",
+       "value": "160",
+       "quote": "160 J"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "J",
+       "role": "find",
+       "quote": "final internal energy"
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=U+W-H"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1110",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "1430",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "270",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "690",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Energy during compression",
+     "ask": "Find the final internal energy.",
+     "plan": "Apply the first law with the stated transfer directions.",
+     "steps": [
+      {
+       "title": "Energy balance",
+       "lines": [
+        "The change is work done on the gas minus heat lost."
+       ]
+      },
+      {
+       "title": "Calculate",
+       "lines": [
+        "U final = 850 + 420 − 160 = 1.11 × 10³ J."
+       ]
+      }
+     ],
+     "mistake": "Compression work is done on the gas, and lost heat is negative.",
+     "remember": "Keep the signs of heat and work consistent."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 1110.0,
+      "unit": "J",
+      "tex": "1110",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B1.2",
+   "set": 2,
+   "tag": "B1.2-s2",
+   "item": {
+    "variant": "B1.2",
+    "question": "A gas is compressed from A to B along either path shown. Along ACB, 300 J of heat escapes and 120 J of work is done on the gas. Along ADB, 50 J of work is done on it. How much heat escapes along ADB?",
+    "options": [
+     "230 J",
+     "350 J",
+     "130 J",
+     "70 J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "V",
+       "min": 0,
+       "max": 4
+      },
+      "y": {
+       "label": "P",
+       "min": 0,
+       "max": 4
+      },
+      "items": [
+       {
+        "id": "ac",
+        "type": "line",
+        "from": [
+         3,
+         1
+        ],
+        "to": [
+         3,
+         3
+        ]
+       },
+       {
+        "id": "cb",
+        "type": "line",
+        "from": [
+         3,
+         3
+        ],
+        "to": [
+         1,
+         3
+        ]
+       },
+       {
+        "id": "ad",
+        "type": "line",
+        "from": [
+         3,
+         1
+        ],
+        "to": [
+         1,
+         1
+        ]
+       },
+       {
+        "id": "db",
+        "type": "line",
+        "from": [
+         1,
+         1
+        ],
+        "to": [
+         1,
+         3
+        ]
+       },
+       {
+        "id": "a",
+        "type": "point",
+        "at": [
+         3,
+         1
+        ],
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "type": "point",
+        "at": [
+         1,
+         3
+        ],
+        "label": "B"
+       },
+       {
+        "id": "c",
+        "type": "point",
+        "at": [
+         3,
+         3
+        ],
+        "label": "C"
+       },
+       {
+        "id": "d",
+        "type": "point",
+        "at": [
+         1,
+         1
+        ],
+        "label": "D"
+       }
+      ]
+     },
+     "caption": "Two paths between A and B"
+    },
+    "explanation": [
+     "The internal-energy change along ACB is 120 − 300 = −180 J.",
+     "Along ADB the same change equals 50 J minus the heat lost; the heat lost is 230 J."
+    ],
+    "distractors": {
+     "2": "This neglects work on the first path.",
+     "3": "This subtracts the second-path work instead of adding it.",
+     "4": "This uses the difference in work as the heat loss."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.2",
+     "subject": "physics",
+     "question": "A gas is compressed from A to B along either path shown. Along ACB, 300 J of heat escapes and 120 J of work is done on the gas. Along ADB, 50 J of work is done on it. How much heat escapes along ADB?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "H",
+       "symbol": "H",
+       "unit": "J",
+       "role": "given",
+       "value": "300",
+       "quote": "300 J"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "J",
+       "role": "given",
+       "value": "120",
+       "quote": "120 J"
+      },
+      {
+       "id": "w",
+       "symbol": "w",
+       "unit": "J",
+       "role": "given",
+       "value": "50",
+       "quote": "50 J"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "J",
+       "role": "find",
+       "quote": "How much heat escapes"
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=H-W+w"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "230",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "350",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "130",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "70",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Heat transfer along two paths",
+     "ask": "Find the heat lost along ADB.",
+     "plan": "Equate the internal-energy changes along the two paths.",
+     "steps": [
+      {
+       "title": "First path",
+       "lines": [
+        "ΔU = 120 − 300 = −180 J."
+       ]
+      },
+      {
+       "title": "Second path",
+       "lines": [
+        "−180 = 50 − heat lost, so the heat lost is 230 J."
+       ]
+      }
+     ],
+     "mistake": "Work and heat depend on the path; their difference fixes ΔU.",
+     "remember": "Internal-energy change depends only on the endpoints."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 230.0,
+      "unit": "J",
+      "tex": "230",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B1.3",
+   "set": 2,
+   "tag": "B1.3-s2",
+   "item": {
+    "variant": "B1.3",
+    "question": "A heat engine absorbs 1.2 × 10⁶ J of heat per cycle and converts 25% of it into work. How much heat does it reject per cycle?",
+    "options": [
+     "9.0 × 10⁵ J",
+     "3.0 × 10⁵ J",
+     "1.2 × 10⁶ J",
+     "1.5 × 10⁶ J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The work output is 25% of the heat absorbed.",
+     "The remaining 75% is rejected: 9.0 × 10⁵ J."
+    ],
+    "distractors": {
+     "2": "This is the work output, not the rejected heat.",
+     "3": "This ignores the work delivered by the engine.",
+     "4": "This adds the work output to the absorbed heat."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B1.3",
+     "subject": "physics",
+     "question": "A heat engine absorbs 1.2 × 10⁶ J of heat per cycle and converts 25% of it into work. How much heat does it reject per cycle?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "H",
+       "symbol": "H",
+       "unit": "J",
+       "role": "given",
+       "value": "1.2e6",
+       "quote": "1.2 × 10⁶ J"
+      },
+      {
+       "id": "e",
+       "symbol": "e",
+       "unit": "%",
+       "role": "given",
+       "value": "25",
+       "quote": "25%"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "J",
+       "role": "find",
+       "quote": "How much heat does it reject"
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=H*(1-e)"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "900000",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "300000",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "1200000",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "1500000",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Heat rejected by an engine",
+     "ask": "Find the heat rejected per cycle.",
+     "plan": "Subtract the work output from the heat absorbed.",
+     "steps": [
+      {
+       "title": "Work",
+       "lines": [
+        "The engine converts one quarter of the input heat into work."
+       ]
+      },
+      {
+       "title": "Heat balance",
+       "lines": [
+        "The rejected heat is three quarters of 1.2 × 10⁶ J, or 9.0 × 10⁵ J."
+       ]
+      }
+     ],
+     "mistake": "The efficiency gives the work fraction, not the rejected fraction.",
+     "remember": "For a cycle, heat absorbed equals work plus heat rejected."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 900000.0,
+      "unit": "J",
+      "tex": "9\\times10^{5}",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

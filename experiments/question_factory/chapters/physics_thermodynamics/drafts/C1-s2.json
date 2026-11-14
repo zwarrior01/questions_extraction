@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "variant": "C1.1",
+      "question": "For an ideal gas of molar mass M, let Cₚ and Cᵥ be molar heat capacities and cₚ and cᵥ the specific heats per unit mass. Which relation is incorrect?",
+      "options": [
+        "Cₚ − Cᵥ = R",
+        "cₚ/cᵥ = Cₚ/Cᵥ",
+        "cₚ − cᵥ = MR",
+        "Cᵥ = R/(γ − 1), where γ = Cₚ/Cᵥ"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Molar heat capacity is M times the specific heat per unit mass.",
+        "Thus cₚ − cᵥ = R/M, not MR."
+      ],
+      "distractors": {
+        "1": "Mayer’s relation is valid for an ideal gas.",
+        "2": "The common molar-mass factor cancels in the ratio.",
+        "4": "Mayer’s relation and the definition of γ give this expression."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Molar and specific heat capacities",
+        "ask": "Identify the incorrect relation.",
+        "plan": "Convert molar capacities to capacities per unit mass.",
+        "steps": [
+          {
+            "title": "Convert",
+            "lines": [
+              "Cₚ = Mcₚ and Cᵥ = Mcᵥ."
+            ]
+          },
+          {
+            "title": "Apply Mayer’s relation",
+            "lines": [
+              "cₚ − cᵥ = R/M, so cₚ − cᵥ = MR is incorrect."
+            ]
+          }
+        ],
+        "mistake": "Multiplying by M instead of dividing gives the wrong mass-specific difference.",
+        "remember": "Molar heat capacity equals molar mass times specific heat per unit mass."
+      }
+    },
+    {
+      "variant": "C1.2",
+      "question": "A diatomic ideal gas absorbs 700 J at constant pressure. How much heat would the same gas absorb at constant volume for the same rise in temperature?",
+      "options": [
+        "500 J",
+        "280 J",
+        "980 J",
+        "350 J"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a diatomic ideal gas Cᵥ = 5R/2 and Cₚ = 7R/2.",
+        "For equal temperature rises Qᵥ/Qₚ = 5/7, giving 500 J."
+      ],
+      "distractors": {
+        "2": "This uses the difference of the heat capacities in place of Cᵥ.",
+        "3": "This inverts the heat-capacity ratio.",
+        "4": "This takes half the heat without accounting for the degrees of freedom."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "C1.2-s2",
+        "subject": "physics",
+        "question": "A diatomic ideal gas absorbs 700 J at constant pressure. How much heat would the same gas absorb at constant volume for the same rise in temperature?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Qp",
+            "symbol": "Q_p",
+            "unit": "J",
+            "role": "given",
+            "value": "700",
+            "quote": "700 J"
+          },
+          {
+            "id": "Qv",
+            "symbol": "Q_v",
+            "unit": "J",
+            "role": "find",
+            "quote": "How much heat"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Qv",
+            "equation": "Qv = Qp*5/7",
+            "law": "heat capacity of diatomic gas"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "500",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "280",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "980",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "350",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "Qv"
+      },
+      "solution": {
+        "title": "Heating at constant volume",
+        "ask": "Find the heat needed for the same temperature rise.",
+        "plan": "Use the ratio of heat capacities for a diatomic gas.",
+        "steps": [
+          {
+            "title": "Compare heat",
+            "lines": [
+              "For the same gas and temperature rise, Qᵥ/Qₚ = Cᵥ/Cₚ."
+            ]
+          },
+          {
+            "title": "Calculate",
+            "lines": [
+              "Cᵥ/Cₚ = 5/7, so Qᵥ = 500 J."
+            ]
+          }
+        ],
+        "mistake": "The isobaric heat is larger because the gas also does work.",
+        "remember": "For the same temperature rise Qᵥ/Qₚ = 1/γ."
+      }
+    },
+    {
+      "variant": "C1.3",
+      "question": "A monatomic ideal gas and a diatomic ideal gas are heated through the same temperature rise at constant pressure. Equal moles of each gas are used. The ratio of work done to heat supplied is",
+      "options": [
+        "greater for the monatomic gas",
+        "greater for the diatomic gas",
+        "equal for both gases",
+        "zero for both gases"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The work is nRΔT for either gas.",
+        "The monatomic gas has the smaller Cₚ and therefore the larger W/Q."
+      ],
+      "distractors": {
+        "2": "The diatomic gas has a larger heat capacity, so its work fraction is smaller.",
+        "3": "Equal work does not imply equal heat supplied.",
+        "4": "The volume increases at constant pressure, so the work is nonzero."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Isobaric work fraction",
+        "ask": "Compare the fractions of heat converted to work.",
+        "plan": "Compare Cₚ for the two gases.",
+        "steps": [
+          {
+            "title": "Work",
+            "lines": [
+              "For either gas, W = nRΔT."
+            ]
+          },
+          {
+            "title": "Heat",
+            "lines": [
+              "Q = nCₚΔT; Cₚ is smaller for the monatomic gas."
+            ]
+          },
+          {
+            "title": "Compare",
+            "lines": [
+              "W/Q is greater for the monatomic gas."
+            ]
+          }
+        ],
+        "mistake": "Equal work is not the same as equal heat input.",
+        "remember": "At constant pressure W/Q = R/Cₚ."
+      }
+    }
+  ]
+}

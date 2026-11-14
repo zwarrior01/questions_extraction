@@ -1,0 +1,371 @@
+{
+  "items": [
+    {
+      "variant": "D2.1",
+      "question": "A diatomic ideal gas initially at 180 K is compressed reversibly and adiabatically to one thirty-second of its initial volume. Its final temperature is",
+      "options": [
+        "720 K",
+        "360 K",
+        "180 K",
+        "5760 K"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a diatomic gas γ − 1 = 2/5.",
+        "T final = 180 × 32^(2/5) K = 720 K."
+      ],
+      "distractors": {
+        "2": "This uses the wrong temperature exponent.",
+        "3": "This treats the compression as isothermal.",
+        "4": "This uses the volume ratio directly."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D2.1-s2",
+        "subject": "physics",
+        "question": "A diatomic ideal gas initially at 180 K is compressed reversibly and adiabatically to one thirty-second of its initial volume. Its final temperature is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Ti",
+            "symbol": "Ti",
+            "unit": "K",
+            "role": "given",
+            "value": "180",
+            "quote": "180 K"
+          },
+          {
+            "id": "r",
+            "symbol": "r",
+            "unit": "",
+            "role": "given",
+            "value": "32",
+            "quote": "one thirty-second"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "K",
+            "role": "find",
+            "quote": "final temperature"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=Ti*r^(2/5)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "720",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "360",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "180",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "5760",
+            "unit": "K"
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Adiabatic compression",
+        "ask": "Find the final temperature.",
+        "plan": "Apply the temperature–volume relation for a reversible adiabat.",
+        "steps": [
+          {
+            "title": "Exponent",
+            "lines": [
+              "For a diatomic ideal gas, γ − 1 = 2/5."
+            ]
+          },
+          {
+            "title": "Temperature",
+            "lines": [
+              "T final = 180 × 32^(2/5) = 720 K."
+            ]
+          }
+        ],
+        "mistake": "Adiabatic compression raises the temperature.",
+        "remember": "For a reversible adiabat TV^(γ−1) is constant."
+      }
+    },
+    {
+      "variant": "D2.2",
+      "question": "During reversible adiabatic compression of an ideal gas, its density increases 27 times and its pressure increases 243 times. The value of γ is",
+      "options": [
+        "1.67",
+        "1.4",
+        "3",
+        "0.6"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a fixed amount of gas, P is proportional to density raised to γ on an adiabat.",
+        "Since 27^γ = 243, γ = 5/3 ≈ 1.67."
+      ],
+      "distractors": {
+        "2": "This is the diatomic value rather than the exponent determined by the data.",
+        "3": "This uses a power of the density without solving for γ.",
+        "4": "This inverts the logarithm ratio."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D2.2-s2",
+        "subject": "physics",
+        "question": "During reversible adiabatic compression of an ideal gas, its density increases 27 times and its pressure increases 243 times. The value of γ is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "unit": "",
+            "role": "given",
+            "value": "27",
+            "quote": "27 times"
+          },
+          {
+            "id": "s",
+            "symbol": "s",
+            "unit": "",
+            "role": "given",
+            "value": "243",
+            "quote": "243 times"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "",
+            "role": "find",
+            "quote": "value of γ"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=ln(s)/ln(r)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.67",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1.4",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "3",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.6",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Adiabatic pressure scaling",
+        "ask": "Find the heat-capacity ratio.",
+        "plan": "Apply the pressure–density form of the adiabatic law.",
+        "steps": [
+          {
+            "title": "Scaling",
+            "lines": [
+              "P₂/P₁ = (ρ₂/ρ₁)^γ, hence 243 = 27^γ."
+            ]
+          },
+          {
+            "title": "Exponent",
+            "lines": [
+              "27 = 3³ and 243 = 3⁵, so γ = 5/3 ≈ 1.67."
+            ]
+          }
+        ],
+        "mistake": "The exponent is the logarithm of the pressure ratio divided by that of the density ratio.",
+        "remember": "For a fixed gas on an adiabat, P ∝ ρ^γ."
+      }
+    },
+    {
+      "variant": "D2.3",
+      "question": "A monatomic ideal gas is compressed adiabatically by work w done on it. The change in the product PV is",
+      "options": [
+        "2w/3",
+        "−2w/3",
+        "w",
+        "2w/5"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The gas gains internal energy w because no heat enters.",
+        "Since U = 3PV/2, the increase in PV is 2w/3."
+      ],
+      "distractors": {
+        "2": "Compression work increases the internal energy.",
+        "3": "The internal-energy change is w, not the change in PV.",
+        "4": "This uses the diatomic internal-energy coefficient."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Adiabatic compression work",
+        "ask": "Find the change in PV.",
+        "plan": "Use the first law and the internal energy of a monatomic gas.",
+        "steps": [
+          {
+            "title": "First law",
+            "lines": [
+              "With Q = 0, ΔU = w."
+            ]
+          },
+          {
+            "title": "Ideal gas",
+            "lines": [
+              "U = 3PV/2, so Δ(PV) = 2w/3."
+            ]
+          }
+        ],
+        "mistake": "Work done on the gas has the opposite sign to work done by it.",
+        "remember": "For a monatomic ideal gas, ΔU = 3Δ(PV)/2."
+      }
+    },
+    {
+      "variant": "D2.4",
+      "question": "The pressure of an ideal gas with γ = 1.25 rises by 5% in a small reversible adiabatic compression. To first order, the fractional decrease in volume is",
+      "options": [
+        "0.04",
+        "0.0625",
+        "0.05",
+        "0.0125"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Differentiating PV^γ = constant gives dP/P = −γ dV/V.",
+        "The fractional volume decrease is 0.05/1.25 = 0.04."
+      ],
+      "distractors": {
+        "2": "This multiplies by γ rather than dividing.",
+        "3": "This uses the isothermal slope.",
+        "4": "This uses γ − 1 in place of the correct factor."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D2.4-s2",
+        "subject": "physics",
+        "question": "The pressure of an ideal gas with γ = 1.25 rises by 5% in a small reversible adiabatic compression. To first order, the fractional decrease in volume is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "g",
+            "symbol": "g",
+            "unit": "",
+            "role": "given",
+            "value": "1.25",
+            "quote": "γ = 1.25"
+          },
+          {
+            "id": "dp",
+            "symbol": "dp",
+            "unit": "%",
+            "role": "given",
+            "value": "5",
+            "quote": "5%"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "",
+            "role": "find",
+            "quote": "fractional decrease in volume"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=dp/g"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.04",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.0625",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "0.05",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.0125",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Adiabatic slope",
+        "ask": "Find the fractional decrease in volume.",
+        "plan": "Differentiate the adiabatic pressure–volume relation.",
+        "steps": [
+          {
+            "title": "Differentiate",
+            "lines": [
+              "dP/P = −γ dV/V."
+            ]
+          },
+          {
+            "title": "Calculate",
+            "lines": [
+              "The fractional decrease is 0.05/1.25 = 0.04."
+            ]
+          }
+        ],
+        "mistake": "The adiabatic pressure response is γ times the fractional volume change.",
+        "remember": "For small reversible adiabatic changes, dP/P = −γ dV/V."
+      }
+    }
+  ]
+}

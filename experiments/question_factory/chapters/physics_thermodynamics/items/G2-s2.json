@@ -1,0 +1,284 @@
+{
+ "level": "G2",
+ "set": 2,
+ "model": "G",
+ "items": [
+  {
+   "variant": "G2.1",
+   "set": 2,
+   "tag": "G2.1-s2",
+   "item": {
+    "variant": "G2.1",
+    "question": "One mole of an ideal gas expands reversibly and isothermally from volume V to 3V. The entropy change of the gas is",
+    "options": [
+     "R ln 3",
+     "−R ln 3",
+     "3R",
+     "zero"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For an isothermal ideal-gas expansion, reversible heat input is RT ln(V₂/V₁).",
+     "Dividing by the absolute temperature gives ΔS = R ln 3."
+    ],
+    "distractors": {
+     "2": "The gas absorbs heat during reversible isothermal expansion.",
+     "3": "The work and entropy changes depend logarithmically on the volume ratio.",
+     "4": "Constant temperature does not imply constant entropy."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Entropy of isothermal expansion",
+     "ask": "Find the entropy change of the gas.",
+     "plan": "Find the reversible heat transfer and divide by temperature.",
+     "steps": [
+      {
+       "title": "Reversible heat",
+       "lines": [
+        "Q = RT ln(3V/V) = RT ln 3."
+       ]
+      },
+      {
+       "title": "Entropy change",
+       "lines": [
+        "ΔS = Q/T = R ln 3."
+       ]
+      }
+     ],
+     "mistake": "Isothermal expansion is not isentropic.",
+     "remember": "Entropy increases in reversible isothermal expansion of an ideal gas."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "G2.2",
+   "set": 2,
+   "tag": "G2.2-s2",
+   "item": {
+    "variant": "G2.2",
+    "question": "Two bodies each have constant heat capacity C. One warms from T to 2T while the other cools from 4T to 2T. The sum of their entropy changes is",
+    "options": [
+     "zero",
+     "2C ln 2",
+     "−2C ln 2",
+     "C ln 2"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "The warming body gains C ln 2 of entropy.",
+     "The cooling body loses C ln 2, so the sum is zero."
+    ],
+    "distractors": {
+     "2": "This assigns positive entropy change to both bodies.",
+     "3": "This assigns negative entropy change to both bodies.",
+     "4": "This omits the entropy change of the cooling body."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Entropy changes of two bodies",
+     "ask": "Find the sum of the two entropy changes.",
+     "plan": "Integrate C dT/T for each body and add.",
+     "steps": [
+      {
+       "title": "Warming body",
+       "lines": [
+        "ΔS₁ = C ln(2T/T) = C ln 2."
+       ]
+      },
+      {
+       "title": "Cooling body",
+       "lines": [
+        "ΔS₂ = C ln(2T/4T) = −C ln 2."
+       ]
+      },
+      {
+       "title": "Sum",
+       "lines": [
+        "ΔS₁ + ΔS₂ = 0."
+       ]
+      }
+     ],
+     "mistake": "A temperature decrease gives a negative entropy change.",
+     "remember": "Entropy changes add, with their signs."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "G2.3",
+   "set": 2,
+   "tag": "G2.3-s2",
+   "item": {
+    "variant": "G2.3",
+    "question": "The reversible cycle A→B→C→D→A is shown on a temperature–entropy diagram. The work done on the system per cycle is",
+    "options": [
+     "9T₀S₀",
+     "6T₀S₀",
+     "15T₀S₀",
+     "−9T₀S₀"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 4,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "S/S₀",
+       "min": 0,
+       "max": 6,
+       "ticks": 1
+      },
+      "y": {
+       "label": "T/T₀",
+       "min": 0,
+       "max": 5,
+       "ticks": 1
+      },
+      "items": [
+       {
+        "id": "ab",
+        "type": "line",
+        "from": [
+         2,
+         1
+        ],
+        "to": [
+         5,
+         1
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "bc",
+        "type": "line",
+        "from": [
+         5,
+         1
+        ],
+        "to": [
+         5,
+         4
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "cd",
+        "type": "line",
+        "from": [
+         5,
+         4
+        ],
+        "to": [
+         2,
+         4
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "da",
+        "type": "line",
+        "from": [
+         2,
+         4
+        ],
+        "to": [
+         2,
+         1
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "a",
+        "type": "point",
+        "at": [
+         2,
+         1
+        ],
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "type": "point",
+        "at": [
+         5,
+         1
+        ],
+        "label": "B"
+       },
+       {
+        "id": "c",
+        "type": "point",
+        "at": [
+         5,
+         4
+        ],
+        "label": "C"
+       },
+       {
+        "id": "d",
+        "type": "point",
+        "at": [
+         2,
+         4
+        ],
+        "label": "D"
+       }
+      ],
+      "grid": false
+     },
+     "caption": "Reversible cycle on temperature–entropy axes"
+    },
+    "explanation": [
+     "The horizontal legs transfer heat; the vertical legs have no heat transfer.",
+     "Heat rejected exceeds heat absorbed by 9T₀S₀, so the work done on the system is 9T₀S₀."
+    ],
+    "distractors": {
+     "2": "This does not use both the temperature and entropy differences.",
+     "3": "This uses an absolute temperature instead of the temperature difference.",
+     "4": "This is the net work done by the system, not work done on it."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Work on a reversible cycle",
+     "ask": "Find the work done on the system per cycle.",
+     "plan": "Calculate the signed heat transfers on the horizontal legs.",
+     "steps": [
+      {
+       "title": "Heat transfers",
+       "lines": [
+        "AB absorbs 3T₀S₀ and CD releases 12T₀S₀."
+       ]
+      },
+      {
+       "title": "Cycle balance",
+       "lines": [
+        "Net heat is −9T₀S₀; ΔU = 0, so work done on the system is 9T₀S₀."
+       ]
+      }
+     ],
+     "mistake": "The direction of traversal determines the sign of the net work.",
+     "remember": "The signed area on a T–S diagram is the reversible net heat."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

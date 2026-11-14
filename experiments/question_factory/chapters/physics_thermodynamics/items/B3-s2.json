@@ -1,0 +1,363 @@
+{
+ "level": "B3",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B3.1",
+   "set": 2,
+   "tag": "B3.1-s2",
+   "item": {
+    "variant": "B3.1",
+    "question": "A monatomic ideal gas changes from pressure 100 kPa and volume 4 L to pressure 250 kPa and volume 3 L. The change in its internal energy is",
+    "options": [
+     "525 J",
+     "350 J",
+     "875 J",
+     "−525 J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For a monatomic ideal gas U = 3PV/2.",
+     "Therefore ΔU = 3(750 − 400)/2 = 525 J."
+    ],
+    "distractors": {
+     "2": "This omits the factor 3/2.",
+     "3": "This adds the endpoint energies rather than subtracting them.",
+     "4": "This subtracts final energy from initial energy."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.1",
+     "subject": "physics",
+     "question": "A monatomic ideal gas changes from pressure 100 kPa and volume 4 L to pressure 250 kPa and volume 3 L. The change in its internal energy is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "P1",
+       "symbol": "P1",
+       "unit": "kPa",
+       "role": "given",
+       "value": "100",
+       "quote": "100 kPa"
+      },
+      {
+       "id": "V1",
+       "symbol": "V1",
+       "unit": "L",
+       "role": "given",
+       "value": "4",
+       "quote": "4 L"
+      },
+      {
+       "id": "P2",
+       "symbol": "P2",
+       "unit": "kPa",
+       "role": "given",
+       "value": "250",
+       "quote": "250 kPa"
+      },
+      {
+       "id": "V2",
+       "symbol": "V2",
+       "unit": "L",
+       "role": "given",
+       "value": "3",
+       "quote": "3 L"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "J",
+       "role": "find",
+       "quote": "change in its internal energy",
+       "allow_negative": true
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=3*(P2*V2-P1*V1)/2"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "525",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "350",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "875",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "-525",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Internal energy from endpoint states",
+     "ask": "Find the change in internal energy.",
+     "plan": "Use the ideal-gas internal energy at each endpoint.",
+     "steps": [
+      {
+       "title": "Endpoint products",
+       "lines": [
+        "P₁V₁ = 400 J and P₂V₂ = 750 J."
+       ]
+      },
+      {
+       "title": "Energy change",
+       "lines": [
+        "ΔU = 3(P₂V₂ − P₁V₁)/2 = 525 J."
+       ]
+      }
+     ],
+     "mistake": "The change is final energy minus initial energy.",
+     "remember": "An ideal gas’s internal energy is a state function."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 525.0,
+      "unit": "J",
+      "tex": "525",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B3.2",
+   "set": 2,
+   "tag": "B3.2-s2",
+   "item": {
+    "variant": "B3.2",
+    "question": "At 100 °C, 10 g of water becomes steam at a pressure of 1.0 × 10⁵ Pa. Latent heat of vaporisation is 2.26 × 10⁶ J kg⁻¹ and densities of water and steam as 1000 kg m⁻³ and 0.60 kg m⁻³. The internal-energy increase is approximately",
+    "options": [
+     "2.09 × 10⁴ J",
+     "2.43 × 10⁴ J",
+     "2.26 × 10⁴ J",
+     "1.67 × 10³ J"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The absorbed heat is mL = 2.26 × 10⁴ J.",
+     "Subtract Pm(1/ρsteam − 1/ρwater) ≈ 1.67 × 10³ J to obtain 2.09 × 10⁴ J."
+    ],
+    "distractors": {
+     "2": "This adds the work done by the expanding steam.",
+     "3": "This omits expansion work.",
+     "4": "This is approximately the work done, not the energy increase."
+    },
+    "chunk_ids": [],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.2",
+     "subject": "physics",
+     "question": "At 100 °C, 10 g of water becomes steam at a pressure of 1.0 × 10⁵ Pa. Latent heat of vaporisation is 2.26 × 10⁶ J kg⁻¹ and densities of water and steam as 1000 kg m⁻³ and 0.60 kg m⁻³. The internal-energy increase is approximately",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "g",
+       "role": "given",
+       "value": "10",
+       "quote": "10 g"
+      },
+      {
+       "id": "P",
+       "symbol": "P",
+       "unit": "Pa",
+       "role": "given",
+       "value": "1.0e5",
+       "quote": "1.0 × 10⁵ Pa"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "unit": "J kg^-1",
+       "role": "given",
+       "value": "2.26e6",
+       "quote": "2.26 × 10⁶ J kg⁻¹"
+      },
+      {
+       "id": "rw",
+       "symbol": "rw",
+       "unit": "kg m^-3",
+       "role": "given",
+       "value": "1000",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "rs",
+       "symbol": "rs",
+       "unit": "kg m^-3",
+       "role": "given",
+       "value": "0.60",
+       "quote": "0.60 kg m⁻³"
+      },
+      {
+       "id": "X",
+       "symbol": "X",
+       "unit": "J",
+       "role": "find",
+       "quote": "internal-energy increase"
+      }
+     ],
+     "steps": [
+      {
+       "find": "X",
+       "equation": "X=m*L-P*(m/rs-m/rw)"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "20900",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "24300",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "22600",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "1670",
+       "unit": "J"
+      }
+     ],
+     "answer_for_options": "X"
+    },
+    "solution": {
+     "title": "Internal energy of vaporisation",
+     "ask": "Find the increase in internal energy.",
+     "plan": "Subtract expansion work from latent heat.",
+     "steps": [
+      {
+       "title": "Heat",
+       "lines": [
+        "Q = mL = 2.26 × 10⁴ J."
+       ]
+      },
+      {
+       "title": "Work",
+       "lines": [
+        "W = Pm(1/ρsteam − 1/ρwater) ≈ 1.67 × 10³ J."
+       ]
+      },
+      {
+       "title": "First law",
+       "lines": [
+        "ΔU = Q − W ≈ 2.09 × 10⁴ J."
+       ]
+      }
+     ],
+     "mistake": "Latent heat includes the energy transferred as expansion work.",
+     "remember": "For expansion at constant pressure, ΔU = Q − PΔV."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 20934.333333333332,
+      "unit": "J",
+      "tex": "2.09\\times10^{4}",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B3.3",
+   "set": 2,
+   "tag": "B3.3-s2",
+   "item": {
+    "variant": "B3.3",
+    "question": "An insulated rigid vessel contains n moles of a monatomic ideal gas. The vessel and gas together, of mass M, move with speed u and are brought to rest. If all their initial kinetic energy becomes internal energy of the gas, its temperature rise is",
+    "options": [
+     "Mu²/(3nR)",
+     "Mu²/(2nR)",
+     "Mu²/(5nR)",
+     "2Mu²/(3nR)"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "The initial kinetic energy is Mu²/2.",
+     "Equating it to 3nRΔT/2 gives ΔT = Mu²/(3nR)."
+    ],
+    "distractors": {
+     "2": "This omits the factor 3/2 in the gas energy.",
+     "3": "This uses the isobaric heat capacity.",
+     "4": "This omits the one-half in the initial kinetic energy."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Stopping an insulated gas vessel",
+     "ask": "Find the temperature rise of the gas.",
+     "plan": "Equate the initial bulk kinetic energy to the increase in gas internal energy.",
+     "steps": [
+      {
+       "title": "Energy balance",
+       "lines": [
+        "The gas gains internal energy Mu²/2."
+       ]
+      },
+      {
+       "title": "Temperature rise",
+       "lines": [
+        "3nRΔT/2 = Mu²/2, so ΔT = Mu²/(3nR)."
+       ]
+      }
+     ],
+     "mistake": "Bulk motion energy is distinct from microscopic thermal energy.",
+     "remember": "For a monatomic ideal gas ΔU = 3nRΔT/2."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

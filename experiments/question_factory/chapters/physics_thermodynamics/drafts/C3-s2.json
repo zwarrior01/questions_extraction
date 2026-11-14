@@ -1,0 +1,158 @@
+{
+  "items": [
+    {
+      "variant": "C3.1",
+      "question": "A mixture contains 3 mol of helium and 1 mol of nitrogen. Treating the gases as ideal, what is the ratio of the heat capacities of the mixture?",
+      "options": [
+        "1.57",
+        "1.67",
+        "1.4",
+        "1.33"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Add the heat capacities of the two constituents separately.",
+        "Cₚ,total = 11R and Cᵥ,total = 7R, giving γ = 11/7 ≈ 1.57."
+      ],
+      "distractors": {
+        "2": "This treats the entire mixture as monatomic.",
+        "3": "This treats the entire mixture as diatomic.",
+        "4": "This uses an incorrect total for the heat capacities."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "C3.1-s2",
+        "subject": "physics",
+        "question": "A mixture contains 3 mol of helium and 1 mol of nitrogen. Treating the gases as ideal, what is the ratio of the heat capacities of the mixture?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "nHe",
+            "symbol": "n_{He}",
+            "unit": "mol",
+            "role": "given",
+            "value": "3",
+            "quote": "3 mol"
+          },
+          {
+            "id": "nN",
+            "symbol": "n_N",
+            "unit": "mol",
+            "role": "given",
+            "value": "1",
+            "quote": "1 mol"
+          },
+          {
+            "id": "gam",
+            "symbol": "gamma",
+            "unit": "",
+            "role": "find",
+            "quote": "ratio of the heat capacities"
+          }
+        ],
+        "steps": [
+          {
+            "find": "gam",
+            "equation": "gam = (5*nHe+7*nN)/(3*nHe+5*nN)",
+            "law": "heat capacities of gas mixture"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.57",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1.67",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1.4",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "1.33",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "gam"
+      },
+      "solution": {
+        "title": "Heat-capacity ratio of a mixture",
+        "ask": "Find the heat-capacity ratio of the mixture.",
+        "plan": "Add the constituent heat capacities before taking their ratio.",
+        "steps": [
+          {
+            "title": "Add capacities",
+            "lines": [
+              "Cᵥ,total = 3(3R/2) + 5R/2 = 7R."
+            ]
+          },
+          {
+            "title": "Find ratio",
+            "lines": [
+              "Cₚ,total = Cᵥ,total + 4R = 11R, so γ = 11/7 ≈ 1.57."
+            ]
+          }
+        ],
+        "mistake": "The ratio of total capacities is not obtained by treating the mixture as one constituent.",
+        "remember": "Add heat capacities, then divide."
+      }
+    },
+    {
+      "variant": "C3.2",
+      "question": "One mole of a diatomic ideal gas is held at temperature T. Half its molecules dissociate into atoms. Neglecting bond energy, the final thermal internal energy is",
+      "options": [
+        "11RT/4",
+        "5RT/2",
+        "3RT/2",
+        "13RT/4"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The remaining half mole of molecules contributes 5RT/4.",
+        "The one mole of atoms contributes 3RT/2, giving 11RT/4."
+      ],
+      "distractors": {
+        "2": "This retains the energy of the undissociated gas.",
+        "3": "This counts the atoms but omits the remaining molecules.",
+        "4": "This counts too many molecular degrees of freedom after dissociation."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Thermal energy after partial dissociation",
+        "ask": "Find the final thermal internal energy.",
+        "plan": "Count the remaining molecules and the atoms produced.",
+        "steps": [
+          {
+            "title": "Count particles",
+            "lines": [
+              "Half a mole of molecules remains and one mole of atoms is produced."
+            ]
+          },
+          {
+            "title": "Add energies",
+            "lines": [
+              "U = (1/2)(5RT/2) + 3RT/2 = 11RT/4."
+            ]
+          }
+        ],
+        "mistake": "Each dissociated molecule produces two atoms.",
+        "remember": "Add the thermal energies of all species present."
+      }
+    }
+  ]
+}

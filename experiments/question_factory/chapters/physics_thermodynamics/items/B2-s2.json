@@ -1,0 +1,305 @@
+{
+ "level": "B2",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B2.1",
+   "set": 2,
+   "tag": "B2.1-s2",
+   "item": {
+    "variant": "B2.1",
+    "question": "A gas is compressed from A to B along the straight path shown. The work done on the gas is",
+    "options": [
+     "16P₀V₀",
+     "8P₀V₀",
+     "24P₀V₀",
+     "32P₀V₀"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 3,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "V/V₀",
+       "min": 0,
+       "max": 6,
+       "ticks": 1
+      },
+      "y": {
+       "label": "P/P₀",
+       "min": 0,
+       "max": 7,
+       "ticks": 1
+      },
+      "items": [
+       {
+        "id": "line",
+        "type": "line",
+        "from": [
+         5,
+         2
+        ],
+        "to": [
+         1,
+         6
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "a",
+        "type": "point",
+        "at": [
+         5,
+         2
+        ],
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "type": "point",
+        "at": [
+         1,
+         6
+        ],
+        "label": "B"
+       }
+      ]
+     },
+     "caption": "Linear compression path"
+    },
+    "explanation": [
+     "The pressure increases linearly from 2P₀ to 6P₀ as the volume decreases by 4V₀.",
+     "The average pressure is 4P₀, so the work on the gas is 16P₀V₀."
+    ],
+    "distractors": {
+     "2": "This uses only the initial pressure.",
+     "3": "This uses only the final pressure.",
+     "4": "This omits the factor one-half in the mean pressure."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Work during linear compression",
+     "ask": "Find the work done on the gas.",
+     "plan": "Use the average endpoint pressure times the volume decrease.",
+     "steps": [
+      {
+       "title": "Average pressure",
+       "lines": [
+        "The straight line gives mean pressure (2P₀ + 6P₀)/2 = 4P₀."
+       ]
+      },
+      {
+       "title": "Work",
+       "lines": [
+        "The decrease in volume is 4V₀, so work on the gas is 16P₀V₀."
+       ]
+      }
+     ],
+     "mistake": "Work on the gas is positive during compression.",
+     "remember": "The area under a linear P–V path is a trapezium."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B2.2",
+   "set": 2,
+   "tag": "B2.2-s2",
+   "item": {
+    "variant": "B2.2",
+    "question": "A gas expands from volume V₀ to 2V₀ along the path P = a/V². The work done by the gas is",
+    "options": [
+     "a/(2V₀)",
+     "a/V₀",
+     "a/(4V₀)",
+     "2a/V₀"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Integrate P dV = aV⁻² dV between V₀ and 2V₀.",
+     "The result is a(1/V₀ − 1/(2V₀)) = a/(2V₀)."
+    ],
+    "distractors": {
+     "2": "This omits the final reciprocal-volume term.",
+     "3": "This uses the final pressure over the whole volume change.",
+     "4": "This uses a pressure larger than the initial pressure."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Work along an inverse-square path",
+     "ask": "Find the work done by the gas.",
+     "plan": "Integrate pressure over the volume change.",
+     "steps": [
+      {
+       "title": "Integral",
+       "lines": [
+        "W = ∫ from V₀ to 2V₀ of aV⁻² dV."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "W = a(1/V₀ − 1/(2V₀)) = a/(2V₀)."
+       ]
+      }
+     ],
+     "mistake": "The pressure changes along the path.",
+     "remember": "Work is the area under the P–V path."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B2.3",
+   "set": 2,
+   "tag": "B2.3-s2",
+   "item": {
+    "variant": "B2.3",
+    "question": "A gas is compressed from A to B along either the straight path AB or the path ACB shown. If Q₁ and Q₂ are the heats supplied along AB and ACB, respectively, then",
+    "options": [
+     "Q₂ = Q₁ − 8P₀V₀",
+     "Q₂ = Q₁ + 8P₀V₀",
+     "Q₂ = Q₁",
+     "Q₂ = Q₁ − 16P₀V₀"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 3,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "V/V₀",
+       "min": 0,
+       "max": 6,
+       "ticks": 1
+      },
+      "y": {
+       "label": "P/P₀",
+       "min": 0,
+       "max": 6,
+       "ticks": 1
+      },
+      "items": [
+       {
+        "id": "ab",
+        "type": "line",
+        "from": [
+         5,
+         5
+        ],
+        "to": [
+         1,
+         1
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "ac",
+        "type": "line",
+        "from": [
+         5,
+         5
+        ],
+        "to": [
+         1,
+         5
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "cb",
+        "type": "line",
+        "from": [
+         1,
+         5
+        ],
+        "to": [
+         1,
+         1
+        ],
+        "color": "ink"
+       },
+       {
+        "id": "a",
+        "type": "point",
+        "at": [
+         5,
+         5
+        ],
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "type": "point",
+        "at": [
+         1,
+         1
+        ],
+        "label": "B"
+       },
+       {
+        "id": "c",
+        "type": "point",
+        "at": [
+         1,
+         5
+        ],
+        "label": "C"
+       }
+      ]
+     },
+     "caption": "Two compression paths"
+    },
+    "explanation": [
+     "Both paths have the same internal-energy change.",
+     "Compression along ACB has 8P₀V₀ less work by the gas, so its heat input is lower by that amount."
+    ],
+    "distractors": {
+     "2": "The higher-pressure compression has more negative work by the gas.",
+     "3": "Equal endpoints give equal ΔU, not equal heat.",
+     "4": "The enclosed region is triangular, not rectangular."
+    },
+    "chunk_ids": [],
+    "plan": null,
+    "solution": {
+     "title": "Heat on two compression paths",
+     "ask": "Compare the heat supplied along the two paths.",
+     "plan": "Relate the work difference to the enclosed area and use equal ΔU.",
+     "steps": [
+      {
+       "title": "Work difference",
+       "lines": [
+        "The triangular area is ½ × 4V₀ × 4P₀ = 8P₀V₀; W₂ − W₁ = −8P₀V₀."
+       ]
+      },
+      {
+       "title": "First law",
+       "lines": [
+        "The same ΔU gives Q₂ − Q₁ = W₂ − W₁ = −8P₀V₀."
+       ]
+      }
+     ],
+     "mistake": "For compression, work by the gas is negative.",
+     "remember": "At common endpoints, the heat difference equals the work difference."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

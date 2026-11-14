@@ -1,0 +1,231 @@
+{
+  "items": [
+    {
+      "variant": "E3.1",
+      "question": "In one cycle an engine absorbs 800 J and 400 J in separate stages, and rejects 300 J and 500 J in the other stages. Its efficiency is",
+      "options": [
+        "0.333",
+        "0.667",
+        "1",
+        "0.5"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Total heat input is 1200 J and total heat rejection is 800 J.",
+        "Net work is 400 J, so the efficiency is 400/1200 ≈ 0.333."
+      ],
+      "distractors": {
+        "2": "This is the rejected fraction of the heat input.",
+        "3": "This divides the work by the net heat instead of the total heat input.",
+        "4": "This divides the work by only the first heat input."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E3.1-s2",
+        "subject": "physics",
+        "question": "In one cycle an engine absorbs 800 J and 400 J in separate stages, and rejects 300 J and 500 J in the other stages. Its efficiency is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Q1",
+            "symbol": "Q1",
+            "unit": "J",
+            "role": "given",
+            "value": "800",
+            "quote": "800 J"
+          },
+          {
+            "id": "Q2",
+            "symbol": "Q2",
+            "unit": "J",
+            "role": "given",
+            "value": "400",
+            "quote": "400 J"
+          },
+          {
+            "id": "L1",
+            "symbol": "L1",
+            "unit": "J",
+            "role": "given",
+            "value": "300",
+            "quote": "300 J"
+          },
+          {
+            "id": "L2",
+            "symbol": "L2",
+            "unit": "J",
+            "role": "given",
+            "value": "500",
+            "quote": "500 J"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "",
+            "role": "find",
+            "quote": "efficiency"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=(Q1+Q2-L1-L2)/(Q1+Q2)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.333",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "0.667",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.5",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Engine efficiency with several heat transfers",
+        "ask": "Find the thermal efficiency.",
+        "plan": "Add the positive heat inputs and subtract the rejected heat to find work.",
+        "steps": [
+          {
+            "title": "Heat balance",
+            "lines": [
+              "Q in = 1200 J, Q rejected = 800 J, so W = 400 J."
+            ]
+          },
+          {
+            "title": "Efficiency",
+            "lines": [
+              "η = W/Q in = 400/1200 ≈ 0.333."
+            ]
+          }
+        ],
+        "mistake": "The efficiency denominator includes all positive heat inputs.",
+        "remember": "Over a cycle, net heat equals net work."
+      }
+    },
+    {
+      "variant": "E3.2",
+      "question": "A diatomic ideal-gas engine heats its gas at fixed volume, expands it reversibly and adiabatically until its pressure falls to 1/128 of the peak value, then compresses it isothermally to its initial state. Its efficiency is",
+      "options": [
+        "1 − 2 ln 32/15",
+        "1 − 2 ln 32/21",
+        "2 ln 32/15",
+        "3/4"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 5,
+      "figure": null,
+      "explanation": [
+        "The adiabatic pressure ratio 128 gives a volume ratio 128^(5/7) = 32 and a temperature ratio 4.",
+        "At fixed volume the input is 15nRT₀/2, while isothermal compression rejects nRT₀ ln 32; hence η = 1 − 2 ln 32/15."
+      ],
+      "distractors": {
+        "2": "This uses the isobaric heat capacity for the constant-volume heating.",
+        "3": "This is the ratio of rejected heat to input heat.",
+        "4": "This is the Carnot bound between the extreme temperatures, not this cycle’s efficiency."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Efficiency of a mixed cycle",
+        "ask": "Find the engine efficiency.",
+        "plan": "Find the hot temperature from the adiabat, then compare the heat transfers.",
+        "steps": [
+          {
+            "title": "Hot temperature",
+            "lines": [
+              "PV^(7/5) is constant on the adiabat, so V cold/V hot = 128^(5/7) = 32 and T hot = 4T₀."
+            ]
+          },
+          {
+            "title": "Heat transfers",
+            "lines": [
+              "Q in = n(5R/2)(4T₀ − T₀) = 15nRT₀/2; Q out = nRT₀ ln 32."
+            ]
+          },
+          {
+            "title": "Efficiency",
+            "lines": [
+              "η = 1 − Q out/Q in = 1 − 2 ln 32/15."
+            ]
+          }
+        ],
+        "mistake": "Heat input during constant-volume heating depends on Cᵥ, not Cₚ.",
+        "remember": "Engine efficiency is one minus rejected heat divided by total heat input."
+      }
+    },
+    {
+      "variant": "E3.3",
+      "question": "An ideal-gas Otto cycle consists of two reversible adiabats joined by two isochores. If r is the ratio of maximum to minimum volume and γ is the heat-capacity ratio, its efficiency is",
+      "options": [
+        "1 − 1/r^(γ−1)",
+        "1 − 1/r^γ",
+        "1/r^(γ−1)",
+        "1 − r^(γ−1)"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The two adiabats give the same temperature ratio r^(γ−1).",
+        "The ratio of isochoric heat rejected to heat absorbed is 1/r^(γ−1), hence η = 1 − 1/r^(γ−1)."
+      ],
+      "distractors": {
+        "2": "The temperature–volume exponent is γ − 1.",
+        "3": "This is the heat-rejection fraction.",
+        "4": "This reverses the compression ratio and predicts a negative efficiency for r > 1."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Efficiency of an Otto cycle",
+        "ask": "Find the efficiency from the volume ratio.",
+        "plan": "Use the two adiabatic temperature ratios and the isochoric heat transfers.",
+        "steps": [
+          {
+            "title": "Adiabats",
+            "lines": [
+              "For compression and expansion, T₂/T₁ = T₃/T₄ = r^(γ−1)."
+            ]
+          },
+          {
+            "title": "Heat ratio",
+            "lines": [
+              "The isochores give Q out/Q in = (T₄ − T₁)/(T₃ − T₂) = 1/r^(γ−1)."
+            ]
+          },
+          {
+            "title": "Efficiency",
+            "lines": [
+              "η = 1 − Q out/Q in = 1 − 1/r^(γ−1)."
+            ]
+          }
+        ],
+        "mistake": "The heat-rejection fraction is not itself the efficiency.",
+        "remember": "The adiabatic temperature ratio contains γ − 1."
+      }
+    }
+  ]
+}

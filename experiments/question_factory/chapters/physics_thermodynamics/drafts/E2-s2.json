@@ -1,0 +1,423 @@
+{
+  "items": [
+    {
+      "variant": "E2.1",
+      "question": "Four paths of an ideal gas begin at A, as shown. Which paths represent reversible adiabatic compression and isobaric compression, respectively?",
+      "options": [
+        "p and s",
+        "q and s",
+        "p and r",
+        "q and r"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V",
+            "min": 0,
+            "max": 5
+          },
+          "y": {
+            "label": "P",
+            "min": 0,
+            "max": 6
+          },
+          "items": [
+            {
+              "id": "p",
+              "type": "curve",
+              "fn": "(4/x)^(5/3)",
+              "from": 1.4,
+              "to": 4,
+              "color": "ink"
+            },
+            {
+              "id": "q",
+              "type": "curve",
+              "fn": "4/x",
+              "from": 1,
+              "to": 4,
+              "color": "ink"
+            },
+            {
+              "id": "r",
+              "type": "line",
+              "from": [
+                4,
+                1
+              ],
+              "to": [
+                4,
+                5
+              ],
+              "label": "r",
+              "color": "ink"
+            },
+            {
+              "id": "s",
+              "type": "line",
+              "from": [
+                4,
+                1
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "label": "s",
+              "color": "ink"
+            },
+            {
+              "id": "pl",
+              "type": "text",
+              "at": [
+                1.7,
+                4.5
+              ],
+              "text": "p"
+            },
+            {
+              "id": "ql",
+              "type": "text",
+              "at": [
+                1.4,
+                2.5
+              ],
+              "text": "q"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                4,
+                1
+              ],
+              "label": "A"
+            }
+          ]
+        },
+        "caption": "Paths from a common state"
+      },
+      "explanation": [
+        "During compression an adiabat rises more steeply than an isotherm from the same state.",
+        "The horizontal compression is isobaric; these paths are p and s, respectively."
+      ],
+      "distractors": {
+        "2": "The less steep curve is the isotherm.",
+        "3": "The vertical path is isochoric.",
+        "4": "This selects the isotherm and the isochore."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Compression paths on a P–V graph",
+        "ask": "Identify the adiabatic and isobaric paths.",
+        "plan": "Compare the slopes of the paths during compression.",
+        "steps": [
+          {
+            "title": "Curves",
+            "lines": [
+              "The steeper rising curve p is the reversible adiabat; q is the isotherm."
+            ]
+          },
+          {
+            "title": "Straight paths",
+            "lines": [
+              "The horizontal path s is isobaric, so the requested paths are p and s."
+            ]
+          }
+        ],
+        "mistake": "The adiabatic curve is steeper than the isotherm at their common state.",
+        "remember": "Horizontal P–V paths have constant pressure."
+      }
+    },
+    {
+      "variant": "E2.2",
+      "question": "An ideal gas follows A→B→C→A on the V–T diagram shown. How does its pressure change in the three successive processes?",
+      "options": [
+        "Increases, decreases, remains constant",
+        "Remains constant, decreases, increases",
+        "Increases, remains constant, decreases",
+        "Decreases, increases, remains constant"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "T/T₀",
+            "min": 0,
+            "max": 4,
+            "ticks": 1
+          },
+          "y": {
+            "label": "V/V₀",
+            "min": 0,
+            "max": 4,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "ab",
+              "type": "line",
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                3,
+                1
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "bc",
+              "type": "line",
+              "from": [
+                3,
+                1
+              ],
+              "to": [
+                3,
+                3
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "ca",
+              "type": "line",
+              "from": [
+                3,
+                3
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                1
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                3,
+                1
+              ],
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "type": "point",
+              "at": [
+                3,
+                3
+              ],
+              "label": "C"
+            }
+          ]
+        },
+        "caption": "A cycle on volume–temperature axes"
+      },
+      "explanation": [
+        "AB has fixed volume and rising temperature, while BC has fixed temperature and rising volume.",
+        "CA lies on a line through the origin, so volume is proportional to temperature and pressure is constant."
+      ],
+      "distractors": {
+        "2": "Pressure rises on AB because temperature rises at fixed volume.",
+        "3": "Pressure falls during BC because volume rises at constant temperature.",
+        "4": "The first two pressure changes have been reversed."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Pressure changes on a V–T cycle",
+        "ask": "Determine the pressure changes in order.",
+        "plan": "Use P = nRT/V on each leg.",
+        "steps": [
+          {
+            "title": "First two legs",
+            "lines": [
+              "AB: T rises at fixed V, so P rises. BC: V rises at fixed T, so P falls."
+            ]
+          },
+          {
+            "title": "Final leg",
+            "lines": [
+              "CA follows V ∝ T and is isobaric, so pressure remains constant."
+            ]
+          }
+        ],
+        "mistake": "A straight line through the origin on a V–T graph is an isobar.",
+        "remember": "Use both T and V to determine pressure."
+      }
+    },
+    {
+      "variant": "E2.3",
+      "question": "The graph shows two isotherms for the same amount of ideal gas on P versus 1/V axes. At 1/V₀, their pressures are 3P₀ and 2P₀, respectively. The ratio T₁/T₂ is",
+      "options": [
+        "3/2",
+        "2/3",
+        "1",
+        "9/4"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 2,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "(1/V)/(1/V₀)",
+            "min": 0,
+            "max": 3,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P/P₀",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "one",
+              "type": "line",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                2,
+                6
+              ],
+              "label": "1",
+              "color": "ink"
+            },
+            {
+              "id": "two",
+              "type": "line",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                2,
+                4
+              ],
+              "label": "2",
+              "color": "ink"
+            }
+          ]
+        },
+        "caption": "Two isotherms on reciprocal-volume axes"
+      },
+      "explanation": [
+        "On these axes P = nRT(1/V), so the slope is nRT.",
+        "The slopes are in the ratio 3:2, giving T₁/T₂ = 3/2."
+      ],
+      "distractors": {
+        "2": "This inverts the slope ratio.",
+        "3": "The slopes and hence temperatures are different.",
+        "4": "This squares the slope ratio."
+      },
+      "chunk_ids": [],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E2.3-s2",
+        "subject": "physics",
+        "question": "The graph shows two isotherms for the same amount of ideal gas on P versus 1/V axes. At 1/V₀, their pressures are 3P₀ and 2P₀, respectively. The ratio T₁/T₂ is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "unit": "",
+            "role": "given",
+            "value": "3",
+            "quote": "3P₀"
+          },
+          {
+            "id": "s",
+            "symbol": "s",
+            "unit": "",
+            "role": "given",
+            "value": "2",
+            "quote": "2P₀"
+          },
+          {
+            "id": "X",
+            "symbol": "X",
+            "unit": "",
+            "role": "find",
+            "quote": "ratio"
+          }
+        ],
+        "steps": [
+          {
+            "find": "X",
+            "equation": "X=r/s"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3/2",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "2/3",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "9/4",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "X"
+      },
+      "solution": {
+        "title": "Temperatures on reciprocal-volume axes",
+        "ask": "Find the temperature ratio.",
+        "plan": "Compare the slopes using the ideal-gas law.",
+        "steps": [
+          {
+            "title": "Slope",
+            "lines": [
+              "P = nRT(1/V), so slope is proportional to temperature."
+            ]
+          },
+          {
+            "title": "Ratio",
+            "lines": [
+              "The slopes are 3 and 2 in the plotted units, so T₁/T₂ = 3/2."
+            ]
+          }
+        ],
+        "mistake": "For P against 1/V the slope, rather than its inverse, is proportional to T.",
+        "remember": "A higher P–1/V slope represents a higher isotherm temperature."
+      }
+    }
+  ]
+}

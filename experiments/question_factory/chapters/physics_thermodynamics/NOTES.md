@@ -52,3 +52,10 @@
 - Used compact exam wording, avoided giving definitions in stems, and distinguished adiabatic from reversible processes. For the engine comparison, used equal heat input to ask about work output rather than repeating the earlier efficiency comparison.
 - `./qf.sh figures physics_thermodynamics` reports 0 questions waiting for a drawing among the drafts present. This does not cover the missing set-2 questions. Finalize was not run on the incomplete set. No blind pack, render, export or git commands were run.
 - Factory issues: none encountered in the completed level checks. The semantic similarity check accepted closely related questions, so future drafts still need editorial comparison with the earlier set.
+
+## Set 2 — completed
+
+- Added one question for each of the 68 mapped variants. All 23 individual set-2 level checks pass, including the checks against earlier questions. The map and earlier draft sets were left unchanged.
+- Used the benchmark to choose concise exam wording, standard pressure–volume diagrams and real water/ice data for phase changes; omitted unnecessary assumptions and supplied definitions. Changed the situations and the quantities asked where the variant permitted, including compression paths, engine cascades and entropy balances. Kept conditions needed for a unique answer, including the binding-energy convention for dissociation.
+- Reused the existing graph tool; `./qf.sh figures physics_thermodynamics` reports **0 questions wait for a drawing**. `./qf.sh finalize physics_thermodynamics` reports **136 items; 0 fail after shuffling**. Numerical plans include the fraction-valued graph and engine comparisons so their keys are checked despite the known fraction-detection gap.
+- Factory issues: none newly encountered. No git, blind pack, render, export or web search was run. Blind solving and owner review remain for the later workflow.

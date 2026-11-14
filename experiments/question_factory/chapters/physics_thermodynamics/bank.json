@@ -9754,6 +9754,3642 @@
   }
  },
  {
+  "id": "physics_thermodynamics-A2.1-s2",
+  "variant": "A2.1",
+  "set": 2,
+  "tag": "A2.1-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Equation of state and graph reading",
+  "variant_name": "Rigid vessel and density",
+  "role": "anchor",
+  "subtopic_ids": [
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+   "9549badc-c579-4dec-a804-718afff7518f"
+  ],
+  "item": {
+   "variant": "A2.1",
+   "question": "An ideal gas in a sealed rigid vessel is heated from 27 °C to 127 °C. If its initial pressure is 120 kPa, its final pressure is",
+   "options": [
+    "90 kPa",
+    "480 kPa",
+    "240 kPa",
+    "160 kPa"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "In kelvin the temperatures are 300 K and 400 K.",
+    "At fixed volume P/T is constant, so the final pressure is 160 kPa."
+   ],
+   "distractors": {
+    "1": "This reverses the temperature ratio.",
+    "2": "This uses the Celsius temperatures as a ratio.",
+    "3": "This assumes the absolute temperature doubles."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-A2.1-s2",
+    "subject": "physics",
+    "question": "An ideal gas in a sealed rigid vessel is heated from 27 °C to 127 °C. If its initial pressure is 120 kPa, its final pressure is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Ti",
+      "symbol": "Ti",
+      "unit": "°C",
+      "role": "given",
+      "value": "27",
+      "quote": "27 °C"
+     },
+     {
+      "id": "Tf",
+      "symbol": "Tf",
+      "unit": "°C",
+      "role": "given",
+      "value": "127",
+      "quote": "127 °C"
+     },
+     {
+      "id": "Pi",
+      "symbol": "Pi",
+      "unit": "kPa",
+      "role": "given",
+      "value": "120",
+      "quote": "120 kPa"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "kPa",
+      "role": "find",
+      "quote": "final pressure"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=Pi*Tf/Ti"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "90",
+      "unit": "kPa"
+     },
+     {
+      "label": "b",
+      "value": "480",
+      "unit": "kPa"
+     },
+     {
+      "label": "c",
+      "value": "240",
+      "unit": "kPa"
+     },
+     {
+      "label": "d",
+      "value": "160",
+      "unit": "kPa"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Pressure in a rigid vessel",
+    "ask": "Find the final pressure.",
+    "plan": "Convert temperatures to kelvin and use the gas law.",
+    "steps": [
+     {
+      "title": "Absolute temperatures",
+      "lines": [
+       "27 °C = 300 K and 127 °C = 400 K."
+      ]
+     },
+     {
+      "title": "Pressure",
+      "lines": [
+       "P final = 120 × 400/300 = 160 kPa."
+      ]
+     }
+    ],
+    "mistake": "Temperature ratios must use the absolute scale.",
+    "remember": "For fixed gas in a rigid vessel, P/T is constant."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 159.9800099950025,
+      "unit": "kPa",
+      "tex": "160",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-A2.2-s2",
+  "variant": "A2.2",
+  "set": 2,
+  "tag": "A2.2-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Equation of state and graph reading",
+  "variant_name": "Graph transformations",
+  "role": "practice",
+  "subtopic_ids": [
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+   "9320da82-455d-43dc-b8d2-deb6e06fc07b",
+   "9549badc-c579-4dec-a804-718afff7518f"
+  ],
+  "item": {
+   "variant": "A2.2",
+   "question": "The P–T graph shows two isochores for equal moles of an ideal gas. At T₀, their pressures are 2P₀ and P₀, respectively. The ratio of the volumes V₁/V₂ is",
+   "options": [
+    "1/2",
+    "2",
+    "1/4",
+    "1"
+   ],
+   "answer": 1,
+   "nature": "graph",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "T/T₀",
+      "min": 0,
+      "max": 4,
+      "ticks": 1
+     },
+     "y": {
+      "label": "P/P₀",
+      "min": 0,
+      "max": 7,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "one",
+       "type": "line",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        6
+       ],
+       "label": "1",
+       "color": "ink"
+      },
+      {
+       "id": "two",
+       "type": "line",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        3,
+        3
+       ],
+       "label": "2",
+       "color": "ink"
+      }
+     ]
+    },
+    "caption": "Isochores for equal gas samples"
+   },
+   "explanation": [
+    "The slopes are 2P₀/T₀ and P₀/T₀.",
+    "Since slope is nR/V, V₁/V₂ is the inverse slope ratio, 1/2."
+   ],
+   "distractors": {
+    "2": "This uses the slope ratio rather than its inverse.",
+    "3": "This squares the inverse slope ratio.",
+    "4": "Different slopes imply different volumes for equal moles."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "A2.2-s2",
+    "subject": "physics",
+    "question": "The P–T graph shows two isochores for equal moles of an ideal gas. At T₀, their pressures are 2P₀ and P₀, respectively. The ratio of the volumes V₁/V₂ is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "",
+      "role": "given",
+      "value": "2",
+      "quote": "2P₀"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "ratio"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=1/r"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1/2",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "2",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "1/4",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "1",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Isochores on a pressure–temperature graph",
+    "ask": "Find the volume ratio.",
+    "plan": "Relate each isochore slope to the gas volume.",
+    "steps": [
+     {
+      "title": "Slope",
+      "lines": [
+       "P/T = nR/V for each isochore."
+      ]
+     },
+     {
+      "title": "Volume ratio",
+      "lines": [
+       "The first slope is twice the second, so V₁/V₂ = 1/2."
+      ]
+     }
+    ],
+    "mistake": "The steeper isochore corresponds to the smaller volume.",
+    "remember": "For equal moles, isochore slope is inversely proportional to volume."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-A2.3-s2",
+  "variant": "A2.3",
+  "set": 2,
+  "tag": "A2.3-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Equation of state and graph reading",
+  "variant_name": "Temperature along a path",
+  "role": "challenge",
+  "subtopic_ids": [
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+   "36769154-79f0-4f1f-a3c4-419821c36015"
+  ],
+  "item": {
+   "variant": "A2.3",
+   "question": "An ideal gas goes from A to B along the straight P–V path shown. If its temperature at A is T₀, what is the greatest temperature attained on the path?",
+   "options": [
+    "81T₀/56",
+    "9T₀/7",
+    "9T₀/14",
+    "3T₀/2"
+   ],
+   "answer": 1,
+   "nature": "graph",
+   "difficulty": 4,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V/V₀",
+      "min": 0,
+      "max": 7,
+      "ticks": 1
+     },
+     "y": {
+      "label": "P/P₀",
+      "min": 0,
+      "max": 8,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "ab",
+       "type": "line",
+       "from": [
+        2,
+        7
+       ],
+       "to": [
+        6,
+        3
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        2,
+        7
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        6,
+        3
+       ],
+       "label": "B"
+      }
+     ]
+    },
+    "caption": "Straight pressure–volume path"
+   },
+   "explanation": [
+    "Along AB, P/P₀ = 9 − V/V₀, so PV is greatest at V = 9V₀/2.",
+    "The maximum PV is 81P₀V₀/4, while at A it is 14P₀V₀; thus the maximum temperature is 81T₀/56."
+   ],
+   "distractors": {
+    "2": "This does not maximize the product of pressure and volume.",
+    "3": "This underestimates the maximum product of pressure and volume.",
+    "4": "This uses an incorrect maximum product."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Maximum temperature along a straight path",
+    "ask": "Find the greatest temperature in terms of the initial temperature.",
+    "plan": "Maximize PV and compare it with its value at A.",
+    "steps": [
+     {
+      "title": "Path",
+      "lines": [
+       "With v = V/V₀, P/P₀ = 9 − v."
+      ]
+     },
+     {
+      "title": "Maximum",
+      "lines": [
+       "v(9 − v) is greatest at v = 9/2, where PV = 81P₀V₀/4."
+      ]
+     },
+     {
+      "title": "Temperature ratio",
+      "lines": [
+       "At A, PV = 14P₀V₀, so the greatest temperature is 81T₀/56."
+      ]
+     }
+    ],
+    "mistake": "Maximum temperature depends on the product PV, not either variable alone.",
+    "remember": "For a fixed amount of ideal gas, T is proportional to PV."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-A3.1-s2",
+  "variant": "A3.1",
+  "set": 2,
+  "tag": "A3.1-s2",
+  "level": "A3",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Reference extensions: molecular and real-gas models",
+  "variant_name": "Molecular scaling",
+  "role": "anchor",
+  "subtopic_ids": [
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7"
+  ],
+  "item": {
+   "variant": "A3.1",
+   "question": "A rigid vessel contains an ideal gas. More of the same gas is introduced until its density doubles, the temperature remaining unchanged. How do the pressure P and molecular mean free path λ change?",
+   "options": [
+    "P doubles and λ halves",
+    "P is unchanged and λ halves",
+    "P halves and λ doubles",
+    "P doubles and λ is unchanged"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "At fixed temperature the pressure is proportional to number density.",
+    "The mean free path is inversely proportional to number density for the same molecular diameter."
+   ],
+   "distractors": {
+    "2": "At fixed temperature pressure rises with number density.",
+    "3": "Both relations have been inverted.",
+    "4": "More molecules per unit volume reduce the mean free path."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Pressure and molecular mean free path",
+    "ask": "Compare pressure and mean free path after adding gas.",
+    "plan": "Use their dependence on number density at fixed temperature.",
+    "steps": [
+     {
+      "title": "Pressure",
+      "lines": [
+       "The ideal-gas law gives P ∝ number density at fixed T."
+      ]
+     },
+     {
+      "title": "Mean free path",
+      "lines": [
+       "For the same gas λ is inversely proportional to number density; P doubles and λ halves."
+      ]
+     }
+    ],
+    "mistake": "The mean free path depends on molecular number density.",
+    "remember": "At fixed temperature P ∝ density and λ ∝ 1/density."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-A3.2-s2",
+  "variant": "A3.2",
+  "set": 2,
+  "tag": "A3.2-s2",
+  "level": "A3",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Reference extensions: molecular and real-gas models",
+  "variant_name": "Real-gas internal energy",
+  "role": "practice",
+  "subtopic_ids": [
+   "36769154-79f0-4f1f-a3c4-419821c36015"
+  ],
+  "item": {
+   "variant": "A3.2",
+   "question": "An ideal gas and a gas with attractive intermolecular forces are separately compressed isothermally. Which statement about their internal energies is correct?",
+   "options": [
+    "Both must have unchanged internal energy",
+    "The ideal gas gains energy; the attractive gas has no change",
+    "The ideal gas has no change; the attractive gas can lose internal energy",
+    "Both must gain internal energy"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The internal energy of an ideal gas depends only on temperature.",
+    "For a gas with attractions, reducing separation can make potential energy more negative, decreasing internal energy."
+   ],
+   "distractors": {
+    "1": "Intermolecular potential energy can change on compression.",
+    "2": "Ideal-gas internal energy remains fixed at fixed temperature.",
+    "4": "The ideal gas has no change in internal energy at fixed temperature."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Internal energy on isothermal compression",
+    "ask": "Compare the internal-energy changes.",
+    "plan": "Consider the temperature dependence and intermolecular potential energy.",
+    "steps": [
+     {
+      "title": "Ideal gas",
+      "lines": [
+       "Its internal energy depends only on temperature and is unchanged."
+      ]
+     },
+     {
+      "title": "Attractive gas",
+      "lines": [
+       "Compression can lower its intermolecular potential energy, so its internal energy can decrease."
+      ]
+     }
+    ],
+    "mistake": "Constant temperature fixes internal energy for an ideal gas, not generally for a real gas.",
+    "remember": "Intermolecular potential energy may depend on volume."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-A3.3-s2",
+  "variant": "A3.3",
+  "set": 2,
+  "tag": "A3.3-s2",
+  "level": "A3",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Reference extensions: molecular and real-gas models",
+  "variant_name": "Specified nonideal equation",
+  "role": "challenge",
+  "subtopic_ids": [
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "A3.3",
+   "question": "One mole of a gas satisfies P = RT/(V − b) − a/V², where a and b are constants. Its isothermal bulk modulus is",
+   "options": [
+    "RTV/(V − b)² + 2a/V²",
+    "RT/(V − b) + a/V²",
+    "RT/(V − b) − 2a/V²",
+    "RTV/(V − b)² − 2a/V²"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The isothermal bulk modulus is −V times the derivative of P with respect to V at constant temperature.",
+    "Differentiating gives B = RTV/(V − b)² − 2a/V²."
+   ],
+   "distractors": {
+    "1": "The derivative of the attractive term gives a negative contribution to the modulus.",
+    "2": "This does not differentiate the pressure with respect to volume.",
+    "3": "Differentiation of 1/(V − b) produces a squared denominator and a factor V."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Bulk modulus of a nonideal gas",
+    "ask": "Find the isothermal bulk modulus.",
+    "plan": "Differentiate the equation of state at fixed temperature.",
+    "steps": [
+     {
+      "title": "Differentiate",
+      "lines": [
+       "(∂P/∂V)T = −RT/(V − b)² + 2a/V³."
+      ]
+     },
+     {
+      "title": "Bulk modulus",
+      "lines": [
+       "B = −V(∂P/∂V)T = RTV/(V − b)² − 2a/V²."
+      ]
+     }
+    ],
+    "mistake": "The minus sign in the modulus applies to both derivative terms.",
+    "remember": "The isothermal bulk modulus is −V(∂P/∂V)T."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-A3.4-s2",
+  "variant": "A3.4",
+  "set": 2,
+  "tag": "A3.4-s2",
+  "level": "A3",
+  "model": "A",
+  "model_name": "Equilibrium and thermodynamic description",
+  "level_name": "Reference extensions: molecular and real-gas models",
+  "variant_name": "Heating and phase change",
+  "role": "practice",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "A3.4",
+   "question": "A 100 g sample of ice is heated at constant pressure by a 167 W heater. Its temperature is shown against time. The plateau extends from 40 s to 240 s. The specific latent heat of fusion is",
+   "options": [
+    "3.34 × 10⁵ J kg⁻¹",
+    "3.34 × 10⁴ J kg⁻¹",
+    "6.68 × 10⁵ J kg⁻¹",
+    "1.67 × 10⁵ J kg⁻¹"
+   ],
+   "answer": 1,
+   "nature": "graph",
+   "difficulty": 2,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "time (s)",
+      "min": 0,
+      "max": 300,
+      "ticks": 40
+     },
+     "y": {
+      "label": "temperature",
+      "min": 0,
+      "max": 4
+     },
+     "items": [
+      {
+       "id": "ab",
+       "type": "line",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        40,
+        2
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "bc",
+       "type": "line",
+       "from": [
+        40,
+        2
+       ],
+       "to": [
+        240,
+        2
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "cd",
+       "type": "line",
+       "from": [
+        240,
+        2
+       ],
+       "to": [
+        300,
+        3
+       ],
+       "color": "ink"
+      }
+     ]
+    },
+    "caption": "Temperature of ice and water during heating"
+   },
+   "explanation": [
+    "The plateau represents melting at constant temperature.",
+    "Energy supplied is 167 × (240 − 40) J; dividing by 0.100 kg gives 3.34 × 10⁵ J kg⁻¹."
+   ],
+   "distractors": {
+    "2": "This makes a factor-of-ten mass conversion error.",
+    "3": "This uses half the mass.",
+    "4": "This uses half the melting duration."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-A3.4-s2",
+    "subject": "physics",
+    "question": "A 100 g sample of ice is heated at constant pressure by a 167 W heater. Its temperature is shown against time. The plateau extends from 40 s to 240 s. The specific latent heat of fusion is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "m",
+      "symbol": "m",
+      "unit": "g",
+      "role": "given",
+      "value": "100",
+      "quote": "100 g"
+     },
+     {
+      "id": "P",
+      "symbol": "P",
+      "unit": "W",
+      "role": "given",
+      "value": "167",
+      "quote": "167 W"
+     },
+     {
+      "id": "t1",
+      "symbol": "t1",
+      "unit": "s",
+      "role": "given",
+      "value": "40",
+      "quote": "40 s"
+     },
+     {
+      "id": "t2",
+      "symbol": "t2",
+      "unit": "s",
+      "role": "given",
+      "value": "240",
+      "quote": "240 s"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J kg^-1",
+      "role": "find",
+      "quote": "specific latent heat of fusion"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=P*(t2-t1)/m"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "334000",
+      "unit": "J kg^-1"
+     },
+     {
+      "label": "b",
+      "value": "33400",
+      "unit": "J kg^-1"
+     },
+     {
+      "label": "c",
+      "value": "668000",
+      "unit": "J kg^-1"
+     },
+     {
+      "label": "d",
+      "value": "167000",
+      "unit": "J kg^-1"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Latent heat from a heating curve",
+    "ask": "Find the specific latent heat of fusion.",
+    "plan": "Use heater energy supplied during the melting plateau.",
+    "steps": [
+     {
+      "title": "Plateau",
+      "lines": [
+       "The melting interval lasts 200 s."
+      ]
+     },
+     {
+      "title": "Latent heat",
+      "lines": [
+       "L = PΔt/m = 167 × 200/0.100 = 3.34 × 10⁵ J kg⁻¹."
+      ]
+     }
+    ],
+    "mistake": "The heater continues to supply energy while temperature is constant.",
+    "remember": "During melting at constant temperature, Q = mL."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 334000.0,
+      "unit": "J kg^-1",
+      "tex": "3.34\\times10^{5}",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B1.1-s2",
+  "variant": "B1.1",
+  "set": 2,
+  "tag": "B1.1-s2",
+  "level": "B1",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Energy balance",
+  "variant_name": "Signed first law",
+  "role": "anchor",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "B1.1",
+   "question": "The internal energy of a gas is 850 J. It is compressed by a piston doing 420 J of work on it, while 160 J of heat escapes. What is its final internal energy?",
+   "options": [
+    "1.43 × 10³ J",
+    "690 J",
+    "270 J",
+    "1.11 × 10³ J"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Work done on the gas increases its energy; heat escaping decreases it.",
+    "U final = 850 + 420 − 160 = 1.11 × 10³ J."
+   ],
+   "distractors": {
+    "1": "This adds the escaping heat as if it entered the gas.",
+    "2": "This ignores the work done on the gas.",
+    "3": "This subtracts both transfers from the initial energy."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-B1.1-s2",
+    "subject": "physics",
+    "question": "The internal energy of a gas is 850 J. It is compressed by a piston doing 420 J of work on it, while 160 J of heat escapes. What is its final internal energy?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "U",
+      "symbol": "U",
+      "unit": "J",
+      "role": "given",
+      "value": "850",
+      "quote": "850 J"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "J",
+      "role": "given",
+      "value": "420",
+      "quote": "420 J"
+     },
+     {
+      "id": "H",
+      "symbol": "H",
+      "unit": "J",
+      "role": "given",
+      "value": "160",
+      "quote": "160 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "final internal energy"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=U+W-H"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1430",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "690",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "270",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "1110",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Energy during compression",
+    "ask": "Find the final internal energy.",
+    "plan": "Apply the first law with the stated transfer directions.",
+    "steps": [
+     {
+      "title": "Energy balance",
+      "lines": [
+       "The change is work done on the gas minus heat lost."
+      ]
+     },
+     {
+      "title": "Calculate",
+      "lines": [
+       "U final = 850 + 420 − 160 = 1.11 × 10³ J."
+      ]
+     }
+    ],
+    "mistake": "Compression work is done on the gas, and lost heat is negative.",
+    "remember": "Keep the signs of heat and work consistent."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 1110.0,
+      "unit": "J",
+      "tex": "1110",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B1.2-s2",
+  "variant": "B1.2",
+  "set": 2,
+  "tag": "B1.2-s2",
+  "level": "B1",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Energy balance",
+  "variant_name": "Alternative paths",
+  "role": "practice",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+   "36769154-79f0-4f1f-a3c4-419821c36015"
+  ],
+  "item": {
+   "variant": "B1.2",
+   "question": "A gas is compressed from A to B along either path shown. Along ACB, 300 J of heat escapes and 120 J of work is done on the gas. Along ADB, 50 J of work is done on it. How much heat escapes along ADB?",
+   "options": [
+    "350 J",
+    "130 J",
+    "230 J",
+    "70 J"
+   ],
+   "answer": 3,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V",
+      "min": 0,
+      "max": 4
+     },
+     "y": {
+      "label": "P",
+      "min": 0,
+      "max": 4
+     },
+     "items": [
+      {
+       "id": "ac",
+       "type": "line",
+       "from": [
+        3,
+        1
+       ],
+       "to": [
+        3,
+        3
+       ]
+      },
+      {
+       "id": "cb",
+       "type": "line",
+       "from": [
+        3,
+        3
+       ],
+       "to": [
+        1,
+        3
+       ]
+      },
+      {
+       "id": "ad",
+       "type": "line",
+       "from": [
+        3,
+        1
+       ],
+       "to": [
+        1,
+        1
+       ]
+      },
+      {
+       "id": "db",
+       "type": "line",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        1,
+        3
+       ]
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        3,
+        1
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        1,
+        3
+       ],
+       "label": "B"
+      },
+      {
+       "id": "c",
+       "type": "point",
+       "at": [
+        3,
+        3
+       ],
+       "label": "C"
+      },
+      {
+       "id": "d",
+       "type": "point",
+       "at": [
+        1,
+        1
+       ],
+       "label": "D"
+      }
+     ]
+    },
+    "caption": "Two paths between A and B"
+   },
+   "explanation": [
+    "The internal-energy change along ACB is 120 − 300 = −180 J.",
+    "Along ADB the same change equals 50 J minus the heat lost; the heat lost is 230 J."
+   ],
+   "distractors": {
+    "1": "This neglects work on the first path.",
+    "2": "This subtracts the second-path work instead of adding it.",
+    "4": "This uses the difference in work as the heat loss."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-B1.2-s2",
+    "subject": "physics",
+    "question": "A gas is compressed from A to B along either path shown. Along ACB, 300 J of heat escapes and 120 J of work is done on the gas. Along ADB, 50 J of work is done on it. How much heat escapes along ADB?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "H",
+      "symbol": "H",
+      "unit": "J",
+      "role": "given",
+      "value": "300",
+      "quote": "300 J"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "J",
+      "role": "given",
+      "value": "120",
+      "quote": "120 J"
+     },
+     {
+      "id": "w",
+      "symbol": "w",
+      "unit": "J",
+      "role": "given",
+      "value": "50",
+      "quote": "50 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "How much heat escapes"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=H-W+w"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "350",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "130",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "230",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "70",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Heat transfer along two paths",
+    "ask": "Find the heat lost along ADB.",
+    "plan": "Equate the internal-energy changes along the two paths.",
+    "steps": [
+     {
+      "title": "First path",
+      "lines": [
+       "ΔU = 120 − 300 = −180 J."
+      ]
+     },
+     {
+      "title": "Second path",
+      "lines": [
+       "−180 = 50 − heat lost, so the heat lost is 230 J."
+      ]
+     }
+    ],
+    "mistake": "Work and heat depend on the path; their difference fixes ΔU.",
+    "remember": "Internal-energy change depends only on the endpoints."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 230.0,
+      "unit": "J",
+      "tex": "230",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B1.3-s2",
+  "variant": "B1.3",
+  "set": 2,
+  "tag": "B1.3-s2",
+  "level": "B1",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Energy balance",
+  "variant_name": "Power and useful work",
+  "role": "practice",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "B1.3",
+   "question": "A heat engine absorbs 1.2 × 10⁶ J of heat per cycle and converts 25% of it into work. How much heat does it reject per cycle?",
+   "options": [
+    "3.0 × 10⁵ J",
+    "9.0 × 10⁵ J",
+    "1.5 × 10⁶ J",
+    "1.2 × 10⁶ J"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The work output is 25% of the heat absorbed.",
+    "The remaining 75% is rejected: 9.0 × 10⁵ J."
+   ],
+   "distractors": {
+    "1": "This is the work output, not the rejected heat.",
+    "3": "This adds the work output to the absorbed heat.",
+    "4": "This ignores the work delivered by the engine."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-B1.3-s2",
+    "subject": "physics",
+    "question": "A heat engine absorbs 1.2 × 10⁶ J of heat per cycle and converts 25% of it into work. How much heat does it reject per cycle?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "H",
+      "symbol": "H",
+      "unit": "J",
+      "role": "given",
+      "value": "1.2e6",
+      "quote": "1.2 × 10⁶ J"
+     },
+     {
+      "id": "e",
+      "symbol": "e",
+      "unit": "%",
+      "role": "given",
+      "value": "25",
+      "quote": "25%"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "How much heat does it reject"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=H*(1-e)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "300000",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "900000",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "1500000",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "1200000",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Heat rejected by an engine",
+    "ask": "Find the heat rejected per cycle.",
+    "plan": "Subtract the work output from the heat absorbed.",
+    "steps": [
+     {
+      "title": "Work",
+      "lines": [
+       "The engine converts one quarter of the input heat into work."
+      ]
+     },
+     {
+      "title": "Heat balance",
+      "lines": [
+       "The rejected heat is three quarters of 1.2 × 10⁶ J, or 9.0 × 10⁵ J."
+      ]
+     }
+    ],
+    "mistake": "The efficiency gives the work fraction, not the rejected fraction.",
+    "remember": "For a cycle, heat absorbed equals work plus heat rejected."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 900000.0,
+      "unit": "J",
+      "tex": "9\\times10^{5}",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B2.1-s2",
+  "variant": "B2.1",
+  "set": 2,
+  "tag": "B2.1-s2",
+  "level": "B2",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Work from pressure-volume paths",
+  "variant_name": "Linear-path work",
+  "role": "anchor",
+  "subtopic_ids": [
+   "36769154-79f0-4f1f-a3c4-419821c36015",
+   "867b1d77-c0f3-4206-8c7e-143976fce3fc"
+  ],
+  "item": {
+   "variant": "B2.1",
+   "question": "A gas is compressed from A to B along the straight path shown. The work done on the gas is",
+   "options": [
+    "8P₀V₀",
+    "24P₀V₀",
+    "32P₀V₀",
+    "16P₀V₀"
+   ],
+   "answer": 4,
+   "nature": "graph",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V/V₀",
+      "min": 0,
+      "max": 6,
+      "ticks": 1
+     },
+     "y": {
+      "label": "P/P₀",
+      "min": 0,
+      "max": 7,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "line",
+       "type": "line",
+       "from": [
+        5,
+        2
+       ],
+       "to": [
+        1,
+        6
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        5,
+        2
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        1,
+        6
+       ],
+       "label": "B"
+      }
+     ]
+    },
+    "caption": "Linear compression path"
+   },
+   "explanation": [
+    "The pressure increases linearly from 2P₀ to 6P₀ as the volume decreases by 4V₀.",
+    "The average pressure is 4P₀, so the work on the gas is 16P₀V₀."
+   ],
+   "distractors": {
+    "1": "This uses only the initial pressure.",
+    "2": "This uses only the final pressure.",
+    "3": "This omits the factor one-half in the mean pressure."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Work during linear compression",
+    "ask": "Find the work done on the gas.",
+    "plan": "Use the average endpoint pressure times the volume decrease.",
+    "steps": [
+     {
+      "title": "Average pressure",
+      "lines": [
+       "The straight line gives mean pressure (2P₀ + 6P₀)/2 = 4P₀."
+      ]
+     },
+     {
+      "title": "Work",
+      "lines": [
+       "The decrease in volume is 4V₀, so work on the gas is 16P₀V₀."
+      ]
+     }
+    ],
+    "mistake": "Work on the gas is positive during compression.",
+    "remember": "The area under a linear P–V path is a trapezium."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B2.2-s2",
+  "variant": "B2.2",
+  "set": 2,
+  "tag": "B2.2-s2",
+  "level": "B2",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Work from pressure-volume paths",
+  "variant_name": "Power-law work",
+  "role": "practice",
+  "subtopic_ids": [
+   "36769154-79f0-4f1f-a3c4-419821c36015",
+   "867b1d77-c0f3-4206-8c7e-143976fce3fc"
+  ],
+  "item": {
+   "variant": "B2.2",
+   "question": "A gas expands from volume V₀ to 2V₀ along the path P = a/V². The work done by the gas is",
+   "options": [
+    "a/V₀",
+    "a/(2V₀)",
+    "a/(4V₀)",
+    "2a/V₀"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Integrate P dV = aV⁻² dV between V₀ and 2V₀.",
+    "The result is a(1/V₀ − 1/(2V₀)) = a/(2V₀)."
+   ],
+   "distractors": {
+    "1": "This omits the final reciprocal-volume term.",
+    "3": "This uses the final pressure over the whole volume change.",
+    "4": "This uses a pressure larger than the initial pressure."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Work along an inverse-square path",
+    "ask": "Find the work done by the gas.",
+    "plan": "Integrate pressure over the volume change.",
+    "steps": [
+     {
+      "title": "Integral",
+      "lines": [
+       "W = ∫ from V₀ to 2V₀ of aV⁻² dV."
+      ]
+     },
+     {
+      "title": "Evaluate",
+      "lines": [
+       "W = a(1/V₀ − 1/(2V₀)) = a/(2V₀)."
+      ]
+     }
+    ],
+    "mistake": "The pressure changes along the path.",
+    "remember": "Work is the area under the P–V path."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B2.3-s2",
+  "variant": "B2.3",
+  "set": 2,
+  "tag": "B2.3-s2",
+  "level": "B2",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Work from pressure-volume paths",
+  "variant_name": "Two-route ordering",
+  "role": "practice",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+   "36769154-79f0-4f1f-a3c4-419821c36015"
+  ],
+  "item": {
+   "variant": "B2.3",
+   "question": "A gas is compressed from A to B along either the straight path AB or the path ACB shown. If Q₁ and Q₂ are the heats supplied along AB and ACB, respectively, then",
+   "options": [
+    "Q₂ = Q₁ − 16P₀V₀",
+    "Q₂ = Q₁",
+    "Q₂ = Q₁ + 8P₀V₀",
+    "Q₂ = Q₁ − 8P₀V₀"
+   ],
+   "answer": 4,
+   "nature": "graph",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V/V₀",
+      "min": 0,
+      "max": 6,
+      "ticks": 1
+     },
+     "y": {
+      "label": "P/P₀",
+      "min": 0,
+      "max": 6,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "ab",
+       "type": "line",
+       "from": [
+        5,
+        5
+       ],
+       "to": [
+        1,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "ac",
+       "type": "line",
+       "from": [
+        5,
+        5
+       ],
+       "to": [
+        1,
+        5
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "cb",
+       "type": "line",
+       "from": [
+        1,
+        5
+       ],
+       "to": [
+        1,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        5,
+        5
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        1,
+        1
+       ],
+       "label": "B"
+      },
+      {
+       "id": "c",
+       "type": "point",
+       "at": [
+        1,
+        5
+       ],
+       "label": "C"
+      }
+     ]
+    },
+    "caption": "Two compression paths"
+   },
+   "explanation": [
+    "Both paths have the same internal-energy change.",
+    "Compression along ACB has 8P₀V₀ less work by the gas, so its heat input is lower by that amount."
+   ],
+   "distractors": {
+    "1": "The enclosed region is triangular, not rectangular.",
+    "2": "Equal endpoints give equal ΔU, not equal heat.",
+    "3": "The higher-pressure compression has more negative work by the gas."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Heat on two compression paths",
+    "ask": "Compare the heat supplied along the two paths.",
+    "plan": "Relate the work difference to the enclosed area and use equal ΔU.",
+    "steps": [
+     {
+      "title": "Work difference",
+      "lines": [
+       "The triangular area is ½ × 4V₀ × 4P₀ = 8P₀V₀; W₂ − W₁ = −8P₀V₀."
+      ]
+     },
+     {
+      "title": "First law",
+      "lines": [
+       "The same ΔU gives Q₂ − Q₁ = W₂ − W₁ = −8P₀V₀."
+      ]
+     }
+    ],
+    "mistake": "For compression, work by the gas is negative.",
+    "remember": "At common endpoints, the heat difference equals the work difference."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B3.1-s2",
+  "variant": "B3.1",
+  "set": 2,
+  "tag": "B3.1-s2",
+  "level": "B3",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Internal energy and compound balances",
+  "variant_name": "Endpoint internal energy",
+  "role": "anchor",
+  "subtopic_ids": [
+   "36769154-79f0-4f1f-a3c4-419821c36015",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "B3.1",
+   "question": "A monatomic ideal gas changes from pressure 100 kPa and volume 4 L to pressure 250 kPa and volume 3 L. The change in its internal energy is",
+   "options": [
+    "525 J",
+    "875 J",
+    "350 J",
+    "−525 J"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "For a monatomic ideal gas U = 3PV/2.",
+    "Therefore ΔU = 3(750 − 400)/2 = 525 J."
+   ],
+   "distractors": {
+    "2": "This adds the endpoint energies rather than subtracting them.",
+    "3": "This omits the factor 3/2.",
+    "4": "This subtracts final energy from initial energy."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-B3.1-s2",
+    "subject": "physics",
+    "question": "A monatomic ideal gas changes from pressure 100 kPa and volume 4 L to pressure 250 kPa and volume 3 L. The change in its internal energy is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "P1",
+      "symbol": "P1",
+      "unit": "kPa",
+      "role": "given",
+      "value": "100",
+      "quote": "100 kPa"
+     },
+     {
+      "id": "V1",
+      "symbol": "V1",
+      "unit": "L",
+      "role": "given",
+      "value": "4",
+      "quote": "4 L"
+     },
+     {
+      "id": "P2",
+      "symbol": "P2",
+      "unit": "kPa",
+      "role": "given",
+      "value": "250",
+      "quote": "250 kPa"
+     },
+     {
+      "id": "V2",
+      "symbol": "V2",
+      "unit": "L",
+      "role": "given",
+      "value": "3",
+      "quote": "3 L"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "change in its internal energy",
+      "allow_negative": true
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=3*(P2*V2-P1*V1)/2"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "525",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "875",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "350",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "-525",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Internal energy from endpoint states",
+    "ask": "Find the change in internal energy.",
+    "plan": "Use the ideal-gas internal energy at each endpoint.",
+    "steps": [
+     {
+      "title": "Endpoint products",
+      "lines": [
+       "P₁V₁ = 400 J and P₂V₂ = 750 J."
+      ]
+     },
+     {
+      "title": "Energy change",
+      "lines": [
+       "ΔU = 3(P₂V₂ − P₁V₁)/2 = 525 J."
+      ]
+     }
+    ],
+    "mistake": "The change is final energy minus initial energy.",
+    "remember": "An ideal gas’s internal energy is a state function."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 525.0,
+      "unit": "J",
+      "tex": "525",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B3.2-s2",
+  "variant": "B3.2",
+  "set": 2,
+  "tag": "B3.2-s2",
+  "level": "B3",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Internal energy and compound balances",
+  "variant_name": "Phase-change first law",
+  "role": "practice",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "B3.2",
+   "question": "At 100 °C, 10 g of water becomes steam at a pressure of 1.0 × 10⁵ Pa. Latent heat of vaporisation is 2.26 × 10⁶ J kg⁻¹ and densities of water and steam as 1000 kg m⁻³ and 0.60 kg m⁻³. The internal-energy increase is approximately",
+   "options": [
+    "2.43 × 10⁴ J",
+    "2.26 × 10⁴ J",
+    "1.67 × 10³ J",
+    "2.09 × 10⁴ J"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The absorbed heat is mL = 2.26 × 10⁴ J.",
+    "Subtract Pm(1/ρsteam − 1/ρwater) ≈ 1.67 × 10³ J to obtain 2.09 × 10⁴ J."
+   ],
+   "distractors": {
+    "1": "This adds the work done by the expanding steam.",
+    "2": "This omits expansion work.",
+    "3": "This is approximately the work done, not the energy increase."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-B3.2-s2",
+    "subject": "physics",
+    "question": "At 100 °C, 10 g of water becomes steam at a pressure of 1.0 × 10⁵ Pa. Latent heat of vaporisation is 2.26 × 10⁶ J kg⁻¹ and densities of water and steam as 1000 kg m⁻³ and 0.60 kg m⁻³. The internal-energy increase is approximately",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "m",
+      "symbol": "m",
+      "unit": "g",
+      "role": "given",
+      "value": "10",
+      "quote": "10 g"
+     },
+     {
+      "id": "P",
+      "symbol": "P",
+      "unit": "Pa",
+      "role": "given",
+      "value": "1.0e5",
+      "quote": "1.0 × 10⁵ Pa"
+     },
+     {
+      "id": "L",
+      "symbol": "L",
+      "unit": "J kg^-1",
+      "role": "given",
+      "value": "2.26e6",
+      "quote": "2.26 × 10⁶ J kg⁻¹"
+     },
+     {
+      "id": "rw",
+      "symbol": "rw",
+      "unit": "kg m^-3",
+      "role": "given",
+      "value": "1000",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "rs",
+      "symbol": "rs",
+      "unit": "kg m^-3",
+      "role": "given",
+      "value": "0.60",
+      "quote": "0.60 kg m⁻³"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "internal-energy increase"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=m*L-P*(m/rs-m/rw)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "24300",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "22600",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "1670",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "20900",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Internal energy of vaporisation",
+    "ask": "Find the increase in internal energy.",
+    "plan": "Subtract expansion work from latent heat.",
+    "steps": [
+     {
+      "title": "Heat",
+      "lines": [
+       "Q = mL = 2.26 × 10⁴ J."
+      ]
+     },
+     {
+      "title": "Work",
+      "lines": [
+       "W = Pm(1/ρsteam − 1/ρwater) ≈ 1.67 × 10³ J."
+      ]
+     },
+     {
+      "title": "First law",
+      "lines": [
+       "ΔU = Q − W ≈ 2.09 × 10⁴ J."
+      ]
+     }
+    ],
+    "mistake": "Latent heat includes the energy transferred as expansion work.",
+    "remember": "For expansion at constant pressure, ΔU = Q − PΔV."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 20934.333333333332,
+      "unit": "J",
+      "tex": "2.09\\times10^{4}",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-B3.3-s2",
+  "variant": "B3.3",
+  "set": 2,
+  "tag": "B3.3-s2",
+  "level": "B3",
+  "model": "B",
+  "model_name": "First law and mechanical work",
+  "level_name": "Internal energy and compound balances",
+  "variant_name": "Isolated equilibration",
+  "role": "challenge",
+  "subtopic_ids": [
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+   "d9bcb4a3-6fd3-4e47-990b-271c754ae634"
+  ],
+  "item": {
+   "variant": "B3.3",
+   "question": "An insulated rigid vessel contains n moles of a monatomic ideal gas. The vessel and gas together, of mass M, move with speed u and are brought to rest. If all their initial kinetic energy becomes internal energy of the gas, its temperature rise is",
+   "options": [
+    "Mu²/(5nR)",
+    "2Mu²/(3nR)",
+    "Mu²/(3nR)",
+    "Mu²/(2nR)"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The initial kinetic energy is Mu²/2.",
+    "Equating it to 3nRΔT/2 gives ΔT = Mu²/(3nR)."
+   ],
+   "distractors": {
+    "1": "This uses the isobaric heat capacity.",
+    "2": "This omits the one-half in the initial kinetic energy.",
+    "4": "This omits the factor 3/2 in the gas energy."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Stopping an insulated gas vessel",
+    "ask": "Find the temperature rise of the gas.",
+    "plan": "Equate the initial bulk kinetic energy to the increase in gas internal energy.",
+    "steps": [
+     {
+      "title": "Energy balance",
+      "lines": [
+       "The gas gains internal energy Mu²/2."
+      ]
+     },
+     {
+      "title": "Temperature rise",
+      "lines": [
+       "3nRΔT/2 = Mu²/2, so ΔT = Mu²/(3nR)."
+      ]
+     }
+    ],
+    "mistake": "Bulk motion energy is distinct from microscopic thermal energy.",
+    "remember": "For a monatomic ideal gas ΔU = 3nRΔT/2."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C1.1-s2",
+  "variant": "C1.1",
+  "set": 2,
+  "tag": "C1.1-s2",
+  "level": "C1",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Heat-capacity relations",
+  "variant_name": "Mayer and gamma",
+  "role": "anchor",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "C1.1",
+   "question": "For an ideal gas of molar mass M, let Cₚ and Cᵥ be molar heat capacities and cₚ and cᵥ the specific heats per unit mass. Which relation is incorrect?",
+   "options": [
+    "Cₚ − Cᵥ = R",
+    "Cᵥ = R/(γ − 1), where γ = Cₚ/Cᵥ",
+    "cₚ/cᵥ = Cₚ/Cᵥ",
+    "cₚ − cᵥ = MR"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Molar heat capacity is M times the specific heat per unit mass.",
+    "Thus cₚ − cᵥ = R/M, not MR."
+   ],
+   "distractors": {
+    "1": "Mayer’s relation is valid for an ideal gas.",
+    "2": "Mayer’s relation and the definition of γ give this expression.",
+    "3": "The common molar-mass factor cancels in the ratio."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Molar and specific heat capacities",
+    "ask": "Identify the incorrect relation.",
+    "plan": "Convert molar capacities to capacities per unit mass.",
+    "steps": [
+     {
+      "title": "Convert",
+      "lines": [
+       "Cₚ = Mcₚ and Cᵥ = Mcᵥ."
+      ]
+     },
+     {
+      "title": "Apply Mayer’s relation",
+      "lines": [
+       "cₚ − cᵥ = R/M, so cₚ − cᵥ = MR is incorrect."
+      ]
+     }
+    ],
+    "mistake": "Multiplying by M instead of dividing gives the wrong mass-specific difference.",
+    "remember": "Molar heat capacity equals molar mass times specific heat per unit mass."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C1.2-s2",
+  "variant": "C1.2",
+  "set": 2,
+  "tag": "C1.2-s2",
+  "level": "C1",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Heat-capacity relations",
+  "variant_name": "Same heat under constraints",
+  "role": "practice",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598",
+   "9549badc-c579-4dec-a804-718afff7518f",
+   "9320da82-455d-43dc-b8d2-deb6e06fc07b"
+  ],
+  "item": {
+   "variant": "C1.2",
+   "question": "A diatomic ideal gas absorbs 700 J at constant pressure. How much heat would the same gas absorb at constant volume for the same rise in temperature?",
+   "options": [
+    "980 J",
+    "500 J",
+    "350 J",
+    "280 J"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "For a diatomic ideal gas Cᵥ = 5R/2 and Cₚ = 7R/2.",
+    "For equal temperature rises Qᵥ/Qₚ = 5/7, giving 500 J."
+   ],
+   "distractors": {
+    "1": "This inverts the heat-capacity ratio.",
+    "3": "This takes half the heat without accounting for the degrees of freedom.",
+    "4": "This uses the difference of the heat capacities in place of Cᵥ."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-C1.2-s2",
+    "subject": "physics",
+    "question": "A diatomic ideal gas absorbs 700 J at constant pressure. How much heat would the same gas absorb at constant volume for the same rise in temperature?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Qp",
+      "symbol": "Q_p",
+      "unit": "J",
+      "role": "given",
+      "value": "700",
+      "quote": "700 J"
+     },
+     {
+      "id": "Qv",
+      "symbol": "Q_v",
+      "unit": "J",
+      "role": "find",
+      "quote": "How much heat"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Qv",
+      "equation": "Qv = Qp*5/7",
+      "law": "heat capacity of diatomic gas"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "980",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "500",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "350",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "280",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "Qv"
+   },
+   "solution": {
+    "title": "Heating at constant volume",
+    "ask": "Find the heat needed for the same temperature rise.",
+    "plan": "Use the ratio of heat capacities for a diatomic gas.",
+    "steps": [
+     {
+      "title": "Compare heat",
+      "lines": [
+       "For the same gas and temperature rise, Qᵥ/Qₚ = Cᵥ/Cₚ."
+      ]
+     },
+     {
+      "title": "Calculate",
+      "lines": [
+       "Cᵥ/Cₚ = 5/7, so Qᵥ = 500 J."
+      ]
+     }
+    ],
+    "mistake": "The isobaric heat is larger because the gas also does work.",
+    "remember": "For the same temperature rise Qᵥ/Qₚ = 1/γ."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Qv": {
+      "value": 500.0,
+      "unit": "J",
+      "tex": "500",
+      "part": null,
+      "symbol": "Q_v"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Qv)",
+      "message": "'heat capacity of diatomic gas' (Qv = Qp*5/7) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C1.3-s2",
+  "variant": "C1.3",
+  "set": 2,
+  "tag": "C1.3-s2",
+  "level": "C1",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Heat-capacity relations",
+  "variant_name": "Degrees of freedom",
+  "role": "practice",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "C1.3",
+   "question": "A monatomic ideal gas and a diatomic ideal gas are heated through the same temperature rise at constant pressure. Equal moles of each gas are used. The ratio of work done to heat supplied is",
+   "options": [
+    "zero for both gases",
+    "greater for the monatomic gas",
+    "equal for both gases",
+    "greater for the diatomic gas"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The work is nRΔT for either gas.",
+    "The monatomic gas has the smaller Cₚ and therefore the larger W/Q."
+   ],
+   "distractors": {
+    "1": "The volume increases at constant pressure, so the work is nonzero.",
+    "3": "Equal work does not imply equal heat supplied.",
+    "4": "The diatomic gas has a larger heat capacity, so its work fraction is smaller."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Isobaric work fraction",
+    "ask": "Compare the fractions of heat converted to work.",
+    "plan": "Compare Cₚ for the two gases.",
+    "steps": [
+     {
+      "title": "Work",
+      "lines": [
+       "For either gas, W = nRΔT."
+      ]
+     },
+     {
+      "title": "Heat",
+      "lines": [
+       "Q = nCₚΔT; Cₚ is smaller for the monatomic gas."
+      ]
+     },
+     {
+      "title": "Compare",
+      "lines": [
+       "W/Q is greater for the monatomic gas."
+      ]
+     }
+    ],
+    "mistake": "Equal work is not the same as equal heat input.",
+    "remember": "At constant pressure W/Q = R/Cₚ."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C2.1-s2",
+  "variant": "C2.1",
+  "set": 2,
+  "tag": "C2.1-s2",
+  "level": "C2",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Process-dependent heat capacity",
+  "variant_name": "Work fraction",
+  "role": "anchor",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "C2.1",
+   "question": "A diatomic ideal gas expands along a path for which the work done is two fifths of the heat absorbed. Its molar heat capacity for the path is",
+   "options": [
+    "5R/3",
+    "25R/6",
+    "3R/2",
+    "7R/2"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The first law gives nCᵥΔT = 3Q/5.",
+    "With Cᵥ = 5R/2, Q/(nΔT) = 25R/6."
+   ],
+   "distractors": {
+    "1": "This subtracts the work fraction from Cᵥ instead of dividing.",
+    "3": "This substitutes a monatomic value and omits the work fraction.",
+    "4": "This assumes constant pressure, which is not specified."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Heat capacity along a path",
+    "ask": "Find the molar heat capacity for the path.",
+    "plan": "Use the first law with the given fraction of heat converted to work.",
+    "steps": [
+     {
+      "title": "First law",
+      "lines": [
+       "ΔU = Q − W = 3Q/5."
+      ]
+     },
+     {
+      "title": "Heat capacity",
+      "lines": [
+       "n(5R/2)ΔT = 3Q/5, so C = 25R/6."
+      ]
+     }
+    ],
+    "mistake": "The heat supplied is greater than the increase in internal energy.",
+    "remember": "The heat capacity of a gas depends on the path."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C2.2-s2",
+  "variant": "C2.2",
+  "set": 2,
+  "tag": "C2.2-s2",
+  "level": "C2",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Process-dependent heat capacity",
+  "variant_name": "Polytropic heat capacity",
+  "role": "challenge",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598",
+   "867b1d77-c0f3-4206-8c7e-143976fce3fc"
+  ],
+  "item": {
+   "variant": "C2.2",
+   "question": "A monatomic ideal gas expands along the path PV² = constant. Its molar heat capacity for this path and the direction of heat transfer are",
+   "options": [
+    "R/2; heat is absorbed",
+    "−R/2; heat is absorbed",
+    "R/2; heat is released",
+    "5R/2; heat is released"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "PV² is constant, so T is proportional to 1/V and falls on expansion.",
+    "The path has C = Cᵥ − R = R/2; hence heat is released."
+   ],
+   "distractors": {
+    "1": "The temperature falls while the heat capacity is positive.",
+    "2": "The work term has been subtracted incorrectly.",
+    "4": "This uses the isobaric heat capacity."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Heat capacity for a power-law path",
+    "ask": "Find the path heat capacity and heat direction.",
+    "plan": "Combine the ideal-gas equation with the first law.",
+    "steps": [
+     {
+      "title": "Relate variables",
+      "lines": [
+       "PV² = constant and PV = nRT give T proportional to 1/V."
+      ]
+     },
+     {
+      "title": "Find heat capacity",
+      "lines": [
+       "P dV = −nR dT, giving C = Cᵥ − R = R/2."
+      ]
+     },
+     {
+      "title": "Determine sign",
+      "lines": [
+       "Expansion lowers T; C is positive, so heat is released."
+      ]
+     }
+    ],
+    "mistake": "Expansion does not necessarily mean the temperature rises.",
+    "remember": "The sign of heat follows both C and the temperature change."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C2.3-s2",
+  "variant": "C2.3",
+  "set": 2,
+  "tag": "C2.3-s2",
+  "level": "C2",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Process-dependent heat capacity",
+  "variant_name": "Limiting processes",
+  "role": "practice",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051"
+  ],
+  "item": {
+   "variant": "C2.3",
+   "question": "For a monatomic ideal gas, consider its molar heat capacity along each path:\nI. It is zero during isothermal compression.\nII. It is zero during adiabatic compression with a temperature rise.\nIII. It is negative along PV^(4/3) = constant.\nWhich statements are correct?",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "I, II and III",
+    "I and III only"
+   ],
+   "answer": 2,
+   "nature": "statements",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Isothermal compression has nonzero heat transfer at constant temperature, so its heat capacity is not finite.",
+    "For PV^(4/3) = constant, C = Cᵥ − 3R = −3R/2; adiabatic C is zero."
+   ],
+   "distractors": {
+    "1": "Isothermal compression transfers heat at constant temperature, and the specified power law has negative heat capacity.",
+    "3": "The isothermal heat capacity is not zero.",
+    "4": "Isothermal compression has no finite path heat capacity, whereas adiabatic compression has zero heat capacity."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Process heat capacities",
+    "ask": "Identify the correct statements.",
+    "plan": "Evaluate heat transfer and temperature change on each path.",
+    "steps": [
+     {
+      "title": "Standard paths",
+      "lines": [
+       "Isothermal compression has nonzero heat transfer at constant temperature; adiabatic compression has zero heat transfer."
+      ]
+     },
+     {
+      "title": "Power law",
+      "lines": [
+       "For PV^(4/3) = constant, C = 3R/2 − 3R = −3R/2."
+      ]
+     },
+     {
+      "title": "Select",
+      "lines": [
+       "Statements II and III are correct."
+      ]
+     }
+    ],
+    "mistake": "A nonzero heat transfer at constant temperature does not give zero heat capacity.",
+    "remember": "Heat capacity depends on the process."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C3.1-s2",
+  "variant": "C3.1",
+  "set": 2,
+  "tag": "C3.1-s2",
+  "level": "C3",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Mixtures and variable modes",
+  "variant_name": "Gas mixture",
+  "role": "anchor",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "C3.1",
+   "question": "A mixture contains 3 mol of helium and 1 mol of nitrogen. Treating the gases as ideal, what is the ratio of the heat capacities of the mixture?",
+   "options": [
+    "1.33",
+    "1.57",
+    "1.4",
+    "1.67"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Add the heat capacities of the two constituents separately.",
+    "Cₚ,total = 11R and Cᵥ,total = 7R, giving γ = 11/7 ≈ 1.57."
+   ],
+   "distractors": {
+    "1": "This uses an incorrect total for the heat capacities.",
+    "3": "This treats the entire mixture as diatomic.",
+    "4": "This treats the entire mixture as monatomic."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-C3.1-s2",
+    "subject": "physics",
+    "question": "A mixture contains 3 mol of helium and 1 mol of nitrogen. Treating the gases as ideal, what is the ratio of the heat capacities of the mixture?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "nHe",
+      "symbol": "n_{He}",
+      "unit": "mol",
+      "role": "given",
+      "value": "3",
+      "quote": "3 mol"
+     },
+     {
+      "id": "nN",
+      "symbol": "n_N",
+      "unit": "mol",
+      "role": "given",
+      "value": "1",
+      "quote": "1 mol"
+     },
+     {
+      "id": "gam",
+      "symbol": "gamma",
+      "unit": "",
+      "role": "find",
+      "quote": "ratio of the heat capacities"
+     }
+    ],
+    "steps": [
+     {
+      "find": "gam",
+      "equation": "gam = (5*nHe+7*nN)/(3*nHe+5*nN)",
+      "law": "heat capacities of gas mixture"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.33",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "1.57",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "1.4",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "1.67",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "gam"
+   },
+   "solution": {
+    "title": "Heat-capacity ratio of a mixture",
+    "ask": "Find the heat-capacity ratio of the mixture.",
+    "plan": "Add the constituent heat capacities before taking their ratio.",
+    "steps": [
+     {
+      "title": "Add capacities",
+      "lines": [
+       "Cᵥ,total = 3(3R/2) + 5R/2 = 7R."
+      ]
+     },
+     {
+      "title": "Find ratio",
+      "lines": [
+       "Cₚ,total = Cᵥ,total + 4R = 11R, so γ = 11/7 ≈ 1.57."
+      ]
+     }
+    ],
+    "mistake": "The ratio of total capacities is not obtained by treating the mixture as one constituent.",
+    "remember": "Add heat capacities, then divide."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "gam": {
+      "value": 1.5714285714285714,
+      "unit": "",
+      "tex": "1.57",
+      "part": null,
+      "symbol": "gamma"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (gam)",
+      "message": "'heat capacities of gas mixture' (gam = (5*nHe+7*nN)/(3*nHe+5*nN)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-C3.2-s2",
+  "variant": "C3.2",
+  "set": 2,
+  "tag": "C3.2-s2",
+  "level": "C3",
+  "model": "C",
+  "model_name": "Heat capacities and microscopic degrees of freedom",
+  "level_name": "Mixtures and variable modes",
+  "variant_name": "Dissociation energy bookkeeping",
+  "role": "challenge",
+  "subtopic_ids": [
+   "96e1e8e1-596e-4c39-b290-40e3e875c598",
+   "36769154-79f0-4f1f-a3c4-419821c36015"
+  ],
+  "item": {
+   "variant": "C3.2",
+   "question": "One mole of a diatomic ideal gas is held at temperature T. Half its molecules dissociate into atoms. Neglecting bond energy, the final thermal internal energy is",
+   "options": [
+    "3RT/2",
+    "13RT/4",
+    "11RT/4",
+    "5RT/2"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The remaining half mole of molecules contributes 5RT/4.",
+    "The one mole of atoms contributes 3RT/2, giving 11RT/4."
+   ],
+   "distractors": {
+    "1": "This counts the atoms but omits the remaining molecules.",
+    "2": "This counts too many molecular degrees of freedom after dissociation.",
+    "4": "This retains the energy of the undissociated gas."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Thermal energy after partial dissociation",
+    "ask": "Find the final thermal internal energy.",
+    "plan": "Count the remaining molecules and the atoms produced.",
+    "steps": [
+     {
+      "title": "Count particles",
+      "lines": [
+       "Half a mole of molecules remains and one mole of atoms is produced."
+      ]
+     },
+     {
+      "title": "Add energies",
+      "lines": [
+       "U = (1/2)(5RT/2) + 3RT/2 = 11RT/4."
+      ]
+     }
+    ],
+    "mistake": "Each dissociated molecule produces two atoms.",
+    "remember": "Add the thermal energies of all species present."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D1.1-s2",
+  "variant": "D1.1",
+  "set": 2,
+  "tag": "D1.1-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Isobaric, isochoric and isothermal changes",
+  "variant_name": "Isobaric energy partition",
+  "role": "anchor",
+  "subtopic_ids": [
+   "9320da82-455d-43dc-b8d2-deb6e06fc07b",
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "D1.1",
+   "question": "A monatomic ideal gas absorbs 750 J of heat while expanding at constant pressure. The work done by the gas is",
+   "options": [
+    "450 J",
+    "500 J",
+    "300 J",
+    "750 J"
+   ],
+   "answer": 3,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "For a monatomic gas Cₚ = 5R/2.",
+    "W/Q = R/Cₚ = 2/5, giving 300 J."
+   ],
+   "distractors": {
+    "1": "This is the increase in internal energy.",
+    "2": "This uses an incorrect heat-capacity ratio.",
+    "4": "This treats the process as isothermal."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-D1.1-s2",
+    "subject": "physics",
+    "question": "A monatomic ideal gas absorbs 750 J of heat while expanding at constant pressure. The work done by the gas is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Q",
+      "symbol": "Q",
+      "unit": "J",
+      "role": "given",
+      "value": "750",
+      "quote": "750 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "work done"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=2*Q/5"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "450",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "500",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "300",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "750",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Isobaric work",
+    "ask": "Find the work done by the gas.",
+    "plan": "Use the isobaric work fraction for a monatomic gas.",
+    "steps": [
+     {
+      "title": "Heat and work",
+      "lines": [
+       "Q = n(5R/2)ΔT and W = nRΔT."
+      ]
+     },
+     {
+      "title": "Calculate",
+      "lines": [
+       "W = 2Q/5 = 300 J."
+      ]
+     }
+    ],
+    "mistake": "Some of the supplied heat increases the internal energy.",
+    "remember": "For a monatomic gas at constant pressure, W/Q = 2/5."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 300.0,
+      "unit": "J",
+      "tex": "300",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D1.2-s2",
+  "variant": "D1.2",
+  "set": 2,
+  "tag": "D1.2-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Isobaric, isochoric and isothermal changes",
+  "variant_name": "Isothermal logarithmic work",
+  "role": "practice",
+  "subtopic_ids": [
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051"
+  ],
+  "item": {
+   "variant": "D1.2",
+   "question": "One mole of an ideal gas is compressed reversibly at 400 K from volume 2V to V. Take R = 8.3 J mol⁻¹ K⁻¹ and ln 2 = 0.69. The heat released is approximately",
+   "options": [
+    "0 J",
+    "2.29 × 10³ J",
+    "1.66 × 10³ J",
+    "3.32 × 10³ J"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Isothermal compression of an ideal gas has ΔU = 0.",
+    "The released heat is nRT ln 2 ≈ 2.29 × 10³ J."
+   ],
+   "distractors": {
+    "1": "Zero internal-energy change does not imply zero heat transfer.",
+    "3": "This uses an incorrect volume ratio in the work.",
+    "4": "This replaces the logarithm with unity."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-D1.2-s2",
+    "subject": "physics",
+    "question": "One mole of an ideal gas is compressed reversibly at 400 K from volume 2V to V. Take R = 8.3 J mol⁻¹ K⁻¹ and ln 2 = 0.69. The heat released is approximately",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "mol",
+      "role": "given",
+      "value": "1",
+      "quote": "One mole"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "unit": "K",
+      "role": "given",
+      "value": "400",
+      "quote": "400 K"
+     },
+     {
+      "id": "R",
+      "symbol": "R",
+      "unit": "J mol^-1 K^-1",
+      "role": "given",
+      "value": "8.3",
+      "quote": "R = 8.3 J mol⁻¹ K⁻¹"
+     },
+     {
+      "id": "L",
+      "symbol": "L",
+      "unit": "",
+      "role": "given",
+      "value": "0.69",
+      "quote": "ln 2 = 0.69"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "heat released"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=n*R*T*L"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "2290",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "1660",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "3320",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Isothermal compression",
+    "ask": "Find the heat released.",
+    "plan": "Use reversible isothermal work and the first law.",
+    "steps": [
+     {
+      "title": "Work on gas",
+      "lines": [
+       "W on = nRT ln(2V/V) = 1 × 8.3 × 400 × 0.69 J."
+      ]
+     },
+     {
+      "title": "Heat",
+      "lines": [
+       "ΔU = 0, so heat released equals the work on the gas: 2.29 × 10³ J."
+      ]
+     }
+    ],
+    "mistake": "The pressure changes during the compression.",
+    "remember": "For an ideal gas in an isothermal process, Q = W by the gas."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 2290.8,
+      "unit": "J",
+      "tex": "2.29\\times10^{3}",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D1.3-s2",
+  "variant": "D1.3",
+  "set": 2,
+  "tag": "D1.3-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Isobaric, isochoric and isothermal changes",
+  "variant_name": "Process matching",
+  "role": "practice",
+  "subtopic_ids": [
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+   "9549badc-c579-4dec-a804-718afff7518f",
+   "9320da82-455d-43dc-b8d2-deb6e06fc07b"
+  ],
+  "item": {
+   "variant": "D1.3",
+   "question": "Match each process of a fixed amount of ideal gas with the quantity that remains constant.\nList I: A. Isobaric; B. Isochoric; C. Isothermal; D. Reversible adiabatic.\nList II: I. PV^γ; II. P; III. PV; IV. V.",
+   "options": [
+    "A-II, B-IV, C-I, D-III",
+    "A-IV, B-II, C-III, D-I",
+    "A-II, B-IV, C-III, D-I",
+    "A-III, B-I, C-II, D-IV"
+   ],
+   "answer": 3,
+   "nature": "match",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Isobaric and isochoric paths keep pressure and volume constant, respectively.",
+    "For an ideal gas, PV is constant isothermally, while PV^γ is constant on a reversible adiabat."
+   ],
+   "distractors": {
+    "1": "This interchanges the isothermal and adiabatic invariants.",
+    "2": "This interchanges constant pressure and constant volume.",
+    "4": "These assignments do not match the process constraints."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Process invariants",
+    "ask": "Match each process with its invariant.",
+    "plan": "Use each process constraint and the ideal-gas equation.",
+    "steps": [
+     {
+      "title": "Fixed variables",
+      "lines": [
+       "Isobaric means constant P and isochoric means constant V."
+      ]
+     },
+     {
+      "title": "Gas laws",
+      "lines": [
+       "Isothermal gives PV constant; reversible adiabatic gives PV^γ constant."
+      ]
+     },
+     {
+      "title": "Match",
+      "lines": [
+       "A-II, B-IV, C-III, D-I."
+      ]
+     }
+    ],
+    "mistake": "An adiabat and an isotherm obey different pressure–volume laws.",
+    "remember": "Identify the constraint before applying the gas law."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D2.1-s2",
+  "variant": "D2.1",
+  "set": 2,
+  "tag": "D2.1-s2",
+  "level": "D2",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Reversible adiabatic relations",
+  "variant_name": "Temperature-volume scaling",
+  "role": "anchor",
+  "subtopic_ids": [
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+  ],
+  "item": {
+   "variant": "D2.1",
+   "question": "A diatomic ideal gas initially at 180 K is compressed reversibly and adiabatically to one thirty-second of its initial volume. Its final temperature is",
+   "options": [
+    "720 K",
+    "360 K",
+    "180 K",
+    "5760 K"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "For a diatomic gas γ − 1 = 2/5.",
+    "T final = 180 × 32^(2/5) K = 720 K."
+   ],
+   "distractors": {
+    "2": "This uses the wrong temperature exponent.",
+    "3": "This treats the compression as isothermal.",
+    "4": "This uses the volume ratio directly."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-D2.1-s2",
+    "subject": "physics",
+    "question": "A diatomic ideal gas initially at 180 K is compressed reversibly and adiabatically to one thirty-second of its initial volume. Its final temperature is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Ti",
+      "symbol": "Ti",
+      "unit": "K",
+      "role": "given",
+      "value": "180",
+      "quote": "180 K"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "",
+      "role": "given",
+      "value": "32",
+      "quote": "one thirty-second"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "K",
+      "role": "find",
+      "quote": "final temperature"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=Ti*r^(2/5)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "720",
+      "unit": "K"
+     },
+     {
+      "label": "b",
+      "value": "360",
+      "unit": "K"
+     },
+     {
+      "label": "c",
+      "value": "180",
+      "unit": "K"
+     },
+     {
+      "label": "d",
+      "value": "5760",
+      "unit": "K"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Adiabatic compression",
+    "ask": "Find the final temperature.",
+    "plan": "Apply the temperature–volume relation for a reversible adiabat.",
+    "steps": [
+     {
+      "title": "Exponent",
+      "lines": [
+       "For a diatomic ideal gas, γ − 1 = 2/5."
+      ]
+     },
+     {
+      "title": "Temperature",
+      "lines": [
+       "T final = 180 × 32^(2/5) = 720 K."
+      ]
+     }
+    ],
+    "mistake": "Adiabatic compression raises the temperature.",
+    "remember": "For a reversible adiabat TV^(γ−1) is constant."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 720.0,
+      "unit": "K",
+      "tex": "720",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D2.2-s2",
+  "variant": "D2.2",
+  "set": 2,
+  "tag": "D2.2-s2",
+  "level": "D2",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Reversible adiabatic relations",
+  "variant_name": "Pressure and temperature exponents",
+  "role": "practice",
+  "subtopic_ids": [
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+  ],
+  "item": {
+   "variant": "D2.2",
+   "question": "During reversible adiabatic compression of an ideal gas, its density increases 27 times and its pressure increases 243 times. The value of γ is",
+   "options": [
+    "3",
+    "1.67",
+    "1.4",
+    "0.6"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "For a fixed amount of gas, P is proportional to density raised to γ on an adiabat.",
+    "Since 27^γ = 243, γ = 5/3 ≈ 1.67."
+   ],
+   "distractors": {
+    "1": "This uses a power of the density without solving for γ.",
+    "3": "This is the diatomic value rather than the exponent determined by the data.",
+    "4": "This inverts the logarithm ratio."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-D2.2-s2",
+    "subject": "physics",
+    "question": "During reversible adiabatic compression of an ideal gas, its density increases 27 times and its pressure increases 243 times. The value of γ is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "",
+      "role": "given",
+      "value": "27",
+      "quote": "27 times"
+     },
+     {
+      "id": "s",
+      "symbol": "s",
+      "unit": "",
+      "role": "given",
+      "value": "243",
+      "quote": "243 times"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "value of γ"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=ln(s)/ln(r)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "3",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "1.67",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "1.4",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "0.6",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Adiabatic pressure scaling",
+    "ask": "Find the heat-capacity ratio.",
+    "plan": "Apply the pressure–density form of the adiabatic law.",
+    "steps": [
+     {
+      "title": "Scaling",
+      "lines": [
+       "P₂/P₁ = (ρ₂/ρ₁)^γ, hence 243 = 27^γ."
+      ]
+     },
+     {
+      "title": "Exponent",
+      "lines": [
+       "27 = 3³ and 243 = 3⁵, so γ = 5/3 ≈ 1.67."
+      ]
+     }
+    ],
+    "mistake": "The exponent is the logarithm of the pressure ratio divided by that of the density ratio.",
+    "remember": "For a fixed gas on an adiabat, P ∝ ρ^γ."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 1.6666666666666667,
+      "unit": "",
+      "tex": "1.67",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D2.3-s2",
+  "variant": "D2.3",
+  "set": 2,
+  "tag": "D2.3-s2",
+  "level": "D2",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Reversible adiabatic relations",
+  "variant_name": "Adiabatic work",
+  "role": "practice",
+  "subtopic_ids": [
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "D2.3",
+   "question": "A monatomic ideal gas is compressed adiabatically by work w done on it. The change in the product PV is",
+   "options": [
+    "2w/5",
+    "w",
+    "−2w/3",
+    "2w/3"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The gas gains internal energy w because no heat enters.",
+    "Since U = 3PV/2, the increase in PV is 2w/3."
+   ],
+   "distractors": {
+    "1": "This uses the diatomic internal-energy coefficient.",
+    "2": "The internal-energy change is w, not the change in PV.",
+    "3": "Compression work increases the internal energy."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Adiabatic compression work",
+    "ask": "Find the change in PV.",
+    "plan": "Use the first law and the internal energy of a monatomic gas.",
+    "steps": [
+     {
+      "title": "First law",
+      "lines": [
+       "With Q = 0, ΔU = w."
+      ]
+     },
+     {
+      "title": "Ideal gas",
+      "lines": [
+       "U = 3PV/2, so Δ(PV) = 2w/3."
+      ]
+     }
+    ],
+    "mistake": "Work done on the gas has the opposite sign to work done by it.",
+    "remember": "For a monatomic ideal gas, ΔU = 3Δ(PV)/2."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D2.4-s2",
+  "variant": "D2.4",
+  "set": 2,
+  "tag": "D2.4-s2",
+  "level": "D2",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Reversible adiabatic relations",
+  "variant_name": "Slope and elasticity",
+  "role": "practice",
+  "subtopic_ids": [
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051"
+  ],
+  "item": {
+   "variant": "D2.4",
+   "question": "The pressure of an ideal gas with γ = 1.25 rises by 5% in a small reversible adiabatic compression. To first order, the fractional decrease in volume is",
+   "options": [
+    "0.0125",
+    "0.0625",
+    "0.04",
+    "0.05"
+   ],
+   "answer": 3,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Differentiating PV^γ = constant gives dP/P = −γ dV/V.",
+    "The fractional volume decrease is 0.05/1.25 = 0.04."
+   ],
+   "distractors": {
+    "1": "This uses γ − 1 in place of the correct factor.",
+    "2": "This multiplies by γ rather than dividing.",
+    "4": "This uses the isothermal slope."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-D2.4-s2",
+    "subject": "physics",
+    "question": "The pressure of an ideal gas with γ = 1.25 rises by 5% in a small reversible adiabatic compression. To first order, the fractional decrease in volume is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "g",
+      "symbol": "g",
+      "unit": "",
+      "role": "given",
+      "value": "1.25",
+      "quote": "γ = 1.25"
+     },
+     {
+      "id": "dp",
+      "symbol": "dp",
+      "unit": "%",
+      "role": "given",
+      "value": "5",
+      "quote": "5%"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "fractional decrease in volume"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=dp/g"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.0125",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "0.0625",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "0.04",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "0.05",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Adiabatic slope",
+    "ask": "Find the fractional decrease in volume.",
+    "plan": "Differentiate the adiabatic pressure–volume relation.",
+    "steps": [
+     {
+      "title": "Differentiate",
+      "lines": [
+       "dP/P = −γ dV/V."
+      ]
+     },
+     {
+      "title": "Calculate",
+      "lines": [
+       "The fractional decrease is 0.05/1.25 = 0.04."
+      ]
+     }
+    ],
+    "mistake": "The adiabatic pressure response is γ times the fractional volume change.",
+    "remember": "For small reversible adiabatic changes, dP/P = −γ dV/V."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 0.04,
+      "unit": "",
+      "tex": "0.04",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   }
+  }
+ },
+ {
   "id": "physics_thermodynamics-D3.1-s2",
   "variant": "D3.1",
   "set": 2,
@@ -9978,6 +13614,1327 @@
   }
  },
  {
+  "id": "physics_thermodynamics-D4.1-s2",
+  "variant": "D4.1",
+  "set": 2,
+  "tag": "D4.1-s2",
+  "level": "D4",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Combined and polytropic paths",
+  "variant_name": "Sequential processes",
+  "role": "anchor",
+  "subtopic_ids": [
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+  ],
+  "item": {
+   "variant": "D4.1",
+   "question": "An ideal gas with γ = 5/3 expands reversibly and adiabatically from volume V₀ to 8V₀, then is compressed isothermally to 4V₀. If its initial pressure is P₀, its final pressure is",
+   "options": [
+    "P₀/32",
+    "P₀/4",
+    "P₀/16",
+    "P₀/8"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The adiabatic expansion reduces the pressure to P₀/32.",
+    "Isothermal compression to half the volume doubles it, giving P₀/16."
+   ],
+   "distractors": {
+    "1": "This omits the isothermal compression.",
+    "2": "This ignores cooling during the adiabatic expansion.",
+    "4": "This applies an incorrect exponent to the adiabatic expansion."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Adiabatic and isothermal stages",
+    "ask": "Find the final pressure.",
+    "plan": "Apply the pressure–volume law separately to each stage.",
+    "steps": [
+     {
+      "title": "Adiabatic stage",
+      "lines": [
+       "P₂ = P₀/8^(5/3) = P₀/32."
+      ]
+     },
+     {
+      "title": "Isothermal stage",
+      "lines": [
+       "Halving the volume doubles pressure, so the final pressure is P₀/16."
+      ]
+     }
+    ],
+    "mistake": "The second process begins from the state reached after the first.",
+    "remember": "Apply each process law to its own endpoints."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D4.2-s2",
+  "variant": "D4.2",
+  "set": 2,
+  "tag": "D4.2-s2",
+  "level": "D4",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Combined and polytropic paths",
+  "variant_name": "Polytropic energy direction",
+  "role": "practice",
+  "subtopic_ids": [
+   "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "D4.2",
+   "question": "A monatomic ideal gas expands along PV^(1/2) = constant. Which statement describes its temperature and heat transfer?",
+   "options": [
+    "Temperature falls and heat is absorbed",
+    "Temperature remains constant and heat is rejected",
+    "Temperature rises and heat is absorbed",
+    "Temperature rises and heat is rejected"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "PV^(1/2) = constant gives T proportional to √V, so temperature rises.",
+    "The path heat capacity is Cᵥ + 2R = 7R/2, so the gas absorbs heat."
+   ],
+   "distractors": {
+    "1": "The product PV increases during this expansion.",
+    "2": "The product PV increases, so temperature does not remain constant.",
+    "4": "Both the temperature rise and expansion work require heat input."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Temperature and heat on a power-law path",
+    "ask": "Determine the signs of temperature change and heat.",
+    "plan": "Combine the path relation with the first law.",
+    "steps": [
+     {
+      "title": "Temperature",
+      "lines": [
+       "T ∝ PV ∝ √V, so T rises on expansion."
+      ]
+     },
+     {
+      "title": "Heat",
+      "lines": [
+       "Both ΔU and expansion work are positive; heat is absorbed."
+      ]
+     }
+    ],
+    "mistake": "Expansion alone does not determine whether temperature rises or falls.",
+    "remember": "Use both the path relation and the first law."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-D4.3-s2",
+  "variant": "D4.3",
+  "set": 2,
+  "tag": "D4.3-s2",
+  "level": "D4",
+  "model": "D",
+  "model_name": "Canonical processes and their combinations",
+  "level_name": "Combined and polytropic paths",
+  "variant_name": "Constrained piston",
+  "role": "challenge",
+  "subtopic_ids": [
+   "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "D4.3",
+   "question": "A monatomic ideal gas under a frictionless piston of area A has initial volume V₀ and pressure P₀. An initially unstretched spring of constant k opposes expansion. The piston moves slowly outward by x. The heat supplied to the gas is",
+   "options": [
+    "5P₀Ax/2 + 3kV₀x/(2A) + 2kx²",
+    "P₀Ax + kx²/2",
+    "3P₀Ax/2 + 3kV₀x/(2A) + 3kx²/2",
+    "5P₀Ax/2 + 3kV₀x/(2A) + kx²/2"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 5,
+   "figure": null,
+   "explanation": [
+    "The final pressure and volume are P₀ + kx/A and V₀ + Ax.",
+    "The heat is the change in 3PV/2 plus work P₀Ax + kx²/2."
+   ],
+   "distractors": {
+    "2": "This is the work done alone.",
+    "3": "This is the internal-energy increase alone.",
+    "4": "This omits the spring contribution to the internal-energy change."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Spring-loaded piston",
+    "ask": "Find the heat supplied to the gas.",
+    "plan": "Calculate the work and the change in internal energy.",
+    "steps": [
+     {
+      "title": "Final state",
+      "lines": [
+       "P final = P₀ + kx/A and V final = V₀ + Ax."
+      ]
+     },
+     {
+      "title": "Work",
+      "lines": [
+       "W = P₀Ax + kx²/2."
+      ]
+     },
+     {
+      "title": "Heat",
+      "lines": [
+       "Q = Δ(3PV/2) + W = 5P₀Ax/2 + 3kV₀x/(2A) + 2kx²."
+      ]
+     }
+    ],
+    "mistake": "The spring increases both the final pressure and the work.",
+    "remember": "Use Q = ΔU + W with the final pressure and volume."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E1.1-s2",
+  "variant": "E1.1",
+  "set": 2,
+  "tag": "E1.1-s2",
+  "level": "E1",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Cycle work and conservation",
+  "variant_name": "Signed rectangular or triangular area",
+  "role": "anchor",
+  "subtopic_ids": [
+   "1863100e-865b-4891-871a-6e8c24532ea7"
+  ],
+  "item": {
+   "variant": "E1.1",
+   "question": "A gas follows the cycle A→B→C→D→A shown. The net work done on the gas is",
+   "options": [
+    "6P₀V₀",
+    "−6P₀V₀",
+    "−3P₀V₀",
+    "12P₀V₀"
+   ],
+   "answer": 2,
+   "nature": "graph",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V/V₀",
+      "min": 0,
+      "max": 5,
+      "ticks": 1
+     },
+     "y": {
+      "label": "P/P₀",
+      "min": 0,
+      "max": 4,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "l0",
+       "type": "line",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        1,
+        3
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "l1",
+       "type": "line",
+       "from": [
+        1,
+        3
+       ],
+       "to": [
+        4,
+        3
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "l2",
+       "type": "line",
+       "from": [
+        4,
+        3
+       ],
+       "to": [
+        4,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "l3",
+       "type": "line",
+       "from": [
+        4,
+        1
+       ],
+       "to": [
+        1,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        1,
+        1
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        1,
+        3
+       ],
+       "label": "B"
+      },
+      {
+       "id": "c",
+       "type": "point",
+       "at": [
+        4,
+        3
+       ],
+       "label": "C"
+      },
+      {
+       "id": "d",
+       "type": "point",
+       "at": [
+        4,
+        1
+       ],
+       "label": "D"
+      }
+     ]
+    },
+    "caption": "Pressure–volume cycle"
+   },
+   "explanation": [
+    "The cycle is clockwise and encloses area (3P₀ − P₀)(4V₀ − V₀) = 6P₀V₀.",
+    "The net work by the gas is positive, so work on the gas is −6P₀V₀."
+   ],
+   "distractors": {
+    "1": "This is work done by the gas.",
+    "3": "This incorrectly halves the rectangle area.",
+    "4": "This doubles the enclosed area and reverses the work convention."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Work in a rectangular cycle",
+    "ask": "Find the net work done on the gas.",
+    "plan": "Use the enclosed area and the cycle direction.",
+    "steps": [
+     {
+      "title": "Area",
+      "lines": [
+       "The area is (3 − 1)P₀ × (4 − 1)V₀ = 6P₀V₀."
+      ]
+     },
+     {
+      "title": "Sign",
+      "lines": [
+       "The cycle is clockwise, so work done on the gas is −6P₀V₀."
+      ]
+     }
+    ],
+    "mistake": "Work done on the gas is the negative of work done by it.",
+    "remember": "The direction of a P–V cycle fixes the work sign."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E1.2-s2",
+  "variant": "E1.2",
+  "set": 2,
+  "tag": "E1.2-s2",
+  "level": "E1",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Cycle work and conservation",
+  "variant_name": "Curved and crossing loops",
+  "role": "challenge",
+  "subtopic_ids": [
+   "1863100e-865b-4891-871a-6e8c24532ea7"
+  ],
+  "item": {
+   "variant": "E1.2",
+   "question": "A gas follows the figure-eight cycle shown. The left loop is traversed clockwise and the right loop anticlockwise. Each loop encloses area A on the P–V diagram. The net work done by the gas is",
+   "options": [
+    "zero",
+    "A",
+    "2A",
+    "−2A"
+   ],
+   "answer": 1,
+   "nature": "graph",
+   "difficulty": 4,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V",
+      "min": 0,
+      "max": 6
+     },
+     "y": {
+      "label": "P",
+      "min": 0,
+      "max": 6
+     },
+     "items": [
+      {
+       "id": "up",
+       "type": "curve",
+       "fn": "3+(x-3)*(x-1)*(5-x)/4",
+       "from": 1,
+       "to": 5,
+       "color": "ink"
+      },
+      {
+       "id": "low",
+       "type": "curve",
+       "fn": "3-(x-3)*(x-1)*(5-x)/4",
+       "from": 1,
+       "to": 5,
+       "color": "ink"
+      }
+     ]
+    },
+    "caption": "Two equal-area loops in a pressure–volume diagram"
+   },
+   "explanation": [
+    "The clockwise loop contributes +A to the work by the gas.",
+    "The anticlockwise loop contributes −A, so the net work is zero."
+   ],
+   "distractors": {
+    "2": "This counts only one loop.",
+    "3": "This adds the two magnitudes without their opposite signs.",
+    "4": "This assigns negative work to both loops."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Work in a crossing cycle",
+    "ask": "Find the net work done by the gas.",
+    "plan": "Add the oriented areas of the two loops.",
+    "steps": [
+     {
+      "title": "Signed areas",
+      "lines": [
+       "The left loop contributes +A and the right loop −A."
+      ]
+     },
+     {
+      "title": "Net work",
+      "lines": [
+       "The contributions cancel, so the net work is zero."
+      ]
+     }
+    ],
+    "mistake": "The two loop areas carry opposite signs.",
+    "remember": "A clockwise loop has positive work by the gas."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E1.3-s2",
+  "variant": "E1.3",
+  "set": 2,
+  "tag": "E1.3-s2",
+  "level": "E1",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Cycle work and conservation",
+  "variant_name": "Cycle state-function balance",
+  "role": "practice",
+  "subtopic_ids": [
+   "1863100e-865b-4891-871a-6e8c24532ea7",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "E1.3",
+   "question": "A gas completes a cycle and delivers net work W. During one part of the cycle it absorbs heat Q. The total heat rejected in the remaining part is",
+   "options": [
+    "W − Q",
+    "Q − W",
+    "Q + W",
+    "Q"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "The internal-energy change for the complete cycle is zero.",
+    "Thus net heat Q minus rejected heat equals W, so rejected heat is Q − W."
+   ],
+   "distractors": {
+    "1": "This reverses the sign of the rejected heat.",
+    "3": "This reverses the sign of the work output.",
+    "4": "This would require zero net work."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Heat balance of a cycle",
+    "ask": "Find the total heat rejected.",
+    "plan": "Use the first law over the complete cycle.",
+    "steps": [
+     {
+      "title": "Cycle",
+      "lines": [
+       "The internal energy returns to its initial value."
+      ]
+     },
+     {
+      "title": "Heat balance",
+      "lines": [
+       "Q − heat rejected = W, so heat rejected is Q − W."
+      ]
+     }
+    ],
+    "mistake": "Zero change in internal energy does not require zero work.",
+    "remember": "Net heat equals net work over a complete cycle."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E2.1-s2",
+  "variant": "E2.1",
+  "set": 2,
+  "tag": "E2.1-s2",
+  "level": "E2",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Process diagrams",
+  "variant_name": "Identify P-V curves",
+  "role": "anchor",
+  "subtopic_ids": [
+   "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+  ],
+  "item": {
+   "variant": "E2.1",
+   "question": "Four paths of an ideal gas begin at A, as shown. Which paths represent reversible adiabatic compression and isobaric compression, respectively?",
+   "options": [
+    "p and r",
+    "q and r",
+    "p and s",
+    "q and s"
+   ],
+   "answer": 3,
+   "nature": "graph",
+   "difficulty": 3,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "V",
+      "min": 0,
+      "max": 5
+     },
+     "y": {
+      "label": "P",
+      "min": 0,
+      "max": 6
+     },
+     "items": [
+      {
+       "id": "p",
+       "type": "curve",
+       "fn": "(4/x)^(5/3)",
+       "from": 1.4,
+       "to": 4,
+       "color": "ink"
+      },
+      {
+       "id": "q",
+       "type": "curve",
+       "fn": "4/x",
+       "from": 1,
+       "to": 4,
+       "color": "ink"
+      },
+      {
+       "id": "r",
+       "type": "line",
+       "from": [
+        4,
+        1
+       ],
+       "to": [
+        4,
+        5
+       ],
+       "label": "r",
+       "color": "ink"
+      },
+      {
+       "id": "s",
+       "type": "line",
+       "from": [
+        4,
+        1
+       ],
+       "to": [
+        1,
+        1
+       ],
+       "label": "s",
+       "color": "ink"
+      },
+      {
+       "id": "pl",
+       "type": "text",
+       "at": [
+        1.7,
+        4.5
+       ],
+       "text": "p"
+      },
+      {
+       "id": "ql",
+       "type": "text",
+       "at": [
+        1.4,
+        2.5
+       ],
+       "text": "q"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        4,
+        1
+       ],
+       "label": "A"
+      }
+     ]
+    },
+    "caption": "Paths from a common state"
+   },
+   "explanation": [
+    "During compression an adiabat rises more steeply than an isotherm from the same state.",
+    "The horizontal compression is isobaric; these paths are p and s, respectively."
+   ],
+   "distractors": {
+    "1": "The vertical path is isochoric.",
+    "2": "This selects the isotherm and the isochore.",
+    "4": "The less steep curve is the isotherm."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Compression paths on a P–V graph",
+    "ask": "Identify the adiabatic and isobaric paths.",
+    "plan": "Compare the slopes of the paths during compression.",
+    "steps": [
+     {
+      "title": "Curves",
+      "lines": [
+       "The steeper rising curve p is the reversible adiabat; q is the isotherm."
+      ]
+     },
+     {
+      "title": "Straight paths",
+      "lines": [
+       "The horizontal path s is isobaric, so the requested paths are p and s."
+      ]
+     }
+    ],
+    "mistake": "The adiabatic curve is steeper than the isotherm at their common state.",
+    "remember": "Horizontal P–V paths have constant pressure."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E2.2-s2",
+  "variant": "E2.2",
+  "set": 2,
+  "tag": "E2.2-s2",
+  "level": "E2",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Process diagrams",
+  "variant_name": "Transform a cycle",
+  "role": "challenge",
+  "subtopic_ids": [
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+   "1863100e-865b-4891-871a-6e8c24532ea7"
+  ],
+  "item": {
+   "variant": "E2.2",
+   "question": "An ideal gas follows A→B→C→A on the V–T diagram shown. How does its pressure change in the three successive processes?",
+   "options": [
+    "Increases, decreases, remains constant",
+    "Remains constant, decreases, increases",
+    "Increases, remains constant, decreases",
+    "Decreases, increases, remains constant"
+   ],
+   "answer": 1,
+   "nature": "graph",
+   "difficulty": 4,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "T/T₀",
+      "min": 0,
+      "max": 4,
+      "ticks": 1
+     },
+     "y": {
+      "label": "V/V₀",
+      "min": 0,
+      "max": 4,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "ab",
+       "type": "line",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        3,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "bc",
+       "type": "line",
+       "from": [
+        3,
+        1
+       ],
+       "to": [
+        3,
+        3
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "ca",
+       "type": "line",
+       "from": [
+        3,
+        3
+       ],
+       "to": [
+        1,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        1,
+        1
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        3,
+        1
+       ],
+       "label": "B"
+      },
+      {
+       "id": "c",
+       "type": "point",
+       "at": [
+        3,
+        3
+       ],
+       "label": "C"
+      }
+     ]
+    },
+    "caption": "A cycle on volume–temperature axes"
+   },
+   "explanation": [
+    "AB has fixed volume and rising temperature, while BC has fixed temperature and rising volume.",
+    "CA lies on a line through the origin, so volume is proportional to temperature and pressure is constant."
+   ],
+   "distractors": {
+    "2": "Pressure rises on AB because temperature rises at fixed volume.",
+    "3": "Pressure falls during BC because volume rises at constant temperature.",
+    "4": "The first two pressure changes have been reversed."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Pressure changes on a V–T cycle",
+    "ask": "Determine the pressure changes in order.",
+    "plan": "Use P = nRT/V on each leg.",
+    "steps": [
+     {
+      "title": "First two legs",
+      "lines": [
+       "AB: T rises at fixed V, so P rises. BC: V rises at fixed T, so P falls."
+      ]
+     },
+     {
+      "title": "Final leg",
+      "lines": [
+       "CA follows V ∝ T and is isobaric, so pressure remains constant."
+      ]
+     }
+    ],
+    "mistake": "A straight line through the origin on a V–T graph is an isobar.",
+    "remember": "Use both T and V to determine pressure."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E2.3-s2",
+  "variant": "E2.3",
+  "set": 2,
+  "tag": "E2.3-s2",
+  "level": "E2",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Process diagrams",
+  "variant_name": "Isotherm ordering",
+  "role": "practice",
+  "subtopic_ids": [
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+   "dc3ce9ba-e406-4995-90c9-b533d419bcc7"
+  ],
+  "item": {
+   "variant": "E2.3",
+   "question": "The graph shows two isotherms for the same amount of ideal gas on P versus 1/V axes. At 1/V₀, their pressures are 3P₀ and 2P₀, respectively. The ratio T₁/T₂ is",
+   "options": [
+    "1",
+    "9/4",
+    "2/3",
+    "3/2"
+   ],
+   "answer": 4,
+   "nature": "graph",
+   "difficulty": 2,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "(1/V)/(1/V₀)",
+      "min": 0,
+      "max": 3,
+      "ticks": 1
+     },
+     "y": {
+      "label": "P/P₀",
+      "min": 0,
+      "max": 7,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "one",
+       "type": "line",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2,
+        6
+       ],
+       "label": "1",
+       "color": "ink"
+      },
+      {
+       "id": "two",
+       "type": "line",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        2,
+        4
+       ],
+       "label": "2",
+       "color": "ink"
+      }
+     ]
+    },
+    "caption": "Two isotherms on reciprocal-volume axes"
+   },
+   "explanation": [
+    "On these axes P = nRT(1/V), so the slope is nRT.",
+    "The slopes are in the ratio 3:2, giving T₁/T₂ = 3/2."
+   ],
+   "distractors": {
+    "1": "The slopes and hence temperatures are different.",
+    "2": "This squares the slope ratio.",
+    "3": "This inverts the slope ratio."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "E2.3-s2",
+    "subject": "physics",
+    "question": "The graph shows two isotherms for the same amount of ideal gas on P versus 1/V axes. At 1/V₀, their pressures are 3P₀ and 2P₀, respectively. The ratio T₁/T₂ is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "",
+      "role": "given",
+      "value": "3",
+      "quote": "3P₀"
+     },
+     {
+      "id": "s",
+      "symbol": "s",
+      "unit": "",
+      "role": "given",
+      "value": "2",
+      "quote": "2P₀"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "ratio"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=r/s"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "9/4",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "2/3",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "3/2",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Temperatures on reciprocal-volume axes",
+    "ask": "Find the temperature ratio.",
+    "plan": "Compare the slopes using the ideal-gas law.",
+    "steps": [
+     {
+      "title": "Slope",
+      "lines": [
+       "P = nRT(1/V), so slope is proportional to temperature."
+      ]
+     },
+     {
+      "title": "Ratio",
+      "lines": [
+       "The slopes are 3 and 2 in the plotted units, so T₁/T₂ = 3/2."
+      ]
+     }
+    ],
+    "mistake": "For P against 1/V the slope, rather than its inverse, is proportional to T.",
+    "remember": "A higher P–1/V slope represents a higher isotherm temperature."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E3.1-s2",
+  "variant": "E3.1",
+  "set": 2,
+  "tag": "E3.1-s2",
+  "level": "E3",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Cycle efficiency",
+  "variant_name": "Engine heat accounting",
+  "role": "anchor",
+  "subtopic_ids": [
+   "1863100e-865b-4891-871a-6e8c24532ea7",
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+  ],
+  "item": {
+   "variant": "E3.1",
+   "question": "In one cycle an engine absorbs 800 J and 400 J in separate stages, and rejects 300 J and 500 J in the other stages. Its efficiency is",
+   "options": [
+    "0.667",
+    "0.333",
+    "0.5",
+    "1"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Total heat input is 1200 J and total heat rejection is 800 J.",
+    "Net work is 400 J, so the efficiency is 400/1200 ≈ 0.333."
+   ],
+   "distractors": {
+    "1": "This is the rejected fraction of the heat input.",
+    "3": "This divides the work by only the first heat input.",
+    "4": "This divides the work by the net heat instead of the total heat input."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-E3.1-s2",
+    "subject": "physics",
+    "question": "In one cycle an engine absorbs 800 J and 400 J in separate stages, and rejects 300 J and 500 J in the other stages. Its efficiency is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Q1",
+      "symbol": "Q1",
+      "unit": "J",
+      "role": "given",
+      "value": "800",
+      "quote": "800 J"
+     },
+     {
+      "id": "Q2",
+      "symbol": "Q2",
+      "unit": "J",
+      "role": "given",
+      "value": "400",
+      "quote": "400 J"
+     },
+     {
+      "id": "L1",
+      "symbol": "L1",
+      "unit": "J",
+      "role": "given",
+      "value": "300",
+      "quote": "300 J"
+     },
+     {
+      "id": "L2",
+      "symbol": "L2",
+      "unit": "J",
+      "role": "given",
+      "value": "500",
+      "quote": "500 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "efficiency"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=(Q1+Q2-L1-L2)/(Q1+Q2)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.667",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "0.333",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "0.5",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "1",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Engine efficiency with several heat transfers",
+    "ask": "Find the thermal efficiency.",
+    "plan": "Add the positive heat inputs and subtract the rejected heat to find work.",
+    "steps": [
+     {
+      "title": "Heat balance",
+      "lines": [
+       "Q in = 1200 J, Q rejected = 800 J, so W = 400 J."
+      ]
+     },
+     {
+      "title": "Efficiency",
+      "lines": [
+       "η = W/Q in = 400/1200 ≈ 0.333."
+      ]
+     }
+    ],
+    "mistake": "The efficiency denominator includes all positive heat inputs.",
+    "remember": "Over a cycle, net heat equals net work."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 0.3333333333333333,
+      "unit": "",
+      "tex": "0.333",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E3.2-s2",
+  "variant": "E3.2",
+  "set": 2,
+  "tag": "E3.2-s2",
+  "level": "E3",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Cycle efficiency",
+  "variant_name": "Mixed-path engine",
+  "role": "challenge",
+  "subtopic_ids": [
+   "1863100e-865b-4891-871a-6e8c24532ea7",
+   "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+  ],
+  "item": {
+   "variant": "E3.2",
+   "question": "A diatomic ideal-gas engine heats its gas at fixed volume, expands it reversibly and adiabatically until its pressure falls to 1/128 of the peak value, then compresses it isothermally to its initial state. Its efficiency is",
+   "options": [
+    "3/4",
+    "1 − 2 ln 32/15",
+    "1 − 2 ln 32/21",
+    "2 ln 32/15"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 5,
+   "figure": null,
+   "explanation": [
+    "The adiabatic pressure ratio 128 gives a volume ratio 128^(5/7) = 32 and a temperature ratio 4.",
+    "At fixed volume the input is 15nRT₀/2, while isothermal compression rejects nRT₀ ln 32; hence η = 1 − 2 ln 32/15."
+   ],
+   "distractors": {
+    "1": "This is the Carnot bound between the extreme temperatures, not this cycle’s efficiency.",
+    "3": "This uses the isobaric heat capacity for the constant-volume heating.",
+    "4": "This is the ratio of rejected heat to input heat."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Efficiency of a mixed cycle",
+    "ask": "Find the engine efficiency.",
+    "plan": "Find the hot temperature from the adiabat, then compare the heat transfers.",
+    "steps": [
+     {
+      "title": "Hot temperature",
+      "lines": [
+       "PV^(7/5) is constant on the adiabat, so V cold/V hot = 128^(5/7) = 32 and T hot = 4T₀."
+      ]
+     },
+     {
+      "title": "Heat transfers",
+      "lines": [
+       "Q in = n(5R/2)(4T₀ − T₀) = 15nRT₀/2; Q out = nRT₀ ln 32."
+      ]
+     },
+     {
+      "title": "Efficiency",
+      "lines": [
+       "η = 1 − Q out/Q in = 1 − 2 ln 32/15."
+      ]
+     }
+    ],
+    "mistake": "Heat input during constant-volume heating depends on Cᵥ, not Cₚ.",
+    "remember": "Engine efficiency is one minus rejected heat divided by total heat input."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-E3.3-s2",
+  "variant": "E3.3",
+  "set": 2,
+  "tag": "E3.3-s2",
+  "level": "E3",
+  "model": "E",
+  "model_name": "Cycles and thermodynamic diagrams",
+  "level_name": "Cycle efficiency",
+  "variant_name": "Otto and Carnot geometry",
+  "role": "challenge",
+  "subtopic_ids": [
+   "1863100e-865b-4891-871a-6e8c24532ea7",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "E3.3",
+   "question": "An ideal-gas Otto cycle consists of two reversible adiabats joined by two isochores. If r is the ratio of maximum to minimum volume and γ is the heat-capacity ratio, its efficiency is",
+   "options": [
+    "1 − r^(γ−1)",
+    "1 − 1/r^(γ−1)",
+    "1/r^(γ−1)",
+    "1 − 1/r^γ"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The two adiabats give the same temperature ratio r^(γ−1).",
+    "The ratio of isochoric heat rejected to heat absorbed is 1/r^(γ−1), hence η = 1 − 1/r^(γ−1)."
+   ],
+   "distractors": {
+    "1": "This reverses the compression ratio and predicts a negative efficiency for r > 1.",
+    "3": "This is the heat-rejection fraction.",
+    "4": "The temperature–volume exponent is γ − 1."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Efficiency of an Otto cycle",
+    "ask": "Find the efficiency from the volume ratio.",
+    "plan": "Use the two adiabatic temperature ratios and the isochoric heat transfers.",
+    "steps": [
+     {
+      "title": "Adiabats",
+      "lines": [
+       "For compression and expansion, T₂/T₁ = T₃/T₄ = r^(γ−1)."
+      ]
+     },
+     {
+      "title": "Heat ratio",
+      "lines": [
+       "The isochores give Q out/Q in = (T₄ − T₁)/(T₃ − T₂) = 1/r^(γ−1)."
+      ]
+     },
+     {
+      "title": "Efficiency",
+      "lines": [
+       "η = 1 − Q out/Q in = 1 − 1/r^(γ−1)."
+      ]
+     }
+    ],
+    "mistake": "The heat-rejection fraction is not itself the efficiency.",
+    "remember": "The adiabatic temperature ratio contains γ − 1."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
   "id": "physics_thermodynamics-F1.1-s2",
   "variant": "F1.1",
   "set": 2,
@@ -10191,6 +15148,1622 @@
    "agrees": true,
    "reason": "A Carnot engine rejects heat during its reversible isothermal compression at the cold reservoir.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F2.1-s2",
+  "variant": "F2.1",
+  "set": 2,
+  "tag": "F2.1-s2",
+  "level": "F2",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Carnot energy balance",
+  "variant_name": "Efficiency and heat",
+  "role": "anchor",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "F2.1",
+   "question": "A Carnot engine absorbs 600 J per cycle from a source at 227 °C and delivers 240 J of work. Its sink temperature is",
+   "options": [
+    "300 K",
+    "360 K",
+    "200 K",
+    "500 K"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "The efficiency is 240/600 = 0.4.",
+    "The source is at 500 K, so the sink is at 0.6 × 500 K = 300 K."
+   ],
+   "distractors": {
+    "2": "This treats rejected heat as a temperature.",
+    "3": "This multiplies the source temperature by the efficiency.",
+    "4": "This sets the sink temperature equal to the source temperature."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-F2.1-s2",
+    "subject": "physics",
+    "question": "A Carnot engine absorbs 600 J per cycle from a source at 227 °C and delivers 240 J of work. Its sink temperature is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Th",
+      "symbol": "Th",
+      "unit": "°C",
+      "role": "given",
+      "value": "227",
+      "quote": "227 °C"
+     },
+     {
+      "id": "Q",
+      "symbol": "Q",
+      "unit": "J",
+      "role": "given",
+      "value": "600",
+      "quote": "600 J"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "J",
+      "role": "given",
+      "value": "240",
+      "quote": "240 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "K",
+      "role": "find",
+      "quote": "sink temperature"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=Th*(1-W/Q)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "300",
+      "unit": "K"
+     },
+     {
+      "label": "b",
+      "value": "360",
+      "unit": "K"
+     },
+     {
+      "label": "c",
+      "value": "200",
+      "unit": "K"
+     },
+     {
+      "label": "d",
+      "value": "500",
+      "unit": "K"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Carnot sink temperature",
+    "ask": "Find the sink temperature.",
+    "plan": "Calculate efficiency and apply the Carnot relation in kelvin.",
+    "steps": [
+     {
+      "title": "Efficiency",
+      "lines": [
+       "η = 240/600 = 0.4."
+      ]
+     },
+     {
+      "title": "Temperature",
+      "lines": [
+       "T source = 500 K and T sink = (1 − η)T source = 300 K."
+      ]
+     }
+    ],
+    "mistake": "Celsius temperatures must be converted to the absolute scale.",
+    "remember": "Carnot efficiency uses absolute temperatures."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 300.09,
+      "unit": "K",
+      "tex": "300",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F2.2-s2",
+  "variant": "F2.2",
+  "set": 2,
+  "tag": "F2.2-s2",
+  "level": "F2",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Carnot energy balance",
+  "variant_name": "Feasibility bound",
+  "role": "practice",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487",
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+  ],
+  "item": {
+   "variant": "F2.2",
+   "question": "A heat engine has a sink at temperature T. For its efficiency to be at least 60%, its source temperature must be at least",
+   "options": [
+    "5T/2",
+    "2T/5",
+    "5T/3",
+    "3T/2"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "No engine exceeds the Carnot efficiency at the same temperatures.",
+    "Thus 1 − T/Tₕ ≥ 3/5, requiring Tₕ ≥ 5T/2."
+   ],
+   "distractors": {
+    "2": "A source colder than the sink cannot power this engine.",
+    "3": "This uses the efficiency in place of the rejected heat fraction.",
+    "4": "This does not satisfy the Carnot efficiency bound."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Carnot efficiency bound",
+    "ask": "Find the minimum source temperature.",
+    "plan": "Apply the reversible efficiency bound.",
+    "steps": [
+     {
+      "title": "Bound",
+      "lines": [
+       "For any engine η ≤ 1 − T/Tₕ."
+      ]
+     },
+     {
+      "title": "Minimum",
+      "lines": [
+       "1 − T/Tₕ ≥ 3/5 requires Tₕ ≥ 5T/2."
+      ]
+     }
+    ],
+    "mistake": "A real engine cannot exceed the reversible efficiency.",
+    "remember": "The Carnot efficiency is the upper bound for fixed reservoirs."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F2.3-s2",
+  "variant": "F2.3",
+  "set": 2,
+  "tag": "F2.3-s2",
+  "level": "F2",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Carnot energy balance",
+  "variant_name": "Engine-driven cooler",
+  "role": "challenge",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487",
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+  ],
+  "item": {
+   "variant": "F2.3",
+   "question": "A Carnot engine operates between 800 K and 400 K and drives a Carnot refrigerator between 300 K and 400 K. If the refrigerator removes 900 J from its cold reservoir, the heat supplied to the engine is",
+   "options": [
+    "1200 J",
+    "600 J",
+    "300 J",
+    "1800 J"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The refrigerator COP is 300/(400 − 300) = 3, so it needs 300 J of work.",
+    "The engine efficiency is 1/2; its heat input is 600 J."
+   ],
+   "distractors": {
+    "1": "This uses an incorrect refrigerator COP.",
+    "3": "This is the work transferred to the refrigerator.",
+    "4": "This omits the engine efficiency or inverts it."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-F2.3-s2",
+    "subject": "physics",
+    "question": "A Carnot engine operates between 800 K and 400 K and drives a Carnot refrigerator between 300 K and 400 K. If the refrigerator removes 900 J from its cold reservoir, the heat supplied to the engine is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Th",
+      "symbol": "Th",
+      "unit": "K",
+      "role": "given",
+      "value": "800",
+      "quote": "800 K"
+     },
+     {
+      "id": "Tm",
+      "symbol": "Tm",
+      "unit": "K",
+      "role": "given",
+      "value": "400",
+      "quote": "400 K"
+     },
+     {
+      "id": "Tc",
+      "symbol": "Tc",
+      "unit": "K",
+      "role": "given",
+      "value": "300",
+      "quote": "300 K"
+     },
+     {
+      "id": "Qc",
+      "symbol": "Qc",
+      "unit": "J",
+      "role": "given",
+      "value": "900",
+      "quote": "900 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "heat supplied to the engine"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=Qc/((1-Tm/Th)*Tc/(Tm-Tc))"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1200",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "600",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "300",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "1800",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Engine-driven refrigerator",
+    "ask": "Find the heat supplied to the engine.",
+    "plan": "Find the refrigerator work and then the engine heat input.",
+    "steps": [
+     {
+      "title": "Refrigerator",
+      "lines": [
+       "COP = 300/(400 − 300) = 3, so W = 900/3 = 300 J."
+      ]
+     },
+     {
+      "title": "Engine",
+      "lines": [
+       "η = 1 − 400/800 = 1/2, so heat input = 600 J."
+      ]
+     }
+    ],
+    "mistake": "The common quantity is the work output of the engine and input to the refrigerator.",
+    "remember": "Use each device’s own reservoir temperatures."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 600.0,
+      "unit": "J",
+      "tex": "600",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F3.1-s2",
+  "variant": "F3.1",
+  "set": 2,
+  "tag": "F3.1-s2",
+  "level": "F3",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Changing reservoirs",
+  "variant_name": "Source change",
+  "role": "anchor",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "F3.1",
+   "question": "A Carnot engine operates between 450 K and 300 K. By how much must its source temperature be raised to increase its efficiency by half, keeping the sink temperature fixed?",
+   "options": [
+    "75 K",
+    "225 K",
+    "300 K",
+    "150 K"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "Initially η = 1 − 300/450 = 1/3; the new efficiency is 1/2.",
+    "The new source temperature is 600 K, so the rise is 150 K."
+   ],
+   "distractors": {
+    "1": "This underestimates the rise by applying the efficiency change linearly to the source temperature.",
+    "2": "This takes half the initial source temperature.",
+    "3": "This uses the final source temperature incorrectly."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-F3.1-s2",
+    "subject": "physics",
+    "question": "A Carnot engine operates between 450 K and 300 K. By how much must its source temperature be raised to increase its efficiency by half, keeping the sink temperature fixed?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Th",
+      "symbol": "Th",
+      "unit": "K",
+      "role": "given",
+      "value": "450",
+      "quote": "450 K"
+     },
+     {
+      "id": "Tc",
+      "symbol": "Tc",
+      "unit": "K",
+      "role": "given",
+      "value": "300",
+      "quote": "300 K"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "K",
+      "role": "find",
+      "quote": "how much"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=Tc/(1-(3/2)*(1-Tc/Th))-Th"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "75",
+      "unit": "K"
+     },
+     {
+      "label": "b",
+      "value": "225",
+      "unit": "K"
+     },
+     {
+      "label": "c",
+      "value": "300",
+      "unit": "K"
+     },
+     {
+      "label": "d",
+      "value": "150",
+      "unit": "K"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Changing the source temperature",
+    "ask": "Find the required source-temperature rise.",
+    "plan": "Find the initial and final efficiencies, then use Carnot’s relation.",
+    "steps": [
+     {
+      "title": "Efficiencies",
+      "lines": [
+       "The initial efficiency is 1/3; increasing it by half gives 1/2."
+      ]
+     },
+     {
+      "title": "Temperature",
+      "lines": [
+       "1 − 300/T = 1/2 gives T = 600 K; the rise is 150 K."
+      ]
+     }
+    ],
+    "mistake": "The efficiency is not proportional to source temperature.",
+    "remember": "Use absolute temperatures in the Carnot relation."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 150.0,
+      "unit": "K",
+      "tex": "150",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F3.2-s2",
+  "variant": "F3.2",
+  "set": 2,
+  "tag": "F3.2-s2",
+  "level": "F3",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Changing reservoirs",
+  "variant_name": "Sink change",
+  "role": "practice",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "F3.2",
+   "question": "A Carnot engine receives 800 J per cycle. On lowering its sink temperature by 100 K at fixed source temperature, its work per cycle increases by 160 J for the same heat input. The source temperature is",
+   "options": [
+    "800 K",
+    "625 K",
+    "400 K",
+    "500 K"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The efficiency increases by ΔW/Q = 160/800 = 0.2.",
+    "At fixed source temperature Δη = ΔT sink/T source, giving 500 K."
+   ],
+   "distractors": {
+    "1": "This takes the heat input as a temperature.",
+    "2": "This uses the fraction of heat not added to work.",
+    "3": "This uses an incorrect efficiency change."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-F3.2-s2",
+    "subject": "physics",
+    "question": "A Carnot engine receives 800 J per cycle. On lowering its sink temperature by 100 K at fixed source temperature, its work per cycle increases by 160 J for the same heat input. The source temperature is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Q",
+      "symbol": "Q",
+      "unit": "J",
+      "role": "given",
+      "value": "800",
+      "quote": "800 J"
+     },
+     {
+      "id": "dT",
+      "symbol": "dT",
+      "unit": "K",
+      "role": "given",
+      "value": "100",
+      "quote": "100 K"
+     },
+     {
+      "id": "dW",
+      "symbol": "dW",
+      "unit": "J",
+      "role": "given",
+      "value": "160",
+      "quote": "160 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "K",
+      "role": "find",
+      "quote": "source temperature"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=dT*Q/dW"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "800",
+      "unit": "K"
+     },
+     {
+      "label": "b",
+      "value": "625",
+      "unit": "K"
+     },
+     {
+      "label": "c",
+      "value": "400",
+      "unit": "K"
+     },
+     {
+      "label": "d",
+      "value": "500",
+      "unit": "K"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Changing the sink temperature",
+    "ask": "Find the source temperature.",
+    "plan": "Relate the increase in work to the change in Carnot efficiency.",
+    "steps": [
+     {
+      "title": "Efficiency change",
+      "lines": [
+       "Δη = 160/800 = 0.2."
+      ]
+     },
+     {
+      "title": "Carnot relation",
+      "lines": [
+       "Δη = 100/T source, so T source = 500 K."
+      ]
+     }
+    ],
+    "mistake": "The increase in work determines the change in efficiency, not the original efficiency.",
+    "remember": "At fixed source temperature, Δη = −ΔT sink/T source."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 500.0,
+      "unit": "K",
+      "tex": "500",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F4.1-s2",
+  "variant": "F4.1",
+  "set": 2,
+  "tag": "F4.1-s2",
+  "level": "F4",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Engines in series",
+  "variant_name": "Equal efficiencies",
+  "role": "anchor",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "F4.1",
+   "question": "Two Carnot engines operate in series with equal efficiencies. The first takes heat from a reservoir at 9T and rejects it to an intermediate reservoir. The second rejects heat to a reservoir at T. The efficiency of each engine is",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "8/9"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Equal efficiencies require equal ratios of successive reservoir temperatures.",
+    "The intermediate temperature is 3T, so each efficiency is 2/3."
+   ],
+   "distractors": {
+    "2": "This uses the intermediate-to-hot ratio as efficiency.",
+    "3": "This assumes the intermediate temperature is the arithmetic mean.",
+    "4": "This is the efficiency for the complete temperature range."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "F4.1-s2",
+    "subject": "physics",
+    "question": "Two Carnot engines operate in series with equal efficiencies. The first takes heat from a reservoir at 9T and rejects it to an intermediate reservoir. The second rejects heat to a reservoir at T. The efficiency of each engine is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "",
+      "role": "given",
+      "value": "9",
+      "quote": "9T"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "efficiency"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=1-1/sqrt(r)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2/3",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "1/3",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "1/2",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "8/9",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Equal-efficiency engines",
+    "ask": "Find the efficiency of each engine.",
+    "plan": "Use equal temperature ratios for the two Carnot engines.",
+    "steps": [
+     {
+      "title": "Temperature ratio",
+      "lines": [
+       "If the intermediate temperature is θ, θ/(9T) = T/θ."
+      ]
+     },
+     {
+      "title": "Efficiency",
+      "lines": [
+       "Thus θ = 3T and each efficiency is 1 − 1/3 = 2/3."
+      ]
+     }
+    ],
+    "mistake": "The efficiency of the combined engine differs from that of each stage.",
+    "remember": "Equal Carnot efficiencies give equal adjacent temperature ratios."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-F4.2-s2",
+  "variant": "F4.2",
+  "set": 2,
+  "tag": "F4.2-s2",
+  "level": "F4",
+  "model": "F",
+  "model_name": "Second law and reversible engines",
+  "level_name": "Engines in series",
+  "variant_name": "Equal work and combined engine",
+  "role": "challenge",
+  "subtopic_ids": [
+   "d2a5804a-5070-4a32-8e25-971cc53aa487",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "F4.2",
+   "question": "A Carnot engine converts a fraction η of the heat it receives into work. Its rejected heat drives a second Carnot engine that produces the same work. The efficiency of the second engine is",
+   "options": [
+    "η",
+    "η/(1 − η)",
+    "1 − η",
+    "η/(1 + η)"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "If the first receives Q, its work is ηQ and its rejected heat is (1 − η)Q.",
+    "The second receives (1 − η)Q and produces ηQ of work, so its efficiency is η/(1 − η)."
+   ],
+   "distractors": {
+    "1": "Equal work does not imply equal efficiency when heat inputs differ.",
+    "3": "This is the fraction of the original heat rejected by the first engine.",
+    "4": "The rejected heat is (1 − η)Q, not (1 + η)Q."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Equal work in a cascade",
+    "ask": "Find the efficiency of the second engine.",
+    "plan": "Divide the common work by the heat entering the second engine.",
+    "steps": [
+     {
+      "title": "First engine",
+      "lines": [
+       "For heat input Q, its work is ηQ and its rejected heat is (1 − η)Q."
+      ]
+     },
+     {
+      "title": "Second engine",
+      "lines": [
+       "Its efficiency is ηQ/[(1 − η)Q] = η/(1 − η)."
+      ]
+     }
+    ],
+    "mistake": "The engines have equal work outputs but unequal heat inputs.",
+    "remember": "Efficiency is work divided by the heat input to that engine."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G1.1-s2",
+  "variant": "G1.1",
+  "set": 2,
+  "tag": "G1.1-s2",
+  "level": "G1",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Refrigerators and heat pumps",
+  "variant_name": "Refrigerator work and COP",
+  "role": "anchor",
+  "subtopic_ids": [
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "G1.1",
+   "question": "A refrigerator has a coefficient of performance of 3.5. It consumes 200 J of work per cycle. The heat rejected to the surroundings per cycle is",
+   "options": [
+    "500 J",
+    "57.1 J",
+    "900 J",
+    "700 J"
+   ],
+   "answer": 3,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The refrigerator removes Qc = 3.5W = 700 J.",
+    "It rejects Qh = Qc + W = 900 J."
+   ],
+   "distractors": {
+    "1": "This subtracts the work instead of adding it.",
+    "2": "This divides the work by the coefficient of performance.",
+    "4": "This is the heat removed from the cold space."
+   },
+   "chunk_ids": [],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermodynamics-G1.1-s2",
+    "subject": "physics",
+    "question": "A refrigerator has a coefficient of performance of 3.5. It consumes 200 J of work per cycle. The heat rejected to the surroundings per cycle is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "b",
+      "symbol": "b",
+      "unit": "",
+      "role": "given",
+      "value": "3.5",
+      "quote": "3.5"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "J",
+      "role": "given",
+      "value": "200",
+      "quote": "200 J"
+     },
+     {
+      "id": "X",
+      "symbol": "X",
+      "unit": "J",
+      "role": "find",
+      "quote": "heat rejected"
+     }
+    ],
+    "steps": [
+     {
+      "find": "X",
+      "equation": "X=(b+1)*W"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "500",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "57.1",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "900",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "700",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "X"
+   },
+   "solution": {
+    "title": "Refrigerator heat rejection",
+    "ask": "Find the heat rejected per cycle.",
+    "plan": "Find the heat removed and add the input work.",
+    "steps": [
+     {
+      "title": "Cooling",
+      "lines": [
+       "Qc = COP × W = 3.5 × 200 = 700 J."
+      ]
+     },
+     {
+      "title": "Heat balance",
+      "lines": [
+       "Qh = Qc + W = 900 J."
+      ]
+     }
+    ],
+    "mistake": "The heat rejected includes the work input.",
+    "remember": "A refrigerator rejects more heat than it removes."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "X": {
+      "value": 900.0,
+      "unit": "J",
+      "tex": "900",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G1.2-s2",
+  "variant": "G1.2",
+  "set": 2,
+  "tag": "G1.2-s2",
+  "level": "G1",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Refrigerators and heat pumps",
+  "variant_name": "Heat-pump and engine relation",
+  "role": "practice",
+  "subtopic_ids": [
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "G1.2",
+   "question": "A Carnot refrigerator has coefficient of performance β. A Carnot engine operates between the same two reservoirs. Its efficiency is",
+   "options": [
+    "β/(β + 1)",
+    "1 − β",
+    "1/(β + 1)",
+    "1/β"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "For the refrigerator β = T𝚌/(Tₕ − T𝚌).",
+    "The engine efficiency is (Tₕ − T𝚌)/Tₕ = 1/(β + 1)."
+   ],
+   "distractors": {
+    "1": "This is the engine’s rejected-heat fraction.",
+    "2": "A coefficient of performance can exceed unity.",
+    "4": "This is the temperature difference divided by the cold temperature."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Refrigerator and engine",
+    "ask": "Find the efficiency of the engine.",
+    "plan": "Express both coefficients using the same temperatures.",
+    "steps": [
+     {
+      "title": "Refrigerator",
+      "lines": [
+       "β = T𝚌/(Tₕ − T𝚌)."
+      ]
+     },
+     {
+      "title": "Engine",
+      "lines": [
+       "η = (Tₕ − T𝚌)/Tₕ = 1/(β + 1)."
+      ]
+     }
+    ],
+    "mistake": "The refrigerator’s heat input is taken from the cold reservoir, not the hot reservoir.",
+    "remember": "For shared reservoirs, β + 1 = 1/η."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G1.3-s2",
+  "variant": "G1.3",
+  "set": 2,
+  "tag": "G1.3-s2",
+  "level": "G1",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Refrigerators and heat pumps",
+  "variant_name": "COP misconceptions",
+  "role": "practice",
+  "subtopic_ids": [
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+   "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+  ],
+  "item": {
+   "variant": "G1.3",
+   "question": "A Carnot refrigerator operates between a cold chamber and the surroundings. If the chamber temperature is kept fixed while the surrounding temperature rises, its coefficient of performance",
+   "options": [
+    "becomes zero for any rise",
+    "decreases",
+    "remains unchanged",
+    "increases"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The Carnot coefficient is T𝚌/(Tₕ − T𝚌).",
+    "Raising Tₕ at fixed T𝚌 increases the denominator, so the coefficient decreases."
+   ],
+   "distractors": {
+    "1": "It remains positive for finite temperatures with Tₕ > T𝚌.",
+    "3": "The coefficient depends on both reservoir temperatures.",
+    "4": "The temperature difference increases, requiring more work per unit heat removed."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Effect of surroundings on refrigeration",
+    "ask": "Determine how the coefficient of performance changes.",
+    "plan": "Compare the temperature difference before and after the surroundings warm.",
+    "steps": [
+     {
+      "title": "Use the Carnot coefficient",
+      "lines": [
+       "β = T𝚌/(Tₕ − T𝚌)."
+      ]
+     },
+     {
+      "title": "Compare",
+      "lines": [
+       "At fixed T𝚌, increasing Tₕ increases the denominator, so β decreases."
+      ]
+     }
+    ],
+    "mistake": "A larger temperature difference makes refrigeration harder.",
+    "remember": "Carnot COP depends on both reservoir temperatures."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G2.1-s2",
+  "variant": "G2.1",
+  "set": 2,
+  "tag": "G2.1-s2",
+  "level": "G2",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Reversible entropy bookkeeping",
+  "variant_name": "Isothermal entropy",
+  "role": "anchor",
+  "subtopic_ids": [
+   "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+  ],
+  "item": {
+   "variant": "G2.1",
+   "question": "One mole of an ideal gas expands reversibly and isothermally from volume V to 3V. The entropy change of the gas is",
+   "options": [
+    "zero",
+    "R ln 3",
+    "−R ln 3",
+    "3R"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "For an isothermal ideal-gas expansion, reversible heat input is RT ln(V₂/V₁).",
+    "Dividing by the absolute temperature gives ΔS = R ln 3."
+   ],
+   "distractors": {
+    "1": "Constant temperature does not imply constant entropy.",
+    "3": "The gas absorbs heat during reversible isothermal expansion.",
+    "4": "The work and entropy changes depend logarithmically on the volume ratio."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Entropy of isothermal expansion",
+    "ask": "Find the entropy change of the gas.",
+    "plan": "Find the reversible heat transfer and divide by temperature.",
+    "steps": [
+     {
+      "title": "Reversible heat",
+      "lines": [
+       "Q = RT ln(3V/V) = RT ln 3."
+      ]
+     },
+     {
+      "title": "Entropy change",
+      "lines": [
+       "ΔS = Q/T = R ln 3."
+      ]
+     }
+    ],
+    "mistake": "Isothermal expansion is not isentropic.",
+    "remember": "Entropy increases in reversible isothermal expansion of an ideal gas."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G2.2-s2",
+  "variant": "G2.2",
+  "set": 2,
+  "tag": "G2.2-s2",
+  "level": "G2",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Reversible entropy bookkeeping",
+  "variant_name": "Heat capacity and entropy",
+  "role": "challenge",
+  "subtopic_ids": [
+   "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+   "96e1e8e1-596e-4c39-b290-40e3e875c598"
+  ],
+  "item": {
+   "variant": "G2.2",
+   "question": "Two bodies each have constant heat capacity C. One warms from T to 2T while the other cools from 4T to 2T. The sum of their entropy changes is",
+   "options": [
+    "2C ln 2",
+    "zero",
+    "−2C ln 2",
+    "C ln 2"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "The warming body gains C ln 2 of entropy.",
+    "The cooling body loses C ln 2, so the sum is zero."
+   ],
+   "distractors": {
+    "1": "This assigns positive entropy change to both bodies.",
+    "3": "This assigns negative entropy change to both bodies.",
+    "4": "This omits the entropy change of the cooling body."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Entropy changes of two bodies",
+    "ask": "Find the sum of the two entropy changes.",
+    "plan": "Integrate C dT/T for each body and add.",
+    "steps": [
+     {
+      "title": "Warming body",
+      "lines": [
+       "ΔS₁ = C ln(2T/T) = C ln 2."
+      ]
+     },
+     {
+      "title": "Cooling body",
+      "lines": [
+       "ΔS₂ = C ln(2T/4T) = −C ln 2."
+      ]
+     },
+     {
+      "title": "Sum",
+      "lines": [
+       "ΔS₁ + ΔS₂ = 0."
+      ]
+     }
+    ],
+    "mistake": "A temperature decrease gives a negative entropy change.",
+    "remember": "Entropy changes add, with their signs."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G2.3-s2",
+  "variant": "G2.3",
+  "set": 2,
+  "tag": "G2.3-s2",
+  "level": "G2",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Reversible entropy bookkeeping",
+  "variant_name": "Reversible cycles and T-S graph",
+  "role": "challenge",
+  "subtopic_ids": [
+   "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+   "d2a5804a-5070-4a32-8e25-971cc53aa487"
+  ],
+  "item": {
+   "variant": "G2.3",
+   "question": "The reversible cycle A→B→C→D→A is shown on a temperature–entropy diagram. The work done on the system per cycle is",
+   "options": [
+    "6T₀S₀",
+    "9T₀S₀",
+    "−9T₀S₀",
+    "15T₀S₀"
+   ],
+   "answer": 2,
+   "nature": "graph",
+   "difficulty": 4,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "S/S₀",
+      "min": 0,
+      "max": 6,
+      "ticks": 1
+     },
+     "y": {
+      "label": "T/T₀",
+      "min": 0,
+      "max": 5,
+      "ticks": 1
+     },
+     "items": [
+      {
+       "id": "ab",
+       "type": "line",
+       "from": [
+        2,
+        1
+       ],
+       "to": [
+        5,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "bc",
+       "type": "line",
+       "from": [
+        5,
+        1
+       ],
+       "to": [
+        5,
+        4
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "cd",
+       "type": "line",
+       "from": [
+        5,
+        4
+       ],
+       "to": [
+        2,
+        4
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "da",
+       "type": "line",
+       "from": [
+        2,
+        4
+       ],
+       "to": [
+        2,
+        1
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "a",
+       "type": "point",
+       "at": [
+        2,
+        1
+       ],
+       "label": "A"
+      },
+      {
+       "id": "b",
+       "type": "point",
+       "at": [
+        5,
+        1
+       ],
+       "label": "B"
+      },
+      {
+       "id": "c",
+       "type": "point",
+       "at": [
+        5,
+        4
+       ],
+       "label": "C"
+      },
+      {
+       "id": "d",
+       "type": "point",
+       "at": [
+        2,
+        4
+       ],
+       "label": "D"
+      }
+     ],
+     "grid": false
+    },
+    "caption": "Reversible cycle on temperature–entropy axes"
+   },
+   "explanation": [
+    "The horizontal legs transfer heat; the vertical legs have no heat transfer.",
+    "Heat rejected exceeds heat absorbed by 9T₀S₀, so the work done on the system is 9T₀S₀."
+   ],
+   "distractors": {
+    "1": "This does not use both the temperature and entropy differences.",
+    "3": "This is the net work done by the system, not work done on it.",
+    "4": "This uses an absolute temperature instead of the temperature difference."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Work on a reversible cycle",
+    "ask": "Find the work done on the system per cycle.",
+    "plan": "Calculate the signed heat transfers on the horizontal legs.",
+    "steps": [
+     {
+      "title": "Heat transfers",
+      "lines": [
+       "AB absorbs 3T₀S₀ and CD releases 12T₀S₀."
+      ]
+     },
+     {
+      "title": "Cycle balance",
+      "lines": [
+       "Net heat is −9T₀S₀; ΔU = 0, so work done on the system is 9T₀S₀."
+      ]
+     }
+    ],
+    "mistake": "The direction of traversal determines the sign of the net work.",
+    "remember": "The signed area on a T–S diagram is the reversible net heat."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G3.1-s2",
+  "variant": "G3.1",
+  "set": 2,
+  "tag": "G3.1-s2",
+  "level": "G3",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Entropy generation",
+  "variant_name": "Free-expansion entropy",
+  "role": "anchor",
+  "subtopic_ids": [
+   "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+   "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+  ],
+  "item": {
+   "variant": "G3.1",
+   "question": "An ideal gas expands freely into vacuum inside an insulated vessel. The initial and final equilibrium states are also connected by a reversible isothermal expansion. Comparing the two processes, which statement is correct?",
+   "options": [
+    "The entropy changes are equal, but their heat transfers differ",
+    "Both have zero heat transfer and zero entropy change",
+    "Their heat transfers are equal, but their entropy changes differ",
+    "The free expansion has a smaller entropy change"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 4,
+   "figure": null,
+   "explanation": [
+    "Both paths have the same endpoints, so their entropy changes are equal.",
+    "The free expansion has zero heat transfer, while the reversible isothermal expansion absorbs heat."
+   ],
+   "distractors": {
+    "2": "The gas gains entropy as its accessible volume increases.",
+    "3": "Entropy is a state function, while heat depends on the path.",
+    "4": "Equal endpoints give equal entropy changes."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Entropy in free expansion",
+    "ask": "Compare heat and entropy changes for the two paths.",
+    "plan": "Use state-function independence and the heat transfer for each path.",
+    "steps": [
+     {
+      "title": "State function",
+      "lines": [
+       "Both paths connect the same equilibrium states, so ΔS is equal."
+      ]
+     },
+     {
+      "title": "Heat",
+      "lines": [
+       "The insulated free expansion has Q = 0; the reversible isothermal expansion absorbs heat."
+      ]
+     }
+    ],
+    "mistake": "Zero heat in an irreversible process does not imply zero entropy change.",
+    "remember": "Entropy is a state function, but heat is path dependent."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G3.2-s2",
+  "variant": "G3.2",
+  "set": 2,
+  "tag": "G3.2-s2",
+  "level": "G3",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Entropy generation",
+  "variant_name": "Thermal-contact entropy",
+  "role": "challenge",
+  "subtopic_ids": [
+   "d9bcb4a3-6fd3-4e47-990b-271c754ae634",
+   "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d"
+  ],
+  "item": {
+   "variant": "G3.2",
+   "question": "Two bodies of constant heat capacities 2C and C are initially at temperatures T and 4T, respectively. They reach equilibrium in an insulated enclosure. Their total entropy change is",
+   "options": [
+    "2C ln 2",
+    "zero",
+    "C ln 2",
+    "−C ln 2"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 5,
+   "figure": null,
+   "explanation": [
+    "Energy conservation gives final temperature 2T.",
+    "The entropy changes add to 2C ln 2 + C ln(1/2) = C ln 2."
+   ],
+   "distractors": {
+    "1": "This omits the entropy decrease of the warmer body.",
+    "2": "No heat leaves the enclosure, but entropy is produced internally.",
+    "4": "The total entropy increases during spontaneous equilibration."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Entropy produced in thermal contact",
+    "ask": "Find the total entropy change.",
+    "plan": "Use energy conservation to find the final temperature, then add the entropy changes.",
+    "steps": [
+     {
+      "title": "Energy balance",
+      "lines": [
+       "2C(Tf − T) + C(Tf − 4T) = 0, so Tf = 2T."
+      ]
+     },
+     {
+      "title": "Entropy",
+      "lines": [
+       "ΔS = 2C ln 2 + C ln(1/2) = C ln 2."
+      ]
+     }
+    ],
+    "mistake": "The final temperature is weighted by heat capacities, not a simple average.",
+    "remember": "An isolated system can produce entropy internally."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermodynamics-G3.3-s2",
+  "variant": "G3.3",
+  "set": 2,
+  "tag": "G3.3-s2",
+  "level": "G3",
+  "model": "G",
+  "model_name": "Refrigeration and entropy extensions",
+  "level_name": "Entropy generation",
+  "variant_name": "Clausius inequality",
+  "role": "practice",
+  "subtopic_ids": [
+   "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+   "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d"
+  ],
+  "item": {
+   "variant": "G3.3",
+   "question": "An engine absorbs 6Q from a reservoir at 3T and rejects heat to one at 2T. Using the cyclic inequality ∮δQ/T ≤ 0, the greatest possible work output is",
+   "options": [
+    "6Q",
+    "2Q",
+    "3Q",
+    "4Q"
+   ],
+   "answer": 2,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The cyclic inequality requires 6Q/(3T) − Qc/(2T) ≤ 0, so Qc ≥ 4Q.",
+    "The work is 6Q − Qc and cannot exceed 2Q."
+   ],
+   "distractors": {
+    "1": "This rejects no heat and violates the cyclic inequality.",
+    "3": "This rejects too little heat for these reservoirs.",
+    "4": "This rejects only 2Q and violates the cyclic inequality."
+   },
+   "chunk_ids": [],
+   "plan": null,
+   "solution": {
+    "title": "Cyclic entropy inequality",
+    "ask": "Find the maximum work output.",
+    "plan": "Use the inequality to bound the rejected heat.",
+    "steps": [
+     {
+      "title": "Bound the heat",
+      "lines": [
+       "6Q/(3T) − Qc/(2T) ≤ 0 gives Qc ≥ 4Q."
+      ]
+     },
+     {
+      "title": "Bound the work",
+      "lines": [
+       "W = 6Q − Qc ≤ 2Q; the maximum is 2Q."
+      ]
+     }
+    ],
+    "mistake": "The rejected heat cannot be chosen independently of the reservoir temperatures.",
+    "remember": "Equality in the cyclic inequality gives the reversible limit."
+   }
   },
   "checks": {
    "problems": [],

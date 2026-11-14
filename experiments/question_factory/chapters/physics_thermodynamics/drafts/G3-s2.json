@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "variant": "G3.1",
+      "question": "An ideal gas expands freely into vacuum inside an insulated vessel. The initial and final equilibrium states are also connected by a reversible isothermal expansion. Comparing the two processes, which statement is correct?",
+      "options": [
+        "The entropy changes are equal, but their heat transfers differ",
+        "Both have zero heat transfer and zero entropy change",
+        "Their heat transfers are equal, but their entropy changes differ",
+        "The free expansion has a smaller entropy change"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Both paths have the same endpoints, so their entropy changes are equal.",
+        "The free expansion has zero heat transfer, while the reversible isothermal expansion absorbs heat."
+      ],
+      "distractors": {
+        "2": "The gas gains entropy as its accessible volume increases.",
+        "3": "Entropy is a state function, while heat depends on the path.",
+        "4": "Equal endpoints give equal entropy changes."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Entropy in free expansion",
+        "ask": "Compare heat and entropy changes for the two paths.",
+        "plan": "Use state-function independence and the heat transfer for each path.",
+        "steps": [
+          {
+            "title": "State function",
+            "lines": [
+              "Both paths connect the same equilibrium states, so ΔS is equal."
+            ]
+          },
+          {
+            "title": "Heat",
+            "lines": [
+              "The insulated free expansion has Q = 0; the reversible isothermal expansion absorbs heat."
+            ]
+          }
+        ],
+        "mistake": "Zero heat in an irreversible process does not imply zero entropy change.",
+        "remember": "Entropy is a state function, but heat is path dependent."
+      }
+    },
+    {
+      "variant": "G3.2",
+      "question": "Two bodies of constant heat capacities 2C and C are initially at temperatures T and 4T, respectively. They reach equilibrium in an insulated enclosure. Their total entropy change is",
+      "options": [
+        "C ln 2",
+        "zero",
+        "2C ln 2",
+        "−C ln 2"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 5,
+      "figure": null,
+      "explanation": [
+        "Energy conservation gives final temperature 2T.",
+        "The entropy changes add to 2C ln 2 + C ln(1/2) = C ln 2."
+      ],
+      "distractors": {
+        "2": "No heat leaves the enclosure, but entropy is produced internally.",
+        "3": "This omits the entropy decrease of the warmer body.",
+        "4": "The total entropy increases during spontaneous equilibration."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Entropy produced in thermal contact",
+        "ask": "Find the total entropy change.",
+        "plan": "Use energy conservation to find the final temperature, then add the entropy changes.",
+        "steps": [
+          {
+            "title": "Energy balance",
+            "lines": [
+              "2C(Tf − T) + C(Tf − 4T) = 0, so Tf = 2T."
+            ]
+          },
+          {
+            "title": "Entropy",
+            "lines": [
+              "ΔS = 2C ln 2 + C ln(1/2) = C ln 2."
+            ]
+          }
+        ],
+        "mistake": "The final temperature is weighted by heat capacities, not a simple average.",
+        "remember": "An isolated system can produce entropy internally."
+      }
+    },
+    {
+      "variant": "G3.3",
+      "question": "An engine absorbs 6Q from a reservoir at 3T and rejects heat to one at 2T. Using the cyclic inequality ∮δQ/T ≤ 0, the greatest possible work output is",
+      "options": [
+        "2Q",
+        "4Q",
+        "6Q",
+        "3Q"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The cyclic inequality requires 6Q/(3T) − Qc/(2T) ≤ 0, so Qc ≥ 4Q.",
+        "The work is 6Q − Qc and cannot exceed 2Q."
+      ],
+      "distractors": {
+        "2": "This rejects only 2Q and violates the cyclic inequality.",
+        "3": "This rejects no heat and violates the cyclic inequality.",
+        "4": "This rejects too little heat for these reservoirs."
+      },
+      "chunk_ids": [],
+      "plan": null,
+      "solution": {
+        "title": "Cyclic entropy inequality",
+        "ask": "Find the maximum work output.",
+        "plan": "Use the inequality to bound the rejected heat.",
+        "steps": [
+          {
+            "title": "Bound the heat",
+            "lines": [
+              "6Q/(3T) − Qc/(2T) ≤ 0 gives Qc ≥ 4Q."
+            ]
+          },
+          {
+            "title": "Bound the work",
+            "lines": [
+              "W = 6Q − Qc ≤ 2Q; the maximum is 2Q."
+            ]
+          }
+        ],
+        "mistake": "The rejected heat cannot be chosen independently of the reservoir temperatures.",
+        "remember": "Equality in the cyclic inequality gives the reversible limit."
+      }
+    }
+  ]
+}
