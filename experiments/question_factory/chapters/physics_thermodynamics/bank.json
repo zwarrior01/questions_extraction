@@ -2466,9 +2466,9 @@
   "blind": {
    "kind": "reason",
    "ok": true,
-   "answer": 1,
-   "agrees": false,
-   "reason": "Integrating P=bV from V₀ to 3V₀ gives 4bV₀².",
+   "answer": 2,
+   "agrees": true,
+   "reason": "The work is the area under the P–V curve, ∫ from V₀ to 3V₀ of bV dV = 4bV₀².",
    "doubt": ""
   },
   "checks": {
@@ -4514,6 +4514,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "For a monatomic gas, isothermal gives Q=W, adiabatic gives ΔU=−W, isochoric gives Q=ΔU, and isobaric gives Q=(5/2)W.",
+   "doubt": ""
   }
  },
  {
@@ -5925,8 +5933,8 @@
   "blind": {
    "kind": "plan",
    "ok": true,
-   "answer": 2,
-   "agrees": false,
+   "answer": 4,
+   "agrees": true,
    "plan": {
     "schema": "wsp-1",
     "id": "physics_thermodynamics-E1.1",
@@ -5935,67 +5943,50 @@
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "Va",
+      "id": "VA",
       "symbol": "V_A",
       "unit": "L",
       "role": "given",
       "value": "1",
-      "quote": "1 L"
+      "quote": "A=(1 L, 2 kPa)"
      },
      {
-      "id": "Pa",
+      "id": "PA",
       "symbol": "P_A",
       "unit": "kPa",
       "role": "given",
       "value": "2",
-      "quote": "2 kPa"
+      "quote": "A=(1 L, 2 kPa)"
      },
      {
-      "id": "Vb",
-      "symbol": "V_B",
-      "unit": "L",
-      "role": "given",
-      "value": "1",
-      "quote": "1 L"
-     },
-     {
-      "id": "Pb",
+      "id": "PB",
       "symbol": "P_B",
       "unit": "kPa",
       "role": "given",
       "value": "6",
-      "quote": "6 kPa"
+      "quote": "B=(1 L, 6 kPa)"
      },
      {
-      "id": "Vc",
+      "id": "VC",
       "symbol": "V_C",
       "unit": "L",
       "role": "given",
       "value": "5",
-      "quote": "5 L"
-     },
-     {
-      "id": "Pc",
-      "symbol": "P_C",
-      "unit": "kPa",
-      "role": "given",
-      "value": "2",
-      "quote": "2 kPa"
+      "quote": "C=(5 L, 2 kPa)"
      },
      {
       "id": "W",
       "symbol": "W",
       "unit": "J",
       "role": "find",
-      "quote": "Its net work",
-      "allow_negative": true
+      "quote": "net work"
      }
     ],
     "steps": [
      {
       "find": "W",
-      "equation": "W = -(Vc-Va)*(Pb-Pa)/2",
-      "law": "cycle work"
+      "equation": "W = (1/2)*(VC-VA)*(PB-PA)",
+      "law": "area of triangle in P–V diagram"
      }
     ],
     "figure": null,
@@ -6024,7 +6015,7 @@
     "answer_for_options": "W"
    },
    "values": {
-    "W": "-8 J"
+    "W": "8 J"
    }
   },
   "checks": {
@@ -6252,8 +6243,8 @@
   "blind": {
    "kind": "plan",
    "ok": true,
-   "answer": 2,
-   "agrees": false,
+   "answer": 3,
+   "agrees": true,
    "plan": {
     "schema": "wsp-1",
     "id": "physics_thermodynamics-E1.2",
@@ -6262,16 +6253,16 @@
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "aP",
-      "symbol": "a_P",
+      "id": "dp",
+      "symbol": "\\Delta P",
       "unit": "kPa",
       "role": "given",
       "value": "2",
       "quote": "pressure semiaxis 2 kPa"
      },
      {
-      "id": "aV",
-      "symbol": "a_V",
+      "id": "dv",
+      "symbol": "\\Delta V",
       "unit": "L",
       "role": "given",
       "value": "2",
@@ -6279,7 +6270,7 @@
      },
      {
       "id": "pi",
-      "symbol": "π",
+      "symbol": "\\pi",
       "unit": "",
       "role": "constant",
       "value": "3.14",
@@ -6290,15 +6281,14 @@
       "symbol": "W",
       "unit": "J",
       "role": "find",
-      "quote": "Find net work by the gas",
-      "allow_negative": true
+      "quote": "net work by the gas"
      }
     ],
     "steps": [
      {
       "find": "W",
-      "equation": "W = -pi*aP*aV",
-      "law": "cycle work"
+      "equation": "W = pi*dp*dv",
+      "law": "area of ellipse in P–V diagram"
      }
     ],
     "figure": null,
@@ -6327,7 +6317,7 @@
     "answer_for_options": "W"
    },
    "values": {
-    "W": "-12.56 J"
+    "W": "12.56 J"
    }
   },
   "checks": {
@@ -6573,9 +6563,9 @@
   "blind": {
    "kind": "reason",
    "ok": true,
-   "answer": 4,
-   "agrees": false,
-   "reason": "The steeper falling curve is the reversible adiabat p, and the less steep falling curve is the isotherm q.",
+   "answer": 2,
+   "agrees": true,
+   "reason": "The reversible adiabatic curve falls more steeply than the isothermal curve, so they are p and q, respectively.",
    "doubt": ""
   },
   "checks": {
@@ -7237,6 +7227,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "During adiabatic expansion from 2Vmin to rVmin, Tc/Th=(2/r)^(γ−1), so Carnot efficiency is 1−(2/r)^(γ−1).",
+   "doubt": ""
   }
  },
  {
@@ -9523,6 +9521,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "At equal work between the same reservoirs, the irreversible engine's lower efficiency requires more absorbed heat, and its rejected heat is also greater by the same work difference.",
+   "doubt": ""
   }
  }
 ]
