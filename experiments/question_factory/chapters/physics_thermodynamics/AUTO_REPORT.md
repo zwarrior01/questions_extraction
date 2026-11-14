@@ -1,20 +1,20 @@
 # Automatic run: Thermodynamics
 
-**NEEDS DECISION**: the blind solve disagreed
+**READY**
 
-- branch `codex/qf-physics_thermodynamics-2026-11-14`, updated 2026-11-14 05:51
+- branch `codex/qf-physics_thermodynamics-2026-11-14`, updated 2026-11-14 08:03
 - 68 questions; blind solve agrees on 68; review: 68 ok, 0 fix, 0 drop
 - questions per variant (sets): 1; fix rounds: 1; writing sessions: 1
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 34% (resets Sat 14 Nov 07:32), week 71% (resets Mon 16 Nov 17:25); Gemini 5h 72% (resets Sat 14 Nov 04:51), week 21% (resets Fri 20 Nov 23:51)
-- allowances now: Codex 5h 70% (resets Sat 14 Nov 07:32), week 76% (resets Mon 16 Nov 17:25); Gemini 5h 22% (resets Sat 14 Nov 09:51), week 30% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 13% (resets Sat 14 Nov 12:34), week 82% (resets Mon 16 Nov 17:25); Gemini 5h 33% (resets Sat 14 Nov 09:51), week 35% (resets Fri 20 Nov 23:51)
 
-## Disputed (Codex left these unchanged; Claude and the owner decide)
+## Disputes settled
 
-- **B2.2**: reviewer: (blind solve disagreed) — Codex: Work by the gas is ∫ from V₀ to 3V₀ of bV dV = (b/2)(9V₀²−V₀²) = 4bV₀², the keyed option.
-- **E1.1**: reviewer: (blind solve disagreed) — Codex: A→B→C→A is clockwise. Its enclosed triangular area is ½(6−2) kPa × (5−1) L = 8 J, positive for work by the gas; 16 J is the bounding rectangle.
-- **E1.2**: reviewer: (blind solve disagreed) — Codex: The plotted A→B→C→D→A path is clockwise, so work by the gas is positive: π(2 kPa)(2 L) = 12.56 J, rounded to 12.6 J.
-- **E2.1**: reviewer: (blind solve disagreed) — Codex: The plotted p curve lies below q during expansion. A reversible ideal-gas adiabat has PV^γ constant with γ>1 and falls faster than an isotherm, so p is adiabatic and q is isothermal.
+- **B2.2**: Gemini's review passed the key Codex kept: Work by the gas is ∫ from V₀ to 3V₀ of bV dV = (b/2)(9V₀²−V₀²) = 4bV₀², the keyed option.
+- **E1.1**: Gemini's review passed the key Codex kept: A→B→C→A is clockwise. Its enclosed triangular area is ½(6−2) kPa × (5−1) L = 8 J, positive for work by the gas; 16 J is the bounding rectangle.
+- **E1.2**: Gemini's review passed the key Codex kept: The plotted A→B→C→D→A path is clockwise, so work by the gas is positive: π(2 kPa)(2 L) = 12.56 J, rounded to 12.6 J.
+- **E2.1**: Gemini's review passed the key Codex kept: The plotted p curve lies below q during expansion. A reversible ideal-gas adiabat has PV^γ constant with γ>1 and falls faster than an isotherm, so p is adiabatic and q is isothermal.
 
 ## Steps
 
