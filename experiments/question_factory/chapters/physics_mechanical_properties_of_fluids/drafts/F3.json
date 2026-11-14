@@ -1,586 +1,607 @@
 {
- "items": [
-  {
-   "variant": "F3.1",
-   "question": "A clean vertical capillary of internal radius 0.40 mm dips into a large open liquid reservoir. The liquid has density 900 kg m⁻³, surface tension 0.032 N m⁻¹ and contact angle 60° through the liquid. Take g = 10 m s⁻². Neglect meniscus volume and reservoir-level change. What is the capillary rise above the reservoir surface?",
-   "options": [
-    "0.00889 m",
-    "0.0178 m",
-    "0.00444 m",
-    "8.89 × 10⁻⁶ m"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Balance the vertical surface-tension pull against the weight of the raised column.",
-    "Use h = 2T cos θ/(ρgr) with θ measured through the liquid.",
-    "The requested result is 0.00889 m."
-   ],
-   "distractors": {
-    "2": "Replacing cos 60° with unity doubles the predicted rise.",
-    "3": "Using diameter in place of the given radius halves the rise.",
-    "4": "Using the millimetre radius as a metre value in the inverse-radius factor changes the result by one thousandfold."
-   },
-   "chunk_ids": [
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
-    "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F3.1",
-    "subject": "physics",
-    "question": "A clean vertical capillary of internal radius 0.40 mm dips into a large open liquid reservoir. The liquid has density 900 kg m⁻³, surface tension 0.032 N m⁻¹ and contact angle 60° through the liquid. Take g = 10 m s⁻². Neglect meniscus volume and reservoir-level change. What is the capillary rise above the reservoir surface?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "0.4",
-      "unit": "mm",
-      "role": "given",
-      "quote": "0.40 mm"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "900",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "900 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.032",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.032 N m⁻¹"
-     },
-     {
-      "id": "theta",
-      "symbol": "theta",
-      "value": "60",
-      "unit": "°",
-      "role": "given",
-      "quote": "60°"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "value": "10",
-      "unit": "m s^-2",
-      "role": "given",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "find",
-      "quote": "capillary rise"
-     }
-    ],
-    "steps": [
-     {
-      "find": "h",
-      "equation": "h=2*T*cos(theta)/(rho*g*r)",
-      "law": "capillary rise"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.00889",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.0178",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.00444",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "8.89e-6",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "h"
-   },
-   "solution": {
-    "title": "Tube radius and rise",
-    "ask": "Find the capillary rise.",
-    "plan": "Balance the vertical surface-tension pull against the weight of the raised column.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Balance the vertical surface-tension pull against the weight of the raised column."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Use h = 2T cos θ/(ρgr) with θ measured through the liquid."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 0.00889 m."
-      ]
-     }
-    ],
-    "mistake": "Replacing cos 60° with unity doubles the predicted rise.",
-    "remember": "Balance the vertical surface-tension pull against the weight of the raised column."
-   }
-  },
-  {
-   "variant": "F3.2",
-   "question": "A large water reservoir has an airtight lid pierced by a vertical capillary open to the outside atmosphere. A piston slowly compresses the trapped gas above the reservoir isothermally from 100 cm³ at 100 kPa to 99 cm³. The final reservoir surface is the height reference. The capillary radius is 0.50 mm, water surface tension is 0.072 N m⁻¹ and contact angle is zero. Outside pressure stays at 100 kPa. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume; the quoted gas volumes are actual equilibrium volumes. What is the final height of the capillary meniscus above the reservoir surface?",
-   "options": [
-    "0.130 m",
-    "0.0288 m",
-    "0.101 m",
-    "0.159 m"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump.",
-    "The liquid pressure just under the meniscus is Pa − 2T/r.",
-    "The reservoir gas pressure exceeds that meniscus pressure by ρgh.",
-    "The requested result is 0.130 m."
-   ],
-   "distractors": {
-    "2": "Ignoring compression gives the ordinary open-reservoir capillary rise.",
-    "3": "Ignoring surface tension retains only the compressed-gas pressure head.",
-    "4": "Using a two-interface jump adds an extra curvature head to this one-interface meniscus."
-   },
-   "chunk_ids": [
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
-    "ba984c58-c01c-54b1-8a61-9f592890b891"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F3.2",
-    "subject": "physics",
-    "question": "A large water reservoir has an airtight lid pierced by a vertical capillary open to the outside atmosphere. A piston slowly compresses the trapped gas above the reservoir isothermally from 100 cm³ at 100 kPa to 99 cm³. The final reservoir surface is the height reference. The capillary radius is 0.50 mm, water surface tension is 0.072 N m⁻¹ and contact angle is zero. Outside pressure stays at 100 kPa. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume; the quoted gas volumes are actual equilibrium volumes. What is the final height of the capillary meniscus above the reservoir surface?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "V0",
-      "symbol": "V0",
-      "value": "100",
-      "unit": "cm^3",
-      "role": "given",
-      "quote": "100 cm³"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "value": "100",
-      "unit": "kPa",
-      "role": "given",
-      "quote": "100 kPa"
-     },
-     {
-      "id": "V1",
-      "symbol": "V1",
-      "value": "99",
-      "unit": "cm^3",
-      "role": "given",
-      "quote": "99 cm³"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "0.5",
-      "unit": "mm",
-      "role": "given",
-      "quote": "0.50 mm"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.072",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "1000",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "1000 kg m⁻³"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "value": "10",
-      "unit": "m s^-2",
-      "role": "given",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "Pg",
-      "symbol": "Pg",
-      "unit": "Pa",
-      "role": "intermediate"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "find",
-      "quote": "final height of the capillary meniscus"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Pg",
-      "equation": "Pg*V1=Pa*V0",
-      "law": "Boyle law"
-     },
-     {
-      "find": "h",
-      "equation": "rho*g*h=Pg-Pa+2*T/r",
-      "law": "hydrostatics and capillary pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.130",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.0288",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.101",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "0.159",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "h"
-   },
-   "solution": {
-    "title": "Compressed gas over reservoir",
-    "ask": "Find the final meniscus height.",
-    "plan": "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The liquid pressure just under the meniscus is Pa − 2T/r.",
-       "The reservoir gas pressure exceeds that meniscus pressure by ρgh.",
-       "Final gas pressure = 101010 Pa."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 0.130 m."
-      ]
-     }
-    ],
-    "mistake": "Ignoring compression gives the ordinary open-reservoir capillary rise.",
-    "remember": "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump."
-   }
-  },
-  {
-   "variant": "F3.3",
-   "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
-   "options": [
-    "0.00326 m",
-    "0.0288 m",
-    "0.00163 m",
-    "0.00652 m"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 5,
-   "figure": null,
-   "explanation": [
-    "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
-    "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
-    "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root.",
-    "The requested result is 0.00326 m."
-   ],
-   "distractors": {
-    "2": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",
-    "3": "Halving the positive root fails the coupled pressure–volume balance.",
-    "4": "Doubling the positive root fails the coupled pressure–volume balance."
-   },
-   "chunk_ids": [
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
-    "ba984c58-c01c-54b1-8a61-9f592890b891"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F3.3",
-    "subject": "physics",
-    "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "V0",
-      "symbol": "V0",
-      "value": "1",
-      "unit": "cm^3",
-      "role": "given",
-      "quote": "1.0 cm³"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "value": "100",
-      "unit": "kPa",
-      "role": "given",
-      "quote": "100 kPa"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "0.5",
-      "unit": "mm",
-      "role": "given",
-      "quote": "0.50 mm"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.072",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "1000",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "1000 kg m⁻³"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "value": "10",
-      "unit": "m s^-2",
-      "role": "given",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "find",
-      "quote": "final positive rise h"
-     }
-    ],
-    "steps": [
-     {
-      "find": "h",
-      "equation": "(Pa-2*T/r+rho*g*h)*(V0+pi*r^2*h)=Pa*V0",
-      "law": "Boyle law with capillary hydrostatics"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.00326",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.0288",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.00163",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "0.00652",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "h"
-   },
-   "solution": {
-    "title": "Finite enclosed gas feedback",
-    "ask": "Find the rise including reservoir-gas feedback.",
-    "plan": "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Couple the gas expansion to the hydrostatic and capillary pressure balance."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
-       "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 0.00326 m."
-      ]
-     }
-    ],
-    "mistake": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",
-    "remember": "Couple the gas expansion to the hydrostatic and capillary pressure balance."
-   }
-  },
-  {
-   "variant": "F3.4",
-   "question": "Consider:\nI. Kerosene rises through a lamp wick by capillary action.\nII. Loosening the topsoil can reduce moisture loss by breaking continuous capillary paths.\nIII. Creating more continuous fine pores always prevents water from reaching the soil surface.\nWhich statements are correct?",
-   "options": [
-    "I and III only",
-    "I and II only",
-    "II and III only",
-    "I, II and III"
-   ],
-   "answer": 2,
-   "nature": "statements",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "Narrow connected wettable pores support upward capillary transport.",
-    "A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths.",
-    "III reverses the effect of continuous fine pores.",
-    "I and II only."
-   ],
-   "distractors": {
-    "1": "III is false because continuous fine pores can carry moisture upward.",
-    "3": "I is true, while III is false.",
-    "4": "III contradicts capillary transport toward the surface."
-   },
-   "chunk_ids": [
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
-    "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Wicks and ploughed soil",
-    "ask": "Identify the correct conclusion about wicks and ploughed soil.",
-    "plan": "Narrow connected wettable pores support upward capillary transport.",
-    "steps": [
-     {
-      "title": "Set up the physics",
-      "lines": [
-       "Narrow connected wettable pores support upward capillary transport."
-      ]
-     },
-     {
-      "title": "Apply the relation",
-      "lines": [
-       "A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths.",
-       "III reverses the effect of continuous fine pores."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "I and II only."
-      ]
-     }
-    ],
-    "mistake": "III is false because continuous fine pores can carry moisture upward.",
-    "remember": "A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths."
-   }
-  },
-  {
-   "variant": "F3.5",
-   "question": "Near a vertical wall, the equilibrium meniscus height y(x) is measured above a distant flat liquid surface. For small slopes, surface tension S, density ρ and gravity g, which equation holds?",
-   "options": [
-    "S d²y/dx² = −ρgy",
-    "S dy/dx = ρgy",
-    "S d²y/dx² = ρg",
-    "S d²y/dx² = ρgy"
-   ],
-   "answer": 4,
-   "nature": "concept",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Balance the Laplace pressure due to curvature with the hydrostatic pressure change.",
-    "At small slopes, the signed curvature is approximately d²y/dx².",
-    "The equilibrium relation is S d²y/dx² = ρgy, with y approaching zero far from the wall.",
-    "S d²y/dx² = ρgy."
-   ],
-   "distractors": {
-    "1": "A negative sign would predict oscillations instead of decay toward the flat surface.",
-    "2": "A first derivative is slope rather than curvature and also has the wrong dimensions here.",
-    "3": "The hydrostatic pressure change depends on height y."
-   },
-   "chunk_ids": [
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
-    "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Meniscus differential equation",
-    "ask": "Identify the correct conclusion about meniscus differential equation.",
-    "plan": "Balance the Laplace pressure due to curvature with the hydrostatic pressure change.",
-    "steps": [
-     {
-      "title": "Set up the physics",
-      "lines": [
-       "Balance the Laplace pressure due to curvature with the hydrostatic pressure change."
-      ]
-     },
-     {
-      "title": "Apply the relation",
-      "lines": [
-       "At small slopes, the signed curvature is approximately d²y/dx².",
-       "The equilibrium relation is S d²y/dx² = ρgy, with y approaching zero far from the wall."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "S d²y/dx² = ρgy."
-      ]
-     }
-    ],
-    "mistake": "A negative sign would predict oscillations instead of decay toward the flat surface.",
-    "remember": "At small slopes, the signed curvature is approximately d²y/dx²."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "F3.1",
+      "question": "A clean vertical capillary of internal radius 0.40 mm dips into a large open liquid reservoir. The liquid has density 900 kg m⁻³, surface tension 0.032 N m⁻¹ and contact angle 60° through the liquid. Take g = 10 m s⁻². Neglect meniscus volume and reservoir-level change. What is the capillary rise above the reservoir surface?",
+      "options": [
+        "0.00889 m",
+        "0.0178 m",
+        "0.00444 m",
+        "8.89 × 10⁻⁶ m"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Balance the vertical surface-tension pull against the weight of the raised column.",
+        "Use h = 2T cos θ/(ρgr) with θ measured through the liquid.",
+        "The requested result is 0.00889 m."
+      ],
+      "distractors": {
+        "2": "Replacing cos 60° with unity doubles the predicted rise.",
+        "3": "Using diameter in place of the given radius halves the rise.",
+        "4": "Using the millimetre radius as a metre value in the inverse-radius factor changes the result by one thousandfold."
+      },
+      "chunk_ids": [
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
+        "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F3.1",
+        "subject": "physics",
+        "question": "A clean vertical capillary of internal radius 0.40 mm dips into a large open liquid reservoir. The liquid has density 900 kg m⁻³, surface tension 0.032 N m⁻¹ and contact angle 60° through the liquid. Take g = 10 m s⁻². Neglect meniscus volume and reservoir-level change. What is the capillary rise above the reservoir surface?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "0.4",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.40 mm"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "900",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "900 kg m⁻³"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "value": "0.032",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "0.032 N m⁻¹"
+          },
+          {
+            "id": "theta",
+            "symbol": "theta",
+            "value": "60",
+            "unit": "°",
+            "role": "given",
+            "quote": "60°"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "m",
+            "role": "find",
+            "quote": "capillary rise"
+          }
+        ],
+        "steps": [
+          {
+            "find": "h",
+            "equation": "h=2*T*cos(theta)/(rho*g*r)",
+            "law": "capillary rise"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.00889",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "0.0178",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "0.00444",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "8.89e-6",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "solution": {
+        "title": "Tube radius and rise",
+        "ask": "Find the capillary rise.",
+        "plan": "Balance the vertical surface-tension pull against the weight of the raised column.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Balance the vertical surface-tension pull against the weight of the raised column."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "Use h = 2T cos θ/(ρgr) with θ measured through the liquid."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The requested result is 0.00889 m."
+            ]
+          }
+        ],
+        "mistake": "Replacing cos 60° with unity doubles the predicted rise.",
+        "remember": "Balance the vertical surface-tension pull against the weight of the raised column."
+      }
+    },
+    {
+      "variant": "F3.2",
+      "question": "A large water reservoir has an airtight lid pierced by a vertical capillary open to the outside atmosphere. A piston slowly compresses the trapped gas above the reservoir isothermally from 100 cm³ at 100 kPa to 99 cm³. The final reservoir surface is the height reference. The capillary radius is 0.50 mm, water surface tension is 0.072 N m⁻¹ and contact angle is zero. Outside pressure stays at 100 kPa. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume; the quoted gas volumes are actual equilibrium volumes. What is the final height of the capillary meniscus above the reservoir surface?",
+      "options": [
+        "0.130 m",
+        "0.0288 m",
+        "0.101 m",
+        "0.159 m"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump.",
+        "The liquid pressure just under the meniscus is Pa − 2T/r.",
+        "The reservoir gas pressure exceeds that meniscus pressure by ρgh.",
+        "The requested result is 0.130 m."
+      ],
+      "distractors": {
+        "2": "Ignoring compression gives the ordinary open-reservoir capillary rise.",
+        "3": "Ignoring surface tension retains only the compressed-gas pressure head.",
+        "4": "Using a two-interface jump adds an extra curvature head to this one-interface meniscus."
+      },
+      "chunk_ids": [
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
+        "ba984c58-c01c-54b1-8a61-9f592890b891"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F3.2",
+        "subject": "physics",
+        "question": "A large water reservoir has an airtight lid pierced by a vertical capillary open to the outside atmosphere. A piston slowly compresses the trapped gas above the reservoir isothermally from 100 cm³ at 100 kPa to 99 cm³. The final reservoir surface is the height reference. The capillary radius is 0.50 mm, water surface tension is 0.072 N m⁻¹ and contact angle is zero. Outside pressure stays at 100 kPa. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume; the quoted gas volumes are actual equilibrium volumes. What is the final height of the capillary meniscus above the reservoir surface?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "V0",
+            "symbol": "V0",
+            "value": "100",
+            "unit": "cm^3",
+            "role": "given",
+            "quote": "100 cm³"
+          },
+          {
+            "id": "Pa",
+            "symbol": "Pa",
+            "value": "100",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "100 kPa"
+          },
+          {
+            "id": "V1",
+            "symbol": "V1",
+            "value": "99",
+            "unit": "cm^3",
+            "role": "given",
+            "quote": "99 cm³"
+          },
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "0.5",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.50 mm"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "value": "0.072",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "0.072 N m⁻¹"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "1000 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "Pg",
+            "symbol": "Pg",
+            "unit": "Pa",
+            "role": "intermediate"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "m",
+            "role": "find",
+            "quote": "final height of the capillary meniscus"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Pg",
+            "equation": "Pg*V1=Pa*V0",
+            "law": "Boyle law"
+          },
+          {
+            "find": "h",
+            "equation": "rho*g*h=Pg-Pa+2*T/r",
+            "law": "hydrostatics and capillary pressure"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.130",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "0.0288",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "0.101",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "0.159",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "solution": {
+        "title": "Compressed gas over reservoir",
+        "ask": "Find the final meniscus height.",
+        "plan": "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "The liquid pressure just under the meniscus is Pa − 2T/r.",
+              "The reservoir gas pressure exceeds that meniscus pressure by ρgh.",
+              "Final gas pressure = 101010 Pa."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The requested result is 0.130 m."
+            ]
+          }
+        ],
+        "mistake": "Ignoring compression gives the ordinary open-reservoir capillary rise.",
+        "remember": "Find the compressed gas pressure with Boyle’s law, then include the capillary pressure jump."
+      }
+    },
+    {
+      "variant": "F3.3",
+      "question": "A wide sealed water vessel feeds an open vertical capillary of radius 0.010 mm. Initially, the meniscus is at reservoir level and trapped air at atmospheric pressure 10⁵ Pa occupies the volume of a 1.0 m length of capillary. Find the equilibrium rise after isothermal air expansion. (T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
+      "options": [
+        "(√26 − 5) m",
+        "1 m",
+        "(√26 + 5) m",
+        "1/9 m"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 5,
+      "figure": null,
+      "explanation": [
+        "Let A be the tube area: V₀ = Aℓ and V = A(ℓ + h), with negligible level change in the wide vessel.",
+        "Meniscus pressure and hydrostatics give Pgas = Pₐ − 2T/r + ρgh.",
+        "Boyle’s law gives Pgas(ℓ + h) = Pₐℓ after cancelling A.",
+        "Using metres, (9 + h)(1 + h) = 10, hence h² + 10h − 1 = 0.",
+        "The positive root is h = (√26 − 5) m."
+      ],
+      "distractors": {
+        "2": "This is the ordinary capillary rise obtained by ignoring the air-pressure decrease.",
+        "3": "This changes the sign of the unphysical negative root rather than selecting the positive root.",
+        "4": "This neglects the hydrostatic head of the raised column."
+      },
+      "chunk_ids": [
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
+        "ba984c58-c01c-54b1-8a61-9f592890b891"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F3.3",
+        "subject": "physics",
+        "question": "A wide sealed water vessel feeds an open vertical capillary of radius 0.010 mm. Initially, the meniscus is at reservoir level and trapped air at atmospheric pressure 10⁵ Pa occupies the volume of a 1.0 m length of capillary. Find the equilibrium rise after isothermal air expansion. (T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "0.010",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.010 mm"
+          },
+          {
+            "id": "Pa",
+            "symbol": "Pa",
+            "value": "1e5",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "10⁵ Pa"
+          },
+          {
+            "id": "ell",
+            "symbol": "ell",
+            "value": "1.0",
+            "unit": "m",
+            "role": "given",
+            "quote": "1.0 m"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "value": "0.050",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "T = 0.050 N m⁻¹"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "ρ = 1000 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "cap",
+            "symbol": "cap",
+            "unit": "Pa",
+            "role": "intermediate"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "m",
+            "role": "find",
+            "quote": "equilibrium rise"
+          }
+        ],
+        "steps": [
+          {
+            "find": "cap",
+            "equation": "cap=2*T/r",
+            "law": "Laplace pressure"
+          },
+          {
+            "find": "h",
+            "equation": "(Pa-cap+rho*g*h)*(ell+h)=Pa*ell",
+            "law": "Boyle law and hydrostatic equilibrium",
+            "root": "larger"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "sqrt(26)-5",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "1",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "sqrt(26)+5",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "1/9",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "solution": {
+        "title": "Capillary rise with a finite air pocket",
+        "ask": "Find the rise allowing for trapped-air expansion.",
+        "plan": "Express the gas volume change using the tube area, then combine Boyle’s law with capillary hydrostatics.",
+        "steps": [
+          {
+            "title": "Relate pressure and volume",
+            "lines": [
+              "Let A be the capillary area. Initially V₀ = Aℓ; after a rise h, V = A(ℓ + h).",
+              "The wide reservoir has negligible level change."
+            ]
+          },
+          {
+            "title": "Use the meniscus pressure",
+            "lines": [
+              "For zero contact angle, the water pressure just below the meniscus is Pₐ − 2T/r.",
+              "Thus the reservoir air pressure is Pgas = Pₐ − 2T/r + ρgh."
+            ]
+          },
+          {
+            "title": "Apply Boyle’s law",
+            "lines": [
+              "Pgas(ℓ + h) = Pₐℓ; the common area cancels.",
+              "Using metres, (9 + h)(1 + h) = 10, hence h² + 10h − 1 = 0."
+            ]
+          },
+          {
+            "title": "Select the physical root",
+            "lines": [
+              "The positive root gives h = (√26 − 5) m."
+            ]
+          }
+        ],
+        "mistake": "This is the ordinary capillary rise obtained by ignoring the air-pressure decrease.",
+        "remember": "Capillary filling expands the sealed gas, so Boyle’s law must be solved together with hydrostatic balance."
+      }
+    },
+    {
+      "variant": "F3.4",
+      "question": "Consider:\nI. Kerosene rises through a lamp wick by capillary action.\nII. Loosening the topsoil can reduce moisture loss by breaking continuous capillary paths.\nIII. Creating more continuous fine pores always prevents water from reaching the soil surface.\nWhich statements are correct?",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": 2,
+      "nature": "statements",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Narrow connected wettable pores support upward capillary transport.",
+        "A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths.",
+        "III reverses the effect of continuous fine pores.",
+        "I and II only."
+      ],
+      "distractors": {
+        "1": "III is false because continuous fine pores can carry moisture upward.",
+        "3": "I is true, while III is false.",
+        "4": "III contradicts capillary transport toward the surface."
+      },
+      "chunk_ids": [
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
+        "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Wicks and ploughed soil",
+        "ask": "Identify the correct conclusion about wicks and ploughed soil.",
+        "plan": "Narrow connected wettable pores support upward capillary transport.",
+        "steps": [
+          {
+            "title": "Set up the physics",
+            "lines": [
+              "Narrow connected wettable pores support upward capillary transport."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths.",
+              "III reverses the effect of continuous fine pores."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "I and II only."
+            ]
+          }
+        ],
+        "mistake": "III is false because continuous fine pores can carry moisture upward.",
+        "remember": "A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths."
+      }
+    },
+    {
+      "variant": "F3.5",
+      "question": "Near a vertical wall, the equilibrium meniscus height y(x) is measured above a distant flat liquid surface. For small slopes, surface tension S, density ρ and gravity g, which equation holds?",
+      "options": [
+        "S d²y/dx² = −ρgy",
+        "S dy/dx = ρgy",
+        "S d²y/dx² = ρg",
+        "S d²y/dx² = ρgy"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Balance the Laplace pressure due to curvature with the hydrostatic pressure change.",
+        "At small slopes, the signed curvature is approximately d²y/dx².",
+        "The equilibrium relation is S d²y/dx² = ρgy, with y approaching zero far from the wall.",
+        "S d²y/dx² = ρgy."
+      ],
+      "distractors": {
+        "1": "A negative sign would predict oscillations instead of decay toward the flat surface.",
+        "2": "A first derivative is slope rather than curvature and also has the wrong dimensions here.",
+        "3": "The hydrostatic pressure change depends on height y."
+      },
+      "chunk_ids": [
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
+        "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Meniscus differential equation",
+        "ask": "Identify the correct conclusion about meniscus differential equation.",
+        "plan": "Balance the Laplace pressure due to curvature with the hydrostatic pressure change.",
+        "steps": [
+          {
+            "title": "Set up the physics",
+            "lines": [
+              "Balance the Laplace pressure due to curvature with the hydrostatic pressure change."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "At small slopes, the signed curvature is approximately d²y/dx².",
+              "The equilibrium relation is S d²y/dx² = ρgy, with y approaching zero far from the wall."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "S d²y/dx² = ρgy."
+            ]
+          }
+        ],
+        "mistake": "A negative sign would predict oscillations instead of decay toward the flat surface.",
+        "remember": "At small slopes, the signed curvature is approximately d²y/dx²."
+      }
+    }
+  ]
 }

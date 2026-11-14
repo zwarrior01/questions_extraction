@@ -223,27 +223,26 @@
    "tag": "F1.3",
    "item": {
     "variant": "F1.3",
-    "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+    "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
     "options": [
-     "1.20 × 10⁵ Pa",
-     "2.01 × 10⁴ Pa",
-     "1.00 × 10⁵ Pa",
-     "1.34 × 10⁵ Pa"
+     "1.05 × 10⁵ Pa",
+     "1.10 × 10⁵ Pa",
+     "1.15 × 10⁵ Pa",
+     "1.00 × 10⁴ Pa"
     ],
-    "answer": 1,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
-     "An air bubble in bulk water has one interface, unlike a soap film bubble.",
-     "Use P = Pa + ρgh + 2T/r.",
-     "The requested result is 1.20 × 10⁵ Pa."
+     "The water head is ρgh = 5000 Pa; the bubble excess pressure is 2T/r = 5000 Pa.",
+     "P = Pₐ + ρgh + 2T/r.",
+     "P = 1.10 × 10⁵ Pa."
     ],
     "distractors": {
-     "2": "Omitting atmospheric pressure gives only gauge pressure.",
-     "3": "Omitting hydrostatic head treats a submerged bubble as one at the free surface.",
-     "4": "Using a radius one hundred times too small exaggerates the curvature pressure."
+     "1": "This omits either the hydrostatic head or the capillary excess pressure.",
+     "3": "This uses the two-interface soap-bubble formula 4T/r.",
+     "4": "This gives gauge pressure instead of absolute pressure."
     },
     "chunk_ids": [
      "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
@@ -253,32 +252,40 @@
      "schema": "wsp-1",
      "id": "F1.3",
      "subject": "physics",
-     "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+     "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "r",
        "symbol": "r",
-       "value": "1",
+       "value": "0.020",
        "unit": "mm",
        "role": "given",
-       "quote": "1.0 mm"
+       "quote": "0.020 mm"
       },
       {
        "id": "h",
        "symbol": "h",
-       "value": "2",
-       "unit": "m",
+       "value": "50",
+       "unit": "cm",
        "role": "given",
-       "quote": "2.0 m"
+       "quote": "50 cm"
       },
       {
        "id": "Pa",
        "symbol": "Pa",
-       "value": "100",
-       "unit": "kPa",
+       "value": "1e5",
+       "unit": "Pa",
        "role": "given",
-       "quote": "100 kPa"
+       "quote": "10⁵ Pa"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "value": "0.050",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "0.050 N m⁻¹"
       },
       {
        "id": "rho",
@@ -289,14 +296,6 @@
        "quote": "1000 kg m⁻³"
       },
       {
-       "id": "T",
-       "symbol": "T",
-       "value": "0.072",
-       "unit": "N m^-1",
-       "role": "given",
-       "quote": "0.072 N m⁻¹"
-      },
-      {
        "id": "g",
        "symbol": "g",
        "value": "10",
@@ -305,91 +304,101 @@
        "quote": "g = 10 m s⁻²"
       },
       {
+       "id": "dp",
+       "symbol": "dp",
+       "unit": "Pa",
+       "role": "intermediate"
+      },
+      {
        "id": "P",
        "symbol": "P",
        "unit": "Pa",
        "role": "find",
-       "quote": "absolute air pressure"
+       "quote": "absolute pressure"
       }
      ],
      "steps": [
       {
+       "find": "dp",
+       "equation": "dp=2*T/r",
+       "law": "Laplace pressure"
+      },
+      {
        "find": "P",
-       "equation": "P=Pa+rho*g*h+2*T/r",
-       "law": "hydrostatic plus Laplace pressure"
+       "equation": "P=Pa+rho*g*h+dp",
+       "law": "hydrostatics"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "1.20e5",
+       "value": "1.05e5",
        "unit": "Pa"
       },
       {
        "label": "b",
-       "value": "2.01e4",
+       "value": "1.10e5",
        "unit": "Pa"
       },
       {
        "label": "c",
-       "value": "1.00e5",
+       "value": "1.15e5",
        "unit": "Pa"
       },
       {
        "label": "d",
-       "value": "1.34e5",
+       "value": "1.00e4",
        "unit": "Pa"
       }
      ],
      "answer_for_options": "P"
     },
     "solution": {
-     "title": "Bubble at a submerged tube",
-     "ask": "Find the bubble’s absolute internal pressure.",
-     "plan": "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
+     "title": "Pressure in a submerged air bubble",
+     "ask": "Find the absolute air pressure.",
+     "plan": "Add atmospheric pressure, water head and the pressure across one curved interface.",
      "steps": [
       {
-       "title": "Identify the physical model",
+       "title": "Calculate the two excess pressures",
        "lines": [
-        "Add atmospheric pressure, liquid head and the single-interface curvature jump."
+        "The water head is ρgh = 5000 Pa; the bubble excess pressure is 2T/r = 5000 Pa."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Add atmospheric pressure",
        "lines": [
-        "An air bubble in bulk water has one interface, unlike a soap film bubble.",
-        "Use P = Pa + ρgh + 2T/r."
+        "P = Pₐ + ρgh + 2T/r."
        ]
       },
       {
-       "title": "Conclude",
+       "title": "State the absolute pressure",
        "lines": [
-        "The requested result is 1.20 × 10⁵ Pa."
+        "P = 1.10 × 10⁵ Pa."
        ]
       }
      ],
-     "mistake": "Omitting atmospheric pressure gives only gauge pressure.",
-     "remember": "Add atmospheric pressure, liquid head and the single-interface curvature jump."
+     "mistake": "This omits either the hydrostatic head or the capillary excess pressure.",
+     "remember": "An air bubble in water has one interface, so its excess pressure is 2T/r."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "P": {
-      "value": 120144.0,
+      "value": 110000.0,
       "unit": "Pa",
-      "tex": "1.2\\times10^{5}",
+      "tex": "1.1\\times10^{5}",
       "part": null,
       "symbol": "P"
      }
     },
-    "chosen": "a",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (P)",
-      "message": "'hydrostatic plus Laplace pressure' (P=Pa+rho*g*h+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (P)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

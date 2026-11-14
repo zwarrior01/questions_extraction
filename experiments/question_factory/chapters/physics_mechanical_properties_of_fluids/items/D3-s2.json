@@ -171,27 +171,28 @@
    "tag": "D3.2-s2",
    "item": {
     "variant": "D3.2",
-    "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+    "question": "Two horizontal capillaries (radii 0.50 mm, 1.0 mm; lengths 25 cm, 50 cm) are connected in parallel. Their combined flow enters through a tube of radius 1.5 mm at mean speed 1.0 cm s⁻¹. For liquid viscosity 0.20 Pa s, the pressure drop across either capillary is",
     "options": [
-     "0.00637 Pa",
-     "17700 Pa",
-     "55600 Pa",
-     "1.96 × 10⁵ Pa"
+     "16000 Pa",
+     "48000 Pa",
+     "1.44 × 10⁵ Pa",
+     "72000 Pa"
     ],
-    "answer": 2,
+    "answer": 1,
     "nature": "numerical",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
-     "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
-     "Q = 2 × 10⁻⁸ m^3 s⁻¹",
-     "17700 Pa"
+     "Both capillaries have the same pressure drop.",
+     "Q₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁.",
+     "Q = πR²v, hence Q₁ = πR²v/9.",
+     "Since R = 3r₁, the mean speed in the narrower capillary equals v.",
+     "ΔP = 8ηL₁v/r₁² = 16000 Pa."
     ],
     "distractors": {
-     "1": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared.",
-     "3": "Dropping π from the denominator overstates the required pressure.",
-     "4": "The pressure drop grows with tube length rather than inversely with it."
+     "2": "This uses the squared radius ratio when splitting the branch flows instead of the fourth power.",
+     "3": "This sends the entire inlet flow through the narrower capillary instead of dividing the flow.",
+     "4": "This divides the total flow equally between the capillaries despite their different resistances."
     },
     "chunk_ids": [
      "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
@@ -201,152 +202,168 @@
      "schema": "wsp-1",
      "id": "D3.2",
      "subject": "physics",
-     "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+     "question": "Two horizontal capillaries (radii 0.50 mm, 1.0 mm; lengths 25 cm, 50 cm) are connected in parallel. Their combined flow enters through a tube of radius 1.5 mm at mean speed 1.0 cm s⁻¹. For liquid viscosity 0.20 Pa s, the pressure drop across either capillary is",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "rho",
-       "symbol": "rho",
+       "id": "r1",
+       "symbol": "r1",
+       "value": "0.50",
+       "unit": "mm",
        "role": "given",
-       "value": "1200",
-       "unit": "kg m^-3",
-       "quote": "1200 kg m⁻³"
+       "quote": "0.50 mm"
+      },
+      {
+       "id": "r2",
+       "symbol": "r2",
+       "value": "1.0",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.0 mm"
+      },
+      {
+       "id": "L1",
+       "symbol": "L1",
+       "value": "25",
+       "unit": "cm",
+       "role": "given",
+       "quote": "25 cm"
+      },
+      {
+       "id": "L2",
+       "symbol": "L2",
+       "value": "50",
+       "unit": "cm",
+       "role": "given",
+       "quote": "50 cm"
+      },
+      {
+       "id": "R",
+       "symbol": "R",
+       "value": "1.5",
+       "unit": "mm",
+       "role": "given",
+       "quote": "1.5 mm"
+      },
+      {
+       "id": "v",
+       "symbol": "v",
+       "value": "1.0",
+       "unit": "cm s^-1",
+       "role": "given",
+       "quote": "1.0 cm s⁻¹"
       },
       {
        "id": "eta",
        "symbol": "eta",
-       "role": "given",
-       "value": "0.15",
+       "value": "0.20",
        "unit": "Pa s",
-       "quote": "0.15 Pa s"
-      },
-      {
-       "id": "r",
-       "symbol": "r",
        "role": "given",
-       "value": "0.60",
-       "unit": "mm",
-       "quote": "0.60 mm"
-      },
-      {
-       "id": "L",
-       "symbol": "L",
-       "role": "given",
-       "value": "0.30",
-       "unit": "m",
-       "quote": "0.30 m"
-      },
-      {
-       "id": "mdot",
-       "symbol": "mdot",
-       "role": "given",
-       "value": "0.024",
-       "unit": "g s^-1",
-       "quote": "0.024 g s⁻¹"
+       "quote": "0.20 Pa s"
       },
       {
        "id": "Q",
        "symbol": "Q",
-       "role": "intermediate",
-       "unit": "m^3 s^-1"
+       "unit": "m^3 s^-1",
+       "role": "intermediate"
       },
       {
        "id": "dp",
        "symbol": "dp",
-       "role": "find",
        "unit": "Pa",
-       "quote": "What pressure difference"
+       "role": "find",
+       "quote": "pressure drop across either capillary"
       }
      ],
      "steps": [
       {
        "find": "Q",
-       "equation": "Q=mdot/rho",
-       "law": "mass flow rate"
+       "equation": "Q=pi*R^2*v",
+       "law": "volume flow rate"
       },
       {
        "find": "dp",
-       "equation": "Q=pi*r^4*dp/(8*eta*L)",
-       "law": "Poiseuille law"
+       "equation": "Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)",
+       "law": "Poiseuille law and continuity"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "0.00637",
+       "value": "16000",
        "unit": "Pa"
       },
       {
        "label": "b",
-       "value": "17700",
+       "value": "48000",
        "unit": "Pa"
       },
       {
        "label": "c",
-       "value": "55600",
+       "value": "144000",
        "unit": "Pa"
       },
       {
        "label": "d",
-       "value": "196000",
+       "value": "72000",
        "unit": "Pa"
       }
      ],
      "answer_for_options": "dp"
     },
     "solution": {
-     "title": "Viscous tube pressure loss",
-     "ask": "Find the pressure difference required for the measured mass flow.",
-     "plan": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference.",
+     "title": "Pressure loss in parallel capillaries",
+     "ask": "Find the common pressure drop across the capillaries.",
+     "plan": "Add the two Poiseuille volume flows and equate their sum to the inlet flow.",
      "steps": [
       {
-       "title": "Choose the principle",
+       "title": "Compare the branch flows",
        "lines": [
-        "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
+        "Both capillaries have the same pressure drop.",
+        "Q₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Use the inlet flow",
        "lines": [
-        "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
-        "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
-        "Q = 2 × 10⁻⁸ m^3 s⁻¹"
+        "Q = πR²v, hence Q₁ = πR²v/9.",
+        "Since R = 3r₁, the mean speed in the narrower capillary equals v."
        ]
       },
       {
-       "title": "Result",
+       "title": "Find the common pressure drop",
        "lines": [
-        "17700 Pa"
+        "ΔP = 8ηL₁v/r₁² = 16000 Pa."
        ]
       }
      ],
-     "mistake": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared.",
-     "remember": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
+     "mistake": "Parallel capillaries have a common pressure drop; their volume flows add.",
+     "remember": "In parallel flow, add Poiseuille conductances rather than pressure drops."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "dp": {
-      "value": 17683.882565766147,
+      "value": 16000.0,
       "unit": "Pa",
-      "tex": "1.77\\times10^{4}",
+      "tex": "16000",
       "part": null,
       "symbol": "dp"
      }
     },
-    "chosen": "b",
+    "chosen": "a",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (Q)",
-      "message": "'mass flow rate' (Q=mdot/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'volume flow rate' (Q=pi*R^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
       "where": "steps[1] (dp)",
-      "message": "'Poiseuille law' (Q=pi*r^4*dp/(8*eta*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Poiseuille law and continuity' (Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
@@ -358,26 +375,26 @@
    "tag": "D3.3-s2",
    "item": {
     "variant": "D3.3",
-    "question": "A full-size underwater probe and a geometrically similar model are tested in the same liquid at unchanged density and viscosity. The model is one-eighth as long as the probe. Suppose a flow transition occurs at the same Reynolds number Re = ρvL/η. How does the full-size probe’s transition speed compare with the model’s?",
+    "question": "A liquid of density ρ and viscosity η has critical speed v in a pipe of diameter d. For a liquid of density 2ρ and viscosity 3η in a pipe of diameter 3d, the critical speed is",
     "options": [
-     "It is eight times the model’s speed",
-     "It is one-eighth of the model’s speed",
-     "It is one-sixty-fourth of the model’s speed",
-     "It equals the model’s speed"
+     "v/2",
+     "2v",
+     "v",
+     "9v/2"
     ],
-    "answer": 2,
+    "answer": 1,
     "nature": "concept",
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
-     "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed.",
-     "It is one-eighth of the model’s speed"
+     "Critical speed is proportional to η/(ρd).",
+     "The speed ratio is 3/(2 × 3).",
+     "The critical speed is v/2."
     ],
     "distractors": {
-     "1": "This assigns the higher critical speed to the larger rather than the smaller object.",
-     "3": "Reynolds number is linear in length, not proportional to length squared.",
-     "4": "Equal speeds with unequal lengths would give unequal Reynolds numbers."
+     "2": "This inverts the required critical-speed ratio.",
+     "3": "The viscosity and diameter factors cancel, but the doubled density still matters.",
+     "4": "This treats pipe diameter as directly proportional to critical speed."
     },
     "chunk_ids": [
      "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
@@ -385,32 +402,31 @@
     ],
     "plan": null,
     "solution": {
-     "title": "Wind tunnel similarity",
-     "ask": "Compare transition speeds at equal Reynolds number.",
-     "plan": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length.",
+     "title": "Reynolds-number comparison",
+     "ask": "Compare the critical speeds for the two pipe flows.",
+     "plan": "Keep the critical Reynolds number fixed while changing density, viscosity and diameter.",
      "steps": [
       {
-       "title": "Choose the principle",
+       "title": "Write the dependence",
        "lines": [
-        "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+        "Critical speed is proportional to η/(ρd)."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Form the ratio",
        "lines": [
-        "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
-        "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed."
+        "The speed ratio is 3/(2 × 3)."
        ]
       },
       {
-       "title": "Result",
+       "title": "Conclude",
        "lines": [
-        "It is one-eighth of the model’s speed"
+        "The critical speed is v/2."
        ]
       }
      ],
-     "mistake": "This assigns the higher critical speed to the larger rather than the smaller object.",
-     "remember": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+     "mistake": "This inverts the required critical-speed ratio.",
+     "remember": "Larger pipe diameter and greater density both reduce critical speed."
     }
    },
    "problems": [],

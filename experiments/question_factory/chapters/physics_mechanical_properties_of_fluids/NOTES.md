@@ -122,3 +122,9 @@ No unresolved writing concerns or new factory issues remain for this extension. 
 ### Blind-solve follow-up
 
 A8.2 is unchanged: the air cavity has negligible mass, so the displaced water equals the meltwater volume; the disagreement is recorded in `auto/disputes.json`. A11.1 now states the idealizations used for its floating-cylinder period. Level checks A8 and A11 pass, and finalization reports 161 items and 0 failures. No factory issues were found; subsequent blind review remains.
+
+## Exam-realism fixes — 2026-11-14
+
+Rewrote all 25 requested questions in 22 draft files, preserving variant codes, forms, difficulties and chunk provenance. Replaced engineering settings and weak distractors with standard exam contexts, circular-area cancellations, quantitative jet reactions, pipe critical-speed comparisons and capillary-flow combinations. Contact angles now use exact degree options; bubble and compressed-gas questions retain significant surface-tension contributions. Updated numerical plans, keys, worked solutions and distractor explanations. All 25 revised items pass their content and numerical checks. Finalization reports **161 items; 0 fail after shuffling**. All 136 unrequested bank entries are identical to their prior records, including option order, checks and blind results. Earlier disputes are retained.
+
+**Factory issue:** ran every requested level command: 13 pass completely; nine set-2 commands report only 15 pre-existing missing extension variants: A1.4–A1.6, A3.5, B2.4, B3.4–B3.7, C2.4, D1.4, D3.4, F1.4 and F3.4–F3.5 (all set 2). The exam-map extension above intentionally added these variants only to set 1, but the current checker requires every map variant in any checked set. No missing rows were suppressed, checker changed, or unrelated questions added. Resolving that set-coverage policy remains outstanding; no revised question has an unresolved check failure. No git, blind pack, render or export was run.

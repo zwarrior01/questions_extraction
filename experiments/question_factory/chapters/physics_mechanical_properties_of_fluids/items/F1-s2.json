@@ -225,27 +225,26 @@
    "tag": "F1.3-s2",
    "item": {
     "variant": "F1.3",
-    "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
+    "question": "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)",
     "options": [
-     "98300 Pa",
-     "95000 Pa",
-     "1.03 × 10⁵ Pa",
-     "88300 Pa"
+     "0.50 m",
+     "1.0 m",
+     "2.0 m",
+     "3.0 m"
     ],
-    "answer": 1,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "First determine liquid pressure at the submerged tip.",
-     "The single curved interface requires a further gas overpressure 2T/r.",
-     "ph = 93300 Pa",
-     "98300 Pa"
+     "The single-interface excess pressure is 2T/r = 10000 Pa.",
+     "ρgh = 120000 − 100000 − 10000 = 10000 Pa.",
+     "h = 1.0 m."
     ],
     "distractors": {
-     "2": "The surrounding liquid pressure at the injection tip also includes hydrostatic head.",
-     "3": "A gas bubble in bulk liquid has one interface, so 4T/r double-counts curvature.",
-     "4": "The gas pressure exceeds the external liquid pressure; subtracting curvature reverses the jump."
+     "1": "This halves the water head even though no factor two enters hydrostatics.",
+     "3": "This assigns the whole gauge pressure to the water head.",
+     "4": "This adds the bubble excess pressure instead of subtracting it."
     },
     "chunk_ids": [
      "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
@@ -255,155 +254,153 @@
      "schema": "wsp-1",
      "id": "F1.3",
      "subject": "physics",
-     "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
+     "question": "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "h",
-       "symbol": "h",
-       "role": "given",
-       "value": "0.35",
-       "unit": "m",
-       "quote": "0.35 m"
-      },
-      {
        "id": "r",
        "symbol": "r",
+       "value": "0.010",
+       "unit": "mm",
        "role": "given",
-       "value": "12",
-       "unit": "μm",
-       "quote": "12 μm"
+       "quote": "0.010 mm"
       },
       {
-       "id": "rho",
-       "symbol": "rho",
+       "id": "P",
+       "symbol": "P",
+       "value": "1.20e5",
+       "unit": "Pa",
        "role": "given",
-       "value": "950",
-       "unit": "kg m^-3",
-       "quote": "950 kg m⁻³"
+       "quote": "1.20 × 10⁵ Pa"
+      },
+      {
+       "id": "Pa",
+       "symbol": "Pa",
+       "value": "1e5",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "10⁵ Pa"
       },
       {
        "id": "T",
        "symbol": "T",
-       "role": "given",
-       "value": "0.030",
+       "value": "0.050",
        "unit": "N m^-1",
-       "quote": "0.030 N m⁻¹"
+       "role": "given",
+       "quote": "0.050 N m⁻¹"
       },
       {
-       "id": "pa",
-       "symbol": "pa",
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
        "role": "given",
-       "value": "90",
-       "unit": "kPa",
-       "quote": "90 kPa"
+       "quote": "1000 kg m⁻³"
       },
       {
        "id": "g",
        "symbol": "g",
-       "role": "given",
-       "value": "9.8",
+       "value": "10",
        "unit": "m s^-2",
-       "quote": "g = 9.8 m s⁻²"
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
       },
       {
-       "id": "ph",
-       "symbol": "ph",
-       "role": "intermediate",
-       "unit": "Pa"
-      },
-      {
-       "id": "p",
-       "symbol": "p",
-       "role": "find",
+       "id": "dp",
+       "symbol": "dp",
        "unit": "Pa",
-       "quote": "absolute gas pressure"
+       "role": "intermediate"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "unit": "m",
+       "role": "find",
+       "quote": "depth of the tube end"
       }
      ],
      "steps": [
       {
-       "find": "ph",
-       "equation": "ph=pa+rho*g*h",
-       "law": "hydrostatics"
+       "find": "dp",
+       "equation": "dp=2*T/r",
+       "law": "Laplace pressure"
       },
       {
-       "find": "p",
-       "equation": "p=ph+2*T/r",
-       "law": "Laplace pressure"
+       "find": "h",
+       "equation": "P=Pa+rho*g*h+dp",
+       "law": "hydrostatics"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "98300",
-       "unit": "Pa"
+       "value": "0.50",
+       "unit": "m"
       },
       {
        "label": "b",
-       "value": "95000",
-       "unit": "Pa"
+       "value": "1.0",
+       "unit": "m"
       },
       {
        "label": "c",
-       "value": "103000",
-       "unit": "Pa"
+       "value": "2.0",
+       "unit": "m"
       },
       {
        "label": "d",
-       "value": "88300",
-       "unit": "Pa"
+       "value": "3.0",
+       "unit": "m"
       }
      ],
-     "answer_for_options": "p"
+     "answer_for_options": "h"
     },
     "solution": {
-     "title": "Bubble at a submerged tube",
-     "ask": "Find the absolute pressure needed in the submerged bubble.",
-     "plan": "Add atmospheric pressure, liquid head and the single-interface curvature pressure.",
+     "title": "Depth from bubble pressure",
+     "ask": "Find the tube-end depth.",
+     "plan": "Subtract atmospheric and capillary pressures before finding the water head.",
      "steps": [
       {
-       "title": "Choose the principle",
+       "title": "Find capillary pressure",
        "lines": [
-        "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
+        "The single-interface excess pressure is 2T/r = 10000 Pa."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Find the water head",
        "lines": [
-        "First determine liquid pressure at the submerged tip.",
-        "The single curved interface requires a further gas overpressure 2T/r.",
-        "ph = 93300 Pa"
+        "ρgh = 120000 − 100000 − 10000 = 10000 Pa."
        ]
       },
       {
-       "title": "Result",
+       "title": "Calculate depth",
        "lines": [
-        "98300 Pa"
+        "h = 1.0 m."
        ]
       }
      ],
-     "mistake": "The surrounding liquid pressure at the injection tip also includes hydrostatic head.",
-     "remember": "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
+     "mistake": "This halves the water head even though no factor two enters hydrostatics.",
+     "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
-     "p": {
-      "value": 98258.5,
-      "unit": "Pa",
-      "tex": "9.83\\times10^{4}",
+     "h": {
+      "value": 1.0,
+      "unit": "m",
+      "tex": "1",
       "part": null,
-      "symbol": "p"
+      "symbol": "h"
      }
     },
-    "chosen": "a",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[1] (p)",
-      "message": "'Laplace pressure' (p=ph+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (h)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

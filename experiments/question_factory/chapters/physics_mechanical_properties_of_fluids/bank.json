@@ -179,27 +179,26 @@
   ],
   "item": {
    "variant": "A1.3",
-   "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
+   "question": "A light cylindrical vessel of radius 10 cm contains water to a depth of 20 cm. It rests on four circular feet, each of radius 0.50 cm. Find the average pressure on the floor. (ρwater = 1000 kg m⁻³, g = 10 m s⁻².)",
    "options": [
-    "8.49 × 10⁴ Pa",
-    "2.12 × 10⁴ Pa",
-    "2.55 × 10⁵ Pa",
-    "2.83 × 10⁴ Pa"
+    "2.0 × 10³ Pa",
+    "5.0 × 10⁴ Pa",
+    "8.0 × 10⁵ Pa",
+    "2.0 × 10⁵ Pa"
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "numerical",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Sum the contact areas before applying pressure = normal force/area.",
-    "The total area is A = 3πr²; the stated radius must be used rather than its diameter.",
-    "The normal load is divided by this total area.",
-    "The requested result is 8.49 × 10⁴ Pa."
+    "The light vessel contributes negligible weight: W = ρπR²hg.",
+    "A = 4πr², so p = ρghR²/(4r²).",
+    "The radius ratio is 20 and π cancels: p = 2.0 × 10⁵ Pa."
    ],
    "distractors": {
-    "2": "Using diameter as radius quadruples the assumed contact area.",
-    "3": "Applying the whole load to one pad’s area neglects the other two contacts.",
-    "4": "Using one pad’s share of the load with the total area counts load sharing twice."
+    "1": "This uses the vessel’s base area instead of the feet’s contact area.",
+    "2": "This divides the load among the feet twice.",
+    "3": "This assigns the entire load to just one foot."
    },
    "chunk_ids": [
     "59a78e51-00a0-59a2-be36-c455655da9ce"
@@ -208,32 +207,62 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-A1.3",
     "subject": "physics",
-    "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
+    "question": "A light cylindrical vessel of radius 10 cm contains water to a depth of 20 cm. It rests on four circular feet, each of radius 0.50 cm. Find the average pressure on the floor. (ρwater = 1000 kg m⁻³, g = 10 m s⁻².)",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "F",
-      "symbol": "F",
-      "value": "180",
-      "unit": "N",
+      "id": "R",
+      "symbol": "R",
+      "value": "10",
+      "unit": "cm",
       "role": "given",
-      "quote": "180 N"
+      "quote": "10 cm"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "20",
+      "unit": "cm",
+      "role": "given",
+      "quote": "20 cm"
      },
      {
       "id": "n",
       "symbol": "n",
-      "value": "3",
+      "value": "4",
       "unit": "",
       "role": "given",
-      "quote": "3 circular pads"
+      "quote": "four circular feet"
      },
      {
       "id": "r",
       "symbol": "r",
-      "value": "1.5",
+      "value": "0.50",
       "unit": "cm",
       "role": "given",
-      "quote": "1.5 cm"
+      "quote": "0.50 cm"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "N",
+      "role": "intermediate"
      },
      {
       "id": "A",
@@ -242,139 +271,27 @@
       "role": "intermediate"
      },
      {
-      "id": "P",
-      "symbol": "P",
+      "id": "p",
+      "symbol": "p",
       "unit": "Pa",
       "role": "find",
       "quote": "average pressure"
      }
     ],
     "steps": [
+     {
+      "find": "W",
+      "equation": "W=rho*pi*R^2*h*g",
+      "law": "weight"
+     },
      {
       "find": "A",
       "equation": "A=n*pi*r^2",
-      "law": "total circular area"
-     },
-     {
-      "find": "P",
-      "equation": "F=P*A",
-      "law": "pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "8.49e4",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "2.12e4",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "2.55e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "2.83e4",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "P"
-   },
-   "solution": {
-    "title": "Pressure and area",
-    "ask": "Find the average contact pressure.",
-    "plan": "Sum the contact areas before applying pressure = normal force/area.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Sum the contact areas before applying pressure = normal force/area."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The total area is A = 3πr²; the stated radius must be used rather than its diameter.",
-       "The normal load is divided by this total area.",
-       "Total contact area = 0.00212058 m²."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 8.49 × 10⁴ Pa."
-      ]
-     }
-    ],
-    "mistake": "Applying the whole load to one pad’s area neglects the other two contacts.",
-    "remember": "Sum the contact areas before applying pressure = normal force/area."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-A1.3",
-    "subject": "physics",
-    "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "F",
-      "symbol": "F",
-      "unit": "N",
-      "role": "given",
-      "value": "180",
-      "quote": "180 N"
-     },
-     {
-      "id": "n",
-      "symbol": "n",
-      "unit": "",
-      "role": "given",
-      "value": "3",
-      "quote": "3 circular pads"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "cm",
-      "role": "given",
-      "value": "1.5",
-      "quote": "1.5 cm"
-     },
-     {
-      "id": "A",
-      "symbol": "A",
-      "unit": "m^2",
-      "role": "intermediate"
-     },
-     {
-      "id": "P",
-      "symbol": "P",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "average pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "A",
-      "equation": "A = n*pi*r^2",
       "law": "area of circle"
      },
      {
-      "find": "P",
-      "equation": "F = P*A",
+      "find": "p",
+      "equation": "p=W/A",
       "law": "pressure"
      }
     ],
@@ -382,49 +299,78 @@
     "options": [
      {
       "label": "a",
-      "value": "8.49e4",
+      "value": "2e3",
       "unit": "Pa"
      },
      {
       "label": "b",
-      "value": "2.12e4",
+      "value": "5e4",
       "unit": "Pa"
      },
      {
       "label": "c",
-      "value": "2.55e5",
+      "value": "8e5",
       "unit": "Pa"
      },
      {
       "label": "d",
-      "value": "2.83e4",
+      "value": "2e5",
       "unit": "Pa"
      }
     ],
-    "answer_for_options": "P"
+    "answer_for_options": "p"
    },
-   "values": {
-    "P": "8.49\\times10^{4} Pa"
+   "solution": {
+    "title": "Pressure beneath a water vessel",
+    "ask": "Find the mean pressure over the four feet.",
+    "plan": "Divide the water’s weight by the combined contact area.",
+    "steps": [
+     {
+      "title": "Find the load",
+      "lines": [
+       "The light vessel contributes negligible weight: W = ρπR²hg."
+      ]
+     },
+     {
+      "title": "Use all four contacts",
+      "lines": [
+       "A = 4πr², so p = ρghR²/(4r²)."
+      ]
+     },
+     {
+      "title": "Evaluate",
+      "lines": [
+       "The radius ratio is 20 and π cancels: p = 2.0 × 10⁵ Pa."
+      ]
+     }
+    ],
+    "mistake": "This divides the load among the feet twice.",
+    "remember": "The supporting surface carries the full weight through the actual contact area."
    }
   },
   "checks": {
    "problems": [],
    "solved": {
     "answers": {
-     "P": {
-      "value": 84882.63631567752,
+     "p": {
+      "value": 200000.0,
       "unit": "Pa",
-      "tex": "8.49\\times10^{4}",
+      "tex": "2\\times10^{5}",
       "part": null,
-      "symbol": "P"
+      "symbol": "p"
      }
     },
-    "chosen": "a",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (A)",
-      "message": "'total circular area' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (W)",
+      "message": "'weight' (W=rho*pi*R^2*h*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (A)",
+      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -2707,66 +2653,58 @@
   ],
   "item": {
    "variant": "A3.4",
-   "question": "A constant-density model of the atmosphere predicts that pressure would reach zero at a modest finite altitude. The real atmosphere extends much farther while its pressure gradually decreases. Which omitted effect primarily explains this difference?",
+   "question": "For an isothermal atmosphere, g is constant. If air density is taken equal to its ground-level value at all heights, the pressure predicted at a given altitude is",
    "options": [
-    "Liquid density varies with depth as strongly as atmospheric density",
-    "The SI unit of gas pressure changes with altitude",
-    "Air density increases with altitude because gravity pulls upward",
-    "Air density decreases substantially with altitude"
+    "too low, since the actual density decreases with height",
+    "too high, since the actual density decreases with height",
+    "too high, since the actual density increases with height",
+    "too low, since the actual density increases with height"
    ],
-   "answer": 4,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Check the constant-density assumption before extending a liquid formula to the whole atmosphere.",
-    "Air is compressible: a high-altitude layer has lower density and contributes less pressure per unit height.",
-    "Air density decreases substantially with altitude."
+    "The pressure decrease in a thin layer is ρg dh.",
+    "At fixed temperature, lower pressure means lower air density. The actual density falls with altitude.",
+    "Using ground-level density throughout overestimates the pressure loss. The predicted pressure is too low."
    ],
    "distractors": {
-    "1": "Liquids are far less compressible than gases in ordinary hydrostatics.",
-    "2": "The pressure unit remains the pascal at every altitude.",
-    "3": "Gravity does not pull air upward or require density to grow upward."
+    "2": "A greater assumed density makes the predicted pressure drop greater, not smaller.",
+    "3": "Actual isothermal air density decreases with altitude.",
+    "4": "The pressure is underestimated, but the stated density trend is reversed."
    },
    "chunk_ids": [
     "ba984c58-c01c-54b1-8a61-9f592890b891"
    ],
    "plan": null,
    "solution": {
-    "title": "Atmospheric density model",
-    "ask": "Identify the correct conclusion about Atmospheric density model.",
-    "plan": "Check the constant-density assumption before extending a liquid formula to the whole atmosphere.",
+    "title": "Error in a uniform-density atmosphere",
+    "ask": "Determine the error in the predicted pressure at altitude.",
+    "plan": "Compare the pressure loss using actual and constant air density.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Use hydrostatic balance",
       "lines": [
-       "Check the constant-density assumption before extending a liquid formula to the whole atmosphere."
+       "The pressure decrease in a thin layer is ρg dh."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Account for compressibility",
       "lines": [
-       "Air is compressible: a high-altitude layer has lower density and contributes less pressure per unit height."
+       "At fixed temperature, lower pressure means lower air density. The actual density falls with altitude."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "Compare pressure losses",
       "lines": [
-       "Air density decreases substantially with altitude."
+       "Using ground-level density throughout overestimates the pressure loss. The predicted pressure is too low."
       ]
      }
     ],
-    "mistake": "Gravity does not pull air upward or require density to grow upward.",
-    "remember": "Check the constant-density assumption before extending a liquid formula to the whole atmosphere."
+    "mistake": "A greater assumed density makes the predicted pressure drop greater, not smaller.",
+    "remember": "The uniform ground-density approximation overestimates the weight of each elevated air layer."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "The decrease of air density with altitude reduces the magnitude of the pressure gradient compared with a constant-density atmosphere.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -7054,26 +6992,26 @@
   ],
   "item": {
    "variant": "A6.8",
-   "question": "Assertion (A): A freely floating block has zero apparent weight, defined as weight minus buoyancy. Reason (R): The gravitational force on a freely floating block is zero.",
+   "question": "Assertion (A): A wooden block floating freely in water has zero apparent weight. Reason (R): In floating equilibrium, the buoyant force equals the weight of the block.",
    "options": [
-    "A and R are true; R correctly explains A",
-    "A and R are true; R does not correctly explain A",
+    "Both A and R are true and R is the correct explanation of A",
+    "Both A and R are true but R is not the correct explanation of A",
     "A is true but R is false",
     "A is false but R is true"
    ],
-   "answer": 3,
+   "answer": 1,
    "nature": "assertion_reason",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Distinguish force balance from the absence of gravity.",
-    "Floating equilibrium gives buoyancy = mg, while the gravitational force mg remains nonzero.",
-    "A is true but R is false."
+    "The floating block is in equilibrium, so buoyancy equals its weight.",
+    "Apparent weight is the weight remaining after buoyancy is subtracted, and is therefore zero.",
+    "Both A and R are true and R is the correct explanation of A."
    ],
    "distractors": {
-    "1": "R is false because the block still has weight.",
-    "2": "The false reason cannot be a true but unrelated explanation.",
-    "4": "The stated apparent weight is zero in floating equilibrium."
+    "2": "The stated force balance directly explains the zero apparent weight.",
+    "3": "The buoyant force equals the block’s weight in floating equilibrium.",
+    "4": "The assertion follows from the correct equilibrium condition."
    },
    "chunk_ids": [
     "6035dcbc-f588-5e02-8bff-212ba273d770",
@@ -7081,40 +7019,32 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Floating apparent weight",
-    "ask": "Identify the correct conclusion about floating apparent weight.",
-    "plan": "Distinguish force balance from the absence of gravity.",
+    "title": "Apparent weight of a floating block",
+    "ask": "Judge the assertion and reason.",
+    "plan": "Use the force balance for floating equilibrium.",
     "steps": [
      {
-      "title": "Set up the physics",
+      "title": "Balance vertical forces",
       "lines": [
-       "Distinguish force balance from the absence of gravity."
+       "The floating block is in equilibrium, so buoyancy equals its weight."
       ]
      },
      {
-      "title": "Apply the relation",
+      "title": "Find apparent weight",
       "lines": [
-       "Floating equilibrium gives buoyancy = mg, while the gravitational force mg remains nonzero."
+       "Apparent weight is the weight remaining after buoyancy is subtracted, and is therefore zero."
       ]
      },
      {
-      "title": "Result",
+      "title": "Judge the statements",
       "lines": [
-       "A is true but R is false."
+       "Both A and R are true and R is the correct explanation of A."
       ]
      }
     ],
-    "mistake": "R is false because the block still has weight.",
-    "remember": "Floating equilibrium gives buoyancy = mg, while the gravitational force mg remains nonzero."
+    "mistake": "The stated force balance directly explains the zero apparent weight.",
+    "remember": "Zero apparent weight in a liquid does not mean the gravitational force vanishes."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "A freely floating block has weight equal to buoyancy, but its gravitational force is not zero.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -8387,26 +8317,26 @@
   ],
   "item": {
    "variant": "A8.2",
-   "question": "A floating ice piece contains a sealed air cavity of negligible air mass. It melts completely in water and the air escapes. The water level",
+   "question": "An ice cube containing an air bubble floats in water. When the ice melts completely and the air escapes, the water level will (neglect the mass of air)",
    "options": [
-    "rises by the cavity volume divided by tank area",
-    "falls by the cavity volume divided by tank area",
-    "remains unchanged",
-    "falls because ice contracts on melting"
+    "rise or fall depending on the bubble size",
+    "remain unchanged",
+    "rise",
+    "fall"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "The initial displaced water volume depends on ice mass, including no appreciable contribution from the air.",
-    "The meltwater volume equals the initially displaced water volume; the cavity does not supply liquid.",
-    "Remains unchanged."
+    "If the ice mass is m, its initial displacement is m/ρwater; the air adds negligible mass.",
+    "The meltwater volume is also m/ρwater.",
+    "The meltwater replaces exactly the initial displacement, so the water level remains unchanged."
    ],
    "distractors": {
-    "1": "Floating displacement is fixed by mass rather than the ice’s exterior volume.",
-    "2": "The cavity did not require displacement equal to its own volume.",
-    "4": "The initial submerged ice volume already accounts for the ice–water density difference."
+    "1": "The displaced volume depends on ice mass, not on the bubble volume.",
+    "3": "The bubble does not add significant weight and therefore does not add significant water displacement.",
+    "4": "The reduction in exterior ice volume is already accounted for by the initially floating fraction."
    },
    "chunk_ids": [
     "6035dcbc-f588-5e02-8bff-212ba273d770",
@@ -8414,40 +8344,32 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Ice containing an air cavity",
-    "ask": "Identify the correct conclusion about ice containing an air cavity.",
-    "plan": "The initial displaced water volume depends on ice mass, including no appreciable contribution from the air.",
+    "title": "Melting ice containing an air bubble",
+    "ask": "Predict the change in water level.",
+    "plan": "Compare displaced-water volume before melting with meltwater volume afterwards.",
     "steps": [
      {
-      "title": "Set up the physics",
+      "title": "Use flotation",
       "lines": [
-       "The initial displaced water volume depends on ice mass, including no appreciable contribution from the air."
+       "If the ice mass is m, its initial displacement is m/ρwater; the air adds negligible mass."
       ]
      },
      {
-      "title": "Apply the relation",
+      "title": "Melt the ice",
       "lines": [
-       "The meltwater volume equals the initially displaced water volume; the cavity does not supply liquid."
+       "The meltwater volume is also m/ρwater."
       ]
      },
      {
-      "title": "Result",
+      "title": "Compare the volumes",
       "lines": [
-       "remains unchanged."
+       "The meltwater replaces exactly the initial displacement, so the water level remains unchanged."
       ]
      }
     ],
-    "mistake": "Floating displacement is fixed by mass rather than the ice’s exterior volume.",
-    "remember": "The meltwater volume equals the initially displaced water volume; the cavity does not supply liquid."
+    "mistake": "The bubble does not add significant weight and therefore does not add significant water displacement.",
+    "remember": "For floating ice with negligible enclosed air mass, displaced volume equals meltwater volume."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "The melted ice becomes a volume of water equal to the volume it displaced while floating, so the level remains unchanged.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -10024,27 +9946,26 @@
   ],
   "item": {
    "variant": "B1.2",
-   "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+   "question": "The piston radii of an ideal hydraulic press are 1.0 cm and 4.0 cm. A force of 100 N acts on the smaller piston while the larger piston rises by 5.0 cm. The work done on the load is",
    "options": [
-    "2000 J",
-    "0.8 J",
+    "160 J",
+    "80 J",
     "20 J",
-    "500 J"
+    "5.0 J"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Use Pascal’s law for force and volume conservation for displacement.",
-    "The force gain is offset by a smaller output displacement.",
-    "Multiply the output force by its rise; ideal input and output work agree.",
-    "The requested result is 20 J."
+    "The area ratio is 16, so the load is 1600 N.",
+    "Volume conservation gives small-piston travel x = 16h = 0.80 m.",
+    "W = 1600 × 0.050 = 80 J, equal to the input work 100 × 0.80."
    ],
    "distractors": {
-    "1": "Treating centimetres as metres overestimates the work one hundredfold.",
-    "2": "Reducing the input work by the area ratio counts the displacement reduction without the force gain.",
-    "4": "Multiplying the amplified force by the input stroke ignores the smaller output stroke."
+    "1": "No extra factor of two enters the work done against a constant load.",
+    "3": "This uses the radius ratio as the force multiplication factor.",
+    "4": "This multiplies the input force by the output displacement."
    },
    "chunk_ids": [
     "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
@@ -10053,50 +9974,50 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-B1.2",
     "subject": "physics",
-    "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
+    "question": "The piston radii of an ideal hydraulic press are 1.0 cm and 4.0 cm. A force of 100 N acts on the smaller piston while the larger piston rises by 5.0 cm. The work done on the load is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "As",
-      "symbol": "As",
-      "value": "4",
-      "unit": "cm^2",
-      "role": "given",
-      "quote": "4.0 cm²"
-     },
-     {
-      "id": "Al",
-      "symbol": "Al",
-      "value": "100",
-      "unit": "cm^2",
-      "role": "given",
-      "quote": "100 cm²"
-     },
-     {
-      "id": "Fs",
-      "symbol": "Fs",
-      "value": "80",
-      "unit": "N",
-      "role": "given",
-      "quote": "80 N"
-     },
-     {
-      "id": "xs",
-      "symbol": "xs",
-      "value": "25",
+      "id": "rs",
+      "symbol": "rs",
+      "value": "1.0",
       "unit": "cm",
       "role": "given",
-      "quote": "25 cm"
+      "quote": "1.0 cm"
      },
      {
-      "id": "Fl",
-      "symbol": "Fl",
+      "id": "rl",
+      "symbol": "rl",
+      "value": "4.0",
+      "unit": "cm",
+      "role": "given",
+      "quote": "4.0 cm"
+     },
+     {
+      "id": "F",
+      "symbol": "F",
+      "value": "100",
+      "unit": "N",
+      "role": "given",
+      "quote": "100 N"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "5.0",
+      "unit": "cm",
+      "role": "given",
+      "quote": "5.0 cm"
+     },
+     {
+      "id": "L",
+      "symbol": "L",
       "unit": "N",
       "role": "intermediate"
      },
      {
-      "id": "xl",
-      "symbol": "xl",
+      "id": "x",
+      "symbol": "x",
       "unit": "m",
       "role": "intermediate"
      },
@@ -10105,23 +10026,23 @@
       "symbol": "W",
       "unit": "J",
       "role": "find",
-      "quote": "useful output work"
+      "quote": "work done on the load"
      }
     ],
     "steps": [
      {
-      "find": "Fl",
-      "equation": "Fl*As=Fs*Al",
-      "law": "equal pressure"
+      "find": "L",
+      "equation": "L=F*rl^2/rs^2",
+      "law": "Pascal law"
      },
      {
-      "find": "xl",
-      "equation": "As*xs=Al*xl",
+      "find": "x",
+      "equation": "rs^2*x=rl^2*h",
       "law": "volume conservation"
      },
      {
       "find": "W",
-      "equation": "W=Fl*xl",
+      "equation": "W=L*h",
       "law": "work"
      }
     ],
@@ -10129,12 +10050,12 @@
     "options": [
      {
       "label": "a",
-      "value": "2000",
+      "value": "160",
       "unit": "J"
      },
      {
       "label": "b",
-      "value": "0.8",
+      "value": "80",
       "unit": "J"
      },
      {
@@ -10144,150 +10065,38 @@
      },
      {
       "label": "d",
-      "value": "500",
+      "value": "5",
       "unit": "J"
      }
     ],
     "answer_for_options": "W"
    },
    "solution": {
-    "title": "Displacement and work",
-    "ask": "Find the useful work delivered by the output piston.",
-    "plan": "Use Pascal’s law for force and volume conservation for displacement.",
+    "title": "Work delivered by a hydraulic press",
+    "ask": "Find the work done while the load rises.",
+    "plan": "Use the area ratio to find the load and then multiply by its rise.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Find the load",
       "lines": [
-       "Use Pascal’s law for force and volume conservation for displacement."
+       "The area ratio is 16, so the load is 1600 N."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Check the displacements",
       "lines": [
-       "The force gain is offset by a smaller output displacement.",
-       "Multiply the output force by its rise; ideal input and output work agree.",
-       "Output force = 2000 N; Output rise = 0.01 m."
+       "Volume conservation gives small-piston travel x = 16h = 0.80 m."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "Find the work",
       "lines": [
-       "The requested result is 20 J."
+       "W = 1600 × 0.050 = 80 J, equal to the input work 100 × 0.80."
       ]
      }
     ],
-    "mistake": "Multiplying the amplified force by the input stroke ignores the smaller output stroke.",
-    "remember": "Use Pascal’s law for force and volume conservation for displacement."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-B1.2",
-    "subject": "physics",
-    "question": "In an ideal hydraulic press the input piston area is 4.0 cm² and the output piston area is 100 cm². An 80 N force pushes the input piston down by 25 cm while the output rises against a steady load. The piston faces remain effectively at the same height. What is the useful output work? Neglect losses and compression.",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "As",
-      "symbol": "As",
-      "value": "4.0",
-      "unit": "cm^2",
-      "role": "given",
-      "quote": "4.0 cm²"
-     },
-     {
-      "id": "Ab",
-      "symbol": "Ab",
-      "value": "100",
-      "unit": "cm^2",
-      "role": "given",
-      "quote": "100 cm²"
-     },
-     {
-      "id": "Fs",
-      "symbol": "Fs",
-      "value": "80",
-      "unit": "N",
-      "role": "given",
-      "quote": "80 N"
-     },
-     {
-      "id": "xs",
-      "symbol": "xs",
-      "value": "25",
-      "unit": "cm",
-      "role": "given",
-      "quote": "25 cm"
-     },
-     {
-      "id": "Fb",
-      "symbol": "Fb",
-      "unit": "N",
-      "role": "intermediate"
-     },
-     {
-      "id": "xb",
-      "symbol": "xb",
-      "unit": "cm",
-      "role": "intermediate"
-     },
-     {
-      "id": "W",
-      "symbol": "W",
-      "unit": "J",
-      "role": "find",
-      "quote": "useful output work"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Fb",
-      "equation": "Fs/As = Fb/Ab",
-      "law": "Pascal’s law"
-     },
-     {
-      "find": "xb",
-      "equation": "As*xs = Ab*xb",
-      "law": "volume conservation"
-     },
-     {
-      "find": "W",
-      "equation": "W = Fb*xb",
-      "law": "work"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "2000",
-      "unit": "J"
-     },
-     {
-      "label": "b",
-      "value": "0.8",
-      "unit": "J"
-     },
-     {
-      "label": "c",
-      "value": "20",
-      "unit": "J"
-     },
-     {
-      "label": "d",
-      "value": "500",
-      "unit": "J"
-     }
-    ],
-    "answer_for_options": "W"
-   },
-   "values": {
-    "W": "20 J"
+    "mistake": "This multiplies the input force by the output displacement.",
+    "remember": "A hydraulic press multiplies force by reducing displacement in the same ratio."
    }
   },
   "checks": {
@@ -10295,15 +10104,26 @@
    "solved": {
     "answers": {
      "W": {
-      "value": 20.0,
+      "value": 80.0,
       "unit": "J",
-      "tex": "20",
+      "tex": "80",
       "part": null,
       "symbol": "W"
      }
     },
-    "chosen": "c",
-    "warnings": []
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (L)",
+      "message": "'Pascal law' (L=F*rl^2/rs^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (x)",
+      "message": "'volume conservation' (rs^2*x=rl^2*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -10701,66 +10521,58 @@
   ],
   "item": {
    "variant": "B2.1",
-   "question": "Two streamlines of a steady flow are drawn crossing at a point where the fluid speed is nonzero. Why is this drawing physically inconsistent?",
+   "question": "Which statement is incorrect for the steady flow of an incompressible liquid?",
    "options": [
-    "It requires a liquid to have nonzero density",
-    "It assigns two different velocity directions to the fluid at one point",
-    "It requires the pressures on the streamlines to be equal",
-    "It prevents the fluid from flowing through a narrow section"
+    "The speed is constant at all points of a streamline.",
+    "Two streamlines cannot intersect at a point of nonzero speed.",
+    "A fluid particle follows a streamline.",
+    "The velocity at a point is tangential to its streamline."
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Use the definition of a streamline as tangent to the local velocity.",
-    "In steady flow the velocity at a given point has a unique direction.",
-    "A crossing would assign two velocity directions to the same point."
+    "At a fixed point, velocity does not change with time; it can differ between points.",
+    "A particle follows a streamline, whose tangent gives its velocity direction.",
+    "Speed changes where the streamtube narrows or widens. The speed need not be constant along a streamline."
    ],
    "distractors": {
-    "1": "Nonzero density is an ordinary property of a liquid.",
-    "3": "Equal pressure is possible and does not prohibit streamlines.",
-    "4": "Streamlines can pass through narrow sections without crossing."
+    "2": "A crossing with different tangents would assign two velocity directions at one point.",
+    "3": "In steady flow, particle paths coincide with streamlines.",
+    "4": "A streamline is tangential to the local velocity."
    },
    "chunk_ids": [
     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
    ],
    "plan": null,
    "solution": {
-    "title": "Streamline interpretation",
-    "ask": "Identify the correct conclusion about Streamline interpretation.",
-    "plan": "Use the definition of a streamline as tangent to the local velocity.",
+    "title": "Velocity along a streamline",
+    "ask": "Identify the incorrect statement about steady flow.",
+    "plan": "Distinguish a time-independent velocity field from a spatially uniform speed.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Interpret steady flow",
       "lines": [
-       "Use the definition of a streamline as tangent to the local velocity."
+       "At a fixed point, velocity does not change with time; it can differ between points."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Follow a streamline",
       "lines": [
-       "In steady flow the velocity at a given point has a unique direction."
+       "A particle follows a streamline, whose tangent gives its velocity direction."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "Use continuity",
       "lines": [
-       "A crossing would assign two velocity directions to the same point."
+       "Speed changes where the streamtube narrows or widens. The speed need not be constant along a streamline."
       ]
      }
     ],
-    "mistake": "Equal pressure is possible and does not prohibit streamlines.",
-    "remember": "Use the definition of a streamline as tangent to the local velocity."
+    "mistake": "A crossing with different tangents would assign two velocity directions at one point.",
+    "remember": "Steady flow does not imply uniform speed."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "A streamline is tangent to the unique local velocity, so crossing streamlines would assign two directions to a nonzero velocity at one point.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -14066,66 +13878,58 @@
   ],
   "item": {
    "variant": "C2.3",
-   "question": "A freely suspended vessel ejects a narrow water jet horizontally to the east through a side nozzle. At that instant, which horizontal force does the moving water exert on the vessel?",
+   "question": "Water of density ρ flows out horizontally through a small hole of area A at depth h below the surface of a large open tank. The horizontal reaction on the tank is",
    "options": [
-    "A force toward the west",
-    "A force vertically downward only",
-    "A force toward the east",
-    "Zero force because water is a fluid"
+    "2ρAgh, opposite to the jet",
+    "2ρAgh, along the jet",
+    "ρAgh, along the jet",
+    "ρAgh, opposite to the jet"
    ],
    "answer": 1,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Track the horizontal momentum carried away by the outgoing water.",
-    "The vessel accelerates the outgoing water eastward, so the water exerts a westward reaction on the vessel.",
-    "The horizontal reaction is toward the west."
+    "Torricelli’s law gives v² = 2gh.",
+    "The mass flow rate is ρAv, so the reaction magnitude is ρAv².",
+    "The horizontal reaction is 2ρAgh, opposite to the jet."
    ],
    "distractors": {
-    "2": "Gravity does not account for the horizontal momentum flux.",
-    "3": "This is the force of the vessel on the outgoing water, with the reaction reversed.",
-    "4": "A fluid can transfer momentum and exert a reaction force."
+    "2": "The water carries momentum along the jet; the tank receives the opposite reaction.",
+    "3": "This both misses the factor two and reverses the reaction direction.",
+    "4": "Using only ρghA misses the momentum flux associated with v² = 2gh."
    },
    "chunk_ids": [
     "37e30892-e380-55e4-aa90-2ec5becc5731"
    ],
    "plan": null,
    "solution": {
-    "title": "Jet reaction",
-    "ask": "Identify the correct conclusion about Jet reaction.",
-    "plan": "Track the horizontal momentum carried away by the outgoing water.",
+    "title": "Reaction of a water jet",
+    "ask": "Find the magnitude and direction of the reaction.",
+    "plan": "Combine efflux speed with the rate of momentum carried away.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Find efflux speed",
       "lines": [
-       "Track the horizontal momentum carried away by the outgoing water."
+       "Torricelli’s law gives v² = 2gh."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Find momentum flux",
       "lines": [
-       "The vessel accelerates the outgoing water eastward, so the water exerts a westward reaction on the vessel."
+       "The mass flow rate is ρAv, so the reaction magnitude is ρAv²."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "State the force",
       "lines": [
-       "The horizontal reaction is toward the west."
+       "The horizontal reaction is 2ρAgh, opposite to the jet."
       ]
      }
     ],
-    "mistake": "This is the force of the vessel on the outgoing water, with the reaction reversed.",
-    "remember": "Track the horizontal momentum carried away by the outgoing water."
+    "mistake": "Using only ρghA misses the momentum flux associated with v² = 2gh.",
+    "remember": "Jet reaction is mass flow rate times exit velocity, directed opposite to the jet."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The eastward momentum carried by the ejected water produces an equal and opposite westward reaction on the vessel.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -16705,27 +16509,26 @@
   ],
   "item": {
    "variant": "D3.2",
-   "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+   "question": "Two horizontal capillaries of lengths 20 cm and 40 cm and radii 1.0 mm and 2.0 mm are connected in series. A liquid of viscosity 0.10 Pa s flows steadily with mean speed 0.10 m s⁻¹ in the narrower tube. The total pressure drop is",
    "options": [
-    "1590 Pa",
-    "3180 Pa",
-    "2.29 × 10⁷ Pa",
-    "2.55 × 10⁴ Pa"
+    "32000 Pa",
+    "24000 Pa",
+    "18000 Pa",
+    "16000 Pa"
    ],
-   "answer": 4,
+   "answer": 3,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
-    "Use Q = mass flow rate/ρ.",
-    "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
-    "The requested result is 2.55 × 10⁴ Pa."
+    "Q = πr₁²v, so ΔP₁ = 8ηL₁v/r₁² = 16000 Pa.",
+    "ΔP₂/ΔP₁ = (L₂/L₁)(r₁/r₂)⁴ = 1/8, giving ΔP₂ = 2000 Pa.",
+    "The total pressure drop is 16000 + 2000 = 18000 Pa."
    ],
    "distractors": {
-    "1": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
-    "2": "Dropping the factor of eight in the supplied law underestimates pressure loss.",
-    "3": "Using mass flow numerically as volume flow fails to divide by density."
+    "1": "This assumes equal pressure drops across the two unequal capillaries.",
+    "2": "This uses a squared radius dependence for resistance instead of the fourth power.",
+    "4": "This omits the pressure drop in the wider capillary."
    },
    "chunk_ids": [
     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
@@ -16735,53 +16538,73 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-D3.2",
     "subject": "physics",
-    "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
+    "question": "Two horizontal capillaries of lengths 20 cm and 40 cm and radii 1.0 mm and 2.0 mm are connected in series. A liquid of viscosity 0.10 Pa s flows steadily with mean speed 0.10 m s⁻¹ in the narrower tube. The total pressure drop is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "900",
-      "unit": "kg m^-3",
+      "id": "L1",
+      "symbol": "L1",
+      "value": "20",
+      "unit": "cm",
       "role": "given",
-      "quote": "900 kg m⁻³"
+      "quote": "20 cm"
      },
      {
-      "id": "eta",
-      "symbol": "eta",
-      "value": "0.2",
-      "unit": "Pa s",
+      "id": "L2",
+      "symbol": "L2",
+      "value": "40",
+      "unit": "cm",
       "role": "given",
-      "quote": "0.20 Pa s"
+      "quote": "40 cm"
      },
      {
-      "id": "L",
-      "symbol": "L",
-      "value": "0.5",
-      "unit": "m",
-      "role": "given",
-      "quote": "0.50 m"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "1",
+      "id": "r1",
+      "symbol": "r1",
+      "value": "1.0",
       "unit": "mm",
       "role": "given",
       "quote": "1.0 mm"
      },
      {
-      "id": "mdot",
-      "symbol": "mdot",
-      "value": "0.09",
-      "unit": "g s^-1",
+      "id": "r2",
+      "symbol": "r2",
+      "value": "2.0",
+      "unit": "mm",
       "role": "given",
-      "quote": "0.090 g s⁻¹"
+      "quote": "2.0 mm"
+     },
+     {
+      "id": "eta",
+      "symbol": "eta",
+      "value": "0.10",
+      "unit": "Pa s",
+      "role": "given",
+      "quote": "0.10 Pa s"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "value": "0.10",
+      "unit": "m s^-1",
+      "role": "given",
+      "quote": "0.10 m s⁻¹"
      },
      {
       "id": "Q",
       "symbol": "Q",
       "unit": "m^3 s^-1",
+      "role": "intermediate"
+     },
+     {
+      "id": "p1",
+      "symbol": "p1",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "p2",
+      "symbol": "p2",
+      "unit": "Pa",
       "role": "intermediate"
      },
      {
@@ -16789,181 +16612,82 @@
       "symbol": "dp",
       "unit": "Pa",
       "role": "find",
-      "quote": "pressure drop ΔP"
+      "quote": "total pressure drop"
      }
     ],
     "steps": [
      {
       "find": "Q",
-      "equation": "Q=mdot/rho",
-      "law": "mass to volume flow"
+      "equation": "Q=pi*r1^2*v",
+      "law": "continuity"
+     },
+     {
+      "find": "p1",
+      "equation": "p1=8*eta*L1*Q/(pi*r1^4)",
+      "law": "Poiseuille law"
+     },
+     {
+      "find": "p2",
+      "equation": "p2=8*eta*L2*Q/(pi*r2^4)",
+      "law": "Poiseuille law"
      },
      {
       "find": "dp",
-      "equation": "dp=8*eta*L*Q/(pi*r^4)",
-      "law": "supplied Poiseuille law"
+      "equation": "dp=p1+p2",
+      "law": "pressure drops in series"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "1590",
+      "value": "32000",
       "unit": "Pa"
      },
      {
       "label": "b",
-      "value": "3180",
+      "value": "24000",
       "unit": "Pa"
      },
      {
       "label": "c",
-      "value": "2.29e7",
+      "value": "18000",
       "unit": "Pa"
      },
      {
       "label": "d",
-      "value": "2.55e4",
+      "value": "16000",
       "unit": "Pa"
      }
     ],
     "answer_for_options": "dp"
    },
    "solution": {
-    "title": "Viscous tube pressure loss",
-    "ask": "Find the viscous pressure drop.",
-    "plan": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
+    "title": "Pressure loss through capillaries in series",
+    "ask": "Find the total pressure drop across both tubes.",
+    "plan": "Use the common volume flow and add the two Poiseuille pressure drops.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Find the first pressure drop",
       "lines": [
-       "Convert mass flow to volume flow, then rearrange the supplied capillary law."
+       "Q = πr₁²v, so ΔP₁ = 8ηL₁v/r₁² = 16000 Pa."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Compare tube resistances",
       "lines": [
-       "Use Q = mass flow rate/ρ.",
-       "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
-       "Volume flow rate = 1 × 10⁻⁷ m³ s⁻¹."
+       "ΔP₂/ΔP₁ = (L₂/L₁)(r₁/r₂)⁴ = 1/8, giving ΔP₂ = 2000 Pa."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "Add the drops",
       "lines": [
-       "The requested result is 2.55 × 10⁴ Pa."
+       "The total pressure drop is 16000 + 2000 = 18000 Pa."
       ]
      }
     ],
-    "mistake": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
-    "remember": "Convert mass flow to volume flow, then rearrange the supplied capillary law."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-D3.2",
-    "subject": "physics",
-    "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "900",
-      "quote": "900 kg m⁻³"
-     },
-     {
-      "id": "eta",
-      "symbol": "eta",
-      "unit": "Pa s",
-      "role": "given",
-      "value": "0.20",
-      "quote": "0.20 Pa s"
-     },
-     {
-      "id": "L",
-      "symbol": "L",
-      "unit": "m",
-      "role": "given",
-      "value": "0.50",
-      "quote": "0.50 m"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "mm",
-      "role": "given",
-      "value": "1.0",
-      "quote": "1.0 mm"
-     },
-     {
-      "id": "mdot",
-      "symbol": "mdot",
-      "unit": "g s^-1",
-      "role": "given",
-      "value": "0.090",
-      "quote": "0.090 g s⁻¹"
-     },
-     {
-      "id": "Q",
-      "symbol": "Q",
-      "unit": "m^3 s^-1",
-      "role": "intermediate"
-     },
-     {
-      "id": "dP",
-      "symbol": "dP",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "pressure drop ΔP"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Q",
-      "equation": "mdot = rho*Q",
-      "law": "mass flow rate"
-     },
-     {
-      "find": "dP",
-      "equation": "Q = pi*r^4*dP/(8*eta*L)",
-      "law": "Poiseuille"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1590",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "3180",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "2.29e7",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "2.55e4",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "dP"
-   },
-   "values": {
-    "dP": "2.55\\times10^{4} Pa"
+    "mistake": "This omits the pressure drop in the wider capillary.",
+    "remember": "Capillaries in series carry the same volume flow, and their pressure drops add."
    }
   },
   "checks": {
@@ -16971,24 +16695,34 @@
    "solved": {
     "answers": {
      "dp": {
-      "value": 25464.790894703252,
+      "value": 18000.0,
       "unit": "Pa",
-      "tex": "2.55\\times10^{4}",
+      "tex": "18000",
       "part": null,
       "symbol": "dp"
      }
     },
-    "chosen": "d",
+    "chosen": "c",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (Q)",
-      "message": "'mass to volume flow' (Q=mdot/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'continuity' (Q=pi*r1^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
-      "where": "steps[1] (dp)",
-      "message": "'supplied Poiseuille law' (dp=8*eta*L*Q/(pi*r^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (p1)",
+      "message": "'Poiseuille law' (p1=8*eta*L1*Q/(pi*r1^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (p2)",
+      "message": "'Poiseuille law' (p2=8*eta*L2*Q/(pi*r2^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (dp)",
+      "message": "'pressure drops in series' (dp=p1+p2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -17011,26 +16745,26 @@
   ],
   "item": {
    "variant": "D3.3",
-   "question": "A scale model car is tested in a wind tunnel using the same gas at the same density and viscosity as for the full-size car. Its characteristic length is one-fifth of the full-size length. Assume the onset of turbulence occurs at the same critical Reynolds number Re = ρvL/η. How must the model’s critical wind speed compare with the full-size critical speed?",
+   "question": "A liquid flows through a pipe of radius r with critical speed v. If the pipe radius is doubled and the liquid viscosity is tripled without changing its density, the new critical speed is",
    "options": [
-    "It must be one-fifth as large",
-    "It must be five times as large",
-    "It must be twenty-five times as large",
-    "It must be the same"
+    "3v/2",
+    "2v/3",
+    "v/6",
+    "6v"
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Hold Reynolds number fixed while changing only speed and characteristic length.",
-    "With identical gas properties, the product vL must remain constant.",
-    "The model speed must be five times the full-size speed."
+    "The critical speed is proportional to η/(ρr).",
+    "Viscosity contributes a factor 3 and radius contributes a factor 1/2.",
+    "The new critical speed is 3v/2."
    ],
    "distractors": {
-    "1": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
-    "3": "Reynolds number depends on length to the first power, not its square.",
-    "4": "Equal speeds cannot compensate for the shorter model length."
+    "2": "This reverses the ratio of the viscosity and radius changes.",
+    "3": "Viscosity increases the critical speed; it does not enter inversely.",
+    "4": "Doubling the radius lowers the critical speed instead of raising it."
    },
    "chunk_ids": [
     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
@@ -17038,40 +16772,32 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Wind tunnel similarity",
-    "ask": "Identify the correct conclusion about Wind tunnel similarity.",
-    "plan": "Hold Reynolds number fixed while changing only speed and characteristic length.",
+    "title": "Critical-speed scaling",
+    "ask": "Find the changed critical speed.",
+    "plan": "Compare critical speeds at the same limiting Reynolds number.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Use the critical Reynolds number",
       "lines": [
-       "Hold Reynolds number fixed while changing only speed and characteristic length."
+       "The critical speed is proportional to η/(ρr)."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Apply the changes",
       "lines": [
-       "With identical gas properties, the product vL must remain constant."
+       "Viscosity contributes a factor 3 and radius contributes a factor 1/2."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "Combine the factors",
       "lines": [
-       "The model speed must be five times the full-size speed."
+       "The new critical speed is 3v/2."
       ]
      }
     ],
-    "mistake": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
-    "remember": "Hold Reynolds number fixed while changing only speed and characteristic length."
+    "mistake": "Viscosity increases the critical speed; it does not enter inversely.",
+    "remember": "At fixed critical Reynolds number, speed scales as viscosity divided by density and pipe radius."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "At fixed density, viscosity and critical Reynolds number the critical speed is inversely proportional to characteristic length.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -18340,66 +18066,58 @@
   ],
   "item": {
    "variant": "E2.3",
-   "question": "A steel needle can remain at rest on a water surface although steel is denser than water. Which explanation is correct?",
+   "question": "A steel needle floats on clean water but sinks when a little detergent is added. The detergent mainly reduces the",
    "options": [
-    "The upward components of surface tension can supplement buoyancy",
-    "Its weight becomes zero at the water surface",
-    "Its average material density falls below water density",
-    "Water pressure acts only upward on the needle"
+    "density of water",
+    "viscosity of water",
+    "atmospheric pressure above water",
+    "surface tension of water"
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Balance all vertical forces, including the contact-line surface force.",
-    "Upward surface-tension components and buoyancy together can balance the needle’s weight.",
-    "The upward components of surface tension can supplement buoyancy."
+    "Surface tension at the contact line contributes an upward force supporting the dense needle.",
+    "Detergent lowers the surface tension and reduces this support.",
+    "The detergent mainly reduces the surface tension of water."
    ],
    "distractors": {
-    "2": "Gravity still acts on the needle; upward forces balance its weight.",
-    "3": "Resting at the surface does not change the needle material density.",
-    "4": "Liquid pressure acts normally on all wetted surfaces."
+    "1": "The small density change is not the main cause of the loss of surface support.",
+    "2": "Viscosity controls resistance to motion rather than the force holding a stationary needle up.",
+    "3": "Detergent does not reduce the atmospheric pressure acting above the water."
    },
    "chunk_ids": [
     "c2034e38-24b3-503f-a470-93cede38bbef"
    ],
    "plan": null,
    "solution": {
-    "title": "Dense object supported by surface tension",
-    "ask": "Identify the correct conclusion about dense object supported by surface tension.",
-    "plan": "Balance all vertical forces, including the contact-line surface force.",
+    "title": "Surface support of a steel needle",
+    "ask": "Identify the property whose reduction makes the needle sink.",
+    "plan": "Determine which water property provides additional upward support at the surface.",
     "steps": [
      {
-      "title": "Set up the physics",
+      "title": "Identify surface support",
       "lines": [
-       "Balance all vertical forces, including the contact-line surface force."
+       "Surface tension at the contact line contributes an upward force supporting the dense needle."
       ]
      },
      {
-      "title": "Apply the relation",
+      "title": "Add detergent",
       "lines": [
-       "Upward surface-tension components and buoyancy together can balance the needle’s weight."
+       "Detergent lowers the surface tension and reduces this support."
       ]
      },
      {
-      "title": "Result",
+      "title": "Conclude",
       "lines": [
-       "The upward components of surface tension can supplement buoyancy."
+       "The detergent mainly reduces the surface tension of water."
       ]
      }
     ],
-    "mistake": "Resting at the surface does not change the needle material density.",
-    "remember": "Upward surface-tension components and buoyancy together can balance the needle’s weight."
+    "mistake": "The small density change is not the main cause of the loss of surface support.",
+    "remember": "A dense needle can float because surface tension provides support in addition to buoyancy."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Surface tension’s upward components can add to buoyancy and support the needle.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -18684,27 +18402,26 @@
   ],
   "item": {
    "variant": "E3.2",
-   "question": "At equilibrium a liquid meets a flat solid in air. The solid–air, solid–liquid and liquid–air interfacial tensions are respectively 0.060 N m⁻¹, 0.035 N m⁻¹ and 0.050 N m⁻¹. What is the contact angle in radians, measured through the liquid?",
+   "question": "The solid–air, solid–liquid and liquid–air interfacial tensions are 0.080 N m⁻¹, 0.050 N m⁻¹ and 0.060 N m⁻¹, respectively. The equilibrium angle of contact is",
    "options": [
-    "1.05 rad",
-    "0.524 rad",
-    "2.09 rad",
-    "1.57 rad"
+    "30°",
+    "120°",
+    "90°",
+    "60°"
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Balance the interfacial tensions parallel to the solid surface.",
-    "Use Tsa = Tsl + Tla cos θ.",
-    "The resulting cosine is positive, so the angle measured through the liquid is acute.",
-    "The requested result is 1.05 rad."
+    "Tₛₐ − Tₛₗ = Tₗₐ cos θ.",
+    "Cos θ = 1/2.",
+    "The angle of contact is 60°."
    ],
    "distractors": {
-    "2": "Halving the inverse-cosine angle has no basis in the force balance.",
-    "3": "Reversing the solid–air and solid–liquid difference selects the supplementary angle.",
-    "4": "A right-angle assumption ignores the nonzero difference of solid interfacial tensions."
+    "1": "The tension difference gives cosine 1/2, not cosine √3/2.",
+    "2": "This reverses the sign of the solid interfacial-tension difference.",
+    "3": "A right angle would require equal solid–air and solid–liquid tensions."
    },
    "chunk_ids": [
     "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
@@ -18713,180 +18430,99 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-E3.2",
     "subject": "physics",
-    "question": "At equilibrium a liquid meets a flat solid in air. The solid–air, solid–liquid and liquid–air interfacial tensions are respectively 0.060 N m⁻¹, 0.035 N m⁻¹ and 0.050 N m⁻¹. What is the contact angle in radians, measured through the liquid?",
+    "question": "The solid–air, solid–liquid and liquid–air interfacial tensions are 0.080 N m⁻¹, 0.050 N m⁻¹ and 0.060 N m⁻¹, respectively. The equilibrium angle of contact is",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "Tsa",
       "symbol": "Tsa",
-      "value": "0.06",
+      "value": "0.080",
       "unit": "N m^-1",
       "role": "given",
-      "quote": "0.060 N m⁻¹"
+      "quote": "0.080 N m⁻¹"
      },
      {
       "id": "Tsl",
       "symbol": "Tsl",
-      "value": "0.035",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.035 N m⁻¹"
-     },
-     {
-      "id": "Tla",
-      "symbol": "Tla",
-      "value": "0.05",
+      "value": "0.050",
       "unit": "N m^-1",
       "role": "given",
       "quote": "0.050 N m⁻¹"
      },
      {
+      "id": "Tla",
+      "symbol": "Tla",
+      "value": "0.060",
+      "unit": "N m^-1",
+      "role": "given",
+      "quote": "0.060 N m⁻¹"
+     },
+     {
       "id": "theta",
       "symbol": "theta",
-      "unit": "rad",
+      "unit": "°",
       "role": "find",
-      "quote": "contact angle"
+      "quote": "angle of contact"
      }
     ],
     "steps": [
      {
       "find": "theta",
       "equation": "theta=acos((Tsa-Tsl)/Tla)",
-      "law": "Young contact angle balance"
+      "law": "Young equation"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "1.05",
-      "unit": "rad"
+      "value": "30",
+      "unit": "°"
      },
      {
       "label": "b",
-      "value": "0.524",
-      "unit": "rad"
+      "value": "120",
+      "unit": "°"
      },
      {
       "label": "c",
-      "value": "2.09",
-      "unit": "rad"
+      "value": "90",
+      "unit": "°"
      },
      {
       "label": "d",
-      "value": "1.57",
-      "unit": "rad"
+      "value": "60",
+      "unit": "°"
      }
     ],
     "answer_for_options": "theta"
    },
    "solution": {
-    "title": "Interfacial equilibrium",
-    "ask": "Find the contact angle through the liquid.",
-    "plan": "Balance the interfacial tensions parallel to the solid surface.",
+    "title": "Angle of contact from interfacial tensions",
+    "ask": "Find the equilibrium contact angle.",
+    "plan": "Balance the horizontal components of interfacial tension.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Use interfacial equilibrium",
       "lines": [
-       "Balance the interfacial tensions parallel to the solid surface."
+       "Tₛₐ − Tₛₗ = Tₗₐ cos θ."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Find the cosine",
       "lines": [
-       "Use Tsa = Tsl + Tla cos θ.",
-       "The resulting cosine is positive, so the angle measured through the liquid is acute."
+       "cos θ = 1/2."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "Identify the angle",
       "lines": [
-       "The requested result is 1.05 rad."
+       "The angle of contact is 60°."
       ]
      }
     ],
-    "mistake": "Reversing the solid–air and solid–liquid difference selects the supplementary angle.",
-    "remember": "Balance the interfacial tensions parallel to the solid surface."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-E3.2",
-    "subject": "physics",
-    "question": "At equilibrium a liquid meets a flat solid in air. The solid–air, solid–liquid and liquid–air interfacial tensions are respectively 0.060 N m⁻¹, 0.035 N m⁻¹ and 0.050 N m⁻¹. What is the contact angle in radians, measured through the liquid?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "Tsa",
-      "symbol": "Tsa",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.060",
-      "quote": "0.060 N m⁻¹"
-     },
-     {
-      "id": "Tsl",
-      "symbol": "Tsl",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.035",
-      "quote": "0.035 N m⁻¹"
-     },
-     {
-      "id": "Tla",
-      "symbol": "Tla",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.050",
-      "quote": "0.050 N m⁻¹"
-     },
-     {
-      "id": "theta",
-      "symbol": "theta",
-      "unit": "rad",
-      "role": "find",
-      "quote": "contact angle in radians"
-     }
-    ],
-    "steps": [
-     {
-      "find": "theta",
-      "equation": "theta = acos((Tsa-Tsl)/Tla)",
-      "law": "Young"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1.05",
-      "unit": "rad"
-     },
-     {
-      "label": "b",
-      "value": "0.524",
-      "unit": "rad"
-     },
-     {
-      "label": "c",
-      "value": "2.09",
-      "unit": "rad"
-     },
-     {
-      "label": "d",
-      "value": "1.57",
-      "unit": "rad"
-     }
-    ],
-    "answer_for_options": "theta"
-   },
-   "values": {
-    "theta": "1.05 rad"
+    "mistake": "The tension difference gives cosine 1/2, not cosine √3/2.",
+    "remember": "The sign of Tₛₐ − Tₛₗ determines whether the contact angle is acute or obtuse."
    }
   },
   "checks": {
@@ -18894,19 +18530,19 @@
    "solved": {
     "answers": {
      "theta": {
-      "value": 1.0471975511965979,
-      "unit": "rad",
-      "tex": "1.05",
+      "value": 60.00000000002525,
+      "unit": "°",
+      "tex": "60",
       "part": null,
       "symbol": "theta"
      }
     },
-    "chosen": "a",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (theta)",
-      "message": "'Young contact angle balance' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Young equation' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -19263,27 +18899,26 @@
   ],
   "item": {
    "variant": "F1.3",
-   "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+   "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
    "options": [
-    "2.01 × 10⁴ Pa",
-    "1.34 × 10⁵ Pa",
-    "1.00 × 10⁵ Pa",
-    "1.20 × 10⁵ Pa"
+    "1.00 × 10⁴ Pa",
+    "1.05 × 10⁵ Pa",
+    "1.10 × 10⁵ Pa",
+    "1.15 × 10⁵ Pa"
    ],
-   "answer": 4,
+   "answer": 3,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
-    "An air bubble in bulk water has one interface, unlike a soap film bubble.",
-    "Use P = Pa + ρgh + 2T/r.",
-    "The requested result is 1.20 × 10⁵ Pa."
+    "The water head is ρgh = 5000 Pa; the bubble excess pressure is 2T/r = 5000 Pa.",
+    "P = Pₐ + ρgh + 2T/r.",
+    "P = 1.10 × 10⁵ Pa."
    ],
    "distractors": {
-    "1": "Omitting atmospheric pressure gives only gauge pressure.",
-    "2": "Using a radius one hundred times too small exaggerates the curvature pressure.",
-    "3": "Omitting hydrostatic head treats a submerged bubble as one at the free surface."
+    "1": "This gives gauge pressure instead of absolute pressure.",
+    "2": "This omits either the hydrostatic head or the capillary excess pressure.",
+    "4": "This uses the two-interface soap-bubble formula 4T/r."
    },
    "chunk_ids": [
     "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
@@ -19293,32 +18928,40 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-F1.3",
     "subject": "physics",
-    "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
+    "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "r",
       "symbol": "r",
-      "value": "1",
+      "value": "0.020",
       "unit": "mm",
       "role": "given",
-      "quote": "1.0 mm"
+      "quote": "0.020 mm"
      },
      {
       "id": "h",
       "symbol": "h",
-      "value": "2",
-      "unit": "m",
+      "value": "50",
+      "unit": "cm",
       "role": "given",
-      "quote": "2.0 m"
+      "quote": "50 cm"
      },
      {
       "id": "Pa",
       "symbol": "Pa",
-      "value": "100",
-      "unit": "kPa",
+      "value": "1e5",
+      "unit": "Pa",
       "role": "given",
-      "quote": "100 kPa"
+      "quote": "10⁵ Pa"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "value": "0.050",
+      "unit": "N m^-1",
+      "role": "given",
+      "quote": "0.050 N m⁻¹"
      },
      {
       "id": "rho",
@@ -19329,213 +18972,90 @@
       "quote": "1000 kg m⁻³"
      },
      {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.072",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
       "id": "g",
       "symbol": "g",
       "value": "10",
       "unit": "m s^-2",
       "role": "given",
       "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "dp",
+      "symbol": "dp",
+      "unit": "Pa",
+      "role": "intermediate"
      },
      {
       "id": "P",
       "symbol": "P",
       "unit": "Pa",
       "role": "find",
-      "quote": "absolute air pressure"
+      "quote": "absolute pressure"
      }
     ],
     "steps": [
      {
+      "find": "dp",
+      "equation": "dp=2*T/r",
+      "law": "Laplace pressure"
+     },
+     {
       "find": "P",
-      "equation": "P=Pa+rho*g*h+2*T/r",
-      "law": "hydrostatic plus Laplace pressure"
+      "equation": "P=Pa+rho*g*h+dp",
+      "law": "hydrostatics"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "2.01e4",
+      "value": "1.00e4",
       "unit": "Pa"
      },
      {
       "label": "b",
-      "value": "1.34e5",
+      "value": "1.05e5",
       "unit": "Pa"
      },
      {
       "label": "c",
-      "value": "1.00e5",
+      "value": "1.10e5",
       "unit": "Pa"
      },
      {
       "label": "d",
-      "value": "1.20e5",
+      "value": "1.15e5",
       "unit": "Pa"
      }
     ],
     "answer_for_options": "P"
    },
    "solution": {
-    "title": "Bubble at a submerged tube",
-    "ask": "Find the bubble’s absolute internal pressure.",
-    "plan": "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
+    "title": "Pressure in a submerged air bubble",
+    "ask": "Find the absolute air pressure.",
+    "plan": "Add atmospheric pressure, water head and the pressure across one curved interface.",
     "steps": [
      {
-      "title": "Identify the physical model",
+      "title": "Calculate the two excess pressures",
       "lines": [
-       "Add atmospheric pressure, liquid head and the single-interface curvature jump."
+       "The water head is ρgh = 5000 Pa; the bubble excess pressure is 2T/r = 5000 Pa."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Add atmospheric pressure",
       "lines": [
-       "An air bubble in bulk water has one interface, unlike a soap film bubble.",
-       "Use P = Pa + ρgh + 2T/r."
+       "P = Pₐ + ρgh + 2T/r."
       ]
      },
      {
-      "title": "Conclude",
+      "title": "State the absolute pressure",
       "lines": [
-       "The requested result is 1.20 × 10⁵ Pa."
+       "P = 1.10 × 10⁵ Pa."
       ]
      }
     ],
-    "mistake": "Omitting atmospheric pressure gives only gauge pressure.",
-    "remember": "Add atmospheric pressure, liquid head and the single-interface curvature jump."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-F1.3",
-    "subject": "physics",
-    "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "mm",
-      "role": "given",
-      "value": "1.0",
-      "quote": "1.0 mm"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "given",
-      "value": "2.0",
-      "quote": "2.0 m"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "unit": "kPa",
-      "role": "given",
-      "value": "100",
-      "quote": "100 kPa"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "1000",
-      "quote": "1000 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.072",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "unit": "m s^-2",
-      "role": "given",
-      "value": "10",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "Pout",
-      "symbol": "Pout",
-      "unit": "Pa",
-      "role": "intermediate"
-     },
-     {
-      "id": "dP",
-      "symbol": "dP",
-      "unit": "Pa",
-      "role": "intermediate"
-     },
-     {
-      "id": "Pin",
-      "symbol": "Pin",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "absolute air pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Pout",
-      "equation": "Pout = Pa+rho*g*h",
-      "law": "hydrostatic pressure"
-     },
-     {
-      "find": "dP",
-      "equation": "dP = 2*T/r",
-      "law": "Laplace pressure"
-     },
-     {
-      "find": "Pin",
-      "equation": "Pin = Pout+dP"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "2.01e4",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "1.34e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "1.00e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "1.20e5",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "Pin"
-   },
-   "values": {
-    "Pin": "1.2\\times10^{5} Pa"
+    "mistake": "This omits either the hydrostatic head or the capillary excess pressure.",
+    "remember": "An air bubble in water has one interface, so its excess pressure is 2T/r."
    }
   },
   "checks": {
@@ -19543,19 +19063,19 @@
    "solved": {
     "answers": {
      "P": {
-      "value": 120144.0,
+      "value": 110000.0,
       "unit": "Pa",
-      "tex": "1.2\\times10^{5}",
+      "tex": "1.1\\times10^{5}",
       "part": null,
       "symbol": "P"
      }
     },
-    "chosen": "d",
+    "chosen": "c",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (P)",
-      "message": "'hydrostatic plus Laplace pressure' (P=Pa+rho*g*h+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (P)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -20987,27 +20507,28 @@
   ],
   "item": {
    "variant": "F3.3",
-   "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
+   "question": "A wide sealed water vessel feeds an open vertical capillary of radius 0.010 mm. Initially, the meniscus is at reservoir level and trapped air at atmospheric pressure 10⁵ Pa occupies the volume of a 1.0 m length of capillary. Find the equilibrium rise after isothermal air expansion. (T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
    "options": [
-    "0.00652 m",
-    "0.00163 m",
-    "0.0288 m",
-    "0.00326 m"
+    "(√26 + 5) m",
+    "(√26 − 5) m",
+    "1 m",
+    "1/9 m"
    ],
-   "answer": 4,
+   "answer": 2,
    "nature": "numerical",
    "difficulty": 5,
    "figure": null,
    "explanation": [
-    "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
-    "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
-    "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root.",
-    "The requested result is 0.00326 m."
+    "Let A be the tube area: V₀ = Aℓ and V = A(ℓ + h), with negligible level change in the wide vessel.",
+    "Meniscus pressure and hydrostatics give Pgas = Pₐ − 2T/r + ρgh.",
+    "Boyle’s law gives Pgas(ℓ + h) = Pₐℓ after cancelling A.",
+    "Using metres, (9 + h)(1 + h) = 10, hence h² + 10h − 1 = 0.",
+    "The positive root is h = (√26 − 5) m."
    ],
    "distractors": {
-    "1": "Doubling the positive root fails the coupled pressure–volume balance.",
-    "2": "Halving the positive root fails the coupled pressure–volume balance.",
-    "3": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion."
+    "1": "This changes the sign of the unphysical negative root rather than selecting the positive root.",
+    "3": "This is the ordinary capillary rise obtained by ignoring the air-pressure decrease.",
+    "4": "This neglects the hydrostatic head of the raised column."
    },
    "chunk_ids": [
     "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
@@ -21017,203 +20538,60 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-F3.3",
     "subject": "physics",
-    "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
+    "question": "A wide sealed water vessel feeds an open vertical capillary of radius 0.010 mm. Initially, the meniscus is at reservoir level and trapped air at atmospheric pressure 10⁵ Pa occupies the volume of a 1.0 m length of capillary. Find the equilibrium rise after isothermal air expansion. (T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "V0",
-      "symbol": "V0",
-      "value": "1",
-      "unit": "cm^3",
+      "id": "r",
+      "symbol": "r",
+      "value": "0.010",
+      "unit": "mm",
       "role": "given",
-      "quote": "1.0 cm³"
+      "quote": "0.010 mm"
      },
      {
       "id": "Pa",
       "symbol": "Pa",
-      "value": "100",
-      "unit": "kPa",
+      "value": "1e5",
+      "unit": "Pa",
       "role": "given",
-      "quote": "100 kPa"
+      "quote": "10⁵ Pa"
      },
      {
-      "id": "r",
-      "symbol": "r",
-      "value": "0.5",
-      "unit": "mm",
-      "role": "given",
-      "quote": "0.50 mm"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.072",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "1000",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "1000 kg m⁻³"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "value": "10",
-      "unit": "m s^-2",
-      "role": "given",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "find",
-      "quote": "final positive rise h"
-     }
-    ],
-    "steps": [
-     {
-      "find": "h",
-      "equation": "(Pa-2*T/r+rho*g*h)*(V0+pi*r^2*h)=Pa*V0",
-      "law": "Boyle law with capillary hydrostatics"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.00652",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.00163",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.0288",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "0.00326",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "h"
-   },
-   "solution": {
-    "title": "Finite enclosed gas feedback",
-    "ask": "Find the rise including reservoir-gas feedback.",
-    "plan": "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Couple the gas expansion to the hydrostatic and capillary pressure balance."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
-       "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 0.00326 m."
-      ]
-     }
-    ],
-    "mistake": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",
-    "remember": "Couple the gas expansion to the hydrostatic and capillary pressure balance."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-F3.3",
-    "subject": "physics",
-    "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "V0",
-      "symbol": "V0",
-      "unit": "cm^3",
-      "role": "given",
+      "id": "ell",
+      "symbol": "ell",
       "value": "1.0",
-      "quote": "1.0 cm³"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "unit": "kPa",
+      "unit": "m",
       "role": "given",
-      "value": "100",
-      "quote": "100 kPa"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.50",
-      "quote": "0.50 mm"
+      "quote": "1.0 m"
      },
      {
       "id": "T",
       "symbol": "T",
+      "value": "0.050",
       "unit": "N m^-1",
       "role": "given",
-      "value": "0.072",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "theta",
-      "symbol": "theta",
-      "unit": "rad",
-      "role": "given",
-      "value": "0",
-      "quote": "contact angle is zero"
+      "quote": "T = 0.050 N m⁻¹"
      },
      {
       "id": "rho",
       "symbol": "rho",
+      "value": "1000",
       "unit": "kg m^-3",
       "role": "given",
-      "value": "1000",
-      "quote": "1000 kg m⁻³"
+      "quote": "ρ = 1000 kg m⁻³"
      },
      {
       "id": "g",
       "symbol": "g",
+      "value": "10",
       "unit": "m s^-2",
       "role": "given",
-      "value": "10",
       "quote": "g = 10 m s⁻²"
      },
      {
-      "id": "A",
-      "symbol": "A",
-      "unit": "m^2",
-      "role": "intermediate"
-     },
-     {
-      "id": "Pc",
-      "symbol": "Pc",
+      "id": "cap",
+      "symbol": "cap",
       "unit": "Pa",
       "role": "intermediate"
      },
@@ -21222,53 +20600,82 @@
       "symbol": "h",
       "unit": "m",
       "role": "find",
-      "quote": "final positive rise h"
+      "quote": "equilibrium rise"
      }
     ],
     "steps": [
      {
-      "find": "A",
-      "equation": "A = pi*r^2",
-      "law": "area of circle"
-     },
-     {
-      "find": "Pc",
-      "equation": "Pc = 2*T*cos(theta)/r",
+      "find": "cap",
+      "equation": "cap=2*T/r",
       "law": "Laplace pressure"
      },
      {
       "find": "h",
-      "equation": "Pa*V0/(V0+A*h) + Pc = Pa+rho*g*h",
-      "law": "Boyle and hydrostatic equilibrium"
+      "equation": "(Pa-cap+rho*g*h)*(ell+h)=Pa*ell",
+      "law": "Boyle law and hydrostatic equilibrium",
+      "root": "larger"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "0.00652",
+      "value": "sqrt(26)+5",
       "unit": "m"
      },
      {
       "label": "b",
-      "value": "0.00163",
+      "value": "sqrt(26)-5",
       "unit": "m"
      },
      {
       "label": "c",
-      "value": "0.0288",
+      "value": "1",
       "unit": "m"
      },
      {
       "label": "d",
-      "value": "0.00326",
+      "value": "1/9",
       "unit": "m"
      }
     ],
     "answer_for_options": "h"
    },
-   "values": {
-    "h": "0.00326 m"
+   "solution": {
+    "title": "Capillary rise with a finite air pocket",
+    "ask": "Find the rise allowing for trapped-air expansion.",
+    "plan": "Express the gas volume change using the tube area, then combine Boyle’s law with capillary hydrostatics.",
+    "steps": [
+     {
+      "title": "Relate pressure and volume",
+      "lines": [
+       "Let A be the capillary area. Initially V₀ = Aℓ; after a rise h, V = A(ℓ + h).",
+       "The wide reservoir has negligible level change."
+      ]
+     },
+     {
+      "title": "Use the meniscus pressure",
+      "lines": [
+       "For zero contact angle, the water pressure just below the meniscus is Pₐ − 2T/r.",
+       "Thus the reservoir air pressure is Pgas = Pₐ − 2T/r + ρgh."
+      ]
+     },
+     {
+      "title": "Apply Boyle’s law",
+      "lines": [
+       "Pgas(ℓ + h) = Pₐℓ; the common area cancels.",
+       "Using metres, (9 + h)(1 + h) = 10, hence h² + 10h − 1 = 0."
+      ]
+     },
+     {
+      "title": "Select the physical root",
+      "lines": [
+       "The positive root gives h = (√26 − 5) m."
+      ]
+     }
+    ],
+    "mistake": "This is the ordinary capillary rise obtained by ignoring the air-pressure decrease.",
+    "remember": "Capillary filling expands the sealed gas, so Boyle’s law must be solved together with hydrostatic balance."
    }
   },
   "checks": {
@@ -21276,19 +20683,19 @@
    "solved": {
     "answers": {
      "h": {
-      "value": 0.0032601598417009107,
+      "value": 0.09901951359278482,
       "unit": "m",
-      "tex": "0.00326",
+      "tex": "0.099",
       "part": null,
       "symbol": "h"
      }
     },
-    "chosen": "d",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'Boyle law with capillary hydrostatics' ((Pa-2*T/r+rho*g*h)*(V0+pi*r^2*h)=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (h)",
+      "message": "'Boyle law and hydrostatic equilibrium' ((Pa-cap+rho*g*h)*(ell+h)=Pa*ell) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -21648,27 +21055,26 @@
   ],
   "item": {
    "variant": "A1.3",
-   "question": "An exhibition platform bears on 4 circular feet, each of radius 2.4 cm. Its total downward normal load is 640 N, shared equally among the feet. Find the average pressure over all the contacts.",
+   "question": "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)",
    "options": [
-    "88400 Pa",
-    "3.54 × 10⁵ Pa",
-    "22100 Pa",
-    "2120 Pa"
+    "24000 Pa",
+    "72000 Pa",
+    "18000 Pa",
+    "1200 Pa"
    ],
    "answer": 1,
    "nature": "numerical",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Each foot has area πr²; the load is spread over nπr².",
-    "Use p = F/(nπr²) with the radius in metres.",
-    "Area = 0.00724 m²",
-    "88400 Pa"
+    "W = ρπR²tg; the light legs add negligible weight.",
+    "P = W/(3πr²) = (ρtg/3)(R/r)².",
+    "Using R/r = 20 gives p = 24000 Pa."
    ],
    "distractors": {
-    "2": "Multiplying the total load by the number of feet counts the load repeatedly.",
-    "3": "Using twice the stated radius as the contact radius quadruples the assumed area.",
-    "4": "Using circumference or a length instead of contact area loses one power of radius."
+    "2": "This uses the area of only one leg.",
+    "3": "This distributes the load over four leg ends instead of three.",
+    "4": "This uses a linear radius ratio instead of the area ratio."
    },
    "chunk_ids": [
     "59a78e51-00a0-59a2-be36-c455655da9ce"
@@ -21677,149 +21083,62 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-A1.3-s2",
     "subject": "physics",
-    "question": "An exhibition platform bears on 4 circular feet, each of radius 2.4 cm. Its total downward normal load is 640 N, shared equally among the feet. Find the average pressure over all the contacts.",
+    "question": "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)",
     "unit_mode": "si",
     "quantities": [
      {
+      "id": "R",
+      "symbol": "R",
+      "value": "20",
+      "unit": "cm",
+      "role": "given",
+      "quote": "20 cm"
+     },
+     {
+      "id": "t",
+      "symbol": "t",
+      "value": "3.0",
+      "unit": "cm",
+      "role": "given",
+      "quote": "3.0 cm"
+     },
+     {
       "id": "n",
       "symbol": "n",
-      "role": "given",
-      "value": "4",
+      "value": "3",
       "unit": "",
-      "quote": "4 circular feet"
+      "role": "given",
+      "quote": "three light legs"
      },
      {
       "id": "r",
       "symbol": "r",
-      "role": "given",
-      "value": "2.4",
-      "unit": "cm",
-      "quote": "2.4 cm"
-     },
-     {
-      "id": "F",
-      "symbol": "F",
-      "role": "given",
-      "value": "640",
-      "unit": "N",
-      "quote": "640 N"
-     },
-     {
-      "id": "area",
-      "symbol": "area",
-      "role": "intermediate",
-      "unit": "m^2"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "role": "find",
-      "unit": "Pa",
-      "quote": "average pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "area",
-      "equation": "area=n*pi*r^2",
-      "law": "area of circle"
-     },
-     {
-      "find": "p",
-      "equation": "p=F/area",
-      "law": "pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "88400",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "354000",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "22100",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "2120",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "p"
-   },
-   "solution": {
-    "title": "Pressure and area",
-    "ask": "Find the mean pressure on the combined foot contacts.",
-    "plan": "Add the circular contact areas and divide the total normal load by their sum.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Add the circular contact areas and divide the total normal load by their sum."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Each foot has area πr²; the load is spread over nπr².",
-       "Use p = F/(nπr²) with the radius in metres.",
-       "area = 0.00724 m²"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "88400 Pa"
-      ]
-     }
-    ],
-    "mistake": "Using twice the stated radius as the contact radius quadruples the assumed area.",
-    "remember": "Add the circular contact areas and divide the total normal load by their sum."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-A1.3-s2",
-    "subject": "physics",
-    "question": "An exhibition platform bears on 4 circular feet, each of radius 2.4 cm. Its total downward normal load is 640 N, shared equally among the feet. Find the average pressure over all the contacts.",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "n",
-      "symbol": "n",
-      "unit": "",
-      "role": "given",
-      "value": "4",
-      "quote": "4 circular feet"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
+      "value": "1.0",
       "unit": "cm",
       "role": "given",
-      "value": "2.4",
-      "quote": "2.4 cm"
+      "quote": "1.0 cm"
      },
      {
-      "id": "F",
-      "symbol": "F",
-      "unit": "N",
+      "id": "rho",
+      "symbol": "rho",
+      "value": "600",
+      "unit": "kg m^-3",
       "role": "given",
-      "value": "640",
-      "quote": "640 N"
+      "quote": "600 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "N",
+      "role": "intermediate"
      },
      {
       "id": "A",
@@ -21828,22 +21147,27 @@
       "role": "intermediate"
      },
      {
-      "id": "P",
-      "symbol": "P",
+      "id": "p",
+      "symbol": "p",
       "unit": "Pa",
       "role": "find",
-      "quote": "average pressure over all the contacts"
+      "quote": "average pressure"
      }
     ],
     "steps": [
      {
+      "find": "W",
+      "equation": "W=rho*pi*R^2*t*g",
+      "law": "weight"
+     },
+     {
       "find": "A",
-      "equation": "A = n*pi*r^2",
+      "equation": "A=n*pi*r^2",
       "law": "area of circle"
      },
      {
-      "find": "P",
-      "equation": "F = P*A",
+      "find": "p",
+      "equation": "p=W/A",
       "law": "pressure"
      }
     ],
@@ -21851,29 +21175,53 @@
     "options": [
      {
       "label": "a",
-      "value": "88400",
+      "value": "24000",
       "unit": "Pa"
      },
      {
       "label": "b",
-      "value": "3.54 × 10⁵",
+      "value": "72000",
       "unit": "Pa"
      },
      {
       "label": "c",
-      "value": "22100",
+      "value": "18000",
       "unit": "Pa"
      },
      {
       "label": "d",
-      "value": "2120",
+      "value": "1200",
       "unit": "Pa"
      }
     ],
-    "answer_for_options": "P"
+    "answer_for_options": "p"
    },
-   "values": {
-    "P": "8.84\\times10^{4} Pa"
+   "solution": {
+    "title": "Pressure beneath a circular seat",
+    "ask": "Find the pressure over the three leg ends.",
+    "plan": "Find the seat’s weight and divide by the total area of the leg ends.",
+    "steps": [
+     {
+      "title": "Calculate the load",
+      "lines": [
+       "W = ρπR²tg; the light legs add negligible weight."
+      ]
+     },
+     {
+      "title": "Use the contact area",
+      "lines": [
+       "p = W/(3πr²) = (ρtg/3)(R/r)²."
+      ]
+     },
+     {
+      "title": "Evaluate",
+      "lines": [
+       "Using R/r = 20 gives p = 24000 Pa."
+      ]
+     }
+    ],
+    "mistake": "This uses the area of only one leg.",
+    "remember": "Circular contact areas depend on the square of the radius."
    }
   },
   "checks": {
@@ -21881,9 +21229,9 @@
    "solved": {
     "answers": {
      "p": {
-      "value": 88419.41282883074,
+      "value": 24000.0,
       "unit": "Pa",
-      "tex": "8.84\\times10^{4}",
+      "tex": "24000",
       "part": null,
       "symbol": "p"
      }
@@ -21892,8 +21240,13 @@
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (area)",
-      "message": "'area of circle' (area=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (W)",
+      "message": "'weight' (W=rho*pi*R^2*t*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (A)",
+      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -23249,27 +22602,27 @@
   ],
   "item": {
    "variant": "A3.3",
-   "question": "An open U-gauge of uniform bore contains mercury of density 13600 kg m⁻³. Initially its two interfaces are level beneath 15 cm of brine (1200 kg m⁻³) on the left and 20 cm of oil (900 kg m⁻³) on the right. Further additions occupy lengths 5.0 cm of brine and 12 cm of oil in their respective arms. The added liquids stay in their own arms. What final vertical separation develops between the mercury interfaces?",
+   "question": "A uniform U-tube of area 2.0 cm² contains mercury beneath water and oil columns of heights 13.6 cm and 17 cm. Water (40.8 cm³) and oil (17 cm³) are added to their respective arms. Find the final mercury-level difference. (Relative densities: mercury 13.6, oil 0.80.)",
    "options": [
-    "0.0124 m",
-    "0.00353 m",
-    "0.00794 m",
-    "0.00378 m"
+    "1.5 cm",
+    "0.50 cm",
+    "2.0 cm",
+    "1.0 cm"
    ],
-   "answer": 2,
+   "answer": 4,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "In a uniform arm, translating a liquid column moves both its boundaries without changing its thickness.",
-    "The final brine and oil heights are their initial heights plus the added lengths.",
-    "The excess right-hand head is balanced by ρHg g d.",
-    "0.00353 m"
+    "The added heights are 20.4 cm of water and 8.5 cm of oil.",
+    "Final column heights are 34.0 cm and 25.5 cm.",
+    "Expressed in centimetres of water, 13.6d = 34.0 − 0.80 × 25.5.",
+    "The mercury-level difference is 1.0 cm."
    ],
    "distractors": {
-    "1": "The competing overlying heads must be subtracted, not added.",
-    "3": "Including the oil addition but forgetting the brine addition overstates the imbalance.",
-    "4": "The stated added lengths determine the final column heights; subtracting oil density invents an extra change of column thickness."
+    "1": "This includes the water addition while omitting the oil addition.",
+    "2": "This gives the movement of one mercury surface, half the separation in a uniform U-tube.",
+    "3": "This doubles the level separation as if it were the displacement of one surface."
    },
    "chunk_ids": [
     "ba984c58-c01c-54b1-8a61-9f592890b891",
@@ -23279,215 +22632,99 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-A3.3-s2",
     "subject": "physics",
-    "question": "An open U-gauge of uniform bore contains mercury of density 13600 kg m⁻³. Initially its two interfaces are level beneath 15 cm of brine (1200 kg m⁻³) on the left and 20 cm of oil (900 kg m⁻³) on the right. Further additions occupy lengths 5.0 cm of brine and 12 cm of oil in their respective arms. The added liquids stay in their own arms. What final vertical separation develops between the mercury interfaces?",
+    "question": "A uniform U-tube of area 2.0 cm² contains mercury beneath water and oil columns of heights 13.6 cm and 17 cm. Water (40.8 cm³) and oil (17 cm³) are added to their respective arms. Find the final mercury-level difference. (Relative densities: mercury 13.6, oil 0.80.)",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "rm",
-      "symbol": "rm",
+      "id": "A",
+      "symbol": "A",
+      "value": "2.0",
+      "unit": "cm^2",
       "role": "given",
-      "value": "13600",
-      "unit": "kg m^-3",
-      "quote": "13600 kg m⁻³"
+      "quote": "2.0 cm²"
      },
      {
-      "id": "rb",
-      "symbol": "rb",
-      "role": "given",
-      "value": "1200",
-      "unit": "kg m^-3",
-      "quote": "1200 kg m⁻³"
-     },
-     {
-      "id": "ro",
-      "symbol": "ro",
-      "role": "given",
-      "value": "900",
-      "unit": "kg m^-3",
-      "quote": "900 kg m⁻³"
-     },
-     {
-      "id": "hb",
-      "symbol": "hb",
-      "role": "given",
-      "value": "15",
+      "id": "hw",
+      "symbol": "hw",
+      "value": "13.6",
       "unit": "cm",
-      "quote": "15 cm"
+      "role": "given",
+      "quote": "13.6 cm"
      },
      {
       "id": "ho",
       "symbol": "ho",
-      "role": "given",
-      "value": "20",
+      "value": "17",
       "unit": "cm",
-      "quote": "20 cm"
+      "role": "given",
+      "quote": "17 cm"
      },
      {
-      "id": "ab",
-      "symbol": "ab",
+      "id": "Vw",
+      "symbol": "Vw",
+      "value": "40.8",
+      "unit": "cm^3",
       "role": "given",
-      "value": "5.0",
-      "unit": "cm",
-      "quote": "5.0 cm"
+      "quote": "40.8 cm³"
      },
      {
-      "id": "ao",
-      "symbol": "ao",
+      "id": "Vo",
+      "symbol": "Vo",
+      "value": "17",
+      "unit": "cm^3",
       "role": "given",
-      "value": "12",
-      "unit": "cm",
-      "quote": "12 cm"
+      "quote": "17 cm³"
+     },
+     {
+      "id": "sm",
+      "symbol": "sm",
+      "value": "13.6",
+      "unit": "",
+      "role": "given",
+      "quote": "mercury 13.6"
+     },
+     {
+      "id": "so",
+      "symbol": "so",
+      "value": "0.80",
+      "unit": "",
+      "role": "given",
+      "quote": "oil 0.80"
+     },
+     {
+      "id": "Hw",
+      "symbol": "Hw",
+      "unit": "m",
+      "role": "intermediate"
+     },
+     {
+      "id": "Ho",
+      "symbol": "Ho",
+      "unit": "m",
+      "role": "intermediate"
      },
      {
       "id": "d",
       "symbol": "d",
+      "unit": "cm",
       "role": "find",
-      "unit": "m",
-      "quote": "final vertical separation"
+      "quote": "final mercury-level difference"
      }
     ],
     "steps": [
+     {
+      "find": "Hw",
+      "equation": "Hw=hw+Vw/A",
+      "law": "volume conservation"
+     },
+     {
+      "find": "Ho",
+      "equation": "Ho=ho+Vo/A",
+      "law": "volume conservation"
+     },
      {
       "find": "d",
-      "equation": "rm*d=ro*(ho+ao)-rb*(hb+ab)",
-      "law": "hydrostatics"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.0124",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.00353",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.00794",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "0.00378",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "d"
-   },
-   "solution": {
-    "title": "Changed U-tube levels",
-    "ask": "Find the final mercury-interface separation.",
-    "plan": "Update both overlying column heights, then balance their pressure difference through the mercury.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Update both overlying column heights, then balance their pressure difference through the mercury."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "In a uniform arm, translating a liquid column moves both its boundaries without changing its thickness.",
-       "The final brine and oil heights are their initial heights plus the added lengths.",
-       "The excess right-hand head is balanced by ρHg g d."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "0.00353 m"
-      ]
-     }
-    ],
-    "mistake": "The competing overlying heads must be subtracted, not added.",
-    "remember": "Update both overlying column heights, then balance their pressure difference through the mercury."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-A3.3-s2",
-    "subject": "physics",
-    "question": "An open U-gauge of uniform bore contains mercury of density 13600 kg m⁻³. Initially its two interfaces are level beneath 15 cm of brine (1200 kg m⁻³) on the left and 20 cm of oil (900 kg m⁻³) on the right. Further additions occupy lengths 5.0 cm of brine and 12 cm of oil in their respective arms. The added liquids stay in their own arms. What final vertical separation develops between the mercury interfaces?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rh",
-      "symbol": "rh",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "13600",
-      "quote": "13600 kg m⁻³"
-     },
-     {
-      "id": "hb",
-      "symbol": "hb",
-      "unit": "cm",
-      "role": "given",
-      "value": "15",
-      "quote": "15 cm"
-     },
-     {
-      "id": "rb",
-      "symbol": "rb",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "1200",
-      "quote": "1200 kg m⁻³"
-     },
-     {
-      "id": "ho",
-      "symbol": "ho",
-      "unit": "cm",
-      "role": "given",
-      "value": "20",
-      "quote": "20 cm"
-     },
-     {
-      "id": "ro",
-      "symbol": "ro",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "900",
-      "quote": "900 kg m⁻³"
-     },
-     {
-      "id": "db",
-      "symbol": "db",
-      "unit": "cm",
-      "role": "given",
-      "value": "5.0",
-      "quote": "5.0 cm"
-     },
-     {
-      "id": "do",
-      "symbol": "do",
-      "unit": "cm",
-      "role": "given",
-      "value": "12",
-      "quote": "12 cm"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "find",
-      "quote": "final vertical separation"
-     }
-    ],
-    "steps": [
-     {
-      "find": "h",
-      "equation": "rb*(hb+db) + rh*h = ro*(ho+do)",
+      "equation": "sm*d=Hw-so*Ho",
       "law": "hydrostatic balance"
      }
     ],
@@ -23495,29 +22732,54 @@
     "options": [
      {
       "label": "a",
-      "value": "0.0124",
-      "unit": "m"
+      "value": "1.5",
+      "unit": "cm"
      },
      {
       "label": "b",
-      "value": "0.00353",
-      "unit": "m"
+      "value": "0.50",
+      "unit": "cm"
      },
      {
       "label": "c",
-      "value": "0.00794",
-      "unit": "m"
+      "value": "2.0",
+      "unit": "cm"
      },
      {
       "label": "d",
-      "value": "0.00378",
-      "unit": "m"
+      "value": "1.0",
+      "unit": "cm"
      }
     ],
-    "answer_for_options": "h"
+    "answer_for_options": "d"
    },
-   "values": {
-    "h": "0.00353 m"
+   "solution": {
+    "title": "U-tube after adding two liquids",
+    "ask": "Find the final separation of the mercury levels.",
+    "plan": "Convert added volumes to column heights and balance pressures across mercury.",
+    "steps": [
+     {
+      "title": "Update the columns",
+      "lines": [
+       "The added heights are 20.4 cm of water and 8.5 cm of oil.",
+       "Final column heights are 34.0 cm and 25.5 cm."
+      ]
+     },
+     {
+      "title": "Balance the pressure heads",
+      "lines": [
+       "Expressed in centimetres of water, 13.6d = 34.0 − 0.80 × 25.5."
+      ]
+     },
+     {
+      "title": "Find the separation",
+      "lines": [
+       "The mercury-level difference is 1.0 cm."
+      ]
+     }
+    ],
+    "mistake": "This gives the movement of one mercury surface, half the separation in a uniform U-tube.",
+    "remember": "Adding liquid changes its column height by volume divided by the tube area."
    }
   },
   "checks": {
@@ -23525,19 +22787,29 @@
    "solved": {
     "answers": {
      "d": {
-      "value": 0.0035294117647058825,
-      "unit": "m",
-      "tex": "0.00353",
+      "value": 1.0,
+      "unit": "cm",
+      "tex": "1",
       "part": null,
       "symbol": "d"
      }
     },
-    "chosen": "b",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (d)",
-      "message": "'hydrostatics' (rm*d=ro*(ho+ao)-rb*(hb+ab)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (Hw)",
+      "message": "'volume conservation' (Hw=hw+Vw/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Ho)",
+      "message": "'volume conservation' (Ho=ho+Vo/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (d)",
+      "message": "'hydrostatic balance' (sm*d=Hw-so*Ho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -23559,67 +22831,58 @@
   ],
   "item": {
    "variant": "A3.4",
-   "question": "A student replaces the mercury density in a barometer calculation by the air density measured near the ground and calls the resulting height the top of the atmosphere. Which objection addresses the physical assumption behind this calculation?",
+   "question": "Two equal vertical intervals in an isothermal atmosphere have pressure drops ΔP₁ near sea level and ΔP₂ at a greater altitude. With constant g, which comparison and explanation are correct?",
    "options": [
-    "A gas must have the same density everywhere if its temperature is uniform",
-    "Hydrostatic equilibrium cannot be applied to a gas",
-    "The near-ground density cannot represent the entire column because air is appreciably compressible",
-    "Atmospheric pressure has no relation to the weight of air"
+    "ΔP₁ = ΔP₂; the temperature is the same",
+    "ΔP₁ > ΔP₂; the lower air is denser",
+    "ΔP₁ < ΔP₂; the upper air is less dense",
+    "ΔP₁ = ΔP₂; g is the same"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Air pressure changes strongly through the atmosphere, and so does its density.",
-    "Liquid barometry succeeds with nearly fixed liquid density, but a single ground-level air density cannot represent the whole atmosphere.",
-    "The near-ground density cannot represent the entire column because air is appreciably compressible"
+    "In an isothermal atmosphere, density decreases as pressure decreases with height.",
+    "The lower interval contains more air mass per unit area.",
+    "Hydrostatic balance therefore gives ΔP₁ > ΔP₂; the lower air is denser."
    ],
    "distractors": {
-    "1": "Even at fixed temperature, gas density changes with pressure.",
-    "2": "Hydrostatic equilibrium applies to a stationary gas as well as a liquid.",
-    "4": "Atmospheric pressure is supported by the weight of overlying air."
+    "1": "Equal temperature does not make the density constant in a gas under different pressures.",
+    "3": "Less dense upper air gives a smaller pressure drop.",
+    "4": "Equal g alone does not give equal pressure gradients; density also matters."
    },
    "chunk_ids": [
     "ba984c58-c01c-54b1-8a61-9f592890b891"
    ],
    "plan": null,
    "solution": {
-    "title": "Atmospheric density model",
-    "ask": "Identify the failed assumption in the atmospheric-height estimate.",
-    "plan": "Check whether the density can reasonably be treated as constant over the entire column.",
+    "title": "Pressure drops in atmospheric layers",
+    "ask": "Compare pressure drops across equal-height atmospheric layers.",
+    "plan": "Relate each pressure drop to the weight per unit area of its air layer.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Relate density to height",
       "lines": [
-       "Check whether the density can reasonably be treated as constant over the entire column."
+       "In an isothermal atmosphere, density decreases as pressure decreases with height."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Compare layer weights",
       "lines": [
-       "Air pressure changes strongly through the atmosphere, and so does its density.",
-       "Liquid barometry succeeds with nearly fixed liquid density, but a single ground-level air density cannot represent the whole atmosphere."
+       "The lower interval contains more air mass per unit area."
       ]
      },
      {
-      "title": "Result",
+      "title": "Compare pressure changes",
       "lines": [
-       "The near-ground density cannot represent the entire column because air is appreciably compressible"
+       "Hydrostatic balance therefore gives ΔP₁ > ΔP₂; the lower air is denser."
       ]
      }
     ],
-    "mistake": "Hydrostatic equilibrium applies to a stationary gas as well as a liquid.",
-    "remember": "Check whether the density can reasonably be treated as constant over the entire column."
+    "mistake": "Equal temperature does not make the density constant in a gas under different pressures.",
+    "remember": "Constant-density barometry cannot describe an entire compressible atmosphere."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "Air density varies appreciably with height because air is compressible, so the near-ground value cannot represent the entire atmosphere.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -24499,67 +23762,58 @@
   ],
   "item": {
    "variant": "B2.1",
-   "question": "A dye trace in a steady liquid flow curves smoothly around an obstacle. At a marked point where the speed is nonzero, which statement correctly describes the local fluid velocity?",
+   "question": "A liquid particle follows a curved streamline in steady flow. Its velocity and the normal component of its acceleration are directed, respectively,",
    "options": [
-    "It can point along either of two crossing tangents at that instant",
-    "It points along the chord joining the ends of the whole trace",
-    "It points along the tangent to the trace, and a distinct streamline cannot cross there with a different tangent",
-    "It points toward the centre of curvature of the trace"
+    "along the tangent and towards the centre of curvature",
+    "along the normal and along the tangent",
+    "towards the centre of curvature and opposite the tangent",
+    "along the tangent and away from the centre of curvature"
    ],
-   "answer": 3,
+   "answer": 1,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "A streamline’s tangent gives the velocity direction at that location.",
-    "One nonzero velocity cannot have two different directions at a single point.",
-    "It points along the tangent to the trace, and a distinct streamline cannot cross there with a different tangent"
+    "In steady flow the particle follows a streamline, so its velocity is tangential.",
+    "Changing velocity direction requires inward normal acceleration v²/R.",
+    "Velocity is along the tangent; normal acceleration is towards the centre of curvature."
    ],
    "distractors": {
-    "1": "A single-valued velocity rules out two crossing streamlines at a nonzero-speed point.",
-    "2": "A global chord does not give the local tangent direction.",
-    "4": "The direction toward the centre of curvature describes normal acceleration, not velocity."
+    "2": "Velocity follows the streamline tangent, not its normal.",
+    "3": "The centre-of-curvature direction belongs to normal acceleration, not velocity.",
+    "4": "The normal acceleration responsible for turning is inward."
    },
    "chunk_ids": [
     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
    ],
    "plan": null,
    "solution": {
-    "title": "Streamline interpretation",
-    "ask": "Identify the velocity direction at a point on the dye trace.",
-    "plan": "Use the local tangent definition of a streamline and the uniqueness of velocity.",
+    "title": "Motion along a curved streamline",
+    "ask": "Identify the velocity and normal-acceleration directions.",
+    "plan": "Apply the geometry of motion along the particle’s streamline.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Locate the velocity",
       "lines": [
-       "Use the local tangent definition of a streamline and the uniqueness of velocity."
+       "In steady flow the particle follows a streamline, so its velocity is tangential."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Locate normal acceleration",
       "lines": [
-       "A streamline’s tangent gives the velocity direction at that location.",
-       "One nonzero velocity cannot have two different directions at a single point."
+       "Changing velocity direction requires inward normal acceleration v²/R."
       ]
      },
      {
-      "title": "Result",
+      "title": "State the directions",
       "lines": [
-       "It points along the tangent to the trace, and a distinct streamline cannot cross there with a different tangent"
+       "Velocity is along the tangent; normal acceleration is towards the centre of curvature."
       ]
      }
     ],
-    "mistake": "The direction toward the centre of curvature describes normal acceleration, not velocity.",
-    "remember": "Use the local tangent definition of a streamline and the uniqueness of velocity."
+    "mistake": "Velocity follows the streamline tangent, not its normal.",
+    "remember": "Velocity is tangential even when acceleration has a normal component."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "Velocity is tangent to the streamline, and a unique nonzero velocity at a point excludes crossing streamlines with different tangents.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -25259,69 +24513,58 @@
   ],
   "item": {
    "variant": "B3.2",
-   "question": "Assertion (A): In a Bernoulli calculation between two stations, one may use an inlet pressure relative to 100 kPa and an outlet pressure relative to 95 kPa without any correction. Reason (R): Changing pressure from absolute to gauge form subtracts the chosen reference pressure.",
+   "question": "Assertion (A): In calculating efflux speed from an open tank, the pressures at the free surface and the outlet may both be taken as zero. Reason (R): A common atmospheric pressure cancels from Bernoulli’s equation.",
    "options": [
     "Both A and R are true and R is the correct explanation of A",
     "Both A and R are true but R is not the correct explanation of A",
     "A is true but R is false",
     "A is false but R is true"
    ],
-   "answer": 4,
+   "answer": 1,
    "nature": "assertion_reason",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Different pressure zeros subtract different constants at the two stations.",
-    "Their difference therefore changes by 5 kPa unless the references are reconciled.",
-    "The assertion is false; the reason correctly defines the reference subtraction.",
-    "A is false but R is true"
+    "At the free surface and the freely emerging jet, absolute pressure equals atmospheric pressure.",
+    "Subtracting the same Pₐ at both points gives zero gauge pressures without changing Bernoulli’s equation.",
+    "Both A and R are true and R is the correct explanation of A."
    ],
    "distractors": {
-    "1": "Different references do not cancel between the stations.",
-    "2": "The assertion is false because the two pressure zeros differ.",
-    "3": "Subtracting a reference is precisely how gauge pressure is defined."
+    "2": "The common-pressure cancellation directly explains why both pressures can be set to zero.",
+    "3": "The same atmospheric pressure does cancel from the two sides.",
+    "4": "Taking a common pressure zero is valid for these two points."
    },
    "chunk_ids": [
     "6dfd760b-0617-5e40-9061-1f8289bcbe73"
    ],
    "plan": null,
    "solution": {
-    "title": "Applicability and pressure reference",
-    "ask": "Judge whether pressures with different gauge references can be used together.",
-    "plan": "Check that both pressures use the same zero before using Bernoulli’s equation.",
+    "title": "Gauge pressure in an efflux calculation",
+    "ask": "Judge the assertion and its reason.",
+    "plan": "Check whether both points have the same atmospheric pressure reference.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Identify the pressures",
       "lines": [
-       "Check that both pressures use the same zero before using Bernoulli’s equation."
+       "At the free surface and the freely emerging jet, absolute pressure equals atmospheric pressure."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Choose a common zero",
       "lines": [
-       "Different pressure zeros subtract different constants at the two stations.",
-       "Their difference therefore changes by 5 kPa unless the references are reconciled.",
-       "The assertion is false; the reason correctly defines the reference subtraction."
+       "Subtracting the same Pₐ at both points gives zero gauge pressures without changing Bernoulli’s equation."
       ]
      },
      {
-      "title": "Result",
+      "title": "Judge the statements",
       "lines": [
-       "A is false but R is true"
+       "Both A and R are true and R is the correct explanation of A."
       ]
      }
     ],
-    "mistake": "Different references do not cancel between the stations.",
-    "remember": "Check that both pressures use the same zero before using Bernoulli’s equation."
+    "mistake": "The common-pressure cancellation directly explains why both pressures can be set to zero.",
+    "remember": "Use the same reference pressure at every point in Bernoulli’s equation."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Subtracting different reference pressures changes the pressure difference, so Bernoulli requires a correction or a common reference.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -26541,67 +25784,58 @@
   ],
   "item": {
    "variant": "C2.3",
-   "question": "A tank on frictionless horizontal wheels discharges water through a nozzle pointing south. The nozzle and tank initially have no horizontal motion. During the initial discharge, in which direction does the water push the tank?",
+   "question": "Two small holes of areas A and 2A lie at the same depth h in opposite walls of a large open water tank. For water density ρ, the resultant horizontal reaction on the tank is",
    "options": [
-    "South, along the emerging jet",
-    "North, opposite the emerging jet",
-    "Vertically upward, because the water loses height",
-    "There is no horizontal push unless air resistance acts"
+    "6ρAgh, towards the smaller hole",
+    "2ρAgh, towards the larger hole",
+    "ρAgh, towards the smaller hole",
+    "2ρAgh, towards the smaller hole"
    ],
-   "answer": 2,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "The expelled water gains momentum toward the south.",
-    "Its interaction with the tank gives the tank an equal and opposite northward impulse.",
-    "North, opposite the emerging jet"
+    "Both holes have efflux speed v = √(2gh).",
+    "Their opposite reactions have magnitudes ρAv² and 2ρAv².",
+    "The resultant is ρAv² = 2ρAgh, towards the smaller hole."
    ],
    "distractors": {
-    "1": "This reverses the reaction force and assigns it the same direction as the water’s momentum gain.",
-    "3": "Gravity does not account for the horizontal momentum change.",
-    "4": "The recoil follows from momentum transfer at the nozzle even without air drag."
+    "1": "The opposite reaction forces must be subtracted, not added.",
+    "2": "The stronger jet leaves through the larger hole, so its reaction points towards the smaller one.",
+    "3": "The efflux relation v² = 2gh supplies the missing factor two."
    },
    "chunk_ids": [
     "37e30892-e380-55e4-aa90-2ec5becc5731"
    ],
    "plan": null,
    "solution": {
-    "title": "Jet reaction",
-    "ask": "Find the direction of the water’s reaction force on the tank.",
-    "plan": "Apply momentum conservation to the water and tank during discharge.",
+    "title": "Opposing water jets",
+    "ask": "Find the resultant reaction of two opposite jets.",
+    "plan": "Find each momentum flux and subtract the opposite reaction forces.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Compare jet speeds",
       "lines": [
-       "Apply momentum conservation to the water and tank during discharge."
+       "Both holes have efflux speed v = √(2gh)."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Find individual reactions",
       "lines": [
-       "The expelled water gains momentum toward the south.",
-       "Its interaction with the tank gives the tank an equal and opposite northward impulse."
+       "Their opposite reactions have magnitudes ρAv² and 2ρAv²."
       ]
      },
      {
-      "title": "Result",
+      "title": "Subtract the forces",
       "lines": [
-       "North, opposite the emerging jet"
+       "The resultant is ρAv² = 2ρAgh, towards the smaller hole."
       ]
      }
     ],
-    "mistake": "This reverses the reaction force and assigns it the same direction as the water’s momentum gain.",
-    "remember": "Apply momentum conservation to the water and tank during discharge."
+    "mistake": "The stronger jet leaves through the larger hole, so its reaction points towards the smaller one.",
+    "remember": "Oppositely directed jets produce a net reaction opposite to the stronger jet."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Giving the discharged water southward momentum produces an equal northward reaction on the tank.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -27330,7 +26564,7 @@
   ],
   "item": {
    "variant": "D1.3",
-   "question": "Assertion (A): After the upper boundary of a Newtonian liquid layer is displaced sideways and then held still, the fully relaxed liquid retains a shear stress determined by that displacement. Reason (R): Newtonian viscous stress depends on the rate of shear deformation, whereas an elastic solid’s shear stress depends on its shear strain.",
+   "question": "Assertion (A): Under a constant tangential force, a viscous liquid eventually stops deforming. Reason (R): Viscous force depends on the velocity gradient, whereas the restoring force in an elastic solid depends on shear strain.",
    "options": [
     "Both A and R are true and R is the correct explanation of A",
     "Both A and R are true but R is not the correct explanation of A",
@@ -27342,14 +26576,14 @@
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Once the liquid is fully at rest, its velocity gradient and viscous shear stress vanish.",
-    "A maintained displacement can leave elastic shear stress in a solid, but not in a relaxed Newtonian liquid.",
-    "A is false but R is true"
+    "A constant tangential force can be balanced at a fixed shear strain.",
+    "A maintained viscous force requires a velocity gradient, so adjacent layers continue moving relative to one another.",
+    "A is false but R is true."
    ],
    "distractors": {
-    "1": "A retained displacement does not sustain viscous stress in a liquid at rest.",
-    "2": "The assertion wrongly assigns elastic memory to the Newtonian liquid.",
-    "3": "The reason correctly contrasts strain rate with strain."
+    "1": "A liquid continues deforming under a maintained tangential force.",
+    "2": "The assertion is false even though the reason correctly distinguishes liquid and solid responses.",
+    "3": "The reason states the correct dependence of viscous and elastic forces."
    },
    "chunk_ids": [
     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
@@ -27357,41 +26591,32 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Rate versus static strain",
-    "ask": "Judge the assertion and reason about retained shear stress.",
-    "plan": "Distinguish the rate-dependent response of a liquid from the strain-dependent response of an elastic solid.",
+    "title": "Viscous flow and elastic deformation",
+    "ask": "Judge the assertion and reason about tangential forces.",
+    "plan": "Distinguish continuous flow from a fixed elastic deformation.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Consider an elastic solid",
       "lines": [
-       "Distinguish the rate-dependent response of a liquid from the strain-dependent response of an elastic solid."
+       "A constant tangential force can be balanced at a fixed shear strain."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Consider a liquid",
       "lines": [
-       "Once the liquid is fully at rest, its velocity gradient and viscous shear stress vanish.",
-       "A maintained displacement can leave elastic shear stress in a solid, but not in a relaxed Newtonian liquid."
+       "A maintained viscous force requires a velocity gradient, so adjacent layers continue moving relative to one another."
       ]
      },
      {
-      "title": "Result",
+      "title": "Judge the statements",
       "lines": [
-       "A is false but R is true"
+       "A is false but R is true."
       ]
      }
     ],
-    "mistake": "A retained displacement does not sustain viscous stress in a liquid at rest.",
-    "remember": "Distinguish the rate-dependent response of a liquid from the strain-dependent response of an elastic solid."
+    "mistake": "A liquid continues deforming under a maintained tangential force.",
+    "remember": "A steady velocity gradient means continuous deformation, not a fixed shear strain."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "A fully relaxed stationary Newtonian liquid has zero shear rate and hence no retained viscous shear stress, unlike an elastic solid.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -28472,27 +27697,28 @@
   ],
   "item": {
    "variant": "D3.2",
-   "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+   "question": "Two horizontal capillaries (radii 0.50 mm, 1.0 mm; lengths 25 cm, 50 cm) are connected in parallel. Their combined flow enters through a tube of radius 1.5 mm at mean speed 1.0 cm s⁻¹. For liquid viscosity 0.20 Pa s, the pressure drop across either capillary is",
    "options": [
-    "1.96 × 10⁵ Pa",
-    "55600 Pa",
-    "17700 Pa",
-    "0.00637 Pa"
+    "1.44 × 10⁵ Pa",
+    "16000 Pa",
+    "48000 Pa",
+    "72000 Pa"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
-    "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
-    "Q = 2 × 10⁻⁸ m^3 s⁻¹",
-    "17700 Pa"
+    "Both capillaries have the same pressure drop.",
+    "Q₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁.",
+    "Q = πR²v, hence Q₁ = πR²v/9.",
+    "Since R = 3r₁, the mean speed in the narrower capillary equals v.",
+    "ΔP = 8ηL₁v/r₁² = 16000 Pa."
    ],
    "distractors": {
-    "1": "The pressure drop grows with tube length rather than inversely with it.",
-    "2": "Dropping π from the denominator overstates the required pressure.",
-    "4": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared."
+    "1": "This sends the entire inlet flow through the narrower capillary instead of dividing the flow.",
+    "3": "This uses the squared radius ratio when splitting the branch flows instead of the fourth power.",
+    "4": "This divides the total flow equally between the capillaries despite their different resistances."
    },
    "chunk_ids": [
     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
@@ -28502,181 +27728,64 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-D3.2-s2",
     "subject": "physics",
-    "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
+    "question": "Two horizontal capillaries (radii 0.50 mm, 1.0 mm; lengths 25 cm, 50 cm) are connected in parallel. Their combined flow enters through a tube of radius 1.5 mm at mean speed 1.0 cm s⁻¹. For liquid viscosity 0.20 Pa s, the pressure drop across either capillary is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "rho",
-      "symbol": "rho",
+      "id": "r1",
+      "symbol": "r1",
+      "value": "0.50",
+      "unit": "mm",
       "role": "given",
-      "value": "1200",
-      "unit": "kg m^-3",
-      "quote": "1200 kg m⁻³"
+      "quote": "0.50 mm"
+     },
+     {
+      "id": "r2",
+      "symbol": "r2",
+      "value": "1.0",
+      "unit": "mm",
+      "role": "given",
+      "quote": "1.0 mm"
+     },
+     {
+      "id": "L1",
+      "symbol": "L1",
+      "value": "25",
+      "unit": "cm",
+      "role": "given",
+      "quote": "25 cm"
+     },
+     {
+      "id": "L2",
+      "symbol": "L2",
+      "value": "50",
+      "unit": "cm",
+      "role": "given",
+      "quote": "50 cm"
+     },
+     {
+      "id": "R",
+      "symbol": "R",
+      "value": "1.5",
+      "unit": "mm",
+      "role": "given",
+      "quote": "1.5 mm"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "value": "1.0",
+      "unit": "cm s^-1",
+      "role": "given",
+      "quote": "1.0 cm s⁻¹"
      },
      {
       "id": "eta",
       "symbol": "eta",
-      "role": "given",
-      "value": "0.15",
-      "unit": "Pa s",
-      "quote": "0.15 Pa s"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "role": "given",
-      "value": "0.60",
-      "unit": "mm",
-      "quote": "0.60 mm"
-     },
-     {
-      "id": "L",
-      "symbol": "L",
-      "role": "given",
-      "value": "0.30",
-      "unit": "m",
-      "quote": "0.30 m"
-     },
-     {
-      "id": "mdot",
-      "symbol": "mdot",
-      "role": "given",
-      "value": "0.024",
-      "unit": "g s^-1",
-      "quote": "0.024 g s⁻¹"
-     },
-     {
-      "id": "Q",
-      "symbol": "Q",
-      "role": "intermediate",
-      "unit": "m^3 s^-1"
-     },
-     {
-      "id": "dp",
-      "symbol": "dp",
-      "role": "find",
-      "unit": "Pa",
-      "quote": "What pressure difference"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Q",
-      "equation": "Q=mdot/rho",
-      "law": "mass flow rate"
-     },
-     {
-      "find": "dp",
-      "equation": "Q=pi*r^4*dp/(8*eta*L)",
-      "law": "Poiseuille law"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "196000",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "55600",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "17700",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "0.00637",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "dp"
-   },
-   "solution": {
-    "title": "Viscous tube pressure loss",
-    "ask": "Find the pressure difference required for the measured mass flow.",
-    "plan": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Convert the measured mass rate to volume rate using Q = ṁ/ρ.",
-       "Rearrange the supplied relation: ΔP = 8ηLQ/(πr⁴).",
-       "Q = 2 × 10⁻⁸ m^3 s⁻¹"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "17700 Pa"
-      ]
-     }
-    ],
-    "mistake": "The supplied law requires the fourth power of radius, not the cross-sectional radius squared.",
-    "remember": "First infer the volume flow, then solve the supplied capillary-flow relation for pressure difference."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-D3.2-s2",
-    "subject": "physics",
-    "question": "A dosing instrument passes a liquid of density 1200 kg m⁻³ and viscosity 0.15 Pa s through a horizontal capillary of radius 0.60 mm and length 0.30 m. Its measured mass delivery is 0.024 g s⁻¹. For steady fully developed laminar flow use Q = πr⁴ΔP/(8ηL), with Q the volume flow rate. Neglect end effects. What pressure difference ΔP drives the flow?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rho",
-      "symbol": "\\rho",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "1200",
-      "quote": "1200 kg m⁻³"
-     },
-     {
-      "id": "eta",
-      "symbol": "\\eta",
+      "value": "0.20",
       "unit": "Pa s",
       "role": "given",
-      "value": "0.15",
-      "quote": "0.15 Pa s"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.60",
-      "quote": "0.60 mm"
-     },
-     {
-      "id": "L",
-      "symbol": "L",
-      "unit": "m",
-      "role": "given",
-      "value": "0.30",
-      "quote": "0.30 m"
-     },
-     {
-      "id": "mdot",
-      "symbol": "mdot",
-      "unit": "g s^-1",
-      "role": "given",
-      "value": "0.024",
-      "quote": "0.024 g s⁻¹"
+      "quote": "0.20 Pa s"
      },
      {
       "id": "Q",
@@ -28685,52 +27794,78 @@
       "role": "intermediate"
      },
      {
-      "id": "dP",
-      "symbol": "dP",
+      "id": "dp",
+      "symbol": "dp",
       "unit": "Pa",
       "role": "find",
-      "quote": "What pressure difference ΔP drives the flow"
+      "quote": "pressure drop across either capillary"
      }
     ],
     "steps": [
      {
       "find": "Q",
-      "equation": "mdot = rho*Q",
-      "law": "mass flow rate"
+      "equation": "Q=pi*R^2*v",
+      "law": "volume flow rate"
      },
      {
-      "find": "dP",
-      "equation": "Q = pi*r^4*dP/(8*eta*L)",
-      "law": "Hagen Poiseuille"
+      "find": "dp",
+      "equation": "Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)",
+      "law": "Poiseuille law and continuity"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "1.96 × 10⁵",
+      "value": "144000",
       "unit": "Pa"
      },
      {
       "label": "b",
-      "value": "55600",
+      "value": "16000",
       "unit": "Pa"
      },
      {
       "label": "c",
-      "value": "17700",
+      "value": "48000",
       "unit": "Pa"
      },
      {
       "label": "d",
-      "value": "0.00637",
+      "value": "72000",
       "unit": "Pa"
      }
     ],
-    "answer_for_options": "dP"
+    "answer_for_options": "dp"
    },
-   "values": {
-    "dP": "1.77\\times10^{4} Pa"
+   "solution": {
+    "title": "Pressure loss in parallel capillaries",
+    "ask": "Find the common pressure drop across the capillaries.",
+    "plan": "Add the two Poiseuille volume flows and equate their sum to the inlet flow.",
+    "steps": [
+     {
+      "title": "Compare the branch flows",
+      "lines": [
+       "Both capillaries have the same pressure drop.",
+       "Q₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁."
+      ]
+     },
+     {
+      "title": "Use the inlet flow",
+      "lines": [
+       "Q = πR²v, hence Q₁ = πR²v/9.",
+       "Since R = 3r₁, the mean speed in the narrower capillary equals v."
+      ]
+     },
+     {
+      "title": "Find the common pressure drop",
+      "lines": [
+       "ΔP = 8ηL₁v/r₁² = 16000 Pa."
+      ]
+     }
+    ],
+    "mistake": "Parallel capillaries have a common pressure drop; their volume flows add.",
+    "remember": "In parallel flow, add Poiseuille conductances rather than pressure drops."
    }
   },
   "checks": {
@@ -28738,24 +27873,24 @@
    "solved": {
     "answers": {
      "dp": {
-      "value": 17683.882565766147,
+      "value": 16000.0,
       "unit": "Pa",
-      "tex": "1.77\\times10^{4}",
+      "tex": "16000",
       "part": null,
       "symbol": "dp"
      }
     },
-    "chosen": "c",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (Q)",
-      "message": "'mass flow rate' (Q=mdot/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'volume flow rate' (Q=pi*R^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
       "where": "steps[1] (dp)",
-      "message": "'Poiseuille law' (Q=pi*r^4*dp/(8*eta*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Poiseuille law and continuity' (Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -28778,26 +27913,26 @@
   ],
   "item": {
    "variant": "D3.3",
-   "question": "A full-size underwater probe and a geometrically similar model are tested in the same liquid at unchanged density and viscosity. The model is one-eighth as long as the probe. Suppose a flow transition occurs at the same Reynolds number Re = ρvL/η. How does the full-size probe’s transition speed compare with the model’s?",
+   "question": "A liquid of density ρ and viscosity η has critical speed v in a pipe of diameter d. For a liquid of density 2ρ and viscosity 3η in a pipe of diameter 3d, the critical speed is",
    "options": [
-    "It is one-sixty-fourth of the model’s speed",
-    "It equals the model’s speed",
-    "It is one-eighth of the model’s speed",
-    "It is eight times the model’s speed"
+    "v",
+    "v/2",
+    "2v",
+    "9v/2"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
-    "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed.",
-    "It is one-eighth of the model’s speed"
+    "Critical speed is proportional to η/(ρd).",
+    "The speed ratio is 3/(2 × 3).",
+    "The critical speed is v/2."
    ],
    "distractors": {
-    "1": "Reynolds number is linear in length, not proportional to length squared.",
-    "2": "Equal speeds with unequal lengths would give unequal Reynolds numbers.",
-    "4": "This assigns the higher critical speed to the larger rather than the smaller object."
+    "1": "The viscosity and diameter factors cancel, but the doubled density still matters.",
+    "3": "This inverts the required critical-speed ratio.",
+    "4": "This treats pipe diameter as directly proportional to critical speed."
    },
    "chunk_ids": [
     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
@@ -28805,41 +27940,32 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Wind tunnel similarity",
-    "ask": "Compare transition speeds at equal Reynolds number.",
-    "plan": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length.",
+    "title": "Reynolds-number comparison",
+    "ask": "Compare the critical speeds for the two pipe flows.",
+    "plan": "Keep the critical Reynolds number fixed while changing density, viscosity and diameter.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Write the dependence",
       "lines": [
-       "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+       "Critical speed is proportional to η/(ρd)."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Form the ratio",
       "lines": [
-       "Equal Reynolds number in the same liquid requires vfull Lfull = vmodel Lmodel.",
-       "The larger object therefore reaches the same Reynolds number at one-eighth the model’s speed."
+       "The speed ratio is 3/(2 × 3)."
       ]
      },
      {
-      "title": "Result",
+      "title": "Conclude",
       "lines": [
-       "It is one-eighth of the model’s speed"
+       "The critical speed is v/2."
       ]
      }
     ],
-    "mistake": "This assigns the higher critical speed to the larger rather than the smaller object.",
-    "remember": "Hold the supplied Reynolds number fixed and compare speed inversely with characteristic length."
+    "mistake": "This inverts the required critical-speed ratio.",
+    "remember": "Larger pipe diameter and greater density both reduce critical speed."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "At fixed density, viscosity and transition Reynolds number, speed is inversely proportional to length, so the full-size speed is one-eighth of the model’s.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -29600,26 +28726,27 @@
   ],
   "item": {
    "variant": "E3.2",
-   "question": "A coating is chosen for which the solid–air, solid–liquid and liquid–air tensions are 0.020 N m⁻¹, 0.056 N m⁻¹ and 0.060 N m⁻¹, respectively. Assume a smooth homogeneous solid and equilibrium at the contact line. What is the contact angle in radians, measured inside the liquid?",
+   "question": "For a liquid on a solid, the solid–liquid tension exceeds the solid–air tension by 0.030 N m⁻¹. If the liquid–air tension is 0.060 N m⁻¹, the equilibrium contact angle is",
    "options": [
-    "0.927 rad",
-    "1.88 rad",
-    "2.21 rad",
-    "1.23 rad"
+    "90°",
+    "60°",
+    "150°",
+    "120°"
    ],
-   "answer": 3,
+   "answer": 4,
    "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "The horizontal balance is Tla cos θ + Tsl = Tsa.",
-    "Here the cosine is negative, so the liquid-side angle is obtuse.",
-    "2.21 rad"
+    "Young’s balance is Tₛₐ − Tₛₗ = Tₗₐ cos θ.",
+    "Since Tₛₗ exceeds Tₛₐ, the difference on the left is negative.",
+    "Cos θ = −1/2.",
+    "The angle of contact is 120°."
    ],
    "distractors": {
-    "1": "Reversing the solid-interface tension difference gives the supplementary angle.",
-    "2": "There is one liquid–air interface at this contact line, not two parallel soap-film faces.",
-    "4": "Neglecting the solid–liquid tension omits one force in the contact-line balance."
+    "1": "A right angle requires the two solid interfacial tensions to be equal.",
+    "2": "This ignores the negative sign of the tension difference.",
+    "3": "This uses cosine −√3/2 instead of −1/2."
    },
    "chunk_ids": [
     "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
@@ -29628,180 +28755,92 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-E3.2-s2",
     "subject": "physics",
-    "question": "A coating is chosen for which the solid–air, solid–liquid and liquid–air tensions are 0.020 N m⁻¹, 0.056 N m⁻¹ and 0.060 N m⁻¹, respectively. Assume a smooth homogeneous solid and equilibrium at the contact line. What is the contact angle in radians, measured inside the liquid?",
+    "question": "For a liquid on a solid, the solid–liquid tension exceeds the solid–air tension by 0.030 N m⁻¹. If the liquid–air tension is 0.060 N m⁻¹, the equilibrium contact angle is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "Tsa",
-      "symbol": "Tsa",
-      "role": "given",
-      "value": "0.020",
+      "id": "D",
+      "symbol": "T_{sl}-T_{sa}",
+      "value": "0.030",
       "unit": "N m^-1",
-      "quote": "0.020 N m⁻¹"
+      "role": "given",
+      "quote": "0.030 N m⁻¹"
      },
      {
-      "id": "Tsl",
-      "symbol": "Tsl",
-      "role": "given",
-      "value": "0.056",
-      "unit": "N m^-1",
-      "quote": "0.056 N m⁻¹"
-     },
-     {
-      "id": "Tla",
-      "symbol": "Tla",
-      "role": "given",
+      "id": "T",
+      "symbol": "T_{la}",
       "value": "0.060",
       "unit": "N m^-1",
+      "role": "given",
       "quote": "0.060 N m⁻¹"
      },
      {
       "id": "theta",
       "symbol": "theta",
+      "unit": "°",
       "role": "find",
-      "unit": "rad",
-      "quote": "contact angle in radians"
+      "quote": "contact angle"
      }
     ],
     "steps": [
      {
       "find": "theta",
-      "equation": "theta=acos((Tsa-Tsl)/Tla)",
-      "law": "Young equilibrium"
+      "equation": "theta=acos(-D/T)",
+      "law": "Young equation"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "0.927",
-      "unit": "rad"
+      "value": "90",
+      "unit": "°"
      },
      {
       "label": "b",
-      "value": "1.88",
-      "unit": "rad"
+      "value": "60",
+      "unit": "°"
      },
      {
       "label": "c",
-      "value": "2.21",
-      "unit": "rad"
+      "value": "150",
+      "unit": "°"
      },
      {
       "label": "d",
-      "value": "1.23",
-      "unit": "rad"
+      "value": "120",
+      "unit": "°"
      }
     ],
     "answer_for_options": "theta"
    },
    "solution": {
-    "title": "Interfacial equilibrium",
-    "ask": "Find the equilibrium liquid-side contact angle.",
-    "plan": "Use horizontal interfacial-force balance and take the liquid-side inverse cosine.",
+    "title": "Angle of contact from interfacial tensions",
+    "ask": "Find the equilibrium contact angle.",
+    "plan": "Balance the horizontal components of interfacial tension.",
     "steps": [
      {
-      "title": "Choose the principle",
+      "title": "Use interfacial equilibrium",
       "lines": [
-       "Use horizontal interfacial-force balance and take the liquid-side inverse cosine."
+       "Young’s balance is Tₛₐ − Tₛₗ = Tₗₐ cos θ.",
+       "Since Tₛₗ exceeds Tₛₐ, the difference on the left is negative."
       ]
      },
      {
-      "title": "Apply the model",
+      "title": "Find the cosine",
       "lines": [
-       "The horizontal balance is Tla cos θ + Tsl = Tsa.",
-       "Here the cosine is negative, so the liquid-side angle is obtuse."
+       "cos θ = −1/2."
       ]
      },
      {
-      "title": "Result",
+      "title": "Identify the angle",
       "lines": [
-       "2.21 rad"
+       "The angle of contact is 120°."
       ]
      }
     ],
-    "mistake": "Reversing the solid-interface tension difference gives the supplementary angle.",
-    "remember": "Use horizontal interfacial-force balance and take the liquid-side inverse cosine."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-E3.2-s2",
-    "subject": "physics",
-    "question": "A coating is chosen for which the solid–air, solid–liquid and liquid–air tensions are 0.020 N m⁻¹, 0.056 N m⁻¹ and 0.060 N m⁻¹, respectively. Assume a smooth homogeneous solid and equilibrium at the contact line. What is the contact angle in radians, measured inside the liquid?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "Tsa",
-      "symbol": "Tsa",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.020",
-      "quote": "0.020 N m⁻¹"
-     },
-     {
-      "id": "Tsl",
-      "symbol": "Tsl",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.056",
-      "quote": "0.056 N m⁻¹"
-     },
-     {
-      "id": "Tla",
-      "symbol": "Tla",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.060",
-      "quote": "0.060 N m⁻¹"
-     },
-     {
-      "id": "theta",
-      "symbol": "theta",
-      "unit": "rad",
-      "role": "find",
-      "quote": "contact angle in radians"
-     }
-    ],
-    "steps": [
-     {
-      "find": "theta",
-      "equation": "theta = acos((Tsa-Tsl)/Tla)",
-      "law": "Young"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.927",
-      "unit": "rad"
-     },
-     {
-      "label": "b",
-      "value": "1.88",
-      "unit": "rad"
-     },
-     {
-      "label": "c",
-      "value": "2.21",
-      "unit": "rad"
-     },
-     {
-      "label": "d",
-      "value": "1.23",
-      "unit": "rad"
-     }
-    ],
-    "answer_for_options": "theta"
-   },
-   "values": {
-    "theta": "2.21 rad"
+    "mistake": "This ignores the negative sign of the tension difference.",
+    "remember": "The sign of Tₛₐ − Tₛₗ determines whether the contact angle is acute or obtuse."
    }
   },
   "checks": {
@@ -29809,19 +28848,19 @@
    "solved": {
     "answers": {
      "theta": {
-      "value": 2.214297435588181,
-      "unit": "rad",
-      "tex": "2.21",
+      "value": 120.0000000000505,
+      "unit": "°",
+      "tex": "120",
       "part": null,
       "symbol": "theta"
      }
     },
-    "chosen": "c",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (theta)",
-      "message": "'Young equilibrium' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Young equation' (theta=acos(-D/T)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -30180,27 +29219,26 @@
   ],
   "item": {
    "variant": "F1.3",
-   "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
+   "question": "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)",
    "options": [
-    "98300 Pa",
-    "88300 Pa",
-    "1.03 × 10⁵ Pa",
-    "95000 Pa"
+    "0.50 m",
+    "3.0 m",
+    "2.0 m",
+    "1.0 m"
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "First determine liquid pressure at the submerged tip.",
-    "The single curved interface requires a further gas overpressure 2T/r.",
-    "Ph = 93300 Pa",
-    "98300 Pa"
+    "The single-interface excess pressure is 2T/r = 10000 Pa.",
+    "Ρgh = 120000 − 100000 − 10000 = 10000 Pa.",
+    "H = 1.0 m."
    ],
    "distractors": {
-    "2": "The gas pressure exceeds the external liquid pressure; subtracting curvature reverses the jump.",
-    "3": "A gas bubble in bulk liquid has one interface, so 4T/r double-counts curvature.",
-    "4": "The surrounding liquid pressure at the injection tip also includes hydrostatic head."
+    "1": "This halves the water head even though no factor two enters hydrostatics.",
+    "2": "This adds the bubble excess pressure instead of subtracting it.",
+    "3": "This assigns the whole gauge pressure to the water head."
    },
    "chunk_ids": [
     "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
@@ -30210,281 +29248,154 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-F1.3-s2",
     "subject": "physics",
-    "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
+    "question": "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "h",
-      "symbol": "h",
-      "role": "given",
-      "value": "0.35",
-      "unit": "m",
-      "quote": "0.35 m"
-     },
-     {
       "id": "r",
       "symbol": "r",
+      "value": "0.010",
+      "unit": "mm",
       "role": "given",
-      "value": "12",
-      "unit": "μm",
-      "quote": "12 μm"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "role": "given",
-      "value": "950",
-      "unit": "kg m^-3",
-      "quote": "950 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "role": "given",
-      "value": "0.030",
-      "unit": "N m^-1",
-      "quote": "0.030 N m⁻¹"
-     },
-     {
-      "id": "pa",
-      "symbol": "pa",
-      "role": "given",
-      "value": "90",
-      "unit": "kPa",
-      "quote": "90 kPa"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "role": "given",
-      "value": "9.8",
-      "unit": "m s^-2",
-      "quote": "g = 9.8 m s⁻²"
-     },
-     {
-      "id": "ph",
-      "symbol": "ph",
-      "role": "intermediate",
-      "unit": "Pa"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "role": "find",
-      "unit": "Pa",
-      "quote": "absolute gas pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "ph",
-      "equation": "ph=pa+rho*g*h",
-      "law": "hydrostatics"
-     },
-     {
-      "find": "p",
-      "equation": "p=ph+2*T/r",
-      "law": "Laplace pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "98300",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "88300",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "103000",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "95000",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "p"
-   },
-   "solution": {
-    "title": "Bubble at a submerged tube",
-    "ask": "Find the absolute pressure needed in the submerged bubble.",
-    "plan": "Add atmospheric pressure, liquid head and the single-interface curvature pressure.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "First determine liquid pressure at the submerged tip.",
-       "The single curved interface requires a further gas overpressure 2T/r.",
-       "ph = 93300 Pa"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "98300 Pa"
-      ]
-     }
-    ],
-    "mistake": "The surrounding liquid pressure at the injection tip also includes hydrostatic head.",
-    "remember": "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-F1.3-s2",
-    "subject": "physics",
-    "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "given",
-      "value": "0.35",
-      "quote": "0.35 m"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "μm",
-      "role": "given",
-      "value": "12",
-      "quote": "12 μm"
-     },
-     {
-      "id": "rho",
-      "symbol": "\\rho",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "950",
-      "quote": "950 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.030",
-      "quote": "0.030 N m⁻¹"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "unit": "kPa",
-      "role": "given",
-      "value": "90",
-      "quote": "90 kPa"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "unit": "m s^-2",
-      "role": "given",
-      "value": "9.8",
-      "quote": "g = 9.8 m s⁻²"
-     },
-     {
-      "id": "Po",
-      "symbol": "Po",
-      "unit": "Pa",
-      "role": "intermediate"
-     },
-     {
-      "id": "dP",
-      "symbol": "dP",
-      "unit": "Pa",
-      "role": "intermediate"
+      "quote": "0.010 mm"
      },
      {
       "id": "P",
       "symbol": "P",
+      "value": "1.20e5",
       "unit": "Pa",
+      "role": "given",
+      "quote": "1.20 × 10⁵ Pa"
+     },
+     {
+      "id": "Pa",
+      "symbol": "Pa",
+      "value": "1e5",
+      "unit": "Pa",
+      "role": "given",
+      "quote": "10⁵ Pa"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "value": "0.050",
+      "unit": "N m^-1",
+      "role": "given",
+      "quote": "0.050 N m⁻¹"
+     },
+     {
+      "id": "rho",
+      "symbol": "rho",
+      "value": "1000",
+      "unit": "kg m^-3",
+      "role": "given",
+      "quote": "1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "dp",
+      "symbol": "dp",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "m",
       "role": "find",
-      "quote": "What absolute gas pressure is needed inside it"
+      "quote": "depth of the tube end"
      }
     ],
     "steps": [
      {
-      "find": "Po",
-      "equation": "Po = Pa+rho*g*h",
-      "law": "hydrostatic pressure"
+      "find": "dp",
+      "equation": "dp=2*T/r",
+      "law": "Laplace pressure"
      },
      {
-      "find": "dP",
-      "equation": "dP = 2*T/r",
-      "law": "Young Laplace"
-     },
-     {
-      "find": "P",
-      "equation": "P = Po+dP"
+      "find": "h",
+      "equation": "P=Pa+rho*g*h+dp",
+      "law": "hydrostatics"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "98300",
-      "unit": "Pa"
+      "value": "0.50",
+      "unit": "m"
      },
      {
       "label": "b",
-      "value": "88300",
-      "unit": "Pa"
+      "value": "3.0",
+      "unit": "m"
      },
      {
       "label": "c",
-      "value": "1.03 × 10⁵",
-      "unit": "Pa"
+      "value": "2.0",
+      "unit": "m"
      },
      {
       "label": "d",
-      "value": "95000",
-      "unit": "Pa"
+      "value": "1.0",
+      "unit": "m"
      }
     ],
-    "answer_for_options": "P"
+    "answer_for_options": "h"
    },
-   "values": {
-    "P": "9.83\\times10^{4} Pa"
+   "solution": {
+    "title": "Depth from bubble pressure",
+    "ask": "Find the tube-end depth.",
+    "plan": "Subtract atmospheric and capillary pressures before finding the water head.",
+    "steps": [
+     {
+      "title": "Find capillary pressure",
+      "lines": [
+       "The single-interface excess pressure is 2T/r = 10000 Pa."
+      ]
+     },
+     {
+      "title": "Find the water head",
+      "lines": [
+       "ρgh = 120000 − 100000 − 10000 = 10000 Pa."
+      ]
+     },
+     {
+      "title": "Calculate depth",
+      "lines": [
+       "h = 1.0 m."
+      ]
+     }
+    ],
+    "mistake": "This halves the water head even though no factor two enters hydrostatics.",
+    "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth."
    }
   },
   "checks": {
    "problems": [],
    "solved": {
     "answers": {
-     "p": {
-      "value": 98258.5,
-      "unit": "Pa",
-      "tex": "9.83\\times10^{4}",
+     "h": {
+      "value": 1.0,
+      "unit": "m",
+      "tex": "1",
       "part": null,
-      "symbol": "p"
+      "symbol": "h"
      }
     },
-    "chosen": "a",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[1] (p)",
-      "message": "'Laplace pressure' (p=ph+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (h)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -31337,28 +30248,26 @@
   ],
   "item": {
    "variant": "F3.2",
-   "question": "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?",
+   "question": "A sealed water vessel feeds a vertical capillary open to the atmosphere. Its trapped air is compressed isothermally from 1001 cm³ at atmospheric pressure to 1000 cm³. Find the capillary rise above the final water level. (Pₐ = 10⁵ Pa, r = 0.20 mm, T = 0.040 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
    "options": [
-    "0.663 m",
-    "0.296 m",
-    "0.332 m",
-    "0.323 m"
+    "3.0 cm",
+    "5.0 cm",
+    "1.0 cm",
+    "4.0 cm"
    ],
-   "answer": 3,
+   "answer": 2,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "Boyle’s law gives the final absolute chamber-gas pressure pg.",
-    "Liquid just below the meniscus is at pa − 2T cos θ/r.",
-    "The pressure difference between chamber liquid and meniscus is ρgh.",
-    "Pg = 98500 Pa",
-    "0.332 m"
+    "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa.",
+    "For zero contact angle, 2T/r = 400 Pa.",
+    "Ρgh = 100 + 400 = 500 Pa; the rise is 5.0 cm."
    ],
    "distractors": {
-    "1": "Two pressure contributions do not justify doubling their sum.",
-    "2": "The concave meniscus adds to the gas-pressure rise rather than opposing it.",
-    "4": "Applying an extra gas-volume factor to the height counts the isothermal compression twice."
+    "1": "This subtracts the gas overpressure from the capillary contribution.",
+    "3": "This ignores the pressure difference across the meniscus.",
+    "4": "This ignores the trapped-air compression."
    },
    "chunk_ids": [
     "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
@@ -31368,235 +30277,64 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_fluids-F3.2-s2",
     "subject": "physics",
-    "question": "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?",
+    "question": "A sealed water vessel feeds a vertical capillary open to the atmosphere. Its trapped air is compressed isothermally from 1001 cm³ at atmospheric pressure to 1000 cm³. Find the capillary rise above the final water level. (Pₐ = 10⁵ Pa, r = 0.20 mm, T = 0.040 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "pa",
-      "symbol": "pa",
-      "role": "given",
-      "value": "96",
-      "unit": "kPa",
-      "quote": "96 kPa"
-     },
-     {
       "id": "V0",
       "symbol": "V0",
-      "role": "given",
-      "value": "80",
+      "value": "1001",
       "unit": "cm^3",
-      "quote": "80 cm³"
+      "role": "given",
+      "quote": "1001 cm³"
      },
      {
       "id": "V1",
       "symbol": "V1",
-      "role": "given",
-      "value": "78",
+      "value": "1000",
       "unit": "cm^3",
-      "quote": "78 cm³"
+      "role": "given",
+      "quote": "1000 cm³"
+     },
+     {
+      "id": "Pa",
+      "symbol": "Pa",
+      "value": "1e5",
+      "unit": "Pa",
+      "role": "given",
+      "quote": "Pₐ = 10⁵ Pa"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "value": "0.20",
+      "unit": "mm",
+      "role": "given",
+      "quote": "r = 0.20 mm"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "value": "0.040",
+      "unit": "N m^-1",
+      "role": "given",
+      "quote": "T = 0.040 N m⁻¹"
      },
      {
       "id": "rho",
       "symbol": "rho",
-      "role": "given",
-      "value": "800",
+      "value": "1000",
       "unit": "kg m^-3",
-      "quote": "800 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
       "role": "given",
-      "value": "0.024",
-      "unit": "N m^-1",
-      "quote": "0.024 N m⁻¹"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "role": "given",
-      "value": "0.30",
-      "unit": "mm",
-      "quote": "0.30 mm"
-     },
-     {
-      "id": "theta",
-      "symbol": "theta",
-      "role": "given",
-      "value": "30",
-      "unit": "°",
-      "quote": "30°"
+      "quote": "ρ = 1000 kg m⁻³"
      },
      {
       "id": "g",
       "symbol": "g",
-      "role": "given",
-      "value": "9.8",
-      "unit": "m s^-2",
-      "quote": "g = 9.8 m s⁻²"
-     },
-     {
-      "id": "pg",
-      "symbol": "pg",
-      "role": "intermediate",
-      "unit": "Pa"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "role": "find",
-      "unit": "m",
-      "quote": "How far above this surface"
-     }
-    ],
-    "steps": [
-     {
-      "find": "pg",
-      "equation": "pg*V1=pa*V0",
-      "law": "Boyle law"
-     },
-     {
-      "find": "h",
-      "equation": "rho*g*h=pg-pa+2*T*cos(theta)/r",
-      "law": "capillary hydrostatics"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.663",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.296",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.332",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "0.323",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "h"
-   },
-   "solution": {
-    "title": "Compressed gas over reservoir",
-    "ask": "Find the rise after isothermal compression of the chamber gas.",
-    "plan": "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Boyle’s law gives the final absolute chamber-gas pressure pg.",
-       "Liquid just below the meniscus is at pa − 2T cos θ/r.",
-       "The pressure difference between chamber liquid and meniscus is ρgh."
-      ]
-     },
-     {
-      "title": "Evaluate the intermediate quantities",
-      "lines": [
-       "pg = 98500 Pa"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "0.332 m"
-      ]
-     }
-    ],
-    "mistake": "The concave meniscus adds to the gas-pressure rise rather than opposing it.",
-    "remember": "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_fluids-F3.2-s2",
-    "subject": "physics",
-    "question": "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "unit": "kPa",
-      "role": "given",
-      "value": "96",
-      "quote": "96 kPa"
-     },
-     {
-      "id": "V1",
-      "symbol": "V1",
-      "unit": "cm^3",
-      "role": "given",
-      "value": "80",
-      "quote": "80 cm³"
-     },
-     {
-      "id": "V2",
-      "symbol": "V2",
-      "unit": "cm^3",
-      "role": "given",
-      "value": "78",
-      "quote": "78 cm³"
-     },
-     {
-      "id": "rho",
-      "symbol": "\\rho",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "800",
-      "quote": "800 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "0.024",
-      "quote": "0.024 N m⁻¹"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.30",
-      "quote": "0.30 mm"
-     },
-     {
-      "id": "theta",
-      "symbol": "theta",
-      "unit": "°",
-      "role": "given",
-      "value": "30",
-      "quote": "30°"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
+      "value": "10",
       "unit": "m s^-2",
       "role": "given",
-      "value": "9.8",
-      "quote": "g = 9.8 m s⁻²"
+      "quote": "g = 10 m s⁻²"
      },
      {
       "id": "Pg",
@@ -31607,50 +30345,74 @@
      {
       "id": "h",
       "symbol": "h",
-      "unit": "m",
+      "unit": "cm",
       "role": "find",
-      "quote": "How far above this surface is the final meniscus"
+      "quote": "capillary rise above the final water level"
      }
     ],
     "steps": [
      {
       "find": "Pg",
-      "equation": "Pa*V1 = Pg*V2",
-      "law": "Boyle"
+      "equation": "Pg*V1=Pa*V0",
+      "law": "Boyle law"
      },
      {
       "find": "h",
-      "equation": "Pg + 2*T*cos(theta)/r = Pa + rho*g*h",
-      "law": "capillary hydrostatic balance"
+      "equation": "rho*g*h=Pg-Pa+2*T/r",
+      "law": "capillary hydrostatics"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "0.663",
-      "unit": "m"
+      "value": "3",
+      "unit": "cm"
      },
      {
       "label": "b",
-      "value": "0.296",
-      "unit": "m"
+      "value": "5",
+      "unit": "cm"
      },
      {
       "label": "c",
-      "value": "0.332",
-      "unit": "m"
+      "value": "1",
+      "unit": "cm"
      },
      {
       "label": "d",
-      "value": "0.323",
-      "unit": "m"
+      "value": "4",
+      "unit": "cm"
      }
     ],
     "answer_for_options": "h"
    },
-   "values": {
-    "h": "0.332 m"
+   "solution": {
+    "title": "Capillary rise above compressed air",
+    "ask": "Find the rise above the reservoir surface.",
+    "plan": "Use Boyle’s law and add the gas overpressure to the capillary pressure.",
+    "steps": [
+     {
+      "title": "Find the gas pressure",
+      "lines": [
+       "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa."
+      ]
+     },
+     {
+      "title": "Find the capillary pressure",
+      "lines": [
+       "For zero contact angle, 2T/r = 400 Pa."
+      ]
+     },
+     {
+      "title": "Balance the liquid column",
+      "lines": [
+       "ρgh = 100 + 400 = 500 Pa; the rise is 5.0 cm."
+      ]
+     }
+    ],
+    "mistake": "This ignores the pressure difference across the meniscus.",
+    "remember": "Gas overpressure and wetting capillarity both raise the liquid in the open tube."
    }
   },
   "checks": {
@@ -31658,24 +30420,24 @@
    "solved": {
     "answers": {
      "h": {
-      "value": 0.3316457303755066,
-      "unit": "m",
-      "tex": "0.332",
+      "value": 5.0,
+      "unit": "cm",
+      "tex": "5",
       "part": null,
       "symbol": "h"
      }
     },
-    "chosen": "c",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (pg)",
-      "message": "'Boyle law' (pg*V1=pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (Pg)",
+      "message": "'Boyle law' (Pg*V1=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
       "where": "steps[1] (h)",
-      "message": "'capillary hydrostatics' (rho*g*h=pg-pa+2*T*cos(theta)/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }

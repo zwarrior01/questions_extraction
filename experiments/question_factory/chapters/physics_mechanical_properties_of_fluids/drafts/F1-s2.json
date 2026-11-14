@@ -1,350 +1,347 @@
 {
- "items": [
-  {
-   "variant": "F1.1",
-   "question": "An aerosol experiment suspends a spherical oil drop of radius 0.80 μm in a chamber at 60 kPa absolute. The oil–gas surface tension is 0.025 N m⁻¹. Neglect gravity and evaporation. What is the absolute liquid pressure inside this drop?",
-   "options": [
-    "1.85 × 10⁵ Pa",
-    "7.81 × 10¹⁰ Pa",
-    "1.22 × 10⁵ Pa",
-    "91200 Pa"
-   ],
-   "answer": 3,
-   "nature": "numerical",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "A liquid drop has one spherical liquid–gas interface.",
-    "Its internal pressure exceeds the surrounding pressure by 2T/r.",
-    "1.22 × 10⁵ Pa"
-   ],
-   "distractors": {
-    "1": "Treating the stated radius as a diameter doubles the curvature pressure.",
-    "2": "Curvature pressure is inversely proportional to radius, not radius squared.",
-    "4": "The pressure jump for one spherical interface is 2T/r, not T/r."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F1.1-s2",
-    "subject": "physics",
-    "question": "An aerosol experiment suspends a spherical oil drop of radius 0.80 μm in a chamber at 60 kPa absolute. The oil–gas surface tension is 0.025 N m⁻¹. Neglect gravity and evaporation. What is the absolute liquid pressure inside this drop?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r",
-      "symbol": "r",
-      "role": "given",
-      "value": "0.80",
-      "unit": "μm",
-      "quote": "0.80 μm"
-     },
-     {
-      "id": "po",
-      "symbol": "po",
-      "role": "given",
-      "value": "60",
-      "unit": "kPa",
-      "quote": "60 kPa"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "role": "given",
-      "value": "0.025",
-      "unit": "N m^-1",
-      "quote": "0.025 N m⁻¹"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "role": "find",
-      "unit": "Pa",
-      "quote": "absolute liquid pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "p",
-      "equation": "p=po+2*T/r",
-      "law": "Laplace pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "185000",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "78100000000",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "122000",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "91200",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "p"
-   },
-   "solution": {
-    "title": "Absolute drop pressure",
-    "ask": "Find the drop’s absolute internal pressure.",
-    "plan": "Add the single-interface Laplace pressure to the stated external absolute pressure.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Add the single-interface Laplace pressure to the stated external absolute pressure."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "A liquid drop has one spherical liquid–gas interface.",
-       "Its internal pressure exceeds the surrounding pressure by 2T/r."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "1.22 × 10⁵ Pa"
-      ]
-     }
-    ],
-    "mistake": "Treating the stated radius as a diameter doubles the curvature pressure.",
-    "remember": "Add the single-interface Laplace pressure to the stated external absolute pressure."
-   }
-  },
-  {
-   "variant": "F1.2",
-   "question": "A pressure sensor compares two spherical objects of radius r: a gas pocket in a large body of liquid and a very thin soap bubble in air. Each liquid–gas interface has tension T. Neglect gravity and film thickness. Which correctly relates the excess pressure Δpc in the gas pocket to Δpb in the soap bubble?",
-   "options": [
-    "Δpc = Δpb because each object encloses gas",
-    "Δpc = 2Δpb because the surrounding liquid is denser",
-    "Δpc = Δpb/2 because the cavity has one interface while the soap film has two",
-    "Δpc = Δpb/4 because the cavity surface area is one-quarter as large"
-   ],
-   "answer": 3,
-   "nature": "concept",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "A cavity has one interface and Δpc = 2T/r.",
-    "The soap film has two interfaces and Δpb = 4T/r, giving Δpc = Δpb/2.",
-    "Δpc = Δpb/2 because the cavity has one interface while the soap film has two"
-   ],
-   "distractors": {
-    "1": "Enclosed gas does not determine the number of liquid–gas interfaces.",
-    "2": "In the gravity-free limit this curvature comparison depends on interface count rather than bulk density.",
-    "4": "At the same radius one spherical interface has the same area; the count of interfaces supplies a factor of two."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Single versus double interfaces",
-    "ask": "Compare cavity and soap-bubble excess pressures.",
-    "plan": "Count the curved interfaces before comparing Laplace pressure jumps.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Count the curved interfaces before comparing Laplace pressure jumps."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "A cavity has one interface and Δpc = 2T/r.",
-       "The soap film has two interfaces and Δpb = 4T/r, giving Δpc = Δpb/2."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "Δpc = Δpb/2 because the cavity has one interface while the soap film has two"
-      ]
-     }
-    ],
-    "mistake": "Enclosed gas does not determine the number of liquid–gas interfaces.",
-    "remember": "Count the curved interfaces before comparing Laplace pressure jumps."
-   }
-  },
-  {
-   "variant": "F1.3",
-   "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
-   "options": [
-    "98300 Pa",
-    "95000 Pa",
-    "1.03 × 10⁵ Pa",
-    "88300 Pa"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "First determine liquid pressure at the submerged tip.",
-    "The single curved interface requires a further gas overpressure 2T/r.",
-    "ph = 93300 Pa",
-    "98300 Pa"
-   ],
-   "distractors": {
-    "2": "The surrounding liquid pressure at the injection tip also includes hydrostatic head.",
-    "3": "A gas bubble in bulk liquid has one interface, so 4T/r double-counts curvature.",
-    "4": "The gas pressure exceeds the external liquid pressure; subtracting curvature reverses the jump."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F1.3-s2",
-    "subject": "physics",
-    "question": "In a silicone-liquid bath, a fine gas-injection tip is 0.35 m below the free surface. At the instant a bubble is hemispherical, its radius is 12 μm and its centre is at the tip’s depth. The bath density is 950 kg m⁻³, surface tension is 0.030 N m⁻¹, external atmospheric pressure is 90 kPa and g = 9.8 m s⁻². Inflation is quasistatic; neglect flow losses and hydrostatic variation across the tiny bubble. What absolute gas pressure is needed inside it?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "h",
-      "symbol": "h",
-      "role": "given",
-      "value": "0.35",
-      "unit": "m",
-      "quote": "0.35 m"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "role": "given",
-      "value": "12",
-      "unit": "μm",
-      "quote": "12 μm"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "role": "given",
-      "value": "950",
-      "unit": "kg m^-3",
-      "quote": "950 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "role": "given",
-      "value": "0.030",
-      "unit": "N m^-1",
-      "quote": "0.030 N m⁻¹"
-     },
-     {
-      "id": "pa",
-      "symbol": "pa",
-      "role": "given",
-      "value": "90",
-      "unit": "kPa",
-      "quote": "90 kPa"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "role": "given",
-      "value": "9.8",
-      "unit": "m s^-2",
-      "quote": "g = 9.8 m s⁻²"
-     },
-     {
-      "id": "ph",
-      "symbol": "ph",
-      "role": "intermediate",
-      "unit": "Pa"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "role": "find",
-      "unit": "Pa",
-      "quote": "absolute gas pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "ph",
-      "equation": "ph=pa+rho*g*h",
-      "law": "hydrostatics"
-     },
-     {
-      "find": "p",
-      "equation": "p=ph+2*T/r",
-      "law": "Laplace pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "98300",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "95000",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "103000",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "88300",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "p"
-   },
-   "solution": {
-    "title": "Bubble at a submerged tube",
-    "ask": "Find the absolute pressure needed in the submerged bubble.",
-    "plan": "Add atmospheric pressure, liquid head and the single-interface curvature pressure.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "First determine liquid pressure at the submerged tip.",
-       "The single curved interface requires a further gas overpressure 2T/r.",
-       "ph = 93300 Pa"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "98300 Pa"
-      ]
-     }
-    ],
-    "mistake": "The surrounding liquid pressure at the injection tip also includes hydrostatic head.",
-    "remember": "Add atmospheric pressure, liquid head and the single-interface curvature pressure."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "F1.1",
+      "question": "An aerosol experiment suspends a spherical oil drop of radius 0.80 μm in a chamber at 60 kPa absolute. The oil–gas surface tension is 0.025 N m⁻¹. Neglect gravity and evaporation. What is the absolute liquid pressure inside this drop?",
+      "options": [
+        "1.85 × 10⁵ Pa",
+        "7.81 × 10¹⁰ Pa",
+        "1.22 × 10⁵ Pa",
+        "91200 Pa"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "A liquid drop has one spherical liquid–gas interface.",
+        "Its internal pressure exceeds the surrounding pressure by 2T/r.",
+        "1.22 × 10⁵ Pa"
+      ],
+      "distractors": {
+        "1": "Treating the stated radius as a diameter doubles the curvature pressure.",
+        "2": "Curvature pressure is inversely proportional to radius, not radius squared.",
+        "4": "The pressure jump for one spherical interface is 2T/r, not T/r."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.1-s2",
+        "subject": "physics",
+        "question": "An aerosol experiment suspends a spherical oil drop of radius 0.80 μm in a chamber at 60 kPa absolute. The oil–gas surface tension is 0.025 N m⁻¹. Neglect gravity and evaporation. What is the absolute liquid pressure inside this drop?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "role": "given",
+            "value": "0.80",
+            "unit": "μm",
+            "quote": "0.80 μm"
+          },
+          {
+            "id": "po",
+            "symbol": "po",
+            "role": "given",
+            "value": "60",
+            "unit": "kPa",
+            "quote": "60 kPa"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "role": "given",
+            "value": "0.025",
+            "unit": "N m^-1",
+            "quote": "0.025 N m⁻¹"
+          },
+          {
+            "id": "p",
+            "symbol": "p",
+            "role": "find",
+            "unit": "Pa",
+            "quote": "absolute liquid pressure"
+          }
+        ],
+        "steps": [
+          {
+            "find": "p",
+            "equation": "p=po+2*T/r",
+            "law": "Laplace pressure"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "185000",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "78100000000",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "122000",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "91200",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "p"
+      },
+      "solution": {
+        "title": "Absolute drop pressure",
+        "ask": "Find the drop’s absolute internal pressure.",
+        "plan": "Add the single-interface Laplace pressure to the stated external absolute pressure.",
+        "steps": [
+          {
+            "title": "Choose the principle",
+            "lines": [
+              "Add the single-interface Laplace pressure to the stated external absolute pressure."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "A liquid drop has one spherical liquid–gas interface.",
+              "Its internal pressure exceeds the surrounding pressure by 2T/r."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "1.22 × 10⁵ Pa"
+            ]
+          }
+        ],
+        "mistake": "Treating the stated radius as a diameter doubles the curvature pressure.",
+        "remember": "Add the single-interface Laplace pressure to the stated external absolute pressure."
+      }
+    },
+    {
+      "variant": "F1.2",
+      "question": "A pressure sensor compares two spherical objects of radius r: a gas pocket in a large body of liquid and a very thin soap bubble in air. Each liquid–gas interface has tension T. Neglect gravity and film thickness. Which correctly relates the excess pressure Δpc in the gas pocket to Δpb in the soap bubble?",
+      "options": [
+        "Δpc = Δpb because each object encloses gas",
+        "Δpc = 2Δpb because the surrounding liquid is denser",
+        "Δpc = Δpb/2 because the cavity has one interface while the soap film has two",
+        "Δpc = Δpb/4 because the cavity surface area is one-quarter as large"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "A cavity has one interface and Δpc = 2T/r.",
+        "The soap film has two interfaces and Δpb = 4T/r, giving Δpc = Δpb/2.",
+        "Δpc = Δpb/2 because the cavity has one interface while the soap film has two"
+      ],
+      "distractors": {
+        "1": "Enclosed gas does not determine the number of liquid–gas interfaces.",
+        "2": "In the gravity-free limit this curvature comparison depends on interface count rather than bulk density.",
+        "4": "At the same radius one spherical interface has the same area; the count of interfaces supplies a factor of two."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Single versus double interfaces",
+        "ask": "Compare cavity and soap-bubble excess pressures.",
+        "plan": "Count the curved interfaces before comparing Laplace pressure jumps.",
+        "steps": [
+          {
+            "title": "Choose the principle",
+            "lines": [
+              "Count the curved interfaces before comparing Laplace pressure jumps."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "A cavity has one interface and Δpc = 2T/r.",
+              "The soap film has two interfaces and Δpb = 4T/r, giving Δpc = Δpb/2."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Δpc = Δpb/2 because the cavity has one interface while the soap film has two"
+            ]
+          }
+        ],
+        "mistake": "Enclosed gas does not determine the number of liquid–gas interfaces.",
+        "remember": "Count the curved interfaces before comparing Laplace pressure jumps."
+      }
+    },
+    {
+      "variant": "F1.3",
+      "question": "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)",
+      "options": [
+        "0.50 m",
+        "1.0 m",
+        "2.0 m",
+        "3.0 m"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The single-interface excess pressure is 2T/r = 10000 Pa.",
+        "ρgh = 120000 − 100000 − 10000 = 10000 Pa.",
+        "h = 1.0 m."
+      ],
+      "distractors": {
+        "1": "This halves the water head even though no factor two enters hydrostatics.",
+        "3": "This assigns the whole gauge pressure to the water head.",
+        "4": "This adds the bubble excess pressure instead of subtracting it."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.3-s2",
+        "subject": "physics",
+        "question": "A hemispherical air bubble of radius 0.010 mm at a submerged tube end has pressure 1.20 × 10⁵ Pa. Find the depth of the tube end in water. (Atmospheric pressure = 10⁵ Pa, T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻².)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "0.010",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.010 mm"
+          },
+          {
+            "id": "P",
+            "symbol": "P",
+            "value": "1.20e5",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "1.20 × 10⁵ Pa"
+          },
+          {
+            "id": "Pa",
+            "symbol": "Pa",
+            "value": "1e5",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "10⁵ Pa"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "value": "0.050",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "0.050 N m⁻¹"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "1000 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "dp",
+            "symbol": "dp",
+            "unit": "Pa",
+            "role": "intermediate"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "m",
+            "role": "find",
+            "quote": "depth of the tube end"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dp",
+            "equation": "dp=2*T/r",
+            "law": "Laplace pressure"
+          },
+          {
+            "find": "h",
+            "equation": "P=Pa+rho*g*h+dp",
+            "law": "hydrostatics"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.50",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "1.0",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "2.0",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "3.0",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "solution": {
+        "title": "Depth from bubble pressure",
+        "ask": "Find the tube-end depth.",
+        "plan": "Subtract atmospheric and capillary pressures before finding the water head.",
+        "steps": [
+          {
+            "title": "Find capillary pressure",
+            "lines": [
+              "The single-interface excess pressure is 2T/r = 10000 Pa."
+            ]
+          },
+          {
+            "title": "Find the water head",
+            "lines": [
+              "ρgh = 120000 − 100000 − 10000 = 10000 Pa."
+            ]
+          },
+          {
+            "title": "Calculate depth",
+            "lines": [
+              "h = 1.0 m."
+            ]
+          }
+        ],
+        "mistake": "This halves the water head even though no factor two enters hydrostatics.",
+        "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth."
+      }
+    }
+  ]
 }

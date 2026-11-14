@@ -1,407 +1,407 @@
 {
- "items": [
-  {
-   "variant": "C2.1",
-   "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
-   "options": [
-    "2 m",
-    "2.24 m",
-    "1 m",
-    "4 m"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Find the outlet speed from depth and flight time from height above the floor.",
-    "The two heights have different roles: H − y sets the speed, while y sets the flight time.",
-    "The horizontal speed remains constant during flight.",
-    "The requested result is 2 m."
-   ],
-   "distractors": {
-    "2": "Using the full surface-to-floor height instead of the outlet depth overestimates the exit speed.",
-    "3": "Using the outlet height above the floor as its depth below water underestimates the exit speed.",
-    "4": "Using depth below water as the jet’s fall height overestimates its time in air."
-   },
-   "chunk_ids": [
-    "37e30892-e380-55e4-aa90-2ec5becc5731"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "C2.1",
-    "subject": "physics",
-    "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "H",
-      "symbol": "H",
-      "value": "2.5",
-      "unit": "m",
-      "role": "given",
-      "quote": "2.5 m"
-     },
-     {
-      "id": "y",
-      "symbol": "y",
-      "value": "0.5",
-      "unit": "m",
-      "role": "given",
-      "quote": "0.50 m"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "value": "10",
-      "unit": "m s^-2",
-      "role": "given",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "v",
-      "symbol": "v",
-      "unit": "m s^-1",
-      "role": "intermediate"
-     },
-     {
-      "id": "t",
-      "symbol": "t",
-      "unit": "s",
-      "role": "intermediate"
-     },
-     {
-      "id": "R",
-      "symbol": "R",
-      "unit": "m",
-      "role": "find",
-      "quote": "How far horizontally"
-     }
-    ],
-    "steps": [
-     {
-      "find": "v",
-      "equation": "v=sqrt(2*g*(H-y))",
-      "law": "Torricelli speed"
-     },
-     {
-      "find": "t",
-      "equation": "t=sqrt(2*y/g)",
-      "law": "vertical free fall"
-     },
-     {
-      "find": "R",
-      "equation": "R=v*t",
-      "law": "horizontal projectile motion"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "2",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "2.24",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "1",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "4",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "R"
-   },
-   "solution": {
-    "title": "Jet horizontal range",
-    "ask": "Find the jet’s horizontal range.",
-    "plan": "Find the outlet speed from depth and flight time from height above the floor.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Find the outlet speed from depth and flight time from height above the floor."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The two heights have different roles: H − y sets the speed, while y sets the flight time.",
-       "The horizontal speed remains constant during flight.",
-       "Exit speed = 6.32456 m s⁻¹; Flight time = 0.316228 s."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 2 m."
-      ]
-     }
-    ],
-    "mistake": "Using the full surface-to-floor height instead of the outlet depth overestimates the exit speed.",
-    "remember": "Find the outlet speed from depth and flight time from height above the floor."
-   }
-  },
-  {
-   "variant": "C2.2",
-   "question": "A large open tank has its water surface at height H above a level floor. Two small holes in a vertical wall lie at heights H/4 and 3H/4 above the floor. Each jet emerges horizontally. Neglect losses, air drag and level changes. How do their horizontal ranges compare?",
-   "options": [
-    "The two ranges are equal",
-    "The lower hole’s range is three times the upper hole’s",
-    "The upper hole’s range is three times the lower hole’s",
-    "The lower hole’s range is nine times the upper hole’s"
-   ],
-   "answer": 1,
-   "nature": "concept",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Combine efflux speed with the flight time to the floor.",
-    "At height y the range is 2√[y(H − y)], which is unchanged when y and H − y are interchanged.",
-    "The two ranges are equal."
-   ],
-   "distractors": {
-    "2": "The greater speed at the lower hole is offset by its shorter flight time.",
-    "3": "The longer flight from the upper hole is offset by its lower exit speed.",
-    "4": "Multiplying unequal height ratios directly ignores the square roots and their compensating effects."
-   },
-   "chunk_ids": [
-    "37e30892-e380-55e4-aa90-2ec5becc5731"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Complementary hole depths",
-    "ask": "Identify the correct conclusion about Complementary hole depths.",
-    "plan": "Combine efflux speed with the flight time to the floor.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Combine efflux speed with the flight time to the floor."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "At height y the range is 2√[y(H − y)], which is unchanged when y and H − y are interchanged."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The two ranges are equal."
-      ]
-     }
-    ],
-    "mistake": "The greater speed at the lower hole is offset by its shorter flight time.",
-    "remember": "Combine efflux speed with the flight time to the floor."
-   }
-  },
-  {
-   "variant": "C2.3",
-   "question": "A freely suspended vessel ejects a narrow water jet horizontally to the east through a side nozzle. At that instant, which horizontal force does the moving water exert on the vessel?",
-   "options": [
-    "A force toward the west",
-    "A force toward the east",
-    "Zero force because water is a fluid",
-    "A force vertically downward only"
-   ],
-   "answer": 1,
-   "nature": "concept",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Track the horizontal momentum carried away by the outgoing water.",
-    "The vessel accelerates the outgoing water eastward, so the water exerts a westward reaction on the vessel.",
-    "The horizontal reaction is toward the west."
-   ],
-   "distractors": {
-    "2": "This is the force of the vessel on the outgoing water, with the reaction reversed.",
-    "3": "A fluid can transfer momentum and exert a reaction force.",
-    "4": "Gravity does not account for the horizontal momentum flux."
-   },
-   "chunk_ids": [
-    "37e30892-e380-55e4-aa90-2ec5becc5731"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Jet reaction",
-    "ask": "Identify the correct conclusion about Jet reaction.",
-    "plan": "Track the horizontal momentum carried away by the outgoing water.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Track the horizontal momentum carried away by the outgoing water."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The vessel accelerates the outgoing water eastward, so the water exerts a westward reaction on the vessel."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The horizontal reaction is toward the west."
-      ]
-     }
-    ],
-    "mistake": "This is the force of the vessel on the outgoing water, with the reaction reversed.",
-    "remember": "Track the horizontal momentum carried away by the outgoing water."
-   }
-  },
-  {
-   "variant": "C2.4",
-   "question": "A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",
-   "options": [
-    "16000 Pa",
-    "8000 Pa",
-    "4000 Pa",
-    "12000 Pa"
-   ],
-   "answer": 4,
-   "nature": "numerical",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Only the stopped and reversed fractions transfer momentum to the mesh.",
-    "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
-    "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse).",
-    "12000 Pa."
-   ],
-   "distractors": {
-    "1": "This uses the full jet momentum flux as if all water stopped.",
-    "2": "This counts reversal as stopping and misses half the reflected momentum change.",
-    "3": "This includes only the stopped fraction."
-   },
-   "chunk_ids": [
-    "37e30892-e380-55e4-aa90-2ec5becc5731"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "C2.4",
-    "subject": "physics",
-    "question": "A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "v",
-      "symbol": "v",
-      "value": "4",
-      "unit": "m s^-1",
-      "role": "given",
-      "quote": "4 m s⁻¹"
-     },
-     {
-      "id": "fp",
-      "symbol": "fp",
-      "value": "1/2",
-      "unit": "",
-      "role": "given",
-      "quote": "Half"
-     },
-     {
-      "id": "fs",
-      "symbol": "fs",
-      "value": "1/4",
-      "unit": "",
-      "role": "given",
-      "quote": "one quarter stops"
-     },
-     {
-      "id": "fr",
-      "symbol": "fr",
-      "value": "1/4",
-      "unit": "",
-      "role": "given",
-      "quote": "one quarter reverses"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "1000",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "1000 kg m⁻³"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "Find force per unit jet area."
-     }
-    ],
-    "steps": [
-     {
-      "find": "p",
-      "equation": "p=rho*v^2*(fs+2*fr)",
-      "law": "momentum flux"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1.6e+04",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "8e+03",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "4e+03",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "1.2e+04",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "p"
-   },
-   "solution": {
-    "title": "Jet impact on a mesh",
-    "ask": "Find force per unit jet area..",
-    "plan": "Only the stopped and reversed fractions transfer momentum to the mesh.",
-    "steps": [
-     {
-      "title": "Set up the physics",
-      "lines": [
-       "Only the stopped and reversed fractions transfer momentum to the mesh."
-      ]
-     },
-     {
-      "title": "Apply the relation",
-      "lines": [
-       "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
-       "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse)."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "12000 Pa."
-      ]
-     }
-    ],
-    "mistake": "This uses the full jet momentum flux as if all water stopped.",
-    "remember": "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "C2.1",
+      "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
+      "options": [
+        "2 m",
+        "2.24 m",
+        "1 m",
+        "4 m"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Find the outlet speed from depth and flight time from height above the floor.",
+        "The two heights have different roles: H − y sets the speed, while y sets the flight time.",
+        "The horizontal speed remains constant during flight.",
+        "The requested result is 2 m."
+      ],
+      "distractors": {
+        "2": "Using the full surface-to-floor height instead of the outlet depth overestimates the exit speed.",
+        "3": "Using the outlet height above the floor as its depth below water underestimates the exit speed.",
+        "4": "Using depth below water as the jet’s fall height overestimates its time in air."
+      },
+      "chunk_ids": [
+        "37e30892-e380-55e4-aa90-2ec5becc5731"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "C2.1",
+        "subject": "physics",
+        "question": "A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "H",
+            "symbol": "H",
+            "value": "2.5",
+            "unit": "m",
+            "role": "given",
+            "quote": "2.5 m"
+          },
+          {
+            "id": "y",
+            "symbol": "y",
+            "value": "0.5",
+            "unit": "m",
+            "role": "given",
+            "quote": "0.50 m"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "m s^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "t",
+            "symbol": "t",
+            "unit": "s",
+            "role": "intermediate"
+          },
+          {
+            "id": "R",
+            "symbol": "R",
+            "unit": "m",
+            "role": "find",
+            "quote": "How far horizontally"
+          }
+        ],
+        "steps": [
+          {
+            "find": "v",
+            "equation": "v=sqrt(2*g*(H-y))",
+            "law": "Torricelli speed"
+          },
+          {
+            "find": "t",
+            "equation": "t=sqrt(2*y/g)",
+            "law": "vertical free fall"
+          },
+          {
+            "find": "R",
+            "equation": "R=v*t",
+            "law": "horizontal projectile motion"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "2",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "2.24",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "1",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "4",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "R"
+      },
+      "solution": {
+        "title": "Jet horizontal range",
+        "ask": "Find the jet’s horizontal range.",
+        "plan": "Find the outlet speed from depth and flight time from height above the floor.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Find the outlet speed from depth and flight time from height above the floor."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "The two heights have different roles: H − y sets the speed, while y sets the flight time.",
+              "The horizontal speed remains constant during flight.",
+              "Exit speed = 6.32456 m s⁻¹; Flight time = 0.316228 s."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The requested result is 2 m."
+            ]
+          }
+        ],
+        "mistake": "Using the full surface-to-floor height instead of the outlet depth overestimates the exit speed.",
+        "remember": "Find the outlet speed from depth and flight time from height above the floor."
+      }
+    },
+    {
+      "variant": "C2.2",
+      "question": "A large open tank has its water surface at height H above a level floor. Two small holes in a vertical wall lie at heights H/4 and 3H/4 above the floor. Each jet emerges horizontally. Neglect losses, air drag and level changes. How do their horizontal ranges compare?",
+      "options": [
+        "The two ranges are equal",
+        "The lower hole’s range is three times the upper hole’s",
+        "The upper hole’s range is three times the lower hole’s",
+        "The lower hole’s range is nine times the upper hole’s"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Combine efflux speed with the flight time to the floor.",
+        "At height y the range is 2√[y(H − y)], which is unchanged when y and H − y are interchanged.",
+        "The two ranges are equal."
+      ],
+      "distractors": {
+        "2": "The greater speed at the lower hole is offset by its shorter flight time.",
+        "3": "The longer flight from the upper hole is offset by its lower exit speed.",
+        "4": "Multiplying unequal height ratios directly ignores the square roots and their compensating effects."
+      },
+      "chunk_ids": [
+        "37e30892-e380-55e4-aa90-2ec5becc5731"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Complementary hole depths",
+        "ask": "Identify the correct conclusion about Complementary hole depths.",
+        "plan": "Combine efflux speed with the flight time to the floor.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Combine efflux speed with the flight time to the floor."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "At height y the range is 2√[y(H − y)], which is unchanged when y and H − y are interchanged."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The two ranges are equal."
+            ]
+          }
+        ],
+        "mistake": "The greater speed at the lower hole is offset by its shorter flight time.",
+        "remember": "Combine efflux speed with the flight time to the floor."
+      }
+    },
+    {
+      "variant": "C2.3",
+      "question": "Water of density ρ flows out horizontally through a small hole of area A at depth h below the surface of a large open tank. The horizontal reaction on the tank is",
+      "options": [
+        "ρAgh, opposite to the jet",
+        "2ρAgh, along the jet",
+        "2ρAgh, opposite to the jet",
+        "ρAgh, along the jet"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Torricelli’s law gives v² = 2gh.",
+        "The mass flow rate is ρAv, so the reaction magnitude is ρAv².",
+        "The horizontal reaction is 2ρAgh, opposite to the jet."
+      ],
+      "distractors": {
+        "1": "Using only ρghA misses the momentum flux associated with v² = 2gh.",
+        "2": "The water carries momentum along the jet; the tank receives the opposite reaction.",
+        "4": "This both misses the factor two and reverses the reaction direction."
+      },
+      "chunk_ids": [
+        "37e30892-e380-55e4-aa90-2ec5becc5731"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Reaction of a water jet",
+        "ask": "Find the magnitude and direction of the reaction.",
+        "plan": "Combine efflux speed with the rate of momentum carried away.",
+        "steps": [
+          {
+            "title": "Find efflux speed",
+            "lines": [
+              "Torricelli’s law gives v² = 2gh."
+            ]
+          },
+          {
+            "title": "Find momentum flux",
+            "lines": [
+              "The mass flow rate is ρAv, so the reaction magnitude is ρAv²."
+            ]
+          },
+          {
+            "title": "State the force",
+            "lines": [
+              "The horizontal reaction is 2ρAgh, opposite to the jet."
+            ]
+          }
+        ],
+        "mistake": "Using only ρghA misses the momentum flux associated with v² = 2gh.",
+        "remember": "Jet reaction is mass flow rate times exit velocity, directed opposite to the jet."
+      }
+    },
+    {
+      "variant": "C2.4",
+      "question": "A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",
+      "options": [
+        "16000 Pa",
+        "8000 Pa",
+        "4000 Pa",
+        "12000 Pa"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Only the stopped and reversed fractions transfer momentum to the mesh.",
+        "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
+        "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse).",
+        "12000 Pa."
+      ],
+      "distractors": {
+        "1": "This uses the full jet momentum flux as if all water stopped.",
+        "2": "This counts reversal as stopping and misses half the reflected momentum change.",
+        "3": "This includes only the stopped fraction."
+      },
+      "chunk_ids": [
+        "37e30892-e380-55e4-aa90-2ec5becc5731"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "C2.4",
+        "subject": "physics",
+        "question": "A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "v",
+            "symbol": "v",
+            "value": "4",
+            "unit": "m s^-1",
+            "role": "given",
+            "quote": "4 m s⁻¹"
+          },
+          {
+            "id": "fp",
+            "symbol": "fp",
+            "value": "1/2",
+            "unit": "",
+            "role": "given",
+            "quote": "Half"
+          },
+          {
+            "id": "fs",
+            "symbol": "fs",
+            "value": "1/4",
+            "unit": "",
+            "role": "given",
+            "quote": "one quarter stops"
+          },
+          {
+            "id": "fr",
+            "symbol": "fr",
+            "value": "1/4",
+            "unit": "",
+            "role": "given",
+            "quote": "one quarter reverses"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "1000 kg m⁻³"
+          },
+          {
+            "id": "p",
+            "symbol": "p",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "Find force per unit jet area."
+          }
+        ],
+        "steps": [
+          {
+            "find": "p",
+            "equation": "p=rho*v^2*(fs+2*fr)",
+            "law": "momentum flux"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.6e+04",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "8e+03",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "4e+03",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "1.2e+04",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "p"
+      },
+      "solution": {
+        "title": "Jet impact on a mesh",
+        "ask": "Find force per unit jet area..",
+        "plan": "Only the stopped and reversed fractions transfer momentum to the mesh.",
+        "steps": [
+          {
+            "title": "Set up the physics",
+            "lines": [
+              "Only the stopped and reversed fractions transfer momentum to the mesh."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
+              "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse)."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "12000 Pa."
+            ]
+          }
+        ],
+        "mistake": "This uses the full jet momentum flux as if all water stopped.",
+        "remember": "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass."
+      }
+    }
+  ]
 }

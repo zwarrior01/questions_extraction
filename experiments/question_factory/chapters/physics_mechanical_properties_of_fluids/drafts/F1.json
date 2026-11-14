@@ -1,453 +1,462 @@
 {
- "items": [
-  {
-   "variant": "F1.1",
-   "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
-   "options": [
-    "3.4 × 10⁵ Pa",
-    "2.4 × 10⁵ Pa",
-    "5.8 × 10⁵ Pa",
-    "1.7 × 10⁵ Pa"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "Add the single-interface excess pressure to the surrounding absolute pressure.",
-    "A liquid drop has one interface, so ΔP = 2T/r.",
-    "The requested result is 3.4 × 10⁵ Pa."
-   ],
-   "distractors": {
-    "2": "Reporting only excess pressure omits the surrounding atmospheric pressure.",
-    "3": "Using the two-interface soap-bubble formula doubles only the excess pressure.",
-    "4": "Halving the absolute pressure confuses the curvature factor with the total pressure."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F1.1",
-    "subject": "physics",
-    "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "0.6",
-      "unit": "μm",
-      "role": "given",
-      "quote": "0.60 μm"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "value": "100",
-      "unit": "kPa",
-      "role": "given",
-      "quote": "100 kPa"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.072",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "P",
-      "symbol": "P",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "absolute pressure inside"
-     }
-    ],
-    "steps": [
-     {
-      "find": "P",
-      "equation": "P=Pa+2*T/r",
-      "law": "Laplace pressure liquid drop"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "3.4e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "2.4e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "5.8e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "1.7e5",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "P"
-   },
-   "solution": {
-    "title": "Absolute drop pressure",
-    "ask": "Find the absolute pressure inside the drop.",
-    "plan": "Add the single-interface excess pressure to the surrounding absolute pressure.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Add the single-interface excess pressure to the surrounding absolute pressure."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "A liquid drop has one interface, so ΔP = 2T/r."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 3.4 × 10⁵ Pa."
-      ]
-     }
-    ],
-    "mistake": "Reporting only excess pressure omits the surrounding atmospheric pressure.",
-    "remember": "Add the single-interface excess pressure to the surrounding absolute pressure."
-   }
-  },
-  {
-   "variant": "F1.2",
-   "question": "A spherical gas cavity inside a bulk liquid and a thin spherical soap bubble have the same radius and the same surface tension at each liquid–air interface. Neglect gravity and the film thickness. How does the bubble’s internal excess pressure compare with the cavity’s?",
-   "options": [
-    "It is twice as large because the soap film has two interfaces",
-    "It is half as large because the bubble contains gas",
-    "It is the same because only the outer radius matters",
-    "It is four times as large because surface area is proportional to radius squared"
-   ],
-   "answer": 1,
-   "nature": "concept",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Count the curved interfaces that contribute to the pressure jump.",
-    "A gas cavity inside bulk liquid has one interface and excess pressure 2T/r. A thin soap bubble has two nearly equal-radius interfaces and excess pressure 4T/r.",
-    "The soap bubble’s excess pressure is twice the cavity’s."
-   ],
-   "distractors": {
-    "2": "The additional interface increases rather than halves the pressure jump.",
-    "3": "The number of interfaces matters as well as the radius.",
-    "4": "Area scaling does not replace the Laplace pressure balance."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Single versus double interfaces",
-    "ask": "Identify the correct conclusion about Single versus double interfaces.",
-    "plan": "Count the curved interfaces that contribute to the pressure jump.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Count the curved interfaces that contribute to the pressure jump."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "A gas cavity inside bulk liquid has one interface and excess pressure 2T/r. A thin soap bubble has two nearly equal-radius interfaces and excess pressure 4T/r."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The soap bubble’s excess pressure is twice the cavity’s."
-      ]
-     }
-    ],
-    "mistake": "The additional interface increases rather than halves the pressure jump.",
-    "remember": "Count the curved interfaces that contribute to the pressure jump."
-   }
-  },
-  {
-   "variant": "F1.3",
-   "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
-   "options": [
-    "1.20 × 10⁵ Pa",
-    "2.01 × 10⁴ Pa",
-    "1.00 × 10⁵ Pa",
-    "1.34 × 10⁵ Pa"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
-    "An air bubble in bulk water has one interface, unlike a soap film bubble.",
-    "Use P = Pa + ρgh + 2T/r.",
-    "The requested result is 1.20 × 10⁵ Pa."
-   ],
-   "distractors": {
-    "2": "Omitting atmospheric pressure gives only gauge pressure.",
-    "3": "Omitting hydrostatic head treats a submerged bubble as one at the free surface.",
-    "4": "Using a radius one hundred times too small exaggerates the curvature pressure."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
-    "4724af6f-fcc0-5b38-97f2-5778a190b3fc"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F1.3",
-    "subject": "physics",
-    "question": "A slowly inflated air bubble is momentarily hemispherical with radius 1.0 mm at the submerged end of a fine tube. Its centre is 2.0 m below the surface of a large open water vessel. Atmospheric pressure is 100 kPa, water density 1000 kg m⁻³, surface tension 0.072 N m⁻¹ and g = 10 m s⁻². Treat the external hydrostatic pressure as uniform over the small bubble and neglect flow losses. What absolute air pressure is required inside it?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "1",
-      "unit": "mm",
-      "role": "given",
-      "quote": "1.0 mm"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "value": "2",
-      "unit": "m",
-      "role": "given",
-      "quote": "2.0 m"
-     },
-     {
-      "id": "Pa",
-      "symbol": "Pa",
-      "value": "100",
-      "unit": "kPa",
-      "role": "given",
-      "quote": "100 kPa"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "1000",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "1000 kg m⁻³"
-     },
-     {
-      "id": "T",
-      "symbol": "T",
-      "value": "0.072",
-      "unit": "N m^-1",
-      "role": "given",
-      "quote": "0.072 N m⁻¹"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "value": "10",
-      "unit": "m s^-2",
-      "role": "given",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "P",
-      "symbol": "P",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "absolute air pressure"
-     }
-    ],
-    "steps": [
-     {
-      "find": "P",
-      "equation": "P=Pa+rho*g*h+2*T/r",
-      "law": "hydrostatic plus Laplace pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1.20e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "2.01e4",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "1.00e5",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "1.34e5",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "P"
-   },
-   "solution": {
-    "title": "Bubble at a submerged tube",
-    "ask": "Find the bubble’s absolute internal pressure.",
-    "plan": "Add atmospheric pressure, liquid head and the single-interface curvature jump.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Add atmospheric pressure, liquid head and the single-interface curvature jump."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "An air bubble in bulk water has one interface, unlike a soap film bubble.",
-       "Use P = Pa + ρgh + 2T/r."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 1.20 × 10⁵ Pa."
-      ]
-     }
-    ],
-    "mistake": "Omitting atmospheric pressure gives only gauge pressure.",
-    "remember": "Add atmospheric pressure, liquid head and the single-interface curvature jump."
-   }
-  },
-  {
-   "variant": "F1.4",
-   "question": "Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.",
-   "options": [
-    "17 mm",
-    "13 mm",
-    "∛1853 mm",
-    "√119 mm"
-   ],
-   "answer": 2,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.",
-    "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂².",
-    "13 mm."
-   ],
-   "distractors": {
-    "1": "Adding radii does not conserve the gas amount.",
-    "3": "Conserving gas volume instead of gas amount ignores the pressure change.",
-    "4": "Subtracting squared radii discards one bubble’s gas."
-   },
-   "chunk_ids": [
-    "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "F1.4",
-    "subject": "physics",
-    "question": "Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r1",
-      "symbol": "r1",
-      "value": "5",
-      "unit": "mm",
-      "role": "given",
-      "quote": "5 mm"
-     },
-     {
-      "id": "r2",
-      "symbol": "r2",
-      "value": "12",
-      "unit": "mm",
-      "role": "given",
-      "quote": "12 mm"
-     },
-     {
-      "id": "R",
-      "symbol": "R",
-      "unit": "mm",
-      "role": "find",
-      "quote": "Find the final bubble radius."
-     }
-    ],
-    "steps": [
-     {
-      "find": "R",
-      "equation": "R=sqrt(r1^2+r2^2)",
-      "law": "Boyle law and soap-bubble pressure"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "17.0",
-      "unit": "mm"
-     },
-     {
-      "label": "b",
-      "value": "13.0",
-      "unit": "mm"
-     },
-     {
-      "label": "c",
-      "value": "12.282642359517341",
-      "unit": "mm"
-     },
-     {
-      "label": "d",
-      "value": "10.908712114635714",
-      "unit": "mm"
-     }
-    ],
-    "answer_for_options": "R"
-   },
-   "solution": {
-    "title": "Soap bubbles coalescing in vacuum",
-    "ask": "Find the final bubble radius..",
-    "plan": "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.",
-    "steps": [
-     {
-      "title": "Set up the physics",
-      "lines": [
-       "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum."
-      ]
-     },
-     {
-      "title": "Apply the relation",
-      "lines": [
-       "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂²."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "13 mm."
-      ]
-     }
-    ],
-    "mistake": "Adding radii does not conserve the gas amount.",
-    "remember": "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂²."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "F1.1",
+      "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
+      "options": [
+        "3.4 × 10⁵ Pa",
+        "2.4 × 10⁵ Pa",
+        "5.8 × 10⁵ Pa",
+        "1.7 × 10⁵ Pa"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Add the single-interface excess pressure to the surrounding absolute pressure.",
+        "A liquid drop has one interface, so ΔP = 2T/r.",
+        "The requested result is 3.4 × 10⁵ Pa."
+      ],
+      "distractors": {
+        "2": "Reporting only excess pressure omits the surrounding atmospheric pressure.",
+        "3": "Using the two-interface soap-bubble formula doubles only the excess pressure.",
+        "4": "Halving the absolute pressure confuses the curvature factor with the total pressure."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.1",
+        "subject": "physics",
+        "question": "A spherical water drop of radius 0.60 μm is surrounded by air at an absolute pressure of 100 kPa. Its surface tension is 0.072 N m⁻¹. Neglect gravity. What is the absolute pressure inside the drop?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "0.6",
+            "unit": "μm",
+            "role": "given",
+            "quote": "0.60 μm"
+          },
+          {
+            "id": "Pa",
+            "symbol": "Pa",
+            "value": "100",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "100 kPa"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "value": "0.072",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "0.072 N m⁻¹"
+          },
+          {
+            "id": "P",
+            "symbol": "P",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "absolute pressure inside"
+          }
+        ],
+        "steps": [
+          {
+            "find": "P",
+            "equation": "P=Pa+2*T/r",
+            "law": "Laplace pressure liquid drop"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3.4e5",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "2.4e5",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "5.8e5",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "1.7e5",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "P"
+      },
+      "solution": {
+        "title": "Absolute drop pressure",
+        "ask": "Find the absolute pressure inside the drop.",
+        "plan": "Add the single-interface excess pressure to the surrounding absolute pressure.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Add the single-interface excess pressure to the surrounding absolute pressure."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "A liquid drop has one interface, so ΔP = 2T/r."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The requested result is 3.4 × 10⁵ Pa."
+            ]
+          }
+        ],
+        "mistake": "Reporting only excess pressure omits the surrounding atmospheric pressure.",
+        "remember": "Add the single-interface excess pressure to the surrounding absolute pressure."
+      }
+    },
+    {
+      "variant": "F1.2",
+      "question": "A spherical gas cavity inside a bulk liquid and a thin spherical soap bubble have the same radius and the same surface tension at each liquid–air interface. Neglect gravity and the film thickness. How does the bubble’s internal excess pressure compare with the cavity’s?",
+      "options": [
+        "It is twice as large because the soap film has two interfaces",
+        "It is half as large because the bubble contains gas",
+        "It is the same because only the outer radius matters",
+        "It is four times as large because surface area is proportional to radius squared"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Count the curved interfaces that contribute to the pressure jump.",
+        "A gas cavity inside bulk liquid has one interface and excess pressure 2T/r. A thin soap bubble has two nearly equal-radius interfaces and excess pressure 4T/r.",
+        "The soap bubble’s excess pressure is twice the cavity’s."
+      ],
+      "distractors": {
+        "2": "The additional interface increases rather than halves the pressure jump.",
+        "3": "The number of interfaces matters as well as the radius.",
+        "4": "Area scaling does not replace the Laplace pressure balance."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Single versus double interfaces",
+        "ask": "Identify the correct conclusion about Single versus double interfaces.",
+        "plan": "Count the curved interfaces that contribute to the pressure jump.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Count the curved interfaces that contribute to the pressure jump."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "A gas cavity inside bulk liquid has one interface and excess pressure 2T/r. A thin soap bubble has two nearly equal-radius interfaces and excess pressure 4T/r."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The soap bubble’s excess pressure is twice the cavity’s."
+            ]
+          }
+        ],
+        "mistake": "The additional interface increases rather than halves the pressure jump.",
+        "remember": "Count the curved interfaces that contribute to the pressure jump."
+      }
+    },
+    {
+      "variant": "F1.3",
+      "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
+      "options": [
+        "1.05 × 10⁵ Pa",
+        "1.10 × 10⁵ Pa",
+        "1.15 × 10⁵ Pa",
+        "1.00 × 10⁴ Pa"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The water head is ρgh = 5000 Pa; the bubble excess pressure is 2T/r = 5000 Pa.",
+        "P = Pₐ + ρgh + 2T/r.",
+        "P = 1.10 × 10⁵ Pa."
+      ],
+      "distractors": {
+        "1": "This omits either the hydrostatic head or the capillary excess pressure.",
+        "3": "This uses the two-interface soap-bubble formula 4T/r.",
+        "4": "This gives gauge pressure instead of absolute pressure."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b",
+        "4724af6f-fcc0-5b38-97f2-5778a190b3fc"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.3",
+        "subject": "physics",
+        "question": "A hemispherical air bubble of radius 0.020 mm forms at a tube end 50 cm below the water surface. Find its absolute pressure. (Atmospheric pressure = 10⁵ Pa, surface tension = 0.050 N m⁻¹, water density = 1000 kg m⁻³, g = 10 m s⁻².)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r",
+            "symbol": "r",
+            "value": "0.020",
+            "unit": "mm",
+            "role": "given",
+            "quote": "0.020 mm"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "value": "50",
+            "unit": "cm",
+            "role": "given",
+            "quote": "50 cm"
+          },
+          {
+            "id": "Pa",
+            "symbol": "Pa",
+            "value": "1e5",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "10⁵ Pa"
+          },
+          {
+            "id": "T",
+            "symbol": "T",
+            "value": "0.050",
+            "unit": "N m^-1",
+            "role": "given",
+            "quote": "0.050 N m⁻¹"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "1000 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "dp",
+            "symbol": "dp",
+            "unit": "Pa",
+            "role": "intermediate"
+          },
+          {
+            "id": "P",
+            "symbol": "P",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "absolute pressure"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dp",
+            "equation": "dp=2*T/r",
+            "law": "Laplace pressure"
+          },
+          {
+            "find": "P",
+            "equation": "P=Pa+rho*g*h+dp",
+            "law": "hydrostatics"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.05e5",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "1.10e5",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "1.15e5",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "1.00e4",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "P"
+      },
+      "solution": {
+        "title": "Pressure in a submerged air bubble",
+        "ask": "Find the absolute air pressure.",
+        "plan": "Add atmospheric pressure, water head and the pressure across one curved interface.",
+        "steps": [
+          {
+            "title": "Calculate the two excess pressures",
+            "lines": [
+              "The water head is ρgh = 5000 Pa; the bubble excess pressure is 2T/r = 5000 Pa."
+            ]
+          },
+          {
+            "title": "Add atmospheric pressure",
+            "lines": [
+              "P = Pₐ + ρgh + 2T/r."
+            ]
+          },
+          {
+            "title": "State the absolute pressure",
+            "lines": [
+              "P = 1.10 × 10⁵ Pa."
+            ]
+          }
+        ],
+        "mistake": "This omits either the hydrostatic head or the capillary excess pressure.",
+        "remember": "An air bubble in water has one interface, so its excess pressure is 2T/r."
+      }
+    },
+    {
+      "variant": "F1.4",
+      "question": "Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.",
+      "options": [
+        "17 mm",
+        "13 mm",
+        "∛1853 mm",
+        "√119 mm"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.",
+        "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂².",
+        "13 mm."
+      ],
+      "distractors": {
+        "1": "Adding radii does not conserve the gas amount.",
+        "3": "Conserving gas volume instead of gas amount ignores the pressure change.",
+        "4": "Subtracting squared radii discards one bubble’s gas."
+      },
+      "chunk_ids": [
+        "3ec461cd-fab3-5388-8b75-7371d1e61c0b"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F1.4",
+        "subject": "physics",
+        "question": "Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "r1",
+            "symbol": "r1",
+            "value": "5",
+            "unit": "mm",
+            "role": "given",
+            "quote": "5 mm"
+          },
+          {
+            "id": "r2",
+            "symbol": "r2",
+            "value": "12",
+            "unit": "mm",
+            "role": "given",
+            "quote": "12 mm"
+          },
+          {
+            "id": "R",
+            "symbol": "R",
+            "unit": "mm",
+            "role": "find",
+            "quote": "Find the final bubble radius."
+          }
+        ],
+        "steps": [
+          {
+            "find": "R",
+            "equation": "R=sqrt(r1^2+r2^2)",
+            "law": "Boyle law and soap-bubble pressure"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "17.0",
+            "unit": "mm"
+          },
+          {
+            "label": "b",
+            "value": "13.0",
+            "unit": "mm"
+          },
+          {
+            "label": "c",
+            "value": "12.282642359517341",
+            "unit": "mm"
+          },
+          {
+            "label": "d",
+            "value": "10.908712114635714",
+            "unit": "mm"
+          }
+        ],
+        "answer_for_options": "R"
+      },
+      "solution": {
+        "title": "Soap bubbles coalescing in vacuum",
+        "ask": "Find the final bubble radius..",
+        "plan": "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.",
+        "steps": [
+          {
+            "title": "Set up the physics",
+            "lines": [
+              "Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂²."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "13 mm."
+            ]
+          }
+        ],
+        "mistake": "Adding radii does not conserve the gas amount.",
+        "remember": "Since pV is proportional to r², the final radius obeys R² = r₁² + r₂²."
+      }
+    }
+  ]
 }

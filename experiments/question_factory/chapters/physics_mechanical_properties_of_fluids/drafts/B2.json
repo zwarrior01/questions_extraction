@@ -1,306 +1,306 @@
 {
- "items": [
-  {
-   "variant": "B2.1",
-   "question": "Two streamlines of a steady flow are drawn crossing at a point where the fluid speed is nonzero. Why is this drawing physically inconsistent?",
-   "options": [
-    "It assigns two different velocity directions to the fluid at one point",
-    "It requires the pressures on the streamlines to be equal",
-    "It requires a liquid to have nonzero density",
-    "It prevents the fluid from flowing through a narrow section"
-   ],
-   "answer": 1,
-   "nature": "concept",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "Use the definition of a streamline as tangent to the local velocity.",
-    "In steady flow the velocity at a given point has a unique direction.",
-    "A crossing would assign two velocity directions to the same point."
-   ],
-   "distractors": {
-    "2": "Equal pressure is possible and does not prohibit streamlines.",
-    "3": "Nonzero density is an ordinary property of a liquid.",
-    "4": "Streamlines can pass through narrow sections without crossing."
-   },
-   "chunk_ids": [
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Streamline interpretation",
-    "ask": "Identify the correct conclusion about Streamline interpretation.",
-    "plan": "Use the definition of a streamline as tangent to the local velocity.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Use the definition of a streamline as tangent to the local velocity."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "In steady flow the velocity at a given point has a unique direction."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "A crossing would assign two velocity directions to the same point."
-      ]
-     }
-    ],
-    "mistake": "Equal pressure is possible and does not prohibit streamlines.",
-    "remember": "Use the definition of a streamline as tangent to the local velocity."
-   }
-  },
-  {
-   "variant": "B2.2",
-   "question": "Water moves through a sprayer’s feed tube of internal diameter 1.2 cm at 0.80 m s⁻¹. It leaves through 36 identical circular holes, each of diameter 1.0 mm. Assume steady incompressible flow and identical outflow from every hole. What is the water speed at each exit?",
-   "options": [
-    "3.2 m s⁻¹",
-    "115 m s⁻¹",
-    "0.267 m s⁻¹",
-    "0.8 m s⁻¹"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Equate the feed volume flux to the sum through all exit holes.",
-    "Circular areas supply squared diameters; the common π/4 cancels.",
-    "Use D²u = n d²v.",
-    "The requested result is 3.2 m s⁻¹."
-   ],
-   "distractors": {
-    "2": "Assigning the whole feed flow to one hole neglects the other exits.",
-    "3": "Using diameters linearly instead of squared diameters gives an incorrect total area ratio.",
-    "4": "Leaving the speed equal to the feed speed ignores the smaller combined exit area."
-   },
-   "chunk_ids": [
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "B2.2",
-    "subject": "physics",
-    "question": "Water moves through a sprayer’s feed tube of internal diameter 1.2 cm at 0.80 m s⁻¹. It leaves through 36 identical circular holes, each of diameter 1.0 mm. Assume steady incompressible flow and identical outflow from every hole. What is the water speed at each exit?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "D",
-      "symbol": "D",
-      "value": "1.2",
-      "unit": "cm",
-      "role": "given",
-      "quote": "1.2 cm"
-     },
-     {
-      "id": "u",
-      "symbol": "u",
-      "value": "0.8",
-      "unit": "m s^-1",
-      "role": "given",
-      "quote": "0.80 m s⁻¹"
-     },
-     {
-      "id": "n",
-      "symbol": "n",
-      "value": "36",
-      "unit": "",
-      "role": "given",
-      "quote": "36 identical"
-     },
-     {
-      "id": "d",
-      "symbol": "d",
-      "value": "1",
-      "unit": "mm",
-      "role": "given",
-      "quote": "1.0 mm"
-     },
-     {
-      "id": "v",
-      "symbol": "v",
-      "unit": "m s^-1",
-      "role": "find",
-      "quote": "speed at each exit"
-     }
-    ],
-    "steps": [
-     {
-      "find": "v",
-      "equation": "D^2*u=n*d^2*v",
-      "law": "continuity"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "3.2",
-      "unit": "m s^-1"
-     },
-     {
-      "label": "b",
-      "value": "115",
-      "unit": "m s^-1"
-     },
-     {
-      "label": "c",
-      "value": "0.267",
-      "unit": "m s^-1"
-     },
-     {
-      "label": "d",
-      "value": "0.8",
-      "unit": "m s^-1"
-     }
-    ],
-    "answer_for_options": "v"
-   },
-   "solution": {
-    "title": "Multiple outlets",
-    "ask": "Find the speed through each hole.",
-    "plan": "Equate the feed volume flux to the sum through all exit holes.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Equate the feed volume flux to the sum through all exit holes."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Circular areas supply squared diameters; the common π/4 cancels.",
-       "Use D²u = n d²v."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 3.2 m s⁻¹."
-      ]
-     }
-    ],
-    "mistake": "Assigning the whole feed flow to one hole neglects the other exits.",
-    "remember": "Equate the feed volume flux to the sum through all exit holes."
-   }
-  },
-  {
-   "variant": "B2.3",
-   "question": "Consider steady flow of an incompressible liquid through a pipe of changing cross-section. I. The volume flow rate is the same at all sections with no leaks. II. The product of area and speed is constant only when the pipe is horizontal. III. The simple Bernoulli equation assumes negligible viscous energy loss along the streamline. Which statements are correct?",
-   "options": [
-    "I and III only",
-    "I and II only",
-    "II and III only",
-    "I, II and III"
-   ],
-   "answer": 1,
-   "nature": "statements",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "Separate mass conservation from the energy assumptions in Bernoulli’s equation.",
-    "Continuity applies at any elevation for this incompressible flow. Bernoulli’s simple form additionally neglects dissipative losses.",
-    "I and III only are correct."
-   ],
-   "distractors": {
-    "2": "Continuity does not require a horizontal pipe, while the lossless Bernoulli assumption is valid.",
-    "3": "Statement I follows from mass conservation and statement II adds an unnecessary condition.",
-    "4": "The horizontal-pipe restriction in statement II is false."
-   },
-   "chunk_ids": [
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
-    "6dfd760b-0617-5e40-9061-1f8289bcbe73"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Cause of faster flow",
-    "ask": "Identify the correct conclusion about Cause of faster flow.",
-    "plan": "Separate mass conservation from the energy assumptions in Bernoulli’s equation.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Separate mass conservation from the energy assumptions in Bernoulli’s equation."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Continuity applies at any elevation for this incompressible flow. Bernoulli’s simple form additionally neglects dissipative losses."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "I and III only are correct."
-      ]
-     }
-    ],
-    "mistake": "Continuity does not require a horizontal pipe, while the lossless Bernoulli assumption is valid.",
-    "remember": "Separate mass conservation from the energy assumptions in Bernoulli’s equation."
-   }
-  },
-  {
-   "variant": "B2.4",
-   "question": "Which pair describes an ideal fluid used in elementary Bernoulli problems?",
-   "options": [
-    "Compressible and viscous",
-    "Incompressible and viscous",
-    "Incompressible and nonviscous",
-    "Compressible and nonviscous"
-   ],
-   "answer": 3,
-   "nature": "concept",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "Separate the ideal-fluid properties from possible patterns of fluid motion.",
-    "An ideal fluid is incompressible and has zero viscosity.",
-    "Incompressible and nonviscous."
-   ],
-   "distractors": {
-    "1": "Ideal-fluid treatment removes viscosity and density variation.",
-    "2": "Incompressibility alone does not remove viscous energy loss.",
-    "4": "Zero viscosity alone does not impose incompressibility."
-   },
-   "chunk_ids": [
-    "6dfd760b-0617-5e40-9061-1f8289bcbe73",
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Ideal-fluid characteristics",
-    "ask": "Identify the correct conclusion about ideal-fluid characteristics.",
-    "plan": "Separate the ideal-fluid properties from possible patterns of fluid motion.",
-    "steps": [
-     {
-      "title": "Set up the physics",
-      "lines": [
-       "Separate the ideal-fluid properties from possible patterns of fluid motion."
-      ]
-     },
-     {
-      "title": "Apply the relation",
-      "lines": [
-       "An ideal fluid is incompressible and has zero viscosity."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "Incompressible and nonviscous."
-      ]
-     }
-    ],
-    "mistake": "Ideal-fluid treatment removes viscosity and density variation.",
-    "remember": "An ideal fluid is incompressible and has zero viscosity."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "B2.1",
+      "question": "Which statement is incorrect for the steady flow of an incompressible liquid?",
+      "options": [
+        "Two streamlines cannot intersect at a point of nonzero speed.",
+        "The velocity at a point is tangential to its streamline.",
+        "The speed is constant at all points of a streamline.",
+        "A fluid particle follows a streamline."
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "At a fixed point, velocity does not change with time; it can differ between points.",
+        "A particle follows a streamline, whose tangent gives its velocity direction.",
+        "Speed changes where the streamtube narrows or widens. The speed need not be constant along a streamline."
+      ],
+      "distractors": {
+        "1": "A crossing with different tangents would assign two velocity directions at one point.",
+        "2": "A streamline is tangential to the local velocity.",
+        "4": "In steady flow, particle paths coincide with streamlines."
+      },
+      "chunk_ids": [
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Velocity along a streamline",
+        "ask": "Identify the incorrect statement about steady flow.",
+        "plan": "Distinguish a time-independent velocity field from a spatially uniform speed.",
+        "steps": [
+          {
+            "title": "Interpret steady flow",
+            "lines": [
+              "At a fixed point, velocity does not change with time; it can differ between points."
+            ]
+          },
+          {
+            "title": "Follow a streamline",
+            "lines": [
+              "A particle follows a streamline, whose tangent gives its velocity direction."
+            ]
+          },
+          {
+            "title": "Use continuity",
+            "lines": [
+              "Speed changes where the streamtube narrows or widens. The speed need not be constant along a streamline."
+            ]
+          }
+        ],
+        "mistake": "A crossing with different tangents would assign two velocity directions at one point.",
+        "remember": "Steady flow does not imply uniform speed."
+      }
+    },
+    {
+      "variant": "B2.2",
+      "question": "Water moves through a sprayer’s feed tube of internal diameter 1.2 cm at 0.80 m s⁻¹. It leaves through 36 identical circular holes, each of diameter 1.0 mm. Assume steady incompressible flow and identical outflow from every hole. What is the water speed at each exit?",
+      "options": [
+        "3.2 m s⁻¹",
+        "115 m s⁻¹",
+        "0.267 m s⁻¹",
+        "0.8 m s⁻¹"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Equate the feed volume flux to the sum through all exit holes.",
+        "Circular areas supply squared diameters; the common π/4 cancels.",
+        "Use D²u = n d²v.",
+        "The requested result is 3.2 m s⁻¹."
+      ],
+      "distractors": {
+        "2": "Assigning the whole feed flow to one hole neglects the other exits.",
+        "3": "Using diameters linearly instead of squared diameters gives an incorrect total area ratio.",
+        "4": "Leaving the speed equal to the feed speed ignores the smaller combined exit area."
+      },
+      "chunk_ids": [
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B2.2",
+        "subject": "physics",
+        "question": "Water moves through a sprayer’s feed tube of internal diameter 1.2 cm at 0.80 m s⁻¹. It leaves through 36 identical circular holes, each of diameter 1.0 mm. Assume steady incompressible flow and identical outflow from every hole. What is the water speed at each exit?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "D",
+            "symbol": "D",
+            "value": "1.2",
+            "unit": "cm",
+            "role": "given",
+            "quote": "1.2 cm"
+          },
+          {
+            "id": "u",
+            "symbol": "u",
+            "value": "0.8",
+            "unit": "m s^-1",
+            "role": "given",
+            "quote": "0.80 m s⁻¹"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "value": "36",
+            "unit": "",
+            "role": "given",
+            "quote": "36 identical"
+          },
+          {
+            "id": "d",
+            "symbol": "d",
+            "value": "1",
+            "unit": "mm",
+            "role": "given",
+            "quote": "1.0 mm"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "m s^-1",
+            "role": "find",
+            "quote": "speed at each exit"
+          }
+        ],
+        "steps": [
+          {
+            "find": "v",
+            "equation": "D^2*u=n*d^2*v",
+            "law": "continuity"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "3.2",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "b",
+            "value": "115",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "c",
+            "value": "0.267",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "d",
+            "value": "0.8",
+            "unit": "m s^-1"
+          }
+        ],
+        "answer_for_options": "v"
+      },
+      "solution": {
+        "title": "Multiple outlets",
+        "ask": "Find the speed through each hole.",
+        "plan": "Equate the feed volume flux to the sum through all exit holes.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Equate the feed volume flux to the sum through all exit holes."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "Circular areas supply squared diameters; the common π/4 cancels.",
+              "Use D²u = n d²v."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The requested result is 3.2 m s⁻¹."
+            ]
+          }
+        ],
+        "mistake": "Assigning the whole feed flow to one hole neglects the other exits.",
+        "remember": "Equate the feed volume flux to the sum through all exit holes."
+      }
+    },
+    {
+      "variant": "B2.3",
+      "question": "Consider steady flow of an incompressible liquid through a pipe of changing cross-section. I. The volume flow rate is the same at all sections with no leaks. II. The product of area and speed is constant only when the pipe is horizontal. III. The simple Bernoulli equation assumes negligible viscous energy loss along the streamline. Which statements are correct?",
+      "options": [
+        "I and III only",
+        "I and II only",
+        "II and III only",
+        "I, II and III"
+      ],
+      "answer": 1,
+      "nature": "statements",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Separate mass conservation from the energy assumptions in Bernoulli’s equation.",
+        "Continuity applies at any elevation for this incompressible flow. Bernoulli’s simple form additionally neglects dissipative losses.",
+        "I and III only are correct."
+      ],
+      "distractors": {
+        "2": "Continuity does not require a horizontal pipe, while the lossless Bernoulli assumption is valid.",
+        "3": "Statement I follows from mass conservation and statement II adds an unnecessary condition.",
+        "4": "The horizontal-pipe restriction in statement II is false."
+      },
+      "chunk_ids": [
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+        "6dfd760b-0617-5e40-9061-1f8289bcbe73"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Cause of faster flow",
+        "ask": "Identify the correct conclusion about Cause of faster flow.",
+        "plan": "Separate mass conservation from the energy assumptions in Bernoulli’s equation.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Separate mass conservation from the energy assumptions in Bernoulli’s equation."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "Continuity applies at any elevation for this incompressible flow. Bernoulli’s simple form additionally neglects dissipative losses."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "I and III only are correct."
+            ]
+          }
+        ],
+        "mistake": "Continuity does not require a horizontal pipe, while the lossless Bernoulli assumption is valid.",
+        "remember": "Separate mass conservation from the energy assumptions in Bernoulli’s equation."
+      }
+    },
+    {
+      "variant": "B2.4",
+      "question": "Which pair describes an ideal fluid used in elementary Bernoulli problems?",
+      "options": [
+        "Compressible and viscous",
+        "Incompressible and viscous",
+        "Incompressible and nonviscous",
+        "Compressible and nonviscous"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Separate the ideal-fluid properties from possible patterns of fluid motion.",
+        "An ideal fluid is incompressible and has zero viscosity.",
+        "Incompressible and nonviscous."
+      ],
+      "distractors": {
+        "1": "Ideal-fluid treatment removes viscosity and density variation.",
+        "2": "Incompressibility alone does not remove viscous energy loss.",
+        "4": "Zero viscosity alone does not impose incompressibility."
+      },
+      "chunk_ids": [
+        "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Ideal-fluid characteristics",
+        "ask": "Identify the correct conclusion about ideal-fluid characteristics.",
+        "plan": "Separate the ideal-fluid properties from possible patterns of fluid motion.",
+        "steps": [
+          {
+            "title": "Set up the physics",
+            "lines": [
+              "Separate the ideal-fluid properties from possible patterns of fluid motion."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "An ideal fluid is incompressible and has zero viscosity."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Incompressible and nonviscous."
+            ]
+          }
+        ],
+        "mistake": "Ideal-fluid treatment removes viscosity and density variation.",
+        "remember": "An ideal fluid is incompressible and has zero viscosity."
+      }
+    }
+  ]
 }

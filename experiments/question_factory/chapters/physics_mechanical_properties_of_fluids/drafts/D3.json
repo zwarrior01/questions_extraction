@@ -1,405 +1,432 @@
 {
- "items": [
-  {
-   "variant": "D3.1",
-   "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
-   "options": [
-    "1.6 mm s⁻¹",
-    "3.2 mm s⁻¹",
-    "0.8 mm s⁻¹",
-    "0.4 mm s⁻¹"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Conserve volume to get the new radius, then use terminal speed proportional to radius squared.",
-    "The radius increases by the cube root of the number of drops.",
-    "The speed gain is the square of that radius factor.",
-    "The requested result is 1.6 mm s⁻¹."
-   ],
-   "distractors": {
-    "2": "Scaling speed with volume rather than radius squared gives an excessive gain.",
-    "3": "Scaling speed only with radius misses the second power.",
-    "4": "Leaving speed unchanged ignores the increase in drop radius."
-   },
-   "chunk_ids": [
-    "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "D3.1",
-    "subject": "physics",
-    "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "n",
-      "symbol": "n",
-      "value": "8",
-      "unit": "",
-      "role": "given",
-      "quote": "Eight identical"
-     },
-     {
-      "id": "v0",
-      "symbol": "v0",
-      "value": "0.4",
-      "unit": "mm s^-1",
-      "role": "given",
-      "quote": "0.40 mm s⁻¹"
-     },
-     {
-      "id": "k",
-      "symbol": "k",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "v",
-      "symbol": "v",
-      "unit": "mm s^-1",
-      "role": "find",
-      "quote": "new terminal speed"
-     }
-    ],
-    "steps": [
-     {
-      "find": "k",
-      "equation": "k=n^(1/3)",
-      "law": "volume conservation radius ratio"
-     },
-     {
-      "find": "v",
-      "equation": "v=v0*k^2",
-      "law": "Stokes terminal speed scaling"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1.6",
-      "unit": "mm s^-1"
-     },
-     {
-      "label": "b",
-      "value": "3.2",
-      "unit": "mm s^-1"
-     },
-     {
-      "label": "c",
-      "value": "0.8",
-      "unit": "mm s^-1"
-     },
-     {
-      "label": "d",
-      "value": "0.4",
-      "unit": "mm s^-1"
-     }
-    ],
-    "answer_for_options": "v"
-   },
-   "solution": {
-    "title": "Coalescing terminal drops",
-    "ask": "Find the terminal speed after coalescence.",
-    "plan": "Conserve volume to get the new radius, then use terminal speed proportional to radius squared.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Conserve volume to get the new radius, then use terminal speed proportional to radius squared."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The radius increases by the cube root of the number of drops.",
-       "The speed gain is the square of that radius factor.",
-       "Radius ratio = 2."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 1.6 mm s⁻¹."
-      ]
-     }
-    ],
-    "mistake": "Scaling speed with volume rather than radius squared gives an excessive gain.",
-    "remember": "Conserve volume to get the new radius, then use terminal speed proportional to radius squared."
-   }
-  },
-  {
-   "variant": "D3.2",
-   "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
-   "options": [
-    "2.55 × 10⁴ Pa",
-    "1590 Pa",
-    "2.29 × 10⁷ Pa",
-    "3180 Pa"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
-    "Use Q = mass flow rate/ρ.",
-    "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
-    "The requested result is 2.55 × 10⁴ Pa."
-   ],
-   "distractors": {
-    "2": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
-    "3": "Using mass flow numerically as volume flow fails to divide by density.",
-    "4": "Dropping the factor of eight in the supplied law underestimates pressure loss."
-   },
-   "chunk_ids": [
-    "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "D3.2",
-    "subject": "physics",
-    "question": "Oil of density 900 kg m⁻³ and viscosity 0.20 Pa s flows steadily through a horizontal circular capillary of length 0.50 m and radius 1.0 mm. The mass flow rate is 0.090 g s⁻¹. For fully developed laminar flow use Q = πr⁴ΔP/(8ηL), where Q is volume flow rate. Neglect entrance effects. What pressure drop ΔP is required?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "value": "900",
-      "unit": "kg m^-3",
-      "role": "given",
-      "quote": "900 kg m⁻³"
-     },
-     {
-      "id": "eta",
-      "symbol": "eta",
-      "value": "0.2",
-      "unit": "Pa s",
-      "role": "given",
-      "quote": "0.20 Pa s"
-     },
-     {
-      "id": "L",
-      "symbol": "L",
-      "value": "0.5",
-      "unit": "m",
-      "role": "given",
-      "quote": "0.50 m"
-     },
-     {
-      "id": "r",
-      "symbol": "r",
-      "value": "1",
-      "unit": "mm",
-      "role": "given",
-      "quote": "1.0 mm"
-     },
-     {
-      "id": "mdot",
-      "symbol": "mdot",
-      "value": "0.09",
-      "unit": "g s^-1",
-      "role": "given",
-      "quote": "0.090 g s⁻¹"
-     },
-     {
-      "id": "Q",
-      "symbol": "Q",
-      "unit": "m^3 s^-1",
-      "role": "intermediate"
-     },
-     {
-      "id": "dp",
-      "symbol": "dp",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "pressure drop ΔP"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Q",
-      "equation": "Q=mdot/rho",
-      "law": "mass to volume flow"
-     },
-     {
-      "find": "dp",
-      "equation": "dp=8*eta*L*Q/(pi*r^4)",
-      "law": "supplied Poiseuille law"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "2.55e4",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "1590",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "2.29e7",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "3180",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "dp"
-   },
-   "solution": {
-    "title": "Viscous tube pressure loss",
-    "ask": "Find the viscous pressure drop.",
-    "plan": "Convert mass flow to volume flow, then rearrange the supplied capillary law.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Convert mass flow to volume flow, then rearrange the supplied capillary law."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Use Q = mass flow rate/ρ.",
-       "Pressure loss scales as ηLQ/r⁴; the stated dimension is a radius.",
-       "Volume flow rate = 1 × 10⁻⁷ m³ s⁻¹."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The requested result is 2.55 × 10⁴ Pa."
-      ]
-     }
-    ],
-    "mistake": "Using diameter in place of radius increases r⁴ sixteenfold and lowers the computed drop.",
-    "remember": "Convert mass flow to volume flow, then rearrange the supplied capillary law."
-   }
-  },
-  {
-   "variant": "D3.3",
-   "question": "A scale model car is tested in a wind tunnel using the same gas at the same density and viscosity as for the full-size car. Its characteristic length is one-fifth of the full-size length. Assume the onset of turbulence occurs at the same critical Reynolds number Re = ρvL/η. How must the model’s critical wind speed compare with the full-size critical speed?",
-   "options": [
-    "It must be five times as large",
-    "It must be one-fifth as large",
-    "It must be the same",
-    "It must be twenty-five times as large"
-   ],
-   "answer": 1,
-   "nature": "concept",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Hold Reynolds number fixed while changing only speed and characteristic length.",
-    "With identical gas properties, the product vL must remain constant.",
-    "The model speed must be five times the full-size speed."
-   ],
-   "distractors": {
-    "2": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
-    "3": "Equal speeds cannot compensate for the shorter model length.",
-    "4": "Reynolds number depends on length to the first power, not its square."
-   },
-   "chunk_ids": [
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
-    "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Wind tunnel similarity",
-    "ask": "Identify the correct conclusion about Wind tunnel similarity.",
-    "plan": "Hold Reynolds number fixed while changing only speed and characteristic length.",
-    "steps": [
-     {
-      "title": "Identify the physical model",
-      "lines": [
-       "Hold Reynolds number fixed while changing only speed and characteristic length."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "With identical gas properties, the product vL must remain constant."
-      ]
-     },
-     {
-      "title": "Conclude",
-      "lines": [
-       "The model speed must be five times the full-size speed."
-      ]
-     }
-    ],
-    "mistake": "This changes speed and length in the same direction, reducing rather than preserving Reynolds number.",
-    "remember": "Hold Reynolds number fixed while changing only speed and characteristic length."
-   }
-  },
-  {
-   "variant": "D3.4",
-   "question": "For flow in a circular pipe, consider:\nI. Reynolds number compares inertial and viscous effects.\nII. Flow is generally laminar for Reynolds number below about 2000.\nIII. At fixed speed and pipe diameter, higher density and lower viscosity favor laminar flow.\nWhich statements are correct?",
-   "options": [
-    "I and II only",
-    "II and III only",
-    "I and III only",
-    "I, II and III"
-   ],
-   "answer": 1,
-   "nature": "statements",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "Use Re = ρvD/η and the conventional laminar pipe-flow criterion.",
-    "Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow.",
-    "Thus I and II are correct, while III is false.",
-    "I and II only."
-   ],
-   "distractors": {
-    "2": "I correctly states the physical interpretation, while III reverses the trend.",
-    "3": "II is the conventional laminar criterion, while III is false.",
-    "4": "Higher density and lower viscosity favor a higher Reynolds number."
-   },
-   "chunk_ids": [
-    "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
-    "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
-   ],
-   "plan": null,
-   "solution": {
-    "title": "Reynolds criterion and laminar conditions",
-    "ask": "Identify the correct conclusion about reynolds criterion and laminar conditions.",
-    "plan": "Use Re = ρvD/η and the conventional laminar pipe-flow criterion.",
-    "steps": [
-     {
-      "title": "Set up the physics",
-      "lines": [
-       "Use Re = ρvD/η and the conventional laminar pipe-flow criterion."
-      ]
-     },
-     {
-      "title": "Apply the relation",
-      "lines": [
-       "Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow.",
-       "Thus I and II are correct, while III is false."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "I and II only."
-      ]
-     }
-    ],
-    "mistake": "I correctly states the physical interpretation, while III reverses the trend.",
-    "remember": "Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "D3.1",
+      "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
+      "options": [
+        "1.6 mm s⁻¹",
+        "3.2 mm s⁻¹",
+        "0.8 mm s⁻¹",
+        "0.4 mm s⁻¹"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Conserve volume to get the new radius, then use terminal speed proportional to radius squared.",
+        "The radius increases by the cube root of the number of drops.",
+        "The speed gain is the square of that radius factor.",
+        "The requested result is 1.6 mm s⁻¹."
+      ],
+      "distractors": {
+        "2": "Scaling speed with volume rather than radius squared gives an excessive gain.",
+        "3": "Scaling speed only with radius misses the second power.",
+        "4": "Leaving speed unchanged ignores the increase in drop radius."
+      },
+      "chunk_ids": [
+        "762dd695-4435-5a9f-8d8b-75e9ff97ff55"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D3.1",
+        "subject": "physics",
+        "question": "Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "n",
+            "symbol": "n",
+            "value": "8",
+            "unit": "",
+            "role": "given",
+            "quote": "Eight identical"
+          },
+          {
+            "id": "v0",
+            "symbol": "v0",
+            "value": "0.4",
+            "unit": "mm s^-1",
+            "role": "given",
+            "quote": "0.40 mm s⁻¹"
+          },
+          {
+            "id": "k",
+            "symbol": "k",
+            "unit": "",
+            "role": "intermediate"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "mm s^-1",
+            "role": "find",
+            "quote": "new terminal speed"
+          }
+        ],
+        "steps": [
+          {
+            "find": "k",
+            "equation": "k=n^(1/3)",
+            "law": "volume conservation radius ratio"
+          },
+          {
+            "find": "v",
+            "equation": "v=v0*k^2",
+            "law": "Stokes terminal speed scaling"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1.6",
+            "unit": "mm s^-1"
+          },
+          {
+            "label": "b",
+            "value": "3.2",
+            "unit": "mm s^-1"
+          },
+          {
+            "label": "c",
+            "value": "0.8",
+            "unit": "mm s^-1"
+          },
+          {
+            "label": "d",
+            "value": "0.4",
+            "unit": "mm s^-1"
+          }
+        ],
+        "answer_for_options": "v"
+      },
+      "solution": {
+        "title": "Coalescing terminal drops",
+        "ask": "Find the terminal speed after coalescence.",
+        "plan": "Conserve volume to get the new radius, then use terminal speed proportional to radius squared.",
+        "steps": [
+          {
+            "title": "Identify the physical model",
+            "lines": [
+              "Conserve volume to get the new radius, then use terminal speed proportional to radius squared."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "The radius increases by the cube root of the number of drops.",
+              "The speed gain is the square of that radius factor.",
+              "Radius ratio = 2."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "The requested result is 1.6 mm s⁻¹."
+            ]
+          }
+        ],
+        "mistake": "Scaling speed with volume rather than radius squared gives an excessive gain.",
+        "remember": "Conserve volume to get the new radius, then use terminal speed proportional to radius squared."
+      }
+    },
+    {
+      "variant": "D3.2",
+      "question": "Two horizontal capillaries of lengths 20 cm and 40 cm and radii 1.0 mm and 2.0 mm are connected in series. A liquid of viscosity 0.10 Pa s flows steadily with mean speed 0.10 m s⁻¹ in the narrower tube. The total pressure drop is",
+      "options": [
+        "18000 Pa",
+        "16000 Pa",
+        "24000 Pa",
+        "32000 Pa"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Q = πr₁²v, so ΔP₁ = 8ηL₁v/r₁² = 16000 Pa.",
+        "ΔP₂/ΔP₁ = (L₂/L₁)(r₁/r₂)⁴ = 1/8, giving ΔP₂ = 2000 Pa.",
+        "The total pressure drop is 16000 + 2000 = 18000 Pa."
+      ],
+      "distractors": {
+        "2": "This omits the pressure drop in the wider capillary.",
+        "3": "This uses a squared radius dependence for resistance instead of the fourth power.",
+        "4": "This assumes equal pressure drops across the two unequal capillaries."
+      },
+      "chunk_ids": [
+        "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4",
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D3.2",
+        "subject": "physics",
+        "question": "Two horizontal capillaries of lengths 20 cm and 40 cm and radii 1.0 mm and 2.0 mm are connected in series. A liquid of viscosity 0.10 Pa s flows steadily with mean speed 0.10 m s⁻¹ in the narrower tube. The total pressure drop is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "L1",
+            "symbol": "L1",
+            "value": "20",
+            "unit": "cm",
+            "role": "given",
+            "quote": "20 cm"
+          },
+          {
+            "id": "L2",
+            "symbol": "L2",
+            "value": "40",
+            "unit": "cm",
+            "role": "given",
+            "quote": "40 cm"
+          },
+          {
+            "id": "r1",
+            "symbol": "r1",
+            "value": "1.0",
+            "unit": "mm",
+            "role": "given",
+            "quote": "1.0 mm"
+          },
+          {
+            "id": "r2",
+            "symbol": "r2",
+            "value": "2.0",
+            "unit": "mm",
+            "role": "given",
+            "quote": "2.0 mm"
+          },
+          {
+            "id": "eta",
+            "symbol": "eta",
+            "value": "0.10",
+            "unit": "Pa s",
+            "role": "given",
+            "quote": "0.10 Pa s"
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "value": "0.10",
+            "unit": "m s^-1",
+            "role": "given",
+            "quote": "0.10 m s⁻¹"
+          },
+          {
+            "id": "Q",
+            "symbol": "Q",
+            "unit": "m^3 s^-1",
+            "role": "intermediate"
+          },
+          {
+            "id": "p1",
+            "symbol": "p1",
+            "unit": "Pa",
+            "role": "intermediate"
+          },
+          {
+            "id": "p2",
+            "symbol": "p2",
+            "unit": "Pa",
+            "role": "intermediate"
+          },
+          {
+            "id": "dp",
+            "symbol": "dp",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "total pressure drop"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Q",
+            "equation": "Q=pi*r1^2*v",
+            "law": "continuity"
+          },
+          {
+            "find": "p1",
+            "equation": "p1=8*eta*L1*Q/(pi*r1^4)",
+            "law": "Poiseuille law"
+          },
+          {
+            "find": "p2",
+            "equation": "p2=8*eta*L2*Q/(pi*r2^4)",
+            "law": "Poiseuille law"
+          },
+          {
+            "find": "dp",
+            "equation": "dp=p1+p2",
+            "law": "pressure drops in series"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "18000",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "16000",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "24000",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "32000",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "dp"
+      },
+      "solution": {
+        "title": "Pressure loss through capillaries in series",
+        "ask": "Find the total pressure drop across both tubes.",
+        "plan": "Use the common volume flow and add the two Poiseuille pressure drops.",
+        "steps": [
+          {
+            "title": "Find the first pressure drop",
+            "lines": [
+              "Q = πr₁²v, so ΔP₁ = 8ηL₁v/r₁² = 16000 Pa."
+            ]
+          },
+          {
+            "title": "Compare tube resistances",
+            "lines": [
+              "ΔP₂/ΔP₁ = (L₂/L₁)(r₁/r₂)⁴ = 1/8, giving ΔP₂ = 2000 Pa."
+            ]
+          },
+          {
+            "title": "Add the drops",
+            "lines": [
+              "The total pressure drop is 16000 + 2000 = 18000 Pa."
+            ]
+          }
+        ],
+        "mistake": "This omits the pressure drop in the wider capillary.",
+        "remember": "Capillaries in series carry the same volume flow, and their pressure drops add."
+      }
+    },
+    {
+      "variant": "D3.3",
+      "question": "A liquid flows through a pipe of radius r with critical speed v. If the pipe radius is doubled and the liquid viscosity is tripled without changing its density, the new critical speed is",
+      "options": [
+        "v/6",
+        "2v/3",
+        "3v/2",
+        "6v"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The critical speed is proportional to η/(ρr).",
+        "Viscosity contributes a factor 3 and radius contributes a factor 1/2.",
+        "The new critical speed is 3v/2."
+      ],
+      "distractors": {
+        "1": "Viscosity increases the critical speed; it does not enter inversely.",
+        "2": "This reverses the ratio of the viscosity and radius changes.",
+        "4": "Doubling the radius lowers the critical speed instead of raising it."
+      },
+      "chunk_ids": [
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+        "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Critical-speed scaling",
+        "ask": "Find the changed critical speed.",
+        "plan": "Compare critical speeds at the same limiting Reynolds number.",
+        "steps": [
+          {
+            "title": "Use the critical Reynolds number",
+            "lines": [
+              "The critical speed is proportional to η/(ρr)."
+            ]
+          },
+          {
+            "title": "Apply the changes",
+            "lines": [
+              "Viscosity contributes a factor 3 and radius contributes a factor 1/2."
+            ]
+          },
+          {
+            "title": "Combine the factors",
+            "lines": [
+              "The new critical speed is 3v/2."
+            ]
+          }
+        ],
+        "mistake": "Viscosity increases the critical speed; it does not enter inversely.",
+        "remember": "At fixed critical Reynolds number, speed scales as viscosity divided by density and pipe radius."
+      }
+    },
+    {
+      "variant": "D3.4",
+      "question": "For flow in a circular pipe, consider:\nI. Reynolds number compares inertial and viscous effects.\nII. Flow is generally laminar for Reynolds number below about 2000.\nIII. At fixed speed and pipe diameter, higher density and lower viscosity favor laminar flow.\nWhich statements are correct?",
+      "options": [
+        "I and II only",
+        "II and III only",
+        "I and III only",
+        "I, II and III"
+      ],
+      "answer": 1,
+      "nature": "statements",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Use Re = ρvD/η and the conventional laminar pipe-flow criterion.",
+        "Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow.",
+        "Thus I and II are correct, while III is false.",
+        "I and II only."
+      ],
+      "distractors": {
+        "2": "I correctly states the physical interpretation, while III reverses the trend.",
+        "3": "II is the conventional laminar criterion, while III is false.",
+        "4": "Higher density and lower viscosity favor a higher Reynolds number."
+      },
+      "chunk_ids": [
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+        "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Reynolds criterion and laminar conditions",
+        "ask": "Identify the correct conclusion about reynolds criterion and laminar conditions.",
+        "plan": "Use Re = ρvD/η and the conventional laminar pipe-flow criterion.",
+        "steps": [
+          {
+            "title": "Set up the physics",
+            "lines": [
+              "Use Re = ρvD/η and the conventional laminar pipe-flow criterion."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow.",
+              "Thus I and II are correct, while III is false."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "I and II only."
+            ]
+          }
+        ],
+        "mistake": "I correctly states the physical interpretation, while III reverses the trend.",
+        "remember": "Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow."
+      }
+    }
+  ]
 }

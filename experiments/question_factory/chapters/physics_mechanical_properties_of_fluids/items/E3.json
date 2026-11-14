@@ -72,27 +72,26 @@
    "tag": "E3.2",
    "item": {
     "variant": "E3.2",
-    "question": "At equilibrium a liquid meets a flat solid in air. The solid–air, solid–liquid and liquid–air interfacial tensions are respectively 0.060 N m⁻¹, 0.035 N m⁻¹ and 0.050 N m⁻¹. What is the contact angle in radians, measured through the liquid?",
+    "question": "The solid–air, solid–liquid and liquid–air interfacial tensions are 0.080 N m⁻¹, 0.050 N m⁻¹ and 0.060 N m⁻¹, respectively. The equilibrium angle of contact is",
     "options": [
-     "1.05 rad",
-     "2.09 rad",
-     "0.524 rad",
-     "1.57 rad"
+     "30°",
+     "60°",
+     "90°",
+     "120°"
     ],
-    "answer": 1,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "Balance the interfacial tensions parallel to the solid surface.",
-     "Use Tsa = Tsl + Tla cos θ.",
-     "The resulting cosine is positive, so the angle measured through the liquid is acute.",
-     "The requested result is 1.05 rad."
+     "Tₛₐ − Tₛₗ = Tₗₐ cos θ.",
+     "cos θ = 1/2.",
+     "The angle of contact is 60°."
     ],
     "distractors": {
-     "2": "Reversing the solid–air and solid–liquid difference selects the supplementary angle.",
-     "3": "Halving the inverse-cosine angle has no basis in the force balance.",
-     "4": "A right-angle assumption ignores the nonzero difference of solid interfacial tensions."
+     "1": "The tension difference gives cosine 1/2, not cosine √3/2.",
+     "3": "A right angle would require equal solid–air and solid–liquid tensions.",
+     "4": "This reverses the sign of the solid interfacial-tension difference."
     },
     "chunk_ids": [
      "bc5a7207-5bdb-5baf-a27d-7557ee41d1b2"
@@ -101,119 +100,118 @@
      "schema": "wsp-1",
      "id": "E3.2",
      "subject": "physics",
-     "question": "At equilibrium a liquid meets a flat solid in air. The solid–air, solid–liquid and liquid–air interfacial tensions are respectively 0.060 N m⁻¹, 0.035 N m⁻¹ and 0.050 N m⁻¹. What is the contact angle in radians, measured through the liquid?",
+     "question": "The solid–air, solid–liquid and liquid–air interfacial tensions are 0.080 N m⁻¹, 0.050 N m⁻¹ and 0.060 N m⁻¹, respectively. The equilibrium angle of contact is",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "Tsa",
        "symbol": "Tsa",
-       "value": "0.06",
+       "value": "0.080",
        "unit": "N m^-1",
        "role": "given",
-       "quote": "0.060 N m⁻¹"
+       "quote": "0.080 N m⁻¹"
       },
       {
        "id": "Tsl",
        "symbol": "Tsl",
-       "value": "0.035",
-       "unit": "N m^-1",
-       "role": "given",
-       "quote": "0.035 N m⁻¹"
-      },
-      {
-       "id": "Tla",
-       "symbol": "Tla",
-       "value": "0.05",
+       "value": "0.050",
        "unit": "N m^-1",
        "role": "given",
        "quote": "0.050 N m⁻¹"
       },
       {
+       "id": "Tla",
+       "symbol": "Tla",
+       "value": "0.060",
+       "unit": "N m^-1",
+       "role": "given",
+       "quote": "0.060 N m⁻¹"
+      },
+      {
        "id": "theta",
        "symbol": "theta",
-       "unit": "rad",
+       "unit": "°",
        "role": "find",
-       "quote": "contact angle"
+       "quote": "angle of contact"
       }
      ],
      "steps": [
       {
        "find": "theta",
        "equation": "theta=acos((Tsa-Tsl)/Tla)",
-       "law": "Young contact angle balance"
+       "law": "Young equation"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "1.05",
-       "unit": "rad"
+       "value": "30",
+       "unit": "°"
       },
       {
        "label": "b",
-       "value": "2.09",
-       "unit": "rad"
+       "value": "60",
+       "unit": "°"
       },
       {
        "label": "c",
-       "value": "0.524",
-       "unit": "rad"
+       "value": "90",
+       "unit": "°"
       },
       {
        "label": "d",
-       "value": "1.57",
-       "unit": "rad"
+       "value": "120",
+       "unit": "°"
       }
      ],
      "answer_for_options": "theta"
     },
     "solution": {
-     "title": "Interfacial equilibrium",
-     "ask": "Find the contact angle through the liquid.",
-     "plan": "Balance the interfacial tensions parallel to the solid surface.",
+     "title": "Angle of contact from interfacial tensions",
+     "ask": "Find the equilibrium contact angle.",
+     "plan": "Balance the horizontal components of interfacial tension.",
      "steps": [
       {
-       "title": "Identify the physical model",
+       "title": "Use interfacial equilibrium",
        "lines": [
-        "Balance the interfacial tensions parallel to the solid surface."
+        "Tₛₐ − Tₛₗ = Tₗₐ cos θ."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Find the cosine",
        "lines": [
-        "Use Tsa = Tsl + Tla cos θ.",
-        "The resulting cosine is positive, so the angle measured through the liquid is acute."
+        "cos θ = 1/2."
        ]
       },
       {
-       "title": "Conclude",
+       "title": "Identify the angle",
        "lines": [
-        "The requested result is 1.05 rad."
+        "The angle of contact is 60°."
        ]
       }
      ],
-     "mistake": "Reversing the solid–air and solid–liquid difference selects the supplementary angle.",
-     "remember": "Balance the interfacial tensions parallel to the solid surface."
+     "mistake": "The tension difference gives cosine 1/2, not cosine √3/2.",
+     "remember": "The sign of Tₛₐ − Tₛₗ determines whether the contact angle is acute or obtuse."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "theta": {
-      "value": 1.0471975511965979,
-      "unit": "rad",
-      "tex": "1.05",
+      "value": 60.00000000002525,
+      "unit": "°",
+      "tex": "60",
       "part": null,
       "symbol": "theta"
      }
     },
-    "chosen": "a",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (theta)",
-      "message": "'Young contact angle balance' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Young equation' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

@@ -172,28 +172,26 @@
    "tag": "F3.2-s2",
    "item": {
     "variant": "F3.2",
-    "question": "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?",
+    "question": "A sealed water vessel feeds a vertical capillary open to the atmosphere. Its trapped air is compressed isothermally from 1001 cm³ at atmospheric pressure to 1000 cm³. Find the capillary rise above the final water level. (Pₐ = 10⁵ Pa, r = 0.20 mm, T = 0.040 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
     "options": [
-     "0.296 m",
-     "0.323 m",
-     "0.663 m",
-     "0.332 m"
+     "1.0 cm",
+     "3.0 cm",
+     "4.0 cm",
+     "5.0 cm"
     ],
     "answer": 4,
     "nature": "numerical",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "Boyle’s law gives the final absolute chamber-gas pressure pg.",
-     "Liquid just below the meniscus is at pa − 2T cos θ/r.",
-     "The pressure difference between chamber liquid and meniscus is ρgh.",
-     "pg = 98500 Pa",
-     "0.332 m"
+     "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa.",
+     "For zero contact angle, 2T/r = 400 Pa.",
+     "ρgh = 100 + 400 = 500 Pa; the rise is 5.0 cm."
     ],
     "distractors": {
-     "1": "The concave meniscus adds to the gas-pressure rise rather than opposing it.",
-     "2": "Applying an extra gas-volume factor to the height counts the isothermal compression twice.",
-     "3": "Two pressure contributions do not justify doubling their sum."
+     "1": "This ignores the pressure difference across the meniscus.",
+     "2": "This subtracts the gas overpressure from the capillary contribution.",
+     "3": "This ignores the trapped-air compression."
     },
     "chunk_ids": [
      "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
@@ -203,96 +201,88 @@
      "schema": "wsp-1",
      "id": "F3.2",
      "subject": "physics",
-     "question": "A sealed ink feed chamber has a vertical capillary through its lid, with the capillary top open to room air at 96 kPa absolute. The gas over the ink is compressed isothermally from 80 cm³ at 96 kPa to a measured final equilibrium volume of 78 cm³. Ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹, tube radius is 0.30 mm and liquid-side contact angle is 30°. Take g = 9.8 m s⁻². Neglect meniscus volume and use the final chamber liquid surface as reference. How far above this surface is the final meniscus?",
+     "question": "A sealed water vessel feeds a vertical capillary open to the atmosphere. Its trapped air is compressed isothermally from 1001 cm³ at atmospheric pressure to 1000 cm³. Find the capillary rise above the final water level. (Pₐ = 10⁵ Pa, r = 0.20 mm, T = 0.040 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "pa",
-       "symbol": "pa",
-       "role": "given",
-       "value": "96",
-       "unit": "kPa",
-       "quote": "96 kPa"
-      },
-      {
        "id": "V0",
        "symbol": "V0",
-       "role": "given",
-       "value": "80",
+       "value": "1001",
        "unit": "cm^3",
-       "quote": "80 cm³"
+       "role": "given",
+       "quote": "1001 cm³"
       },
       {
        "id": "V1",
        "symbol": "V1",
-       "role": "given",
-       "value": "78",
+       "value": "1000",
        "unit": "cm^3",
-       "quote": "78 cm³"
+       "role": "given",
+       "quote": "1000 cm³"
       },
       {
-       "id": "rho",
-       "symbol": "rho",
+       "id": "Pa",
+       "symbol": "Pa",
+       "value": "1e5",
+       "unit": "Pa",
        "role": "given",
-       "value": "800",
-       "unit": "kg m^-3",
-       "quote": "800 kg m⁻³"
-      },
-      {
-       "id": "T",
-       "symbol": "T",
-       "role": "given",
-       "value": "0.024",
-       "unit": "N m^-1",
-       "quote": "0.024 N m⁻¹"
+       "quote": "Pₐ = 10⁵ Pa"
       },
       {
        "id": "r",
        "symbol": "r",
-       "role": "given",
-       "value": "0.30",
+       "value": "0.20",
        "unit": "mm",
-       "quote": "0.30 mm"
+       "role": "given",
+       "quote": "r = 0.20 mm"
       },
       {
-       "id": "theta",
-       "symbol": "theta",
+       "id": "T",
+       "symbol": "T",
+       "value": "0.040",
+       "unit": "N m^-1",
        "role": "given",
-       "value": "30",
-       "unit": "°",
-       "quote": "30°"
+       "quote": "T = 0.040 N m⁻¹"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "ρ = 1000 kg m⁻³"
       },
       {
        "id": "g",
        "symbol": "g",
-       "role": "given",
-       "value": "9.8",
+       "value": "10",
        "unit": "m s^-2",
-       "quote": "g = 9.8 m s⁻²"
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
       },
       {
-       "id": "pg",
-       "symbol": "pg",
-       "role": "intermediate",
-       "unit": "Pa"
+       "id": "Pg",
+       "symbol": "Pg",
+       "unit": "Pa",
+       "role": "intermediate"
       },
       {
        "id": "h",
        "symbol": "h",
+       "unit": "cm",
        "role": "find",
-       "unit": "m",
-       "quote": "How far above this surface"
+       "quote": "capillary rise above the final water level"
       }
      ],
      "steps": [
       {
-       "find": "pg",
-       "equation": "pg*V1=pa*V0",
+       "find": "Pg",
+       "equation": "Pg*V1=Pa*V0",
        "law": "Boyle law"
       },
       {
        "find": "h",
-       "equation": "rho*g*h=pg-pa+2*T*cos(theta)/r",
+       "equation": "rho*g*h=Pg-Pa+2*T/r",
        "law": "capillary hydrostatics"
       }
      ],
@@ -300,70 +290,62 @@
      "options": [
       {
        "label": "a",
-       "value": "0.296",
-       "unit": "m"
+       "value": "1",
+       "unit": "cm"
       },
       {
        "label": "b",
-       "value": "0.323",
-       "unit": "m"
+       "value": "3",
+       "unit": "cm"
       },
       {
        "label": "c",
-       "value": "0.663",
-       "unit": "m"
+       "value": "4",
+       "unit": "cm"
       },
       {
        "label": "d",
-       "value": "0.332",
-       "unit": "m"
+       "value": "5",
+       "unit": "cm"
       }
      ],
      "answer_for_options": "h"
     },
     "solution": {
-     "title": "Compressed gas over reservoir",
-     "ask": "Find the rise after isothermal compression of the chamber gas.",
-     "plan": "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction.",
+     "title": "Capillary rise above compressed air",
+     "ask": "Find the rise above the reservoir surface.",
+     "plan": "Use Boyle’s law and add the gas overpressure to the capillary pressure.",
      "steps": [
       {
-       "title": "Choose the principle",
+       "title": "Find the gas pressure",
        "lines": [
-        "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction."
+        "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Find the capillary pressure",
        "lines": [
-        "Boyle’s law gives the final absolute chamber-gas pressure pg.",
-        "Liquid just below the meniscus is at pa − 2T cos θ/r.",
-        "The pressure difference between chamber liquid and meniscus is ρgh."
+        "For zero contact angle, 2T/r = 400 Pa."
        ]
       },
       {
-       "title": "Evaluate the intermediate quantities",
+       "title": "Balance the liquid column",
        "lines": [
-        "pg = 98500 Pa"
-       ]
-      },
-      {
-       "title": "Result",
-       "lines": [
-        "0.332 m"
+        "ρgh = 100 + 400 = 500 Pa; the rise is 5.0 cm."
        ]
       }
      ],
-     "mistake": "The concave meniscus adds to the gas-pressure rise rather than opposing it.",
-     "remember": "Calculate compressed-gas pressure, then combine its excess above room pressure with capillary suction."
+     "mistake": "This ignores the pressure difference across the meniscus.",
+     "remember": "Gas overpressure and wetting capillarity both raise the liquid in the open tube."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "h": {
-      "value": 0.3316457303755066,
-      "unit": "m",
-      "tex": "0.332",
+      "value": 5.0,
+      "unit": "cm",
+      "tex": "5",
       "part": null,
       "symbol": "h"
      }
@@ -372,13 +354,13 @@
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (pg)",
-      "message": "'Boyle law' (pg*V1=pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (Pg)",
+      "message": "'Boyle law' (Pg*V1=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
       "where": "steps[1] (h)",
-      "message": "'capillary hydrostatics' (rho*g*h=pg-pa+2*T*cos(theta)/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

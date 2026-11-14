@@ -135,27 +135,26 @@
    "tag": "A1.3",
    "item": {
     "variant": "A1.3",
-    "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
+    "question": "A light cylindrical vessel of radius 10 cm contains water to a depth of 20 cm. It rests on four circular feet, each of radius 0.50 cm. Find the average pressure on the floor. (ρwater = 1000 kg m⁻³, g = 10 m s⁻².)",
     "options": [
-     "8.49 × 10⁴ Pa",
-     "2.55 × 10⁵ Pa",
-     "2.12 × 10⁴ Pa",
-     "2.83 × 10⁴ Pa"
+     "5.0 × 10⁴ Pa",
+     "2.0 × 10⁵ Pa",
+     "8.0 × 10⁵ Pa",
+     "2.0 × 10³ Pa"
     ],
-    "answer": 1,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "Sum the contact areas before applying pressure = normal force/area.",
-     "The total area is A = 3πr²; the stated radius must be used rather than its diameter.",
-     "The normal load is divided by this total area.",
-     "The requested result is 8.49 × 10⁴ Pa."
+     "The light vessel contributes negligible weight: W = ρπR²hg.",
+     "A = 4πr², so p = ρghR²/(4r²).",
+     "The radius ratio is 20 and π cancels: p = 2.0 × 10⁵ Pa."
     ],
     "distractors": {
-     "2": "Applying the whole load to one pad’s area neglects the other two contacts.",
-     "3": "Using diameter as radius quadruples the assumed contact area.",
-     "4": "Using one pad’s share of the load with the total area counts load sharing twice."
+     "1": "This divides the load among the feet twice.",
+     "3": "This assigns the entire load to just one foot.",
+     "4": "This uses the vessel’s base area instead of the feet’s contact area."
     },
     "chunk_ids": [
      "59a78e51-00a0-59a2-be36-c455655da9ce"
@@ -164,32 +163,62 @@
      "schema": "wsp-1",
      "id": "A1.3",
      "subject": "physics",
-     "question": "A testing jig presses normally on a floor with a total force of 180 N shared equally by 3 circular pads, each of radius 1.5 cm. What is the average pressure on the total contact area?",
+     "question": "A light cylindrical vessel of radius 10 cm contains water to a depth of 20 cm. It rests on four circular feet, each of radius 0.50 cm. Find the average pressure on the floor. (ρwater = 1000 kg m⁻³, g = 10 m s⁻².)",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "F",
-       "symbol": "F",
-       "value": "180",
-       "unit": "N",
+       "id": "R",
+       "symbol": "R",
+       "value": "10",
+       "unit": "cm",
        "role": "given",
-       "quote": "180 N"
+       "quote": "10 cm"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "value": "20",
+       "unit": "cm",
+       "role": "given",
+       "quote": "20 cm"
       },
       {
        "id": "n",
        "symbol": "n",
-       "value": "3",
+       "value": "4",
        "unit": "",
        "role": "given",
-       "quote": "3 circular pads"
+       "quote": "four circular feet"
       },
       {
        "id": "r",
        "symbol": "r",
-       "value": "1.5",
+       "value": "0.50",
        "unit": "cm",
        "role": "given",
-       "quote": "1.5 cm"
+       "quote": "0.50 cm"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "W",
+       "symbol": "W",
+       "unit": "N",
+       "role": "intermediate"
       },
       {
        "id": "A",
@@ -198,8 +227,8 @@
        "role": "intermediate"
       },
       {
-       "id": "P",
-       "symbol": "P",
+       "id": "p",
+       "symbol": "p",
        "unit": "Pa",
        "role": "find",
        "quote": "average pressure"
@@ -207,13 +236,18 @@
      ],
      "steps": [
       {
-       "find": "A",
-       "equation": "A=n*pi*r^2",
-       "law": "total circular area"
+       "find": "W",
+       "equation": "W=rho*pi*R^2*h*g",
+       "law": "weight"
       },
       {
-       "find": "P",
-       "equation": "F=P*A",
+       "find": "A",
+       "equation": "A=n*pi*r^2",
+       "law": "area of circle"
+      },
+      {
+       "find": "p",
+       "equation": "p=W/A",
        "law": "pressure"
       }
      ],
@@ -221,74 +255,77 @@
      "options": [
       {
        "label": "a",
-       "value": "8.49e4",
+       "value": "5e4",
        "unit": "Pa"
       },
       {
        "label": "b",
-       "value": "2.55e5",
+       "value": "2e5",
        "unit": "Pa"
       },
       {
        "label": "c",
-       "value": "2.12e4",
+       "value": "8e5",
        "unit": "Pa"
       },
       {
        "label": "d",
-       "value": "2.83e4",
+       "value": "2e3",
        "unit": "Pa"
       }
      ],
-     "answer_for_options": "P"
+     "answer_for_options": "p"
     },
     "solution": {
-     "title": "Pressure and area",
-     "ask": "Find the average contact pressure.",
-     "plan": "Sum the contact areas before applying pressure = normal force/area.",
+     "title": "Pressure beneath a water vessel",
+     "ask": "Find the mean pressure over the four feet.",
+     "plan": "Divide the water’s weight by the combined contact area.",
      "steps": [
       {
-       "title": "Identify the physical model",
+       "title": "Find the load",
        "lines": [
-        "Sum the contact areas before applying pressure = normal force/area."
+        "The light vessel contributes negligible weight: W = ρπR²hg."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Use all four contacts",
        "lines": [
-        "The total area is A = 3πr²; the stated radius must be used rather than its diameter.",
-        "The normal load is divided by this total area.",
-        "Total contact area = 0.00212058 m²."
+        "A = 4πr², so p = ρghR²/(4r²)."
        ]
       },
       {
-       "title": "Conclude",
+       "title": "Evaluate",
        "lines": [
-        "The requested result is 8.49 × 10⁴ Pa."
+        "The radius ratio is 20 and π cancels: p = 2.0 × 10⁵ Pa."
        ]
       }
      ],
-     "mistake": "Applying the whole load to one pad’s area neglects the other two contacts.",
-     "remember": "Sum the contact areas before applying pressure = normal force/area."
+     "mistake": "This divides the load among the feet twice.",
+     "remember": "The supporting surface carries the full weight through the actual contact area."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
-     "P": {
-      "value": 84882.63631567752,
+     "p": {
+      "value": 200000.0,
       "unit": "Pa",
-      "tex": "8.49\\times10^{4}",
+      "tex": "2\\times10^{5}",
       "part": null,
-      "symbol": "P"
+      "symbol": "p"
      }
     },
-    "chosen": "a",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (A)",
-      "message": "'total circular area' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (W)",
+      "message": "'weight' (W=rho*pi*R^2*h*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (A)",
+      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

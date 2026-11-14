@@ -314,27 +314,27 @@
    "tag": "A3.3-s2",
    "item": {
     "variant": "A3.3",
-    "question": "An open U-gauge of uniform bore contains mercury of density 13600 kg m⁻³. Initially its two interfaces are level beneath 15 cm of brine (1200 kg m⁻³) on the left and 20 cm of oil (900 kg m⁻³) on the right. Further additions occupy lengths 5.0 cm of brine and 12 cm of oil in their respective arms. The added liquids stay in their own arms. What final vertical separation develops between the mercury interfaces?",
+    "question": "A uniform U-tube of area 2.0 cm² contains mercury beneath water and oil columns of heights 13.6 cm and 17 cm. Water (40.8 cm³) and oil (17 cm³) are added to their respective arms. Find the final mercury-level difference. (Relative densities: mercury 13.6, oil 0.80.)",
     "options": [
-     "0.0124 m",
-     "0.00794 m",
-     "0.00378 m",
-     "0.00353 m"
+     "0.50 cm",
+     "1.0 cm",
+     "2.0 cm",
+     "1.5 cm"
     ],
-    "answer": 4,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 4,
     "figure": null,
     "explanation": [
-     "In a uniform arm, translating a liquid column moves both its boundaries without changing its thickness.",
-     "The final brine and oil heights are their initial heights plus the added lengths.",
-     "The excess right-hand head is balanced by ρHg g d.",
-     "0.00353 m"
+     "The added heights are 20.4 cm of water and 8.5 cm of oil.",
+     "Final column heights are 34.0 cm and 25.5 cm.",
+     "Expressed in centimetres of water, 13.6d = 34.0 − 0.80 × 25.5.",
+     "The mercury-level difference is 1.0 cm."
     ],
     "distractors": {
-     "1": "The competing overlying heads must be subtracted, not added.",
-     "2": "Including the oil addition but forgetting the brine addition overstates the imbalance.",
-     "3": "The stated added lengths determine the final column heights; subtracting oil density invents an extra change of column thickness."
+     "1": "This gives the movement of one mercury surface, half the separation in a uniform U-tube.",
+     "3": "This doubles the level separation as if it were the displacement of one surface.",
+     "4": "This includes the water addition while omitting the oil addition."
     },
     "chunk_ids": [
      "ba984c58-c01c-54b1-8a61-9f592890b891",
@@ -344,152 +344,183 @@
      "schema": "wsp-1",
      "id": "A3.3",
      "subject": "physics",
-     "question": "An open U-gauge of uniform bore contains mercury of density 13600 kg m⁻³. Initially its two interfaces are level beneath 15 cm of brine (1200 kg m⁻³) on the left and 20 cm of oil (900 kg m⁻³) on the right. Further additions occupy lengths 5.0 cm of brine and 12 cm of oil in their respective arms. The added liquids stay in their own arms. What final vertical separation develops between the mercury interfaces?",
+     "question": "A uniform U-tube of area 2.0 cm² contains mercury beneath water and oil columns of heights 13.6 cm and 17 cm. Water (40.8 cm³) and oil (17 cm³) are added to their respective arms. Find the final mercury-level difference. (Relative densities: mercury 13.6, oil 0.80.)",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "rm",
-       "symbol": "rm",
+       "id": "A",
+       "symbol": "A",
+       "value": "2.0",
+       "unit": "cm^2",
        "role": "given",
-       "value": "13600",
-       "unit": "kg m^-3",
-       "quote": "13600 kg m⁻³"
+       "quote": "2.0 cm²"
       },
       {
-       "id": "rb",
-       "symbol": "rb",
-       "role": "given",
-       "value": "1200",
-       "unit": "kg m^-3",
-       "quote": "1200 kg m⁻³"
-      },
-      {
-       "id": "ro",
-       "symbol": "ro",
-       "role": "given",
-       "value": "900",
-       "unit": "kg m^-3",
-       "quote": "900 kg m⁻³"
-      },
-      {
-       "id": "hb",
-       "symbol": "hb",
-       "role": "given",
-       "value": "15",
+       "id": "hw",
+       "symbol": "hw",
+       "value": "13.6",
        "unit": "cm",
-       "quote": "15 cm"
+       "role": "given",
+       "quote": "13.6 cm"
       },
       {
        "id": "ho",
        "symbol": "ho",
-       "role": "given",
-       "value": "20",
+       "value": "17",
        "unit": "cm",
-       "quote": "20 cm"
+       "role": "given",
+       "quote": "17 cm"
       },
       {
-       "id": "ab",
-       "symbol": "ab",
+       "id": "Vw",
+       "symbol": "Vw",
+       "value": "40.8",
+       "unit": "cm^3",
        "role": "given",
-       "value": "5.0",
-       "unit": "cm",
-       "quote": "5.0 cm"
+       "quote": "40.8 cm³"
       },
       {
-       "id": "ao",
-       "symbol": "ao",
+       "id": "Vo",
+       "symbol": "Vo",
+       "value": "17",
+       "unit": "cm^3",
        "role": "given",
-       "value": "12",
-       "unit": "cm",
-       "quote": "12 cm"
+       "quote": "17 cm³"
+      },
+      {
+       "id": "sm",
+       "symbol": "sm",
+       "value": "13.6",
+       "unit": "",
+       "role": "given",
+       "quote": "mercury 13.6"
+      },
+      {
+       "id": "so",
+       "symbol": "so",
+       "value": "0.80",
+       "unit": "",
+       "role": "given",
+       "quote": "oil 0.80"
+      },
+      {
+       "id": "Hw",
+       "symbol": "Hw",
+       "unit": "m",
+       "role": "intermediate"
+      },
+      {
+       "id": "Ho",
+       "symbol": "Ho",
+       "unit": "m",
+       "role": "intermediate"
       },
       {
        "id": "d",
        "symbol": "d",
+       "unit": "cm",
        "role": "find",
-       "unit": "m",
-       "quote": "final vertical separation"
+       "quote": "final mercury-level difference"
       }
      ],
      "steps": [
       {
+       "find": "Hw",
+       "equation": "Hw=hw+Vw/A",
+       "law": "volume conservation"
+      },
+      {
+       "find": "Ho",
+       "equation": "Ho=ho+Vo/A",
+       "law": "volume conservation"
+      },
+      {
        "find": "d",
-       "equation": "rm*d=ro*(ho+ao)-rb*(hb+ab)",
-       "law": "hydrostatics"
+       "equation": "sm*d=Hw-so*Ho",
+       "law": "hydrostatic balance"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "0.0124",
-       "unit": "m"
+       "value": "0.50",
+       "unit": "cm"
       },
       {
        "label": "b",
-       "value": "0.00794",
-       "unit": "m"
+       "value": "1.0",
+       "unit": "cm"
       },
       {
        "label": "c",
-       "value": "0.00378",
-       "unit": "m"
+       "value": "2.0",
+       "unit": "cm"
       },
       {
        "label": "d",
-       "value": "0.00353",
-       "unit": "m"
+       "value": "1.5",
+       "unit": "cm"
       }
      ],
      "answer_for_options": "d"
     },
     "solution": {
-     "title": "Changed U-tube levels",
-     "ask": "Find the final mercury-interface separation.",
-     "plan": "Update both overlying column heights, then balance their pressure difference through the mercury.",
+     "title": "U-tube after adding two liquids",
+     "ask": "Find the final separation of the mercury levels.",
+     "plan": "Convert added volumes to column heights and balance pressures across mercury.",
      "steps": [
       {
-       "title": "Choose the principle",
+       "title": "Update the columns",
        "lines": [
-        "Update both overlying column heights, then balance their pressure difference through the mercury."
+        "The added heights are 20.4 cm of water and 8.5 cm of oil.",
+        "Final column heights are 34.0 cm and 25.5 cm."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Balance the pressure heads",
        "lines": [
-        "In a uniform arm, translating a liquid column moves both its boundaries without changing its thickness.",
-        "The final brine and oil heights are their initial heights plus the added lengths.",
-        "The excess right-hand head is balanced by ρHg g d."
+        "Expressed in centimetres of water, 13.6d = 34.0 − 0.80 × 25.5."
        ]
       },
       {
-       "title": "Result",
+       "title": "Find the separation",
        "lines": [
-        "0.00353 m"
+        "The mercury-level difference is 1.0 cm."
        ]
       }
      ],
-     "mistake": "The competing overlying heads must be subtracted, not added.",
-     "remember": "Update both overlying column heights, then balance their pressure difference through the mercury."
+     "mistake": "This gives the movement of one mercury surface, half the separation in a uniform U-tube.",
+     "remember": "Adding liquid changes its column height by volume divided by the tube area."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "d": {
-      "value": 0.0035294117647058825,
-      "unit": "m",
-      "tex": "0.00353",
+      "value": 1.0,
+      "unit": "cm",
+      "tex": "1",
       "part": null,
       "symbol": "d"
      }
     },
-    "chosen": "d",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (d)",
-      "message": "'hydrostatics' (rm*d=ro*(ho+ao)-rb*(hb+ab)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (Hw)",
+      "message": "'volume conservation' (Hw=hw+Vw/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Ho)",
+      "message": "'volume conservation' (Ho=ho+Vo/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (d)",
+      "message": "'hydrostatic balance' (sm*d=Hw-so*Ho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
@@ -501,58 +532,57 @@
    "tag": "A3.4-s2",
    "item": {
     "variant": "A3.4",
-    "question": "A student replaces the mercury density in a barometer calculation by the air density measured near the ground and calls the resulting height the top of the atmosphere. Which objection addresses the physical assumption behind this calculation?",
+    "question": "Two equal vertical intervals in an isothermal atmosphere have pressure drops ΔP₁ near sea level and ΔP₂ at a greater altitude. With constant g, which comparison and explanation are correct?",
     "options": [
-     "Hydrostatic equilibrium cannot be applied to a gas",
-     "Atmospheric pressure has no relation to the weight of air",
-     "A gas must have the same density everywhere if its temperature is uniform",
-     "The near-ground density cannot represent the entire column because air is appreciably compressible"
+     "ΔP₁ = ΔP₂; the temperature is the same",
+     "ΔP₁ < ΔP₂; the upper air is less dense",
+     "ΔP₁ > ΔP₂; the lower air is denser",
+     "ΔP₁ = ΔP₂; g is the same"
     ],
-    "answer": 4,
+    "answer": 3,
     "nature": "concept",
     "difficulty": 3,
     "figure": null,
     "explanation": [
-     "Air pressure changes strongly through the atmosphere, and so does its density.",
-     "Liquid barometry succeeds with nearly fixed liquid density, but a single ground-level air density cannot represent the whole atmosphere.",
-     "The near-ground density cannot represent the entire column because air is appreciably compressible"
+     "In an isothermal atmosphere, density decreases as pressure decreases with height.",
+     "The lower interval contains more air mass per unit area.",
+     "Hydrostatic balance therefore gives ΔP₁ > ΔP₂; the lower air is denser."
     ],
     "distractors": {
-     "1": "Hydrostatic equilibrium applies to a stationary gas as well as a liquid.",
-     "2": "Atmospheric pressure is supported by the weight of overlying air.",
-     "3": "Even at fixed temperature, gas density changes with pressure."
+     "1": "Equal temperature does not make the density constant in a gas under different pressures.",
+     "2": "Less dense upper air gives a smaller pressure drop.",
+     "4": "Equal g alone does not give equal pressure gradients; density also matters."
     },
     "chunk_ids": [
      "ba984c58-c01c-54b1-8a61-9f592890b891"
     ],
     "plan": null,
     "solution": {
-     "title": "Atmospheric density model",
-     "ask": "Identify the failed assumption in the atmospheric-height estimate.",
-     "plan": "Check whether the density can reasonably be treated as constant over the entire column.",
+     "title": "Pressure drops in atmospheric layers",
+     "ask": "Compare pressure drops across equal-height atmospheric layers.",
+     "plan": "Relate each pressure drop to the weight per unit area of its air layer.",
      "steps": [
       {
-       "title": "Choose the principle",
+       "title": "Relate density to height",
        "lines": [
-        "Check whether the density can reasonably be treated as constant over the entire column."
+        "In an isothermal atmosphere, density decreases as pressure decreases with height."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Compare layer weights",
        "lines": [
-        "Air pressure changes strongly through the atmosphere, and so does its density.",
-        "Liquid barometry succeeds with nearly fixed liquid density, but a single ground-level air density cannot represent the whole atmosphere."
+        "The lower interval contains more air mass per unit area."
        ]
       },
       {
-       "title": "Result",
+       "title": "Compare pressure changes",
        "lines": [
-        "The near-ground density cannot represent the entire column because air is appreciably compressible"
+        "Hydrostatic balance therefore gives ΔP₁ > ΔP₂; the lower air is denser."
        ]
       }
      ],
-     "mistake": "Hydrostatic equilibrium applies to a stationary gas as well as a liquid.",
-     "remember": "Check whether the density can reasonably be treated as constant over the entire column."
+     "mistake": "Equal temperature does not make the density constant in a gas under different pressures.",
+     "remember": "Constant-density barometry cannot describe an entire compressible atmosphere."
     }
    },
    "problems": [],

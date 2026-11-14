@@ -374,27 +374,28 @@
    "tag": "F3.3",
    "item": {
     "variant": "F3.3",
-    "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
+    "question": "A wide sealed water vessel feeds an open vertical capillary of radius 0.010 mm. Initially, the meniscus is at reservoir level and trapped air at atmospheric pressure 10⁵ Pa occupies the volume of a 1.0 m length of capillary. Find the equilibrium rise after isothermal air expansion. (T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
     "options": [
-     "0.00326 m",
-     "0.0288 m",
-     "0.00163 m",
-     "0.00652 m"
+     "(√26 − 5) m",
+     "1 m",
+     "(√26 + 5) m",
+     "1/9 m"
     ],
     "answer": 1,
     "nature": "numerical",
     "difficulty": 5,
     "figure": null,
     "explanation": [
-     "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
-     "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
-     "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root.",
-     "The requested result is 0.00326 m."
+     "Let A be the tube area: V₀ = Aℓ and V = A(ℓ + h), with negligible level change in the wide vessel.",
+     "Meniscus pressure and hydrostatics give Pgas = Pₐ − 2T/r + ρgh.",
+     "Boyle’s law gives Pgas(ℓ + h) = Pₐℓ after cancelling A.",
+     "Using metres, (9 + h)(1 + h) = 10, hence h² + 10h − 1 = 0.",
+     "The positive root is h = (√26 − 5) m."
     ],
     "distractors": {
-     "2": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",
-     "3": "Halving the positive root fails the coupled pressure–volume balance.",
-     "4": "Doubling the positive root fails the coupled pressure–volume balance."
+     "2": "This is the ordinary capillary rise obtained by ignoring the air-pressure decrease.",
+     "3": "This changes the sign of the unphysical negative root rather than selecting the positive root.",
+     "4": "This neglects the hydrostatic head of the raised column."
     },
     "chunk_ids": [
      "4724af6f-fcc0-5b38-97f2-5778a190b3fc",
@@ -404,40 +405,40 @@
      "schema": "wsp-1",
      "id": "F3.3",
      "subject": "physics",
-     "question": "A wide water reservoir is sealed except for a vertical capillary that passes airtight through its lid and opens to the atmosphere. Initially a temporary restraint holds the capillary liquid at reservoir level, and the trapped reservoir gas has volume 1.0 cm³ at atmospheric pressure 100 kPa. The restraint is released. A rise h draws volume πr²h from the reservoir and increases the trapped-gas volume by that amount; the reservoir-level change is negligible compared with h. Gas expansion is isothermal. The capillary radius is 0.50 mm, surface tension is 0.072 N m⁻¹ and contact angle is zero. Take water density 1000 kg m⁻³ and g = 10 m s⁻². Neglect meniscus volume and assume the tube is long enough. What is the final positive rise h?",
+     "question": "A wide sealed water vessel feeds an open vertical capillary of radius 0.010 mm. Initially, the meniscus is at reservoir level and trapped air at atmospheric pressure 10⁵ Pa occupies the volume of a 1.0 m length of capillary. Find the equilibrium rise after isothermal air expansion. (T = 0.050 N m⁻¹, ρ = 1000 kg m⁻³, g = 10 m s⁻²; contact angle zero.)",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "V0",
-       "symbol": "V0",
-       "value": "1",
-       "unit": "cm^3",
+       "id": "r",
+       "symbol": "r",
+       "value": "0.010",
+       "unit": "mm",
        "role": "given",
-       "quote": "1.0 cm³"
+       "quote": "0.010 mm"
       },
       {
        "id": "Pa",
        "symbol": "Pa",
-       "value": "100",
-       "unit": "kPa",
+       "value": "1e5",
+       "unit": "Pa",
        "role": "given",
-       "quote": "100 kPa"
+       "quote": "10⁵ Pa"
       },
       {
-       "id": "r",
-       "symbol": "r",
-       "value": "0.5",
-       "unit": "mm",
+       "id": "ell",
+       "symbol": "ell",
+       "value": "1.0",
+       "unit": "m",
        "role": "given",
-       "quote": "0.50 mm"
+       "quote": "1.0 m"
       },
       {
        "id": "T",
        "symbol": "T",
-       "value": "0.072",
+       "value": "0.050",
        "unit": "N m^-1",
        "role": "given",
-       "quote": "0.072 N m⁻¹"
+       "quote": "T = 0.050 N m⁻¹"
       },
       {
        "id": "rho",
@@ -445,7 +446,7 @@
        "value": "1000",
        "unit": "kg m^-3",
        "role": "given",
-       "quote": "1000 kg m⁻³"
+       "quote": "ρ = 1000 kg m⁻³"
       },
       {
        "id": "g",
@@ -456,81 +457,101 @@
        "quote": "g = 10 m s⁻²"
       },
       {
+       "id": "cap",
+       "symbol": "cap",
+       "unit": "Pa",
+       "role": "intermediate"
+      },
+      {
        "id": "h",
        "symbol": "h",
        "unit": "m",
        "role": "find",
-       "quote": "final positive rise h"
+       "quote": "equilibrium rise"
       }
      ],
      "steps": [
       {
+       "find": "cap",
+       "equation": "cap=2*T/r",
+       "law": "Laplace pressure"
+      },
+      {
        "find": "h",
-       "equation": "(Pa-2*T/r+rho*g*h)*(V0+pi*r^2*h)=Pa*V0",
-       "law": "Boyle law with capillary hydrostatics"
+       "equation": "(Pa-cap+rho*g*h)*(ell+h)=Pa*ell",
+       "law": "Boyle law and hydrostatic equilibrium",
+       "root": "larger"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "0.00326",
+       "value": "sqrt(26)-5",
        "unit": "m"
       },
       {
        "label": "b",
-       "value": "0.0288",
+       "value": "1",
        "unit": "m"
       },
       {
        "label": "c",
-       "value": "0.00163",
+       "value": "sqrt(26)+5",
        "unit": "m"
       },
       {
        "label": "d",
-       "value": "0.00652",
+       "value": "1/9",
        "unit": "m"
       }
      ],
      "answer_for_options": "h"
     },
     "solution": {
-     "title": "Finite enclosed gas feedback",
-     "ask": "Find the rise including reservoir-gas feedback.",
-     "plan": "Couple the gas expansion to the hydrostatic and capillary pressure balance.",
+     "title": "Capillary rise with a finite air pocket",
+     "ask": "Find the rise allowing for trapped-air expansion.",
+     "plan": "Express the gas volume change using the tube area, then combine Boyle’s law with capillary hydrostatics.",
      "steps": [
       {
-       "title": "Identify the physical model",
+       "title": "Relate pressure and volume",
        "lines": [
-        "Couple the gas expansion to the hydrostatic and capillary pressure balance."
+        "Let A be the capillary area. Initially V₀ = Aℓ; after a rise h, V = A(ℓ + h).",
+        "The wide reservoir has negligible level change."
        ]
       },
       {
-       "title": "Apply the model",
+       "title": "Use the meniscus pressure",
        "lines": [
-        "At the meniscus, liquid pressure is Pa − 2T/r; reservoir gas pressure is therefore Pa − 2T/r + ρgh.",
-        "Boyle’s law gives (Pa − 2T/r + ρgh)(V0 + πr²h) = PaV0. Select the positive physical root."
+        "For zero contact angle, the water pressure just below the meniscus is Pₐ − 2T/r.",
+        "Thus the reservoir air pressure is Pgas = Pₐ − 2T/r + ρgh."
        ]
       },
       {
-       "title": "Conclude",
+       "title": "Apply Boyle’s law",
        "lines": [
-        "The requested result is 0.00326 m."
+        "Pgas(ℓ + h) = Pₐℓ; the common area cancels.",
+        "Using metres, (9 + h)(1 + h) = 10, hence h² + 10h − 1 = 0."
+       ]
+      },
+      {
+       "title": "Select the physical root",
+       "lines": [
+        "The positive root gives h = (√26 − 5) m."
        ]
       }
      ],
-     "mistake": "Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",
-     "remember": "Couple the gas expansion to the hydrostatic and capillary pressure balance."
+     "mistake": "This is the ordinary capillary rise obtained by ignoring the air-pressure decrease.",
+     "remember": "Capillary filling expands the sealed gas, so Boyle’s law must be solved together with hydrostatic balance."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "h": {
-      "value": 0.0032601598417009107,
+      "value": 0.09901951359278482,
       "unit": "m",
-      "tex": "0.00326",
+      "tex": "0.099",
       "part": null,
       "symbol": "h"
      }
@@ -539,8 +560,8 @@
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'Boyle law with capillary hydrostatics' ((Pa-2*T/r+rho*g*h)*(V0+pi*r^2*h)=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[1] (h)",
+      "message": "'Boyle law and hydrostatic equilibrium' ((Pa-cap+rho*g*h)*(ell+h)=Pa*ell) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
