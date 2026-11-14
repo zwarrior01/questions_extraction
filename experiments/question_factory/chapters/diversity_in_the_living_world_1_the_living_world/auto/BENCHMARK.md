@@ -2,9 +2,9 @@
 
 110 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.42; 2: 8, 3: 65, 4: 20, 5: 17
-- difficulty against the real ones: easier 51, similar 48, harder 11
-- exam fit: NEET 87, school only 23
+- realism (1-5): average 3.54; 2: 1, 3: 68, 4: 22, 5: 19
+- difficulty against the real ones: similar 51, easier 46, harder 13
+- exam fit: NEET 95, school only 15
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,8 +14,8 @@
 
 ## Most common tells
 
-- options not in exam style (11)
-- implausible distractors (3)
+- options not in exam style (7)
+- explicit reference to ncert in the stem (2)
 - uses salt crystal enlargement rather than ncert examples like mountains or sand dunes (1)
 - options describe mechanisms informally ('formed within') instead of using standard terminology like intrinsic growth (1)
 - simplistic distractors with extreme qualifiers ('only in the seedling') make elimination trivial (1)
@@ -32,18 +32,18 @@
 
 ## Lowest realism
 
-- D3.2-s2 (2, easier, school only): Three of the four options pair a genus with its specific epithet rather than two distinct genera, allowing students to eliminate them on grammatical form alone without knowing family taxonomy.
-- D3.3-s2 (2, easier, school only): Assertion and Reason are drawn from completely unrelated sections of the chapter, removing any nuance in evaluating whether R explains A.
-- E1.1-s2 (2, easier, school only): The distractors are cartoonishly implausible (mentioning DNA sequences and living plants), allowing effortless elimination without knowing herbarium label specifications.
-- E1.2-s2 (2, easier, school only): Real entrance exams test exact numerical dimensions (41.5 × 29 cm or 16.5 × 11.5 inches) rather than coarse verbal approximations of aspect ratio.
-- D2.3-s2 (2, easier, school only): The question is overly simplistic and unsuited for NEET due to awkward stem wording and implausible distractors that repeat the same taxonomic class twice.
-- E1.3-s2 (2, easier, school only): The question tests basic herbarium preparation but includes absurd distractors like cultivating or rehydrating a dried plant, fitting only an elementary worksheet.
-- E2.1-s2 (2, easier, school only): A basic definition-level question with an irrelevant distractor ('Aquarium') that belongs in a lower-school test rather than a competitive entrance exam.
-- E2.3-s2 (2, easier, school only): Tests the concept of ex-situ conservation but features absurd distractors like preserving threatened live animals on sheets or in jars.
+- E1.2-s2 (2, easier, NEET): Providing one dimension in the stem in inches trivializes the recall and turns a standard AIPMT question into a worksheet-style exercise.
 - A1.1 (3, easier, school only): While it tests the concept of intrinsic versus extrinsic growth, framing it around a salt crystal and using informal options makes it read like a school worksheet rather than a NEET exam question.
 - A1.2 (3, easier, NEET): The question addresses the link between growth and reproduction in unicellular organisms, but the stem gives away the answer by explicitly stating that cell division increases individual number.
 - A2.1 (3, easier, NEET): While accurately testing moss protonema reproduction from NCERT, the question essentially defines fragmentation in the stem, turning it into a simple vocabulary-matching exercise.
 - A2.2 (3, similar, NEET): The question effectively tests why reproduction is not an all-inclusive defining feature of living organisms, but it frames the problem in philosophical claim-refutation language rather than standard NEET style.
+- A4.2 (3, easier, school only): Opening with an explicit reference to NCERT usage and defining self-consciousness almost tautologically makes this feel like a textbook comprehension drill rather than an exam question.
+- B1.1 (3, easier, school only): The question tests the correct sequence of identification preceding nomenclature, but the distractors improperly mix typographic conventions with taxonomic steps.
+- B1.2 (3, easier, school only): The convoluted phrasing asking what lies outside the genus-specific epithet combination turns a standard author citation concept into an awkward verbal deduction exercise.
+- B2.1 (3, easier, school only): Explicitly citing 'textbook abbreviations' and isolating just the letters B and Z simplifies what is typically a full-acronym question in NEET into a trivial worksheet exercise.
+- A3.1 (3, easier, school only): The question explicitly provides the sterility exception in the stem rather than requiring students to deduce it, reading like a guided school worksheet.
+- A3.3 (3, easier, NEET): While testing the nutritional diversity of Monera, the question gives away the answer by including 'prokaryotes' directly in the stem.
+- A4.1 (3, easier, school only): Applies an elementary plant tropism scenario with overly verbose, unnatural distractors, making it read like a school worksheet rather than a NEET question.
 
 ## Why generated questions were spotted (blind test)
 
