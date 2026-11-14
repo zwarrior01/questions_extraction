@@ -47,13 +47,14 @@ def _role(name, model, effort):
 
 
 # model and effort per kind of work (override any with QF_<ROLE>_MODEL / QF_<ROLE>_EFFORT). The writing sessions use
-# 85-90 % of Codex's tokens, so effort goes where judgement is needed and is cut where the work follows a fixed plan.
+# 85-90 % of Codex's tokens. Per 5-hour window the plan gives roughly Sol 15-160 messages, Terra 35-285, Luna 350-3000:
+# Sol only where the work is designed or judged, Terra where it follows a finished plan, Luna for checking.
 ROLES = {"make": _role("make", CODEX_MODEL, CODEX_EFFORT),          # designs the pattern map and writes set 1
          "make-extend": _role("extend", CODEX_MODEL, "high"),       # designs new variants for uncovered exam questions
-         "more": _role("more", CODEX_MODEL, "medium"),              # a new set on a finished map, with the benchmark lessons
-         "fix": _role("fix", CODEX_MODEL, "medium"),                # corrects what Gemini's review flagged
+         "more": _role("more", "gpt-6.1-terra", "high"),           # a new set on a finished map, with the benchmark lessons
+         "fix": _role("fix", "gpt-6.1-terra", "medium"),           # corrects what Gemini's review flagged
          "fix-realism": _role("fix_realism", CODEX_MODEL, "high"),  # rewrites low-realism questions in exam style (few)
-         "blind": _role("blind", "gpt-6.1-terra", "medium")}        # solves the questions blind, a check
+         "blind": _role("blind", "gpt-6-luna", "high")}            # solves the questions blind, a check (numericals also go through the checker)
 GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")
 GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-medium")   # repetitive sorting work
 PARALLEL = int(os.environ.get("QF_PARALLEL", "4"))                                # Gemini calls at once
