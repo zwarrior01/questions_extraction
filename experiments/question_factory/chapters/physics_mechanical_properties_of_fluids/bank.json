@@ -348,33 +348,6 @@
     "remember": "The supporting surface carries the full weight through the actual contact area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 200000.0,
-      "unit": "Pa",
-      "tex": "2\\times10^{5}",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (W)",
-      "message": "'weight' (W=rho*pi*R^2*h*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (A)",
-      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -510,6 +483,33 @@
    },
    "values": {
     "P": "2\\times10^{5} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 200000.0,
+      "unit": "Pa",
+      "tex": "2\\times10^{5}",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (W)",
+      "message": "'weight' (W=rho*pi*R^2*h*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (A)",
+      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -2843,10 +2843,6 @@
     "remember": "The uniform ground-density approximation overestimates the weight of each elevated air layer."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -2854,6 +2850,10 @@
    "agrees": false,
    "reason": "Using ground-level density at every height overestimates the integrated pressure drop because the actual air density decreases with altitude.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7191,10 +7191,6 @@
     "remember": "Zero apparent weight in a liquid does not mean the gravitational force vanishes."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -7202,6 +7198,10 @@
    "agrees": true,
    "reason": "A freely floating block is in equilibrium, so buoyancy balances its weight and the net supporting force, hence its apparent weight, is zero.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8524,10 +8524,6 @@
     "remember": "For floating ice with negligible enclosed air mass, displaced volume equals meltwater volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8535,6 +8531,10 @@
    "agrees": false,
    "reason": "The air bubble initially adds displaced volume while its mass is negligible; after it escapes, the displaced volume decreases, so the water level falls.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10260,33 +10260,6 @@
     "remember": "A hydraulic press multiplies force by reducing displacement in the same ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "W": {
-      "value": 80.0,
-      "unit": "J",
-      "tex": "80",
-      "part": null,
-      "symbol": "W"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (L)",
-      "message": "'Pascal law' (L=F*rl^2/rs^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (x)",
-      "message": "'volume conservation' (rs^2*x=rl^2*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -10406,6 +10379,33 @@
    },
    "values": {
     "W": "80 J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 80.0,
+      "unit": "J",
+      "tex": "80",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (L)",
+      "message": "'Pascal law' (L=F*rl^2/rs^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (x)",
+      "message": "'volume conservation' (rs^2*x=rl^2*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -10856,10 +10856,6 @@
     "remember": "Steady flow does not imply uniform speed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10867,6 +10863,10 @@
    "agrees": true,
    "reason": "In steady incompressible flow, speed may vary along a streamline; the other statements describe streamline properties.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -14221,10 +14221,6 @@
     "remember": "Jet reaction is mass flow rate times exit velocity, directed opposite to the jet."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14232,6 +14228,10 @@
    "agrees": true,
    "reason": "Torricelli speed gives momentum flux ρAv² = 2ρAgh along the jet, so the tank’s reaction is equal and opposite.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -16988,43 +16988,6 @@
     "remember": "Capillaries in series carry the same volume flow, and their pressure drops add."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "dp": {
-      "value": 18000.0,
-      "unit": "Pa",
-      "tex": "18000",
-      "part": null,
-      "symbol": "dp"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Q)",
-      "message": "'continuity' (Q=pi*r1^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (p1)",
-      "message": "'Poiseuille law' (p1=8*eta*L1*Q/(pi*r1^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (p2)",
-      "message": "'Poiseuille law' (p2=8*eta*L2*Q/(pi*r2^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[3] (dp)",
-      "message": "'pressure drops in series' (dp=p1+p2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -17171,6 +17134,43 @@
    "values": {
     "dp": "18000 Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dp": {
+      "value": 18000.0,
+      "unit": "Pa",
+      "tex": "18000",
+      "part": null,
+      "symbol": "dp"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Q)",
+      "message": "'continuity' (Q=pi*r1^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (p1)",
+      "message": "'Poiseuille law' (p1=8*eta*L1*Q/(pi*r1^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (p2)",
+      "message": "'Poiseuille law' (p2=8*eta*L2*Q/(pi*r2^4)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[3] (dp)",
+      "message": "'pressure drops in series' (dp=p1+p2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -17244,10 +17244,6 @@
     "remember": "At fixed critical Reynolds number, speed scales as viscosity divided by density and pipe radius."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -17255,6 +17251,10 @@
    "agrees": true,
    "reason": "For fixed density, critical speed is proportional to viscosity divided by radius, so tripling viscosity and doubling radius multiplies the speed by 3/2.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -18572,10 +18572,6 @@
     "remember": "A dense needle can float because surface tension provides support in addition to buoyancy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -18583,6 +18579,10 @@
    "agrees": true,
    "reason": "Detergent mainly lowers water’s surface tension, reducing the upward force that can support the needle.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -18986,28 +18986,6 @@
     "remember": "The sign of Tₛₐ − Tₛₗ determines whether the contact angle is acute or obtuse."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "theta": {
-      "value": 60.00000000002525,
-      "unit": "°",
-      "tex": "60",
-      "part": null,
-      "symbol": "theta"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (theta)",
-      "message": "'Young equation' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -19087,6 +19065,28 @@
    },
    "values": {
     "theta": "60 °"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "theta": {
+      "value": 60.00000000002525,
+      "unit": "°",
+      "tex": "60",
+      "part": null,
+      "symbol": "theta"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (theta)",
+      "message": "'Young equation' (theta=acos((Tsa-Tsl)/Tla)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -19600,28 +19600,6 @@
     "remember": "An air bubble in water has one interface, so its excess pressure is 2T/r."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "P": {
-      "value": 110000.0,
-      "unit": "Pa",
-      "tex": "1.1\\times10^{5}",
-      "part": null,
-      "symbol": "P"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (P)",
-      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -19745,6 +19723,28 @@
    },
    "values": {
     "Pin": "1.1\\times10^{5} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "P": {
+      "value": 110000.0,
+      "unit": "Pa",
+      "tex": "1.1\\times10^{5}",
+      "part": null,
+      "symbol": "P"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (P)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -21345,6 +21345,14 @@
     "remember": "Capillary filling expands the sealed gas, so Boyle’s law must be solved together with hydrostatic balance."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Combining isothermal expansion of the trapped air with the capillary pressure balance gives the positive rise √26 − 5 m.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -21366,14 +21374,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Combining isothermal expansion of the trapped air with the capillary pressure balance gives the positive rise √26 − 5 m.",
-   "doubt": ""
   }
  },
  {
@@ -21899,33 +21899,6 @@
     "remember": "Circular contact areas depend on the square of the radius."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 24000.0,
-      "unit": "Pa",
-      "tex": "24000",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (W)",
-      "message": "'weight' (W=rho*pi*R^2*t*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (A)",
-      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -22061,6 +22034,33 @@
    },
    "values": {
     "P": "24000 Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 24000.0,
+      "unit": "Pa",
+      "tex": "24000",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (W)",
+      "message": "'weight' (W=rho*pi*R^2*t*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (A)",
+      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -23594,38 +23594,6 @@
     "remember": "Adding liquid changes its column height by volume divided by the tube area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "d": {
-      "value": 1.0,
-      "unit": "cm",
-      "tex": "1",
-      "part": null,
-      "symbol": "d"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Hw)",
-      "message": "'volume conservation' (Hw=hw+Vw/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (Ho)",
-      "message": "'volume conservation' (Ho=ho+Vo/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (d)",
-      "message": "'hydrostatic balance' (sm*d=Hw-so*Ho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -23769,6 +23737,38 @@
    "values": {
     "d": "1 cm"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "d": {
+      "value": 1.0,
+      "unit": "cm",
+      "tex": "1",
+      "part": null,
+      "symbol": "d"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Hw)",
+      "message": "'volume conservation' (Hw=hw+Vw/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Ho)",
+      "message": "'volume conservation' (Ho=ho+Vo/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (d)",
+      "message": "'hydrostatic balance' (sm*d=Hw-so*Ho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -23840,10 +23840,6 @@
     "remember": "Constant-density barometry cannot describe an entire compressible atmosphere."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -23851,6 +23847,10 @@
    "agrees": true,
    "reason": "The lower interval has the larger pressure drop because the air is denser near sea level.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -24779,10 +24779,6 @@
     "remember": "Velocity is tangential even when acceleration has a normal component."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -24790,6 +24786,10 @@
    "agrees": true,
    "reason": "Velocity is tangent to the streamline, while the normal acceleration of a curved path points toward its centre of curvature.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25538,10 +25538,6 @@
     "remember": "Use the same reference pressure at every point in Bernoulli’s equation."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25549,6 +25545,10 @@
    "agrees": true,
    "reason": "Both statements are true: atmospheric pressure is common to both points and cancels, allowing both pressures to be set to zero gauge pressure.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -26817,10 +26817,6 @@
     "remember": "Oppositely directed jets produce a net reaction opposite to the stronger jet."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -26828,6 +26824,10 @@
    "agrees": true,
    "reason": "The opposing jets have momentum fluxes 2ρAgh and 4ρAgh, leaving a net tank reaction of 2ρAgh toward the smaller hole.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -27606,10 +27606,6 @@
     "remember": "A steady velocity gradient means continuous deformation, not a fixed shear strain."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -27617,6 +27613,10 @@
    "agrees": true,
    "reason": "The assertion is false because a liquid continues to deform under sustained shear, while the reason correctly distinguishes rate-dependent viscous force from strain-dependent elastic restoring force.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -28864,33 +28864,6 @@
     "remember": "In parallel flow, add Poiseuille conductances rather than pressure drops."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "dp": {
-      "value": 16000.0,
-      "unit": "Pa",
-      "tex": "16000",
-      "part": null,
-      "symbol": "dp"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Q)",
-      "message": "'volume flow rate' (Q=pi*R^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (dp)",
-      "message": "'Poiseuille law and continuity' (Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29013,6 +28986,33 @@
    "values": {
     "dp": "16000 Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dp": {
+      "value": 16000.0,
+      "unit": "Pa",
+      "tex": "16000",
+      "part": null,
+      "symbol": "dp"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Q)",
+      "message": "'volume flow rate' (Q=pi*R^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (dp)",
+      "message": "'Poiseuille law and continuity' (Q=pi*dp*(r1^4/L1+r2^4/L2)/(8*eta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -29086,10 +29086,6 @@
     "remember": "Larger pipe diameter and greater density both reduce critical speed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -29097,6 +29093,10 @@
    "agrees": true,
    "reason": "Critical speed is proportional to viscosity divided by density and diameter, giving a factor 3/(2·3) = 1/2.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -29970,28 +29970,6 @@
     "remember": "The sign of Tₛₐ − Tₛₗ determines whether the contact angle is acute or obtuse."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "theta": {
-      "value": 120.0000000000505,
-      "unit": "°",
-      "tex": "120",
-      "part": null,
-      "symbol": "theta"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (theta)",
-      "message": "'Young equation' (theta=acos(-D/T)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -30063,6 +30041,28 @@
    },
    "values": {
     "theta": "120 °"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "theta": {
+      "value": 120.0000000000505,
+      "unit": "°",
+      "tex": "120",
+      "part": null,
+      "symbol": "theta"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (theta)",
+      "message": "'Young equation' (theta=acos(-D/T)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -30578,28 +30578,6 @@
     "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 1.0,
-      "unit": "m",
-      "tex": "1",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (h)",
-      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -30713,6 +30691,28 @@
    },
    "values": {
     "h": "1 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 1.0,
+      "unit": "m",
+      "tex": "1",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -31730,33 +31730,6 @@
     "remember": "Gas overpressure and wetting capillarity both raise the liquid in the open tube."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 5.0,
-      "unit": "cm",
-      "tex": "5",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Pg)",
-      "message": "'Boyle law' (Pg*V1=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (h)",
-      "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -31889,6 +31862,33 @@
    },
    "values": {
     "h": "5 cm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 5.0,
+      "unit": "cm",
+      "tex": "5",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Pg)",
+      "message": "'Boyle law' (Pg*V1=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
