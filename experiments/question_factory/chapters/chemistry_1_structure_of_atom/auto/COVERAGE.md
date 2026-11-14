@@ -1,87 +1,87 @@
 # Coverage of real exam questions
 
-450 reference questions; 450 classified: 77 exact, 124 partial, 249 not covered by any variant.
+450 reference questions; 595 classified: 144 exact, 200 partial, 251 not covered by any variant.
 
 ## Per variant (references served: exact / partial)
 
 | variant | name | exact | partial |
 |---|---|---|---|
-| A1.1 | Wavenumber conversion | 0 | 1 |
-| A1.2 | Photon comparisons | 0 | 0 |
-| A1.3 | Photon flux | 1 | 1 |
-| A1.4 | Energy of one photon | 2 | 2 |
-| A1.5 | Frequency to wavelength | 1 | 0 |
-| A2.1 | Threshold wavelength | 0 | 4 |
+| A1.1 | Wavenumber conversion | 0 | 2 |
+| A1.2 | Photon comparisons | 0 | 1 |
+| A1.3 | Photon flux | 1 | 2 |
+| A1.4 | Energy of one photon | 3 | 3 |
+| A1.5 | Frequency to wavelength | 2 | 0 |
+| A2.1 | Threshold wavelength | 0 | 6 |
 | A2.2 | Frequency and intensity | 0 | 1 |
-| A2.3 | Two frequency experiments | 1 | 1 |
-| A2.4 | Stopping potential graph | 0 | 2 |
-| A2.5 | Symbolic photoelectric energy balance | 1 | 2 |
+| A2.3 | Two frequency experiments | 2 | 1 |
+| A2.4 | Stopping potential graph | 0 | 3 |
+| A2.5 | Symbolic photoelectric energy balance | 2 | 2 |
 | A3.1 | Molar photon energy | 1 | 0 |
 | A3.2 | Photoelectron curvature | 1 | 1 |
-| A3.3 | Photodissociation energy per fragment | 1 | 0 |
-| B1.1 | Radius comparison | 4 | 2 |
-| B1.2 | Ionisation from an excited state | 1 | 4 |
-| B1.3 | Speed and period scaling | 0 | 2 |
-| B1.4 | Angular momentum quantisation | 0 | 3 |
-| B1.5 | Principal shell from bound energy | 1 | 2 |
-| B2.1 | Series and line index | 2 | 1 |
-| B2.2 | Rydberg wavelength | 2 | 6 |
-| B2.3 | Equal transition energies | 1 | 1 |
-| B2.4 | Cascade line count | 2 | 2 |
+| A3.3 | Photodissociation energy per fragment | 2 | 0 |
+| B1.1 | Radius comparison | 7 | 3 |
+| B1.2 | Ionisation from an excited state | 1 | 6 |
+| B1.3 | Speed and period scaling | 0 | 3 |
+| B1.4 | Angular momentum quantisation | 0 | 5 |
+| B1.5 | Principal shell from bound energy | 2 | 3 |
+| B2.1 | Series and line index | 3 | 1 |
+| B2.2 | Rydberg wavelength | 2 | 11 |
+| B2.3 | Equal transition energies | 2 | 2 |
+| B2.4 | Cascade line count | 5 | 2 |
 | B3.1 | Infer emitting level | 1 | 0 |
-| B3.2 | Series limits and ordering | 1 | 1 |
-| B3.3 | Bound energy and virial relation | 1 | 3 |
-| B3.4 | Largest absorption gap | 1 | 1 |
-| B3.5 | Convergence of adjacent Bohr levels | 1 | 0 |
-| B4.1 | Stationary state meaning | 1 | 0 |
-| B4.2 | Limitations and field splitting | 1 | 1 |
-| B4.3 | Energy requirement for excitation | 1 | 0 |
-| B4.4 | Ground-state absorption without emission | 1 | 0 |
-| B4.5 | Elliptical-orbit historical extension | 1 | 0 |
-| C1.1 | Macroscopic wavelength | 4 | 4 |
-| C1.2 | Mass and kinetic energy | 0 | 8 |
+| B3.2 | Series limits and ordering | 1 | 3 |
+| B3.3 | Bound energy and virial relation | 2 | 6 |
+| B3.4 | Largest absorption gap | 2 | 2 |
+| B3.5 | Convergence of adjacent Bohr levels | 2 | 1 |
+| B4.1 | Stationary state meaning | 2 | 0 |
+| B4.2 | Limitations and field splitting | 2 | 2 |
+| B4.3 | Energy requirement for excitation | 2 | 0 |
+| B4.4 | Ground-state absorption without emission | 2 | 0 |
+| B4.5 | Elliptical-orbit historical extension | 2 | 0 |
+| C1.1 | Macroscopic wavelength | 7 | 6 |
+| C1.2 | Mass and kinetic energy | 0 | 12 |
 | C1.3 | Accelerated charged particles | 0 | 3 |
 | C2.1 | Bohr standing wave | 0 | 2 |
 | C2.2 | Thermal comparison | 0 | 1 |
-| D1.1 | Minimum uncertainty | 0 | 7 |
-| D1.2 | Percentage accuracy | 3 | 0 |
-| D1.3 | Physical interpretation | 0 | 4 |
-| D2.1 | Momentum to velocity | 2 | 1 |
+| D1.1 | Minimum uncertainty | 2 | 9 |
+| D1.2 | Percentage accuracy | 4 | 0 |
+| D1.3 | Physical interpretation | 0 | 6 |
+| D2.1 | Momentum to velocity | 3 | 1 |
 | D2.2 | Combined resolution | 0 | 0 |
 | D3.1 | Lifetime–energy uncertainty estimate | 0 | 1 |
-| E1.1 | Allowed quantum numbers | 1 | 8 |
-| E1.2 | Capacity formula | 2 | 4 |
-| E1.3 | Restricted shell count | 0 | 2 |
-| E1.4 | Orbital angular momentum | 5 | 1 |
-| E1.5 | Physical significance of quantum numbers | 1 | 1 |
-| E1.6 | Quantum numbers from an f label | 1 | 0 |
-| E1.7 | First shell containing g orbitals | 1 | 2 |
-| E1.8 | Number of spatial orientations | 2 | 1 |
-| E1.9 | Electron capacity of the fourth shell | 1 | 3 |
-| E2.1 | Orbital orientation | 3 | 0 |
-| E2.2 | Probability density graph | 1 | 0 |
-| E2.3 | Inverse node count | 1 | 6 |
+| E1.1 | Allowed quantum numbers | 2 | 16 |
+| E1.2 | Capacity formula | 6 | 8 |
+| E1.3 | Restricted shell count | 1 | 3 |
+| E1.4 | Orbital angular momentum | 9 | 2 |
+| E1.5 | Physical significance of quantum numbers | 3 | 1 |
+| E1.6 | Quantum numbers from an f label | 2 | 0 |
+| E1.7 | First shell containing g orbitals | 2 | 3 |
+| E1.8 | Number of spatial orientations | 4 | 3 |
+| E1.9 | Electron capacity of the fourth shell | 2 | 4 |
+| E2.1 | Orbital orientation | 4 | 1 |
+| E2.2 | Probability density graph | 2 | 0 |
+| E2.3 | Inverse node count | 1 | 9 |
 | E2.4 | Wavefunction meaning | 0 | 0 |
-| E2.5 | Lobes and the exceptional d orbital | 1 | 0 |
+| E2.5 | Lobes and the exceptional d orbital | 2 | 1 |
 | E2.6 | Mean radial distance of a hydrogenic electron | 0 | 1 |
-| E3.1 | Aufbau order | 3 | 3 |
-| E3.2 | Hydrogen degeneracy | 2 | 2 |
+| E3.1 | Aufbau order | 7 | 5 |
+| E3.2 | Hydrogen degeneracy | 3 | 6 |
 | E3.3 | Shielding and penetration | 0 | 0 |
-| E4.1 | Rule violation diagram | 1 | 2 |
-| E4.2 | Same-orbital electrons | 2 | 1 |
-| E4.3 | Exceptional configuration | 2 | 1 |
-| E4.4 | Ion electron count | 1 | 2 |
-| E5.1 | Unpaired electrons | 1 | 4 |
-| E5.2 | Changed capacity assumption | 1 | 0 |
+| E4.1 | Rule violation diagram | 2 | 2 |
+| E4.2 | Same-orbital electrons | 4 | 2 |
+| E4.3 | Exceptional configuration | 3 | 3 |
+| E4.4 | Ion electron count | 2 | 3 |
+| E5.1 | Unpaired electrons | 5 | 4 |
+| E5.2 | Changed capacity assumption | 2 | 0 |
 | E5.3 | Half-filled stability | 0 | 0 |
-| F1.1 | Discharge rays | 0 | 1 |
-| F1.2 | Charge quantisation | 0 | 0 |
+| F1.1 | Discharge rays | 0 | 2 |
+| F1.2 | Charge quantisation | 0 | 1 |
 | F1.3 | Neutral radiation | 0 | 1 |
-| F2.1 | Isotopes and isotones | 1 | 1 |
-| F2.2 | Isoelectronic ion | 1 | 2 |
+| F2.1 | Isotopes and isotones | 2 | 2 |
+| F2.2 | Isoelectronic ion | 2 | 4 |
 | F2.3 | Scattering inference | 0 | 0 |
 | F2.4 | Early model failure | 0 | 0 |
-| F2.5 | Particle composition of a divalent cation | 1 | 0 |
+| F2.5 | Particle composition of a divalent cation | 2 | 0 |
 
 ## Not covered by any variant (kinds, in Gemini's words)
 
@@ -334,6 +334,8 @@
 - Synthetic benchmark question on general atomic structure properties (pyq_neet_pyq)
 - Synthetic benchmark question on general atomic structure properties (pyq_neet_pyq)
 - Synthetic benchmark question on general atomic structure properties (pyq_neet_pyq)
+- Identifying the valence electron configuration exhibiting the maximum number of oxidation states (aakash)
+- Identifying the electronic configuration corresponding to the lowest first ionization enthalpy (aakash)
 
 ## Partial fits (what the variant does not ask)
 
@@ -461,3 +463,79 @@
 - D1.3: Identifying the domain where Heisenberg uncertainty principle has measurable physical significance. (pyq_curated_anchors)
 - D3.1: Estimating excited-state energy uncertainty using its finite temporal lifetime. (pyq_curated_anchors)
 - D1.3: Determining momentum uncertainty limit when position measurement error vanishes completely. (pyq_curated_anchors)
+- B2.2: Identify which one-electron ion produces the shortest wavelength for a given emission transition (aakash)
+- D1.1: Calculate position uncertainty directly from a given momentum uncertainty bound (aakash)
+- C1.2: Find de Broglie wavelength when momentum is halved (aakash)
+- E1.2: Find the number of subshells in a specified principal shell (aakash)
+- F2.2: Identify a group of isoelectronic molecular and ionic species (aakash)
+- E1.1: Identify impossible sets of four quantum numbers (aakash)
+- E4.2: Identify maximum electron occupancy of an individual orbital (aakash)
+- E1.1: Identify four quantum numbers for the valence electron of an atom (aakash)
+- E4.3: Identify an element from the electron count in its M shell (aakash)
+- E1.1: Identify an impermissible combination of quantum numbers (aakash)
+- E2.3: Determine number of radial nodes in given atomic orbitals (aakash)
+- E2.1: Identify a set of orbitals all having magnetic quantum number zero (aakash)
+- E1.2: Maximum number of electrons accommodated in a single atomic orbital (aakash)
+- E2.3: Calculating the count of radial nodes for given atomic orbitals (aakash)
+- E2.5: Identifying the d orbital having four lobes positioned along the axes (aakash)
+- E1.1: Identifying an impossible electronic subshell configuration based on azimuthal quantum constraints (aakash)
+- A2.4: Identifying correct graphical representations of photoelectric effect relationships (aakash)
+- B2.2: Calculating the longest emission wavelength in the Balmer series of hydrogen (aakash)
+- B2.2: Expressing the wavenumber of the first Balmer emission line in terms of R (aakash)
+- B2.3: Comparing bound orbital energy of an excited hydrogen-like ion with ground-state hydrogen (aakash)
+- B3.2: Calculating the limiting wavelength for an electron transition from infinity in helium ion (aakash)
+- B1.3: Determining the scaling of electron orbital period with principal quantum number (aakash)
+- B2.2: Calculating the ratio of wavelengths of the first two lines of Paschen series (aakash)
+- F1.2: Ratio of electron to proton charge-to-mass ratios (aakash)
+- A1.1: Wavenumber calculation from given electromagnetic radiation frequency (aakash)
+- A1.3: Count of photons corresponding to a given total energy and wavelength (aakash)
+- A2.1: Work function calculation from a specified threshold wavelength (aakash)
+- B1.4: Orbital angular momentum calculation from Bohr principal quantum number (aakash)
+- B3.3: Physical reason for the negative sign of bound electronic energy (aakash)
+- A1.4: Wavelength of photon required for an atomic excitation energy gap (aakash)
+- B1.2: Removal energy for electrons from successive bound orbits of hydrogen (aakash)
+- C1.2: Identification of particle with maximum de Broglie wavelength at equal velocity (aakash)
+- D1.3: Momentum uncertainty resulting from exact position specification via uncertainty principle (aakash)
+- C1.2: Ratio of de Broglie wavelength when kinetic energy changes (aakash)
+- C1.1: Calculate de Broglie wavelength of an electron given its relativistic-fraction speed (aakash)
+- C1.1: Calculate particle momentum from its de Broglie wavelength (aakash)
+- E1.1: Identify the invalid set of four quantum numbers (aakash)
+- E3.1: Determine the set of quantum numbers corresponding to the highest orbital energy (aakash)
+- E3.2: Compare transition energies between different n=4 to n=2 levels in hydrogen (aakash)
+- B1.1: Assertion-reason evaluation of orbit radius scaling with n and Z for hydrogenic species (aakash)
+- E3.2: Assertion-reason testing degeneracy definition and magnetic field effect on orbital energy splitting (aakash)
+- E3.1: Assertion-reason testing subshell energy dependence on principal and azimuthal quantum numbers via aufbau (aakash)
+- F2.1: Assertion-reason connecting identical electron configurations of isotopes to their similar chemical properties (aakash)
+- E2.3: Assertion-reason evaluating angular nodes in a d-orbital using the azimuthal quantum number (aakash)
+- E1.1: Identifying an invalid set of quantum numbers for an atomic electron (aakash)
+- A2.1: Calculating minimum absorbed photon frequency from a semiconductor band gap energy (aakash)
+- D1.1: Finding velocity uncertainty when position and momentum uncertainties are assumed equal (aakash)
+- E1.1: Identifying impermissible sets of quantum numbers among multiple options (aakash)
+- B1.5: Scaling Bohr orbit energy to determine fourth shell energy from second shell (aakash)
+- B3.4: Calculating energy absorbed during an upward Bohr electronic transition from n=1 to n=3 (aakash)
+- F2.2: Identifying an ion isoelectronic with a neutral heteronuclear diatomic molecule (aakash)
+- D1.3: Inferring momentum uncertainty bound for a second particle with identical position uncertainty (aakash)
+- E3.2: Identification of incorrect statement among atomic structure and quantum mechanics concepts (aakash)
+- E1.2: Maximum electron capacity of a single specific orbital defined by n and l (aakash)
+- E1.8: Number of orbitals specified by principal, azimuthal, and magnetic quantum numbers (aakash)
+- E1.3: Maximum electron population associated with a specific orbital defined by three quantum numbers (aakash)
+- B3.3: Interpretation of Bohr orbital energy equation and bound-state energy signs (aakash)
+- E1.1: Set of four quantum numbers for the valence electron of rubidium (aakash)
+- E1.2: Maximum electron capacity of a subshell specified by quantum numbers (aakash)
+- E1.9: Total number of atomic orbitals in the fourth principal shell (aakash)
+- A1.2: Comparison of wavelengths of two photons from their given energies (aakash)
+- B3.5: Identification of hydrogen emission transition producing the least energetic photon (aakash)
+- E4.3: Standard ground-state neutral transition metal electron configuration (aakash)
+- E1.8: Counting orbitals specified by three quantum numbers n, l, and ml (aakash)
+- B2.2: Emitted radiation frequency calculation for hydrogen downward electronic transition (aakash)
+- E4.4: Identifying transition metal ion matching a specified d electron configuration (aakash)
+- B4.2: Identifying valid and invalid shortcomings of Bohr atomic model (aakash)
+- B1.2: Ratio of ionization energies from initial Bohr orbits of hydrogen (aakash)
+- E1.4: Assertion-reasoning on orbital angular momentum dependence on azimuthal quantum number (aakash)
+- B3.3: Assertion-reasoning on convention of negative electron energy and zero reference at infinity (aakash)
+- C1.2: Assertion-reasoning on matter wavelength relation to mass and kinetic energy (aakash)
+- E3.2: Assertion-reasoning on orbital energy degeneracy in single-electron hydrogen atom (aakash)
+- B3.2: Assertion-reasoning on spectral line wavelength inversely related to transition energy gap (aakash)
+- E1.7: Assertion-reasoning determining absence of f subshell in n=3 from allowed l values (aakash)
+- F1.1: Assertion-reasoning comparing anode ray charge-to-mass ratio dependence on gas nature (aakash)
+- B1.4: Assertion-reasoning on Bohr quantization postulate for electron orbital angular momentum (aakash)
