@@ -14453,14 +14453,14 @@
   ],
   "item": {
    "variant": "A1.2",
-   "question": "The graph shows the reading X of a linear thermometer against temperature θ. For the same temperature change, the interval on the Celsius scale is",
+   "question": "The calibration graph of a linear thermometer is shown. If its reading decreases by n divisions, the corresponding fall in temperature is",
    "options": [
-    "ten divisions more than the interval on X",
-    "twice the interval on X",
-    "half the interval on X",
-    "equal to the interval on X"
+    "2n K",
+    "3n/2 K",
+    "n K",
+    "n/2 K"
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "graph",
    "difficulty": 2,
    "figure": {
@@ -14475,20 +14475,21 @@
      "y": {
       "label": "X / divisions",
       "min": 0,
-      "max": 60,
+      "max": 50,
       "ticks": 10
      },
+     "grid": true,
      "items": [
       {
-       "id": "line",
+       "id": "calibration",
        "type": "line",
        "from": [
         0,
         10
        ],
        "to": [
-        80,
-        50
+        60,
+        40
        ],
        "color": "ink"
       },
@@ -14498,28 +14499,31 @@
        "at": [
         0,
         10
-       ]
+       ],
+       "label": "P (0, 10)"
       },
       {
        "id": "q",
        "type": "point",
        "at": [
-        80,
-        50
-       ]
+        60,
+        40
+       ],
+       "label": "Q (60, 40)"
       }
      ]
     },
-    "caption": "Calibration of the thermometer"
+    "caption": "Calibration of the linear thermometer"
    },
    "explanation": [
-    "A rise of 80 °C corresponds to 40 divisions on X.",
-    "The Celsius interval is twice the interval on X."
+    "The graph gives a change of 30 divisions for a temperature change of 60 °C.",
+    "Thus n divisions correspond to a temperature interval of 2n °C.",
+    "Celsius and kelvin intervals have the same magnitude, so the fall is 2n K."
    ],
    "distractors": {
-    "1": "The offset does not enter a difference of readings.",
-    "3": "This reverses the slope ratio.",
-    "4": "The graph does not have unit slope."
+    "2": "This uses the ratio of the final readings, 60/40, instead of the ratio of their changes.",
+    "3": "This assumes that one thermometer division equals one kelvin.",
+    "4": "This uses the slope ΔX/Δθ instead of its reciprocal to convert divisions to a temperature interval."
    },
    "chunk_ids": [
     "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
@@ -14529,34 +14533,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Temperature intervals",
-    "ask": "Compare the two scale intervals.",
-    "plan": "Compare changes along the two axes.",
+    "title": "Temperature change from a calibration graph",
+    "ask": "Find the fall in temperature for a decrease of n divisions.",
+    "plan": "Use the slope of the calibration line to convert a reading change into a temperature interval.",
     "steps": [
      {
-      "title": "Graph",
+      "title": "Read changes on the graph",
       "lines": [
-       "A rise of 80 °C corresponds to 40 divisions on X."
+       "ΔX/Δθ = (40 − 10)/(60 − 0) = 1/2 division per °C."
       ]
      },
      {
-      "title": "Comparison",
+      "title": "Convert the interval",
       "lines": [
-       "The Celsius interval is twice the interval on X."
+       "A decrease of n divisions represents a fall of 2n °C.",
+       "A temperature interval has the same magnitude in Celsius degrees and kelvin; the fall is 2n K."
       ]
      }
     ],
-    "mistake": "Using the reciprocal slope.",
-    "remember": "Offsets cancel when readings are subtracted."
+    "mistake": "Taking the ratio of two readings retains the offset and gives the wrong scale factor.",
+    "remember": "Use differences to obtain the slope; Celsius and kelvin temperature intervals are equal."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "The graph’s slope is 40 X divisions per 80 °C, so a fixed Celsius interval is twice the corresponding interval on X.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -14661,25 +14658,26 @@
   ],
   "item": {
    "variant": "A1.4",
-   "question": "A hot copper block is placed in contact with a cold iron block. During heat transfer, which of the following is correct?",
+   "question": "Ice at 0 °C is heated at atmospheric pressure. While both ice and water are present, which statement about the system is correct?",
    "options": [
-    "Heat flows from iron to copper",
-    "Both blocks contain equal heat",
-    "Temperature flows from copper to iron",
-    "Heat flows from copper to iron"
+    "Its internal energy remains constant while its temperature increases",
+    "Its internal energy and temperature both increase",
+    "Its internal energy and temperature both remain constant",
+    "Its internal energy increases while its temperature remains constant"
    ],
    "answer": 4,
    "nature": "concept",
    "difficulty": 1,
    "figure": null,
    "explanation": [
-    "Energy is transferred as heat because the temperatures differ.",
-    "Heat flows from the hot copper block to the cold iron block."
+    "While ice and water coexist at atmospheric pressure, the temperature remains at the melting point.",
+    "The absorbed heat supplies latent heat of fusion, increasing the internal energy.",
+    "The internal energy increases while the temperature remains constant."
    ],
    "distractors": {
-    "1": "Heat flows spontaneously from higher to lower temperature.",
-    "2": "Heat is energy in transfer, not a quantity contained in a body.",
-    "3": "Temperature measures thermal state; it is not transferred."
+    "1": "A constant melting temperature does not imply constant internal energy; absorbed energy changes the phase.",
+    "2": "During melting, heat absorption does not raise the temperature while both phases coexist.",
+    "3": "The system absorbs energy as latent heat even though its temperature is unchanged."
    },
    "chunk_ids": [
     "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
@@ -14689,34 +14687,28 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Heat transfer",
-    "ask": "Identify the direction of heat transfer.",
-    "plan": "Compare the temperatures of the blocks.",
+    "title": "Heat absorption at constant temperature",
+    "ask": "Determine how internal energy and temperature change during melting.",
+    "plan": "Distinguish energy absorbed as latent heat from energy that raises temperature.",
     "steps": [
      {
-      "title": "Temperatures",
+      "title": "Phase coexistence",
       "lines": [
-       "Copper is hotter than iron."
+       "At atmospheric pressure, ice and water coexist at 0 °C during melting.",
+       "The temperature therefore remains constant."
       ]
      },
      {
-      "title": "Transfer",
+      "title": "Energy absorbed",
       "lines": [
-       "Heat flows from copper to iron."
+       "Heat is absorbed as latent heat of fusion and increases the internal energy.",
+       "The internal energy increases while the temperature remains constant."
       ]
      }
     ],
-    "mistake": "Temperature measures thermal state; it is not transferred.",
-    "remember": "Heat is energy transferred because of a temperature difference."
+    "mistake": "Assuming that every addition of heat must increase temperature.",
+    "remember": "Heat can increase internal energy through a phase change without changing temperature."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Heat transfers spontaneously from the hotter copper block to the colder iron block.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -15521,25 +15513,26 @@
   ],
   "item": {
    "variant": "D1.1",
-   "question": "Two identical metal plates, one blackened and the other polished, are heated to the same temperature. Which plate radiates more energy per second?",
+   "question": "At a given wavelength, a surface has absorptive power a (0 < a < 1) and emissive power E. The emissive power of a black body at the same temperature and wavelength is",
    "options": [
-    "Both radiate equally",
-    "Neither radiates",
-    "Polished plate",
-    "Blackened plate"
+    "aE",
+    "(1 − a)E",
+    "E",
+    "E/a"
    ],
    "answer": 4,
    "nature": "concept",
    "difficulty": 1,
    "figure": null,
    "explanation": [
-    "A good absorber is also a good emitter at the same temperature.",
-    "The blackened plate radiates more energy per second."
+    "Kirchhoff’s law gives E/a = Eᵦ/aᵦ at the same temperature and wavelength.",
+    "For a black body, aᵦ = 1.",
+    "The black-body emissive power is Eᵦ = E/a."
    ],
    "distractors": {
-    "1": "Equal temperatures do not imply equal emissivities.",
-    "2": "Bodies above absolute zero emit thermal radiation.",
-    "3": "A polished surface is a poorer emitter."
+    "1": "The surface emits a times the black-body emissive power, so recovering the black-body value requires division by a.",
+    "2": "The unabsorbed fraction does not multiply the surface emissive power to give the black-body value.",
+    "3": "Equal temperature does not imply equal emissive power for surfaces with different absorptive powers."
    },
    "chunk_ids": [
     "6b372d7e-a7ce-4869-bb83-9dda749019d0",
@@ -15550,34 +15543,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Absorption and emission",
-    "ask": "Identify the correct result.",
-    "plan": "Apply the laws of thermal radiation.",
+    "title": "Kirchhoff’s law of thermal radiation",
+    "ask": "Express the black-body emissive power in terms of E and a.",
+    "plan": "Compare the ratios of emissive power to absorptive power at the same temperature and wavelength.",
     "steps": [
      {
-      "title": "Principle",
+      "title": "Apply Kirchhoff’s law",
       "lines": [
-       "A good absorber is also a good emitter at the same temperature."
+       "E/a = Eᵦ/aᵦ, where the subscript b denotes the black body."
       ]
      },
      {
-      "title": "Result",
+      "title": "Use complete absorption",
       "lines": [
-       "The blackened plate radiates more energy per second."
+       "A black body absorbs all incident radiation, so aᵦ = 1.",
+       "Its emissive power is Eᵦ = E/a."
       ]
      }
     ],
-    "mistake": "A polished surface is a poorer emitter.",
-    "remember": "Good absorbers are good emitters."
+    "mistake": "Multiplying E by a instead of dividing by a.",
+    "remember": "At fixed temperature and wavelength, emissive power divided by absorptive power equals the black-body emissive power."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "A blackened surface has greater emissivity than a polished surface at the same temperature.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],

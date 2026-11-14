@@ -61,3 +61,7 @@ Rewrote A4.2, B2.3, B3.1–B3.4, B5.3 and E3.4 against the reference profile. Re
 Prepared and checked A1, A2 and D1 (four questions each). Chose short exam-style stems and options, physical contexts, and distinct situations and mistakes in response to the benchmark. Prompts were generated for all 20 levels. The other 17 levels (A3–A5, B1–B5, C1–C4, D2–D3 and E1–E3) still need drafts and level checks; set 2 is incomplete. Figures reported 0 waiting, and finalize reported 92 items with 0 failures; these results cover only the drafts present, not the missing levels. No blind pack, render or export was run. Factory issues: none established.
 
 - Clarified A2.2-s2 with a common temperature rise, fixed masses and constant expansion coefficients; expanded the density-ratio explanation. A2 set 2 check passed, and finalization reported 0 failures. No factory issues.
+
+## Set 2 exam-style repairs — 2026-11-14
+
+Rewrote A1.2-s2 with a labelled calibration graph and consistent symbolic temperature-interval options, A1.4-s2 to distinguish heat absorption from temperature change during melting, and D1.1-s2 as an application of Kirchhoff’s law. Updated figures, keys, distractors and worked solutions as needed; preserved each variant, skill, form and difficulty. A1 and D1 set 2 checks both pass (4/4); finalization reports 92 items and 0 fail after shuffling. No disputes, new factory issues or remaining work within this repair scope. No git, blind pack, render or export commands were run.
