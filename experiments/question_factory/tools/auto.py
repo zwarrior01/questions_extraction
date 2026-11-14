@@ -55,6 +55,9 @@ ROLES = {"make": _role("make", CODEX_MODEL, CODEX_EFFORT),          # designs th
          "fix": _role("fix", "gpt-6.1-terra", "medium"),           # corrects what Gemini's review flagged
          "fix-realism": _role("fix_realism", CODEX_MODEL, "high"),  # rewrites low-realism questions in exam style (few)
          "blind": _role("blind", "gpt-6-luna", "high")}            # solves the questions blind, a check (numericals also go through the checker)
+# when a cheaper model does not deliver on a chapter, that kind of work moves up for the rest of the chapter
+ESCALATE = {"more": (CODEX_MODEL, "high"), "fix": (CODEX_MODEL, "medium"), "blind": ("gpt-6.1-terra", "medium")}
+ESC = set()         # kinds of work moved up in the chapter being run (state.json "escalated")
 GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")
 GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-medium")   # repetitive sorting work
 PARALLEL = int(os.environ.get("QF_PARALLEL", "4"))                                # Gemini calls at once
@@ -79,6 +82,7 @@ def when(ts):
 
 
 LOG = None
+CUR_SLUG = ""
 SPENT = []          # one entry per Codex session or Gemini call: minutes, tokens, allowances after it
 
 
@@ -233,7 +237,8 @@ def gate(tool):
 # ---------------------------------------------------------------- the agents
 def codex(prompt, cwd, tag, logdir, hours):
     gate("codex")
-    model, effort = ROLES.get(tag) or ROLES.get(tag.split("-")[0], (CODEX_MODEL, CODEX_EFFORT))
+    kind = tag if tag in ROLES else tag.split("-")[0]
+    model, effort = ESCALATE[kind] if kind in ESC and kind in ESCALATE else ROLES.get(kind, (CODEX_MODEL, CODEX_EFFORT))
     stamp = dt.datetime.now().strftime("%m%d-%H%M")
     events, last = f"{logdir}/{stamp}-{tag}.jsonl", f"{logdir}/{stamp}-{tag}.last.md"
     cmd = ["codex", "exec", "--skip-git-repo-check", "-C", cwd, "-s", "workspace-write",
@@ -250,7 +255,7 @@ def codex(prompt, cwd, tag, logdir, hours):
             except subprocess.TimeoutExpired:
                 rc = "timeout"
         msg = open(last).read().strip() if os.path.exists(last) else ""
-        spend("codex", tag, t0, codex_tokens(events))
+        spend("codex", f"{tag} [{model} {effort}]", t0, codex_tokens(events))
         if rc == 0:
             log(f"codex {tag}: finished. " + msg[:400].replace("\n", " "))
             return msg
@@ -680,8 +685,10 @@ def decide(ch, st):
     none = [r for r in cov if r.get("fit") == "none" and not re.search(r"corrupt|unreadable|garbled", r.get("kind", ""), re.I)]
     if lib and cov and not st.get("extended") and len(none) >= max(5, 0.08 * len(cov)):
         return "extend", none
-    low = [r for r in bench.get("judge", []) if r.get("realism", 5) <= 2 and r["id"] not in st.get("realism_fixed", [])]
-    if low and st.get("realism_rounds", 0) < 1:
+    done_sets = set(st.get("realism_sets", [1] if st.get("realism_rounds") else []))
+    low = [r for r in bench.get("judge", []) if r.get("realism", 5) <= 2 and r["id"] not in st.get("realism_fixed", [])
+           and set_of(r["id"]) not in done_sets]
+    if low:
         return "fix-realism", low
     # more questions for the same map, one set at a time, after the earlier ones are reviewed and benchmarked, so a
     # new set is written with what the benchmark found
@@ -689,6 +696,37 @@ def decide(ch, st):
         if not set_written(ch, k):
             return "more", k
     return "done", None
+
+
+def escalate(st, kind, why):
+    """move a kind of work to the stronger model for the rest of this chapter, and remember it across chapters"""
+    if kind in ESC or kind not in ESCALATE:
+        return
+    ESC.add(kind)
+    st.setdefault("escalated", {})[kind] = why
+    log(f"escalated {kind} to {ESCALATE[kind][0]} {ESCALATE[kind][1]}: {why}")
+    with open(os.path.join(RUNS, "escalations.log"), "a") as fh:
+        fh.write(f"[{now()}] {CUR_SLUG} {kind}: {why}\n")
+
+
+def escalated_elsewhere(kind):
+    """a kind of work that had to be moved up in 2 or more chapters starts on the stronger model"""
+    p = os.path.join(RUNS, "escalations.log")
+    if not os.path.exists(p):
+        return False
+    return len({l.split("] ", 1)[1].split(" ")[0] for l in open(p) if f" {kind}: " in l}) >= 2
+
+
+def set_of(tag):
+    m = re.search(r"-s(\d+)$", tag or "")
+    return int(m.group(1)) if m else 1
+
+
+def realism_by_set(bench):
+    by = {}
+    for r in bench.get("judge", []):
+        by.setdefault(set_of(r["id"]), []).append(r["realism"])
+    return {k: sum(v) / len(v) for k, v in by.items() if v}
 
 
 def locked(slug):
@@ -706,7 +744,8 @@ def locked(slug):
 
 
 def run(slug, max_rounds=3, sets=None):
-    global LOG
+    global LOG, CUR_SLUG
+    CUR_SLUG = slug
     if locked(slug):
         print(f"{slug}: another run is working on it; skipped")
         return "busy"
@@ -718,6 +757,11 @@ def run(slug, max_rounds=3, sets=None):
     LOG = os.path.join(logdir, "run.log")
     st = load(f"{ch.auto}/state.json") or {"started": now(), "steps": [], "make_tries": 0, "fix_rounds": 0, "disputed": {}}
     st.setdefault("usage_start", usage_line())
+    ESC.clear()
+    ESC.update(st.get("escalated", {}))
+    for kind in ESCALATE:
+        if kind not in ESC and escalated_elsewhere(kind):
+            escalate(st, kind, "moved up in 2 or more earlier chapters")
     if sets:
         st["sets_wanted"] = max(sets, st.get("sets_wanted", 1))
     log(f"{slug}: branch {br}, folder {wt}. {usage_line()}")
@@ -745,6 +789,8 @@ def run(slug, max_rounds=3, sets=None):
                 if tries[str(k)] > 3:
                     raise Stop(f"set {k} is still not complete after 3 writing sessions")
                 again = "" if tries[str(k)] == 1 else "\nA previous session stopped before the end: continue where the checks say.\n"
+                if tries[str(k)] > 1:
+                    escalate(st, "more", f"set {k} was not complete after one session")
                 lessons = ""
                 if os.path.exists(f"{ch.auto}/BENCHMARK.md"):
                     lessons = ("\nWhat the benchmark against the chapter's real exam questions found in the earlier sets "
@@ -761,6 +807,12 @@ def run(slug, max_rounds=3, sets=None):
                 if st["blind_streak"] > 3:
                     raise Stop(f"3 blind sessions left questions unanswered: {info}")
                 res = "blind solve: " + step_blind(ch, logdir)
+                m = re.search(r"(\d+) agree, (\d+) disagree, (\d+) not answered", res)
+                if m and "blind" not in ESC:
+                    a, d_, n_ = map(int, m.groups())
+                    if d_ + n_ >= max(3, 0.10 * (a + d_ + n_)):
+                        escalate(st, "blind", f"{d_} disagreed and {n_} unanswered of {a + d_ + n_}; solved again")
+                        res += " | again with the stronger model: " + step_blind(ch, logdir)
             elif step in ("fix-blind", "fix-review"):
                 if st["fix_rounds"] >= max_rounds:
                     raise Stop(f"{max_rounds} fix rounds done and questions still need fixing")
@@ -779,6 +831,10 @@ def run(slug, max_rounds=3, sets=None):
                     bank_now = {tg(b): b for b in ch.bank()}
                     before = {tg(r): whole(bank_now[tg(r)]["item"]) for r in info if tg(r) in bank_now}
                     why = "the reviewer's verdicts"
+                again_q = [t for t, _ in items if t in st.get("fix_seen", [])]
+                if again_q:
+                    escalate(st, "fix", f"{len(again_q)} questions needed fixing again ({', '.join(again_q[:5])})")
+                st["fix_seen"] = sorted(set(st.get("fix_seen", [])) | {t for t, _ in items})
                 step_fix(ch, items, why, logdir)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
@@ -816,6 +872,12 @@ def run(slug, max_rounds=3, sets=None):
                 J = b.get("judge", [])
                 res = (f"benchmark: realism {sum(r['realism'] for r in J) / max(1, len(J)):.2f} average over {len(J)}; "
                        f"{sum(1 for r in J if r['realism'] <= 2)} at 2 or below")
+                bys = realism_by_set(b)
+                if len(bys) > 1:
+                    res += " | by set: " + ", ".join(f"set {k} {v:.2f}" for k, v in sorted(bys.items()))
+                    worse = [k for k, v in bys.items() if k > 1 and v < bys.get(1, 0) - 0.3]
+                    if worse:
+                        escalate(st, "more", f"set {worse[0]} realism {bys[worse[0]]:.2f} against set 1 {bys[1]:.2f}")
             elif step == "extend":
                 st["extended"] = True
                 kinds = sorted({r["kind"].strip().rstrip(".") for r in info})
@@ -830,6 +892,7 @@ def run(slug, max_rounds=3, sets=None):
                 res = f"map extended for {len(info)} uncovered real questions ({len(kinds)} kinds)"
             elif step == "fix-realism":
                 st["realism_rounds"] = st.get("realism_rounds", 0) + 1
+                st["realism_sets"] = sorted(set(st.get("realism_sets", [])) | {set_of(r["id"]) for r in info})
                 items = [(r["id"], "[realism] A NEET/JEE paper setter compared this with real exam questions of its kind and rated it "
                           f"{r['realism']}/5: {r['note']} Tells: {'; '.join(r.get('tells', []))}. Rewrite it in real exam style "
                           "(see refs/PROFILE.md and the real questions in refs/), keeping its variant, skill and difficulty.") for r in info]
