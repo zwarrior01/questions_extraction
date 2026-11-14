@@ -68,7 +68,7 @@
    "tag": "A3.2-s2",
    "item": {
     "variant": "A3.2",
-    "question": "A steel fibre and a rubber fibre are each stretched to the same very small longitudinal strain within their linear ranges. Steel has the higher Young’s modulus.\nAssertion (A): The rubber fibre needs the greater tensile stress because it can undergo a larger recoverable stretch.\nReason (R): At a fixed small longitudinal strain, a higher Young’s modulus means a higher tensile stress.",
+    "question": "Assertion (A): For the same small longitudinal strain, rubber requires a greater tensile stress than steel.\nReason (R): Young’s modulus is the ratio of longitudinal stress to longitudinal strain.",
     "nature": "assertion_reason",
     "difficulty": 2,
     "chunk_ids": [
@@ -85,36 +85,34 @@
     "answer": 4,
     "plan": null,
     "distractors": {
-     "1": "The reason is true, but the assertion reverses the actual stress comparison.",
-     "2": "The assertion is false; the rubber needs less stress for this specified strain.",
-     "3": "The assertion is false and the reason is true."
+     "1": "Steel has the larger Young’s modulus and therefore requires the greater stress for the same strain.",
+     "2": "The assertion is false because rubber requires less stress for the specified strain.",
+     "3": "The definition in the reason is true, whereas the stress comparison in the assertion is false."
     },
     "explanation": [
-     "$\\sigma=Y\\epsilon$ gives a larger stress in steel, so A is false.",
-     "R states the correct dependence at fixed strain and is true.",
-     "A is false but R is true."
+     "$\\sigma=Y\\epsilon$. Steel has a greater Young’s modulus than rubber, so it requires greater stress at the same small strain. The assertion is false.",
+     "The reason correctly defines Young’s modulus. A is false but R is true."
     ],
     "solution": {
-     "title": "Compare steel and rubber at the same small strain",
-     "ask": "Choose the correct description.",
-     "plan": "Use the same specified strain to compare stresses, independently of the maximum stretch each fibre can withstand.",
+     "title": "Stress required for equal strain in steel and rubber",
+     "ask": "Assess the assertion and reason.",
+     "plan": "Compare the stresses using Young’s modulus.",
      "steps": [
       {
-       "title": "Compare at the specified strain",
+       "title": "Compare stresses",
        "lines": [
-        "$\\sigma=Y\\epsilon$ gives a larger stress in steel, so A is false."
+        "$\\sigma=Y\\epsilon$. Steel has a greater Young’s modulus than rubber, so it requires greater stress at the same small strain. The assertion is false."
        ]
       },
       {
-       "title": "Assess the reason",
+       "title": "Check the definition",
        "lines": [
-        "R states the correct dependence at fixed strain and is true.",
-        "A is false but R is true."
+        "The reason correctly defines Young’s modulus. A is false but R is true."
        ]
       }
      ],
-     "mistake": "The reason is true, but the assertion reverses the actual stress comparison.",
-     "remember": "A material’s ability to stretch far does not imply a high Young’s modulus."
+     "mistake": "Do not confuse a large possible stretch with a large Young’s modulus.",
+     "remember": "At the same strain, the material with greater Young’s modulus requires greater stress."
     }
    },
    "problems": [],
@@ -125,12 +123,128 @@
    "variant": "A3.3",
    "set": 2,
    "tag": "A3.3-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
-   "solved": null,
-   "round": null
+   "item": {
+    "variant": "A3.3",
+    "question": "Which of the following is closest to the Young’s modulus of aluminium at room temperature?",
+    "options": [
+     "7 × 10⁷ Pa",
+     "7 × 10⁹ Pa",
+     "7 × 10¹⁰ Pa",
+     "7 × 10¹² Pa"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "The Young’s modulus of aluminium is about 70 GPa.",
+     "The required value is 7 × 10¹⁰ Pa."
+    ],
+    "distractors": {
+     "1": "This is of the order of a metal’s strength rather than its Young’s modulus.",
+     "2": "This is ten times smaller than the standard aluminium modulus.",
+     "4": "This is one hundred times larger than the standard aluminium modulus."
+    },
+    "chunk_ids": [
+     "838f1479-db82-4fa2-856e-a1c280781587"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A3.3",
+     "subject": "physics",
+     "question": "Which of the following is closest to the Young’s modulus of aluminium at room temperature?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Ya",
+       "symbol": "Y_a",
+       "unit": "Pa",
+       "value": "7e10",
+       "role": "constant"
+      },
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "the Young’s modulus of aluminium"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Y",
+       "equation": "Y=Ya",
+       "law": "tabulated Young modulus of aluminium"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "7e7",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "7e9",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "7e10",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "7e12",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "Y"
+    },
+    "solution": {
+     "title": "Characteristic Young’s modulus of aluminium",
+     "ask": "Recall the approximate Young’s modulus of aluminium.",
+     "plan": "Use the tabulated order of magnitude for the metal.",
+     "steps": [
+      {
+       "title": "Recall the material value",
+       "lines": [
+        "The Young’s modulus of aluminium is about 70 GPa."
+       ]
+      },
+      {
+       "title": "Express in pascals",
+       "lines": [
+        "The required value is 7 × 10¹⁰ Pa."
+       ]
+      }
+     ],
+     "mistake": "Do not confuse Young’s modulus with the much smaller yield stress.",
+     "remember": "The Young’s modulus of aluminium is about 70 GPa."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 70000000000.0,
+      "unit": "Pa",
+      "tex": "7\\times10^{10}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'tabulated Young modulus of aluminium' (Y=Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

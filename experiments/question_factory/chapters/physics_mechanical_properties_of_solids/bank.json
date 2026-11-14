@@ -235,59 +235,51 @@
   ],
   "item": {
    "variant": "A1.2",
-   "question": "A thin strip returns to its original dimensions after a load is removed. A second strip retains a bend after unloading. Which description follows from these observations?",
+   "question": "A metal wire is stretched and then unloaded. Its length decreases on unloading but remains greater than its original length. The recovered and residual parts of the extension are, respectively,",
    "options": [
-    "Neither response can occur in a solid",
-    "Both responses must be elastic because the loads were removed",
-    "The first response is plastic and the second is elastic",
-    "The first response is elastic and the second is plastic"
+    "elastic and elastic",
+    "plastic and elastic",
+    "elastic and plastic",
+    "plastic and plastic"
    ],
-   "answer": 4,
+   "answer": 3,
    "nature": "concept",
    "difficulty": 1,
    "figure": null,
    "explanation": [
-    "Recovery of the original dimensions defines elastic deformation.",
-    "A retained bend is permanent deformation, so the second response is plastic."
+    "The part of the extension that disappears on unloading is elastic.",
+    "The residual extension is plastic. The recovered and residual parts are elastic and plastic, respectively."
    ],
    "distractors": {
-    "1": "Solids can undergo both recoverable and permanent deformation.",
-    "2": "Removing the load does not ensure recovery.",
-    "3": "The definitions of elastic and plastic deformation have been interchanged."
+    "1": "The residual extension is permanent and hence is plastic.",
+    "2": "The recovered extension is elastic; the extension remaining after unloading is plastic.",
+    "4": "The recovered part is reversible and hence is elastic."
    },
    "chunk_ids": [
     "dfe661d3-565a-4c74-8164-2489312f474a"
    ],
    "plan": null,
    "solution": {
-    "title": "Elastic recovery versus permanent deformation",
-    "ask": "A thin strip returns to its original dimensions after a load is removed. A second strip retains a bend after unloading. Which description follows from these observations?",
-    "plan": "Classify each strip by what remains after unloading.",
+    "title": "Recoverable and permanent extensions",
+    "ask": "Identify the correct response.",
+    "plan": "Elastic deformation is recovered on unloading; plastic deformation leaves a permanent set.",
     "steps": [
      {
-      "title": "Use the unloading test",
+      "title": "Identify recovery",
       "lines": [
-       "Recovery of the original dimensions defines elastic deformation."
+       "The part of the extension that disappears on unloading is elastic."
       ]
      },
      {
-      "title": "Classify the retained bend",
+      "title": "Identify the permanent part",
       "lines": [
-       "A retained bend is permanent deformation, so the second response is plastic."
+       "The residual extension is plastic. The recovered and residual parts are elastic and plastic, respectively."
       ]
      }
     ],
-    "mistake": "Confusing flexibility with recovery.",
-    "remember": "Elasticity concerns recovery after unloading."
+    "mistake": "The recovered extension is elastic; the extension remaining after unloading is plastic.",
+    "remember": "Elastic deformation is recovered on unloading; plastic deformation leaves a permanent set."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Recovery of the original dimensions is elastic response, while a retained bend is plastic deformation.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -2035,27 +2027,28 @@
   ],
   "item": {
    "variant": "B1.3",
-   "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
+   "question": "In Searle’s experiment, the added mass, wire length and wire diameter are measured as (1.000 ± 0.010) kg, (1.000 ± 0.002) m and (1.000 ± 0.005) mm, respectively. The micrometer readings before and after adding the mass are 0.160 mm and 0.660 mm, each with a maximum error of 0.005 mm. The maximum fractional error in Young’s modulus is",
    "options": [
     "0.032",
-    "0.042",
     "0.037",
-    "0.0246"
+    "0.042",
+    "0.022"
    ],
-   "answer": 2,
+   "answer": 3,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "The extension is x = r₂ − r₁. Its maximum absolute uncertainty is the sum of the two reading uncertainties.",
-    "$\\frac{\\delta x}{x}=\\frac{2\\delta r}{r_2-r_1}$",
-    "$\\frac{\\delta Y}{Y}=\\frac{\\delta F}{F}+\\frac{\\delta L}{L}+2\\frac{\\delta d}{d}+\\frac{\\delta x}{x}$",
-    "Maximum fractional uncertainty = 0.042."
+    "$x=r_2-r_1$ and $\\Delta x=2\\Delta r$.",
+    "$Y=4mgL/(\\pi d^2x)$.",
+    "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+2\\Delta r/(r_2-r_1)$.",
+    "The contributions are 0.010, 0.002, 0.010 and 0.020.",
+    "The maximum fractional error is 0.042."
    ],
    "distractors": {
-    "1": "This counts the uncertainty of only one gauge reading when the extension is a difference of two readings.",
-    "3": "The diameter is squared in the area, so its fractional uncertainty must be counted twice.",
-    "4": "Adding uncertainties in quadrature is not the requested worst-case bound."
+    "1": "The extension is a difference of readings, so both absolute reading errors must be included.",
+    "2": "The squared diameter contributes twice its fractional error.",
+    "4": "This omits the error in the measured extension."
    },
    "chunk_ids": [
     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
@@ -2064,81 +2057,94 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-B1.3",
     "subject": "physics",
-    "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
+    "question": "In Searle’s experiment, the added mass, wire length and wire diameter are measured as (1.000 ± 0.010) kg, (1.000 ± 0.002) m and (1.000 ± 0.005) mm, respectively. The micrometer readings before and after adding the mass are 0.160 mm and 0.660 mm, each with a maximum error of 0.005 mm. The maximum fractional error in Young’s modulus is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "aF",
-      "symbol": "\\delta F/F",
-      "value": "0.01",
-      "unit": "",
+      "id": "m",
+      "symbol": "m",
+      "value": "1.000",
+      "unit": "kg",
       "role": "given",
-      "quote": "0.010"
+      "quote": "(1.000 ± 0.010) kg"
      },
      {
-      "id": "aL",
-      "symbol": "\\delta L/L",
+      "id": "dm",
+      "symbol": "dm",
+      "value": "0.010",
+      "unit": "kg",
+      "role": "given",
+      "quote": "(1.000 ± 0.010) kg"
+     },
+     {
+      "id": "L",
+      "symbol": "L",
+      "value": "1.000",
+      "unit": "m",
+      "role": "given",
+      "quote": "(1.000 ± 0.002) m"
+     },
+     {
+      "id": "dL",
+      "symbol": "dL",
       "value": "0.002",
-      "unit": "",
+      "unit": "m",
       "role": "given",
-      "quote": "0.0020"
+      "quote": "(1.000 ± 0.002) m"
      },
      {
-      "id": "ad",
-      "symbol": "\\delta d/d",
-      "value": "0.005",
-      "unit": "",
+      "id": "d",
+      "symbol": "d",
+      "value": "1.000",
+      "unit": "mm",
       "role": "given",
-      "quote": "0.0050"
+      "quote": "(1.000 ± 0.005) mm"
+     },
+     {
+      "id": "dd",
+      "symbol": "dd",
+      "value": "0.005",
+      "unit": "mm",
+      "role": "given",
+      "quote": "(1.000 ± 0.005) mm"
      },
      {
       "id": "r1",
-      "symbol": "r_1",
-      "value": "0.16",
+      "symbol": "r1",
+      "value": "0.160",
       "unit": "mm",
       "role": "given",
       "quote": "0.160 mm"
      },
      {
       "id": "r2",
-      "symbol": "r_2",
-      "value": "0.66",
+      "symbol": "r2",
+      "value": "0.660",
       "unit": "mm",
       "role": "given",
       "quote": "0.660 mm"
      },
      {
-      "id": "u",
-      "symbol": "\\delta r",
+      "id": "dr",
+      "symbol": "dr",
       "value": "0.005",
       "unit": "mm",
       "role": "given",
-      "quote": "0.0050 mm"
-     },
-     {
-      "id": "ax",
-      "symbol": "\\delta x/x",
-      "unit": "",
-      "role": "intermediate"
+      "quote": "0.005 mm"
      },
      {
       "id": "aY",
-      "symbol": "\\delta Y/Y",
+      "symbol": "aY",
       "unit": "",
       "role": "find",
-      "quote": "maximum fractional uncertainty in Young’s modulus"
+      "quote": "The maximum fractional error in Young’s modulus"
      }
     ],
     "steps": [
      {
-      "find": "ax",
-      "equation": "ax=2*u/(r2-r1)",
-      "law": "uncertainty in a difference"
-     },
-     {
       "find": "aY",
-      "equation": "aY=aF+aL+2*ad+ax",
-      "law": "maximum fractional uncertainty"
+      "equation": "aY=dm/m+dL/L+2*dd/d+2*dr/(r2-r1)",
+      "law": "maximum fractional error"
      }
     ],
     "figure": null,
@@ -2150,175 +2156,50 @@
      },
      {
       "label": "b",
-      "value": "0.042",
-      "unit": ""
-     },
-     {
-      "label": "c",
       "value": "0.037",
       "unit": ""
      },
      {
+      "label": "c",
+      "value": "0.042",
+      "unit": ""
+     },
+     {
       "label": "d",
-      "value": "0.0246",
+      "value": "0.022",
       "unit": ""
      }
     ],
     "answer_for_options": "aY"
    },
    "solution": {
-    "title": "Young’s modulus: uncertainty from two gauge readings",
-    "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
-    "plan": "Find the uncertainty in the difference of the gauge readings, then propagate the errors in Y = 4FL/(πd²x).",
+    "title": "Maximum error in a Searle’s apparatus measurement",
+    "ask": "Find the maximum fractional error in Young’s modulus.",
+    "plan": "Add the fractional errors, counting the squared diameter twice and both micrometer readings.",
     "steps": [
      {
-      "title": "Measure the extension",
+      "title": "Find the extension error",
       "lines": [
-       "The extension is x = r₂ − r₁. Its maximum absolute uncertainty is the sum of the two reading uncertainties."
+       "$x=r_2-r_1$ and $\\Delta x=2\\Delta r$."
       ]
      },
      {
-      "title": "Find the extension uncertainty",
+      "title": "Use the modulus formula",
       "lines": [
-       "$\\frac{\\delta x}{x}=\\frac{2\\delta r}{r_2-r_1}$"
+       "$Y=4mgL/(\\pi d^2x)$.",
+       "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+2\\Delta r/(r_2-r_1)$."
       ]
      },
      {
-      "title": "Propagate the modulus uncertainty",
+      "title": "Evaluate the contributions",
       "lines": [
-       "$\\frac{\\delta Y}{Y}=\\frac{\\delta F}{F}+\\frac{\\delta L}{L}+2\\frac{\\delta d}{d}+\\frac{\\delta x}{x}$"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "Maximum fractional uncertainty = 0.042."
+       "The contributions are 0.010, 0.002, 0.010 and 0.020.",
+       "The maximum fractional error is 0.042."
       ]
      }
     ],
-    "mistake": "Using the uncertainty of only one gauge reading, or counting the diameter contribution only once.",
-    "remember": "Worst-case uncertainties add; a measured difference contains uncertainty from both readings."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-B1.3",
-    "subject": "physics",
-    "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "uF",
-      "symbol": "uF",
-      "unit": "",
-      "role": "given",
-      "value": "0.010",
-      "quote": "0.010"
-     },
-     {
-      "id": "uL",
-      "symbol": "uL",
-      "unit": "",
-      "role": "given",
-      "value": "0.0020",
-      "quote": "0.0020"
-     },
-     {
-      "id": "ud",
-      "symbol": "ud",
-      "unit": "",
-      "role": "given",
-      "value": "0.0050",
-      "quote": "0.0050"
-     },
-     {
-      "id": "r1",
-      "symbol": "r1",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.160",
-      "quote": "0.160 mm"
-     },
-     {
-      "id": "r2",
-      "symbol": "r2",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.660",
-      "quote": "0.660 mm"
-     },
-     {
-      "id": "ur",
-      "symbol": "ur",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.0050",
-      "quote": "0.0050 mm"
-     },
-     {
-      "id": "extension",
-      "symbol": "extension",
-      "unit": "mm",
-      "role": "intermediate"
-     },
-     {
-      "id": "uext",
-      "symbol": "uext",
-      "unit": "mm",
-      "role": "intermediate"
-     },
-     {
-      "id": "uY",
-      "symbol": "uY",
-      "unit": "",
-      "role": "find",
-      "quote": "maximum fractional uncertainty in Young’s modulus"
-     }
-    ],
-    "steps": [
-     {
-      "find": "extension",
-      "equation": "extension = r2-r1"
-     },
-     {
-      "find": "uext",
-      "equation": "uext = 2*ur",
-      "law": "worst-case uncertainty of a difference"
-     },
-     {
-      "find": "uY",
-      "equation": "uY = uF+uL+2*ud+uext/extension",
-      "law": "worst-case uncertainty propagation"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.032"
-     },
-     {
-      "label": "b",
-      "value": "0.042"
-     },
-     {
-      "label": "c",
-      "value": "0.037"
-     },
-     {
-      "label": "d",
-      "value": "0.0246"
-     }
-    ],
-    "answer_for_options": "uY"
-   },
-   "values": {
-    "uY": "0.042 "
+    "mistake": "The extension is a difference, so add the two absolute reading errors.",
+    "remember": "The maximum absolute errors in a difference add; the diameter contributes twice its fractional error."
    }
   },
   "checks": {
@@ -2330,20 +2211,15 @@
       "unit": "",
       "tex": "0.042",
       "part": null,
-      "symbol": "\\delta Y/Y"
+      "symbol": "aY"
      }
     },
-    "chosen": "b",
+    "chosen": "c",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (ax)",
-      "message": "'uncertainty in a difference' (ax=2*u/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (aY)",
-      "message": "'maximum fractional uncertainty' (aY=aF+aL+2*ad+ax) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (aY)",
+      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*dr/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -6567,25 +6443,26 @@
   ],
   "item": {
    "variant": "C3.3",
-   "question": "A specimen behaves as an ideal plastic under a change of shape and does not recover that shape when unloaded. Which conclusion about its restoring response and bulk modulus is justified?",
+   "question": "A material retains a permanent change of shape after a shearing force is removed. Its bulk modulus is",
    "options": [
-    "Its bulk modulus must be zero because its shape does not recover.",
-    "Its bulk modulus must be infinite because plastic deformation preserves volume.",
-    "It does not restore the original shape; its bulk modulus is not fixed by this observation.",
-    "It must recover its original shape if its bulk modulus is positive."
+    "necessarily zero",
+    "necessarily equal to its shear modulus",
+    "not determined by this observation",
+    "necessarily infinite"
    ],
    "answer": 3,
    "nature": "concept",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "The absence of shape recovery describes a plastic response to shape deformation. It does not measure the volume change caused by hydrostatic pressure.",
-    "Bulk modulus concerns resistance to volume compression. The specimen does not restore its original shape, and its bulk modulus cannot be inferred from this observation alone."
+    "The residual change of shape establishes plastic deformation.",
+    "Bulk modulus requires the volume change under hydraulic pressure.",
+    "Its value is not determined by this observation."
    ],
    "distractors": {
-    "1": "Resistance to volume compression is independent of the observation of permanent shape change.",
-    "2": "Plastic behaviour alone does not assert exact incompressibility or infinite bulk modulus.",
-    "4": "A positive bulk modulus does not guarantee recovery from plastic shape deformation."
+    "1": "Permanent shape deformation does not imply zero resistance to volume compression.",
+    "2": "The observation establishes no relation between bulk and shear moduli.",
+    "4": "Plastic deformation does not imply incompressibility."
    },
    "chunk_ids": [
     "dfe661d3-565a-4c74-8164-2489312f474a",
@@ -6593,34 +6470,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Plastic recovery does not determine bulk modulus",
-    "ask": "Determine what plastic shape recovery implies about bulk modulus.",
-    "plan": "Separate recovery of shape from resistance to compression.",
+    "title": "Plastic deformation and bulk modulus",
+    "ask": "Identify the correct response.",
+    "plan": "Permanent shape change alone does not determine resistance to volume compression.",
     "steps": [
      {
-      "title": "Identify the response",
+      "title": "Identify the observation",
       "lines": [
-       "The absence of shape recovery describes a plastic response to shape deformation. It does not measure the volume change caused by hydrostatic pressure."
+       "The residual change of shape establishes plastic deformation."
       ]
      },
      {
-      "title": "Apply the relation",
+      "title": "Identify what bulk modulus measures",
       "lines": [
-       "Bulk modulus concerns resistance to volume compression. The specimen does not restore its original shape, and its bulk modulus cannot be inferred from this observation alone."
+       "Bulk modulus requires the volume change under hydraulic pressure.",
+       "Its value is not determined by this observation."
       ]
      }
     ],
-    "mistake": "Assigning zero bulk modulus to every material that deforms plastically.",
-    "remember": "Plasticity in shape deformation alone does not determine the bulk modulus."
+    "mistake": "Permanent shape deformation does not imply zero resistance to volume compression.",
+    "remember": "Permanent shape change alone does not determine resistance to volume compression."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "Failure to recover shape under plastic deformation says nothing definite about the response to volume change.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -7626,27 +7496,26 @@
   ],
   "item": {
    "variant": "D2.2",
-   "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
+   "question": "A liquid of density 960 kg m⁻³ has bulk modulus 2.0 GPa. When its pressure is increased by 80 MPa, its density becomes approximately",
    "options": [
-    "1070 kg m⁻³",
-    "52500 kg m⁻³",
-    "1030 kg m⁻³",
-    "1120 kg m⁻³"
+    "1.00 × 10³ kg m⁻³",
+    "960 kg m⁻³",
+    "922 kg m⁻³",
+    "1.09 × 10³ kg m⁻³"
    ],
    "answer": 1,
    "nature": "numerical",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
-    "Here ρᵢ and ρ_f are the initial and final densities, respectively.",
-    "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$",
-    "Final density = 1070 kg m⁻³."
+    "$V_f=V_i(1-\\Delta p/B)$.",
+    "$\\rho_f=\\rho_i/(1-\\Delta p/B)$.",
+    "The final density is approximately 1.00 × 10³ kg m⁻³."
    ],
    "distractors": {
-    "2": "The lost fraction is not the remaining fraction of volume.",
-    "3": "This multiplies density by the volume fraction instead of dividing by it.",
-    "4": "This counts the volume contraction three times."
+    "2": "Compression reduces volume even though mass is unchanged, so density cannot remain unchanged.",
+    "3": "Multiplying by the remaining volume fraction makes the density decrease on compression.",
+    "4": "Multiplying the volume contraction by three counts it as three separate linear contractions."
    },
    "chunk_ids": [
     "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
@@ -7656,191 +7525,94 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-D2.2",
     "subject": "physics",
-    "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
+    "question": "A liquid of density 960 kg m⁻³ has bulk modulus 2.0 GPa. When its pressure is increased by 80 MPa, its density becomes approximately",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "rho",
-      "symbol": "\\rho_i",
-      "value": "1050",
+      "symbol": "rho",
+      "value": "960",
       "unit": "kg m^-3",
       "role": "given",
-      "quote": "1.05 × 10³ kg m⁻³"
-     },
-     {
-      "id": "p",
-      "symbol": "p",
-      "value": "24",
-      "unit": "MPa",
-      "role": "given",
-      "quote": "24 MPa"
+      "quote": "960 kg m⁻³"
      },
      {
       "id": "B",
       "symbol": "B",
-      "value": "1.2",
+      "value": "2.0",
       "unit": "GPa",
       "role": "given",
-      "quote": "1.2 GPa"
+      "quote": "2.0 GPa"
+     },
+     {
+      "id": "p",
+      "symbol": "p",
+      "value": "80",
+      "unit": "MPa",
+      "role": "given",
+      "quote": "80 MPa"
      },
      {
       "id": "r",
-      "symbol": "\\rho_f",
+      "symbol": "r",
       "unit": "kg m^-3",
       "role": "find",
-      "quote": "What is its final density?"
+      "quote": "its density becomes approximately"
      }
     ],
     "steps": [
      {
       "find": "r",
       "equation": "r*(1-p/B)=rho",
-      "law": "mass conservation under compression"
+      "law": "bulk modulus and conservation of mass"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "1.07e+03",
+      "value": "1000",
       "unit": "kg m^-3"
      },
      {
       "label": "b",
-      "value": "5.25e+04",
+      "value": "960",
       "unit": "kg m^-3"
      },
      {
       "label": "c",
-      "value": "1.03e+03",
+      "value": "922",
       "unit": "kg m^-3"
      },
      {
       "label": "d",
-      "value": "1.12e+03",
+      "value": "1090",
       "unit": "kg m^-3"
      }
     ],
     "answer_for_options": "r"
    },
    "solution": {
-    "title": "Density after small uniform compression with mass conserved",
+    "title": "Density of a compressed liquid",
     "ask": "Find the final density.",
-    "plan": "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
+    "plan": "Obtain the volume contraction from bulk modulus and use the unchanged mass.",
     "steps": [
      {
-      "title": "Physical model",
+      "title": "Find the remaining volume",
       "lines": [
-       "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
-       "Here ρᵢ and ρ_f are the initial and final densities, respectively."
+       "$V_f=V_i(1-\\Delta p/B)$."
       ]
      },
      {
-      "title": "Apply the relations",
+      "title": "Use the density relation",
       "lines": [
-       "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "final density = 1070 kg m⁻³."
+       "$\\rho_f=\\rho_i/(1-\\Delta p/B)$.",
+       "The final density is approximately 1.00 × 10³ kg m⁻³."
       ]
      }
     ],
-    "mistake": "Treating density change as a volume increase.",
-    "remember": "For conserved mass, final density is initial density divided by the remaining volume fraction."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-D2.2",
-    "subject": "physics",
-    "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rho0",
-      "symbol": "rho0",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "1.05e3",
-      "quote": "1.05 × 10³ kg m⁻³"
-     },
-     {
-      "id": "dp",
-      "symbol": "dp",
-      "unit": "MPa",
-      "role": "given",
-      "value": "24",
-      "quote": "24 MPa"
-     },
-     {
-      "id": "B",
-      "symbol": "B",
-      "unit": "GPa",
-      "role": "given",
-      "value": "1.2",
-      "quote": "1.2 GPa"
-     },
-     {
-      "id": "fraction",
-      "symbol": "fraction",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "unit": "kg m^-3",
-      "role": "find",
-      "quote": "final density"
-     }
-    ],
-    "steps": [
-     {
-      "find": "fraction",
-      "equation": "dp = B*fraction",
-      "law": "bulk modulus"
-     },
-     {
-      "find": "rho",
-      "equation": "rho*(1-fraction) = rho0",
-      "law": "conservation of mass"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1070",
-      "unit": "kg m^-3"
-     },
-     {
-      "label": "b",
-      "value": "52500",
-      "unit": "kg m^-3"
-     },
-     {
-      "label": "c",
-      "value": "1030",
-      "unit": "kg m^-3"
-     },
-     {
-      "label": "d",
-      "value": "1120",
-      "unit": "kg m^-3"
-     }
-    ],
-    "answer_for_options": "rho"
-   },
-   "values": {
-    "rho": "1.07\\times10^{3} kg m^-3"
+    "mistake": "Compression decreases volume and increases density.",
+    "remember": "For fixed mass, density is inversely proportional to volume."
    }
   },
   "checks": {
@@ -7848,11 +7620,11 @@
    "solved": {
     "answers": {
      "r": {
-      "value": 1071.4285714285713,
+      "value": 1000.0,
       "unit": "kg m^-3",
-      "tex": "1.07\\times10^{3}",
+      "tex": "1000",
       "part": null,
-      "symbol": "\\rho_f"
+      "symbol": "r"
      }
     },
     "chosen": "a",
@@ -7860,7 +7632,7 @@
      {
       "code": "LAW_NEW",
       "where": "steps[0] (r)",
-      "message": "'mass conservation under compression' (r*(1-p/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'bulk modulus and conservation of mass' (r*(1-p/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -10024,25 +9796,26 @@
   ],
   "item": {
    "variant": "D6.6",
-   "question": "For stable isotropic linearly elastic solids with positive finite bulk and shear moduli, which is the complete possible range of Y/G?",
+   "question": "For an isotropic elastic material, Y and G denote Young’s modulus and modulus of rigidity, respectively. Which of the following values of Y/G is NOT possible?",
    "options": [
-    "Y/G > 3",
-    "0 < Y/G < 3",
-    "2 < Y/G < 3",
-    "1 < Y/G < 3"
+    "3/2",
+    "1/2",
+    "5/2",
+    "7/2"
    ],
-   "answer": 2,
+   "answer": 4,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "The general stability range is −1 < ν < 1/2, including negative Poisson ratios.",
-    "Since Y/G = 2(1 + ν), the complete possible range is 0 < Y/G < 3."
+    "Writing the bulk modulus as B, $Y/G=9B/(3B+G)$.",
+    "Since B and G are positive, $0<Y/G<3$.",
+    "The value 7/2 exceeds 3 and is not possible."
    ],
    "distractors": {
-    "1": "A ratio greater than three would require ν > 1/2, outside the stability range.",
-    "3": "This only describes positive Poisson ratios and excludes permitted negative values.",
-    "4": "Values below unity are allowed when ν < −1/2."
+    "1": "A ratio of three-halves is possible for a material with negative Poisson’s ratio.",
+    "2": "A ratio of one-half is possible for a material with negative Poisson’s ratio.",
+    "3": "A ratio of five-halves corresponds to Poisson’s ratio one-quarter and is possible."
    },
    "chunk_ids": [
     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
@@ -10051,34 +9824,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "Compare Young and shear moduli with stability bounds",
-    "ask": "Find the full possible range of the Young-to-shear modulus ratio.",
-    "plan": "Substitute the full Poisson-ratio bounds into the Young-to-shear modulus identity.",
+    "title": "Allowed ratio of Young’s modulus to rigidity modulus",
+    "ask": "Identify the correct response.",
+    "plan": "For an isotropic elastic material, Young’s modulus is less than three times its modulus of rigidity.",
     "steps": [
      {
-      "title": "Identify the response",
+      "title": "Relate the elastic moduli",
       "lines": [
-       "The general stability range is −1 < ν < 1/2, including negative Poisson ratios."
+       "Writing the bulk modulus as B, $Y/G=9B/(3B+G)$."
       ]
      },
      {
-      "title": "Apply the relation",
+      "title": "Apply positivity",
       "lines": [
-       "Since Y/G = 2(1 + ν), the complete possible range is 0 < Y/G < 3."
+       "Since B and G are positive, $0<Y/G<3$.",
+       "The value 7/2 exceeds 3 and is not possible."
       ]
      }
     ],
-    "mistake": "Assuming every isotropic solid has a positive Poisson ratio.",
-    "remember": "The universal stable isotropic bound is 0 < Y/G < 3."
+    "mistake": "A ratio of one-half is possible for a material with negative Poisson’s ratio.",
+    "remember": "For an isotropic elastic material, Young’s modulus is less than three times its modulus of rigidity."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Stable positive finite K and G allow −1<ν<1/2, hence Y/G=2(1+ν) ranges strictly between 0 and 3.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -12758,27 +12524,26 @@
   ],
   "item": {
    "variant": "E2.2",
-   "question": "Two wires P and Q are made of the same material and carry equal tensile forces within the linear elastic range. The diameter of Q is 1.5 times the diameter of P. What is the ratio of stored elastic energy per unit volume in P to that in Q?",
+   "question": "Two wires P and Q of the same material are stretched by equal forces. Their diameters are in the ratio 2 : 3. The ratio of elastic energy stored per unit volume in P and Q is",
    "options": [
-    "5.06",
-    "2.25",
-    "0.198",
-    "1.5"
+    "3 : 2",
+    "16 : 81",
+    "9 : 4",
+    "81 : 16"
    ],
-   "answer": 1,
+   "answer": 4,
    "nature": "numerical",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
-    "Let r denote the requested ratio.",
-    "$r = d^{4}$",
-    "Energy-density ratio P/Q = 5.06."
+    "For equal forces, $\\sigma_P/\\sigma_Q=A_Q/A_P=(3/2)^2=9/4$.",
+    "$u=\\sigma^2/(2Y)$, and the material is the same.",
+    "$u_P/u_Q=(9/4)^2$. The required ratio is 81: 16."
    ],
    "distractors": {
-    "2": "This includes the area dependence but misses the second stress factor.",
-    "3": "This inverts the requested energy-density ratio.",
-    "4": "Energy density is not proportional to a single power of diameter."
+    "1": "This uses the diameter ratio without either of the required squares.",
+    "2": "This reverses the requested ratio of energy densities.",
+    "3": "This gives the stress ratio; energy density depends on the square of stress."
    },
    "chunk_ids": [
     "ccf831fd-2e03-408c-abef-f634c0133ba3"
@@ -12787,166 +12552,86 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-E2.2",
     "subject": "physics",
-    "question": "Two wires P and Q are made of the same material and carry equal tensile forces within the linear elastic range. The diameter of Q is 1.5 times the diameter of P. What is the ratio of stored elastic energy per unit volume in P to that in Q?",
+    "question": "Two wires P and Q of the same material are stretched by equal forces. Their diameters are in the ratio 2 : 3. The ratio of elastic energy stored per unit volume in P and Q is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "d",
-      "symbol": "d",
-      "value": "1.5",
+      "id": "dP",
+      "symbol": "dP",
+      "value": "2",
       "unit": "",
       "role": "given",
-      "quote": "1.5 times"
+      "quote": "2 : 3"
+     },
+     {
+      "id": "dQ",
+      "symbol": "dQ",
+      "value": "3",
+      "unit": "",
+      "role": "given",
+      "quote": "2 : 3"
      },
      {
       "id": "r",
       "symbol": "r",
       "unit": "",
       "role": "find",
-      "quote": "What is the ratio of stored elastic energy per unit volume in P to that in Q?"
+      "quote": "The ratio of elastic energy stored per unit volume in P and Q"
      }
     ],
     "steps": [
      {
       "find": "r",
-      "equation": "r=d^4",
-      "law": "energy density scaling"
+      "equation": "r=(dQ/dP)^4",
+      "law": "elastic energy per unit volume"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "5.06",
+      "value": "3/2",
       "unit": ""
      },
      {
       "label": "b",
-      "value": "2.25",
+      "value": "16/81",
       "unit": ""
      },
      {
       "label": "c",
-      "value": "0.198",
+      "value": "9/4",
       "unit": ""
      },
      {
       "label": "d",
-      "value": "1.5",
+      "value": "81/16",
       "unit": ""
      }
     ],
     "answer_for_options": "r"
    },
    "solution": {
-    "title": "Energy-density ratio under equal forces with unequal diameters",
-    "ask": "Find the energy-density ratio P/Q.",
-    "plan": "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
+    "title": "Energy density for equal tensile forces",
+    "ask": "Find the ratio of elastic energy densities P : Q.",
+    "plan": "Combine the area dependence of stress with the stress dependence of energy density.",
     "steps": [
      {
-      "title": "Physical model",
+      "title": "Compare stresses",
       "lines": [
-       "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
-       "Let r denote the requested ratio."
+       "For equal forces, $\\sigma_P/\\sigma_Q=A_Q/A_P=(3/2)^2=9/4$."
       ]
      },
      {
-      "title": "Apply the relations",
+      "title": "Compare energy densities",
       "lines": [
-       "$r = d^{4}$"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "energy-density ratio P/Q = 5.06."
+       "$u=\\sigma^2/(2Y)$, and the material is the same.",
+       "$u_P/u_Q=(9/4)^2$. The required ratio is 81 : 16."
       ]
      }
     ],
-    "mistake": "Using diameter squared rather than fourth power.",
-    "remember": "Under equal force, energy density varies as the inverse fourth power of diameter."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-E2.2",
-    "subject": "physics",
-    "question": "Two wires P and Q are made of the same material and carry equal tensile forces within the linear elastic range. The diameter of Q is 1.5 times the diameter of P. What is the ratio of stored elastic energy per unit volume in P to that in Q?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rd",
-      "symbol": "rd",
-      "unit": "",
-      "role": "given",
-      "value": "1.5",
-      "quote": "1.5 times the diameter of P"
-     },
-     {
-      "id": "rA",
-      "symbol": "rA",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "rstress",
-      "symbol": "rstress",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "ru",
-      "symbol": "ru",
-      "unit": "",
-      "role": "find",
-      "quote": "ratio of stored elastic energy per unit volume in P to that in Q"
-     }
-    ],
-    "steps": [
-     {
-      "find": "rA",
-      "equation": "rA = rd^2",
-      "law": "area of circle"
-     },
-     {
-      "find": "rstress",
-      "equation": "rstress = rA",
-      "law": "stress under equal force"
-     },
-     {
-      "find": "ru",
-      "equation": "ru = rstress^2",
-      "law": "elastic energy density at equal modulus"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "5.06"
-     },
-     {
-      "label": "b",
-      "value": "2.25"
-     },
-     {
-      "label": "c",
-      "value": "0.198"
-     },
-     {
-      "label": "d",
-      "value": "1.5"
-     }
-    ],
-    "answer_for_options": "ru"
-   },
-   "values": {
-    "ru": "5.06 "
+    "mistake": "The area ratio gives the stress ratio, which must be squared once more.",
+    "remember": "At equal tensile force and Young’s modulus, energy density varies as the inverse fourth power of diameter."
    }
   },
   "checks": {
@@ -12961,12 +12646,12 @@
       "symbol": "r"
      }
     },
-    "chosen": "a",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (r)",
-      "message": "'energy density scaling' (r=d^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'elastic energy per unit volume' (r=(dQ/dP)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -13273,26 +12958,27 @@
   ],
   "item": {
    "variant": "E3.2",
-   "question": "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?",
+   "question": "A mass of 1 kg attached to the lower end of a vertical steel wire is released from rest 1.2 mm above the position where the wire just becomes taut. The wire has length 2 m, cross-sectional area 1 mm² and Young’s modulus 2 × 10¹¹ Pa. Take g = 10 m s⁻². The maximum extension of the wire is",
    "options": [
-    "0.11 m",
-    "0.131 m",
-    "0.02 m",
-    "0.0881 m"
+    "0.60 mm",
+    "0.20 mm",
+    "0.10 mm",
+    "0.40 mm"
    ],
-   "answer": 2,
+   "answer": 1,
    "nature": "numerical",
    "difficulty": 5,
    "figure": null,
    "explanation": [
-    "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension.",
-    "$g m \\left(h + x\\right) = \\frac{k x^{2}}{2}$",
-    "Maximum extension = 0.131 m."
+    "At maximum extension, the mass has fallen through $h+x$ and is momentarily at rest.",
+    "$mg(h+x)=YA x^2/(2L)$.",
+    "With $x$ in metres, $5.0\\times10^4x^2-10x-0.012=0$.",
+    "The positive root gives a maximum extension of 0.60 mm."
    ],
    "distractors": {
-    "1": "This omits gravitational work while the string stretches.",
-    "3": "Static force balance does not give the lowest point reached during a fall.",
-    "4": "This doubles the elastic-energy coefficient."
+    "2": "This is the maximum extension for a suddenly applied load with no initial fall.",
+    "3": "Static force balance gives the equilibrium extension, not the maximum extension during the fall.",
+    "4": "This omits the factor one-half in the elastic energy."
    },
    "chunk_ids": [
     "ccf831fd-2e03-408c-abef-f634c0133ba3"
@@ -13301,32 +12987,48 @@
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-E3.2",
     "subject": "physics",
-    "question": "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?",
+    "question": "A mass of 1 kg attached to the lower end of a vertical steel wire is released from rest 1.2 mm above the position where the wire just becomes taut. The wire has length 2 m, cross-sectional area 1 mm² and Young’s modulus 2 × 10¹¹ Pa. Take g = 10 m s⁻². The maximum extension of the wire is",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "m",
       "symbol": "m",
-      "value": "0.15",
+      "value": "1",
       "unit": "kg",
       "role": "given",
-      "quote": "0.15 kg"
+      "quote": "1 kg"
      },
      {
       "id": "h",
       "symbol": "h",
-      "value": "0.3",
-      "unit": "m",
+      "value": "1.2",
+      "unit": "mm",
       "role": "given",
-      "quote": "0.30 m"
+      "quote": "1.2 mm"
      },
      {
-      "id": "k",
-      "symbol": "k",
-      "value": "75",
-      "unit": "N m^-1",
+      "id": "L",
+      "symbol": "L",
+      "value": "2",
+      "unit": "m",
       "role": "given",
-      "quote": "75 N m⁻¹"
+      "quote": "2 m"
+     },
+     {
+      "id": "A",
+      "symbol": "A",
+      "value": "1",
+      "unit": "mm^2",
+      "role": "given",
+      "quote": "1 mm²"
+     },
+     {
+      "id": "Y",
+      "symbol": "Y",
+      "value": "2e11",
+      "unit": "Pa",
+      "role": "given",
+      "quote": "2 × 10¹¹ Pa"
      },
      {
       "id": "g",
@@ -13339,16 +13041,16 @@
      {
       "id": "x",
       "symbol": "x",
-      "unit": "m",
+      "unit": "mm",
       "role": "find",
-      "quote": "What is the maximum extension beyond its natural length?"
+      "quote": "The maximum extension of the wire"
      }
     ],
     "steps": [
      {
       "find": "x",
-      "equation": "m*g*(h+x)=k*x^2/2",
-      "law": "energy conservation",
+      "equation": "m*g*(h+x)=Y*A*x^2/(2*L)",
+      "law": "conservation of mechanical energy",
       "root": "larger"
      }
     ],
@@ -13356,142 +13058,54 @@
     "options": [
      {
       "label": "a",
-      "value": "0.11",
-      "unit": "m"
+      "value": "0.60",
+      "unit": "mm"
      },
      {
       "label": "b",
-      "value": "0.131",
-      "unit": "m"
+      "value": "0.20",
+      "unit": "mm"
      },
      {
       "label": "c",
-      "value": "0.02",
-      "unit": "m"
+      "value": "0.10",
+      "unit": "mm"
      },
      {
       "label": "d",
-      "value": "0.0881",
-      "unit": "m"
+      "value": "0.40",
+      "unit": "mm"
      }
     ],
     "answer_for_options": "x"
    },
    "solution": {
-    "title": "Falling mass caught by elastic string: maximum extension",
+    "title": "Maximum extension of a wire under a falling load",
     "ask": "Find the maximum extension.",
-    "plan": "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension.",
+    "plan": "Equate the loss of gravitational potential energy to the strain energy stored in the wire.",
     "steps": [
      {
-      "title": "Physical model",
+      "title": "Account for the full fall",
       "lines": [
-       "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension."
+       "At maximum extension, the mass has fallen through $h+x$ and is momentarily at rest."
       ]
      },
      {
-      "title": "Apply the relations",
+      "title": "Apply energy conservation",
       "lines": [
-       "$g m \\left(h + x\\right) = \\frac{k x^{2}}{2}$"
+       "$mg(h+x)=YA x^2/(2L)$."
       ]
      },
      {
-      "title": "Result",
+      "title": "Solve for the extension",
       "lines": [
-       "maximum extension = 0.131 m."
+       "With $x$ in metres, $5.0\\times10^4x^2-10x-0.012=0$.",
+       "The positive root gives a maximum extension of 0.60 mm."
       ]
      }
     ],
-    "mistake": "Omitting gravity during the extension.",
-    "remember": "The total gravitational fall is the slack-fall distance plus the extension."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-E3.2",
-    "subject": "physics",
-    "question": "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "m",
-      "symbol": "m",
-      "unit": "kg",
-      "role": "given",
-      "value": "0.15",
-      "quote": "0.15 kg"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "unit": "m",
-      "role": "given",
-      "value": "0.30",
-      "quote": "0.30 m"
-     },
-     {
-      "id": "k",
-      "symbol": "k",
-      "unit": "N m^-1",
-      "role": "given",
-      "value": "75",
-      "quote": "75 N m⁻¹"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "unit": "m s^-2",
-      "role": "given",
-      "value": "10",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "extension",
-      "symbol": "extension",
-      "unit": "m",
-      "role": "find",
-      "quote": "maximum extension beyond its natural length"
-     }
-    ],
-    "steps": [
-     {
-      "find": "extension",
-      "equation": "m*g*(h+extension) = k*extension^2/2",
-      "root": "larger",
-      "law": "conservation of mechanical energy"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.11",
-      "unit": "m"
-     },
-     {
-      "label": "b",
-      "value": "0.131",
-      "unit": "m"
-     },
-     {
-      "label": "c",
-      "value": "0.02",
-      "unit": "m"
-     },
-     {
-      "label": "d",
-      "value": "0.0881",
-      "unit": "m"
-     }
-    ],
-    "answer_for_options": "extension"
-   },
-   "values": {
-    "extension": "0.131 m"
+    "mistake": "Include gravitational work while the wire is stretching.",
+    "remember": "A falling load stores strain energy; static force balance does not give its turning point."
    }
   },
   "checks": {
@@ -13499,19 +13113,19 @@
    "solved": {
     "answers": {
      "x": {
-      "value": 0.13135528725660045,
-      "unit": "m",
-      "tex": "0.131",
+      "value": 0.6,
+      "unit": "mm",
+      "tex": "0.6",
       "part": null,
       "symbol": "x"
      }
     },
-    "chosen": "b",
+    "chosen": "a",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (x)",
-      "message": "'energy conservation' (m*g*(h+x)=k*x^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'conservation of mechanical energy' (m*g*(h+x)=Y*A*x^2/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -14727,25 +14341,26 @@
   ],
   "item": {
    "variant": "F2.2",
-   "question": "Consider the textbook discussion of beams and columns.\nI. For a given rectangular beam, increasing its vertical depth can reduce bending more effectively than the same factor increase in breadth.\nII. Making a beam arbitrarily thin and deep removes every risk of instability.\nIII. An I-section retains useful depth and broad load-bearing flanges while reducing material compared with a solid rectangle of the same outer dimensions.\nIV. Distributed column ends can support load more effectively than rounded ends in the textbook comparison.\nWhich statements are correct?",
+   "question": "Consider the following statements about beams and pillars.\nI. Doubling the depth of a rectangular beam reduces its sag more than doubling its breadth.\nII. An I-section provides a large depth while using less material than a solid rectangular section of the same outer dimensions.\nIII. A pillar with rounded ends supports a greater load than a similar pillar with distributed ends.\nWhich statements are correct?",
    "options": [
+    "I only",
     "I and II only",
-    "I, II, III and IV",
-    "II, III and IV only",
-    "I, III and IV only"
+    "II and III only",
+    "I, II and III"
    ],
-   "answer": 4,
+   "answer": 2,
    "nature": "statements",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "The sag depends on inverse depth cubed, but a thin deep member can buckle. I is true and II is false.",
-    "I-sections distribute material usefully; distributed column ends improve the stated load-support comparison. Thus I, III and IV are correct."
+    "For fixed material, span and load, $\\delta\\propto1/(bd^3)$, so increasing depth is more effective. I is true.",
+    "An I-section saves material while retaining depth. Distributed pillar ends support more load than rounded ends.",
+    "I and II are correct; III is incorrect."
    ],
    "distractors": {
-    "1": "II is false, while the I-section and end-distribution statements are true.",
-    "2": "II is false: a very thin deep member can buckle.",
-    "3": "I follows the beam-deflection relation, and II falsely removes all instability."
+    "1": "The I-section also retains depth while saving material.",
+    "3": "The sag depends more strongly on depth than breadth, and distributed ends support more load than rounded ends.",
+    "4": "The comparison of pillar ends is reversed; distributed ends support more load."
    },
    "chunk_ids": [
     "0cc593d3-1f06-4e3c-bd67-2370b08c1e17",
@@ -14755,34 +14370,27 @@
    ],
    "plan": null,
    "solution": {
-    "title": "I-section and column end distribution in engineering design",
-    "ask": "Determine the requested quantity or correct description.",
-    "plan": "Judge bending resistance, buckling and end-load distribution separately.",
+    "title": "Beam sections and pillar ends",
+    "ask": "Identify the correct response.",
+    "plan": "Beam depth reduces bending effectively; an I-section retains depth with less material.",
     "steps": [
      {
-      "title": "Separate bending from instability",
+      "title": "Compare breadth and depth",
       "lines": [
-       "The sag depends on inverse depth cubed, but a thin deep member can buckle. I is true and II is false."
+       "For fixed material, span and load, $\\delta\\propto1/(bd^3)$, so increasing depth is more effective. I is true."
       ]
      },
      {
-      "title": "Evaluate the structural choices",
+      "title": "Assess the shapes",
       "lines": [
-       "I-sections distribute material usefully; distributed column ends improve the stated load-support comparison. Thus I, III and IV are correct."
+       "An I-section saves material while retaining depth. Distributed pillar ends support more load than rounded ends.",
+       "I and II are correct; III is incorrect."
       ]
      }
     ],
-    "mistake": "Assuming arbitrary extra depth is always stable.",
-    "remember": "A design must address instability as well as elastic bending."
+    "mistake": "The I-section also retains depth while saving material.",
+    "remember": "Beam depth reduces bending effectively; an I-section retains depth with less material."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Beam sag decreases with the cube of depth but only linearly with breadth, very thin deep beams remain vulnerable to instability, and I-sections and distributed column ends provide the stated benefits.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -15413,7 +15021,7 @@
   ],
   "item": {
    "variant": "A1.2",
-   "question": "A moulding pad keeps the imprint of a stamp after the stamp is lifted. A spring in the stamp handle regains its initial shape after release. Which observation identifies plastic deformation?",
+   "question": "A solid regains its original dimensions after the deforming force is removed, although its strain was not proportional to the applied stress. The deformation is",
    "nature": "concept",
    "difficulty": 1,
    "chunk_ids": [
@@ -15421,55 +15029,212 @@
    ],
    "figure": null,
    "options": [
-    "The downward motion of the stamp before contact",
-    "The retained imprint in the pad",
-    "The fact that a force was needed to press the stamp",
-    "The recovery of the handle spring"
+    "plastic, since the strain was non-zero under load",
+    "elastic only if the strain was proportional to stress",
+    "elastic, since the original dimensions are recovered",
+    "plastic, since Hooke’s law is not obeyed"
    ],
-   "answer": 2,
+   "answer": 3,
    "plan": null,
    "distractors": {
-    "1": "Motion before contact does not describe deformation of either body.",
-    "3": "Both elastic and plastic deformation require a deforming force.",
-    "4": "Returning to the original shape identifies elastic recovery."
+    "1": "A non-zero strain under load occurs in elastic as well as plastic deformation.",
+    "2": "Proportionality is required for Hooke’s law, whereas elasticity requires recovery.",
+    "4": "Failure of proportionality does not imply permanent deformation."
    },
    "explanation": [
-    "The pad remains deformed, whereas the handle spring recovers.",
-    "The retained imprint in the pad is plastic deformation."
+    "The solid recovers its original dimensions completely after unloading.",
+    "Proportionality of stress and strain is a separate condition. The deformation is elastic."
    ],
    "solution": {
-    "title": "Elastic recovery versus permanent deformation",
-    "ask": "Choose the correct description.",
-    "plan": "Look for a change in shape that remains after the force is removed.",
+    "title": "Elastic recovery without proportionality",
+    "ask": "Identify the correct response.",
+    "plan": "Complete recovery, rather than proportionality of stress and strain, defines elastic deformation.",
     "steps": [
      {
-      "title": "Inspect the unloaded objects",
+      "title": "Test for elasticity",
       "lines": [
-       "The pad remains deformed, whereas the handle spring recovers."
+       "The solid recovers its original dimensions completely after unloading."
       ]
      },
      {
-      "title": "Identify the response",
+      "title": "Distinguish Hooke’s law",
       "lines": [
-       "The retained imprint in the pad is plastic deformation."
+       "Proportionality of stress and strain is a separate condition. The deformation is elastic."
       ]
      }
     ],
-    "mistake": "Returning to the original shape identifies elastic recovery.",
-    "remember": "A permanent change after unloading identifies plastic deformation."
+    "mistake": "Failure of proportionality does not imply permanent deformation.",
+    "remember": "Complete recovery, rather than proportionality of stress and strain, defines elastic deformation."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "The retained imprint is a permanent change of shape after the deforming force is removed.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
    "solved": null
+  }
+ },
+ {
+  "id": "physics_mechanical_properties_of_solids-A1.3-s2",
+  "variant": "A1.3",
+  "set": 2,
+  "tag": "A1.3-s2",
+  "level": "A1",
+  "model": "A",
+  "model_name": "Stress, strain and elastic response",
+  "level_name": "Definitions and restoring forces",
+  "variant_name": "Normal stress on an inclined section",
+  "role": "practice",
+  "subtopic_ids": [
+   "877ae086-6870-4960-bb32-1074bc80ad50"
+  ],
+  "item": {
+   "variant": "A1.3",
+   "question": "A tensile force of 800 N acts along a bar of cross-sectional area 2.0 cm². A plane section through the bar makes an angle of 60° with its axis. The normal stress on this section is",
+   "options": [
+    "5.33 × 10⁶ Pa",
+    "3.00 × 10⁶ Pa",
+    "1.00 × 10⁶ Pa",
+    "4.00 × 10⁶ Pa"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": {
+    "fig": "oblique_section",
+    "params": {
+     "F": 800,
+     "A_cm2": 2,
+     "theta": 30,
+     "components": false
+    }
+   },
+   "explanation": [
+    "For plane-axis angle α, the normal force is $F\\sin\\alpha$ and the area is $A/\\sin\\alpha$.",
+    "$\\sigma_n=(F/A)\\sin^2\\alpha$.",
+    "The normal stress is 3.00 × 10⁶ Pa."
+   ],
+   "distractors": {
+    "1": "The inclined area is larger, so dividing by the angular factor reverses its effect.",
+    "3": "The stated angle is between the plane and the axis, rather than between its normal and the axis.",
+    "4": "This ignores the inclination of the section."
+   },
+   "chunk_ids": [
+    "b32a7b22-1e9e-4033-b237-799da286b04c"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_mechanical_properties_of_solids-A1.3-s2",
+    "subject": "physics",
+    "question": "A tensile force of 800 N acts along a bar of cross-sectional area 2.0 cm². A plane section through the bar makes an angle of 60° with its axis. The normal stress on this section is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "F",
+      "symbol": "F",
+      "value": "800",
+      "unit": "N",
+      "role": "given",
+      "quote": "800 N"
+     },
+     {
+      "id": "A",
+      "symbol": "A",
+      "value": "2.0",
+      "unit": "cm^2",
+      "role": "given",
+      "quote": "2.0 cm²"
+     },
+     {
+      "id": "alpha",
+      "symbol": "alpha",
+      "value": "60",
+      "unit": "°",
+      "role": "given",
+      "quote": "60°"
+     },
+     {
+      "id": "s",
+      "symbol": "s",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "The normal stress on this section"
+     }
+    ],
+    "steps": [
+     {
+      "find": "s",
+      "equation": "s=F*sin(alpha)^2/A",
+      "law": "normal stress on an inclined section"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "5.33e6",
+      "unit": "Pa"
+     },
+     {
+      "label": "b",
+      "value": "3e6",
+      "unit": "Pa"
+     },
+     {
+      "label": "c",
+      "value": "1e6",
+      "unit": "Pa"
+     },
+     {
+      "label": "d",
+      "value": "4e6",
+      "unit": "Pa"
+     }
+    ],
+    "answer_for_options": "s"
+   },
+   "solution": {
+    "title": "Normal stress when the section angle is given",
+    "ask": "Find the normal stress on the inclined section.",
+    "plan": "Use the component normal to the plane and its increased area.",
+    "steps": [
+     {
+      "title": "Resolve and project",
+      "lines": [
+       "For plane-axis angle α, the normal force is $F\\sin\\alpha$ and the area is $A/\\sin\\alpha$."
+      ]
+     },
+     {
+      "title": "Divide force by area",
+      "lines": [
+       "$\\sigma_n=(F/A)\\sin^2\\alpha$.",
+       "The normal stress is 3.00 × 10⁶ Pa."
+      ]
+     }
+    ],
+    "mistake": "Distinguish the plane-axis angle from the normal-axis angle.",
+    "remember": "Both normal force and inclined area supply an angular factor."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 2999999.9999999995,
+      "unit": "Pa",
+      "tex": "3\\times10^{6}",
+      "part": null,
+      "symbol": "s"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s)",
+      "message": "'normal stress on an inclined section' (s=F*sin(alpha)^2/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -15873,7 +15638,7 @@
   ],
   "item": {
    "variant": "A3.2",
-   "question": "A steel fibre and a rubber fibre are each stretched to the same very small longitudinal strain within their linear ranges. Steel has the higher Young’s modulus.\nAssertion (A): The rubber fibre needs the greater tensile stress because it can undergo a larger recoverable stretch.\nReason (R): At a fixed small longitudinal strain, a higher Young’s modulus means a higher tensile stress.",
+   "question": "Assertion (A): For the same small longitudinal strain, rubber requires a greater tensile stress than steel.\nReason (R): Young’s modulus is the ratio of longitudinal stress to longitudinal strain.",
    "nature": "assertion_reason",
    "difficulty": 2,
    "chunk_ids": [
@@ -15890,49 +15655,177 @@
    "answer": 4,
    "plan": null,
    "distractors": {
-    "1": "The reason is true, but the assertion reverses the actual stress comparison.",
-    "2": "The assertion is false; the rubber needs less stress for this specified strain.",
-    "3": "The assertion is false and the reason is true."
+    "1": "Steel has the larger Young’s modulus and therefore requires the greater stress for the same strain.",
+    "2": "The assertion is false because rubber requires less stress for the specified strain.",
+    "3": "The definition in the reason is true, whereas the stress comparison in the assertion is false."
    },
    "explanation": [
-    "$\\sigma=Y\\epsilon$ gives a larger stress in steel, so A is false.",
-    "R states the correct dependence at fixed strain and is true.",
-    "A is false but R is true."
+    "$\\sigma=Y\\epsilon$. Steel has a greater Young’s modulus than rubber, so it requires greater stress at the same small strain. The assertion is false.",
+    "The reason correctly defines Young’s modulus. A is false but R is true."
    ],
    "solution": {
-    "title": "Compare steel and rubber at the same small strain",
-    "ask": "Choose the correct description.",
-    "plan": "Use the same specified strain to compare stresses, independently of the maximum stretch each fibre can withstand.",
+    "title": "Stress required for equal strain in steel and rubber",
+    "ask": "Assess the assertion and reason.",
+    "plan": "Compare the stresses using Young’s modulus.",
     "steps": [
      {
-      "title": "Compare at the specified strain",
+      "title": "Compare stresses",
       "lines": [
-       "$\\sigma=Y\\epsilon$ gives a larger stress in steel, so A is false."
+       "$\\sigma=Y\\epsilon$. Steel has a greater Young’s modulus than rubber, so it requires greater stress at the same small strain. The assertion is false."
       ]
      },
      {
-      "title": "Assess the reason",
+      "title": "Check the definition",
       "lines": [
-       "R states the correct dependence at fixed strain and is true.",
-       "A is false but R is true."
+       "The reason correctly defines Young’s modulus. A is false but R is true."
       ]
      }
     ],
-    "mistake": "The reason is true, but the assertion reverses the actual stress comparison.",
-    "remember": "A material’s ability to stretch far does not imply a high Young’s modulus."
+    "mistake": "Do not confuse a large possible stretch with a large Young’s modulus.",
+    "remember": "At the same strain, the material with greater Young’s modulus requires greater stress."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "At the same small strain, stress equals Young’s modulus times strain, so steel needs the greater stress and only the reason is true.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
    "solved": null
+  }
+ },
+ {
+  "id": "physics_mechanical_properties_of_solids-A3.3-s2",
+  "variant": "A3.3",
+  "set": 2,
+  "tag": "A3.3-s2",
+  "level": "A3",
+  "model": "A",
+  "model_name": "Stress, strain and elastic response",
+  "level_name": "Hooke law and material properties",
+  "variant_name": "Characteristic metallic elastic modulus",
+  "role": "practice",
+  "subtopic_ids": [
+   "b2530214-36c4-4ab4-aa2e-1789fbb9a222"
+  ],
+  "item": {
+   "variant": "A3.3",
+   "question": "Which of the following is closest to the Young’s modulus of aluminium at room temperature?",
+   "options": [
+    "7 × 10¹² Pa",
+    "7 × 10¹⁰ Pa",
+    "7 × 10⁷ Pa",
+    "7 × 10⁹ Pa"
+   ],
+   "answer": 2,
+   "nature": "numerical",
+   "difficulty": 1,
+   "figure": null,
+   "explanation": [
+    "The Young’s modulus of aluminium is about 70 GPa.",
+    "The required value is 7 × 10¹⁰ Pa."
+   ],
+   "distractors": {
+    "1": "This is one hundred times larger than the standard aluminium modulus.",
+    "3": "This is of the order of a metal’s strength rather than its Young’s modulus.",
+    "4": "This is ten times smaller than the standard aluminium modulus."
+   },
+   "chunk_ids": [
+    "838f1479-db82-4fa2-856e-a1c280781587"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_mechanical_properties_of_solids-A3.3-s2",
+    "subject": "physics",
+    "question": "Which of the following is closest to the Young’s modulus of aluminium at room temperature?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Ya",
+      "symbol": "Y_a",
+      "unit": "Pa",
+      "value": "7e10",
+      "role": "constant"
+     },
+     {
+      "id": "Y",
+      "symbol": "Y",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "the Young’s modulus of aluminium"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Y",
+      "equation": "Y=Ya",
+      "law": "tabulated Young modulus of aluminium"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "7e12",
+      "unit": "Pa"
+     },
+     {
+      "label": "b",
+      "value": "7e10",
+      "unit": "Pa"
+     },
+     {
+      "label": "c",
+      "value": "7e7",
+      "unit": "Pa"
+     },
+     {
+      "label": "d",
+      "value": "7e9",
+      "unit": "Pa"
+     }
+    ],
+    "answer_for_options": "Y"
+   },
+   "solution": {
+    "title": "Characteristic Young’s modulus of aluminium",
+    "ask": "Recall the approximate Young’s modulus of aluminium.",
+    "plan": "Use the tabulated order of magnitude for the metal.",
+    "steps": [
+     {
+      "title": "Recall the material value",
+      "lines": [
+       "The Young’s modulus of aluminium is about 70 GPa."
+      ]
+     },
+     {
+      "title": "Express in pascals",
+      "lines": [
+       "The required value is 7 × 10¹⁰ Pa."
+      ]
+     }
+    ],
+    "mistake": "Do not confuse Young’s modulus with the much smaller yield stress.",
+    "remember": "The Young’s modulus of aluminium is about 70 GPa."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 70000000000.0,
+      "unit": "Pa",
+      "tex": "7\\times10^{10}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'tabulated Young modulus of aluminium' (Y=Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -16209,7 +16102,7 @@
   ],
   "item": {
    "variant": "B1.2",
-   "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
+   "question": "A wire of natural length 1.50 m and cross-sectional area 0.50 mm² has lengths l₁ = 1.5002 m and l₂ = 1.5008 m under loads W₁ = 10 N and W₂ = 40 N, respectively. Its Young’s modulus is",
    "nature": "numerical",
    "difficulty": 3,
    "chunk_ids": [
@@ -16220,280 +16113,151 @@
     "params": {
      "tests": [
       {
-       "F": 9,
-       "length": 1.2504
+       "F": 10,
+       "length": 1.5002
       },
       {
-       "F": 22.5,
-       "length": 1.251
+       "F": 40,
+       "length": 1.5008
       }
      ],
-     "name": "Alloy wire",
+     "name": "Same wire",
      "values": false
     }
    },
    "options": [
-    "4.02 × 10¹⁰ Pa",
-    "6.25 × 10¹⁰ Pa",
-    "9.38 × 10¹⁰ Pa",
-    "5.62 × 10¹⁰ Pa"
+    "2.50 × 10¹¹ Pa",
+    "1.50 × 10¹¹ Pa",
+    "5.00 × 10¹⁰ Pa",
+    "2.00 × 10¹¹ Pa"
    ],
-   "answer": 3,
+   "answer": 2,
    "plan": {
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-B1.2-s2",
     "subject": "physics",
-    "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
+    "question": "A wire of natural length 1.50 m and cross-sectional area 0.50 mm² has lengths l₁ = 1.5002 m and l₂ = 1.5008 m under loads W₁ = 10 N and W₂ = 40 N, respectively. Its Young’s modulus is",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "L",
       "symbol": "L",
-      "value": "1.25",
+      "value": "1.50",
       "unit": "m",
       "role": "given",
-      "quote": "1.25 m"
+      "quote": "1.50 m"
      },
      {
       "id": "A",
       "symbol": "A",
-      "value": "0.30",
+      "value": "0.50",
       "unit": "mm^2",
       "role": "given",
-      "quote": "0.30 mm²"
+      "quote": "0.50 mm²"
      },
      {
       "id": "l1",
-      "symbol": "\\ell_1",
-      "value": "1.2504",
+      "symbol": "l1",
+      "value": "1.5002",
       "unit": "m",
       "role": "given",
-      "quote": "1.2504 m"
+      "quote": "1.5002 m"
      },
      {
       "id": "l2",
-      "symbol": "\\ell_2",
-      "value": "1.2510",
+      "symbol": "l2",
+      "value": "1.5008",
       "unit": "m",
       "role": "given",
-      "quote": "1.2510 m"
+      "quote": "1.5008 m"
      },
      {
       "id": "F1",
-      "symbol": "W_1",
-      "value": "9.0",
+      "symbol": "F1",
+      "value": "10",
       "unit": "N",
       "role": "given",
-      "quote": "9.0 N"
+      "quote": "10 N"
      },
      {
       "id": "F2",
-      "symbol": "W_2",
-      "value": "22.5",
+      "symbol": "F2",
+      "value": "40",
       "unit": "N",
       "role": "given",
-      "quote": "22.5 N"
+      "quote": "40 N"
      },
      {
       "id": "Y",
       "symbol": "Y",
       "unit": "Pa",
       "role": "find",
-      "quote": "What Young’s modulus follows from the change between the two trials?"
+      "quote": "Its Young’s modulus"
      }
     ],
     "steps": [
      {
       "find": "Y",
       "equation": "F2-F1=Y*A*(l2-l1)/L",
-      "law": "incremental Hooke law"
+      "law": "Hooke’s law"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "40200000000",
+      "value": "2.5e11",
       "unit": "Pa"
      },
      {
       "label": "b",
-      "value": "62500000000",
+      "value": "1.5e11",
       "unit": "Pa"
      },
      {
       "label": "c",
-      "value": "93800000000",
+      "value": "5e10",
       "unit": "Pa"
      },
      {
       "label": "d",
-      "value": "56200000000",
+      "value": "2e11",
       "unit": "Pa"
      }
     ],
     "answer_for_options": "Y"
    },
    "distractors": {
-    "1": "Adding the two extensions incorrectly replaces their difference in the incremental test.",
-    "2": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
-    "4": "The length difference between trials must accompany the load difference; the larger trial’s total extension is a different change."
+    "1": "This adds the loads instead of subtracting them.",
+    "3": "This uses the smaller load rather than the increase in load.",
+    "4": "This uses the final load instead of the load increment."
    },
    "explanation": [
-    "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$.",
-    "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$.",
-    "The required value is 9.38 × 10¹⁰ Pa."
+    "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$.",
+    "$Y=(W_2-W_1)L/[A(l_2-l_1)]$.",
+    "Young’s modulus is 1.50 × 10¹¹ Pa."
    ],
    "solution": {
-    "title": "Infer modulus from two separate load-length tests",
-    "ask": "Find the Young’s modulus.",
-    "plan": "Subtract the two load–length equations so the natural-length offset cancels.",
+    "title": "Young’s modulus from two load readings",
+    "ask": "Find Young’s modulus.",
+    "plan": "Use the increase in load and the corresponding increase in length.",
     "steps": [
      {
-      "title": "Take corresponding differences",
+      "title": "Subtract the two load relations",
       "lines": [
-       "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$."
+       "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$."
       ]
      },
      {
-      "title": "Infer the material modulus",
+      "title": "Calculate the modulus",
       "lines": [
-       "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$."
-      ]
-     },
-     {
-      "title": "Evaluate in consistent units",
-      "lines": [
-       "The required value is 9.38 × 10¹⁰ Pa."
+       "$Y=(W_2-W_1)L/[A(l_2-l_1)]$.",
+       "Young’s modulus is 1.50 × 10¹¹ Pa."
       ]
      }
     ],
-    "mistake": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
-    "remember": "Use matching load and length differences from separate trials."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-B1.2-s2",
-    "subject": "physics",
-    "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "L",
-      "symbol": "L",
-      "unit": "m",
-      "role": "given",
-      "value": "1.25",
-      "quote": "1.25 m"
-     },
-     {
-      "id": "A",
-      "symbol": "A",
-      "unit": "mm^2",
-      "role": "given",
-      "value": "0.30",
-      "quote": "0.30 mm²"
-     },
-     {
-      "id": "l1",
-      "symbol": "l1",
-      "unit": "m",
-      "role": "given",
-      "value": "1.2504",
-      "quote": "l₁ = 1.2504 m"
-     },
-     {
-      "id": "l2",
-      "symbol": "l2",
-      "unit": "m",
-      "role": "given",
-      "value": "1.2510",
-      "quote": "l₂ = 1.2510 m"
-     },
-     {
-      "id": "F1",
-      "symbol": "F1",
-      "unit": "N",
-      "role": "given",
-      "value": "9.0",
-      "quote": "W₁ = 9.0 N"
-     },
-     {
-      "id": "F2",
-      "symbol": "F2",
-      "unit": "N",
-      "role": "given",
-      "value": "22.5",
-      "quote": "W₂ = 22.5 N"
-     },
-     {
-      "id": "dx",
-      "symbol": "dx",
-      "unit": "m",
-      "role": "intermediate"
-     },
-     {
-      "id": "dF",
-      "symbol": "dF",
-      "unit": "N",
-      "role": "intermediate"
-     },
-     {
-      "id": "Y",
-      "symbol": "Y",
-      "unit": "Pa",
-      "role": "find",
-      "quote": "What Young’s modulus"
-     }
-    ],
-    "steps": [
-     {
-      "find": "dx",
-      "equation": "dx = l2-l1"
-     },
-     {
-      "find": "dF",
-      "equation": "dF = F2-F1"
-     },
-     {
-      "find": "Y",
-      "equation": "dF/A = Y*dx/L",
-      "law": "Young’s modulus"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "4.02 × 10¹⁰",
-      "unit": "Pa"
-     },
-     {
-      "label": "b",
-      "value": "6.25 × 10¹⁰",
-      "unit": "Pa"
-     },
-     {
-      "label": "c",
-      "value": "9.38 × 10¹⁰",
-      "unit": "Pa"
-     },
-     {
-      "label": "d",
-      "value": "5.62 × 10¹⁰",
-      "unit": "Pa"
-     }
-    ],
-    "answer_for_options": "Y"
-   },
-   "values": {
-    "Y": "9.38\\times10^{10} Pa"
+    "mistake": "The change in length must be paired with the change in load.",
+    "remember": "Subtracting the two Hooke’s law equations removes the common length offset."
    }
   },
   "checks": {
@@ -16501,19 +16265,19 @@
    "solved": {
     "answers": {
      "Y": {
-      "value": 93750000000.0,
+      "value": 150000000000.0,
       "unit": "Pa",
-      "tex": "9.38\\times10^{10}",
+      "tex": "1.5\\times10^{11}",
       "part": null,
       "symbol": "Y"
      }
     },
-    "chosen": "c",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (Y)",
-      "message": "'incremental Hooke law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Hooke’s law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -16535,7 +16299,7 @@
   ],
   "item": {
    "variant": "B1.3",
-   "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+   "question": "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is 0.01 mm. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is",
    "nature": "numerical",
    "difficulty": 4,
    "chunk_ids": [
@@ -16543,286 +16307,182 @@
    ],
    "figure": null,
    "options": [
+    "0.062",
+    "0.066",
     "0.026",
-    "0.0286",
-    "0.03",
-    "0.036"
+    "0.046"
    ],
-   "answer": 4,
+   "answer": 2,
    "plan": {
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-B1.3-s2",
     "subject": "physics",
-    "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+    "question": "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is 0.01 mm. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is",
     "unit_mode": "si",
     "quantities": [
      {
-      "id": "r1",
-      "symbol": "r_1",
-      "value": "1.120",
+      "id": "m",
+      "symbol": "m",
+      "value": "2.000",
+      "unit": "kg",
+      "role": "given",
+      "quote": "(2.000 ± 0.030) kg"
+     },
+     {
+      "id": "dm",
+      "symbol": "dm",
+      "value": "0.030",
+      "unit": "kg",
+      "role": "given",
+      "quote": "(2.000 ± 0.030) kg"
+     },
+     {
+      "id": "L",
+      "symbol": "L",
+      "value": "1.000",
+      "unit": "m",
+      "role": "given",
+      "quote": "(1.000 ± 0.003) m"
+     },
+     {
+      "id": "dL",
+      "symbol": "dL",
+      "value": "0.003",
+      "unit": "m",
+      "role": "given",
+      "quote": "(1.000 ± 0.003) m"
+     },
+     {
+      "id": "d",
+      "symbol": "d",
+      "value": "0.500",
       "unit": "mm",
       "role": "given",
-      "quote": "1.120 mm"
+      "quote": "(0.500 ± 0.002) mm"
      },
      {
-      "id": "r2",
-      "symbol": "r_2",
-      "value": "1.920",
+      "id": "dd",
+      "symbol": "dd",
+      "value": "0.002",
       "unit": "mm",
       "role": "given",
-      "quote": "1.920 mm"
+      "quote": "(0.500 ± 0.002) mm"
      },
      {
-      "id": "dr",
-      "symbol": "\\delta r",
-      "value": "0.0040",
+      "id": "n1",
+      "symbol": "n1",
+      "value": "10",
+      "unit": "",
+      "role": "given",
+      "quote": "from 10 to 60"
+     },
+     {
+      "id": "n2",
+      "symbol": "n2",
+      "value": "60",
+      "unit": "",
+      "role": "given",
+      "quote": "from 10 to 60"
+     },
+     {
+      "id": "lc",
+      "symbol": "lc",
+      "value": "0.01",
       "unit": "mm",
       "role": "given",
-      "quote": "0.0040 mm"
+      "quote": "0.01 mm"
      },
      {
-      "id": "aF",
-      "symbol": "\\delta F/F",
-      "value": "0.015",
-      "unit": "",
-      "role": "given",
-      "quote": "0.015"
-     },
-     {
-      "id": "aL",
-      "symbol": "\\delta L/L",
-      "value": "0.0030",
-      "unit": "",
-      "role": "given",
-      "quote": "0.0030"
-     },
-     {
-      "id": "ad",
-      "symbol": "\\delta d/d",
-      "value": "0.0040",
-      "unit": "",
-      "role": "given",
-      "quote": "0.0040"
-     },
-     {
-      "id": "ax",
-      "symbol": "\\delta x/x",
-      "unit": "",
+      "id": "ext",
+      "symbol": "x",
+      "unit": "mm",
       "role": "intermediate"
      },
      {
       "id": "aY",
-      "symbol": "\\delta Y/Y",
+      "symbol": "aY",
       "unit": "",
       "role": "find",
-      "quote": "What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?"
+      "quote": "the maximum fractional error in Young’s modulus"
      }
     ],
     "steps": [
      {
-      "find": "ax",
-      "equation": "ax=2*dr/(r2-r1)",
-      "law": "uncertainty in a difference"
+      "find": "ext",
+      "equation": "ext=(n2-n1)*lc",
+      "law": "vernier reading difference"
      },
      {
       "find": "aY",
-      "equation": "aY=aF+aL+2*ad+ax",
-      "law": "worst-case fractional uncertainty"
+      "equation": "aY=dm/m+dL/L+2*dd/d+2*lc/ext",
+      "law": "maximum fractional error"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "0.026",
+      "value": "0.062",
       "unit": ""
      },
      {
       "label": "b",
-      "value": "0.0286",
+      "value": "0.066",
       "unit": ""
      },
      {
       "label": "c",
-      "value": "0.03",
+      "value": "0.026",
       "unit": ""
      },
      {
       "label": "d",
-      "value": "0.036",
+      "value": "0.046",
       "unit": ""
      }
     ],
     "answer_for_options": "aY"
    },
    "distractors": {
-    "1": "Ignoring the two microscope uncertainties leaves out the extension error.",
-    "2": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
-    "3": "A squared diameter doubles its fractional contribution; it does not halve it."
+    "1": "This counts the diameter error once instead of twice.",
+    "3": "This omits the error in the extension.",
+    "4": "This includes the error of only one vernier reading."
    },
    "explanation": [
-    "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$.",
-    "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$.",
-    "The required value is 0.036."
+    "$x=(60-10)\\times0.01=0.50$ mm.",
+    "The maximum error in the difference is $2\\times0.01=0.02$ mm.",
+    "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$.",
+    "The contributions are 0.015, 0.003, 0.008 and 0.040.",
+    "The maximum fractional error is 0.066."
    ],
    "solution": {
-    "title": "Young modulus uncertainty from two extension-gauge readings",
-    "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
-    "plan": "Find the uncertainty of the difference of microscope readings, then add the fractional contributions in the modulus formula.",
+    "title": "Young’s modulus error from vernier readings",
+    "ask": "Find the maximum fractional error in Young’s modulus.",
+    "plan": "Find the extension from the change of coinciding division, then add the fractional error contributions.",
     "steps": [
      {
-      "title": "Propagate the measured difference",
+      "title": "Find the extension",
       "lines": [
-       "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$."
+       "$x=(60-10)\\times0.01=0.50$ mm.",
+       "The maximum error in the difference is $2\\times0.01=0.02$ mm."
       ]
      },
      {
-      "title": "Propagate the modulus",
+      "title": "Add the fractional contributions",
       "lines": [
-       "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$."
+       "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$."
       ]
      },
      {
-      "title": "Evaluate in consistent units",
+      "title": "Evaluate",
       "lines": [
-       "The required value is 0.036."
+       "The contributions are 0.015, 0.003, 0.008 and 0.040.",
+       "The maximum fractional error is 0.066."
       ]
      }
     ],
-    "mistake": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
-    "remember": "Offsets cancel in a difference, but independent worst-case absolute errors add."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-B1.3-s2",
-    "subject": "physics",
-    "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "r1",
-      "symbol": "r1",
-      "unit": "mm",
-      "role": "given",
-      "value": "1.120",
-      "quote": "1.120 mm"
-     },
-     {
-      "id": "r2",
-      "symbol": "r2",
-      "unit": "mm",
-      "role": "given",
-      "value": "1.920",
-      "quote": "1.920 mm"
-     },
-     {
-      "id": "u",
-      "symbol": "u",
-      "unit": "mm",
-      "role": "given",
-      "value": "0.0040",
-      "quote": "0.0040 mm"
-     },
-     {
-      "id": "eF",
-      "symbol": "eF",
-      "unit": "",
-      "role": "given",
-      "value": "0.015",
-      "quote": "0.015"
-     },
-     {
-      "id": "eL",
-      "symbol": "eL",
-      "unit": "",
-      "role": "given",
-      "value": "0.0030",
-      "quote": "0.0030"
-     },
-     {
-      "id": "ed",
-      "symbol": "ed",
-      "unit": "",
-      "role": "given",
-      "value": "0.0040",
-      "quote": "0.0040"
-     },
-     {
-      "id": "x",
-      "symbol": "x",
-      "unit": "mm",
-      "role": "intermediate"
-     },
-     {
-      "id": "ux",
-      "symbol": "ux",
-      "unit": "mm",
-      "role": "intermediate"
-     },
-     {
-      "id": "ex",
-      "symbol": "ex",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "eY",
-      "symbol": "eY",
-      "unit": "",
-      "role": "find",
-      "quote": "What is the maximum fractional uncertainty"
-     }
-    ],
-    "steps": [
-     {
-      "find": "x",
-      "equation": "x = r2-r1"
-     },
-     {
-      "find": "ux",
-      "equation": "ux = u+u",
-      "law": "maximum uncertainty in a difference"
-     },
-     {
-      "find": "ex",
-      "equation": "ex = ux/x",
-      "law": "fractional uncertainty"
-     },
-     {
-      "find": "eY",
-      "equation": "eY = eF+eL+2*ed+ex",
-      "law": "worst-case uncertainty propagation"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.026"
-     },
-     {
-      "label": "b",
-      "value": "0.0286"
-     },
-     {
-      "label": "c",
-      "value": "0.03"
-     },
-     {
-      "label": "d",
-      "value": "0.036"
-     }
-    ],
-    "answer_for_options": "eY"
-   },
-   "values": {
-    "eY": "0.036 "
+    "mistake": "The main-scale reading cancels, but the maximum errors in both readings still contribute.",
+    "remember": "A change in vernier coincidence gives the extension; both reading errors contribute to its maximum error."
    }
   },
   "checks": {
@@ -16830,24 +16490,24 @@
    "solved": {
     "answers": {
      "aY": {
-      "value": 0.036,
+      "value": 0.066,
       "unit": "",
-      "tex": "0.036",
+      "tex": "0.066",
       "part": null,
-      "symbol": "\\delta Y/Y"
+      "symbol": "aY"
      }
     },
-    "chosen": "d",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (ax)",
-      "message": "'uncertainty in a difference' (ax=2*dr/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (ext)",
+      "message": "'vernier reading difference' (ext=(n2-n1)*lc) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
       "where": "steps[1] (aY)",
-      "message": "'worst-case fractional uncertainty' (aY=aF+aL+2*ad+ax) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*lc/ext) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -19798,7 +19458,7 @@
   ],
   "item": {
    "variant": "B5.2",
-   "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
+   "question": "A uniform wire of length 20 m and cross-sectional area 1.0 mm² is suspended vertically with a mass of 0.20 kg attached to its lower end. The density and Young’s modulus of its material are 8.0 × 10³ kg m⁻³ and 2.0 × 10¹¹ Pa, respectively. Take g = 10 m s⁻². The total extension of the wire is",
    "nature": "numerical",
    "difficulty": 5,
    "chunk_ids": [
@@ -19806,42 +19466,50 @@
    ],
    "figure": null,
    "options": [
-    "0.0731 mm",
-    "0.0637 mm",
-    "0.0506 mm",
-    "0.0281 mm"
+    "0.18 mm",
+    "0.08 mm",
+    "0.36 mm",
+    "0.28 mm"
    ],
-   "answer": 1,
+   "answer": 4,
    "plan": {
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-B5.2-s2",
     "subject": "physics",
-    "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
+    "question": "A uniform wire of length 20 m and cross-sectional area 1.0 mm² is suspended vertically with a mass of 0.20 kg attached to its lower end. The density and Young’s modulus of its material are 8.0 × 10³ kg m⁻³ and 2.0 × 10¹¹ Pa, respectively. Take g = 10 m s⁻². The total extension of the wire is",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "L",
       "symbol": "L",
-      "value": "12",
+      "value": "20",
       "unit": "m",
       "role": "given",
-      "quote": "12 m"
+      "quote": "20 m"
      },
      {
       "id": "A",
       "symbol": "A",
-      "value": "0.40",
+      "value": "1.0",
       "unit": "mm^2",
       "role": "given",
-      "quote": "0.40 mm²"
+      "quote": "1.0 mm²"
+     },
+     {
+      "id": "M",
+      "symbol": "M",
+      "value": "0.20",
+      "unit": "kg",
+      "role": "given",
+      "quote": "0.20 kg"
      },
      {
       "id": "rho",
-      "symbol": "\\rho",
-      "value": "7.8e3",
+      "symbol": "rho",
+      "value": "8.0e3",
       "unit": "kg m^-3",
       "role": "given",
-      "quote": "7.8 × 10³ kg m⁻³"
+      "quote": "8.0 × 10³ kg m⁻³"
      },
      {
       "id": "Y",
@@ -19850,14 +19518,6 @@
       "unit": "Pa",
       "role": "given",
       "quote": "2.0 × 10¹¹ Pa"
-     },
-     {
-      "id": "M",
-      "symbol": "M",
-      "value": "0.030",
-      "unit": "kg",
-      "role": "given",
-      "quote": "0.030 kg"
      },
      {
       "id": "g",
@@ -19872,203 +19532,79 @@
       "symbol": "x",
       "unit": "mm",
       "role": "find",
-      "quote": "the total extension"
+      "quote": "The total extension of the wire"
      }
     ],
     "steps": [
      {
       "find": "x",
       "equation": "x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)",
-      "law": "integrated longitudinal strain"
+      "law": "elongation under varying tension"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "0.0731",
+      "value": "0.18",
       "unit": "mm"
      },
      {
       "label": "b",
-      "value": "0.0637",
+      "value": "0.08",
       "unit": "mm"
      },
      {
       "label": "c",
-      "value": "0.0506",
+      "value": "0.36",
       "unit": "mm"
      },
      {
       "label": "d",
-      "value": "0.0281",
+      "value": "0.28",
       "unit": "mm"
      }
     ],
     "answer_for_options": "x"
    },
    "distractors": {
-    "2": "The wire tension varies linearly with height, so its mean is one-half of its maximum self-weight contribution, not one-third.",
-    "3": "Only the wire self-weight is averaged over height; halving the bottom probe’s constant tension contribution is incorrect.",
-    "4": "This includes wire self-weight but omits the probe’s tension contribution."
+    "1": "Only the wire’s own weight has a varying contribution; the tension due to the attached mass must not be halved.",
+    "2": "This includes only the wire’s own weight and omits the attached mass.",
+    "3": "Using the top tension throughout the wire overestimates the extension due to its own weight."
    },
    "explanation": [
-    "At height $z$ above the bottom, $T(z)=Mg+\\rho A gz$.",
-    "$x=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$.",
-    "The required value is 0.0731 mm."
+    "At distance $z$ above the bottom, $T(z)=Mg+\\rho Agz$.",
+    "$\\Delta L=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$.",
+    "The attached mass produces 0.20 mm and the wire’s own weight produces 0.08 mm.",
+    "The total extension is 0.28 mm."
    ],
    "solution": {
-    "title": "Uniform massive hanging wire plus bottom load: integrate varying tension",
+    "title": "Elongation due to an end load and the wire’s own weight",
     "ask": "Find the total extension.",
-    "plan": "Integrate the strain from a tension that grows with the weight of wire below the section.",
+    "plan": "Integrate the strain produced by the weight supported at each section.",
     "steps": [
      {
-      "title": "Write the varying tension",
+      "title": "Find the tension",
       "lines": [
-       "At height $z$ above the bottom, $T(z)=Mg+\\rho A gz$."
+       "At distance $z$ above the bottom, $T(z)=Mg+\\rho Agz$."
       ]
      },
      {
-      "title": "Integrate along the natural length",
+      "title": "Integrate the strain",
       "lines": [
-       "$x=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$."
+       "$\\Delta L=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$."
       ]
      },
      {
-      "title": "Evaluate in consistent units",
+      "title": "Add the two contributions",
       "lines": [
-       "The required value is 0.0731 mm."
+       "The attached mass produces 0.20 mm and the wire’s own weight produces 0.08 mm.",
+       "The total extension is 0.28 mm."
       ]
      }
     ],
-    "mistake": "Only the wire self-weight is averaged over height; halving the bottom probe’s constant tension contribution is incorrect.",
-    "remember": "A bottom load contributes constant tension; the wire’s own weight contributes a linear tension profile."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-B5.2-s2",
-    "subject": "physics",
-    "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "L",
-      "symbol": "L",
-      "unit": "m",
-      "role": "given",
-      "value": "12",
-      "quote": "12 m"
-     },
-     {
-      "id": "A",
-      "symbol": "A",
-      "unit": "mm^2",
-      "role": "given",
-      "value": "0.40",
-      "quote": "0.40 mm²"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "7.8e3",
-      "quote": "7.8 × 10³ kg m⁻³"
-     },
-     {
-      "id": "Y",
-      "symbol": "Y",
-      "unit": "Pa",
-      "role": "given",
-      "value": "2.0e11",
-      "quote": "2.0 × 10¹¹ Pa"
-     },
-     {
-      "id": "m",
-      "symbol": "m",
-      "unit": "kg",
-      "role": "given",
-      "value": "0.030",
-      "quote": "0.030 kg"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "unit": "m s^-2",
-      "role": "given",
-      "value": "10",
-      "quote": "g = 10 m s⁻²"
-     },
-     {
-      "id": "mw",
-      "symbol": "mw",
-      "unit": "kg",
-      "role": "intermediate"
-     },
-     {
-      "id": "Fav",
-      "symbol": "Fav",
-      "unit": "N",
-      "role": "intermediate"
-     },
-     {
-      "id": "x",
-      "symbol": "x",
-      "unit": "mm",
-      "role": "find",
-      "quote": "What is the total extension"
-     }
-    ],
-    "steps": [
-     {
-      "find": "mw",
-      "equation": "mw = rho*A*L",
-      "law": "density"
-     },
-     {
-      "find": "Fav",
-      "equation": "Fav = m*g+mw*g/2",
-      "law": "mean tension in a uniform hanging wire"
-     },
-     {
-      "find": "x",
-      "equation": "Fav/A = Y*x/L",
-      "law": "Young’s modulus"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "0.0731",
-      "unit": "mm"
-     },
-     {
-      "label": "b",
-      "value": "0.0637",
-      "unit": "mm"
-     },
-     {
-      "label": "c",
-      "value": "0.0506",
-      "unit": "mm"
-     },
-     {
-      "label": "d",
-      "value": "0.0281",
-      "unit": "mm"
-     }
-    ],
-    "answer_for_options": "x"
-   },
-   "values": {
-    "x": "0.07308 mm"
+    "mistake": "The top tension does not act throughout the wire.",
+    "remember": "The attached mass contributes constant tension; the wire’s own weight contributes tension increasing with height."
    }
   },
   "checks": {
@@ -20076,19 +19612,301 @@
    "solved": {
     "answers": {
      "x": {
-      "value": 0.07308,
+      "value": 0.28,
       "unit": "mm",
-      "tex": "0.07308",
+      "tex": "0.28",
       "part": null,
       "symbol": "x"
      }
     },
-    "chosen": "a",
+    "chosen": "d",
     "warnings": [
      {
       "code": "LAW_NEW",
       "where": "steps[0] (x)",
-      "message": "'integrated longitudinal strain' (x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'elongation under varying tension' (x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "physics_mechanical_properties_of_solids-B5.3-s2",
+  "variant": "B5.3",
+  "set": 2,
+  "tag": "B5.3-s2",
+  "level": "B5",
+  "model": "B",
+  "model_name": "Longitudinal deformation and combined loads",
+  "level_name": "Tension supplied by mechanics",
+  "variant_name": "Midpoint load and sagging-cord tension",
+  "role": "practice",
+  "subtopic_ids": [
+   "705598d5-2bd0-4b15-b34f-8727eff6d4bf"
+  ],
+  "item": {
+   "variant": "B5.3",
+   "question": "A 3.0 kg mass hangs in equilibrium from the midpoint of a light cord fixed to two supports at the same height. The supports are 1.6 m apart and the mass is 0.60 m below them. Taking g = 10 m s⁻², the tension in each half of the cord is",
+   "options": [
+    "20 N",
+    "50 N",
+    "15 N",
+    "25 N"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": {
+    "fig": "vector_diagram",
+    "params": {
+     "points": [
+      {
+       "id": "A",
+       "at": [
+        0,
+        0
+       ],
+       "label": "A",
+       "pos": "nw",
+       "dot": true
+      },
+      {
+       "id": "B",
+       "at": [
+        1.6,
+        0
+       ],
+       "label": "B",
+       "pos": "ne",
+       "dot": true
+      },
+      {
+       "id": "C",
+       "at": [
+        0.8,
+        -0.6
+       ],
+       "label": "",
+       "dot": true
+      }
+     ],
+     "lines": [
+      {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        0.8,
+        -0.6
+       ],
+       "dashed": false,
+       "color": "ink"
+      },
+      {
+       "from": [
+        0.8,
+        -0.6
+       ],
+       "to": [
+        1.6,
+        0
+       ],
+       "dashed": false,
+       "color": "ink"
+      },
+      {
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        1.6,
+        0
+       ],
+       "dashed": true
+      },
+      {
+       "from": [
+        0.8,
+        0
+       ],
+       "to": [
+        0.8,
+        -0.6
+       ],
+       "dashed": true
+      }
+     ],
+     "circles": [
+      {
+       "at": [
+        0.8,
+        -0.67
+       ],
+       "r": 0.07
+      }
+     ],
+     "texts": [
+      {
+       "at": [
+        0.8,
+        0.16
+       ],
+       "text": "1.6 m"
+      },
+      {
+       "at": [
+        1.02,
+        -0.25
+       ],
+       "text": "0.60 m"
+      },
+      {
+       "at": [
+        0.8,
+        -0.91
+       ],
+       "text": "3.0 kg"
+      }
+     ],
+     "values": true,
+     "hints": false
+    }
+   },
+   "explanation": [
+    "The half span is 0.80 m and the sag is 0.60 m, so each half has length 1.00 m and $\\sin\\alpha=0.60$.",
+    "$2T\\sin\\alpha=mg$.",
+    "The tension in each half is 25 N."
+   ],
+   "distractors": {
+    "1": "This uses the tangent rather than the sine of the inclination.",
+    "2": "This assigns the full weight to each upward tension component.",
+    "3": "Each tension has an inclined direction, so its magnitude exceeds half the weight."
+   },
+   "chunk_ids": [
+    "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_mechanical_properties_of_solids-B5.3-s2",
+    "subject": "physics",
+    "question": "A 3.0 kg mass hangs in equilibrium from the midpoint of a light cord fixed to two supports at the same height. The supports are 1.6 m apart and the mass is 0.60 m below them. Taking g = 10 m s⁻², the tension in each half of the cord is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "s",
+      "symbol": "s",
+      "value": "1.6",
+      "unit": "m",
+      "role": "given",
+      "quote": "1.6 m"
+     },
+     {
+      "id": "m",
+      "symbol": "m",
+      "value": "3.0",
+      "unit": "kg",
+      "role": "given",
+      "quote": "3.0 kg"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "value": "0.60",
+      "unit": "m",
+      "role": "given",
+      "quote": "0.60 m"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "value": "10",
+      "unit": "m s^-2",
+      "role": "given",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "unit": "N",
+      "role": "find",
+      "quote": "the tension in each half of the cord"
+     }
+    ],
+    "steps": [
+     {
+      "find": "T",
+      "equation": "2*T*h/sqrt((s/2)^2+h^2)=m*g",
+      "law": "vertical force equilibrium"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "20",
+      "unit": "N"
+     },
+     {
+      "label": "b",
+      "value": "50",
+      "unit": "N"
+     },
+     {
+      "label": "c",
+      "value": "15",
+      "unit": "N"
+     },
+     {
+      "label": "d",
+      "value": "25",
+      "unit": "N"
+     }
+    ],
+    "answer_for_options": "T"
+   },
+   "solution": {
+    "title": "Tension in a cord carrying a central load",
+    "ask": "Find the tension in each half of the cord.",
+    "plan": "Use symmetry to balance the vertical components of the tensions.",
+    "steps": [
+     {
+      "title": "Find the inclination",
+      "lines": [
+       "The half span is 0.80 m and the sag is 0.60 m, so each half has length 1.00 m and $\\sin\\alpha=0.60$."
+      ]
+     },
+     {
+      "title": "Balance the weight",
+      "lines": [
+       "$2T\\sin\\alpha=mg$.",
+       "The tension in each half is 25 N."
+      ]
+     }
+    ],
+    "mistake": "Only the vertical components support the load.",
+    "remember": "Two equal inclined tensions share the weight through their vertical components."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 25.0,
+      "unit": "N",
+      "tex": "25",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -20545,7 +20363,7 @@
   ],
   "item": {
    "variant": "C2.1",
-   "question": "A quality-control report must distinguish loss of proportional response from loss of complete recovery, and greatest stress from final separation. For the metal specimen whose lettered tensile curve is shown, which report is correct?",
+   "question": "In the stress–strain curve of a metal shown, the proportional limit, elastic limit, ultimate tensile strength and fracture point are represented, respectively, by",
    "nature": "graph",
    "difficulty": 2,
    "chunk_ids": [
@@ -20562,53 +20380,45 @@
     }
    },
    "options": [
-    "Proportionality ends at A and complete recovery ends at B; D is greatest stress and E is separation",
-    "Proportionality ends at B and complete recovery ends at C; D is greatest stress and E is separation",
-    "Proportionality and complete recovery both end at A; D is greatest stress and E is separation",
-    "Proportionality ends at A and complete recovery ends at B; E is greatest stress and D is separation"
+    "A, A, D, E",
+    "A, B, D, E",
+    "B, C, D, E",
+    "A, B, E, D"
    ],
-   "answer": 1,
+   "answer": 2,
    "plan": null,
    "distractors": {
-    "2": "A is the proportional limit and B is the elastic limit; C already lies in the plastic region.",
-    "3": "Between A and B the response is nonlinear but still recoverable; A and B mark different limits.",
-    "4": "D is the maximum-stress point, while E is the endpoint where the specimen fractures."
+    "1": "The proportional limit A and the elastic limit B are distinct; AB is nonlinear but elastic.",
+    "3": "Proportionality ends at A and elastic recovery ends at B; C is in the plastic region.",
+    "4": "D is the maximum-stress point and E is the fracture point."
    },
    "explanation": [
-    "OA is proportional; AB is nonlinear but recoverable. A is the proportional limit and B is the elastic limit.",
-    "D is the peak engineering stress and E is fracture.",
-    "Proportionality ends at A and complete recovery ends at B; D is greatest stress and E is separation."
+    "A marks the end of proportionality; B marks the elastic limit.",
+    "D is the maximum tensile stress and E is the fracture point.",
+    "The required sequence is A, B, D, E."
    ],
    "solution": {
-    "title": "Proportional limit, yield, ultimate stress and fracture on metal curve",
-    "ask": "Choose the correct description.",
-    "plan": "Read the proportional and elastic limits separately, then compare the peak with the end of the curve.",
+    "title": "Landmarks on a metal stress–strain curve",
+    "ask": "Identify the four labelled points in the given order.",
+    "plan": "Locate the end of the straight part, the elastic limit, the peak and the fracture.",
     "steps": [
      {
-      "title": "Distinguish the two limits",
+      "title": "Read the two limits",
       "lines": [
-       "OA is proportional; AB is nonlinear but recoverable. A is the proportional limit and B is the elastic limit."
+       "A marks the end of proportionality; B marks the elastic limit."
       ]
      },
      {
-      "title": "Distinguish strength from fracture",
+      "title": "Read strength and fracture",
       "lines": [
-       "D is the peak engineering stress and E is fracture.",
-       "Proportionality ends at A and complete recovery ends at B; D is greatest stress and E is separation."
+       "D is the maximum tensile stress and E is the fracture point.",
+       "The required sequence is A, B, D, E."
       ]
      }
     ],
-    "mistake": "Between A and B the response is nonlinear but still recoverable; A and B mark different limits.",
-    "remember": "Proportional limit, elastic limit, maximum stress and fracture are distinct landmarks."
+    "mistake": "Do not interchange the peak stress and the fracture point.",
+    "remember": "The proportional limit and elastic limit need not coincide."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "On the conventional lettered metal curve A is the proportional limit, B the elastic limit, D the ultimate stress and E the fracture point.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -21789,7 +21599,7 @@
   ],
   "item": {
    "variant": "D2.2",
-   "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+   "question": "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately",
    "nature": "numerical",
    "difficulty": 4,
    "chunk_ids": [
@@ -21798,231 +21608,139 @@
    ],
    "figure": null,
    "options": [
-    "854 kg m⁻³",
-    "967 kg m⁻³",
-    "880 kg m⁻³",
-    "907 kg m⁻³"
+    "810 kg m⁻³",
+    "950 kg m⁻³",
+    "900 kg m⁻³",
+    "855 kg m⁻³"
    ],
-   "answer": 4,
+   "answer": 3,
    "plan": {
     "schema": "wsp-1",
     "id": "physics_mechanical_properties_of_solids-D2.2-s2",
     "subject": "physics",
-    "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+    "question": "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately",
     "unit_mode": "si",
     "quantities": [
      {
       "id": "rho",
-      "symbol": "\\rho_0",
-      "value": "8.8e2",
+      "symbol": "rho",
+      "value": "855",
       "unit": "kg m^-3",
       "role": "given",
-      "quote": "8.8 × 10² kg m⁻³"
-     },
-     {
-      "id": "p",
-      "symbol": "\\Delta p",
-      "value": "48",
-      "unit": "MPa",
-      "role": "given",
-      "quote": "48 MPa"
+      "quote": "855 kg m⁻³"
      },
      {
       "id": "B",
       "symbol": "B",
-      "value": "1.6",
+      "value": "2.0",
       "unit": "GPa",
       "role": "given",
-      "quote": "1.6 GPa"
+      "quote": "2.0 GPa"
      },
      {
-      "id": "f",
-      "symbol": "f",
-      "unit": "",
+      "id": "p1",
+      "symbol": "p1",
+      "value": "10",
+      "unit": "MPa",
+      "role": "given",
+      "quote": "10 MPa"
+     },
+     {
+      "id": "p2",
+      "symbol": "p2",
+      "value": "110",
+      "unit": "MPa",
+      "role": "given",
+      "quote": "110 MPa"
+     },
+     {
+      "id": "dp",
+      "symbol": "\\Delta p",
+      "unit": "MPa",
       "role": "intermediate"
      },
      {
       "id": "r",
-      "symbol": "\\rho_f",
+      "symbol": "r",
       "unit": "kg m^-3",
       "role": "find",
-      "quote": "What final density does this model predict?"
+      "quote": "its density at a pressure of 110 MPa"
      }
     ],
     "steps": [
      {
-      "find": "f",
-      "equation": "f=p/B",
-      "law": "fractional volume loss"
+      "find": "dp",
+      "equation": "dp=p2-p1"
      },
      {
       "find": "r",
-      "equation": "r*(1-f)=rho",
-      "law": "mass conservation"
+      "equation": "r*(1-dp/B)=rho",
+      "law": "bulk modulus and conservation of mass"
      }
     ],
     "figure": null,
     "options": [
      {
       "label": "a",
-      "value": "854",
+      "value": "810",
       "unit": "kg m^-3"
      },
      {
       "label": "b",
-      "value": "967",
+      "value": "950",
       "unit": "kg m^-3"
      },
      {
       "label": "c",
-      "value": "880",
+      "value": "900",
       "unit": "kg m^-3"
      },
      {
       "label": "d",
-      "value": "907",
+      "value": "855",
       "unit": "kg m^-3"
      }
     ],
     "answer_for_options": "r"
    },
    "distractors": {
-    "1": "Compression reduces the volume; using a larger volume predicts the wrong direction of density change.",
-    "2": "The supplied bulk law already gives the total volume strain; multiplying it by three overcounts compression.",
-    "3": "Unchanged mass does not imply unchanged density when the volume contracts."
+    "1": "Density increases, rather than decreases, when the liquid is compressed.",
+    "2": "Counting the volume contraction twice overestimates the increase in density.",
+    "4": "The mass is unchanged but the volume decreases, so the density cannot remain unchanged."
    },
    "explanation": [
-    "$V_f/V_0=1-\\Delta p/B$.",
-    "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$.",
-    "The required value is 907 kg m⁻³."
+    "$\\Delta p=p_2-p_1=100$ MPa.",
+    "$V_f/V_i=1-\\Delta p/B=0.95$.",
+    "$\\rho_f=\\rho_i/0.95$.",
+    "The density is approximately 900 kg m⁻³."
    ],
    "solution": {
-    "title": "Density after small uniform compression with mass conserved",
-    "ask": "Find the final density.",
-    "plan": "Find the remaining volume fraction, then conserve the mass of oil.",
+    "title": "Density change between two pressures",
+    "ask": "Find the density of the oil at the higher pressure.",
+    "plan": "Use the pressure difference to find the volume contraction, then conserve mass.",
     "steps": [
      {
-      "title": "Determine the volume ratio",
+      "title": "Calculate the pressure change",
       "lines": [
-       "$V_f/V_0=1-\\Delta p/B$."
+       "$\\Delta p=p_2-p_1=100$ MPa."
       ]
      },
      {
-      "title": "Conserve mass",
+      "title": "Find the remaining volume",
       "lines": [
-       "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$."
+       "$V_f/V_i=1-\\Delta p/B=0.95$."
       ]
      },
      {
-      "title": "Evaluate in consistent units",
+      "title": "Use the density relation",
       "lines": [
-       "The required value is 907 kg m⁻³."
+       "$\\rho_f=\\rho_i/0.95$.",
+       "The density is approximately 900 kg m⁻³."
       ]
      }
     ],
-    "mistake": "Unchanged mass does not imply unchanged density when the volume contracts.",
-    "remember": "For fixed mass, density varies inversely with volume."
-   }
-  },
-  "blind": {
-   "kind": "plan",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "plan": {
-    "schema": "wsp-1",
-    "id": "physics_mechanical_properties_of_solids-D2.2-s2",
-    "subject": "physics",
-    "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "rho0",
-      "symbol": "rho0",
-      "unit": "kg m^-3",
-      "role": "given",
-      "value": "8.8e2",
-      "quote": "8.8 × 10² kg m⁻³"
-     },
-     {
-      "id": "dp",
-      "symbol": "dp",
-      "unit": "MPa",
-      "role": "given",
-      "value": "48",
-      "quote": "48 MPa"
-     },
-     {
-      "id": "B",
-      "symbol": "B",
-      "unit": "GPa",
-      "role": "given",
-      "value": "1.6",
-      "quote": "1.6 GPa"
-     },
-     {
-      "id": "loss",
-      "symbol": "loss",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "rV",
-      "symbol": "rV",
-      "unit": "",
-      "role": "intermediate"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "unit": "kg m^-3",
-      "role": "find",
-      "quote": "What final density"
-     }
-    ],
-    "steps": [
-     {
-      "find": "loss",
-      "equation": "dp = B*loss",
-      "law": "bulk modulus"
-     },
-     {
-      "find": "rV",
-      "equation": "rV = 1-loss"
-     },
-     {
-      "find": "rho",
-      "equation": "rho*rV = rho0",
-      "law": "conservation of mass"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "854",
-      "unit": "kg m^-3"
-     },
-     {
-      "label": "b",
-      "value": "967",
-      "unit": "kg m^-3"
-     },
-     {
-      "label": "c",
-      "value": "880",
-      "unit": "kg m^-3"
-     },
-     {
-      "label": "d",
-      "value": "907",
-      "unit": "kg m^-3"
-     }
-    ],
-    "answer_for_options": "rho"
-   },
-   "values": {
-    "rho": "907 kg m^-3"
+    "mistake": "Use the pressure increment rather than the final pressure.",
+    "remember": "Bulk modulus relates volume strain to the change in pressure."
    }
   },
   "checks": {
@@ -22030,24 +21748,19 @@
    "solved": {
     "answers": {
      "r": {
-      "value": 907.2164948453608,
+      "value": 900.0,
       "unit": "kg m^-3",
-      "tex": "907",
+      "tex": "900",
       "part": null,
-      "symbol": "\\rho_f"
+      "symbol": "r"
      }
     },
-    "chosen": "d",
+    "chosen": "c",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (f)",
-      "message": "'fractional volume loss' (f=p/B) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
       "where": "steps[1] (r)",
-      "message": "'mass conservation' (r*(1-f)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'bulk modulus and conservation of mass' (r*(1-dp/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    }
@@ -22070,7 +21783,7 @@
   ],
   "item": {
    "variant": "D3.1",
-   "question": "Three calibration fluids called Amber, Blue and Clear have bulk moduli 2.0 GPa, 0.80 GPa and 1.2 GPa respectively at the test temperature. Which sequence gives increasing compressibility?",
+   "question": "The bulk moduli of three liquids A, B and C are in the ratio 6 : 2 : 3. The correct order of increasing compressibility is",
    "nature": "concept",
    "difficulty": 1,
    "chunk_ids": [
@@ -22079,53 +21792,45 @@
    ],
    "figure": null,
    "options": [
-    "Amber < Clear < Blue",
-    "Clear < Amber < Blue",
-    "Blue < Clear < Amber",
-    "Amber < Blue < Clear"
+    "A < C < B",
+    "B < C < A",
+    "A < B < C",
+    "C < A < B"
    ],
    "answer": 1,
    "plan": null,
    "distractors": {
-    "2": "Amber has the largest bulk modulus and therefore must be the least compressible.",
-    "3": "This places the smallest bulk modulus first, reversing the order of compressibility.",
-    "4": "Blue has the smallest modulus and must be the most compressible, after Clear."
+    "2": "This orders the liquids by increasing bulk modulus instead of increasing compressibility.",
+    "3": "B has a smaller bulk modulus than C and therefore a larger compressibility.",
+    "4": "A has the largest bulk modulus and must have the smallest compressibility."
    },
    "explanation": [
-    "Compressibility is $\\kappa=1/B$.",
-    "The largest modulus belongs to Amber and the smallest to Blue.",
-    "Increasing compressibility is Amber < Clear < Blue."
+    "Compressibility is the reciprocal of bulk modulus.",
+    "The moduli satisfy $B_A>B_C>B_B$.",
+    "Increasing compressibility is A < C < B."
    ],
    "solution": {
-    "title": "Compare compressibilities of named samples with supplied moduli",
-    "ask": "Choose the correct description.",
-    "plan": "Rank the reciprocal of each bulk modulus.",
+    "title": "Order of compressibility from bulk moduli",
+    "ask": "Identify the correct response.",
+    "plan": "Greater bulk modulus means smaller compressibility.",
     "steps": [
      {
-      "title": "Use the definition",
+      "title": "Use the inverse relation",
       "lines": [
-       "Compressibility is $\\kappa=1/B$."
+       "Compressibility is the reciprocal of bulk modulus."
       ]
      },
      {
-      "title": "Reverse the modulus ordering",
+      "title": "Reverse the order",
       "lines": [
-       "The largest modulus belongs to Amber and the smallest to Blue.",
-       "Increasing compressibility is Amber < Clear < Blue."
+       "The moduli satisfy $B_A>B_C>B_B$.",
+       "Increasing compressibility is A < C < B."
       ]
      }
     ],
-    "mistake": "This places the smallest bulk modulus first, reversing the order of compressibility.",
-    "remember": "A large bulk modulus means low compressibility."
+    "mistake": "This orders the liquids by increasing bulk modulus instead of increasing compressibility.",
+    "remember": "Greater bulk modulus means smaller compressibility."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "Compressibility is the reciprocal of bulk modulus, so it increases from Amber through Clear to Blue.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -22402,6 +22107,144 @@
      }
     ]
    }
+  }
+ },
+ {
+  "id": "physics_mechanical_properties_of_solids-D3.3-s2",
+  "variant": "D3.3",
+  "set": 2,
+  "tag": "D3.3-s2",
+  "level": "D3",
+  "model": "D",
+  "model_name": "Shear, bulk and lateral deformation",
+  "level_name": "Compressibility and pressure",
+  "variant_name": "Definition of compressibility",
+  "role": "read",
+  "subtopic_ids": [
+   "461f55eb-3808-43df-b9da-083cdd189702"
+  ],
+  "item": {
+   "variant": "D3.3",
+   "question": "The fractional decrease in volume of a material per unit increase in pressure is called its",
+   "options": [
+    "Poisson’s ratio",
+    "shear modulus",
+    "bulk modulus",
+    "compressibility"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 1,
+   "figure": null,
+   "plan": null,
+   "distractors": {
+    "1": "Poisson’s ratio compares lateral and longitudinal strains.",
+    "2": "Shear modulus relates tangential stress to shear strain.",
+    "3": "Bulk modulus is the reciprocal of this fractional volume response."
+   },
+   "chunk_ids": [
+    "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+   ],
+   "explanation": [
+    "A fractional volume change per unit pressure has units of inverse pressure.",
+    "$\\kappa=-(\\Delta V/V)/\\Delta p=1/B$.",
+    "The quantity is compressibility."
+   ],
+   "solution": {
+    "title": "Compressibility and the incompressible limit",
+    "ask": "Identify the correct quantity or limiting values.",
+    "plan": "Compressibility measures fractional volume contraction per unit pressure increase.",
+    "steps": [
+     {
+      "title": "Identify the response",
+      "lines": [
+       "A fractional volume change per unit pressure has units of inverse pressure."
+      ]
+     },
+     {
+      "title": "Use the definition",
+      "lines": [
+       "$\\kappa=-(\\Delta V/V)/\\Delta p=1/B$.",
+       "The quantity is compressibility."
+      ]
+     }
+    ],
+    "mistake": "Bulk modulus is the reciprocal of this fractional volume response.",
+    "remember": "Compressibility measures fractional volume contraction per unit pressure increase."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_mechanical_properties_of_solids-D3.4-s2",
+  "variant": "D3.4",
+  "set": 2,
+  "tag": "D3.4-s2",
+  "level": "D3",
+  "model": "D",
+  "model_name": "Shear, bulk and lateral deformation",
+  "level_name": "Compressibility and pressure",
+  "variant_name": "Perfect rigidity and incompressibility",
+  "role": "read",
+  "subtopic_ids": [
+   "461f55eb-3808-43df-b9da-083cdd189702"
+  ],
+  "item": {
+   "variant": "D3.4",
+   "question": "An ideal incompressible material is subjected to a finite hydraulic pressure. Its bulk modulus B and compressibility κ satisfy",
+   "options": [
+    "B = 0, κ → ∞",
+    "B = 0, κ = 0",
+    "B → ∞, κ = 0",
+    "B → ∞, κ → ∞"
+   ],
+   "answer": 3,
+   "nature": "concept",
+   "difficulty": 1,
+   "figure": null,
+   "plan": null,
+   "distractors": {
+    "1": "Zero bulk modulus describes no resistance to compression, the opposite of incompressibility.",
+    "2": "Zero volume strain under finite pressure requires infinite, rather than zero, bulk modulus.",
+    "4": "Infinite bulk modulus has zero compressibility, not infinite compressibility."
+   },
+   "chunk_ids": [
+    "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+   ],
+   "explanation": [
+    "An incompressible material has zero volume strain under finite pressure, so its bulk modulus tends to infinity.",
+    "Since $\\kappa=1/B$, compressibility is zero.",
+    "Thus B → ∞ and κ = 0."
+   ],
+   "solution": {
+    "title": "Compressibility and the incompressible limit",
+    "ask": "Identify the correct quantity or limiting values.",
+    "plan": "The incompressible limit has infinite bulk modulus and zero compressibility.",
+    "steps": [
+     {
+      "title": "Use zero volume strain",
+      "lines": [
+       "An incompressible material has zero volume strain under finite pressure, so its bulk modulus tends to infinity."
+      ]
+     },
+     {
+      "title": "Take the reciprocal",
+      "lines": [
+       "Since $\\kappa=1/B$, compressibility is zero.",
+       "Thus B → ∞ and κ = 0."
+      ]
+     }
+    ],
+    "mistake": "Zero volume strain under finite pressure requires infinite, rather than zero, bulk modulus.",
+    "remember": "The incompressible limit has infinite bulk modulus and zero compressibility."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -26197,7 +26040,7 @@
   ],
   "item": {
    "variant": "F3.2",
-   "question": "A student proposes using a rock sample under equal pressure on all faces to reproduce the stress state at the base of a dry, freestanding hill. Which limitation of this proposal matters in the chapter’s height estimate?",
+   "question": "The stress in rocks near the base of a mountain due to the weight of the overlying rocks is best described as",
    "nature": "concept",
    "difficulty": 2,
    "chunk_ids": [
@@ -26205,53 +26048,43 @@
    ],
    "figure": null,
    "options": [
-    "The laboratory pressure must always be zero because the sides of a hill are free",
-    "The hill’s density alone fixes its strength, so the loading arrangement is irrelevant",
-    "A hill has weight loading above and free sides, allowing a shear component that equal all-round pressure does not reproduce",
-    "Equal pressure produces the same shear stress as the weight of any hill"
+    "longitudinal tension",
+    "compression with a shear component",
+    "pure shear without compression",
+    "uniform hydraulic compression"
    ],
-   "answer": 3,
+   "answer": 2,
    "plan": null,
    "distractors": {
-    "1": "Free sides do not remove the stress caused by the overlying weight at the base.",
-    "2": "Density determines weight per volume; the loading geometry and material failure strength also matter.",
-    "4": "Equal all-round pressure describes hydraulic compression and does not reproduce the hill’s nonuniform loading."
+    "1": "The overlying weight compresses the rocks at the base rather than stretching them.",
+    "3": "The overlying weight produces compression as well as a shear component.",
+    "4": "The free sides of a mountain are not subjected to the same compressive stress as its base."
    },
    "explanation": [
-    "Equal pressure on all faces gives hydraulic compression.",
-    "The hill is loaded by overlying weight and has free sides, so its base experiences a shear component.",
-    "Equal all-round pressure does not reproduce the hill’s base stress state."
+    "The rocks support the weight above them, while the sides of the mountain are free.",
+    "The unequal stresses produce a shear component. The loading is compression with a shear component."
    ],
    "solution": {
-    "title": "Why mountain-base loading includes shear",
-    "ask": "Choose the correct description.",
-    "plan": "Compare the directions and boundary conditions of the two loading arrangements.",
+    "title": "Stress in rocks at a mountain base",
+    "ask": "Identify the correct response.",
+    "plan": "Mountain-base loading is not uniform pressure on all faces.",
     "steps": [
      {
-      "title": "Describe the laboratory state",
+      "title": "Identify the loading",
       "lines": [
-       "Equal pressure on all faces gives hydraulic compression."
+       "The rocks support the weight above them, while the sides of the mountain are free."
       ]
      },
      {
-      "title": "Describe the hill state",
+      "title": "Classify the stress",
       "lines": [
-       "The hill is loaded by overlying weight and has free sides, so its base experiences a shear component.",
-       "Equal all-round pressure does not reproduce the hill’s base stress state."
+       "The unequal stresses produce a shear component. The loading is compression with a shear component."
       ]
      }
     ],
-    "mistake": "Equal all-round pressure describes hydraulic compression and does not reproduce the hill’s nonuniform loading.",
-    "remember": "Failure depends on the stress state as well as on the size of the applied load."
+    "mistake": "The free sides of a mountain are not subjected to the same compressive stress as its base.",
+    "remember": "Mountain-base loading is not uniform pressure on all faces."
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "A freestanding hill’s unequal vertical and lateral loading permits shear, whereas equal all-round pressure is a hydrostatic stress state without shear.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],

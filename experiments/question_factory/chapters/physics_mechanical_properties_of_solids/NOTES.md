@@ -96,3 +96,11 @@ Validation and completion:
 - The five new figures pass the unmodified figkit harness at both 360/720 px with **zero errors and zero warnings**. Review: `auto/exam_extension_figures/REVIEW.md`.
 
 No requested writing or validation remains. Independent blind solving is outside this task. No git command, blind pack, factory render or export was run. The percentage-unit conversion and π-option parser limitations encountered above are the factory issues noted for this extension; no factory or solver files were modified.
+
+## 2026-11-14 — exam-realism repairs
+
+Rewrote all 17 flagged items in the 16 named draft files, preserving their variants, natures and difficulties. Removed worksheet framing and formula scaffolding; used raw Searle measurements, exact ratio options, simple impact/self-weight data, standard assertion–reason wording and concise conceptual choices. Updated keys, numerical plans, solutions, distractors and affected figures. D6.6 retains the assigned general modulus-bound skill in a direct negative question; F2.2 retains the NCERT beam/pillar comparison without a buckling calculation. No disputes were needed.
+
+All 16 required file checks pass. The current expanded map also required five previously absent set-2 items in affected files: A1.3, A3.3, B5.3, D3.3 and D3.4; these were added and checked. Finalization reports **135 items; 0 fail after shuffling**. Check evidence: `auto/realism_fix_level_checks.json`; the three new/changed figures passed phone/desktop inspection with no reported problems (`auto/realism_fix_figures/`).
+
+Factory/source issues: `refs/PROFILE.md` is absent; used the local exam references and writing rules. The existing percentage-output limitation was encountered again; the error questions now ask for maximum fractional error directly. No factory or solver changes. No git, blind pack, factory render or export was run. Nothing remains for this repair task.

@@ -2,7 +2,7 @@
   "items": [
     {
       "variant": "D3.1",
-      "question": "Three calibration fluids called Amber, Blue and Clear have bulk moduli 2.0 GPa, 0.80 GPa and 1.2 GPa respectively at the test temperature. Which sequence gives increasing compressibility?",
+      "question": "The bulk moduli of three liquids A, B and C are in the ratio 6 : 2 : 3. The correct order of increasing compressibility is",
       "nature": "concept",
       "difficulty": 1,
       "chunk_ids": [
@@ -11,44 +11,44 @@
       ],
       "figure": null,
       "options": [
-        "Blue < Clear < Amber",
-        "Clear < Amber < Blue",
-        "Amber < Clear < Blue",
-        "Amber < Blue < Clear"
+        "B < C < A",
+        "C < A < B",
+        "A < C < B",
+        "A < B < C"
       ],
       "answer": 3,
       "plan": null,
       "distractors": {
-        "1": "This places the smallest bulk modulus first, reversing the order of compressibility.",
-        "2": "Amber has the largest bulk modulus and therefore must be the least compressible.",
-        "4": "Blue has the smallest modulus and must be the most compressible, after Clear."
+        "1": "This orders the liquids by increasing bulk modulus instead of increasing compressibility.",
+        "2": "A has the largest bulk modulus and must have the smallest compressibility.",
+        "4": "B has a smaller bulk modulus than C and therefore a larger compressibility."
       },
       "explanation": [
-        "Compressibility is $\\kappa=1/B$.",
-        "The largest modulus belongs to Amber and the smallest to Blue.",
-        "Increasing compressibility is Amber < Clear < Blue."
+        "Compressibility is the reciprocal of bulk modulus.",
+        "The moduli satisfy $B_A>B_C>B_B$.",
+        "Increasing compressibility is A < C < B."
       ],
       "solution": {
-        "title": "Compare compressibilities of named samples with supplied moduli",
-        "ask": "Choose the correct description.",
-        "plan": "Rank the reciprocal of each bulk modulus.",
+        "title": "Order of compressibility from bulk moduli",
+        "ask": "Identify the correct response.",
+        "plan": "Greater bulk modulus means smaller compressibility.",
         "steps": [
           {
-            "title": "Use the definition",
+            "title": "Use the inverse relation",
             "lines": [
-              "Compressibility is $\\kappa=1/B$."
+              "Compressibility is the reciprocal of bulk modulus."
             ]
           },
           {
-            "title": "Reverse the modulus ordering",
+            "title": "Reverse the order",
             "lines": [
-              "The largest modulus belongs to Amber and the smallest to Blue.",
-              "Increasing compressibility is Amber < Clear < Blue."
+              "The moduli satisfy $B_A>B_C>B_B$.",
+              "Increasing compressibility is A < C < B."
             ]
           }
         ],
-        "mistake": "This places the smallest bulk modulus first, reversing the order of compressibility.",
-        "remember": "A large bulk modulus means low compressibility."
+        "mistake": "This orders the liquids by increasing bulk modulus instead of increasing compressibility.",
+        "remember": "Greater bulk modulus means smaller compressibility."
       }
     },
     {
@@ -184,6 +184,106 @@
         ],
         "mistake": "Using a percentage as an ordinary fraction makes the required pressure and depth 100 times too large.",
         "remember": "A change relative to the surface volume depends on the pressure increase from the surface."
+      }
+    },
+    {
+      "variant": "D3.3",
+      "question": "The fractional decrease in volume of a material per unit increase in pressure is called its",
+      "options": [
+        "bulk modulus",
+        "compressibility",
+        "shear modulus",
+        "Poisson’s ratio"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "plan": null,
+      "distractors": {
+        "1": "Bulk modulus is the reciprocal of this fractional volume response.",
+        "3": "Shear modulus relates tangential stress to shear strain.",
+        "4": "Poisson’s ratio compares lateral and longitudinal strains."
+      },
+      "chunk_ids": [
+        "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+      ],
+      "explanation": [
+        "A fractional volume change per unit pressure has units of inverse pressure.",
+        "$\\kappa=-(\\Delta V/V)/\\Delta p=1/B$.",
+        "The quantity is compressibility."
+      ],
+      "solution": {
+        "title": "Compressibility and the incompressible limit",
+        "ask": "Identify the correct quantity or limiting values.",
+        "plan": "Compressibility measures fractional volume contraction per unit pressure increase.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "A fractional volume change per unit pressure has units of inverse pressure."
+            ]
+          },
+          {
+            "title": "Use the definition",
+            "lines": [
+              "$\\kappa=-(\\Delta V/V)/\\Delta p=1/B$.",
+              "The quantity is compressibility."
+            ]
+          }
+        ],
+        "mistake": "Bulk modulus is the reciprocal of this fractional volume response.",
+        "remember": "Compressibility measures fractional volume contraction per unit pressure increase."
+      }
+    },
+    {
+      "variant": "D3.4",
+      "question": "An ideal incompressible material is subjected to a finite hydraulic pressure. Its bulk modulus B and compressibility κ satisfy",
+      "options": [
+        "B = 0, κ = 0",
+        "B → ∞, κ → ∞",
+        "B = 0, κ → ∞",
+        "B → ∞, κ = 0"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "plan": null,
+      "distractors": {
+        "1": "Zero volume strain under finite pressure requires infinite, rather than zero, bulk modulus.",
+        "2": "Infinite bulk modulus has zero compressibility, not infinite compressibility.",
+        "3": "Zero bulk modulus describes no resistance to compression, the opposite of incompressibility."
+      },
+      "chunk_ids": [
+        "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+      ],
+      "explanation": [
+        "An incompressible material has zero volume strain under finite pressure, so its bulk modulus tends to infinity.",
+        "Since $\\kappa=1/B$, compressibility is zero.",
+        "Thus B → ∞ and κ = 0."
+      ],
+      "solution": {
+        "title": "Compressibility and the incompressible limit",
+        "ask": "Identify the correct quantity or limiting values.",
+        "plan": "The incompressible limit has infinite bulk modulus and zero compressibility.",
+        "steps": [
+          {
+            "title": "Use zero volume strain",
+            "lines": [
+              "An incompressible material has zero volume strain under finite pressure, so its bulk modulus tends to infinity."
+            ]
+          },
+          {
+            "title": "Take the reciprocal",
+            "lines": [
+              "Since $\\kappa=1/B$, compressibility is zero.",
+              "Thus B → ∞ and κ = 0."
+            ]
+          }
+        ],
+        "mistake": "Zero volume strain under finite pressure requires infinite, rather than zero, bulk modulus.",
+        "remember": "The incompressible limit has infinite bulk modulus and zero compressibility."
       }
     }
   ]

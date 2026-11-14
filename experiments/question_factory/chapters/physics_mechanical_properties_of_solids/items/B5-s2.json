@@ -210,7 +210,7 @@
    "tag": "B5.2-s2",
    "item": {
     "variant": "B5.2",
-    "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
+    "question": "A uniform wire of length 20 m and cross-sectional area 1.0 mm² is suspended vertically with a mass of 0.20 kg attached to its lower end. The density and Young’s modulus of its material are 8.0 × 10³ kg m⁻³ and 2.0 × 10¹¹ Pa, respectively. Take g = 10 m s⁻². The total extension of the wire is",
     "nature": "numerical",
     "difficulty": 5,
     "chunk_ids": [
@@ -218,42 +218,50 @@
     ],
     "figure": null,
     "options": [
-     "0.0506 mm",
-     "0.0281 mm",
-     "0.0637 mm",
-     "0.0731 mm"
+     "0.18 mm",
+     "0.08 mm",
+     "0.36 mm",
+     "0.28 mm"
     ],
     "answer": 4,
     "plan": {
      "schema": "wsp-1",
      "id": "B5.2",
      "subject": "physics",
-     "question": "A uniform steel sensing wire hangs vertically from a fixed support. It is 12 m long before loading, has area 0.40 mm², density 7.8 × 10³ kg m⁻³ and Young’s modulus 2.0 × 10¹¹ Pa. A 0.030 kg probe is attached at the bottom. Include the wire’s weight and use g = 10 m s⁻². Neglect lateral strain and work to first order in elastic strain. What is the total extension?",
+     "question": "A uniform wire of length 20 m and cross-sectional area 1.0 mm² is suspended vertically with a mass of 0.20 kg attached to its lower end. The density and Young’s modulus of its material are 8.0 × 10³ kg m⁻³ and 2.0 × 10¹¹ Pa, respectively. Take g = 10 m s⁻². The total extension of the wire is",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "L",
        "symbol": "L",
-       "value": "12",
+       "value": "20",
        "unit": "m",
        "role": "given",
-       "quote": "12 m"
+       "quote": "20 m"
       },
       {
        "id": "A",
        "symbol": "A",
-       "value": "0.40",
+       "value": "1.0",
        "unit": "mm^2",
        "role": "given",
-       "quote": "0.40 mm²"
+       "quote": "1.0 mm²"
+      },
+      {
+       "id": "M",
+       "symbol": "M",
+       "value": "0.20",
+       "unit": "kg",
+       "role": "given",
+       "quote": "0.20 kg"
       },
       {
        "id": "rho",
-       "symbol": "\\rho",
-       "value": "7.8e3",
+       "symbol": "rho",
+       "value": "8.0e3",
        "unit": "kg m^-3",
        "role": "given",
-       "quote": "7.8 × 10³ kg m⁻³"
+       "quote": "8.0 × 10³ kg m⁻³"
       },
       {
        "id": "Y",
@@ -262,14 +270,6 @@
        "unit": "Pa",
        "role": "given",
        "quote": "2.0 × 10¹¹ Pa"
-      },
-      {
-       "id": "M",
-       "symbol": "M",
-       "value": "0.030",
-       "unit": "kg",
-       "role": "given",
-       "quote": "0.030 kg"
       },
       {
        "id": "g",
@@ -284,86 +284,88 @@
        "symbol": "x",
        "unit": "mm",
        "role": "find",
-       "quote": "the total extension"
+       "quote": "The total extension of the wire"
       }
      ],
      "steps": [
       {
        "find": "x",
        "equation": "x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)",
-       "law": "integrated longitudinal strain"
+       "law": "elongation under varying tension"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "0.0506",
+       "value": "0.18",
        "unit": "mm"
       },
       {
        "label": "b",
-       "value": "0.0281",
+       "value": "0.08",
        "unit": "mm"
       },
       {
        "label": "c",
-       "value": "0.0637",
+       "value": "0.36",
        "unit": "mm"
       },
       {
        "label": "d",
-       "value": "0.0731",
+       "value": "0.28",
        "unit": "mm"
       }
      ],
      "answer_for_options": "x"
     },
     "distractors": {
-     "1": "Only the wire self-weight is averaged over height; halving the bottom probe’s constant tension contribution is incorrect.",
-     "2": "This includes wire self-weight but omits the probe’s tension contribution.",
-     "3": "The wire tension varies linearly with height, so its mean is one-half of its maximum self-weight contribution, not one-third."
+     "1": "Only the wire’s own weight has a varying contribution; the tension due to the attached mass must not be halved.",
+     "2": "This includes only the wire’s own weight and omits the attached mass.",
+     "3": "Using the top tension throughout the wire overestimates the extension due to its own weight."
     },
     "explanation": [
-     "At height $z$ above the bottom, $T(z)=Mg+\\rho A gz$.",
-     "$x=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$.",
-     "The required value is 0.0731 mm."
+     "At distance $z$ above the bottom, $T(z)=Mg+\\rho Agz$.",
+     "$\\Delta L=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$.",
+     "The attached mass produces 0.20 mm and the wire’s own weight produces 0.08 mm.",
+     "The total extension is 0.28 mm."
     ],
     "solution": {
-     "title": "Uniform massive hanging wire plus bottom load: integrate varying tension",
+     "title": "Elongation due to an end load and the wire’s own weight",
      "ask": "Find the total extension.",
-     "plan": "Integrate the strain from a tension that grows with the weight of wire below the section.",
+     "plan": "Integrate the strain produced by the weight supported at each section.",
      "steps": [
       {
-       "title": "Write the varying tension",
+       "title": "Find the tension",
        "lines": [
-        "At height $z$ above the bottom, $T(z)=Mg+\\rho A gz$."
+        "At distance $z$ above the bottom, $T(z)=Mg+\\rho Agz$."
        ]
       },
       {
-       "title": "Integrate along the natural length",
+       "title": "Integrate the strain",
        "lines": [
-        "$x=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$."
+        "$\\Delta L=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$."
        ]
       },
       {
-       "title": "Evaluate in consistent units",
+       "title": "Add the two contributions",
        "lines": [
-        "The required value is 0.0731 mm."
+        "The attached mass produces 0.20 mm and the wire’s own weight produces 0.08 mm.",
+        "The total extension is 0.28 mm."
        ]
       }
      ],
-     "mistake": "Only the wire self-weight is averaged over height; halving the bottom probe’s constant tension contribution is incorrect.",
-     "remember": "A bottom load contributes constant tension; the wire’s own weight contributes a linear tension profile."
+     "mistake": "The top tension does not act throughout the wire.",
+     "remember": "The attached mass contributes constant tension; the wire’s own weight contributes tension increasing with height."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "x": {
-      "value": 0.07308,
+      "value": 0.28,
       "unit": "mm",
-      "tex": "0.07308",
+      "tex": "0.28",
       "part": null,
       "symbol": "x"
      }
@@ -373,7 +375,7 @@
      {
       "code": "LAW_NEW",
       "where": "steps[0] (x)",
-      "message": "'integrated longitudinal strain' (x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'elongation under varying tension' (x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
@@ -383,12 +385,272 @@
    "variant": "B5.3",
    "set": 2,
    "tag": "B5.3-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
-   "solved": null,
-   "round": null
+   "item": {
+    "variant": "B5.3",
+    "question": "A 3.0 kg mass hangs in equilibrium from the midpoint of a light cord fixed to two supports at the same height. The supports are 1.6 m apart and the mass is 0.60 m below them. Taking g = 10 m s⁻², the tension in each half of the cord is",
+    "options": [
+     "15 N",
+     "20 N",
+     "25 N",
+     "50 N"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "vector_diagram",
+     "params": {
+      "points": [
+       {
+        "id": "A",
+        "at": [
+         0,
+         0
+        ],
+        "label": "A",
+        "pos": "nw",
+        "dot": true
+       },
+       {
+        "id": "B",
+        "at": [
+         1.6,
+         0
+        ],
+        "label": "B",
+        "pos": "ne",
+        "dot": true
+       },
+       {
+        "id": "C",
+        "at": [
+         0.8,
+         -0.6
+        ],
+        "label": "",
+        "dot": true
+       }
+      ],
+      "lines": [
+       {
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         0.8,
+         -0.6
+        ],
+        "dashed": false,
+        "color": "ink"
+       },
+       {
+        "from": [
+         0.8,
+         -0.6
+        ],
+        "to": [
+         1.6,
+         0
+        ],
+        "dashed": false,
+        "color": "ink"
+       },
+       {
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         1.6,
+         0
+        ],
+        "dashed": true
+       },
+       {
+        "from": [
+         0.8,
+         0
+        ],
+        "to": [
+         0.8,
+         -0.6
+        ],
+        "dashed": true
+       }
+      ],
+      "circles": [
+       {
+        "at": [
+         0.8,
+         -0.67
+        ],
+        "r": 0.07
+       }
+      ],
+      "texts": [
+       {
+        "at": [
+         0.8,
+         0.16
+        ],
+        "text": "1.6 m"
+       },
+       {
+        "at": [
+         1.02,
+         -0.25
+        ],
+        "text": "0.60 m"
+       },
+       {
+        "at": [
+         0.8,
+         -0.91
+        ],
+        "text": "3.0 kg"
+       }
+      ],
+      "values": true,
+      "hints": false
+     }
+    },
+    "explanation": [
+     "The half span is 0.80 m and the sag is 0.60 m, so each half has length 1.00 m and $\\sin\\alpha=0.60$.",
+     "$2T\\sin\\alpha=mg$.",
+     "The tension in each half is 25 N."
+    ],
+    "distractors": {
+     "1": "Each tension has an inclined direction, so its magnitude exceeds half the weight.",
+     "2": "This uses the tangent rather than the sine of the inclination.",
+     "4": "This assigns the full weight to each upward tension component."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B5.3",
+     "subject": "physics",
+     "question": "A 3.0 kg mass hangs in equilibrium from the midpoint of a light cord fixed to two supports at the same height. The supports are 1.6 m apart and the mass is 0.60 m below them. Taking g = 10 m s⁻², the tension in each half of the cord is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "s",
+       "symbol": "s",
+       "value": "1.6",
+       "unit": "m",
+       "role": "given",
+       "quote": "1.6 m"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "3.0",
+       "unit": "kg",
+       "role": "given",
+       "quote": "3.0 kg"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "value": "0.60",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.60 m"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "unit": "N",
+       "role": "find",
+       "quote": "the tension in each half of the cord"
+      }
+     ],
+     "steps": [
+      {
+       "find": "T",
+       "equation": "2*T*h/sqrt((s/2)^2+h^2)=m*g",
+       "law": "vertical force equilibrium"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "15",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "20",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "25",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "50",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "T"
+    },
+    "solution": {
+     "title": "Tension in a cord carrying a central load",
+     "ask": "Find the tension in each half of the cord.",
+     "plan": "Use symmetry to balance the vertical components of the tensions.",
+     "steps": [
+      {
+       "title": "Find the inclination",
+       "lines": [
+        "The half span is 0.80 m and the sag is 0.60 m, so each half has length 1.00 m and $\\sin\\alpha=0.60$."
+       ]
+      },
+      {
+       "title": "Balance the weight",
+       "lines": [
+        "$2T\\sin\\alpha=mg$.",
+        "The tension in each half is 25 N."
+       ]
+      }
+     ],
+     "mistake": "Only the vertical components support the load.",
+     "remember": "Two equal inclined tensions share the weight through their vertical components."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 25.0,
+      "unit": "N",
+      "tex": "25",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

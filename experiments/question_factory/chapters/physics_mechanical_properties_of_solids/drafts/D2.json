@@ -129,27 +129,26 @@
     },
     {
       "variant": "D2.2",
-      "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
+      "question": "A liquid of density 960 kg m⁻³ has bulk modulus 2.0 GPa. When its pressure is increased by 80 MPa, its density becomes approximately",
       "options": [
-        "52500 kg m⁻³",
-        "1120 kg m⁻³",
-        "1070 kg m⁻³",
-        "1030 kg m⁻³"
+        "922 kg m⁻³",
+        "1.00 × 10³ kg m⁻³",
+        "960 kg m⁻³",
+        "1.09 × 10³ kg m⁻³"
       ],
-      "answer": 3,
+      "answer": 2,
       "nature": "numerical",
       "difficulty": 4,
       "figure": null,
       "explanation": [
-        "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
-        "Here ρᵢ and ρ_f are the initial and final densities, respectively.",
-        "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$",
-        "final density = 1070 kg m⁻³."
+        "$V_f=V_i(1-\\Delta p/B)$.",
+        "$\\rho_f=\\rho_i/(1-\\Delta p/B)$.",
+        "The final density is approximately 1.00 × 10³ kg m⁻³."
       ],
       "distractors": {
-        "1": "The lost fraction is not the remaining fraction of volume.",
-        "2": "This counts the volume contraction three times.",
-        "4": "This multiplies density by the volume fraction instead of dividing by it."
+        "1": "Multiplying by the remaining volume fraction makes the density decrease on compression.",
+        "3": "Compression reduces volume even though mass is unchanged, so density cannot remain unchanged.",
+        "4": "Multiplying the volume contraction by three counts it as three separate linear contractions."
       },
       "chunk_ids": [
         "d0a97232-f08d-43ef-ab2f-aa49c8d02a81",
@@ -159,100 +158,94 @@
         "schema": "wsp-1",
         "id": "D2.2",
         "subject": "physics",
-        "question": "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?",
+        "question": "A liquid of density 960 kg m⁻³ has bulk modulus 2.0 GPa. When its pressure is increased by 80 MPa, its density becomes approximately",
         "unit_mode": "si",
         "quantities": [
           {
             "id": "rho",
-            "symbol": "\\rho_i",
-            "value": "1050",
+            "symbol": "rho",
+            "value": "960",
             "unit": "kg m^-3",
             "role": "given",
-            "quote": "1.05 × 10³ kg m⁻³"
-          },
-          {
-            "id": "p",
-            "symbol": "p",
-            "value": "24",
-            "unit": "MPa",
-            "role": "given",
-            "quote": "24 MPa"
+            "quote": "960 kg m⁻³"
           },
           {
             "id": "B",
             "symbol": "B",
-            "value": "1.2",
+            "value": "2.0",
             "unit": "GPa",
             "role": "given",
-            "quote": "1.2 GPa"
+            "quote": "2.0 GPa"
+          },
+          {
+            "id": "p",
+            "symbol": "p",
+            "value": "80",
+            "unit": "MPa",
+            "role": "given",
+            "quote": "80 MPa"
           },
           {
             "id": "r",
-            "symbol": "\\rho_f",
+            "symbol": "r",
             "unit": "kg m^-3",
             "role": "find",
-            "quote": "What is its final density?"
+            "quote": "its density becomes approximately"
           }
         ],
         "steps": [
           {
             "find": "r",
             "equation": "r*(1-p/B)=rho",
-            "law": "mass conservation under compression"
+            "law": "bulk modulus and conservation of mass"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "5.25e+04",
+            "value": "922",
             "unit": "kg m^-3"
           },
           {
             "label": "b",
-            "value": "1.12e+03",
+            "value": "1000",
             "unit": "kg m^-3"
           },
           {
             "label": "c",
-            "value": "1.07e+03",
+            "value": "960",
             "unit": "kg m^-3"
           },
           {
             "label": "d",
-            "value": "1.03e+03",
+            "value": "1090",
             "unit": "kg m^-3"
           }
         ],
         "answer_for_options": "r"
       },
       "solution": {
-        "title": "Density after small uniform compression with mass conserved",
+        "title": "Density of a compressed liquid",
         "ask": "Find the final density.",
-        "plan": "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
+        "plan": "Obtain the volume contraction from bulk modulus and use the unchanged mass.",
         "steps": [
           {
-            "title": "Physical model",
+            "title": "Find the remaining volume",
             "lines": [
-              "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
-              "Here ρᵢ and ρ_f are the initial and final densities, respectively."
+              "$V_f=V_i(1-\\Delta p/B)$."
             ]
           },
           {
-            "title": "Apply the relations",
+            "title": "Use the density relation",
             "lines": [
-              "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$"
-            ]
-          },
-          {
-            "title": "Result",
-            "lines": [
-              "final density = 1070 kg m⁻³."
+              "$\\rho_f=\\rho_i/(1-\\Delta p/B)$.",
+              "The final density is approximately 1.00 × 10³ kg m⁻³."
             ]
           }
         ],
-        "mistake": "Treating density change as a volume increase.",
-        "remember": "For conserved mass, final density is initial density divided by the remaining volume fraction."
+        "mistake": "Compression decreases volume and increases density.",
+        "remember": "For fixed mass, density is inversely proportional to volume."
       }
     }
   ]

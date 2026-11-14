@@ -162,7 +162,7 @@
    "tag": "D2.2-s2",
    "item": {
     "variant": "D2.2",
-    "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+    "question": "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately",
     "nature": "numerical",
     "difficulty": 4,
     "chunk_ids": [
@@ -171,154 +171,158 @@
     ],
     "figure": null,
     "options": [
-     "880 kg m⁻³",
-     "854 kg m⁻³",
-     "907 kg m⁻³",
-     "967 kg m⁻³"
+     "810 kg m⁻³",
+     "855 kg m⁻³",
+     "900 kg m⁻³",
+     "950 kg m⁻³"
     ],
     "answer": 3,
     "plan": {
      "schema": "wsp-1",
      "id": "D2.2",
      "subject": "physics",
-     "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+     "question": "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "rho",
-       "symbol": "\\rho_0",
-       "value": "8.8e2",
+       "symbol": "rho",
+       "value": "855",
        "unit": "kg m^-3",
        "role": "given",
-       "quote": "8.8 × 10² kg m⁻³"
-      },
-      {
-       "id": "p",
-       "symbol": "\\Delta p",
-       "value": "48",
-       "unit": "MPa",
-       "role": "given",
-       "quote": "48 MPa"
+       "quote": "855 kg m⁻³"
       },
       {
        "id": "B",
        "symbol": "B",
-       "value": "1.6",
+       "value": "2.0",
        "unit": "GPa",
        "role": "given",
-       "quote": "1.6 GPa"
+       "quote": "2.0 GPa"
       },
       {
-       "id": "f",
-       "symbol": "f",
-       "unit": "",
+       "id": "p1",
+       "symbol": "p1",
+       "value": "10",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "10 MPa"
+      },
+      {
+       "id": "p2",
+       "symbol": "p2",
+       "value": "110",
+       "unit": "MPa",
+       "role": "given",
+       "quote": "110 MPa"
+      },
+      {
+       "id": "dp",
+       "symbol": "\\Delta p",
+       "unit": "MPa",
        "role": "intermediate"
       },
       {
        "id": "r",
-       "symbol": "\\rho_f",
+       "symbol": "r",
        "unit": "kg m^-3",
        "role": "find",
-       "quote": "What final density does this model predict?"
+       "quote": "its density at a pressure of 110 MPa"
       }
      ],
      "steps": [
       {
-       "find": "f",
-       "equation": "f=p/B",
-       "law": "fractional volume loss"
+       "find": "dp",
+       "equation": "dp=p2-p1"
       },
       {
        "find": "r",
-       "equation": "r*(1-f)=rho",
-       "law": "mass conservation"
+       "equation": "r*(1-dp/B)=rho",
+       "law": "bulk modulus and conservation of mass"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "880",
+       "value": "810",
        "unit": "kg m^-3"
       },
       {
        "label": "b",
-       "value": "854",
+       "value": "855",
        "unit": "kg m^-3"
       },
       {
        "label": "c",
-       "value": "907",
+       "value": "900",
        "unit": "kg m^-3"
       },
       {
        "label": "d",
-       "value": "967",
+       "value": "950",
        "unit": "kg m^-3"
       }
      ],
      "answer_for_options": "r"
     },
     "distractors": {
-     "1": "Unchanged mass does not imply unchanged density when the volume contracts.",
-     "2": "Compression reduces the volume; using a larger volume predicts the wrong direction of density change.",
-     "4": "The supplied bulk law already gives the total volume strain; multiplying it by three overcounts compression."
+     "1": "Density increases, rather than decreases, when the liquid is compressed.",
+     "2": "The mass is unchanged but the volume decreases, so the density cannot remain unchanged.",
+     "4": "Counting the volume contraction twice overestimates the increase in density."
     },
     "explanation": [
-     "$V_f/V_0=1-\\Delta p/B$.",
-     "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$.",
-     "The required value is 907 kg m⁻³."
+     "$\\Delta p=p_2-p_1=100$ MPa.",
+     "$V_f/V_i=1-\\Delta p/B=0.95$.",
+     "$\\rho_f=\\rho_i/0.95$.",
+     "The density is approximately 900 kg m⁻³."
     ],
     "solution": {
-     "title": "Density after small uniform compression with mass conserved",
-     "ask": "Find the final density.",
-     "plan": "Find the remaining volume fraction, then conserve the mass of oil.",
+     "title": "Density change between two pressures",
+     "ask": "Find the density of the oil at the higher pressure.",
+     "plan": "Use the pressure difference to find the volume contraction, then conserve mass.",
      "steps": [
       {
-       "title": "Determine the volume ratio",
+       "title": "Calculate the pressure change",
        "lines": [
-        "$V_f/V_0=1-\\Delta p/B$."
+        "$\\Delta p=p_2-p_1=100$ MPa."
        ]
       },
       {
-       "title": "Conserve mass",
+       "title": "Find the remaining volume",
        "lines": [
-        "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$."
+        "$V_f/V_i=1-\\Delta p/B=0.95$."
        ]
       },
       {
-       "title": "Evaluate in consistent units",
+       "title": "Use the density relation",
        "lines": [
-        "The required value is 907 kg m⁻³."
+        "$\\rho_f=\\rho_i/0.95$.",
+        "The density is approximately 900 kg m⁻³."
        ]
       }
      ],
-     "mistake": "Unchanged mass does not imply unchanged density when the volume contracts.",
-     "remember": "For fixed mass, density varies inversely with volume."
+     "mistake": "Use the pressure increment rather than the final pressure.",
+     "remember": "Bulk modulus relates volume strain to the change in pressure."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "r": {
-      "value": 907.2164948453608,
+      "value": 900.0,
       "unit": "kg m^-3",
-      "tex": "907",
+      "tex": "900",
       "part": null,
-      "symbol": "\\rho_f"
+      "symbol": "r"
      }
     },
     "chosen": "c",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (f)",
-      "message": "'fractional volume loss' (f=p/B) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
       "where": "steps[1] (r)",
-      "message": "'mass conservation' (r*(1-f)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'bulk modulus and conservation of mass' (r*(1-dp/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

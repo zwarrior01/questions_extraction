@@ -168,7 +168,7 @@
    "tag": "B1.2-s2",
    "item": {
     "variant": "B1.2",
-    "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
+    "question": "A wire of natural length 1.50 m and cross-sectional area 0.50 mm² has lengths l₁ = 1.5002 m and l₂ = 1.5008 m under loads W₁ = 10 N and W₂ = 40 N, respectively. Its Young’s modulus is",
     "nature": "numerical",
     "difficulty": 3,
     "chunk_ids": [
@@ -179,165 +179,160 @@
      "params": {
       "tests": [
        {
-        "F": 9,
-        "length": 1.2504
+        "F": 10,
+        "length": 1.5002
        },
        {
-        "F": 22.5,
-        "length": 1.251
+        "F": 40,
+        "length": 1.5008
        }
       ],
-      "name": "Alloy wire",
+      "name": "Same wire",
       "values": false
      }
     },
     "options": [
-     "6.25 × 10¹⁰ Pa",
-     "5.62 × 10¹⁰ Pa",
-     "4.02 × 10¹⁰ Pa",
-     "9.38 × 10¹⁰ Pa"
+     "5.00 × 10¹⁰ Pa",
+     "2.00 × 10¹¹ Pa",
+     "2.50 × 10¹¹ Pa",
+     "1.50 × 10¹¹ Pa"
     ],
     "answer": 4,
     "plan": {
      "schema": "wsp-1",
      "id": "B1.2",
      "subject": "physics",
-     "question": "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?",
+     "question": "A wire of natural length 1.50 m and cross-sectional area 0.50 mm² has lengths l₁ = 1.5002 m and l₂ = 1.5008 m under loads W₁ = 10 N and W₂ = 40 N, respectively. Its Young’s modulus is",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "L",
        "symbol": "L",
-       "value": "1.25",
+       "value": "1.50",
        "unit": "m",
        "role": "given",
-       "quote": "1.25 m"
+       "quote": "1.50 m"
       },
       {
        "id": "A",
        "symbol": "A",
-       "value": "0.30",
+       "value": "0.50",
        "unit": "mm^2",
        "role": "given",
-       "quote": "0.30 mm²"
+       "quote": "0.50 mm²"
       },
       {
        "id": "l1",
-       "symbol": "\\ell_1",
-       "value": "1.2504",
+       "symbol": "l1",
+       "value": "1.5002",
        "unit": "m",
        "role": "given",
-       "quote": "1.2504 m"
+       "quote": "1.5002 m"
       },
       {
        "id": "l2",
-       "symbol": "\\ell_2",
-       "value": "1.2510",
+       "symbol": "l2",
+       "value": "1.5008",
        "unit": "m",
        "role": "given",
-       "quote": "1.2510 m"
+       "quote": "1.5008 m"
       },
       {
        "id": "F1",
-       "symbol": "W_1",
-       "value": "9.0",
+       "symbol": "F1",
+       "value": "10",
        "unit": "N",
        "role": "given",
-       "quote": "9.0 N"
+       "quote": "10 N"
       },
       {
        "id": "F2",
-       "symbol": "W_2",
-       "value": "22.5",
+       "symbol": "F2",
+       "value": "40",
        "unit": "N",
        "role": "given",
-       "quote": "22.5 N"
+       "quote": "40 N"
       },
       {
        "id": "Y",
        "symbol": "Y",
        "unit": "Pa",
        "role": "find",
-       "quote": "What Young’s modulus follows from the change between the two trials?"
+       "quote": "Its Young’s modulus"
       }
      ],
      "steps": [
       {
        "find": "Y",
        "equation": "F2-F1=Y*A*(l2-l1)/L",
-       "law": "incremental Hooke law"
+       "law": "Hooke’s law"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "62500000000",
+       "value": "5e10",
        "unit": "Pa"
       },
       {
        "label": "b",
-       "value": "56200000000",
+       "value": "2e11",
        "unit": "Pa"
       },
       {
        "label": "c",
-       "value": "40200000000",
+       "value": "2.5e11",
        "unit": "Pa"
       },
       {
        "label": "d",
-       "value": "93800000000",
+       "value": "1.5e11",
        "unit": "Pa"
       }
      ],
      "answer_for_options": "Y"
     },
     "distractors": {
-     "1": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
-     "2": "The length difference between trials must accompany the load difference; the larger trial’s total extension is a different change.",
-     "3": "Adding the two extensions incorrectly replaces their difference in the incremental test."
+     "1": "This uses the smaller load rather than the increase in load.",
+     "2": "This uses the final load instead of the load increment.",
+     "3": "This adds the loads instead of subtracting them."
     },
     "explanation": [
-     "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$.",
-     "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$.",
-     "The required value is 9.38 × 10¹⁰ Pa."
+     "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$.",
+     "$Y=(W_2-W_1)L/[A(l_2-l_1)]$.",
+     "Young’s modulus is 1.50 × 10¹¹ Pa."
     ],
     "solution": {
-     "title": "Infer modulus from two separate load-length tests",
-     "ask": "Find the Young’s modulus.",
-     "plan": "Subtract the two load–length equations so the natural-length offset cancels.",
+     "title": "Young’s modulus from two load readings",
+     "ask": "Find Young’s modulus.",
+     "plan": "Use the increase in load and the corresponding increase in length.",
      "steps": [
       {
-       "title": "Take corresponding differences",
+       "title": "Subtract the two load relations",
        "lines": [
-        "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$."
+        "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$."
        ]
       },
       {
-       "title": "Infer the material modulus",
+       "title": "Calculate the modulus",
        "lines": [
-        "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$."
-       ]
-      },
-      {
-       "title": "Evaluate in consistent units",
-       "lines": [
-        "The required value is 9.38 × 10¹⁰ Pa."
+        "$Y=(W_2-W_1)L/[A(l_2-l_1)]$.",
+        "Young’s modulus is 1.50 × 10¹¹ Pa."
        ]
       }
      ],
-     "mistake": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
-     "remember": "Use matching load and length differences from separate trials."
+     "mistake": "The change in length must be paired with the change in load.",
+     "remember": "Subtracting the two Hooke’s law equations removes the common length offset."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "Y": {
-      "value": 93750000000.0,
+      "value": 150000000000.0,
       "unit": "Pa",
-      "tex": "9.38\\times10^{10}",
+      "tex": "1.5\\times10^{11}",
       "part": null,
       "symbol": "Y"
      }
@@ -347,7 +342,7 @@
      {
       "code": "LAW_NEW",
       "where": "steps[0] (Y)",
-      "message": "'incremental Hooke law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'Hooke’s law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
@@ -359,7 +354,7 @@
    "tag": "B1.3-s2",
    "item": {
     "variant": "B1.3",
-    "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+    "question": "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is 0.01 mm. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is",
     "nature": "numerical",
     "difficulty": 4,
     "chunk_ids": [
@@ -367,103 +362,127 @@
     ],
     "figure": null,
     "options": [
-     "0.036",
-     "0.0286",
+     "0.066",
+     "0.046",
      "0.026",
-     "0.03"
+     "0.062"
     ],
     "answer": 1,
     "plan": {
      "schema": "wsp-1",
      "id": "B1.3",
      "subject": "physics",
-     "question": "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?",
+     "question": "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is 0.01 mm. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "r1",
-       "symbol": "r_1",
-       "value": "1.120",
+       "id": "m",
+       "symbol": "m",
+       "value": "2.000",
+       "unit": "kg",
+       "role": "given",
+       "quote": "(2.000 ± 0.030) kg"
+      },
+      {
+       "id": "dm",
+       "symbol": "dm",
+       "value": "0.030",
+       "unit": "kg",
+       "role": "given",
+       "quote": "(2.000 ± 0.030) kg"
+      },
+      {
+       "id": "L",
+       "symbol": "L",
+       "value": "1.000",
+       "unit": "m",
+       "role": "given",
+       "quote": "(1.000 ± 0.003) m"
+      },
+      {
+       "id": "dL",
+       "symbol": "dL",
+       "value": "0.003",
+       "unit": "m",
+       "role": "given",
+       "quote": "(1.000 ± 0.003) m"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "value": "0.500",
        "unit": "mm",
        "role": "given",
-       "quote": "1.120 mm"
+       "quote": "(0.500 ± 0.002) mm"
       },
       {
-       "id": "r2",
-       "symbol": "r_2",
-       "value": "1.920",
+       "id": "dd",
+       "symbol": "dd",
+       "value": "0.002",
        "unit": "mm",
        "role": "given",
-       "quote": "1.920 mm"
+       "quote": "(0.500 ± 0.002) mm"
       },
       {
-       "id": "dr",
-       "symbol": "\\delta r",
-       "value": "0.0040",
+       "id": "n1",
+       "symbol": "n1",
+       "value": "10",
+       "unit": "",
+       "role": "given",
+       "quote": "from 10 to 60"
+      },
+      {
+       "id": "n2",
+       "symbol": "n2",
+       "value": "60",
+       "unit": "",
+       "role": "given",
+       "quote": "from 10 to 60"
+      },
+      {
+       "id": "lc",
+       "symbol": "lc",
+       "value": "0.01",
        "unit": "mm",
        "role": "given",
-       "quote": "0.0040 mm"
+       "quote": "0.01 mm"
       },
       {
-       "id": "aF",
-       "symbol": "\\delta F/F",
-       "value": "0.015",
-       "unit": "",
-       "role": "given",
-       "quote": "0.015"
-      },
-      {
-       "id": "aL",
-       "symbol": "\\delta L/L",
-       "value": "0.0030",
-       "unit": "",
-       "role": "given",
-       "quote": "0.0030"
-      },
-      {
-       "id": "ad",
-       "symbol": "\\delta d/d",
-       "value": "0.0040",
-       "unit": "",
-       "role": "given",
-       "quote": "0.0040"
-      },
-      {
-       "id": "ax",
-       "symbol": "\\delta x/x",
-       "unit": "",
+       "id": "ext",
+       "symbol": "x",
+       "unit": "mm",
        "role": "intermediate"
       },
       {
        "id": "aY",
-       "symbol": "\\delta Y/Y",
+       "symbol": "aY",
        "unit": "",
        "role": "find",
-       "quote": "What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?"
+       "quote": "the maximum fractional error in Young’s modulus"
       }
      ],
      "steps": [
       {
-       "find": "ax",
-       "equation": "ax=2*dr/(r2-r1)",
-       "law": "uncertainty in a difference"
+       "find": "ext",
+       "equation": "ext=(n2-n1)*lc",
+       "law": "vernier reading difference"
       },
       {
        "find": "aY",
-       "equation": "aY=aF+aL+2*ad+ax",
-       "law": "worst-case fractional uncertainty"
+       "equation": "aY=dm/m+dL/L+2*dd/d+2*lc/ext",
+       "law": "maximum fractional error"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "0.036",
+       "value": "0.066",
        "unit": ""
       },
       {
        "label": "b",
-       "value": "0.0286",
+       "value": "0.046",
        "unit": ""
       },
       {
@@ -473,72 +492,76 @@
       },
       {
        "label": "d",
-       "value": "0.03",
+       "value": "0.062",
        "unit": ""
       }
      ],
      "answer_for_options": "aY"
     },
     "distractors": {
-     "2": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
-     "3": "Ignoring the two microscope uncertainties leaves out the extension error.",
-     "4": "A squared diameter doubles its fractional contribution; it does not halve it."
+     "2": "This includes the error of only one vernier reading.",
+     "3": "This omits the error in the extension.",
+     "4": "This counts the diameter error once instead of twice."
     },
     "explanation": [
-     "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$.",
-     "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$.",
-     "The required value is 0.036."
+     "$x=(60-10)\\times0.01=0.50$ mm.",
+     "The maximum error in the difference is $2\\times0.01=0.02$ mm.",
+     "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$.",
+     "The contributions are 0.015, 0.003, 0.008 and 0.040.",
+     "The maximum fractional error is 0.066."
     ],
     "solution": {
-     "title": "Young modulus uncertainty from two extension-gauge readings",
-     "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
-     "plan": "Find the uncertainty of the difference of microscope readings, then add the fractional contributions in the modulus formula.",
+     "title": "Young’s modulus error from vernier readings",
+     "ask": "Find the maximum fractional error in Young’s modulus.",
+     "plan": "Find the extension from the change of coinciding division, then add the fractional error contributions.",
      "steps": [
       {
-       "title": "Propagate the measured difference",
+       "title": "Find the extension",
        "lines": [
-        "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$."
+        "$x=(60-10)\\times0.01=0.50$ mm.",
+        "The maximum error in the difference is $2\\times0.01=0.02$ mm."
        ]
       },
       {
-       "title": "Propagate the modulus",
+       "title": "Add the fractional contributions",
        "lines": [
-        "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$."
+        "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$."
        ]
       },
       {
-       "title": "Evaluate in consistent units",
+       "title": "Evaluate",
        "lines": [
-        "The required value is 0.036."
+        "The contributions are 0.015, 0.003, 0.008 and 0.040.",
+        "The maximum fractional error is 0.066."
        ]
       }
      ],
-     "mistake": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
-     "remember": "Offsets cancel in a difference, but independent worst-case absolute errors add."
+     "mistake": "The main-scale reading cancels, but the maximum errors in both readings still contribute.",
+     "remember": "A change in vernier coincidence gives the extension; both reading errors contribute to its maximum error."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "aY": {
-      "value": 0.036,
+      "value": 0.066,
       "unit": "",
-      "tex": "0.036",
+      "tex": "0.066",
       "part": null,
-      "symbol": "\\delta Y/Y"
+      "symbol": "aY"
      }
     },
     "chosen": "a",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (ax)",
-      "message": "'uncertainty in a difference' (ax=2*dr/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (ext)",
+      "message": "'vernier reading difference' (ext=(n2-n1)*lc) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      },
      {
       "code": "LAW_NEW",
       "where": "steps[1] (aY)",
-      "message": "'worst-case fractional uncertainty' (aY=aF+aL+2*ad+ax) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*lc/ext) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },

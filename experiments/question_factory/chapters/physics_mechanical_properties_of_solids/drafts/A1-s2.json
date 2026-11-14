@@ -119,7 +119,7 @@
     },
     {
       "variant": "A1.2",
-      "question": "A moulding pad keeps the imprint of a stamp after the stamp is lifted. A spring in the stamp handle regains its initial shape after release. Which observation identifies plastic deformation?",
+      "question": "A solid regains its original dimensions after the deforming force is removed, although its strain was not proportional to the applied stress. The deformation is",
       "nature": "concept",
       "difficulty": 1,
       "chunk_ids": [
@@ -127,42 +127,170 @@
       ],
       "figure": null,
       "options": [
-        "The recovery of the handle spring",
-        "The retained imprint in the pad",
-        "The fact that a force was needed to press the stamp",
-        "The downward motion of the stamp before contact"
+        "plastic, since Hooke’s law is not obeyed",
+        "elastic, since the original dimensions are recovered",
+        "plastic, since the strain was non-zero under load",
+        "elastic only if the strain was proportional to stress"
       ],
       "answer": 2,
       "plan": null,
       "distractors": {
-        "1": "Returning to the original shape identifies elastic recovery.",
-        "3": "Both elastic and plastic deformation require a deforming force.",
-        "4": "Motion before contact does not describe deformation of either body."
+        "1": "Failure of proportionality does not imply permanent deformation.",
+        "3": "A non-zero strain under load occurs in elastic as well as plastic deformation.",
+        "4": "Proportionality is required for Hooke’s law, whereas elasticity requires recovery."
       },
       "explanation": [
-        "The pad remains deformed, whereas the handle spring recovers.",
-        "The retained imprint in the pad is plastic deformation."
+        "The solid recovers its original dimensions completely after unloading.",
+        "Proportionality of stress and strain is a separate condition. The deformation is elastic."
       ],
       "solution": {
-        "title": "Elastic recovery versus permanent deformation",
-        "ask": "Choose the correct description.",
-        "plan": "Look for a change in shape that remains after the force is removed.",
+        "title": "Elastic recovery without proportionality",
+        "ask": "Identify the correct response.",
+        "plan": "Complete recovery, rather than proportionality of stress and strain, defines elastic deformation.",
         "steps": [
           {
-            "title": "Inspect the unloaded objects",
+            "title": "Test for elasticity",
             "lines": [
-              "The pad remains deformed, whereas the handle spring recovers."
+              "The solid recovers its original dimensions completely after unloading."
             ]
           },
           {
-            "title": "Identify the response",
+            "title": "Distinguish Hooke’s law",
             "lines": [
-              "The retained imprint in the pad is plastic deformation."
+              "Proportionality of stress and strain is a separate condition. The deformation is elastic."
             ]
           }
         ],
-        "mistake": "Returning to the original shape identifies elastic recovery.",
-        "remember": "A permanent change after unloading identifies plastic deformation."
+        "mistake": "Failure of proportionality does not imply permanent deformation.",
+        "remember": "Complete recovery, rather than proportionality of stress and strain, defines elastic deformation."
+      }
+    },
+    {
+      "variant": "A1.3",
+      "question": "A tensile force of 800 N acts along a bar of cross-sectional area 2.0 cm². A plane section through the bar makes an angle of 60° with its axis. The normal stress on this section is",
+      "options": [
+        "4.00 × 10⁶ Pa",
+        "1.00 × 10⁶ Pa",
+        "3.00 × 10⁶ Pa",
+        "5.33 × 10⁶ Pa"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": {
+        "fig": "oblique_section",
+        "params": {
+          "F": 800,
+          "A_cm2": 2,
+          "theta": 30,
+          "components": false
+        }
+      },
+      "explanation": [
+        "For plane-axis angle α, the normal force is $F\\sin\\alpha$ and the area is $A/\\sin\\alpha$.",
+        "$\\sigma_n=(F/A)\\sin^2\\alpha$.",
+        "The normal stress is 3.00 × 10⁶ Pa."
+      ],
+      "distractors": {
+        "1": "This ignores the inclination of the section.",
+        "2": "The stated angle is between the plane and the axis, rather than between its normal and the axis.",
+        "4": "The inclined area is larger, so dividing by the angular factor reverses its effect."
+      },
+      "chunk_ids": [
+        "b32a7b22-1e9e-4033-b237-799da286b04c"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A1.3-s2",
+        "subject": "physics",
+        "question": "A tensile force of 800 N acts along a bar of cross-sectional area 2.0 cm². A plane section through the bar makes an angle of 60° with its axis. The normal stress on this section is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "800",
+            "unit": "N",
+            "role": "given",
+            "quote": "800 N"
+          },
+          {
+            "id": "A",
+            "symbol": "A",
+            "value": "2.0",
+            "unit": "cm^2",
+            "role": "given",
+            "quote": "2.0 cm²"
+          },
+          {
+            "id": "alpha",
+            "symbol": "alpha",
+            "value": "60",
+            "unit": "°",
+            "role": "given",
+            "quote": "60°"
+          },
+          {
+            "id": "s",
+            "symbol": "s",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "The normal stress on this section"
+          }
+        ],
+        "steps": [
+          {
+            "find": "s",
+            "equation": "s=F*sin(alpha)^2/A",
+            "law": "normal stress on an inclined section"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "4e6",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "1e6",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "3e6",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "5.33e6",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "s"
+      },
+      "solution": {
+        "title": "Normal stress when the section angle is given",
+        "ask": "Find the normal stress on the inclined section.",
+        "plan": "Use the component normal to the plane and its increased area.",
+        "steps": [
+          {
+            "title": "Resolve and project",
+            "lines": [
+              "For plane-axis angle α, the normal force is $F\\sin\\alpha$ and the area is $A/\\sin\\alpha$."
+            ]
+          },
+          {
+            "title": "Divide force by area",
+            "lines": [
+              "$\\sigma_n=(F/A)\\sin^2\\alpha$.",
+              "The normal stress is 3.00 × 10⁶ Pa."
+            ]
+          }
+        ],
+        "mistake": "Distinguish the plane-axis angle from the normal-axis angle.",
+        "remember": "Both normal force and inclined area supply an angular factor."
       }
     }
   ]
