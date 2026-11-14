@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-135 generated questions judged side by side with real ones of the same kind (Gemini).
+162 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.41; 3: 92, 4: 31, 5: 12
-- difficulty against the real ones: similar 82, harder 35, easier 18
-- exam fit: NEET 84, JEE Main 39, school only 8, JEE Advanced 4
+- realism (1-5): average 3.39; 1: 1, 2: 4, 3: 103, 4: 39, 5: 15
+- difficulty against the real ones: similar 93, harder 50, easier 19
+- exam fit: NEET 92, JEE Main 50, school only 11, JEE Advanced 6, none 3
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,12 +14,13 @@
 
 ## Most common tells
 
-- states many assumptions real papers leave implicit (17)
-- states assumptions real papers leave implicit (9)
+- states many assumptions real papers leave implicit (18)
+- states assumptions real papers leave implicit (10)
 - unusually long stem (5)
 - options not in exam style (3)
 - options to three decimal places (2)
 - states assumptions real papers leave implicit ('in the linear range') (2)
+- states isotropy explicitly where real papers leave it implicit (2)
 - uses textbook/engineering terminology ('opposite axial pulls') rather than standard exam phrasing (1)
 - explicitly states 'is at rest' which exam questions typically leave implicit (1)
 - uses p, q, r, s and 1, 2, 3, 4 instead of standard nta 'list-i' (a-d) and 'list-ii' (i-iv) labels (1)
@@ -28,10 +29,14 @@
 - gratuitous qualifier ('under a small tensile load') where load is neither given nor used (1)
 - reads like an introductory textbook worked example rather than an exam item (1)
 - preamble over-specifies physical conditions ('for small deformations of a uniform material at fixed temperature') that exam papers take as given (1)
-- uses roman numerals (i, ii, iii) instead of standard neet/jee statement labels (a, b, c or statement i/ii) (1)
 
 ## Lowest realism
 
+- D8.4-s2 (1, harder, none): Belongs to an undergraduate strength of materials course rather than NEET/JEE, which never test torsional shear stress or polar section modulus.
+- D6.4-s2 (2, harder, JEE Main): An artificial algebraic manipulation question targeting an intermediate factor rather than a genuine physical relation.
+- A4.2-s2 (2, harder, none): The question relies on the engineering distinction between hardness and stiffness, which is outside the NEET/JEE syllabus, and fills the remaining options with redundant variations.
+- C5.2-s2 (2, harder, school only): Instead of testing elastic fatigue directly like real exams do, it invents an artificial scale-recalibration scenario with an absurd distractor.
+- D4.3-s2 (2, harder, none): It introduces signed strain conventions and continuum mechanics terminology from university-level elasticity that are completely foreign to NEET and JEE.
 - A2.2 (3, easier, school only): A trivial single-step division of extension by length that belongs in a Class 11 introductory textbook exercise rather than NEET or JEE.
 - C1.2 (3, similar, NEET): The concept directly mirrors standard NCERT stress–strain comparison questions, but the stem relies on engineering textbook terminology and spells out curve conventions that real exam papers leave implicit.
 - C2.1 (3, easier, school only): This is a basic school-level diagram labeling drill with unnatural phrasing like 'lettered landmarks' and arrow-chained options that would never appear in NEET or JEE.
@@ -39,11 +44,6 @@
 - C3.2 (3, harder, JEE Main): A strong conceptual question probing the difference between elasticity and linearity in elastomers, though phrased like a physics education concept inventory with informal wording like 'stretched substantially'.
 - D1.1 (3, similar, JEE Main): A standard shear modulus problem on a rectangular slab whose stem is overly pedantic about force distribution and elastic assumptions.
 - D2.1 (3, similar, NEET): A straightforward bulk modulus calculation that reads like a textbook drill due to generic phrasing and an explicit small-compression disclaimer.
-- B4.1 (3, similar, NEET): A standard thermal stress calculation burdened with textbook disclaimers about buckling, rigid supports, and linear elasticity that real exams leave implicit.
-- B4.2 (3, harder, JEE Main): A classic composite-rod thermal stress problem suitable for JEE Main, but weighed down by defensive disclaimers about buckling and joint movement.
-- B5.1 (3, harder, JEE Main): A solid inter-topical question linking circular motion to wire extension, but with academic phrasing ('to first order') alien to Indian competitive exams.
-- B5.2 (3, harder, JEE Main): A realistic JEE Main numerical combining load and self-weight elongation, though cluttered with explicit disclaimers about lateral strain.
-- C1.1 (3, easier, NEET): A basic Young's modulus calculation that fits NEET, though it redundantly spells out the graph coordinates in the stem.
 
 ## Why generated questions were spotted (blind test)
 
