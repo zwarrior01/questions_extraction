@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Clausius inequality",
+  "title": "Heat transfers in reversible and irreversible engines",
   "chip": "Physics · Thermodynamics · Second Law Of Thermodynamics",
   "subject": "Physics",
   "chapter": "Thermodynamics",
@@ -12,51 +12,53 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For a cyclic device, let I=∮δQ/T_res, with heat into the device positive. The Clausius inequality is I≤0. Which combination correctly identifies reversible and irreversible cycles?"
+   "A reversible and an irreversible heat engine operate between the same reservoirs and deliver equal work per cycle. Compared with the reversible engine, the irreversible engine absorbs and rejects, respectively:"
   ],
   "options": [
    {
-    "text": "I=0 reversible; I>0 irreversible",
-    "why_wrong": "Positive I is excluded, not an allowed irreversible case."
+    "text": "less heat and less heat",
+    "why_wrong": "For the same work, absorbing less heat would give the irreversible engine a higher efficiency than the reversible engine."
    },
    {
-    "text": "I>0 reversible; I<0 irreversible",
-    "why_wrong": "A positive cyclic integral violates the supplied inequality."
+    "text": "more heat and more heat"
    },
    {
-    "text": "I<0 reversible; I=0 irreversible",
-    "why_wrong": "Equality corresponds to zero entropy production, hence reversibility."
+    "text": "the same heat and the same heat",
+    "why_wrong": "Equal heat input and equal work would imply equal efficiencies, contrary to the strict efficiency bound for an irreversible engine."
    },
    {
-    "text": "I=0 reversible; I<0 irreversible"
+    "text": "more heat and less heat",
+    "why_wrong": "At fixed work output, an increase in absorbed heat must be accompanied by an equal increase in rejected heat."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
- "ask": "Identify the entropy-integral conditions for the two types of cycle.",
+ "ask": "Compare the absorbed and rejected heats when the two engines deliver equal work.",
  "steps": [
   {
-   "title": "Physical relation",
+   "title": "Compare efficiencies",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Entropy production of the device plus its reservoirs is −I for a complete device cycle.",
-       "It is zero for reversible operation and positive for irreversible operation."
+       "For the same reservoirs, $\\eta_{\\mathrm{irr}}<\\eta_{\\mathrm{rev}}$.",
+       "With equal W and $Q_{\\mathrm{in}}=W/\\eta$, $Q_{\\mathrm{in,irr}}>Q_{\\mathrm{in,rev}}$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Compare rejected heats",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "I=0 reversible; I<0 irreversible"
+       "The working substance returns to its initial state, so $Q_{\\mathrm{out}}=Q_{\\mathrm{in}}-W$.",
+       "The work outputs are equal, so the larger heat input also gives a larger rejected heat.",
+       "The irreversible engine absorbs more heat and rejects more heat."
       ]
      }
     }
@@ -64,15 +66,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Entropy production of the device plus its reservoirs is −I for a complete device cycle.",
- "mistake": "Equality corresponds to zero entropy production, hence reversibility.",
- "remember": "Entropy production of the device plus its reservoirs is −I for a complete device cycle.",
+ "plan": "Use the reversible efficiency bound to compare heat inputs, then apply energy conservation over a cycle.",
+ "mistake": "Equal work output does not imply equal heat input when the efficiencies differ.",
+ "remember": "At fixed work output, a less efficient engine needs more heat input and rejects more heat.",
  "source": {
   "factory_id": "physics_thermodynamics-G3.3",
   "variant": "G3.3",
