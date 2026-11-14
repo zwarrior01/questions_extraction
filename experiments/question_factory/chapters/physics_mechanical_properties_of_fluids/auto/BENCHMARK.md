@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-161 generated questions judged side by side with real ones of the same kind (Gemini).
+224 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.35; 2: 2, 3: 109, 4: 41, 5: 9
-- difficulty against the real ones: similar 90, easier 42, harder 29
-- exam fit: NEET 104, JEE Main 33, school only 15, JEE Advanced 8, none 1
+- realism (1-5): average 3.45; 2: 5, 3: 137, 4: 59, 5: 23
+- difficulty against the real ones: similar 123, easier 55, harder 46
+- exam fit: NEET 144, JEE Main 50, school only 17, JEE Advanced 12, none 1
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,9 +14,9 @@
 
 ## Most common tells
 
-- states many assumptions real papers leave implicit (25)
-- options not in exam style (7)
-- unusually long stem (6)
+- states many assumptions real papers leave implicit (26)
+- options not in exam style (10)
+- unusually long stem (7)
 - imperative phrasing ('find the...') typical of textbook exercises (2)
 - unusual terminology ('simple bernoulli equation') (1)
 - states pedantic conditions real papers leave implicit ('with no leaks') (1)
@@ -34,6 +34,9 @@
 
 - F3.3 (2, harder, JEE Advanced): An over-engineered and physically implausible problem coupling capillary action with Boyle's law, leading to an awkward surd answer characteristic of coaching puzzles.
 - A1.3-s2 (2, easier, school only): A trivial calculation of pressure under stool legs that tests elementary solid mechanics rather than fluid mechanics and belongs strictly in a school exam.
+- A1.5-s2 (2, harder, JEE Main): Testing dimensional ratios fits JEE Main well, but reusing 'S' as both a variable and a row label alongside an inconsistent mix of expressions makes it poorly constructed.
+- A6.8-s2 (2, easier, school only): An overly simplistic question with an absurdly false Reason that belongs in a school-level quiz rather than NEET or JEE.
+- A8.2-s2 (2, harder, school only): Convoluted phrasing that focuses on intermediate theoretical quantities rather than the observable liquid level, making it read like a classroom worksheet.
 - B2.3 (3, harder, NEET): Tests standard continuity and Bernoulli concepts, but uses foreign textbook phrasing such as 'simple Bernoulli equation' and 'with no leaks'.
 - B3.2 (3, easier, school only): Reads like a textbook explanatory note rather than a genuine competitive exam question, as the reason is merely an algebraic truism.
 - C1.1 (3, easier, NEET): A basic Torricelli plug-in problem whose stem needlessly enumerates engineering fluid mechanics assumptions that Indian exam papers always leave implicit.
@@ -41,9 +44,6 @@
 - B1.1 (3, similar, NEET): A standard Pascal's law calculation suitable for NEET, though it explicitly states assumptions about friction, piston weights, and equal heights that real exams leave implicit.
 - B1.3 (3, harder, JEE Main): A solid JEE Main multi-step problem coupling Pascal's principle with hydrostatic head, though real exams would not explicitly state that atmospheric pressure is identical on both pistons.
 - A2.3 (3, easier, school only): A basic two-layer hydrostatic pressure calculation that reads like a Class 11 school worksheet problem rather than a competitive entrance exam question.
-- A3.1 (3, similar, NEET): The underlying barometer comparison is standard NEET syllabus material, but explicitly specifying negligible vapour pressure and constant gravity is a textbook tell.
-- A3.2 (3, easier, NEET): The question uses laboratory worksheet phrasing like 'test liquid' and artificially levels the mercury interfaces, which trivializes an otherwise standard U-tube manometer problem.
-- A3.3 (3, harder, JEE Main): The two-stage liquid addition, explicit statement of standard assumptions, and expressing mercury separation in fractional meters make it read like an extended textbook problem.
 
 ## Why generated questions were spotted (blind test)
 
