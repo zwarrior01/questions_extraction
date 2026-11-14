@@ -1,12 +1,12 @@
 # Coverage of real exam questions
 
-331 reference questions; 310 classified: 185 exact, 121 partial, 4 not covered by any variant.
+331 reference questions; 331 classified: 197 exact, 130 partial, 4 not covered by any variant.
 
 ## Per variant (references served: exact / partial)
 
 | variant | name | exact | partial |
 |---|---|---|---|
-| A1.1 | Balanced end pulls: internal stress, not the net external force | 3 | 2 |
+| A1.1 | Balanced end pulls: internal stress, not the net external force | 3 | 3 |
 | A1.2 | Elastic recovery versus permanent deformation | 2 | 2 |
 | A1.3 | Normal stress on an inclined section | 1 | 0 |
 | A2.1 | Match normal, tangential and hydraulic loading to strains | 1 | 0 |
@@ -17,19 +17,19 @@
 | A4.1 | Material factors versus specimen geometry | 4 | 0 |
 | A4.2 | Effect of impurities on elastic modulus | 1 | 0 |
 | A4.3 | Temperature and molecular potential curvature | 1 | 0 |
-| B1.1 | Extension from tensile force, length, area and modulus | 6 | 10 |
-| B1.2 | Infer modulus from two separate load-length tests | 7 | 2 |
+| B1.1 | Extension from tensile force, length, area and modulus | 6 | 13 |
+| B1.2 | Infer modulus from two separate load-length tests | 10 | 2 |
 | B1.3 | Young modulus uncertainty from two extension-gauge readings | 0 | 0 |
-| B2.1 | Extension ratio with force, length and diameter changed | 16 | 6 |
+| B2.1 | Extension ratio with force, length and diameter changed | 17 | 8 |
 | B2.2 | Equal material volume: force ratio for equal extension | 3 | 3 |
-| B2.3 | Infer modulus ratio for unequal wires with equal extension | 1 | 4 |
-| B3.1 | Two end-to-end wires under a common tensile load: total extension | 5 | 1 |
+| B2.3 | Infer modulus ratio for unequal wires with equal extension | 2 | 4 |
+| B3.1 | Two end-to-end wires under a common tensile load: total extension | 6 | 2 |
 | B3.2 | Intermediate and bottom loads give unequal segment tensions | 3 | 1 |
 | B3.3 | Three symmetric supporting wires: diameter ratio for equal tension | 1 | 1 |
-| B4.1 | Heated straight rod with expansion prevented: compressive force | 7 | 2 |
+| B4.1 | Heated straight rod with expansion prevented: compressive force | 10 | 2 |
 | B4.2 | Two heated series rods between walls: common force from zero total extension | 0 | 0 |
 | B5.1 | Wire at bottom of vertical circle: use weight plus centripetal force | 0 | 0 |
-| B5.2 | Uniform massive hanging wire plus bottom load: integrate varying tension | 2 | 14 |
+| B5.2 | Uniform massive hanging wire plus bottom load: integrate varying tension | 3 | 14 |
 | B5.3 | Midpoint load and sagging-cord tension | 2 | 3 |
 | C1.1 | Young modulus from a calibrated stress-strain graph | 2 | 1 |
 | C1.2 | Rank stiffness and strength separately from two curves | 1 | 1 |
@@ -71,17 +71,17 @@
 | D8.3 | Surface shear strain in a twisted wire | 1 | 0 |
 | D8.4 | Hollow versus solid torsional strength | 1 | 1 |
 | D8.5 | Junction twist between two fixed-ended rods | 0 | 1 |
-| E1.1 | Stored energy from final load and extension | 12 | 10 |
-| E1.2 | Energy added between two nonzero extensions | 1 | 1 |
+| E1.1 | Stored energy from final load and extension | 12 | 11 |
+| E1.2 | Energy added between two nonzero extensions | 2 | 1 |
 | E1.3 | Elastic energy stored in torsion | 1 | 0 |
 | E2.1 | Energy density from strain and modulus | 7 | 7 |
 | E2.2 | Energy-density ratio under equal forces with unequal diameters | 0 | 0 |
 | E3.1 | Release of stretched wire launches a small slider | 1 | 0 |
 | E3.2 | Falling mass caught by elastic string: maximum extension | 0 | 0 |
 | E3.3 | Heating after a stretched wire snaps | 0 | 2 |
-| F1.1 | Minimum cable area with a stated factor of safety | 1 | 3 |
+| F1.1 | Minimum cable area with a stated factor of safety | 1 | 4 |
 | F1.2 | Breaking load after cutting a uniform wire into shorter lengths | 2 | 4 |
-| F1.3 | Compression strain in identical hollow supporting columns | 1 | 0 |
+| F1.3 | Compression strain in identical hollow supporting columns | 2 | 0 |
 | F2.1 | Beam sag ratio after changing span, breadth and depth | 0 | 5 |
 | F2.2 | I-section and column end distribution in engineering design | 2 | 0 |
 | F2.3 | Why steel is used in bridges: assertion and reason | 1 | 0 |
@@ -218,3 +218,12 @@
 - B2.3: Ratio of weights to produce equal elongation in parallel steel and brass wires (pyq_neet_pyq)
 - B2.2: Functional relation between extension and length for wire of fixed volume (pyq_neet_pyq)
 - D2.1: Fractional decrease in radius from bulk modulus and applied hydrostatic pressure (pyq_neet_pyq)
+- B3.1: Equivalent Young modulus for two parallel connected elastic wires (aakash)
+- E1.1: Ratio of elastic work done stretching wires of different dimensions (pyq_jee_main_pyq)
+- B1.1: Spring constant of a stretched elastic wire from its dimensions and modulus (pyq_jee_main_pyq)
+- B2.1: Ratio of force constants of two wires of different dimensions (pyq_jee_main_pyq)
+- B2.1: Comparison of wire parameters from elongations under equal force (pyq_jee_main_pyq)
+- F1.1: Maximum suspended load based on breaking stress of two wires (pyq_jee_main_pyq)
+- B1.1: Wire extension from tension found via transverse wave speed (pyq_jee_main_pyq)
+- B1.1: Extension of experimental wire when reference wire is also loaded (pyq_jee_main_pyq)
+- A1.1: Tensile stress developed in hanging vertical wire under load (pyq_jee_main_pyq)
