@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-57 generated questions judged side by side with real ones of the same kind (Gemini).
+76 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.26; 1: 1, 2: 8, 3: 29, 4: 13, 5: 6
-- difficulty against the real ones: similar 31, easier 21, harder 5
-- exam fit: NEET 32, school only 12, JEE Main 11, none 1, JEE Advanced 1
+- realism (1-5): average 3.29; 1: 1, 2: 8, 3: 43, 4: 16, 5: 8
+- difficulty against the real ones: similar 43, easier 27, harder 6
+- exam fit: NEET 47, school only 13, JEE Main 13, JEE Advanced 2, none 1
 
 ## Blind test (real and generated mixed, unlabelled)
 
