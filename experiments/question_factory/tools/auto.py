@@ -810,6 +810,7 @@ def run(slug, max_rounds=3, sets=None):
                 passed, out = ch.recheck()
                 ch.finalize()
                 res = f"set {k}, writing session {tries[str(k)]}: " + ("written and checked" if set_written(ch, k) else "not complete yet")
+                st["fix_rounds"] = 0          # the new set's questions get their own fix rounds
             elif step == "blind":
                 st["blind_streak"] = st.get("blind_streak", 0) + 1
                 if st["blind_streak"] > 3:
@@ -903,6 +904,7 @@ def run(slug, max_rounds=3, sets=None):
                     if os.path.exists(p):
                         os.remove(p)
                 res = f"map extended for {len(info)} uncovered real questions ({len(kinds)} kinds)"
+                st["fix_rounds"] = 0          # the new variants' questions get their own fix rounds
             elif step == "fix-realism":
                 st["realism_rounds"] = st.get("realism_rounds", 0) + 1
                 st["realism_sets"] = sorted(set(st.get("realism_sets", [])) | {set_of(r["id"]) for r in info})
