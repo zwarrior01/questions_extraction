@@ -173,3 +173,9 @@ The remaining 22 levels (104 variants) still need set 2 drafts and passing check
 - Rewrote A2.5-s2 using PROFILE.md and the supplied histone PYQ as style references. All four options now pair archaebacteria, and the stem requires core-histone homologues in both members. Updated the key, distractor reasons and solution; preserved variant, concept skill and difficulty 2.
 - Checked the Sulfolobus and Thermoplasma distractors against primary research: [archaeal chromatin protein distribution](https://www.nature.com/articles/s41564-022-01245-2) and [Thermoplasma HTa as a HU-family histone analog](https://pubmed.ncbi.nlm.nih.gov/31710291/). No dispute needed.
 - Validation: `./qf.sh check level diversity_in_the_living_world_2_biological_classification A2 --set 2` passes 6/6; finalize reports 140 items, 0 fail after shuffling. Nothing remains for this fix; no new factory issues or uncertainties. No git, blind pack, render or export commands were run.
+
+### Set 2 continuation — 2026-11-14
+
+- Read the benchmark and used concise examination phrasing, standard terminology and plausible alternatives. E3 and E4 pass in full; E2 has two passing items and one blocked match item. The map and set 1 drafts were not edited.
+- Decision: retain the required numbered matching lists in E2.2 rather than altering the question to evade the similarity check. The check reports “uses the same numbers as an earlier set's question” for the list labels 1–4, even though these are labels rather than numerical data. This is a blocking factory issue for that item.
+- Set 2 remains incomplete: 7 of 27 levels pass; E2 needs its match check resolved and the other 19 levels still need drafts and checks. Figures reports 0 waiting. Finalize reports 147 items and 0 fail after shuffling, covering only accepted drafts, not the complete requested set. No git, blind pack, render or export was run.
