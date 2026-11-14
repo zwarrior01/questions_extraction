@@ -41,9 +41,19 @@ CODEX_MODEL = os.environ.get("QF_CODEX_MODEL", "gpt-6.1-sol")
 CODEX_EFFORT = os.environ.get("QF_CODEX_EFFORT", "high")
 # who does what: the strongest settings write; fixes are targeted edits; the blind solver is a different model, so its
 # check is independent of the writer's habits
-ROLES = {"make": (CODEX_MODEL, CODEX_EFFORT), "more": (CODEX_MODEL, CODEX_EFFORT),
-         "fix": (os.environ.get("QF_FIX_MODEL", CODEX_MODEL), os.environ.get("QF_FIX_EFFORT", "medium")),
-         "blind": (os.environ.get("QF_BLIND_MODEL", "gpt-6.1-terra"), os.environ.get("QF_BLIND_EFFORT", "medium"))}
+def _role(name, model, effort):
+    e = name.upper().replace("-", "_")
+    return os.environ.get(f"QF_{e}_MODEL", model), os.environ.get(f"QF_{e}_EFFORT", effort)
+
+
+# model and effort per kind of work (override any with QF_<ROLE>_MODEL / QF_<ROLE>_EFFORT). The writing sessions use
+# 85-90 % of Codex's tokens, so effort goes where judgement is needed and is cut where the work follows a fixed plan.
+ROLES = {"make": _role("make", CODEX_MODEL, CODEX_EFFORT),          # designs the pattern map and writes set 1
+         "make-extend": _role("extend", CODEX_MODEL, "high"),       # designs new variants for uncovered exam questions
+         "more": _role("more", CODEX_MODEL, "medium"),              # a new set on a finished map, with the benchmark lessons
+         "fix": _role("fix", CODEX_MODEL, "medium"),                # corrects what Gemini's review flagged
+         "fix-realism": _role("fix_realism", CODEX_MODEL, "high"),  # rewrites low-realism questions in exam style (few)
+         "blind": _role("blind", "gpt-6.1-terra", "medium")}        # solves the questions blind, a check
 GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")
 GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-medium")   # repetitive sorting work
 PARALLEL = int(os.environ.get("QF_PARALLEL", "4"))                                # Gemini calls at once
@@ -222,7 +232,7 @@ def gate(tool):
 # ---------------------------------------------------------------- the agents
 def codex(prompt, cwd, tag, logdir, hours):
     gate("codex")
-    model, effort = ROLES.get(tag.split("-")[0], (CODEX_MODEL, CODEX_EFFORT))
+    model, effort = ROLES.get(tag) or ROLES.get(tag.split("-")[0], (CODEX_MODEL, CODEX_EFFORT))
     stamp = dt.datetime.now().strftime("%m%d-%H%M")
     events, last = f"{logdir}/{stamp}-{tag}.jsonl", f"{logdir}/{stamp}-{tag}.last.md"
     cmd = ["codex", "exec", "--skip-git-repo-check", "-C", cwd, "-s", "workspace-write",
@@ -583,13 +593,13 @@ def step_review(ch, todo, logdir):
     return f"Gemini reviewed {len(got)} of {len(todo)}: {n['ok']} ok, {n['fix']} fix, {n['drop']} drop"
 
 
-def step_fix(ch, items, why, logdir):
+def step_fix(ch, items, why, logdir, tag="fix"):
     where = {tg(b): (b["level"], b.get("set", 1), b["variant"]) for b in ch.bank()}
     def line(t, fb):
         L, k, v = where.get(t, (t.rsplit(".", 1)[0], 1, t))
         f, chk = (f"{L}.json", "") if k == 1 else (f"{L}-s{k}.json", f" --set {k}")
         return f"- {t} (drafts/{f}, variant {v}; check with `./qf.sh check level {ch.slug} {L}{chk}`): {fb}"
-    codex(FIX.format(slug=ch.slug, why=why, items="\n".join(line(t, fb) for t, fb in items)), ch.wt, "fix", logdir, hours=4)
+    codex(FIX.format(slug=ch.slug, why=why, items="\n".join(line(t, fb) for t, fb in items)), ch.wt, tag, logdir, hours=4)
 
 
 MORE = """You are adding set {k} to the chapter `{slug}` of the question factory, unattended: never stop to ask; decide, and
@@ -822,7 +832,7 @@ def run(slug, max_rounds=3, sets=None):
                 items = [(r["id"], "[realism] A NEET/JEE paper setter compared this with real exam questions of its kind and rated it "
                           f"{r['realism']}/5: {r['note']} Tells: {'; '.join(r.get('tells', []))}. Rewrite it in real exam style "
                           "(see refs/PROFILE.md and the real questions in refs/), keeping its variant, skill and difficulty.") for r in info]
-                step_fix(ch, items, "they read unlike real exam questions", logdir)
+                step_fix(ch, items, "they read unlike real exam questions", logdir, tag="fix-realism")
                 keep_to_own_area(wt, slug, logdir)
                 ch.recheck()
                 ch.finalize()
