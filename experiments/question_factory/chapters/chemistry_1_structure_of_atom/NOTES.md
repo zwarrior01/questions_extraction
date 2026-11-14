@@ -96,3 +96,8 @@ No authoring blocker remains. Independent blind solving is still required in its
 - No new factory issue identified. Independent blind solving remains a separate later stage. No git, blind pack, render or export was run.
 
 - Reviewed blind disagreements B2.1-s2 and E3.1-s2; both keys follow the stated series and energy-order rules, so recorded disputes. No question edits were needed.
+
+## Reviewer fix — E5.1-s2 (2026-11-14)
+
+- Clarified the ion-by-ion d-electron counts in the explanation and worked solution; Mn²⁺ remains the ion with the most unpaired electrons.
+- The E5 set 2 check passes (3/3), and finalization reports 152 items with 0 failures. No remaining issue or new factory issue.
