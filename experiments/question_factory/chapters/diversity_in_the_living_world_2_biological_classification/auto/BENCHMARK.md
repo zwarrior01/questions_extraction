@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-122 generated questions judged side by side with real ones of the same kind (Gemini).
+140 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.64; 2: 1, 3: 67, 4: 29, 5: 25
-- difficulty against the real ones: similar 68, easier 40, harder 14
-- exam fit: NEET 116, school only 6
+- realism (1-5): average 3.66; 2: 2, 3: 75, 4: 31, 5: 32
+- difficulty against the real ones: similar 75, easier 50, harder 15
+- exam fit: NEET 133, school only 7
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,7 +14,7 @@
 
 ## Most common tells
 
-- options not in exam style (7)
+- options not in exam style (8)
 - unusual phrasing 'compatible with' instead of standard exam phrasing such as 'correct for' or 'characteristic of' (1)
 - options formatted as semicolon-separated feature pairs characteristic of review worksheets (1)
 - abstract phrasing ('lacks the target structure') instead of asking which organism is resistant or unaffected (1)
@@ -33,6 +33,7 @@
 ## Lowest realism
 
 - B5.1 (2, easier, school only): This is an elementary middle-school science question testing pseudopodia and phagocytosis that is far too basic for NEET.
+- A2.5-s2 (2, easier, NEET): A flawed adaptation of an advanced AIPMT 2008 question where the stem asks for archaea but all three distractors are eubacteria.
 - A5.1 (3, similar, NEET): While testing essential NCERT facts about Mycoplasma, the clinical phrasing 'compatible with' and semicolon-separated options make it read like a study worksheet rather than an authentic NEET question.
 - A5.2 (3, similar, NEET): The question sets up a pharmacological premise but awkwardly asks which organism lacks the target structure rather than testing drug susceptibility, reading like a textbook comprehension drill.
 - B1.1 (3, similar, NEET): The question correctly tests Whittaker's kingdom Protista, but its riddle-like formulation and omission of NCERT's 'well-defined nucleus' reflect a school worksheet style.
@@ -43,7 +44,6 @@
 - A1.2 (3, similar, NEET): Targets standard NCERT facts on bacterial shape and flagellar motility, but the stilted stem and paired semicolon options read like a classroom drill.
 - A2.1 (3, similar, NEET): Tests standard NCERT archaebacterial habitats, but uses textbook review phrasing rather than standard NEET matching conventions.
 - B2.2 (3, easier, NEET): Tests a core NCERT fact about Gonyaulax bloom toxicity, but uses an abrupt two-part stem and an implausible distractor.
-- B3.1 (3, easier, NEET): The question violates option parallelism and cues the correct answer by making 'Protein-rich pellicle' uniquely descriptive compared to the one-word chemical distractors.
 
 ## Why generated questions were spotted (blind test)
 
