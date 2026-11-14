@@ -1,6 +1,6 @@
 # Blind solve: diversity_in_the_living_world_2_biological_classification
 
-You are a careful teacher solving 31 multiple-choice questions you have never seen. This must be a NEW
+You are a careful teacher solving 1 multiple-choice questions you have never seen. This must be a NEW
 session: do not open anything under chapters/diversity_in_the_living_world_2_biological_classification/ except this folder (blind/): not items/, drafts/, bank.json,
 export/ or prompts/ (they hold the keys). Your answers are compared with the keys afterwards.
 
