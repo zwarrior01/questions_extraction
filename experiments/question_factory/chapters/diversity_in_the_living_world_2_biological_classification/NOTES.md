@@ -35,3 +35,117 @@ Completed CODEX_FACTORY.md steps 1–6 for `diversity_in_the_living_world_2_biol
 - `./qf.sh check level diversity_in_the_living_world_2_biological_classification all`: all 60 questions in all 24 levels pass after final wording changes.
 - `./qf.sh figures diversity_in_the_living_world_2_biological_classification`: 0 questions wait for a drawing.
 - `./qf.sh finalize diversity_in_the_living_world_2_biological_classification`: 60 items; 0 fail after shuffling.
+
+## Exam extension — 2026-11-14
+
+Added 62 variants and their set 1 questions: the chapter now has 122 variants/questions across 27 levels. Every addition has `extension: "exam"`; descriptions explicitly say "beyond the textbook passages" when any tested detail is outside the supplied passages. Existing model/level metadata, all 60 original variants, all 60 original set 1 items, and the 410-entry `reference_map` were preserved. Existing reference assignments remain historical; new variants carry supplemental `refs` links without rewriting those assignments.
+
+### Grouping and scope decisions
+
+- Accepted 66 of the 70 supplied kinds, grouped into 62 concrete exam forms. Combined the two Protista-membership kinds, the two VAM/Glomus kinds, the two Physarum kinds, and the two Whittaker-author/year kinds. Each pair tests one coherent identification skill.
+- Added the next free levels A6 (cyanobacterial features), C6 (specialised fungal structures and plant-pathogen cycles), and D5 (viral infection cycles). Other additions use the next free variant codes in their existing levels. The 35–60-variant guideline is exceeded because this is an explicitly requested extension of an already-used 60-variant map; removing or renumbering is forbidden.
+- Excluded interferon, the starting level of biological organisation, and detailed algal-wall chemistry because their tested skills belong to other chapters. Excluded the specific eye-spot pigment item because its supplied astaxanthin identification is scientifically unreliable; adding a new research-level zeaxanthin question would not be standard NCERT/exam biology. No missing diagram was guessed.
+- Kept NCERT’s historical Phycomycetes/Deuteromycetes framework where the question requests that scheme. Phytophthora is explicitly called an oomycete in the famine solution. Ordinary fungal pathogens and mycorrhizal identification remain here as chapter-reference extensions; detailed host immune response does not.
+- Wrote new questions and alternatives rather than copying reference rows. The fungal common-name matching uses a different selection of structures/products; the cyanobacterial sexual-reproduction item uses a contrast pair rather than reproducing the source list. All new stems are complete in words and require no new drawings.
+- Extension style: {'concept': 54, 'numerical': 1, 'assertion_reason': 2, 'statements': 4, 'match': 1}; median stem length 12 words. Direct factual identifications follow the supplied NEET/Aakash profile; longer stems are reserved for statements, assertion–reason and matching.
+- E5.3 is a biological classification/counting item. Its wordless maths plan sums the three independently identified autotrophs; the program checks the resulting numerical option. TMV dimensions are a recalled two-dimension fact, not a calculated numerical answer.
+
+### Accuracy decisions and verification sources
+
+- D1.4 tests absence of autonomous energy metabolism, not the false blanket assertion that every virus lacks every enzyme. D5.2 distinguishes an RNA virion genome from a DNA replication intermediate.
+- A3.7 does not repeat the disputed “usual root-hair infection” blanket claim about Frankia. It tests prokaryotic filaments, some free-living nitrogen fixation, compatible non-legume symbioses and oxygen-sensitive nitrogenase; vesicle protection is explained. Primary evidence: [Frankia vesicle oxygen protection](https://academic.oup.com/plphys/article-pdf/83/4/728/35625238/plphys_v83_4_728.pdf), [hopanoid vesicle envelopes](https://pmc.ncbi.nlm.nih.gov/articles/PMC46873/).
+- A3.12 uses stomatal/wound entry for citrus canker and does not confuse it with root-hair infection: [UF/IFAS citrus disease identification](https://ask.ifas.ufl.edu/publication/CH159).
+- A6.7 uses heat-stable protein structure rather than asserting that one undefined bond category alone explains all cyanobacterial thermotolerance: [primary protein-thermostability study](https://pubmed.ncbi.nlm.nih.gov/8917618/).
+- B3.3 asks the observable unequal-flagella/hairy-emergent-flagellum combination. Its solution labels heterokont/stichonematic as classical descriptive usage, not modern stramenopile taxonomy or an exclusive evolutionary group. Primary ultrastructural evidence for mastigonemes: [Euglena flagellar membrane study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2111491/). B3.4 photoreception is supported by [paraflagellar blue-light receptor experiments](https://pubmed.ncbi.nlm.nih.gov/11875575/).
+- The excluded eye-spot pigment source conflates astaxanthin with a species-independent Euglena eye-spot identity. Primary experiments show a more complicated carotenoid system: [eyespot carotenoids](https://pmc.ncbi.nlm.nih.gov/articles/PMC7155050/), [zeaxanthin and eyespot function](https://pmc.ncbi.nlm.nih.gov/articles/PMC10069888/).
+- C4.4 specifies aflatoxin in groundnuts, because multiple fungal genera can produce storage mycotoxins. C5.4 uses Amanita muscaria and its named psychoactive metabolites, supported by [primary analytical measurements](https://pubmed.ncbi.nlm.nih.gov/24981810/).
+- C6.1 tests the historical disease association, not a disputed anecdote about accidental discovery: [Millardet’s original articles in translation](https://apsjournals.apsnet.org/doi/book/10.1094/9780890545188). C6.7 says pycnia are *usually* on the upper barberry surface: [USDA stem-rust life cycle](https://www.ars.usda.gov/midwest-area/stpaul/cereal-disease-lab/docs/barberry/black-stem-rust-biology-and-threat-to-wheat-growers/).
+- D3.4 helper dependence is supported by [primary plant satellite-RNA replication experiments](https://pubmed.ncbi.nlm.nih.gov/7505072/).
+- A6.6 groups the source’s auxospore/hormocyst association with the broader resting/reproductive-structure skill. Its new sample uses the clearer diatom auxospore/cyanobacterial akinete pairing. B1.6 separately tests diploidy during the usual sexual size-restoration cycle. Physarum has unflagellated myxamoebae but can also have flagellated swarm cells; B4.3 does not claim that every stage lacks flagella.
+
+### Disposition of the 70 supplied kinds
+
+Numbers follow the order in the user’s list. This table is the extension-coverage record; it does not change the existing reference map.
+
+| No. | New variant / decision | Kind covered or exclusion reason |
+| --- | --- | --- |
+| 1 | D1.4 | Virions and absence of autonomous metabolic enzyme systems |
+| 2 | B5.4 | Assertion–reason: marine amoeboid mineral covering and protection |
+| 3 | A3.12 | Assertion–reason: citrus canker tissue injury and bacterial entry route |
+| 4 | A2.4 | General biological and evolutionary identity of archaea |
+| 5 | B1.4 | Kingdom assignment of protistan subgroups |
+| 6 | C1.4 | Vesicular-arbuscular mycorrhiza as endomycorrhiza |
+| 7 | A3.4 | Oxygen relationship of Clostridium botulinum |
+| 8 | A3.5 | Energy and hydrogen-donor sources of photolithotrophs |
+| 9 | A2.6 | Deep-sea high-pressure habitat of barophilic prokaryotes |
+| 10 | D2.4 | Non-motile bacteriophages |
+| 11 | E5.3 | Count autotrophs across kingdoms |
+| 12 | D5.1 | Lytic phage infection versus other cycles |
+| 13 | A3.6 | Independent statements across multiple prokaryotic groups |
+| 14 | A3.7 | Frankia biological and physiological statements |
+| 15 | B1.5 | Cellular features across protistan groups |
+| 16 | D2.5 | Viral characteristics and structural symmetry |
+| 17 | D5.2 | Retroviral life cycle and reverse transcription |
+| 18 | C2.4 | Fungal genus, class and reproductive-feature pairings |
+| 19 | D4.3 | Lichen growth, ecological utility and symbiosis |
+| 20 | A6.7 | Cyanobacterial heat tolerance and protein stability |
+| 21 | A4.3 | Absence of bacterial syngamy–meiosis alternation |
+| 22 | C6.1 | Bordeaux mixture and grapevine downy mildew |
+| 23 | C1.4 | Glomus as an endomycorrhizal example |
+| 24 | C3.4 | Rhizopus sporangial columella |
+| 25 | C4.4 | Storage mycotoxins; made unambiguous using aflatoxin |
+| 26 | Skipped | Host antiviral interferon: Human Health and Disease, immune response |
+| 27 | A1.4 | Eubacterial peptidoglycan chemistry |
+| 28 | C6.2 | Ustilago maydis and maize smut |
+| 29 | B1.4 | Exclude fungal Phycomycetes from Protista |
+| 30 | C5.4 | Psychoactive fungal species, Amanita muscaria |
+| 31 | A3.9 | Anoxygenic photosynthetic bacterial genus |
+| 32 | A3.10 | Agrobacterium crown-gall bacterial–plant model |
+| 33 | A3.8 | Symbiotic nitrogen-fixer identification |
+| 34 | A6.5 | Absence of sexual reproduction in Nostoc versus green algae |
+| 35 | A6.3 | Internal cyanobacterial photosynthetic pigment membranes |
+| 36 | A2.5 | Histone homologues in named archaeal genera |
+| 37 | A6.4 | Absence of flagella despite cyanobacterial motility |
+| 38 | B1.6 | Diatom size-restoring auxospore and ploidy |
+| 39 | A6.1 | Blue-green algae as the alternate cyanobacterial name |
+| 40 | B3.3 | Euglenoid flagellar arrangement and classical type |
+| 41 | E1.5 | Copeland and the four-kingdom separation of Monera |
+| 42 | A3.11 | Xanthomonas and rice bacterial leaf blight |
+| 43 | B2.3 | Noctiluca and marine bioluminescence |
+| 44 | B5.5 | Paramoecium nuclear dimorphism |
+| 45 | Skipped | Origin/first level of biological organisation: The Living World / cell organisation; source wording is also ambiguous |
+| 46 | E1.4 | Aristotle’s earliest scientific classification attempt |
+| 47 | C6.3 | Irish potato famine and late blight |
+| 48 | E4.3 | Gymnosperms and angiosperms in Plantae |
+| 49 | E2.3 | Cyanobacteria, nitrogen-fixing bacteria and archaea in Monera |
+| 50 | D4.4 | Predominant green-algal and ascomycete lichen partners |
+| 51 | B4.3 | Physarum life cycle with unflagellated myxamoeboid cells |
+| 52 | B3.4 | Paraflagellar-body photoreception |
+| 53 | A6.2 | Chlorophyll a shared by cyanobacteria and higher plants |
+| 54 | B1.7 | Diatom leucosin/chrysolaminarin reserves |
+| 55 | E1.3 | Five-kingdom proposer |
+| 56 | B4.3 | Physarum capillitium-bearing sporangia |
+| 57 | Skipped | Detailed algal wall constituents: Plant Kingdom / Cell: The Unit of Life |
+| 58 | Skipped | Specific Euglena eye-spot carotenoid: supplied astaxanthin claim cannot be retained as a reliable single-answer fact |
+| 59 | A6.6 | Diatom and cyanobacterial resting/reproductive structure pairings |
+| 60 | C6.4 | Fungal common names matched to structures/products |
+| 61 | C6.5 | Appressorial penetration by force and enzymes |
+| 62 | C6.6 | Loose-smut floral infection and internal seed transmission |
+| 63 | A1.3 | NCERT bacterial simplicity, behaviour and metabolic diversity |
+| 64 | D3.4 | Satellite RNA associated with plant viruses |
+| 65 | D2.6 | TMV dimensions and rod structure |
+| 66 | E1.3 | Five-kingdom author and year |
+| 67 | A1.5 | Leeuwenhoek’s first observations of living bacteria |
+| 68 | E5.4 | Incorrect microbial/fungal alternate name |
+| 69 | C6.7 | Puccinia dikaryotisation on barberry |
+| 70 | C6.8 | Puccinia spore stages and host-leaf associations |
+
+### Validation and remaining work
+
+- `./qf.sh check map diversity_in_the_living_world_2_biological_classification`: 0 problems; 5 models, 27 levels, 122 variants; 21/21 subtopics covered; 410 existing reference assignments preserved.
+- `./qf.sh check level diversity_in_the_living_world_2_biological_classification all`: all 122 questions across all 27 levels pass after the final refinements.
+- `./qf.sh figures diversity_in_the_living_world_2_biological_classification`: 0 questions wait for a drawing.
+- `./qf.sh finalize diversity_in_the_living_world_2_biological_classification`: 122 items; 0 fail after shuffling.
+- Preservation audit: every original model/level field, all 60 original variant objects, all 60 original draft item objects and the original reference_map remain unchanged. Each of the 62 appended variants has exactly one set 1 item and `extension: "exam"`.
+- E5.3’s solver returned 3 with the keyed choice and no warnings. The pre-existing non-blocking A4.2 `LAW_NEW` catalogue warning remains; no new factory issue was found and no factory or solver code was changed.
+- No git, blind pack, chapter render or export command was run. Existing blind/export artifacts were not regenerated; those later stages remain with the calling program.
