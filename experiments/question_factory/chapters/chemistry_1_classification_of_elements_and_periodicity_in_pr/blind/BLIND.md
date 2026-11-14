@@ -1,6 +1,6 @@
 # Blind solve: chemistry_1_classification_of_elements_and_periodicity_in_pr
 
-You are a careful teacher solving 69 multiple-choice questions you have never seen. This must be a NEW
+You are a careful teacher solving 5 multiple-choice questions you have never seen. This must be a NEW
 session: do not open anything under chapters/chemistry_1_classification_of_elements_and_periodicity_in_pr/ except this folder (blind/): not items/, drafts/, bank.json,
 export/ or prompts/ (they hold the keys). Your answers are compared with the keys afterwards.
 
