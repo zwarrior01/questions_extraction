@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Absorption and emission",
+  "title": "Kirchhoff’s law of thermal radiation",
   "chip": "Physics · Thermal Properties of Matter · Radiation",
   "subject": "Physics",
   "chapter": "Thermal Properties of Matter",
@@ -12,50 +12,51 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Two identical metal plates, one blackened and the other polished, are heated to the same temperature. Which plate radiates more energy per second?"
+   "At a given wavelength, a surface has absorptive power a (0 < a < 1) and emissive power E. The emissive power of a black body at the same temperature and wavelength is"
   ],
   "options": [
    {
-    "text": "Both radiate equally",
-    "why_wrong": "Equal temperatures do not imply equal emissivities."
+    "text": "aE",
+    "why_wrong": "The surface emits a times the black-body emissive power, so recovering the black-body value requires division by a."
    },
    {
-    "text": "Neither radiates",
-    "why_wrong": "Bodies above absolute zero emit thermal radiation."
+    "text": "(1 − a)E",
+    "why_wrong": "The unabsorbed fraction does not multiply the surface emissive power to give the black-body value."
    },
    {
-    "text": "Polished plate",
-    "why_wrong": "A polished surface is a poorer emitter."
+    "text": "E",
+    "why_wrong": "Equal temperature does not imply equal emissive power for surfaces with different absorptive powers."
    },
    {
-    "text": "Blackened plate"
+    "text": "E/a"
    }
   ],
   "answer": 4
  },
- "ask": "Identify the correct result.",
+ "ask": "Express the black-body emissive power in terms of E and a.",
  "steps": [
   {
-   "title": "Principle",
+   "title": "Apply Kirchhoff’s law",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "A good absorber is also a good emitter at the same temperature."
+       "E/a = Eᵦ/aᵦ, where the subscript b denotes the black body."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Use complete absorption",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The blackened plate radiates more energy per second."
+       "A black body absorbs all incident radiation, so aᵦ = 1.",
+       "Its emissive power is Eᵦ = E/a."
       ]
      }
     }
@@ -69,9 +70,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the laws of thermal radiation.",
- "mistake": "A polished surface is a poorer emitter.",
- "remember": "Good absorbers are good emitters.",
+ "plan": "Compare the ratios of emissive power to absorptive power at the same temperature and wavelength.",
+ "mistake": "Multiplying E by a instead of dividing by a.",
+ "remember": "At fixed temperature and wavelength, emissive power divided by absorptive power equals the black-body emissive power.",
  "source": {
   "factory_id": "physics_thermal_properties_of_matter-D1.1-s2",
   "variant": "D1.1",
