@@ -118,3 +118,7 @@ Final validation: `./qf.sh check map physics_mechanical_properties_of_fluids` re
 All original model, level and variant records and every earlier draft item were compared with an initial snapshot and are unchanged. All **98 earlier bank records**, including option orders, checks and any stored blind results, are identical to the initial snapshot. Existing set-2 drafts, exports and blind materials are unchanged. No new question requires an unavailable drawing: all are complete in words and use no diagram-dependent data. No git, blind pack, render or export was run. Independent blind solving and subsequent review remain for the program’s later workflow.
 
 No unresolved writing concerns or new factory issues remain for this extension. Only the requested new variants receive set-1 questions; the earlier set-2 drafts are preserved rather than expanded.
+
+### Blind-solve follow-up
+
+A8.2 is unchanged: the air cavity has negligible mass, so the displaced water equals the meltwater volume; the disagreement is recorded in `auto/disputes.json`. A11.1 now states the idealizations used for its floating-cylinder period. Level checks A8 and A11 pass, and finalization reports 161 items and 0 failures. No factory issues were found; subsequent blind review remains.
