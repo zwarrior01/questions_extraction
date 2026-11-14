@@ -2,7 +2,7 @@
   "items": [
     {
       "variant": "A2.1",
-      "question": "Match the test to the strain used to describe the stated change.\nP: A pillar of initial height 1.5 m shortens by 0.20 mm under an axial press.\nQ: The lid of a bonded block shifts sideways relative to its fixed base.\nR: A solid bead shrinks under liquid pressure from all directions.\nS: The width of a narrow tensile specimen decreases as it is stretched.\n1: Lateral strain. 2: Volume strain. 3: Shearing strain. 4: Longitudinal strain.",
+      "question": "Match List-I with List-II.\nList-I\n(a) Shortening of a pillar under a load\n(b) Sideways displacement of the top of a block with its base fixed\n(c) Shrinkage of a bead under pressure from all sides\n(d) Narrowing of a wire on stretching\nList-II\n(i) Lateral strain\n(ii) Volume strain\n(iii) Shearing strain\n(iv) Longitudinal strain",
       "nature": "match",
       "difficulty": 2,
       "chunk_ids": [
@@ -13,10 +13,10 @@
       ],
       "figure": null,
       "options": [
-        "P-4, Q-3, R-2, S-1",
-        "P-4, Q-1, R-2, S-3",
-        "P-2, Q-3, R-4, S-1",
-        "P-1, Q-3, R-2, S-4"
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
+        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+        "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)"
       ],
       "answer": 1,
       "plan": null,
@@ -28,7 +28,7 @@
       "explanation": [
         "Axial shortening is longitudinal strain; relative sideways shift is shear strain.",
         "All-round shrinkage gives volume strain; transverse narrowing gives lateral strain.",
-        "P-4, Q-3, R-2, S-1."
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)."
       ],
       "solution": {
         "title": "Match normal, tangential and hydraulic loading to strains",
@@ -45,7 +45,7 @@
             "title": "Complete the matching",
             "lines": [
               "All-round shrinkage gives volume strain; transverse narrowing gives lateral strain.",
-              "P-4, Q-3, R-2, S-1."
+              "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)."
             ]
           }
         ],
@@ -55,7 +55,7 @@
     },
     {
       "variant": "A2.2",
-      "question": "The initial gauge length marked on a polymer filament is 75 cm. During a tensile test the separation of the marks increases by 0.90 mm. What is the longitudinal strain between the marks?",
+      "question": "Two marks on a filament are initially 75 cm apart. After stretching, their separation is 750.9 mm. What is the longitudinal strain?",
       "nature": "numerical",
       "difficulty": 1,
       "chunk_ids": [
@@ -63,9 +63,9 @@
       ],
       "figure": null,
       "options": [
-        "1.2 × 10⁻⁵",
         "0.012",
-        "1.2",
+        "1.2 × 10⁻⁴",
+        "1",
         "0.0012"
       ],
       "answer": 4,
@@ -73,9 +73,17 @@
         "schema": "wsp-1",
         "id": "A2.2-s2",
         "subject": "physics",
-        "question": "The initial gauge length marked on a polymer filament is 75 cm. During a tensile test the separation of the marks increases by 0.90 mm. What is the longitudinal strain between the marks?",
+        "question": "Two marks on a filament are initially 75 cm apart. After stretching, their separation is 750.9 mm. What is the longitudinal strain?",
         "unit_mode": "si",
         "quantities": [
+          {
+            "id": "Lf",
+            "symbol": "Lf",
+            "value": "750.9",
+            "unit": "mm",
+            "role": "given",
+            "quote": "750.9 mm"
+          },
           {
             "id": "L",
             "symbol": "L",
@@ -85,16 +93,8 @@
             "quote": "75 cm"
           },
           {
-            "id": "x",
-            "symbol": "x",
-            "value": "0.90",
-            "unit": "mm",
-            "role": "given",
-            "quote": "0.90 mm"
-          },
-          {
             "id": "e",
-            "symbol": "\\epsilon",
+            "symbol": "e",
             "unit": "",
             "role": "find",
             "quote": "the longitudinal strain"
@@ -103,7 +103,7 @@
         "steps": [
           {
             "find": "e",
-            "equation": "e=x/L",
+            "equation": "e=(Lf-L)/L",
             "law": "longitudinal strain"
           }
         ],
@@ -111,17 +111,17 @@
         "options": [
           {
             "label": "a",
-            "value": "1.2e-05",
-            "unit": ""
-          },
-          {
-            "label": "b",
             "value": "0.012",
             "unit": ""
           },
           {
+            "label": "b",
+            "value": "0.00012",
+            "unit": ""
+          },
+          {
             "label": "c",
-            "value": "1.2",
+            "value": "1",
             "unit": ""
           },
           {
@@ -133,30 +133,30 @@
         "answer_for_options": "e"
       },
       "distractors": {
-        "1": "Treating the centimetre gauge length as metres while converting the extension correctly makes strain 100 times too small.",
-        "2": "Dividing the printed millimetre value by the printed centimetre value without converting them overestimates strain tenfold.",
-        "3": "Expressing strain as extension in millimetres per length in metres leaves a hidden factor of 1000."
+        "1": "This leaves a factor ten from mixing centimetres and millimetres.",
+        "2": "This applies the centimetre-to-millimetre conversion twice.",
+        "3": "This divides the final length, rather than the extension, by the original length."
       },
       "explanation": [
-        "$\\epsilon=\\Delta L/L$.",
-        "Convert both measured lengths to metres before division.",
+        "$\\Delta L=L_f-L$ after expressing both lengths in the same unit.",
+        "$\\epsilon=(L_f-L)/L$.",
         "The required value is 0.0012."
       ],
       "solution": {
         "title": "Longitudinal strain from measured extension with mixed units",
         "ask": "Find the longitudinal strain.",
-        "plan": "Put the gauge length and extension in the same unit before taking their ratio.",
+        "plan": "Convert the initial separation to millimetres before finding the extension.",
         "steps": [
           {
-            "title": "Use the initial gauge length",
+            "title": "Find the change",
             "lines": [
-              "$\\epsilon=\\Delta L/L$."
+              "$\\Delta L=L_f-L$ after expressing both lengths in the same unit."
             ]
           },
           {
-            "title": "Cancel the units",
+            "title": "Use the initial separation",
             "lines": [
-              "Convert both measured lengths to metres before division."
+              "$\\epsilon=(L_f-L)/L$."
             ]
           },
           {
@@ -166,8 +166,8 @@
             ]
           }
         ],
-        "mistake": "Treating the centimetre gauge length as metres while converting the extension correctly makes strain 100 times too small.",
-        "remember": "Strain is dimensionless, so numerator and denominator must use the same length unit."
+        "mistake": "This leaves a factor ten from mixing centimetres and millimetres.",
+        "remember": "Use the measured increase, with consistent length units."
       }
     }
   ]

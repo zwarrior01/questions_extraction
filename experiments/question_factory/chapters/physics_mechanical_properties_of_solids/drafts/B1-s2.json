@@ -2,7 +2,7 @@
   "items": [
     {
       "variant": "B1.1",
-      "question": "A copper suspension filament in an instrument has unloaded length 85 cm and metal area 0.25 mm². A steady axial force of 11 N is applied. Take its Young’s modulus as 1.1 × 10¹¹ Pa. Ignore its weight and assume linear elasticity. What extension does the filament acquire?",
+      "question": "A copper wire of length 85 cm and cross-sectional area 0.25 mm² is stretched by a force of 11 N. If Y = 1.1 × 10¹¹ Pa, what is its extension?",
       "nature": "numerical",
       "difficulty": 2,
       "chunk_ids": [
@@ -10,19 +10,27 @@
       ],
       "figure": null,
       "options": [
-        "3.4 × 10⁻⁴ mm",
-        "34 mm",
+        "3.4 mm",
+        "0.034 mm",
         "0.34 mm",
-        "3.4 × 10⁻⁷ mm"
+        "0.4 mm"
       ],
       "answer": 3,
       "plan": {
         "schema": "wsp-1",
         "id": "B1.1-s2",
         "subject": "physics",
-        "question": "A copper suspension filament in an instrument has unloaded length 85 cm and metal area 0.25 mm². A steady axial force of 11 N is applied. Take its Young’s modulus as 1.1 × 10¹¹ Pa. Ignore its weight and assume linear elasticity. What extension does the filament acquire?",
+        "question": "A copper wire of length 85 cm and cross-sectional area 0.25 mm² is stretched by a force of 11 N. If Y = 1.1 × 10¹¹ Pa, what is its extension?",
         "unit_mode": "si",
         "quantities": [
+          {
+            "id": "F",
+            "symbol": "F",
+            "value": "11",
+            "unit": "N",
+            "role": "given",
+            "quote": "11 N"
+          },
           {
             "id": "L",
             "symbol": "L",
@@ -40,14 +48,6 @@
             "quote": "0.25 mm²"
           },
           {
-            "id": "F",
-            "symbol": "F",
-            "value": "11",
-            "unit": "N",
-            "role": "given",
-            "quote": "11 N"
-          },
-          {
             "id": "Y",
             "symbol": "Y",
             "value": "1.1e11",
@@ -60,7 +60,7 @@
             "symbol": "x",
             "unit": "mm",
             "role": "find",
-            "quote": "What extension does the filament acquire?"
+            "quote": "its extension"
           }
         ],
         "steps": [
@@ -74,12 +74,12 @@
         "options": [
           {
             "label": "a",
-            "value": "0.00034",
+            "value": "3.4",
             "unit": "mm"
           },
           {
             "label": "b",
-            "value": "34",
+            "value": "0.034",
             "unit": "mm"
           },
           {
@@ -89,37 +89,37 @@
           },
           {
             "label": "d",
-            "value": "3.4e-07",
+            "value": "0.4",
             "unit": "mm"
           }
         ],
         "answer_for_options": "x"
       },
       "distractors": {
-        "1": "Converting mm² with the length factor 10⁻³ rather than the area factor 10⁻⁶ makes the section area 1000 times too large.",
-        "2": "Using 85 as a length in metres instead of converting centimetres overestimates extension by 100.",
-        "4": "Using the numerical area in mm² as an SI area grossly overestimates stiffness."
+        "1": "This overstates the centimetre-to-metre conversion by a factor ten.",
+        "2": "This understates the centimetre-to-metre conversion by a factor ten.",
+        "4": "This omits the length factor and treats strain numerically as extension in metres."
       },
       "explanation": [
-        "$F/A=Yx/L$.",
-        "$x=FL/(AY)$, with all inputs in SI units.",
+        "$\\Delta L=FL/(AY)$.",
+        "Convert area from mm² to m² and length from cm to m before substitution.",
         "The required value is 0.34 mm."
       ],
       "solution": {
         "title": "Extension from tensile force, length, area and modulus",
-        "ask": "Find the extension.",
-        "plan": "Relate tensile stress to strain using the unloaded length.",
+        "ask": "Find its extension.",
+        "plan": "Use the wire’s original length in the stress–strain relation.",
         "steps": [
           {
-            "title": "Write the longitudinal law",
+            "title": "Relate strain to stress",
             "lines": [
-              "$F/A=Yx/L$."
+              "$\\Delta L=FL/(AY)$."
             ]
           },
           {
-            "title": "Isolate the extension",
+            "title": "Convert the given units",
             "lines": [
-              "$x=FL/(AY)$, with all inputs in SI units."
+              "Convert area from mm² to m² and length from cm to m before substitution."
             ]
           },
           {
@@ -129,8 +129,8 @@
             ]
           }
         ],
-        "mistake": "Converting mm² with the length factor 10⁻³ rather than the area factor 10⁻⁶ makes the section area 1000 times too large.",
-        "remember": "The original length belongs in the numerator of the extension formula."
+        "mistake": "This overstates the centimetre-to-metre conversion by a factor ten.",
+        "remember": "Stress divided by modulus gives strain; multiply by length to obtain extension."
       }
     },
     {

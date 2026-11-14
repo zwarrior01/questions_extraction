@@ -1,21 +1,21 @@
-# Set 2 figure inspection
+# Set 2 figure review — 2026-11-14
 
-Inspected all twelve actual question figures at 360 px and 720 px in sheets 1–4. Re-inspected sheet 3 after changing C1.1’s strain tick spacing. These are existing tools; no library code or new tool was required.
+Inspected all 17 question figures at 360 and 720 px using the existing figkit harness and bundled handwriting fonts. The six contact sheets show the complete set. For C1.1/C2.1, `updated_graphs.png` and the corresponding individual screenshots supersede their earlier sheet images; `report.json` contains the final measurements.
 
-| Question | Inspection |
-|---|---|
-| B1.2 | Separate trials of the same wire; symbols match the precise lengths and loads in the stem. Length differences are explicitly magnified. |
-| B3.1 | Two end-to-end wires with one bottom force; segment lengths have the correct relative sizes. The diameter footer abbreviates the unequal diameters with an ellipsis; both diameters are explicit in the stem. |
-| B3.2 | Two unequal segments, a junction tray and a bottom load; no computed tensions or extensions are printed. Upper and Lower labels identify repeated symbolic length/mass labels. |
-| B3.3 | No figure required by map. |
-| B4.1 | One brass rod between immovable supports, with opposed compressive reactions and a temperature-rise symbol. |
-| B4.2 | Two rods in series, different length and area, fixed external supports and a movable internal joint. Given moduli and thermal coefficients match the stem. |
-| B5.1 | Mass at the lowest point, upward tension and downward weight, with given speed and radius. The existing point label A touches the circle; it remains readable. No computed extension is shown. |
-| C1.1 | Calibrated stress and strain axes and a straight elastic line. Removed the central tick at 6 because it overlapped the x-axis caption; revised ticks 4, 8, 12 pass the harness at both widths. |
-| C1.2 | K has both the greater initial slope and greater peak stress, while M has greater fracture strain. Curve names are clear and separate. |
-| C2.1 | Only letter landmarks on the standard metal curve; explanatory names and shaded region answers are hidden. A and B distinguish proportionality from recovery; D and E distinguish peak stress from fracture. |
-| C4.1 | Four distinct force–extension lines on the same axes. B is least steep; D ends farther right but is steeper, supporting the intended endpoint misconception. |
-| D1.1 | A square vertical slab fixed to a base, tangential top force, original dashed position, magnified shift and correct given geometry. Existing footer is 8.1 px at phone width. The stem states the floor constraint and small-shear assumption. |
-| F2.1 | End-supported rectangular beam, central load, span and section directions, dashed undeformed beam and magnified sag. Existing inset/caption labels are 7.4–9.4 px at phone width, but the main span, depth, load and sag symbols are readable. The stem fully specifies the ratio changes. |
+- A1.3: correct plane–axis angle, opposite pulls and area; no normal-stress value or force-resolution formula is shown.
+- B1.2: separate tests of the same wire, with lengths explicitly magnified; symbols match the precise stem readings.
+- B3.1/B3.2: correct wire order, lengths, diameters/areas and loads. Junction and bottom masses remain distinct.
+- B4.1/B4.2: fixed outer supports and correct rod count, unequal geometry and material data. Requested force is symbolic.
+- B5.1/B5.3: correct circular-motion instant and symmetric cord geometry. Tension/extension answers are absent.
+- C1.1: percentage strain axis and MPa stress axis are legible; the line ends at 0.10% and 80 MPa. Sparse ticks remove the former axis-caption overlap. No modulus is printed.
+- C1.2: K has both the larger initial slope and larger peak stress, independently visible.
+- C2.1: proportional/elastic limits, peak and fracture remain distinct; unloading after the elastic limit illustrates permanent set. The incorrect claim concerns fracture stress exceeding the peak.
+- C4.1: four common-scale force–extension lines retain clear labels; the least slope belongs to the thinnest wire.
+- D1.1: force is parallel to the loaded top face; width/height and thickness agree with the stem, with original and displaced outlines.
+- D8.3/E1.3: clamped end, end rotation, radius and surface-line deformation are clear. D8.3’s radius is half its stated diameter; neither requested shear angle nor stored energy is numerically displayed. E1.3 depicts the final twist φ.
+- D8.5: equal rod lengths, unequal radii in a 1:2 ratio, two fixed remote ends and a junction couple agree with the question. Junction rotation is not given.
+- F2.1: end supports, central loading, breadth, depth and span agree with the beam-sag comparison; only symbols are shown.
 
-The small footer/inset typography in shear_slab and beam_bending and the point-label contact in vertical_circle are existing-library limitations retained without altering protected library files. All geometry required to answer is in the stems. The harness reports no drawing crashes. It reports no overlap in the revised C1.1. No drawing prints a computed answer.
+The updated graphs and all three added torsion figures have zero harness problems at both widths. Existing library limitations are unchanged: `vertical_circle` has a warning where label A contacts its point/circle; `shear_slab` has an 8.1 px footer at phone width; `beam_bending` has several 7.4–8.9 px explanatory/inset labels and a 9.4 px depth label. The mechanisms and main quantities remain readable, and necessary dimensions are also in the stems. These protected library tools were not modified. The inherited `inclined_plane_axis` tool remains in the lab for reviewer promotion; the question factory and solution review use the supported lab-enabled mode.
+
+No new figure tool was authored. No requested answer is disclosed. No new kit request; the library typography limitations above remain the outstanding library issues.

@@ -9,7 +9,7 @@
    "tag": "F2.1-s2",
    "item": {
     "variant": "F2.1",
-    "question": "A model footbridge uses a rectangular beam supported at its ends with a load at midspan. A revised beam uses the same material and central load, but its span is 1.2 times, breadth 0.80 times and vertical depth 1.5 times the original values. Work in the small-bending regime and neglect beam weight and instability. What is the revised midspan sag divided by the original sag?",
+    "question": "A rectangular beam is supported at its ends and loaded at the centre. Another beam of the same material carries the same central load, but has twice the span, half the breadth and twice the depth. What is the sag of the second beam divided by that of the first?",
     "nature": "numerical",
     "difficulty": 3,
     "chunk_ids": [
@@ -28,49 +28,49 @@
      }
     },
     "options": [
-     "0.41",
-     "1",
-     "1.56",
-     "0.64"
+     "4",
+     "0.5",
+     "8",
+     "2"
     ],
     "answer": 4,
     "plan": {
      "schema": "wsp-1",
      "id": "F2.1",
      "subject": "physics",
-     "question": "A model footbridge uses a rectangular beam supported at its ends with a load at midspan. A revised beam uses the same material and central load, but its span is 1.2 times, breadth 0.80 times and vertical depth 1.5 times the original values. Work in the small-bending regime and neglect beam weight and instability. What is the revised midspan sag divided by the original sag?",
+     "question": "A rectangular beam is supported at its ends and loaded at the centre. Another beam of the same material carries the same central load, but has twice the span, half the breadth and twice the depth. What is the sag of the second beam divided by that of the first?",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "lr",
-       "symbol": "l_2/l_1",
-       "value": "1.2",
+       "symbol": "lr",
+       "value": "2",
        "unit": "",
        "role": "given",
-       "quote": "1.2"
+       "quote": "twice the span"
       },
       {
        "id": "br",
-       "symbol": "b_2/b_1",
-       "value": "0.80",
+       "symbol": "br",
+       "value": "1/2",
        "unit": "",
        "role": "given",
-       "quote": "0.80"
+       "quote": "half the breadth"
       },
       {
        "id": "dr",
-       "symbol": "d_2/d_1",
-       "value": "1.5",
+       "symbol": "dr",
+       "value": "2",
        "unit": "",
        "role": "given",
-       "quote": "1.5"
+       "quote": "twice the depth"
       },
       {
        "id": "q",
-       "symbol": "\\delta_2/\\delta_1",
+       "symbol": "q",
        "unit": "",
        "role": "find",
-       "quote": "What is the revised midspan sag divided by the original sag?"
+       "quote": "sag of the second beam divided by that of the first"
       }
      ],
      "steps": [
@@ -84,74 +84,74 @@
      "options": [
       {
        "label": "a",
-       "value": "0.41",
+       "value": "4",
        "unit": ""
       },
       {
        "label": "b",
-       "value": "1",
+       "value": "0.5",
        "unit": ""
       },
       {
        "label": "c",
-       "value": "1.56",
+       "value": "8",
        "unit": ""
       },
       {
        "label": "d",
-       "value": "0.64",
+       "value": "2",
        "unit": ""
       }
      ],
      "answer_for_options": "q"
     },
     "distractors": {
-     "1": "Breadth reduces sag when increased; multiplying by its ratio reverses that dependence.",
-     "2": "The breadth enters to the first power, not the third power.",
-     "3": "This reverses the requested ratio of revised sag to original sag."
+     "1": "This uses the square of depth instead of its cube.",
+     "2": "This treats span as a linear rather than cubic factor.",
+     "3": "This treats depth as a linear rather than cubic factor."
     },
     "explanation": [
-     "$\\delta=Wl^3/(4bd^3Y)$.",
-     "$\\delta_2/\\delta_1=(l_2/l_1)^3/[(b_2/b_1)(d_2/d_1)^3]$.",
-     "The required value is 0.64."
+     "The span and depth are both doubled, so their cubic factors cancel.",
+     "Halving the breadth doubles the sag.",
+     "The required value is 2."
     ],
     "solution": {
      "title": "Beam sag ratio after changing span, breadth and depth",
-     "ask": "Find the revised-to-original sag ratio.",
-     "plan": "Take a ratio of the sag law and cancel the unchanged material modulus and load.",
+     "ask": "Find sag of the second beam divided by that of the first.",
+     "plan": "Apply the span, breadth and depth factors to δ ∝ l³/(bd³).",
      "steps": [
       {
-       "title": "Use the beam relation",
+       "title": "Compare the dimensions",
        "lines": [
-        "$\\delta=Wl^3/(4bd^3Y)$."
+        "The span and depth are both doubled, so their cubic factors cancel."
        ]
       },
       {
-       "title": "Keep each geometric power",
+       "title": "Apply the breadth change",
        "lines": [
-        "$\\delta_2/\\delta_1=(l_2/l_1)^3/[(b_2/b_1)(d_2/d_1)^3]$."
+        "Halving the breadth doubles the sag."
        ]
       },
       {
        "title": "Evaluate in consistent units",
        "lines": [
-        "The required value is 0.64."
+        "The required value is 2."
        ]
       }
      ],
-     "mistake": "Breadth reduces sag when increased; multiplying by its ratio reverses that dependence.",
-     "remember": "Span and vertical depth enter cubically; breadth enters linearly."
+     "mistake": "This uses the square of depth instead of its cube.",
+     "remember": "Equal scale changes in span and depth cancel in the beam-sag ratio."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "q": {
-      "value": 0.64,
+      "value": 2.0,
       "unit": "",
-      "tex": "0.64",
+      "tex": "2",
       "part": null,
-      "symbol": "\\delta_2/\\delta_1"
+      "symbol": "q"
      }
     },
     "chosen": "d",
@@ -171,7 +171,7 @@
    "tag": "F2.2-s2",
    "item": {
     "variant": "F2.2",
-    "question": "A designer reviews a bridge beam and its supporting pillars. Judge the proposals using the textbook discussion.\nI. Replacing a solid rectangle by a suitable I-section can save material while retaining useful depth and load-bearing flanges.\nII. Raising a beam’s depth without considering sideways instability is always a safe design rule.\nIII. Pillars with suitably distributed ends may carry more load than comparable pillars with rounded ends.\nIV. The bending sag formula alone is sufficient to certify every beam against buckling.\nWhich proposals are correct?",
+    "question": "Which statements about beams and pillars are correct?\nI. An I-section can save material while retaining depth and broad flanges.\nII. Increasing beam depth always improves stability.\nIII. Distributed pillar ends can support more load than rounded ends.\nIV. The bending formula alone determines resistance to buckling.",
     "nature": "statements",
     "difficulty": 2,
     "chunk_ids": [
@@ -230,12 +230,60 @@
    "variant": "F2.3",
    "set": 2,
    "tag": "F2.3-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
+   "item": {
+    "variant": "F2.3",
+    "question": "Assertion (A): Replacing steel by rubber in a bridge member of the same dimensions would reduce its extension under the same load.\nReason (R): Steel has a larger Young’s modulus than rubber.",
+    "nature": "assertion_reason",
+    "difficulty": 2,
+    "chunk_ids": [
+     "838f1479-db82-4fa2-856e-a1c280781587",
+     "bdcf3954-d158-4543-acc3-f09343f23c0c"
+    ],
+    "figure": null,
+    "options": [
+     "Both A and R are true and R is the correct explanation of A",
+     "Both A and R are true but R is not the correct explanation of A",
+     "A is true but R is false",
+     "A is false but R is true"
+    ],
+    "answer": 4,
+    "plan": null,
+    "distractors": {
+     "1": "Rubber has the smaller modulus and would extend more.",
+     "2": "The assertion is false even though the reason is true.",
+     "3": "The assertion is false and the stated modulus comparison is true."
+    },
+    "explanation": [
+     "The extension FL/(AY) decreases as Young’s modulus increases.",
+     "Steel has the greater modulus, so replacement by rubber increases extension.",
+     "A is false but R is true."
+    ],
+    "solution": {
+     "title": "Why steel is used in bridges: assertion and reason",
+     "ask": "Choose the correct description.",
+     "plan": "Compare extension at the same force, length and cross-sectional area.",
+     "steps": [
+      {
+       "title": "Identify the relevant property",
+       "lines": [
+        "The extension FL/(AY) decreases as Young’s modulus increases.",
+        "Steel has the greater modulus, so replacement by rubber increases extension."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "A is false but R is true."
+       ]
+      }
+     ],
+     "mistake": "Rubber has the smaller modulus and would extend more.",
+     "remember": "A high Young’s modulus helps a bridge member resist extension."
+    }
+   },
+   "problems": [],
    "solved": null,
-   "round": null
+   "round": "codex"
   }
  ],
  "usage": []

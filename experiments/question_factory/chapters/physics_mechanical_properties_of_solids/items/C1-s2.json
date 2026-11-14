@@ -9,7 +9,7 @@
    "tag": "C1.1-s2",
    "item": {
     "variant": "C1.1",
-    "question": "A tensile test on an alloy gives the calibrated straight stress–strain line shown. Two points on it are (strain 4.0 × 10⁻⁴, stress 32 MPa) and (strain 1.0 × 10⁻³, stress 80 MPa). What is the Young’s modulus of the alloy?",
+    "question": "Young’s modulus of the material whose stress–strain graph is shown is",
     "nature": "numerical",
     "difficulty": 2,
     "chunk_ids": [
@@ -26,16 +26,16 @@
         0
        ],
        [
-        10,
+        0.1,
         80
        ]
       ],
       "straight": 1,
       "x": {
-       "label": "ε (10⁻⁴)",
-       "max": 12,
-       "ticks": 4,
-       "scale": 0.0001
+       "label": "ε (%)",
+       "max": 0.12,
+       "ticks": 0.04,
+       "scale": 0.01
       },
       "y": {
        "label": "σ (MPa)",
@@ -57,54 +57,38 @@
      "schema": "wsp-1",
      "id": "C1.1",
      "subject": "physics",
-     "question": "A tensile test on an alloy gives the calibrated straight stress–strain line shown. Two points on it are (strain 4.0 × 10⁻⁴, stress 32 MPa) and (strain 1.0 × 10⁻³, stress 80 MPa). What is the Young’s modulus of the alloy?",
+     "question": "Young’s modulus of the material whose stress–strain graph is shown is",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "e1",
-       "symbol": "\\epsilon_1",
-       "value": "4.0e-4",
-       "unit": "",
+       "id": "e",
+       "symbol": "e",
+       "value": "0.10",
+       "unit": "%",
        "role": "given",
-       "quote": "4.0 × 10⁻⁴"
+       "quote": "stress–strain graph"
       },
       {
-       "id": "e2",
-       "symbol": "\\epsilon_2",
-       "value": "1.0e-3",
-       "unit": "",
-       "role": "given",
-       "quote": "1.0 × 10⁻³"
-      },
-      {
-       "id": "s1",
-       "symbol": "\\sigma_1",
-       "value": "32",
-       "unit": "MPa",
-       "role": "given",
-       "quote": "32 MPa"
-      },
-      {
-       "id": "s2",
-       "symbol": "\\sigma_2",
+       "id": "s",
+       "symbol": "s",
        "value": "80",
        "unit": "MPa",
        "role": "given",
-       "quote": "80 MPa"
+       "quote": "stress–strain graph"
       },
       {
        "id": "Y",
        "symbol": "Y",
        "unit": "Pa",
        "role": "find",
-       "quote": "the Young’s modulus"
+       "quote": "Young’s modulus"
       }
      ],
      "steps": [
       {
        "find": "Y",
-       "equation": "Y=(s2-s1)/(e2-e1)",
-       "law": "slope of stress-strain line"
+       "equation": "Y=s/e",
+       "law": "slope of stress-strain graph"
       }
      ],
      "figure": null,
@@ -138,31 +122,25 @@
      "3": "The stress values are in MPa; reading them as Pa misses a factor of one million."
     },
     "explanation": [
-     "$\\Delta\\sigma=\\sigma_2-\\sigma_1$ and $\\Delta\\epsilon=\\epsilon_2-\\epsilon_1$.",
-     "$Y=\\Delta\\sigma/\\Delta\\epsilon$; convert MPa to Pa.",
-     "The required value is 8 × 10¹⁰ Pa."
+     "Young’s modulus is the slope of the stress–strain graph.",
+     "$Y=(80\\times10^6)/(10\\times10^{-4})$.",
+     "Young’s modulus is 8 × 10¹⁰ Pa."
     ],
     "solution": {
      "title": "Young modulus from a calibrated stress-strain graph",
      "ask": "Find the Young’s modulus.",
-     "plan": "Take the slope using two points and include the calibration factors on both axes.",
+     "plan": "Read the straight-line slope using the axis scales.",
      "steps": [
       {
-       "title": "Read consistent increments",
+       "title": "Read the graph",
        "lines": [
-        "$\\Delta\\sigma=\\sigma_2-\\sigma_1$ and $\\Delta\\epsilon=\\epsilon_2-\\epsilon_1$."
+        "The line passes through strain $0.10\\%=10^{-3}$ and stress $80\\,\\mathrm{MPa}$."
        ]
       },
       {
-       "title": "Find the straight-line slope",
+       "title": "Use the slope",
        "lines": [
-        "$Y=\\Delta\\sigma/\\Delta\\epsilon$; convert MPa to Pa."
-       ]
-      },
-      {
-       "title": "Evaluate in consistent units",
-       "lines": [
-        "The required value is 8 × 10¹⁰ Pa."
+        "$Y=\\sigma/\\epsilon=8\\times10^{10}\\,\\mathrm{Pa}$."
        ]
       }
      ],
@@ -186,7 +164,7 @@
      {
       "code": "LAW_NEW",
       "where": "steps[0] (Y)",
-      "message": "'slope of stress-strain line' (Y=(s2-s1)/(e2-e1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "message": "'slope of stress-strain graph' (Y=s/e) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
@@ -198,7 +176,7 @@
    "tag": "C1.2-s2",
    "item": {
     "variant": "C1.2",
-    "question": "A laboratory obtains the two engineering tensile stress–strain curves K and M on common axes. Each curve stops at fracture. A designer needs both a large initial Young’s modulus and a large ultimate tensile stress. Which comparison follows from these tests?",
+    "question": "The stress–strain curves of materials K and M are shown. Which statement about their Young’s moduli and ultimate tensile stresses is correct?",
     "nature": "graph",
     "difficulty": 3,
     "chunk_ids": [

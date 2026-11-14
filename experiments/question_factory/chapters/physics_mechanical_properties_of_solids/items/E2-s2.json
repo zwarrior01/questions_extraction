@@ -9,7 +9,7 @@
    "tag": "E2.1-s2",
    "item": {
     "variant": "E2.1",
-    "question": "An aluminium tie is held at a small longitudinal strain of 3.0 × 10⁻⁴. Its Young’s modulus is 7.0 × 10¹⁰ Pa, and the response is Hookean. What is the stored elastic energy per unit initial volume?",
+    "question": "An aluminium wire of Young’s modulus 7.0 × 10¹⁰ Pa has a longitudinal strain of 3.0 × 10⁻⁴. What is its stored elastic energy per unit volume?",
     "nature": "numerical",
     "difficulty": 2,
     "chunk_ids": [
@@ -27,7 +27,7 @@
      "schema": "wsp-1",
      "id": "E2.1",
      "subject": "physics",
-     "question": "An aluminium tie is held at a small longitudinal strain of 3.0 × 10⁻⁴. Its Young’s modulus is 7.0 × 10¹⁰ Pa, and the response is Hookean. What is the stored elastic energy per unit initial volume?",
+     "question": "An aluminium wire of Young’s modulus 7.0 × 10¹⁰ Pa has a longitudinal strain of 3.0 × 10⁻⁴. What is its stored elastic energy per unit volume?",
      "unit_mode": "si",
      "quantities": [
       {
@@ -51,7 +51,7 @@
        "symbol": "u",
        "unit": "J m^-3",
        "role": "find",
-       "quote": "What is the stored elastic energy per unit initial volume?"
+       "quote": "What is its stored elastic energy per unit volume?"
       }
      ],
      "steps": [
@@ -152,7 +152,7 @@
    "tag": "E2.2-s2",
    "item": {
     "variant": "E2.2",
-    "question": "Two light metal fibres in a force sensor are made from the same material. Fibre H has diameter 0.40 mm and fibre J has diameter 0.70 mm. Equal axial forces are applied, with both fibres in the linear range. What is the stored elastic energy per unit volume in H divided by that in J?",
+    "question": "Two wires H and J of the same material have diameters 0.30 mm and 0.60 mm. They are stretched by equal forces. What is the elastic energy per unit volume in H divided by that in J?",
     "nature": "numerical",
     "difficulty": 3,
     "chunk_ids": [
@@ -160,41 +160,41 @@
     ],
     "figure": null,
     "options": [
-     "3.06",
-     "0.107",
-     "88",
-     "9.38"
+     "4",
+     "0.0625",
+     "256",
+     "16"
     ],
     "answer": 4,
     "plan": {
      "schema": "wsp-1",
      "id": "E2.2",
      "subject": "physics",
-     "question": "Two light metal fibres in a force sensor are made from the same material. Fibre H has diameter 0.40 mm and fibre J has diameter 0.70 mm. Equal axial forces are applied, with both fibres in the linear range. What is the stored elastic energy per unit volume in H divided by that in J?",
+     "question": "Two wires H and J of the same material have diameters 0.30 mm and 0.60 mm. They are stretched by equal forces. What is the elastic energy per unit volume in H divided by that in J?",
      "unit_mode": "si",
      "quantities": [
       {
        "id": "d1",
-       "symbol": "d_H",
-       "value": "0.40",
+       "symbol": "d1",
+       "value": "0.30",
        "unit": "mm",
        "role": "given",
-       "quote": "0.40 mm"
+       "quote": "0.30 mm"
       },
       {
        "id": "d2",
-       "symbol": "d_J",
-       "value": "0.70",
+       "symbol": "d2",
+       "value": "0.60",
        "unit": "mm",
        "role": "given",
-       "quote": "0.70 mm"
+       "quote": "0.60 mm"
       },
       {
        "id": "q",
-       "symbol": "u_H/u_J",
+       "symbol": "q",
        "unit": "",
        "role": "find",
-       "quote": "What is the stored elastic energy per unit volume in H divided by that in J?"
+       "quote": "elastic energy per unit volume in H divided by that in J"
       }
      ],
      "steps": [
@@ -208,74 +208,74 @@
      "options": [
       {
        "label": "a",
-       "value": "3.06",
+       "value": "4",
        "unit": ""
       },
       {
        "label": "b",
-       "value": "0.107",
+       "value": "0.0625",
        "unit": ""
       },
       {
        "label": "c",
-       "value": "88",
+       "value": "256",
        "unit": ""
       },
       {
        "label": "d",
-       "value": "9.38",
+       "value": "16",
        "unit": ""
       }
      ],
      "answer_for_options": "q"
     },
     "distractors": {
-     "1": "This is the stress ratio; energy density at fixed modulus is proportional to stress squared.",
-     "2": "The thinner fibre has greater stress at equal force, so it has greater energy density, not smaller.",
-     "3": "Squaring the diameter factor twice after forming the fourth-power dependence overcounts the area effect."
+     "1": "This uses inverse area rather than inverse area squared for energy density.",
+     "2": "This reverses the requested energy-density ratio.",
+     "3": "This squares the fourth-power ratio a second time."
     },
     "explanation": [
-     "$u=\\sigma^2/(2Y)$ and $\\sigma=F/A$.",
-     "$u_H/u_J=(A_J/A_H)^2=(d_J/d_H)^4$.",
-     "The required value is 9.38."
+     "For equal forces, $\\sigma_H/\\sigma_J=A_J/A_H=(d_J/d_H)^2$.",
+     "$u_H/u_J=(\\sigma_H/\\sigma_J)^2=(d_J/d_H)^4$.",
+     "The required value is 16."
     ],
     "solution": {
      "title": "Energy-density ratio under equal forces with unequal diameters",
-     "ask": "Find the energy-density ratio.",
-     "plan": "Use energy density proportional to stress squared and stress inversely proportional to area.",
+     "ask": "Find elastic energy per unit volume in H divided by that in J.",
+     "plan": "Use energy density σ²/(2Y), with stress equal to force divided by area.",
      "steps": [
       {
-       "title": "Cancel the common material modulus",
+       "title": "Compare the stresses",
        "lines": [
-        "$u=\\sigma^2/(2Y)$ and $\\sigma=F/A$."
+        "For equal forces, $\\sigma_H/\\sigma_J=A_J/A_H=(d_J/d_H)^2$."
        ]
       },
       {
-       "title": "Apply the diameter dependence",
+       "title": "Compare energy densities",
        "lines": [
-        "$u_H/u_J=(A_J/A_H)^2=(d_J/d_H)^4$."
+        "$u_H/u_J=(\\sigma_H/\\sigma_J)^2=(d_J/d_H)^4$."
        ]
       },
       {
        "title": "Evaluate in consistent units",
        "lines": [
-        "The required value is 9.38."
+        "The required value is 16."
        ]
       }
      ],
-     "mistake": "This is the stress ratio; energy density at fixed modulus is proportional to stress squared.",
-     "remember": "At equal force and modulus, elastic energy density varies as diameter to the power −4."
+     "mistake": "This uses inverse area rather than inverse area squared for energy density.",
+     "remember": "At fixed force and material, elastic energy density varies inversely as diameter to the fourth power."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "q": {
-      "value": 9.37890625,
+      "value": 16.0,
       "unit": "",
-      "tex": "9.38",
+      "tex": "16",
       "part": null,
-      "symbol": "u_H/u_J"
+      "symbol": "q"
      }
     },
     "chosen": "d",
