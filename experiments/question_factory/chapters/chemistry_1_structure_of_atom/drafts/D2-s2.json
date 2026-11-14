@@ -1,0 +1,167 @@
+{
+  "items": [
+    {
+      "variant": "D2.1",
+      "question": "The uncertainty in momentum of a proton is 8.35 × 10⁻²⁵ kg m s⁻¹. Its velocity uncertainty in m s⁻¹ is (proton mass = 1.67 × 10⁻²⁷ kg):",
+      "options": [
+        "500",
+        "250",
+        "1000",
+        "50"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "For a particle of fixed mass, Δp = mΔv.",
+        "Dividing the given momentum uncertainty by the proton mass gives 500 m s⁻¹."
+      ],
+      "distractors": {
+        "2": "This introduces an unnecessary factor of two in the denominator.",
+        "3": "This uses half the proton mass.",
+        "4": "This makes an error of a factor of ten in dividing the powers of ten."
+      },
+      "chunk_ids": [
+        "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+        "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+        "fb106d85-a589-4096-a388-c275b3cd18a7",
+        "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "atom-D2.1-s2",
+        "subject": "chemistry",
+        "question": "The uncertainty in momentum of a proton is 8.35 × 10⁻²⁵ kg m s⁻¹. Its velocity uncertainty in m s⁻¹ is (proton mass = 1.67 × 10⁻²⁷ kg):",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "dp",
+            "symbol": "dp",
+            "unit": "kg m s^-1",
+            "role": "given",
+            "value": "8.35e-25",
+            "quote": "8.35 × 10⁻²⁵ kg m s⁻¹"
+          },
+          {
+            "id": "mass",
+            "symbol": "mass",
+            "unit": "kg",
+            "role": "given",
+            "value": "1.67e-27",
+            "quote": "1.67 × 10⁻²⁷ kg"
+          },
+          {
+            "id": "dv",
+            "symbol": "dv",
+            "unit": "m s^-1",
+            "role": "find",
+            "quote": "velocity uncertainty"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dv",
+            "equation": "dp = mass*dv"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dv",
+        "options": [
+          {
+            "label": "a",
+            "value": "500",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "b",
+            "value": "250",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "c",
+            "value": "1000",
+            "unit": "m s^-1"
+          },
+          {
+            "label": "d",
+            "value": "50",
+            "unit": "m s^-1"
+          }
+        ]
+      },
+      "solution": {
+        "title": "Momentum to velocity",
+        "ask": "Calculate the velocity uncertainty.",
+        "plan": "Divide the momentum uncertainty by the particle mass.",
+        "steps": [
+          {
+            "title": "Momentum relation",
+            "lines": [
+              "For a particle of fixed mass, Δp = mΔv."
+            ]
+          },
+          {
+            "title": "Calculate",
+            "lines": [
+              "Dividing the given momentum uncertainty by the proton mass gives 500 m s⁻¹."
+            ]
+          }
+        ],
+        "mistake": "This introduces an unnecessary factor of two in the denominator.",
+        "remember": "For fixed mass, Δp = mΔv."
+      }
+    },
+    {
+      "variant": "D2.2",
+      "question": "An α-particle has four times the mass of a proton. If its speed uncertainty is twice that of the proton, the ratio of their minimum position uncertainties Δxα/Δxp is:",
+      "options": [
+        "Δxα = Δxp/8",
+        "Δxα = Δxp/2",
+        "Δxα = 2Δxp",
+        "Δxα = 8Δxp"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The minimum position uncertainty is inversely proportional to mΔv.",
+        "The momentum uncertainty of the α-particle is eight times that of the proton; thus Δxα = Δxp/8."
+      ],
+      "distractors": {
+        "2": "This includes the mass ratio but reverses the velocity factor.",
+        "3": "This neglects the mass ratio.",
+        "4": "This assumes position uncertainty grows with momentum uncertainty."
+      },
+      "chunk_ids": [
+        "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+        "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+        "fb106d85-a589-4096-a388-c275b3cd18a7",
+        "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Comparison of minimum uncertainties",
+        "ask": "Compare the minimum position uncertainties.",
+        "plan": "Compare the mass–velocity uncertainty products.",
+        "steps": [
+          {
+            "title": "Use the bound",
+            "lines": [
+              "The minimum position uncertainty is inversely proportional to mΔv."
+            ]
+          },
+          {
+            "title": "Compare",
+            "lines": [
+              "The momentum uncertainty of the α-particle is eight times that of the proton; thus Δxα = Δxp/8."
+            ]
+          }
+        ],
+        "mistake": "This assumes position uncertainty grows with momentum uncertainty.",
+        "remember": "The minimum Δx is inversely proportional to mΔv."
+      }
+    }
+  ]
+}
