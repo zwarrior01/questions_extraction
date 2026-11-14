@@ -1,0 +1,94 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Self-gravitating fluid sphere",
+  "chip": "Physics · Mechanical Properties of Fluids · Variation of Pressure with Depth",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Variation of Pressure with Depth"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A uniform fluid sphere has density ρ, radius R and zero surface pressure. If G is the gravitational constant, its pressure at radius r < R is"
+  ],
+  "options": [
+   {
+    "text": "(2πGρ²/3)(R² − r²)"
+   },
+   {
+    "text": "(2πGρ²/3)r²",
+    "why_wrong": "Pressure must decrease toward the surface and vanish there."
+   },
+   {
+    "text": "(2πGρ²/3)(R − r)²",
+    "why_wrong": "Squaring the depth assumes the wrong radial gravitational field."
+   },
+   {
+    "text": "(4πGρ²/3)(R² − r²)",
+    "why_wrong": "Integrating the radial factor r introduces a factor one half."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Identify the correct conclusion about self-gravitating fluid sphere.",
+ "steps": [
+  {
+   "title": "Set up the physics",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Only the mass enclosed within radius r contributes to gravity there."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "g(r) = 4πGρr/3 and dp/dr = −ρg(r).",
+       "Integrating from r to R with p(R) = 0 gives p(r) = (2πGρ²/3)(R² − r²)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "(2πGρ²/3)(R² − r²)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Only the mass enclosed within radius r contributes to gravity there.",
+ "mistake": "Pressure must decrease toward the surface and vanish there.",
+ "remember": "g(r) = 4πGρr/3 and dp/dr = −ρg(r).",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_fluids-A9.4",
+  "variant": "A9.4",
+  "role": "read"
+ }
+}

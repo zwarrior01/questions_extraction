@@ -17,6 +17,30 @@ F=P*A  ->  P = 8.49×10^{4} Pa   [Pressure]
 answer: P = 8.49×10^{4} Pa","(2) Using diameter as radius quadruples the assumed contact area.
 (3) Applying the whole load to one pad’s area neglects the other two contacts.
 (4) Using one pad’s share of the load with the total area counts load sharing twice.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-A1.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Pascal’s Law,9497edd6-957c-4831-b898-4f687a1ad070,mcq,A1.4,A,Fluid statics and pressure,A1,Pressure as a local scalar,A1.4,1,A1.4,Scalars and vectors,read,concept,2,Pascal’s Law,Which classification of a fluid quantity is incorrect?,Buoyant force is a vector,Density is a scalar,Dynamic viscosity of an ordinary isotropic liquid is a vector,Pressure is a scalar,3,Dynamic viscosity of an ordinary isotropic liquid is a vector,"Separate a force from the scalar material properties that determine it.
+Pressure, density and dynamic viscosity are scalars; a force has direction.
+Dynamic viscosity of an ordinary isotropic liquid is a vector.",,"(1) Buoyant force has an upward direction in a stationary liquid.
+(2) Density is mass per unit volume and is scalar.
+(4) Pressure has magnitude without an intrinsic direction.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A1.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Viscosity and Shear Rate,0a00ccbf-5ccf-4d45-ae7f-018cbf2a7af2,mcq,A1.5,A,Fluid statics and pressure,A1,Pressure as a local scalar,A1.5,1,A1.5,Dimensions of fluid quantities,read,match,3,Viscosity and Shear Rate,"Match the quantities with their dimensions.
+P. Pressure
+Q. Dynamic viscosity
+R. Surface tension
+S. Kinematic viscosity
+1. M T⁻²
+2. L² T⁻¹
+3. M L⁻¹ T⁻²
+4. M L⁻¹ T⁻¹","P-3, Q-4, R-2, S-1","P-3, Q-4, R-1, S-2","P-1, Q-2, R-3, S-4","P-4, Q-3, R-1, S-2",2,"P-3, Q-4, R-1, S-2","Use force per area, shear stress per velocity gradient, force per length and viscosity per density.
+Pressure has dimensions M L⁻¹ T⁻²; dynamic viscosity has dimensions M L⁻¹ T⁻¹.
+Surface tension has dimensions M T⁻² and kinematic viscosity has dimensions L² T⁻¹.
+P-3, Q-4, R-1, S-2.",,"(1) Surface tension contains mass; kinematic viscosity does not.
+(3) These pairings confuse force per length with force per area.
+(4) Pressure and viscosity differ by one power of time.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A1.6,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Viscosity and Shear Rate,0a00ccbf-5ccf-4d45-ae7f-018cbf2a7af2,mcq,A1.6,A,Fluid statics and pressure,A1,Pressure as a local scalar,A1.6,1,A1.6,Pressure-time and viscosity dimensions,read,assertion_reason,2,Viscosity and Shear Rate,Assertion (A): The product of pressure and time has the dimensions of dynamic viscosity. Reason (R): Dynamic viscosity equals shear stress divided by velocity gradient.,A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,1,A and R are true; R correctly explains A,"Determine dimensions from the definition of viscosity.
+A velocity gradient has dimension T⁻¹, so viscosity has the dimensions of stress multiplied by time.
+A and R are true; R correctly explains A.",,"(2) The definition in R directly yields A.
+(3) The definition in R is correct.
+(4) Pressure multiplied by time does have viscosity dimensions.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-A2.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A2.1,A,Fluid statics and pressure,A2,Depth and pressure loading,A2.1,1,A2.1,Absolute versus gauge,anchor,numerical,2,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A sealed tank contains oil of density 850 kg m⁻³. The gas above it is at an absolute pressure of 120 kPa. A sensor is 6.0 m vertically below the surface. Take g = 10 m s⁻². What absolute pressure does the sensor measure?,51 kPa,171 kPa,271 kPa,222 kPa,2,171 kPa,"Add the liquid’s hydrostatic head to the given absolute surface pressure.
 The pressure increase is ρgh; it depends on vertical depth, not the distance along a tank wall.
 Use P = Ps + ρgh with pressure units converted consistently.
@@ -39,6 +63,18 @@ The requested result is 9200 Pa.","P=ro*g*ho+rw*g*hw  ->  P = 9200 Pa   [layered
 answer: P = 9200 Pa","(2) Treating both layers as water uses too large a density for the oil layer.
 (3) Treating both layers as oil uses too small a density for the water layer.
 (4) Omitting the overlying oil misses its pressure contribution.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-A2.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A2.4,A,Fluid statics and pressure,A2,Depth and pressure loading,A2.4,1,A2.4,Hydrostatic paradox,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,Three open vessels of different shapes contain the same liquid to the same height. Their base areas are equal. Which quantity must be equal for all three?,Volume of contained liquid,Force exerted by liquid on the side walls,Force exerted by liquid on the base,Weight of contained liquid,3,Force exerted by liquid on the base,"Use depth to determine pressure before multiplying by the common base area.
+The base gauge pressure is ρgh in every vessel.
+Equal depth and base area therefore give equal forces on the bases.
+Force exerted by liquid on the base.",,"(1) Equal height does not fix the volume when shapes differ.
+(2) Inclined walls can carry different vertical components of force.
+(4) Different shapes can enclose different liquid volumes and weights.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A2.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A2.5,A,Fluid statics and pressure,A2,Depth and pressure loading,A2.5,1,A2.5,Mercury column bottom force,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A vertical tube of cross-sectional area 2 cm² contains mercury to a height of 25 cm, with vacuum above it. Find the force exerted by mercury on its bottom. Take ρ = 13600 kg m⁻³ and g = 10 m s⁻².",3.4 N,6.8 N,13.6 N,10.2 N,2,6.8 N,"The vacuum fixes the upper pressure at zero, so the bottom pressure is ρgh.
+The liquid force on the horizontal bottom is F = ρghA.
+6.8 N.","F=rho*g*h*A  ->  F = 6.8 N   [hydrostatic pressure]
+answer: F = 6.8 N","(1) Halving the area halves the force.
+(3) Doubling the depth doubles the computed force.
+(4) Using a column height 50% larger overestimates the pressure head.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
 physics_mechanical_properties_of_fluids-A3.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Atmospheric Pressure and Gauge Pressure,42834b92-507e-4d67-a5e2-84e5a8fbd2a7,mcq,A3.1,A,Fluid statics and pressure,A3,Pressure instruments,A3.1,1,A3.1,Barometer liquid choice,anchor,numerical,2,Atmospheric Pressure and Gauge Pressure,At one location a mercury barometer reads 0.72 m. A second barometer uses a liquid of density 900 kg m⁻³ instead of mercury of density 13600 kg m⁻³. Vapour pressures are negligible and g is the same. What height of the second liquid represents that atmospheric pressure?,0.72 m,1090 m,0.0476 m,10.9 m,4,10.9 m,"For equal atmospheric pressure and gravity, density × column height is the same.
 Write ρHg hHg = ρliquid hliquid after cancelling g.
 A less dense liquid needs a taller column.
@@ -65,6 +101,224 @@ Air is compressible: a high-altitude layer has lower density and contributes les
 Air density decreases substantially with altitude.",,"(1) Liquids are far less compressible than gases in ordinary hydrostatics.
 (2) The pressure unit remains the pascal at every altitude.
 (3) Gravity does not pull air upward or require density to grow upward.",,,,,,,pass,agrees (reasoned),ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-A3.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A3.5,A,Fluid statics and pressure,A3,Pressure instruments,A3.5,1,A3.5,Isothermal rising bubble,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,An air bubble reaches the surface of a lake with three times its bottom volume at constant temperature. Atmospheric pressure is 1.0 × 10⁵ Pa and water density is 1000 kg m⁻³. Find the depth. Take g = 10 m s⁻².,20 m,40 m,10 m,30 m,1,20 m,"Apply Boyle’s law to the absolute pressures at the bottom and surface.
+The bottom pressure is three times atmospheric pressure.
+Hence ρgh = (3 − 1)pₐ.
+20 m.","p*k=p+rho*g*h  ->  h = 20 m   [Boyle law and hydrostatic pressure]
+answer: h = 20 m","(2) This uses twice the actual pressure difference.
+(3) Using pₐ as the pressure difference ignores one atmospheric-pressure contribution.
+(4) Using bottom absolute pressure as gauge pressure gives an excessive depth.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A4.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Fluid Pressure and Density,093666d3-3dab-4c2e-ab57-34604fb19bab,mcq,A4.1,A,Fluid statics and pressure,A4,Density of liquid mixtures,A4.1,1,A4.1,Equal-mass liquid mixture,anchor,numerical,3,Fluid Pressure and Density,Equal masses of liquids of densities 800 kg m⁻³ and 1200 kg m⁻³ are mixed without volume change. What is the density of the mixture?,480 kg m⁻³,960 kg m⁻³,1920 kg m⁻³,1200 kg m⁻³,2,960 kg m⁻³,"Add the volumes m/ρ of the equal masses before dividing total mass by total volume.
+For equal masses, ρmix = 2ρ₁ρ₂/(ρ₁ + ρ₂).
+960 kg m⁻³.","rho=2*r1*r2/(r1+r2)  ->  rho = 960 kg m^-3   [density and additive volumes]
+answer: rho = 960 kg m^-3","(1) Counting only one mass in the numerator halves the result.
+(3) Counting two masses but only one half of the total volume doubles the result.
+(4) Using only the denser constituent overestimates the mixture density.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A4.2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Fluid Pressure and Density,093666d3-3dab-4c2e-ab57-34604fb19bab,mcq,A4.2,A,Fluid statics and pressure,A4,Density of liquid mixtures,A4.2,1,A4.2,Mixture composition,practice,numerical,3,Fluid Pressure and Density,A 6 kg mixture of liquids of densities 600 kg m⁻³ and 1200 kg m⁻³ has density 900 kg m⁻³. Volumes are additive. Find the mass of the lighter liquid.,4 kg,3 kg,2 kg,1 kg,3,2 kg,"Express the two component volumes in terms of their masses.
+The total volume satisfies M/ρmix = m/ρ₁ + (M − m)/ρ₂.
+2 kg.","M/rm=m/r1+(M-m)/r2  ->  m = 2 kg   [additive volumes]
+answer: m = 2 kg","(1) This reports the mass of the denser component.
+(2) An arithmetic mean of densities incorrectly suggests equal masses.
+(4) This assigns only one sixth of the mixture mass to the lighter liquid.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.1,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.1,1,A5.1,Apparent weight and partial immersion,anchor,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A solid of mass 3 kg and volume 500 cm³ hangs from a spring balance with 60% of its volume in water of density 1000 kg m⁻³. Find the reading. Take g = 10 m s⁻².,25 N,27 N,33 N,30 N,2,27 N,"Balance the upward tension and buoyancy against weight.
+Only the immersed volume displaces water: T = mg − ρwater fVg.
+27 N.","T=(m-rho*f*V)*g  ->  T = 27 N   [Archimedes principle and equilibrium]
+answer: T = 27 N","(1) This uses the entire body volume instead of the immersed fraction.
+(3) This adds buoyancy to weight instead of subtracting it.
+(4) This neglects buoyancy and reports the weight in air.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.2,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.2,1,A5.2,Solid relative density from weight loss,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A solid weighs 18 N in air and 15 N when fully immersed in water. What is its relative density?,6,1.2,5,3,1,6,"The loss of weight equals the weight of the displaced water.
+Relative density = weight in air / loss of weight in water.
+6.","s=W/(W-T)  ->  s = 6    [Archimedes principle]
+answer: s = 6 ","(2) The ratio of air weight to apparent weight is not relative density.
+(3) Using apparent weight in the numerator gives the wrong density ratio.
+(4) Doubling the weight loss halves the density.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.3,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.3,1,A5.3,Liquid density from weight losses,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A body weighs 20 N in air, 16 N in water and 15 N in an unknown liquid. Find the relative density of that liquid.",5,0.8,1.25,0.938,3,1.25,"For a fixed immersed volume, buoyancy is proportional to liquid density.
+The ratio of weight losses is the relative density of the unknown liquid.
+1.25.","s=(W-Tl)/(W-Tw)  ->  s = 1.25    [Archimedes principle]
+answer: s = 1.25 ","(1) This is the solid’s relative density, not the unknown liquid’s.
+(2) This reverses the ratio of the weight losses.
+(4) The ratio of apparent weights is not the ratio of liquid densities.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.4,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.4,1,A5.4,Equal apparent weights,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"Two solids of relative densities 2 and 4 have equal apparent weights when completely immersed in water. Find the ratio of their weights in air, W₁/W₂.",0.667,1,0.5,1.5,4,1.5,"Write apparent weight as W(1 − 1/s) for each solid.
+Equate the two apparent weights, then isolate W₁/W₂.
+1.5.","R=(1-1/s2)/(1-1/s1)  ->  R = 1.5    [apparent weight]
+answer: R = 1.5 ","(1) The reciprocal results from reversing the requested order.
+(2) Equal apparent weights do not imply equal actual weights.
+(3) Using the density ratio alone neglects the different buoyant fractions.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.5,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.5,1,A5.5,Internal cavity volume,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A hollow metal body weighs 12 N in air and 9 N when completely immersed in water. Metal density is 6000 kg m⁻³. Find its sealed cavity volume. Take water density 1000 kg m⁻³ and g = 10 m s⁻².,150 cm³,100 cm³,200 cm³,300 cm³,2,100 cm³,"Buoyancy gives the exterior volume; air weight and metal density give the material volume.
+Cavity volume = displaced volume − volume of the metal itself.
+100 cm³.","V=(W-T)/(rw*g)-W/(rm*g)  ->  V = 1×10^{-4} m^3   [displacement and material volume]
+answer: V = 100 cm^3","(1) This uses apparent weight rather than actual weight to calculate the metal mass.
+(3) This reports the metal volume instead of the empty cavity.
+(4) This reports the exterior displaced volume without subtracting the metal.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.6,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.6,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.6,1,A5.6,Wax density with a sinker,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A sinker weighs 4 N in water. A wax sample weighs 2 N in air; the fully submerged wax–sinker combination weighs 3.5 N in water. Find the relative density of wax.,0.8,1.6,4,1.25,1,0.8,"Subtract the sinker’s immersed weight to isolate the wax contribution.
+The wax buoyancy is S + W − T, so its relative density is W/(S + W − T).
+0.8.","s=W/(S+W-T)  ->  s = 0.8    [Archimedes principle]
+answer: s = 0.8 ","(2) Counting the wax weight twice doubles the density.
+(3) Using only the change in immersed reading misses the wax weight.
+(4) This reverses the ratio of wax weight to buoyancy.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.7,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.7,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.7,1,A5.7,Wire extension and buoyancy,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A body suspended from an elastic wire produces extension 5 mm in air and 3 mm when fully immersed in water. Find its relative density. The wire obeys Hooke’s law.,2.5,1.25,1.67,0.4,1,2.5,"Extension is proportional to wire tension, so use extensions in place of the two weight readings.
+Relative density = xair/(xair − xwater).
+2.5.","s=x/(x-y)  ->  s = 2.5    [Hooke law and Archimedes principle]
+answer: s = 2.5 ","(2) Doubling the extension loss halves the inferred density.
+(3) Dividing air extension by immersed extension uses tension rather than the loss of tension.
+(4) Reversing the density ratio gives its reciprocal.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.8,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.8,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.8,1,A5.8,Beaker scale reaction,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A solid of volume 200 cm³ is fully immersed in water without touching the beaker. It hangs from an external stand. Find the increase in the beaker’s scale reading in newtons. Take ρwater = 1000 kg m⁻³ and g = 10 m s⁻².,1 N,3 N,2 N,4 N,3,2 N,"The body exerts a downward reaction on the liquid equal to the buoyant force.
+The externally supported body adds ρwaterVg to the beaker’s scale reading.
+2 N.","F=rho*V*g  ->  F = 2 N   [Newton third law and buoyancy]
+answer: F = 2 N","(1) This uses only half the displaced volume.
+(2) An increase by 50% would require a larger displaced volume.
+(4) This counts the reaction twice.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A5.9,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A5.9,A,Fluid statics and pressure,A5,Buoyancy and immersed weighing,A5.9,1,A5.9,Net force and sinking,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A sphere of volume 100 cm³ and density 3000 kg m⁻³ is released fully submerged in water of density 1000 kg m⁻³. Find its initial net downward force. Take g = 10 m s⁻².,1 N,3 N,2 N,4 N,3,2 N,"Subtract upward buoyancy from the sphere’s weight.
+Since the sphere is denser than water, (ρsphere − ρwater)Vg is downward.
+2 N.","F=(rs-rl)*V*g  ->  F = 2 N   [force balance]
+answer: F = 2 N","(1) This reports buoyancy instead of the net force.
+(2) This neglects buoyancy and uses weight alone.
+(4) This adds buoyancy to weight instead of subtracting it.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A6.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.1,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.1,1,A6.1,Exposed fraction and body density,anchor,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A block of density 750 kg m⁻³ floats in a liquid of density 1250 kg m⁻³. What fraction of its volume remains above the liquid?,0.667,0.6,0.375,0.4,4,0.4,"The displaced liquid must have the same mass as the block.
+The submerged fraction is ρbody/ρliquid; the exposed fraction is its complement.
+0.4.","f=1-rb/rl  ->  f = 0.4    [flotation]
+answer: f = 0.4 ","(1) The exposed fraction is measured relative to the whole body volume, not its immersed volume.
+(2) This reports the submerged fraction rather than the exposed fraction.
+(3) Adding the two densities does not describe flotation equilibrium.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A6.2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.2,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.2,1,A6.2,Density from two immersion fractions,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A block floats with 3/4 of its volume in water and 1/2 in another liquid. Find the density of the second liquid. Water density is 1000 kg m⁻³.,750 kg m⁻³,1500 kg m⁻³,667 kg m⁻³,2000 kg m⁻³,2,1500 kg m⁻³,"The same block requires the same buoyant force in either liquid.
+Equate ρwater fwaterVg and ρliquid fliquidVg.
+1500 kg m⁻³.","rho=rw*fw/fl  ->  rho = 1500 kg m^-3   [flotation]
+answer: rho = 1500 kg m^-3","(1) This reports the block density instead of the second liquid density.
+(3) This reverses the ratio of the submerged fractions.
+(4) This treats the block as fully submerged in water instead of using its given water fraction.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A6.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.3,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.3,1,A6.3,Additional load for complete immersion,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A 0.60 kg block floats in water with 3/5 of its volume submerged. What mass placed on it makes it just completely immersed, with the load remaining dry?",0.4 kg,1 kg,0.24 kg,0.36 kg,1,0.4 kg,"Complete immersion increases the displaced volume from fV to V.
+The maximum supported total mass is m/f; subtract the original block mass.
+0.4 kg.","M=m*(1/f-1)  ->  M = 0.4 kg   [flotation]
+answer: M = 0.4 kg","(2) This reports the total supported mass, including the block.
+(3) This multiplies the exposed fraction by block mass rather than by the mass of water displaced at full immersion.
+(4) This uses the submerged fraction directly instead of calculating the extra displacement.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A6.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.4,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.4,1,A6.4,Block edge from added immersion,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,Adding a dry 0.25 kg load to a floating cube changes its submerged volume from 1/2 to 3/4 of its total volume. Find its edge length. Liquid density is 1000 kg m⁻³.,5∛4 cm,10 cm,5∛2 cm,10/∛3 cm,2,10 cm,"The extra buoyancy equals the added load’s weight.
+Use m = ρ(f₂ − f₁)a³, then take the cube root.
+10 cm.","a=cbrt(m/(rho*(f2-f1)))  ->  a = 0.1 m   [incremental buoyancy]
+answer: a = 10 cm","(1) This uses the initial submerged fraction instead of the increase in submerged fraction.
+(3) This ignores the change in submerged fraction and uses only the added mass divided by liquid density.
+(4) This uses the final submerged fraction instead of the increase in submerged fraction.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A6.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.5,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.5,1,A6.5,Hydrometer immersion depths,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A uniform cylindrical hydrometer floats vertically with 12 cm immersed in water and 15 cm immersed in oil. Find the specific gravity of the oil.,0.8,1.25,0.4,1.6,1,0.8,"For the same hydrometer weight and cross section, liquid density times immersed length is constant.
+Ρoil/ρwater = hwater/hoil.
+0.8.","s=hw/ho  ->  s = 0.8    [flotation]
+answer: s = 0.8 ","(2) This reverses the immersion-depth ratio.
+(3) This halves the displaced mass without changing the hydrometer weight.
+(4) This doubles the density ratio.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A6.6,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.6,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.6,1,A6.6,Flotation in an accelerating lift,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A rigid block floats half immersed in water in a lift at rest. The lift then accelerates upward at g/2. In equilibrium relative to the lift, its submerged fraction is",the entire volume,one half,three quarters,one third,2,one half,"Use the same effective gravity for the block weight and the liquid pressure gradient.
+Both effective weight and buoyancy contain g + a, which cancels.
+The density ratio and hence the submerged fraction remain unchanged.
+One half.",,"(1) Upward acceleration alone does not change the density ratio.
+(3) This changes the block’s effective weight without changing the liquid pressure gradient.
+(4) This changes buoyancy while retaining the original effective weight.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A6.7,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.7,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.7,1,A6.7,Direction of buoyancy,read,assertion_reason,2,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"Assertion (A): In a stationary liquid, buoyancy on an immersed body acts opposite to gravitational acceleration. Reason (R): Hydrostatic pressure increases with depth.",A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,1,A and R are true; R correctly explains A,"Compare the pressure forces on the upper and lower surfaces.
+The greater pressure below the body produces a net upward force.
+A and R are true; R correctly explains A.",,"(2) The pressure increase with depth explains the upward resultant.
+(3) Hydrostatic pressure does increase with depth.
+(4) The buoyant force is opposite to gravitational acceleration.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A6.8,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.8,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.8,1,A6.8,Floating apparent weight,read,assertion_reason,2,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"Assertion (A): A freely floating block has zero apparent weight, defined as weight minus buoyancy. Reason (R): The gravitational force on a freely floating block is zero.",A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,3,A is true but R is false,"Distinguish force balance from the absence of gravity.
+Floating equilibrium gives buoyancy = mg, while the gravitational force mg remains nonzero.
+A is true but R is false.",,"(1) R is false because the block still has weight.
+(2) The false reason cannot be a true but unrelated explanation.
+(4) The stated apparent weight is zero in floating equilibrium.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A6.9,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.9,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.9,1,A6.9,Heating water beneath floating wood,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A wooden block floats in water. On warming from 20 °C to 40 °C, the water density decreases while the block volume is unchanged. Which statement is correct?",The immersed volume increases while the buoyant force stays constant,The block’s apparent weight becomes positive,The block displaces less water by volume,The buoyant force decreases,1,The immersed volume increases while the buoyant force stays constant,"Floating equilibrium continues to require buoyancy equal to the unchanged block weight.
+Since ρwaterVimmersedg = mg, lower liquid density requires greater immersed volume.
+The immersed volume increases while the buoyant force stays constant.",,"(2) Weight minus buoyancy remains zero while the block floats.
+(3) Lower density requires more displaced volume, not less.
+(4) The body’s constant weight fixes the buoyant force.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A6.10,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.10,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.10,1,A6.10,Orientation and displaced volume,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A rectangular wooden block floats freely in a tank. It is turned to another stable floating orientation without adding or removing water. The water level,remains unchanged,depends on which face is horizontal,falls because the immersed depth decreases,rises because the contact area increases,1,remains unchanged,"The displaced water mass is fixed by the block mass.
+Reorientation changes the submerged shape but not the total displaced volume.
+Remains unchanged.",,"(2) The equilibrium displaced volume does not depend on the horizontal face.
+(3) A smaller immersed depth can be offset by a larger cross section.
+(4) Contact area alone does not determine displaced volume.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A6.11,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A6.11,A,Fluid statics and pressure,A6,Single-liquid flotation,A6.11,1,A6.11,Balloon mass release,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A balloon of total mass 120 kg descends with acceleration 2 m s⁻². What mass must be discarded so it accelerates upward at 2 m s⁻²? Its volume remains constant. Take g = 10 m s⁻².,80 kg,20 kg,40 kg,60 kg,3,40 kg,"Use the initial downward acceleration to determine the unchanged buoyant force.
+Initially B = m(g − a); finally B = (m − Δm)(g + a).
+40 kg.","dm=2*m*a/(g+a)  ->  dm = 40 kg   [force balance]
+answer: dm = 40 kg","(1) This doubles the required discarded mass.
+(2) This omits the change from downward to upward acceleration.
+(4) This uses g − a instead of g + a for the final upward motion.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A7.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A7.1,A,Fluid statics and pressure,A7,Flotation at liquid interfaces,A7.1,1,A7.1,Block straddling two liquids,anchor,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A block of density 900 kg m⁻³ floats wholly below the upper surface across an oil–water interface. Oil and water densities are 750 kg m⁻³ and 1000 kg m⁻³. What fraction of the block is in water?,0.3,0.4,0.9,0.6,4,0.6,"Add the buoyancies contributed by the volumes in oil and water.
+ΡbodyV = ρoil(1 − f)V + ρwaterfV.
+0.6.","f=(rb-ro)/(rw-ro)  ->  f = 0.6    [two-liquid buoyancy]
+answer: f = 0.6 ","(1) This uses half the required lower-layer volume.
+(2) This reports the fraction in the upper liquid.
+(3) This incorrectly applies single-liquid flotation while ignoring oil buoyancy.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A7.2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A7.2,A,Fluid statics and pressure,A7,Flotation at liquid interfaces,A7.2,1,A7.2,Sphere equally divided by an interface,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A sphere floats with one hemisphere in a liquid of density 600 kg m⁻³ and the other in a liquid of density 1000 kg m⁻³, entirely below the upper free surface. Find its density.",800 kg m⁻³,1000 kg m⁻³,1600 kg m⁻³,600 kg m⁻³,1,800 kg m⁻³,"Each liquid displaces half the sphere volume.
+The body density equals the volume-weighted mean of the two liquid densities.
+800 kg m⁻³.","rho=(r1+r2)/2  ->  rho = 800 kg m^-3   [two-liquid buoyancy]
+answer: rho = 800 kg m^-3","(2) This uses only the lower liquid density.
+(3) This adds densities without dividing by the two equal volume shares.
+(4) This uses only the upper liquid density.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A7.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A7.3,A,Fluid statics and pressure,A7,Flotation at liquid interfaces,A7.3,1,A7.3,Interface cylinder mass,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A vertical cylinder of area 20 cm² floats with 3 cm of its height in oil of density 800 kg m⁻³ and 2 cm in water of density 1000 kg m⁻³, entirely below the upper surface. Find its mass.",100 g,48 g,88 g,40 g,3,88 g,"The cylinder mass equals the sum of the two displaced liquid masses.
+M = A(ρoilhoil + ρwaterhwater).
+88 g.","m=A*(ro*ho+rw*hw)  ->  m = 0.088 kg   [two-liquid buoyancy]
+answer: m = 88 g","(1) This treats the entire cylinder as immersed in water.
+(2) This counts only oil displacement.
+(4) This counts only water displacement.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A8.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A8.1,A,Fluid statics and pressure,A8,Displacement and liquid-level changes,A8.1,1,A8.1,Melting ice in different liquids,anchor,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"Pure ice floats separately in water, oil and brine; each liquid is denser than ice, but oil is less dense than water. Neglect mixing-volume changes. On complete melting, the respective total liquid levels","remain unchanged, rise, fall","rise, fall, remain unchanged","remain unchanged, fall, rise","fall, remain unchanged, rise",3,"remain unchanged, fall, rise","Compare the initial displaced volume m/ρliquid with the final meltwater volume m/ρwater.
+Melting leaves the level unchanged in water, lowers it in the lighter oil and raises it in denser brine.
+Remain unchanged, fall, rise.",,"(1) This reverses the oil and brine volume comparisons.
+(2) In water, displacement and meltwater volumes are equal.
+(4) Melting pure floating ice does not lower the level in water.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A8.2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A8.2,A,Fluid statics and pressure,A8,Displacement and liquid-level changes,A8.2,1,A8.2,Ice containing an air cavity,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A floating ice piece contains a sealed air cavity of negligible air mass. It melts completely in water and the air escapes. The water level,rises by the cavity volume divided by tank area,falls by the cavity volume divided by tank area,remains unchanged,falls because ice contracts on melting,3,remains unchanged,"The initial displaced water volume depends on ice mass, including no appreciable contribution from the air.
+The meltwater volume equals the initially displaced water volume; the cavity does not supply liquid.
+Remains unchanged.",,"(1) Floating displacement is fixed by mass rather than the ice’s exterior volume.
+(2) The cavity did not require displacement equal to its own volume.
+(4) The initial submerged ice volume already accounts for the ice–water density difference.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A8.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A8.3,A,Fluid statics and pressure,A8,Displacement and liquid-level changes,A8.3,1,A8.3,Ice with a dense inclusion,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A lead bead is enclosed in an ice piece floating in water. After the ice melts completely, the bead rests on the bottom. The water level",falls,first rises and finally remains unchanged,remains unchanged,rises,1,falls,"Track the lead contribution to displacement before and after melting.
+Initially the lead contributes mlead/ρwater to the floating displacement.
+Finally it displaces only mlead/ρlead, a smaller volume; the melted ice contribution is unchanged.
+Falls.",,"(2) The final displacement decreases, so it cannot finish at its original level.
+(3) The dense inclusion prevents the usual pure-ice cancellation.
+(4) A sunk dense bead displaces less volume than its weight-equivalent water.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A8.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A8.4,A,Fluid statics and pressure,A8,Displacement and liquid-level changes,A8.4,1,A8.4,Stones unloaded from a boat,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,Stones carried in a floating boat are dropped into the same lake and sink. The lake level,depends only on the boat material,falls,rises,stays unchanged,2,falls,"Compare cargo displacement while floating with displacement after sinking.
+In the boat the stones require water displacement equal to their mass divided by water density.
+After sinking they displace their own smaller volume.
+Falls.",,"(1) Stone density relative to water determines the change.
+(3) Sinking stones displace less than their weight-equivalent water volume.
+(4) Mass conservation does not require unchanged displaced volume.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A8.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A8.5,A,Fluid statics and pressure,A8,Displacement and liquid-level changes,A8.5,1,A8.5,Coin falls off a floating block,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A coin resting on a floating wooden block slips into the water and sinks. Compared with the initial state, the water level and the height of the block’s top above the water respectively",fall and decrease,rise and increase,rise and decrease,fall and increase,4,fall and increase,"Treat the tank displacement and the block’s own immersion separately.
+The sunk coin displaces less water than it required while carried, so the water level falls.
+The unloaded block needs less buoyancy and rises relative to the water surface.
+Fall and increase.",,"(1) The unloaded block rises relative to the water, rather than sinking deeper.
+(2) The block rises, but the dense coin reduces the tank displacement.
+(3) The coin reduces total displacement and the block becomes less immersed.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A9.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A9.1,A,Fluid statics and pressure,A9,Accelerated and rotating liquids,A9.1,1,A9.1,Horizontally accelerated free surface,anchor,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A tank accelerates horizontally with acceleration 10 m s⁻². Find the angle of its liquid free surface with the horizontal. Take g = 10 m s⁻².,π/2 rad,π/8 rad,π/4 rad,3π/4 rad,3,π/4 rad,"The free surface is perpendicular to the effective gravity vector in the tank frame.
+Its slope magnitude is a/g, hence tan θ = a/g.
+Π/4 rad.","theta=atan(a/g)  ->  theta = 0.785    [effective gravity]
+answer: theta = 0.785 rad","(1) This doubles the correct tilt angle.
+(2) This halves the correct tilt angle.
+(4) This confuses the surface inclination with the sum of component angles.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A9.2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A9.2,A,Fluid statics and pressure,A9,Accelerated and rotating liquids,A9.2,1,A9.2,Rotating liquid surface,read,concept,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,Water in a cylindrical vessel rotates steadily with the vessel about its vertical axis. The free surface is,a cone with its vertex on the axis,a spherical surface with its centre above the liquid,a plane inclined to the horizontal,a paraboloid of revolution with its lowest point on the axis,4,a paraboloid of revolution with its lowest point on the axis,"The radial pressure gradient supplies centripetal acceleration while the vertical gradient balances gravity.
+Along the free surface, g dz = ω²r dr, so z − zaxis = ω²r²/(2g).
+A paraboloid of revolution with its lowest point on the axis.",,"(1) A cone has a constant radial slope, inconsistent with slope proportional to radius.
+(2) The height is quadratic in radius and is not spherical.
+(3) The centrifugal acceleration varies with radius, so the slope is not constant.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A9.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A9.3,A,Fluid statics and pressure,A9,Accelerated and rotating liquids,A9.3,1,A9.3,Rotating U-tube level difference,practice,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,A U-tube rotates steadily at 10 rad s⁻¹ about a vertical axis through one limb. The other limb is 20 cm from the axis. Find the liquid-level difference. Take g = 10 m s⁻².,40 cm,20 cm,5 cm,80 cm,2,20 cm,"Balance the radial centrifugal pressure difference with the vertical hydrostatic head.
+The outer limb is higher by Δh = ω²r²/(2g).
+20 cm.","h=w^2*r^2/(2*g)  ->  h = 0.2 m   [rotating hydrostatic equilibrium]
+answer: h = 20 cm","(1) Omitting the factor one half doubles the level difference.
+(3) Using half the stated radius reduces the head by four.
+(4) Using twice the angular speed quadruples the head.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A9.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A9.4,A,Fluid statics and pressure,A9,Accelerated and rotating liquids,A9.4,1,A9.4,Self-gravitating fluid sphere,read,concept,4,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A uniform fluid sphere has density ρ, radius R and zero surface pressure. If G is the gravitational constant, its pressure at radius r < R is",(2πGρ²/3)(R² − r²),(2πGρ²/3)r²,(2πGρ²/3)(R − r)²,(4πGρ²/3)(R² − r²),1,(2πGρ²/3)(R² − r²),"Only the mass enclosed within radius r contributes to gravity there.
+G(r) = 4πGρr/3 and dp/dr = −ρg(r).
+Integrating from r to R with p(R) = 0 gives p(r) = (2πGρ²/3)(R² − r²).
+(2πGρ²/3)(R² − r²).",,"(2) Pressure must decrease toward the surface and vanish there.
+(3) Squaring the depth assumes the wrong radial gravitational field.
+(4) Integrating the radial factor r introduces a factor one half.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-A10.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A10.1,A,Fluid statics and pressure,A10,Energy in connected vessels,A10.1,1,A10.1,Energy released in level equalization,anchor,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"Two connected vertical vessels, each of area 100 cm², contain water at heights 60 cm and 20 cm above their common bottom. Find gravity’s work during equalization. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².",8 J,4 J,16 J,2 J,2,4 J,"Gravity’s work equals the decrease in total liquid potential energy.
+A uniform column of height h has energy ρgAh²/2.
+The final equal height is (h₁ + h₂)/2; subtract final energy from initial energy.
+4 J.","W=rho*g*A*(h1-h2)^2/4  ->  W = 4 J   [gravitational potential energy]
+answer: W = 4 J","(1) This omits the one-half from the column centre-of-mass height.
+(3) This counts the full height difference for all the transferred liquid.
+(4) This counts only half the actual energy decrease.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-A11.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Variation of Pressure with Depth,15f6d553-576e-4521-88a1-aca6313970b5,mcq,A11.1,A,Fluid statics and pressure,A11,Oscillations of floating bodies,A11.1,1,A11.1,Floating-cylinder oscillations,anchor,numerical,3,Variation of Pressure with Depth; Atmospheric Pressure and Gauge Pressure,"A uniform cylinder floats vertically with 40 cm immersed in water. Find its period of small vertical oscillations, assuming the cylinder remains vertical and neglecting damping and the inertia of the moving water. Take g = 10 m s⁻².",6π/5 s,4π/5 s,π/5 s,2π/5 s,4,2π/5 s,"A small extra immersion x increases buoyancy by ρwatergAx.
+Using equilibrium m = ρwaterAh gives ω² = ρwatergA/m = g/h.
+Thus T = 2π√(h/g).
+2π/5 s.","T=2*pi*sqrt(h/g)  ->  T = 1.26 s   [linear buoyancy restoring force]
+answer: T = 1.26 s","(1) This confuses the period with an extra full cycle.
+(2) This doubles the period by using half the angular frequency.
+(3) This omits the factor two in the period.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-B1.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Hydraulic Machines,e610899f-2d66-4f1f-b147-3c4e9108af6c,mcq,B1.1,B,Pressure transmission and steady flow,B1,Hydraulic machines,B1.1,1,B1.1,Piston force ratio,anchor,numerical,2,Hydraulic Machines,A hydraulic lift has circular pistons of radii 2.0 cm and 10 cm. Their faces are at the same height. A 240 N force is applied to the small piston. Neglect piston weights and friction. What load force can the large piston balance?,240 N,1.5 × 10⁵ N,6000 N,1200 N,3,6000 N,"Equal pressures imply forces proportional to piston areas.
 Write Fl/Fs = rl²/rs²; the ratio of radii must be squared.
 The requested result is 6000 N.","Fs*rl^2=Fl*rs^2  ->  Fl = 6000 N   [Pascal law]
@@ -87,6 +341,12 @@ The requested result is 96.8 N.","Fs/As=Fl/Al+rho*g*h  ->  Fs = 96.75 N   [Pasca
 answer: Fs = 96.75 N","(2) Multiplying the required pressure by the large rather than small area overestimates input force.
 (3) Ignoring the elevation difference omits the liquid head.
 (4) Subtracting the head reverses the pressure increase downward.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-B1.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Hydraulic Machines,e610899f-2d66-4f1f-b147-3c4e9108af6c,mcq,B1.4,B,Pressure transmission and steady flow,B1,Hydraulic machines,B1.4,1,B1.4,Hydraulic lift principle,read,assertion_reason,2,Hydraulic Machines,Assertion (A): A hydraulic lift works by transmitting an added pressure undiminished through an enclosed fluid. Reason (R): Hydrostatic pressure is a scalar quantity.,A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,2,A and R are true; R does not correctly explain A,"Distinguish Pascal’s transmission law from the scalar character of pressure.
+A states Pascal’s law, while R correctly classifies pressure.
+Being scalar alone does not establish undiminished transmission of an added pressure.
+A and R are true; R does not correctly explain A.",,"(1) Scalar character is not by itself the explanation of Pascal’s transmission law.
+(3) Pressure is indeed scalar.
+(4) The lift’s operating principle in A is correct.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-B2.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Streamline Flow,2c2c6cb2-7079-43bb-8c89-e9ed0c770a3f,mcq,B2.1,B,Pressure transmission and steady flow,B2,Continuity and streamlines,B2.1,1,B2.1,Streamline interpretation,anchor,concept,2,Streamline Flow,Two streamlines of a steady flow are drawn crossing at a point where the fluid speed is nonzero. Why is this drawing physically inconsistent?,It requires a liquid to have nonzero density,It assigns two different velocity directions to the fluid at one point,It requires the pressures on the streamlines to be equal,It prevents the fluid from flowing through a narrow section,2,It assigns two different velocity directions to the fluid at one point,"Use the definition of a streamline as tangent to the local velocity.
 In steady flow the velocity at a given point has a unique direction.
 A crossing would assign two velocity directions to the same point.",,"(1) Nonzero density is an ordinary property of a liquid.
@@ -104,6 +364,11 @@ Continuity applies at any elevation for this incompressible flow. Bernoulli’s 
 I and III only are correct.",,"(1) Statement I follows from mass conservation and statement II adds an unnecessary condition.
 (2) The horizontal-pipe restriction in statement II is false.
 (4) Continuity does not require a horizontal pipe, while the lossless Bernoulli assumption is valid.",,,,,,,pass,agrees (reasoned),ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-B2.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Bernoulli’s Equation and Energy Conservation,0b99e294-a228-471b-a5b4-55831c3022ce,mcq,B2.4,B,Pressure transmission and steady flow,B2,Continuity and streamlines,B2.4,1,B2.4,Ideal-fluid characteristics,read,concept,2,Bernoulli’s Equation and Energy Conservation; Streamline Flow,Which pair describes an ideal fluid used in elementary Bernoulli problems?,Incompressible and viscous,Incompressible and nonviscous,Compressible and viscous,Compressible and nonviscous,2,Incompressible and nonviscous,"Separate the ideal-fluid properties from possible patterns of fluid motion.
+An ideal fluid is incompressible and has zero viscosity.
+Incompressible and nonviscous.",,"(1) Incompressibility alone does not remove viscous energy loss.
+(3) Ideal-fluid treatment removes viscosity and density variation.
+(4) Zero viscosity alone does not impose incompressibility.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-B3.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Bernoulli’s Equation and Energy Conservation,0b99e294-a228-471b-a5b4-55831c3022ce,mcq,B3.1,B,Pressure transmission and steady flow,B3,Bernoulli along a streamline,B3.1,1,B3.1,Constricting rising pipe,anchor,numerical,3,Bernoulli’s Equation and Energy Conservation; Streamline Flow,"Water flows steadily without appreciable viscosity through a pipe. At a lower section its area is 8.0 cm², speed 2.0 m s⁻¹ and absolute pressure 180 kPa. At a section 3.0 m higher its area is 4.0 cm². Take water density 1000 kg m⁻³ and g = 10 m s⁻². What is the absolute pressure at the upper section?",174 kPa,156 kPa,204 kPa,144 kPa,4,144 kPa,"Use continuity to obtain the higher speed, then apply Bernoulli with the elevation term.
 The narrower section has higher speed and therefore a greater kinetic pressure term.
 Both the speed increase and the height increase reduce its static pressure.
@@ -124,6 +389,28 @@ The requested result is 800 kg m⁻³.","P1+rho*x1/2=P2+rho*x2/2  ->  rho = 800 
 answer: rho = 800 kg m^-3","(2) Treating kilopascals as an additional factor of one thousand overestimates density.
 (3) Doubling the kinetic factor again overestimates density.
 (4) Equating slope magnitude directly to density omits the factor of two.","{""fig"": ""graph"", ""params"": {""x"": {""label"": ""v² (m² s⁻²)"", ""min"": 0, ""max"": 125, ""ticks"": 25}, ""y"": {""label"": ""P (kPa)"", ""min"": 0, ""max"": 100, ""ticks"": 20}, ""grid"": true, ""items"": [{""type"": ""line"", ""from"": [25, 80], ""to"": [100, 50]}, {""type"": ""point"", ""at"": [25, 80], ""label"": ""A""}, {""type"": ""point"", ""at"": [100, 50], ""label"": ""B""}]}}",figs/B3.3.png,graph,Static pressure versus speed squared at one height.,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-B3.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Bernoulli’s Equation and Energy Conservation,0b99e294-a228-471b-a5b4-55831c3022ce,mcq,B3.4,B,Pressure transmission and steady flow,B3,Bernoulli along a streamline,B3.4,1,B3.4,Venturi-meter principle,read,concept,2,Bernoulli’s Equation and Energy Conservation; Streamline Flow,"In a horizontal Venturi meter, the pressure is lower at the narrow throat. Which principle explains this pressure difference once the speeds are known?",Stokes’ law,Pascal’s law,Archimedes’ principle,Bernoulli’s principle,4,Bernoulli’s principle,"At equal height, Bernoulli’s equation balances pressure against kinetic energy per unit volume.
+The greater throat speed corresponds to lower pressure along the streamline.
+Bernoulli’s principle.",,"(1) Stokes’ law concerns viscous drag on a slowly moving sphere.
+(2) Pascal’s law concerns pressure transmission in a confined fluid at rest.
+(3) Archimedes’ principle describes the net force from displaced fluid.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-B3.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Bernoulli’s Equation and Energy Conservation,0b99e294-a228-471b-a5b4-55831c3022ce,mcq,B3.5,B,Pressure transmission and steady flow,B3,Bernoulli along a streamline,B3.5,1,B3.5,Atomizer and energy conservation,read,assertion_reason,2,Bernoulli’s Equation and Energy Conservation; Streamline Flow,"Assertion (A): A fast air jet over an atomizer tube can draw liquid upward. Reason (R): Under Bernoulli conditions, higher air speed near the tube mouth lowers pressure there through mechanical-energy conservation.",A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,1,A and R are true; R correctly explains A,"Compare pressure at the liquid reservoir surface with pressure at the tube mouth.
+The lower pressure near the mouth lets the reservoir’s atmospheric pressure push liquid up.
+A and R are true; R correctly explains A.",,"(2) The local pressure reduction directly explains the liquid rise.
+(3) Bernoulli’s pressure–speed relation follows from energy conservation.
+(4) The atomizer can draw liquid upward by this pressure difference.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-B3.6,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Bernoulli’s Equation and Energy Conservation,0b99e294-a228-471b-a5b4-55831c3022ce,mcq,B3.6,B,Pressure transmission and steady flow,B3,Bernoulli along a streamline,B3.6,1,B3.6,Siphon cavitation limit,practice,numerical,3,Bernoulli’s Equation and Energy Conservation; Streamline Flow,Water flows through a siphon at 2 m s⁻¹. Atmospheric and vapour pressures are 1.00 × 10⁵ Pa and 2.0 × 10³ Pa. Find the limiting bend height above the reservoir. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².,9.6 m,9.8 m,9.4 m,10 m,1,9.6 m,"The pressure at the highest bend must remain at least the water vapour pressure.
+Bernoulli from the reservoir surface gives pₐ = pᵥ + ρgh + ρv²/2 at the limiting height.
+9.6 m.","h=(pa-pv)/(rho*g)-v^2/(2*g)  ->  h = 9.6 m   [Bernoulli at cavitation threshold]
+answer: h = 9.6 m","(2) This neglects the kinetic pressure head.
+(3) This counts the kinetic pressure head twice.
+(4) This neglects both vapour pressure and the kinetic pressure head.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-B3.7,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Bernoulli’s Equation and Energy Conservation,0b99e294-a228-471b-a5b4-55831c3022ce,mcq,B3.7,B,Pressure transmission and steady flow,B3,Bernoulli along a streamline,B3.7,1,B3.7,Hydroelectric output power,practice,numerical,3,Bernoulli’s Equation and Energy Conservation; Streamline Flow,Water falls through 25 m at a rate of 0.80 m³ s⁻¹ through a generator of efficiency 60%. Find the electrical power. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².,200 kW,120 kW,80 kW,333 kW,2,120 kW,"Convert volume flow to mass flow and take the stated fraction of the gravitational power.
+Electrical power = efficiency × ρQgh.
+120 kW.","P=e*rho*Q*g*h  ->  P = 1.2×10^{5} W   [gravitational energy flow]
+answer: P = 120 kW","(1) This is the input gravitational power before efficiency losses.
+(3) This reports the lost power rather than electrical output.
+(4) This divides the input power by efficiency instead of multiplying.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
 physics_mechanical_properties_of_fluids-C1.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Speed of Efflux: Torricelli’s Law,87f5207d-f686-4097-8bb0-a1466588f05d,mcq,C1.1,C,Efflux and dynamic lift,C1,Efflux from reservoirs,C1.1,1,C1.1,Open tank efflux,anchor,numerical,2,Speed of Efflux: Torricelli’s Law,"A large open water tank has a small sharp-edged outlet 1.8 m below its free surface. Neglect viscosity, contraction and motion of the free surface. Take g = 10 m s⁻². What is the efflux speed just outside the outlet?",6 m s⁻¹,3 m s⁻¹,12 m s⁻¹,4.24 m s⁻¹,1,6 m s⁻¹,"Apply Bernoulli between the nearly stationary free surface and the atmospheric outlet.
 Both points have atmospheric pressure, leaving v²/2 = gh.
 The requested result is 6 m s⁻¹.","v=sqrt(2*g*h)  ->  v = 6 m s^-1   [Torricelli]
@@ -137,6 +424,19 @@ The requested result is 9.38 m s⁻¹.","v=sqrt(2*(dp/rho+g*h))  ->  v = 9.38 m 
 answer: v = 9.38 m s^-1","(2) Omitting the factor of two gives too small a speed.
 (3) Ignoring the gas overpressure retains only the depth contribution.
 (4) Ignoring the depth retains only the gas-pressure contribution.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-C1.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Speed of Efflux: Torricelli’s Law,87f5207d-f686-4097-8bb0-a1466588f05d,mcq,C1.3,C,Efflux and dynamic lift,C1,Efflux from reservoirs,C1.3,1,C1.3,Cylindrical tank emptying time,practice,numerical,3,Speed of Efflux: Torricelli’s Law,A cylindrical tank of area 0.10 m² contains water to depth 0.80 m. It drains through a bottom hole of area 1.0 cm². Find the ideal emptying time. Take g = 10 m s⁻².,600 s,200 s,400 s,800 s,3,400 s,"The efflux speed decreases as the liquid height falls.
+Continuity gives −A dh/dt = a√(2gh).
+Integrating from H to zero yields t = (A/a)√(2H/g).
+400 s.","t=(A/a)*sqrt(2*H/g)  ->  t = 400 s   [force balance]
+answer: t = 400 s","(1) A linear decrease of discharge speed gives an incorrect time.
+(2) Using the initial discharge rate throughout halves the time.
+(4) Counting the integration factor twice doubles the time.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+physics_mechanical_properties_of_fluids-C1.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Speed of Efflux: Torricelli’s Law,87f5207d-f686-4097-8bb0-a1466588f05d,mcq,C1.4,C,Efflux and dynamic lift,C1,Efflux from reservoirs,C1.4,1,C1.4,Energy available during efflux,practice,numerical,3,Speed of Efflux: Torricelli’s Law,A cylindrical tank of area 0.020 m² holds water to height 0.50 m above its bottom outlet. Find the total kinetic energy carried out in ideal draining. Take ρ = 1000 kg m⁻³ and g = 10 m s⁻².,50 J,100 J,25 J,12.5 J,3,25 J,"In ideal efflux, the initial potential energy above the outlet becomes outgoing kinetic energy.
+The liquid mass is ρAH and its initial centre of mass is H/2 above the outlet.
+25 J.","E=rho*A*g*H^2/2  ->  E = 25 J   [energy conservation]
+answer: E = 25 J","(1) Using H instead of H/2 for the centre-of-mass height doubles the energy.
+(2) This includes the initial potential energy twice.
+(4) This halves the correct centre-of-mass potential energy.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
 physics_mechanical_properties_of_fluids-C2.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Speed of Efflux: Torricelli’s Law,87f5207d-f686-4097-8bb0-a1466588f05d,mcq,C2.1,C,Efflux and dynamic lift,C2,Jet trajectory,C2.1,1,C2.1,Jet horizontal range,anchor,numerical,4,Speed of Efflux: Torricelli’s Law,"A large open tank stands on a level floor. Its free surface is 2.5 m above the floor, and a small hole is 0.50 m above the floor. The jet emerges horizontally. Neglect air drag, changes of water level and losses. Take g = 10 m s⁻². How far horizontally from the hole does the jet strike the floor?",4 m,1 m,2 m,2.24 m,3,2 m,"Find the outlet speed from depth and flight time from height above the floor.
 The two heights have different roles: H − y sets the speed, while y sets the flight time.
 The horizontal speed remains constant during flight.
@@ -156,6 +456,13 @@ The vessel accelerates the outgoing water eastward, so the water exerts a westwa
 The horizontal reaction is toward the west.",,"(2) Gravity does not account for the horizontal momentum flux.
 (3) This is the force of the vessel on the outgoing water, with the reaction reversed.
 (4) A fluid can transfer momentum and exert a reaction force.",,,,,,,pass,agrees (reasoned),ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-C2.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Speed of Efflux: Torricelli’s Law,87f5207d-f686-4097-8bb0-a1466588f05d,mcq,C2.4,C,Efflux and dynamic lift,C2,Jet trajectory,C2.4,1,C2.4,Jet impact on a mesh,practice,numerical,3,Speed of Efflux: Torricelli’s Law,"A water jet hits a mesh normally at 4 m s⁻¹. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is 1000 kg m⁻³.",16000 Pa,12000 Pa,8000 Pa,4000 Pa,2,12000 Pa,"Only the stopped and reversed fractions transfer momentum to the mesh.
+Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.
+The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse).
+12000 Pa.","p=rho*v^2*(fs+2*fr)  ->  p = 12000 Pa   [momentum flux]
+answer: p = 12000 Pa","(1) This uses the full jet momentum flux as if all water stopped.
+(3) This counts reversal as stopping and misses half the reflected momentum change.
+(4) This includes only the stopped fraction.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
 physics_mechanical_properties_of_fluids-C3.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Dynamic Lift,777cbf8b-2100-4998-bf3d-b709c79f45c3,mcq,C3.1,C,Efflux and dynamic lift,C3,Lift and circulation,C3.1,1,C3.1,Wing lift,anchor,numerical,3,Dynamic Lift,Air of density 1.2 kg m⁻³ flows over a horizontal model wing of plan area 0.80 m². Its speeds just above and below the wing are respectively 50 m s⁻¹ and 30 m s⁻¹. Assume the flows above and below the wing share the same Bernoulli constant (equal upstream total pressure). Treat these speeds as uniform over the area and neglect height differences. What upward lift follows from the pressure difference?,192 N,1630 N,1540 N,768 N,4,768 N,"Use Bernoulli to find the pressure difference and multiply by wing area.
 With a common Bernoulli constant and negligible height difference, the faster upper flow has lower static pressure.
 Lift = ρ(vtop² − vbottom²)A/2.
@@ -184,6 +491,13 @@ A liquid at rest has zero velocity gradient, so its viscous shear stress vanishe
 A and R are true; R correctly explains A.",,"(2) The constitutive dependence on velocity gradient explains the static limit.
 (3) The stated Newtonian relation is the correct one.
 (4) The static-liquid assertion follows directly from the stated relation.",,,,,,,pass,agrees (reasoned),ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-D1.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Viscosity and Shear Rate,0a00ccbf-5ccf-4d45-ae7f-018cbf2a7af2,mcq,D1.4,D,Viscous transport and resistance,D1,Viscosity and shear rate,D1.4,1,D1.4,Balloon deflation dimensions,read,concept,4,Viscosity and Shear Rate,"A balloon’s deflation time scales as T ∝ S^α A^β ρ^γ R^δ, where S is surface tension, A outlet area, ρ gas density and R radius. If doubling A halves T, (α, β, γ, δ) is","(−1/2, 1, 1/2, −1/2)","(−1/2, −1, 1/2, 3/2)","(−1/2, −1, 1/2, 7/2)","(1/2, −1, −1/2, 7/2)",3,"(−1/2, −1, 1/2, 7/2)","Use the stated area dependence to fix β, then equate mass, length and time dimensions.
+[S] = M T⁻², [A] = L² and [ρ] = M L⁻³.
+Β = −1, −2α = 1, α + γ = 0 and 2β − 3γ + δ = 0.
+These give α = −1/2, β = −1, γ = 1/2 and δ = 7/2.
+(−1/2, −1, 1/2, 7/2).",,"(1) This contradicts the stated inverse dependence on outlet area.
+(2) This omits the length power contributed by outlet area.
+(4) This reverses the signs required by the time and mass equations.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-D2.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Stokes’ Law,f381ed35-95fb-43ea-a961-95008650c0dc,mcq,D2.1,D,Viscous transport and resistance,D2,Spheres in liquids,D2.1,1,D2.1,Stokes drag,anchor,numerical,2,Stokes’ Law,A tiny rigid sphere of radius 0.20 mm moves at 0.030 m s⁻¹ through a fluid of dynamic viscosity 0.50 Pa s. Assume creeping flow and negligible wall effects. What is the magnitude of the viscous drag?,1.13 × 10⁻⁴ N,0.0565 N,5.65 × 10⁻⁵ N,2.83 × 10⁻⁵ N,3,5.65 × 10⁻⁵ N,"For creeping flow around a sphere use F = 6πηrv.
 Convert the stated radius from millimetres to metres before substitution.
 The requested result is 5.65 × 10⁻⁵ N.","F=6*pi*eta*r*v  ->  F = 5.65×10^{-5} N   [Stokes' law]
@@ -205,6 +519,14 @@ v=sqrt(2*W/m)  ->  v = 3.42 m s^-1   [work energy]
 answer: v = 3.42 m s^-1","(2) Omitting the one-half in kinetic energy reduces the speed by √2.
 (3) Using only a quarter of the stated rise underestimates the gained kinetic energy.
 (4) Using buoyant work alone neglects the negative work done by gravity.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-D2.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Stokes’ Law,f381ed35-95fb-43ea-a961-95008650c0dc,mcq,D2.4,D,Viscous transport and resistance,D2,Spheres in liquids,D2.4,1,D2.4,Depth from terminal sinking time,practice,numerical,3,Stokes’ Law,A tiny sphere of radius 0.10 mm and density 3000 kg m⁻³ sinks at terminal speed in a liquid of density 1000 kg m⁻³ and viscosity 0.010 Pa s. It takes 45 s to reach the bottom. Find the depth. Take g = 10 m s⁻².,20 cm,10 cm,30 cm,80 cm,1,20 cm,"First balance effective weight against Stokes drag, then multiply terminal speed by time.
+Vterminal = 2r²(ρsphere − ρliquid)g/(9η).
+The sphere moves at constant terminal speed, so depth = vterminalt.
+20 cm.","v=2*r^2*(rs-rl)*g/(9*eta)  ->  v = 0.004444 m s^-1   [Terminal velocity]
+h=v*t  ->  h = 0.2 m   [uniform motion]
+answer: h = 20 cm","(2) Omitting the factor two in terminal speed halves the depth.
+(3) Neglecting buoyancy replaces the density difference by the body density.
+(4) Using the diameter as radius multiplies the depth by four.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
 physics_mechanical_properties_of_fluids-D3.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Stokes’ Law,f381ed35-95fb-43ea-a961-95008650c0dc,mcq,D3.1,D,Viscous transport and resistance,D3,Scaling and laminar-flow checks,D3.1,1,D3.1,Coalescing terminal drops,anchor,numerical,4,Stokes’ Law,"Eight identical small liquid drops, each falling at terminal speed 0.40 mm s⁻¹ through a viscous medium, coalesce into one spherical drop. The drop and medium densities are unchanged and Stokes flow applies before and after coalescence. What is the new terminal speed?",0.4 mm s⁻¹,0.8 mm s⁻¹,1.6 mm s⁻¹,3.2 mm s⁻¹,3,1.6 mm s⁻¹,"Conserve volume to get the new radius, then use terminal speed proportional to radius squared.
 The radius increases by the cube root of the number of drops.
 The speed gain is the square of that radius factor.
@@ -226,6 +548,16 @@ With identical gas properties, the product vL must remain constant.
 The model speed must be five times the full-size speed.",,"(1) This changes speed and length in the same direction, reducing rather than preserving Reynolds number.
 (3) Reynolds number depends on length to the first power, not its square.
 (4) Equal speeds cannot compensate for the shorter model length.",,,,,,,pass,agrees (reasoned),ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-D3.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Streamline Flow,2c2c6cb2-7079-43bb-8c89-e9ed0c770a3f,mcq,D3.4,D,Viscous transport and resistance,D3,Scaling and laminar-flow checks,D3.4,1,D3.4,Reynolds criterion and laminar conditions,read,statements,3,Streamline Flow; Viscosity and Shear Rate,"For flow in a circular pipe, consider:
+I. Reynolds number compares inertial and viscous effects.
+II. Flow is generally laminar for Reynolds number below about 2000.
+III. At fixed speed and pipe diameter, higher density and lower viscosity favor laminar flow.
+Which statements are correct?",I and III only,II and III only,"I, II and III",I and II only,4,I and II only,"Use Re = ρvD/η and the conventional laminar pipe-flow criterion.
+Increasing density or decreasing viscosity increases Re and promotes loss of laminar flow.
+Thus I and II are correct, while III is false.
+I and II only.",,"(1) II is the conventional laminar criterion, while III is false.
+(2) I correctly states the physical interpretation, while III reverses the trend.
+(3) Higher density and lower viscosity favor a higher Reynolds number.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-E1.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Surface Energy,88110c06-e508-4d05-9cdb-734bd1a7b41d,mcq,E1.1,E,Surface energy and wetting,E1,Molecular origin and interface energy,E1.1,1,E1.1,Surface molecule energy,anchor,concept,2,Surface Energy; Drops and Bubbles,A small isolated liquid drop in air can change shape while its volume remains fixed. Neglect gravity and assume uniform surface tension. Why is the equilibrium shape spherical?,A sphere has the least surface area for the fixed volume and therefore the least surface energy,A sphere has the largest surface area and therefore the least surface energy,Surface tension always makes the internal pressure equal to atmospheric pressure,Gravity must be strongest at every point on a spherical surface,1,A sphere has the least surface area for the fixed volume and therefore the least surface energy,"Compare surface energies at the same volume.
 Positive surface tension makes energy increase with interfacial area. The sphere minimises that area for a given volume.
 The sphere has the least surface energy.",,"(2) The sphere minimises, rather than maximises, area at fixed volume.
@@ -236,6 +568,34 @@ A joule is a newton metre, and total surface energy is surface tension times are
 I, II and IV only are correct.",,"(1) The universal-interface claim in statement III is false.
 (3) Surface tension depends on the neighbouring substance, and statement II is dimensionally correct.
 (4) Statement I gives the correct unit while statement III ignores the second substance.",,,,,,,pass,agrees (reasoned),ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-E1.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Surface Energy,88110c06-e508-4d05-9cdb-734bd1a7b41d,mcq,E1.3,E,Surface energy and wetting,E1,Molecular origin and interface energy,E1.3,1,E1.3,Impurities and surface tension,read,assertion_reason,2,Surface Energy; Surface Energy and Surface Tension,Assertion (A): Adding impurities to water can either raise or lower its surface tension. Reason (R): The change depends on the nature of the impurity.,A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,1,A and R are true; R correctly explains A,"Distinguish surface-active solutes from impurities that increase cohesive effects at the surface.
+Soap lowers water surface tension; some dissolved salts increase it.
+Therefore the direction of change is not universal and depends on the impurity.
+A and R are true; R correctly explains A.",,"(2) The nature of the impurity directly explains the different possible trends.
+(3) The impurity’s nature does affect the surface tension change.
+(4) Both increases and decreases are possible.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-E1.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Surface Energy,88110c06-e508-4d05-9cdb-734bd1a7b41d,mcq,E1.4,E,Surface energy and wetting,E1,Molecular origin and interface energy,E1.4,1,E1.4,Insects and surface support,read,assertion_reason,2,Surface Energy; Surface Energy and Surface Tension,Assertion (A): A small insect can stand on a water surface mainly because of surface tension. Reason (R): The upward supporting force in this situation is entirely the buoyant force of displaced water.,A and R are true; R correctly explains A,A and R are true; R does not correctly explain A,A is true but R is false,A is false but R is true,3,A is true but R is false,"Identify the vertical component of surface-tension force along the contact line.
+A deformed liquid surface can provide upward tension components; buoyancy alone need not support the insect.
+A is true but R is false.",,"(1) R incorrectly attributes all support to buoyancy.
+(2) R is false rather than a true unrelated statement.
+(4) Surface tension can indeed support a small insect.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-E1.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Viscosity and Shear Rate,0a00ccbf-5ccf-4d45-ae7f-018cbf2a7af2,mcq,E1.5,E,Surface energy and wetting,E1,Molecular origin and interface energy,E1.5,1,E1.5,Phase viscosity and impurity statements,read,statements,2,Viscosity and Shear Rate; Surface Energy and Surface Tension,"Consider the statements:
+I. At room temperature, water has greater dynamic viscosity than air.
+II. Every impurity lowers the surface tension of water.
+III. Soap generally lowers the surface tension of water.
+Which are correct?",II and III only,I and III only,I and II only,"I, II and III",2,I and III only,"Use typical room-temperature viscosities and distinguish different types of solute.
+Ordinary water is dynamically more viscous than air.
+Soap lowers water surface tension, while some salts increase it; II is false.
+I and III only.",,"(1) I is true and II is false.
+(3) II is false because the effect depends on the impurity.
+(4) The word every makes II false.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-E1.6,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Fluid Pressure and Density,093666d3-3dab-4c2e-ab57-34604fb19bab,mcq,E1.6,E,Surface energy and wetting,E1,Molecular origin and interface energy,E1.6,1,E1.6,Oleic-acid monolayer thickness,practice,numerical,3,Fluid Pressure and Density,A 0.020 cm³ drop of solution contains oleic acid at volume fraction 1/1000. It spreads into a monolayer of area 200 cm² after the solvent evaporates. Estimate the molecular length.,0.001 nm,1 nm,1000 nm,2 nm,2,1 nm,"Use only the volume of oleic acid remaining after solvent evaporation.
+Monolayer thickness = pure oleic-acid volume / film area.
+For a one-molecule-thick film, this thickness estimates molecular length.
+1 nm.","t=f*V/A  ->  t = 1×10^{-9} m   [volume of monolayer]
+answer: t = 1 nm","(1) Multiplying by the dilution fraction twice makes the estimate too small.
+(3) Using the entire solution volume ignores the dilution.
+(4) Using half the given film area doubles the thickness.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
 physics_mechanical_properties_of_fluids-E2.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Surface Energy and Surface Tension,f3bb2f47-bb57-4433-b83d-bef7172e124a,mcq,E2.1,E,Surface energy and wetting,E2,Films and movable boundaries,E2.1,1,E2.1,Two-face film support,anchor,numerical,2,Surface Energy and Surface Tension,A rectangular wire frame carries a thin soap film. A movable straight side of length 5.0 cm is pulled quasistatically in its own plane. The film has surface tension 0.028 N m⁻¹ on each of its two surfaces. Neglect gravity and friction. What force is needed to hold the movable side?,0.28 N,0.0028 N,0.0014 N,0.0056 N,2,0.0028 N,"Count both surfaces of the soap film when calculating the pull.
 Each surface contributes a force Tl along the wire’s motion.
 The requested result is 0.0028 N.","F=2*T*l  ->  F = 0.0028 N   [two surface film tension]
@@ -249,6 +609,18 @@ The requested result is 1.2 × 10⁻⁴ J.","W=2*T*l*x  ->  W = 1.2×10^{-4} J  
 answer: W = 1.2×10^{-4} J","(1) Counting four faces instead of two doubles the work.
 (2) Treating both lengths in centimetres as metres overestimates area ten thousandfold.
 (3) Using only one face misses half the area increase.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-E2.3,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Surface Energy and Surface Tension,f3bb2f47-bb57-4433-b83d-bef7172e124a,mcq,E2.3,E,Surface energy and wetting,E2,Films and movable boundaries,E2.3,1,E2.3,Dense object supported by surface tension,read,concept,2,Surface Energy and Surface Tension,A steel needle can remain at rest on a water surface although steel is denser than water. Which explanation is correct?,The upward components of surface tension can supplement buoyancy,Its weight becomes zero at the water surface,Its average material density falls below water density,Water pressure acts only upward on the needle,1,The upward components of surface tension can supplement buoyancy,"Balance all vertical forces, including the contact-line surface force.
+Upward surface-tension components and buoyancy together can balance the needle’s weight.
+The upward components of surface tension can supplement buoyancy.",,"(2) Gravity still acts on the needle; upward forces balance its weight.
+(3) Resting at the surface does not change the needle material density.
+(4) Liquid pressure acts normally on all wetted surfaces.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-E2.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Surface Energy and Surface Tension,f3bb2f47-bb57-4433-b83d-bef7172e124a,mcq,E2.4,E,Surface energy and wetting,E2,Films and movable boundaries,E2.4,1,E2.4,Partly immersed drop supported by tension,practice,numerical,4,Surface Energy and Surface Tension,A spherical drop of density 2000 kg m⁻³ is half immersed in a liquid of density 1000 kg m⁻³. Surface tension 0.040 N m⁻¹ acts vertically upward along its equator. Find its equilibrium radius. Take g = 10 m s⁻².,2 mm,√3 mm,√6 mm,2√2 mm,1,2 mm,"Balance weight against buoyancy from the lower hemisphere and tension around the equator.
+(4πr³/3)ρdropg = (2πr³/3)ρliquidg + 2πrS.
+Cancel 2πr and solve for the positive radius.
+2 mm.","r=sqrt(3*S/(2*g*(rd-rl/2)))  ->  r = 0.002 m   [vertical force equilibrium]
+answer: r = 2 mm","(2) Neglecting buoyancy underestimates the radius.
+(3) Treating the whole drop as submerged overestimates buoyancy.
+(4) Counting two tension interfaces doubles the squared radius.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-E3.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Angle of Contact,1560e35e-9b12-4c6b-af64-afcd6465345b,mcq,E3.1,E,Surface energy and wetting,E3,Contact angle and adhesion,E3.1,1,E3.1,Wetting agents,anchor,concept,2,Angle of Contact,"Adding a wetting agent changes a liquid’s contact angle on a clean solid from an obtuse angle to an acute angle, measured through the liquid. Which change of interfacial behaviour is consistent with this observation?",The contact angle must be measured through the gas for capillary-rise calculations,"The liquid wets the solid less readily, and a narrow tube must show deeper depression","The liquid wets the solid more readily, and a narrow tube of that solid can change from depression to rise",The sign of capillary displacement is independent of the contact angle,3,"The liquid wets the solid more readily, and a narrow tube of that solid can change from depression to rise","Use the contact angle measured through the liquid.
 An acute angle has positive cosine and corresponds to wetting and capillary rise; an obtuse angle has negative cosine and gives depression.
 Wetting becomes more favourable and depression can change to rise.",,"(1) The standard capillary formula uses the contact angle through the liquid.
@@ -279,6 +651,12 @@ The requested result is 1.20 × 10⁵ Pa.","P=Pa+rho*g*h+2*T/r  ->  P = 1.2×10^
 answer: P = 1.2×10^{5} Pa","(1) Omitting atmospheric pressure gives only gauge pressure.
 (2) Using a radius one hundred times too small exaggerates the curvature pressure.
 (3) Omitting hydrostatic head treats a submerged bubble as one at the free surface.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-F1.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Drops and Bubbles,3d42eb61-4cd7-44b4-83b2-70f924d61337,mcq,F1.4,F,Curved interfaces and capillarity,F1,"Drops, cavities and soap bubbles",F1.4,1,F1.4,Soap bubbles coalescing in vacuum,practice,numerical,4,Drops and Bubbles,Two soap bubbles of radii 5 mm and 12 mm coalesce isothermally in vacuum. Their surface tension is unchanged. Find the final bubble radius.,17 mm,√119 mm,13 mm,∛1853 mm,3,13 mm,"Conserve gas amount using pV at constant temperature, with p = 4S/r in vacuum.
+Since pV is proportional to r², the final radius obeys R² = r₁² + r₂².
+13 mm.","R=sqrt(r1^2+r2^2)  ->  R = 0.013 m   [Boyle law and soap-bubble pressure]
+answer: R = 13 mm","(1) Adding radii does not conserve the gas amount.
+(2) Subtracting squared radii discards one bubble’s gas.
+(4) Conserving gas volume instead of gas amount ignores the pressure change.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-F2.1,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Drops and Bubbles,3d42eb61-4cd7-44b4-83b2-70f924d61337,mcq,F2.1,F,Curved interfaces and capillarity,F2,Surface area transformations,F2.1,1,F2.1,Coalescence energy,anchor,numerical,3,Drops and Bubbles; Surface Energy,Twenty-seven identical spherical liquid drops of radius 0.20 mm coalesce into one spherical drop without losing liquid. Surface tension remains 0.050 N m⁻¹. Neglect other energy changes. How much surface energy is released?,9.05 × 10⁻⁷ J,4.52 × 10⁻⁷ J,2.26 × 10⁻⁷ J,6.79 × 10⁻⁷ J,2,4.52 × 10⁻⁷ J,"Conserve volume to find the final radius, then calculate the lost interfacial area.
 Each drop has one liquid–air interface.
 The released energy is T × (initial total area − final area).
@@ -316,6 +694,22 @@ The requested result is 0.00326 m.","(Pa-2*T/r+rho*g*h)*(V0+pi*r^2*h)=Pa*V0  -> 
 answer: h = 0.00326 m","(1) Doubling the positive root fails the coupled pressure–volume balance.
 (2) Halving the positive root fails the coupled pressure–volume balance.
 (3) Holding the reservoir gas pressure at atmospheric pressure ignores its expansion.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
+physics_mechanical_properties_of_fluids-F3.4,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Capillary Rise,a0b6553d-9e68-4fea-9165-2b44835a718c,mcq,F3.4,F,Curved interfaces and capillarity,F3,Capillary equilibrium,F3.4,1,F3.4,Wicks and ploughed soil,read,statements,2,Capillary Rise; Angle of Contact,"Consider:
+I. Kerosene rises through a lamp wick by capillary action.
+II. Loosening the topsoil can reduce moisture loss by breaking continuous capillary paths.
+III. Creating more continuous fine pores always prevents water from reaching the soil surface.
+Which statements are correct?",I and II only,"I, II and III",I and III only,II and III only,1,I and II only,"Narrow connected wettable pores support upward capillary transport.
+A wick retains continuous narrow passages; ploughing can interrupt upward soil-water paths.
+III reverses the effect of continuous fine pores.
+I and II only.",,"(2) III contradicts capillary transport toward the surface.
+(3) III is false because continuous fine pores can carry moisture upward.
+(4) I is true, while III is false.",,,,,,,pass,agrees (reasoned),,,,
+physics_mechanical_properties_of_fluids-F3.5,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Capillary Rise,a0b6553d-9e68-4fea-9165-2b44835a718c,mcq,F3.5,F,Curved interfaces and capillarity,F3,Capillary equilibrium,F3.5,1,F3.5,Meniscus differential equation,read,concept,4,Capillary Rise; Angle of Contact,"Near a vertical wall, the equilibrium meniscus height y(x) is measured above a distant flat liquid surface. For small slopes, surface tension S, density ρ and gravity g, which equation holds?",S d²y/dx² = ρgy,S dy/dx = ρgy,S d²y/dx² = ρg,S d²y/dx² = −ρgy,1,S d²y/dx² = ρgy,"Balance the Laplace pressure due to curvature with the hydrostatic pressure change.
+At small slopes, the signed curvature is approximately d²y/dx².
+The equilibrium relation is S d²y/dx² = ρgy, with y approaching zero far from the wall.
+S d²y/dx² = ρgy.",,"(2) A first derivative is slope rather than curvature and also has the wrong dimensions here.
+(3) The hydrostatic pressure change depends on height y.
+(4) A negative sign would predict oscillations instead of decay toward the flat surface.",,,,,,,pass,agrees (reasoned),,,,
 physics_mechanical_properties_of_fluids-A1.1-s2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Introduction,26cadf87-592f-40f2-97bb-cde47ed75993,mcq,A1.1,A,Fluid statics and pressure,A1,Pressure as a local scalar,A1.1,2,A1.1-s2,Flow and shear,anchor,concept,1,Introduction,"A rubber block, some oil and some air are each subjected to a small sustained tangential stress. Which description correctly compares their eventual behaviour?",Oil and air acquire fixed shear strains just as the block does,"Air retains its own shape after transfer, whereas oil takes the new container’s shape",Oil can resist a static shear stress because it has a definite volume,"The block can settle with a shear deformation, whereas oil and air continue to deform while the stress acts",4,"The block can settle with a shear deformation, whereas oil and air continue to deform while the stress acts","An elastic solid can balance shear stress by a finite strain.
 Fluids flow under sustained shear; a liquid has nearly fixed volume, while a gas fills the available volume.
 The block can settle with a shear deformation, whereas oil and air continue to deform while the stress acts",,"(1) A fluid does not reach static equilibrium under a nonzero sustained shear stress.
@@ -460,7 +854,7 @@ y=g*t^2/2  ->  t = 0.4949 s   [free fall]
 R=v*t  ->  R = 3.39 m   [projectile motion]
 answer: R = 3.39 m","(2) The exit head is the surface-to-hole depth, not the surface height above the tray.
 (3) The fall time is the square root of 2y/g.
-(4) Using the driving depth of 2.4 m as both the efflux head and the fall height gives R = 2 × 2.4 m = 4.8 m; interchanging the actual depth and fall height leaves the range unchanged.",,,,,,,pass,"agrees (own plan, solved by code)",,,,
+(4) Using the driving depth of 2.4 m as both the efflux head and the fall height gives R = 2 × 2.4 m = 4.8 m; interchanging the actual depth and fall height leaves the range unchanged.",,,,,,,pass,"agrees (own plan, solved by code)",ok,"(reviewed in an earlier round, unchanged)",,
 physics_mechanical_properties_of_fluids-C2.2-s2,Physics,,Mechanical Properties of Fluids,a86895d0-746b-4822-854c-ac99a47a776b,Speed of Efflux: Torricelli’s Law,87f5207d-f686-4097-8bb0-a1466588f05d,mcq,C2.2,C,Efflux and dynamic lift,C2,Jet trajectory,C2.2,2,C2.2-s2,Complementary hole depths,read,concept,3,Speed of Efflux: Torricelli’s Law,An open irrigation tank keeps a fixed surface 5a above a level receiving platform. Two tiny horizontal outlets are at heights a and 4a above that platform. Air resistance and losses are negligible. Which comparison of their jets is correct?,"The upper outlet gives a slower jet and a longer flight time, so its range must be larger","The lower outlet gives a faster jet and a shorter flight time, but the horizontal ranges are equal",The lower outlet gives a faster jet and a longer horizontal range,The upper outlet gives a faster jet and a shorter flight time,2,"The lower outlet gives a faster jet and a shorter flight time, but the horizontal ranges are equal","The lower opening has depth 4a and fall height a; the upper has depth a and fall height 4a.
 Since R = 2√[depth × fall height], exchanging those distances leaves the range unchanged.
 The lower outlet gives a faster jet and a shorter flight time, but the horizontal ranges are equal",,"(1) A longer flight time is offset by the smaller exit speed.

@@ -1,0 +1,106 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-D2.4",
+ "subject": "physics",
+ "question": "A tiny sphere of radius 0.10 mm and density 3000 kg m⁻³ sinks at terminal speed in a liquid of density 1000 kg m⁻³ and viscosity 0.010 Pa s. It takes 45 s to reach the bottom. Find the depth. Take g = 10 m s⁻².",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r",
+   "symbol": "r",
+   "value": "0.1",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.10 mm"
+  },
+  {
+   "id": "rs",
+   "symbol": "rs",
+   "value": "3000",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "3000 kg m⁻³"
+  },
+  {
+   "id": "rl",
+   "symbol": "rl",
+   "value": "1000",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "1000 kg m⁻³"
+  },
+  {
+   "id": "eta",
+   "symbol": "eta",
+   "value": "0.01",
+   "unit": "Pa s",
+   "role": "given",
+   "quote": "0.010 Pa s"
+  },
+  {
+   "id": "t",
+   "symbol": "t",
+   "value": "45",
+   "unit": "s",
+   "role": "given",
+   "quote": "45 s"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "cm",
+   "role": "find",
+   "quote": "Find the depth."
+  }
+ ],
+ "steps": [
+  {
+   "find": "v",
+   "equation": "v=2*r^2*(rs-rl)*g/(9*eta)",
+   "law": "terminal Stokes balance"
+  },
+  {
+   "find": "h",
+   "equation": "h=v*t",
+   "law": "uniform motion"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "20",
+   "unit": "cm"
+  },
+  {
+   "label": "b",
+   "value": "10",
+   "unit": "cm"
+  },
+  {
+   "label": "c",
+   "value": "30",
+   "unit": "cm"
+  },
+  {
+   "label": "d",
+   "value": "80",
+   "unit": "cm"
+  }
+ ],
+ "answer_for_options": "h"
+}
