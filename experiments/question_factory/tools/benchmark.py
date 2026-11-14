@@ -60,12 +60,12 @@ Questions (JSON):
 """
 
 
-def call(prompt, schema, room):
+def call(prompt, schema, room, model=None):
     auto.gate("gemini")
     sp = os.path.join(room, f"schema_{len(json.dumps(schema))}.json")
     dump(sp, schema)
     for _ in (1, 2):
-        p = subprocess.run(["agy", "--model", auto.GEMINI_MODEL, "--output-format", "json", "--json-schema", sp, "-p", prompt],
+        p = subprocess.run(["agy", "--model", model or auto.GEMINI_JUDGE, "--output-format", "json", "--json-schema", sp, "-p", prompt],
                            capture_output=True, text=True, timeout=900, cwd=room, env=auto.clean_env())
         for line in p.stdout.splitlines()[::-1]:
             if line.startswith("{"):
@@ -150,7 +150,7 @@ def main(d, folder, sets=(1,)):
                 k = f"Q{j + 1}"
                 truth[k] = (kind, q["id"])
                 items.append({"id": k, "question": plain(q["question"]), "options": [plain(o) for o in q["options"]]})
-            for r in call(BLIND.format(subject=SUBJ, n=len(items), items=json.dumps(items, ensure_ascii=False)), BLIND_SCHEMA, room):
+            for r in call(BLIND.format(subject=SUBJ, n=len(items), items=json.dumps(items, ensure_ascii=False)), BLIND_SCHEMA, room, auto.GEMINI_SPOT):
                 if r.get("id") in truth:
                     kind, qid = truth[r["id"]]
                     blind.append({"kind": kind, "qid": qid if kind == "gen" else qid.split(":")[0], "said_generated": r["generated"],
