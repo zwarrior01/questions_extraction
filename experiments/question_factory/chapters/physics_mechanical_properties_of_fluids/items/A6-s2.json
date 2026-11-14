@@ -1,0 +1,1248 @@
+{
+ "level": "A6",
+ "set": 2,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A6.1",
+   "set": 2,
+   "tag": "A6.1-s2",
+   "item": {
+    "variant": "A6.1",
+    "question": "A wooden block floats in a liquid of density 960 kg m⁻³ with 3/8 of its volume exposed. The density of the block is",
+    "options": [
+     "360 kg m⁻³",
+     "600 kg m⁻³",
+     "960 kg m⁻³",
+     "1540 kg m⁻³"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For a floating block, its weight equals the weight of displaced liquid.",
+     "The immersed fraction is 1 − 3/8, so ρblock = ρliquid(1 − 3/8).",
+     "600 kg m⁻³"
+    ],
+    "distractors": {
+     "1": "This treats the exposed fraction as the immersed fraction.",
+     "3": "This assumes the body must have the same density as the liquid.",
+     "4": "This divides liquid density by the immersed fraction instead of multiplying."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A6.1",
+     "subject": "physics",
+     "question": "A wooden block floats in a liquid of density 960 kg m⁻³ with 3/8 of its volume exposed. The density of the block is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "rl",
+       "symbol": "rl",
+       "value": "960",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "960 kg m⁻³"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "value": "3/8",
+       "unit": "",
+       "role": "given",
+       "quote": "3/8"
+      },
+      {
+       "id": "rb",
+       "symbol": "rb",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "the density of the block"
+      }
+     ],
+     "steps": [
+      {
+       "find": "rb",
+       "equation": "rb=rl*(1-f)",
+       "law": "flotation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "360",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "600",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "960",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "1540",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "rb"
+    },
+    "solution": {
+     "title": "Exposed fraction and body density",
+     "ask": "Determine the density of the block.",
+     "plan": "For a floating block, its weight equals the weight of displaced liquid.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "For a floating block, its weight equals the weight of displaced liquid."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "The immersed fraction is 1 − 3/8, so ρblock = ρliquid(1 − 3/8)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "600 kg m⁻³"
+       ]
+      }
+     ],
+     "mistake": "This treats the exposed fraction as the immersed fraction.",
+     "remember": "The density ratio equals the immersed fraction, not the exposed fraction."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rb": {
+      "value": 600.0,
+      "unit": "kg m^-3",
+      "tex": "600",
+      "part": null,
+      "symbol": "rb"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rb)",
+      "message": "'flotation' (rb=rl*(1-f)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A6.2",
+   "set": 2,
+   "tag": "A6.2-s2",
+   "item": {
+    "variant": "A6.2",
+    "question": "The same block floats with 2/3 of its volume in water and 5/6 in an oil. The oil density is (ρwater = 1000 kg m⁻³)",
+    "options": [
+     "1250 kg m⁻³",
+     "667 kg m⁻³",
+     "800 kg m⁻³",
+     "833 kg m⁻³"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The weight of the block is the same in the two floating equilibria.",
+     "Thus ρwater(2/3)V = ρoil(5/6)V.",
+     "800 kg m⁻³"
+    ],
+    "distractors": {
+     "1": "This reverses the ratio of immersed fractions.",
+     "2": "This reports the block density.",
+     "4": "This multiplies water density by the oil fraction alone."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A6.2",
+     "subject": "physics",
+     "question": "The same block floats with 2/3 of its volume in water and 5/6 in an oil. The oil density is (ρwater = 1000 kg m⁻³)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "fw",
+       "symbol": "fw",
+       "value": "2/3",
+       "unit": "",
+       "role": "given",
+       "quote": "2/3"
+      },
+      {
+       "id": "fo",
+       "symbol": "fo",
+       "value": "5/6",
+       "unit": "",
+       "role": "given",
+       "quote": "5/6"
+      },
+      {
+       "id": "rw",
+       "symbol": "rw",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "ro",
+       "symbol": "ro",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "the oil density"
+      }
+     ],
+     "steps": [
+      {
+       "find": "ro",
+       "equation": "ro=rw*fw/fo",
+       "law": "flotation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1250",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "667",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "800",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "833",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "ro"
+    },
+    "solution": {
+     "title": "Density from two immersion fractions",
+     "ask": "Determine the oil density.",
+     "plan": "The weight of the block is the same in the two floating equilibria.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The weight of the block is the same in the two floating equilibria."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Thus ρwater(2/3)V = ρoil(5/6)V."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "800 kg m⁻³"
+       ]
+      }
+     ],
+     "mistake": "This reverses the ratio of immersed fractions.",
+     "remember": "Greater immersion means a lower supporting-liquid density."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ro": {
+      "value": 800.0,
+      "unit": "kg m^-3",
+      "tex": "800",
+      "part": null,
+      "symbol": "ro"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ro)",
+      "message": "'flotation' (ro=rw*fw/fo) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A6.3",
+   "set": 2,
+   "tag": "A6.3-s2",
+   "item": {
+    "variant": "A6.3",
+    "question": "A 1.8 kg wooden block floats in water with one quarter of its volume exposed. The dry mass needed on top to bring its upper face just to water level is",
+    "options": [
+     "0.45 kg",
+     "0.60 kg",
+     "2.4 kg",
+     "1.35 kg"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The initial immersed fraction is 3/4.",
+     "Full immersion increases supported mass from m to m/(3/4); the added mass is their difference.",
+     "0.60 kg"
+    ],
+    "distractors": {
+     "1": "This multiplies block mass by the exposed fraction without accounting for its initial immersion.",
+     "3": "This gives the final total supported mass.",
+     "4": "This multiplies block mass by the initial submerged fraction."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A6.3",
+     "subject": "physics",
+     "question": "A 1.8 kg wooden block floats in water with one quarter of its volume exposed. The dry mass needed on top to bring its upper face just to water level is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "1.8",
+       "unit": "kg",
+       "role": "given",
+       "quote": "1.8 kg"
+      },
+      {
+       "id": "e",
+       "symbol": "e",
+       "value": "1/4",
+       "unit": "",
+       "role": "given",
+       "quote": "one quarter"
+      },
+      {
+       "id": "M",
+       "symbol": "M",
+       "unit": "kg",
+       "role": "find",
+       "quote": "the dry mass needed on top"
+      }
+     ],
+     "steps": [
+      {
+       "find": "M",
+       "equation": "M=m*e/(1-e)",
+       "law": "flotation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.45",
+       "unit": "kg"
+      },
+      {
+       "label": "b",
+       "value": "0.60",
+       "unit": "kg"
+      },
+      {
+       "label": "c",
+       "value": "2.4",
+       "unit": "kg"
+      },
+      {
+       "label": "d",
+       "value": "1.35",
+       "unit": "kg"
+      }
+     ],
+     "answer_for_options": "M"
+    },
+    "solution": {
+     "title": "Additional load for complete immersion",
+     "ask": "Determine the dry mass needed on top.",
+     "plan": "The initial immersed fraction is 3/4.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The initial immersed fraction is 3/4."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Full immersion increases supported mass from m to m/(3/4); the added mass is their difference."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "0.60 kg"
+       ]
+      }
+     ],
+     "mistake": "This multiplies block mass by the exposed fraction without accounting for its initial immersion.",
+     "remember": "Maximum additional dry load corresponds to the initially exposed volume."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "M": {
+      "value": 0.6,
+      "unit": "kg",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "M"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (M)",
+      "message": "'flotation' (M=m*e/(1-e)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A6.4",
+   "set": 2,
+   "tag": "A6.4-s2",
+   "item": {
+    "variant": "A6.4",
+    "question": "A floating wooden cube is one quarter immersed. Adding a dry 2 kg load makes it half immersed. Its edge length is (ρwater = 1000 kg m⁻³)",
+    "options": [
+     "10 cm",
+     "20∛2 cm",
+     "40 cm",
+     "20 cm"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The added load is supported by the additional displaced volume.",
+     "For cube edge a, mload = ρwater a³(1/2 − 1/4).",
+     "20 cm"
+    ],
+    "distractors": {
+     "1": "This halves the cube edge rather than taking a cube root of volume.",
+     "2": "This uses the wrong added immersion fraction, one eighth.",
+     "3": "This doubles the edge by applying the immersion change linearly."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A6.4",
+     "subject": "physics",
+     "question": "A floating wooden cube is one quarter immersed. Adding a dry 2 kg load makes it half immersed. Its edge length is (ρwater = 1000 kg m⁻³)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "f1",
+       "symbol": "f1",
+       "value": "1/4",
+       "unit": "",
+       "role": "given",
+       "quote": "one quarter"
+      },
+      {
+       "id": "f2",
+       "symbol": "f2",
+       "value": "1/2",
+       "unit": "",
+       "role": "given",
+       "quote": "half immersed"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "2",
+       "unit": "kg",
+       "role": "given",
+       "quote": "2 kg"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "a",
+       "symbol": "a",
+       "unit": "cm",
+       "role": "find",
+       "quote": "its edge length"
+      }
+     ],
+     "steps": [
+      {
+       "find": "a",
+       "equation": "a=cbrt(m/(rho*(f2-f1)))",
+       "law": "Archimedes principle"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "10",
+       "unit": "cm"
+      },
+      {
+       "label": "b",
+       "value": "25.198420997897463",
+       "unit": "cm"
+      },
+      {
+       "label": "c",
+       "value": "40",
+       "unit": "cm"
+      },
+      {
+       "label": "d",
+       "value": "20",
+       "unit": "cm"
+      }
+     ],
+     "answer_for_options": "a"
+    },
+    "solution": {
+     "title": "Block edge from added immersion",
+     "ask": "Determine its edge length.",
+     "plan": "The added load is supported by the additional displaced volume.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The added load is supported by the additional displaced volume."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "For cube edge a, mload = ρwater a³(1/2 − 1/4)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "20 cm"
+       ]
+      }
+     ],
+     "mistake": "This halves the cube edge rather than taking a cube root of volume.",
+     "remember": "A volume change determines the cube of the edge."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "a": {
+      "value": 20.0,
+      "unit": "cm",
+      "tex": "20",
+      "part": null,
+      "symbol": "a"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (a)",
+      "message": "'Archimedes principle' (a=cbrt(m/(rho*(f2-f1)))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A6.5",
+   "set": 2,
+   "tag": "A6.5-s2",
+   "item": {
+    "variant": "A6.5",
+    "question": "A uniform cylindrical hydrometer is immersed 18 cm in water but only 12 cm in another liquid. The relative density of that liquid is",
+    "options": [
+     "2/3",
+     "0.5",
+     "1.5",
+     "3"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The same hydrometer displaces its own weight in either liquid.",
+     "Its uniform cross section gives ρwater A hwater = ρliquid A hliquid.",
+     "1.5"
+    ],
+    "distractors": {
+     "1": "This reverses the immersion-depth ratio.",
+     "2": "This divides the depth difference by the liquid immersion.",
+     "4": "This divides the water depth by the change of immersion."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A6.5",
+     "subject": "physics",
+     "question": "A uniform cylindrical hydrometer is immersed 18 cm in water but only 12 cm in another liquid. The relative density of that liquid is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "hw",
+       "symbol": "hw",
+       "value": "18",
+       "unit": "cm",
+       "role": "given",
+       "quote": "18 cm"
+      },
+      {
+       "id": "hl",
+       "symbol": "hl",
+       "value": "12",
+       "unit": "cm",
+       "role": "given",
+       "quote": "12 cm"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "",
+       "role": "find",
+       "quote": "the relative density of that liquid"
+      }
+     ],
+     "steps": [
+      {
+       "find": "d",
+       "equation": "d=hw/hl",
+       "law": "flotation"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2/3",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.5",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.5",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "d"
+    },
+    "solution": {
+     "title": "Hydrometer immersion depths",
+     "ask": "Determine the relative density of that liquid.",
+     "plan": "The same hydrometer displaces its own weight in either liquid.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The same hydrometer displaces its own weight in either liquid."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Its uniform cross section gives ρwater A hwater = ρliquid A hliquid."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "1.5"
+       ]
+      }
+     ],
+     "mistake": "This reverses the immersion-depth ratio.",
+     "remember": "A hydrometer rises farther out of a denser liquid."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "d": {
+      "value": 1.5,
+      "unit": "",
+      "tex": "1.5",
+      "part": null,
+      "symbol": "d"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (d)",
+      "message": "'flotation' (d=hw/hl) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A6.6",
+   "set": 2,
+   "tag": "A6.6-s2",
+   "item": {
+    "variant": "A6.6",
+    "question": "A cork floats in oil in a lift. The lift begins descending with acceleration g/3. After equilibrium is established relative to the lift, which quantity decreases?",
+    "options": [
+     "The fraction of cork immersed",
+     "The buoyant force on the cork",
+     "The volume of oil displaced",
+     "The ratio of buoyancy to effective weight"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "In the descending lift the effective gravity is g − g/3.",
+     "The immersed volume is unchanged, but buoyancy ρVg_eff decreases.",
+     "The buoyant force on the cork"
+    ],
+    "distractors": {
+     "1": "The density ratio fixes the immersed fraction.",
+     "3": "The rigid cork displaces the same volume because both body and oil experience the same effective gravity.",
+     "4": "Buoyancy still equals the effective weight in equilibrium."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Flotation in an accelerating lift",
+     "ask": "Determine the correct conclusion.",
+     "plan": "In the descending lift the effective gravity is g − g/3.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "In the descending lift the effective gravity is g − g/3."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "The immersed volume is unchanged, but buoyancy ρVg_eff decreases."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "The buoyant force on the cork"
+       ]
+      }
+     ],
+     "mistake": "The density ratio fixes the immersed fraction.",
+     "remember": "Acceleration changes buoyancy and effective weight by the same factor."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A6.7",
+   "set": 2,
+   "tag": "A6.7-s2",
+   "item": {
+    "variant": "A6.7",
+    "question": "Assertion (A): An irregular body completely immersed in a stationary liquid experiences an upward buoyant force. Reason (R): At a given depth, the pressure in the liquid depends on the orientation of the surface.",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A",
+     "Both A and R are true but R is not the correct explanation of A",
+     "A is true but R is false",
+     "A is false but R is true"
+    ],
+    "answer": 3,
+    "nature": "assertion_reason",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The pressure forces on a closed immersed surface combine to give buoyancy.",
+     "Pressure increases downward and is independent of surface orientation; therefore the assertion is true and the reason false.",
+     "A is true but R is false"
+    ],
+    "distractors": {
+     "1": "The reason is false: hydrostatic pressure at a point is independent of orientation.",
+     "2": "The reason incorrectly makes pressure depend on orientation.",
+     "4": "The upward buoyant force in the assertion is correct."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Direction of buoyancy",
+     "ask": "Determine the correct conclusion.",
+     "plan": "The pressure forces on a closed immersed surface combine to give buoyancy.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The pressure forces on a closed immersed surface combine to give buoyancy."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Pressure increases downward and is independent of surface orientation; therefore the assertion is true and the reason false."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "A is true but R is false"
+       ]
+      }
+     ],
+     "mistake": "The reason is false: hydrostatic pressure at a point is independent of orientation.",
+     "remember": "Buoyancy follows from a pressure gradient, not a preferred direction of pressure."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A6.8",
+   "set": 2,
+   "tag": "A6.8-s2",
+   "item": {
+    "variant": "A6.8",
+    "question": "Assertion (A): A freely floating hollow metal vessel has zero apparent weight. Reason (R): The gravitational force on a floating vessel becomes zero.",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A",
+     "Both A and R are true but R is not the correct explanation of A",
+     "A is true but R is false",
+     "A is false but R is true"
+    ],
+    "answer": 3,
+    "nature": "assertion_reason",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Apparent weight is the weight remaining after the buoyant force is subtracted.",
+     "Floating equilibrium gives B = mg, while mg itself is not zero.",
+     "A is true but R is false"
+    ],
+    "distractors": {
+     "1": "Gravity still acts on the vessel.",
+     "2": "The reason is false, rather than an unrelated true statement.",
+     "4": "Apparent weight is zero because buoyancy balances a nonzero weight."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Floating apparent weight",
+     "ask": "Determine the correct conclusion.",
+     "plan": "Apparent weight is the weight remaining after the buoyant force is subtracted.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Apparent weight is the weight remaining after the buoyant force is subtracted."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Floating equilibrium gives B = mg, while mg itself is not zero."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "A is true but R is false"
+       ]
+      }
+     ],
+     "mistake": "Gravity still acts on the vessel.",
+     "remember": "Zero apparent weight does not imply absence of gravity."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A6.9",
+   "set": 2,
+   "tag": "A6.9-s2",
+   "item": {
+    "variant": "A6.9",
+    "question": "A rigid wooden block floats in water at 60 °C. The water is cooled to 30 °C, increasing its density. Which pair describes the changes in buoyant force and immersed volume?",
+    "options": [
+     "Increases; decreases",
+     "Unchanged; decreases",
+     "Decreases; unchanged",
+     "Unchanged; increases"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "A floating body displaces a weight of water equal to its own weight.",
+     "Cooling leaves the block’s weight fixed; the larger water density reduces the required displaced volume.",
+     "Unchanged; decreases"
+    ],
+    "distractors": {
+     "1": "The block’s weight is unchanged, so equilibrium buoyancy cannot increase.",
+     "3": "The buoyant force remains equal to the block’s weight.",
+     "4": "A denser liquid needs a smaller displaced volume to support the same mass."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Heating water beneath floating wood",
+     "ask": "Determine the correct conclusion.",
+     "plan": "A floating body displaces a weight of water equal to its own weight.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "A floating body displaces a weight of water equal to its own weight."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Cooling leaves the block’s weight fixed; the larger water density reduces the required displaced volume."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "Unchanged; decreases"
+       ]
+      }
+     ],
+     "mistake": "The block’s weight is unchanged, so equilibrium buoyancy cannot increase.",
+     "remember": "For a floating body, displaced mass stays fixed while displaced volume may change."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A6.10",
+   "set": 2,
+   "tag": "A6.10-s2",
+   "item": {
+    "variant": "A6.10",
+    "question": "A wooden cuboid floats first with its largest face horizontal and then with its smallest face horizontal. Both orientations are stable. The volume of water displaced in the second position is",
+    "options": [
+     "larger because its immersed depth increases",
+     "smaller because its horizontal area decreases",
+     "equal to that in the first position",
+     "inversely proportional to its immersed depth"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Archimedes’ principle gives ρwater Vdisplaced = m for either orientation.",
+     "The same block floats in the same liquid, so its displaced volume is unchanged.",
+     "equal to that in the first position"
+    ],
+    "distractors": {
+     "1": "The larger depth is offset by the smaller horizontal area.",
+     "2": "Area alone does not determine submerged volume.",
+     "4": "Buoyancy fixes displaced volume through mass and liquid density."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Orientation and displaced volume",
+     "ask": "Determine the correct conclusion.",
+     "plan": "Archimedes’ principle gives ρwater Vdisplaced = m for either orientation.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Archimedes’ principle gives ρwater Vdisplaced = m for either orientation."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "The same block floats in the same liquid, so its displaced volume is unchanged."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "equal to that in the first position"
+       ]
+      }
+     ],
+     "mistake": "The larger depth is offset by the smaller horizontal area.",
+     "remember": "A change of orientation redistributes the submerged shape, not the displaced mass."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A6.11",
+   "set": 2,
+   "tag": "A6.11-s2",
+   "item": {
+    "variant": "A6.11",
+    "question": "A balloon of total mass 150 kg descends with acceleration 1 m s⁻². To ascend with acceleration 5 m s⁻² at unchanged volume, the mass it must discard is (g = 10 m s⁻²)",
+    "options": [
+     "50 kg",
+     "90 kg",
+     "60 kg",
+     "75 kg"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Unchanged balloon volume gives the same buoyant force before and after ballast release.",
+     "Initially B = M(g − a); afterward B = (M − m)(g + b).",
+     "60 kg"
+    ],
+    "distractors": {
+     "1": "This assumes the upward acceleration is the same as the initial downward acceleration.",
+     "2": "This reports the remaining mass rather than the discarded mass.",
+     "4": "This neglects the initial downward acceleration when inferring buoyancy."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A6.11",
+     "subject": "physics",
+     "question": "A balloon of total mass 150 kg descends with acceleration 1 m s⁻². To ascend with acceleration 5 m s⁻² at unchanged volume, the mass it must discard is (g = 10 m s⁻²)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "M",
+       "symbol": "M",
+       "value": "150",
+       "unit": "kg",
+       "role": "given",
+       "quote": "150 kg"
+      },
+      {
+       "id": "a",
+       "symbol": "a",
+       "value": "1",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "1 m s⁻²"
+      },
+      {
+       "id": "b",
+       "symbol": "b",
+       "value": "5",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "5 m s⁻²"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "B",
+       "symbol": "B",
+       "unit": "N",
+       "role": "intermediate"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "kg",
+       "role": "find",
+       "quote": "the mass it must discard"
+      }
+     ],
+     "steps": [
+      {
+       "find": "B",
+       "equation": "B=M*(g-a)",
+       "law": "Newton second law"
+      },
+      {
+       "find": "m",
+       "equation": "B=(M-m)*(g+b)",
+       "law": "Newton second law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "50",
+       "unit": "kg"
+      },
+      {
+       "label": "b",
+       "value": "90",
+       "unit": "kg"
+      },
+      {
+       "label": "c",
+       "value": "60",
+       "unit": "kg"
+      },
+      {
+       "label": "d",
+       "value": "75",
+       "unit": "kg"
+      }
+     ],
+     "answer_for_options": "m"
+    },
+    "solution": {
+     "title": "Balloon mass release",
+     "ask": "Determine the mass it must discard.",
+     "plan": "Unchanged balloon volume gives the same buoyant force before and after ballast release.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Unchanged balloon volume gives the same buoyant force before and after ballast release."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Initially B = M(g − a); afterward B = (M − m)(g + b)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "60 kg"
+       ]
+      }
+     ],
+     "mistake": "This assumes the upward acceleration is the same as the initial downward acceleration.",
+     "remember": "The remaining mass changes both the weight and the mass being accelerated."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "m": {
+      "value": 60.0,
+      "unit": "kg",
+      "tex": "60",
+      "part": null,
+      "symbol": "m"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (B)",
+      "message": "'Newton second law' (B=M*(g-a)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (m)",
+      "message": "'Newton second law' (B=(M-m)*(g+b)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

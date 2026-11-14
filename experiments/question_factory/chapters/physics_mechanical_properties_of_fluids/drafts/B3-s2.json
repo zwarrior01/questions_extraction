@@ -2,7 +2,7 @@
   "items": [
     {
       "variant": "B3.1",
-      "question": "A pumped cooling line carries oil of density 800 kg m⁻³. At a lower section of area 12 cm², the speed is 1.5 m s⁻¹ and absolute pressure is 150 kPa. Farther along, the line rises by 4.0 m and narrows to 6.0 cm². Treat the steady oil flow as incompressible and inviscid. With g = 9.8 m s⁻², determine the absolute pressure in the upper section.",
+      "question": "An ideal oil flows at 1.5 m s⁻¹ through a 12 cm² section at pressure 150 kPa. At a section 4.0 m higher, the area is 6.0 cm². The pressure there is (ρoil = 800 kg m⁻³; g = 9.8 m s⁻²)",
       "options": [
         "116 kPa",
         "111 kPa",
@@ -32,7 +32,7 @@
         "schema": "wsp-1",
         "id": "B3.1-s2",
         "subject": "physics",
-        "question": "A pumped cooling line carries oil of density 800 kg m⁻³. At a lower section of area 12 cm², the speed is 1.5 m s⁻¹ and absolute pressure is 150 kPa. Farther along, the line rises by 4.0 m and narrows to 6.0 cm². Treat the steady oil flow as incompressible and inviscid. With g = 9.8 m s⁻², determine the absolute pressure in the upper section.",
+        "question": "An ideal oil flows at 1.5 m s⁻¹ through a 12 cm² section at pressure 150 kPa. At a section 4.0 m higher, the area is 6.0 cm². The pressure there is (ρoil = 800 kg m⁻³; g = 9.8 m s⁻²)",
         "unit_mode": "si",
         "quantities": [
           {
@@ -102,7 +102,7 @@
             "symbol": "p2",
             "role": "find",
             "unit": "kPa",
-            "quote": "absolute pressure in the upper section"
+            "quote": "An ideal oil flows at 1.5 m s⁻¹ through a 12 cm² section at pressure 150 kPa. At a section 4.0 m higher, the area is 6.0 cm². The pressure there is (ρoil = 800 kg m⁻³; g = 9.8 m s⁻²)"
           }
         ],
         "steps": [
@@ -144,7 +144,7 @@
       },
       "solution": {
         "title": "Constricting rising pipe",
-        "ask": "Find the upper section’s absolute pressure.",
+        "ask": "Determine the upper pressure.",
         "plan": "Find the upper speed using continuity, then apply Bernoulli including gravitational head.",
         "steps": [
           {
@@ -174,7 +174,7 @@
     },
     {
       "variant": "B3.2",
-      "question": "Assertion (A): In calculating efflux speed from an open tank, the pressures at the free surface and the outlet may both be taken as zero. Reason (R): A common atmospheric pressure cancels from Bernoulli’s equation.",
+      "question": "Assertion (A): In calculating efflux speed from an open tank, the pressures at the free surface and the outlet may both be taken as zero. Reason (R): The net pressure work on a fluid element depends on the pressure difference between its entering and leaving faces.",
       "options": [
         "Both A and R are true and R is the correct explanation of A",
         "Both A and R are true but R is not the correct explanation of A",
@@ -187,7 +187,7 @@
       "figure": null,
       "explanation": [
         "At the free surface and the freely emerging jet, absolute pressure equals atmospheric pressure.",
-        "Subtracting the same Pₐ at both points gives zero gauge pressures without changing Bernoulli’s equation.",
+        "The pressure-work term is (P₁ − P₂)ΔV. Subtracting the same atmospheric reference from each pressure leaves this work unchanged.",
         "Both A and R are true and R is the correct explanation of A."
       ],
       "distractors": {
@@ -202,18 +202,19 @@
       "solution": {
         "title": "Gauge pressure in an efflux calculation",
         "ask": "Judge the assertion and its reason.",
-        "plan": "Check whether both points have the same atmospheric pressure reference.",
+        "plan": "Use the pressure-work term in the mechanical-energy balance to justify a common gauge reference.",
         "steps": [
           {
             "title": "Identify the pressures",
             "lines": [
-              "At the free surface and the freely emerging jet, absolute pressure equals atmospheric pressure."
+              "Use the pressure-work term in the mechanical-energy balance to justify a common gauge reference."
             ]
           },
           {
             "title": "Choose a common zero",
             "lines": [
-              "Subtracting the same Pₐ at both points gives zero gauge pressures without changing Bernoulli’s equation."
+              "At the free surface and the freely emerging jet, absolute pressure equals atmospheric pressure.",
+              "The pressure-work term is (P₁ − P₂)ΔV. Subtracting the same atmospheric reference from each pressure leaves this work unchanged."
             ]
           },
           {
@@ -224,82 +225,64 @@
           }
         ],
         "mistake": "The common-pressure cancellation directly explains why both pressures can be set to zero.",
-        "remember": "Use the same reference pressure at every point in Bernoulli’s equation."
+        "remember": "A common pressure reference preserves the net pressure work that appears in Bernoulli’s equation."
       }
     },
     {
       "variant": "B3.3",
-      "question": "A flow experiment records the straight-line graph shown for static pressure P against squared speed v² along one horizontal streamline of an ideal incompressible liquid. The marked readings are (10 m² s⁻², 72 kPa) and (50 m² s⁻², 48 kPa). What density is inferred from this graph?",
+      "question": "The graph shows scaled gauge pressure P/P₀ against v²/u² for horizontal ideal flow. With P₀ = 45 kPa and u² = 100 m² s⁻², the liquid density is",
       "options": [
-        "14400 kg m⁻³",
-        "12300 kg m⁻³",
-        "1200 kg m⁻³",
-        "960 kg m⁻³"
+        "450 kg m⁻³",
+        "900 kg m⁻³",
+        "1800 kg m⁻³",
+        "225 kg m⁻³"
       ],
-      "answer": 3,
+      "answer": 2,
       "nature": "graph",
       "difficulty": 3,
       "figure": {
         "fig": "graph",
         "params": {
           "x": {
-            "label": "v² (m² s⁻²)",
+            "label": "v²/u²",
             "min": 0,
-            "max": 60,
-            "ticks": 10
+            "max": 1.2,
+            "ticks": 0.2
           },
           "y": {
-            "label": "P (kPa)",
+            "label": "P/P₀",
             "min": 0,
-            "max": 90,
-            "ticks": 10
+            "max": 1.2,
+            "ticks": 0.2
           },
           "grid": true,
           "items": [
             {
-              "id": "trend",
+              "id": "pressure",
               "type": "line",
               "from": [
                 0,
-                78
+                1
               ],
               "to": [
-                60,
-                42
+                1,
+                0
               ],
               "color": "ink"
-            },
-            {
-              "id": "a",
-              "type": "point",
-              "at": [
-                10,
-                72
-              ],
-              "label": "A"
-            },
-            {
-              "id": "b",
-              "type": "point",
-              "at": [
-                50,
-                48
-              ],
-              "label": "B"
             }
           ]
         },
-        "caption": "Static pressure along a horizontal streamline."
+        "caption": "Pressure and squared-speed axes scaled by the given constants."
       },
       "explanation": [
-        "For horizontal flow, P = constant − ρv²/2.",
-        "The gradient is ΔP/Δ(v²) = −ρ/2; use the difference of the two plotted readings.",
-        "1200 kg m⁻³"
+        "The graph has slope −1 in scaled coordinates, so dP/d(v²) = −P₀/u².",
+        "Bernoulli gives dP/d(v²) = −ρ/2, hence ρ = 2P₀/u².",
+        "900 kg m⁻³"
       ],
       "distractors": {
-        "1": "The line need not pass through the origin, so P/v² does not give its slope.",
-        "2": "The horizontal variable is squared speed; using a speed difference misreads the graph.",
-        "4": "Using the second horizontal coordinate instead of its change ignores the first reading."
+        "1": "This omits the factor two relating density to the pressure-versus-squared-speed slope.",
+        "3": "This uses four times the slope magnitude instead of twice.",
+        "4": "This takes half the slope magnitude instead of twice."
       },
       "chunk_ids": [
         "6dfd760b-0617-5e40-9061-1f8289bcbe73"
@@ -308,108 +291,487 @@
         "schema": "wsp-1",
         "id": "B3.3-s2",
         "subject": "physics",
-        "question": "A flow experiment records the straight-line graph shown for static pressure P against squared speed v² along one horizontal streamline of an ideal incompressible liquid. The marked readings are (10 m² s⁻², 72 kPa) and (50 m² s⁻², 48 kPa). What density is inferred from this graph?",
+        "question": "The graph shows scaled gauge pressure P/P₀ against v²/u² for horizontal ideal flow. With P₀ = 45 kPa and u² = 100 m² s⁻², the liquid density is",
         "unit_mode": "si",
         "quantities": [
           {
-            "id": "x1",
-            "symbol": "x1",
-            "role": "given",
-            "value": "10",
-            "unit": "m^2 s^-2",
-            "quote": "10 m² s⁻²"
-          },
-          {
-            "id": "p1",
-            "symbol": "p1",
-            "role": "given",
-            "value": "72",
+            "id": "p0",
+            "symbol": "p_0",
+            "value": "45",
             "unit": "kPa",
-            "quote": "72 kPa"
+            "role": "given",
+            "quote": "P₀ = 45 kPa"
           },
           {
-            "id": "x2",
-            "symbol": "x2",
-            "role": "given",
-            "value": "50",
+            "id": "u2",
+            "symbol": "u^2",
+            "value": "100",
             "unit": "m^2 s^-2",
-            "quote": "50 m² s⁻²"
-          },
-          {
-            "id": "p2",
-            "symbol": "p2",
             "role": "given",
-            "value": "48",
-            "unit": "kPa",
-            "quote": "48 kPa"
+            "quote": "u² = 100 m² s⁻²"
           },
           {
             "id": "rho",
             "symbol": "rho",
-            "role": "find",
             "unit": "kg m^-3",
-            "quote": "What density"
+            "role": "find",
+            "quote": "the liquid density"
           }
         ],
         "steps": [
           {
             "find": "rho",
-            "equation": "p1-p2=rho*(x2-x1)/2",
-            "law": "Bernoulli"
+            "equation": "rho=2*p0/u2",
+            "law": "Bernoulli slope"
           }
         ],
         "figure": null,
         "options": [
           {
             "label": "a",
-            "value": "14400",
+            "value": "450",
             "unit": "kg m^-3"
           },
           {
             "label": "b",
-            "value": "12300",
+            "value": "900",
             "unit": "kg m^-3"
           },
           {
             "label": "c",
-            "value": "1200",
+            "value": "1800",
             "unit": "kg m^-3"
           },
           {
             "label": "d",
-            "value": "960",
+            "value": "225",
             "unit": "kg m^-3"
           }
         ],
         "answer_for_options": "rho"
       },
       "solution": {
-        "title": "Pressure-speed plot",
-        "ask": "Infer liquid density from the plotted gradient.",
-        "plan": "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient.",
+        "title": "Density from a scaled pressure graph",
+        "ask": "Determine the liquid density.",
+        "plan": "Read the dimensionless slope, restore its pressure and speed scales, and use Bernoulli’s equation.",
         "steps": [
           {
-            "title": "Choose the principle",
+            "title": "Read the graph",
             "lines": [
-              "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient."
+              "The graph has slope −1 in scaled coordinates, so dP/d(v²) = −P₀/u²."
             ]
           },
           {
-            "title": "Apply the model",
+            "title": "Apply Bernoulli",
             "lines": [
-              "For horizontal flow, P = constant − ρv²/2.",
-              "The gradient is ΔP/Δ(v²) = −ρ/2; use the difference of the two plotted readings."
+              "Bernoulli gives dP/d(v²) = −ρ/2, hence ρ = 2P₀/u²."
+            ]
+          },
+          {
+            "title": "Density",
+            "lines": [
+              "900 kg m⁻³"
+            ]
+          }
+        ],
+        "mistake": "This omits the factor two relating density to the pressure-versus-squared-speed slope.",
+        "remember": "A graph with scaled axes needs its physical scale factors before the slope can give density."
+      }
+    },
+    {
+      "variant": "B3.4",
+      "question": "A horizontal Venturi tube is used to measure the rate of liquid flow. The throat speed exceeds the inlet speed. The corresponding pressure difference follows from conservation of",
+      "options": [
+        "mass alone",
+        "mechanical energy",
+        "linear momentum of the whole tube alone",
+        "angular momentum"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Bernoulli’s equation expresses mechanical-energy conservation along the flow.",
+        "At equal heights, the increase in kinetic energy per unit volume is supplied by a decrease in pressure.",
+        "mechanical energy"
+      ],
+      "distractors": {
+        "1": "Continuity gives the speed ratio but not the pressure difference.",
+        "3": "Momentum balance also involves the unknown wall force.",
+        "4": "No rotational symmetry determines the pressure difference here."
+      },
+      "chunk_ids": [
+        "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Venturi-meter principle",
+        "ask": "Determine the correct conclusion.",
+        "plan": "Bernoulli’s equation expresses mechanical-energy conservation along the flow.",
+        "steps": [
+          {
+            "title": "Physical principle",
+            "lines": [
+              "Bernoulli’s equation expresses mechanical-energy conservation along the flow."
+            ]
+          },
+          {
+            "title": "Apply the principle",
+            "lines": [
+              "At equal heights, the increase in kinetic energy per unit volume is supplied by a decrease in pressure."
             ]
           },
           {
             "title": "Result",
             "lines": [
-              "1200 kg m⁻³"
+              "mechanical energy"
             ]
           }
         ],
-        "mistake": "The line need not pass through the origin, so P/v² does not give its slope.",
-        "remember": "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient."
+        "mistake": "Continuity gives the speed ratio but not the pressure difference.",
+        "remember": "A Venturi calculation uses continuity for speeds and Bernoulli for pressures."
+      }
+    },
+    {
+      "variant": "B3.5",
+      "question": "Assertion (A): Increasing the air-jet speed over a perfume sprayer can increase the height to which liquid is drawn. Reason (R): The pressure at the tube mouth increases when the air there moves faster.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is not the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true"
+      ],
+      "answer": 3,
+      "nature": "assertion_reason",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "A faster air stream has lower pressure at the tube mouth under Bernoulli conditions.",
+        "Atmospheric pressure on the liquid reservoir then supports a taller liquid column, making the assertion true and the reason false.",
+        "A is true but R is false"
+      ],
+      "distractors": {
+        "1": "The reason reverses the Bernoulli pressure change.",
+        "2": "The reason is false, rather than a true unrelated statement.",
+        "4": "The faster jet can produce a greater pressure deficit and lift liquid higher."
+      },
+      "chunk_ids": [
+        "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Atomizer and energy conservation",
+        "ask": "Determine the correct conclusion.",
+        "plan": "A faster air stream has lower pressure at the tube mouth under Bernoulli conditions.",
+        "steps": [
+          {
+            "title": "Physical principle",
+            "lines": [
+              "A faster air stream has lower pressure at the tube mouth under Bernoulli conditions."
+            ]
+          },
+          {
+            "title": "Apply the principle",
+            "lines": [
+              "Atmospheric pressure on the liquid reservoir then supports a taller liquid column, making the assertion true and the reason false."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "A is true but R is false"
+            ]
+          }
+        ],
+        "mistake": "The reason reverses the Bernoulli pressure change.",
+        "remember": "An atomizer draws liquid upward through a pressure deficit."
+      }
+    },
+    {
+      "variant": "B3.6",
+      "question": "Water flows at 4 m s⁻¹ through a siphon. With atmospheric pressure 100 kPa and vapour pressure 4 kPa, the limiting height of its bend above the reservoir is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+      "options": [
+        "9.6 m",
+        "8.8 m",
+        "10.4 m",
+        "9.2 m"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Apply Bernoulli from the reservoir surface to the siphon’s highest point.",
+        "At the limiting height, bend pressure equals vapour pressure: ρgh = pₐ − pv − ρv²/2.",
+        "8.8 m"
+      ],
+      "distractors": {
+        "1": "This omits the kinetic head at the bend.",
+        "3": "This adds the kinetic head instead of subtracting it.",
+        "4": "This neglects vapour pressure."
+      },
+      "chunk_ids": [
+        "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.6-s2",
+        "subject": "physics",
+        "question": "Water flows at 4 m s⁻¹ through a siphon. With atmospheric pressure 100 kPa and vapour pressure 4 kPa, the limiting height of its bend above the reservoir is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "v",
+            "symbol": "v",
+            "value": "4",
+            "unit": "m s^-1",
+            "role": "given",
+            "quote": "4 m s⁻¹"
+          },
+          {
+            "id": "pa",
+            "symbol": "pa",
+            "value": "100",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "100 kPa"
+          },
+          {
+            "id": "pv",
+            "symbol": "pv",
+            "value": "4",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "4 kPa"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "1000 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "unit": "m",
+            "role": "find",
+            "quote": "the limiting height of its bend"
+          }
+        ],
+        "steps": [
+          {
+            "find": "h",
+            "equation": "h=(pa-pv)/(rho*g)-v^2/(2*g)",
+            "law": "Bernoulli equation"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "9.6",
+            "unit": "m"
+          },
+          {
+            "label": "b",
+            "value": "8.8",
+            "unit": "m"
+          },
+          {
+            "label": "c",
+            "value": "10.4",
+            "unit": "m"
+          },
+          {
+            "label": "d",
+            "value": "9.2",
+            "unit": "m"
+          }
+        ],
+        "answer_for_options": "h"
+      },
+      "solution": {
+        "title": "Siphon cavitation limit",
+        "ask": "Determine the limiting height of its bend.",
+        "plan": "Apply Bernoulli from the reservoir surface to the siphon’s highest point.",
+        "steps": [
+          {
+            "title": "Physical principle",
+            "lines": [
+              "Apply Bernoulli from the reservoir surface to the siphon’s highest point."
+            ]
+          },
+          {
+            "title": "Apply the principle",
+            "lines": [
+              "At the limiting height, bend pressure equals vapour pressure: ρgh = pₐ − pv − ρv²/2."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "8.8 m"
+            ]
+          }
+        ],
+        "mistake": "This omits the kinetic head at the bend.",
+        "remember": "Both flow speed and vapour pressure reduce the allowable siphon height."
+      }
+    },
+    {
+      "variant": "B3.7",
+      "question": "A hydroelectric station receives 2 m³ s⁻¹ of water through a fall of 50 m. If 20% of the available energy is lost, its electrical output is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+      "options": [
+        "200 kW",
+        "1000 kW",
+        "800 kW",
+        "1250 kW"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The gravitational power supplied is the mass flow rate times gh.",
+        "Only the fraction 1 − 0.20 becomes electrical power: P = 0.80ρQgh.",
+        "800 kW"
+      ],
+      "distractors": {
+        "1": "This reports the lost power rather than the useful power.",
+        "2": "This ignores the energy loss.",
+        "4": "This divides by efficiency instead of multiplying."
+      },
+      "chunk_ids": [
+        "6dfd760b-0617-5e40-9061-1f8289bcbe73",
+        "ef9d8986-7a1e-55bc-8bac-c27ae21964c2"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.7-s2",
+        "subject": "physics",
+        "question": "A hydroelectric station receives 2 m³ s⁻¹ of water through a fall of 50 m. If 20% of the available energy is lost, its electrical output is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Q",
+            "symbol": "Q",
+            "value": "2",
+            "unit": "m^3 s^-1",
+            "role": "given",
+            "quote": "2 m³ s⁻¹"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "value": "50",
+            "unit": "m",
+            "role": "given",
+            "quote": "50 m"
+          },
+          {
+            "id": "f",
+            "symbol": "f",
+            "value": "20",
+            "unit": "%",
+            "role": "given",
+            "quote": "20%"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "value": "1000",
+            "unit": "kg m^-3",
+            "role": "given",
+            "quote": "1000 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "value": "10",
+            "unit": "m s^-2",
+            "role": "given",
+            "quote": "g = 10 m s⁻²"
+          },
+          {
+            "id": "P",
+            "symbol": "P",
+            "unit": "kW",
+            "role": "find",
+            "quote": "its electrical output"
+          }
+        ],
+        "steps": [
+          {
+            "find": "P",
+            "equation": "P=(1-f)*rho*Q*g*h",
+            "law": "power and efficiency"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "200",
+            "unit": "kW"
+          },
+          {
+            "label": "b",
+            "value": "1000",
+            "unit": "kW"
+          },
+          {
+            "label": "c",
+            "value": "800",
+            "unit": "kW"
+          },
+          {
+            "label": "d",
+            "value": "1250",
+            "unit": "kW"
+          }
+        ],
+        "answer_for_options": "P"
+      },
+      "solution": {
+        "title": "Hydroelectric output power",
+        "ask": "Determine its electrical output.",
+        "plan": "The gravitational power supplied is the mass flow rate times gh.",
+        "steps": [
+          {
+            "title": "Physical principle",
+            "lines": [
+              "The gravitational power supplied is the mass flow rate times gh."
+            ]
+          },
+          {
+            "title": "Apply the principle",
+            "lines": [
+              "Only the fraction 1 − 0.20 becomes electrical power: P = 0.80ρQgh."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "800 kW"
+            ]
+          }
+        ],
+        "mistake": "This reports the lost power rather than the useful power.",
+        "remember": "Subtract a quoted loss fraction before applying efficiency."
       }
     }
   ]

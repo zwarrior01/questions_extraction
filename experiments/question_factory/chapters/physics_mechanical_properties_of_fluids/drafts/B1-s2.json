@@ -1,461 +1,516 @@
 {
- "items": [
-  {
-   "variant": "B1.1",
-   "question": "A workshop’s ideal hydraulic ram uses a driving piston of radius 1.5 cm and a lifting piston of radius 6.0 cm. Both faces are at the same elevation and exposed externally to the same atmosphere. A 75 N push acts on the driving piston. With friction and piston weights neglected, what upward force is available at the lifting piston?",
-   "options": [
-    "1120 N",
-    "4800 N",
-    "1200 N",
-    "4.69 N"
-   ],
-   "answer": 3,
-   "nature": "numerical",
-   "difficulty": 2,
-   "figure": null,
-   "explanation": [
-    "Pascal’s law gives equal gauge pressures on the liquid faces.",
-    "Thus Fo/Fi = Ao/Ai = ro²/ri².",
-    "1200 N"
-   ],
-   "distractors": {
-    "1": "Subtracting the input area wrongly removes part of the output piston’s pressure force.",
-    "2": "Using the volume ratio instead of the face-area ratio introduces a third power.",
-    "4": "Reversing the area ratio predicts a force reduction at the larger piston."
-   },
-   "chunk_ids": [
-    "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "B1.1-s2",
-    "subject": "physics",
-    "question": "A workshop’s ideal hydraulic ram uses a driving piston of radius 1.5 cm and a lifting piston of radius 6.0 cm. Both faces are at the same elevation and exposed externally to the same atmosphere. A 75 N push acts on the driving piston. With friction and piston weights neglected, what upward force is available at the lifting piston?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "ri",
-      "symbol": "ri",
-      "role": "given",
-      "value": "1.5",
-      "unit": "cm",
-      "quote": "1.5 cm"
-     },
-     {
-      "id": "ro",
-      "symbol": "ro",
-      "role": "given",
-      "value": "6.0",
-      "unit": "cm",
-      "quote": "6.0 cm"
-     },
-     {
-      "id": "Fi",
-      "symbol": "Fi",
-      "role": "given",
-      "value": "75",
-      "unit": "N",
-      "quote": "75 N"
-     },
-     {
-      "id": "Fo",
-      "symbol": "Fo",
-      "role": "find",
-      "unit": "N",
-      "quote": "upward force"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Fo",
-      "equation": "Fo=Fi*ro^2/ri^2",
-      "law": "Pascal law"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "1120",
-      "unit": "N"
-     },
-     {
-      "label": "b",
-      "value": "4800",
-      "unit": "N"
-     },
-     {
-      "label": "c",
-      "value": "1200",
-      "unit": "N"
-     },
-     {
-      "label": "d",
-      "value": "4.69",
-      "unit": "N"
-     }
-    ],
-    "answer_for_options": "Fo"
-   },
-   "solution": {
-    "title": "Piston force ratio",
-    "ask": "Find the lifting piston’s output force.",
-    "plan": "Use the squared radius ratio to obtain the hydraulic force multiplication.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Use the squared radius ratio to obtain the hydraulic force multiplication."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "Pascal’s law gives equal gauge pressures on the liquid faces.",
-       "Thus Fo/Fi = Ao/Ai = ro²/ri²."
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "1200 N"
-      ]
-     }
-    ],
-    "mistake": "Subtracting the input area wrongly removes part of the output piston’s pressure force.",
-    "remember": "Use the squared radius ratio to obtain the hydraulic force multiplication."
-   }
-  },
-  {
-   "variant": "B1.2",
-   "question": "A hydraulic stamping machine has input and output piston areas 6.0 cm² and 150 cm². During a slow stroke, a constant 120 N input force moves the small piston through 15 cm. Oil is incompressible; piston weights, losses and elevation corrections are negligible. How much work does the output piston deliver to the stamp?",
-   "options": [
-    "36 J",
-    "18 J",
-    "450 J",
-    "0.72 J"
-   ],
-   "answer": 2,
-   "nature": "numerical",
-   "difficulty": 3,
-   "figure": null,
-   "explanation": [
-    "The output force increases in the ratio Ao/Ai.",
-    "Volume conservation reduces the output stroke in the reciprocal ratio.",
-    "Consequently Wout = Fo xo = Fi xi.",
-    "Fo = 3000 N",
-    "xo = 0.006 m",
-    "18 J"
-   ],
-   "distractors": {
-    "1": "Input and output work are the same transferred energy and should not be added.",
-    "3": "Using the input stroke with the output force ignores the shorter output displacement.",
-    "4": "Using the smaller input force over the output stroke ignores the force amplification."
-   },
-   "chunk_ids": [
-    "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "B1.2-s2",
-    "subject": "physics",
-    "question": "A hydraulic stamping machine has input and output piston areas 6.0 cm² and 150 cm². During a slow stroke, a constant 120 N input force moves the small piston through 15 cm. Oil is incompressible; piston weights, losses and elevation corrections are negligible. How much work does the output piston deliver to the stamp?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "Ai",
-      "symbol": "Ai",
-      "role": "given",
-      "value": "6.0",
-      "unit": "cm^2",
-      "quote": "6.0 cm²"
-     },
-     {
-      "id": "Ao",
-      "symbol": "Ao",
-      "role": "given",
-      "value": "150",
-      "unit": "cm^2",
-      "quote": "150 cm²"
-     },
-     {
-      "id": "Fi",
-      "symbol": "Fi",
-      "role": "given",
-      "value": "120",
-      "unit": "N",
-      "quote": "120 N"
-     },
-     {
-      "id": "xi",
-      "symbol": "xi",
-      "role": "given",
-      "value": "15",
-      "unit": "cm",
-      "quote": "15 cm"
-     },
-     {
-      "id": "Fo",
-      "symbol": "Fo",
-      "role": "intermediate",
-      "unit": "N"
-     },
-     {
-      "id": "xo",
-      "symbol": "xo",
-      "role": "intermediate",
-      "unit": "m"
-     },
-     {
-      "id": "W",
-      "symbol": "W",
-      "role": "find",
-      "unit": "J",
-      "quote": "How much work"
-     }
-    ],
-    "steps": [
-     {
-      "find": "Fo",
-      "equation": "Fo=Fi*Ao/Ai",
-      "law": "Pascal law"
-     },
-     {
-      "find": "xo",
-      "equation": "Ai*xi=Ao*xo",
-      "law": "volume conservation"
-     },
-     {
-      "find": "W",
-      "equation": "W=Fo*xo",
-      "law": "work"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "36",
-      "unit": "J"
-     },
-     {
-      "label": "b",
-      "value": "18",
-      "unit": "J"
-     },
-     {
-      "label": "c",
-      "value": "450",
-      "unit": "J"
-     },
-     {
-      "label": "d",
-      "value": "0.72",
-      "unit": "J"
-     }
-    ],
-    "answer_for_options": "W"
-   },
-   "solution": {
-    "title": "Displacement and work",
-    "ask": "Find the useful work delivered to the stamp.",
-    "plan": "Combine Pascal’s law with volume conservation to find the force and stroke at the output.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Combine Pascal’s law with volume conservation to find the force and stroke at the output."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The output force increases in the ratio Ao/Ai.",
-       "Volume conservation reduces the output stroke in the reciprocal ratio.",
-       "Consequently Wout = Fo xo = Fi xi."
-      ]
-     },
-     {
-      "title": "Evaluate the intermediate quantities",
-      "lines": [
-       "Fo = 3000 N",
-       "xo = 0.006 m"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "18 J"
-      ]
-     }
-    ],
-    "mistake": "Input and output work are the same transferred energy and should not be added.",
-    "remember": "Combine Pascal’s law with volume conservation to find the force and stroke at the output."
-   }
-  },
-  {
-   "variant": "B1.3",
-   "question": "An oil-operated loading platform carries 4200 N on a piston of area 300 cm². That piston is 2.0 m above a driving piston of area 8.0 cm². The oil density is 850 kg m⁻³ and g = 9.8 m s⁻². Both external faces are at the same atmospheric pressure. Neglect friction and piston masses. What force applied downward to the driving piston maintains equilibrium?",
-   "options": [
-    "125 N",
-    "612 N",
-    "139 N",
-    "69.3 N"
-   ],
-   "answer": 1,
-   "nature": "numerical",
-   "difficulty": 4,
-   "figure": null,
-   "explanation": [
-    "The upper face needs gauge pressure po = Fo/Ao.",
-    "Pressure at the lower driving face is po + ρgh, giving Fi = Ai(po + ρgh).",
-    "po = 1.4 × 10⁵ Pa",
-    "125 N"
-   ],
-   "distractors": {
-    "2": "The hydrostatic head must be multiplied by the input area when calculating input force.",
-    "3": "The specified height difference is already the full hydrostatic separation.",
-    "4": "The load pressure acts on the whole output face; halving it incorrectly shares the load between the pistons."
-   },
-   "chunk_ids": [
-    "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f",
-    "6035dcbc-f588-5e02-8bff-212ba273d770"
-   ],
-   "plan": {
-    "schema": "wsp-1",
-    "id": "B1.3-s2",
-    "subject": "physics",
-    "question": "An oil-operated loading platform carries 4200 N on a piston of area 300 cm². That piston is 2.0 m above a driving piston of area 8.0 cm². The oil density is 850 kg m⁻³ and g = 9.8 m s⁻². Both external faces are at the same atmospheric pressure. Neglect friction and piston masses. What force applied downward to the driving piston maintains equilibrium?",
-    "unit_mode": "si",
-    "quantities": [
-     {
-      "id": "Fo",
-      "symbol": "Fo",
-      "role": "given",
-      "value": "4200",
-      "unit": "N",
-      "quote": "4200 N"
-     },
-     {
-      "id": "Ao",
-      "symbol": "Ao",
-      "role": "given",
-      "value": "300",
-      "unit": "cm^2",
-      "quote": "300 cm²"
-     },
-     {
-      "id": "h",
-      "symbol": "h",
-      "role": "given",
-      "value": "2.0",
-      "unit": "m",
-      "quote": "2.0 m"
-     },
-     {
-      "id": "Ai",
-      "symbol": "Ai",
-      "role": "given",
-      "value": "8.0",
-      "unit": "cm^2",
-      "quote": "8.0 cm²"
-     },
-     {
-      "id": "rho",
-      "symbol": "rho",
-      "role": "given",
-      "value": "850",
-      "unit": "kg m^-3",
-      "quote": "850 kg m⁻³"
-     },
-     {
-      "id": "g",
-      "symbol": "g",
-      "role": "given",
-      "value": "9.8",
-      "unit": "m s^-2",
-      "quote": "g = 9.8 m s⁻²"
-     },
-     {
-      "id": "po",
-      "symbol": "po",
-      "role": "intermediate",
-      "unit": "Pa"
-     },
-     {
-      "id": "Fi",
-      "symbol": "Fi",
-      "role": "find",
-      "unit": "N",
-      "quote": "What force applied downward"
-     }
-    ],
-    "steps": [
-     {
-      "find": "po",
-      "equation": "po=Fo/Ao",
-      "law": "pressure"
-     },
-     {
-      "find": "Fi",
-      "equation": "Fi=Ai*(po+rho*g*h)",
-      "law": "hydrostatics"
-     }
-    ],
-    "figure": null,
-    "options": [
-     {
-      "label": "a",
-      "value": "125",
-      "unit": "N"
-     },
-     {
-      "label": "b",
-      "value": "612",
-      "unit": "N"
-     },
-     {
-      "label": "c",
-      "value": "139",
-      "unit": "N"
-     },
-     {
-      "label": "d",
-      "value": "69.3",
-      "unit": "N"
-     }
-    ],
-    "answer_for_options": "Fi"
-   },
-   "solution": {
-    "title": "Pistons at different heights",
-    "ask": "Find the required downward input force.",
-    "plan": "Find the upper load pressure and add the hydrostatic head at the lower driving piston.",
-    "steps": [
-     {
-      "title": "Choose the principle",
-      "lines": [
-       "Find the upper load pressure and add the hydrostatic head at the lower driving piston."
-      ]
-     },
-     {
-      "title": "Apply the model",
-      "lines": [
-       "The upper face needs gauge pressure po = Fo/Ao.",
-       "Pressure at the lower driving face is po + ρgh, giving Fi = Ai(po + ρgh).",
-       "po = 1.4 × 10⁵ Pa"
-      ]
-     },
-     {
-      "title": "Result",
-      "lines": [
-       "125 N"
-      ]
-     }
-    ],
-    "mistake": "The hydrostatic head must be multiplied by the input area when calculating input force.",
-    "remember": "Find the upper load pressure and add the hydrostatic head at the lower driving piston."
-   }
-  }
- ]
+  "items": [
+    {
+      "variant": "B1.1",
+      "question": "An ideal hydraulic lift has piston radii 1.5 cm and 6.0 cm. A 75 N force is applied to the smaller piston. With both pistons at the same level, the upward force at the larger piston is",
+      "options": [
+        "1120 N",
+        "4800 N",
+        "1200 N",
+        "4.69 N"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Pascal’s law gives equal gauge pressures on the liquid faces.",
+        "Thus Fo/Fi = Ao/Ai = ro²/ri².",
+        "1200 N"
+      ],
+      "distractors": {
+        "1": "Subtracting the input area wrongly removes part of the output piston’s pressure force.",
+        "2": "Using the volume ratio instead of the face-area ratio introduces a third power.",
+        "4": "Reversing the area ratio predicts a force reduction at the larger piston."
+      },
+      "chunk_ids": [
+        "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.1-s2",
+        "subject": "physics",
+        "question": "An ideal hydraulic lift has piston radii 1.5 cm and 6.0 cm. A 75 N force is applied to the smaller piston. With both pistons at the same level, the upward force at the larger piston is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "ri",
+            "symbol": "ri",
+            "role": "given",
+            "value": "1.5",
+            "unit": "cm",
+            "quote": "1.5 cm"
+          },
+          {
+            "id": "ro",
+            "symbol": "ro",
+            "role": "given",
+            "value": "6.0",
+            "unit": "cm",
+            "quote": "6.0 cm"
+          },
+          {
+            "id": "Fi",
+            "symbol": "Fi",
+            "role": "given",
+            "value": "75",
+            "unit": "N",
+            "quote": "75 N"
+          },
+          {
+            "id": "Fo",
+            "symbol": "Fo",
+            "role": "find",
+            "unit": "N",
+            "quote": "An ideal hydraulic lift has piston radii 1.5 cm and 6.0 cm. A 75 N force is applied to the smaller piston. With both pistons at the same level, the upward force at the larger piston is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Fo",
+            "equation": "Fo=Fi*ro^2/ri^2",
+            "law": "Pascal law"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "1120",
+            "unit": "N"
+          },
+          {
+            "label": "b",
+            "value": "4800",
+            "unit": "N"
+          },
+          {
+            "label": "c",
+            "value": "1200",
+            "unit": "N"
+          },
+          {
+            "label": "d",
+            "value": "4.69",
+            "unit": "N"
+          }
+        ],
+        "answer_for_options": "Fo"
+      },
+      "solution": {
+        "title": "Piston force ratio",
+        "ask": "Determine the output force.",
+        "plan": "Use the squared radius ratio to obtain the hydraulic force multiplication.",
+        "steps": [
+          {
+            "title": "Choose the principle",
+            "lines": [
+              "Use the squared radius ratio to obtain the hydraulic force multiplication."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "Pascal’s law gives equal gauge pressures on the liquid faces.",
+              "Thus Fo/Fi = Ao/Ai = ro²/ri²."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "1200 N"
+            ]
+          }
+        ],
+        "mistake": "Subtracting the input area wrongly removes part of the output piston’s pressure force.",
+        "remember": "Use the squared radius ratio to obtain the hydraulic force multiplication."
+      }
+    },
+    {
+      "variant": "B1.2",
+      "question": "A hydraulic press has piston areas 6.0 cm² and 150 cm². A constant 120 N force moves the smaller piston through 15 cm. The work delivered by the larger piston is",
+      "options": [
+        "36 J",
+        "18 J",
+        "450 J",
+        "0.72 J"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The output force increases in the ratio Ao/Ai.",
+        "Volume conservation reduces the output stroke in the reciprocal ratio.",
+        "Consequently Wout = Fo xo = Fi xi.",
+        "Fo = 3000 N",
+        "xo = 0.006 m",
+        "18 J"
+      ],
+      "distractors": {
+        "1": "Input and output work are the same transferred energy and should not be added.",
+        "3": "Using the input stroke with the output force ignores the shorter output displacement.",
+        "4": "Using the smaller input force over the output stroke ignores the force amplification."
+      },
+      "chunk_ids": [
+        "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.2-s2",
+        "subject": "physics",
+        "question": "A hydraulic press has piston areas 6.0 cm² and 150 cm². A constant 120 N force moves the smaller piston through 15 cm. The work delivered by the larger piston is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Ai",
+            "symbol": "Ai",
+            "role": "given",
+            "value": "6.0",
+            "unit": "cm^2",
+            "quote": "6.0 cm²"
+          },
+          {
+            "id": "Ao",
+            "symbol": "Ao",
+            "role": "given",
+            "value": "150",
+            "unit": "cm^2",
+            "quote": "150 cm²"
+          },
+          {
+            "id": "Fi",
+            "symbol": "Fi",
+            "role": "given",
+            "value": "120",
+            "unit": "N",
+            "quote": "120 N"
+          },
+          {
+            "id": "xi",
+            "symbol": "xi",
+            "role": "given",
+            "value": "15",
+            "unit": "cm",
+            "quote": "15 cm"
+          },
+          {
+            "id": "Fo",
+            "symbol": "Fo",
+            "role": "intermediate",
+            "unit": "N"
+          },
+          {
+            "id": "xo",
+            "symbol": "xo",
+            "role": "intermediate",
+            "unit": "m"
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "role": "find",
+            "unit": "J",
+            "quote": "A hydraulic press has piston areas 6.0 cm² and 150 cm². A constant 120 N force moves the smaller piston through 15 cm. The work delivered by the larger piston is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Fo",
+            "equation": "Fo=Fi*Ao/Ai",
+            "law": "Pascal law"
+          },
+          {
+            "find": "xo",
+            "equation": "Ai*xi=Ao*xo",
+            "law": "volume conservation"
+          },
+          {
+            "find": "W",
+            "equation": "W=Fo*xo",
+            "law": "work"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "36",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "18",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "450",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "0.72",
+            "unit": "J"
+          }
+        ],
+        "answer_for_options": "W"
+      },
+      "solution": {
+        "title": "Displacement and work",
+        "ask": "Determine the output work.",
+        "plan": "Combine Pascal’s law with volume conservation to find the force and stroke at the output.",
+        "steps": [
+          {
+            "title": "Choose the principle",
+            "lines": [
+              "Combine Pascal’s law with volume conservation to find the force and stroke at the output."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "The output force increases in the ratio Ao/Ai.",
+              "Volume conservation reduces the output stroke in the reciprocal ratio.",
+              "Consequently Wout = Fo xo = Fi xi."
+            ]
+          },
+          {
+            "title": "Evaluate the intermediate quantities",
+            "lines": [
+              "Fo = 3000 N",
+              "xo = 0.006 m"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "18 J"
+            ]
+          }
+        ],
+        "mistake": "Input and output work are the same transferred energy and should not be added.",
+        "remember": "Combine Pascal’s law with volume conservation to find the force and stroke at the output."
+      }
+    },
+    {
+      "variant": "B1.3",
+      "question": "A hydraulic lift supports 4200 N on a 300 cm² piston, 2.0 m above an 8.0 cm² driving piston. The required driving force is (ρoil = 850 kg m⁻³; g = 9.8 m s⁻²)",
+      "options": [
+        "125 N",
+        "612 N",
+        "139 N",
+        "69.3 N"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The upper face needs gauge pressure po = Fo/Ao.",
+        "Pressure at the lower driving face is po + ρgh, giving Fi = Ai(po + ρgh).",
+        "po = 1.4 × 10⁵ Pa",
+        "125 N"
+      ],
+      "distractors": {
+        "2": "The hydrostatic head must be multiplied by the input area when calculating input force.",
+        "3": "The specified height difference is already the full hydrostatic separation.",
+        "4": "The load pressure acts on the whole output face; halving it incorrectly shares the load between the pistons."
+      },
+      "chunk_ids": [
+        "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f",
+        "6035dcbc-f588-5e02-8bff-212ba273d770"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.3-s2",
+        "subject": "physics",
+        "question": "A hydraulic lift supports 4200 N on a 300 cm² piston, 2.0 m above an 8.0 cm² driving piston. The required driving force is (ρoil = 850 kg m⁻³; g = 9.8 m s⁻²)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Fo",
+            "symbol": "Fo",
+            "role": "given",
+            "value": "4200",
+            "unit": "N",
+            "quote": "4200 N"
+          },
+          {
+            "id": "Ao",
+            "symbol": "Ao",
+            "role": "given",
+            "value": "300",
+            "unit": "cm^2",
+            "quote": "300 cm²"
+          },
+          {
+            "id": "h",
+            "symbol": "h",
+            "role": "given",
+            "value": "2.0",
+            "unit": "m",
+            "quote": "2.0 m"
+          },
+          {
+            "id": "Ai",
+            "symbol": "Ai",
+            "role": "given",
+            "value": "8.0",
+            "unit": "cm^2",
+            "quote": "8.0 cm²"
+          },
+          {
+            "id": "rho",
+            "symbol": "rho",
+            "role": "given",
+            "value": "850",
+            "unit": "kg m^-3",
+            "quote": "850 kg m⁻³"
+          },
+          {
+            "id": "g",
+            "symbol": "g",
+            "role": "given",
+            "value": "9.8",
+            "unit": "m s^-2",
+            "quote": "g = 9.8 m s⁻²"
+          },
+          {
+            "id": "po",
+            "symbol": "po",
+            "role": "intermediate",
+            "unit": "Pa"
+          },
+          {
+            "id": "Fi",
+            "symbol": "Fi",
+            "role": "find",
+            "unit": "N",
+            "quote": "A hydraulic lift supports 4200 N on a 300 cm² piston, 2.0 m above an 8.0 cm² driving piston. The required driving force is (ρoil = 850 kg m⁻³; g = 9.8 m s⁻²)"
+          }
+        ],
+        "steps": [
+          {
+            "find": "po",
+            "equation": "po=Fo/Ao",
+            "law": "pressure"
+          },
+          {
+            "find": "Fi",
+            "equation": "Fi=Ai*(po+rho*g*h)",
+            "law": "hydrostatics"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "125",
+            "unit": "N"
+          },
+          {
+            "label": "b",
+            "value": "612",
+            "unit": "N"
+          },
+          {
+            "label": "c",
+            "value": "139",
+            "unit": "N"
+          },
+          {
+            "label": "d",
+            "value": "69.3",
+            "unit": "N"
+          }
+        ],
+        "answer_for_options": "Fi"
+      },
+      "solution": {
+        "title": "Pistons at different heights",
+        "ask": "Determine the driving force.",
+        "plan": "Find the upper load pressure and add the hydrostatic head at the lower driving piston.",
+        "steps": [
+          {
+            "title": "Choose the principle",
+            "lines": [
+              "Find the upper load pressure and add the hydrostatic head at the lower driving piston."
+            ]
+          },
+          {
+            "title": "Apply the model",
+            "lines": [
+              "The upper face needs gauge pressure po = Fo/Ao.",
+              "Pressure at the lower driving face is po + ρgh, giving Fi = Ai(po + ρgh).",
+              "po = 1.4 × 10⁵ Pa"
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "125 N"
+            ]
+          }
+        ],
+        "mistake": "The hydrostatic head must be multiplied by the input area when calculating input force.",
+        "remember": "Find the upper load pressure and add the hydrostatic head at the lower driving piston."
+      }
+    },
+    {
+      "variant": "B1.4",
+      "question": "Assertion (A): A hydraulic lift can multiply an applied force. Reason (R): Pascal’s law states that an applied force is transmitted undiminished to every piston.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is not the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true"
+      ],
+      "answer": 3,
+      "nature": "assertion_reason",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Pascal’s law transmits the increase of pressure equally through the enclosed liquid.",
+        "Since F = pA, a larger output piston gives greater force; the reason is false.",
+        "A is true but R is false"
+      ],
+      "distractors": {
+        "1": "The transmitted quantity is pressure, not force.",
+        "2": "The reason incorrectly substitutes force for pressure.",
+        "4": "Different piston areas allow a larger output force."
+      },
+      "chunk_ids": [
+        "f7b7e8d0-8e83-576d-9bb4-e94302d27b3f"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Hydraulic lift principle",
+        "ask": "Determine the correct conclusion.",
+        "plan": "Pascal’s law transmits the increase of pressure equally through the enclosed liquid.",
+        "steps": [
+          {
+            "title": "Physical principle",
+            "lines": [
+              "Pascal’s law transmits the increase of pressure equally through the enclosed liquid."
+            ]
+          },
+          {
+            "title": "Apply the principle",
+            "lines": [
+              "Since F = pA, a larger output piston gives greater force; the reason is false."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "A is true but R is false"
+            ]
+          }
+        ],
+        "mistake": "The transmitted quantity is pressure, not force.",
+        "remember": "A hydraulic lift multiplies force through area while conserving work."
+      }
+    }
+  ]
 }

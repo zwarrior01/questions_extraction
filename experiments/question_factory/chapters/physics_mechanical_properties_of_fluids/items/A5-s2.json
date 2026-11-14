@@ -1,0 +1,1384 @@
+{
+ "level": "A5",
+ "set": 2,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A5.1",
+   "set": 2,
+   "tag": "A5.1-s2",
+   "item": {
+    "variant": "A5.1",
+    "question": "A 4 kg solid of relative density 5 hangs from a spring balance with one quarter of its volume immersed in water. The balance reading is (g = 10 m s⁻²)",
+    "options": [
+     "32 N",
+     "42 N",
+     "38 N",
+     "2 N"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The immersed volume is one quarter of the solid’s total volume.",
+     "Buoyancy is (1/4)mg/5, and the balance carries mg minus buoyancy.",
+     "38 N"
+    ],
+    "distractors": {
+     "1": "This assumes the entire solid is immersed.",
+     "2": "This adds buoyancy to the weight.",
+     "4": "This reports the buoyant force instead of the supporting tension."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.1",
+     "subject": "physics",
+     "question": "A 4 kg solid of relative density 5 hangs from a spring balance with one quarter of its volume immersed in water. The balance reading is (g = 10 m s⁻²)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "4",
+       "unit": "kg",
+       "role": "given",
+       "quote": "4 kg"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "value": "5",
+       "unit": "",
+       "role": "given",
+       "quote": "relative density 5"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "value": "1/4",
+       "unit": "",
+       "role": "given",
+       "quote": "one quarter"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "unit": "N",
+       "role": "find",
+       "quote": "the balance reading"
+      }
+     ],
+     "steps": [
+      {
+       "find": "T",
+       "equation": "T=m*g*(1-f/d)",
+       "law": "Archimedes principle"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "32",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "42",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "38",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "2",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "T"
+    },
+    "solution": {
+     "title": "Apparent weight and partial immersion",
+     "ask": "Determine the balance reading.",
+     "plan": "The immersed volume is one quarter of the solid’s total volume.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The immersed volume is one quarter of the solid’s total volume."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Buoyancy is (1/4)mg/5, and the balance carries mg minus buoyancy."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "38 N"
+       ]
+      }
+     ],
+     "mistake": "This assumes the entire solid is immersed.",
+     "remember": "For partial immersion, use only the displaced liquid volume."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 38.0,
+      "unit": "N",
+      "tex": "38",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'Archimedes principle' (T=m*g*(1-f/d)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.2",
+   "set": 2,
+   "tag": "A5.2-s2",
+   "item": {
+    "variant": "A5.2",
+    "question": "On complete immersion in water, a stone loses 40% of its weight in air. The relative density of the stone is",
+    "options": [
+     "3/2",
+     "5/3",
+     "2/5",
+     "5/2"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The weight lost equals the weight of water displaced by the whole stone.",
+     "Thus ρstone/ρwater = W/(0.40W) = 1/0.40.",
+     "5/2"
+    ],
+    "distractors": {
+     "1": "This divides the remaining apparent weight by the weight loss.",
+     "2": "This divides true weight by the remaining apparent weight.",
+     "3": "This reverses the ratio of true weight to weight loss."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.2",
+     "subject": "physics",
+     "question": "On complete immersion in water, a stone loses 40% of its weight in air. The relative density of the stone is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "f",
+       "symbol": "f",
+       "value": "40",
+       "unit": "%",
+       "role": "given",
+       "quote": "40%"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "",
+       "role": "find",
+       "quote": "the relative density of the stone"
+      }
+     ],
+     "steps": [
+      {
+       "find": "d",
+       "equation": "d=1/f",
+       "law": "Archimedes principle"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "3/2",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "5/3",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "2/5",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "5/2",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "d"
+    },
+    "solution": {
+     "title": "Solid relative density from weight loss",
+     "ask": "Determine the relative density of the stone.",
+     "plan": "The weight lost equals the weight of water displaced by the whole stone.",
+     "steps": [
+      {
+       "title": "Buoyancy",
+       "lines": [
+        "The weight lost equals the weight of water displaced by the whole stone."
+       ]
+      },
+      {
+       "title": "Density ratio",
+       "lines": [
+        "Thus ρstone/ρwater = W/(0.40W) = 1/0.40."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "5/2"
+       ]
+      }
+     ],
+     "mistake": "This divides the remaining apparent weight by the weight loss.",
+     "remember": "Relative density uses true weight divided by loss of weight."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "d": {
+      "value": 2.5,
+      "unit": "",
+      "tex": "2.5",
+      "part": null,
+      "symbol": "d"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (d)",
+      "message": "'Archimedes principle' (d=1/f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.3",
+   "set": 2,
+   "tag": "A5.3-s2",
+   "item": {
+    "variant": "A5.3",
+    "question": "A glass stopper weighs 22 N in air, 12 N in water and 14 N in oil. Its volume is unchanged. The relative density of the oil is",
+    "options": [
+     "0.8",
+     "1.25",
+     "7/6",
+     "0.2"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Weight loss is proportional to liquid density for the same immersed stopper.",
+     "Divide the oil weight loss, 22 − 14, by the water weight loss, 22 − 12.",
+     "0.8"
+    ],
+    "distractors": {
+     "2": "This reverses the ratio of buoyant forces.",
+     "3": "This takes the ratio of apparent weights.",
+     "4": "This divides the difference between immersion readings by the water buoyancy."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.3",
+     "subject": "physics",
+     "question": "A glass stopper weighs 22 N in air, 12 N in water and 14 N in oil. Its volume is unchanged. The relative density of the oil is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "W",
+       "symbol": "W",
+       "value": "22",
+       "unit": "N",
+       "role": "given",
+       "quote": "22 N"
+      },
+      {
+       "id": "Tw",
+       "symbol": "Tw",
+       "value": "12",
+       "unit": "N",
+       "role": "given",
+       "quote": "12 N"
+      },
+      {
+       "id": "To",
+       "symbol": "To",
+       "value": "14",
+       "unit": "N",
+       "role": "given",
+       "quote": "14 N"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "",
+       "role": "find",
+       "quote": "the relative density of the oil"
+      }
+     ],
+     "steps": [
+      {
+       "find": "d",
+       "equation": "d=(W-To)/(W-Tw)",
+       "law": "Archimedes principle"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.8",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.25",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "7/6",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.2",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "d"
+    },
+    "solution": {
+     "title": "Liquid density from weight losses",
+     "ask": "Determine the relative density of the oil.",
+     "plan": "Weight loss is proportional to liquid density for the same immersed stopper.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Weight loss is proportional to liquid density for the same immersed stopper."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Divide the oil weight loss, 22 − 14, by the water weight loss, 22 − 12."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "0.8"
+       ]
+      }
+     ],
+     "mistake": "This reverses the ratio of buoyant forces.",
+     "remember": "Compare losses of weight rather than the balance readings."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "d": {
+      "value": 0.8,
+      "unit": "",
+      "tex": "0.8",
+      "part": null,
+      "symbol": "d"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (d)",
+      "message": "'Archimedes principle' (d=(W-To)/(W-Tw)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.4",
+   "set": 2,
+   "tag": "A5.4-s2",
+   "item": {
+    "variant": "A5.4",
+    "question": "The same spring-balance reading is obtained for a glass piece and a metal piece under water. Their relative densities are 3 and 5 respectively. The ratio (glass mass)/(metal mass) is",
+    "options": [
+     "5/3",
+     "6/5",
+     "5/6",
+     "3/5"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "A solid’s apparent weight in water is W(1 − 1/d).",
+     "Equal readings give mglass(1 − 1/3) = mmetal(1 − 1/5); hence mglass/mmetal = (4/5)/(2/3).",
+     "6/5"
+    ],
+    "distractors": {
+     "1": "This equates the volumes of the solids.",
+     "3": "This reverses the true-weight ratio.",
+     "4": "This takes the ratio of densities without accounting for buoyancy."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.4",
+     "subject": "physics",
+     "question": "The same spring-balance reading is obtained for a glass piece and a metal piece under water. Their relative densities are 3 and 5 respectively. The ratio (glass mass)/(metal mass) is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "d1",
+       "symbol": "d1",
+       "value": "3",
+       "unit": "",
+       "role": "given",
+       "quote": "densities are 3"
+      },
+      {
+       "id": "d2",
+       "symbol": "d2",
+       "value": "5",
+       "unit": "",
+       "role": "given",
+       "quote": "and 5"
+      },
+      {
+       "id": "k",
+       "symbol": "k",
+       "unit": "",
+       "role": "find",
+       "quote": "the ratio (glass mass)/(metal mass)"
+      }
+     ],
+     "steps": [
+      {
+       "find": "k",
+       "equation": "k=(1-1/d2)/(1-1/d1)",
+       "law": "apparent weight"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "5/3",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "6/5",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "5/6",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3/5",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "k"
+    },
+    "solution": {
+     "title": "Equal apparent weights",
+     "ask": "Determine the ratio of the glass mass to the metal mass.",
+     "plan": "A solid’s apparent weight in water is W(1 − 1/d).",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "A solid’s apparent weight in water is W(1 − 1/d)."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Equal readings give mglass(1 − 1/3) = mmetal(1 − 1/5); hence mglass/mmetal = (4/5)/(2/3)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "6/5"
+       ]
+      }
+     ],
+     "mistake": "This equates the volumes of the solids.",
+     "remember": "Equal apparent weights need not imply equal masses or volumes."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "k": {
+      "value": 1.2,
+      "unit": "",
+      "tex": "1.2",
+      "part": null,
+      "symbol": "k"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (k)",
+      "message": "'apparent weight' (k=(1-1/d2)/(1-1/d1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.5",
+   "set": 2,
+   "tag": "A5.5-s2",
+   "item": {
+    "variant": "A5.5",
+    "question": "A sealed hollow body weighs 20 N in air and 12 N in water. Its material has density 4000 kg m⁻³. The cavity volume is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+    "options": [
+     "800 cm³",
+     "500 cm³",
+     "300 cm³",
+     "200 cm³"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The weight loss gives the external volume, while true weight gives the material volume.",
+     "Vcavity = (W − T)/(ρwater g) − W/(ρmaterial g).",
+     "300 cm³"
+    ],
+    "distractors": {
+     "1": "This reports the external volume without subtracting the material volume.",
+     "2": "This reports only the material volume.",
+     "4": "This uses the immersed apparent weight to calculate the volume of material."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.5",
+     "subject": "physics",
+     "question": "A sealed hollow body weighs 20 N in air and 12 N in water. Its material has density 4000 kg m⁻³. The cavity volume is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "W",
+       "symbol": "W",
+       "value": "20",
+       "unit": "N",
+       "role": "given",
+       "quote": "20 N"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "value": "12",
+       "unit": "N",
+       "role": "given",
+       "quote": "12 N"
+      },
+      {
+       "id": "rs",
+       "symbol": "rs",
+       "value": "4000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "4000 kg m⁻³"
+      },
+      {
+       "id": "rw",
+       "symbol": "rw",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "Vc",
+       "symbol": "Vc",
+       "unit": "cm^3",
+       "role": "find",
+       "quote": "the cavity volume"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Vc",
+       "equation": "Vc=(W-T)/(rw*g)-W/(rs*g)",
+       "law": "Archimedes principle and density"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "800",
+       "unit": "cm^3"
+      },
+      {
+       "label": "b",
+       "value": "500",
+       "unit": "cm^3"
+      },
+      {
+       "label": "c",
+       "value": "300",
+       "unit": "cm^3"
+      },
+      {
+       "label": "d",
+       "value": "200",
+       "unit": "cm^3"
+      }
+     ],
+     "answer_for_options": "Vc"
+    },
+    "solution": {
+     "title": "Internal cavity volume",
+     "ask": "Determine the cavity volume.",
+     "plan": "The weight loss gives the external volume, while true weight gives the material volume.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The weight loss gives the external volume, while true weight gives the material volume."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Vcavity = (W − T)/(ρwater g) − W/(ρmaterial g)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "300 cm³"
+       ]
+      }
+     ],
+     "mistake": "This reports the external volume without subtracting the material volume.",
+     "remember": "A sealed cavity adds displaced volume without adding material mass."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Vc": {
+      "value": 300.0,
+      "unit": "cm^3",
+      "tex": "300",
+      "part": null,
+      "symbol": "Vc"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Vc)",
+      "message": "'Archimedes principle and density' (Vc=(W-T)/(rw*g)-W/(rs*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.6",
+   "set": 2,
+   "tag": "A5.6-s2",
+   "item": {
+    "variant": "A5.6",
+    "question": "A cork sample weighs 3 N in air. A sinker alone reads 8 N in water, whereas the fully immersed cork–sinker pair reads 6 N. The cork’s relative density is",
+    "options": [
+     "1.5",
+     "0.6",
+     "5/3",
+     "3/8"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Adding the cork changes the immersed reading by its weight minus its buoyancy.",
+     "Thus Bcork = Wcork + Tsinker − Tpair, and relative density is Wcork/Bcork.",
+     "0.6"
+    ],
+    "distractors": {
+     "1": "This treats the pair’s reduction in reading as the whole buoyant force on the cork.",
+     "3": "This reverses the ratio of weight to buoyancy.",
+     "4": "This divides the cork’s weight by the sinker’s apparent weight."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.6",
+     "subject": "physics",
+     "question": "A cork sample weighs 3 N in air. A sinker alone reads 8 N in water, whereas the fully immersed cork–sinker pair reads 6 N. The cork’s relative density is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "W",
+       "symbol": "W",
+       "value": "3",
+       "unit": "N",
+       "role": "given",
+       "quote": "3 N"
+      },
+      {
+       "id": "Ts",
+       "symbol": "Ts",
+       "value": "8",
+       "unit": "N",
+       "role": "given",
+       "quote": "8 N"
+      },
+      {
+       "id": "Tc",
+       "symbol": "Tc",
+       "value": "6",
+       "unit": "N",
+       "role": "given",
+       "quote": "6 N"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "unit": "",
+       "role": "find",
+       "quote": "the cork’s relative density"
+      }
+     ],
+     "steps": [
+      {
+       "find": "d",
+       "equation": "d=W/(W+Ts-Tc)",
+       "law": "Archimedes principle"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.5",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.6",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "5/3",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "3/8",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "d"
+    },
+    "solution": {
+     "title": "Wax density with a sinker",
+     "ask": "Determine the cork’s relative density.",
+     "plan": "Adding the cork changes the immersed reading by its weight minus its buoyancy.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Adding the cork changes the immersed reading by its weight minus its buoyancy."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Thus Bcork = Wcork + Tsinker − Tpair, and relative density is Wcork/Bcork."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "0.6"
+       ]
+      }
+     ],
+     "mistake": "This treats the pair’s reduction in reading as the whole buoyant force on the cork.",
+     "remember": "A sinker reading difference includes both the sample’s weight and its buoyancy."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "d": {
+      "value": 0.6,
+      "unit": "",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "d"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (d)",
+      "message": "'Archimedes principle' (d=W/(W+Ts-Tc)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.7",
+   "set": 2,
+   "tag": "A5.7-s2",
+   "item": {
+    "variant": "A5.7",
+    "question": "A solid stretches a Hookean wire by 8 mm in air and 5 mm when immersed in oil of density 900 kg m⁻³. The density of the solid is",
+    "options": [
+     "1500 kg m⁻³",
+     "1440 kg m⁻³",
+     "2400 kg m⁻³",
+     "338 kg m⁻³"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Wire extension is proportional to supporting tension.",
+     "The extension reduction represents buoyancy, so ρsolid/ρoil = xair/(xair − xoil).",
+     "2400 kg m⁻³"
+    ],
+    "distractors": {
+     "1": "This uses immersed tension rather than weight in the density numerator.",
+     "2": "This compares the two extensions without taking their difference.",
+     "4": "This reverses the fraction of weight lost through buoyancy."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.7",
+     "subject": "physics",
+     "question": "A solid stretches a Hookean wire by 8 mm in air and 5 mm when immersed in oil of density 900 kg m⁻³. The density of the solid is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "xa",
+       "symbol": "xa",
+       "value": "8",
+       "unit": "mm",
+       "role": "given",
+       "quote": "8 mm"
+      },
+      {
+       "id": "xl",
+       "symbol": "xl",
+       "value": "5",
+       "unit": "mm",
+       "role": "given",
+       "quote": "5 mm"
+      },
+      {
+       "id": "rl",
+       "symbol": "rl",
+       "value": "900",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "900 kg m⁻³"
+      },
+      {
+       "id": "rs",
+       "symbol": "rs",
+       "unit": "kg m^-3",
+       "role": "find",
+       "quote": "the density of the solid"
+      }
+     ],
+     "steps": [
+      {
+       "find": "rs",
+       "equation": "rs=rl*xa/(xa-xl)",
+       "law": "Hooke law and buoyancy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1500",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "b",
+       "value": "1440",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "c",
+       "value": "2400",
+       "unit": "kg m^-3"
+      },
+      {
+       "label": "d",
+       "value": "338",
+       "unit": "kg m^-3"
+      }
+     ],
+     "answer_for_options": "rs"
+    },
+    "solution": {
+     "title": "Wire extension and buoyancy",
+     "ask": "Determine the density of the solid.",
+     "plan": "Wire extension is proportional to supporting tension.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Wire extension is proportional to supporting tension."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "The extension reduction represents buoyancy, so ρsolid/ρoil = xair/(xair − xoil)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "2400 kg m⁻³"
+       ]
+      }
+     ],
+     "mistake": "This uses immersed tension rather than weight in the density numerator.",
+     "remember": "Use the reduction of extension to measure the buoyant force."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rs": {
+      "value": 2400.0,
+      "unit": "kg m^-3",
+      "tex": "2400",
+      "part": null,
+      "symbol": "rs"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rs)",
+      "message": "'Hooke law and buoyancy' (rs=rl*xa/(xa-xl)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.8",
+   "set": 2,
+   "tag": "A5.8-s2",
+   "item": {
+    "variant": "A5.8",
+    "question": "A metal piece hangs from an external stand with 150 cm³ immersed in oil. A balance supports the oil vessel. Its reading increases by (ρoil = 800 kg m⁻³; g = 10 m s⁻²)",
+    "options": [
+     "1.5 N",
+     "0.12 N",
+     "1.2 N",
+     "2.4 N"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The oil’s upward buoyant force on the metal has an equal downward reaction on the oil.",
+     "The balance therefore gains ρoil Vimmersed g.",
+     "1.2 N"
+    ],
+    "distractors": {
+     "1": "This uses water density instead of oil density.",
+     "2": "This reports displaced mass with newton units, omitting g.",
+     "4": "This counts both members of the buoyancy–reaction pair as forces on the vessel."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.8",
+     "subject": "physics",
+     "question": "A metal piece hangs from an external stand with 150 cm³ immersed in oil. A balance supports the oil vessel. Its reading increases by (ρoil = 800 kg m⁻³; g = 10 m s⁻²)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "V",
+       "symbol": "V",
+       "value": "150",
+       "unit": "cm^3",
+       "role": "given",
+       "quote": "150 cm³"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "800",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "800 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "its reading increases by"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F=rho*V*g",
+       "law": "buoyancy reaction"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "1.5",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "0.12",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "1.2",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "2.4",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Beaker scale reaction",
+     "ask": "Determine its reading increases by.",
+     "plan": "The oil’s upward buoyant force on the metal has an equal downward reaction on the oil.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "The oil’s upward buoyant force on the metal has an equal downward reaction on the oil."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "The balance therefore gains ρoil Vimmersed g."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "1.2 N"
+       ]
+      }
+     ],
+     "mistake": "This uses water density instead of oil density.",
+     "remember": "External support carries the metal’s remaining weight; the vessel receives the buoyancy reaction."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 1.2,
+      "unit": "N",
+      "tex": "1.2",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'buoyancy reaction' (F=rho*V*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A5.9",
+   "set": 2,
+   "tag": "A5.9-s2",
+   "item": {
+    "variant": "A5.9",
+    "question": "A 0.50 kg stone of density 2500 kg m⁻³ is released under water. The initial net downward force is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+    "options": [
+     "5 N",
+     "2 N",
+     "7 N",
+     "3 N"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "At release the stone is at rest, so viscous drag is initially zero.",
+     "Subtract buoyancy ρwater(m/ρstone)g from the stone’s weight.",
+     "3 N"
+    ],
+    "distractors": {
+     "1": "This omits buoyancy.",
+     "2": "This gives only buoyancy.",
+     "3": "This adds the upward buoyant force to weight."
+    },
+    "chunk_ids": [
+     "6035dcbc-f588-5e02-8bff-212ba273d770",
+     "ba984c58-c01c-54b1-8a61-9f592890b891"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A5.9",
+     "subject": "physics",
+     "question": "A 0.50 kg stone of density 2500 kg m⁻³ is released under water. The initial net downward force is (ρwater = 1000 kg m⁻³; g = 10 m s⁻²)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "0.50",
+       "unit": "kg",
+       "role": "given",
+       "quote": "0.50 kg"
+      },
+      {
+       "id": "rs",
+       "symbol": "rs",
+       "value": "2500",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "2500 kg m⁻³"
+      },
+      {
+       "id": "rw",
+       "symbol": "rw",
+       "value": "1000",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "1000 kg m⁻³"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "unit": "N",
+       "role": "find",
+       "quote": "the initial net downward force"
+      }
+     ],
+     "steps": [
+      {
+       "find": "F",
+       "equation": "F=m*g*(1-rw/rs)",
+       "law": "Newton second law"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "5",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "2",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "7",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "3",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "F"
+    },
+    "solution": {
+     "title": "Net force and sinking",
+     "ask": "Determine the initial net downward force.",
+     "plan": "At release the stone is at rest, so viscous drag is initially zero.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "At release the stone is at rest, so viscous drag is initially zero."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Subtract buoyancy ρwater(m/ρstone)g from the stone’s weight."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "3 N"
+       ]
+      }
+     ],
+     "mistake": "This omits buoyancy.",
+     "remember": "A sinking body still experiences buoyancy."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 3.0,
+      "unit": "N",
+      "tex": "3",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'Newton second law' (F=m*g*(1-rw/rs)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

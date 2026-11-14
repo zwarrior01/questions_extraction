@@ -9,7 +9,7 @@
    "tag": "D3.1-s2",
    "item": {
     "variant": "D3.1",
-    "question": "A droplet collector combines 64 equal spherical oil droplets into one sphere without losing oil. Before collection each droplet settles at 0.18 mm s⁻¹ through a viscous liquid. Densities and viscosity stay fixed, and creeping-flow terminal motion applies to the original droplets and the final sphere. What is the final terminal speed?",
+    "question": "64 identical oil droplets coalesce into one spherical drop. Each initially has terminal speed 0.18 mm s⁻¹ in a viscous liquid. If Stokes’ law applies throughout, the final terminal speed is",
     "options": [
      "1.44 mm s⁻¹",
      "737 mm s⁻¹",
@@ -38,7 +38,7 @@
      "schema": "wsp-1",
      "id": "D3.1",
      "subject": "physics",
-     "question": "A droplet collector combines 64 equal spherical oil droplets into one sphere without losing oil. Before collection each droplet settles at 0.18 mm s⁻¹ through a viscous liquid. Densities and viscosity stay fixed, and creeping-flow terminal motion applies to the original droplets and the final sphere. What is the final terminal speed?",
+     "question": "64 identical oil droplets coalesce into one spherical drop. Each initially has terminal speed 0.18 mm s⁻¹ in a viscous liquid. If Stokes’ law applies throughout, the final terminal speed is",
      "unit_mode": "si",
      "quantities": [
       {
@@ -47,7 +47,7 @@
        "role": "given",
        "value": "64",
        "unit": "",
-       "quote": "64 equal"
+       "quote": "64"
       },
       {
        "id": "v0",
@@ -68,7 +68,7 @@
        "symbol": "v",
        "role": "find",
        "unit": "mm s^-1",
-       "quote": "final terminal speed"
+       "quote": "64 identical oil droplets coalesce into one spherical drop. Each initially has terminal speed 0.18 mm s⁻¹ in a viscous liquid. If Stokes’ law applies throughout, the final terminal speed is"
       }
      ],
      "steps": [
@@ -110,7 +110,7 @@
     },
     "solution": {
      "title": "Coalescing terminal drops",
-     "ask": "Find the merged drop’s terminal speed.",
+     "ask": "Determine the final terminal speed.",
      "plan": "Use volume conservation for the radius ratio, then the radius-squared terminal-speed law.",
      "steps": [
       {
@@ -437,12 +437,65 @@
    "variant": "D3.4",
    "set": 2,
    "tag": "D3.4-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
+   "item": {
+    "variant": "D3.4",
+    "question": "For flow in a circular pipe, consider:\nI. Doubling viscosity at fixed density and speed halves Reynolds number.\nII. Doubling pipe radius at fixed mean speed leaves Reynolds number unchanged.\nIII. A Reynolds number of 500 generally corresponds to laminar flow.\nWhich statements are correct?",
+    "options": [
+     "I and II only",
+     "II and III only",
+     "I and III only",
+     "I, II and III"
+    ],
+    "answer": 3,
+    "nature": "statements",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Reynolds number is Re = ρvD/η.",
+     "Increasing η reduces Re; doubling radius doubles D and Re. A value of 500 is in the laminar range.",
+     "I and III only"
+    ],
+    "distractors": {
+     "1": "The diameter change in II doubles Reynolds number.",
+     "2": "Statement II is false, whereas I is true.",
+     "4": "The radius is a characteristic length in Reynolds number, so II is false."
+    },
+    "chunk_ids": [
+     "ef9d8986-7a1e-55bc-8bac-c27ae21964c2",
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Reynolds criterion and laminar conditions",
+     "ask": "Determine the correct conclusion.",
+     "plan": "Reynolds number is Re = ρvD/η.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Reynolds number is Re = ρvD/η."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Increasing η reduces Re; doubling radius doubles D and Re. A value of 500 is in the laminar range."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "I and III only"
+       ]
+      }
+     ],
+     "mistake": "The diameter change in II doubles Reynolds number.",
+     "remember": "Compare viscosity and length effects separately."
+    }
+   },
+   "problems": [],
    "solved": null,
-   "round": null
+   "round": "codex"
   }
  ],
  "usage": []

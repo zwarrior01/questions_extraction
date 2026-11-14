@@ -9,7 +9,7 @@
    "tag": "A1.1-s2",
    "item": {
     "variant": "A1.1",
-    "question": "A rubber block, some oil and some air are each subjected to a small sustained tangential stress. Which description correctly compares their eventual behaviour?",
+    "question": "A block of rubber, oil and air are subjected to a sustained tangential stress. Which comparison of their responses is correct?",
     "options": [
      "Oil and air acquire fixed shear strains just as the block does",
      "Oil can resist a static shear stress because it has a definite volume",
@@ -73,7 +73,7 @@
    "tag": "A1.2-s2",
    "item": {
     "variant": "A1.2",
-    "question": "Assertion (A): Two equal, very small test faces at the same point in still oil experience pressure forces in the same direction even when their normals differ. Reason (R): Local hydrostatic pressure is a scalar, and its force on each test face acts along that face’s normal.",
+    "question": "Assertion (A): Equal small surfaces at the same depth in still oil experience pressure forces in the same direction. Reason (R): Pressure is scalar, but the force it produces is normal to each surface.",
     "options": [
      "Both A and R are true and R is the correct explanation of A",
      "Both A and R are true but R is not the correct explanation of A",
@@ -86,7 +86,7 @@
     "figure": null,
     "explanation": [
      "Equal areas at the same point experience equal force magnitudes.",
-     "Their normals, and therefore their force directions, differ: the assertion is false and the reason is true.",
+     "The surface normals, and therefore the pressure-force directions, need not coincide: the assertion is false and the reason true.",
      "A is false but R is true"
     ],
     "distractors": {
@@ -113,7 +113,7 @@
        "title": "Apply the model",
        "lines": [
         "Equal areas at the same point experience equal force magnitudes.",
-        "Their normals, and therefore their force directions, differ: the assertion is false and the reason is true."
+        "The surface normals, and therefore the pressure-force directions, need not coincide: the assertion is false and the reason true."
        ]
       },
       {
@@ -137,26 +137,26 @@
    "tag": "A1.3-s2",
    "item": {
     "variant": "A1.3",
-    "question": "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)",
+    "question": "A 540 N load is shared equally by three circular pistons, each of area 6 cm², pressing on oil. The additional pressure exerted on the oil is",
     "options": [
-     "72000 Pa",
-     "1200 Pa",
-     "24000 Pa",
-     "18000 Pa"
+     "9.0 × 10⁵ Pa",
+     "3.0 × 10⁵ Pa",
+     "1.0 × 10⁵ Pa",
+     "3.0 × 10³ Pa"
     ],
-    "answer": 3,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "W = ρπR²tg; the light legs add negligible weight.",
-     "p = W/(3πr²) = (ρtg/3)(R/r)².",
-     "Using R/r = 20 gives p = 24000 Pa."
+     "Divide the total normal load by the sum of the three piston areas.",
+     "The oil pressure increment is Δp = F/(3A).",
+     "3.0 × 10⁵ Pa"
     ],
     "distractors": {
-     "1": "This uses the area of only one leg.",
-     "2": "This uses a linear radius ratio instead of the area ratio.",
-     "4": "This distributes the load over four leg ends instead of three."
+     "1": "This assigns the full load to a single piston.",
+     "3": "This divides by the number of pistons twice.",
+     "4": "This treats square centimetres as if their conversion were linear."
     },
     "chunk_ids": [
      "59a78e51-00a0-59a2-be36-c455655da9ce"
@@ -165,24 +165,16 @@
      "schema": "wsp-1",
      "id": "A1.3",
      "subject": "physics",
-     "question": "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)",
+     "question": "A 540 N load is shared equally by three circular pistons, each of area 6 cm², pressing on oil. The additional pressure exerted on the oil is",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "R",
-       "symbol": "R",
-       "value": "20",
-       "unit": "cm",
+       "id": "F",
+       "symbol": "F",
+       "value": "540",
+       "unit": "N",
        "role": "given",
-       "quote": "20 cm"
-      },
-      {
-       "id": "t",
-       "symbol": "t",
-       "value": "3.0",
-       "unit": "cm",
-       "role": "given",
-       "quote": "3.0 cm"
+       "quote": "540 N"
       },
       {
        "id": "n",
@@ -190,66 +182,28 @@
        "value": "3",
        "unit": "",
        "role": "given",
-       "quote": "three light legs"
-      },
-      {
-       "id": "r",
-       "symbol": "r",
-       "value": "1.0",
-       "unit": "cm",
-       "role": "given",
-       "quote": "1.0 cm"
-      },
-      {
-       "id": "rho",
-       "symbol": "rho",
-       "value": "600",
-       "unit": "kg m^-3",
-       "role": "given",
-       "quote": "600 kg m⁻³"
-      },
-      {
-       "id": "g",
-       "symbol": "g",
-       "value": "10",
-       "unit": "m s^-2",
-       "role": "given",
-       "quote": "g = 10 m s⁻²"
-      },
-      {
-       "id": "W",
-       "symbol": "W",
-       "unit": "N",
-       "role": "intermediate"
+       "quote": "three circular pistons"
       },
       {
        "id": "A",
        "symbol": "A",
-       "unit": "m^2",
-       "role": "intermediate"
+       "value": "6",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "6 cm²"
       },
       {
        "id": "p",
        "symbol": "p",
        "unit": "Pa",
        "role": "find",
-       "quote": "average pressure"
+       "quote": "the additional pressure"
       }
      ],
      "steps": [
       {
-       "find": "W",
-       "equation": "W=rho*pi*R^2*t*g",
-       "law": "weight"
-      },
-      {
-       "find": "A",
-       "equation": "A=n*pi*r^2",
-       "law": "area of circle"
-      },
-      {
        "find": "p",
-       "equation": "p=W/A",
+       "equation": "p=F/(n*A)",
        "law": "pressure"
       }
      ],
@@ -257,77 +211,72 @@
      "options": [
       {
        "label": "a",
-       "value": "72000",
+       "value": "9e5",
        "unit": "Pa"
       },
       {
        "label": "b",
-       "value": "1200",
+       "value": "3e5",
        "unit": "Pa"
       },
       {
        "label": "c",
-       "value": "24000",
+       "value": "1e5",
        "unit": "Pa"
       },
       {
        "label": "d",
-       "value": "18000",
+       "value": "3e3",
        "unit": "Pa"
       }
      ],
      "answer_for_options": "p"
     },
     "solution": {
-     "title": "Pressure beneath a circular seat",
-     "ask": "Find the pressure over the three leg ends.",
-     "plan": "Find the seat’s weight and divide by the total area of the leg ends.",
+     "title": "Pressure and area",
+     "ask": "Determine the additional pressure.",
+     "plan": "Divide the total normal load by the sum of the three piston areas.",
      "steps": [
       {
-       "title": "Calculate the load",
+       "title": "Physical principle",
        "lines": [
-        "W = ρπR²tg; the light legs add negligible weight."
+        "Divide the total normal load by the sum of the three piston areas."
        ]
       },
       {
-       "title": "Use the contact area",
+       "title": "Apply the principle",
        "lines": [
-        "p = W/(3πr²) = (ρtg/3)(R/r)²."
+        "The oil pressure increment is Δp = F/(3A)."
        ]
       },
       {
-       "title": "Evaluate",
+       "title": "Result",
        "lines": [
-        "Using R/r = 20 gives p = 24000 Pa."
+        "3.0 × 10⁵ Pa"
        ]
       }
      ],
-     "mistake": "This uses the area of only one leg.",
-     "remember": "Circular contact areas depend on the square of the radius."
+     "mistake": "This assigns the full load to a single piston.",
+     "remember": "Add all loaded areas before calculating the pressure."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "p": {
-      "value": 24000.0,
+      "value": 300000.0,
       "unit": "Pa",
-      "tex": "24000",
+      "tex": "3\\times10^{5}",
       "part": null,
       "symbol": "p"
      }
     },
-    "chosen": "c",
+    "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (W)",
-      "message": "'weight' (W=rho*pi*R^2*t*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (A)",
-      "message": "'area of circle' (A=n*pi*r^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (p)",
+      "message": "'pressure' (p=F/(n*A)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
@@ -337,34 +286,190 @@
    "variant": "A1.4",
    "set": 2,
    "tag": "A1.4-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
+   "item": {
+    "variant": "A1.4",
+    "question": "Which statement incorrectly assigns a scalar or vector character to a fluid quantity?",
+    "options": [
+     "The pressure difference between two points is a scalar",
+     "The force due to pressure on a curved surface is a scalar",
+     "The coefficient of viscosity is a scalar",
+     "The density of a moving liquid is a scalar"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Pressure and density have magnitude but no intrinsic direction.",
+     "The resultant pressure force has a direction even when the surface is curved.",
+     "The force due to pressure on a curved surface is a scalar"
+    ],
+    "distractors": {
+     "1": "A difference of scalar pressures remains scalar.",
+     "3": "Viscosity is a scalar material coefficient for an ordinary liquid.",
+     "4": "Motion does not change the scalar character of mass per unit volume."
+    },
+    "chunk_ids": [
+     "7d749718-2124-5465-8d49-e5c5c4de0dca"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Scalars and vectors",
+     "ask": "Determine the correct conclusion.",
+     "plan": "Pressure and density have magnitude but no intrinsic direction.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Pressure and density have magnitude but no intrinsic direction."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "The resultant pressure force has a direction even when the surface is curved."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "The force due to pressure on a curved surface is a scalar"
+       ]
+      }
+     ],
+     "mistake": "A difference of scalar pressures remains scalar.",
+     "remember": "A scalar pressure produces vector forces normal to surfaces."
+    }
+   },
+   "problems": [],
    "solved": null,
-   "round": null
+   "round": "codex"
   },
   {
    "variant": "A1.5",
    "set": 2,
    "tag": "A1.5-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
+   "item": {
+    "variant": "A1.5",
+    "question": "A liquid has pressure p = p₀ sin(2πft), viscosity η, density ρ and surface tension S. Match each quantity with its dimensions.\nP. p₀/f\nQ. S/p₀\nR. η/ρ\nS. Surface tension\n1. L\n2. M T⁻²\n3. L² T⁻¹\n4. M L⁻¹ T⁻¹",
+    "options": [
+     "P-4, Q-3, R-1, S-2",
+     "P-2, Q-1, R-3, S-4",
+     "P-4, Q-1, R-3, S-2",
+     "P-4, Q-1, R-2, S-3"
+    ],
+    "answer": 3,
+    "nature": "match",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Use [p] = M L⁻¹ T⁻², [η] = M L⁻¹ T⁻¹ and [S] = M T⁻².",
+     "Frequency has dimension T⁻¹; therefore p₀/f has viscosity dimensions. Also [S/p₀] = L and [η/ρ] = L² T⁻¹.",
+     "P-4, Q-1, R-3, S-2"
+    ],
+    "distractors": {
+     "1": "This interchanges a length with kinematic viscosity.",
+     "2": "This interchanges surface tension and dynamic viscosity.",
+     "4": "Kinematic viscosity contains no mass dimension."
+    },
+    "chunk_ids": [
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Dimensions of fluid quantities",
+     "ask": "Determine the correct conclusion.",
+     "plan": "Use [p] = M L⁻¹ T⁻², [η] = M L⁻¹ T⁻¹ and [S] = M T⁻².",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Use [p] = M L⁻¹ T⁻², [η] = M L⁻¹ T⁻¹ and [S] = M T⁻²."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Frequency has dimension T⁻¹; therefore p₀/f has viscosity dimensions. Also [S/p₀] = L and [η/ρ] = L² T⁻¹."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "P-4, Q-1, R-3, S-2"
+       ]
+      }
+     ],
+     "mistake": "This interchanges a length with kinematic viscosity.",
+     "remember": "Divide dimensions before matching derived quantities."
+    }
+   },
+   "problems": [],
    "solved": null,
-   "round": null
+   "round": "codex"
   },
   {
    "variant": "A1.6",
    "set": 2,
    "tag": "A1.6-s2",
-   "item": null,
-   "problems": [
-    "no item for this variant"
-   ],
+   "item": {
+    "variant": "A1.6",
+    "question": "Assertion (A): A pressure impulse per unit area and a coefficient of viscosity have different dimensions. Reason (R): Viscous shear stress is proportional to the rate of shear strain.",
+    "options": [
+     "Both A and R are true and R is the correct explanation of A",
+     "Both A and R are true but R is not the correct explanation of A",
+     "A is true but R is false",
+     "A is false but R is true"
+    ],
+    "answer": 4,
+    "nature": "assertion_reason",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Viscous shear stress equals viscosity multiplied by strain rate.",
+     "Strain rate has dimension T⁻¹, so viscosity and pressure × time both have dimension M L⁻¹ T⁻¹.",
+     "A is false but R is true"
+    ],
+    "distractors": {
+     "1": "The assertion is false: pressure multiplied by time has viscosity dimensions.",
+     "2": "The assertion is false even though the reason is true.",
+     "3": "The reason states the Newtonian law of viscosity correctly."
+    },
+    "chunk_ids": [
+     "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Pressure-time and viscosity dimensions",
+     "ask": "Determine the correct conclusion.",
+     "plan": "Viscous shear stress equals viscosity multiplied by strain rate.",
+     "steps": [
+      {
+       "title": "Physical principle",
+       "lines": [
+        "Viscous shear stress equals viscosity multiplied by strain rate."
+       ]
+      },
+      {
+       "title": "Apply the principle",
+       "lines": [
+        "Strain rate has dimension T⁻¹, so viscosity and pressure × time both have dimension M L⁻¹ T⁻¹."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "A is false but R is true"
+       ]
+      }
+     ],
+     "mistake": "The assertion is false: pressure multiplied by time has viscosity dimensions.",
+     "remember": "Equal dimensions do not mean equal physical quantities."
+    }
+   },
+   "problems": [],
    "solved": null,
-   "round": null
+   "round": "codex"
   }
  ],
  "usage": []

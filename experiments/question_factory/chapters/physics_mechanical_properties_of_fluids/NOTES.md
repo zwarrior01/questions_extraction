@@ -132,3 +132,11 @@ Rewrote all 25 requested questions in 22 draft files, preserving variant codes, 
 ## Blind-solve follow-up — A3.4
 
 A3.4 is unchanged: its existing key is option 2, the answer reported by the blind solver. The ground-density approximation overestimates the pressure loss. Recorded the agreement in `auto/disputes.json`. Level A3 passes 5 of 5.
+
+## Set 2 completion — 2026-11-14
+
+- Resumed from the checks: filled the 63 variants added by the exam-map extension. Set 2 now has **112 questions across all 26 levels**, one per current variant, with its prescribed form, difficulty, role and provenance.
+- Unattended decisions: complete the expanded map rather than retain partial set coverage; improve the existing set-2 wording where the benchmark identified tells. Ordinary stems now have a 31-word median and a 48-word maximum. Removed assumption lists, engineering contexts and remaining “Find…” stems. Replaced stool pressure with pressure on oil through equal circular pistons; used pressure work for the gauge-pressure reason. The pressure graph uses scaled axes rather than stem coordinates. The finite-gas capillary question now has a clean **10 cm** physical root.
+- Reused `vector_diagram` for eleven added schematics and retained `graph` and `spin_in_flow`; no new tool was needed. The eleven schematics and revised graph were inspected at 360/720 px, with no remaining browser findings. The existing `spin_in_flow` promotion caveat remains.
+- Validation: all **26 set-2 level checks pass**, including earlier-set similarity checks and **68 numerical plans**. `figures`: **0 questions wait for a drawing**. `finalize`: **224 items; 0 fail after shuffling**.
+- The map, all set-1 drafts/items/prompts, exports and blind materials remain byte-for-byte unchanged. All **112 set-1 bank records**, including option orders and stored blind results, are unchanged. No git, blind pack, factory render or export command was run. Independent blind solving and review remain for the later workflow; no unresolved factory issues.

@@ -2,7 +2,7 @@
   "items": [
     {
       "variant": "D1.1",
-      "question": "A laboratory cools glycerine and dilute nitrogen by a modest amount, with no phase change. Which combination gives the usual changes in glycerine viscosity, nitrogen viscosity and glycerine surface tension, respectively?",
+      "question": "Glycerine and nitrogen are cooled without a phase change. Their viscosities and the surface tension of glycerine change, respectively, as",
       "options": [
         "Decrease, increase, decrease",
         "Increase, increase, decrease",
@@ -59,7 +59,7 @@
     },
     {
       "variant": "D1.2",
-      "question": "A rectangular sled is pulled steadily over a fixed smooth horizontal plate. Its wetted base area is 0.025 m², and a uniform 0.50 mm glycerine layer separates the surfaces. Glycerine viscosity is 0.80 Pa s and sled speed is 0.12 m s⁻¹. Assume no slip, a linear velocity profile, and negligible edge effects and other horizontal forces. What pulling force balances the viscous resistance?",
+      "question": "A plate of area 0.025 m² moves at 0.12 m s⁻¹ over a fixed plate, separated by a 0.50 mm glycerine layer. The viscous force is (η = 0.80 Pa s)",
       "options": [
         "1.2 × 10⁻⁶ N",
         "7680 N",
@@ -87,7 +87,7 @@
         "schema": "wsp-1",
         "id": "D1.2-s2",
         "subject": "physics",
-        "question": "A rectangular sled is pulled steadily over a fixed smooth horizontal plate. Its wetted base area is 0.025 m², and a uniform 0.50 mm glycerine layer separates the surfaces. Glycerine viscosity is 0.80 Pa s and sled speed is 0.12 m s⁻¹. Assume no slip, a linear velocity profile, and negligible edge effects and other horizontal forces. What pulling force balances the viscous resistance?",
+        "question": "A plate of area 0.025 m² moves at 0.12 m s⁻¹ over a fixed plate, separated by a 0.50 mm glycerine layer. The viscous force is (η = 0.80 Pa s)",
         "unit_mode": "si",
         "quantities": [
           {
@@ -127,7 +127,7 @@
             "symbol": "F",
             "role": "find",
             "unit": "N",
-            "quote": "What pulling force"
+            "quote": "A plate of area 0.025 m² moves at 0.12 m s⁻¹ over a fixed plate, separated by a 0.50 mm glycerine layer. The viscous force is (η = 0.80 Pa s)"
           }
         ],
         "steps": [
@@ -164,7 +164,7 @@
       },
       "solution": {
         "title": "Driven plate",
-        "ask": "Find the pulling force needed at steady speed.",
+        "ask": "Determine the viscous force.",
         "plan": "Use the linear velocity gradient across the liquid film to calculate viscous force.",
         "steps": [
           {
@@ -245,6 +245,61 @@
         ],
         "mistake": "A liquid continues deforming under a maintained tangential force.",
         "remember": "A steady velocity gradient means continuous deformation, not a fixed shear strain."
+      }
+    },
+    {
+      "variant": "D1.4",
+      "question": "A balloon deflates in time t ∝ SᵃAᵇρᶜRᵈ, where S is surface tension, A outlet area, ρ gas density and R radius. Experiments give t ∝ 1/A. Which dependence is dimensionally consistent?",
+      "options": [
+        "t ∝ ρ¹ᐟ²R⁵ᐟ²/(AS¹ᐟ²)",
+        "t ∝ S¹ᐟ²R⁷ᐟ²/(Aρ¹ᐟ²)",
+        "t ∝ ρ¹ᐟ²R⁷ᐟ²/(AS¹ᐟ²)",
+        "t ∝ ρ¹ᐟ²R³ᐟ²/(AS¹ᐟ²)"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Insert [S] = M T⁻², [A] = L² and [ρ] = M L⁻³, with b = −1.",
+        "Mass and time give c = 1/2 and a = −1/2; length then requires d = 7/2.",
+        "t ∝ ρ¹ᐟ²R⁷ᐟ²/(AS¹ᐟ²)"
+      ],
+      "distractors": {
+        "1": "This expression has dimensions T/L.",
+        "2": "This reverses the mass and time powers supplied by density and surface tension.",
+        "4": "This expression has dimensions T/L²."
+      },
+      "chunk_ids": [
+        "8c98c8fc-bd4b-565a-a2b8-0fc404e37ea4"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Balloon deflation dimensions",
+        "ask": "Determine the correct conclusion.",
+        "plan": "Insert [S] = M T⁻², [A] = L² and [ρ] = M L⁻³, with b = −1.",
+        "steps": [
+          {
+            "title": "Physical principle",
+            "lines": [
+              "Insert [S] = M T⁻², [A] = L² and [ρ] = M L⁻³, with b = −1."
+            ]
+          },
+          {
+            "title": "Apply the principle",
+            "lines": [
+              "Mass and time give c = 1/2 and a = −1/2; length then requires d = 7/2."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "t ∝ ρ¹ᐟ²R⁷ᐟ²/(AS¹ᐟ²)"
+            ]
+          }
+        ],
+        "mistake": "This expression has dimensions T/L.",
+        "remember": "One measured exponent removes the ambiguity left by dimensional analysis."
       }
     }
   ]
