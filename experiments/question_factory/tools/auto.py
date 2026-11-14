@@ -791,13 +791,16 @@ def run(slug, max_rounds=3, sets=None):
                 k = info
                 tries = st.setdefault("more_tries", {})
                 tries[str(k)] = tries.get(str(k), 0) + 1
-                if tries[str(k)] > 3:
-                    raise Stop(f"set {k} is still not complete after 3 writing sessions")
+                if tries[str(k)] > 6:
+                    raise Stop(f"set {k} is still not complete after 6 writing sessions")
                 again = "" if tries[str(k)] == 1 else "\nA previous session stopped before the end: continue where the checks say.\n"
                 # only when the cheaper model wrote the previous session of this set (a set written before the model split,
                 # or new variants added by the extension since, is not its failure)
-                if tries[str(k)] > 1 and st.get("set_writer", {}).get(str(k)) == list(ROLES["more"]) != list(ESCALATE["more"]):
-                    escalate(st, "more", f"set {k} was not complete after one session")
+                # a cheaper-model session that stopped early but wrote questions continues on the same model (Terra's set 2
+                # of Thermal: 3 of 20 levels, realism 4.08); only a session that wrote nothing moves the work up
+                if (tries[str(k)] > 1 and st.get("more_progress", {}).get(str(k)) == 0
+                        and st.get("set_writer", {}).get(str(k)) == list(ROLES["more"]) != list(ESCALATE["more"])):
+                    escalate(st, "more", f"a session on set {k} wrote no questions")
                 lessons = ""
                 if os.path.exists(f"{ch.auto}/BENCHMARK.md"):
                     lessons = ("\nWhat the benchmark against the chapter's real exam questions found in the earlier sets "
@@ -805,11 +808,14 @@ def run(slug, max_rounds=3, sets=None):
                                + "\n".join(l for l in open(f"{ch.auto}/BENCHMARK.md").read().splitlines()
                                            if l.startswith("- ") and ("realism" in l or "(" in l))[:40 * 120] + "\n")
                 st.setdefault("set_writer", {})[str(k)] = list(ESCALATE["more"] if "more" in ESC else ROLES["more"])
+                n_before = sum(1 for b in ch.bank() if b.get("set", 1) == k)
                 codex(MORE.format(slug=slug, k=k, prev=k - 1, again=again) + lessons, wt, f"more-s{k}", logdir, hours=8)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
                 ch.finalize()
-                res = f"set {k}, writing session {tries[str(k)]}: " + ("written and checked" if set_written(ch, k) else "not complete yet")
+                st.setdefault("more_progress", {})[str(k)] = sum(1 for b in ch.bank() if b.get("set", 1) == k) - n_before
+                res = (f"set {k}, writing session {tries[str(k)]}: " + ("written and checked" if set_written(ch, k) else "not complete yet")
+                       + f" (+{st['more_progress'][str(k)]} questions)")
                 st["fix_rounds"] = 0          # the new set's questions get their own fix rounds
             elif step == "blind":
                 st["blind_streak"] = st.get("blind_streak", 0) + 1
