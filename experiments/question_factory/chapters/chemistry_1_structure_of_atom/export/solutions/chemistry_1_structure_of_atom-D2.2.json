@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Combined resolution",
+  "title": "Comparison of minimum uncertainties",
   "chip": "Chemistry · Structure of Atom · Heisenberg's Uncertainty Principle",
   "subject": "Chemistry",
   "chapter": "Structure of Atom",
@@ -12,50 +12,50 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Particles P and Q have masses m and 2m. Both saturate ΔxΔp ≥ ℏ/2, while ΔvQ = 3ΔvP. Which relation holds between their position uncertainties?"
+   "Particles P and Q have masses m and 2m. The uncertainty in velocity of Q is three times that of P. Their minimum position uncertainties satisfy"
   ],
   "options": [
    {
     "text": "ΔxP = 2ΔxQ/3",
-    "why_wrong": "This multiplies by mass rather than dividing by it in the position bound."
-   },
-   {
-    "text": "ΔxP = ΔxQ/6",
-    "why_wrong": "This reverses the inverse scaling of the lower bound."
-   },
-   {
-    "text": "ΔxP = 3ΔxQ",
-    "why_wrong": "This includes the velocity uncertainty ratio but omits the mass ratio."
+    "why_wrong": "This reverses the velocity-uncertainty factor while retaining the mass factor."
    },
    {
     "text": "ΔxP = 6ΔxQ"
+   },
+   {
+    "text": "ΔxP = ΔxQ/6",
+    "why_wrong": "This reverses the ratio: the larger momentum uncertainty gives the smaller minimum position uncertainty."
+   },
+   {
+    "text": "ΔxP = 3ΔxQ",
+    "why_wrong": "This includes the velocity-uncertainty ratio but omits the mass ratio."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
- "ask": "Compare position uncertainties at saturation of the uncertainty bound.",
+ "ask": "Compare the minimum position uncertainties of the two particles.",
  "steps": [
   {
-   "title": "Use the equality bounds",
+   "title": "Write the minimum uncertainty",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "At saturation Δx = ℏ/(2mΔv), with Δp = mΔv for each particle."
+       "Heisenberg’s uncertainty principle gives ΔxΔp ≥ h/(4π). With Δp = mΔv, the minimum position uncertainty is h/(4πmΔv)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Compare both changes",
+   "title": "Combine both ratios",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The product mass × velocity uncertainty is six times larger for Q. Hence ΔxP = 6ΔxQ."
+       "Thus ΔxP/ΔxQ = (mQΔvQ)/(mPΔvP) = 2 × 3 = 6. Hence ΔxP = 6ΔxQ."
       ]
      }
     }
@@ -63,15 +63,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "At saturation compare the products mΔv in the denominators.",
- "mistake": "Making position uncertainty independent of mass when velocity uncertainty is fixed.",
- "remember": "A larger momentum uncertainty allows a smaller minimum position uncertainty.",
+ "plan": "Apply the uncertainty principle and compare the products of mass and velocity uncertainty.",
+ "mistake": "Ignoring the mass factor in momentum uncertainty.",
+ "remember": "Minimum position uncertainty is inversely proportional to mΔv.",
  "source": {
   "factory_id": "chemistry_1_structure_of_atom-D2.2",
   "variant": "D2.2",

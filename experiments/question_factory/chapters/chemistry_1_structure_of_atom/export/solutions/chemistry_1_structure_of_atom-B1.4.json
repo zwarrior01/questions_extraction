@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Angular momentum quantisation",
+  "title": "Angular momentum of a Bohr orbit",
   "chip": "Chemistry · Structure of Atom · Bohr's Model For Hydrogen Atom",
   "subject": "Chemistry",
   "chapter": "Structure of Atom",
@@ -12,50 +12,50 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "An electron has angular momentum 5ℏ in a Bohr orbit of He⁺. What is the angular momentum in the next higher allowed orbit?"
+   "The radius of a Bohr orbit in hydrogen is nine times that of the first orbit. What is the angular momentum of the electron in this orbit?"
   ],
   "options": [
    {
-    "text": "10ℏ",
-    "why_wrong": "A change of one orbit does not double angular momentum."
+    "text": "√6h/(2π)",
+    "why_wrong": "This uses the quantum-mechanical expression √[l(l + 1)]h/(2π) with l = 2 instead of Bohr’s quantisation condition."
    },
    {
-    "text": "6ℏ"
+    "text": "3h/π",
+    "why_wrong": "Bohr’s angular momentum unit is h/(2π), not h/π."
    },
    {
-    "text": "√30ℏ",
-    "why_wrong": "√l(l+1)ℏ is the quantum orbital formula, not the Bohr orbit condition."
+    "text": "9h/(2π)",
+    "why_wrong": "The radius varies as n², whereas Bohr angular momentum varies as n."
    },
    {
-    "text": "5ℏ/2",
-    "why_wrong": "Nuclear charge does not divide nℏ."
+    "text": "3h/(2π)"
    }
   ],
-  "answer": 2
+  "answer": 4
  },
- "ask": "Find the angular momentum in the next Bohr orbit.",
+ "ask": "Determine the angular momentum from the orbit radius.",
  "steps": [
   {
-   "title": "Use the Bohr condition",
+   "title": "Identify the orbit",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "For a Bohr orbit L = nℏ. The given angular momentum identifies n = 5."
+       "For hydrogen, rₙ/r₁ = n². The given radius therefore corresponds to n = √9 = 3."
       ]
      }
     }
    ]
   },
   {
-   "title": "Move one state upward",
+   "title": "Apply quantisation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The next allowed orbit is n = 6, so its angular momentum is 6ℏ."
+       "Bohr’s quantisation condition gives mₑvr = nh/(2π). Thus the angular momentum is 3h/(2π)."
       ]
      }
     }
@@ -63,15 +63,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Identify the Bohr orbit number from its angular momentum.",
- "mistake": "Omitting 2pi.",
- "remember": "Bohr angular momentum is nℏ for every one-electron species.",
+ "plan": "Find n from the radius ratio, then apply Bohr’s angular momentum condition.",
+ "mistake": "Using the radius ratio directly as the principal quantum number.",
+ "remember": "In Bohr’s model, rₙ ∝ n² and mₑvr = nh/(2π).",
  "source": {
   "factory_id": "chemistry_1_structure_of_atom-B1.4",
   "variant": "B1.4",
