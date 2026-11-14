@@ -50,3 +50,7 @@ The principal review consideration is the scope difference between the current s
 Revised A1.3, A3.2, B2.3, C2.2 and C3.1 after reading the factory rules, exam profile, level prompts and relevant supplied references. Replaced the sand-dune cell-division claim with a valid accretion explanation; tested the NCERT living-reaction/organism distinction using isolated amylase; applied naming priority to publication dates with synonym-based options; used standard taxonomic distractors for sibling species; and simplified the hierarchy question to natural exam wording. Updated keys, explanations, distractor reasons and structured solutions as needed. Preserved each variant, nature, difficulty and chunk links; all other draft items are unchanged.
 
 All five required level checks passed (3/3 each). Finalize passed: 55 items, 0 fail after shuffling. No disputes or unresolved factory issues. No git commands, blind pack, render or export were run.
+
+## Set 2
+
+Added one question per variant across all 18 levels, using concise exam-style stems, standard terminology and plausible distractors in response to the benchmark. For the fixed herbarium-sheet fact, tested its approximate proportions instead of repeating the earlier dimensions question; used Roman numerals in the new matching question to distinguish its list from set 1. All level checks pass; figures reports 0 waiting and finalization reports 110 items, 0 failures. Blind solving and subsequent review remain for a separate session. No factory issues identified.
