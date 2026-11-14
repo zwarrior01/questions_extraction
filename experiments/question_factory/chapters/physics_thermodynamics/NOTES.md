@@ -45,3 +45,10 @@
 - Replaced G3.3's supplied Clausius inequality with an equal-work comparison of reversible and irreversible engines, retaining second-law inequality reasoning through the reversible efficiency bound.
 - Replaced E3.3's Otto-formula recall with a Carnot-cycle derivation from the overall volume ratio and isothermal expansion factor. Updated all three keys, distractors and worked solutions; retained variant IDs, natures and difficulties.
 - Required D1, G3 and E3 checks: each 3/3 pass. Finalize: 68 items, 0 fail after shuffling. No new disputes or factory issues; no git, blind pack, render or export commands run.
+
+## Set 2 — partial work
+
+- Generated set-2 prompts for all 23 levels. Wrote and checked A1, D3 and F1: each passes 3/3. The other 20 levels still need their set-2 drafts and checks; this set is incomplete.
+- Used compact exam wording, avoided giving definitions in stems, and distinguished adiabatic from reversible processes. For the engine comparison, used equal heat input to ask about work output rather than repeating the earlier efficiency comparison.
+- `./qf.sh figures physics_thermodynamics` reports 0 questions waiting for a drawing among the drafts present. This does not cover the missing set-2 questions. Finalize was not run on the incomplete set. No blind pack, render, export or git commands were run.
+- Factory issues: none encountered in the completed level checks. The semantic similarity check accepted closely related questions, so future drafts still need editorial comparison with the earlier set.
