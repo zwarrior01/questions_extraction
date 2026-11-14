@@ -1,350 +1,321 @@
 # Coverage of real exam questions
 
-410 reference questions; 410 classified: 134 exact, 206 partial, 70 not covered by any variant.
+410 reference questions; 410 classified: 225 exact, 166 partial, 19 not covered by any variant.
 
 ## Per variant (references served: exact / partial)
 
 | variant | name | exact | partial |
 |---|---|---|---|
-| A1.1 | Cell organisation | 5 | 6 |
-| A1.2 | Shapes and movement | 3 | 0 |
-| A2.1 | Habitat diagnosis | 9 | 4 |
+| A1.1 | Cell organisation | 4 | 4 |
+| A1.2 | Shapes and movement | 2 | 1 |
+| A1.3 | Cellular simplicity and metabolic diversity | 1 | 2 |
+| A1.4 | Peptidoglycan chemistry | 0 | 2 |
+| A1.5 | First observation of living bacteria | 1 | 0 |
+| A2.1 | Habitat diagnosis | 9 | 3 |
 | A2.2 | Methanogens and hosts | 1 | 1 |
-| A2.3 | Distinctive envelope | 11 | 1 |
-| A3.1 | Cyanobacterial specialisation | 7 | 7 |
-| A3.2 | Chemical energy | 1 | 2 |
-| A3.3 | Heterotrophic roles | 1 | 6 |
-| A4.1 | Survival versus multiplication | 2 | 7 |
+| A2.3 | Distinctive envelope | 11 | 0 |
+| A2.4 | Archaeal biological identity | 2 | 0 |
+| A2.5 | Archaeal DNA-associated proteins | 1 | 0 |
+| A2.6 | High-pressure prokaryotes | 1 | 0 |
+| A3.1 | Cyanobacterial specialisation | 11 | 3 |
+| A3.2 | Chemical energy | 2 | 1 |
+| A3.3 | Heterotrophic roles | 2 | 0 |
+| A3.4 | Botulism bacterium and oxygen | 1 | 0 |
+| A3.5 | Photolithotrophic nutrition | 1 | 0 |
+| A3.6 | Combined prokaryotic statements | 2 | 0 |
+| A3.7 | Frankia physiology | 1 | 0 |
+| A3.8 | Symbiotic nitrogen-fixer recognition | 1 | 1 |
+| A3.9 | Anoxygenic photosynthetic bacteria | 1 | 0 |
+| A3.10 | Bacterium–plant research model | 1 | 0 |
+| A3.11 | Rice bacterial leaf blight | 1 | 0 |
+| A3.12 | Citrus canker entry and injury | 1 | 1 |
+| A4.1 | Survival versus multiplication | 3 | 1 |
 | A4.2 | Doubling interval | 1 | 0 |
-| A5.1 | Wall-less cellular life | 2 | 4 |
-| A5.2 | Wall-targeted treatment | 4 | 5 |
-| B1.1 | Protistan cell | 1 | 12 |
-| B1.2 | Diatom structure and deposits | 4 | 10 |
-| B1.3 | Ocean production | 0 | 2 |
+| A4.3 | Absence of alternating generations | 1 | 0 |
+| A5.1 | Wall-less cellular life | 4 | 1 |
+| A5.2 | Wall-targeted treatment | 5 | 4 |
+| A6.1 | Cyanobacterial alternate name | 1 | 0 |
+| A6.2 | Shared primary pigment | 1 | 0 |
+| A6.3 | Internal photosynthetic membranes | 0 | 2 |
+| A6.4 | Movement without flagella | 1 | 0 |
+| A6.5 | Sexual reproduction exception | 1 | 0 |
+| A6.6 | Diatom and cyanobacterial propagules | 1 | 0 |
+| A6.7 | Cyanobacterial thermal tolerance | 1 | 0 |
+| B1.1 | Protistan cell | 0 | 11 |
+| B1.2 | Diatom structure and deposits | 10 | 4 |
+| B1.3 | Ocean production | 0 | 1 |
+| B1.4 | Protistan membership and fungal exclusion | 1 | 3 |
+| B1.5 | Comparative protistan cell features | 1 | 0 |
+| B1.6 | Diatom size restoration | 1 | 0 |
+| B1.7 | Chrysophyte reserve carbohydrate | 1 | 0 |
 | B2.1 | Armour and flagella | 0 | 2 |
-| B2.2 | Bloom consequences | 3 | 3 |
+| B2.2 | Bloom consequences | 4 | 2 |
+| B2.3 | Marine bioluminescence | 1 | 0 |
 | B3.1 | Flexible covering | 1 | 1 |
-| B3.2 | Nutrition switch | 1 | 5 |
-| B4.1 | Feeding mass | 2 | 2 |
-| B4.2 | Stress survival | 3 | 2 |
+| B3.2 | Nutrition switch | 3 | 3 |
+| B3.3 | Euglenoid flagellar arrangement | 1 | 0 |
+| B3.4 | Paraflagellar photoreception | 1 | 0 |
+| B4.1 | Feeding mass | 2 | 1 |
+| B4.2 | Stress survival | 3 | 0 |
+| B4.3 | Physarum stages and capillitium | 2 | 2 |
 | B5.1 | Amoeboid prey capture | 0 | 0 |
-| B5.2 | Flagellate and sporozoan parasites | 2 | 2 |
-| B5.3 | Cilia and gullet | 1 | 2 |
-| C1.1 | Wall and nutrition | 5 | 6 |
-| C1.2 | Hyphal organisation | 1 | 2 |
-| C1.3 | Partnership and environment | 0 | 6 |
+| B5.2 | Flagellate and sporozoan parasites | 1 | 3 |
+| B5.3 | Cilia and gullet | 2 | 1 |
+| B5.4 | Marine amoeboid mineral covering | 1 | 0 |
+| B5.5 | Ciliate nuclear dimorphism | 1 | 0 |
+| C1.1 | Wall and nutrition | 6 | 5 |
+| C1.2 | Hyphal organisation | 1 | 3 |
+| C1.3 | Partnership and environment | 3 | 1 |
+| C1.4 | Arbuscular endomycorrhiza | 2 | 1 |
 | C2.1 | Sequence of events | 1 | 1 |
 | C2.2 | Dikaryon versus diploid | 0 | 3 |
-| C2.3 | Spore categories | 0 | 1 |
-| C3.1 | Class from mycelium and spores | 0 | 8 |
+| C2.3 | Spore categories | 0 | 0 |
+| C2.4 | Fungal genus–class–spore pairings | 1 | 8 |
+| C3.1 | Class from mycelium and spores | 0 | 1 |
 | C3.2 | Spore motility and gametes | 0 | 1 |
 | C3.3 | Comparative specimen recognition | 1 | 0 |
+| C3.4 | Rhizopus columella | 1 | 0 |
 | C4.1 | Sites of spores | 1 | 3 |
-| C4.2 | Examples and uses | 6 | 3 |
-| C4.3 | Integrated class diagnosis | 0 | 3 |
+| C4.2 | Examples and uses | 6 | 1 |
+| C4.3 | Integrated class diagnosis | 0 | 2 |
+| C4.4 | Storage mycotoxin producer | 1 | 0 |
 | C5.1 | Basidial sexual cycle | 4 | 8 |
-| C5.2 | Fungal disease examples | 5 | 8 |
-| C5.3 | Imperfect-stage reassignment | 1 | 4 |
-| D1.1 | Host dependence | 1 | 3 |
+| C5.2 | Fungal disease examples | 7 | 6 |
+| C5.3 | Imperfect-stage reassignment | 1 | 3 |
+| C5.4 | Hallucinogenic fungal species | 1 | 0 |
+| C6.1 | Bordeaux-mixture history | 1 | 0 |
+| C6.2 | Maize smut species | 1 | 0 |
+| C6.3 | Irish potato famine disease | 1 | 1 |
+| C6.4 | Fungal common names and structures | 1 | 0 |
+| C6.5 | Appressorial host penetration | 1 | 0 |
+| C6.6 | Floral infection in loose smut | 1 | 0 |
+| C6.7 | Puccinia dikaryotisation site | 1 | 0 |
+| C6.8 | Puccinia spore-stage hosts | 1 | 0 |
+| D1.1 | Host dependence | 1 | 1 |
 | D1.2 | Discovery milestones | 12 | 1 |
-| D1.3 | Symptoms and infection | 0 | 2 |
-| D2.1 | Genome patterns | 4 | 15 |
-| D2.2 | Protein coat | 2 | 2 |
+| D1.3 | Symptoms and infection | 1 | 1 |
+| D1.4 | Absence of autonomous viral metabolism | 0 | 2 |
+| D2.1 | Genome patterns | 4 | 11 |
+| D2.2 | Protein coat | 1 | 3 |
 | D2.3 | Phage recognition | 2 | 0 |
+| D2.4 | Phage non-motility | 1 | 0 |
+| D2.5 | Viral organisation and symmetry | 2 | 3 |
+| D2.6 | TMV dimensions and form | 1 | 0 |
 | D3.1 | Naked RNA | 5 | 3 |
 | D3.2 | Infectious protein | 5 | 2 |
 | D3.3 | Agent comparison | 0 | 0 |
-| D4.1 | Division of labour | 2 | 5 |
-| D4.2 | Pollution inference | 0 | 10 |
-| E1.1 | History and limitations | 0 | 8 |
+| D3.4 | Satellite RNA and helper viruses | 1 | 0 |
+| D4.1 | Division of labour | 2 | 2 |
+| D4.2 | Pollution inference | 0 | 9 |
+| D4.3 | Lichen growth and ecological utility | 2 | 2 |
+| D4.4 | Predominant lichen partners | 1 | 1 |
+| D5.1 | Lytic bacteriophage infection | 1 | 0 |
+| D5.2 | Retroviral replication | 1 | 0 |
+| E1.1 | History and limitations | 0 | 3 |
 | E1.2 | Whittaker criteria | 5 | 1 |
+| E1.3 | Five-kingdom author and year | 2 | 0 |
+| E1.4 | Early scientific classification | 0 | 3 |
+| E1.5 | Four-kingdom proposal | 1 | 0 |
 | E2.1 | Changed placement | 0 | 2 |
-| E2.2 | Kingdom trait combinations | 1 | 4 |
-| E3.1 | Domain regrouping | 1 | 2 |
+| E2.2 | Kingdom trait combinations | 1 | 2 |
+| E2.3 | Diverse prokaryotes in Monera | 3 | 2 |
+| E3.1 | Domain regrouping | 2 | 0 |
 | E3.2 | Cellular classification boundary | 3 | 0 |
 | E4.1 | Nutritional exceptions | 1 | 0 |
 | E4.2 | Alternating generations | 0 | 0 |
-| E5.1 | Animal traits | 0 | 2 |
-| E5.2 | Cross-kingdom evidence | 0 | 1 |
+| E4.3 | Seed-plant kingdom placement | 1 | 0 |
+| E5.1 | Animal traits | 1 | 1 |
+| E5.2 | Cross-kingdom evidence | 0 | 2 |
+| E5.3 | Counting autotrophs across kingdoms | 1 | 0 |
+| E5.4 | Microbial alternate names | 1 | 0 |
 
 ## Not covered by any variant (kinds, in Gemini's words)
 
-- Identifying the kingdom that groups cyanobacteria, nitrogen-fixing bacteria, and archaebacteria. (aakash)
-- Identifying the scientist who proposed the five-kingdom classification system. (aakash)
-- Identifying the kingdom containing gymnosperms and angiosperms in five-kingdom classification. (aakash)
-- Identifying the historical figure who first used a scientific basis for classification. (aakash)
-- Identifying Phycomycetes as a fungal group rather than a protistan group. (aakash)
-- Evaluating diverse statements regarding cellular features across different protistan groups. (aakash)
-- Identifying the author and introduced group in the four-kingdom classification system. (aakash)
-- Explaining why bacteria lack alternation of generations due to absent syngamy and meiosis. (aakash)
-- Identifying motility structures such as flagella that are absent in cyanobacteria. (aakash)
-- Identifying the bioluminescent dinoflagellate responsible for glowing sea water. (aakash)
-- Identifying ploidy and spore type involved in diatom cell size restoration. (aakash)
-- Identifying the protistan group that stores carbohydrates as leucosin or chrysolaminarin. (aakash)
-- Identifying the arrangement and ultrastructural type of flagella in euglenoids. (aakash)
-- Identifying the specific carotenoid pigment located in the euglenoid eye-spot. (aakash)
-- Identifying the physiological function served by the euglenoid paraflagellar body. (aakash)
-- Identifying the organism whose life cycle includes flagellate-lacking myxamoeboid stages. (aakash)
-- Matching morphological fungal common names to specific anatomical structures and products. (aakash)
-- Identifying the historical plant disease responsible for the Irish potato famine. (aakash)
-- Recognizing the incorrect alternate name among major microbial and fungal taxa (aakash)
-- Evaluating pairings of fungal genera with their class and reproductive features. (aakash)
-- Identifying internal photosynthetic pigment structures in cyanobacteria. (aakash)
-- Evaluating general biological characteristics and structural symmetry of viruses. (aakash)
-- Identifying the alternate common name for photosynthetic prokaryotic cyanobacteria. (aakash)
-- Determining the number of autotrophic organisms across various biological kingdoms. (aakash)
-- Identifying the specific biochemical components comprising the algal cell wall. (aakash)
-- Assessing general evolutionary and biological characteristics of archaebacteria. (aakash)
-- Distinguishing lytic bacterial viruses from other viral infection cycles. (aakash)
-- Identifying a prominent bacterial-plant interaction model in botanical research. (aakash)
-- Defining the energy and hydrogen donor sources of photolithotrophic organisms. (aakash)
-- Identifying the slime mould genus containing capillitium in its sporangium. (aakash)
-- Evaluating a combination of independent statements spanning multiple distinct prokaryotic groups. (aakash)
-- Identifying a symbiotic nitrogen-fixing organism from diverse microbial examples. (aakash)
-- Identifying molecular and chromosomal features unique to specific archaebacterial genera. (aakash)
-- Identifying the bacterial genus that causes leaf blight disease in rice crops. (aakash)
-- Identifying the hierarchical level where biological organisation originally begins. (aakash)
-- Classifying the oxygen relationship of the foodborne botulism-causing bacterium. (aakash)
-- Recalling dimensions and physical structure of the tobacco mosaic virus particle. (aakash)
-- Evaluating life cycle features and reverse transcription mechanisms of retroviruses. (aakash)
-- Evaluating statements about growth rate, ecological utility, and symbiotic nature of lichens. (aakash)
-- Identifying the major algal and fungal taxonomic groups constituting most lichen symbioses. (aakash)
-- Identifying absence of sexual reproduction in a cyanobacterium compared to green algae. (aakash)
-- Identifying a fungal species recognized for producing hallucinogenic chemical compounds. (aakash)
-- Identifying a photosynthetic bacterial genus capable of performing anoxygenic photosynthesis. (aakash)
-- Defining the extreme deep-sea habitat where barophilic prokaryotes thrive. (aakash)
-- Identifying the specific resting or reproductive spore types produced by diatoms and cyanobacteria. (aakash)
-- Evaluating biological and physiological statements regarding the nitrogen-fixing filamentous actinomycete Frankia. (aakash)
-- Identifying the ciliate protozoan characterized by nuclear dimorphism. (aakash)
-- Explaining the structural and biochemical basis of thermal tolerance in cyanobacteria. (aakash)
-- Recalling the historical scientist who first observed living bacteria. (aakash)
-- Historical discovery of Bordeaux mixture as a fungicide against downy mildew (aakash)
-- Identification of the specific Ustilago species causing smut of maize (aakash)
-- Spore stages and host leaf associations in Puccinia life cycle (aakash)
-- Identification of Rhizopus as having a columella within its sporangium (aakash)
-- Site of dikaryotisation on host leaf surface in Puccinia life cycle (aakash)
-- Mechanism of host penetration by fungal adhesive pads or appressoria (aakash)
-- Mode of transmission of loose smut of wheat via floral infection (aakash)
-- Identification of a fungal genus producing mycotoxins during crop storage (aakash)
-- Classification of vesicular-arbuscular mycorrhiza as an endomycorrhizal association (aakash)
-- Identification of Glomus as an example of endomycorrhiza (aakash)
-- Occurrence of satellite RNAs in association with plant viruses (aakash)
-- Identification of host-produced antiviral interferon protein (aakash)
-- Determination of the non-motile nature of bacteriophages (aakash)
-- Absence of metabolic enzymes in acellular viruses compared to organisms (aakash)
-- Identifying the primary photosynthetic pigment shared by cyanobacteria and higher plants. (pyq_curated_anchors)
-- Assertion-reason evaluating surface mineral coverings and oceanic protective adaptations of saltwater amoeboid protozoans. (pyq_aiims_pyq)
-- Assertion-reason evaluating tissue damage and the bacterial invasion route during rutaceous plant infection. (pyq_aiims_pyq)
-- Categorisation of major protistan subgroups into their taxonomic kingdom. (pyq_neet_pyq)
-- Identification of the peptidoglycan chemical composition of the eubacterial cell wall. (pyq_neet_pyq)
-- NCERT factual statements on bacterial cellular simplicity, behavior complexity, and metabolic diversity. (pyq_curated_anchors)
-- Recalling the author and year of the five-kingdom biological classification proposal. (pyq_curated_anchors)
+- Defining the term used for viruses that infect bacterial cells. (aakash)
+- Identifying the chemical component conferring heat resistance to bacterial endospores. (aakash)
+- Classifying litter-decomposing imperfect fungi into Deuteromycetes based on ecological role. (aakash)
+- Identifying the specific chemical composition of algal cell walls. (aakash)
+- Identifying an incorrect statement about F plasmid and pili in donor bacteria (aakash)
+- Identifying astaxanthin as the red pigment found in the eyespot of Euglena (aakash)
+- Identifying interferon as a host-encoded antiviral protein induced by viral infection (aakash)
+- Identifying the specific fermenting bacterial agent used in fiber retting of jute (aakash)
+- Identifying marsh gas as the product of anaerobic bacterial sewage decomposition (aakash)
+- Identifying bacteriophage vectors as the mediators of bacterial genetic transduction (aakash)
+- Identifying the starting level of biological organisation in living systems. (aakash)
+- Identifying the fungal pathogen responsible for ergot of rye. (aakash)
+- Determining optimal environmental conditions for bread mould growth. (aakash)
+- Bacterial capability to break down diverse complex organic substances and pollutants. (aakash)
+- Identification of specialised bacterial appendages mediating contact during primitive genetic transfer. (aakash)
+- Evaluating circular versus linear chromosomal conformations occurring inside bacterial cells. (aakash)
+- Evaluating assertions regarding plant-like and animal-like features of slime moulds. (aakash)
+- Assessing bacterial transformation definition and its enzymatic inhibition by DNase (aakash)
+- Assessing photosynthetic contribution and electron donors in holophytic protists (aakash)
 
 ## Partial fits (what the variant does not ask)
 
-- E1.1: Evaluating statements on historical classification criteria used by Aristotle and Linnaeus. (aakash)
-- E1.1: Identifying the kingdom to which bacteria were assigned under Linnaeus's classification. (aakash)
-- E1.1: Identifying Aristotle's group of animals lacking red blood cells. (aakash)
-- E5.1: Identifying kingdom Animalia based on eukaryotic, multicellular, wall-less, and heterotrophic traits. (aakash)
-- A4.1: Identifying the primary mode of bacterial reproduction under favourable environmental conditions. (aakash)
-- B1.1: Identifying the correct statement concerning the primarily aquatic habitat of protists. (aakash)
-- A5.1: Identifying the false statement asserting that Mycoplasma possesses a cell wall. (aakash)
-- D2.1: Recalling the biological term for viruses that specifically infect bacterial cells. (aakash)
-- D2.2: Recognizing viruses as the entities possessing a protein coat composed of capsomeres. (aakash)
-- D2.1: Identifying the incorrect match between specific viral examples and their genetic material types. (aakash)
-- D1.3: Evaluating statements to identify human viral diseases among viroid and discovery claims. (aakash)
-- D4.1: Identifying the two primary organismal groups forming a symbiotic lichen association. (aakash)
-- D4.2: Selecting the correct statement regarding lichen nutritional roles and pollution indicator capability. (aakash)
-- C1.3: Identifying the symbiotic association between fungi and the roots of higher plants. (aakash)
-- E3.1: Determining the number of kingdoms placed under Domain Eukarya in six-kingdom classification. (aakash)
-- A1.1: Identifying prokaryotic groups possessing circular DNA, 70S ribosomes, and photosynthetic chromatophores. (aakash)
-- A4.1: Identifying the chemical basis for heat and stress resistance in bacterial endospores. (aakash)
-- A4.1: Evaluating characteristics of donor F+ bacterial cells during primitive DNA transfer. (aakash)
-- B4.1: Identifying the aggregated multicellular pseudoplasmodium formed by cellular slime moulds. (aakash)
-- B4.2: Evaluating developmental and reproductive statements regarding plasmodial slime mould life cycles. (aakash)
-- C1.3: Identifying an incorrect pairing of fungal species with their nutritional modes. (aakash)
-- C1.1: Distinguishing cellular, nutritional, and motility differences between fungi and bacteria. (aakash)
-- C4.1: Identifying the morphological ascocarp fruiting body type formed by ascomycetes. (aakash)
-- C1.2: Identifying the fungal group characterized by specialized dolipore cross-wall septa. (aakash)
-- C4.3: Evaluating diagnostic combinations of hyphal, sexual, and spore traits across fungal divisions. (aakash)
-- C5.2: Identifying edible mushroom basidiocarps while distinguishing them from edible ascomycetes. (aakash)
-- C1.3: Evaluating statements on ectomycorrhizal and endomycorrhizal structures and fungal partners. (aakash)
-- D1.3: Identifying the condition that is not a viral plant disease symptom (aakash)
-- D2.1: Identifying the incorrect general characteristic regarding viral cellularity and genetic material (aakash)
-- D4.2: Evaluating multiple statements concerning lichen ecology, reproduction, and symbiotic partners (aakash)
-- B1.1: Identifying the kingdom encompassing diverse unicellular eukaryotic microbial assemblages (aakash)
-- B1.2: Identifying the protistan group characterized by overlapping silica-embedded cell wall shells (aakash)
-- C5.3: Identifying the fungal group of imperfect decomposers involved in mineral cycling (aakash)
-- B2.1: Identifying incorrect habitat and nutritional traits among dinoflagellate characteristics. (aakash)
-- B3.2: Identifying the photosynthetic protist that exhibits heterotrophic behavior when deprived of sunlight. (aakash)
-- B1.2: Identifying the chemical element constituting the indestructible walls of diatomaceous earth. (aakash)
-- C1.2: Evaluating statements on fungal cellularity, multicellular organization, and parasitic lifestyle. (aakash)
-- C4.2: Evaluating fungal class characteristics including basidiomycete mycelium and ascomycete applications. (aakash)
-- C3.2: Identifying the incorrect statement regarding zoospore reproduction in kingdom fungi. (aakash)
-- C5.1: Identifying the fungal group exhibiting somatogamy in the absence of sex organs. (aakash)
-- C2.1: Identifying the division type and ploidy of spores formed in fruiting bodies. (aakash)
-- C2.3: Identifying the fungal genus that commonly undergoes vegetative reproduction by fragmentation. (aakash)
-- C4.3: Identifying the mismatched fungal class and genus among taxonomic groupings. (aakash)
-- C3.1: Identifying the fungal class characterized by possessing a coenocytic mycelium. (aakash)
-- C4.3: Identifying the fungal taxonomic group commonly referred to as sac fungi. (aakash)
-- C5.2: Evaluating matches between fungal groups and representative disease-causing or fruiting basidiomycetes. (aakash)
-- E5.1: Identifying animal pairs that store reserve food as glycogen and fat. (aakash)
-- D2.1: Identifying the incorrect statement regarding viral nucleic acid composition and genomes. (aakash)
-- E2.2: Identifying an incorrect statement concerning diagnostic cellular and nutritional traits across biological kingdoms. (aakash)
-- D2.2: Identifying a virus possessing capsomeres arranged around a single coiled RNA strand. (aakash)
-- E5.2: Evaluating correct taxonomic kingdom placement for organisms including the unicellular yeast exception. (aakash)
-- E2.1: Identifying the kingdom to which unicellular green algae were reassigned under five kingdoms. (aakash)
-- A1.1: Identifying a prokaryotic organism from a list containing single-celled eukaryotic protists. (aakash)
-- A2.1: Identifying the two microbial groups containing organisms adapted to high-temperature and acidic environments. (aakash)
-- A3.3: Identifying the nutritional category of bacteria responsible for decomposing organic matter. (aakash)
-- A4.1: Identifying the bacterial surface structure that mediates primitive DNA transfer. (aakash)
-- E1.1: Classifying blue-green algae into prokaryotes rather than eukaryotic plant groups. (aakash)
-- A1.1: Identifying the structural form of the genetic material in bacterial cells. (aakash)
-- A1.1: Identifying the strandedness and circular configuration of bacterial chromosomal DNA. (aakash)
-- A1.1: Identifying the bacterial membranous structures containing photosynthetic pigments. (aakash)
-- A3.1: Characterizing photosynthetic oxygen evolution and nitrogen-fixing capability in cyanobacteria. (aakash)
-- A3.2: Inferring chemosynthetic autotrophic nutrition from the oxidation of inorganic compounds. (aakash)
-- A4.1: Defining bacteriophage-mediated gene transfer during bacterial transduction. (aakash)
-- A1.1: Evaluating the structural configuration and number of bacterial chromosomes. (aakash)
-- B1.1: Recognizing eukaryotic membrane-bound nuclear organization in protists. (aakash)
-- B3.2: Identifying an organism exhibiting both plant-like and animal-like nutritional characteristics. (aakash)
-- C1.1: Identifying diagnostic nutritional and cellular characteristics of the kingdom Fungi. (aakash)
-- C2.2: Identifying the dikaryophase stage characterised by two unfused haploid nuclei per cell. (aakash)
-- D3.2: Identifying the acellular infectious agent that consists entirely of protein. (aakash)
-- D3.1: Associating T.O. Diener with the discovery of free infectious RNA viroids. (aakash)
-- C5.2: Identifying the incorrect association between plant diseases and their respective causal pathogens. (aakash)
-- C1.1: Identifying a fungus-like protist possessing a cellulosic rather than chitinous cell wall. (aakash)
-- E3.1: Recognising unique biological characteristics of Archaea within the three-domain classification system. (aakash)
-- B4.1: Recognising a representative genus of slime moulds among diverse microorganisms. (aakash)
-- A5.2: Identifying the incorrect statement regarding Mycoplasma biology and antibiotic susceptibility. (aakash)
-- C5.2: Identifying which pair of fungal organisms belongs specifically to class Basidiomycetes. (aakash)
-- C4.2: Identifying the ascomycete fungal pathogen responsible for ergot disease of rye. (aakash)
-- C1.3: Selecting optimal environmental factors required for saprophytic bread mould development. (aakash)
-- A3.3: Identifying the group of microorganisms utilized commercially in curing tea leaves. (aakash)
-- D1.1: Identifying the obligate parasitic nature and general biological characteristics of viruses. (aakash)
-- D4.2: Identifying the bioindicator role of lichens in monitoring environmental pollution. (aakash)
-- D4.1: Identifying the symbiotic nature of the fungal association with algae in lichens. (aakash)
-- D2.1: Identifying the nature of the viral genome present in influenza virus. (aakash)
-- D4.2: Inferring unpolluted environmental conditions from prolific arboreal lichen growth. (aakash)
-- B4.2: Evaluating plant-like and animal-like traits across vegetative and reproductive slime mould phases. (aakash)
-- D4.2: Assessing a pollution-indicator assertion alongside an unrelated claim on rock weathering. (aakash)
-- C2.2: Evaluating binucleated secondary mycelium formation via somatogamy in Agaricus. (aakash)
-- D4.1: Evaluating assertions concerning partner dominance and algal taxonomic nature in lichens. (aakash)
-- B1.1: Identifying the shared unicellular eukaryotic nature uniting diverse protistan organisms. (aakash)
-- A3.3: Identifying the specific fermenting bacterial group used in industrial jute retting. (aakash)
-- E1.1: Identifying the kingdom uniting cyanobacteria, bacteria, and methanogens in five-kingdom classification. (aakash)
-- E1.2: Identifying the primary criterion utilized as the basis in Whittaker's classification system. (aakash)
-- E1.1: Assigning archaea and nitrogen-fixing organisms to Kingdom Monera under Whittaker's system. (aakash)
-- E2.2: Identifying the biological kingdom displaying the greatest metabolic and nutritional diversity. (aakash)
-- A2.1: Identifying the characteristic habitat of methanogenic archaebacteria in animal shelters. (aakash)
-- A2.2: Identifying marsh gas as the product of anaerobic bacterial decomposition. (aakash)
-- A3.3: Classifying soil nitrogen-fixing organisms under the bacterial group. (aakash)
-- A4.1: Identifying the viral phage vector mediating bacterial transduction during DNA transfer. (aakash)
-- C5.2: Identification of the specific basidiomycete fungus causing black rust of wheat (aakash)
-- C1.3: Identification of mycorrhiza as a symbiotic relationship rather than parasitism (aakash)
-- C1.3: Defining mycorrhiza as a mutualistic relationship between fungi and plant roots (aakash)
-- D2.1: Identification of single-stranded RNA as the genetic material of TMV (aakash)
-- D2.1: Recognition that viral genomes consist of either DNA or RNA (aakash)
-- D1.1: Host-dependent multiplication as evidence of living nature in viruses (aakash)
-- B1.1: Assertion-reason evaluating kingdom placement and ribosome type of unicellular eukaryotes (aakash)
-- A4.1: Assertion-reason on bacterial transformation mechanism and its inhibition by DNase (aakash)
-- A5.2: Assertion-reason on pleomorphism and penicillin insensitivity in wall-less monerans (aakash)
-- A3.3: Assertion-reason on prevalence of autotrophic versus heterotrophic nutrition in bacteria (aakash)
-- B1.3: Assertion-reason on photosynthetic contribution and carbon assimilation of holophytic protists (aakash)
-- C4.1: Assertion-reason on endogenous sexual spores and ascocarp shape in Neurospora (aakash)
-- D4.1: Assertion-reason on nitrogen-fixing cyanobacterial phycobiont in lichens acting as biofertilisers (aakash)
-- A3.1: Assertion-reason on structural adaptations of cyanobacterial heterocysts protecting nitrogenase (pyq_aiims_pyq)
-- D4.2: Assertion-reason on sulfur dioxide sensitivity explaining lichen absence in polluted cities (pyq_aiims_pyq)
-- D3.2: Assertion-reason on prions causing neurodegenerative disease via abnormal protein conformation (pyq_aiims_pyq)
-- C5.1: Identifying the fruiting body produced by the edible mushroom Agaricus. (pyq_aipmt_pyq)
-- C3.1: Classifying the bread mould Rhizopus into its correct fungal class. (pyq_aipmt_pyq)
-- B1.1: Identifying that unicellular eukaryotes are grouped into a single kingdom under Whittaker. (pyq_aipmt_pyq)
-- D2.1: Identifying the genetic material of tobacco mosaic virus as single-stranded RNA. (pyq_aipmt_pyq)
-- B1.2: Identifying the industrial applications of diatomaceous earth in polishing and filtration. (pyq_aipmt_pyq)
-- C5.1: Identifying the fruiting body produced by the edible mushroom Agaricus. (pyq_aipmt_pyq)
-- C3.1: Classifying the bread mould Rhizopus into its correct fungal class. (pyq_aipmt_pyq)
-- B1.1: Identifying that unicellular eukaryotes are grouped into a single kingdom under Whittaker. (pyq_aipmt_pyq)
-- D2.1: Identifying the genetic material of tobacco mosaic virus as single-stranded RNA. (pyq_aipmt_pyq)
-- B1.2: Identifying the industrial applications of diatomaceous earth in polishing and filtration. (pyq_aipmt_pyq)
-- C5.1: Identifying the specific fruiting body produced by the mushroom Agaricus. (pyq_aipmt_pyq)
-- C3.1: Identifying the fungal taxonomic class for the genus Rhizopus. (pyq_aipmt_pyq)
-- B1.1: Determining the number of Whittaker kingdoms containing unicellular eukaryotic organisms. (pyq_aipmt_pyq)
-- D2.1: Identifying the nature of the genetic material in tobacco mosaic virus. (pyq_aipmt_pyq)
-- C5.1: Identifying the specific fruiting body produced by the mushroom Agaricus. (pyq_aipmt_pyq)
-- C3.1: Identifying the fungal taxonomic class for the genus Rhizopus. (pyq_aipmt_pyq)
-- C5.1: Naming the fruiting body produced by the mushroom Agaricus (pyq_aipmt_pyq)
-- C3.1: Identifying the fungal taxonomic class to which Rhizopus belongs (pyq_aipmt_pyq)
-- A3.1: Identifying the physiological function of heterocysts in blue-green algae (pyq_aipmt_pyq)
-- B1.1: Identifying how many Whittaker kingdoms encompass unicellular eukaryotic organisms (pyq_aipmt_pyq)
-- D2.1: Identifying the nature of genetic material present in tobacco mosaic virus (pyq_aipmt_pyq)
-- B1.2: Identifying the industrial applications of diatomaceous earth deposits (pyq_aipmt_pyq)
-- C5.2: Identifying the plant disease caused by the fungus Puccinia graminis (pyq_aipmt_pyq)
-- A5.2: Explaining why Mycoplasma is naturally resistant to cell wall inhibiting antibiotics (pyq_aipmt_pyq)
-- C5.1: Naming the fruiting body produced by the mushroom Agaricus (pyq_aipmt_pyq)
-- C3.1: Identifying the fungal taxonomic class to which Rhizopus belongs (pyq_aipmt_pyq)
-- A3.1: Identifying the physiological function of heterocysts in blue-green algae (pyq_aipmt_pyq)
-- B1.1: Identifying how many Whittaker kingdoms encompass unicellular eukaryotic organisms (pyq_aipmt_pyq)
-- D2.1: Identifying the nature of genetic material present in tobacco mosaic virus (pyq_aipmt_pyq)
-- B1.2: Identifying the industrial applications of diatomaceous earth deposits (pyq_aipmt_pyq)
-- C5.2: Identifying the plant disease caused by the fungus Puccinia graminis (pyq_aipmt_pyq)
-- A5.2: Explaining why Mycoplasma is naturally resistant to cell wall inhibiting antibiotics (pyq_aipmt_pyq)
-- B3.2: Assertion-reason evaluating dual photosynthetic and heterotrophic nutritional modes in euglenoids. (pyq_aiims_pyq)
-- E1.1: Assertion-reason justifying the transition from early classification systems to Whittaker's five kingdoms. (pyq_aiims_pyq)
-- C4.2: Assertion-reason on experimental attributes that make a sac fungus ideal for genetic research. (pyq_aiims_pyq)
-- D1.1: Assertion-reason explaining why viral replication and metabolism depend entirely on host cell apparatus. (pyq_aiims_pyq)
-- C5.1: Assertion-reason assessing somatic cell fusion and the absence of specialized gametangia in club fungi. (pyq_aiims_pyq)
-- A3.2: Assertion-reason assessing energy generation and mineral recycling by autotrophic nitrifying bacteria in soil. (pyq_aiims_pyq)
-- B2.1: Assertion-reason relating the armoured terminology of dinoflagellates to their rigid outer wall plates. (pyq_aiims_pyq)
-- D1.2: Assertion-reason connecting the historical crystallisation of viruses to their uniform repeating protein architecture. (pyq_aiims_pyq)
-- C4.1: Assertion-reason contrasting internal sexual spore formation with external asexual spore production in ascomycetes. (pyq_aiims_pyq)
-- C2.2: Assertion-reason explaining the prolonged binucleate phase occurring between cytoplasmic and nuclear fusions. (pyq_aiims_pyq)
-- B1.3: Assertion-reason explaining the major photosynthetic role of diatoms in marine ecological productivity. (pyq_aiims_pyq)
-- B3.1: Assertion-reason explaining the physical flexibility of euglenoid cells through their submembrane protein sheath. (pyq_aiims_pyq)
-- D4.1: Assertion-reason on obligate mutualistic interdependence between algal and fungal symbiotic partners in lichens. (pyq_aiims_pyq)
-- B1.1: Multiple-choice question on kingdom allocation of single-celled eukaryotes in five-kingdom taxonomy. (pyq_aipmt_pyq)
-- D2.1: Multiple-choice question identifying the nucleic acid strand composition of tobacco mosaic virus. (pyq_aipmt_pyq)
-- B1.2: Multiple-choice question identifying industrial filtration and polishing uses of accumulated diatomaceous sediment. (pyq_aipmt_pyq)
-- C5.2: Multiple-choice question matching a basidiomycete rust pathogen to its specific agricultural crop disease. (pyq_aipmt_pyq)
-- A5.2: Multiple-choice question identifying why cell-wall-deficient mycoplasmas are unaffected by wall-targeting beta-lactams. (pyq_aipmt_pyq)
-- A5.1: Evaluation of distinguishing biological characteristics and wall-less nature of Mycoplasma. (pyq_neet_pyq)
-- B1.2: Identification of the chemical component forming persistent diatomaceous earth deposits. (pyq_neet_pyq)
-- A3.1: Identification of the specialized nitrogen-fixing function of cyanobacterial heterocysts. (pyq_neet_pyq)
-- B2.2: Identification of the dinoflagellate responsible for toxic blooms causing fish mortality. (pyq_neet_pyq)
-- D4.2: Recognition of lichens as biological indicators of sulfur dioxide air pollution. (pyq_neet_pyq)
-- B5.3: Identification of a ciliated protozoan based on cilia and a gullet structure. (pyq_neet_pyq)
-- B5.2: Identification of the flagellated protozoan parasite causing African sleeping sickness. (pyq_neet_pyq)
-- C5.3: Explanation of why Deuteromycetes are designated as imperfect fungi. (pyq_neet_pyq)
-- B3.2: Explanation of mixotrophic nutrition in Euglena across light and dark conditions. (pyq_neet_pyq)
-- A3.3: Bacterial pathogen responsible for causing citrus canker disease in plants. (pyq_curated_anchors)
-- C3.1: Taxonomic class assignment of black bread mould Rhizopus. (pyq_curated_anchors)
-- A2.1: Identifying the taxonomic group and primary habitat of methanogenic archaebacteria. (pyq_neet_pyq)
-- A5.1: Evaluating biological statements to identify incorrect characteristics of Mycoplasma. (pyq_neet_pyq)
-- B1.2: Identifying the structural chemical component forming indestructible diatomaceous earth deposits. (pyq_neet_pyq)
-- A3.1: Identifying the specialized nitrogen-fixing role of cyanobacterial heterocysts. (pyq_neet_pyq)
-- C1.1: Identifying the characteristic chemical components making up fungal cell walls. (pyq_neet_pyq)
-- B2.2: Identifying the dinoflagellate organism responsible for toxic marine red tides. (pyq_neet_pyq)
-- D3.1: Recognizing that viroids consist of infectious naked RNA lacking protein coats. (pyq_neet_pyq)
-- D4.2: Identifying lichens as biological indicators of atmospheric sulfur dioxide pollution. (pyq_neet_pyq)
-- B5.3: Identifying a ciliated protozoan characterized by coordinated cilia and a gullet. (pyq_neet_pyq)
-- B1.1: Identifying the kingdom encompassing chrysophytes, dinoflagellates, euglenoids, and slime moulds. (pyq_neet_pyq)
-- D2.1: Identifying the typical nucleic acid genome found within bacterial viruses. (pyq_neet_pyq)
-- B5.2: Identifying the flagellated protozoan parasite causing human sleeping sickness. (pyq_neet_pyq)
-- C5.3: Explaining why Deuteromycetes are classified as imperfect fungi lacking sexual stages. (pyq_neet_pyq)
-- A2.3: Identifying peptidoglycan as the primary cell wall constituent of eubacteria. (pyq_neet_pyq)
-- B3.2: Explaining the mixotrophic nutritional behavior of Euglena in light and dark. (pyq_neet_pyq)
-- A2.1: Identifying the taxonomic classification and natural habitat of methanogens (pyq_neet_pyq)
-- A5.1: Identifying an incorrect statement regarding the structural characteristics of Mycoplasma (pyq_neet_pyq)
-- B1.2: Identifying the mineral substance composing diatomaceous earth cell wall deposits (pyq_neet_pyq)
-- A3.1: Identifying the physiological function of specialized heterocyst cells in cyanobacteria (pyq_neet_pyq)
-- C1.1: Identifying the chemical constituents forming the fungal cell wall (pyq_neet_pyq)
-- B2.2: Identifying the dinoflagellate organism causing toxic blooms and fish mortality (pyq_neet_pyq)
-- D3.1: Selecting the true statement describing the structural nature of viroids (pyq_neet_pyq)
-- D4.2: Recognizing biological indicators sensitive to sulfur dioxide air pollution (pyq_neet_pyq)
-- C5.3: Explaining why Deuteromycetes are designated as imperfect fungi lacking sexual reproduction. (pyq_curated_anchors)
-- D2.1: Identifying the rule governing nucleic acid composition in viral genomes. (pyq_curated_anchors)
-- D4.2: Explaining the sensitivity of lichens as bio-indicators of atmospheric pollution. (pyq_curated_anchors)
-- E2.2: Identifying the kingdom containing all prokaryotic organisms in the five-kingdom system. (pyq_curated_anchors)
-- E2.1: Identifying the kingdom grouping unicellular eukaryotic organisms from disparate previous classifications. (pyq_curated_anchors)
-- E1.1: Identifying the unifying morphological feature placing fungi within plants in two-kingdom classification. (pyq_curated_anchors)
-- C1.1: Characterizing the absorptive heterotrophic mode of nutrition diagnostic of Kingdom Fungi. (pyq_curated_anchors)
-- E2.2: Identifying the kingdom where cellular loose-tissue body organization is first encountered. (pyq_curated_anchors)
+- B2.1: Identifying an incorrect statement concerning dinoflagellate habitat and general characteristics. (aakash)
+- C1.1: Identifying the incorrect statement regarding the composition of fungal cell walls. (aakash)
+- C1.2: Evaluating statements on fungal unicellularity, multicellularity and parasitic lifestyle. (aakash)
+- C1.2: Identifying the correct statement concerning fungal mycelial structure and class characteristics. (aakash)
+- C3.2: Identifying an incorrect general statement regarding fungal reproduction and zoospores. (aakash)
+- C5.1: Identifying the fungal class exhibiting somatogamous plasmogamy without sex organs. (aakash)
+- C2.1: Completing statements on the division type and spore ploidy in fruiting bodies. (aakash)
+- C5.2: Identifying the organism in which vegetative reproduction by fragmentation is common. (aakash)
+- C2.4: Detecting an incorrect pairing of a fungal genus with its taxonomic class. (aakash)
+- C3.1: Identifying the fungal class characterized by coenocytic mycelium. (aakash)
+- C4.3: Identifying the fungal group commonly known as sac fungi. (aakash)
+- C5.2: Selecting the correct taxonomic match among fungal common names and disease types. (aakash)
+- D2.1: Identifying the incorrect statement regarding viral genetic material and metabolism. (aakash)
+- D2.2: Identifying viruses as organisms possessing a capsid composed of capsomeres. (aakash)
+- D2.1: Evaluating matches between specific virus examples and their genetic material types. (aakash)
+- D1.3: Identifying correct statements regarding viral diseases compared to viroid characteristics. (aakash)
+- D4.1: Identifying the symbiotic partners that constitute a lichen. (aakash)
+- D4.2: Identifying lichens as pollution indicators among statements regarding partner nutrition. (aakash)
+- A1.1: Recognising the occurrence of prokaryotic genetic material, ribosomes, and chromatophores. (aakash)
+- E1.4: Evaluating statements on Aristotle's early classification criteria and Linnaeus's plant grouping. (aakash)
+- E1.1: Recalling the historical placement of bacteria within kingdom Plantae under Linnaeus. (aakash)
+- E1.4: Identifying Aristotle as the earliest thinker to attempt scientific biological classification. (aakash)
+- E1.4: Recalling the specific designation for animals lacking red blood cells in Aristotle's system. (aakash)
+- E5.1: Diagnosing kingdom Animalia from multicellularity, eukaryotic organization, heterotrophy, and absent walls. (aakash)
+- B1.1: Selecting the correct statement affirming the primarily aquatic nature of kingdom Protista. (aakash)
+- D2.1: Identifying viral types and their nucleic acid types from visual representations. (aakash)
+- A1.2: Distinguishing bacterial motility appendages from surface attachment structures like pili and fimbriae. (aakash)
+- B1.4: Assigning major protistan groups to kingdom Protista under Whittaker's classification. (aakash)
+- D3.1: Evaluating characteristic properties of viroids including RNA molecular weight and structure. (aakash)
+- B1.2: Identifying chrysophytes based on their distinctive overlapping shell-like cell walls. (aakash)
+- E5.2: Identifying the incorrect statement regarding nuclear membrane, cell wall, and nutrition across kingdoms. (aakash)
+- A2.2: Identifying methanogenic archaebacteria present within the digestive tracts of ruminant animals. (aakash)
+- D2.2: Identifying Tobacco mosaic virus based on its helical RNA and capsomere structure. (aakash)
+- A6.3: Identifying chromatophores as internal pigment-bearing membranous structures in photosynthetic cyanobacteria. (aakash)
+- E5.2: Assessing correct kingdom placement of diverse organisms including yeast, cyanobacteria, and protozoans. (aakash)
+- E2.1: Identifying the placement of unicellular green algae in Protista under five-kingdom classification. (aakash)
+- A1.1: Identifying a prokaryotic bacterium from a list of unicellular eukaryotic organisms. (aakash)
+- B1.1: Identifying Protista as the kingdom comprising all single-celled eukaryotic organisms. (aakash)
+- D2.2: Identifying the outer protein coat of a virus as a capsid. (aakash)
+- A2.1: Associating hyperthermophilic and acidophilic adaptations with eubacteria and archaea. (aakash)
+- B4.1: Identifying pseudoplasmodium as the chemotactic aggregation structure in cellular slime moulds (aakash)
+- B2.2: Distinguishing the causative organisms of red sea and red tide blooms (aakash)
+- B4.3: Evaluating statements on developmental stages and sexual reproduction in acellular slime moulds (aakash)
+- C1.3: Identifying an incorrectly matched fungal genus regarding obligate parasitism versus facultative habit (aakash)
+- C1.1: Distinguishing fungi from bacteria based on eukaryotic versus prokaryotic flagellar structure (aakash)
+- C4.1: Identifying cleistothecium as the specific ascocarp fruiting body of Aspergillus (aakash)
+- C1.2: Identifying dolipore septum as a specialized hyphal septation feature of Basidiomycetes (aakash)
+- C4.3: Evaluating mycelial, sexual and spore character combinations across major fungal groups (aakash)
+- C5.2: Distinguishing edible mushroom basidiocarps from edible ascomycete fruiting bodies (aakash)
+- C1.4: Evaluating statements on mycorrhizal abundance, Hartig net and endomycorrhizal fungal classification (aakash)
+- C5.2: Identifying the basidiomycete fungus causing black rust of wheat (aakash)
+- D2.1: Identifying single-stranded RNA as the genetic material of tobacco mosaic virus (aakash)
+- D2.5: Recognising that viruses contain either DNA or RNA and lack cellular machinery (aakash)
+- D1.4: Identifying viruses as lacking autonomous metabolic enzyme systems (aakash)
+- D1.1: Inferring living characteristics of viruses from their replication inside host cells (aakash)
+- B1.1: Identifying unicellular protistan nature as the common feature among diverse protozoans and dinoflagellates (aakash)
+- E1.2: Identifying mode of nutrition as the primary basis of five-kingdom classification (aakash)
+- A1.3: Identifying kingdom Monera as exhibiting the greatest nutritional and metabolic diversity (aakash)
+- A2.1: Identifying cattle yards as the characteristic habitat where methanogens are most abundant (aakash)
+- A3.8: Recognizing that soil atmospheric nitrogen fixation is exclusively carried out by bacteria (aakash)
+- D3.2: Identifying prions as the infectious agent composed of protein. (aakash)
+- D3.1: Identifying the discovery of free infectious RNA by T.O. Diener. (aakash)
+- C6.3: Identifying the incorrect disease and pathogen pairing involving potato late blight. (aakash)
+- C1.1: Identifying an oomycete with a cellulose-containing cell wall. (aakash)
+- B4.3: Identifying Physarum as a member of slime moulds. (aakash)
+- A5.2: Detecting the false statement regarding Mycoplasma sensitivity to penicillin. (aakash)
+- C5.2: Identifying a taxonomic pair belonging exclusively to Basidiomycetes. (aakash)
+- E2.3: Taxonomic grouping of blue-green algae within prokaryotic cellular classification. (aakash)
+- A1.1: Structural form and topology of genomic DNA characteristic of bacterial cells. (aakash)
+- A1.1: Strandedness and molecular geometry of the bacterial model Escherichia coli chromosome. (aakash)
+- A6.3: Intracellular membranous structures housing light-capturing pigments in photosynthetic eubacteria. (aakash)
+- A3.1: Photosynthetic oxygen evolution paired with nitrogenase-mediated nitrogen fixation in cyanobacteria. (aakash)
+- A4.1: Defining viral-mediated transfer of genetic material between bacterial cells. (aakash)
+- B1.1: Eukaryotic nuclear organization and membrane-bound genetic material in protistan cells. (aakash)
+- B3.2: Recognising Euglena as an organism exhibiting both botanical and zoological characteristics. (aakash)
+- C2.2: Recognising the dikaryotic phase characterised by paired haploid unfused nuclei in fungi. (aakash)
+- D2.5: Evaluating fundamental statements about viral structure, metabolism, and obligate parasitism. (aakash)
+- D4.2: Identifying the role of lichens as bioindicators of environmental pollution. (aakash)
+- D4.1: Identifying the symbiotic nature of the fungal relationship in lichens. (aakash)
+- D2.1: Identifying RNA as the genetic material of the influenza virus. (aakash)
+- D4.2: Inferring absence of air pollution from the abundant growth of lichens. (aakash)
+- D4.2: Evaluating an assertion on sulfur dioxide pollution sensitivity against rock weathering. (aakash)
+- C2.2: Evaluating secondary mycelium binucleation and its origin by somatogamy in Agaricus. (aakash)
+- D4.4: Evaluating claims about partner dominance and eukaryotic restrictions in lichens. (aakash)
+- B1.1: Evaluating claims about kingdom classification and ribosome type of unicellular eukaryotes (aakash)
+- A5.2: Evaluating pleomorphism and penicillin insensitivity in wall-less prokaryotes (aakash)
+- A1.3: Evaluating nutritional proportions and presence of heterotrophy in bacteria (aakash)
+- C4.1: Evaluating endogenous sexual spore origin and fruiting body shape in Neurospora (aakash)
+- D4.3: Evaluating soil nitrogen enrichment by lichens containing cyanobacterial photobionts (aakash)
+- A3.1: Explaining oxygen protection of nitrogenase in specialized cyanobacterial heterocysts (pyq_aiims_pyq)
+- D4.2: Explaining lichen sensitivity to urban sulfur dioxide pollution by chlorophyll destruction (pyq_aiims_pyq)
+- D3.2: Explaining prion neurodegenerative pathogenesis by abnormal protein conformation without nucleic acids (pyq_aiims_pyq)
+- C5.1: Naming the fruiting body structure produced by the mushroom fungus Agaricus. (pyq_aipmt_pyq)
+- C2.4: Assigning the bread mould genus Rhizopus to its proper fungal taxonomic class. (pyq_aipmt_pyq)
+- B1.1: Identifying the kingdom containing all unicellular eukaryotes in Whittaker's five-kingdom classification. (pyq_aipmt_pyq)
+- D2.1: Specifying the nature of the nucleic acid genome in tobacco mosaic virus. (pyq_aipmt_pyq)
+- C5.1: Naming the fruiting body structure produced by the mushroom fungus Agaricus. (pyq_aipmt_pyq)
+- C2.4: Assigning the bread mould genus Rhizopus to its proper fungal taxonomic class. (pyq_aipmt_pyq)
+- B3.2: Assertion-reason on mixotrophic nutrition and light-dependent nutritional switching in Euglena (pyq_aiims_pyq)
+- E1.1: Assertion-reason on the advantages of Whittaker's five-kingdom classification over the two-kingdom system (pyq_aiims_pyq)
+- C4.2: Assertion-reason explaining why Neurospora crassa is utilized as a genetic model organism (pyq_aiims_pyq)
+- D1.4: Assertion-reason on viral dependence resulting from the absence of autonomous metabolic machinery (pyq_aiims_pyq)
+- C5.1: Assertion-reason on the absence of sex organs and somatogamous plasmogamy in basidiomycetes (pyq_aiims_pyq)
+- A3.2: Assertion-reason connecting chemosynthetic bacterial nitrification and nutrient recycling to soil fertility (pyq_aiims_pyq)
+- B2.1: Assertion-reason on dinoflagellate cellulose thecal plates conferring an armoured appearance (pyq_aiims_pyq)
+- D1.2: Assertion-reason linking viral crystallization to ordered repetitive capsomere subunit structure (pyq_aiims_pyq)
+- C4.1: Assertion-reason distinguishing endogenous ascospores produced in asci from exogenous conidia on conidiophores (pyq_aiims_pyq)
+- C2.2: Assertion-reason evaluating delayed karyogamy and the intervening dikaryotic condition in higher fungi (pyq_aiims_pyq)
+- B1.3: Assertion-reason on diatoms serving as the primary photosynthetic producers of oceanic biomass (pyq_aiims_pyq)
+- B3.1: Assertion-reason linking euglenoid body flexibility to the underlying proteinaceous pellicle layer (pyq_aiims_pyq)
+- D4.3: Assertion-reason on obligate symbiotic unity and mutual interdependence between lichen partners (pyq_aiims_pyq)
+- B1.1: Multiple-choice question on the number of kingdoms containing unicellular eukaryotes under Whittaker (pyq_aipmt_pyq)
+- D2.1: Multiple-choice question identifying the single-stranded RNA genetic material of tobacco mosaic virus (pyq_aipmt_pyq)
+- C5.1: Naming the spore-bearing fruiting structure formed by the edible mushroom Agaricus. (pyq_aipmt_pyq)
+- C2.4: Assigning the bread mould genus Rhizopus to its proper fungal taxonomic class. (pyq_aipmt_pyq)
+- B1.1: Determining the number of kingdoms housing single-celled eukaryotes in Whittaker's scheme. (pyq_aipmt_pyq)
+- D2.1: Identifying the ribonucleic acid genome nature of tobacco mosaic virus. (pyq_aipmt_pyq)
+- B1.2: Recalling commercial filtration and polishing applications of accumulated diatom siliceous deposits. (pyq_aipmt_pyq)
+- A5.2: Explaining penicillin insensitivity in Mycoplasma resulting from lack of cell walls. (pyq_aipmt_pyq)
+- C5.1: Naming the spore-bearing fruiting structure formed by the edible mushroom Agaricus. (pyq_aipmt_pyq)
+- C2.4: Assigning the bread mould genus Rhizopus to its proper fungal taxonomic class. (pyq_aipmt_pyq)
+- B1.1: Determining the number of kingdoms housing single-celled eukaryotes in Whittaker's scheme. (pyq_aipmt_pyq)
+- D2.1: Identifying the ribonucleic acid genome nature of tobacco mosaic virus. (pyq_aipmt_pyq)
+- B1.2: Recalling commercial filtration and polishing applications of accumulated diatom siliceous deposits. (pyq_aipmt_pyq)
+- A5.2: Explaining penicillin insensitivity in Mycoplasma resulting from lack of cell walls. (pyq_aipmt_pyq)
+- D4.2: Identifying lichens as sensitive biological bioindicators of environmental air pollution. (pyq_neet_pyq)
+- B1.4: Assigning various unicellular eukaryotic organism groups to kingdom Protista. (pyq_neet_pyq)
+- B5.2: Identifying the pathogenic flagellated protozoan that causes African sleeping sickness. (pyq_neet_pyq)
+- C5.3: Explaining why fungi imperfecti are classified separately due to missing sexual stages. (pyq_neet_pyq)
+- A1.4: Identifying peptidoglycan as the primary structural component of eubacterial walls. (pyq_neet_pyq)
+- C5.2: Associating basidiomycete fungal genera with their respective plant disease types. (pyq_curated_anchors)
+- C5.3: Explaining why Deuteromycetes are designated as imperfect fungi based on reproduction. (pyq_curated_anchors)
+- D2.5: Identifying the nucleic acid composition and exclusivity rule in viral genomes. (pyq_curated_anchors)
+- D4.2: Explaining the mechanism behind lichens functioning as bio-indicators of air pollution. (pyq_curated_anchors)
+- E2.3: Assigning all prokaryotic life forms to Kingdom Monera in Whittaker's system. (pyq_curated_anchors)
+- E2.1: Identifying Kingdom Protista as the grouping for diverse unicellular eukaryotes. (pyq_curated_anchors)
+- E1.1: Explaining why fungi were historically placed under Plantae in two-kingdom classification. (pyq_curated_anchors)
+- C1.1: Characterizing the absorptive heterotrophic mode of nutrition in Kingdom Fungi. (pyq_curated_anchors)
+- E2.2: Identifying the kingdom characterized by the absence of a nuclear membrane. (pyq_curated_anchors)
+- E2.2: Identifying the kingdom where tissue-level body organization first appears in classification. (pyq_curated_anchors)
+- C5.1: Identifying the specific type of fruiting body produced by the genus Agaricus. (pyq_aipmt_pyq)
+- C2.4: Assigning the bread mould genus Rhizopus to its correct fungal taxonomic class. (pyq_aipmt_pyq)
+- B1.1: Determining the number of Whittaker kingdoms designated for single-celled eukaryotic life. (pyq_aipmt_pyq)
+- D2.1: Specifying the type of nucleic acid genome found in tobacco mosaic virus. (pyq_aipmt_pyq)
+- C5.1: Identifying the specific type of fruiting body produced by the genus Agaricus. (pyq_aipmt_pyq)
+- C2.4: Assigning the bread mould genus Rhizopus to its correct fungal taxonomic class. (pyq_aipmt_pyq)
+- B1.1: Determining the number of Whittaker kingdoms designated for single-celled eukaryotic life. (pyq_aipmt_pyq)
+- D2.1: Specifying the type of nucleic acid genome found in tobacco mosaic virus. (pyq_aipmt_pyq)
+- A3.12: Identifying the bacterial causal agent of citrus canker plant disease. (pyq_curated_anchors)
+- B5.2: Identifying sporozoans by their diagnostic infectious spore-like life cycle stage. (pyq_curated_anchors)
+- C2.4: Assigning the black bread mould Rhizopus to its fungal taxonomic class. (pyq_curated_anchors)
+- A2.1: Identifying the taxonomic group and characteristic habitats of methanogenic archaea. (pyq_neet_pyq)
+- A5.1: Identifying the incorrect statement regarding structural and physiological traits of Mycoplasma. (pyq_neet_pyq)
+- B1.2: Recalling the chemical constituent of diatom walls forming diatomaceous earth deposits. (pyq_neet_pyq)
+- A3.1: Identifying the specialized biological function of cyanobacterial heterocysts in nitrogen fixation. (pyq_neet_pyq)
+- C1.1: Identifying the primary chemical constituents of the fungal cell wall. (pyq_neet_pyq)
+- B2.2: Identifying the dinoflagellate organism responsible for toxic red tides and fish mortality. (pyq_neet_pyq)
+- D3.1: Identifying the structural characteristics and genetic material of viroids lacking protein coats. (pyq_neet_pyq)
+- D4.2: Identifying lichens as bioindicators of atmospheric sulfur dioxide pollution. (pyq_neet_pyq)
+- B5.3: Identifying a ciliated protozoan characterized by numerous cilia and an external gullet. (pyq_neet_pyq)
+- B1.4: Assigning major unicellular eukaryotic groups to Kingdom Protista under Whittaker's system. (pyq_neet_pyq)
+- B5.2: Identifying the flagellated parasitic protozoan responsible for African sleeping sickness. (pyq_neet_pyq)
+- C5.3: Explaining the rationale for designating Deuteromycetes as imperfect fungi lacking sexual stages. (pyq_neet_pyq)
+- A1.4: Identifying peptidoglycan as the characteristic cell wall component of eubacteria. (pyq_neet_pyq)
+- B3.2: Defining mixotrophic nutrition in Euglena based on light-dependent and dark feeding modes. (pyq_neet_pyq)
+- D4.2: Recognising composite symbiotic organisms serving as bioindicators of atmospheric contamination. (pyq_neet_pyq)
