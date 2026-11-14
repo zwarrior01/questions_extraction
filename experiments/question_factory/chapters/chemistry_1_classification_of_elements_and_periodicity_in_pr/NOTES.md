@@ -38,3 +38,5 @@ Scope: set 1 for `chemistry_1_classification_of_elements_and_periodicity_in_pr`,
 - The first level-check run reported B1.1 as containing duplicate options because its bonded and non-bonded distances differed only by lowercase `d` and uppercase `D`. Replaced them with distinct symbols `b` and `n` in the stem, options and solutions; the checker then passed. No checker was changed or bypassed.
 - The supplied book extracts retain legacy statements about the seventh period being incomplete, the number of known elements, and element 117 being undiscovered. The questions avoid these outdated claims and use hypothetical Z = 123 and Z = 126 for temporary naming; no claim about their discovery status is made.
 - No unresolved scientific ambiguity is known in the authored items. The factory’s rule checks and this writing-session review do not replace the independent blind solve, which is intentionally left to the program’s later workflow.
+
+- Blind-solve review: retained D2.2 and recorded a dispute; F is more electronegative and has a greater (less negative) signed electron gain enthalpy than Cl. D2 passed 3/3 and finalization passed 51/51.
