@@ -667,7 +667,7 @@ def decide(ch, st):
     if fresh:
         return "blind", [tg(b) for b in fresh]
     disputed = st.setdefault("disputed", {})
-    dis = [b for b in bank if not b["blind"].get("agrees") and tg(b) not in disputed]
+    dis = [b for b in bank if not b["blind"].get("agrees") and tg(b) not in disputed and tg(b) not in st.get("resolved", {})]
     if dis:
         return "fix-blind", dis
     if not ch.export_current():
@@ -717,7 +717,7 @@ def escalated_elsewhere(kind):
     p = os.path.join(RUNS, "escalations.log")
     if not os.path.exists(p):
         return False
-    return len({l.split("] ", 1)[1].split(" ")[0] for l in open(p) if f" {kind}: " in l}) >= 2
+    return len({l.split("] ", 1)[1].split(" ")[0] for l in open(p) if f" {kind}: " in l and l.startswith("[")}) >= 2
 
 
 def set_of(tag):
@@ -800,6 +800,7 @@ def run(slug, max_rounds=3, sets=None):
                                f"(`chapters/{slug}/auto/BENCHMARK.md`): read it and write this set so these tells do not recur.\n"
                                + "\n".join(l for l in open(f"{ch.auto}/BENCHMARK.md").read().splitlines()
                                            if l.startswith("- ") and ("realism" in l or "(" in l))[:40 * 120] + "\n")
+                st.setdefault("set_writer", {})[str(k)] = list(ESCALATE["more"] if "more" in ESC else ROLES["more"])
                 codex(MORE.format(slug=slug, k=k, prev=k - 1, again=again) + lessons, wt, f"more-s{k}", logdir, hours=8)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
@@ -881,7 +882,9 @@ def run(slug, max_rounds=3, sets=None):
                 bys = realism_by_set(b)
                 if len(bys) > 1:
                     res += " | by set: " + ", ".join(f"set {k} {v:.2f}" for k, v in sorted(bys.items()))
-                    worse = [k for k, v in bys.items() if k > 1 and v < bys.get(1, 0) - 0.3]
+                    # only a set the cheaper model wrote counts (sets written before the model split do not)
+                    worse = [k for k, v in bys.items() if k > 1 and v < bys.get(1, 0) - 0.3
+                             and st.get("set_writer", {}).get(str(k)) == list(ROLES["more"]) != list(ESCALATE["more"])]
                     if worse:
                         escalate(st, "more", f"set {worse[0]} realism {bys[worse[0]]:.2f} against set 1 {bys[1]:.2f}")
             elif step == "extend":
@@ -927,6 +930,12 @@ def run(slug, max_rounds=3, sets=None):
                 if left and len(left) == len(info):
                     raise Stop("Gemini returned no verdicts (see gemini.jsonl in the log folder)")
             else:
+                # a question Codex kept against the blind solver (or an earlier review) that Gemini's review of the same,
+                # unchanged question passes is settled: two of three solvers agree with the key
+                ok = {tg(r) for r in ch.verified().values() if (r.get("verdict") or "").strip().lower() == "ok"}
+                for v in [v for v in st["disputed"] if v in ok]:
+                    st.setdefault("resolved", {})[v] = "Gemini's review passed the key Codex kept: " + st["disputed"].pop(v)
+                    log(f"dispute {v} resolved: Gemini's review agrees with the key")
                 status = "needs decision" if st["disputed"] else "ready"
                 break
             st["steps"].append({"time": now(), "step": step, "result": res})
@@ -966,6 +975,8 @@ def report(ch, br, st, status, why):
          f"- new figure tools waiting for Claude's review and promotion: {', '.join(lab) if lab else 'none'}",
          f"- allowances at the start: {st.get('usage_start', '?')}",
          f"- allowances now: {st.get('usage_end', '?')}", ""]
+    if st.get("resolved"):
+        L += ["## Disputes settled", ""] + [f"- **{v}**: {why}" for v, why in st["resolved"].items()] + [""]
     if st.get("disputed"):
         L += ["## Disputed (Codex left these unchanged; Claude and the owner decide)", ""]
         for v, reason in st["disputed"].items():
