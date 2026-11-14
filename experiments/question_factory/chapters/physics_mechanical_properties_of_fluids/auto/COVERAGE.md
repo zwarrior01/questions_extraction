@@ -1,6 +1,6 @@
 # Coverage of real exam questions
 
-363 reference questions; 343 classified: 156 exact, 171 partial, 16 not covered by any variant.
+363 reference questions; 363 classified: 165 exact, 176 partial, 22 not covered by any variant.
 
 ## Per variant (references served: exact / partial)
 
@@ -12,16 +12,16 @@
 | A1.4 | Scalars and vectors | 1 | 1 |
 | A1.5 | Dimensions of fluid quantities | 0 | 2 |
 | A1.6 | Pressure-time and viscosity dimensions | 1 | 0 |
-| A2.1 | Absolute versus gauge | 0 | 3 |
-| A2.2 | Net window force | 0 | 1 |
+| A2.1 | Absolute versus gauge | 0 | 5 |
+| A2.2 | Net window force | 0 | 2 |
 | A2.3 | Layered liquid head | 0 | 0 |
 | A2.4 | Hydrostatic paradox | 3 | 0 |
-| A2.5 | Mercury column bottom force | 0 | 0 |
+| A2.5 | Mercury column bottom force | 1 | 0 |
 | A3.1 | Barometer liquid choice | 2 | 3 |
 | A3.2 | Equal interface manometer | 1 | 2 |
-| A3.3 | Changed U-tube levels | 0 | 2 |
+| A3.3 | Changed U-tube levels | 1 | 2 |
 | A3.4 | Atmospheric density model | 0 | 0 |
-| A3.5 | Isothermal rising bubble | 2 | 0 |
+| A3.5 | Isothermal rising bubble | 3 | 0 |
 | A4.1 | Equal-mass liquid mixture | 1 | 0 |
 | A4.2 | Mixture composition | 0 | 1 |
 | A5.1 | Apparent weight and partial immersion | 5 | 0 |
@@ -56,9 +56,9 @@
 | A9.2 | Rotating liquid surface | 1 | 0 |
 | A9.3 | Rotating U-tube level difference | 1 | 0 |
 | A9.4 | Self-gravitating fluid sphere | 2 | 0 |
-| A10.1 | Energy released in level equalization | 2 | 0 |
+| A10.1 | Energy released in level equalization | 5 | 0 |
 | A11.1 | Floating-cylinder oscillations | 2 | 0 |
-| B1.1 | Piston force ratio | 3 | 1 |
+| B1.1 | Piston force ratio | 5 | 2 |
 | B1.2 | Displacement and work | 0 | 0 |
 | B1.3 | Pistons at different heights | 0 | 0 |
 | B1.4 | Hydraulic lift principle | 1 | 0 |
@@ -76,7 +76,7 @@
 | C1.1 | Open tank efflux | 4 | 5 |
 | C1.2 | Pressurised tank | 2 | 2 |
 | C1.3 | Cylindrical tank emptying time | 2 | 1 |
-| C1.4 | Energy available during efflux | 0 | 0 |
+| C1.4 | Energy available during efflux | 0 | 1 |
 | C2.1 | Jet horizontal range | 2 | 4 |
 | C2.2 | Complementary hole depths | 3 | 0 |
 | C2.3 | Jet reaction | 2 | 2 |
@@ -111,7 +111,7 @@
 | F1.2 | Single versus double interfaces | 0 | 9 |
 | F1.3 | Bubble at a submerged tube | 2 | 2 |
 | F1.4 | Soap bubbles coalescing in vacuum | 3 | 0 |
-| F2.1 | Coalescence energy | 4 | 7 |
+| F2.1 | Coalescence energy | 5 | 7 |
 | F2.2 | Atomisation work | 7 | 1 |
 | F3.1 | Tube radius and rise | 1 | 18 |
 | F3.2 | Compressed gas over reservoir | 0 | 0 |
@@ -137,6 +137,12 @@
 - Formula for radius of curvature of the common interface of contacting bubbles (pyq_jee_main_pyq)
 - Equivalent soap bubble radius for excess pressure of concentric bubbles (pyq_jee_main_pyq)
 - Time-dependent excess pressure graph for a steadily blown soap bubble (pyq_jee_main_pyq)
+- Fractional volume compression of water at depth using bulk modulus (pyq_jee_main_pyq)
+- Fragmented answer key or corrupted OCR text fragment (pyq_jee_main_pyq)
+- Ocean depth calculation from elastic volumetric strain and bulk modulus (pyq_jee_main_pyq)
+- Volume contraction of a metal cube from bulk modulus and pressure (pyq_jee_main_pyq)
+- Elastic bulk compression of seawater at trench depth (pyq_jee_main_pyq)
+- Thermal equilibrium calorimetry problem finding remaining mass of unmelted ice (pyq_jee_main_pyq)
 
 ## Partial fits (what the variant does not ask)
 
@@ -311,3 +317,8 @@
 - F3.1: Behavior of liquid in an insufficient-length capillary tube (pyq_neet_pyq)
 - E3.1: Primary factor determining solid surface wettability by a liquid (pyq_neet_pyq)
 - D2.2: Terminal velocity scaling with sphere radius in a viscous medium (pyq_neet_pyq)
+- A2.2: Net hydrostatic force on a partitioned vessel window at depth (pyq_jee_main_pyq)
+- B1.1: Pressure or force transmission in a hydraulic lift piston (pyq_jee_main_pyq)
+- A2.1: Change in submarine absolute hydrostatic pressure when depth is doubled (pyq_jee_main_pyq)
+- C1.4: Kinetic energy or work during liquid outflow from an orifice (pyq_jee_main_pyq)
+- A2.1: Bottom absolute pressure change after draining a fraction of liquid depth (pyq_jee_main_pyq)

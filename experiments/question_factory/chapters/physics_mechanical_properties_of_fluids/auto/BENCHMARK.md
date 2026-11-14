@@ -2,9 +2,9 @@
 
 161 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.06; 1: 6, 2: 19, 3: 98, 4: 35, 5: 3
-- difficulty against the real ones: similar 80, easier 48, harder 33
-- exam fit: NEET 94, JEE Main 28, school only 23, JEE Advanced 9, none 7
+- realism (1-5): average 3.35; 2: 2, 3: 109, 4: 41, 5: 9
+- difficulty against the real ones: similar 90, easier 42, harder 29
+- exam fit: NEET 104, JEE Main 33, school only 15, JEE Advanced 8, none 1
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,9 +14,9 @@
 
 ## Most common tells
 
-- states many assumptions real papers leave implicit (28)
-- unusually long stem (9)
-- options not in exam style (8)
+- states many assumptions real papers leave implicit (25)
+- options not in exam style (7)
+- unusually long stem (6)
 - imperative phrasing ('find the...') typical of textbook exercises (2)
 - unusual terminology ('simple bernoulli equation') (1)
 - states pedantic conditions real papers leave implicit ('with no leaks') (1)
@@ -32,18 +32,18 @@
 
 ## Lowest realism
 
-- A3.4 (1, easier, none): With comical distractors like gravity pulling upward and changing SI units, this would never appear on any competitive or school physics exam.
-- D3.3 (1, easier, none): Wind tunnel dynamic similitude is an undergraduate engineering topic that lies entirely outside NEET, JEE, and school syllabi.
-- C2.3 (1, easier, school only): A trivial qualitative question on Newton's third law that belongs on an introductory middle or high school worksheet rather than a competitive entrance exam.
-- A3.4-s2 (1, easier, none): A qualitative conceptual question critiquing a student's reasoning in the style of AP Physics, completely alien to NEET and JEE.
-- B3.2-s2 (1, easier, none): The assertion is a contrived sanity check on gauge pressure references that would never be set as an Assertion-Reason question in a competitive exam.
-- E3.2-s2 (1, harder, none): Requiring an inverse cosine calculation evaluated in decimal radians without a calculator makes this completely unsuitable for any Indian exam.
-- A1.3 (2, easier, school only): Uses vocational engineering terminology ('testing jig') and non-cancelling arithmetic for a formula (P = F/A) that is far too basic for NEET or JEE.
-- B1.2 (2, harder, school only): A textbook-style trick question testing work conservation in simple machines with an awkward, contradictory disclaimer about piston heights.
-- B2.1 (2, easier, school only): A qualitative textbook definition question suitable for school board exams rather than a competitive exam MCQ.
-- D3.2 (2, similar, school only): Providing Poiseuille's formula directly in the stem and citing 'entrance effects' makes this read like a school worksheet rather than a competitive entrance exam.
-- A1.3-s2 (2, easier, school only): A rudimentary middle-school P = F/A exercise with tedious arithmetic that would not appear in competitive entrance exams.
-- F3.3 (2, harder, JEE Advanced): An artificial coupled pneumatic-capillary problem that compromises its exam viability by spoon-feeding the geometric relation and relying on a contrived restraint mechanism.
+- F3.3 (2, harder, JEE Advanced): An over-engineered and physically implausible problem coupling capillary action with Boyle's law, leading to an awkward surd answer characteristic of coaching puzzles.
+- A1.3-s2 (2, easier, school only): A trivial calculation of pressure under stool legs that tests elementary solid mechanics rather than fluid mechanics and belongs strictly in a school exam.
+- B2.3 (3, harder, NEET): Tests standard continuity and Bernoulli concepts, but uses foreign textbook phrasing such as 'simple Bernoulli equation' and 'with no leaks'.
+- B3.2 (3, easier, school only): Reads like a textbook explanatory note rather than a genuine competitive exam question, as the reason is merely an algebraic truism.
+- C1.1 (3, easier, NEET): A basic Torricelli plug-in problem whose stem needlessly enumerates engineering fluid mechanics assumptions that Indian exam papers always leave implicit.
+- A1.1 (3, harder, school only): Reads like an introductory school textbook or worksheet question with an unnecessarily narrative setup for a basic fluid property.
+- B1.1 (3, similar, NEET): A standard Pascal's law calculation suitable for NEET, though it explicitly states assumptions about friction, piston weights, and equal heights that real exams leave implicit.
+- B1.3 (3, harder, JEE Main): A solid JEE Main multi-step problem coupling Pascal's principle with hydrostatic head, though real exams would not explicitly state that atmospheric pressure is identical on both pistons.
+- A2.3 (3, easier, school only): A basic two-layer hydrostatic pressure calculation that reads like a Class 11 school worksheet problem rather than a competitive entrance exam question.
+- A3.1 (3, similar, NEET): The underlying barometer comparison is standard NEET syllabus material, but explicitly specifying negligible vapour pressure and constant gravity is a textbook tell.
+- A3.2 (3, easier, NEET): The question uses laboratory worksheet phrasing like 'test liquid' and artificially levels the mercury interfaces, which trivializes an otherwise standard U-tube manometer problem.
+- A3.3 (3, harder, JEE Main): The two-stage liquid addition, explicit statement of standard assumptions, and expressing mercury separation in fractional meters make it read like an extended textbook problem.
 
 ## Why generated questions were spotted (blind test)
 
