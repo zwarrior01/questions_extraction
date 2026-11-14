@@ -54,3 +54,5 @@ All five required level checks passed (3/3 each). Finalize passed: 55 items, 0 f
 ## Set 2
 
 Added one question per variant across all 18 levels, using concise exam-style stems, standard terminology and plausible distractors in response to the benchmark. For the fixed herbarium-sheet fact, tested its approximate proportions instead of repeating the earlier dimensions question; used Roman numerals in the new matching question to distinguish its list from set 1. All level checks pass; figures reports 0 waiting and finalization reports 110 items, 0 failures. Blind solving and subsequent review remain for a separate session. No factory issues identified.
+
+- Revised D3.3-s2 to use a true reason about binomial naming that does not explain the families' placement, removing the assertion–reason ambiguity. D3 set 2 check passed (3/3); finalize passed (110 items, 0 failures). No outstanding issues identified.
