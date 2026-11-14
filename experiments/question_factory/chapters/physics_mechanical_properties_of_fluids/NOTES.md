@@ -142,3 +142,5 @@ A3.4 is unchanged: its existing key is option 2, the answer reported by the blin
 - The map, all set-1 drafts/items/prompts, exports and blind materials remain byte-for-byte unchanged. All **112 set-1 bank records**, including option orders and stored blind results, are unchanged. No git, blind pack, factory render or export command was run. Independent blind solving and review remain for the later workflow; no unresolved factory issues.
 
 - Blind-disagreement review: clarified pure-ice melting assumptions in A8.1-s2 and ideal efflux in C1.3-s2. Recorded C3.2-s2 as a dispute because the reported option 4 already matches its key and the Magnus-effect direction. A8, C1 and C3 set 2 checks passed; finalization passed with 224 items and 0 failures. No factory issues identified.
+
+- Clarified A1.6-s2 as impulse per unit area and F3.2-s2 as the total equilibrium height above the reservoir, with water density stated and its solver plan updated. Both level checks passed; finalize passed (224 items, 0 fail). No outstanding issues from these fixes.

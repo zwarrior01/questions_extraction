@@ -150,10 +150,15 @@
    "time": "2026-11-14 12:25",
    "step": "review",
    "result": "Gemini reviewed 104 of 104: 102 ok, 2 fix, 0 drop"
+  },
+  {
+   "time": "2026-11-14 12:37",
+   "step": "fix-review",
+   "result": "fix round 2 (the reviewer's verdicts): 2 questions; unchanged (disputed): []"
   }
  ],
  "make_tries": 0,
- "fix_rounds": 1,
+ "fix_rounds": 2,
  "disputed": {
   "A8.2": "For floating equilibrium the initial displaced water volume equals the total mass divided by water density. The air mass is negligible, so the meltwater has the same volume as the initial displacement; the cavity does not cause a level change.",
   "A3.4": "The draft already keys option 2, which is the blind solver’s answer. In an isothermal atmosphere density decreases with altitude, so using ground-level density throughout overestimates the pressure loss and predicts too low a pressure.",
@@ -969,6 +974,19 @@
    },
    "5h_used": 11,
    "week_used": 40
+  },
+  {
+   "time": "2026-11-14 12:37",
+   "tool": "codex",
+   "tag": "fix [gpt-6.1-terra medium]",
+   "minutes": 0.9,
+   "tokens": {
+    "input": 224702,
+    "cached": 205184,
+    "output": 1158
+   },
+   "5h_used": 1.0,
+   "week_used": 94.0
   }
  ],
  "sets_wanted": 2,
@@ -977,12 +995,14 @@
  },
  "extended": true,
  "fix_seen": [
+  "A1.6-s2",
   "A11.1",
   "A3.4",
   "A8.1-s2",
   "A8.2",
   "C1.3-s2",
-  "C3.2-s2"
+  "C3.2-s2",
+  "F3.2-s2"
  ],
  "realism_rounds": 1,
  "realism_sets": [
