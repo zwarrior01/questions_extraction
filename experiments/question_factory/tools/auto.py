@@ -667,7 +667,7 @@ def decide(ch, st):
     if fresh:
         return "blind", [tg(b) for b in fresh]
     disputed = st.setdefault("disputed", {})
-    dis = [b for b in bank if not b["blind"].get("agrees") and tg(b) not in disputed]
+    dis = [b for b in bank if not b["blind"].get("agrees") and tg(b) not in disputed and tg(b) not in st.get("resolved", {})]
     if dis:
         return "fix-blind", dis
     if not ch.export_current():
@@ -927,6 +927,12 @@ def run(slug, max_rounds=3, sets=None):
                 if left and len(left) == len(info):
                     raise Stop("Gemini returned no verdicts (see gemini.jsonl in the log folder)")
             else:
+                # a question Codex kept against the blind solver (or an earlier review) that Gemini's review of the same,
+                # unchanged question passes is settled: two of three solvers agree with the key
+                ok = {tg(r) for r in ch.verified().values() if (r.get("verdict") or "").strip().lower() == "ok"}
+                for v in [v for v in st["disputed"] if v in ok]:
+                    st.setdefault("resolved", {})[v] = "Gemini's review passed the key Codex kept: " + st["disputed"].pop(v)
+                    log(f"dispute {v} resolved: Gemini's review agrees with the key")
                 status = "needs decision" if st["disputed"] else "ready"
                 break
             st["steps"].append({"time": now(), "step": step, "result": res})
@@ -966,6 +972,8 @@ def report(ch, br, st, status, why):
          f"- new figure tools waiting for Claude's review and promotion: {', '.join(lab) if lab else 'none'}",
          f"- allowances at the start: {st.get('usage_start', '?')}",
          f"- allowances now: {st.get('usage_end', '?')}", ""]
+    if st.get("resolved"):
+        L += ["## Disputes settled", ""] + [f"- **{v}**: {why}" for v, why in st["resolved"].items()] + [""]
     if st.get("disputed"):
         L += ["## Disputed (Codex left these unchanged; Claude and the owner decide)", ""]
         for v, reason in st["disputed"].items():
