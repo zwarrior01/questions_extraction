@@ -64,7 +64,9 @@ GEMINI_JUDGE = os.environ.get("QF_GEMINI_JUDGE", "gemini-3.8-flash-high")       
 GEMINI_SPOT = os.environ.get("QF_GEMINI_SPOT", "gemini-3.8-flash-medium")       # the blind test: real or generated?
 GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-low")        # sorting real questions into the map
 PARALLEL = int(os.environ.get("QF_PARALLEL", "4"))                                # Gemini calls at once
-FIVE_H_MAX, WEEK_MAX = 85, 90            # % of an allowance used: wait for the 5-hour reset / stop for the week
+FIVE_H_MAX = 85                          # % of a 5-hour allowance used: wait for its reset
+# % of the weekly allowance at which a run stops. Codex runs to the end: the owner resets its allowance when it is used up
+WEEK_MAX = {"codex": int(os.environ.get("QF_CODEX_WEEK_MAX", "99")), "gemini": int(os.environ.get("QF_GEMINI_WEEK_MAX", "90"))}
 BATCH = 6                                # questions per Gemini call
 NOKEYS = ("OPENAI_API_KEY", "OPENAI_BASE_URL", "GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI",
           "GOOGLE_APPLICATION_CREDENTIALS", "ANTHROPIC_API_KEY")
@@ -229,7 +231,7 @@ def gate(tool):
         u = codex_usage() if tool == "codex" else agy_usage()
         if not u or "week" not in u:
             return
-        if u["week"][0] >= WEEK_MAX:
+        if u["week"][0] >= WEEK_MAX.get(tool, 90):
             raise Stop(f"{tool}: the weekly allowance is {u['week'][0]:.0f}% used (resets {when(u['week'][1])}); run again after that")
         if u["5h"][0] < FIVE_H_MAX:
             return
