@@ -39,3 +39,9 @@ No git, blind pack, chapter render, or export commands have been run. The launch
 - Rewrote A1.3, C2.1, D4.3 and F1.3 using the supplied exam profile and reference questions, preserving their variants, skills, nature and difficulty. Replaced weak distractors with gamete-trait comparisons, prothallus generation/independence alternatives, vessel/ovule combinations and an ancestry-versus-resemblance grouping. Updated keys, explanations, distractor reasons and worked solutions consistently.
 - Required level checks passed: A1, C2, D4 and F1 each **3 of 3 pass**. Finalize: **57 items; 0 fail after shuffling**.
 - No disputes, unresolved issues or further authoring work for these fixes. No git, blind pack, render or export commands were run.
+
+## Set 2 — 2026-11-14
+
+- Added one question for each of the 57 variants across all 19 levels. Kept the existing map and set 1 drafts unchanged. Used direct exam-style wording and specific biological terms in response to the benchmark; selected different facts or asked-for structures within the mapped forms where possible.
+- Reused the existing `plant_body` and `alternating_generations` tools, changing the missing cycle event to fertilisation. Used the solver's dimensionless maths plan for the moss chromosome count. The initially rejected moss question was revised to use an antherozoid and sporophyte foot.
+- All set 2 level checks passed; figures reported **0 questions waiting** and finalize reported **114 items, 0 fail after shuffling**. No new factory issue was observed. Blind pack, render, export and git were not run; blind review and the existing lab-tool promotion remain for the later handoff.
