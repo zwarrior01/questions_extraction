@@ -2,9 +2,9 @@
 
 139 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.71; 1: 1, 2: 4, 3: 65, 4: 34, 5: 35
-- difficulty against the real ones: similar 69, easier 57, harder 13
-- exam fit: NEET 100, school only 35, JEE Main 4
+- realism (1-5): average 3.77; 3: 68, 4: 35, 5: 36
+- difficulty against the real ones: similar 72, easier 53, harder 14
+- exam fit: NEET 103, school only 31, JEE Main 5
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -32,11 +32,6 @@
 
 ## Lowest realism
 
-- B1.2-s2 (1, easier, school only): A trivial plug-and-chug division that would never be set in a competitive entrance exam and belongs strictly in a school-level introductory worksheet.
-- A2.4-s2 (2, easier, school only): By spoon-feeding all four ground-state configurations in the stem, the question reduces a periodic table problem to simple counting, reading like a school worksheet.
-- C2.1-s2 (2, easier, school only): While the underlying concept is standard, the distractors are cartoonishly implausible and would never appear in a competitive exam.
-- E2.3-s2 (2, easier, school only): The options use repetitive complete sentences with physically impossible negative covalencies for a molecule too elementary for competitive exams.
-- F1.2-s2 (2, easier, school only): A simplistic Grade 9-10 level matching question that uses binary pairings rather than the multi-item Match the Column format expected in NEET.
 - A2.3 (3, easier, NEET): Real competitive exams ask for block, group, or series rather than 'category', and would not pair period 4 with a 6s valence configuration.
 - A3.1 (3, similar, NEET): Competitive papers consistently refer to this as IUPAC nomenclature rather than the 'systematic temporary naming scheme'.
 - A3.2 (3, similar, NEET): Exam papers use standard IUPAC terminology rather than textbook phrasing, though working backwards from symbol to atomic number is a reasonable question style.
@@ -44,6 +39,11 @@
 - A1.2 (3, similar, NEET): While testing an authentic exception regarding palladium's period, artificially contrasting it with strontium makes the item read like a textbook worksheet.
 - A1.3 (3, easier, school only): Bundling the valence configuration with the atomic number in the options gives away the answer through simple pattern matching without requiring atomic number calculation.
 - C3.1 (3, similar, NEET): Tests valence determination from successive ionization energies well, but includes mathematical pedantry like 'where x > 0' and awkward phrasing like 'usual nitrate'.
+- C1.1 (3, similar, NEET): Real exam questions leave the ground-state condition implicit and ask which equation represents the ionization enthalpy rather than framing it as a formal definition.
+- C1.3 (3, harder, NEET): It reads like a coaching revision worksheet by assembling four disparate periodic trend rules into a composite checklist rather than testing a unified concept.
+- C2.1 (3, easier, school only): The question spoon-feeds the configurations and the anomaly within the stem, reading like a guided school worksheet problem rather than an exam question.
+- D1.2 (3, similar, NEET): The concept of oxygen having a less negative electron gain enthalpy than sulfur due to 2p interelectronic repulsion is standard, but presenting complete claim-plus-reason options reads like a textbook review problem.
+- B1.1 (3, similar, school only): Tests textbook definitions of covalent and van der Waals radii through abstract variables and dot notation, giving it the feel of a worksheet exercise.
 
 ## Why generated questions were spotted (blind test)
 
