@@ -1,0 +1,113 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Work in a crossing cycle",
+  "chip": "Physics · Thermodynamics · Cyclic process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Cyclic process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A gas follows the figure-eight cycle shown. The left loop is traversed clockwise and the right loop anticlockwise. Each loop encloses area A on the P–V diagram. The net work done by the gas is"
+  ],
+  "options": [
+   {
+    "text": "zero"
+   },
+   {
+    "text": "A",
+    "why_wrong": "This counts only one loop."
+   },
+   {
+    "text": "2A",
+    "why_wrong": "This adds the two magnitudes without their opposite signs."
+   },
+   {
+    "text": "−2A",
+    "why_wrong": "This assigns negative work to both loops."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V",
+     "min": 0,
+     "max": 6
+    },
+    "y": {
+     "label": "P",
+     "min": 0,
+     "max": 6
+    },
+    "items": [
+     {
+      "id": "up",
+      "type": "curve",
+      "fn": "3+(x-3)*(x-1)*(5-x)/4",
+      "from": 1,
+      "to": 5,
+      "color": "ink"
+     },
+     {
+      "id": "low",
+      "type": "curve",
+      "fn": "3-(x-3)*(x-1)*(5-x)/4",
+      "from": 1,
+      "to": 5,
+      "color": "ink"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Find the net work done by the gas.",
+ "steps": [
+  {
+   "title": "Signed areas",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The left loop contributes +A and the right loop −A."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Net work",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The contributions cancel, so the net work is zero."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Add the oriented areas of the two loops.",
+ "mistake": "The two loop areas carry opposite signs.",
+ "remember": "A clockwise loop has positive work by the gas.",
+ "source": {
+  "factory_id": "physics_thermodynamics-E1.2-s2",
+  "variant": "E1.2",
+  "role": "challenge"
+ }
+}

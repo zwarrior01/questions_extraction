@@ -1,0 +1,165 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Pressure changes on a V–T cycle",
+  "chip": "Physics · Thermodynamics · Thermodynamic State Variables And Equation Of State",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Thermodynamic State Variables And Equation Of State"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An ideal gas follows A→B→C→A on the V–T diagram shown. How does its pressure change in the three successive processes?"
+  ],
+  "options": [
+   {
+    "text": "Increases, decreases, remains constant"
+   },
+   {
+    "text": "Remains constant, decreases, increases",
+    "why_wrong": "Pressure rises on AB because temperature rises at fixed volume."
+   },
+   {
+    "text": "Increases, remains constant, decreases",
+    "why_wrong": "Pressure falls during BC because volume rises at constant temperature."
+   },
+   {
+    "text": "Decreases, increases, remains constant",
+    "why_wrong": "The first two pressure changes have been reversed."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "T/T₀",
+     "min": 0,
+     "max": 4,
+     "ticks": 1
+    },
+    "y": {
+     "label": "V/V₀",
+     "min": 0,
+     "max": 4,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       3,
+       1
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "bc",
+      "type": "line",
+      "from": [
+       3,
+       1
+      ],
+      "to": [
+       3,
+       3
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "ca",
+      "type": "line",
+      "from": [
+       3,
+       3
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       1,
+       1
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       3,
+       1
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       3,
+       3
+      ],
+      "label": "C"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the pressure changes in order.",
+ "steps": [
+  {
+   "title": "First two legs",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "AB: T rises at fixed V, so P rises. BC: V rises at fixed T, so P falls."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Final leg",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "CA follows V ∝ T and is isobaric, so pressure remains constant."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use P = nRT/V on each leg.",
+ "mistake": "A straight line through the origin on a V–T graph is an isobar.",
+ "remember": "Use both T and V to determine pressure.",
+ "source": {
+  "factory_id": "physics_thermodynamics-E2.2-s2",
+  "variant": "E2.2",
+  "role": "challenge"
+ }
+}

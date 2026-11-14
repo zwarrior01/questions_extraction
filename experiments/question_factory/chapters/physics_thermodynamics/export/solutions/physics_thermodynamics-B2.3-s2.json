@@ -1,0 +1,165 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Heat on two compression paths",
+  "chip": "Physics · Thermodynamics · First Law Of Thermodynamics",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "First Law Of Thermodynamics"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A gas is compressed from A to B along either the straight path AB or the path ACB shown. If Q₁ and Q₂ are the heats supplied along AB and ACB, respectively, then"
+  ],
+  "options": [
+   {
+    "text": "Q₂ = Q₁ − 16P₀V₀",
+    "why_wrong": "The enclosed region is triangular, not rectangular."
+   },
+   {
+    "text": "Q₂ = Q₁",
+    "why_wrong": "Equal endpoints give equal ΔU, not equal heat."
+   },
+   {
+    "text": "Q₂ = Q₁ + 8P₀V₀",
+    "why_wrong": "The higher-pressure compression has more negative work by the gas."
+   },
+   {
+    "text": "Q₂ = Q₁ − 8P₀V₀"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V/V₀",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P/P₀",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       5,
+       5
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "ac",
+      "type": "line",
+      "from": [
+       5,
+       5
+      ],
+      "to": [
+       1,
+       5
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "cb",
+      "type": "line",
+      "from": [
+       1,
+       5
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       5,
+       5
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       1,
+       1
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       1,
+       5
+      ],
+      "label": "C"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Compare the heat supplied along the two paths.",
+ "steps": [
+  {
+   "title": "Work difference",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The triangular area is ½ × 4V₀ × 4P₀ = 8P₀V₀; W₂ − W₁ = −8P₀V₀."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "First law",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The same ΔU gives Q₂ − Q₁ = W₂ − W₁ = −8P₀V₀."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Relate the work difference to the enclosed area and use equal ΔU.",
+ "mistake": "For compression, work by the gas is negative.",
+ "remember": "At common endpoints, the heat difference equals the work difference.",
+ "source": {
+  "factory_id": "physics_thermodynamics-B2.3-s2",
+  "variant": "B2.3",
+  "role": "practice"
+ }
+}

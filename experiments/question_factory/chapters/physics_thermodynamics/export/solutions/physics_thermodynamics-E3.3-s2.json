@@ -1,0 +1,93 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Efficiency of an Otto cycle",
+  "chip": "Physics · Thermodynamics · Cyclic process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Cyclic process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An ideal-gas Otto cycle consists of two reversible adiabats joined by two isochores. If r is the ratio of maximum to minimum volume and γ is the heat-capacity ratio, its efficiency is"
+  ],
+  "options": [
+   {
+    "text": "1 − r^(γ−1)",
+    "why_wrong": "This reverses the compression ratio and predicts a negative efficiency for r > 1."
+   },
+   {
+    "text": "1 − 1/r^(γ−1)"
+   },
+   {
+    "text": "1/r^(γ−1)",
+    "why_wrong": "This is the heat-rejection fraction."
+   },
+   {
+    "text": "1 − 1/r^γ",
+    "why_wrong": "The temperature–volume exponent is γ − 1."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the efficiency from the volume ratio.",
+ "steps": [
+  {
+   "title": "Adiabats",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For compression and expansion, T₂/T₁ = T₃/T₄ = r^(γ−1)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Heat ratio",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The isochores give Q out/Q in = (T₄ − T₁)/(T₃ − T₂) = 1/r^(γ−1)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Efficiency",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "η = 1 − Q out/Q in = 1 − 1/r^(γ−1)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the two adiabatic temperature ratios and the isochoric heat transfers.",
+ "mistake": "The heat-rejection fraction is not itself the efficiency.",
+ "remember": "The adiabatic temperature ratio contains γ − 1.",
+ "source": {
+  "factory_id": "physics_thermodynamics-E3.3-s2",
+  "variant": "E3.3",
+  "role": "challenge"
+ }
+}

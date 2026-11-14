@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Cyclic entropy inequality",
+  "chip": "Physics · Thermodynamics · Second Law Of Thermodynamics",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Second Law Of Thermodynamics"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An engine absorbs 6Q from a reservoir at 3T and rejects heat to one at 2T. Using the cyclic inequality ∮δQ/T ≤ 0, the greatest possible work output is"
+  ],
+  "options": [
+   {
+    "text": "6Q",
+    "why_wrong": "This rejects no heat and violates the cyclic inequality."
+   },
+   {
+    "text": "2Q"
+   },
+   {
+    "text": "3Q",
+    "why_wrong": "This rejects too little heat for these reservoirs."
+   },
+   {
+    "text": "4Q",
+    "why_wrong": "This rejects only 2Q and violates the cyclic inequality."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the maximum work output.",
+ "steps": [
+  {
+   "title": "Bound the heat",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "6Q/(3T) − Qc/(2T) ≤ 0 gives Qc ≥ 4Q."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bound the work",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "W = 6Q − Qc ≤ 2Q; the maximum is 2Q."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the inequality to bound the rejected heat.",
+ "mistake": "The rejected heat cannot be chosen independently of the reservoir temperatures.",
+ "remember": "Equality in the cyclic inequality gives the reversible limit.",
+ "source": {
+  "factory_id": "physics_thermodynamics-G3.3-s2",
+  "variant": "G3.3",
+  "role": "practice"
+ }
+}

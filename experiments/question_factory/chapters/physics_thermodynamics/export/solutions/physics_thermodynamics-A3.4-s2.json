@@ -1,0 +1,137 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Latent heat from a heating curve",
+  "chip": "Physics · Thermodynamics · First Law Of Thermodynamics",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "First Law Of Thermodynamics"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A 100 g sample of ice is heated at constant pressure by a 167 W heater. Its temperature is shown against time. The plateau extends from 40 s to 240 s. The specific latent heat of fusion is"
+  ],
+  "options": [
+   {
+    "text": "3.34 × 10⁵ J kg⁻¹"
+   },
+   {
+    "text": "3.34 × 10⁴ J kg⁻¹",
+    "why_wrong": "This makes a factor-of-ten mass conversion error."
+   },
+   {
+    "text": "6.68 × 10⁵ J kg⁻¹",
+    "why_wrong": "This uses half the mass."
+   },
+   {
+    "text": "1.67 × 10⁵ J kg⁻¹",
+    "why_wrong": "This uses half the melting duration."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "time (s)",
+     "min": 0,
+     "max": 300,
+     "ticks": 40
+    },
+    "y": {
+     "label": "temperature",
+     "min": 0,
+     "max": 4
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       40,
+       2
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "bc",
+      "type": "line",
+      "from": [
+       40,
+       2
+      ],
+      "to": [
+       240,
+       2
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "cd",
+      "type": "line",
+      "from": [
+       240,
+       2
+      ],
+      "to": [
+       300,
+       3
+      ],
+      "color": "ink"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Find the specific latent heat of fusion.",
+ "steps": [
+  {
+   "title": "Plateau",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The melting interval lasts 200 s."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Latent heat",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "L = PΔt/m = 167 × 200/0.100 = 3.34 × 10⁵ J kg⁻¹."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use heater energy supplied during the melting plateau.",
+ "mistake": "The heater continues to supply energy while temperature is constant.",
+ "remember": "During melting at constant temperature, Q = mL.",
+ "source": {
+  "factory_id": "physics_thermodynamics-A3.4-s2",
+  "variant": "A3.4",
+  "role": "practice"
+ }
+}
