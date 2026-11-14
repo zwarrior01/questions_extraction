@@ -167,3 +167,9 @@ Numbers follow the order in the user’s list. This table is the extension-cover
 Generated prompts for all 27 levels. Drafted and passed checks for A1, A2, A5, B2 and D5 (18 variants). Chose concise exam-style wording and NCERT terminology, including penicillin for Mycoplasma, and parallel plausible distractors. The narrow historical and identification variants A1.5, A2.5, B2.1 and B2.3 have limited room for a genuinely different situation and need editorial review for similarity despite passing the automated check.
 
 The remaining 22 levels (104 variants) still need set 2 drafts and passing checks. The figures command reported 0 waiting; finalize reported 140 items and 0 failures, but this covers only the existing set 1 and the 18 drafted set 2 items, not a complete set 2. No blind pack, render or export was run. Factory issues: none established.
+
+### A2.5-s2 realism fix — 2026-11-14
+
+- Rewrote A2.5-s2 using PROFILE.md and the supplied histone PYQ as style references. All four options now pair archaebacteria, and the stem requires core-histone homologues in both members. Updated the key, distractor reasons and solution; preserved variant, concept skill and difficulty 2.
+- Checked the Sulfolobus and Thermoplasma distractors against primary research: [archaeal chromatin protein distribution](https://www.nature.com/articles/s41564-022-01245-2) and [Thermoplasma HTa as a HU-family histone analog](https://pubmed.ncbi.nlm.nih.gov/31710291/). No dispute needed.
+- Validation: `./qf.sh check level diversity_in_the_living_world_2_biological_classification A2 --set 2` passes 6/6; finalize reports 140 items, 0 fail after shuffling. Nothing remains for this fix; no new factory issues or uncertainties. No git, blind pack, render or export commands were run.
