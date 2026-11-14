@@ -1,13 +1,13 @@
 # Automatic run: 2: Biological Classification
 
-**READY**: the reviewer's verdicts
+**READY**
 
-- branch `codex/qf-diversity_in_the_living_world_2_biological_classification-2026-11-14`, updated 2026-11-14 03:47
+- branch `codex/qf-diversity_in_the_living_world_2_biological_classification-2026-11-14`, updated 2026-11-14 08:02
 - 122 questions; blind solve agrees on 122; review: 122 ok, 0 fix, 0 drop
 - questions per variant (sets): 1; fix rounds: 1; writing sessions: 1
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 59% (resets Sat 14 Nov 02:29), week 61% (resets Mon 16 Nov 17:25); Gemini 5h 16% (resets Sat 14 Nov 04:51), week 6% (resets Fri 20 Nov 23:51)
-- allowances now: Codex 5h 34% (resets Sat 14 Nov 07:32), week 71% (resets Mon 16 Nov 17:25); Gemini 5h 72% (resets Sat 14 Nov 04:51), week 21% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 13% (resets Sat 14 Nov 12:34), week 82% (resets Mon 16 Nov 17:25); Gemini 5h 32% (resets Sat 14 Nov 09:51), week 34% (resets Fri 20 Nov 23:51)
 
 ## Steps
 
