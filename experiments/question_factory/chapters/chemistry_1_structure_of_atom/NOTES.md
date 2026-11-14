@@ -82,3 +82,9 @@ No authoring blocker remains. Independent blind solving is still required in its
 
 - Replaced the programming-style wavelength option `4e+03 nm` with textbook notation `4 × 10³ nm`. Confirmed the draft explanation and worked solution already use lowercase λ throughout; preserved the numerical values, solver plan and key.
 - `./qf.sh check level chemistry_1_structure_of_atom A1`: 5 of 5 pass. `./qf.sh finalize chemistry_1_structure_of_atom`: 76 items, 0 fail after shuffling. No remaining issue for this fix; no git, blind pack, render or export run.
+
+## Reviewer realism fixes — 2026-11-14
+
+- Rewrote A1.2, B1.3, B1.4, D2.2, B4.1, E4.4, E5.2, F1.2 and F2.4 in the eight named drafts, preserving their variants, skills, natures and difficulties. Used the supplied exam profile and reference forms; shortened wording, replaced reduced-Planck-constant notation, improved distractors and displayed integer counts as integers. Updated explanations and worked solutions throughout.
+- B1.4 now requires identifying the Bohr orbit from a radius ratio before applying angular-momentum quantisation. F1.2 derives charge from an experimental charge change and asks for the mass inferred from the supplied measurements; recalling the accepted electron mass does not answer it. Its numerical data, options and solver plan were updated. E4.4 and E5.2 plans match their revised stems; the argon electron count is implicit knowledge.
+- Required checks pass for A1 (5/5), B1 (5/5), D2 (2/2), B4 (5/5), E4 (4/4), E5 (3/3), F1 (3/3) and F2 (5/5). Finalize: 76 items, 0 fail after shuffling. No disputes or new factory issues; no remaining work for these fixes. No git, blind pack, render or export run.
