@@ -2683,6 +2683,118 @@
      }
     ]
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-A4.2",
+    "subject": "physics",
+    "question": "Two equal-area rods, each 0.60 m long, connect rigid walls in series without buckling. Their Young’s moduli are 2.0 × 10¹¹ Pa and 1.0 × 10¹¹ Pa; respective linear expansion coefficients are 1.0 × 10⁻⁵ K⁻¹ and 2.4 × 10⁻⁵ K⁻¹. Heating by 40 K produces compressive stress",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "L1",
+      "symbol": "L_1",
+      "unit": "m",
+      "role": "given",
+      "value": "0.60",
+      "quote": "0.60 m"
+     },
+     {
+      "id": "L2",
+      "symbol": "L_2",
+      "unit": "m",
+      "role": "given",
+      "value": "0.60",
+      "quote": "0.60 m"
+     },
+     {
+      "id": "E1",
+      "symbol": "E_1",
+      "unit": "Pa",
+      "role": "given",
+      "value": "2.0 × 10¹¹",
+      "quote": "2.0 × 10¹¹ Pa"
+     },
+     {
+      "id": "E2",
+      "symbol": "E_2",
+      "unit": "Pa",
+      "role": "given",
+      "value": "1.0 × 10¹¹",
+      "quote": "1.0 × 10¹¹ Pa"
+     },
+     {
+      "id": "alpha1",
+      "symbol": "\\alpha_1",
+      "unit": "K^-1",
+      "role": "given",
+      "value": "1.0 × 10⁻⁵",
+      "quote": "1.0 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "alpha2",
+      "symbol": "\\alpha_2",
+      "unit": "K^-1",
+      "role": "given",
+      "value": "2.4 × 10⁻⁵",
+      "quote": "2.4 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "dT",
+      "symbol": "\\Delta T",
+      "unit": "K",
+      "role": "given",
+      "value": "40",
+      "quote": "40 K"
+     },
+     {
+      "id": "sigma",
+      "symbol": "\\sigma",
+      "unit": "Pa",
+      "role": "find",
+      "quote": "compressive stress"
+     }
+    ],
+    "steps": [
+     {
+      "find": "sigma",
+      "equation": "dT*(alpha1*L1 + alpha2*L2) = sigma*(L1/E1 + L2/E2)",
+      "law": "thermal expansion and Hooke's law"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.36 × 10⁸",
+      "unit": "Pa"
+     },
+     {
+      "label": "b",
+      "value": "4.53 × 10⁷",
+      "unit": "Pa"
+     },
+     {
+      "label": "c",
+      "value": "9.07 × 10⁷",
+      "unit": "Pa"
+     },
+     {
+      "label": "d",
+      "value": "1.81 × 10⁸",
+      "unit": "Pa"
+     }
+    ],
+    "answer_for_options": "sigma"
+   },
+   "values": {
+    "sigma": "9.07\\times10^{7} Pa"
+   }
   }
  },
  {
@@ -5337,6 +5449,118 @@
       "message": "'calorimetry' (mm*cm*(hot-final)=(mw*cw+cal)*(final-cold)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-B3.1",
+    "subject": "physics",
+    "question": "A 0.12 kg metal block at 90 °C equilibrates at 24 °C with 0.20 kg water and a calorimeter, both initially at 20 °C. The insulated calorimeter’s heat capacity is 60 J K⁻¹. Water’s specific heat is 4200 J kg⁻¹ K⁻¹. The metal’s specific heat is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "mMetal",
+      "symbol": "m_m",
+      "unit": "kg",
+      "role": "given",
+      "value": "0.12",
+      "quote": "0.12 kg"
+     },
+     {
+      "id": "Tmi",
+      "symbol": "T_{m,i}",
+      "unit": "°C",
+      "role": "given",
+      "value": "90",
+      "quote": "90 °C"
+     },
+     {
+      "id": "Tf",
+      "symbol": "T_f",
+      "unit": "°C",
+      "role": "given",
+      "value": "24",
+      "quote": "24 °C"
+     },
+     {
+      "id": "mWater",
+      "symbol": "m_w",
+      "unit": "kg",
+      "role": "given",
+      "value": "0.20",
+      "quote": "0.20 kg"
+     },
+     {
+      "id": "Twi",
+      "symbol": "T_{w,i}",
+      "unit": "°C",
+      "role": "given",
+      "value": "20",
+      "quote": "20 °C"
+     },
+     {
+      "id": "Ccal",
+      "symbol": "C_{cal}",
+      "unit": "J K^-1",
+      "role": "given",
+      "value": "60",
+      "quote": "60 J K⁻¹"
+     },
+     {
+      "id": "cw",
+      "symbol": "c_w",
+      "unit": "J kg^-1 K^-1",
+      "role": "given",
+      "value": "4200",
+      "quote": "4200 J kg⁻¹ K⁻¹"
+     },
+     {
+      "id": "cm",
+      "symbol": "c_m",
+      "unit": "J kg^-1 K^-1",
+      "role": "find",
+      "quote": "The metal’s specific heat"
+     }
+    ],
+    "steps": [
+     {
+      "find": "cm",
+      "equation": "mMetal*cm*(Tmi - Tf) = mWater*cw*(Tf - Twi) + Ccal*(Tf - Twi)",
+      "law": "conservation of energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "455",
+      "unit": "J kg^-1 K^-1"
+     },
+     {
+      "label": "b",
+      "value": "909",
+      "unit": "J kg^-1 K^-1"
+     },
+     {
+      "label": "c",
+      "value": "429",
+      "unit": "J kg^-1 K^-1"
+     },
+     {
+      "label": "d",
+      "value": "424",
+      "unit": "J kg^-1 K^-1"
+     }
+    ],
+    "answer_for_options": "cm"
+   },
+   "values": {
+    "cm": "455 J kg^-1 K^-1"
    }
   }
  },
