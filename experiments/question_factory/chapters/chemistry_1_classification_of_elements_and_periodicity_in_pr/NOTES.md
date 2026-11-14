@@ -98,3 +98,9 @@ C5 is the next free level in Model C, with C5.1 as its single anchor. It contain
 
 - Made the configuration-to-element mapping explicit in the explanation and worked solution so it remains correct after option shuffling.
 - `./qf.sh check level chemistry_1_classification_of_elements_and_periodicity_in_pr D2`: 4/4 pass; `./qf.sh finalize chemistry_1_classification_of_elements_and_periodicity_in_pr`: 70 items, 0 fail after shuffling. No factory issues.
+
+### Exam-style review fixes — 2026-11-14
+
+- Rewrote A2.4, C3.2, D1.1, B1.2, F1.2 and B3.1 using the supplied exam profile and references. Removed configuration giveaways; used compact ionization/shielding orders, F/Cl/Br/I in an explicitly directed electron-gain sequence, and a historical matching table. B1.2 now distinguishes bonded and nonbonded radii before calculating their difference, with an updated numerical solver plan. Updated all affected solutions and distractor explanations.
+- Preserved variant IDs, skills, difficulties, question natures and chunk IDs; verified that every other draft item in these files is unchanged. The first F1.2 check requested a shorter stem; the matching table was condensed and rechecked successfully.
+- Required level checks pass: A2 8/8, C3 3/3, D1 4/4, B1 4/4, F1 3/3 and B3 3/3. Finalization: **70 items; 0 fail after shuffling**. No outstanding fixes, disputes or factory issues. No git, blind pack, render or export commands were run.

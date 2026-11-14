@@ -69,25 +69,26 @@
    "tag": "B1.2",
    "item": {
     "variant": "B1.2",
-    "question": "The single-bond internuclear distance in a homonuclear molecule X₂ is 180 pm. The covalent radius of X is",
+    "question": "The Br–Br bond length is 228 pm and the nonbonded Br···Br contact distance is 370 pm. The van der Waals radius exceeds the covalent radius by",
     "options": [
-     "360 pm",
-     "90 pm",
-     "45 pm",
-     "180 pm"
+     "142 pm",
+     "71 pm",
+     "114 pm",
+     "185 pm"
     ],
     "answer": 2,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "The two identical atoms contribute equal radii, so d = 2r.",
-     "r = d/2 = 180/2 pm = 90 pm."
+     "The covalent radius is half the bonded internuclear distance: r(cov) = 228/2 = 114 pm.",
+     "The van der Waals radius is half the nonbonded contact distance: r(vdW) = 370/2 = 185 pm.",
+     "The excess is r(vdW) − r(cov) = 185 − 114 = 71 pm."
     ],
     "distractors": {
-     "1": "This doubles the bond length instead of halving it.",
-     "3": "This divides the two-atom separation by four instead of by two.",
-     "4": "This uses the full bond length as the radius of one atom."
+     "1": "This subtracts the two internuclear distances without halving them to obtain radii.",
+     "3": "This gives the covalent radius alone rather than the difference between the radii.",
+     "4": "This gives the van der Waals radius alone rather than its excess over the covalent radius."
     },
     "chunk_ids": [
      "9718fe61-c8e9-49b5-967c-1fd31fc96336",
@@ -98,96 +99,138 @@
      "schema": "wsp-1",
      "id": "B1.2",
      "subject": "chemistry",
-     "question": "The single-bond internuclear distance in a homonuclear molecule X₂ is 180 pm. The covalent radius of X is",
+     "question": "The Br–Br bond length is 228 pm and the nonbonded Br···Br contact distance is 370 pm. The van der Waals radius exceeds the covalent radius by",
      "unit_mode": "as_given",
      "quantities": [
       {
-       "id": "d",
-       "symbol": "d",
+       "id": "b",
+       "symbol": "b",
        "unit": "pm",
        "role": "given",
-       "value": "180",
-       "quote": "180 pm"
+       "value": "228",
+       "quote": "228 pm"
       },
       {
-       "id": "r",
-       "symbol": "r",
+       "id": "n",
+       "symbol": "n",
+       "unit": "pm",
+       "role": "given",
+       "value": "370",
+       "quote": "370 pm"
+      },
+      {
+       "id": "rc",
+       "symbol": "r_c",
+       "unit": "pm",
+       "role": "intermediate"
+      },
+      {
+       "id": "rv",
+       "symbol": "r_v",
+       "unit": "pm",
+       "role": "intermediate"
+      },
+      {
+       "id": "dr",
+       "symbol": "Δr",
        "unit": "pm",
        "role": "find",
-       "quote": "covalent radius of X"
+       "quote": "van der Waals radius exceeds the covalent radius by"
       }
      ],
      "steps": [
       {
-       "find": "r",
-       "equation": "d=2*r",
+       "find": "rc",
+       "equation": "b=2*rc",
        "law": "covalent radius"
+      },
+      {
+       "find": "rv",
+       "equation": "n=2*rv",
+       "law": "van der Waals radius"
+      },
+      {
+       "find": "dr",
+       "equation": "dr=rv-rc"
       }
      ],
      "figure": null,
      "options": [
       {
        "label": "a",
-       "value": "360",
+       "value": "142",
        "unit": "pm"
       },
       {
        "label": "b",
-       "value": "90",
+       "value": "71",
        "unit": "pm"
       },
       {
        "label": "c",
-       "value": "45",
+       "value": "114",
        "unit": "pm"
       },
       {
        "label": "d",
-       "value": "180",
+       "value": "185",
        "unit": "pm"
       }
      ],
-     "answer_for_options": "r"
+     "answer_for_options": "dr"
     },
     "solution": {
-     "title": "Covalent radius calculation",
-     "ask": "Find the covalent radius of X from the X₂ bond length.",
-     "plan": "Use the definition of covalent radius for a homonuclear single bond.",
+     "title": "Bonded and nonbonded radii",
+     "ask": "Find how much the van der Waals radius of Br exceeds its covalent radius.",
+     "plan": "Associate each distance with the appropriate radius, halve it, and subtract the radii.",
      "steps": [
       {
-       "title": "Relate distance to radii",
+       "title": "Find the covalent radius",
        "lines": [
-        "The two identical atoms contribute equal radii, so d = 2r."
+        "The Br–Br bond joins two identical atoms.",
+        "r(cov) = 228/2 = 114 pm."
        ]
       },
       {
-       "title": "Find one radius",
+       "title": "Find the nonbonded radius",
        "lines": [
-        "r = d/2 = 180/2 pm = 90 pm."
+        "The nonbonded contact distance is twice the van der Waals radius.",
+        "r(vdW) = 370/2 = 185 pm."
+       ]
+      },
+      {
+       "title": "Compare the radii",
+       "lines": [
+        "r(vdW) − r(cov) = 185 − 114 = 71 pm."
        ]
       }
      ],
-     "mistake": "Confusing the internuclear distance with the radius.",
-     "remember": "For identical singly bonded atoms, the bond length is twice the covalent radius."
+     "mistake": "Subtracting contact distances as though each were the radius of one atom.",
+     "remember": "Bonded and nonbonded contact distances give covalent and van der Waals radii, respectively."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
-     "r": {
-      "value": 90.0,
+     "dr": {
+      "value": 71.0,
       "unit": "pm",
-      "tex": "90",
+      "tex": "71",
       "part": null,
-      "symbol": "r"
+      "symbol": "Δr"
      }
     },
     "chosen": "b",
     "warnings": [
      {
       "code": "LAW_NEW",
-      "where": "steps[0] (r)",
-      "message": "'covalent radius' (d=2*r) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+      "where": "steps[0] (rc)",
+      "message": "'covalent radius' (b=2*rc) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (rv)",
+      "message": "'van der Waals radius' (n=2*rv) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
    },
