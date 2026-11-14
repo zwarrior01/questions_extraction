@@ -22,6 +22,7 @@
     const F = root.QXFigures || (typeof module !== 'undefined' && typeof require === 'function' ? require('./figures.js') : null);
     if (!F || !F.register) throw new Error('figures-bio.js needs figures.js loaded first');
     const { esc, num, checkParams, defs, texToSvg } = F.kit;
+    const sup = F.kit.superscripts || (t => t);   // 10⁻⁶, K⁻¹: raised digits (the handwriting font has no superscript glyphs)
 
     // tissue colours: CSS tokens (notes.css defines light and dark values), with fallbacks for pages without it
     const C = {
@@ -49,7 +50,7 @@
         const size = o.size || 17, lines = String(s).split('\n'), lh = size * 1.18;
         const y0 = o.middle ? y - (lines.length - 1) * lh / 2 + size * 0.32 : y;
         return `<text x="${num(x, 1)}" y="${num(y0, 1)}" font-size="${size}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.label}">`
-            + lines.map((l, i) => `<tspan x="${num(x, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${sub(l, size)}</tspan>`).join('') + '</text>';
+            + lines.map((l, i) => `<tspan x="${num(x, 1)}"${i ? ` dy="${num(lh, 1)}"` : ''}>${sup(sub(l, size))}</tspan>`).join('') + '</text>';
     }
     // "_2" → a subscript moved by an explicit dy (baseline-shift drops too far in handwriting fonts and leaves a gap);
     // "*Nostoc*" → italic (scientific names); $...$ → LaTeX
