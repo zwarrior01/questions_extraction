@@ -71,6 +71,38 @@
         }
     });
 
+    /* ======================================================================
+       inclined_plane_axis: Axially loaded bar with inclined section
+       brief: experiments/figkit/briefs/inclined_plane_axis.json
+       ====================================================================== */
+    D.register('inclined_plane_axis', {
+        title: "Axially loaded bar with inclined section",
+        use_when: "Use for stress on an inclined section of an axially loaded bar, Solids section 8.2.",
+        params: {
+            F: {"type": "number", "required": true, "min": 1, "desc": "tensile force, N"},
+            A_cm2: {"type": "number", "required": true, "min": 0.1, "desc": "cross-sectional area, cm²"},
+            alpha: {"type": "number", "required": true, "min": 45, "max": 85, "desc": "plane-axis angle, °"},
+            values: {"type": "boolean", "desc": "show given values when true"}
+        },
+        parts: "bar, plane, forces, angle",
+        example: {"F": 800, "A_cm2": 2, "alpha": 60},
+        validate(p) { return checkParams(this.params, p); },
+        render(p, id, label) {
+            const W = 480, H = 340, half = 30, dx = half / Math.tan(deg(p.alpha));
+            let body = part(id, 'bar', bar(70, 105, 410, 105, 60));
+            body += part(id, 'plane', ln(240 - dx, 135, 240 + dx, 75, 'v', 3, true));
+            body += part(id, 'forces', force(id, 70, 105, -44, 0, '', 'a') + force(id, 410, 105, 44, 0, '', 'a'));
+            body += tx(43, 72, 'F', {anchor: 'middle', color: 'a', size: 20}) + tx(437, 72, 'F', {anchor: 'middle', color: 'a', size: 20});
+            if (p.values !== false) body += tx(240, 30, giv(p, 'F', p.F, 'N'), {anchor: 'middle', size: 20});
+            body += tx(240, 172, giv(p, 'A', p.A_cm2, 'cm²'), {anchor: 'middle', size: 20});
+            const x = 175, y = 285, length = 100, a = deg(p.alpha);
+            body += part(id, 'angle', ln(x, y, x + 150, y, 'pencil', 1.5, true) + ln(x, y, x + length * Math.cos(a), y - length * Math.sin(a), 'v', 3, true) + angleMark(x, y, 38, 0, p.alpha, 'α', {size: 20}));
+            body += tx(335, 292, 'axis', {size: 18});
+            if (p.values !== false) body += tx(240, 325, giv(p, 'α', p.alpha, '°'), {anchor: 'middle', size: 20});
+            return figure(id, W, H, body, label, key([]));
+        }
+    });
+
     /* @@TOOLS@@  (figkit.py new <tool> adds a tool's skeleton above this line) */
 
     if (typeof module !== 'undefined' && module.exports) module.exports = F;

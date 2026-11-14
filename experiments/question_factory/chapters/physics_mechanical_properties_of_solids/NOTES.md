@@ -104,3 +104,5 @@ Rewrote all 17 flagged items in the 16 named draft files, preserving their varia
 All 16 required file checks pass. The current expanded map also required five previously absent set-2 items in affected files: A1.3, A3.3, B5.3, D3.3 and D3.4; these were added and checked. Finalization reports **135 items; 0 fail after shuffling**. Check evidence: `auto/realism_fix_level_checks.json`; the three new/changed figures passed phone/desktop inspection with no reported problems (`auto/realism_fix_figures/`).
 
 Factory/source issues: `refs/PROFILE.md` is absent; used the local exam references and writing rules. The existing percentage-output limitation was encountered again; the error questions now ask for maximum fractional error directly. No factory or solver changes. No git, blind pack, factory render or export was run. Nothing remains for this repair task.
+
+2026-11-14: Corrected A1.3-s2 with a new inclined-section figure showing the given plane–axis angle and no force-component caption. Figkit check: 0 errors, 0 warnings; A1 set 2: 3/3 pass; finalize: 135 items, 0 fail. The new figure tool remains in the lab pending reviewer promotion. Factory issues: none.
