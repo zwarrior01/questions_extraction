@@ -2,9 +2,9 @@
 
 122 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.42; 1: 3, 2: 14, 3: 56, 4: 27, 5: 22
-- difficulty against the real ones: similar 60, easier 53, harder 9
-- exam fit: NEET 109, school only 11, none 2
+- realism (1-5): average 3.64; 2: 1, 3: 67, 4: 29, 5: 25
+- difficulty against the real ones: similar 68, easier 40, harder 14
+- exam fit: NEET 116, school only 6
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,7 +14,7 @@
 
 ## Most common tells
 
-- options not in exam style (5)
+- options not in exam style (7)
 - unusual phrasing 'compatible with' instead of standard exam phrasing such as 'correct for' or 'characteristic of' (1)
 - options formatted as semicolon-separated feature pairs characteristic of review worksheets (1)
 - abstract phrasing ('lacks the target structure') instead of asking which organism is resistant or unaffected (1)
@@ -25,25 +25,25 @@
 - paraphrases ncert terminology ('major oceanic primary production' instead of 'chief producers in the oceans') (1)
 - uses an artificial synthetic prompt structure ('which ... group combines x with y?') typical of review flashcards (1)
 - uses non-ncert terminology ('stress induces') rather than standard ncert phrasing ('unfavourable conditions') (1)
-- tests elementary-school level knowledge (1)
-- options include absurd distractors from completely unrelated taxa (fungi, bacteria, viruses) (1)
-- stem provides an unnecessary negative clue ('without cilia or flagella') that does not correspond to the options (1)
 - recycles only two diseases in a 2x2 permutation instead of presenting four distinct disease-group pairs (1)
+- stem phrasing 'disease–protozoan group combination' is slightly non-standard compared to typical neet 'correctly matched' phrasing (1)
+- includes an implausible, nonsensical distractor ('contraction of a fungal mycelium') from kingdom fungi (1)
+- distractors represent entire taxonomic categories rather than plausible alternative feeding mechanisms (1)
 
 ## Lowest realism
 
-- B5.1 (1, easier, school only): This is a trivial lower-grade question with absurd distractors drawn from completely unrelated biological kingdoms.
-- D2.3 (1, easier, none): A fundamentally flawed diagram question that describes the structures in the stem using non-NCERT terms, effectively giving away the answers.
-- C6.5 (1, easier, none): Testing fungal host penetration with distractors like photosynthesis and nitrogen fixation renders the question unusable for any real exam.
-- A2.3 (2, easier, school only): Explicitly citing NCERT in the stem and using basic eukaryotic features as distractors makes this suitable only for a school-level quiz rather than a competitive exam.
-- C5.3 (2, easier, school only): The question gives away its own answer in the stem and includes an absurd distractor ('Monera') for a fungal class, making it suitable only for school-level tests.
-- E4.1 (2, easier, NEET): Repeating Venus flytrap with contradictory attributes creates an obvious giveaway that makes the question far too easy and technically flawed for a competitive exam.
-- E4.2 (2, easier, school only): An elementary textbook fill-in-the-blank question testing basic ploidy definitions that belongs in a school test rather than NEET.
-- A2.5 (2, easier, NEET): Mentions histones directly in the stem and pairs them with obvious non-sequitur distractors, trivializing an otherwise advanced AIPMT topic.
-- A3.4 (2, easier, NEET): The stem relies on awkward textbook phrasing, and the options suffer from a glaring category error by listing a metabolic process alongside oxygen-tolerance categories.
-- A6.5 (2, harder, NEET): The question tests valid NCERT concepts regarding reproduction in algae and cyanobacteria, but employs convoluted and unidiomatic phrasing that would not appear in an official NEET paper.
-- A6.7 (2, easier, school only): While enzyme stability in thermophiles is a relevant topic, attributing eukaryotic organelles to prokaryotes makes the distractors biologically absurd and trivializes the question.
-- A3.10 (2, easier, NEET): While testing the high-yield topic of Agrobacterium-mediated gene transfer, the incomplete stem and implausible distractors make the question far too easy and worksheet-like.
+- B5.1 (2, easier, school only): This is an elementary middle-school science question testing pseudopodia and phagocytosis that is far too basic for NEET.
+- A5.1 (3, similar, NEET): While testing essential NCERT facts about Mycoplasma, the clinical phrasing 'compatible with' and semicolon-separated options make it read like a study worksheet rather than an authentic NEET question.
+- A5.2 (3, similar, NEET): The question sets up a pharmacological premise but awkwardly asks which organism lacks the target structure rather than testing drug susceptibility, reading like a textbook comprehension drill.
+- B1.1 (3, similar, NEET): The question correctly tests Whittaker's kingdom Protista, but its riddle-like formulation and omission of NCERT's 'well-defined nucleus' reflect a school worksheet style.
+- B1.3 (3, easier, NEET): The item combines two NCERT clues in a synthetic question format using paraphrased language, making it substantially easier than the rigorous comparison questions.
+- B5.3 (3, easier, school only): Directly assesses an NCERT line on Paramecium feeding, but includes an absurd distractor ('Contraction of a fungal mycelium') that would never appear in a competitive exam.
+- C1.1 (3, easier, school only): Uses college textbook phrasing ('true fungi') and features an overly simplistic incorrect option rather than testing nuanced cell wall biochemistry like real NEET questions.
+- A1.1 (3, similar, NEET): Tests standard distinctions between Monera and Protista, but the 'feature pair' phrasing and semicolon-separated options reflect a textbook worksheet style.
+- A1.2 (3, similar, NEET): Targets standard NCERT facts on bacterial shape and flagellar motility, but the stilted stem and paired semicolon options read like a classroom drill.
+- A2.1 (3, similar, NEET): Tests standard NCERT archaebacterial habitats, but uses textbook review phrasing rather than standard NEET matching conventions.
+- B2.2 (3, easier, NEET): Tests a core NCERT fact about Gonyaulax bloom toxicity, but uses an abrupt two-part stem and an implausible distractor.
+- B3.1 (3, easier, NEET): The question violates option parallelism and cues the correct answer by making 'Protein-rich pellicle' uniquely descriptive compared to the one-word chemical distractors.
 
 ## Why generated questions were spotted (blind test)
 
