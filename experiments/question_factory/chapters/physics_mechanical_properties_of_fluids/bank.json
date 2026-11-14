@@ -2846,9 +2846,9 @@
   "blind": {
    "kind": "reason",
    "ok": true,
-   "answer": 2,
-   "agrees": false,
-   "reason": "Using constant ground-level density overestimates the integrated weight of the overlying air because real density falls with altitude.",
+   "answer": 1,
+   "agrees": true,
+   "reason": "Using the ground-level density at every height overestimates the density aloft, so the predicted pressure falls too much with altitude.",
    "doubt": ""
   },
   "checks": {
@@ -30254,6 +30254,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "In fresh water, the meltwater replaces exactly the displaced volume, while in the denser salt solution it occupies more volume than the ice displaced, so the level rises.",
+   "doubt": ""
   }
  },
  {
@@ -35631,6 +35639,102 @@
      }
     ]
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_mechanical_properties_of_fluids-C1.3-s2",
+    "subject": "physics",
+    "question": "An open cylindrical tank of cross-sectional area 0.20 m² drains water through a small bottom opening of area 2 cm². Assume ideal flow with efflux speed √(2gh) at water depth h. The time for the depth to fall from 1.8 m to 0.8 m is (g = 10 m s⁻²)",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "A",
+      "symbol": "A",
+      "unit": "m^2",
+      "role": "given",
+      "value": "0.20",
+      "quote": "0.20 m²"
+     },
+     {
+      "id": "a",
+      "symbol": "a",
+      "unit": "cm^2",
+      "role": "given",
+      "value": "2",
+      "quote": "2 cm²"
+     },
+     {
+      "id": "h1",
+      "symbol": "h_1",
+      "unit": "m",
+      "role": "given",
+      "value": "1.8",
+      "quote": "1.8 m"
+     },
+     {
+      "id": "h2",
+      "symbol": "h_2",
+      "unit": "m",
+      "role": "given",
+      "value": "0.8",
+      "quote": "0.8 m"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "unit": "m s^-2",
+      "role": "given",
+      "value": "10",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "t",
+      "symbol": "t",
+      "unit": "s",
+      "role": "find",
+      "quote": "The time for the depth to fall from 1.8 m to 0.8 m"
+     }
+    ],
+    "steps": [
+     {
+      "find": "t",
+      "equation": "t = 2*A/a*(sqrt(h1)-sqrt(h2))/sqrt(2*g)",
+      "law": "continuity"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "400",
+      "unit": "s"
+     },
+     {
+      "label": "b",
+      "value": "200",
+      "unit": "s"
+     },
+     {
+      "label": "c",
+      "value": "100",
+      "unit": "s"
+     },
+     {
+      "label": "d",
+      "value": "600",
+      "unit": "s"
+     }
+    ],
+    "answer_for_options": "t"
+   },
+   "values": {
+    "t": "200 s"
+   }
   }
  },
  {
@@ -37269,7 +37373,7 @@
    "ok": true,
    "answer": 4,
    "agrees": false,
-   "reason": "Clockwise spin increases the relative air speed over the upper side, lowering its pressure and pulling toward the top of the page.",
+   "reason": "The clockwise surface motion opposes the leftward flow above the ball, increasing the relative air speed there, and the resulting Magnus force points toward the top of the page.",
    "doubt": ""
   },
   "checks": {
