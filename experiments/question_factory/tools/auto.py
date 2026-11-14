@@ -58,8 +58,11 @@ ROLES = {"make": _role("make", CODEX_MODEL, CODEX_EFFORT),          # designs th
 # when a cheaper model does not deliver on a chapter, that kind of work moves up for the rest of the chapter
 ESCALATE = {"more": (CODEX_MODEL, "high"), "fix": (CODEX_MODEL, "medium"), "blind": ("gpt-6.1-terra", "medium")}
 ESC = set()         # kinds of work moved up in the chapter being run (state.json "escalated")
-GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")
-GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-medium")   # repetitive sorting work
+GEMINI_MODEL = os.environ.get("QF_GEMINI_MODEL", "gemini-3.8-flash-high")       # the review: is each question correct
+GEMINI_JUDGE = os.environ.get("QF_GEMINI_JUDGE", "gemini-3.8-flash-high")       # realism 1-5 against real questions: kept on
+#                                     one setting, so scores stay comparable across sets and chapters (the escalation uses them)
+GEMINI_SPOT = os.environ.get("QF_GEMINI_SPOT", "gemini-3.8-flash-medium")       # the blind test: real or generated?
+GEMINI_LIGHT = os.environ.get("QF_GEMINI_LIGHT", "gemini-3.8-flash-low")        # sorting real questions into the map
 PARALLEL = int(os.environ.get("QF_PARALLEL", "4"))                                # Gemini calls at once
 FIVE_H_MAX, WEEK_MAX = 85, 90            # % of an allowance used: wait for the 5-hour reset / stop for the week
 BATCH = 6                                # questions per Gemini call
@@ -863,11 +866,14 @@ def run(slug, max_rounds=3, sets=None):
             elif step == "benchmark":
                 d = ch.d
                 for tool in ("coverage", "benchmark"):
+                    t0 = time.time()
                     args = ([ch.slug, info, "--dir", d] if tool == "coverage" else [d, info, "--sets", ",".join(str(k) for k in sorted({b.get("set", 1) for b in ch.bank()}))])
                     p = subprocess.run([os.path.join(ch.F, ".venv", "bin", "python"), os.path.join(ch.F, "tools", f"{tool}.py"), *args],
                                        capture_output=True, text=True, cwd=ch.F, timeout=4 * 3600, env=clean_env())
                     if p.returncode:
                         raise Stop(f"{tool} failed: {(p.stdout + p.stderr)[-400:]}")
+                    if time.time() - t0 > 20:          # it made calls (not already done)
+                        spend("gemini", f"{tool} [{GEMINI_LIGHT if tool == 'coverage' else GEMINI_JUDGE + ' / ' + GEMINI_SPOT}]", t0, {})
                 b = load(f"{ch.auto}/benchmark.json") or {}
                 J = b.get("judge", [])
                 res = (f"benchmark: realism {sum(r['realism'] for r in J) / max(1, len(J)):.2f} average over {len(J)}; "
