@@ -17,8 +17,9 @@ Read CODEX_FACTORY.md first. Run through ./qf.sh (it sets up the Python environm
   ./qf.sh blind check <slug>             the blind answers against the keys
   ./qf.sh render <slug>                  every figure as a PNG (figs/)
   ./qf.sh export <slug>                  export/: the CSVs, solutions, figures and REVIEW_PACK.md (committed)
-  ./qf.sh load <slug> --batch <b> --prefix ABCD [--commit]
+  ./qf.sh load <slug> --batch <b> --prefix ABCD [--accept <sheet.csv>] [--commit]
                                          after the owner's review: into Supabase through intake.py (dry run unless --commit)
+  ./qf.sh queue <slug> [<slug> ...] [--sets N]   several chapters overnight (waits when an allowance is used up)
   ./qf.sh auto <slug> [--rounds 3] | --next | auto usage
                                          all of it unattended: Codex writes, blind-solves and fixes, Gemini reviews
                                          (tools/auto.py; its own worktree in ~/projects/qf_runs/<slug>)
@@ -155,7 +156,7 @@ def next_step(slug, s):
 
 def cmd_chapters(words):
     for r in chapters_index():
-        if r["ready"] != "yes":
+        if not r["ready"].startswith("yes"):
             continue
         if words and not all(w.lower() in (r["slug"] + " " + r["chapter"] + " " + r["subject"]).lower() for w in words):
             continue
@@ -169,13 +170,51 @@ def cmd_start(slug, owner=None):
     if not os.path.exists(src):
         die(f"no chapter '{slug}' in db/chapters/ (./qf.sh chapters lists them; a missing one needs tools/export_db.py, run by the owner)")
     d = chapter_dir(slug)
-    shutil.copy2(src, f"{d}/chapter.json")
+    ch = load(src)
+    from common import canonical_subject, refs_library
+    ch["unit"], ch["subject"] = ch.get("subject", ""), canonical_subject(ch.get("subject", ""))
+    dump(f"{d}/chapter.json", ch)
+    lib = refs_library(slug)
+    if lib:
+        take_refs(d, lib)
     import digest
     digest.make(slug, owner)
     os.makedirs(f"{d}/refs", exist_ok=True)
     if not os.path.exists(f"{d}/refs/sources.json"):
         dump(f"{d}/refs/sources.json", [])
+    if lib:
+        print(f"references taken in from {lib}: refs/PROFILE.md says what this chapter's real questions look like")
     print(f"{slug}: started. Next: {next_step(slug, stage(slug))}")
+
+
+def take_refs(d, lib):
+    """the owner's reference questions (PYQ sheet tabs, Aakash) as compact texts in refs/, with the chapter's exam
+    profile: what real questions look like. refs/ is git-ignored (the texts are copyrighted)"""
+    os.makedirs(f"{d}/refs", exist_ok=True)
+    srcs = []
+    for f in sorted(os.listdir(lib)):
+        if f in ("PROFILE.md", "profile.json"):
+            shutil.copy2(os.path.join(lib, f), f"{d}/refs/{f}")
+        elif f.endswith(".csv"):
+            rows = list(csv.DictReader(open(os.path.join(lib, f), newline="", encoding="utf-8")))
+            name = f[:-4]
+            lines = []
+            for i, r in enumerate(rows):
+                if "guide" in name:                      # the owner's model guide: kept whole
+                    lines.append(" | ".join(v for v in r.values() if v))
+                    continue
+                t = r.get("question_text") or r.get("Question Text") or r.get("Benchmark Question Text") or ""
+                if not t.strip():
+                    continue
+                opts = [r.get(k, "") for k in ("option_1", "option_2", "option_3", "option_4", "Option A", "Option B", "Option C", "Option D") if r.get(k)]
+                ex = r.get("Exam Details") or r.get("Provenance / Exam Year") or r.get("section") or ""
+                lines.append(f"[{name}:{i + 1}] ({ex}) {t.strip()}" + (" || " + " | ".join(o for o in opts if o and o != "N/A") if opts else ""))
+            open(f"{d}/refs/{name}.txt", "w").write("\n".join(lines) + "\n")
+            what = ("the owner's model guide (models, principles, formulae, exam weightage)" if "guide" in name else
+                    "Aakash study-package questions" if name == "aakash" else f"the owner's collected questions: {name[4:].replace('_', ' ')}")
+            srcs.append({"file": f"{name}.txt", "label": name, "what": what, "url": "owner's Google Drive / Aakash extraction"})
+    dump(f"{d}/refs/sources.json", srcs)
+    print(f"refs: {len(srcs)} sources from {lib}")
 
 
 def cmd_status(slug):
@@ -244,6 +283,10 @@ def cmd_prompt_level(slug, L, k=1):
             "params with `./qf.sh tool <name>` before you use it. Write numbers in Unicode, never compute an answer in your head: "
             "a numerical's plan is solved by the program.", "", "## Instructions", "", generate.SYSTEM, "",
             "# The plan format (numerical questions)", "", generate.PLAN_FORMAT, "", "## This level", "", user]
+    if os.path.exists(f"{d}/refs/PROFILE.md"):
+        text += ["", "## What this chapter's real exam questions look like", "", open(f"{d}/refs/PROFILE.md").read(),
+                 "The real questions themselves are in `refs/` (the owner's PYQs and Aakash): read the ones of this level's "
+                 "skills and write yours at their standard. Never copy their wording, situations or numbers."]
     if k > 1:
         before = earlier(d, L, k)
         text += ["", f"## Set {k}: questions already written for these variants", "",
@@ -258,9 +301,22 @@ def cmd_prompt_level(slug, L, k=1):
     print(f"wrote chapters/{slug}/prompts/level_{name}.md ({len(''.join(text)) // 1000} k characters)")
 
 
+def chapter_context(slug):
+    """the checks' chapter settings: the solver's subject, and the stem limit from the exam profile (when the chapter has one)"""
+    import generate
+    d = chapter_dir(slug)
+    generate.SUBJECT = ((load(f"{d}/chapter.json") or {}).get("subject") or "physics").lower()
+    prof = load(f"{d}/refs/profile.json")
+    if prof and prof.get("stem_words"):
+        sw = prof["stem_words"]
+        generate.STEM_MAX = max(28, round(1.4 * sw["q3"]))
+        generate.STEM_MEDIAN = sw["median"]
+
+
 def cmd_check_level(slug, which, k=None):
     """k None: set 1 for one level; every set present for "all". New sets are also checked against earlier ones."""
     import generate
+    chapter_context(slug)
     d = chapter_dir(slug)
     tree = load(f"{d}/pattern_tree.json")
     levels = [lv for _, lv in tree_levels(tree)] if which == "all" else [lv for _, lv in tree_levels(tree) if lv["code"] == which]
@@ -323,7 +379,8 @@ one general tool can serve."""))
 
 # ---------------------------------------------------------------- blind solving (a second, separate session)
 def numeric(opts):
-    return all(re.match(r"\s*[-−]?\d", o) for o in opts)
+    import generate
+    return generate.numeric_options(opts)
 
 
 def cmd_blind_pack(slug):
@@ -373,7 +430,7 @@ def cmd_blind_check(slug):
             continue
         if numeric(it["options"]) and isinstance(a.get("plan"), dict):
             plan = dict(a["plan"], question=it["question"], id=b["id"], schema="wsp-1")
-            plan.setdefault("subject", "physics")
+            plan.setdefault("subject", ((load(f"{d}/chapter.json") or {}).get("subject") or "physics").lower())
             plan["figure"] = None
             R = generate.wsp_check(plan)
             rep = R.report()
@@ -475,6 +532,7 @@ if __name__ == "__main__":
     elif c == "figures":
         cmd_figures(a[1])
     elif c == "finalize":
+        chapter_context(a[1])
         import finalize
         finalize.run(a[1])
     elif c == "blind" and a[1] == "pack":
@@ -485,10 +543,15 @@ if __name__ == "__main__":
         cmd_render(a[1])
     elif c == "export":
         cmd_export(a[1])
+    elif c == "queue":
+        import qf_queue as _q
+        _q.main(a[1:])
     elif c == "auto":
         import auto
         auto.main(a[1:])
     elif c == "load":
-        cmd_load(a[1], opt("--batch") or die("--batch <name>"), opt("--prefix") or die("--prefix ABCD"), "--commit" in a)
+        import load_intake
+        load_intake.main(a[1], opt("--batch") or die("--batch <name>"), opt("--prefix") or die("--prefix ABCD"), "--commit" in a,
+                         load_intake.accepted(opt("--accept")) if opt("--accept") else None)
     else:
         sys.exit(__doc__)
