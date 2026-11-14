@@ -65,3 +65,7 @@ Prepared and checked A1, A2 and D1 (four questions each). Chose short exam-style
 ## Set 2 exam-style repairs — 2026-11-14
 
 Rewrote A1.2-s2 with a labelled calibration graph and consistent symbolic temperature-interval options, A1.4-s2 to distinguish heat absorption from temperature change during melting, and D1.1-s2 as an application of Kirchhoff’s law. Updated figures, keys, distractors and worked solutions as needed; preserved each variant, skill, form and difficulty. A1 and D1 set 2 checks both pass (4/4); finalization reports 92 items and 0 fail after shuffling. No disputes, new factory issues or remaining work within this repair scope. No git, blind pack, render or export commands were run.
+
+## Blind disagreement review — 2026-11-14
+
+A1.2-s2 already keys option 4, matching the reported blind answer. Its calibration gives 2 K per division, so the question was left unchanged and the discrepancy recorded in auto/disputes.json. The A1 set 2 check passed (4/4), and finalization reported 92 items and 0 failures. No new factory issues.
