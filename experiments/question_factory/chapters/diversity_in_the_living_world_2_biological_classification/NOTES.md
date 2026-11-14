@@ -155,3 +155,9 @@ Numbers follow the order in the user’s list. This table is the extension-cover
 - A6.5: added “respectively” to the stem to require the green alga first and the cyanobacterium second, resolving ambiguity from reversed pairs. Options, key and solution remain valid.
 - Validation: A6 check passes (7/7); finalize reports 122 items, 0 fail after shuffling.
 - Nothing remains for this fix; no uncertainties or new factory issues. No git, blind pack, render or export commands were run.
+
+### Exam-realism fixes — 2026-11-14
+
+- Rewrote all 17 flagged variants in B5, A2, D2, C5, E4, A3, A6, C6, D3 and B4, preserving their IDs, skills, natures and difficulties. Replaced unrelated distractors with relevant alternatives, removed stem answer cues and textbook attribution, and updated keys, distractor reasons and worked solutions. A6.5 now requires evaluating both members of each pair; E4.2 applies generation/ploidy distinctions to a fern. D2.3 retains the existing P–S phage diagram and asks for labels without describing the answers.
+- Used PROFILE.md and supplied exam references for style. Checked the specialised Physarum capillitium detail against [primary microscopy observations](https://pmc.ncbi.nlm.nih.gov/articles/PMC2100162/); alternatives distinguish true plasmodial, aggregative and parasitic forms. No disputes were needed.
+- Validation: all 10 changed levels pass; rechecked A6 and D2 after final wording edits. Finalize: 122 items, 0 fail after shuffling. Nothing remains for these fixes; no new factory issues or unresolved uncertainties. No git, blind pack, render or export commands were run.
