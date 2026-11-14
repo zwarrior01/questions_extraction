@@ -1,17 +1,18 @@
 # Automatic run: Mechanical Properties of Fluids
 
-**NEEDS DECISION**: the reviewer's verdicts
+**STOPPED**: codex: the weekly allowance is 92% used (resets Mon 16 Nov 17:25); run again after that
 
-- branch `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, updated 2026-11-13 21:16
-- 98 questions; blind solve agrees on 98; review: 97 ok, 1 fix, 0 drop
-- questions per variant (sets): 2; fix rounds: 1; writing sessions: 0
+- branch `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, updated 2026-11-14 10:56
+- 224 questions; blind solve agrees on 118; review: 161 ok, 0 fix, 0 drop
+- questions per variant (sets): 2; fix rounds: 3; writing sessions: 0
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 0% (resets Fri 13 Nov 21:27), week 40% (resets Mon 16 Nov 17:25); Gemini 5h 1% (resets Fri 13 Nov 21:22), week 1% (resets Fri 20 Nov 16:22)
-- allowances now: Codex 5h 69% (resets Fri 13 Nov 21:27), week 51% (resets Mon 16 Nov 17:25); Gemini 5h 34% (resets Fri 13 Nov 21:22), week 10% (resets Fri 20 Nov 16:22)
+- allowances now: Codex 5h 79% (resets Sat 14 Nov 12:34), week 92% (resets Mon 16 Nov 17:25); Gemini 5h 6% (resets Sat 14 Nov 14:51), week 39% (resets Fri 20 Nov 23:51)
 
 ## Disputed (Codex left these unchanged; Claude and the owner decide)
 
-- **C2.1-s2**: reviewer: In wrong_options for option (4), interchanging the driving depth (2.4 m) and fall height (1.2 m) gives R = 2√(1.2 × 2.4) = 3.39 m (the same range) because R is symmetric in h and y. The distractor value 4.8 m actually comes from mistakenly using the depth (2.4 m) as both the efflux head and the fall height (R = 2 × 2.4 m = 4.8 m), or using R = 2h. Update the wrong_options explanation accordingly. — Codex: left unchanged without a reason
+- **A8.2**: reviewer: (blind solve disagreed) — Codex: For floating equilibrium the initial displaced water volume equals the total mass divided by water density. The air mass is negligible, so the meltwater has the same volume as the initial displacement; the cavity does not cause a level change.
+- **A3.4**: reviewer: (blind solve disagreed) — Codex: The draft already keys option 2, which is the blind solver’s answer. In an isothermal atmosphere density decreases with altitude, so using ground-level density throughout overestimates the pressure loss and predicts too low a pressure.
 
 ## Steps
 
@@ -26,6 +27,22 @@
 | 2026-11-13 21:00 | export | render + export: 4 figures drawn into chapters/physics_mechanical_properties_of_fluids/figs/ / 98 questions, 66 wordless solutions  , 0 figure requests / 49 rows keep their earlier 'ok'; 49 need review / patterns.csv, 98 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
 | 2026-11-13 21:15 | review | Gemini reviewed 49 of 49: 48 ok, 1 fix, 0 drop |
 | 2026-11-13 21:16 | fix-review | fix round 1 (the reviewer's verdicts): 1 questions; unchanged (disputed): ['C2.1-s2'] |
+| 2026-11-14 09:06 | export | render + export: 4 figures drawn into chapters/physics_mechanical_properties_of_fluids/figs/ / 98 questions, 66 wordless solutions  , 0 figure requests / 97 rows keep their earlier 'ok'; 1 need review / patterns.csv, 98 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 09:07 | review | Gemini reviewed 1 of 1: 1 ok, 0 fix, 0 drop |
+| 2026-11-14 09:30 | extend | map extended for 111 uncovered real questions (111 kinds) |
+| 2026-11-14 09:34 | blind | blind solve: 61 agree, 2 disagree, 0 not answered |
+| 2026-11-14 09:36 | fix-blind | fix round 2 (the blind solve disagreed): 2 questions; unchanged (disputed): ['A8.2'] |
+| 2026-11-14 09:36 | blind | blind solve: 2 agree, 0 disagree, 0 not answered |
+| 2026-11-14 09:37 | export | render + export: 4 figures drawn into chapters/physics_mechanical_properties_of_fluids/figs/ / 161 questions, 101 wordless solutions  , 0 figure requests / 98 rows keep their earlier 'ok'; 63 need review / patterns.csv, 161 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 09:46 | review | Gemini reviewed 63 of 63: 63 ok, 0 fix, 0 drop |
+| 2026-11-14 09:57 | benchmark | benchmark: realism 3.06 average over 161; 25 at 2 or below / by set: set 1 3.19, set 2 2.78 |
+| 2026-11-14 10:14 | fix-realism | realism round: 25 questions rewritten in exam style |
+| 2026-11-14 10:18 | blind | blind solve: 23 agree, 2 disagree, 0 not answered |
+| 2026-11-14 10:19 | fix-blind | fix round 3 (the blind solve disagreed): 1 questions; unchanged (disputed): ['A3.4'] |
+| 2026-11-14 10:20 | export | render + export: 4 figures drawn into chapters/physics_mechanical_properties_of_fluids/figs/ / 161 questions, 101 wordless solutions  , 0 figure requests / 136 rows keep their earlier 'ok'; 25 need review / patterns.csv, 161 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 10:26 | review | Gemini reviewed 25 of 25: 25 ok, 0 fix, 0 drop |
+| 2026-11-14 10:32 | benchmark | benchmark: realism 3.35 average over 161; 2 at 2 or below / by set: set 1 3.42, set 2 3.20 |
+| 2026-11-14 10:56 | more | set 2, writing session 2: written and checked |
 
 ## Usage (every session)
 
@@ -45,10 +62,38 @@
 | 2026-11-13 21:13 | gemini | review 6 | 3.3 | 12k (0) | 60k | 32 % | 9 % |
 | 2026-11-13 21:15 | gemini | review 1 | 1.4 | 10k (0) | 17k | 34 % | 10 % |
 | 2026-11-13 21:16 | codex | fix | 0.8 | 222k (207k) | 1k | 70.0 % | 51.0 % |
+| 2026-11-14 09:07 | gemini | review 1 | 0.3 | 10k (0) | 4k | 37 % | 36 % |
+| 2026-11-14 09:30 | codex | make-extend [gpt-6.1-sol high] | 22.8 | 4392k (4298k) | 43k | 46.0 % | 87.0 % |
+| 2026-11-14 09:34 | codex | blind [gpt-6-luna high] | 3.7 | 305k (270k) | 11k | 47.0 % | 87.0 % |
+| 2026-11-14 09:35 | codex | fix [gpt-6.1-terra medium] | 1.0 | 225k (210k) | 2k | 47.0 % | 87.0 % |
+| 2026-11-14 09:36 | codex | blind [gpt-6-luna high] | 0.5 | 85k (71k) | 1k | 48.0 % | 87.0 % |
+| 2026-11-14 09:38 | gemini | review 6 | 0.6 | 11k (0) | 8k | 39 % | 36 % |
+| 2026-11-14 09:39 | gemini | review 6 | 0.8 | 11k (0) | 13k | 39 % | 36 % |
+| 2026-11-14 09:39 | gemini | review 6 | 0.7 | 11k (0) | 10k | 39 % | 36 % |
+| 2026-11-14 09:40 | gemini | review 6 | 0.8 | 11k (0) | 13k | 39 % | 36 % |
+| 2026-11-14 09:41 | gemini | review 6 | 0.7 | 11k (0) | 12k | 40 % | 36 % |
+| 2026-11-14 09:42 | gemini | review 6 | 0.8 | 11k (0) | 13k | 39 % | 36 % |
+| 2026-11-14 09:43 | gemini | review 6 | 0.7 | 11k (0) | 12k | 39 % | 36 % |
+| 2026-11-14 09:43 | gemini | review 6 | 0.6 | 11k (0) | 9k | 39 % | 36 % |
+| 2026-11-14 09:44 | gemini | review 6 | 1.2 | 11k (0) | 19k | 40 % | 36 % |
+| 2026-11-14 09:46 | gemini | review 6 | 1.2 | 11k (0) | 19k | 40 % | 36 % |
+| 2026-11-14 09:46 | gemini | review 3 | 0.6 | 10k (0) | 8k | 40 % | 36 % |
+| 2026-11-14 09:48 | gemini | coverage [gemini-3.8-flash-low] | 1.2 | 0 (0) | 0 | 42 % | 37 % |
+| 2026-11-14 09:57 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 9.8 | 0 (0) | 0 | 3 % | 38 % |
+| 2026-11-14 10:14 | codex | fix-realism [gpt-6.1-sol high] | 15.8 | 2505k (2410k) | 33k | 57.0 % | 89.0 % |
+| 2026-11-14 10:18 | codex | blind [gpt-6-luna high] | 3.9 | 282k (250k) | 12k | 58.0 % | 89.0 % |
+| 2026-11-14 10:19 | codex | fix [gpt-6.1-terra medium] | 0.7 | 155k (137k) | 1k | 58.0 % | 89.0 % |
+| 2026-11-14 10:21 | gemini | review 6 | 0.8 | 11k (0) | 10k | 2 % | 38 % |
+| 2026-11-14 10:22 | gemini | review 6 | 1.1 | 11k (0) | 15k | 4 % | 38 % |
+| 2026-11-14 10:24 | gemini | review 6 | 1.7 | 12k (0) | 26k | 5 % | 39 % |
+| 2026-11-14 10:25 | gemini | review 6 | 1.3 | 11k (0) | 19k | 4 % | 38 % |
+| 2026-11-14 10:26 | gemini | review 1 | 0.9 | 10k (0) | 12k | 4 % | 38 % |
+| 2026-11-14 10:32 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 4.9 | 0 (0) | 0 | 5 % | 38 % |
+| 2026-11-14 10:56 | codex | more-s2 [gpt-6.1-sol high] | 23.8 | 7158k (7014k) | 55k | 79.0 % | 92.0 % |
 
-**codex**: 4 sessions, 17 minutes, 3566k input (3415k cached), 41k output
+**codex**: 12 sessions, 90 minutes, 18673k input (18074k cached), 199k output
 
-**gemini**: 10 sessions, 14 minutes, 119k input (19k cached), 232k output
+**gemini**: 30 sessions, 45 minutes, 305k input (19k cached), 452k output
 
 ## Next
 
