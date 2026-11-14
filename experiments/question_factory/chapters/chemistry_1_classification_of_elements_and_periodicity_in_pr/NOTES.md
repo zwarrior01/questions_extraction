@@ -93,3 +93,8 @@ C5 is the next free level in Model C, with C5.1 as its single anchor. It contain
 - `./qf.sh figures chemistry_1_classification_of_elements_and_periodicity_in_pr`: **0 questions wait for a drawing**.
 - `./qf.sh finalize chemistry_1_classification_of_elements_and_periodicity_in_pr`: **70 items; 0 fail after shuffling**.
 - No git, blind pack, render, export or loading commands were run. Existing blind/export/auto coverage artifacts were not regenerated; they describe the earlier bank, while bank.json and the checked items contain this extension. No requested work remains and no factory issue was encountered in this extension. Independent blind solving remains a later program-controlled step.
+
+### D2.4 review fix
+
+- Made the configuration-to-element mapping explicit in the explanation and worked solution so it remains correct after option shuffling.
+- `./qf.sh check level chemistry_1_classification_of_elements_and_periodicity_in_pr D2`: 4/4 pass; `./qf.sh finalize chemistry_1_classification_of_elements_and_periodicity_in_pr`: 70 items, 0 fail after shuffling. No factory issues.
