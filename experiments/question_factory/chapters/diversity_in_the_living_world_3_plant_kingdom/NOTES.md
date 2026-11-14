@@ -45,3 +45,9 @@ No git, blind pack, chapter render, or export commands have been run. The launch
 - Added one question for each of the 57 variants across all 19 levels. Kept the existing map and set 1 drafts unchanged. Used direct exam-style wording and specific biological terms in response to the benchmark; selected different facts or asked-for structures within the mapped forms where possible.
 - Reused the existing `plant_body` and `alternating_generations` tools, changing the missing cycle event to fertilisation. Used the solver's dimensionless maths plan for the moss chromosome count. The initially rejected moss question was revised to use an antherozoid and sporophyte foot.
 - All set 2 level checks passed; figures reported **0 questions waiting** and finalize reported **114 items, 0 fail after shuffling**. No new factory issue was observed. Blind pack, render, export and git were not run; blind review and the existing lab-tool promotion remain for the later handoff.
+
+## Set 2 realism fixes — 2026-11-14
+
+- Rewrote D3.2-s2, D3.3-s2 and E1.3-s2 using PROFILE.md and the supplied exam references, preserving their variants, concept skills and difficulties. Replaced the weak alternatives with pollen transport versus gamete delivery, competing origins of archegonium-bearing tissue, and closely related embryonic structures. Updated keys, explanations, distractor reasons and worked solutions.
+- Required checks passed: D3 and E1 with `--set 2` each **3 of 3 pass**. Finalize: **114 items; 0 fail after shuffling**.
+- No disputes, unresolved issues or factory issues for these fixes. No git, blind pack, render or export commands were run.
