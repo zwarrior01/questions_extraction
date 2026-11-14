@@ -94,3 +94,5 @@ No authoring blocker remains. Independent blind solving is still required in its
 - Added one question per variant across all 19 levels (76 new questions), with new situations, data and distractors where the fixed form permits. Used concise exam-style stems, integer counts, bare orbital labels, SI constants for conversion questions and plausible calculation traps in response to the benchmark. For the fixed recall forms such as the first shell admitting g and the capacity of n = 4, the answer is necessarily unchanged; the framing and distractors differ.
 - Each set 2 level check passes. The existing graph and table tools cover the new figures; `./qf.sh figures chemistry_1_structure_of_atom` reports 0 questions waiting. `./qf.sh finalize chemistry_1_structure_of_atom` reports 152 items and 0 fail after shuffling.
 - No new factory issue identified. Independent blind solving remains a separate later stage. No git, blind pack, render or export was run.
+
+- Reviewed blind disagreements B2.1-s2 and E3.1-s2; both keys follow the stated series and energy-order rules, so recorded disputes. No question edits were needed.
