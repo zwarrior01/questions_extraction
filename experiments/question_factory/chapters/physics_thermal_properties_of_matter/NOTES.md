@@ -44,3 +44,14 @@ No authoring or validation step remains within the requested scope. Blind solvin
 ## Exam-style revisions — 2026-11-13
 
 Rewrote A4.2, B2.3, B3.1–B3.4, B5.3 and E3.4 against the reference profile. Replaced tuple-style rod data, undefined option symbols, fragmented calorimetry wording, qualitative mixing intervals, the supplied entropy formula, implausible calorimeter distractors and perturbation terminology. B3.2 now requires a two-stage numerical heat balance; B3.3 quantifies the heat-loss bias. Updated options, distractors, solutions and numerical plans where needed, preserving variant skills and difficulty ratings. All five affected level checks pass (4/4 each); finalization reports 80 items and 0 fail after shuffling. No disputes or new factory issues. No remaining work in this repair scope; no git, blind pack, render or export commands were run.
+
+
+## Resumed authoring verification — 2026-11-14
+
+- Read CODEX_FACTORY.md completely, then FIGKIT.md, and resumed from `./qf.sh status physics_thermal_properties_of_matter`. The saved state already contained the completed map, 20 levels, 80 questions, and downstream artifacts from previous work. Decision: preserve completed authoring and validate it rather than restart the chapter or regenerate downstream artifacts.
+- Re-read the supplied PROFILE.md and source manifest. Retained the owner-reference map and existing source/style decisions documented above; no missing question kind requiring web collection was identified during this continuation.
+- The current all-level check rejected A4.2 and B3.1 because each stem had 57 words against the 50-word limit. Shortened them to 48 and 46 words, respectively, preserving every numerical given, the series constraint and equal areas, and the calorimeter's initial temperature and insulation. A4.2 now also explicitly prevents buckling. Updated their solver-plan stems and find-quantity quotations. Keys, options, equations, and worked solutions remain valid and passed the solver checks.
+- The JSON drafts are authoritative; the retained authoring helper scripts predate the editorial revisions and were not rerun.
+- Final verification: map check reports 0 problems (80 variants, 327 reference entries); `./qf.sh check level physics_thermal_properties_of_matter all` passes all 20 levels, 80/80 questions; `./qf.sh figures physics_thermal_properties_of_matter` reports 0 questions waiting; `./qf.sh finalize physics_thermal_properties_of_matter` reports 80 items and 0 fail after shuffling. Key positions: 24, 21, 17, 18 across positions 1–4.
+- No new source uncertainties or factory issues were found. Earlier source and solver limitations remain documented above. No git, blind pack, render or export commands were run in this continuation; existing downstream artifacts were left for the starting program to refresh.
+- All requested authoring and validation work is complete.
