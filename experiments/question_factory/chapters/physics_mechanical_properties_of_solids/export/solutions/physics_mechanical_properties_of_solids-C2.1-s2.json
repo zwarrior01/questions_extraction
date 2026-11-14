@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Landmarks on a metal stress–strain curve",
+  "title": "Proportional limit, yield, ultimate stress and fracture on metal curve",
   "chip": "Physics · Mechanical Properties of Solids · Stress-Strain Testing and the Elastic Region",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,59 +12,61 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "In the stress–strain curve of a metal shown, the proportional limit, elastic limit, ultimate tensile strength and fracture point are represented, respectively, by"
+   "For the stress–strain curve shown, which statement is incorrect?"
   ],
   "options": [
    {
-    "text": "A, A, D, E",
-    "why_wrong": "The proportional limit A and the elastic limit B are distinct; AB is nonlinear but elastic."
+    "text": "Deformation is completely recoverable up to B.",
+    "why_wrong": "B is the elastic limit in the stated metal curve."
    },
    {
-    "text": "A, B, D, E"
+    "text": "Hooke’s law is obeyed up to A.",
+    "why_wrong": "OA is the straight proportional region of the curve."
    },
    {
-    "text": "B, C, D, E",
-    "why_wrong": "Proportionality ends at A and elastic recovery ends at B; C is in the plastic region."
+    "text": "The tensile stress at fracture E exceeds that at D."
    },
    {
-    "text": "A, B, E, D",
-    "why_wrong": "D is the maximum-stress point and E is the fracture point."
+    "text": "Loading beyond B can leave a permanent set.",
+    "why_wrong": "Beyond the elastic limit, unloading can leave residual strain."
    }
   ],
-  "answer": 2,
+  "answer": 3,
   "figure": {
    "fig": "stress_strain",
    "params": {
     "curve": "metal",
     "labels": false,
-    "regions": false
+    "regions": false,
+    "at": 0.45,
+    "unload": true
    }
   }
  },
- "ask": "Identify the four labelled points in the given order.",
+ "ask": "Choose the correct description.",
  "steps": [
   {
-   "title": "Read the two limits",
+   "title": "Locate the limits",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "A marks the end of proportionality; B marks the elastic limit."
+       "A marks the end of proportionality; B marks the end of completely recoverable deformation."
       ]
      }
     }
    ]
   },
   {
-   "title": "Read strength and fracture",
+   "title": "Compare maximum and fracture stress",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "D is the maximum tensile stress and E is the fracture point.",
-       "The required sequence is A, B, D, E."
+       "D is the ultimate-stress point; E is fracture after the stress has fallen.",
+       "The tensile stress at fracture E is less than that at D."
       ]
      }
     }
@@ -72,15 +74,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 3
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Locate the end of the straight part, the elastic limit, the peak and the fracture.",
- "mistake": "Do not interchange the peak stress and the fracture point.",
- "remember": "The proportional limit and elastic limit need not coincide.",
+ "plan": "Distinguish the proportional limit, elastic limit, maximum stress and fracture.",
+ "mistake": "OA is the straight proportional region of the curve.",
+ "remember": "The greatest strain at fracture need not coincide with the greatest tensile stress.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-C2.1-s2",
   "variant": "C2.1",

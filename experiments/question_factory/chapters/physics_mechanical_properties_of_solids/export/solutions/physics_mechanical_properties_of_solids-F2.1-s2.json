@@ -12,26 +12,26 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A model footbridge uses a rectangular beam supported at its ends with a load at midspan. A revised beam uses the same material and central load, but its span is 1.2 times, breadth 0.80 times and vertical depth 1.5 times the original values. Work in the small-bending regime and neglect beam weight and instability. What is the revised midspan sag divided by the original sag?"
+   "A rectangular beam is supported at its ends and loaded at the centre. Another beam of the same material carries the same central load, but has twice the span, half the breadth and twice the depth. What is the sag of the second beam divided by that of the first?"
   ],
   "options": [
    {
-    "text": "0.41",
-    "why_wrong": "Breadth reduces sag when increased; multiplying by its ratio reverses that dependence."
+    "text": "2"
    },
    {
-    "text": "0.64"
+    "text": "8",
+    "why_wrong": "This treats depth as a linear rather than cubic factor."
    },
    {
-    "text": "1.56",
-    "why_wrong": "This reverses the requested ratio of revised sag to original sag."
+    "text": "0.5",
+    "why_wrong": "This treats span as a linear rather than cubic factor."
    },
    {
-    "text": "1",
-    "why_wrong": "The breadth enters to the first power, not the third power."
+    "text": "4",
+    "why_wrong": "This uses the square of depth instead of its cube."
    }
   ],
-  "answer": 2,
+  "answer": 1,
   "figure": {
    "fig": "beam_bending",
    "params": {
@@ -44,29 +44,29 @@
    }
   }
  },
- "ask": "Find the revised-to-original sag ratio.",
+ "ask": "Find sag of the second beam divided by that of the first.",
  "steps": [
   {
-   "title": "Use the beam relation",
+   "title": "Compare the dimensions",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$\\delta=Wl^3/(4bd^3Y)$."
+       "The span and depth are both doubled, so their cubic factors cancel."
       ]
      }
     }
    ]
   },
   {
-   "title": "Keep each geometric power",
+   "title": "Apply the breadth change",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$\\delta_2/\\delta_1=(l_2/l_1)^3/[(b_2/b_1)(d_2/d_1)^3]$."
+       "Halving the breadth doubles the sag."
       ]
      }
     }
@@ -79,7 +79,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The required value is 0.64."
+       "The required value is 2."
       ]
      }
     }
@@ -87,15 +87,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Take a ratio of the sag law and cancel the unchanged material modulus and load.",
- "mistake": "Breadth reduces sag when increased; multiplying by its ratio reverses that dependence.",
- "remember": "Span and vertical depth enter cubically; breadth enters linearly.",
+ "plan": "Apply the span, breadth and depth factors to δ ∝ l³/(bd³).",
+ "mistake": "This uses the square of depth instead of its cube.",
+ "remember": "Equal scale changes in span and depth cancel in the beam-sag ratio.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-F2.1-s2",
   "variant": "F2.1",

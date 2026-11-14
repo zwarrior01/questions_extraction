@@ -12,50 +12,50 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Two light metal fibres in a force sensor are made from the same material. Fibre H has diameter 0.40 mm and fibre J has diameter 0.70 mm. Equal axial forces are applied, with both fibres in the linear range. What is the stored elastic energy per unit volume in H divided by that in J?"
+   "Two wires H and J of the same material have diameters 0.30 mm and 0.60 mm. They are stretched by equal forces. What is the elastic energy per unit volume in H divided by that in J?"
   ],
   "options": [
    {
-    "text": "3.06",
-    "why_wrong": "This is the stress ratio; energy density at fixed modulus is proportional to stress squared."
+    "text": "16"
    },
    {
-    "text": "9.38"
+    "text": "4",
+    "why_wrong": "This uses inverse area rather than inverse area squared for energy density."
    },
    {
-    "text": "0.107",
-    "why_wrong": "The thinner fibre has greater stress at equal force, so it has greater energy density, not smaller."
+    "text": "256",
+    "why_wrong": "This squares the fourth-power ratio a second time."
    },
    {
-    "text": "88",
-    "why_wrong": "Squaring the diameter factor twice after forming the fourth-power dependence overcounts the area effect."
+    "text": "0.0625",
+    "why_wrong": "This reverses the requested energy-density ratio."
    }
   ],
-  "answer": 2
+  "answer": 1
  },
- "ask": "Find the energy-density ratio.",
+ "ask": "Find elastic energy per unit volume in H divided by that in J.",
  "steps": [
   {
-   "title": "Cancel the common material modulus",
+   "title": "Compare the stresses",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$u=\\sigma^2/(2Y)$ and $\\sigma=F/A$."
+       "For equal forces, $\\sigma_H/\\sigma_J=A_J/A_H=(d_J/d_H)^2$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the diameter dependence",
+   "title": "Compare energy densities",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$u_H/u_J=(A_J/A_H)^2=(d_J/d_H)^4$."
+       "$u_H/u_J=(\\sigma_H/\\sigma_J)^2=(d_J/d_H)^4$."
       ]
      }
     }
@@ -68,7 +68,7 @@
      "tool": "text",
      "data": {
       "lines": [
-       "The required value is 9.38."
+       "The required value is 16."
       ]
      }
     }
@@ -76,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Use energy density proportional to stress squared and stress inversely proportional to area.",
- "mistake": "This is the stress ratio; energy density at fixed modulus is proportional to stress squared.",
- "remember": "At equal force and modulus, elastic energy density varies as diameter to the power −4.",
+ "plan": "Use energy density σ²/(2Y), with stress equal to force divided by area.",
+ "mistake": "This uses inverse area rather than inverse area squared for energy density.",
+ "remember": "At fixed force and material, elastic energy density varies inversely as diameter to the fourth power.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-E2.2-s2",
   "variant": "E2.2",
