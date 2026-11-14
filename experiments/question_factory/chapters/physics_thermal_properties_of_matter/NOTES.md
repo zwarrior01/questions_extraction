@@ -77,3 +77,7 @@ Preserved the map, set 1 and the 12 completed set 2 questions in A1, A2 and D1; 
 ## Blind disagreement review — 2026-11-14
 
 Corrected A5.2-s2's overlapping option and specified positive expansion coefficients. Left C4.1-s2, C4.4-s2 and E2.3-s2 unchanged; their keys follow from the conduction integrals and cooling-graph slopes, as recorded in auto/disputes.json. A5, C4 and E2 set 2 checks each passed 4/4; finalization reported 160 items and 0 failures. No new factory issues or remaining work in this repair scope.
+
+## Figure repair — 2026-11-14
+
+Removed the misleading A4.2-s2 figure: the shared rods tool hardcodes “expansion prevented” and has no label parameter, while the cooling question describes its setup fully. A replacement figure with a neutral label remains desirable. The A4 set 2 check passed (4/4); finalization reported 160 items and 0 failures. No git, blind pack, render or export was run.
