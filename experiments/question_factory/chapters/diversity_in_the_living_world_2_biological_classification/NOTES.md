@@ -221,3 +221,7 @@ Figures reports 0 questions waiting. Finalize reports 242 items and 0 failures a
 ### C6.7-s2 stem fix — 2026-11-14
 
 Replaced the leaf-surface wording with the reviewer's requested “where” stem so all four location options fit the question. Options, key and solution remain valid. C6 set 2 check: 7 of 8 pass, with only the existing C6.4-s2 matching-label duplicate-number factory issue; that unassigned item remains unchanged. Finalize: 242 items, 0 fail after shuffling. Nothing remains for C6.7-s2; no git, blind pack, render or export was run.
+
+## Set 2 completion
+
+Continued the existing set 2 drafts and checked all 27 levels. Replaced the repeated C6.4 matching associations with fungal structures and reproduction, and E2.2 with a different four-kingdom comparison; kept the mapped match forms and used distinct distractors. Chose standard textbook terminology and exam-style options in these revisions in light of the benchmark. All levels pass, figures reports 0 waiting, and finalize reports 244 items with 0 failures. No blind pack, render or export was run in this session. Factory issues: none observed. Remaining: independent blind review and subsequent owner workflow.
