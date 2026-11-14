@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Covalent radius calculation",
+  "title": "Bonded and nonbonded radii",
   "chip": "Chemistry · Classification of Elements and Periodicity in Properties · Atomic Radius",
   "subject": "Chemistry",
   "chapter": "Classification of Elements and Periodicity in Properties",
@@ -12,50 +12,65 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "The single-bond internuclear distance in a homonuclear molecule X₂ is 180 pm. The covalent radius of X is"
+   "The Br–Br bond length is 228 pm and the nonbonded Br···Br contact distance is 370 pm. The van der Waals radius exceeds the covalent radius by"
   ],
   "options": [
    {
-    "text": "360 pm",
-    "why_wrong": "This doubles the bond length instead of halving it."
+    "text": "142 pm",
+    "why_wrong": "This subtracts the two internuclear distances without halving them to obtain radii."
    },
    {
-    "text": "45 pm",
-    "why_wrong": "This divides the two-atom separation by four instead of by two."
+    "text": "114 pm",
+    "why_wrong": "This gives the covalent radius alone rather than the difference between the radii."
    },
    {
-    "text": "90 pm"
+    "text": "185 pm",
+    "why_wrong": "This gives the van der Waals radius alone rather than its excess over the covalent radius."
    },
    {
-    "text": "180 pm",
-    "why_wrong": "This uses the full bond length as the radius of one atom."
+    "text": "71 pm"
    }
   ],
-  "answer": 3
+  "answer": 4
  },
- "ask": "Find the covalent radius of X from the X₂ bond length.",
+ "ask": "Find how much the van der Waals radius of Br exceeds its covalent radius.",
  "steps": [
   {
-   "title": "Relate distance to radii",
+   "title": "Find the covalent radius",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The two identical atoms contribute equal radii, so d = 2r."
+       "The Br–Br bond joins two identical atoms.",
+       "r(cov) = 228/2 = 114 pm."
       ]
      }
     }
    ]
   },
   {
-   "title": "Find one radius",
+   "title": "Find the nonbonded radius",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "r = d/2 = 180/2 pm = 90 pm."
+       "The nonbonded contact distance is twice the van der Waals radius.",
+       "r(vdW) = 370/2 = 185 pm."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare the radii",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "r(vdW) − r(cov) = 185 − 114 = 71 pm."
       ]
      }
     }
@@ -63,15 +78,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Use the definition of covalent radius for a homonuclear single bond.",
- "mistake": "Confusing the internuclear distance with the radius.",
- "remember": "For identical singly bonded atoms, the bond length is twice the covalent radius.",
+ "plan": "Associate each distance with the appropriate radius, halve it, and subtract the radii.",
+ "mistake": "Subtracting contact distances as though each were the radius of one atom.",
+ "remember": "Bonded and nonbonded contact distances give covalent and van der Waals radii, respectively.",
  "source": {
   "factory_id": "chemistry_1_classification_of_elements_and_periodicity_in_pr-B1.2",
   "variant": "B1.2",

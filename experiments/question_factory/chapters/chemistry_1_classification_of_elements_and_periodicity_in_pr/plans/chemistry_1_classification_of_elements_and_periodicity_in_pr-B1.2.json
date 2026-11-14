@@ -2,54 +2,83 @@
  "schema": "wsp-1",
  "id": "chemistry_1_classification_of_elements_and_periodicity_in_pr-B1.2",
  "subject": "chemistry",
- "question": "The single-bond internuclear distance in a homonuclear molecule X₂ is 180 pm. The covalent radius of X is",
+ "question": "The Br–Br bond length is 228 pm and the nonbonded Br···Br contact distance is 370 pm. The van der Waals radius exceeds the covalent radius by",
  "unit_mode": "as_given",
  "quantities": [
   {
-   "id": "d",
-   "symbol": "d",
+   "id": "b",
+   "symbol": "b",
    "unit": "pm",
    "role": "given",
-   "value": "180",
-   "quote": "180 pm"
+   "value": "228",
+   "quote": "228 pm"
   },
   {
-   "id": "r",
-   "symbol": "r",
+   "id": "n",
+   "symbol": "n",
+   "unit": "pm",
+   "role": "given",
+   "value": "370",
+   "quote": "370 pm"
+  },
+  {
+   "id": "rc",
+   "symbol": "r_c",
+   "unit": "pm",
+   "role": "intermediate"
+  },
+  {
+   "id": "rv",
+   "symbol": "r_v",
+   "unit": "pm",
+   "role": "intermediate"
+  },
+  {
+   "id": "dr",
+   "symbol": "Δr",
    "unit": "pm",
    "role": "find",
-   "quote": "covalent radius of X"
+   "quote": "van der Waals radius exceeds the covalent radius by"
   }
  ],
  "steps": [
   {
-   "find": "r",
-   "equation": "d=2*r",
+   "find": "rc",
+   "equation": "b=2*rc",
    "law": "covalent radius"
+  },
+  {
+   "find": "rv",
+   "equation": "n=2*rv",
+   "law": "van der Waals radius"
+  },
+  {
+   "find": "dr",
+   "equation": "dr=rv-rc"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "360",
+   "value": "142",
    "unit": "pm"
   },
   {
    "label": "b",
-   "value": "45",
+   "value": "114",
    "unit": "pm"
   },
   {
    "label": "c",
-   "value": "90",
+   "value": "185",
    "unit": "pm"
   },
   {
    "label": "d",
-   "value": "180",
+   "value": "71",
    "unit": "pm"
   }
  ],
- "answer_for_options": "r"
+ "answer_for_options": "dr"
 }
