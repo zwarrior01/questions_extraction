@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-77 generated questions judged side by side with real ones of the same kind (Gemini).
+136 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.52; 3: 46, 4: 22, 5: 9
-- difficulty against the real ones: similar 39, easier 27, harder 11
-- exam fit: NEET 43, JEE Main 25, school only 6, JEE Advanced 3
+- realism (1-5): average 3.71; 3: 68, 4: 40, 5: 28
+- difficulty against the real ones: similar 81, easier 35, harder 20
+- exam fit: NEET 74, JEE Main 48, school only 7, JEE Advanced 7
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -17,6 +17,7 @@
 - states 'quasi-statically', an assumption real exam papers leave implicit (2)
 - states many assumptions real papers leave implicit (2)
 - provides the formula ds=δq_rev/t in the stem (2)
+- uses 'path' instead of 'process' (2)
 - phrasing 'with q denoting...' rather than standard exam phrasing 'if q and w denote...' (1)
 - pairs work and heat rather than internal energy and heat (1)
 - directly gives the product pv instead of separate p and v coordinates or a p-v diagram (1)
@@ -28,7 +29,6 @@
 - uses hyphenated 'rigid-diatomic' (1)
 - uses textbook term 'mass-specific heat capacities' instead of indian exam phrasing 'specific heats per unit mass' (1)
 - uses lowercase c_p and c_v notation instead of capitalized c_p and c_v (1)
-- uses textbook phrasing like 'at fixed number density' rather than specifying a rigid container (1)
 
 ## Lowest realism
 
