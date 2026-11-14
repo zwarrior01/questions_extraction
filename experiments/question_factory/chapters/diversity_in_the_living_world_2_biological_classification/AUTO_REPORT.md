@@ -1,13 +1,13 @@
 # Automatic run: 2: Biological Classification
 
-**STOPPED**: set 2 is still not complete after 6 writing sessions
+**READY**: the reviewer's verdicts
 
-- branch `codex/qf-diversity_in_the_living_world_2_biological_classification-2026-11-14`, updated 2026-11-14 18:21
-- 199 questions; blind solve agrees on 199; review: 199 ok, 0 fix, 0 drop
+- branch `codex/qf-diversity_in_the_living_world_2_biological_classification-2026-11-14`, updated 2026-11-14 18:55
+- 244 questions; blind solve agrees on 244; review: 244 ok, 0 fix, 0 drop
 - questions per variant (sets): 2; fix rounds: 0; writing sessions: 1
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 59% (resets Sat 14 Nov 02:29), week 61% (resets Mon 16 Nov 17:25); Gemini 5h 16% (resets Sat 14 Nov 04:51), week 6% (resets Fri 20 Nov 23:51)
-- allowances now: Codex 5h 63% (resets Sat 14 Nov 18:27), week 10% (resets Sat 21 Nov 13:27); Gemini 5h 25% (resets Sat 14 Nov 19:51), week 50% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 16% (resets Sat 14 Nov 23:27), week 13% (resets Sat 21 Nov 13:27); Gemini 5h 31% (resets Sat 14 Nov 19:51), week 52% (resets Fri 20 Nov 23:51)
 
 ## Steps
 
@@ -72,6 +72,22 @@
 | 2026-11-14 18:15 | export | render + export: 2 figures drawn into chapters/diversity_in_the_living_world_2_biological_classification/figs/ / 199 questions, 4 wordless solutions  , 0 figure requests / 188 rows keep their earlier 'ok'; 11 need review / patterns.csv, 199 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
 | 2026-11-14 18:17 | review | Gemini reviewed 11 of 11: 11 ok, 0 fix, 0 drop |
 | 2026-11-14 18:21 | benchmark | benchmark: realism 3.70 average over 199; 8 at 2 or below / by set: set 1 3.64, set 2 3.79 |
+| 2026-11-14 18:28 | more | set 2, writing session 8: not complete yet (+43 questions) |
+| 2026-11-14 18:30 | blind | blind solve: 48 agree, 1 disagree, 0 not answered |
+| 2026-11-14 18:31 | fix-blind | fix round 1 (the blind solve disagreed): 1 questions; unchanged (disputed): [] |
+| 2026-11-14 18:31 | blind | blind solve: 1 agree, 0 disagree, 0 not answered |
+| 2026-11-14 18:31 | export | render + export: 4 figures drawn into chapters/diversity_in_the_living_world_2_biological_classification/figs/ / 242 questions, 4 wordless solutions  , 0 figure requests / 193 rows keep their earlier 'ok'; 49 need review / patterns.csv, 242 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 18:38 | review | Gemini reviewed 49 of 49: 48 ok, 1 fix, 0 drop |
+| 2026-11-14 18:39 | fix-review | fix round 2 (the reviewer's verdicts): 1 questions; unchanged (disputed): [] |
+| 2026-11-14 18:39 | blind | blind solve: 1 agree, 0 disagree, 0 not answered |
+| 2026-11-14 18:40 | export | render + export: 4 figures drawn into chapters/diversity_in_the_living_world_2_biological_classification/figs/ / 242 questions, 4 wordless solutions  , 0 figure requests / 241 rows keep their earlier 'ok'; 1 need review / patterns.csv, 242 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 18:40 | review | Gemini reviewed 1 of 1: 1 ok, 0 fix, 0 drop |
+| 2026-11-14 18:50 | benchmark | benchmark: realism 3.71 average over 242; 10 at 2 or below / by set: set 1 3.64, set 2 3.78 |
+| 2026-11-14 18:52 | more | set 2, writing session 9: written and checked (+2 questions) |
+| 2026-11-14 18:52 | blind | blind solve: 2 agree, 0 disagree, 0 not answered |
+| 2026-11-14 18:53 | export | render + export: 4 figures drawn into chapters/diversity_in_the_living_world_2_biological_classification/figs/ / 244 questions, 4 wordless solutions  , 0 figure requests / 242 rows keep their earlier 'ok'; 2 need review / patterns.csv, 244 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 18:53 | review | Gemini reviewed 2 of 2: 2 ok, 0 fix, 0 drop |
+| 2026-11-14 18:55 | benchmark | benchmark: realism 3.71 average over 244; 10 at 2 or below / by set: set 1 3.64, set 2 3.78 |
 
 ## Usage (every session)
 
@@ -152,10 +168,31 @@
 | 2026-11-14 18:16 | gemini | review 6 | 0.7 | 11k (0) | 10k | 24 % | 50 % |
 | 2026-11-14 18:17 | gemini | review 5 | 0.6 | 11k (0) | 7k | 25 % | 50 % |
 | 2026-11-14 18:21 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 4.0 | 0 (0) | 0 | 25 % | 49 % |
+| 2026-11-14 18:28 | codex | more-s2 [gpt-6.1-terra high] | 6.5 | 2167k (2121k) | 16k | 1.0 % | 11.0 % |
+| 2026-11-14 18:29 | codex | blind [gpt-6-luna high] | 1.1 | 130k (108k) | 3k | 1.0 % | 11.0 % |
+| 2026-11-14 18:31 | codex | fix [gpt-6.1-terra medium] | 0.9 | 211k (197k) | 2k | 2.0 % | 11.0 % |
+| 2026-11-14 18:31 | codex | blind [gpt-6-luna high] | 0.3 | 72k (61k) | 588 | 2.0 % | 11.0 % |
+| 2026-11-14 18:32 | gemini | review 6 | 0.4 | 11k (0) | 6k | 26 % | 51 % |
+| 2026-11-14 18:33 | gemini | review 6 | 0.7 | 11k (0) | 9k | 26 % | 50 % |
+| 2026-11-14 18:33 | gemini | review 6 | 0.5 | 11k (0) | 7k | 27 % | 51 % |
+| 2026-11-14 18:34 | gemini | review 6 | 0.6 | 11k (0) | 9k | 27 % | 51 % |
+| 2026-11-14 18:35 | gemini | review 6 | 1.6 | 11k (0) | 13k | 26 % | 50 % |
+| 2026-11-14 18:36 | gemini | review 6 | 0.7 | 14k (9k) | 11k | 27 % | 51 % |
+| 2026-11-14 18:37 | gemini | review 6 | 0.9 | 11k (0) | 14k | 26 % | 50 % |
+| 2026-11-14 18:38 | gemini | review 6 | 0.8 | 15k (9k) | 11k | 26 % | 50 % |
+| 2026-11-14 18:38 | gemini | review 1 | 0.3 | 10k (0) | 2k | 27 % | 50 % |
+| 2026-11-14 18:39 | codex | fix [gpt-6.1-sol medium] | 0.6 | 149k (133k) | 967 | 4.0 % | 11.0 % |
+| 2026-11-14 18:39 | codex | blind [gpt-6-luna high] | 0.2 | 85k (71k) | 451 | 5.0 % | 11.0 % |
+| 2026-11-14 18:40 | gemini | review 1 | 0.3 | 10k (0) | 4k | 27 % | 50 % |
+| 2026-11-14 18:50 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 9.6 | 0 (0) | 0 | 31 % | 52 % |
+| 2026-11-14 18:52 | codex | more-s2 [gpt-6.1-terra high] | 2.0 | 882k (834k) | 4k | 15.0 % | 13.0 % |
+| 2026-11-14 18:52 | codex | blind [gpt-6-luna high] | 0.3 | 95k (83k) | 736 | 15.0 % | 13.0 % |
+| 2026-11-14 18:53 | gemini | review 2 | 0.4 | 10k (0) | 6k | 31 % | 52 % |
+| 2026-11-14 18:55 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 2.0 | 0 (0) | 0 | 31 % | 52 % |
 
-**codex**: 25 sessions, 78 minutes, 17776k input (16754k cached), 149k output
+**codex**: 33 sessions, 90 minutes, 21565k input (20361k cached), 176k output
 
-**gemini**: 50 sessions, 62 minutes, 477k input (36k cached), 362k output
+**gemini**: 63 sessions, 81 minutes, 599k input (53k cached), 454k output
 
 ## Next
 
