@@ -700,6 +700,86 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A1.4",
+    "subject": "chemistry",
+    "question": "What is the energy of one photon of wavelength 750 nm? Take h = 6.60 × 10⁻³⁴ J s and c = 3.00 × 10⁸ m s⁻¹.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "given",
+      "value": "750",
+      "quote": "750 nm"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.60e-34",
+      "quote": "h = 6.60 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "3.00e8",
+      "quote": "c = 3.00 × 10⁸ m s⁻¹"
+     },
+     {
+      "id": "E",
+      "symbol": "E",
+      "unit": "J",
+      "role": "find",
+      "quote": "energy of one photon"
+     }
+    ],
+    "steps": [
+     {
+      "find": "E",
+      "equation": "E = h*c/lam",
+      "law": "Planck relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2.64e-18",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "2.64e-20",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "2.64e-19",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "2.64e-28",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "E"
+   },
+   "values": {
+    "E": "2.64\\times10^{-19} J"
+   }
   }
  },
  {
@@ -850,6 +930,14 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "The wavelength is c divided by frequency, which gives 400 nm.",
+   "doubt": ""
   }
  },
  {
@@ -1595,6 +1683,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The photoelectric energy balance gives maximum kinetic energy ε − W.",
+   "doubt": ""
   }
  },
  {
@@ -2066,6 +2162,78 @@
     },
     "chosen": "d",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A3.3",
+    "subject": "chemistry",
+    "question": "An X₂ molecule initially at rest absorbs a photon of energy 5.40 × 10⁻¹⁹ J. Its dissociation energy is 4.80 × 10⁻¹⁹ J. Neglecting photon momentum, each atom gains kinetic energy",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "E",
+      "symbol": "E",
+      "unit": "J",
+      "role": "given",
+      "value": "5.40e-19",
+      "quote": "5.40 × 10⁻¹⁹ J"
+     },
+     {
+      "id": "D",
+      "symbol": "D",
+      "unit": "J",
+      "role": "given",
+      "value": "4.80e-19",
+      "quote": "4.80 × 10⁻¹⁹ J"
+     },
+     {
+      "id": "K",
+      "symbol": "K",
+      "unit": "J",
+      "role": "find",
+      "quote": "each atom gains kinetic energy"
+     }
+    ],
+    "steps": [
+     {
+      "find": "K",
+      "equation": "E = D + 2*K",
+      "law": "energy conservation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "6e-20",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "2.7e-19",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "2.4e-19",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "3e-20",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "K"
+   },
+   "values": {
+    "K": "3\\times10^{-20} J"
    }
   }
  },
@@ -2692,6 +2860,81 @@
     },
     "chosen": "b",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-B1.5",
+    "subject": "chemistry",
+    "question": "A He⁺ ion has electron energy −3.40 eV. Its principal quantum number is (hydrogen ground-state binding energy = 13.6 eV)",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "E",
+      "symbol": "E",
+      "unit": "eV",
+      "role": "given",
+      "value": "-3.40",
+      "quote": "−3.40 eV"
+     },
+     {
+      "id": "R",
+      "symbol": "R",
+      "unit": "eV",
+      "role": "given",
+      "value": "13.6",
+      "quote": "13.6 eV"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "constant",
+      "value": "2"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "find",
+      "quote": "principal quantum number"
+     }
+    ],
+    "steps": [
+     {
+      "find": "n",
+      "equation": "E = -R*Z^2/n^2",
+      "law": "Bohr energy levels"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "8"
+     },
+     {
+      "label": "b",
+      "value": "4"
+     },
+     {
+      "label": "c",
+      "value": "2"
+     },
+     {
+      "label": "d",
+      "value": "16"
+     }
+    ],
+    "answer_for_options": "n"
+   },
+   "values": {
+    "n": "4 "
    }
   }
  },
@@ -3617,6 +3860,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "The transition from n = 1 to n = 4 spans the largest energy difference.",
+   "doubt": ""
   }
  },
  {
@@ -3685,6 +3936,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Adjacent hydrogen energy levels get closer together as n increases.",
+   "doubt": ""
   }
  },
  {
@@ -3906,6 +4165,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Excitation to n = 5 requires absorption and leaves the electron less tightly bound.",
+   "doubt": ""
   }
  },
  {
@@ -3975,6 +4242,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "The ground state has no lower atomic level but can absorb a photon and become excited.",
+   "doubt": ""
   }
  },
  {
@@ -4042,6 +4317,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Sommerfeld extended the Bohr model to include elliptical orbits.",
+   "doubt": ""
   }
  },
  {
@@ -5635,6 +5918,78 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-D3.1",
+    "subject": "chemistry",
+    "question": "An excited atomic level has lifetime τ = 2.00 × 10⁻⁸ s. Using ΔEτ ≥ ℏ/2, estimate its minimum energy uncertainty. Take ℏ = 1.06 × 10⁻³⁴ J s.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "tau",
+      "symbol": "\\tau",
+      "unit": "s",
+      "role": "given",
+      "value": "2.00e-8",
+      "quote": "τ = 2.00 × 10⁻⁸ s"
+     },
+     {
+      "id": "hbar",
+      "symbol": "\\hbar",
+      "unit": "J s",
+      "role": "given",
+      "value": "1.06e-34",
+      "quote": "ℏ = 1.06 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "dE",
+      "symbol": "\\Delta E",
+      "unit": "J",
+      "role": "find",
+      "quote": "minimum energy uncertainty"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dE",
+      "equation": "dE*tau = hbar/2",
+      "law": "energy-time uncertainty"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.06e-26",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "5.3e-27",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "2.65e-27",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "1.33e-27",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "dE"
+   },
+   "values": {
+    "dE": "2.65\\times10^{-27} J"
+   }
   }
  },
  {
@@ -6168,6 +6523,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The spin quantum number mₛ specifies spin projection, while mₗ specifies orbital orientation.",
+   "doubt": ""
   }
  },
  {
@@ -6239,6 +6602,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The 6f designation gives n = 6 and the f subshell has l = 3.",
+   "doubt": ""
   }
  },
  {
@@ -6381,6 +6752,66 @@
     },
     "chosen": "d",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.7",
+    "subject": "chemistry",
+    "question": "A g subshell has azimuthal quantum number l = 4. The smallest principal quantum number of a shell containing this subshell is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "l",
+      "symbol": "l",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "l = 4"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "find",
+      "quote": "smallest principal quantum number"
+     }
+    ],
+    "steps": [
+     {
+      "find": "n",
+      "equation": "n = l + 1",
+      "law": "quantum number restriction"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "3"
+     },
+     {
+      "label": "b",
+      "value": "6"
+     },
+     {
+      "label": "c",
+      "value": "4"
+     },
+     {
+      "label": "d",
+      "value": "5"
+     }
+    ],
+    "answer_for_options": "n"
+   },
+   "values": {
+    "n": "5 "
    }
   }
  },
@@ -6527,6 +6958,66 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.8",
+    "subject": "chemistry",
+    "question": "For a subshell with l = 4, how many distinct spatial orientations of its orbitals are allowed?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "l",
+      "symbol": "l",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "l = 4"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "how many distinct spatial orientations"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = 2*l + 1",
+      "law": "magnetic quantum numbers"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4"
+     },
+     {
+      "label": "b",
+      "value": "7"
+     },
+     {
+      "label": "c",
+      "value": "9"
+     },
+     {
+      "label": "d",
+      "value": "18"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "9 "
+   }
   }
  },
  {
@@ -6671,6 +7162,66 @@
     },
     "chosen": "d",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.9",
+    "subject": "chemistry",
+    "question": "When all subshells of the N shell (n = 4) are completely filled, the total electron population of that shell is",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "n = 4"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "total electron population"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = 2*n^2",
+      "law": "shell capacity"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "16"
+     },
+     {
+      "label": "b",
+      "value": "8"
+     },
+     {
+      "label": "c",
+      "value": "64"
+     },
+     {
+      "label": "d",
+      "value": "32"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "32 "
    }
   }
  },
@@ -7121,6 +7672,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Four real d orbitals are four-lobed, while d z² has two axial lobes and a toroidal ring.",
+   "doubt": ""
   }
  },
  {
@@ -7290,6 +7849,92 @@
     },
     "chosen": "a",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E2.6",
+    "subject": "chemistry",
+    "question": "For hydrogenic orbitals, ⟨r⟩ = a₀[3n² − l(l + 1)]/(2Z). Find ⟨r⟩ for a 3d electron in He⁺. Take a₀ = 0.0528 nm.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "a0",
+      "symbol": "a_0",
+      "unit": "nm",
+      "role": "given",
+      "value": "0.0528",
+      "quote": "a₀ = 0.0528 nm"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "given",
+      "value": "3",
+      "quote": "3d"
+     },
+     {
+      "id": "l",
+      "symbol": "l",
+      "unit": "",
+      "role": "constant",
+      "value": "2"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "constant",
+      "value": "2"
+     },
+     {
+      "id": "r",
+      "symbol": "\\langle r\\rangle",
+      "unit": "nm",
+      "role": "find",
+      "quote": "Find ⟨r⟩"
+     }
+    ],
+    "steps": [
+     {
+      "find": "r",
+      "equation": "r = a0*(3*n^2-l*(l+1))/(2*Z)",
+      "law": "hydrogenic mean radius"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.277",
+      "unit": "nm"
+     },
+     {
+      "label": "b",
+      "value": "0.554",
+      "unit": "nm"
+     },
+     {
+      "label": "c",
+      "value": "0.356",
+      "unit": "nm"
+     },
+     {
+      "label": "d",
+      "value": "0.238",
+      "unit": "nm"
+     }
+    ],
+    "answer_for_options": "r"
+   },
+   "values": {
+    "r": "0.2772 nm"
    }
   }
  },
@@ -9181,6 +9826,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The ion has 28 protons, 26 electrons after losing two, and 61 − 28 = 33 neutrons.",
+   "doubt": ""
   }
  }
 ]
