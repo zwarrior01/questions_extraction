@@ -59,3 +59,5 @@ Rewrote A4.2, B2.3, B3.1–B3.4, B5.3 and E3.4 against the reference profile. Re
 ## Set 2 (partial)
 
 Prepared and checked A1, A2 and D1 (four questions each). Chose short exam-style stems and options, physical contexts, and distinct situations and mistakes in response to the benchmark. Prompts were generated for all 20 levels. The other 17 levels (A3–A5, B1–B5, C1–C4, D2–D3 and E1–E3) still need drafts and level checks; set 2 is incomplete. Figures reported 0 waiting, and finalize reported 92 items with 0 failures; these results cover only the drafts present, not the missing levels. No blind pack, render or export was run. Factory issues: none established.
+
+- Clarified A2.2-s2 with a common temperature rise, fixed masses and constant expansion coefficients; expanded the density-ratio explanation. A2 set 2 check passed, and finalization reported 0 failures. No factory issues.

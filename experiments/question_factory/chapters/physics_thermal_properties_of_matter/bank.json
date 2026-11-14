@@ -14322,28 +14322,6 @@
     "remember": "Include the offset as well as the scale interval."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "r": {
-      "value": 110.0,
-      "unit": "",
-      "tex": "110",
-      "part": null,
-      "symbol": "X"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (r)",
-      "message": "'linear calibration' ((r-lo)/(hi-lo)=t/100) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -14432,6 +14410,28 @@
    },
    "values": {
     "x": "110 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 110.0,
+      "unit": "",
+      "tex": "110",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'linear calibration' ((r-lo)/(hi-lo)=t/100) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -14550,10 +14550,6 @@
     "remember": "Offsets cancel when readings are subtracted."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14561,6 +14557,10 @@
    "agrees": true,
    "reason": "The graph’s slope is 40 X divisions per 80 °C, so a fixed Celsius interval is twice the corresponding interval on X.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -14630,10 +14630,6 @@
     "remember": "Use temperatures on the Kelvin scale."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14641,6 +14637,10 @@
    "agrees": true,
    "reason": "At constant volume, gas pressure is proportional to absolute temperature, so raising the temperature from 300 K to 450 K raises the pressure by a factor of 3/2.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -14710,10 +14710,6 @@
     "remember": "Heat is energy transferred because of a temperature difference."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14721,6 +14717,10 @@
    "agrees": true,
    "reason": "Heat transfers spontaneously from the hotter copper block to the colder iron block.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -14869,22 +14869,6 @@
     "remember": "A length changes by lαΔT."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "result": {
-      "value": 3.0,
-      "unit": "mm",
-      "tex": "3",
-      "part": null,
-      "symbol": "result"
-     }
-    },
-    "chosen": "d",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -14982,6 +14966,22 @@
    "values": {
     "dL": "0.003 m"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "result": {
+      "value": 3.0,
+      "unit": "mm",
+      "tex": "3",
+      "part": null,
+      "symbol": "result"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
   }
  },
  {
@@ -15000,25 +15000,25 @@
   ],
   "item": {
    "variant": "A2.2",
-   "question": "A wooden block floats in a liquid. On warming both, the fraction of the block immersed decreases. Which has the greater coefficient of volume expansion?",
+   "question": "An impermeable wooden block floats in a liquid. Both initially have the same temperature and undergo the same small temperature rise, with masses unchanged and constant volume expansion coefficients. The immersed fraction decreases. Which has the greater coefficient of volume expansion?",
    "options": [
     "The block",
+    "The liquid",
     "Both are equal",
-    "It cannot be compared",
-    "The liquid"
+    "It cannot be compared"
    ],
    "answer": 1,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "The immersed fraction equals the ratio of the density of the block to that of the liquid.",
-    "Its decrease shows that the block expands more than the liquid."
+    "For floating equilibrium, the immersed fraction is ρ_block/ρ_liquid = (m_block/m_liquid)(V_liquid/V_block), with fixed masses.",
+    "For the same small temperature rise, a decrease in this ratio requires the block’s fractional volume increase to exceed the liquid’s."
    ],
    "distractors": {
-    "2": "Equal volume expansion coefficients leave the immersed fraction unchanged.",
-    "3": "The change in immersed fraction determines the ordering of the coefficients.",
-    "4": "A faster expansion of the liquid would increase the immersed fraction."
+    "2": "A faster expansion of the liquid would increase the immersed fraction.",
+    "3": "Equal volume expansion coefficients leave the immersed fraction unchanged.",
+    "4": "The common temperature rise and fixed masses allow the coefficients to be compared from the change in immersed fraction."
    },
    "chunk_ids": [
     "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
@@ -15039,13 +15039,13 @@
      {
       "title": "Floatation",
       "lines": [
-       "The immersed fraction is the ratio of block density to liquid density."
+       "The immersed fraction is ρ_block/ρ_liquid = (m_block/m_liquid)(V_liquid/V_block). The masses remain fixed."
       ]
      },
      {
       "title": "Comparison",
       "lines": [
-       "The decreasing ratio means the block expands more than the liquid."
+       "The ratio decreases for the same small temperature rise, so the block has the greater fractional volume increase and hence the greater volume expansion coefficient."
       ]
      }
     ],
@@ -15056,14 +15056,6 @@
   "checks": {
    "problems": [],
    "solved": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": false,
-   "reason": "The immersed fraction is the block’s density divided by the liquid’s density, and its decrease on warming means the liquid expands more.",
-   "doubt": ""
   }
  },
  {
@@ -15204,22 +15196,6 @@
     "remember": "Add the linear coefficients in three perpendicular directions."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "result": {
-      "value": 9e-05,
-      "unit": "K^-1",
-      "tex": "9\\times10^{-5}",
-      "part": null,
-      "symbol": "result"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15298,6 +15274,22 @@
    },
    "values": {
     "beta": "9\\times10^{-5} K^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "result": {
+      "value": 9e-05,
+      "unit": "K^-1",
+      "tex": "9\\times10^{-5}",
+      "part": null,
+      "symbol": "result"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
    }
   }
  },
@@ -15423,22 +15415,6 @@
     "remember": "For small isotropic expansion, volume strain is three times linear strain."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "result": {
-      "value": 0.06,
-      "unit": "%",
-      "tex": "0.06",
-      "part": null,
-      "symbol": "result"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15501,6 +15477,22 @@
    },
    "values": {
     "pv": "0.06 %"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "result": {
+      "value": 0.06,
+      "unit": "%",
+      "tex": "0.06",
+      "part": null,
+      "symbol": "result"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
    }
   }
  },
@@ -15571,10 +15563,6 @@
     "remember": "Good absorbers are good emitters."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -15582,6 +15570,10 @@
    "agrees": true,
    "reason": "A blackened surface has greater emissivity than a polished surface at the same temperature.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -15651,10 +15643,6 @@
     "remember": "Thermal equilibrium means zero net transfer, not zero emission."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -15662,6 +15650,10 @@
    "agrees": true,
    "reason": "A person both emits infrared radiation and absorbs radiation from the surroundings, including at thermal equilibrium.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -15792,22 +15784,6 @@
     "remember": "Incident energy is absorbed, reflected or transmitted."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "t": {
-      "value": 0.2,
-      "unit": "",
-      "tex": "0.2",
-      "part": null,
-      "symbol": "t"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15874,6 +15850,22 @@
    },
    "values": {
     "t": "0.2 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t": {
+      "value": 0.2,
+      "unit": "",
+      "tex": "0.2",
+      "part": null,
+      "symbol": "t"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
    }
   }
  },
@@ -15944,10 +15936,6 @@
     "remember": "At a given wavelength, emissivity equals absorptivity in thermal equilibrium."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -15955,6 +15943,10 @@
    "agrees": true,
    "reason": "For an opaque surface, absorptivity is one minus reflectivity, and Kirchhoff’s law makes the lower-reflectivity surface the better emitter at that wavelength.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  }
 ]
