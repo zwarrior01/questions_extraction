@@ -2,12 +2,12 @@
 
 **READY**
 
-- branch `codex/qf-diversity_in_the_living_world_3_plant_kingdom-2026-11-13`, updated 2026-11-14 00:43
+- branch `codex/qf-diversity_in_the_living_world_3_plant_kingdom-2026-11-13`, updated 2026-11-14 08:03
 - 57 questions; blind solve agrees on 57; review: 57 ok, 0 fix, 0 drop
 - questions per variant (sets): 1; fix rounds: 0; writing sessions: 1
 - new figure tools waiting for Claude's review and promotion: alternating_generations, plant_body
 - allowances at the start: Codex 5h 9% (resets Sat 14 Nov 02:29), week 54% (resets Mon 16 Nov 17:25); Gemini 5h 25% (resets Sat 14 Nov 02:22), week 20% (resets Fri 20 Nov 16:22)
-- allowances now: Codex 5h 59% (resets Sat 14 Nov 02:29), week 61% (resets Mon 16 Nov 17:25); Gemini 5h 16% (resets Sat 14 Nov 04:51), week 6% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 13% (resets Sat 14 Nov 12:34), week 82% (resets Mon 16 Nov 17:25); Gemini 5h 33% (resets Sat 14 Nov 09:51), week 34% (resets Fri 20 Nov 23:51)
 
 ## Steps
 
