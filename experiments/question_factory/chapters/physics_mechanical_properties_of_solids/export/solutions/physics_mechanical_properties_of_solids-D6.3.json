@@ -1,0 +1,80 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Young modulus from bulk modulus and Poisson ratio",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The Young’s modulus Y of an isotropic elastic material, expressed using its bulk modulus K and Poisson’s ratio ν, is"
+  ],
+  "options": [
+   {
+    "text": "2K(1 + ν)",
+    "why_wrong": "This borrows the form of the shear-modulus relation and replaces G incorrectly with K."
+   },
+   {
+    "text": "K/[3(1 − 2ν)]",
+    "why_wrong": "This incorrectly inverts the relation between Y and K."
+   },
+   {
+    "text": "3K(1 − 2ν)"
+   },
+   {
+    "text": "3K(1 + 2ν)",
+    "why_wrong": "Lateral strain contributions reduce the volume contraction; the sign is minus."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Express Young’s modulus in terms of bulk modulus and Poisson’s ratio.",
+ "steps": [
+  {
+   "title": "Identify the response",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Under equal pressure p along all three axes, each normal strain is −(p/Y)(1 − 2ν)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Adding the three strains gives ΔV/V = −3p(1 − 2ν)/Y. Using K = −p/(ΔV/V) gives Y = 3K(1 − 2ν)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Apply the uniaxial strain response along all three directions under hydrostatic pressure.",
+ "mistake": "Counting only one transverse strain contribution.",
+ "remember": "Y = 3K(1 − 2ν) for an isotropic elastic solid.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-D6.3",
+  "variant": "D6.3",
+  "role": "read"
+ }
+}

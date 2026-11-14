@@ -1,0 +1,211 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Midpoint load and sagging-cord tension",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A light cord is tied between two supports 2.4 m apart at the same height. A 2.0 kg mass attached at its midpoint is in equilibrium 0.50 m below the supports. The tension in either straight half of the cord is (g = 10 m s⁻²)"
+  ],
+  "options": [
+   {
+    "text": "24 N",
+    "why_wrong": "This uses tan α in place of sin α."
+   },
+   {
+    "text": "10 N",
+    "why_wrong": "This sets each full tension equal to half the weight, ignoring the inclination."
+   },
+   {
+    "text": "26 N"
+   },
+   {
+    "text": "52 N",
+    "why_wrong": "This assigns the full weight to each half’s vertical component rather than sharing it."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "points": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0
+      ],
+      "label": "A",
+      "pos": "nw",
+      "dot": true
+     },
+     {
+      "id": "B",
+      "at": [
+       2.4,
+       0
+      ],
+      "label": "B",
+      "pos": "ne",
+      "dot": true
+     },
+     {
+      "id": "C",
+      "at": [
+       1.2,
+       -0.5
+      ],
+      "label": "",
+      "dot": true
+     }
+    ],
+    "lines": [
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       1.2,
+       -0.5
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       1.2,
+       -0.5
+      ],
+      "to": [
+       2.4,
+       0
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       2.4,
+       0
+      ],
+      "dashed": true
+     },
+     {
+      "from": [
+       1.2,
+       0
+      ],
+      "to": [
+       1.2,
+       -0.5
+      ],
+      "dashed": true
+     }
+    ],
+    "circles": [
+     {
+      "at": [
+       1.2,
+       -0.57
+      ],
+      "r": 0.07
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       1.2,
+       0.2
+      ],
+      "text": "2.4 m"
+     },
+     {
+      "at": [
+       1.48,
+       -0.2
+      ],
+      "text": "0.50 m"
+     },
+     {
+      "at": [
+       1.2,
+       -0.85
+      ],
+      "text": "2.0 kg"
+     }
+    ],
+    "values": true,
+    "hints": false
+   }
+  }
+ },
+ "ask": "Find the equilibrium tension in either half of the cord.",
+ "steps": [
+  {
+   "title": "Identify the response",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "If each half makes angle α with the horizontal, sin α = h/√[(s/2)² + h²]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The two vertical tension components support the weight: 2T sin α = mg."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Therefore the answer is 26 N."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use symmetry and balance the two upward tension components against the weight.",
+ "mistake": "Treating tension as vertical when the cord is inclined.",
+ "remember": "For symmetric sag, 2T sin α = mg.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-B5.3",
+  "variant": "B5.3",
+  "role": "practice"
+ }
+}

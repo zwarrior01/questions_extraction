@@ -1,0 +1,102 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Normal stress on an inclined section",
+  "chip": "Physics · Mechanical Properties of Solids · Restoring Force, Stress, and Its Units",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Restoring Force, Stress, and Its Units"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A rod of perpendicular cross-sectional area 3.0 cm² carries an axial tensile force of 600 N. The normal to an inclined section makes 60° with the rod axis. The normal stress on that section is"
+  ],
+  "options": [
+   {
+    "text": "5.0 × 10⁵ Pa"
+   },
+   {
+    "text": "2.0 × 10⁶ Pa",
+    "why_wrong": "This is the stress on a section perpendicular to the axis and ignores inclination."
+   },
+   {
+    "text": "4.0 × 10⁶ Pa",
+    "why_wrong": "Multiplying by the increased area factor reverses the geometric effect."
+   },
+   {
+    "text": "1.0 × 10⁶ Pa",
+    "why_wrong": "Resolving the force alone gives only one cosine factor."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "oblique_section",
+   "params": {
+    "F": 600,
+    "A_cm2": 3,
+    "theta": 60,
+    "components": false
+   }
+  }
+ },
+ "ask": "Find the normal stress on the inclined section.",
+ "steps": [
+  {
+   "title": "Identify the response",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The inclined area is A/cos θ, while the force component normal to it is F cos θ."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Thus σn = (F/A) cos²θ; both the force component and the enlarged area matter."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Therefore the answer is 5.0 × 10⁵ Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Resolve the axial force and account for the projected section area.",
+ "mistake": "Including only one cosine factor.",
+ "remember": "Normal stress on a section whose normal is at θ to the load is (F/A) cos²θ.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_solids-A1.3",
+  "variant": "A1.3",
+  "role": "practice"
+ }
+}

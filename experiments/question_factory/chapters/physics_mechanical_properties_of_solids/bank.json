@@ -441,28 +441,6 @@
     "remember": "Normal stress on a section whose normal is at θ to the load is (F/A) cos²θ."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "s": {
-      "value": 500000.0000000002,
-      "unit": "Pa",
-      "tex": "5\\times10^{5}",
-      "part": null,
-      "symbol": "s"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (s)",
-      "message": "'normal stress on oblique section' (s=F*cos(theta)^2/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -541,6 +519,28 @@
    },
    "values": {
     "sigma": "5\\times10^{5} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 500000.0000000002,
+      "unit": "Pa",
+      "tex": "5\\times10^{5}",
+      "part": null,
+      "symbol": "s"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s)",
+      "message": "'normal stress on oblique section' (s=F*cos(theta)^2/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -1123,28 +1123,6 @@
     "remember": "Steel has Young’s modulus about 200 GPa."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Y": {
-      "value": 200000000000.0,
-      "unit": "Pa",
-      "tex": "2\\times10^{11}",
-      "part": null,
-      "symbol": "Y"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Y)",
-      "message": "'tabulated Young modulus of steel' (Y=Ys) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -1205,6 +1183,28 @@
    },
    "values": {
     "E": "2\\times10^{11} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 200000000000.0,
+      "unit": "Pa",
+      "tex": "2\\times10^{11}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'tabulated Young modulus of steel' (Y=Ys) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -1272,10 +1272,6 @@
     "remember": "Geometry determines specimen stiffness; material state determines its modulus."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -1283,6 +1279,10 @@
    "agrees": true,
    "reason": "I is false because Young’s modulus is independent of specimen length; temperature, impurities and repeated loading can affect elastic behaviour.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -1347,10 +1347,6 @@
     "remember": "An impurity changes the material; its effect is composition dependent."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -1358,6 +1354,10 @@
    "agrees": true,
    "reason": "Without specifying the impurity or structure, the modulus may increase or decrease depending on the material and impurity.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -1422,10 +1422,6 @@
     "remember": "Elastic stiffness reflects the effective curvature of the interatomic potential."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -1433,6 +1429,10 @@
    "agrees": true,
    "reason": "An asymmetric interatomic potential shifts the mean separation on heating and reduces the effective restoring-force constant.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -5559,28 +5559,6 @@
     "remember": "For symmetric sag, 2T sin α = mg."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 26.0,
-      "unit": "N",
-      "tex": "26",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -5667,6 +5645,28 @@
    },
    "values": {
     "T": "26 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 26.0,
+      "unit": "N",
+      "tex": "26",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -6614,10 +6614,6 @@
     "remember": "Plasticity in shape deformation alone does not determine the bulk modulus."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -6625,6 +6621,10 @@
    "agrees": true,
    "reason": "Failure to recover shape under plastic deformation says nothing definite about the response to volume change.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -6838,10 +6838,6 @@
     "remember": "Repeated stresses can cause fatigue even below the static elastic limit."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -6849,6 +6845,10 @@
    "agrees": true,
    "reason": "Repeated sub-limit stress cycles can cause elastic fatigue and eventual cracking.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -6913,10 +6913,6 @@
     "remember": "A weaker spring overreads on its original extension scale after zero is reset."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -6924,6 +6920,10 @@
    "agrees": true,
    "reason": "A reduced spring constant gives greater extension for the same load, so the retained scale overreads after zeroing.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7352,10 +7352,6 @@
     "remember": "Shear modulus is tangential stress divided by shear strain."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -7363,6 +7359,10 @@
    "agrees": true,
    "reason": "The modulus of rigidity is defined as shearing stress divided by shearing strain.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8277,10 +8277,6 @@
     "remember": "Compressibility is the reciprocal of bulk modulus."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8288,6 +8284,10 @@
    "agrees": true,
    "reason": "Compressibility is the reciprocal of the bulk modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8352,10 +8352,6 @@
     "remember": "Perfect incompressibility corresponds to K → ∞ and κ → 0."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8363,6 +8359,10 @@
    "agrees": true,
    "reason": "An incompressible body has infinite bulk modulus and zero compressibility.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8904,10 +8904,6 @@
     "remember": "For signed strains ν = −εlateral/εlongitudinal; for contraction magnitudes it is their positive ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8915,6 +8911,10 @@
    "agrees": true,
    "reason": "The positive decrease magnitude gives transverse strain −Δd/d, so Poisson’s ratio is the positive ratio of fractional diameter decrease to longitudinal strain.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -8983,10 +8983,6 @@
     "remember": "Stable isotropic solids with finite positive K and G require −1 < ν < 1/2."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -8994,6 +8990,10 @@
    "agrees": true,
    "reason": "Positive finite bulk and shear moduli require Poisson’s ratio to lie strictly below 1/2, so 3/4 is impossible.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9532,10 +9532,6 @@
     "remember": "Y = 2G(1 + ν) for isotropic linear elasticity."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9543,6 +9539,10 @@
    "agrees": true,
    "reason": "For an isotropic elastic solid, Young’s modulus equals 2G(1+ν).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9678,28 +9678,6 @@
     "remember": "ν = Y/(2G) − 1."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "nu": {
-      "value": 0.25,
-      "unit": "",
-      "tex": "0.25",
-      "part": null,
-      "symbol": "nu"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (nu)",
-      "message": "'isotropic elastic constants' (Y=2*G*(1+nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -9766,6 +9744,28 @@
    },
    "values": {
     "nu": "0.25 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "nu": {
+      "value": 0.25,
+      "unit": "",
+      "tex": "0.25",
+      "part": null,
+      "symbol": "nu"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (nu)",
+      "message": "'isotropic elastic constants' (Y=2*G*(1+nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -9835,10 +9835,6 @@
     "remember": "Y = 3K(1 − 2ν) for an isotropic elastic solid."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9846,6 +9842,10 @@
    "agrees": true,
    "reason": "The isotropic-elasticity identity is Y = 3K(1−2ν).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9914,10 +9914,6 @@
     "remember": "ν = (3K − 2G)/[2(3K + G)]."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -9925,6 +9921,10 @@
    "agrees": true,
    "reason": "Solving the isotropic relations gives ν = (3K−2G)/[2(3K+G)].",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -9993,10 +9993,6 @@
     "remember": "Y = 9KG/(3K + G)."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10004,6 +10000,10 @@
    "agrees": true,
    "reason": "The isotropic-elasticity relation is Y = 9KG/(3K+G).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10072,10 +10072,6 @@
     "remember": "The universal stable isotropic bound is 0 < Y/G < 3."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10083,6 +10079,10 @@
    "agrees": true,
    "reason": "Stable positive finite K and G allow −1<ν<1/2, hence Y/G=2(1+ν) ranges strictly between 0 and 3.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10147,10 +10147,6 @@
     "remember": "For pVⁿ = constant, the bulk modulus along the process is np."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10158,6 +10154,10 @@
    "agrees": true,
    "reason": "Differentiating pVⁿ = constant gives the process bulk modulus K = −V(dp/dV) = np.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10222,10 +10222,6 @@
     "remember": "At the same pressure, Kₛ/Kₜ = γ > 1."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10233,6 +10229,10 @@
    "agrees": true,
    "reason": "For an ideal gas Kₜ=p and Kₛ=γp, so Kₛ>Kₜ while their ratio is γ, not 1/γ.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10357,28 +10357,6 @@
     "remember": "For a rigid diatomic ideal gas, Kₛ/Kₜ = 7/5."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "R": {
-      "value": 1.4,
-      "unit": "",
-      "tex": "1.4",
-      "part": null,
-      "symbol": "R"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (R)",
-      "message": "'heat capacity ratio' (R=(f+2)/f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -10436,6 +10414,28 @@
    },
    "values": {
     "ratio": "1.4 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "R": {
+      "value": 1.4,
+      "unit": "",
+      "tex": "1.4",
+      "part": null,
+      "symbol": "R"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (R)",
+      "message": "'heat capacity ratio' (R=(f+2)/f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -10570,28 +10570,6 @@
     "remember": "For a finite isothermal change, the fractional volume loss is 1 − p₁/p₂."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "loss": {
-      "value": 33.333333333333336,
-      "unit": "",
-      "tex": "33.3",
-      "part": null,
-      "symbol": "loss"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (loss)",
-      "message": "'isothermal ideal gas law' (loss=100*(1-p1/p2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -10666,6 +10644,28 @@
    "values": {
     "x": "33.3 %"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "loss": {
+      "value": 33.333333333333336,
+      "unit": "",
+      "tex": "33.3",
+      "part": null,
+      "symbol": "loss"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (loss)",
+      "message": "'isothermal ideal gas law' (loss=100*(1-p1/p2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -10730,10 +10730,6 @@
     "remember": "Couple per unit twist is πGr⁴/(2L); GJ alone has no inverse-length factor."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10741,6 +10737,10 @@
    "agrees": true,
    "reason": "For a solid circular cylinder the torsional couple per unit twist is proportional to Gr⁴/L.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -10874,6 +10874,14 @@
     "remember": "At equal torque and shear modulus, twist is proportional to L/r⁴."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "At equal couple and material, twist is proportional to L/r⁴, giving the listed ratio 3/16.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -10895,14 +10903,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "At equal couple and material, twist is proportional to L/r⁴, giving the listed ratio 3/16.",
-   "doubt": ""
   }
  },
  {
@@ -11051,28 +11051,6 @@
     "remember": "Surface shear strain is rφ/L, with φ in radians."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "strain": {
-      "value": 0.0005,
-      "unit": "",
-      "tex": "5\\times10^{-4}",
-      "part": null,
-      "symbol": "strain"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (strain)",
-      "message": "'surface shear strain in torsion' (strain=r*phi/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11148,6 +11126,28 @@
    "values": {
     "strain": "5\\times10^{-4} "
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "strain": {
+      "value": 0.0005,
+      "unit": "",
+      "tex": "5\\times10^{-4}",
+      "part": null,
+      "symbol": "strain"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (strain)",
+      "message": "'surface shear strain in torsion' (strain=r*phi/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -11212,10 +11212,6 @@
     "remember": "At equal material, mass and length, a hollow circular cylinder can withstand more torque than a solid one."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -11223,6 +11219,10 @@
    "agrees": true,
    "reason": "For equal mass and length, the hollow cylinder places more material farther from the axis and has a larger torsional section modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -11766,28 +11766,6 @@
     "remember": "For a couple applied at a junction between fixed ends, the two torsional spring constants add."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.2,
-      "unit": "",
-      "tex": "0.2",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'torsional equilibrium' (M=pi*G*r^4*(x/pi)*(1/L1+1/L2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -11917,6 +11895,28 @@
    },
    "values": {
     "x": "0.2 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.2,
+      "unit": "",
+      "tex": "0.2",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'torsional equilibrium' (M=pi*G*r^4*(x/pi)*(1/L1+1/L2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -12503,10 +12503,6 @@
     "remember": "Torsional elastic energy is ½ times final couple times twist."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -12514,6 +12510,10 @@
    "agrees": true,
    "reason": "The stored energy is one half the torque times twist, which gives πGr⁴φ²/(4L).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -13664,28 +13664,6 @@
     "remember": "When all stored strain energy becomes internal heat, ΔT = Yε²/(2ρc)."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "dT": {
-      "value": 0.1,
-      "unit": "K",
-      "tex": "0.1",
-      "part": null,
-      "symbol": "dT"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (dT)",
-      "message": "'elastic energy converted to heat' (rho*c*dT=Y*eps^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13779,6 +13757,28 @@
    },
    "values": {
     "dT": "0.1 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dT": {
+      "value": 0.1,
+      "unit": "K",
+      "tex": "0.1",
+      "part": null,
+      "symbol": "dT"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dT)",
+      "message": "'elastic energy converted to heat' (rho*c*dT=Y*eps^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -14853,10 +14853,6 @@
     "remember": "A large Young’s modulus limits strain under a specified stress."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14864,6 +14860,10 @@
    "agrees": true,
    "reason": "Both statements are true, and the smaller strain at a given stress explains why a larger Young’s modulus limits deformation.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
