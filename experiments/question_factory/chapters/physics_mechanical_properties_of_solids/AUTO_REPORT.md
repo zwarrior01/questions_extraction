@@ -1,27 +1,21 @@
 # Automatic run: Mechanical Properties of Solids
 
-**STOPPED**: 3 fix rounds done and questions still need fixing
+**READY**
 
-- branch `codex/qf-physics_mechanical_properties_of_solids-2026-11-13`, updated 2026-11-14 09:06
-- 162 questions; blind solve agrees on 157; review: 159 ok, 3 fix, 0 drop
-- questions per variant (sets): 2; fix rounds: 3; writing sessions: 1
+- branch `codex/qf-physics_mechanical_properties_of_solids-2026-11-13`, updated 2026-11-14 09:34
+- 162 questions; blind solve agrees on 162; review: 162 ok, 0 fix, 0 drop
+- questions per variant (sets): 2; fix rounds: 2; writing sessions: 1
 - new figure tools waiting for Claude's review and promotion: inclined_plane_axis
 - allowances at the start: Codex 5h 0% (resets Fri 13 Nov 21:27), week 40% (resets Mon 16 Nov 17:25); Gemini 5h 2% (resets Fri 13 Nov 21:22), week 1% (resets Fri 20 Nov 16:22)
-- allowances now: Codex 5h 33% (resets Sat 14 Nov 12:34), week 85% (resets Mon 16 Nov 17:25); Gemini 5h 37% (resets Sat 14 Nov 09:51), week 36% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 47% (resets Sat 14 Nov 12:34), week 87% (resets Mon 16 Nov 17:25); Gemini 5h 39% (resets Sat 14 Nov 09:51), week 35% (resets Fri 20 Nov 23:51)
 
-## Disputed (Codex left these unchanged; Claude and the owner decide)
+## Disputes settled
 
-- **B2.2-s2**: reviewer: Correct application of constant volume condition to tensile stiffness. — Codex: For equal volumes, A_V/A_U = L_U/L_V. Equal extensions require F proportional to A/L, so F_V/F_U = (1/1.5)² = 4/9, option 1.
-- **C5.2-s2**: reviewer: (blind solve disagreed) — Codex: A weakened spring extends farther for each equal increase in load. With the balance zeroed, the equal-load marks must therefore be spaced farther apart, option 1; zero adjustment alone does not correct the sensitivity.
-- **D6.4-s2**: reviewer: (blind solve disagreed) — Codex: For an isotropic solid, 2ν = (3K − 2G)/(3K + G), so 1 − 2ν = 3G/(3K + G), option 3.
-- **D7.1-s2**: reviewer: (blind solve disagreed) — Codex: Differentiating p²V³ = constant gives 2 dp/p + 3 dV/V = 0; consequently the process bulk modulus −V dp/dV is 3p/2, option 3.
-- **D7.3-s2**: reviewer: (blind solve disagreed) — Codex: For room-temperature nitrogen in the standard rigid-diatomic ideal-gas approximation, γ = 7/5. The isothermal and adiabatic bulk moduli are p and γp respectively, so the requested ratio is 5/7, option 1.
-
-## Still marked fix or drop
-
-- **B4.2-s2** [fix]: In the accompanying figure (B4.2-s2.png), the unit of linear expansion coefficient is incorrectly shown as K¹ (superscript 1 without a minus sign) for both α₁ and α₂.
-- **D8.5-s2** [fix]: In the accompanying figure D8.5-s2.png, the exponent for the shear modulus is misprinted as 10⁰ instead of 10¹⁰ (G = 8.0 × 10¹⁰ Pa).
-- **E1.3-s2** [fix]: 1. Wording: Replace 'A circular wire' with 'A cylindrical wire' or 'A wire of circular cross-section' to prevent ambiguity with a wire bent into a circle. 2. Explanation notation: In the first line of the explanation, replace 'For an end twist θ' with 'For an end twist φ' to match the question's variable and avoid notation clash with the surface shear strain angle θ shown in the figure.
+- **B2.2-s2**: Gemini's review passed the key Codex kept: For equal volumes, A_V/A_U = L_U/L_V. Equal extensions require F proportional to A/L, so F_V/F_U = (1/1.5)² = 4/9, option 1.
+- **C5.2-s2**: Gemini's review passed the key Codex kept: A weakened spring extends farther for each equal increase in load. With the balance zeroed, the equal-load marks must therefore be spaced farther apart, option 1; zero adjustment alone does not correct the sensitivity.
+- **D6.4-s2**: Gemini's review passed the key Codex kept: For an isotropic solid, 2ν = (3K − 2G)/(3K + G), so 1 − 2ν = 3G/(3K + G), option 3.
+- **D7.1-s2**: Gemini's review passed the key Codex kept: Differentiating p²V³ = constant gives 2 dp/p + 3 dV/V = 0; consequently the process bulk modulus −V dp/dV is 3p/2, option 3.
+- **D7.3-s2**: Gemini's review passed the key Codex kept: For room-temperature nitrogen in the standard rigid-diatomic ideal-gas approximation, γ = 7/5. The isothermal and adiabatic bulk moduli are p and γp respectively, so the requested ratio is 5/7, option 1.
 
 ## Steps
 
@@ -57,6 +51,10 @@
 | 2026-11-14 08:45 | fix-blind | fix round 3 (the blind solve disagreed): 5 questions; unchanged (disputed): ['B2.2-s2', 'C5.2-s2', 'D6.4-s2', 'D7.1-s2', 'D7.3-s2'] |
 | 2026-11-14 08:45 | export | render + export: 34 figures drawn into chapters/physics_mechanical_properties_of_solids/figs/ / 162 questions, 90 wordless solutions  , 0 figure requests / 94 rows keep their earlier 'ok'; 68 need review / patterns.csv, 162 solutions (1 do not build: [('A1.3', ['question.figure: no figure tool called "inclined_plane_axis" (see QXFigures.catalog(), or /notes/figures.html)'])]), fingerprints, REVIEW_PACK.md |
 | 2026-11-14 09:05 | review | Gemini reviewed 68 of 68: 65 ok, 3 fix, 0 drop |
+| 2026-11-14 09:25 | blind | blind solve: 6 agree, 0 disagree, 0 not answered |
+| 2026-11-14 09:26 | export | render + export: 34 figures drawn into chapters/physics_mechanical_properties_of_solids/figs/ / 162 questions, 90 wordless solutions  , 0 figure requests / 159 rows keep their earlier 'ok'; 3 need review / patterns.csv, 162 solutions (1 do not build: [('A1.3', ['question.figure: no figure tool called "inclined_plane_axis" (see QXFigures.catalog(), or /notes/figures.html)'])]), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 09:27 | review | Gemini reviewed 3 of 3: 3 ok, 0 fix, 0 drop |
+| 2026-11-14 09:34 | benchmark | benchmark: realism 3.39 average over 162; 5 at 2 or below / by set: set 1 3.44, set 2 3.33 |
 
 ## Usage (every session)
 
@@ -121,10 +119,13 @@
 | 2026-11-14 09:04 | gemini | review 6 | 4.0 | 15k (10k) | 64k | 37 % | 35 % |
 | 2026-11-14 09:05 | gemini | review 6 | 1.1 | 15k (9k) | 17k | 37 % | 36 % |
 | 2026-11-14 09:05 | gemini | review 2 | 0.4 | 10k (0) | 5k | 37 % | 36 % |
+| 2026-11-14 09:25 | codex | blind [gpt-6-luna high] | 0.8 | 115k (98k) | 2k | 43.0 % | 87.0 % |
+| 2026-11-14 09:27 | gemini | review 3 | 0.9 | 15k (10k) | 13k | 38 % | 35 % |
+| 2026-11-14 09:34 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 6.3 | 0 (0) | 0 | 39 % | 35 % |
 
-**codex**: 14 sessions, 125 minutes, 31135k input (30079k cached), 248k output
+**codex**: 15 sessions, 126 minutes, 31250k input (30177k cached), 250k output
 
-**gemini**: 45 sessions, 71 minutes, 625k input (545k cached), 989k output
+**gemini**: 47 sessions, 78 minutes, 640k input (555k cached), 1003k output
 
 ## Next
 
