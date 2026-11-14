@@ -30,6 +30,7 @@
     if (!F || !F.register) throw new Error('figures-math.js needs figures.js loaded first');
     if (!M || !M.run) throw new Error('figures-math.js needs math-core.js loaded first');
     const { esc, num, checkParams } = F.kit;
+    const sup = F.kit.superscripts || (t => t);   // 10⁻⁶, K⁻¹: raised digits (the handwriting font has no superscript glyphs)
 
     /* ---------------------------------------------------------------- the colour language and small drawing helpers */
     const C = { ink: '#22357A', pencil: '#6B6F7A', paper: '#FFF8DC', faint: '#E6DDC3', good: '#1E7B4E', bad: '#C0392B', hi: 'rgba(255,190,40,.38)', x: '#7A3FB3' };
@@ -45,7 +46,7 @@
     const lu = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
     const digitsOf = n => String(n).split('').reverse().map(Number);   // ones first
     const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-    const tx = (x, y, s, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}${o.opacity != null ? `;opacity:${num(o.opacity, 2)}` : ''}">${esc(s)}</text>`;
+    const tx = (x, y, s, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}${o.opacity != null ? `;opacity:${num(o.opacity, 2)}` : ''}">${sup(esc(s))}</text>`;
     const rect = (x, y, w, h, fill, stroke, sw = 1, extra = '') => `<rect x="${num(x, 1)}" y="${num(y, 1)}" width="${num(Math.max(0, w), 1)}" height="${num(Math.max(0, h), 1)}" style="fill:${fill || 'none'}${stroke ? `;stroke:${stroke}` : ''}" stroke-width="${sw}"${extra}/>`;
     const line = (x1, y1, x2, y2, c = C.ink, w = 1.5, dash) => `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`;
     const svgWrap = (id, W, H, body, label) => `<svg data-fig="${esc(id)}" class="fig-math" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="${FONT}">${rect(0, 0, W, H, C.paper)}${body}</svg>`;

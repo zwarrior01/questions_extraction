@@ -530,9 +530,15 @@
     }
     const MATH_SPLIT = /(\$\$[^$]+\$\$|\$[^$]+\$)/;
     const unwrapMath = seg => seg.replace(/^\$\$?|\$\$?$/g, '');
+    /* Unicode superscripts (10⁻⁶, K⁻¹, m²): the handwriting fonts have no glyphs for them and the fallback font's
+       glyphs collide ("10¹⁰" drew as one blob, "K⁻¹" lost its minus). A run of them is drawn as ordinary characters
+       raised in a smaller size, like a LaTeX superscript. */
+    const SUP_CH = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', '⁺': '+', 'ⁿ': 'n' };
+    const SUP_RUN = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+/g;
+    const superscripts = t => t.replace(SUP_RUN, r => `<tspan dy="-0.45em" font-size="70%">${[...r].map(c => SUP_CH[c]).join('')}</tspan><tspan dy="0.315em">${ZW}</tspan>`);
     function richText(s) {
         return String(s == null ? '' : s).split(MATH_SPLIT)
-            .map((seg, k) => k % 2 ? texToSvg(unwrapMath(seg)).svg : esc(seg).replace(/_(\w+)/g, SUBSCRIPT)).join('');
+            .map((seg, k) => k % 2 ? superscripts(texToSvg(unwrapMath(seg)).svg) : superscripts(esc(seg).replace(/_(\w+)/g, SUBSCRIPT))).join('');
     }
     // what a label shows: for width estimates and part ids
     function visibleText(s) {
@@ -1713,7 +1719,7 @@
         }
         FAMILIES[name] = Object.assign({ subjects: [], params: {}, parts: '', example: {} }, fam);
     }
-    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
+    const kit = { esc, num, deg, cvar, P, richText, superscripts, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
 
     /* What a figure works out, as data (for an LLM writing the explanation, and for checks): a family's own
        compute(params), else its readout rows as {label: value}. The figure and the text then use the same numbers. */
