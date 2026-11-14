@@ -717,7 +717,7 @@ def escalated_elsewhere(kind):
     p = os.path.join(RUNS, "escalations.log")
     if not os.path.exists(p):
         return False
-    return len({l.split("] ", 1)[1].split(" ")[0] for l in open(p) if f" {kind}: " in l}) >= 2
+    return len({l.split("] ", 1)[1].split(" ")[0] for l in open(p) if f" {kind}: " in l and l.startswith("[")}) >= 2
 
 
 def set_of(tag):
@@ -800,6 +800,7 @@ def run(slug, max_rounds=3, sets=None):
                                f"(`chapters/{slug}/auto/BENCHMARK.md`): read it and write this set so these tells do not recur.\n"
                                + "\n".join(l for l in open(f"{ch.auto}/BENCHMARK.md").read().splitlines()
                                            if l.startswith("- ") and ("realism" in l or "(" in l))[:40 * 120] + "\n")
+                st.setdefault("set_writer", {})[str(k)] = list(ESCALATE["more"] if "more" in ESC else ROLES["more"])
                 codex(MORE.format(slug=slug, k=k, prev=k - 1, again=again) + lessons, wt, f"more-s{k}", logdir, hours=8)
                 keep_to_own_area(wt, slug, logdir)
                 passed, out = ch.recheck()
@@ -881,7 +882,9 @@ def run(slug, max_rounds=3, sets=None):
                 bys = realism_by_set(b)
                 if len(bys) > 1:
                     res += " | by set: " + ", ".join(f"set {k} {v:.2f}" for k, v in sorted(bys.items()))
-                    worse = [k for k, v in bys.items() if k > 1 and v < bys.get(1, 0) - 0.3]
+                    # only a set the cheaper model wrote counts (sets written before the model split do not)
+                    worse = [k for k, v in bys.items() if k > 1 and v < bys.get(1, 0) - 0.3
+                             and st.get("set_writer", {}).get(str(k)) == list(ROLES["more"]) != list(ESCALATE["more"])]
                     if worse:
                         escalate(st, "more", f"set {worse[0]} realism {bys[worse[0]]:.2f} against set 1 {bys[1]:.2f}")
             elif step == "extend":
