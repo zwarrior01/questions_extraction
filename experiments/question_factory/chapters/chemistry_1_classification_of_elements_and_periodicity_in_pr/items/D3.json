@@ -1,0 +1,202 @@
+{
+ "level": "D3",
+ "set": 1,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D3.1",
+   "set": 1,
+   "tag": "D3.1",
+   "item": {
+    "variant": "D3.1",
+    "question": "For gaseous X atoms, the first ionization enthalpy is 6.20 eV per atom. The enthalpy change per ion for X⁺(g) + e⁻ → X(g) is",
+    "options": [
+     "−6.20 eV",
+     "+6.20 eV",
+     "−3.10 eV",
+     "−12.4 eV"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "X(g) → X⁺(g) + e⁻ requires +6.20 eV per atom.",
+     "Reversing a reaction changes the enthalpy sign while preserving its magnitude.",
+     "The enthalpy change for X⁺(g) + e⁻ → X(g) is −6.20 eV per ion."
+    ],
+    "distractors": {
+     "2": "The reversed process releases the energy required for ionization; its sign must change.",
+     "3": "Reversing a one-electron process changes its sign, not its magnitude by a factor of two.",
+     "4": "Only one electron is added, so the magnitude is not doubled."
+    },
+    "chunk_ids": [
+     "01ca2ce1-406a-42aa-b031-966306d63963",
+     "6e39f9a5-3362-4ce4-85d9-e7409db65e8c",
+     "4aaf7e04-5f56-44c2-9a89-cf458f1301ed",
+     "ada21d6f-dfe5-4ebb-81f1-74c41fddf60e",
+     "ce25567c-c2ea-4247-b466-76f58c5fdb40"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D3.1",
+     "subject": "chemistry",
+     "question": "For gaseous X atoms, the first ionization enthalpy is 6.20 eV per atom. The enthalpy change per ion for X⁺(g) + e⁻ → X(g) is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "I",
+       "symbol": "I",
+       "unit": "eV",
+       "role": "given",
+       "value": "6.20",
+       "quote": "6.20 eV per atom"
+      },
+      {
+       "id": "H",
+       "symbol": "\\Delta H",
+       "unit": "eV",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "enthalpy change per ion"
+      }
+     ],
+     "steps": [
+      {
+       "find": "H",
+       "equation": "H=-I",
+       "law": "reverse process enthalpy"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "-6.20",
+       "unit": "eV"
+      },
+      {
+       "label": "b",
+       "value": "6.20",
+       "unit": "eV"
+      },
+      {
+       "label": "c",
+       "value": "-3.10",
+       "unit": "eV"
+      },
+      {
+       "label": "d",
+       "value": "-12.4",
+       "unit": "eV"
+      }
+     ],
+     "answer_for_options": "H"
+    },
+    "solution": {
+     "title": "Reverse ionization enthalpy",
+     "ask": "Find the enthalpy change per gaseous cation for electron capture.",
+     "plan": "Recognise that the stated electron-addition reaction is the reverse of first ionization.",
+     "steps": [
+      {
+       "title": "Write the forward step",
+       "lines": [
+        "X(g) → X⁺(g) + e⁻ requires +6.20 eV per atom."
+       ]
+      },
+      {
+       "title": "Reverse the process",
+       "lines": [
+        "Reversing a reaction changes the enthalpy sign while preserving its magnitude.",
+        "The enthalpy change for X⁺(g) + e⁻ → X(g) is −6.20 eV per ion."
+       ]
+      }
+     ],
+     "mistake": "Applying a neutral atom’s electron gain enthalpy to electron capture by a cation.",
+     "remember": "Reversing a process reverses the sign of its enthalpy change."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "H": {
+      "value": -6.2,
+      "unit": "eV",
+      "tex": "-6.2",
+      "part": null,
+      "symbol": "\\Delta H"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (H)",
+      "message": "'reverse process enthalpy' (H=-I) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D3.2",
+   "set": 1,
+   "tag": "D3.2",
+   "item": {
+    "variant": "D3.2",
+    "question": "At 0 K, Mulliken electronegativity χ is the mean of ionization energy I and electron affinity A, with A positive for energy release. If ΔE is the energy change for electron attachment, χ equals",
+    "options": [
+     "(I + ΔE)/2",
+     "(I − ΔE)",
+     "(ΔE − I)/2",
+     "(I − ΔE)/2"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For electron attachment at 0 K, A = −ΔE.",
+     "χ = (I + A)/2 = (I − ΔE)/2."
+    ],
+    "distractors": {
+     "1": "Electron affinity is the negative of the signed electron-attachment energy change.",
+     "2": "This omits the factor one-half required for the mean.",
+     "3": "This reverses the sign of the ionization-energy contribution and of the required difference."
+    },
+    "chunk_ids": [
+     "bc15f38d-fd1a-4258-94d0-dd6426f09a2f",
+     "020da006-fa1a-42d4-8870-5c8b414b5563",
+     "ada21d6f-dfe5-4ebb-81f1-74c41fddf60e",
+     "ce25567c-c2ea-4247-b466-76f58c5fdb40"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Mulliken sign convention",
+     "ask": "Express Mulliken electronegativity using the signed electron-attachment energy change.",
+     "plan": "Translate the positive-release affinity convention into the signed energy-change convention.",
+     "steps": [
+      {
+       "title": "Relate the signs",
+       "lines": [
+        "For electron attachment at 0 K, A = −ΔE."
+       ]
+      },
+      {
+       "title": "Substitute into the mean",
+       "lines": [
+        "χ = (I + A)/2 = (I − ΔE)/2."
+       ]
+      }
+     ],
+     "mistake": "Adding the signed attachment energy as though it were positive electron affinity.",
+     "remember": "State the affinity sign convention before using a Mulliken expression."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

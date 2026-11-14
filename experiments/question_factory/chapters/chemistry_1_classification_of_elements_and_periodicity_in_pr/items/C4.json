@@ -1,0 +1,238 @@
+{
+ "level": "C4",
+ "set": 1,
+ "model": "C",
+ "items": [
+  {
+   "variant": "C4.1",
+   "set": 1,
+   "tag": "C4.1",
+   "item": {
+    "variant": "C4.1",
+    "question": "A 0.60 g sample of gaseous metal M has molar mass 40 g mol⁻¹. Its first two ionization enthalpies are 600 and 1200 kJ mol⁻¹. The energy required to form M²⁺(g) from the whole sample is",
+    "options": [
+     "27 kJ",
+     "9.0 kJ",
+     "18 kJ",
+     "54 kJ"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "n = m/M = 0.60/40 mol = 0.015 mol.",
+     "The energy per mole of M²⁺ formed is 600 + 1200 = 1800 kJ mol⁻¹.",
+     "E = 0.015 × 1800 kJ = 27 kJ."
+    ],
+    "distractors": {
+     "2": "This includes only the first ionization stage.",
+     "3": "This includes only the second ionization stage.",
+     "4": "This counts twice the number of atoms in the stated mass."
+    },
+    "chunk_ids": [
+     "01ca2ce1-406a-42aa-b031-966306d63963",
+     "6e39f9a5-3362-4ce4-85d9-e7409db65e8c",
+     "4aaf7e04-5f56-44c2-9a89-cf458f1301ed"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C4.1",
+     "subject": "chemistry",
+     "question": "A 0.60 g sample of gaseous metal M has molar mass 40 g mol⁻¹. Its first two ionization enthalpies are 600 and 1200 kJ mol⁻¹. The energy required to form M²⁺(g) from the whole sample is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "m",
+       "symbol": "m",
+       "unit": "g",
+       "role": "given",
+       "value": "0.60",
+       "quote": "0.60 g"
+      },
+      {
+       "id": "M",
+       "symbol": "M",
+       "unit": "g mol^-1",
+       "role": "given",
+       "value": "40",
+       "quote": "40 g mol⁻¹"
+      },
+      {
+       "id": "I1",
+       "symbol": "I_1",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "value": "600",
+       "quote": "600 and 1200 kJ mol⁻¹"
+      },
+      {
+       "id": "I2",
+       "symbol": "I_2",
+       "unit": "kJ mol^-1",
+       "role": "given",
+       "value": "1200",
+       "quote": "600 and 1200 kJ mol⁻¹"
+      },
+      {
+       "id": "n",
+       "symbol": "n",
+       "unit": "mol",
+       "role": "intermediate"
+      },
+      {
+       "id": "E",
+       "symbol": "E",
+       "unit": "kJ",
+       "role": "find",
+       "quote": "energy required to form M²⁺(g) from the whole sample"
+      }
+     ],
+     "steps": [
+      {
+       "find": "n",
+       "equation": "n=m/M",
+       "law": "amount of substance"
+      },
+      {
+       "find": "E",
+       "equation": "E=n*(I1+I2)",
+       "law": "successive ionization energy sum"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "27",
+       "unit": "kJ"
+      },
+      {
+       "label": "b",
+       "value": "9.0",
+       "unit": "kJ"
+      },
+      {
+       "label": "c",
+       "value": "18",
+       "unit": "kJ"
+      },
+      {
+       "label": "d",
+       "value": "54",
+       "unit": "kJ"
+      }
+     ],
+     "answer_for_options": "E"
+    },
+    "solution": {
+     "title": "Mass to multi-ion energy",
+     "ask": "Calculate the total energy required to convert the gaseous sample to M²⁺.",
+     "plan": "Convert the sample mass to moles and multiply by the sum of both molar ionization enthalpies.",
+     "steps": [
+      {
+       "title": "Count the atoms in moles",
+       "lines": [
+        "n = m/M = 0.60/40 mol = 0.015 mol."
+       ]
+      },
+      {
+       "title": "Include both removals",
+       "lines": [
+        "The energy per mole of M²⁺ formed is 600 + 1200 = 1800 kJ mol⁻¹.",
+        "E = 0.015 × 1800 kJ = 27 kJ."
+       ]
+      }
+     ],
+     "mistake": "Using only the second ionization enthalpy when starting with neutral atoms.",
+     "remember": "Formation of M²⁺ from M requires both the first and second ionization energies."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "E": {
+      "value": 27.0,
+      "unit": "kJ",
+      "tex": "27",
+      "part": null,
+      "symbol": "E"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (n)",
+      "message": "'amount of substance' (n=m/M) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (E)",
+      "message": "'successive ionization energy sum' (E=n*(I1+I2)) is not in laws/chemistry.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C4.2",
+   "set": 1,
+   "tag": "C4.2",
+   "item": {
+    "variant": "C4.2",
+    "question": "Ionizing every atom in one-fourth mole of gaseous X to X⁺ requires E joules. The energy required per atom, in joules, is (Nₐ is Avogadro’s constant)",
+    "options": [
+     "E/(4Nₐ)",
+     "E/Nₐ",
+     "ENₐ/4",
+     "4E/Nₐ"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "One-fourth mole contains Nₐ/4 atoms.",
+     "Energy per atom = E/(Nₐ/4) = 4E/Nₐ joules."
+    ],
+    "distractors": {
+     "1": "This divides by four moles’ worth of atoms rather than by one-fourth mole’s worth.",
+     "2": "This treats the sample as one mole instead of one-fourth mole.",
+     "3": "The total energy must be divided by the number of atoms, not multiplied by it."
+    },
+    "chunk_ids": [
+     "01ca2ce1-406a-42aa-b031-966306d63963",
+     "6e39f9a5-3362-4ce4-85d9-e7409db65e8c",
+     "4aaf7e04-5f56-44c2-9a89-cf458f1301ed"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Per-atom conversion",
+     "ask": "Express the first-ionization energy per atom in terms of E and Nₐ.",
+     "plan": "Divide the total supplied energy by the number of atoms actually ionized.",
+     "steps": [
+      {
+       "title": "Count particles",
+       "lines": [
+        "One-fourth mole contains Nₐ/4 atoms."
+       ]
+      },
+      {
+       "title": "Find the energy per atom",
+       "lines": [
+        "Energy per atom = E/(Nₐ/4) = 4E/Nₐ joules."
+       ]
+      }
+     ],
+     "mistake": "Confusing the amount of substance with the number of particles.",
+     "remember": "Energy per atom equals sample energy divided by the sample’s atom count."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
