@@ -12971,9 +12971,9 @@
   "blind": {
    "kind": "reason",
    "ok": true,
-   "answer": 2,
-   "agrees": false,
-   "reason": "The first Balmer line is 3 → 2 and the second is 4 → 2.",
+   "answer": 1,
+   "agrees": true,
+   "reason": "The Balmer series consists of transitions ending at n = 2, and its second line is the transition from n = 4 to n = 2.",
    "doubt": ""
   },
   "checks": {
@@ -13947,6 +13947,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "An electron in a circular Bohr orbit has nonzero centripetal acceleration while its stationary-orbit total energy remains constant.",
+   "doubt": ""
   }
  },
  {
@@ -15800,6 +15808,78 @@
     },
     "chosen": "b",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-D3.1-s2",
+    "subject": "physics",
+    "question": "An excited atomic state has a lifetime of 5.0 × 10⁻⁹ s. Its minimum energy uncertainty, according to Heisenberg’s uncertainty principle, is approximately: (h = 6.63 × 10⁻³⁴ J s)",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "tau",
+      "symbol": "\\tau",
+      "unit": "s",
+      "role": "given",
+      "value": "5.0e-9",
+      "quote": "5.0 × 10⁻⁹ s"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.63e-34",
+      "quote": "h = 6.63 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "dE",
+      "symbol": "\\Delta E",
+      "unit": "J",
+      "role": "find",
+      "quote": "minimum energy uncertainty"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dE",
+      "equation": "dE = h/(4*pi*tau)",
+      "law": "energy-time uncertainty principle"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "5.28 × 10⁻²⁷",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "1.06 × 10⁻²⁶",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "3.31 × 10⁻²⁶",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "2.11 × 10⁻²⁶",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "dE"
+   },
+   "values": {
+    "dE": "1.06\\times10^{-26} J"
    }
   }
  },
@@ -17736,9 +17816,9 @@
   "blind": {
    "kind": "reason",
    "ok": true,
-   "answer": 1,
-   "agrees": false,
-   "reason": "By the n + l rule, the listed order is 4s, 4p, 3d, 5s.",
+   "answer": 2,
+   "agrees": true,
+   "reason": "The n + l values are 4 for 4s and 5 for 3d, 4p, and 5s; among the latter, lower n comes first.",
    "doubt": ""
   },
   "checks": {
@@ -18740,6 +18820,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The filled 4d subshell gains exchange stabilisation and has a symmetrical electron distribution.",
+   "doubt": ""
   }
  },
  {
@@ -18981,6 +19069,96 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-F1.2-s2",
+    "subject": "physics",
+    "question": "In an oil-drop experiment, absorption of five electrons changes a drop’s charge by −8.00 × 10⁻¹⁹ C. For measured e/mₑ = 1.70 × 10¹¹ C kg⁻¹, the inferred electron mass is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "given",
+      "value": "5",
+      "quote": "five electrons"
+     },
+     {
+      "id": "deltaQ",
+      "symbol": "\\Delta Q",
+      "unit": "C",
+      "role": "given",
+      "value": "-8.00e-19",
+      "quote": "−8.00 × 10⁻¹⁹ C"
+     },
+     {
+      "id": "ratio",
+      "symbol": "e/m_e",
+      "unit": "C kg^-1",
+      "role": "given",
+      "value": "1.70e11",
+      "quote": "e/mₑ = 1.70 × 10¹¹ C kg⁻¹"
+     },
+     {
+      "id": "e",
+      "symbol": "e",
+      "unit": "C",
+      "role": "intermediate"
+     },
+     {
+      "id": "m",
+      "symbol": "m_e",
+      "unit": "kg",
+      "role": "find",
+      "quote": "electron mass"
+     }
+    ],
+    "steps": [
+     {
+      "find": "e",
+      "equation": "e = -deltaQ/N",
+      "law": "quantisation of charge"
+     },
+     {
+      "find": "m",
+      "equation": "ratio = e/m"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "9.11 × 10⁻³¹",
+      "unit": "kg"
+     },
+     {
+      "label": "b",
+      "value": "4.71 × 10⁻³¹",
+      "unit": "kg"
+     },
+     {
+      "label": "c",
+      "value": "9.41 × 10⁻³¹",
+      "unit": "kg"
+     },
+     {
+      "label": "d",
+      "value": "4.71 × 10⁻³⁰",
+      "unit": "kg"
+     }
+    ],
+    "answer_for_options": "m"
+   },
+   "values": {
+    "m": "9.41\\times10^{-31} kg"
+   }
   }
  },
  {
@@ -19202,6 +19380,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "S²⁻ has 18 electrons, and Ca²⁺ also has 18 electrons.",
+   "doubt": ""
   }
  },
  {
