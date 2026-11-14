@@ -21618,10 +21618,6 @@
     "remember": "Distinguish a solid’s static shear response from the continuing deformation of a fluid."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21629,6 +21625,10 @@
    "agrees": true,
    "reason": "A solid can sustain static shear deformation, while fluids keep deforming under sustained shear stress.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -21701,10 +21701,6 @@
     "remember": "Compare pressure magnitude and force direction separately."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21712,6 +21708,10 @@
    "agrees": true,
    "reason": "Pressure forces are normal to their surfaces, so equal surfaces with different orientations do not experience forces in the same direction.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -21853,28 +21853,6 @@
     "remember": "Add all loaded areas before calculating the pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 300000.0,
-      "unit": "Pa",
-      "tex": "3\\times10^{5}",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (p)",
-      "message": "'pressure' (p=F/(n*A)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -21954,6 +21932,28 @@
    "values": {
     "P": "3\\times10^{5} Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 300000.0,
+      "unit": "Pa",
+      "tex": "3\\times10^{5}",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'pressure' (p=F/(n*A)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -22025,10 +22025,6 @@
     "remember": "A scalar pressure produces vector forces normal to surfaces."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22036,6 +22032,10 @@
    "agrees": true,
    "reason": "Pressure forces are vectors because each force has a direction normal to the curved surface.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22107,10 +22107,6 @@
     "remember": "Divide dimensions before matching derived quantities."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22118,6 +22114,10 @@
    "agrees": true,
    "reason": "The dimensions are pressure-time for P, length for Q, diffusivity for R, and force per length for surface tension.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22189,10 +22189,6 @@
     "remember": "Equal dimensions do not mean equal physical quantities."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22200,6 +22196,10 @@
    "agrees": true,
    "reason": "Pressure impulse per area has the same dimensions as viscosity, while the stated shear-stress law is true.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22352,22 +22352,6 @@
     "remember": "Add the liquid’s hydrostatic head to the stated absolute surface pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 88.95,
-      "unit": "kPa",
-      "tex": "88.95",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "c",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -22453,6 +22437,22 @@
    },
    "values": {
     "P": "88.95 kPa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 88.95,
+      "unit": "kPa",
+      "tex": "88.95",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
    }
   }
  },
@@ -22633,28 +22633,6 @@
     "remember": "Calculate the outside pressure at depth and subtract cabin pressure before multiplying by area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 91.92,
-      "unit": "N",
-      "tex": "91.92",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (F)",
-      "message": "'pressure force' (F=(po-pc)*area) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -22776,6 +22754,28 @@
    },
    "values": {
     "F": "91.92 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 91.92,
+      "unit": "N",
+      "tex": "91.92",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (F)",
+      "message": "'pressure force' (F=(po-pc)*area) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -22935,28 +22935,6 @@
     "remember": "Add the pressure increments of the separate immiscible layers."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 8526.0,
-      "unit": "Pa",
-      "tex": "8526",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (p)",
-      "message": "'hydrostatics' (p=g*(ro*ho+rb*hb)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -23050,6 +23028,28 @@
    },
    "values": {
     "P": "8526 Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 8526.0,
+      "unit": "Pa",
+      "tex": "8526",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'hydrostatics' (p=g*(ro*ho+rb*hb)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -23265,10 +23265,6 @@
     "remember": "Vessel shape affects wall forces, not pressure at a fixed depth."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -23276,6 +23272,10 @@
    "agrees": true,
    "reason": "Hydrostatic pressure depends on liquid density, gravity, and depth, not vessel shape.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -23435,28 +23435,6 @@
     "remember": "Pressure at a liquid surface need not be atmospheric."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 8.8,
-      "unit": "N",
-      "tex": "8.8",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (F)",
-      "message": "'hydrostatic pressure' (F=(p0+rho*g*h)*A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -23560,6 +23538,28 @@
    },
    "values": {
     "F": "8.8 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 8.8,
+      "unit": "N",
+      "tex": "8.8",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'hydrostatic pressure' (F=(p0+rho*g*h)*A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -23703,28 +23703,6 @@
     "remember": "Equate the hydrostatic heads of the two barometer liquids."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h2": {
-      "value": 0.8,
-      "unit": "m",
-      "tex": "0.8",
-      "part": null,
-      "symbol": "h2"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h2)",
-      "message": "'barometer' (r1*h1=r2*h2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -23802,6 +23780,28 @@
    },
    "values": {
     "h2": "0.8 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h2": {
+      "value": 0.8,
+      "unit": "m",
+      "tex": "0.8",
+      "part": null,
+      "symbol": "h2"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h2)",
+      "message": "'barometer' (r1*h1=r2*h2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -24109,28 +24109,6 @@
     "remember": "Balance the pressure heads above the equal-level interfaces."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rt": {
-      "value": 1230.0,
-      "unit": "kg m^-3",
-      "tex": "1230",
-      "part": null,
-      "symbol": "rt"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rt)",
-      "message": "'hydrostatics' (rt*ht=rr*hr) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -24208,6 +24186,28 @@
    },
    "values": {
     "ru": "1230 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rt": {
+      "value": 1230.0,
+      "unit": "kg m^-3",
+      "tex": "1230",
+      "part": null,
+      "symbol": "rt"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rt)",
+      "message": "'hydrostatics' (rt*ht=rr*hr) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -24569,38 +24569,6 @@
     "remember": "Adding liquid changes its column height by volume divided by the tube area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "d": {
-      "value": 1.0,
-      "unit": "cm",
-      "tex": "1",
-      "part": null,
-      "symbol": "d"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Hw)",
-      "message": "'volume conservation' (Hw=hw+Vw/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (Ho)",
-      "message": "'volume conservation' (Ho=ho+Vo/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (d)",
-      "message": "'hydrostatic balance' (sm*d=Hw-so*Ho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -24722,6 +24690,38 @@
    },
    "values": {
     "d": "1 cm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "d": {
+      "value": 1.0,
+      "unit": "cm",
+      "tex": "1",
+      "part": null,
+      "symbol": "d"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Hw)",
+      "message": "'volume conservation' (Hw=hw+Vw/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Ho)",
+      "message": "'volume conservation' (Ho=ho+Vo/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (d)",
+      "message": "'hydrostatic balance' (sm*d=Hw-so*Ho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -24956,28 +24956,6 @@
     "remember": "Use absolute pressures in Boyle’s law and cube the radius ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 63.0,
-      "unit": "m",
-      "tex": "63",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'Boyle law and hydrostatics' (h=p0*(k^3-1)/(rho*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -25063,6 +25041,28 @@
    },
    "values": {
     "h": "63 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 63.0,
+      "unit": "m",
+      "tex": "63",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'Boyle law and hydrostatics' (h=p0*(k^3-1)/(rho*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -25197,28 +25197,6 @@
     "remember": "Equal masses require a harmonic mean of the densities."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rho": {
-      "value": 1200.0,
-      "unit": "kg m^-3",
-      "tex": "1200",
-      "part": null,
-      "symbol": "rho"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rho)",
-      "message": "'density and volume conservation' (rho=2*r1*r2/(r1+r2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -25288,6 +25266,28 @@
    },
    "values": {
     "rm": "1200 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rho": {
+      "value": 1200.0,
+      "unit": "kg m^-3",
+      "tex": "1200",
+      "part": null,
+      "symbol": "rho"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rho)",
+      "message": "'density and volume conservation' (rho=2*r1*r2/(r1+r2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -25438,28 +25438,6 @@
     "remember": "Density is not generally a mass-weighted arithmetic average."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "m": {
-      "value": 4.0,
-      "unit": "kg",
-      "tex": "4",
-      "part": null,
-      "symbol": "m"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (m)",
-      "message": "'volume conservation' ((M-m)/r1+m/r2=M/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -25545,6 +25523,28 @@
    },
    "values": {
     "m2": "4 kg"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "m": {
+      "value": 4.0,
+      "unit": "kg",
+      "tex": "4",
+      "part": null,
+      "symbol": "m"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (m)",
+      "message": "'volume conservation' ((M-m)/r1+m/r2=M/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -25697,28 +25697,6 @@
     "remember": "For partial immersion, use only the displaced liquid volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 38.0,
-      "unit": "N",
-      "tex": "38",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'Archimedes principle' (T=m*g*(1-f/d)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -25812,6 +25790,28 @@
    },
    "values": {
     "T": "38 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 38.0,
+      "unit": "N",
+      "tex": "38",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'Archimedes principle' (T=m*g*(1-f/d)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -25940,6 +25940,14 @@
     "remember": "Relative density uses true weight divided by loss of weight."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The buoyant force is 40% of the weight, so the stone density is 1/0.4 times water density.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -25961,14 +25969,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "The buoyant force is 40% of the weight, so the stone density is 1/0.4 times water density.",
-   "doubt": ""
   }
  },
  {
@@ -26112,6 +26112,14 @@
     "remember": "Compare losses of weight rather than the balance readings."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The oil buoyancy is 8 N compared with 10 N in water, giving oil relative density 0.8.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -26133,14 +26141,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The oil buoyancy is 8 N compared with 10 N in water, giving oil relative density 0.8.",
-   "doubt": ""
   }
  },
  {
@@ -26276,6 +26276,14 @@
     "remember": "Equal apparent weights need not imply equal masses or volumes."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Equal apparent weights imply mass times (1−1/relative-density) is equal, giving a glass-to-metal mass ratio of 6/5.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -26297,14 +26305,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "Equal apparent weights imply mass times (1−1/relative-density) is equal, giving a glass-to-metal mass ratio of 6/5.",
-   "doubt": ""
   }
  },
  {
@@ -26464,28 +26464,6 @@
     "remember": "A sealed cavity adds displaced volume without adding material mass."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Vc": {
-      "value": 300.0,
-      "unit": "cm^3",
-      "tex": "300",
-      "part": null,
-      "symbol": "Vc"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Vc)",
-      "message": "'Archimedes principle and density' (Vc=(W-T)/(rw*g)-W/(rs*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -26599,6 +26577,28 @@
    },
    "values": {
     "Vc": "300 cm^3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Vc": {
+      "value": 300.0,
+      "unit": "cm^3",
+      "tex": "300",
+      "part": null,
+      "symbol": "Vc"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Vc)",
+      "message": "'Archimedes principle and density' (Vc=(W-T)/(rw*g)-W/(rs*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -26743,6 +26743,14 @@
     "remember": "A sinker reading difference includes both the sample’s weight and its buoyancy."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The combined reading gives the cork a 5 N buoyant force against its 3 N weight, so its relative density is 3/5.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -26764,14 +26772,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The combined reading gives the cork a 5 N buoyant force against its 3 N weight, so its relative density is 3/5.",
-   "doubt": ""
   }
  },
  {
@@ -26915,28 +26915,6 @@
     "remember": "Use the reduction of extension to measure the buoyant force."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rs": {
-      "value": 2400.0,
-      "unit": "kg m^-3",
-      "tex": "2400",
-      "part": null,
-      "symbol": "rs"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rs)",
-      "message": "'Hooke law and buoyancy' (rs=rl*xa/(xa-xl)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27022,6 +27000,28 @@
    },
    "values": {
     "rs": "2400 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rs": {
+      "value": 2400.0,
+      "unit": "kg m^-3",
+      "tex": "2400",
+      "part": null,
+      "symbol": "rs"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rs)",
+      "message": "'Hooke law and buoyancy' (rs=rl*xa/(xa-xl)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27166,28 +27166,6 @@
     "remember": "External support carries the metal’s remaining weight; the vessel receives the buoyancy reaction."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 1.2,
-      "unit": "N",
-      "tex": "1.2",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (F)",
-      "message": "'buoyancy reaction' (F=rho*V*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27265,6 +27243,28 @@
    },
    "values": {
     "F": "1.2 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 1.2,
+      "unit": "N",
+      "tex": "1.2",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'buoyancy reaction' (F=rho*V*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27417,28 +27417,6 @@
     "remember": "A sinking body still experiences buoyancy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 3.0,
-      "unit": "N",
-      "tex": "3",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (F)",
-      "message": "'Newton second law' (F=m*g*(1-rw/rs)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27524,6 +27502,28 @@
    },
    "values": {
     "F": "3 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 3.0,
+      "unit": "N",
+      "tex": "3",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'Newton second law' (F=m*g*(1-rw/rs)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27660,28 +27660,6 @@
     "remember": "The density ratio equals the immersed fraction, not the exposed fraction."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rb": {
-      "value": 600.0,
-      "unit": "kg m^-3",
-      "tex": "600",
-      "part": null,
-      "symbol": "rb"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rb)",
-      "message": "'flotation' (rb=rl*(1-f)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27751,6 +27729,28 @@
    },
    "values": {
     "rb": "600 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rb": {
+      "value": 600.0,
+      "unit": "kg m^-3",
+      "tex": "600",
+      "part": null,
+      "symbol": "rb"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rb)",
+      "message": "'flotation' (rb=rl*(1-f)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27895,28 +27895,6 @@
     "remember": "Greater immersion means a lower supporting-liquid density."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "ro": {
-      "value": 800.0,
-      "unit": "kg m^-3",
-      "tex": "800",
-      "part": null,
-      "symbol": "ro"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ro)",
-      "message": "'flotation' (ro=rw*fw/fo) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27994,6 +27972,28 @@
    },
    "values": {
     "ro": "800 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "ro": {
+      "value": 800.0,
+      "unit": "kg m^-3",
+      "tex": "800",
+      "part": null,
+      "symbol": "ro"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ro)",
+      "message": "'flotation' (ro=rw*fw/fo) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -28130,28 +28130,6 @@
     "remember": "Maximum additional dry load corresponds to the initially exposed volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "M": {
-      "value": 0.6,
-      "unit": "kg",
-      "tex": "0.6",
-      "part": null,
-      "symbol": "M"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (M)",
-      "message": "'flotation' (M=m*e/(1-e)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -28229,6 +28207,28 @@
    },
    "values": {
     "ml": "0.6 kg"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "M": {
+      "value": 0.6,
+      "unit": "kg",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "M"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (M)",
+      "message": "'flotation' (M=m*e/(1-e)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -28381,6 +28381,14 @@
     "remember": "A volume change determines the cube of the edge."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "The added 2 kg corresponds to one quarter of the cube volume, giving an edge length of 20 cm.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -28402,14 +28410,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "The added 2 kg corresponds to one quarter of the cube volume, giving an edge length of 20 cm.",
-   "doubt": ""
   }
  },
  {
@@ -28545,6 +28545,14 @@
     "remember": "A hydrometer rises farther out of a denser liquid."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Equal hydrometer weight requires density times immersed length to be equal, giving a relative density of 18/12.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -28566,14 +28574,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Equal hydrometer weight requires density times immersed length to be equal, giving a relative density of 18/12.",
-   "doubt": ""
   }
  },
  {
@@ -28647,10 +28647,6 @@
     "remember": "Acceleration changes buoyancy and effective weight by the same factor."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -28658,6 +28654,10 @@
    "agrees": true,
    "reason": "The effective gravity and hence buoyant force decrease, while the floating fraction remains set by the density ratio.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -28731,10 +28731,6 @@
     "remember": "Buoyancy follows from a pressure gradient, not a preferred direction of pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -28742,6 +28738,10 @@
    "agrees": true,
    "reason": "Buoyancy is upward, but pressure at a fixed depth is independent of surface orientation.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -28815,10 +28815,6 @@
     "remember": "Zero apparent weight does not imply absence of gravity."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -28826,6 +28822,10 @@
    "agrees": true,
    "reason": "A freely floating vessel has zero apparent weight, although gravity on it remains nonzero.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -28899,10 +28899,6 @@
     "remember": "For a floating body, displaced mass stays fixed while displaced volume may change."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -28910,6 +28906,10 @@
    "agrees": true,
    "reason": "The buoyant force stays equal to the block weight, while denser water needs less immersed volume.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -28983,10 +28983,6 @@
     "remember": "A change of orientation redistributes the submerged shape, not the displaced mass."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -28994,6 +28990,10 @@
    "agrees": true,
    "reason": "A floating object displaces water equal in weight to itself in either orientation.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -29156,33 +29156,6 @@
     "remember": "The remaining mass changes both the weight and the mass being accelerated."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "m": {
-      "value": 60.0,
-      "unit": "kg",
-      "tex": "60",
-      "part": null,
-      "symbol": "m"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (B)",
-      "message": "'Newton second law' (B=M*(g-a)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (m)",
-      "message": "'Newton second law' (B=(M-m)*(g+b)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29278,6 +29251,33 @@
    },
    "values": {
     "dm": "60 kg"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "m": {
+      "value": 60.0,
+      "unit": "kg",
+      "tex": "60",
+      "part": null,
+      "symbol": "m"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (B)",
+      "message": "'Newton second law' (B=M*(g-a)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (m)",
+      "message": "'Newton second law' (B=(M-m)*(g+b)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -29422,28 +29422,6 @@
     "remember": "For a body wholly in two liquids, average densities using displaced-volume fractions."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rb": {
-      "value": 850.0,
-      "unit": "kg m^-3",
-      "tex": "850",
-      "part": null,
-      "symbol": "rb"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rb)",
-      "message": "'Archimedes principle' (rb=rw*f+ro*(1-f)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29521,6 +29499,28 @@
    },
    "values": {
     "rb": "850 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rb": {
+      "value": 850.0,
+      "unit": "kg m^-3",
+      "tex": "850",
+      "part": null,
+      "symbol": "rb"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rb)",
+      "message": "'Archimedes principle' (rb=rw*f+ro*(1-f)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -29657,28 +29657,6 @@
     "remember": "When equal volumes occupy two liquids, body density is their arithmetic mean."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rl": {
-      "value": 1600.0,
-      "unit": "kg m^-3",
-      "tex": "1600",
-      "part": null,
-      "symbol": "rl"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rl)",
-      "message": "'Archimedes principle' (rb=(ro+rl)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29748,6 +29726,28 @@
    },
    "values": {
     "rl": "1600 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rl": {
+      "value": 1600.0,
+      "unit": "kg m^-3",
+      "tex": "1600",
+      "part": null,
+      "symbol": "rl"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rl)",
+      "message": "'Archimedes principle' (rb=(ro+rl)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -30062,28 +30062,6 @@
     "remember": "Add displaced masses, using each liquid’s own density and volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "m": {
-      "value": 105.0,
-      "unit": "g",
-      "tex": "105",
-      "part": null,
-      "symbol": "m"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (m)",
-      "message": "'Archimedes principle' (m=A*(ro*ho+rb*hb)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -30178,6 +30156,28 @@
    "values": {
     "m": "105 g"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "m": {
+      "value": 105.0,
+      "unit": "g",
+      "tex": "105",
+      "part": null,
+      "symbol": "m"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (m)",
+      "message": "'Archimedes principle' (m=A*(ro*ho+rb*hb)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -30251,10 +30251,6 @@
     "remember": "Compare meltwater volume with the volume originally displaced."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -30262,6 +30258,10 @@
    "agrees": false,
    "reason": "Melting floating ice leaves the fresh-water level unchanged, while the meltwater volume is too small to replace the displaced denser salt solution.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -30335,10 +30335,6 @@
     "remember": "An empty cavity contributes volume but negligible weight."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -30346,6 +30342,10 @@
    "agrees": true,
    "reason": "Each ice piece displaces water equal to its mass and melts into that same water volume, independent of cavity volume.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -30419,10 +30419,6 @@
     "remember": "A dense inclusion displaces less water after it sinks."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -30430,6 +30426,10 @@
    "agrees": true,
    "reason": "Supported by ice the steel ball accounts for water displaced by its weight; submerged on the bottom it displaces only its smaller material volume.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -30503,10 +30503,6 @@
     "remember": "A slack rope leaves no anchor load on the boat."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -30514,6 +30510,10 @@
    "agrees": true,
    "reason": "The boat rises as it unloads the anchor, and the denser anchor displaces less water on the floor than its weight displaced aboard.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -30587,10 +30587,6 @@
     "remember": "Both the vessel level and the cork’s immersion decrease when a dense dry load sinks."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -30598,6 +30594,10 @@
    "agrees": true,
    "reason": "Once submerged, the dense washer displaces less water than the weight-equivalent volume it displaced while supported by the cork.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -30840,6 +30840,14 @@
     "remember": "Specify whether inclination is measured from the horizontal or the vertical."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The surface tilt satisfies tan(angle from horizontal)=a/g=√3, so its acute angle from vertical is π/6.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -30861,14 +30869,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The surface tilt satisfies tan(angle from horizontal)=a/g=√3, so its acute angle from vertical is π/6.",
-   "doubt": ""
   }
  },
  {
@@ -30942,10 +30942,6 @@
     "remember": "The rotating surface is parabolic in radius and quadratic in angular speed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -30953,6 +30949,10 @@
    "agrees": true,
    "reason": "The parabolic height difference is proportional to angular speed squared.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -31266,28 +31266,6 @@
     "remember": "Use radii measured from the rotation axis, not just the distance between limbs."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 10.0,
-      "unit": "cm",
-      "tex": "10",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'rotating hydrostatic equilibrium' (h=w^2*(r2^2-r1^2)/(2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -31374,6 +31352,28 @@
    "values": {
     "dh": "10 cm"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 10.0,
+      "unit": "cm",
+      "tex": "10",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'rotating hydrostatic equilibrium' (h=w^2*(r2^2-r1^2)/(2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -31447,10 +31447,6 @@
     "remember": "Use the enclosed mass rather than the full sphere mass for internal gravity."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -31458,6 +31454,10 @@
    "agrees": true,
    "reason": "Uniform self-gravity inside the sphere is proportional to radius, so integrating the hydrostatic gradient gives a quadratic pressure profile.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -31834,33 +31834,6 @@
     "remember": "For unequal vessel areas, the final height is an area-weighted average."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "E": {
-      "value": 2.4,
-      "unit": "J",
-      "tex": "2.4",
-      "part": null,
-      "symbol": "E"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (H)",
-      "message": "'volume conservation' (H=(A*h1+B*h2)/(A+B)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (E)",
-      "message": "'gravitational potential energy' (E=rho*g*(A*h1^2+B*h2^2-(A+B)*H^2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -31972,6 +31945,33 @@
    },
    "values": {
     "E": "2.4 J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "E": {
+      "value": 2.4,
+      "unit": "J",
+      "tex": "2.4",
+      "part": null,
+      "symbol": "E"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (H)",
+      "message": "'volume conservation' (H=(A*h1+B*h2)/(A+B)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (E)",
+      "message": "'gravitational potential energy' (E=rho*g*(A*h1^2+B*h2^2-(A+B)*H^2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -32116,6 +32116,14 @@
     "remember": "The oscillation period depends on equilibrium immersed length dL."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The oscillation restoring force comes from the extra displaced-water depth, giving period π/√10 s.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -32137,14 +32145,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": true,
-   "reason": "The oscillation restoring force comes from the extra displaced-water depth, giving period π/√10 s.",
-   "doubt": ""
   }
  },
  {
@@ -32287,28 +32287,6 @@
     "remember": "Use the squared radius ratio to obtain the hydraulic force multiplication."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Fo": {
-      "value": 1200.0,
-      "unit": "N",
-      "tex": "1200",
-      "part": null,
-      "symbol": "Fo"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Fo)",
-      "message": "'Pascal law' (Fo=Fi*ro^2/ri^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -32386,6 +32364,28 @@
    },
    "values": {
     "F2": "1200 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Fo": {
+      "value": 1200.0,
+      "unit": "N",
+      "tex": "1200",
+      "part": null,
+      "symbol": "Fo"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Fo)",
+      "message": "'Pascal law' (Fo=Fi*ro^2/ri^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -32570,22 +32570,6 @@
     "remember": "Combine Pascal’s law with volume conservation to find the force and stroke at the output."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "W": {
-      "value": 18.0,
-      "unit": "J",
-      "tex": "18",
-      "part": null,
-      "symbol": "W"
-     }
-    },
-    "chosen": "d",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -32671,6 +32655,22 @@
    },
    "values": {
     "W": "18 J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 18.0,
+      "unit": "J",
+      "tex": "18",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
    }
   }
  },
@@ -32853,28 +32853,6 @@
     "remember": "Find the upper load pressure and add the hydrostatic head at the lower driving piston."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Fi": {
-      "value": 125.328,
-      "unit": "N",
-      "tex": "125",
-      "part": null,
-      "symbol": "Fi"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (Fi)",
-      "message": "'hydrostatics' (Fi=Ai*(po+rho*g*h)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -32977,6 +32955,28 @@
    "values": {
     "F1": "125 N"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Fi": {
+      "value": 125.328,
+      "unit": "N",
+      "tex": "125",
+      "part": null,
+      "symbol": "Fi"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (Fi)",
+      "message": "'hydrostatics' (Fi=Ai*(po+rho*g*h)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -33048,10 +33048,6 @@
     "remember": "A hydraulic lift multiplies force through area while conserving work."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -33059,6 +33055,10 @@
    "agrees": true,
    "reason": "A lift multiplies force through its area ratio, while Pascal’s law transmits pressure rather than force unchanged.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -33291,28 +33291,6 @@
     "remember": "Equate inlet volume flow to the combined volume flow through all the holes."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 24.0,
-      "unit": "m s^-1",
-      "tex": "24",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (v)",
-      "message": "'continuity' (D^2*u=n*d^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -33398,6 +33376,28 @@
    },
    "values": {
     "v2": "24 m s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 24.0,
+      "unit": "m s^-1",
+      "tex": "24",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'continuity' (D^2*u=n*d^2*v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -33557,10 +33557,6 @@
     "remember": "Incompressibility does not mean uniform speed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -33568,6 +33564,10 @@
    "agrees": true,
    "reason": "For incompressible flow the volume flow rate is constant, so speed increases as area decreases.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -33757,28 +33757,6 @@
     "remember": "Find the upper speed using continuity, then apply Bernoulli including gravitational head."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p2": {
-      "value": 115.94,
-      "unit": "kPa",
-      "tex": "116",
-      "part": null,
-      "symbol": "p2"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (p2)",
-      "message": "'Bernoulli' (p1+rho*v1^2/2=p2+rho*v2^2/2+rho*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -33899,6 +33877,28 @@
    "values": {
     "P2": "116 kPa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p2": {
+      "value": 115.94,
+      "unit": "kPa",
+      "tex": "116",
+      "part": null,
+      "symbol": "p2"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (p2)",
+      "message": "'Bernoulli' (p1+rho*v1^2/2=p2+rho*v2^2/2+rho*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -33971,10 +33971,6 @@
     "remember": "A common pressure reference preserves the net pressure work that appears in Bernoulli’s equation."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -33982,6 +33978,10 @@
    "agrees": true,
    "reason": "Both statements are true: equal ambient pressures cancel, and pressure work depends on pressure differences.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -34148,28 +34148,6 @@
     "remember": "A graph with scaled axes needs its physical scale factors before the slope can give density."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rho": {
-      "value": 900.0,
-      "unit": "kg m^-3",
-      "tex": "900",
-      "part": null,
-      "symbol": "rho"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rho)",
-      "message": "'Bernoulli slope' (rho=2*p0/u2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -34247,6 +34225,28 @@
    "values": {
     "rho": "900 kg m^-3"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rho": {
+      "value": 900.0,
+      "unit": "kg m^-3",
+      "tex": "900",
+      "part": null,
+      "symbol": "rho"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rho)",
+      "message": "'Bernoulli slope' (rho=2*p0/u2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -34320,10 +34320,6 @@
     "remember": "A Venturi calculation uses continuity for speeds and Bernoulli for pressures."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -34331,6 +34327,10 @@
    "agrees": true,
    "reason": "The Venturi pressure difference follows from conservation of mechanical energy for ideal flow.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -34404,10 +34404,6 @@
     "remember": "An atomizer draws liquid upward through a pressure deficit."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -34415,6 +34411,10 @@
    "agrees": true,
    "reason": "Faster air lowers the pressure at the sprayer mouth, increasing suction, so the reason is false.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -34574,28 +34574,6 @@
     "remember": "Both flow speed and vapour pressure reduce the allowable siphon height."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 8.8,
-      "unit": "m",
-      "tex": "8.8",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'Bernoulli equation' (h=(pa-pv)/(rho*g)-v^2/(2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -34689,6 +34667,28 @@
    },
    "values": {
     "h": "8.8 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 8.8,
+      "unit": "m",
+      "tex": "8.8",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'Bernoulli equation' (h=(pa-pv)/(rho*g)-v^2/(2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -34849,28 +34849,6 @@
     "remember": "Subtract a quoted loss fraction before applying efficiency."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "P": {
-      "value": 800.0,
-      "unit": "kW",
-      "tex": "800",
-      "part": null,
-      "symbol": "P"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (P)",
-      "message": "'power and efficiency' (P=(1-f)*rho*Q*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -34964,6 +34942,28 @@
    },
    "values": {
     "P": "800 kW"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "P": {
+      "value": 800.0,
+      "unit": "kW",
+      "tex": "800",
+      "part": null,
+      "symbol": "P"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (P)",
+      "message": "'power and efficiency' (P=(1-f)*rho*Q*g*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -35099,22 +35099,6 @@
     "remember": "Convert the vertical head below the free surface into exit kinetic energy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 4.949747468305833,
-      "unit": "m s^-1",
-      "tex": "4.95",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "b",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -35184,6 +35168,22 @@
    },
    "values": {
     "v": "4.95 m s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 4.949747468305833,
+      "unit": "m s^-1",
+      "tex": "4.95",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
    }
   }
  },
@@ -35345,28 +35345,6 @@
     "remember": "Combine the signed gas-pressure difference with the gravitational head in Bernoulli’s equation."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 6.2289646009589745,
-      "unit": "m s^-1",
-      "tex": "6.23",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (v)",
-      "message": "'Bernoulli' (v^2=2*g*h+2*(ps-pa)/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -35460,6 +35438,28 @@
    },
    "values": {
     "v": "6.23 m s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 6.2289646009589745,
+      "unit": "m s^-1",
+      "tex": "6.23",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'Bernoulli' (v^2=2*g*h+2*(ps-pa)/rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -35618,28 +35618,6 @@
     "remember": "For partial draining, subtract square roots of levels rather than the levels themselves."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "t": {
-      "value": 200.0,
-      "unit": "s",
-      "tex": "200",
-      "part": null,
-      "symbol": "t"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (t)",
-      "message": "'continuity and Torricelli law' (t=A/a*sqrt(2/g)*(sqrt(h1)-sqrt(h2))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -35733,6 +35711,28 @@
    },
    "values": {
     "t": "400 s"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t": {
+      "value": 200.0,
+      "unit": "s",
+      "tex": "200",
+      "part": null,
+      "symbol": "t"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (t)",
+      "message": "'continuity and Torricelli law' (t=A/a*sqrt(2/g)*(sqrt(h1)-sqrt(h2))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -35891,28 +35891,6 @@
     "remember": "Efflux speed falls continuously as a tank drains."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "E": {
-      "value": 16.0,
-      "unit": "J",
-      "tex": "16",
-      "part": null,
-      "symbol": "E"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (E)",
-      "message": "'energy conservation' (E=rho*g*A*(h1^2-h2^2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -36006,6 +35984,28 @@
    },
    "values": {
     "E": "16 J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "E": {
+      "value": 16.0,
+      "unit": "J",
+      "tex": "16",
+      "part": null,
+      "symbol": "E"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (E)",
+      "message": "'energy conservation' (E=rho*g*A*(h1^2-h2^2)/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -36326,38 +36326,6 @@
     "remember": "Calculate efflux speed from the depth and flight time from the height above the tray."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "R": {
-      "value": 3.394112549695428,
-      "unit": "m",
-      "tex": "3.39",
-      "part": null,
-      "symbol": "R"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (v)",
-      "message": "'Torricelli law' (v^2=2*g*(H-y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (t)",
-      "message": "'free fall' (y=g*t^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (R)",
-      "message": "'projectile motion' (R=v*t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -36455,6 +36423,38 @@
    },
    "values": {
     "R": "3.39 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "R": {
+      "value": 3.394112549695428,
+      "unit": "m",
+      "tex": "3.39",
+      "part": null,
+      "symbol": "R"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'Torricelli law' (v^2=2*g*(H-y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (t)",
+      "message": "'free fall' (y=g*t^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (R)",
+      "message": "'projectile motion' (R=v*t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -36681,10 +36681,6 @@
     "remember": "Compare the product of the driving depth and the height available for the jet to fall."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -36692,6 +36688,10 @@
    "agrees": true,
    "reason": "The lower outlet has greater efflux speed and longer fall time, while the complementary heights give equal horizontal ranges.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -36923,28 +36923,6 @@
     "remember": "For reflection, add the magnitudes of incident and reversed normal speeds."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 36000.0,
-      "unit": "Pa",
-      "tex": "36000",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (p)",
-      "message": "'momentum conservation' (p=rho*v^2*(1-f)*(1+k)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -37022,6 +37000,28 @@
    },
    "values": {
     "p": "36000 Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 36000.0,
+      "unit": "Pa",
+      "tex": "36000",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'momentum conservation' (p=rho*v^2*(1-f)*(1+k)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -37186,22 +37186,6 @@
     "remember": "Find the pressure difference from the difference of squared speeds, then multiply by area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 288.0,
-      "unit": "N",
-      "tex": "288",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "c",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -37288,6 +37272,22 @@
    "values": {
     "F": "288 N"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 288.0,
+      "unit": "N",
+      "tex": "288",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   }
   }
  },
  {
@@ -37367,10 +37367,6 @@
     "remember": "Combine the surface motion with the incident flow, then direct the pressure force toward lower pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -37378,6 +37374,10 @@
    "agrees": false,
    "reason": "Clockwise spin increases the relative air speed over the upper side, lowering its pressure and pulling toward the top of the page.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -37452,10 +37452,6 @@
     "remember": "Apply the opposite temperature trends of liquid and gas viscosity and the liquid’s surface-tension trend."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -37463,6 +37459,10 @@
    "agrees": true,
    "reason": "Cooling raises a liquid’s viscosity, lowers a gas’s viscosity, and raises liquid surface tension.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -37613,22 +37613,6 @@
     "remember": "Use the linear velocity gradient across the liquid film to calculate viscous force."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 4.8,
-      "unit": "N",
-      "tex": "4.8",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "b",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -37714,6 +37698,22 @@
    },
    "values": {
     "F": "4.8 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 4.8,
+      "unit": "N",
+      "tex": "4.8",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
    }
   }
  },
@@ -37870,10 +37870,6 @@
     "remember": "One measured exponent removes the ambiguity left by dimensional analysis."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -37881,6 +37877,10 @@
    "agrees": true,
    "reason": "The dimensions of density to the one-half times radius to the seven-halves divided by area and square-root surface tension reduce to time.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -38023,22 +38023,6 @@
     "remember": "Apply Stokes’ law to the bead at its imposed low speed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 5.089380098815465e-05,
-      "unit": "N",
-      "tex": "5.09\\times10^{-5}",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -38116,6 +38100,22 @@
    },
    "values": {
     "F": "5.09\\times10^{-5} N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 5.089380098815465e-05,
+      "unit": "N",
+      "tex": "5.09\\times10^{-5}",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
    }
   }
  },
@@ -38275,22 +38275,6 @@
     "remember": "Balance Stokes drag against the bead’s weight minus the displaced oil’s weight."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 0.00020906666666666666,
-      "unit": "m s^-1",
-      "tex": "2.09\\times10^{-4}",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "b",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -38384,6 +38368,22 @@
    },
    "values": {
     "v": "2.09\\times10^{-4} m s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 0.00020906666666666666,
+      "unit": "m s^-1",
+      "tex": "2.09\\times10^{-4}",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
    }
   }
  },
@@ -38558,33 +38558,6 @@
     "remember": "Use the work of buoyancy minus gravity while the marker remains fully submerged."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 2.3004347415216975,
-      "unit": "m s^-1",
-      "tex": "2.3",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (B)",
-      "message": "'Archimedes principle' (B=rho*vol*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (v)",
-      "message": "'work energy theorem' (m*v^2/2=(B-m*g)*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -38688,6 +38661,33 @@
    },
    "values": {
     "v": "2.3 m s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 2.3004347415216975,
+      "unit": "m s^-1",
+      "tex": "2.3",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (B)",
+      "message": "'Archimedes principle' (B=rho*vol*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (v)",
+      "message": "'work energy theorem' (m*v^2/2=(B-m*g)*h) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -38857,33 +38857,6 @@
     "remember": "Terminal motion has constant speed even though gravity is acting."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 30.0,
-      "unit": "cm",
-      "tex": "30",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (v)",
-      "message": "'Stokes law' (v=2*r^2*dr*g/(9*eta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (h)",
-      "message": "'uniform motion' (h=v*t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -38987,6 +38960,33 @@
    },
    "values": {
     "s": "30 cm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 30.0,
+      "unit": "cm",
+      "tex": "30",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'Stokes law' (v=2*r^2*dr*g/(9*eta)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'uniform motion' (h=v*t) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -39135,33 +39135,6 @@
     "remember": "Use volume conservation for the radius ratio, then the radius-squared terminal-speed law."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 2.88,
-      "unit": "mm s^-1",
-      "tex": "2.88",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ratio)",
-      "message": "'volume conservation' (ratio^3=n) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (v)",
-      "message": "'Stokes terminal speed' (v=v0*ratio^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -39231,6 +39204,33 @@
    },
    "values": {
     "v2": "2.88 mm s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 2.88,
+      "unit": "mm s^-1",
+      "tex": "2.88",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ratio)",
+      "message": "'volume conservation' (ratio^3=n) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (v)",
+      "message": "'Stokes terminal speed' (v=v0*ratio^2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -39728,10 +39728,6 @@
     "remember": "Compare viscosity and length effects separately."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -39739,6 +39735,10 @@
    "agrees": true,
    "reason": "Reynolds number is inversely proportional to viscosity and is generally laminar at 500, but it grows with pipe radius.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -39813,10 +39813,6 @@
     "remember": "At fixed volume and uniform positive surface tension, minimize the energy associated with surface area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -39824,6 +39820,10 @@
    "agrees": true,
    "reason": "At fixed volume a sphere minimizes the interface area, which minimizes surface energy.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -39898,10 +39898,6 @@
     "remember": "Distinguish the interfacial energy per unit area from the total energy of the interface."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -39909,6 +39905,10 @@
    "agrees": true,
    "reason": "Surface tension has units equivalent to energy per area and depends on both materials, while area does not necessarily change its value.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -39982,10 +39982,6 @@
     "remember": "The effect of an impurity depends on its nature."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -39993,6 +39989,10 @@
    "agrees": true,
    "reason": "The claim about every solute is false, while soap and salt can indeed affect surface tension in opposite ways.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -40066,10 +40066,6 @@
     "remember": "Surface support depends on surface tension as well as contact geometry."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -40077,6 +40073,10 @@
    "agrees": true,
    "reason": "Detergent lowers surface tension and therefore reduces the upward force available along the water-strider legs.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -40150,10 +40150,6 @@
     "remember": "Do not transfer the temperature trend of liquid viscosity to gases."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -40161,6 +40157,10 @@
    "agrees": true,
    "reason": "Heating usually lowers liquid viscosity and raises gas viscosity, while salt and soap do not necessarily act by the same mechanism.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -40302,28 +40302,6 @@
     "remember": "Use solute volume, not solution volume, in a monolayer estimate."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "l": {
-      "value": 2.0,
-      "unit": "nm",
-      "tex": "2",
-      "part": null,
-      "symbol": "l"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (l)",
-      "message": "'volume of monolayer' (l=V*f/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -40401,6 +40379,28 @@
    },
    "values": {
     "l": "2 nm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "l": {
+      "value": 2.0,
+      "unit": "nm",
+      "tex": "2",
+      "part": null,
+      "symbol": "l"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (l)",
+      "message": "'volume of monolayer' (l=V*f/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -40536,28 +40536,6 @@
     "remember": "Count the pull of both liquid–air surfaces on the movable wire."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 0.0045,
-      "unit": "N",
-      "tex": "0.0045",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (F)",
-      "message": "'soap film force' (F=2*T*l) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -40627,6 +40605,28 @@
    },
    "values": {
     "F": "0.0045 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 0.0045,
+      "unit": "N",
+      "tex": "0.0045",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'soap film force' (F=2*T*l) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -40785,28 +40785,6 @@
     "remember": "Calculate the total new area on both film faces and multiply by the surface tension."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "W": {
-      "value": 0.0001728,
-      "unit": "J",
-      "tex": "1.73\\times10^{-4}",
-      "part": null,
-      "symbol": "W"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (dA)",
-      "message": "'film area increase' (dA=2*l*x) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -40885,6 +40863,28 @@
    "values": {
     "W": "1.73\\times10^{-4} J"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 0.0001728,
+      "unit": "J",
+      "tex": "1.73\\times10^{-4}",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dA)",
+      "message": "'film area increase' (dA=2*l*x) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -40956,10 +40956,6 @@
     "remember": "Surface tension can support dense objects when the contact geometry is favorable."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -40967,6 +40963,10 @@
    "agrees": true,
    "reason": "The pin’s long contact line can supply enough upward surface-tension force to balance its weight.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -41204,28 +41204,6 @@
     "remember": "Surface support and buoyancy must be included together."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "rd": {
-      "value": 3400.0,
-      "unit": "kg m^-3",
-      "tex": "3400",
-      "part": null,
-      "symbol": "rd"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (rd)",
-      "message": "'vertical force equilibrium' (rd=rl/2+3*S/(2*r^2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -41312,6 +41290,28 @@
    "values": {
     "rd": "3400 kg m^-3"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "rd": {
+      "value": 3400.0,
+      "unit": "kg m^-3",
+      "tex": "3400",
+      "part": null,
+      "symbol": "rd"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (rd)",
+      "message": "'vertical force equilibrium' (rd=rl/2+3*S/(2*r^2*g)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -41384,10 +41384,6 @@
     "remember": "Interpret both contact angles through the liquid and relate a smaller angle to improved wetting."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -41395,6 +41391,10 @@
    "agrees": true,
    "reason": "A smaller contact angle measured through the liquid indicates improved wetting and helps water spread into the fibres.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -41766,28 +41766,6 @@
     "remember": "Add the single-interface Laplace pressure to the stated external absolute pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 122500.0,
-      "unit": "Pa",
-      "tex": "1.22\\times10^{5}",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (p)",
-      "message": "'Laplace pressure' (p=po+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -41866,6 +41844,28 @@
    "values": {
     "Pi": "1.22\\times10^{5} Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 122500.0,
+      "unit": "Pa",
+      "tex": "1.22\\times10^{5}",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'Laplace pressure' (p=po+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -41938,10 +41938,6 @@
     "remember": "Count the curved interfaces before comparing Laplace pressure jumps."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -41949,6 +41945,10 @@
    "agrees": true,
    "reason": "A liquid cavity has one interface and excess pressure 2T/r, whereas a soap bubble has two and 4T/r.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -42127,28 +42127,6 @@
     "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 1.0,
-      "unit": "m",
-      "tex": "1",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (h)",
-      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -42250,6 +42228,28 @@
    },
    "values": {
     "h": "1 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 1.0,
+      "unit": "m",
+      "tex": "1",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'hydrostatics' (P=Pa+rho*g*h+dp) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -42384,6 +42384,14 @@
     "remember": "For coalescing soap bubbles in vacuum, conserve pV rather than volume."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "At fixed temperature a soap bubble’s gas amount is proportional to its radius squared, so the final radius is 3r=12 mm.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -42405,14 +42413,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "At fixed temperature a soap bubble’s gas amount is proportional to its radius squared, so the final radius is 3r=12 mm.",
-   "doubt": ""
   }
  },
  {
@@ -42570,33 +42570,6 @@
     "remember": "Conserve liquid volume to determine the merged radius, then subtract final surface energy from initial energy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "E": {
-      "value": 3.769911184307752e-07,
-      "unit": "J",
-      "tex": "3.77\\times10^{-7}",
-      "part": null,
-      "symbol": "E"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (R)",
-      "message": "'volume conservation' (R^3=n*r^3) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (E)",
-      "message": "'surface energy' (E=4*pi*T*(n*r^2-R^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -42684,6 +42657,33 @@
    },
    "values": {
     "E": "3.77\\times10^{-7} J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "E": {
+      "value": 3.769911184307752e-07,
+      "unit": "J",
+      "tex": "3.77\\times10^{-7}",
+      "part": null,
+      "symbol": "E"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (R)",
+      "message": "'volume conservation' (R^3=n*r^3) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (E)",
+      "message": "'surface energy' (E=4*pi*T*(n*r^2-R^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -42842,33 +42842,6 @@
     "remember": "Find the daughter radius by conserving volume, then calculate the increase of total surface area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "W": {
-      "value": 8.550158566009981e-07,
-      "unit": "J",
-      "tex": "8.55\\times10^{-7}",
-      "part": null,
-      "symbol": "W"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (r)",
-      "message": "'volume conservation' (n*r^3=R^3) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (W)",
-      "message": "'surface energy' (W=4*pi*T*(n*r^2-R^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -42956,6 +42929,33 @@
    },
    "values": {
     "W": "8.55\\times10^{-7} J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 8.550158566009981e-07,
+      "unit": "J",
+      "tex": "8.55\\times10^{-7}",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'volume conservation' (n*r^3=R^3) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (W)",
+      "message": "'surface energy' (W=4*pi*T*(n*r^2-R^2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -43117,22 +43117,6 @@
     "remember": "Balance the capillary pressure deficit with the raised liquid column’s hydrostatic head."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 0.02120878539880258,
-      "unit": "m",
-      "tex": "0.0212",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "a",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -43226,6 +43210,22 @@
    },
    "values": {
     "h": "0.0212 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 0.02120878539880258,
+      "unit": "m",
+      "tex": "0.0212",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
    }
   }
  },
@@ -43412,33 +43412,6 @@
     "remember": "Gas overpressure and wetting capillarity both raise the liquid in the open tube."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 5.0,
-      "unit": "cm",
-      "tex": "5",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Pg)",
-      "message": "'Boyle law' (Pg*V1=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (h)",
-      "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -43566,6 +43539,33 @@
    },
    "values": {
     "h": "5 cm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 5.0,
+      "unit": "cm",
+      "tex": "5",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Pg)",
+      "message": "'Boyle law' (Pg*V1=Pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (h)",
+      "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -43878,28 +43878,6 @@
     "remember": "The finite gas pocket expands, lowering reservoir pressure and reducing capillary rise."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 0.1,
-      "unit": "m",
-      "tex": "0.1",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'Boyle and capillary equilibrium' ((pa-2*T*cos(theta)/r+rho*g*h)*(V0+pi*r^2*h)=pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -44010,6 +43988,28 @@
    "values": {
     "h": "0.1 m"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 0.1,
+      "unit": "m",
+      "tex": "0.1",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'Boyle and capillary equilibrium' ((pa-2*T*cos(theta)/r+rho*g*h)*(V0+pi*r^2*h)=pa*V0) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -44083,10 +44083,6 @@
     "remember": "Fine pores must remain connected to transport liquid over a distance."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -44094,6 +44090,10 @@
    "agrees": true,
    "reason": "Blotting paper and wicks use capillary rise, but breaking soil pores reduces capillary water supply.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -44167,10 +44167,6 @@
     "remember": "The capillary length √(S/ρg) sets the decay distance of a small-slope meniscus."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -44178,6 +44174,10 @@
    "agrees": true,
    "reason": "Hydrostatic pressure variation balances curvature pressure, producing y″=(ρg/S)y with a decaying profile.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  }
 ]

@@ -1,13 +1,13 @@
 # Automatic run: Mechanical Properties of Fluids
 
-**STOPPED**: codex: the weekly allowance is 92% used (resets Mon 16 Nov 17:25); run again after that
+**STOPPED**: 3 fix rounds done and questions still need fixing
 
-- branch `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, updated 2026-11-14 10:56
-- 224 questions; blind solve agrees on 118; review: 161 ok, 0 fix, 0 drop
+- branch `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, updated 2026-11-14 11:49
+- 224 questions; blind solve agrees on 220; review: 161 ok, 0 fix, 0 drop
 - questions per variant (sets): 2; fix rounds: 3; writing sessions: 0
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 0% (resets Fri 13 Nov 21:27), week 40% (resets Mon 16 Nov 17:25); Gemini 5h 1% (resets Fri 13 Nov 21:22), week 1% (resets Fri 20 Nov 16:22)
-- allowances now: Codex 5h 79% (resets Sat 14 Nov 12:34), week 92% (resets Mon 16 Nov 17:25); Gemini 5h 6% (resets Sat 14 Nov 14:51), week 39% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 79% (resets Sat 14 Nov 12:34), week 92% (resets Mon 16 Nov 17:25); Gemini 5h 4% (resets Sat 14 Nov 14:51), week 37% (resets Fri 20 Nov 23:51)
 
 ## Disputed (Codex left these unchanged; Claude and the owner decide)
 
@@ -43,6 +43,7 @@
 | 2026-11-14 10:26 | review | Gemini reviewed 25 of 25: 25 ok, 0 fix, 0 drop |
 | 2026-11-14 10:32 | benchmark | benchmark: realism 3.35 average over 161; 2 at 2 or below / by set: set 1 3.42, set 2 3.20 |
 | 2026-11-14 10:56 | more | set 2, writing session 2: written and checked |
+| 2026-11-14 11:49 | blind | blind solve: 102 agree, 4 disagree, 0 not answered |
 
 ## Usage (every session)
 
@@ -90,8 +91,9 @@
 | 2026-11-14 10:26 | gemini | review 1 | 0.9 | 10k (0) | 12k | 4 % | 38 % |
 | 2026-11-14 10:32 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 4.9 | 0 (0) | 0 | 5 % | 38 % |
 | 2026-11-14 10:56 | codex | more-s2 [gpt-6.1-sol high] | 23.8 | 7158k (7014k) | 55k | 79.0 % | 92.0 % |
+| 2026-11-14 11:49 | codex | blind [gpt-6-luna high] | 9.4 | 905k (838k) | 27k | 79.0 % | 92.0 % |
 
-**codex**: 12 sessions, 90 minutes, 18673k input (18074k cached), 199k output
+**codex**: 13 sessions, 99 minutes, 19579k input (18911k cached), 226k output
 
 **gemini**: 30 sessions, 45 minutes, 305k input (19k cached), 452k output
 
