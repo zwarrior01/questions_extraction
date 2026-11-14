@@ -145,15 +145,23 @@
    "time": "2026-11-14 13:34",
    "step": "blind",
    "result": "blind solve: 65 agree, 4 disagree, 0 not answered"
+  },
+  {
+   "time": "2026-11-14 13:35",
+   "step": "fix-blind",
+   "result": "fix round 1 (the blind solve disagreed): 4 questions; unchanged (disputed): ['C4.1-s2', 'C4.4-s2', 'E2.3-s2']"
   }
  ],
  "make_tries": 2,
- "fix_rounds": 0,
+ "fix_rounds": 1,
  "disputed": {
-  "A1.2-s2": "The draft already keys option 4, the blind solver’s answer. The graph shows 30 divisions for 60 °C, so n divisions correspond to a temperature fall of 2n K."
+  "A1.2-s2": "The draft already keys option 4, the blind solver’s answer. The graph shows 30 divisions for 60 °C, so n divisions correspond to a temperature fall of 2n K.",
+  "C4.1-s2": "The series thermal resistance is ∫₀ᴸ dx/[Ak(x)] = 3L/(2Ak₀), so the heat rate is 2k₀AΔT/(3L), keyed option 3. Option 1 improperly integrates k instead of its reciprocal.",
+  "C4.4-s2": "Steady conduction with k proportional to T makes T² linear in position. At the midpoint T² = (T₀² + 9T₀²)/2 = 5T₀², giving √5 T₀, keyed option 2.",
+  "E2.3-s2": "The graph gives slope magnitudes 0.2 and 0.3 min⁻¹ for P and Q. Since slope magnitude is h/(mc) and Q has twice the mass, c_P/c_Q = 2 × 0.3/0.2 = 3, keyed option 1."
  },
  "usage_start": "Codex 5h 63% (resets Fri 13 Nov 21:27), week 50% (resets Mon 16 Nov 17:25); Gemini 5h 28% (resets Fri 13 Nov 21:22), week 9% (resets Fri 20 Nov 16:22)",
- "blind_streak": 1,
+ "blind_streak": 0,
  "spent": [
   {
    "time": "2026-11-13 21:42",
@@ -627,6 +635,19 @@
    },
    "5h_used": 0.0,
    "week_used": 0.0
+  },
+  {
+   "time": "2026-11-14 13:35",
+   "tool": "codex",
+   "tag": "fix [gpt-6.1-terra medium]",
+   "minutes": 1.1,
+   "tokens": {
+    "input": 315258,
+    "cached": 292096,
+    "output": 2270
+   },
+   "5h_used": 1.0,
+   "week_used": 0.0
   }
  ],
  "realism_rounds": 2,
@@ -656,7 +677,11 @@
  },
  "fix_seen": [
   "A1.2-s2",
-  "A2.2-s2"
+  "A2.2-s2",
+  "A5.2-s2",
+  "C4.1-s2",
+  "C4.4-s2",
+  "E2.3-s2"
  ],
  "realism_sets": [
   2

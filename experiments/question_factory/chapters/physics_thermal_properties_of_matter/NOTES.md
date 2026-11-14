@@ -73,3 +73,7 @@ A1.2-s2 already keys option 4, matching the reported blind answer. Its calibrati
 ## Set 2 completed — 2026-11-14
 
 Preserved the map, set 1 and the 12 completed set 2 questions in A1, A2 and D1; added the missing 68 questions. Read every regenerated level prompt and the benchmark. Chose new situations and unknowns, concise exam wording, standard time periods, meaningful distractors and consistent option notation (median stem: 33 words). Numerical answers were evaluated from equations and checked independently by qf. Reused existing tools for all nine set 2 figures and inspected phone/laptop previews. All 20 set 2 level checks pass, covering 80/80 variants; figures reports 0 waiting; finalize reports 160 items and 0 fail. The chapter-local `write_set2.py` reproduces only the 17 newly completed levels. Nothing remains in this authoring scope; no new factory issues. No git, blind pack, qf render or export commands were run.
+
+## Blind disagreement review — 2026-11-14
+
+Corrected A5.2-s2's overlapping option and specified positive expansion coefficients. Left C4.1-s2, C4.4-s2 and E2.3-s2 unchanged; their keys follow from the conduction integrals and cooling-graph slopes, as recorded in auto/disputes.json. A5, C4 and E2 set 2 checks each passed 4/4; finalization reported 160 items and 0 failures. No new factory issues or remaining work in this repair scope.
