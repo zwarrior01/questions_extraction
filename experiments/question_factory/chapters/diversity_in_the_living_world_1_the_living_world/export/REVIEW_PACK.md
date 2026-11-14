@@ -1,4 +1,4 @@
-# Review pack: Biology, 1. The Living World (55 questions)
+# Review pack: Biology, 1. The Living World (110 questions)
 
 Paste this whole file into a NEW ChatGPT chat, then upload `questions.csv` and the images in `figs/` (each image is
 named after the question's `tag` column; `figure_png` names it).
