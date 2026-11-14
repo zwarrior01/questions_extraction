@@ -1,4 +1,4 @@
-# Review pack: Biology, 2: Biological Classification (122 questions)
+# Review pack: Biology, 2: Biological Classification (140 questions)
 
 Paste this whole file into a NEW ChatGPT chat, then upload `questions.csv` and the images in `figs/` (each image is
 named after the question's `tag` column; `figure_png` names it).
