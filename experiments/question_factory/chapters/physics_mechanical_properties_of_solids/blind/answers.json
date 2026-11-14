@@ -1,10 +1,403 @@
 {
- "physics_mechanical_properties_of_solids-A1.3": {
+ "physics_mechanical_properties_of_solids-A1.2": {
+  "answer": 3,
+  "reason": "The recovered extension is elastic, while the extension that remains after unloading is plastic.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_solids-B1.3": {
   "plan": {
    "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-A1.3",
+   "id": "physics_mechanical_properties_of_solids-B1.3",
    "subject": "physics",
-   "question": "A rod of perpendicular cross-sectional area 3.0 cm² carries an axial tensile force of 600 N. The normal to an inclined section makes 60° with the rod axis. The normal stress on that section is",
+   "question": "In Searle’s experiment, the added mass, wire length and wire diameter are measured as (1.000 ± 0.010) kg, (1.000 ± 0.002) m and (1.000 ± 0.005) mm, respectively. The micrometer readings before and after adding the mass are 0.160 mm and 0.660 mm, each with a maximum error of 0.005 mm. The maximum fractional error in Young’s modulus is",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "m",
+     "symbol": "m",
+     "unit": "kg",
+     "role": "given",
+     "value": "1.000",
+     "quote": "1.000 ± 0.010) kg"
+    },
+    {
+     "id": "dm",
+     "symbol": "\\Delta m",
+     "unit": "kg",
+     "role": "given",
+     "value": "0.010",
+     "quote": "± 0.010"
+    },
+    {
+     "id": "L",
+     "symbol": "L",
+     "unit": "m",
+     "role": "given",
+     "value": "1.000",
+     "quote": "1.000 ± 0.002) m"
+    },
+    {
+     "id": "dL",
+     "symbol": "\\Delta L",
+     "unit": "m",
+     "role": "given",
+     "value": "0.002",
+     "quote": "± 0.002"
+    },
+    {
+     "id": "d",
+     "symbol": "d",
+     "unit": "mm",
+     "role": "given",
+     "value": "1.000",
+     "quote": "1.000 ± 0.005) mm"
+    },
+    {
+     "id": "dd",
+     "symbol": "\\Delta d",
+     "unit": "mm",
+     "role": "given",
+     "value": "0.005",
+     "quote": "± 0.005"
+    },
+    {
+     "id": "r1",
+     "symbol": "r_1",
+     "unit": "mm",
+     "role": "given",
+     "value": "0.160",
+     "quote": "0.160 mm"
+    },
+    {
+     "id": "r2",
+     "symbol": "r_2",
+     "unit": "mm",
+     "role": "given",
+     "value": "0.660",
+     "quote": "0.660 mm"
+    },
+    {
+     "id": "dr",
+     "symbol": "\\Delta r",
+     "unit": "mm",
+     "role": "given",
+     "value": "0.005",
+     "quote": "maximum error of 0.005 mm"
+    },
+    {
+     "id": "dl",
+     "symbol": "\\Delta l",
+     "unit": "mm",
+     "role": "intermediate"
+    },
+    {
+     "id": "de",
+     "symbol": "\\Delta(\\Delta l)",
+     "unit": "mm",
+     "role": "intermediate"
+    },
+    {
+     "id": "err",
+     "symbol": "\\epsilon_Y",
+     "unit": "",
+     "role": "find",
+     "quote": "maximum fractional error in Young’s modulus"
+    }
+   ],
+   "steps": [
+    {
+     "find": "dl",
+     "equation": "dl = r2-r1"
+    },
+    {
+     "find": "de",
+     "equation": "de = 2*dr"
+    },
+    {
+     "find": "err",
+     "equation": "err = dm/m+dL/L+2*dd/d+de/dl"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "0.032"
+    },
+    {
+     "label": "b",
+     "value": "0.037"
+    },
+    {
+     "label": "c",
+     "value": "0.042"
+    },
+    {
+     "label": "d",
+     "value": "0.022"
+    }
+   ],
+   "answer_for_options": "err"
+  }
+ },
+ "physics_mechanical_properties_of_solids-C3.3": {
+  "answer": 3,
+  "reason": "A permanent shear deformation does not specify the material’s resistance to volume change, so its bulk modulus is undetermined.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_solids-D2.2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-D2.2",
+   "subject": "physics",
+   "question": "A liquid of density 960 kg m⁻³ has bulk modulus 2.0 GPa. When its pressure is increased by 80 MPa, its density becomes approximately",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "rho1",
+     "symbol": "\\rho_1",
+     "unit": "kg m^-3",
+     "role": "given",
+     "value": "960",
+     "quote": "960 kg m⁻³"
+    },
+    {
+     "id": "B",
+     "symbol": "B",
+     "unit": "Pa",
+     "role": "given",
+     "value": "2.0e9",
+     "quote": "2.0 GPa"
+    },
+    {
+     "id": "dP",
+     "symbol": "\\Delta P",
+     "unit": "Pa",
+     "role": "given",
+     "value": "80e6",
+     "quote": "80 MPa"
+    },
+    {
+     "id": "rho2",
+     "symbol": "\\rho_2",
+     "unit": "kg m^-3",
+     "role": "find",
+     "quote": "density becomes approximately"
+    }
+   ],
+   "steps": [
+    {
+     "find": "rho2",
+     "equation": "rho2 = rho1/(1-dP/B)",
+     "law": "bulk modulus"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "1.00 × 10³",
+     "unit": "kg m^-3"
+    },
+    {
+     "label": "b",
+     "value": "960",
+     "unit": "kg m^-3"
+    },
+    {
+     "label": "c",
+     "value": "922",
+     "unit": "kg m^-3"
+    },
+    {
+     "label": "d",
+     "value": "1.09 × 10³",
+     "unit": "kg m^-3"
+    }
+   ],
+   "answer_for_options": "rho2"
+  }
+ },
+ "physics_mechanical_properties_of_solids-D6.6": {
+  "answer": 4,
+  "reason": "For a stable isotropic elastic material, Y/G = 2(1 + ν) lies between 0 and 3, so 7/2 is impossible.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_solids-E2.2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-E2.2",
+   "subject": "physics",
+   "question": "Two wires P and Q of the same material are stretched by equal forces. Their diameters are in the ratio 2 : 3. The ratio of elastic energy stored per unit volume in P and Q is",
+   "unit_mode": "as_given",
+   "quantities": [
+    {
+     "id": "dP",
+     "symbol": "d_P",
+     "unit": "",
+     "role": "given",
+     "value": "2",
+     "quote": "2"
+    },
+    {
+     "id": "dQ",
+     "symbol": "d_Q",
+     "unit": "",
+     "role": "given",
+     "value": "3",
+     "quote": "3"
+    },
+    {
+     "id": "R",
+     "symbol": "R",
+     "unit": "",
+     "role": "find",
+     "quote": "ratio of elastic energy stored per unit volume in P and Q"
+    }
+   ],
+   "steps": [
+    {
+     "find": "R",
+     "equation": "R = (dQ/dP)^4",
+     "law": "elastic energy density"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "3 : 2"
+    },
+    {
+     "label": "b",
+     "value": "16 : 81"
+    },
+    {
+     "label": "c",
+     "value": "9 : 4"
+    },
+    {
+     "label": "d",
+     "value": "81 : 16"
+    }
+   ],
+   "answer_for_options": "R"
+  }
+ },
+ "physics_mechanical_properties_of_solids-E3.2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-E3.2",
+   "subject": "physics",
+   "question": "A mass of 1 kg attached to the lower end of a vertical steel wire is released from rest 1.2 mm above the position where the wire just becomes taut. The wire has length 2 m, cross-sectional area 1 mm² and Young’s modulus 2 × 10¹¹ Pa. Take g = 10 m s⁻². The maximum extension of the wire is",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "m",
+     "symbol": "m",
+     "unit": "kg",
+     "role": "given",
+     "value": "1",
+     "quote": "1 kg"
+    },
+    {
+     "id": "h",
+     "symbol": "h",
+     "unit": "mm",
+     "role": "given",
+     "value": "1.2",
+     "quote": "1.2 mm"
+    },
+    {
+     "id": "L",
+     "symbol": "L",
+     "unit": "m",
+     "role": "given",
+     "value": "2",
+     "quote": "2 m"
+    },
+    {
+     "id": "A",
+     "symbol": "A",
+     "unit": "mm^2",
+     "role": "given",
+     "value": "1",
+     "quote": "1 mm²"
+    },
+    {
+     "id": "Y",
+     "symbol": "Y",
+     "unit": "Pa",
+     "role": "given",
+     "value": "2e11",
+     "quote": "2 × 10¹¹ Pa"
+    },
+    {
+     "id": "g",
+     "symbol": "g",
+     "unit": "m s^-2",
+     "role": "given",
+     "value": "10",
+     "quote": "g = 10 m s⁻²"
+    },
+    {
+     "id": "x",
+     "symbol": "x",
+     "unit": "mm",
+     "role": "find",
+     "quote": "maximum extension of the wire"
+    }
+   ],
+   "steps": [
+    {
+     "find": "x",
+     "equation": "m*g*(h+x) = Y*A*x^2/(2*L)",
+     "law": "conservation of energy",
+     "root": "larger"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "0.60",
+     "unit": "mm"
+    },
+    {
+     "label": "b",
+     "value": "0.20",
+     "unit": "mm"
+    },
+    {
+     "label": "c",
+     "value": "0.10",
+     "unit": "mm"
+    },
+    {
+     "label": "d",
+     "value": "0.40",
+     "unit": "mm"
+    }
+   ],
+   "answer_for_options": "x"
+  }
+ },
+ "physics_mechanical_properties_of_solids-F2.2": {
+  "answer": 2,
+  "reason": "Beam sag is more sensitive to depth than breadth, I-sections place material efficiently, and rounded ends reduce a pillar’s buckling load.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_solids-A1.2-s2": {
+  "answer": 3,
+  "reason": "Elastic deformation is identified by recovery of the original dimensions, even when stress and strain are not proportional.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_solids-A1.3-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-A1.3-s2",
+   "subject": "physics",
+   "question": "A tensile force of 800 N acts along a bar of cross-sectional area 2.0 cm². A plane section through the bar makes an angle of 60° with its axis. The normal stress on this section is",
    "unit_mode": "si",
    "quantities": [
     {
@@ -12,16 +405,16 @@
      "symbol": "F",
      "unit": "N",
      "role": "given",
-     "value": "600",
-     "quote": "600 N"
+     "value": "800",
+     "quote": "800 N"
     },
     {
      "id": "A",
      "symbol": "A",
      "unit": "cm^2",
      "role": "given",
-     "value": "3.0",
-     "quote": "3.0 cm²"
+     "value": "2.0",
+     "quote": "2.0 cm²"
     },
     {
      "id": "theta",
@@ -33,51 +426,228 @@
     },
     {
      "id": "sigma",
-     "symbol": "\\sigma",
+     "symbol": "\\sigma_n",
      "unit": "Pa",
      "role": "find",
-     "quote": "normal stress on that section"
+     "quote": "normal stress on this section"
     }
    ],
    "steps": [
     {
      "find": "sigma",
-     "equation": "sigma = F*cos(theta)^2/A",
-     "law": "normal stress on an inclined section"
+     "equation": "sigma = F/A*sin(theta)^2",
+     "law": "normal stress on an oblique section"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "5.0 × 10⁵",
+     "value": "5.33 × 10⁶",
      "unit": "Pa"
     },
     {
      "label": "b",
-     "value": "2.0 × 10⁶",
+     "value": "3.00 × 10⁶",
      "unit": "Pa"
     },
     {
      "label": "c",
-     "value": "4.0 × 10⁶",
+     "value": "1.00 × 10⁶",
      "unit": "Pa"
     },
     {
      "label": "d",
-     "value": "1.0 × 10⁶",
+     "value": "4.00 × 10⁶",
      "unit": "Pa"
     }
    ],
    "answer_for_options": "sigma"
   }
  },
- "physics_mechanical_properties_of_solids-B5.3": {
+ "physics_mechanical_properties_of_solids-A3.2-s2": {
+  "answer": 4,
+  "reason": "The assertion is false because rubber has a much lower Young’s modulus than steel, while the reason correctly defines Young’s modulus.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_solids-A3.3-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-B5.3",
+   "id": "physics_mechanical_properties_of_solids-A3.3-s2",
    "subject": "physics",
-   "question": "A light cord is tied between two supports 2.4 m apart at the same height. A 2.0 kg mass attached at its midpoint is in equilibrium 0.50 m below the supports. The tension in either straight half of the cord is (g = 10 m s⁻²)",
+   "question": "Which of the following is closest to the Young’s modulus of aluminium at room temperature?",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "Yal",
+     "symbol": "Y_{Al}",
+     "unit": "Pa",
+     "role": "constant",
+     "value": "7e10"
+    },
+    {
+     "id": "Y",
+     "symbol": "Y",
+     "unit": "Pa",
+     "role": "find",
+     "quote": "Young’s modulus of aluminium at room temperature"
+    }
+   ],
+   "steps": [
+    {
+     "find": "Y",
+     "equation": "Y = Yal"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "7 × 10¹²",
+     "unit": "Pa"
+    },
+    {
+     "label": "b",
+     "value": "7 × 10¹⁰",
+     "unit": "Pa"
+    },
+    {
+     "label": "c",
+     "value": "7 × 10⁷",
+     "unit": "Pa"
+    },
+    {
+     "label": "d",
+     "value": "7 × 10⁹",
+     "unit": "Pa"
+    }
+   ],
+   "answer_for_options": "Y"
+  }
+ },
+ "physics_mechanical_properties_of_solids-B1.2-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-B1.2-s2",
+   "subject": "physics",
+   "question": "A wire of natural length 1.50 m and cross-sectional area 0.50 mm² has lengths l₁ = 1.5002 m and l₂ = 1.5008 m under loads W₁ = 10 N and W₂ = 40 N, respectively. Its Young’s modulus is",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "L",
+     "symbol": "L",
+     "unit": "m",
+     "role": "given",
+     "value": "1.50",
+     "quote": "1.50 m"
+    },
+    {
+     "id": "A",
+     "symbol": "A",
+     "unit": "mm^2",
+     "role": "given",
+     "value": "0.50",
+     "quote": "0.50 mm²"
+    },
+    {
+     "id": "l1",
+     "symbol": "l_1",
+     "unit": "m",
+     "role": "given",
+     "value": "1.5002",
+     "quote": "1.5002 m"
+    },
+    {
+     "id": "l2",
+     "symbol": "l_2",
+     "unit": "m",
+     "role": "given",
+     "value": "1.5008",
+     "quote": "1.5008 m"
+    },
+    {
+     "id": "F1",
+     "symbol": "W_1",
+     "unit": "N",
+     "role": "given",
+     "value": "10",
+     "quote": "10 N"
+    },
+    {
+     "id": "F2",
+     "symbol": "W_2",
+     "unit": "N",
+     "role": "given",
+     "value": "40",
+     "quote": "40 N"
+    },
+    {
+     "id": "dl",
+     "symbol": "\\Delta l",
+     "unit": "m",
+     "role": "intermediate"
+    },
+    {
+     "id": "dF",
+     "symbol": "\\Delta F",
+     "unit": "N",
+     "role": "intermediate"
+    },
+    {
+     "id": "Y",
+     "symbol": "Y",
+     "unit": "Pa",
+     "role": "find",
+     "quote": "Young’s modulus"
+    }
+   ],
+   "steps": [
+    {
+     "find": "dl",
+     "equation": "dl = l2-l1"
+    },
+    {
+     "find": "dF",
+     "equation": "dF = F2-F1"
+    },
+    {
+     "find": "Y",
+     "equation": "Y = dF*L/(A*dl)",
+     "law": "Young’s modulus"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "2.50 × 10¹¹",
+     "unit": "Pa"
+    },
+    {
+     "label": "b",
+     "value": "1.50 × 10¹¹",
+     "unit": "Pa"
+    },
+    {
+     "label": "c",
+     "value": "5.00 × 10¹⁰",
+     "unit": "Pa"
+    },
+    {
+     "label": "d",
+     "value": "2.00 × 10¹¹",
+     "unit": "Pa"
+    }
+   ],
+   "answer_for_options": "Y"
+  }
+ },
+ "physics_mechanical_properties_of_solids-B1.3-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-B1.3-s2",
+   "subject": "physics",
+   "question": "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is 0.01 mm. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is",
    "unit_mode": "si",
    "quantities": [
     {
@@ -85,518 +655,160 @@
      "symbol": "m",
      "unit": "kg",
      "role": "given",
-     "value": "2.0",
-     "quote": "2.0 kg"
+     "value": "2.000",
+     "quote": "2.000 ± 0.030) kg"
     },
     {
-     "id": "g",
-     "symbol": "g",
-     "unit": "m s^-2",
+     "id": "dm",
+     "symbol": "\\Delta m",
+     "unit": "kg",
      "role": "given",
-     "value": "10",
-     "quote": "g = 10 m s⁻²"
-    },
-    {
-     "id": "half",
-     "symbol": "a",
-     "unit": "m",
-     "role": "given",
-     "value": "1.2",
-     "quote": "2.4 m apart"
-    },
-    {
-     "id": "sag",
-     "symbol": "h",
-     "unit": "m",
-     "role": "given",
-     "value": "0.50",
-     "quote": "0.50 m below the supports"
-    },
-    {
-     "id": "T",
-     "symbol": "T",
-     "unit": "N",
-     "role": "find",
-     "quote": "tension in either straight half of the cord"
-    }
-   ],
-   "steps": [
-    {
-     "find": "T",
-     "equation": "2*T*(sag/sqrt(half^2+sag^2)) = m*g",
-     "law": "equilibrium of the midpoint mass"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "24",
-     "unit": "N"
-    },
-    {
-     "label": "b",
-     "value": "10",
-     "unit": "N"
-    },
-    {
-     "label": "c",
-     "value": "26",
-     "unit": "N"
-    },
-    {
-     "label": "d",
-     "value": "52",
-     "unit": "N"
-    }
-   ],
-   "answer_for_options": "T"
-  }
- },
- "physics_mechanical_properties_of_solids-A3.3": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-A3.3",
-   "subject": "physics",
-   "question": "At room temperature, the Young’s modulus of mild steel is closest to",
-   "unit_mode": "si",
-   "quantities": [
-    {
-     "id": "Eref",
-     "symbol": "E_\\mathrm{steel}",
-     "unit": "Pa",
-     "role": "constant",
-     "value": "2.0e11"
-    },
-    {
-     "id": "E",
-     "symbol": "E",
-     "unit": "Pa",
-     "role": "find",
-     "quote": "Young’s modulus of mild steel"
-    }
-   ],
-   "steps": [
-    {
-     "find": "E",
-     "equation": "E = Eref"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "2.0 × 10⁸",
-     "unit": "Pa"
-    },
-    {
-     "label": "b",
-     "value": "2.0 × 10¹¹",
-     "unit": "Pa"
-    },
-    {
-     "label": "c",
-     "value": "2.0 × 10¹⁰",
-     "unit": "Pa"
-    },
-    {
-     "label": "d",
-     "value": "2.0 × 10⁹",
-     "unit": "Pa"
-    }
-   ],
-   "answer_for_options": "E"
-  }
- },
- "physics_mechanical_properties_of_solids-D6.2": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-D6.2",
-   "subject": "physics",
-   "question": "An isotropic elastic solid has Young’s modulus 1.8 × 10¹¹ Pa and shear modulus 7.2 × 10¹⁰ Pa. Its Poisson’s ratio is",
-   "unit_mode": "si",
-   "quantities": [
-    {
-     "id": "Y",
-     "symbol": "Y",
-     "unit": "Pa",
-     "role": "given",
-     "value": "1.8e11",
-     "quote": "1.8 × 10¹¹ Pa"
-    },
-    {
-     "id": "G",
-     "symbol": "G",
-     "unit": "Pa",
-     "role": "given",
-     "value": "7.2e10",
-     "quote": "7.2 × 10¹⁰ Pa"
-    },
-    {
-     "id": "nu",
-     "symbol": "\\nu",
-     "unit": "",
-     "role": "find",
-     "quote": "Poisson’s ratio"
-    }
-   ],
-   "steps": [
-    {
-     "find": "nu",
-     "equation": "Y = 2*G*(1+nu)",
-     "law": "elastic moduli"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "0.20"
-    },
-    {
-     "label": "b",
-     "value": "0.40"
-    },
-    {
-     "label": "c",
-     "value": "1.50"
-    },
-    {
-     "label": "d",
-     "value": "0.25"
-    }
-   ],
-   "answer_for_options": "nu"
-  }
- },
- "physics_mechanical_properties_of_solids-D7.3": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-D7.3",
-   "subject": "physics",
-   "question": "For a rigid diatomic ideal gas at room temperature, the ratio of its reversible adiabatic bulk modulus to its isothermal bulk modulus at the same pressure is",
-   "unit_mode": "si",
-   "quantities": [
-    {
-     "id": "gamma",
-     "symbol": "\\gamma",
-     "unit": "",
-     "role": "constant",
-     "value": "7/5"
-    },
-    {
-     "id": "ratio",
-     "symbol": "K_s/K_t",
-     "unit": "",
-     "role": "find",
-     "quote": "ratio of its reversible adiabatic bulk modulus to its isothermal bulk modulus"
-    }
-   ],
-   "steps": [
-    {
-     "find": "ratio",
-     "equation": "ratio = gamma",
-     "law": "ideal-gas bulk moduli"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "1.67"
-    },
-    {
-     "label": "b",
-     "value": "1.40"
-    },
-    {
-     "label": "c",
-     "value": "1.00"
-    },
-    {
-     "label": "d",
-     "value": "0.714"
-    }
-   ],
-   "answer_for_options": "ratio"
-  }
- },
- "physics_mechanical_properties_of_solids-D7.4": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-D7.4",
-   "subject": "physics",
-   "question": "An ideal gas is compressed isothermally from 1.2 × 10⁵ Pa to 1.8 × 10⁵ Pa. Its volume decreases by x% of the initial volume. The value of x is",
-   "unit_mode": "si",
-   "quantities": [
-    {
-     "id": "p1",
-     "symbol": "p_1",
-     "unit": "Pa",
-     "role": "given",
-     "value": "1.2e5",
-     "quote": "1.2 × 10⁵ Pa"
-    },
-    {
-     "id": "p2",
-     "symbol": "p_2",
-     "unit": "Pa",
-     "role": "given",
-     "value": "1.8e5",
-     "quote": "1.8 × 10⁵ Pa"
-    },
-    {
-     "id": "hundred",
-     "symbol": "100",
-     "unit": "",
-     "role": "constant",
-     "value": "100"
-    },
-    {
-     "id": "x",
-     "symbol": "x",
-     "unit": "%",
-     "role": "find",
-     "quote": "value of x"
-    }
-   ],
-   "steps": [
-    {
-     "find": "x",
-     "equation": "x = hundred*(1-p1/p2)",
-     "law": "isothermal ideal gas"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "50.0"
-    },
-    {
-     "label": "b",
-     "value": "33.3"
-    },
-    {
-     "label": "c",
-     "value": "150"
-    },
-    {
-     "label": "d",
-     "value": "66.7"
-    }
-   ],
-   "answer_for_options": "x"
-  }
- },
- "physics_mechanical_properties_of_solids-D8.3": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-D8.3",
-   "subject": "physics",
-   "question": "A solid circular wire of length 0.40 m and radius 1.0 mm is fixed at one end. The other end is twisted through 0.20 rad. The small shearing strain at the surface is",
-   "unit_mode": "si",
-   "quantities": [
-    {
-     "id": "r",
-     "symbol": "r",
-     "unit": "mm",
-     "role": "given",
-     "value": "1.0",
-     "quote": "1.0 mm"
+     "value": "0.030",
+     "quote": "± 0.030"
     },
     {
      "id": "L",
      "symbol": "L",
      "unit": "m",
      "role": "given",
-     "value": "0.40",
-     "quote": "0.40 m"
+     "value": "1.000",
+     "quote": "1.000 ± 0.003) m"
     },
     {
-     "id": "phi",
-     "symbol": "\\phi",
-     "unit": "rad",
-     "role": "given",
-     "value": "0.20",
-     "quote": "0.20 rad"
-    },
-    {
-     "id": "strain",
-     "symbol": "\\gamma",
-     "unit": "",
-     "role": "find",
-     "quote": "small shearing strain at the surface"
-    }
-   ],
-   "steps": [
-    {
-     "find": "strain",
-     "equation": "strain = r*phi/L",
-     "law": "shear strain in a twisted wire"
-    }
-   ],
-   "figure": null,
-   "options": [
-    {
-     "label": "a",
-     "value": "5.0 × 10⁻⁴"
-    },
-    {
-     "label": "b",
-     "value": "1.0 × 10⁻³"
-    },
-    {
-     "label": "c",
-     "value": "2.5 × 10⁻⁴"
-    },
-    {
-     "label": "d",
-     "value": "0.20"
-    }
-   ],
-   "answer_for_options": "strain"
-  }
- },
- "physics_mechanical_properties_of_solids-D8.5": {
-  "plan": {
-   "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-D8.5",
-   "subject": "physics",
-   "question": "Solid circular rods P and Q, of lengths 0.40 m and 0.80 m, are joined coaxially. Their remote ends are fixed. Both have radius 1.0 mm and shear modulus 8.0 × 10¹⁰ Pa. A couple of 0.030 N m acts at the junction, rotating it through x/π rad. The value of x is",
-   "unit_mode": "si",
-   "quantities": [
-    {
-     "id": "LP",
-     "symbol": "L_P",
+     "id": "dL",
+     "symbol": "\\Delta L",
      "unit": "m",
      "role": "given",
-     "value": "0.40",
-     "quote": "0.40 m"
+     "value": "0.003",
+     "quote": "± 0.003"
     },
     {
-     "id": "LQ",
-     "symbol": "L_Q",
-     "unit": "m",
-     "role": "given",
-     "value": "0.80",
-     "quote": "0.80 m"
-    },
-    {
-     "id": "r",
-     "symbol": "r",
+     "id": "d",
+     "symbol": "d",
      "unit": "mm",
      "role": "given",
-     "value": "1.0",
-     "quote": "1.0 mm"
+     "value": "0.500",
+     "quote": "0.500 ± 0.002) mm"
     },
     {
-     "id": "G",
-     "symbol": "G",
-     "unit": "Pa",
+     "id": "dd",
+     "symbol": "\\Delta d",
+     "unit": "mm",
      "role": "given",
-     "value": "8.0e10",
-     "quote": "8.0 × 10¹⁰ Pa"
+     "value": "0.002",
+     "quote": "± 0.002"
     },
     {
-     "id": "M",
-     "symbol": "M",
-     "unit": "N m",
-     "role": "given",
-     "value": "0.030",
-     "quote": "0.030 N m"
-    },
-    {
-     "id": "pi",
-     "symbol": "\\pi",
+     "id": "n1",
+     "symbol": "n_1",
      "unit": "",
-     "role": "constant",
-     "value": "3.141592653589793"
+     "role": "given",
+     "value": "10",
+     "quote": "10"
     },
     {
-     "id": "kP",
-     "symbol": "k_P",
-     "unit": "N m",
+     "id": "n2",
+     "symbol": "n_2",
+     "unit": "",
+     "role": "given",
+     "value": "60",
+     "quote": "60"
+    },
+    {
+     "id": "lc",
+     "symbol": "LC",
+     "unit": "mm",
+     "role": "given",
+     "value": "0.01",
+     "quote": "0.01 mm"
+    },
+    {
+     "id": "dl",
+     "symbol": "\\Delta l",
+     "unit": "mm",
      "role": "intermediate"
     },
     {
-     "id": "kQ",
-     "symbol": "k_Q",
-     "unit": "N m",
+     "id": "de",
+     "symbol": "\\Delta(\\Delta l)",
+     "unit": "mm",
      "role": "intermediate"
     },
     {
-     "id": "phi",
-     "symbol": "\\phi",
-     "unit": "rad",
-     "role": "intermediate"
-    },
-    {
-     "id": "x",
-     "symbol": "x",
+     "id": "err",
+     "symbol": "\\epsilon_Y",
      "unit": "",
      "role": "find",
-     "quote": "value of x"
+     "quote": "maximum fractional error in Young’s modulus"
     }
    ],
    "steps": [
     {
-     "find": "kP",
-     "equation": "kP = pi*G*r^4/(2*LP)",
-     "law": "torsion"
+     "find": "dl",
+     "equation": "dl = (n2-n1)*lc"
     },
     {
-     "find": "kQ",
-     "equation": "kQ = pi*G*r^4/(2*LQ)",
-     "law": "torsion"
+     "find": "de",
+     "equation": "de = 2*lc"
     },
     {
-     "find": "phi",
-     "equation": "M = (kP+kQ)*phi",
-     "law": "torque balance at the junction"
-    },
-    {
-     "find": "x",
-     "equation": "phi = x/pi"
+     "find": "err",
+     "equation": "err = dm/m+dL/L+2*dd/d+de/dl"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "0.30"
+     "value": "0.062"
     },
     {
      "label": "b",
-     "value": "0.90"
+     "value": "0.066"
     },
     {
      "label": "c",
-     "value": "0.10"
+     "value": "0.026"
     },
     {
      "label": "d",
-     "value": "0.20"
+     "value": "0.046"
     }
    ],
-   "answer_for_options": "x"
+   "answer_for_options": "err"
   }
  },
- "physics_mechanical_properties_of_solids-E3.3": {
+ "physics_mechanical_properties_of_solids-B5.2-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_solids-E3.3",
+   "id": "physics_mechanical_properties_of_solids-B5.2-s2",
    "subject": "physics",
-   "question": "A wire of Young’s modulus 2.0 × 10¹¹ Pa, density 8.0 × 10³ kg m⁻³ and specific heat 500 J kg⁻¹ K⁻¹ is stretched to strain 2.0 × 10⁻³ and snaps. If all its stored elastic energy ultimately becomes heat within the wire, its final temperature rise is",
+   "question": "A uniform wire of length 20 m and cross-sectional area 1.0 mm² is suspended vertically with a mass of 0.20 kg attached to its lower end. The density and Young’s modulus of its material are 8.0 × 10³ kg m⁻³ and 2.0 × 10¹¹ Pa, respectively. Take g = 10 m s⁻². The total extension of the wire is",
    "unit_mode": "si",
    "quantities": [
     {
-     "id": "Y",
-     "symbol": "Y",
-     "unit": "Pa",
+     "id": "L",
+     "symbol": "L",
+     "unit": "m",
      "role": "given",
-     "value": "2.0e11",
-     "quote": "2.0 × 10¹¹ Pa"
+     "value": "20",
+     "quote": "20 m"
+    },
+    {
+     "id": "A",
+     "symbol": "A",
+     "unit": "mm^2",
+     "role": "given",
+     "value": "1.0",
+     "quote": "1.0 mm²"
+    },
+    {
+     "id": "m",
+     "symbol": "m",
+     "unit": "kg",
+     "role": "given",
+     "value": "0.20",
+     "quote": "0.20 kg"
     },
     {
      "id": "rho",
@@ -607,182 +819,277 @@
      "quote": "8.0 × 10³ kg m⁻³"
     },
     {
-     "id": "c",
-     "symbol": "c",
-     "unit": "J kg^-1 K^-1",
+     "id": "Y",
+     "symbol": "Y",
+     "unit": "Pa",
      "role": "given",
-     "value": "500",
-     "quote": "500 J kg⁻¹ K⁻¹"
+     "value": "2.0e11",
+     "quote": "2.0 × 10¹¹ Pa"
     },
     {
-     "id": "epsilon",
-     "symbol": "\\epsilon",
-     "unit": "",
+     "id": "g",
+     "symbol": "g",
+     "unit": "m s^-2",
      "role": "given",
-     "value": "2.0e-3",
-     "quote": "2.0 × 10⁻³"
+     "value": "10",
+     "quote": "g = 10 m s⁻²"
     },
     {
-     "id": "two",
-     "symbol": "2",
-     "unit": "",
-     "role": "constant",
-     "value": "2"
-    },
-    {
-     "id": "dT",
-     "symbol": "\\Delta T",
-     "unit": "K",
+     "id": "x",
+     "symbol": "x",
+     "unit": "mm",
      "role": "find",
-     "quote": "final temperature rise"
+     "quote": "total extension of the wire"
     }
    ],
    "steps": [
     {
-     "find": "dT",
-     "equation": "dT = Y*epsilon^2/(two*rho*c)",
-     "law": "elastic energy converted to heat"
+     "find": "x",
+     "equation": "x = m*g*L/(A*Y)+rho*g*L^2/(2*Y)",
+     "law": "elastic extension"
     }
    ],
    "figure": null,
    "options": [
     {
      "label": "a",
-     "value": "0.10",
-     "unit": "K"
+     "value": "0.18",
+     "unit": "mm"
     },
     {
      "label": "b",
-     "value": "0.40",
-     "unit": "K"
+     "value": "0.08",
+     "unit": "mm"
     },
     {
      "label": "c",
-     "value": "0.050",
-     "unit": "K"
+     "value": "0.36",
+     "unit": "mm"
     },
     {
      "label": "d",
-     "value": "0.20",
-     "unit": "K"
+     "value": "0.28",
+     "unit": "mm"
     }
    ],
-   "answer_for_options": "dT"
+   "answer_for_options": "x"
   }
  },
- "physics_mechanical_properties_of_solids-A4.1": {
-  "answer": 3,
-  "reason": "I is false because Young’s modulus is independent of specimen length; temperature, impurities and repeated loading can affect elastic behaviour.",
-  "doubt": ""
+ "physics_mechanical_properties_of_solids-B5.3-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-B5.3-s2",
+   "subject": "physics",
+   "question": "A 3.0 kg mass hangs in equilibrium from the midpoint of a light cord fixed to two supports at the same height. The supports are 1.6 m apart and the mass is 0.60 m below them. Taking g = 10 m s⁻², the tension in each half of the cord is",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "m",
+     "symbol": "m",
+     "unit": "kg",
+     "role": "given",
+     "value": "3.0",
+     "quote": "3.0 kg"
+    },
+    {
+     "id": "D",
+     "symbol": "D",
+     "unit": "m",
+     "role": "given",
+     "value": "1.6",
+     "quote": "1.6 m apart"
+    },
+    {
+     "id": "h",
+     "symbol": "h",
+     "unit": "m",
+     "role": "given",
+     "value": "0.60",
+     "quote": "0.60 m below them"
+    },
+    {
+     "id": "g",
+     "symbol": "g",
+     "unit": "m s^-2",
+     "role": "given",
+     "value": "10",
+     "quote": "g = 10 m s⁻²"
+    },
+    {
+     "id": "a",
+     "symbol": "a",
+     "unit": "m",
+     "role": "intermediate"
+    },
+    {
+     "id": "l",
+     "symbol": "l",
+     "unit": "m",
+     "role": "intermediate"
+    },
+    {
+     "id": "T",
+     "symbol": "T",
+     "unit": "N",
+     "role": "find",
+     "quote": "tension in each half of the cord"
+    }
+   ],
+   "steps": [
+    {
+     "find": "a",
+     "equation": "a = D/2"
+    },
+    {
+     "find": "l",
+     "equation": "l = sqrt(a^2+h^2)"
+    },
+    {
+     "find": "T",
+     "equation": "2*T*h/l = m*g",
+     "law": "equilibrium"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "20",
+     "unit": "N"
+    },
+    {
+     "label": "b",
+     "value": "50",
+     "unit": "N"
+    },
+    {
+     "label": "c",
+     "value": "15",
+     "unit": "N"
+    },
+    {
+     "label": "d",
+     "value": "25",
+     "unit": "N"
+    }
+   ],
+   "answer_for_options": "T"
+  }
  },
- "physics_mechanical_properties_of_solids-A4.2": {
+ "physics_mechanical_properties_of_solids-C2.1-s2": {
   "answer": 2,
-  "reason": "Without specifying the impurity or structure, the modulus may increase or decrease depending on the material and impurity.",
+  "reason": "On the standard metal stress–strain curve, A is the proportional limit, B the elastic limit, D the ultimate tensile strength, and E the fracture point.",
   "doubt": ""
  },
- "physics_mechanical_properties_of_solids-A4.3": {
+ "physics_mechanical_properties_of_solids-D2.2-s2": {
+  "plan": {
+   "schema": "wsp-1",
+   "id": "physics_mechanical_properties_of_solids-D2.2-s2",
+   "subject": "physics",
+   "question": "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately",
+   "unit_mode": "si",
+   "quantities": [
+    {
+     "id": "rho1",
+     "symbol": "\\rho_1",
+     "unit": "kg m^-3",
+     "role": "given",
+     "value": "855",
+     "quote": "855 kg m⁻³"
+    },
+    {
+     "id": "P1",
+     "symbol": "P_1",
+     "unit": "Pa",
+     "role": "given",
+     "value": "10e6",
+     "quote": "10 MPa"
+    },
+    {
+     "id": "P2",
+     "symbol": "P_2",
+     "unit": "Pa",
+     "role": "given",
+     "value": "110e6",
+     "quote": "110 MPa"
+    },
+    {
+     "id": "B",
+     "symbol": "B",
+     "unit": "Pa",
+     "role": "given",
+     "value": "2.0e9",
+     "quote": "2.0 GPa"
+    },
+    {
+     "id": "dP",
+     "symbol": "\\Delta P",
+     "unit": "Pa",
+     "role": "intermediate"
+    },
+    {
+     "id": "rho2",
+     "symbol": "\\rho_2",
+     "unit": "kg m^-3",
+     "role": "find",
+     "quote": "density at a pressure of 110 MPa"
+    }
+   ],
+   "steps": [
+    {
+     "find": "dP",
+     "equation": "dP = P2-P1"
+    },
+    {
+     "find": "rho2",
+     "equation": "rho2 = rho1/(1-dP/B)",
+     "law": "bulk modulus"
+    }
+   ],
+   "figure": null,
+   "options": [
+    {
+     "label": "a",
+     "value": "810",
+     "unit": "kg m⁻³"
+    },
+    {
+     "label": "b",
+     "value": "950",
+     "unit": "kg m⁻³"
+    },
+    {
+     "label": "c",
+     "value": "900",
+     "unit": "kg m⁻³"
+    },
+    {
+     "label": "d",
+     "value": "855",
+     "unit": "kg m⁻³"
+    }
+   ],
+   "answer_for_options": "rho2"
+  }
+ },
+ "physics_mechanical_properties_of_solids-D3.1-s2": {
   "answer": 1,
-  "reason": "An asymmetric interatomic potential shifts the mean separation on heating and reduces the effective restoring-force constant.",
+  "reason": "Compressibility is the reciprocal of bulk modulus, so the increasing order is A, C, B.",
   "doubt": ""
  },
- "physics_mechanical_properties_of_solids-C3.3": {
-  "answer": 3,
-  "reason": "Failure to recover shape under plastic deformation says nothing definite about the response to volume change.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-C5.1": {
-  "answer": 1,
-  "reason": "Repeated sub-limit stress cycles can cause elastic fatigue and eventual cracking.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-C5.2": {
+ "physics_mechanical_properties_of_solids-D3.3-s2": {
   "answer": 4,
-  "reason": "A reduced spring constant gives greater extension for the same load, so the retained scale overreads after zeroing.",
+  "reason": "The fractional volume decrease per unit pressure increase is the definition of compressibility.",
   "doubt": ""
  },
- "physics_mechanical_properties_of_solids-D1.3": {
-  "answer": 1,
-  "reason": "The modulus of rigidity is defined as shearing stress divided by shearing strain.",
+ "physics_mechanical_properties_of_solids-D3.4-s2": {
+  "answer": 3,
+  "reason": "An incompressible material has zero compressibility and therefore an infinite bulk modulus.",
   "doubt": ""
  },
- "physics_mechanical_properties_of_solids-D3.3": {
+ "physics_mechanical_properties_of_solids-F3.2-s2": {
   "answer": 2,
-  "reason": "Compressibility is the reciprocal of the bulk modulus.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D3.4": {
-  "answer": 4,
-  "reason": "An incompressible body has infinite bulk modulus and zero compressibility.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D4.3": {
-  "answer": 3,
-  "reason": "The positive decrease magnitude gives transverse strain −Δd/d, so Poisson’s ratio is the positive ratio of fractional diameter decrease to longitudinal strain.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D4.4": {
-  "answer": 4,
-  "reason": "Positive finite bulk and shear moduli require Poisson’s ratio to lie strictly below 1/2, so 3/4 is impossible.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D6.1": {
-  "answer": 2,
-  "reason": "For an isotropic elastic solid, Young’s modulus equals 2G(1+ν).",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D6.3": {
-  "answer": 3,
-  "reason": "The isotropic-elasticity identity is Y = 3K(1−2ν).",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D6.4": {
-  "answer": 1,
-  "reason": "Solving the isotropic relations gives ν = (3K−2G)/[2(3K+G)].",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D6.5": {
-  "answer": 3,
-  "reason": "The isotropic-elasticity relation is Y = 9KG/(3K+G).",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D6.6": {
-  "answer": 2,
-  "reason": "Stable positive finite K and G allow −1<ν<1/2, hence Y/G=2(1+ν) ranges strictly between 0 and 3.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D7.1": {
-  "answer": 3,
-  "reason": "Differentiating pVⁿ = constant gives the process bulk modulus K = −V(dp/dV) = np.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D7.2": {
-  "answer": 3,
-  "reason": "For an ideal gas Kₜ=p and Kₛ=γp, so Kₛ>Kₜ while their ratio is γ, not 1/γ.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D8.1": {
-  "answer": 4,
-  "reason": "For a solid circular cylinder the torsional couple per unit twist is proportional to Gr⁴/L.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D8.2": {
-  "answer": 3,
-  "reason": "At equal couple and material, twist is proportional to L/r⁴, giving the listed ratio 3/16.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-D8.4": {
-  "answer": 4,
-  "reason": "For equal mass and length, the hollow cylinder places more material farther from the axis and has a larger torsional section modulus.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-E1.3": {
-  "answer": 2,
-  "reason": "The stored energy is one half the torque times twist, which gives πGr⁴φ²/(4L).",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_solids-F2.3": {
-  "answer": 1,
-  "reason": "Both statements are true, and the smaller strain at a given stress explains why a larger Young’s modulus limits deformation.",
+  "reason": "Overlying rock compresses the rock below while the mountain’s geometry also creates a shear component.",
   "doubt": ""
  }
 }
