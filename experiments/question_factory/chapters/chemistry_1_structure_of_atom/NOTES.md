@@ -101,3 +101,9 @@ No authoring blocker remains. Independent blind solving is still required in its
 
 - Clarified the ion-by-ion d-electron counts in the explanation and worked solution; Mn²⁺ remains the ion with the most unpaired electrons.
 - The E5 set 2 check passes (3/3), and finalization reports 152 items with 0 failures. No remaining issue or new factory issue.
+
+## Set 2 realism fixes — 2026-11-14
+
+- Rewrote B4.1-s2, E5.3-s2, F1.2-s2, D3.1-s2 and F2.2-s2 using the supplied exam profile and reference forms, preserving each variant, skill, nature and difficulty. Updated their distractors, explanations and worked solutions.
+- B4.1 now combines centripetal acceleration with stationary-state energy; E5.3 uses Aufbau terminology and competing subshell-stability explanations; F2.2 compares familiar ions using “isoelectronic”. F1.2 requires the mass inferred from measured charge data, with the accepted mass as a distractor. D3.1 leaves the uncertainty relation implicit as requested, uses standard h and gives units on every option. Both numerical plans were updated and solved by the wordless solver.
+- Required set-2 checks pass: B4 5/5, E5 3/3, F1 3/3, D3 1/1, F2 5/5. Finalization: 152 items, 0 fail after shuffling. No disputes, new factory issues or remaining work for these fixes. No git, blind pack, render or export run.

@@ -9,25 +9,25 @@
    "tag": "D3.1-s2",
    "item": {
     "variant": "D3.1",
-    "question": "The lifetime of an excited state is 1.0 × 10⁻⁸ s. Using ΔEΔt ≥ h/(4π) with Δt equal to the lifetime, the minimum energy uncertainty in J is approximately (h = 6.60 × 10⁻³⁴ J s):",
+    "question": "An excited atomic state has a lifetime of 5.0 × 10⁻⁹ s. Its minimum energy uncertainty, according to Heisenberg’s uncertainty principle, is approximately: (h = 6.63 × 10⁻³⁴ J s)",
     "options": [
-     "5.25 × 10⁻²⁷",
-     "1.05 × 10⁻²⁶",
-     "2.63 × 10⁻²⁷",
-     "1.65 × 10⁻²⁶"
+     "2.11 × 10⁻²⁶ J",
+     "5.28 × 10⁻²⁷ J",
+     "1.06 × 10⁻²⁶ J",
+     "3.31 × 10⁻²⁶ J"
     ],
-    "answer": 1,
+    "answer": 3,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "The specified convention gives ΔEₘᵢₙ = h/(4πτ).",
-     "Substitution yields approximately 5.25 × 10⁻²⁷ J."
+     "The Heisenberg estimate is ΔEₘᵢₙ = h/(4πτ), with τ the excited-state lifetime.",
+     "ΔEₘᵢₙ = (6.63 × 10⁻³⁴)/[4π × (5.0 × 10⁻⁹)] ≈ 1.06 × 10⁻²⁶ J."
     ],
     "distractors": {
-     "2": "This uses h/(2πτ), twice the stated uncertainty bound.",
-     "3": "This introduces an extra factor of two in the denominator.",
-     "4": "This omits π from the denominator."
+     "1": "This uses h/(2πτ), the full natural-linewidth scale, rather than the minimum uncertainty h/(4πτ).",
+     "2": "This includes an extra factor of two in the denominator.",
+     "4": "This omits π from the denominator of the uncertainty expression."
     },
     "chunk_ids": [
      "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
@@ -39,7 +39,7 @@
      "schema": "wsp-1",
      "id": "D3.1",
      "subject": "chemistry",
-     "question": "The lifetime of an excited state is 1.0 × 10⁻⁸ s. Using ΔEΔt ≥ h/(4π) with Δt equal to the lifetime, the minimum energy uncertainty in J is approximately (h = 6.60 × 10⁻³⁴ J s):",
+     "question": "An excited atomic state has a lifetime of 5.0 × 10⁻⁹ s. Its minimum energy uncertainty, according to Heisenberg’s uncertainty principle, is approximately: (h = 6.63 × 10⁻³⁴ J s)",
      "unit_mode": "si",
      "quantities": [
       {
@@ -47,16 +47,16 @@
        "symbol": "tau",
        "unit": "s",
        "role": "given",
-       "quote": "1.0 × 10⁻⁸ s",
-       "value": "1.0e-8"
+       "value": "5.0e-9",
+       "quote": "5.0 × 10⁻⁹ s"
       },
       {
        "id": "h",
        "symbol": "h",
        "unit": "J s",
        "role": "given",
-       "quote": "h = 6.60 × 10⁻³⁴ J s",
-       "value": "6.60e-34"
+       "value": "6.63e-34",
+       "quote": "h = 6.63 × 10⁻³⁴ J s"
       },
       {
        "id": "dE",
@@ -73,64 +73,64 @@
       }
      ],
      "figure": null,
-     "answer_for_options": "dE",
      "options": [
       {
        "label": "a",
-       "value": "5.25e-27",
+       "value": "2.11e-26",
        "unit": "J"
       },
       {
        "label": "b",
-       "value": "1.05e-26",
+       "value": "5.28e-27",
        "unit": "J"
       },
       {
        "label": "c",
-       "value": "2.63e-27",
+       "value": "1.06e-26",
        "unit": "J"
       },
       {
        "label": "d",
-       "value": "1.65e-26",
+       "value": "3.31e-26",
        "unit": "J"
       }
-     ]
+     ],
+     "answer_for_options": "dE"
     },
     "solution": {
-     "title": "Lifetime–energy uncertainty estimate",
-     "ask": "Estimate the minimum energy uncertainty.",
-     "plan": "Use the specified energy–time uncertainty convention.",
+     "title": "Lifetime and minimum energy uncertainty",
+     "ask": "Estimate the minimum energy uncertainty of the excited state.",
+     "plan": "Apply the energy–time uncertainty bound to the excited-state lifetime.",
      "steps": [
       {
-       "title": "Set the bound",
+       "title": "Write the lower bound",
        "lines": [
-        "The specified convention gives ΔEₘᵢₙ = h/(4πτ)."
+        "The Heisenberg estimate is ΔEₘᵢₙ = h/(4πτ), with τ the excited-state lifetime."
        ]
       },
       {
-       "title": "Evaluate",
+       "title": "Substitute the data",
        "lines": [
-        "Substitution yields approximately 5.25 × 10⁻²⁷ J."
+        "ΔEₘᵢₙ = (6.63 × 10⁻³⁴)/[4π × (5.0 × 10⁻⁹)] ≈ 1.06 × 10⁻²⁶ J."
        ]
       }
      ],
-     "mistake": "Confusing the stated bound with a full spectral linewidth.",
-     "remember": "The result depends on the uncertainty convention stated in the question."
+     "mistake": "Distinguish the minimum uncertainty from the full spectral linewidth.",
+     "remember": "A shorter excited-state lifetime gives a larger minimum energy uncertainty."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "dE": {
-      "value": 5.252113122032546e-27,
+      "value": 1.0551972726992661e-26,
       "unit": "J",
-      "tex": "5.25\\times10^{-27}",
+      "tex": "1.06\\times10^{-26}",
       "part": null,
       "symbol": "dE"
      }
     },
-    "chosen": "a",
+    "chosen": "c",
     "warnings": []
    },
    "round": "codex"

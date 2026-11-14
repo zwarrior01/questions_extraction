@@ -69,25 +69,25 @@
    "tag": "F1.2-s2",
    "item": {
     "variant": "F1.2",
-    "question": "The magnitude of charge on an oil drop increases by 4.80 × 10⁻¹⁹ C when it gains three electrons. If e/mₑ = 1.76 × 10¹¹ C kg⁻¹, the electron mass in kg is approximately:",
+    "question": "In an oil-drop experiment, absorption of five electrons changes a drop’s charge by −8.00 × 10⁻¹⁹ C. For measured e/mₑ = 1.70 × 10¹¹ C kg⁻¹, the inferred electron mass is:",
     "options": [
-     "9.09 × 10⁻³¹",
-     "2.73 × 10⁻³⁰",
-     "4.55 × 10⁻³¹",
-     "1.82 × 10⁻³⁰"
+     "9.11 × 10⁻³¹ kg",
+     "9.41 × 10⁻³¹ kg",
+     "4.71 × 10⁻³⁰ kg",
+     "4.71 × 10⁻³¹ kg"
     ],
-    "answer": 1,
+    "answer": 2,
     "nature": "numerical",
     "difficulty": 2,
     "figure": null,
     "explanation": [
-     "The elementary charge is the change divided by three, or 1.60 × 10⁻¹⁹ C.",
-     "Dividing by e/mₑ gives approximately 9.09 × 10⁻³¹ kg."
+     "e = |Δq|/5 = (8.00 × 10⁻¹⁹)/5 = 1.60 × 10⁻¹⁹ C.",
+     "mₑ = e/(e/mₑ) = (1.60 × 10⁻¹⁹)/(1.70 × 10¹¹) = 9.41 × 10⁻³¹ kg."
     ],
     "distractors": {
-     "2": "This treats the entire three-electron charge as the elementary charge.",
-     "3": "This doubles the specific charge.",
-     "4": "This uses two electron charges in the mass calculation."
+     "1": "This substitutes the accepted electron mass instead of deriving the mass from the stated experimental measurements.",
+     "3": "This treats the entire five-electron charge change as one elementary charge.",
+     "4": "This divides the charge change by ten rather than by five before using the specific charge."
     },
     "chunk_ids": [
      "e0f2088a-2b09-4e35-b63e-698058884d6a",
@@ -97,32 +97,32 @@
      "schema": "wsp-1",
      "id": "F1.2",
      "subject": "chemistry",
-     "question": "The magnitude of charge on an oil drop increases by 4.80 × 10⁻¹⁹ C when it gains three electrons. If e/mₑ = 1.76 × 10¹¹ C kg⁻¹, the electron mass in kg is approximately:",
+     "question": "In an oil-drop experiment, absorption of five electrons changes a drop’s charge by −8.00 × 10⁻¹⁹ C. For measured e/mₑ = 1.70 × 10¹¹ C kg⁻¹, the inferred electron mass is:",
      "unit_mode": "si",
      "quantities": [
       {
-       "id": "drop",
-       "symbol": "drop",
+       "id": "dq",
+       "symbol": "dq",
        "unit": "C",
        "role": "given",
-       "value": "4.80e-19",
-       "quote": "4.80 × 10⁻¹⁹ C"
+       "value": "-8.00e-19",
+       "quote": "−8.00 × 10⁻¹⁹ C"
       },
       {
        "id": "ne",
        "symbol": "ne",
        "unit": "",
        "role": "given",
-       "value": "3",
-       "quote": "three electrons"
+       "value": "5",
+       "quote": "five electrons"
       },
       {
        "id": "specific",
        "symbol": "specific",
        "unit": "C kg^-1",
        "role": "given",
-       "value": "1.76e11",
-       "quote": "1.76 × 10¹¹ C kg⁻¹"
+       "value": "1.70e11",
+       "quote": "1.70 × 10¹¹ C kg⁻¹"
       },
       {
        "id": "e",
@@ -135,13 +135,13 @@
        "symbol": "mass",
        "unit": "kg",
        "role": "find",
-       "quote": "electron mass in kg"
+       "quote": "inferred electron mass"
       }
      ],
      "steps": [
       {
        "find": "e",
-       "equation": "e = drop/ne"
+       "equation": "e = -dq/ne"
       },
       {
        "find": "mass",
@@ -149,64 +149,64 @@
       }
      ],
      "figure": null,
-     "answer_for_options": "mass",
      "options": [
       {
        "label": "a",
-       "value": "9.09e-31",
+       "value": "9.11e-31",
        "unit": "kg"
       },
       {
        "label": "b",
-       "value": "2.73e-30",
+       "value": "9.41e-31",
        "unit": "kg"
       },
       {
        "label": "c",
-       "value": "4.55e-31",
+       "value": "4.71e-30",
        "unit": "kg"
       },
       {
        "label": "d",
-       "value": "1.82e-30",
+       "value": "4.71e-31",
        "unit": "kg"
       }
-     ]
+     ],
+     "answer_for_options": "mass"
     },
     "solution": {
-     "title": "Charge quantisation",
-     "ask": "The magnitude of charge on an oil drop increases by 4.80 × 10⁻¹⁹ C when it gains three electrons. If e/mₑ = 1.76 × 10¹¹ C kg⁻¹, the electron mass in kg is approximately:",
-     "plan": "Apply the experimental result and particle properties.",
+     "title": "Electron mass from experimental measurements",
+     "ask": "Find the electron mass inferred from the measured charge change and specific charge.",
+     "plan": "Obtain the elementary charge magnitude from the five-electron change, then divide by the measured e/mₑ.",
      "steps": [
       {
-       "title": "Identify the principle",
+       "title": "Find the charge magnitude",
        "lines": [
-        "The elementary charge is the change divided by three, or 1.60 × 10⁻¹⁹ C."
+        "e = |Δq|/5 = (8.00 × 10⁻¹⁹)/5 = 1.60 × 10⁻¹⁹ C."
        ]
       },
       {
-       "title": "Conclude",
+       "title": "Use the specific charge",
        "lines": [
-        "Dividing by e/mₑ gives approximately 9.09 × 10⁻³¹ kg."
+        "mₑ = e/(e/mₑ) = (1.60 × 10⁻¹⁹)/(1.70 × 10¹¹) = 9.41 × 10⁻³¹ kg."
        ]
       }
      ],
-     "mistake": "This treats the entire three-electron charge as the elementary charge.",
-     "remember": "Dividing by e/mₑ gives approximately 9.09 × 10⁻³¹ kg."
+     "mistake": "Use the supplied experimental measurements rather than a memorised electron mass.",
+     "remember": "The inferred mass equals the elementary charge divided by the specific charge."
     }
    },
    "problems": [],
    "solved": {
     "answers": {
      "mass": {
-      "value": 9.09090909090909e-31,
+      "value": 9.411764705882353e-31,
       "unit": "kg",
-      "tex": "9.09\\times10^{-31}",
+      "tex": "9.41\\times10^{-31}",
       "part": null,
       "symbol": "mass"
      }
     },
-    "chosen": "a",
+    "chosen": "b",
     "warnings": []
    },
    "round": "codex"
