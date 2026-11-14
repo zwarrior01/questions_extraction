@@ -791,8 +791,9 @@ def run(slug, max_rounds=3, sets=None):
                 k = info
                 tries = st.setdefault("more_tries", {})
                 tries[str(k)] = tries.get(str(k), 0) + 1
-                if tries[str(k)] > 6:
-                    raise Stop(f"set {k} is still not complete after 6 writing sessions")
+                # a big chapter takes several sessions: stop only when two sessions in a row wrote nothing (or 15 in all)
+                if st.setdefault("more_idle", {}).get(str(k), 0) >= 2 or tries[str(k)] > 15:
+                    raise Stop(f"set {k} is still not complete after {tries[str(k)] - 1} writing sessions")
                 again = "" if tries[str(k)] == 1 else "\nA previous session stopped before the end: continue where the checks say.\n"
                 # only when the cheaper model wrote the previous session of this set (a set written before the model split,
                 # or new variants added by the extension since, is not its failure)
@@ -814,6 +815,7 @@ def run(slug, max_rounds=3, sets=None):
                 passed, out = ch.recheck()
                 ch.finalize()
                 st.setdefault("more_progress", {})[str(k)] = sum(1 for b in ch.bank() if b.get("set", 1) == k) - n_before
+                st.setdefault("more_idle", {})[str(k)] = 0 if st["more_progress"][str(k)] else st["more_idle"].get(str(k), 0) + 1
                 res = (f"set {k}, writing session {tries[str(k)]}: " + ("written and checked" if set_written(ch, k) else "not complete yet")
                        + f" (+{st['more_progress'][str(k)]} questions)")
                 st["fix_rounds"] = 0          # the new set's questions get their own fix rounds
