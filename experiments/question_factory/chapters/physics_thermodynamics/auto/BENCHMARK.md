@@ -2,9 +2,9 @@
 
 68 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.34; 2: 3, 3: 43, 4: 18, 5: 4
-- difficulty against the real ones: similar 33, easier 28, harder 7
-- exam fit: NEET 37, JEE Main 22, school only 5, JEE Advanced 2, none 2
+- realism (1-5): average 3.46; 3: 43, 4: 19, 5: 6
+- difficulty against the real ones: similar 33, easier 26, harder 9
+- exam fit: NEET 38, JEE Main 23, school only 4, JEE Advanced 3
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -15,6 +15,7 @@
 ## Most common tells
 
 - states 'quasi-statically', an assumption real exam papers leave implicit (2)
+- states many assumptions real papers leave implicit (2)
 - provides the formula ds=δq_rev/t in the stem (2)
 - phrasing 'with q denoting...' rather than standard exam phrasing 'if q and w denote...' (1)
 - pairs work and heat rather than internal energy and heat (1)
@@ -28,13 +29,9 @@
 - uses textbook term 'mass-specific heat capacities' instead of indian exam phrasing 'specific heats per unit mass' (1)
 - uses lowercase c_p and c_v notation instead of capitalized c_p and c_v (1)
 - uses textbook phrasing like 'at fixed number density' rather than specifying a rigid container (1)
-- artificially doubles molecular mass while holding molecular diameter constant (1)
 
 ## Lowest realism
 
-- D1.3 (2, easier, school only): This question tests rudimentary textbook definitions rather than First Law relationships and completely departs from standard NTA matching formats.
-- G3.3 (2, easier, none): The topic is outside the NEET/JEE syllabus and the stem spoon-feeds the inequality itself, leaving only a trivial matching of equality versus strict inequality.
-- E3.3 (2, similar, none): A textbook formula recall question on the Otto cycle that falls outside the NEET/JEE Main syllabus and does not fit the problem-solving style of JEE Advanced.
 - B3.1 (3, easier, NEET): Real exam questions provide coordinates on a P-V diagram or separate pressure and volume values rather than spoon-feeding pre-calculated PV values.
 - B3.2 (3, easier, NEET): Real exam problems on phase change are grounded in real substances like boiling water with latent heat, rather than directly supplying heat and volume change for an anonymous liquid.
 - B3.3 (3, similar, NEET): Explicitly states an assumption that real exam papers leave implicit for ideal gases, alongside non-standard phrasing like 'equal mole numbers'.
@@ -44,6 +41,9 @@
 - A3.4 (3, easier, school only): An elementary school-level question identifying a heating curve plateau, lacking the analytical depth seen in NEET or JEE.
 - B1.2 (3, easier, school only): The informal use of 'route' instead of 'path' and the omission of an indicator diagram give this the feel of an introductory school worksheet rather than a competitive exam question.
 - B2.1 (3, similar, NEET): The trapezoidal area calculation is standard for NEET, but explicitly stating 'quasi-statically' and phrasing the question as 'Its work is:' are clear textbook tells.
+- B2.2 (3, similar, NEET): A standard calculus-based work problem appropriate for NEET or JEE Main, but it over-specifies textbook conditions like 'quasi-statically' and 'where b is positive'.
+- A1.1 (3, harder, NEET): A textbook-style conceptual question on the Zeroth Law that tests the distinction between temperature and internal energy rather than relying on direct recall.
+- A1.3 (3, similar, school only): An introductory textbook thought-experiment used to define intensive variables, suited for school-level conceptual checks rather than competitive exams.
 
 ## Why generated questions were spotted (blind test)
 
