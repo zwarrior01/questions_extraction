@@ -1,0 +1,101 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermodynamics-A2.3",
+ "subject": "physics",
+ "question": "An ideal gas follows the straight path from A (1 L, 6 kPa) to B (6 L, 1 kPa). At what volume is its temperature maximum?",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "Vi",
+   "symbol": "Vi",
+   "value": "1",
+   "unit": "L",
+   "role": "given",
+   "quote": "1 L"
+  },
+  {
+   "id": "Pi",
+   "symbol": "Pi",
+   "value": "6",
+   "unit": "kPa",
+   "role": "given",
+   "quote": "6 kPa"
+  },
+  {
+   "id": "Vf",
+   "symbol": "Vf",
+   "value": "6",
+   "unit": "L",
+   "role": "given",
+   "quote": "6 L"
+  },
+  {
+   "id": "Pf",
+   "symbol": "Pf",
+   "value": "1",
+   "unit": "kPa",
+   "role": "given",
+   "quote": "1 kPa"
+  },
+  {
+   "id": "k",
+   "symbol": "k",
+   "unit": "kPa/L",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "s",
+   "symbol": "s",
+   "unit": "kPa",
+   "role": "intermediate",
+   "allow_negative": true
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "L",
+   "role": "find",
+   "allow_negative": true,
+   "quote": "what volume"
+  }
+ ],
+ "steps": [
+  {
+   "find": "k",
+   "equation": "k=(Pi-Pf)/(Vf-Vi)"
+  },
+  {
+   "find": "s",
+   "equation": "s=Pi+k*Vi"
+  },
+  {
+   "find": "v",
+   "equation": "v=s/(2*k)"
+  }
+ ],
+ "figure": null,
+ "answer_for_options": "v",
+ "options": [
+  {
+   "label": "a",
+   "value": "7",
+   "unit": "L"
+  },
+  {
+   "label": "b",
+   "value": "3.5",
+   "unit": "L"
+  },
+  {
+   "label": "c",
+   "value": "2.5",
+   "unit": "L"
+  },
+  {
+   "label": "d",
+   "value": "5",
+   "unit": "L"
+  }
+ ]
+}

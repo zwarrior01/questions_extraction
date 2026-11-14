@@ -1,0 +1,170 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Transform a cycle",
+  "chip": "Physics · Thermodynamics · Thermodynamic State Variables And Equation Of State",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Thermodynamic State Variables And Equation Of State"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An ideal gas follows A→B→C→A on the P–T diagram. Which description gives the successive changes of its volume?"
+  ],
+  "options": [
+   {
+    "text": "Increases, decreases, remains constant"
+   },
+   {
+    "text": "Decreases, increases, remains constant",
+    "why_wrong": "The first leg heats at constant P and therefore expands the gas."
+   },
+   {
+    "text": "Increases, remains constant, decreases",
+    "why_wrong": "At constant T, rising P compresses the gas; the final radial line is an isochore."
+   },
+   {
+    "text": "Remains constant, increases, decreases",
+    "why_wrong": "The horizontal P–T leg is isobaric heating and increases volume."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "T/T₀",
+     "min": 0,
+     "max": 2.6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P/P₀",
+     "min": 0,
+     "max": 2.8,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       2,
+       1
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "bc",
+      "type": "line",
+      "from": [
+       2,
+       1
+      ],
+      "to": [
+       2,
+       2
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "ca",
+      "type": "line",
+      "from": [
+       2,
+       2
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       1,
+       1
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       2,
+       1
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       2,
+       2
+      ],
+      "label": "C"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Determine the successive volume changes.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Use V=nRT/P separately on each leg.",
+       "AB increases T at fixed P; BC raises P at fixed T; CA keeps P/T fixed."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Increases, decreases, remains constant"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use V=nRT/P separately on each leg.",
+ "mistake": "The horizontal P–T leg is isobaric heating and increases volume.",
+ "remember": "Use V=nRT/P separately on each leg.",
+ "source": {
+  "factory_id": "physics_thermodynamics-E2.2",
+  "variant": "E2.2",
+  "role": "challenge"
+ }
+}

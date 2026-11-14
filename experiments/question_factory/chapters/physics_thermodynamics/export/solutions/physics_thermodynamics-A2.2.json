@@ -1,0 +1,129 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Graph transformations",
+  "chip": "Physics · Thermodynamics · Thermodynamic State Variables And Equation Of State",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Thermodynamic State Variables And Equation Of State"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Equal ideal-gas samples follow isobars p and q. At T=4T₀ their volumes are 4V₀ and 2V₀, respectively. Find P_p/P_q."
+  ],
+  "options": [
+   {
+    "text": "2",
+    "why_wrong": "This reverses the inverse pressure-slope relation."
+   },
+   {
+    "text": "1",
+    "why_wrong": "Equal temperature alone does not make the pressures equal."
+   },
+   {
+    "text": "4",
+    "why_wrong": "This squares rather than inverts the slope ratio."
+   },
+   {
+    "text": "0.5"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "T/T₀",
+     "min": 0,
+     "max": 5,
+     "ticks": 1
+    },
+    "y": {
+     "label": "V/V₀",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "p",
+      "type": "line",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       4,
+       4
+      ],
+      "label": "p",
+      "color": "ink"
+     },
+     {
+      "id": "q",
+      "type": "line",
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       4,
+       2
+      ],
+      "label": "q",
+      "color": "ink"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Find the pressure ratio P_p/P_q.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At common temperature, PV is equal for equal ideal-gas mole numbers.",
+       "Thus P_p/P_q=V_q/V_p; p has twice the slope and half the pressure."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "0.5"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "At common temperature, PV is equal for equal ideal-gas mole numbers.",
+ "mistake": "Pressure is inversely proportional to the V–T slope, not directly proportional.",
+ "remember": "At common temperature, PV is equal for equal ideal-gas mole numbers.",
+ "source": {
+  "factory_id": "physics_thermodynamics-A2.2",
+  "variant": "A2.2",
+  "role": "practice"
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Reversible cycles and T-S graph",
+  "chip": "Physics · Thermodynamics · Reversible And Irreversible Processes",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Reversible And Irreversible Processes"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The reversible cycle A→B→C→D→A is plotted on T–S axes. Given δQ_rev=T dS, which legs have zero heat transfer?"
+  ],
+  "options": [
+   {
+    "text": "CD and DA",
+    "why_wrong": "CD has nonzero entropy change and therefore nonzero heat transfer."
+   },
+   {
+    "text": "AB and CD",
+    "why_wrong": "The horizontal legs change entropy at fixed nonzero temperature and exchange heat."
+   },
+   {
+    "text": "AB and BC",
+    "why_wrong": "AB has nonzero entropy change and therefore nonzero heat transfer."
+   },
+   {
+    "text": "BC and DA"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "S/S₀",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "T/T₀",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       1,
+       5
+      ],
+      "to": [
+       4,
+       5
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "bc",
+      "type": "line",
+      "from": [
+       4,
+       5
+      ],
+      "to": [
+       4,
+       2
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "cd",
+      "type": "line",
+      "from": [
+       4,
+       2
+      ],
+      "to": [
+       1,
+       2
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "da",
+      "type": "line",
+      "from": [
+       1,
+       2
+      ],
+      "to": [
+       1,
+       5
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       1,
+       5
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       4,
+       5
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       4,
+       2
+      ],
+      "label": "C"
+     },
+     {
+      "id": "d",
+      "type": "point",
+      "at": [
+       1,
+       2
+      ],
+      "label": "D"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Identify the zero-heat-transfer legs.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "On a reversible path, zero entropy change implies zero heat transfer.",
+       "The vertical T–S legs BC and DA have dS=0 throughout."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "BC and DA"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "On a reversible path, zero entropy change implies zero heat transfer.",
+ "mistake": "The horizontal legs change entropy at fixed nonzero temperature and exchange heat.",
+ "remember": "On a reversible path, zero entropy change implies zero heat transfer.",
+ "source": {
+  "factory_id": "physics_thermodynamics-G2.3",
+  "variant": "G2.3",
+  "role": "challenge"
+ }
+}

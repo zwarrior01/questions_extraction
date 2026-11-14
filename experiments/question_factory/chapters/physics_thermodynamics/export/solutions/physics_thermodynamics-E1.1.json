@@ -1,0 +1,170 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Signed rectangular or triangular area",
+  "chip": "Physics · Thermodynamics · Cyclic process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Cyclic process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A gas traverses A→B→C→A in the plotted P–V cycle. A=(1 L, 2 kPa), B=(1 L, 6 kPa), C=(5 L, 2 kPa). Its net work is:"
+  ],
+  "options": [
+   {
+    "text": "-16 J",
+    "why_wrong": "This combines the rectangle-area and orientation errors."
+   },
+   {
+    "text": "-8 J",
+    "why_wrong": "This assigns a negative sign to a clockwise cycle."
+   },
+   {
+    "text": "16 J",
+    "why_wrong": "This uses the whole bounding rectangle instead of half."
+   },
+   {
+    "text": "8 J"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V (L)",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P (kPa)",
+     "min": 0,
+     "max": 7,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       1,
+       2
+      ],
+      "to": [
+       1,
+       6
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "bc",
+      "type": "line",
+      "from": [
+       1,
+       6
+      ],
+      "to": [
+       5,
+       2
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "ca",
+      "type": "line",
+      "from": [
+       5,
+       2
+      ],
+      "to": [
+       1,
+       2
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       1,
+       2
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       1,
+       6
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       5,
+       2
+      ],
+      "label": "C"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Find the net work done by the gas in the cycle.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Net work equals signed enclosed P–V area.",
+       "The path is clockwise and encloses a triangle."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "8 J"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Net work equals signed enclosed P–V area.",
+ "mistake": "Using the bounding rectangle misses the triangle’s factor of one half.",
+ "remember": "Net work equals signed enclosed P–V area.",
+ "source": {
+  "factory_id": "physics_thermodynamics-E1.1",
+  "variant": "E1.1",
+  "role": "anchor"
+ }
+}

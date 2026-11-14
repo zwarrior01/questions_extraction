@@ -1,0 +1,235 @@
+code,kind,parent,name,description,role,nature,difficulty,owner_code,common_mistakes,subtopics,reference_questions
+A,model,,Equilibrium and thermodynamic description,Equilibrium and thermodynamic description,,,,,,,
+A1,level,A,Equilibrium and state variables,Equilibrium and state variables,,,,pyq_model_guide_taxonomy:Model A,,,
+A1.1,variant,A1,Thermal transitivity,Three bodies in pairwise equilibrium; infer temperature without inferring equal energies,anchor,concept,2,,"Equal temperature does not require equal mass or material.
+Heat capacity also depends on material and amount.
+Density is not fixed by thermal equilibrium.",Introduction; Thermal Equilibrium; Zeroth Law Of Thermodynamics,1
+A1.2,variant,A1,State and path quantities,"Select state variables from heat, work, pressure, volume and internal energy",practice,statements,2,,"Work describes energy transfer, not a stored property.
+This rejects the state-function character of internal energy.
+Work depends on the process and is not stored.","Heat, Internal Energy And Work; Thermodynamic State Variables And Equation Of State",6
+A1.3,variant,A1,Extensive and intensive quantities,"Divide an equilibrium sample; compare density, temperature and total energy",practice,concept,2,,"Total heat capacity halves with the amount of gas.
+Both internal energy and volume are extensive and halve.
+Mass halves, although pressure stays unchanged.",Thermodynamic State Variables And Equation Of State,1
+A2,level,A,Equation of state and graph reading,Equation of state and graph reading,,,,pyq_model_guide_taxonomy:Model A,,,
+A2.1,variant,A2,Rigid vessel and density,Use absolute temperature for pressure or density ratio of fixed gas,anchor,numerical,2,,"Adding the pressure difference directly to temperature mixes units.
+A doubled temperature would double pressure.
+This inverts the pressure ratio.",Thermodynamic State Variables And Equation Of State; Isochoric process,4
+A2.2,variant,A2,Graph transformations,Read straight isobars on V-T or isochores on P-T axes and compare slopes,practice,graph,3,,"This reverses the inverse pressure-slope relation.
+Equal temperature alone does not make the pressures equal.
+This squares rather than inverts the slope ratio.",Thermodynamic State Variables And Equation Of State; Isobaric process; Isochoric process,3
+A2.3,variant,A2,Temperature along a path,Use PV to find a temperature extremum along a falling linear P-V path,challenge,graph,4,,"This does not maximize the product PV.
+Pressure falls as volume rises, so the maximum is before this volume.
+This is the volume-axis intercept where the extrapolated pressure vanishes.","Thermodynamic State Variables And Equation Of State; Heat, Internal Energy And Work",2
+A3,level,A,Reference extensions: molecular and real-gas models,Reference extensions: molecular and real-gas models,,,,pyq_model_guide_taxonomy:Model A,,,
+A3.1,variant,A3,Molecular scaling,Use kinetic pressure and mean-free-path scaling under specified molecular changes,anchor,concept,3,,"The mass-speed changes halve the pressure, not the free path.
+Pressure depends on the square of speed.
+Mean free path depends on number density and collision diameter.",Thermodynamic State Variables And Equation Of State,3
+A3.2,variant,A3,Real-gas internal energy,Contrast ideal-gas U(T) with attractive intermolecular potential energy at fixed T,practice,concept,3,,"Temperature alone fixes U only for an ideal gas.
+Ideal-gas internal energy depends only on temperature.
+The negative attraction term becomes less negative as V increases.","Heat, Internal Energy And Work",3
+A3.3,variant,A3,Specified nonideal equation,Differentiate a supplied nonideal equation of state for response coefficients or critical scaling,challenge,concept,4,,"This inverts the exponent introduced by differentiation.
+B=P holds for the ideal-gas isotherm PV=constant.
+The minus sign in the definition cancels the negative derivative.",Thermodynamic State Variables And Equation Of State; Specific Heat Capacity,3
+A3.4,variant,A3,Heating and phase change,Identify plateau in constant-power heating and balance latent heat with energy change,practice,graph,2,,"Temperature remains fixed, so mean thermal kinetic energy does not rise.
+A powered heater still supplies energy during the plateau.
+At constant pressure the added heat raises enthalpy.",First Law Of Thermodynamics; Specific Heat Capacity,2
+B,model,,First law and mechanical work,First law and mechanical work,,,,,,,
+B1,level,B,Energy balance,Energy balance,,,,pyq_model_guide_taxonomy:Model A,,,
+B1.1,variant,B1,Signed first law,Heat loss and compression work; find final internal energy,anchor,numerical,2,,"This adds the magnitude of both transfers to internal energy.
+This treats compression work as work done by the system.
+This incorrectly treats the released heat as absorbed heat.",First Law Of Thermodynamics,8
+B1.2,variant,B1,Alternative paths,Infer heat on a second route using invariant internal-energy change,practice,numerical,3,,"This ignores the first route’s work.
+This reverses the correction for the work difference.
+This subtracts second-route work instead of adding it to ΔU.","First Law Of Thermodynamics; Heat, Internal Energy And Work",8
+B1.3,variant,B1,Power and useful work,Relate rates or heat-to-mechanical conversion including efficiency,practice,numerical,3,,"This adds the output power to the input power.
+This ignores the energy carried away as work.
+This counts only the work output.",First Law Of Thermodynamics,2
+B2,level,B,Work from pressure-volume paths,Work from pressure-volume paths,,,,pyq_model_guide_taxonomy:Model A,,,
+B2.1,variant,B2,Linear-path work,Read endpoints of a linear pressure-volume path and integrate its work,anchor,graph,3,,"This uses only the initial pressure.
+This uses only the final pressure.
+This omits division by two when calculating the average endpoint pressure.","Heat, Internal Energy And Work; Quasi-static process",5
+B2.2,variant,B2,Power-law work,Integrate specified P=aV^k or infer work from a P-T/V-T power law,practice,concept,3,,"This uses a rectangle instead of integrating the linear pressure.
+This treats pressure as fixed at its initial value.
+This omits the factor 1/2 in the integral of V.","Heat, Internal Energy And Work; Quasi-static process",5
+B2.3,variant,B2,Two-route ordering,Compare work and heat for common endpoints on upper and lower P-V routes,practice,graph,3,,"The areas under the two pressure curves differ.
+The upper pressure route has larger positive expansion work.
+Equal endpoint ΔU does not imply equal heat when work differs.","First Law Of Thermodynamics; Heat, Internal Energy And Work",3
+B3,level,B,Internal energy and compound balances,Internal energy and compound balances,,,,pyq_model_guide_taxonomy:Model A,,,
+B3.1,variant,B3,Endpoint internal energy,"Find ideal-gas ΔU from two P,V endpoints independent of route",anchor,numerical,3,,"This uses monatomic heat capacity.
+This equates ΔU with Δ(PV).
+This reverses the final-minus-initial sign.","Heat, Internal Energy And Work; First Law Of Thermodynamics",9
+B3.2,variant,B3,Phase-change first law,Subtract atmospheric displacement work from latent heat,practice,numerical,3,,"This adds expansion work instead of subtracting it from heat.
+Some absorbed heat is transferred as expansion work.
+This gives the work alone, not stored energy.",First Law Of Thermodynamics,4
+B3.3,variant,B3,Isolated equilibration,Convert bulk kinetic energy or initial thermal imbalance to final gas temperature,challenge,concept,4,,"This reverses which heat capacity belongs to the hotter gas.
+A simple average ignores different molar heat capacities.
+This incorrectly inverts the heat-capacity-weighted temperature.",First Law Of Thermodynamics; Thermal Equilibrium,3
+C,model,,Heat capacities and microscopic degrees of freedom,Heat capacities and microscopic degrees of freedom,,,,,,,
+C1,level,C,Heat-capacity relations,Heat-capacity relations,,,,pyq_model_guide_taxonomy:Model A,,,
+C1.1,variant,C1,Mayer and gamma,"Connect C_p,C_v,γ and mass-specific quantities; identify incorrect relation",anchor,concept,2,,"This follows by substituting cₚ=γcᵥ into the mass-specific Mayer relation.
+Multiplying the valid expression for cᵥ by γ gives this relation.
+Dividing molar Mayer’s relation by molar mass gives this valid mass-specific relation.",Specific Heat Capacity,5
+C1.2,variant,C1,Same heat under constraints,Compare isochoric and isobaric heating or piston displacements,practice,numerical,3,,"This inverts Cₚ/Cᵥ.
+This confuses γ with Cₚ/R.
+This uses the mean of the two temperature rises instead of the isochoric rise.",Specific Heat Capacity; Isochoric process; Isobaric process,7
+C1.3,variant,C1,Degrees of freedom,Relate active molecular modes to γ or energy and work fractions,practice,concept,3,,"More active modes increase Cᵥ, reducing both γ and R/Cₚ.
+The added modes increase Cₚ and reduce the work fraction.
+Increasing degrees of freedom lowers γ, not raises it.",Specific Heat Capacity,4
+C2,level,C,Process-dependent heat capacity,Process-dependent heat capacity,,,,pyq_model_guide_taxonomy:Model A,,,
+C2.1,variant,C2,Work fraction,Derive heat capacity from specified ratio W/Q,anchor,concept,3,,"Cₚ applies only when pressure is constant.
+This incorrectly subtracts work from Cᵥ itself.
+The heat capacity exceeds Cᵥ because heat also supplies work.",Specific Heat Capacity; First Law Of Thermodynamics,3
+C2.2,variant,C2,Polytropic heat capacity,Derive C for a specified P-V or P-T power law; include heat signs,challenge,concept,4,,"This subtracts the path-work term instead of adding it.
+This differentiates T proportional to V⁴ as though it were V^(4/3).
+Cₚ is appropriate for constant pressure, not P proportional to V³.",Specific Heat Capacity; Quasi-static process,8
+C2.3,variant,C2,Limiting processes,"Compare zero, infinite and negative process heat capacities",practice,statements,3,,"Nonzero heat input at zero temperature change has no finite heat capacity.
+The adiabatic heat input vanishes.
+The isothermal statement is false.",Specific Heat Capacity; Adiabatic process; Isothermal process,3
+C3,level,C,Mixtures and variable modes,Mixtures and variable modes,,,,pyq_model_guide_taxonomy:Model A,,,
+C3.1,variant,C3,Gas mixture,Combine constituent heat capacities to obtain mixture γ or C_v,anchor,numerical,4,,"This treats the entire mixture as monatomic.
+This treats the entire mixture as diatomic.
+This is an arithmetic average of constituent γ values rather than a ratio of total capacities.",Specific Heat Capacity,2
+C3.2,variant,C3,Dissociation energy bookkeeping,Count active modes before and after dissociation with explicitly neglected binding energy,challenge,concept,4,,"This counts the initial diatomic energy rather than its increase.
+Dissociation creates two moles of atoms per mole of molecules, but the initial energy must also be subtracted.
+This counts only the final atomic thermal energy.","Specific Heat Capacity; Heat, Internal Energy And Work",2
+D,model,,Canonical processes and their combinations,Canonical processes and their combinations,,,,,,,
+D1,level,D,"Isobaric, isochoric and isothermal changes","Isobaric, isochoric and isothermal changes",,,,pyq_model_guide_taxonomy:Model B,,,
+D1.1,variant,D1,Isobaric energy partition,"Infer work, heat or internal-energy fraction from gas type and temperature change",anchor,numerical,2,,"This multiplies W by γ instead of Cₚ/R.
+This assumes the expansion is isothermal.
+This gives ΔU=(5/2)W rather than the total heat.",Isobaric process; Specific Heat Capacity,15
+D1.2,variant,D1,Isothermal logarithmic work,Calculate reversible isothermal heat or work with a supplied logarithm,practice,numerical,3,,"This uses P_initial ΔV and ignores the falling pressure.
+This multiplies by the volume ratio rather than its logarithm.
+Isothermal means ΔU=0, not Q=0.",Isothermal process,14
+D1.3,variant,D1,Process matching,Match four canonical processes to their invariant or first-law property,practice,match,2,,"This interchanges thermal insulation with constant temperature.
+This interchanges fixed volume with fixed pressure.
+These assignments mix mechanical and thermal constraints.",Isothermal process; Adiabatic process; Isochoric process; Isobaric process,11
+D2,level,D,Reversible adiabatic relations,Reversible adiabatic relations,,,,pyq_model_guide_taxonomy:Model B,,,
+D2.1,variant,D2,Temperature-volume scaling,Use TV^(γ-1) invariance for finite compression or expansion,anchor,numerical,3,,"This predicts heating during an adiabatic expansion.
+This uses exponent 1 instead of γ−1.
+This wrongly treats the adiabatic path as isothermal.",Adiabatic process,9
+D2.2,variant,D2,Pressure and temperature exponents,"Infer γ or pressure ratios from adiabatic P-V, P-T or density scalings",practice,numerical,3,,"This uses the monatomic value without using the measured exponent.
+The pressure-temperature exponent is γ/(γ−1), not γ.
+This inverts γ and gives a value below unity.",Adiabatic process,25
+D2.3,variant,D2,Adiabatic work,Relate work to temperature fall or endpoint PV values,practice,concept,3,,"Work output lowers internal energy in the absence of heat input.
+Cᵥ, not Cₚ, relates ideal-gas internal energy to temperature.
+Adiabatic expansion with positive work is not isothermal.",Adiabatic process; First Law Of Thermodynamics,15
+D2.4,variant,D2,Slope and elasticity,Differentiate adiabatic relation; compare slope or bulk modulus with isothermal,practice,numerical,3,,"This divides by γ instead of multiplying.
+Adiabatic compression heats the gas and makes its response stiffer.
+This uses γ−1 instead of γ.",Adiabatic process; Isothermal process,7
+D3,level,D,Comparison and irreversibility,Comparison and irreversibility,,,,pyq_model_guide_taxonomy:Model B,,,
+D3.1,variant,D3,Compression-work ranking,"Rank isobaric, isothermal and reversible adiabatic work from common initial state",anchor,concept,3,,"The ranking holds for each equal sample because γ>1.
+The adiabatic pressure rises more rapidly as the gas heats.
+The two pressure-volume areas are different.",Adiabatic process; Isothermal process; Isobaric process,9
+D3.2,variant,D3,Free expansion,Apply first law to insulated expansion into vacuum and distinguish reversibility,practice,assertion_reason,3,,"The stated zero heat and work directly explain the unchanged internal energy and temperature.
+The vacuum gives zero external-pressure work and insulation gives zero heat.
+For an ideal gas, ΔU=0 implies unchanged temperature.",Adiabatic process; Reversible And Irreversible Processes; First Law Of Thermodynamics,3
+D3.3,variant,D3,Quasi-static and rapid changes,"Distinguish mechanical equilibrium, friction and rapid insulated change",practice,concept,3,,"Finite pressure imbalance makes the stated rapid expansion irreversible.
+Dissipation prevents reversibility even if the motion is slow.
+This is the defining equilibrium property of a quasi-static path.",Quasi-static process; Reversible And Irreversible Processes,5
+D4,level,D,Combined and polytropic paths,Combined and polytropic paths,,,,pyq_model_guide_taxonomy:Model B,,,
+D4.1,variant,D4,Sequential processes,Combine isothermal and adiabatic stages with different final volumes,anchor,concept,4,,"This uses the adiabatic pressure factor without the preceding isothermal reduction.
+Compression raises the pressure; the exponent sign is reversed here.
+The final volume matches the initial one, but the final temperature is higher.",Isothermal process; Adiabatic process,5
+D4.2,variant,D4,Polytropic energy direction,Infer temperature and heat signs for a supplied PV^k law,practice,concept,3,,"The path exponent differs from the isothermal value 1.
+Work exceeds the loss of internal energy on this path.
+PV is proportional to V^(−0.2), so temperature falls.",Quasi-static process; First Law Of Thermodynamics,3
+D4.3,variant,D4,Constrained piston,Find work or heat for spring-loaded piston using mechanical equilibrium and first law,challenge,concept,5,,"This misses the doubled final volume in the spring contribution to final PV.
+This counts only ΔU and omits work.
+This counts only work, omitting the internal-energy rise.",Quasi-static process; First Law Of Thermodynamics,1
+E,model,,Cycles and thermodynamic diagrams,Cycles and thermodynamic diagrams,,,,,,,
+E1,level,E,Cycle work and conservation,Cycle work and conservation,,,,pyq_model_guide_taxonomy:Model C,,,
+E1.1,variant,E1,Signed rectangular or triangular area,Calculate net work with direction from a polygonal P-V cycle,anchor,graph,3,,"This assigns a negative sign to a clockwise cycle.
+This uses the whole bounding rectangle instead of half.
+This combines the rectangle-area and orientation errors.",Cyclic process,14
+E1.2,variant,E1,Curved and crossing loops,Find signed area of ellipse or cancellation in a figure-eight cycle,challenge,graph,4,,"This reverses the clockwise orientation.
+This doubles the elliptical area.
+This inserts an unnecessary factor 1/2 as for a triangle.",Cyclic process,6
+E1.3,variant,E1,Cycle state-function balance,Use ΔU_cycle=0 and net heat balance; reject zero-work misconception,practice,concept,2,,"Heat rejection is generally needed for a cyclic engine.
+Net heat equals net work and can be nonzero.
+A closed loop can enclose nonzero area.",Cyclic process; First Law Of Thermodynamics,12
+E2,level,E,Process diagrams,Process diagrams,,,,pyq_model_guide_taxonomy:Model C,,,
+E2.1,variant,E2,Identify P-V curves,"Identify isochoric, isobaric, isothermal and adiabatic curves from a common state",anchor,graph,3,,"A vertical line cannot describe expansion; the horizontal line is isobaric.
+The horizontal path is isobaric and the vertical one is isochoric.
+The adiabatic pressure falls faster than the isothermal pressure.",Quasi-static process; Isothermal process; Adiabatic process,2
+E2.2,variant,E2,Transform a cycle,"Map process slopes and state ordering between P-V, P-T and V-T representations",challenge,graph,4,,"The horizontal P–T leg is isobaric heating and increases volume.
+At constant T, rising P compresses the gas; the final radial line is an isochore.
+The first leg heats at constant P and therefore expands the gas.",Thermodynamic State Variables And Equation Of State; Cyclic process,8
+E2.3,variant,E2,Isotherm ordering,Compare temperatures from P-V curves or reciprocal-axis straight lines,practice,graph,2,,"At equal volume, higher pressure means higher absolute temperature.
+Distinct PV products correspond to distinct temperatures.
+Each ideal-gas isotherm has a fixed temperature.",Isothermal process; Thermodynamic State Variables And Equation Of State,2
+E3,level,E,Cycle efficiency,Cycle efficiency,,,,pyq_model_guide_taxonomy:Model C,,,
+E3.1,variant,E3,Engine heat accounting,Calculate engine efficiency using total positive heat rather than net heat,anchor,numerical,3,,"This divides work by net heat instead of total heat input.
+This divides work only by the first heat input.
+This gives the rejected fraction rather than the work fraction.",Cyclic process; Second Law Of Thermodynamics,3
+E3.2,variant,E3,Mixed-path engine,"Isothermal compression at the cold temperature, isochoric heating and adiabatic return; infer hot temperature before finding efficiency.",challenge,concept,5,,"This uses Cₚ instead of Cᵥ for isochoric heat input.
+This is the rejected-heat fraction, not the efficiency.
+This substitutes the Carnot bound for a cycle whose heat input occurs over changing temperatures.",Cyclic process; Isothermal process; Adiabatic process,4
+E3.3,variant,E3,Otto and Carnot geometry,Derive adiabatic volume-ratio constraints and efficiency for paired-adiabat cycles,challenge,concept,4,,"The temperature-volume adiabat exponent is γ−1, not γ.
+This is the heat-rejection fraction rather than efficiency.
+This reverses the compression ratio and predicts negative engine efficiency.",Cyclic process; Adiabatic process; Carnot Engine,4
+F,model,,Second law and reversible engines,Second law and reversible engines,,,,,,,
+F1,level,F,Limits and reversibility,Limits and reversibility,,,,pyq_model_guide_taxonomy:Model D,,,
+F1.1,variant,F1,Second-law restriction,Identify single-reservoir engine or unpowered cold-to-hot transfer violation,anchor,concept,2,,"The stated energy input equals work output, so energy conservation alone is satisfied.
+The zeroth law defines thermal equilibrium, not conversion limits.
+The working substance need not even be an ideal gas.",Second Law Of Thermodynamics,5
+F1.2,variant,F1,Reversible engine comparison,Compare working substances and irreversible engines at fixed reservoirs,practice,concept,3,,"Reducing friction cannot raise efficiency above the Carnot limit.
+Reversible efficiency is independent of the working substance.
+Irreversibility lowers efficiency below the reversible limit.",Reversible And Irreversible Processes; Carnot Engine,4
+F1.3,variant,F1,Carnot heat-transfer stages,Identify reservoirs and heat signs on the four Carnot stages,practice,concept,2,,"The isothermal compression rejects heat to the cold reservoir.
+An adiabatic compression raises temperature through work input alone.
+An adiabatic leg has no heat transfer.",Carnot Engine,3
+F2,level,F,Carnot energy balance,Carnot energy balance,,,,pyq_model_guide_taxonomy:Model D,,,
+F2.1,variant,F2,Efficiency and heat,"Calculate heat, work or reservoir temperature using absolute temperatures",anchor,numerical,2,,"This multiplies the rejected heat, rather than input heat, by efficiency.
+This equates heat rejected with work output.
+This gives the heat absorbed rather than work.",Carnot Engine,17
+F2.2,variant,F2,Feasibility bound,Test claimed efficiency or minimum hot-reservoir temperature,practice,concept,3,,"Being below unity is necessary but does not ensure the Carnot bound.
+Changing working substance cannot raise the reversible bound.
+Slowness alone cannot exceed the maximum reversible efficiency.",Carnot Engine; Second Law Of Thermodynamics,2
+F2.3,variant,F2,Engine-driven cooler,Couple a Carnot engine to a refrigerator and eliminate exchanged work,challenge,numerical,4,,"This confuses engine heat rejection with refrigerator heat extraction.
+This omits the engine efficiency when coupling the devices.
+This inverts the engine efficiency.",Carnot Engine; Second Law Of Thermodynamics,1
+F3,level,F,Changing reservoirs,Changing reservoirs,,,,pyq_model_guide_taxonomy:Model D,,,
+F3.1,variant,F3,Source change,Infer source rise for a specified increase in engine efficiency,anchor,numerical,3,,"This uses the sink temperature times an incorrect fractional change.
+This doubles the required temperature rise.
+This applies the efficiency difference to the old source temperature without accounting for the reciprocal dependence.",Carnot Engine,4
+F3.2,variant,F3,Sink change,Infer unknown source from efficiency change after lowering the sink,practice,numerical,3,,"This divides by the initial efficiency instead of its change.
+This divides by the final efficiency instead of its change.
+This gives the initial sink temperature.",Carnot Engine,7
+F4,level,F,Engines in series,Engines in series,,,,pyq_model_guide_taxonomy:Model D,,,
+F4.1,variant,F4,Equal efficiencies,Infer geometric progression of reservoir temperatures,anchor,concept,4,,"Equal efficiencies give equal temperature ratios, not equal differences.
+Equal reciprocal-temperature differences do not follow from Carnot efficiency.
+The equality condition is on adjacent ratios, not squared differences.",Carnot Engine,3
+F4.2,variant,F4,Equal work and combined engine,Use cascading heat to infer intermediate temperature or combined efficiency,challenge,concept,4,,"This subtracts rather than adds reservoir temperatures.
+The geometric mean gives equal efficiencies, not equal work.
+The harmonic mean does not balance the cascading heat and equal work.",Carnot Engine; First Law Of Thermodynamics,3
+G,model,,Refrigeration and entropy extensions,Refrigeration and entropy extensions,,,,,,,
+G1,level,G,Refrigerators and heat pumps,Refrigerators and heat pumps,,,,pyq_model_guide_taxonomy:Model E,,,
+G1.1,variant,G1,Refrigerator work and COP,Calculate input work or heat removed from supplied or ideal COP,anchor,numerical,3,,"This gives the heat rejected to the surroundings.
+This multiplies by refrigerator COP instead of dividing.
+This divides cold heat by heat-pump COP rather than refrigerator COP.",Second Law Of Thermodynamics; Carnot Engine,5
+G1.2,variant,G1,Heat-pump and engine relation,"Distinguish Q_H/W, Q_C/W and efficiency for shared reservoirs",practice,concept,3,,"This is the refrigerator’s cooling coefficient Q_C/W.
+This is the reciprocal of refrigerator COP.
+This is the engine’s heat-rejection fraction.",Second Law Of Thermodynamics; Carnot Engine,9
+G1.3,variant,G1,COP misconceptions,"Assess COP bounds, reservoir changes and open-door room heating",practice,concept,3,,"The expelled heat exceeds the heat extracted from the room.
+The walls prevent heat transfer, but electrical energy still enters.
+COP compares cooling with work and does not remove the energy input.",Second Law Of Thermodynamics; First Law Of Thermodynamics,5
+G2,level,G,Reversible entropy bookkeeping,Reversible entropy bookkeeping,,,,pyq_model_guide_taxonomy:Model E,,,
+G2.1,variant,G2,Isothermal entropy,Use supplied entropy definition for expansion or phase change and its sign,anchor,concept,3,,"Constant temperature does not imply constant entropy during phase change.
+The substance releases heat, so its entropy change is negative.
+Entropy has energy-per-temperature units, so divide by T.",Reversible And Irreversible Processes; Second Law Of Thermodynamics,5
+G2.2,variant,G2,Heat capacity and entropy,Use logarithmic temperature dependence or additivity and dimensions of entropy,challenge,concept,4,,"This multiplies the logarithmic result by an extra temperature ratio.
+Heating increases the body’s entropy, not decreases it.
+This divides the total heat by the initial temperature instead of integrating.",Reversible And Irreversible Processes; Specific Heat Capacity,3
+G2.3,variant,G2,Reversible cycles and T-S graph,Interpret zero cyclic entropy integral and rectangle of a Carnot T-S cycle,challenge,graph,4,,"The horizontal legs change entropy at fixed nonzero temperature and exchange heat.
+AB has nonzero entropy change and therefore nonzero heat transfer.
+CD has nonzero entropy change and therefore nonzero heat transfer.",Reversible And Irreversible Processes; Carnot Engine,3
+G3,level,G,Entropy generation,Entropy generation,,,,pyq_model_guide_taxonomy:Model E,,,
+G3.1,variant,G3,Free-expansion entropy,Contrast zero actual heat with positive ideal-gas entropy change,anchor,concept,4,,"Zero actual heat does not make an irreversible expansion isentropic.
+Increasing accessible volume increases entropy.
+The volume ratio belongs inside a logarithm.",Reversible And Irreversible Processes; Adiabatic process,3
+G3.2,variant,G3,Thermal-contact entropy,Combine energy conservation with logarithmic entropy changes of isolated bodies,challenge,concept,5,,"Spontaneous thermal equilibration produces positive total entropy.
+This uses a geometric-mean final temperature instead of the energy-conserving arithmetic mean.
+No external heat does not mean zero entropy production.",Thermal Equilibrium; Reversible And Irreversible Processes,1
+G3.3,variant,G3,Clausius inequality,Use supplied cyclic entropy inequality to distinguish irreversible and reversible cases,practice,concept,3,,"A positive cyclic integral violates the supplied inequality.
+Positive I is excluded, not an allowed irreversible case.
+Equality corresponds to zero entropy production, hence reversibility.",Second Law Of Thermodynamics; Reversible And Irreversible Processes,1
