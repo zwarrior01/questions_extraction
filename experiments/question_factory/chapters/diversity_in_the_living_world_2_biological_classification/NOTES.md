@@ -149,3 +149,9 @@ Numbers follow the order in the user’s list. This table is the extension-cover
 - Preservation audit: every original model/level field, all 60 original variant objects, all 60 original draft item objects and the original reference_map remain unchanged. Each of the 62 appended variants has exactly one set 1 item and `extension: "exam"`.
 - E5.3’s solver returned 3 with the keyed choice and no warnings. The pre-existing non-blocking A4.2 `LAW_NEW` catalogue warning remains; no new factory issue was found and no factory or solver code was changed.
 - No git, blind pack, chapter render or export command was run. Existing blind/export artifacts were not regenerated; those later stages remain with the calling program.
+
+### Reviewer fix — 2026-11-14
+
+- A6.5: added “respectively” to the stem to require the green alga first and the cyanobacterium second, resolving ambiguity from reversed pairs. Options, key and solution remain valid.
+- Validation: A6 check passes (7/7); finalize reports 122 items, 0 fail after shuffling.
+- Nothing remains for this fix; no uncertainties or new factory issues. No git, blind pack, render or export commands were run.
