@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-199 generated questions judged side by side with real ones of the same kind (Gemini).
+242 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.70; 1: 1, 2: 7, 3: 97, 4: 40, 5: 54
-- difficulty against the real ones: similar 102, easier 75, harder 22
-- exam fit: NEET 181, school only 16, none 2
+- realism (1-5): average 3.71; 1: 1, 2: 9, 3: 117, 4: 47, 5: 68
+- difficulty against the real ones: similar 124, easier 92, harder 26
+- exam fit: NEET 221, school only 19, none 2
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,7 +14,7 @@
 
 ## Most common tells
 
-- options not in exam style (18)
+- options not in exam style (19)
 - states many assumptions real papers leave implicit (2)
 - unusual phrasing 'compatible with' instead of standard exam phrasing such as 'correct for' or 'characteristic of' (1)
 - options formatted as semicolon-separated feature pairs characteristic of review worksheets (1)
@@ -40,10 +40,10 @@
 - D3.4-s2 (2, easier, none): A trivial, self-answering question that tests basic reading comprehension rather than biological understanding.
 - B5.5-s2 (2, easier, NEET): The question suffers from poor distractor construction by listing non-nuclei like food vacuole, reducing an out-of-syllabus topic to an elementary binary choice.
 - B5.1-s2 (2, easier, school only): An elementary question resembling a middle-school science worksheet with absurd distractors, having no counterpart in real competitive exams.
+- A6.7-s2 (2, easier, school only): The question merely restates heat tolerance in the correct option and includes an absurd distractor attributing chloroplasts to a prokaryote.
+- A3.11-s2 (2, easier, NEET): Repeating the disease name in every option is poor exam drafting, and using well-known fungal genera as distractors for a bacterial disease makes elimination far easier than in the AIPMT question.
 - A5.1 (3, similar, NEET): While testing essential NCERT facts about Mycoplasma, the clinical phrasing 'compatible with' and semicolon-separated options make it read like a study worksheet rather than an authentic NEET question.
 - A5.2 (3, similar, NEET): The question sets up a pharmacological premise but awkwardly asks which organism lacks the target structure rather than testing drug susceptibility, reading like a textbook comprehension drill.
-- B1.1 (3, similar, NEET): The question correctly tests Whittaker's kingdom Protista, but its riddle-like formulation and omission of NCERT's 'well-defined nucleus' reflect a school worksheet style.
-- B1.3 (3, easier, NEET): The item combines two NCERT clues in a synthetic question format using paraphrased language, making it substantially easier than the rigorous comparison questions.
 
 ## Why generated questions were spotted (blind test)
 
