@@ -58,3 +58,11 @@ Added one question per variant across all 18 levels, using concise exam-style st
 - Revised D3.3-s2 to use a true reason about binomial naming that does not explain the families' placement, removing the assertion–reason ambiguity. D3 set 2 check passed (3/3); finalize passed (110 items, 0 failures). No outstanding issues identified.
 
 - Fixed A3.1-s2's duplicate distractor and its rationale. A3 set 2 check passes (3/3); finalize passes (110 items, 0 failures). No outstanding issues from this fix.
+
+## Set 2 realism repairs — 14 November 2026
+
+Rewrote D3.2-s2, D3.3-s2, D2.3-s2, E1.1-s2, E1.2-s2, E1.3-s2, E2.1-s2 and E2.3-s2 using the exam profile, relevant level prompts and supplied references. Replaced genus–epithet distractors with genuine genera; linked both assertion–reason statements to order-level floral classification; compared mango and wheat through shared division and distinct classes; used a negative herbarium-label stem scoped to NCERT’s listed entries; restored precise sheet dimensions in inches; and used plausible preparation stages, living collections and conservation measures as distractors. Updated keys, explanations, distractor reasons and structured solutions while preserving variants, skills, natures, difficulties and chunk links.
+
+E1.2 gives the approximate standard width and asks for the recalled standard length. Its solver plan encodes the conventional length as a known constant; this remains a dimension-recall question, with no invented calculation. The initial numeric-options plan requirement was resolved by supplying that plan.
+
+Required set 2 checks passed: D3 3/3, D2 3/3, E1 4/4 and E2 4/4. Finalize passed: 110 items, 0 fail after shuffling. No disputes, outstanding fixes or unresolved factory issues. No git commands, blind pack, render or export were run.
