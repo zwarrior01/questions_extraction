@@ -2,9 +2,9 @@
 
 152 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 3.68; 2: 5, 3: 76, 4: 33, 5: 38
-- difficulty against the real ones: similar 83, easier 57, harder 12
-- exam fit: NEET 96, school only 31, JEE Main 23, JEE Advanced 2
+- realism (1-5): average 3.75; 3: 78, 4: 34, 5: 40
+- difficulty against the real ones: similar 86, easier 53, harder 13
+- exam fit: NEET 100, school only 27, JEE Main 23, JEE Advanced 2
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -17,7 +17,6 @@
 - options not in exam style (4)
 - states many assumptions real papers leave implicit (3)
 - options not in exam style (uses functional e(...) notation instead of bare orbital labels) (2)
-- options lack units (2)
 - missing article in stem ('radiation has...') (1)
 - uses 'closest to' for an exact calculated integer (1)
 - repeats units in options despite specifying them in the stem (1)
@@ -29,14 +28,10 @@
 - distractors are simple geometric progressions (powers of two) (1)
 - textbook phrasing 'clean metal' rather than standard exam terminology like 'photosensitive surface' (1)
 - uses 'remain absent' rather than standard options like 'not take place' or 'not occur' (1)
+- explicitly gives the atomic number of carbon (z = 6), which is assumed knowledge in competitive exams (1)
 
 ## Lowest realism
 
-- B4.1-s2 (2, easier, school only): The question is far too basic for NEET or JEE, featuring trivial distractors like moving in a straight line that make it suitable only for school-level exams.
-- E5.3-s2 (2, easier, school only): The question reads like a casual textbook reading check with transparent, nonsensical distractors that fail to provide any competitive exam rigor.
-- F1.2-s2 (2, easier, school only): An artificial textbook problem whose question asks for a standard physical constant, allowing any student to bypass the calculation and pick the correct electron mass from memory.
-- D3.1-s2 (2, easier, JEE Main): While energy-time uncertainty belongs to the JEE Main syllabus, explicitly stating the formula and variable substitution reduces a competitive exam question to a trivial worksheet exercise.
-- F2.2-s2 (2, similar, school only): Real papers use the standard term 'isoelectronic' and test familiar ions rather than creating chemically unnatural distractors like Al²⁺, Mg⁺, and Na⁻.
 - A1.1 (3, easier, NEET): A straightforward formula-substitution question that reads like an introductory worksheet drill and is easier than the real exam counterpart.
 - A2.1 (3, easier, NEET): Providing hc directly in eV·nm reduces the problem to trivial mental arithmetic, and the phrasing 'closest to what value?' is uncharacteristic of Indian exams.
 - B1.2 (3, similar, NEET): The question tests standard Bohr model energy scaling for hydrogen-like ions, but the imperative phrasing and spoon-feeding of carbon's atomic number make it read like a worksheet exercise.
@@ -44,6 +39,11 @@
 - B2.4 (3, similar, NEET): The line-counting concept is typical of NEET, but float-formatted options and phrasing like 'radiative cascades' clearly indicate an online worksheet source.
 - B3.1 (3, similar, JEE Main): A typical Rydberg formula inversion that reads like a worksheet problem due to pedantic terminology ('wavenumber constant') and unsimplified negative fractional powers in the options.
 - B3.3 (3, similar, NEET): Tests the standard Bohr orbit virial relationship, but redundantly specifies zero reference at infinity and ε > 0, which real exam papers always leave implicit.
+- C2.2 (3, easier, school only): Spoon-feeding the kinetic energy formula and using generic masses makes this read like a school worksheet problem rather than an entrance exam question.
+- D1.3 (3, similar, JEE Main): Tests an authentic JEE trap regarding mass independence in momentum uncertainty, but relies on college textbook jargon like 'lower bounds'.
+- D2.1 (3, easier, NEET): A direct single-step substitution using clean numbers and textbook-style phrasing, making it simpler and less formal than actual NEET questions.
+- E1.3 (3, similar, school only): Featuring discrete electron counts formatted as decimals and a purely theoretical filled n=5 shell, this reads like a school worksheet exercise rather than a competitive exam question.
+- B4.2 (3, similar, JEE Main): A conceptually sound question on the limitations of Bohr's model, though its defensive stem qualification and college textbook terminology diverge from typical competitive exam style.
 
 ## Why generated questions were spotted (blind test)
 
