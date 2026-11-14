@@ -1,10 +1,10 @@
 # Benchmark against real exam questions
 
-98 generated questions judged side by side with real ones of the same kind (Gemini).
+130 generated questions judged side by side with real ones of the same kind (Gemini).
 
-- realism (1-5): average 2.96; 1: 2, 2: 13, 3: 70, 4: 13
-- difficulty against the real ones: similar 54, harder 30, easier 14
-- exam fit: NEET 54, JEE Main 27, school only 13, JEE Advanced 2, none 2
+- realism (1-5): average 3.08; 1: 3, 2: 14, 3: 84, 4: 27, 5: 2
+- difficulty against the real ones: similar 73, harder 38, easier 19
+- exam fit: NEET 73, JEE Main 37, school only 13, none 4, JEE Advanced 3
 
 ## Blind test (real and generated mixed, unlabelled)
 
@@ -14,10 +14,10 @@
 
 ## Most common tells
 
-- states many assumptions real papers leave implicit (15)
+- states many assumptions real papers leave implicit (18)
 - states assumptions real papers leave implicit (9)
 - options not in exam style (5)
-- unusually long stem (4)
+- unusually long stem (5)
 - options to three decimal places (2)
 - engineering context / textbook phrasing (2)
 - odd numbers (2)
@@ -34,6 +34,7 @@
 
 - F2.2 (1, harder, none): Reads like a reading comprehension quiz for a structural engineering textbook rather than an exam problem, testing column buckling concepts outside the syllabus.
 - F3.2-s2 (1, harder, none): This meta-question critiques textbook modeling assumptions using an inquiry-based student proposal format that would never appear in Indian competitive exams.
+- D6.6 (1, harder, none): Phrased in advanced continuum mechanics language and testing thermodynamic stability conditions that lie entirely outside the NEET/JEE syllabus.
 - A1.2 (2, easier, school only): An overly simplistic qualitative question testing basic elasticity versus plasticity at a middle-school worksheet level.
 - D2.2 (2, easier, school only): Providing the governing formula and solution method in the stem turns this into a scaffolded school worksheet exercise rather than a genuine exam problem.
 - B1.3 (2, harder, JEE Advanced): The multi-variable uncertainty propagation aligns with JEE Advanced experimental physics, but the formal metrology jargon ('first-order worst-case propagation', 'extension-gauge') never appears on Indian exam papers.
@@ -43,7 +44,6 @@
 - E3.2 (2, harder, school only): Reads like a British A-Level mechanics worksheet problem rather than a NEET/JEE question, requiring tedious quadratic equation solving for an elastic string.
 - B1.2-s2 (2, similar, school only): Reads like a school practical worksheet with defensive lab-manual caveats rather than a competitive exam question.
 - B1.3-s2 (2, harder, JEE Advanced): Addresses a valid experimental error topic for JEE Advanced but uses alien metrology jargon ('first-order worst-case propagation') and pre-packaged fractional errors.
-- B5.2-s2 (2, harder, JEE Main): The concept of combined self-weight and end-load elongation is standard for JEE, but the contrived sensor context, legalistic strain caveats, and calculator-heavy four-decimal options are completely uncharacteristic of real exam papers.
 
 ## Why generated questions were spotted (blind test)
 
