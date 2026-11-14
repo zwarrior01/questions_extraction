@@ -179,3 +179,9 @@ The remaining 22 levels (104 variants) still need set 2 drafts and passing check
 - Read the benchmark and used concise examination phrasing, standard terminology and plausible alternatives. E3 and E4 pass in full; E2 has two passing items and one blocked match item. The map and set 1 drafts were not edited.
 - Decision: retain the required numbered matching lists in E2.2 rather than altering the question to evade the similarity check. The check reports “uses the same numbers as an earlier set's question” for the list labels 1–4, even though these are labels rather than numerical data. This is a blocking factory issue for that item.
 - Set 2 remains incomplete: 7 of 27 levels pass; E2 needs its match check resolved and the other 19 levels still need drafts and checks. Figures reports 0 waiting. Finalize reports 147 items and 0 fail after shuffling, covering only accepted drafts, not the complete requested set. No git, blind pack, render or export was run.
+
+### Set 2 continuation — partial
+
+- Rechecked the eight existing set 2 levels. Seven pass; E2.2 remains blocked by the matching-list label false positive described above. Retained the required numeric labels rather than bypassing the check.
+- Drafted B4.2 with new statements about nutrition, fruiting bodies and spore dispersal. Removed candidate B4.1 and B4.3 items because they were too close to set 1 despite passing the automated check; those two variants still need genuinely different questions. B4 therefore has 1 of 3 items passing.
+- Set 2 remains incomplete: seven levels pass, E2 and B4 are partial, and 18 levels need drafts and checks. The figure check reports 0 waiting; finalize reports 148 items and 0 failures, which does not mean set 2 is complete. No git, blind pack, render or export was run.
