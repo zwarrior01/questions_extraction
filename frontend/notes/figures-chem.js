@@ -41,6 +41,7 @@
     const F = root.QXFigures || (typeof module !== 'undefined' && typeof require === 'function' ? require('./figures.js') : null);
     if (!F || !F.register) throw new Error('figures-chem.js needs figures.js loaded first');
     const { esc, num, checkParams } = F.kit;
+    const supRaise = F.kit.superscripts || (t => t);   // 10⁻⁶, K⁻¹: raised digits (the handwriting font has no superscript glyphs)
 
     /* ---------------------------------------------------------------- data */
     let DATA = null;
@@ -314,7 +315,7 @@
             ${extraStyle}</style>`;
         return `<svg data-fig="${esc(id)}" class="fig-chem" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" font-family="${FONT}">${style}${body}</svg>`;
     }
-    const tx = (x, y, s, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}${o.opacity != null ? `;opacity:${num(o.opacity, 2)}` : ''}">${esc(s)}</text>`;
+    const tx = (x, y, s, o = {}) => `<text x="${num(x, 1)}" y="${num(y, 1)}" font-size="${o.size || 18}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''} style="fill:${o.color || C.ink}${o.opacity != null ? `;opacity:${num(o.opacity, 2)}` : ''}">${supRaise(esc(s))}</text>`;
     const circle = (x, y, r, fill, stroke, w = 1.5, extra = '') => `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="${num(Math.max(0, r), 2)}" style="fill:${fill || 'none'}${stroke ? `;stroke:${stroke}` : ''}" stroke-width="${w}"${extra}/>`;
     const line = (x1, y1, x2, y2, c = C.ink, w = 1.6, dash) => `<line x1="${num(x1, 1)}" y1="${num(y1, 1)}" x2="${num(x2, 1)}" y2="${num(y2, 1)}" style="stroke:${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`;
 
