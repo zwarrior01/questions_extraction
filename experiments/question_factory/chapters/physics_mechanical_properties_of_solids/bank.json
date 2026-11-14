@@ -15344,22 +15344,6 @@
     "remember": "Stress can be present even when the whole object has zero acceleration."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "s": {
-      "value": 60000000.0,
-      "unit": "Pa",
-      "tex": "6\\times10^{7}",
-      "part": null,
-      "symbol": "\\sigma"
-     }
-    },
-    "chosen": "b",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15430,6 +15414,22 @@
    },
    "values": {
     "s": "6\\times10^{7} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 60000000.0,
+      "unit": "Pa",
+      "tex": "6\\times10^{7}",
+      "part": null,
+      "symbol": "\\sigma"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
    }
   }
  },
@@ -15822,10 +15822,6 @@
     "remember": "The direction and type of deformation determine the strain to use."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -15833,6 +15829,10 @@
    "agrees": true,
    "reason": "Shortening is longitudinal strain, sideways top displacement is shear, compression changes volume, and wire narrowing is lateral strain.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -15966,28 +15966,6 @@
     "remember": "Use the measured increase, with consistent length units."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "e": {
-      "value": 0.0012,
-      "unit": "",
-      "tex": "0.0012",
-      "part": null,
-      "symbol": "e"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (e)",
-      "message": "'longitudinal strain' (e=(Lf-L)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -16065,6 +16043,28 @@
    "values": {
     "e": "0.0012 "
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "e": {
+      "value": 0.0012,
+      "unit": "",
+      "tex": "0.0012",
+      "part": null,
+      "symbol": "e"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (e)",
+      "message": "'longitudinal strain' (e=(Lf-L)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -16133,10 +16133,6 @@
     "remember": "Elasticity means recovery; Hooke’s law is the additional condition of proportional stress and strain."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -16144,6 +16140,10 @@
    "agrees": true,
    "reason": "Hooke’s law makes stress proportional to strain and Young’s modulus has pressure dimensions; modulus is material dependent and elastic recovery need not be linear.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -16489,10 +16489,6 @@
     "remember": "Modulus depends on the material state; force constant also depends on dimensions."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -16500,6 +16496,10 @@
    "agrees": true,
    "reason": "Force constant depends on geometry, processing and alloying can change elastic behaviour, and temperature can change modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -16564,10 +16564,6 @@
     "remember": "Impurity effects on modulus depend on the particular alloy."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -16575,6 +16571,10 @@
    "agrees": true,
    "reason": "Hardness and Young’s modulus are distinct properties, so increasing hardness does not always increase the modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -16641,10 +16641,6 @@
     "remember": "The usual decrease of metallic modulus on heating reflects reduced effective bond stiffness."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -16652,6 +16648,10 @@
    "agrees": true,
    "reason": "A shallower interatomic potential near equilibrium gives a weaker restoring response and hence a lower modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -16801,28 +16801,6 @@
     "remember": "Stress divided by modulus gives strain; multiply by length to obtain extension."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.34,
-      "unit": "mm",
-      "tex": "0.34",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'Young modulus' (x=F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -16909,6 +16887,28 @@
    },
    "values": {
     "x": "0.34 mm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.34,
+      "unit": "mm",
+      "tex": "0.34",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'Young modulus' (x=F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -17745,6 +17745,14 @@
     "remember": "Area ratios require the square of the diameter ratio."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Extension scales as FL/(d²Y), giving a ratio of 3.0×0.80/(1.5²)=16/15.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -17766,14 +17774,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Extension scales as FL/(d²Y), giving a ratio of 3.0×0.80/(1.5²)=16/15.",
-   "doubt": ""
   }
  },
  {
@@ -17899,6 +17899,14 @@
     "remember": "For equal material volumes, axial stiffness varies as the inverse square of length."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": false,
+   "reason": "At equal volume, area varies inversely with length, so equal extension requires force proportional to 1/L².",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -17920,14 +17928,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 3,
-   "agrees": false,
-   "reason": "At equal volume, area varies inversely with length, so equal extension requires force proportional to 1/L².",
-   "doubt": ""
   }
  },
  {
@@ -18077,6 +18077,14 @@
     "remember": "Equal extension under equal force does not imply equal modulus when geometry differs."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Equal extensions give Y_M/Y_N=(L_M/A_M)/(L_N/A_N)=27/20.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -18098,14 +18106,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Equal extensions give Y_M/Y_N=(L_M/A_M)/(L_N/A_N)=27/20.",
-   "doubt": ""
   }
  },
  {
@@ -18298,28 +18298,6 @@
     "remember": "Series elements share force, while their extensions add."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.6316177598704075,
-      "unit": "mm",
-      "tex": "0.632",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'series-wire extension' (x=4*F/pi*(L1/(d1^2*Y1)+L2/(d2^2*Y2))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -18451,6 +18429,28 @@
    },
    "values": {
     "x": "0.632 mm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.6316177598704075,
+      "unit": "mm",
+      "tex": "0.632",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'series-wire extension' (x=4*F/pi*(L1/(d1^2*Y1)+L2/(d2^2*Y2))) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -18899,33 +18899,6 @@
     "remember": "The tension in each hanging segment depends on everything below that segment."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.549375,
-      "unit": "mm",
-      "tex": "0.549",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Tu)",
-      "message": "'equilibrium of upper wire' (Tu=(m1+m2)*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[2] (x)",
-      "message": "'series extension' (x=Tu*L1/(A1*Y)+Tl*L2/(A2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -19086,6 +19059,33 @@
    "values": {
     "x": "0.549 mm"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.549375,
+      "unit": "mm",
+      "tex": "0.549",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Tu)",
+      "message": "'equilibrium of upper wire' (Tu=(m1+m2)*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[2] (x)",
+      "message": "'series extension' (x=Tu*L1/(A1*Y)+Tl*L2/(A2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -19219,6 +19219,14 @@
     "remember": "For equal length and extension, equal tensions require equal axial stiffness."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Equal extension and length require Y_a d_a²=Y_b d_b², so d_a/d_b=√(9/7)=3/√7.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -19240,14 +19248,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "Equal extension and length require Y_a d_a²=Y_b d_b², so d_a/d_b=√(9/7)=3/√7.",
-   "doubt": ""
   }
  },
  {
@@ -19413,28 +19413,6 @@
     "remember": "Prevented linear thermal expansion gives compressive stress YαΔT."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 5130.0,
-      "unit": "N",
-      "tex": "5130",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (F)",
-      "message": "'prevented thermal expansion' (F=Y*A*alpha*dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -19521,6 +19499,28 @@
    },
    "values": {
     "F": "5130 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 5130.0,
+      "unit": "N",
+      "tex": "5130",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'prevented thermal expansion' (F=Y*A*alpha*dT) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -19733,28 +19733,6 @@
     "remember": "Fixed walls constrain total length, while a free internal joint can move."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "F": {
-      "value": 7777.777777777777,
-      "unit": "N",
-      "tex": "7.78\\times10^{3}",
-      "part": null,
-      "symbol": "F"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (F)",
-      "message": "'thermal compatibility' (F*(L1/(A1*Y1)+L2/(A2*Y2))=dT*(a1*L1+a2*L2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -19900,6 +19878,28 @@
    },
    "values": {
     "F": "7.78\\times10^{3} N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "F": {
+      "value": 7777.777777777777,
+      "unit": "N",
+      "tex": "7.78\\times10^{3}",
+      "part": null,
+      "symbol": "F"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (F)",
+      "message": "'thermal compatibility' (F*(L1/(A1*Y1)+L2/(A2*Y2))=dT*(a1*L1+a2*L2)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -20087,33 +20087,6 @@
     "remember": "The centripetal force is the net radial force, not an extra force added to the diagram."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.5563636363636364,
-      "unit": "mm",
-      "tex": "0.556",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'radial Newton second law' (T-m*g=m*v^2/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (x)",
-      "message": "'Young modulus' (x=T*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -20227,6 +20200,33 @@
    },
    "values": {
     "x": "0.556 mm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.5563636363636364,
+      "unit": "mm",
+      "tex": "0.556",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'radial Newton second law' (T-m*g=m*v^2/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (x)",
+      "message": "'Young modulus' (x=T*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -21068,28 +21068,6 @@
     "remember": "Young’s modulus is the physical slope after axis calibration."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Y": {
-      "value": 80000000000.0,
-      "unit": "Pa",
-      "tex": "8\\times10^{10}",
-      "part": null,
-      "symbol": "Y"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Y)",
-      "message": "'slope of stress-strain graph' (Y=s/e) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -21158,6 +21136,28 @@
    },
    "values": {
     "Y": "8\\times10^{10} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 80000000000.0,
+      "unit": "Pa",
+      "tex": "8\\times10^{10}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'slope of stress-strain graph' (Y=s/e) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -21292,10 +21292,6 @@
     "remember": "Initial slope, peak stress and fracture strain measure different properties."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21303,6 +21299,10 @@
    "agrees": true,
    "reason": "K has the steeper initial stress–strain slope and the higher peak stress.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -21382,10 +21382,6 @@
     "remember": "The greatest strain at fracture need not coincide with the greatest tensile stress."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21393,6 +21389,10 @@
    "agrees": true,
    "reason": "The stress at fracture E is below the earlier maximum stress at D on the shown curve.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -21534,28 +21534,6 @@
     "remember": "A limiting stress becomes a limiting extension only after using modulus and length."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 1.3,
-      "unit": "mm",
-      "tex": "1.3",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'elastic-limit extension' (x=s*L/Y) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -21635,6 +21613,28 @@
    "values": {
     "x": "1.3 mm"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 1.3,
+      "unit": "mm",
+      "tex": "1.3",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'elastic-limit extension' (x=s*L/Y) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -21701,10 +21701,6 @@
     "remember": "Ductility describes substantial plastic deformation before fracture."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21712,6 +21708,10 @@
    "agrees": true,
    "reason": "A large plastic elongation indicates ductility, which makes metal Z suitable for drawing into wire.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -21780,10 +21780,6 @@
     "remember": "Nonlinear elastic response is characteristic of many elastomers."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21791,6 +21787,10 @@
    "agrees": true,
    "reason": "Recovery is elastic even for a nonlinear stress–strain response, so statements II and IV are correct.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -21859,10 +21859,6 @@
     "remember": "A material can be plastic in shape while resisting volume compression."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21870,6 +21866,10 @@
    "agrees": true,
    "reason": "Plastic deformation concerns permanent shape change, while finite bulk modulus means resistance to volume compression.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22008,10 +22008,6 @@
     "remember": "For equal material and length, the least steep F–x line represents the thinnest wire."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22019,6 +22015,10 @@
    "agrees": true,
    "reason": "Wire B has the smallest force–extension slope, so for the same material and length it has the smallest cross-sectional area and diameter.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22087,10 +22087,6 @@
     "remember": "A stress below the static elastic limit does not guarantee indefinite cyclic life."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22098,6 +22094,10 @@
    "agrees": true,
    "reason": "Repeated sub-limit loading can cause elastic fatigue over time.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22164,10 +22164,6 @@
     "remember": "Zero correction and scale calibration correct different errors."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22175,6 +22171,10 @@
    "agrees": false,
    "reason": "A weakened spring stretches more per unit load, so equal-load marks must be closer together.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22334,28 +22334,6 @@
     "remember": "Shear area is the loaded face; strain uses the separation between sliding faces."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.026785714285714284,
-      "unit": "mm",
-      "tex": "0.0268",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'shear modulus' (x=F*L/(L*t*G)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -22451,6 +22429,28 @@
    "values": {
     "x": "0.0268 mm"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.026785714285714284,
+      "unit": "mm",
+      "tex": "0.0268",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'shear modulus' (x=F*L/(L*t*G)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -22519,10 +22519,6 @@
     "remember": "The deformation of an assembly need not match the local deformation of its material."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22530,6 +22526,10 @@
    "agrees": true,
    "reason": "Liquids cannot sustain static shear and a close-coiled spring wire is mainly sheared when extended; bulk modulus does not imply finite shear modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22594,10 +22594,6 @@
     "remember": "Rigidity modulus is shearing stress divided by shearing strain."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -22605,6 +22601,10 @@
    "agrees": true,
    "reason": "Modulus of rigidity is shear stress divided by shear strain.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22749,28 +22749,6 @@
     "remember": "Bulk modulus links all-round pressure to fractional volume change."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 0.6,
-      "unit": "cm^3",
-      "tex": "0.6",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (v)",
-      "message": "'bulk compression' (v=V*p/B) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -22849,6 +22827,28 @@
    },
    "values": {
     "dV": "0.6 cm^3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 0.6,
+      "unit": "cm^3",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (v)",
+      "message": "'bulk compression' (v=V*p/B) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -23362,28 +23362,6 @@
     "remember": "A change relative to the surface volume depends on the pressure increase from the surface."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 60.0,
-      "unit": "m",
-      "tex": "60",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (h)",
-      "message": "'hydrostatics and bulk law' (rho*g*h=B*f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -23470,6 +23448,28 @@
    },
    "values": {
     "h": "60 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 60.0,
+      "unit": "m",
+      "tex": "60",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (h)",
+      "message": "'hydrostatics and bulk law' (rho*g*h=B*f) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -23766,28 +23766,6 @@
     "remember": "Poisson’s ratio is a strain ratio, so a diameter is still needed for a dimensional contraction."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.000594,
-      "unit": "mm",
-      "tex": "5.94\\times10^{-4}",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'Poisson ratio' (x=nu*e*d) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -23866,6 +23844,28 @@
    },
    "values": {
     "dd": "5.94\\times10^{-4} mm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.000594,
+      "unit": "mm",
+      "tex": "5.94\\times10^{-4}",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'Poisson ratio' (x=nu*e*d) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -24002,28 +24002,6 @@
     "remember": "To first order, volume strain is the sum of three signed perpendicular strains."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "f": {
-      "value": 0.000306,
-      "unit": "",
-      "tex": "3.06\\times10^{-4}",
-      "part": null,
-      "symbol": "f"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (f)",
-      "message": "'first-order volume strain' (f=e*(1-2*nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -24091,6 +24069,28 @@
    "values": {
     "ev": "3.06\\times10^{-4} "
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "f": {
+      "value": 0.000306,
+      "unit": "",
+      "tex": "3.06\\times10^{-4}",
+      "part": null,
+      "symbol": "f"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (f)",
+      "message": "'first-order volume strain' (f=e*(1-2*nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -24155,10 +24155,6 @@
     "remember": "For signed strains, include the minus sign in the definition."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -24166,6 +24162,10 @@
    "agrees": true,
    "reason": "Poisson’s ratio is minus the signed transverse strain divided by signed longitudinal strain.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -24234,10 +24234,6 @@
     "remember": "Negative Poisson ratio is allowed; the limiting endpoints are excluded here."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -24245,6 +24241,10 @@
    "agrees": true,
    "reason": "Stability requires −1<ν<1/2 for finite positive bulk and shear moduli.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -24387,28 +24387,6 @@
     "remember": "Bulk modulus uses fractional, rather than absolute, volume change."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "B": {
-      "value": 60000000000.0,
-      "unit": "Pa",
-      "tex": "6\\times10^{10}",
-      "part": null,
-      "symbol": "B"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (B)",
-      "message": "'bulk modulus' (B=p*V/v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -24487,6 +24465,28 @@
    },
    "values": {
     "K": "6\\times10^{10} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "B": {
+      "value": 60000000000.0,
+      "unit": "Pa",
+      "tex": "6\\times10^{10}",
+      "part": null,
+      "symbol": "B"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (B)",
+      "message": "'bulk modulus' (B=p*V/v) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -24622,28 +24622,6 @@
     "remember": "Use the full fractional volume loss with the bulk modulus."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "p": {
-      "value": 1200000.0,
-      "unit": "Pa",
-      "tex": "1.2\\times10^{6}",
-      "part": null,
-      "symbol": "p"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (p)",
-      "message": "'bulk compression' (p=B/n) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -24715,6 +24693,28 @@
    "values": {
     "dp": "1.2\\times10^{6} Pa"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "p": {
+      "value": 1200000.0,
+      "unit": "Pa",
+      "tex": "1.2\\times10^{6}",
+      "part": null,
+      "symbol": "p"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (p)",
+      "message": "'bulk compression' (p=B/n) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -24783,10 +24783,6 @@
     "remember": "Young and shear moduli are connected by twice one plus Poisson’s ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -24794,6 +24790,10 @@
    "agrees": true,
    "reason": "For an isotropic solid, G=E/[2(1+σ)].",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -24914,28 +24914,6 @@
     "remember": "Subtract one only after dividing Y by 2G."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "nu": {
-      "value": 0.3,
-      "unit": "",
-      "tex": "0.3",
-      "part": null,
-      "symbol": "nu"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (nu)",
-      "message": "'elastic constants' (q=2*(1+nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -24994,6 +24972,28 @@
    },
    "values": {
     "nu": "0.3 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "nu": {
+      "value": 0.3,
+      "unit": "",
+      "tex": "0.3",
+      "part": null,
+      "symbol": "nu"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (nu)",
+      "message": "'elastic constants' (q=2*(1+nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -25063,10 +25063,6 @@
     "remember": "The bulk-modulus denominator approaches zero as Poisson’s ratio approaches one-half."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25074,6 +25070,10 @@
    "agrees": true,
    "reason": "The isotropic relation is K=E/[3(1−2μ)].",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25142,10 +25142,6 @@
     "remember": "Keep the common denominator while simplifying the elastic identities."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25153,6 +25149,10 @@
    "agrees": false,
    "reason": "The isotropic modulus identity gives 1−2ν=3K/(3K+G).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25221,10 +25221,6 @@
     "remember": "In the reciprocal form the bulk term carries a factor nine."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25232,6 +25228,10 @@
    "agrees": true,
    "reason": "The isotropic identity is 1/Y=1/(9K)+1/(3G).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25300,10 +25300,6 @@
     "remember": "The usual comparison Y > G need not hold for a negative Poisson ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25311,6 +25307,10 @@
    "agrees": true,
    "reason": "Y=2G(1+ν), so a stable negative ν gives 0<Y<2G.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25375,10 +25375,6 @@
     "remember": "First reduce the process law to the effective power of volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25386,6 +25382,10 @@
    "agrees": false,
    "reason": "From p²V³=constant, the process bulk modulus −V dp/dV is 2p/3.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25452,10 +25452,6 @@
     "remember": "The gas heats in adiabatic compression and resists compression more strongly."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25463,6 +25459,10 @@
    "agrees": true,
    "reason": "Isothermal bulk modulus is p, adiabatic compression has larger bulk modulus, and heating contributes to that increase.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -25580,6 +25580,14 @@
     "remember": "For a rigid diatomic gas, the isothermal-to-adiabatic ratio is 5/7."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": false,
+   "reason": "For an ideal gas K_T=p and K_S=γp; nitrogen has γ=7/5, giving ratio 5/7.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -25601,14 +25609,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": false,
-   "reason": "For an ideal gas K_T=p and K_S=γp; nitrogen has γ=7/5, giving ratio 5/7.",
-   "doubt": ""
   }
  },
  {
@@ -25727,28 +25727,6 @@
     "remember": "A finite gas compression requires Boyle’s law rather than a differential approximation."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 75.0,
-      "unit": "",
-      "tex": "75",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'Boyle law' (x=100*(1-1/r)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -25798,6 +25776,28 @@
    },
    "values": {
     "x": "75 %"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 75.0,
+      "unit": "",
+      "tex": "75",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'Boyle law' (x=100*(1-1/r)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -25863,10 +25863,6 @@
     "remember": "Torsional stiffness varies as d⁴/l for a fixed material."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -25874,6 +25870,10 @@
    "agrees": true,
    "reason": "Torsional stiffness is proportional to d⁴/L, so doubling diameter and quadrupling length makes it four times larger.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -26032,6 +26032,14 @@
     "remember": "Include length, rigidity modulus and the fourth power of radius."
    }
   },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Twist under equal torque varies as L/(G r⁴), yielding θₐ/θᵦ=64/3.",
+   "doubt": ""
+  },
   "checks": {
    "problems": [],
    "solved": {
@@ -26053,14 +26061,6 @@
      }
     ]
    }
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 2,
-   "agrees": true,
-   "reason": "Twist under equal torque varies as L/(G r⁴), yielding θₐ/θᵦ=64/3.",
-   "doubt": ""
   }
  },
  {
@@ -26202,28 +26202,6 @@
     "remember": "End rotation and surface shear strain are different angles."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "s": {
-      "value": 0.0003,
-      "unit": "rad",
-      "tex": "3\\times10^{-4}",
-      "part": null,
-      "symbol": "s"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (s)",
-      "message": "'surface shear strain' (s=d*phi/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -26303,6 +26281,28 @@
    "values": {
     "theta": "3\\times10^{-4} rad"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 0.0003,
+      "unit": "rad",
+      "tex": "3\\times10^{-4}",
+      "part": null,
+      "symbol": "s"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s)",
+      "message": "'surface shear strain' (s=d*phi/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -26369,10 +26369,6 @@
     "remember": "Equal mass fixes area, but torsional strength depends on how that area is distributed."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -26380,6 +26376,10 @@
    "agrees": true,
    "reason": "Equal mass gives R²−a²=b²; the limiting torque ratio then reduces to (R²+a²)/(Rb).",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -26916,28 +26916,6 @@
     "remember": "Two rods fixed at their remote ends act together against a junction couple."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.04,
-      "unit": "",
-      "tex": "0.04",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'junction torque balance' (M=G*(rp^4+rq^4)*x/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27028,6 +27006,28 @@
    },
    "values": {
     "x": "0.04 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.04,
+      "unit": "",
+      "tex": "0.04",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'junction torque balance' (M=G*(rp^4+rq^4)*x/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27162,28 +27162,6 @@
     "remember": "Elastic work during slow Hookean loading uses the mean force."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "U": {
-      "value": 0.045,
-      "unit": "J",
-      "tex": "0.045",
-      "part": null,
-      "symbol": "U"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (U)",
-      "message": "'elastic work' (U=F*x/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27254,6 +27232,28 @@
    },
    "values": {
     "U": "0.045 J"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "U": {
+      "value": 0.045,
+      "unit": "J",
+      "tex": "0.045",
+      "part": null,
+      "symbol": "U"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (U)",
+      "message": "'elastic work' (U=F*x/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27412,28 +27412,6 @@
     "remember": "For an already stretched wire, work added is a difference of energies."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "W": {
-      "value": 0.00259875,
-      "unit": "J",
-      "tex": "0.0026",
-      "part": null,
-      "symbol": "W"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (W)",
-      "message": "'change in elastic energy' (W=Y*A*(x2^2-x1^2)/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27529,6 +27507,28 @@
    "values": {
     "U": "0.0026 J"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "W": {
+      "value": 0.00259875,
+      "unit": "J",
+      "tex": "0.0026",
+      "part": null,
+      "symbol": "W"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (W)",
+      "message": "'change in elastic energy' (W=Y*A*(x2^2-x1^2)/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -27605,10 +27605,6 @@
     "remember": "Work between two twisted states is the difference of their quadratic energies."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -27616,6 +27612,10 @@
    "agrees": true,
    "reason": "Torsional energy is proportional to φ²; increasing twist from φ/2 to φ adds three quarters of the final energy.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -27749,28 +27749,6 @@
     "remember": "The area under a stress–strain loading curve is energy per unit volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "u": {
-      "value": 3150.0,
-      "unit": "J m^-3",
-      "tex": "3150",
-      "part": null,
-      "symbol": "u"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (u)",
-      "message": "'elastic energy density' (u=Y*e^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -27841,6 +27819,28 @@
    },
    "values": {
     "u": "3150 J m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "u": {
+      "value": 3150.0,
+      "unit": "J m^-3",
+      "tex": "3150",
+      "part": null,
+      "symbol": "u"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (u)",
+      "message": "'elastic energy density' (u=Y*e^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -27975,28 +27975,6 @@
     "remember": "At fixed force and material, elastic energy density varies inversely as diameter to the fourth power."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "q": {
-      "value": 16.0,
-      "unit": "",
-      "tex": "16",
-      "part": null,
-      "symbol": "q"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (q)",
-      "message": "'energy-density scaling' (q=(d2/d1)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -28062,6 +28040,28 @@
    },
    "values": {
     "r": "16 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 16.0,
+      "unit": "",
+      "tex": "16",
+      "part": null,
+      "symbol": "q"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'energy-density scaling' (q=(d2/d1)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -28231,33 +28231,6 @@
     "remember": "Use energy transfer for the speed reached during release, rather than static force balance."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "v": {
-      "value": 0.4472135954999579,
-      "unit": "m s^-1",
-      "tex": "0.447",
-      "part": null,
-      "symbol": "v"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'Young modulus' (x=F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (v)",
-      "message": "'conservation of mechanical energy' (F*x/2=m*v^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -28352,6 +28325,33 @@
    },
    "values": {
     "v": "0.447 m s^-1"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "v": {
+      "value": 0.4472135954999579,
+      "unit": "m s^-1",
+      "tex": "0.447",
+      "part": null,
+      "symbol": "v"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'Young modulus' (x=F*L/(A*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (v)",
+      "message": "'conservation of mechanical energy' (F*x/2=m*v^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -28502,28 +28502,6 @@
     "remember": "Maximum extension is a turning point with zero speed, not generally a point of force balance."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.04,
-      "unit": "m",
-      "tex": "0.04",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'energy at maximum extension' (m*g*(h+x)=k*x^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -28611,6 +28589,28 @@
    },
    "values": {
     "x": "0.04 m"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.04,
+      "unit": "m",
+      "tex": "0.04",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'energy at maximum extension' (m*g*(h+x)=k*x^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -28754,28 +28754,6 @@
     "remember": "Use the final state after internal dissipation, not the transient motion during recoil."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "t": {
-      "value": 0.0625,
-      "unit": "K",
-      "tex": "0.0625",
-      "part": null,
-      "symbol": "t"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (t)",
-      "message": "'elastic energy converted to heat' (rho*c*t=s^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -28862,6 +28840,28 @@
    },
    "values": {
     "dT": "0.0625 K"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t": {
+      "value": 0.0625,
+      "unit": "K",
+      "tex": "0.0625",
+      "part": null,
+      "symbol": "t"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (t)",
+      "message": "'elastic energy converted to heat' (rho*c*t=s^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -29014,28 +29014,6 @@
     "remember": "A safety factor on yield strength reduces the permitted working stress."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "A": {
-      "value": 79.625,
-      "unit": "mm^2",
-      "tex": "79.6",
-      "part": null,
-      "symbol": "A"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (A)",
-      "message": "'yield-based safety factor' (A=n*M*g/s) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29123,6 +29101,28 @@
    "values": {
     "A": "79.6 mm^2"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "A": {
+      "value": 79.625,
+      "unit": "mm^2",
+      "tex": "79.6",
+      "part": null,
+      "symbol": "A"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (A)",
+      "message": "'yield-based safety factor' (A=n*M*g/s) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -29189,10 +29189,6 @@
     "remember": "Changing specimen length changes extension at a given load, not ideal breaking force at fixed area."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -29200,6 +29196,10 @@
    "agrees": true,
    "reason": "Breaking force depends on cross-sectional area and material strength, not on the wire piece length.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -29365,28 +29365,6 @@
     "remember": "A hollow column carries load through its annular metal section."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "e": {
-      "value": 5.11569459938235e-05,
-      "unit": "",
-      "tex": "5.12\\times10^{-5}",
-      "part": null,
-      "symbol": "\\epsilon"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (e)",
-      "message": "'hollow-column compression' (e=4*M*g/(n*pi*(D^2-d^2)*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29477,6 +29455,28 @@
    },
    "values": {
     "e": "5.12\\times10^{-5} "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "e": {
+      "value": 5.11569459938235e-05,
+      "unit": "",
+      "tex": "5.12\\times10^{-5}",
+      "part": null,
+      "symbol": "\\epsilon"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (e)",
+      "message": "'hollow-column compression' (e=4*M*g/(n*pi*(D^2-d^2)*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -29630,28 +29630,6 @@
     "remember": "Equal scale changes in span and depth cancel in the beam-sag ratio."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "q": {
-      "value": 2.0,
-      "unit": "",
-      "tex": "2",
-      "part": null,
-      "symbol": "q"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (q)",
-      "message": "'beam-bending scaling' (q=lr^3/(br*dr^3)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -29701,6 +29679,28 @@
    },
    "values": {
     "r": "2 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "q": {
+      "value": 2.0,
+      "unit": "",
+      "tex": "2",
+      "part": null,
+      "symbol": "q"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (q)",
+      "message": "'beam-bending scaling' (q=lr^3/(br*dr^3)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -29773,10 +29773,6 @@
     "remember": "Reducing sag and preventing instability are separate design requirements."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -29784,6 +29780,10 @@
    "agrees": true,
    "reason": "An I-section uses material efficiently and distributed ends resist buckling better; the other statements overgeneralize.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -29852,10 +29852,6 @@
     "remember": "A high Young’s modulus helps a bridge member resist extension."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -29863,6 +29859,10 @@
    "agrees": true,
    "reason": "The assertion is false because rubber’s lower Young’s modulus gives greater extension; the reason is true.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -30004,22 +30004,6 @@
     "remember": "At the same rock strength and density, lower gravity permits a greater height in this model."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "h": {
-      "value": 12.5,
-      "unit": "km",
-      "tex": "12.5",
-      "part": null,
-      "symbol": "h"
-     }
-    },
-    "chosen": "c",
-    "warnings": []
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -30098,6 +30082,22 @@
    },
    "values": {
     "h": "12.5 km"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "h": {
+      "value": 12.5,
+      "unit": "km",
+      "tex": "12.5",
+      "part": null,
+      "symbol": "h"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
    }
   }
  },
