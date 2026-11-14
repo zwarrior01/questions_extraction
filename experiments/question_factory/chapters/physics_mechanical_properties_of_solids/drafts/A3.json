@@ -97,6 +97,114 @@
         "mistake": "Equating elasticity with large extension.",
         "remember": "Compare stresses at fixed strain, or strains at fixed stress."
       }
+    },
+    {
+      "variant": "A3.3",
+      "question": "At room temperature, the Young’s modulus of mild steel is closest to",
+      "options": [
+        "2.0 × 10⁸ Pa",
+        "2.0 × 10⁹ Pa",
+        "2.0 × 10¹⁰ Pa",
+        "2.0 × 10¹¹ Pa"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "The characteristic room-temperature Young’s modulus of steel is about 200 GPa, rather than the much smaller yield stress.",
+        "Using 1 GPa = 10⁹ Pa identifies the corresponding SI value.",
+        "Therefore the answer is 2.0 × 10¹¹ Pa."
+      ],
+      "distractors": {
+        "1": "This is of the order of a steel yield stress, not its Young’s modulus.",
+        "2": "This value is a hundred times below the typical steel modulus.",
+        "3": "This value is ten times below the typical steel modulus."
+      },
+      "chunk_ids": [
+        "838f1479-db82-4fa2-856e-a1c280781587"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A3.3",
+        "subject": "physics",
+        "question": "At room temperature, the Young’s modulus of mild steel is closest to",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Ys",
+            "symbol": "Ys",
+            "value": "2.0e11",
+            "unit": "Pa",
+            "role": "constant"
+          },
+          {
+            "id": "Y",
+            "symbol": "Y",
+            "unit": "Pa",
+            "role": "find",
+            "quote": "Young’s modulus of mild steel"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Y",
+            "equation": "Y=Ys",
+            "law": "tabulated Young modulus of steel"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "2e8",
+            "unit": "Pa"
+          },
+          {
+            "label": "b",
+            "value": "2e9",
+            "unit": "Pa"
+          },
+          {
+            "label": "c",
+            "value": "2e10",
+            "unit": "Pa"
+          },
+          {
+            "label": "d",
+            "value": "2e11",
+            "unit": "Pa"
+          }
+        ],
+        "answer_for_options": "Y"
+      },
+      "solution": {
+        "title": "Characteristic metallic elastic modulus",
+        "ask": "Recall the typical Young’s modulus of mild steel.",
+        "plan": "Recall the standard modulus and distinguish it from strength.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "The characteristic room-temperature Young’s modulus of steel is about 200 GPa, rather than the much smaller yield stress."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Using 1 GPa = 10⁹ Pa identifies the corresponding SI value."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "Therefore the answer is 2.0 × 10¹¹ Pa."
+            ]
+          }
+        ],
+        "mistake": "Confusing modulus with yield stress because both use pascals.",
+        "remember": "Steel has Young’s modulus about 200 GPa."
+      }
     }
   ]
 }

@@ -1,0 +1,325 @@
+{
+  "items": [
+    {
+      "variant": "D7.1",
+      "question": "An ideal gas follows a polytropic process pVⁿ = constant, with n > 0. At an instant when its pressure is p, its bulk modulus along this process is",
+      "options": [
+        "p/n",
+        "np",
+        "(n − 1)p",
+        "n/p"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Differentiating pVⁿ = constant gives dp/dV = −np/V.",
+        "The local bulk modulus is K = −V(dp/dV) = np."
+      ],
+      "distractors": {
+        "1": "Differentiation brings down the exponent n as a multiplier, not a divisor.",
+        "3": "The exponent is n; subtracting one does not give the bulk-modulus coefficient.",
+        "4": "A bulk modulus has pressure units, whereas n/p has inverse-pressure units."
+      },
+      "chunk_ids": [
+        "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Bulk modulus in a polytropic process",
+        "ask": "Find the local bulk modulus along the polytropic process.",
+        "plan": "Differentiate the pressure-volume law and use the local definition of bulk modulus.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "Differentiating pVⁿ = constant gives dp/dV = −np/V."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "The local bulk modulus is K = −V(dp/dV) = np."
+            ]
+          }
+        ],
+        "mistake": "Replacing a differential response by a large finite pressure change.",
+        "remember": "For pVⁿ = constant, the bulk modulus along the process is np."
+      }
+    },
+    {
+      "variant": "D7.2",
+      "question": "For an ideal gas at the same equilibrium pressure p, let Kₜ and Kₛ be its isothermal and reversible adiabatic bulk moduli, and γ = Cₚ/Cᵥ. Which statements are correct?\nI. Kₜ = p.\nII. Kₛ = γp.\nIII. Kₛ/Kₜ = 1/γ.\nIV. Kₛ is greater than Kₜ.",
+      "options": [
+        "I and III only",
+        "II, III and IV only",
+        "I, II and IV only",
+        "I, II and III only"
+      ],
+      "answer": 3,
+      "nature": "statements",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Isothermal compression obeys pV = constant, so Kₜ = p. Reversible adiabatic compression obeys pVᵞ = constant, so Kₛ = γp.",
+        "Thus Kₛ/Kₜ = γ > 1. Statements I, II and IV are correct."
+      ],
+      "distractors": {
+        "1": "The ratio has been inverted; the adiabatic expression and comparison are also true.",
+        "2": "The isothermal expression is true, and the proposed inverse ratio is false.",
+        "4": "The ratio is γ rather than 1/γ, and the greater adiabatic modulus statement is true."
+      },
+      "chunk_ids": [
+        "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Isothermal and adiabatic gas elasticities",
+        "ask": "Choose the correct statements comparing isothermal and adiabatic gas elasticities.",
+        "plan": "Evaluate each local modulus from its pressure-volume law at the same state.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "Isothermal compression obeys pV = constant, so Kₜ = p. Reversible adiabatic compression obeys pVᵞ = constant, so Kₛ = γp."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Thus Kₛ/Kₜ = γ > 1. Statements I, II and IV are correct."
+            ]
+          }
+        ],
+        "mistake": "Comparing the processes at different pressures or inverting the modulus ratio.",
+        "remember": "At the same pressure, Kₛ/Kₜ = γ > 1."
+      }
+    },
+    {
+      "variant": "D7.3",
+      "question": "For a rigid diatomic ideal gas at room temperature, the ratio of its reversible adiabatic bulk modulus to its isothermal bulk modulus at the same pressure is",
+      "options": [
+        "0.714",
+        "1.00",
+        "1.40",
+        "1.67"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The bulk-modulus ratio at the same pressure equals γ = Cₚ/Cᵥ. A rigid diatomic molecule has five active translational and rotational degrees of freedom.",
+        "Thus Cᵥ = 5Rgas/2 and Cₚ = 7Rgas/2, so the required ratio is 7/5.",
+        "Therefore the answer is 1.40."
+      ],
+      "distractors": {
+        "1": "This inverts the required adiabatic-to-isothermal ratio.",
+        "2": "The isothermal and adiabatic moduli are not equal because γ exceeds one.",
+        "4": "This uses the monatomic heat-capacity ratio instead of the diatomic value."
+      },
+      "chunk_ids": [
+        "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D7.3",
+        "subject": "physics",
+        "question": "For a rigid diatomic ideal gas at room temperature, the ratio of its reversible adiabatic bulk modulus to its isothermal bulk modulus at the same pressure is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "f",
+            "symbol": "f",
+            "value": "5",
+            "unit": "",
+            "role": "constant"
+          },
+          {
+            "id": "R",
+            "symbol": "R",
+            "unit": "",
+            "role": "find",
+            "quote": "ratio of its reversible adiabatic bulk modulus to its isothermal bulk modulus"
+          }
+        ],
+        "steps": [
+          {
+            "find": "R",
+            "equation": "R=(f+2)/f",
+            "law": "heat capacity ratio"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "0.714",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1.00",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "1.40",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "1.67",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "R"
+      },
+      "solution": {
+        "title": "Diatomic gas bulk-modulus ratio",
+        "ask": "Find the adiabatic-to-isothermal bulk-modulus ratio for a rigid diatomic gas.",
+        "plan": "Relate the modulus ratio to the diatomic heat-capacity ratio.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "The bulk-modulus ratio at the same pressure equals γ = Cₚ/Cᵥ. A rigid diatomic molecule has five active translational and rotational degrees of freedom."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Thus Cᵥ = 5Rgas/2 and Cₚ = 7Rgas/2, so the required ratio is 7/5."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "Therefore the answer is 1.40."
+            ]
+          }
+        ],
+        "mistake": "Using the monatomic value or reversing the ratio.",
+        "remember": "For a rigid diatomic ideal gas, Kₛ/Kₜ = 7/5."
+      }
+    },
+    {
+      "variant": "D7.4",
+      "question": "An ideal gas is compressed isothermally from 1.2 × 10⁵ Pa to 1.8 × 10⁵ Pa. Its volume decreases by x% of the initial volume. The value of x is",
+      "options": [
+        "50.0",
+        "66.7",
+        "150",
+        "33.3"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "At constant temperature, p₁V₁ = p₂V₂, so V₂/V₁ = p₁/p₂.",
+        "The fractional volume decrease is 1 − p₁/p₂. Convert this fraction to a percentage of the initial volume.",
+        "Therefore the answer is 33.3."
+      ],
+      "distractors": {
+        "1": "This uses the fractional pressure rise as the volume decrease, applying a small-change approximation to a finite change.",
+        "2": "This is the final volume as a percentage of the initial volume, not the decrease.",
+        "3": "This is the final-to-initial pressure ratio expressed as a percentage."
+      },
+      "chunk_ids": [
+        "01e69d59-baef-4db9-aa89-d1e3ff9cfb84"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "D7.4",
+        "subject": "physics",
+        "question": "An ideal gas is compressed isothermally from 1.2 × 10⁵ Pa to 1.8 × 10⁵ Pa. Its volume decreases by x% of the initial volume. The value of x is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "p1",
+            "symbol": "p1",
+            "value": "1.2e5",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "1.2 × 10⁵ Pa"
+          },
+          {
+            "id": "p2",
+            "symbol": "p2",
+            "value": "1.8e5",
+            "unit": "Pa",
+            "role": "given",
+            "quote": "1.8 × 10⁵ Pa"
+          },
+          {
+            "id": "loss",
+            "symbol": "loss",
+            "unit": "",
+            "role": "find",
+            "quote": "value of x"
+          }
+        ],
+        "steps": [
+          {
+            "find": "loss",
+            "equation": "loss=100*(1-p1/p2)",
+            "law": "isothermal ideal gas law"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "50.0",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "66.7",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "150",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "33.3",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "loss"
+      },
+      "solution": {
+        "title": "Finite isothermal volume reduction",
+        "ask": "Find the numerical percentage decrease in volume relative to the initial volume.",
+        "plan": "Use the exact isothermal pressure-volume relation before taking the percentage.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "At constant temperature, p₁V₁ = p₂V₂, so V₂/V₁ = p₁/p₂."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "The fractional volume decrease is 1 − p₁/p₂. Convert this fraction to a percentage of the initial volume."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "Therefore the answer is 33.3."
+            ]
+          }
+        ],
+        "mistake": "Using the initial local bulk modulus over a large pressure change.",
+        "remember": "For a finite isothermal change, the fractional volume loss is 1 − p₁/p₂."
+      }
+    }
+  ]
+}

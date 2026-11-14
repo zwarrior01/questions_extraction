@@ -1,0 +1,442 @@
+{
+ "level": "D6",
+ "set": 1,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D6.1",
+   "set": 1,
+   "tag": "D6.1",
+   "item": {
+    "variant": "D6.1",
+    "question": "For an isotropic linearly elastic solid, let Y be Young’s modulus, G its modulus of rigidity and ν Poisson’s ratio. The correct identity is",
+    "options": [
+     "Y = 2G(1 − ν)",
+     "Y = G(1 + 2ν)",
+     "Y = 2G(1 + ν)",
+     "Y = 3G(1 − 2ν)"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "A shear deformation can be resolved into extension and compression along perpendicular directions at 45° to the shear planes.",
+     "Using the transverse strain response of an isotropic solid gives G = Y/[2(1 + ν)], or Y = 2G(1 + ν)."
+    ],
+    "distractors": {
+     "1": "The transverse-strain contribution adds ν in this relation rather than subtracting it.",
+     "2": "Both the factor two and the placement of ν are incorrect.",
+     "4": "The expression 3K(1 − 2ν) uses bulk modulus K, not shear modulus G."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58",
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Young modulus, shear modulus and Poisson ratio identity",
+     "ask": "Identify the relation between Young’s modulus, shear modulus and Poisson’s ratio.",
+     "plan": "Use the isotropic relation for shear and uniaxial elastic response.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "A shear deformation can be resolved into extension and compression along perpendicular directions at 45° to the shear planes."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Using the transverse strain response of an isotropic solid gives G = Y/[2(1 + ν)], or Y = 2G(1 + ν)."
+       ]
+      }
+     ],
+     "mistake": "Replacing 1 + ν by 1 − ν.",
+     "remember": "Y = 2G(1 + ν) for isotropic linear elasticity."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D6.2",
+   "set": 1,
+   "tag": "D6.2",
+   "item": {
+    "variant": "D6.2",
+    "question": "An isotropic elastic solid has Young’s modulus 1.8 × 10¹¹ Pa and shear modulus 7.2 × 10¹⁰ Pa. Its Poisson’s ratio is",
+    "options": [
+     "0.20",
+     "0.25",
+     "0.40",
+     "1.50"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Use the isotropic relation Y = 2G(1 + ν).",
+     "Rearrange it to ν = Y/(2G) − 1.",
+     "Therefore the answer is 0.25."
+    ],
+    "distractors": {
+     "1": "This comes from 1 − 2G/Y, which is not the isotropic Poisson-ratio relation.",
+     "3": "This is G/Y, not Poisson’s ratio.",
+     "4": "This omits the factor two before G."
+    },
+    "chunk_ids": [
+     "2554abc6-2763-4532-a5d4-233c0f358c36",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D6.2",
+     "subject": "physics",
+     "question": "An isotropic elastic solid has Young’s modulus 1.8 × 10¹¹ Pa and shear modulus 7.2 × 10¹⁰ Pa. Its Poisson’s ratio is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "1.8e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "1.8 × 10¹¹ Pa"
+      },
+      {
+       "id": "G",
+       "symbol": "G",
+       "value": "7.2e10",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "7.2 × 10¹⁰ Pa"
+      },
+      {
+       "id": "nu",
+       "symbol": "nu",
+       "unit": "",
+       "role": "find",
+       "quote": "Poisson’s ratio"
+      }
+     ],
+     "steps": [
+      {
+       "find": "nu",
+       "equation": "Y=2*G*(1+nu)",
+       "law": "isotropic elastic constants"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.20",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.25",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.40",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "1.50",
+       "unit": ""
+      }
+     ],
+     "answer_for_options": "nu"
+    },
+    "solution": {
+     "title": "Poisson ratio from Young-to-shear modulus ratio",
+     "ask": "Find Poisson’s ratio from the two given moduli.",
+     "plan": "Rearrange the Young-to-shear modulus identity.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "Use the isotropic relation Y = 2G(1 + ν)."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Rearrange it to ν = Y/(2G) − 1."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "Therefore the answer is 0.25."
+       ]
+      }
+     ],
+     "mistake": "Forgetting the factor two in Y = 2G(1 + ν).",
+     "remember": "ν = Y/(2G) − 1."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "nu": {
+      "value": 0.25,
+      "unit": "",
+      "tex": "0.25",
+      "part": null,
+      "symbol": "nu"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (nu)",
+      "message": "'isotropic elastic constants' (Y=2*G*(1+nu)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D6.3",
+   "set": 1,
+   "tag": "D6.3",
+   "item": {
+    "variant": "D6.3",
+    "question": "The Young’s modulus Y of an isotropic elastic material, expressed using its bulk modulus K and Poisson’s ratio ν, is",
+    "options": [
+     "3K(1 − 2ν)",
+     "2K(1 + ν)",
+     "3K(1 + 2ν)",
+     "K/[3(1 − 2ν)]"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "Under equal pressure p along all three axes, each normal strain is −(p/Y)(1 − 2ν).",
+     "Adding the three strains gives ΔV/V = −3p(1 − 2ν)/Y. Using K = −p/(ΔV/V) gives Y = 3K(1 − 2ν)."
+    ],
+    "distractors": {
+     "2": "This borrows the form of the shear-modulus relation and replaces G incorrectly with K.",
+     "3": "Lateral strain contributions reduce the volume contraction; the sign is minus.",
+     "4": "This incorrectly inverts the relation between Y and K."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84",
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Young modulus from bulk modulus and Poisson ratio",
+     "ask": "Express Young’s modulus in terms of bulk modulus and Poisson’s ratio.",
+     "plan": "Apply the uniaxial strain response along all three directions under hydrostatic pressure.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "Under equal pressure p along all three axes, each normal strain is −(p/Y)(1 − 2ν)."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Adding the three strains gives ΔV/V = −3p(1 − 2ν)/Y. Using K = −p/(ΔV/V) gives Y = 3K(1 − 2ν)."
+       ]
+      }
+     ],
+     "mistake": "Counting only one transverse strain contribution.",
+     "remember": "Y = 3K(1 − 2ν) for an isotropic elastic solid."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D6.4",
+   "set": 1,
+   "tag": "D6.4",
+   "item": {
+    "variant": "D6.4",
+    "question": "For an isotropic elastic solid with bulk modulus K and shear modulus G, Poisson’s ratio ν is",
+    "options": [
+     "(3K + 2G)/[2(3K − G)]",
+     "(3K − 2G)/[2(3K + G)]",
+     "(2G − 3K)/[2(3K + G)]",
+     "(3K − G)/(3K + 2G)"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Eliminate Y between Y = 3K(1 − 2ν) and Y = 2G(1 + ν).",
+     "Rearranging gives 3K − 2G = 2ν(3K + G), so ν = (3K − 2G)/[2(3K + G)]."
+    ],
+    "distractors": {
+     "1": "The signs in the numerator and denominator do not follow from equating the two expressions for Y.",
+     "3": "This reverses the sign of Poisson’s ratio.",
+     "4": "The coefficients of G and the factor two in the denominator are incorrect."
+    },
+    "chunk_ids": [
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58",
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Poisson ratio from bulk and shear moduli",
+     "ask": "Express Poisson’s ratio in terms of bulk and shear moduli.",
+     "plan": "Eliminate Young’s modulus from the two isotropic identities.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "Eliminate Y between Y = 3K(1 − 2ν) and Y = 2G(1 + ν)."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Rearranging gives 3K − 2G = 2ν(3K + G), so ν = (3K − 2G)/[2(3K + G)]."
+       ]
+      }
+     ],
+     "mistake": "Losing the factor two while collecting the Poisson-ratio terms.",
+     "remember": "ν = (3K − 2G)/[2(3K + G)]."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D6.5",
+   "set": 1,
+   "tag": "D6.5",
+   "item": {
+    "variant": "D6.5",
+    "question": "Young’s modulus Y of an isotropic elastic solid is related to its bulk modulus K and shear modulus G by",
+    "options": [
+     "Y = KG/(K + G)",
+     "Y = 3K + G",
+     "Y = 9KG/(K + 3G)",
+     "Y = 9KG/(3K + G)"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The isotropic identities give 1/Y = 1/(9K) + 1/(3G).",
+     "Combining the terms and inverting yields Y = 9KG/(3K + G)."
+    ],
+    "distractors": {
+     "1": "This omits the different coefficients of bulk and shear compliance.",
+     "2": "Young’s modulus is not the direct sum of these independent moduli.",
+     "3": "The coefficients of bulk and shear moduli have been interchanged in the denominator."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "01e69d59-baef-4db9-aa89-d1e3ff9cfb84",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Young modulus from bulk and shear moduli",
+     "ask": "Express Young’s modulus in terms of bulk and shear moduli.",
+     "plan": "Eliminate Poisson’s ratio from the isotropic elastic identities.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "The isotropic identities give 1/Y = 1/(9K) + 1/(3G)."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Combining the terms and inverting yields Y = 9KG/(3K + G)."
+       ]
+      }
+     ],
+     "mistake": "Adding bulk and shear moduli without the required coefficients.",
+     "remember": "Y = 9KG/(3K + G)."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D6.6",
+   "set": 1,
+   "tag": "D6.6",
+   "item": {
+    "variant": "D6.6",
+    "question": "For stable isotropic linearly elastic solids with positive finite bulk and shear moduli, which is the complete possible range of Y/G?",
+    "options": [
+     "0 < Y/G < 3",
+     "1 < Y/G < 3",
+     "2 < Y/G < 3",
+     "Y/G > 3"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The general stability range is −1 < ν < 1/2, including negative Poisson ratios.",
+     "Since Y/G = 2(1 + ν), the complete possible range is 0 < Y/G < 3."
+    ],
+    "distractors": {
+     "2": "Values below unity are allowed when ν < −1/2.",
+     "3": "This only describes positive Poisson ratios and excludes permitted negative values.",
+     "4": "A ratio greater than three would require ν > 1/2, outside the stability range."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850",
+     "33301266-9f6a-4818-b7bc-134f2c89ad58",
+     "2554abc6-2763-4532-a5d4-233c0f358c36"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Compare Young and shear moduli with stability bounds",
+     "ask": "Find the full possible range of the Young-to-shear modulus ratio.",
+     "plan": "Substitute the full Poisson-ratio bounds into the Young-to-shear modulus identity.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "The general stability range is −1 < ν < 1/2, including negative Poisson ratios."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Since Y/G = 2(1 + ν), the complete possible range is 0 < Y/G < 3."
+       ]
+      }
+     ],
+     "mistake": "Assuming every isotropic solid has a positive Poisson ratio.",
+     "remember": "The universal stable isotropic bound is 0 < Y/G < 3."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

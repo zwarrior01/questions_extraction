@@ -257,6 +257,63 @@
         "mistake": "Squaring the difference of extensions.",
         "remember": "A change of squared extension is not the square of a change in extension."
       }
+    },
+    {
+      "variant": "E1.3",
+      "question": "A solid circular wire of length L, radius r and shear modulus G is twisted elastically through a small angle φ at one end while the other end is fixed. The stored elastic energy is",
+      "options": [
+        "πGr⁴φ²/(2L)",
+        "πGr⁴φ²/(4L)",
+        "πGr²φ²/(4L)",
+        "πGr⁴φ/(4L)"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": {
+        "fig": "torsion_shaft",
+        "params": {
+          "r_mm": 1,
+          "L": 0.5,
+          "phi": 0.2,
+          "values": false
+        }
+      },
+      "explanation": [
+        "The restoring couple grows linearly with twist: M = Cφ, where C = πGr⁴/(2L).",
+        "The work stored is the area under the couple-twist line, U = ½Cφ² = πGr⁴φ²/(4L)."
+      ],
+      "distractors": {
+        "1": "Using the final torque throughout twisting omits the factor one-half in the work.",
+        "3": "Torsional stiffness contains the fourth power of radius, not its square.",
+        "4": "Energy is quadratic in twist because the restoring couple itself increases linearly with twist."
+      },
+      "chunk_ids": [
+        "ccf831fd-2e03-408c-abef-f634c0133ba3",
+        "33301266-9f6a-4818-b7bc-134f2c89ad58"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Elastic energy stored in torsion",
+        "ask": "Find the stored elastic energy of the twisted wire.",
+        "plan": "Integrate the linearly increasing restoring couple over the twist.",
+        "steps": [
+          {
+            "title": "Identify the response",
+            "lines": [
+              "The restoring couple grows linearly with twist: M = Cφ, where C = πGr⁴/(2L)."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "The work stored is the area under the couple-twist line, U = ½Cφ² = πGr⁴φ²/(4L)."
+            ]
+          }
+        ],
+        "mistake": "Multiplying final torque by the full angle without averaging.",
+        "remember": "Torsional elastic energy is ½ times final couple times twist."
+      }
     }
   ]
 }

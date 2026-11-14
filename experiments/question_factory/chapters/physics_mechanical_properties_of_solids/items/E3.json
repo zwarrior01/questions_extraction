@@ -329,6 +329,165 @@
     ]
    },
    "round": "codex"
+  },
+  {
+   "variant": "E3.3",
+   "set": 1,
+   "tag": "E3.3",
+   "item": {
+    "variant": "E3.3",
+    "question": "A wire of Young’s modulus 2.0 × 10¹¹ Pa, density 8.0 × 10³ kg m⁻³ and specific heat 500 J kg⁻¹ K⁻¹ is stretched to strain 2.0 × 10⁻³ and snaps. If all its stored elastic energy ultimately becomes heat within the wire, its final temperature rise is",
+    "options": [
+     "0.050 K",
+     "0.10 K",
+     "0.20 K",
+     "0.40 K"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The initial elastic energy per unit volume is u = ½Yε². The eventual heat gain per unit volume is ρcΔT.",
+     "Equating them gives ΔT = Yε²/(2ρc). The specified final state is after recoil energy has dissipated internally.",
+     "Therefore the answer is 0.10 K."
+    ],
+    "distractors": {
+     "1": "This inserts a second factor one-half into the stored elastic energy.",
+     "3": "This omits the factor one-half in elastic energy density.",
+     "4": "This doubles the strain-energy expression instead of using the average stretching force."
+    },
+    "chunk_ids": [
+     "ccf831fd-2e03-408c-abef-f634c0133ba3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E3.3",
+     "subject": "physics",
+     "question": "A wire of Young’s modulus 2.0 × 10¹¹ Pa, density 8.0 × 10³ kg m⁻³ and specific heat 500 J kg⁻¹ K⁻¹ is stretched to strain 2.0 × 10⁻³ and snaps. If all its stored elastic energy ultimately becomes heat within the wire, its final temperature rise is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Y",
+       "symbol": "Y",
+       "value": "2.0e11",
+       "unit": "Pa",
+       "role": "given",
+       "quote": "2.0 × 10¹¹ Pa"
+      },
+      {
+       "id": "rho",
+       "symbol": "rho",
+       "value": "8.0e3",
+       "unit": "kg m^-3",
+       "role": "given",
+       "quote": "8.0 × 10³ kg m⁻³"
+      },
+      {
+       "id": "c",
+       "symbol": "c",
+       "value": "500",
+       "unit": "J kg^-1 K^-1",
+       "role": "given",
+       "quote": "500 J kg⁻¹ K⁻¹"
+      },
+      {
+       "id": "eps",
+       "symbol": "eps",
+       "value": "2.0e-3",
+       "unit": "",
+       "role": "given",
+       "quote": "2.0 × 10⁻³"
+      },
+      {
+       "id": "dT",
+       "symbol": "dT",
+       "unit": "K",
+       "role": "find",
+       "quote": "final temperature rise"
+      }
+     ],
+     "steps": [
+      {
+       "find": "dT",
+       "equation": "rho*c*dT=Y*eps^2/2",
+       "law": "elastic energy converted to heat"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "0.050",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "0.10",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "0.20",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "0.40",
+       "unit": "K"
+      }
+     ],
+     "answer_for_options": "dT"
+    },
+    "solution": {
+     "title": "Heating after a stretched wire snaps",
+     "ask": "Find the final temperature rise after internal dissipation of elastic energy.",
+     "plan": "Equate the initial elastic energy density to the final internal heat gain per unit volume.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "The initial elastic energy per unit volume is u = ½Yε². The eventual heat gain per unit volume is ρcΔT."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Equating them gives ΔT = Yε²/(2ρc). The specified final state is after recoil energy has dissipated internally."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "Therefore the answer is 0.10 K."
+       ]
+      }
+     ],
+     "mistake": "Describing the immediate recoil instead of the specified final thermal state.",
+     "remember": "When all stored strain energy becomes internal heat, ΔT = Yε²/(2ρc)."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "dT": {
+      "value": 0.1,
+      "unit": "K",
+      "tex": "0.1",
+      "part": null,
+      "symbol": "dT"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (dT)",
+      "message": "'elastic energy converted to heat' (rho*c*dT=Y*eps^2/2) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

@@ -49,3 +49,50 @@ All 23 `check level ... --set 2` commands pass. All 49 solution-page specificati
 Replaced B3.2's figure with an existing `lab_setup` schematic showing distinct masses (tray m₁ = 1.5 kg, object m₂ = 2.5 kg), distinct lengths (L₁ = 1.10 m, L₂ = 0.70 m), and the given areas. Removed the stray diameter note. Statement, options, key, solution and numerical plan are unchanged. Inspected the final drawing at 360/720 px; the unmodified figkit harness reports zero problems with its bundled fonts explicitly loaded. Evidence: `auto/B3.2-s2-fix/`.
 
 `check level physics_mechanical_properties_of_solids B3 --set 2`: 3/3 pass. `finalize physics_mechanical_properties_of_solids`: 98 items, 0 fail after shuffling. Nothing remains for this fix; no new factory issue. No git, blind pack, factory render or export was run.
+
+## Exam-map extension — 2026-11-14
+
+Added **32 exam-extension variants and 32 original set-1 questions**, covering 41 of the 42 supplied uncovered-kind descriptions after grouping repetitions. Kept all existing model/level metadata, all 49 existing variant objects, reference mappings and all 98 earlier draft items unchanged. New levels are A4, C5, D6, D7 and D8; every addition uses the next free code. All new variants have `extension: "exam"`; descriptions explicitly say **"beyond the textbook passages"** where the supplied passages do not teach the extension. The larger map (81 variants, 28 levels, six existing models) is necessary to preserve all established variants while covering these exam forms.
+
+| New variants | Coverage and reason for adding |
+|---|---|
+| A1.3 | Normal stress on an inclined section; requires resolving force and enlarging the section area. |
+| A3.3 | Characteristic numerical metallic modulus, including typical mild-steel Young’s modulus; distinct from calculating modulus. |
+| A4.1–A4.3 | Factors affecting elastic response, composition-dependent impurity effects, and the ordinary temperature trend explained by interatomic potential stiffness. |
+| B5.3 | Symmetric midpoint sag and cord tension; groups the two central-load descriptions. |
+| C3.3 | Plastic shape recovery versus bulk compressibility; avoids the unsupported claim that plasticity alone implies zero bulk modulus. |
+| C5.1–C5.2 | Bridge fatigue and spring-balance calibration after cyclic weakening; distinguishes structural weakening from an instrument scale-factor error. |
+| D1.3 | Definition of shear modulus using matching stress and strain. |
+| D3.3–D3.4 | Definition of compressibility, and the infinite-modulus/zero-compressibility incompressible limit. |
+| D4.3–D4.4 | Definition and sign convention of Poisson ratio, and permissible bounds/excluded values; groups all three bounds descriptions. |
+| D6.1–D6.6 | The four requested elastic-constant identity forms, numerical Poisson ratio from Y/G, and the general Y/G comparison. Equivalent identity-recognition and numerical-ratio descriptions share variants. |
+| D7.1–D7.4 | Polytropic bulk modulus; isothermal/adiabatic formulas and comparison; diatomic ratio; exact finite isothermal volume decrease (including pressure doubling). |
+| D8.1–D8.5 | Couple per unit twist and radius/length scaling; equal-couple twist ratio; surface shear strain; hollow/solid torque strength; junction rotation between rods with fixed remote ends. |
+| E1.3 | Stored elastic energy in a twisted cylindrical wire. |
+| E3.3 | Final heating from a snapped wire’s released elastic energy. |
+| F2.3 | Steel in bridges in assertion–reason form, linked to strain at a specified stress. |
+
+Unattended scope decisions:
+
+- Excluded **work required to stop a rolling solid circular disc**: this tests rolling translational/rotational kinetic energy and belongs to rotational motion. None of the other supplied descriptions was unreadable. The exact 42-description mapping and exclusion are saved in `auto/exam_extension_manifest.json`; no reference IDs were invented.
+- The actual `refs/` contains the earlier five selected NCERT/Exemplar/JEE/NEET sources, but **no PROFILE.md and no owner-PYQ/Aakash question files**. Used the supplied uncovered-kind descriptions as the extension evidence and followed the existing concise single-correct-option exam style, including statements, an assertion–reason item and a negative question. Did not copy source wording or numerical data.
+- Bulk modulus cannot be inferred from permanent shear/shape deformation alone. C3.3 therefore tests the valid distinction rather than assigning zero bulk modulus to every ideal plastic material.
+- Impurities do not have a universal direction of effect on modulus. A4.2 asks for the justified composition-dependent conclusion; A4.3 states the ordinary-metal temperature trend rather than a universal law.
+- Poisson bounds use positive **finite** bulk and shear moduli: −1 < ν < 1/2, with endpoints understood as limiting cases. Negative values are allowed. Accordingly the general stable isotropic comparison is 0 < Y/G < 3; the usual Y > G statement is not universal for materials with sufficiently negative Poisson ratio.
+- Hollow/solid torsional strength requires equal **length** as well as mass and material, and the same limiting shear stress. D8.4 states these conditions. D8.1 defines the requested couple-per-unit-twist explicitly as GJ/L and distinguishes it from the alternative terminology "torsional rigidity" meaning GJ.
+- Junction-twist questions need boundary conditions; D8.5 fixes both remote ends and applies the couple at the junction, so the two restoring couples add. The exact rotation is expressed through its coefficient x in x/π rad.
+- The snapping-wire prompt specifies the **final** state after all stored elastic energy has become heat within the wire. It does not conflate immediate elastic recoil or reversible thermoelastic cooling with eventual internal dissipation.
+- The percentage question asks for the numerical coefficient x in x%, with dimensionless x and the equation x = 100(1 − p₁/p₂). This is a percentage calculation with an exact finite pressure ratio, not the small-change bulk-modulus approximation. A preliminary plan exposed a solver limitation: a dimensionless fractional answer declared in unit `%` is not rescaled to percent in its final output. The factory/solver was left unchanged; the final question and its dimensionless coefficient plan agree directly. Likewise the exact coefficient form in D8.5 avoids unsupported π-valued option syntax.
+
+All numerical keys were calculated by the factory’s wordless solver; the steel recall plan records the standard table value as a material constant. Every new item has a structured worked solution and explanations for each wrong option. Reused `oblique_section`, `vector_diagram`, `torsion_shaft` and `lab_setup`; no new drawing tool or promotion is required. Five new figures were inspected at 360/720 px with the existing figkit harness (local screenshots only; no factory render or export). Evidence is in `auto/exam_extension_figures/`.
+
+Validation and completion:
+
+- `./qf.sh check map physics_mechanical_properties_of_solids`: **0 problems** (81 variants, 28 levels, six models, all 24 subtopics covered).
+- All **15 affected levels** pass their set-1 level checks after the final solution changes; D8 was checked again after the final point-outline correction. The ten new numerical plans all solve to their keys. Per-level results: `auto/exam_extension_level_checks.json`.
+- `./qf.sh figures physics_mechanical_properties_of_solids`: **0 questions wait for a drawing**.
+- `./qf.sh finalize physics_mechanical_properties_of_solids`: **130 items; 0 fail after shuffling** (81 set-1 items and the 49 unchanged set-2 items).
+- Final preservation audit confirms **all 49 earlier variants, all 23 earlier levels, the existing metadata of all six models, all 98 earlier draft items and all 98 earlier finalized question items remain unchanged**. Existing reference mappings are unchanged. Evidence: `auto/exam_extension_preservation.json`.
+- The five new figures pass the unmodified figkit harness at both 360/720 px with **zero errors and zero warnings**. Review: `auto/exam_extension_figures/REVIEW.md`.
+
+No requested writing or validation remains. Independent blind solving is outside this task. No git command, blind pack, factory render or export was run. The percentage-unit conversion and π-option parser limitations encountered above are the factory issues noted for this extension; no factory or solver files were modified.

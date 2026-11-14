@@ -195,6 +195,165 @@
    "problems": [],
    "solved": null,
    "round": "codex"
+  },
+  {
+   "variant": "A1.3",
+   "set": 1,
+   "tag": "A1.3",
+   "item": {
+    "variant": "A1.3",
+    "question": "A rod of perpendicular cross-sectional area 3.0 cm² carries an axial tensile force of 600 N. The normal to an inclined section makes 60° with the rod axis. The normal stress on that section is",
+    "options": [
+     "2.0 × 10⁶ Pa",
+     "1.0 × 10⁶ Pa",
+     "5.0 × 10⁵ Pa",
+     "4.0 × 10⁶ Pa"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "oblique_section",
+     "params": {
+      "F": 600,
+      "A_cm2": 3,
+      "theta": 60,
+      "components": false
+     }
+    },
+    "explanation": [
+     "The inclined area is A/cos θ, while the force component normal to it is F cos θ.",
+     "Thus σn = (F/A) cos²θ; both the force component and the enlarged area matter.",
+     "Therefore the answer is 5.0 × 10⁵ Pa."
+    ],
+    "distractors": {
+     "1": "This is the stress on a section perpendicular to the axis and ignores inclination.",
+     "2": "Resolving the force alone gives only one cosine factor.",
+     "4": "Multiplying by the increased area factor reverses the geometric effect."
+    },
+    "chunk_ids": [
+     "b32a7b22-1e9e-4033-b237-799da286b04c"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A1.3",
+     "subject": "physics",
+     "question": "A rod of perpendicular cross-sectional area 3.0 cm² carries an axial tensile force of 600 N. The normal to an inclined section makes 60° with the rod axis. The normal stress on that section is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "A",
+       "symbol": "A",
+       "value": "3.0",
+       "unit": "cm^2",
+       "role": "given",
+       "quote": "3.0 cm²"
+      },
+      {
+       "id": "F",
+       "symbol": "F",
+       "value": "600",
+       "unit": "N",
+       "role": "given",
+       "quote": "600 N"
+      },
+      {
+       "id": "theta",
+       "symbol": "theta",
+       "value": "60",
+       "unit": "°",
+       "role": "given",
+       "quote": "60°"
+      },
+      {
+       "id": "s",
+       "symbol": "s",
+       "unit": "Pa",
+       "role": "find",
+       "quote": "normal stress on that section"
+      }
+     ],
+     "steps": [
+      {
+       "find": "s",
+       "equation": "s=F*cos(theta)^2/A",
+       "law": "normal stress on oblique section"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "2e6",
+       "unit": "Pa"
+      },
+      {
+       "label": "b",
+       "value": "1e6",
+       "unit": "Pa"
+      },
+      {
+       "label": "c",
+       "value": "5e5",
+       "unit": "Pa"
+      },
+      {
+       "label": "d",
+       "value": "4e6",
+       "unit": "Pa"
+      }
+     ],
+     "answer_for_options": "s"
+    },
+    "solution": {
+     "title": "Normal stress on an inclined section",
+     "ask": "Find the normal stress on the inclined section.",
+     "plan": "Resolve the axial force and account for the projected section area.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "The inclined area is A/cos θ, while the force component normal to it is F cos θ."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Thus σn = (F/A) cos²θ; both the force component and the enlarged area matter."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "Therefore the answer is 5.0 × 10⁵ Pa."
+       ]
+      }
+     ],
+     "mistake": "Including only one cosine factor.",
+     "remember": "Normal stress on a section whose normal is at θ to the load is (F/A) cos²θ."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 500000.0000000002,
+      "unit": "Pa",
+      "tex": "5\\times10^{5}",
+      "part": null,
+      "symbol": "s"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s)",
+      "message": "'normal stress on oblique section' (s=F*cos(theta)^2/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []

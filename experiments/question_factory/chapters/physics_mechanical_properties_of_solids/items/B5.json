@@ -380,6 +380,282 @@
     ]
    },
    "round": "codex"
+  },
+  {
+   "variant": "B5.3",
+   "set": 1,
+   "tag": "B5.3",
+   "item": {
+    "variant": "B5.3",
+    "question": "A light cord is tied between two supports 2.4 m apart at the same height. A 2.0 kg mass attached at its midpoint is in equilibrium 0.50 m below the supports. The tension in either straight half of the cord is (g = 10 m s⁻²)",
+    "options": [
+     "10 N",
+     "24 N",
+     "26 N",
+     "52 N"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": {
+     "fig": "vector_diagram",
+     "params": {
+      "points": [
+       {
+        "id": "A",
+        "at": [
+         0,
+         0
+        ],
+        "label": "A",
+        "pos": "nw",
+        "dot": true
+       },
+       {
+        "id": "B",
+        "at": [
+         2.4,
+         0
+        ],
+        "label": "B",
+        "pos": "ne",
+        "dot": true
+       },
+       {
+        "id": "C",
+        "at": [
+         1.2,
+         -0.5
+        ],
+        "label": "",
+        "dot": true
+       }
+      ],
+      "lines": [
+       {
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         1.2,
+         -0.5
+        ],
+        "dashed": false,
+        "color": "ink"
+       },
+       {
+        "from": [
+         1.2,
+         -0.5
+        ],
+        "to": [
+         2.4,
+         0
+        ],
+        "dashed": false,
+        "color": "ink"
+       },
+       {
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         2.4,
+         0
+        ],
+        "dashed": true
+       },
+       {
+        "from": [
+         1.2,
+         0
+        ],
+        "to": [
+         1.2,
+         -0.5
+        ],
+        "dashed": true
+       }
+      ],
+      "circles": [
+       {
+        "at": [
+         1.2,
+         -0.57
+        ],
+        "r": 0.07
+       }
+      ],
+      "texts": [
+       {
+        "at": [
+         1.2,
+         0.2
+        ],
+        "text": "2.4 m"
+       },
+       {
+        "at": [
+         1.48,
+         -0.2
+        ],
+        "text": "0.50 m"
+       },
+       {
+        "at": [
+         1.2,
+         -0.85
+        ],
+        "text": "2.0 kg"
+       }
+      ],
+      "values": true,
+      "hints": false
+     }
+    },
+    "explanation": [
+     "If each half makes angle α with the horizontal, sin α = h/√[(s/2)² + h²].",
+     "The two vertical tension components support the weight: 2T sin α = mg.",
+     "Therefore the answer is 26 N."
+    ],
+    "distractors": {
+     "1": "This sets each full tension equal to half the weight, ignoring the inclination.",
+     "2": "This uses tan α in place of sin α.",
+     "4": "This assigns the full weight to each half’s vertical component rather than sharing it."
+    },
+    "chunk_ids": [
+     "7c16b990-9b4e-410e-8fa9-b51b3765e850"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B5.3",
+     "subject": "physics",
+     "question": "A light cord is tied between two supports 2.4 m apart at the same height. A 2.0 kg mass attached at its midpoint is in equilibrium 0.50 m below the supports. The tension in either straight half of the cord is (g = 10 m s⁻²)",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "s",
+       "symbol": "s",
+       "value": "2.4",
+       "unit": "m",
+       "role": "given",
+       "quote": "2.4 m"
+      },
+      {
+       "id": "m",
+       "symbol": "m",
+       "value": "2.0",
+       "unit": "kg",
+       "role": "given",
+       "quote": "2.0 kg"
+      },
+      {
+       "id": "h",
+       "symbol": "h",
+       "value": "0.50",
+       "unit": "m",
+       "role": "given",
+       "quote": "0.50 m"
+      },
+      {
+       "id": "g",
+       "symbol": "g",
+       "value": "10",
+       "unit": "m s^-2",
+       "role": "given",
+       "quote": "g = 10 m s⁻²"
+      },
+      {
+       "id": "T",
+       "symbol": "T",
+       "unit": "N",
+       "role": "find",
+       "quote": "tension in either straight half"
+      }
+     ],
+     "steps": [
+      {
+       "find": "T",
+       "equation": "2*T*h/sqrt((s/2)^2+h^2)=m*g",
+       "law": "vertical force equilibrium"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "10",
+       "unit": "N"
+      },
+      {
+       "label": "b",
+       "value": "24",
+       "unit": "N"
+      },
+      {
+       "label": "c",
+       "value": "26",
+       "unit": "N"
+      },
+      {
+       "label": "d",
+       "value": "52",
+       "unit": "N"
+      }
+     ],
+     "answer_for_options": "T"
+    },
+    "solution": {
+     "title": "Midpoint load and sagging-cord tension",
+     "ask": "Find the equilibrium tension in either half of the cord.",
+     "plan": "Use symmetry and balance the two upward tension components against the weight.",
+     "steps": [
+      {
+       "title": "Identify the response",
+       "lines": [
+        "If each half makes angle α with the horizontal, sin α = h/√[(s/2)² + h²]."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The two vertical tension components support the weight: 2T sin α = mg."
+       ]
+      },
+      {
+       "title": "Conclude",
+       "lines": [
+        "Therefore the answer is 26 N."
+       ]
+      }
+     ],
+     "mistake": "Treating tension as vertical when the cord is inclined.",
+     "remember": "For symmetric sag, 2T sin α = mg."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 26.0,
+      "unit": "N",
+      "tex": "26",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
   }
  ],
  "usage": []
