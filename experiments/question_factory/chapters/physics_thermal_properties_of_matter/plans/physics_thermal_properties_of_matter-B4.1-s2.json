@@ -1,0 +1,104 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-B4.1-s2",
+ "subject": "physics",
+ "question": "An insulated vessel contains 90 g ice at 0 °C and 120 g water at 40 °C. Take c_water = 4.2 J g⁻¹ K⁻¹ and L = 336 J g⁻¹. The mass of ice left at equilibrium is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "ice",
+   "symbol": "ice",
+   "value": "90",
+   "unit": "g",
+   "quote": "90 g",
+   "role": "given"
+  },
+  {
+   "id": "water",
+   "symbol": "water",
+   "value": "120",
+   "unit": "g",
+   "quote": "120 g",
+   "role": "given"
+  },
+  {
+   "id": "zero",
+   "symbol": "zero",
+   "value": "0",
+   "unit": "°C",
+   "quote": "0 °C",
+   "role": "given"
+  },
+  {
+   "id": "hot",
+   "symbol": "hot",
+   "value": "40",
+   "unit": "°C",
+   "quote": "40 °C",
+   "role": "given"
+  },
+  {
+   "id": "cw",
+   "symbol": "cw",
+   "value": "4.2",
+   "unit": "J g^-1 K^-1",
+   "quote": "4.2 J g⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "latent",
+   "symbol": "latent",
+   "value": "336",
+   "unit": "J g^-1",
+   "quote": "336 J g⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "melt",
+   "symbol": "melt",
+   "unit": "g",
+   "role": "intermediate"
+  },
+  {
+   "id": "left",
+   "symbol": "left",
+   "unit": "g",
+   "role": "find",
+   "quote": "An insulated vessel contains 90 g ice at 0 °C and 120 g water at 40 °C. Take c_water = 4.2 J g⁻¹ K⁻¹ and L = 336 J g⁻¹. The mass of ice left at equilibrium is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "melt",
+   "equation": "melt=water*cw*(hot-zero)/latent"
+  },
+  {
+   "find": "left",
+   "equation": "left=ice-melt"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "50",
+   "unit": "g"
+  },
+  {
+   "label": "b",
+   "value": "90",
+   "unit": "g"
+  },
+  {
+   "label": "c",
+   "value": "60",
+   "unit": "g"
+  },
+  {
+   "label": "d",
+   "value": "30",
+   "unit": "g"
+  }
+ ],
+ "answer_for_options": "left"
+}

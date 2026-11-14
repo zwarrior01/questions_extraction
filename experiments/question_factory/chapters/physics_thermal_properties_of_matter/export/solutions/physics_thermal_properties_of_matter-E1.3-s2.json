@@ -1,0 +1,146 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Peak comparison",
+  "chip": "Physics · Thermal Properties of Matter · Blackbody Radiation",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Blackbody Radiation"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Blackbody spectra P and Q are shown on the same scale. If E denotes total emission per unit area, which relation is correct?"
+  ],
+  "options": [
+   {
+    "text": "T_P < T_Q; E_P < E_Q"
+   },
+   {
+    "text": "T_P > T_Q; E_P < E_Q",
+    "why_wrong": "This reverses the temperature ordering and contradicts the spectral areas."
+   },
+   {
+    "text": "T_P < T_Q; E_P > E_Q",
+    "why_wrong": "The hotter black body has a greater total emission per unit area."
+   },
+   {
+    "text": "T_P > T_Q; E_P > E_Q",
+    "why_wrong": "The shorter-wavelength peak belongs to the hotter body Q."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "λ / μm",
+     "min": 0,
+     "max": 3,
+     "ticks": 0.5
+    },
+    "y": {
+     "label": "Spectral emission / arb. units",
+     "min": 0,
+     "max": 12,
+     "ticks": 2
+    },
+    "items": [
+     {
+      "id": "P",
+      "type": "curve",
+      "fn": "100/(x^5*(exp(4.5/x)-1))",
+      "from": 0.1,
+      "to": 3,
+      "color": "ink"
+     },
+     {
+      "id": "labelP",
+      "type": "text",
+      "at": [
+       1.056,
+       1.8489538051567989
+      ],
+      "text": "P"
+     },
+     {
+      "id": "Q",
+      "type": "curve",
+      "fn": "100/(x^5*(exp(3/x)-1))",
+      "from": 0.1,
+      "to": 3,
+      "color": "a"
+     },
+     {
+      "id": "labelQ",
+      "type": "text",
+      "at": [
+       0.754,
+       9.424867957909445
+      ],
+      "text": "Q"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Compare the temperatures and total emissions.",
+ "steps": [
+  {
+   "title": "Set up",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The spectrum Q peaks at a shorter wavelength than P."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Wien’s law therefore gives T_Q > T_P."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Total emission per unit area follows σT⁴, so T_P < T_Q and E_P < E_Q."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The spectrum Q peaks at a shorter wavelength than P.",
+ "mistake": "The hotter black body has a greater total emission per unit area.",
+ "remember": "Use peak position for temperature and the full spectral area for total emission.",
+ "source": {
+  "factory_id": "physics_thermal_properties_of_matter-E1.3-s2",
+  "variant": "E1.3",
+  "role": "practice"
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Series-parallel rearrangement",
+  "chip": "Physics · Thermal Properties of Matter · Conduction",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Conduction"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "In the figure, each rod has thermal resistance R. The solid paths AB and ACB carry total heat at rate H between fixed-temperature ends A and B. Two more rods AD and DB are added. The new total rate is"
+  ],
+  "options": [
+   {
+    "text": "3H/4",
+    "why_wrong": "This reverses the conductance ratio."
+   },
+   {
+    "text": "3H/2",
+    "why_wrong": "This counts only two initial rods rather than the full parallel network."
+   },
+   {
+    "text": "4H/3"
+   },
+   {
+    "text": "2H",
+    "why_wrong": "The added branch has two rods in series and does not double the initial conductance."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "points": [
+     {
+      "id": "A",
+      "at": [
+       -2,
+       0
+      ],
+      "label": "A",
+      "pos": "w",
+      "dot": true
+     },
+     {
+      "id": "B",
+      "at": [
+       2,
+       0
+      ],
+      "label": "B",
+      "pos": "e",
+      "dot": true
+     },
+     {
+      "id": "C",
+      "at": [
+       0,
+       2
+      ],
+      "label": "C",
+      "pos": "n",
+      "dot": true
+     },
+     {
+      "id": "D",
+      "at": [
+       0,
+       -2
+      ],
+      "label": "D",
+      "pos": "s",
+      "dot": true
+     }
+    ],
+    "values": false,
+    "lines": [
+     {
+      "from": "A",
+      "to": "B",
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": "A",
+      "to": "C",
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": "C",
+      "to": "B",
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": "A",
+      "to": "D",
+      "dashed": true,
+      "color": "ink"
+     },
+     {
+      "from": "D",
+      "to": "B",
+      "dashed": true,
+      "color": "ink"
+     }
+    ],
+    "texts": []
+   }
+  }
+ },
+ "ask": "Find the total rate after adding the branch.",
+ "steps": [
+  {
+   "title": "Set up",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Initially R is parallel to 2R, so the total conductance is 3/(2R)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The added two-rod branch contributes conductance 1/(2R)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The new-to-old conductance ratio is [2/R]/[3/(2R)] = 4/3; the new rate is 4H/3."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Initially R is parallel to 2R, so the total conductance is 3/(2R).",
+ "mistake": "This reverses the conductance ratio.",
+ "remember": "Adding a path adds conductance while the end temperatures stay fixed.",
+ "source": {
+  "factory_id": "physics_thermal_properties_of_matter-C3.3-s2",
+  "variant": "C3.3",
+  "role": "challenge"
+ }
+}

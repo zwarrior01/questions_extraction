@@ -1,0 +1,120 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_thermal_properties_of_matter-B2.2-s2",
+ "subject": "physics",
+ "question": "A 15 g bullet at 100 °C slows from 400 to 200 m s⁻¹ inside wood. Half the lost kinetic energy heats it. Given c = 125 J kg⁻¹ K⁻¹, melting point 300 °C and L = 25000 J kg⁻¹, the melted mass is",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "mass",
+   "symbol": "mass",
+   "value": "15",
+   "unit": "g",
+   "quote": "15 g",
+   "role": "given"
+  },
+  {
+   "id": "initial",
+   "symbol": "initial",
+   "value": "100",
+   "unit": "°C",
+   "quote": "100 °C",
+   "role": "given"
+  },
+  {
+   "id": "u",
+   "symbol": "u",
+   "value": "400",
+   "unit": "m s^-1",
+   "quote": "400",
+   "role": "given"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "value": "200",
+   "unit": "m s^-1",
+   "quote": "200 m s⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "fraction",
+   "symbol": "fraction",
+   "value": "1/2",
+   "unit": "",
+   "quote": "Half",
+   "role": "given"
+  },
+  {
+   "id": "cp",
+   "symbol": "cp",
+   "value": "125",
+   "unit": "J kg^-1 K^-1",
+   "quote": "125 J kg⁻¹ K⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "meltpoint",
+   "symbol": "meltpoint",
+   "value": "300",
+   "unit": "°C",
+   "quote": "300 °C",
+   "role": "given"
+  },
+  {
+   "id": "latent",
+   "symbol": "latent",
+   "value": "25000",
+   "unit": "J kg^-1",
+   "quote": "25000 J kg⁻¹",
+   "role": "given"
+  },
+  {
+   "id": "heat",
+   "symbol": "heat",
+   "unit": "J",
+   "role": "intermediate"
+  },
+  {
+   "id": "melt",
+   "symbol": "melt",
+   "unit": "g",
+   "role": "find",
+   "quote": "A 15 g bullet at 100 °C slows from 400 to 200 m s⁻¹ inside wood. Half the lost kinetic energy heats it. Given c = 125 J kg⁻¹ K⁻¹, melting point 300 °C and L = 25000 J kg⁻¹, the melted mass is"
+  }
+ ],
+ "steps": [
+  {
+   "find": "heat",
+   "equation": "heat=fraction*mass*(u^2-v^2)/2"
+  },
+  {
+   "find": "melt",
+   "equation": "heat=mass*cp*(meltpoint-initial)+melt*latent"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "9",
+   "unit": "g"
+  },
+  {
+   "label": "b",
+   "value": "15",
+   "unit": "g"
+  },
+  {
+   "label": "c",
+   "value": "18",
+   "unit": "g"
+  },
+  {
+   "label": "d",
+   "value": "3",
+   "unit": "g"
+  }
+ ],
+ "answer_for_options": "melt"
+}
