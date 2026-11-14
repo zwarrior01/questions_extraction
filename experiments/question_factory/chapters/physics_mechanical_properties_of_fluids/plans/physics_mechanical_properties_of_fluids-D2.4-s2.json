@@ -1,0 +1,98 @@
+{
+ "schema": "wsp-1",
+ "id": "physics_mechanical_properties_of_fluids-D2.4-s2",
+ "subject": "physics",
+ "question": "A sphere of radius 0.15 mm sinks at terminal speed through oil of viscosity 0.020 Pa s. Its density exceeds the oil density by 4000 kg m⁻³. In 30 s it falls through (g = 10 m s⁻²)",
+ "unit_mode": "si",
+ "quantities": [
+  {
+   "id": "r",
+   "symbol": "r",
+   "value": "0.15",
+   "unit": "mm",
+   "role": "given",
+   "quote": "0.15 mm"
+  },
+  {
+   "id": "eta",
+   "symbol": "eta",
+   "value": "0.020",
+   "unit": "Pa s",
+   "role": "given",
+   "quote": "0.020 Pa s"
+  },
+  {
+   "id": "dr",
+   "symbol": "dr",
+   "value": "4000",
+   "unit": "kg m^-3",
+   "role": "given",
+   "quote": "4000 kg m⁻³"
+  },
+  {
+   "id": "t",
+   "symbol": "t",
+   "value": "30",
+   "unit": "s",
+   "role": "given",
+   "quote": "30 s"
+  },
+  {
+   "id": "g",
+   "symbol": "g",
+   "value": "10",
+   "unit": "m s^-2",
+   "role": "given",
+   "quote": "g = 10 m s⁻²"
+  },
+  {
+   "id": "v",
+   "symbol": "v",
+   "unit": "m s^-1",
+   "role": "intermediate"
+  },
+  {
+   "id": "h",
+   "symbol": "h",
+   "unit": "cm",
+   "role": "find",
+   "quote": "it falls through"
+  }
+ ],
+ "steps": [
+  {
+   "find": "v",
+   "equation": "v=2*r^2*dr*g/(9*eta)",
+   "law": "Stokes law"
+  },
+  {
+   "find": "h",
+   "equation": "h=v*t",
+   "law": "uniform motion"
+  }
+ ],
+ "figure": null,
+ "options": [
+  {
+   "label": "a",
+   "value": "15",
+   "unit": "cm"
+  },
+  {
+   "label": "b",
+   "value": "120",
+   "unit": "cm"
+  },
+  {
+   "label": "c",
+   "value": "30",
+   "unit": "cm"
+  },
+  {
+   "label": "d",
+   "value": "60",
+   "unit": "cm"
+  }
+ ],
+ "answer_for_options": "h"
+}

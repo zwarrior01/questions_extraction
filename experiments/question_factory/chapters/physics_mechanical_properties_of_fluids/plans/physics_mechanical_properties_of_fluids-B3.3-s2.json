@@ -2,76 +2,60 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-B3.3-s2",
  "subject": "physics",
- "question": "A flow experiment records the straight-line graph shown for static pressure P against squared speed v² along one horizontal streamline of an ideal incompressible liquid. The marked readings are (10 m² s⁻², 72 kPa) and (50 m² s⁻², 48 kPa). What density is inferred from this graph?",
+ "question": "The graph shows scaled gauge pressure P/P₀ against v²/u² for horizontal ideal flow. With P₀ = 45 kPa and u² = 100 m² s⁻², the liquid density is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "x1",
-   "symbol": "x1",
-   "role": "given",
-   "value": "10",
-   "unit": "m^2 s^-2",
-   "quote": "10 m² s⁻²"
-  },
-  {
-   "id": "p1",
-   "symbol": "p1",
-   "role": "given",
-   "value": "72",
+   "id": "p0",
+   "symbol": "p_0",
+   "value": "45",
    "unit": "kPa",
-   "quote": "72 kPa"
+   "role": "given",
+   "quote": "P₀ = 45 kPa"
   },
   {
-   "id": "x2",
-   "symbol": "x2",
-   "role": "given",
-   "value": "50",
+   "id": "u2",
+   "symbol": "u^2",
+   "value": "100",
    "unit": "m^2 s^-2",
-   "quote": "50 m² s⁻²"
-  },
-  {
-   "id": "p2",
-   "symbol": "p2",
    "role": "given",
-   "value": "48",
-   "unit": "kPa",
-   "quote": "48 kPa"
+   "quote": "u² = 100 m² s⁻²"
   },
   {
    "id": "rho",
    "symbol": "rho",
-   "role": "find",
    "unit": "kg m^-3",
-   "quote": "What density"
+   "role": "find",
+   "quote": "the liquid density"
   }
  ],
  "steps": [
   {
    "find": "rho",
-   "equation": "p1-p2=rho*(x2-x1)/2",
-   "law": "Bernoulli"
+   "equation": "rho=2*p0/u2",
+   "law": "Bernoulli slope"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "14400",
+   "value": "1800",
    "unit": "kg m^-3"
   },
   {
    "label": "b",
-   "value": "960",
+   "value": "450",
    "unit": "kg m^-3"
   },
   {
    "label": "c",
-   "value": "12300",
+   "value": "225",
    "unit": "kg m^-3"
   },
   {
    "label": "d",
-   "value": "1200",
+   "value": "900",
    "unit": "kg m^-3"
   }
  ],

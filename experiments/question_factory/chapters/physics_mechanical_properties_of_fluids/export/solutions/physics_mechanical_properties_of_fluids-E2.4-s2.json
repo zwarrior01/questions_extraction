@@ -1,0 +1,181 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Partly immersed drop supported by tension",
+  "chip": "Physics · Mechanical Properties of Fluids · Surface Energy and Surface Tension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Surface Energy and Surface Tension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A spherical drop of radius 1 mm is half immersed in a liquid of density 800 kg m⁻³. Surface tension 0.020 N m⁻¹ acts upward along its equator. Its density is (g = 10 m s⁻²)"
+  ],
+  "options": [
+   {
+    "text": "3000 kg m⁻³",
+    "why_wrong": "This ignores buoyancy."
+   },
+   {
+    "text": "6400 kg m⁻³",
+    "why_wrong": "This counts two surface-tension interfaces at the contact circle."
+   },
+   {
+    "text": "3800 kg m⁻³",
+    "why_wrong": "This treats the full drop as submerged."
+   },
+   {
+    "text": "3400 kg m⁻³"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "values": false,
+    "hints": false,
+    "circles": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "r": 1
+     }
+    ],
+    "lines": [
+     {
+      "from": [
+       -2.8,
+       0
+      ],
+      "to": [
+       -1,
+       0
+      ],
+      "dashed": false,
+      "color": "v"
+     },
+     {
+      "from": [
+       1,
+       0
+      ],
+      "to": [
+       2.8,
+       0
+      ],
+      "dashed": false,
+      "color": "v"
+     }
+    ],
+    "vectors": [
+     {
+      "from": [
+       -1,
+       0
+      ],
+      "to": [
+       -1,
+       1.1
+      ],
+      "label": "Tension",
+      "color": "a"
+     },
+     {
+      "from": [
+       1,
+       0
+      ],
+      "to": [
+       1,
+       1.1
+      ],
+      "label": "Tension",
+      "color": "a"
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0,
+       -1.55
+      ],
+      "text": "Liquid",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       0,
+       1.8
+      ],
+      "text": "Drop: r = 1 mm",
+      "anchor": "middle",
+      "size": 17
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine its density.",
+ "steps": [
+  {
+   "title": "Physical principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Balance weight against half-volume buoyancy and tension along the equator."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "(4πr³/3)ρdropg = (2πr³/3)ρliquidg + 2πrS, hence ρdrop = ρliquid/2 + 3S/(2r²g)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "3400 kg m⁻³"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Balance weight against half-volume buoyancy and tension along the equator.",
+ "mistake": "This ignores buoyancy.",
+ "remember": "Surface support and buoyancy must be included together.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_fluids-E2.4-s2",
+  "variant": "E2.4",
+  "role": "practice"
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFAC_Q001",
+ "meta": {
+  "title": "Rotating U-tube level difference",
+  "chip": "Physics · Mechanical Properties of Fluids · Variation of Pressure with Depth",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Variation of Pressure with Depth"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A rotating U-tube has its vertical limbs 10 cm and 30 cm from the axis. At angular speed 5 rad s⁻¹, the liquid-level difference is (g = 10 m s⁻²)"
+  ],
+  "options": [
+   {
+    "text": "20 cm",
+    "why_wrong": "This omits the factor one half from the radial integration."
+   },
+   {
+    "text": "5 cm",
+    "why_wrong": "This uses the square of the limb separation instead of the difference of squared radii."
+   },
+   {
+    "text": "11.3 cm",
+    "why_wrong": "This treats the inner limb as if it lay on the rotation axis."
+   },
+   {
+    "text": "10 cm"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "values": false,
+    "hints": false,
+    "curves": [
+     {
+      "points": [
+       [
+        0.8,
+        3
+       ],
+       [
+        0.8,
+        0
+       ],
+       [
+        3.2,
+        0
+       ],
+       [
+        3.2,
+        3
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     },
+     {
+      "points": [
+       [
+        1.2,
+        3
+       ],
+       [
+        1.2,
+        0.4
+       ],
+       [
+        2.8,
+        0.4
+       ],
+       [
+        2.8,
+        3
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     }
+    ],
+    "lines": [
+     {
+      "from": [
+       0,
+       -0.3
+      ],
+      "to": [
+       0,
+       5.2
+      ],
+      "dashed": true,
+      "color": "ink"
+     },
+     {
+      "from": [
+       0,
+       3.7
+      ],
+      "to": [
+       1,
+       3.7
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       0,
+       4.5
+      ],
+      "to": [
+       3,
+       4.5
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       1,
+       3.3
+      ],
+      "to": [
+       1,
+       4
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       3,
+       3.3
+      ],
+      "to": [
+       3,
+       4.8
+      ],
+      "dashed": false,
+      "color": "ink"
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.5,
+       4.05
+      ],
+      "text": "10 cm",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       1.5,
+       4.9
+      ],
+      "text": "30 cm",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       2,
+       0.8
+      ],
+      "text": "Liquid",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       -0.4,
+       1.5
+      ],
+      "text": "Axis",
+      "anchor": "end",
+      "size": 17
+     },
+     {
+      "at": [
+       3.9,
+       2
+      ],
+      "text": "ω = 5 rad s⁻¹",
+      "anchor": "middle",
+      "size": 17
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the liquid-level difference.",
+ "steps": [
+  {
+   "title": "Physical principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Integrate the radial pressure gradient ρ ω²r between the two limbs."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Equating that pressure difference to ρgΔh gives Δh = ω²(r₂² − r₁²)/(2g)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "10 cm"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Integrate the radial pressure gradient ρ ω²r between the two limbs.",
+ "mistake": "This uses the square of the limb separation instead of the difference of squared radii.",
+ "remember": "Use radii measured from the rotation axis, not just the distance between limbs.",
+ "source": {
+  "factory_id": "physics_mechanical_properties_of_fluids-A9.3-s2",
+  "variant": "A9.3",
+  "role": "practice"
+ }
+}

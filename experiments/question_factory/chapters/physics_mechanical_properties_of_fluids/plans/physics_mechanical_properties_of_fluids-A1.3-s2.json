@@ -2,24 +2,16 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_fluids-A1.3-s2",
  "subject": "physics",
- "question": "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)",
+ "question": "A 540 N load is shared equally by three circular pistons, each of area 6 cm², pressing on oil. The additional pressure exerted on the oil is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "R",
-   "symbol": "R",
-   "value": "20",
-   "unit": "cm",
+   "id": "F",
+   "symbol": "F",
+   "value": "540",
+   "unit": "N",
    "role": "given",
-   "quote": "20 cm"
-  },
-  {
-   "id": "t",
-   "symbol": "t",
-   "value": "3.0",
-   "unit": "cm",
-   "role": "given",
-   "quote": "3.0 cm"
+   "quote": "540 N"
   },
   {
    "id": "n",
@@ -27,66 +19,28 @@
    "value": "3",
    "unit": "",
    "role": "given",
-   "quote": "three light legs"
-  },
-  {
-   "id": "r",
-   "symbol": "r",
-   "value": "1.0",
-   "unit": "cm",
-   "role": "given",
-   "quote": "1.0 cm"
-  },
-  {
-   "id": "rho",
-   "symbol": "rho",
-   "value": "600",
-   "unit": "kg m^-3",
-   "role": "given",
-   "quote": "600 kg m⁻³"
-  },
-  {
-   "id": "g",
-   "symbol": "g",
-   "value": "10",
-   "unit": "m s^-2",
-   "role": "given",
-   "quote": "g = 10 m s⁻²"
-  },
-  {
-   "id": "W",
-   "symbol": "W",
-   "unit": "N",
-   "role": "intermediate"
+   "quote": "three circular pistons"
   },
   {
    "id": "A",
    "symbol": "A",
-   "unit": "m^2",
-   "role": "intermediate"
+   "value": "6",
+   "unit": "cm^2",
+   "role": "given",
+   "quote": "6 cm²"
   },
   {
    "id": "p",
    "symbol": "p",
    "unit": "Pa",
    "role": "find",
-   "quote": "average pressure"
+   "quote": "the additional pressure"
   }
  ],
  "steps": [
   {
-   "find": "W",
-   "equation": "W=rho*pi*R^2*t*g",
-   "law": "weight"
-  },
-  {
-   "find": "A",
-   "equation": "A=n*pi*r^2",
-   "law": "area of circle"
-  },
-  {
    "find": "p",
-   "equation": "p=W/A",
+   "equation": "p=F/(n*A)",
    "law": "pressure"
   }
  ],
@@ -94,22 +48,22 @@
  "options": [
   {
    "label": "a",
-   "value": "24000",
+   "value": "3e3",
    "unit": "Pa"
   },
   {
    "label": "b",
-   "value": "72000",
+   "value": "3e5",
    "unit": "Pa"
   },
   {
    "label": "c",
-   "value": "18000",
+   "value": "1e5",
    "unit": "Pa"
   },
   {
    "label": "d",
-   "value": "1200",
+   "value": "9e5",
    "unit": "Pa"
   }
  ],

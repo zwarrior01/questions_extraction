@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Pressure beneath a circular seat",
+  "title": "Pressure and area",
   "chip": "Physics · Mechanical Properties of Fluids · Fluid Pressure and Density",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,63 +12,63 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A uniform circular wooden seat of radius 20 cm and thickness 3.0 cm is supported on three light legs with circular ends of radius 1.0 cm. Find the average pressure on the floor. (Density of wood = 600 kg m⁻³; g = 10 m s⁻².)"
+   "A 540 N load is shared equally by three circular pistons, each of area 6 cm², pressing on oil. The additional pressure exerted on the oil is"
   ],
   "options": [
    {
-    "text": "24000 Pa"
+    "text": "3.0 × 10³ Pa",
+    "why_wrong": "This treats square centimetres as if their conversion were linear."
    },
    {
-    "text": "72000 Pa",
-    "why_wrong": "This uses the area of only one leg."
+    "text": "3.0 × 10⁵ Pa"
    },
    {
-    "text": "18000 Pa",
-    "why_wrong": "This distributes the load over four leg ends instead of three."
+    "text": "1.0 × 10⁵ Pa",
+    "why_wrong": "This divides by the number of pistons twice."
    },
    {
-    "text": "1200 Pa",
-    "why_wrong": "This uses a linear radius ratio instead of the area ratio."
+    "text": "9.0 × 10⁵ Pa",
+    "why_wrong": "This assigns the full load to a single piston."
    }
   ],
-  "answer": 1
+  "answer": 2
  },
- "ask": "Find the pressure over the three leg ends.",
+ "ask": "Determine the additional pressure.",
  "steps": [
   {
-   "title": "Calculate the load",
+   "title": "Physical principle",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "W = ρπR²tg; the light legs add negligible weight."
+       "Divide the total normal load by the sum of the three piston areas."
       ]
      }
     }
    ]
   },
   {
-   "title": "Use the contact area",
+   "title": "Apply the principle",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "p = W/(3πr²) = (ρtg/3)(R/r)²."
+       "The oil pressure increment is Δp = F/(3A)."
       ]
      }
     }
    ]
   },
   {
-   "title": "Evaluate",
+   "title": "Result",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Using R/r = 20 gives p = 24000 Pa."
+       "3.0 × 10⁵ Pa"
       ]
      }
     }
@@ -76,15 +76,15 @@
   }
  ],
  "answer": {
-  "option": 1
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Find the seat’s weight and divide by the total area of the leg ends.",
- "mistake": "This uses the area of only one leg.",
- "remember": "Circular contact areas depend on the square of the radius.",
+ "plan": "Divide the total normal load by the sum of the three piston areas.",
+ "mistake": "This assigns the full load to a single piston.",
+ "remember": "Add all loaded areas before calculating the pressure.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-A1.3-s2",
   "variant": "A1.3",

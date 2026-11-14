@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Finite enclosed gas feedback",
+  "title": "Capillary rise with a sealed gas pocket",
   "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,65 +12,199 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "An airtight ink vessel feeds a vertical capillary whose upper end is open to air at 96 kPa absolute. Initially a temporary stop keeps the capillary meniscus level with the vessel surface, and the vessel’s gas pocket occupies 0.80 cm³ at that same pressure. Remove the stop. Ink entering the tube expands the trapped gas by πr²h when the rise is h; vessel-level motion and meniscus volume are negligible. The expansion is isothermal. Tube radius is 0.30 mm, ink density is 800 kg m⁻³, surface tension is 0.024 N m⁻¹ and liquid-side contact angle is 30°. Take g = 9.8 m s⁻² and a sufficiently long tube. What positive equilibrium rise h results?"
+   "A wide sealed water reservoir feeds an open capillary. Before the isothermal rise, its gas occupies 0.025π cm³ at atmospheric pressure 101 kPa. The equilibrium rise is (r = 0.050 mm, S = 0.050 N m⁻¹, θ = 0°, g = 10 m s⁻²)"
   ],
   "options": [
    {
-    "text": "0.00884 m",
-    "why_wrong": "Counting half of the capillary pressure while ignoring gas expansion does not satisfy either pressure or volume balance."
+    "text": "0.10 m"
    },
    {
-    "text": "0.00408 m",
-    "why_wrong": "Assigning the whole capillary pressure to gas expansion ignores the raised column’s weight."
+    "text": "0.20 m",
+    "why_wrong": "This treats the reservoir gas pressure as unchanged, omitting its expansion."
    },
    {
-    "text": "0.00332 m"
+    "text": "0.05 m",
+    "why_wrong": "This uses S/r instead of 2S/r for the capillary pressure."
    },
    {
-    "text": "0.0177 m",
-    "why_wrong": "Treating the sealed pocket as a vented atmosphere removes the pressure feedback."
+    "text": "0.025 m",
+    "why_wrong": "This uses S/(2r) instead of 2S/r for the capillary pressure."
    }
   ],
-  "answer": 3
+  "answer": 1,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "values": false,
+    "hints": false,
+    "curves": [
+     {
+      "points": [
+       [
+        -3,
+        3
+       ],
+       [
+        -3,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     },
+     {
+      "points": [
+       [
+        -0.25,
+        1
+       ],
+       [
+        -0.25,
+        4.5
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     },
+     {
+      "points": [
+       [
+        0.25,
+        1
+       ],
+       [
+        0.25,
+        4.5
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     }
+    ],
+    "lines": [
+     {
+      "from": [
+       -3,
+       3
+      ],
+      "to": [
+       -0.25,
+       3
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       0.25,
+       3
+      ],
+      "to": [
+       3,
+       3
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       -3,
+       1.6
+      ],
+      "to": [
+       3,
+       1.6
+      ],
+      "dashed": false,
+      "color": "v"
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       -1.65,
+       2.5
+      ],
+      "text": "Gas: p₀, V₀",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       1.9,
+       4.1
+      ],
+      "text": "Air: p₀",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       1.75,
+       0.7
+      ],
+      "text": "Water",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       0,
+       -0.7
+      ],
+      "text": "Initial state",
+      "anchor": "middle",
+      "size": 17
+     }
+    ]
+   }
+  }
  },
- "ask": "Find the rise including expansion of the finite sealed gas pocket.",
+ "ask": "Determine the equilibrium capillary rise.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Pressure balance",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Couple Boyle’s law for the expanding sealed pocket to the hydrostatic and meniscus pressure balance."
+       "Let the final gas pressure be pg. The capillary pressure is 2S cos θ/r = 2000 Pa.",
+       "Hydrostatic balance gives pg = 101000 − 2000 + 10000h, while Boyle’s law gives pg(V₀ + πr²h) = 101000V₀."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Gas conservation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "If the chamber gas pressure is pg, equilibrium gives pg = pa − 2T cos θ/r + ρgh.",
-       "Its final volume is V0 + πr²h, so pg(V0 + πr²h) = paV0.",
-       "Substitute pg and solve the coupled equation for its positive physical root."
+       "Here V₀/(πr²) = 10 m; eliminating pg gives h² + 19.9h − 2 = (h − 0.10)(h + 20) = 0."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Physical root",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "0.00332 m"
+       "The positive root is 0.10 m."
       ]
      }
     }
@@ -78,15 +212,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Couple Boyle’s law for the expanding sealed pocket to the hydrostatic and meniscus pressure balance.",
- "mistake": "Assigning the whole capillary pressure to gas expansion ignores the raised column’s weight.",
- "remember": "Couple Boyle’s law for the expanding sealed pocket to the hydrostatic and meniscus pressure balance.",
+ "plan": "Combine Boyle’s law for the gas with the hydrostatic and capillary pressure balance.",
+ "mistake": "This treats the reservoir gas pressure as unchanged, omitting its expansion.",
+ "remember": "The finite gas pocket expands, lowering reservoir pressure and reducing capillary rise.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-F3.3-s2",
   "variant": "F3.3",

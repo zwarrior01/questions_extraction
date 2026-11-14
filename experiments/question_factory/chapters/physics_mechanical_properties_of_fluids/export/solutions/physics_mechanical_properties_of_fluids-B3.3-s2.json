@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Pressure-speed plot",
+  "title": "Density from a scaled pressure graph",
   "chip": "Physics · Mechanical Properties of Fluids · Bernoulli’s Equation and Energy Conservation",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Fluids",
@@ -12,23 +12,23 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A flow experiment records the straight-line graph shown for static pressure P against squared speed v² along one horizontal streamline of an ideal incompressible liquid. The marked readings are (10 m² s⁻², 72 kPa) and (50 m² s⁻², 48 kPa). What density is inferred from this graph?"
+   "The graph shows scaled gauge pressure P/P₀ against v²/u² for horizontal ideal flow. With P₀ = 45 kPa and u² = 100 m² s⁻², the liquid density is"
   ],
   "options": [
    {
-    "text": "14400 kg m⁻³",
-    "why_wrong": "The line need not pass through the origin, so P/v² does not give its slope."
+    "text": "1800 kg m⁻³",
+    "why_wrong": "This uses four times the slope magnitude instead of twice."
    },
    {
-    "text": "960 kg m⁻³",
-    "why_wrong": "Using the second horizontal coordinate instead of its change ignores the first reading."
+    "text": "450 kg m⁻³",
+    "why_wrong": "This omits the factor two relating density to the pressure-versus-squared-speed slope."
    },
    {
-    "text": "12300 kg m⁻³",
-    "why_wrong": "The horizontal variable is squared speed; using a speed difference misreads the graph."
+    "text": "225 kg m⁻³",
+    "why_wrong": "This takes half the slope magnitude instead of twice."
    },
    {
-    "text": "1200 kg m⁻³"
+    "text": "900 kg m⁻³"
    }
   ],
   "answer": 4,
@@ -36,91 +36,72 @@
    "fig": "graph",
    "params": {
     "x": {
-     "label": "v² (m² s⁻²)",
+     "label": "v²/u²",
      "min": 0,
-     "max": 60,
-     "ticks": 10
+     "max": 1.2,
+     "ticks": 0.2
     },
     "y": {
-     "label": "P (kPa)",
+     "label": "P/P₀",
      "min": 0,
-     "max": 90,
-     "ticks": 10
+     "max": 1.2,
+     "ticks": 0.2
     },
     "grid": true,
     "items": [
      {
-      "id": "trend",
+      "id": "pressure",
       "type": "line",
       "from": [
        0,
-       78
+       1
       ],
       "to": [
-       60,
-       42
+       1,
+       0
       ],
       "color": "ink"
-     },
-     {
-      "id": "a",
-      "type": "point",
-      "at": [
-       10,
-       72
-      ],
-      "label": "A"
-     },
-     {
-      "id": "b",
-      "type": "point",
-      "at": [
-       50,
-       48
-      ],
-      "label": "B"
      }
     ]
    }
   }
  },
- "ask": "Infer liquid density from the plotted gradient.",
+ "ask": "Determine the liquid density.",
  "steps": [
   {
-   "title": "Choose the principle",
+   "title": "Read the graph",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient."
+       "The graph has slope −1 in scaled coordinates, so dP/d(v²) = −P₀/u²."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the model",
+   "title": "Apply Bernoulli",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "For horizontal flow, P = constant − ρv²/2.",
-       "The gradient is ΔP/Δ(v²) = −ρ/2; use the difference of the two plotted readings."
+       "Bernoulli gives dP/d(v²) = −ρ/2, hence ρ = 2P₀/u²."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Density",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "1200 kg m⁻³"
+       "900 kg m⁻³"
       ]
      }
     }
@@ -134,9 +115,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient.",
- "mistake": "The line need not pass through the origin, so P/v² does not give its slope.",
- "remember": "Obtain density from twice the magnitude of the pressure-versus-squared-speed gradient.",
+ "plan": "Read the dimensionless slope, restore its pressure and speed scales, and use Bernoulli’s equation.",
+ "mistake": "This omits the factor two relating density to the pressure-versus-squared-speed slope.",
+ "remember": "A graph with scaled axes needs its physical scale factors before the slope can give density.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_fluids-B3.3-s2",
   "variant": "B3.3",
