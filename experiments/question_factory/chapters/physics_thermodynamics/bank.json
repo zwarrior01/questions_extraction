@@ -4457,59 +4457,59 @@
   ],
   "item": {
    "variant": "D1.3",
-   "question": "Match the ideal-gas processes P, Q, R, S to their defining conditions.\nP: isothermal; Q: adiabatic; R: isochoric; S: isobaric.\n1: δQ=0; 2: dV=0; 3: dP=0; 4: dT=0.",
+   "question": "Match List-I with List-II for a monatomic ideal gas. Here Q is heat supplied, W is work done by the gas and ΔU is the change in internal energy.\n\nList-I (Process)\n(A) Isothermal expansion\n(B) Adiabatic expansion\n(C) Isochoric heating\n(D) Isobaric heating\n\nList-II (Relation)\n(I) Q = ΔU\n(II) Q = (5/2)W\n(III) Q = W\n(IV) ΔU = −W\n\nChoose the correct answer from the options given below:",
    "options": [
-    "P-4, Q-1, R-2, S-3",
-    "P-1, Q-4, R-2, S-3",
-    "P-4, Q-1, R-3, S-2",
-    "P-2, Q-3, R-1, S-4"
+    "A-III, B-IV, C-II, D-I",
+    "A-III, B-IV, C-I, D-II",
+    "A-IV, B-III, C-I, D-II",
+    "A-I, B-IV, C-III, D-II"
    ],
-   "answer": 1,
+   "answer": 2,
    "nature": "match",
    "difficulty": 2,
    "figure": null,
    "explanation": [
-    "Match each name to its defining fixed quantity or transfer.",
-    "Isothermal fixes T, adiabatic suppresses heat, isochoric fixes V and isobaric fixes P.",
-    "P-4, Q-1, R-2, S-3"
+    "For isothermal expansion, ΔU = 0, so Q = W. For adiabatic expansion, Q = 0, so ΔU = −W.",
+    "For isochoric heating, W = 0, so Q = ΔU.",
+    "For isobaric heating of a monatomic ideal gas, $Q=nC_p\\Delta T=(5/2)nR\\Delta T$ and $W=nR\\Delta T$, giving Q = (5/2)W.",
+    "A-III, B-IV, C-I, D-II"
    ],
    "distractors": {
-    "2": "This interchanges thermal insulation with constant temperature.",
-    "3": "This interchanges fixed volume with fixed pressure.",
-    "4": "These assignments mix mechanical and thermal constraints."
+    "1": "This interchanges the heat relations for constant-volume and constant-pressure heating; only constant-volume heating has zero work.",
+    "3": "This interchanges isothermal and adiabatic expansion: zero temperature change gives ΔU = 0, whereas thermal insulation gives Q = 0.",
+    "4": "This assigns zero work to isothermal expansion and zero internal-energy change to isochoric heating."
    },
    "chunk_ids": [],
    "solution": {
-    "title": "Process matching",
-    "ask": "Match the four processes to their defining conditions.",
-    "plan": "Match each name to its defining fixed quantity or transfer.",
+    "title": "First Law relations for ideal-gas processes",
+    "ask": "Match each process to its heat, work or internal-energy relation.",
+    "plan": "Apply the First Law with each process constraint and use the monatomic heat capacity for isobaric heating.",
     "steps": [
      {
-      "title": "Physical relation",
+      "title": "Isothermal and adiabatic expansion",
       "lines": [
-       "Match each name to its defining fixed quantity or transfer.",
-       "Isothermal fixes T, adiabatic suppresses heat, isochoric fixes V and isobaric fixes P."
+       "$Q=\\Delta U+W$. Isothermal expansion of an ideal gas has ΔU = 0, hence Q = W.",
+       "Adiabatic expansion has Q = 0, hence ΔU = −W."
       ]
      },
      {
-      "title": "Result",
+      "title": "Heating at fixed volume and pressure",
       "lines": [
-       "P-4, Q-1, R-2, S-3"
+       "At fixed volume, W = 0, so Q = ΔU.",
+       "At fixed pressure, $W=nR\\Delta T$ and $Q=nC_p\\Delta T$. Since $C_p=5R/2$, Q = (5/2)W."
+      ]
+     },
+     {
+      "title": "Matching",
+      "lines": [
+       "A-III, B-IV, C-I, D-II"
       ]
      }
     ],
-    "mistake": "Constant temperature and thermal insulation are distinct conditions.",
-    "remember": "Match each name to its defining fixed quantity or transfer."
+    "mistake": "Isothermal expansion involves heat transfer even though the internal energy remains constant.",
+    "remember": "Apply the process constraint to the First Law before relating heat and work."
    },
    "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The labels correspond in order to fixed temperature, zero heat, fixed volume, and fixed pressure.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -7181,59 +7181,58 @@
   ],
   "item": {
    "variant": "E3.3",
-   "question": "A reversible Otto cycle has two isochores joined by two ideal-gas adiabatics, with compression ratio r and constant γ. Its thermal efficiency is:",
+   "question": "A Carnot engine uses an ideal gas with constant γ = Cₚ/Cᵥ. The ratio of maximum to minimum gas volume is r. If the volume doubles during isothermal expansion (r > 2), its efficiency is:",
    "options": [
-    "$1-r^{1-\\gamma}$",
-    "$r^{1-\\gamma}$",
-    "$1-r^{\\gamma-1}$",
-    "$1-r^{-\\gamma}$"
+    "$1-\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$",
+    "$1-\\dfrac{1}{r^{\\gamma-1}}$",
+    "$1-\\dfrac{1}{(2r)^{\\gamma-1}}$",
+    "$1-\\left(\\dfrac{2}{r}\\right)^{\\gamma}$"
    ],
    "answer": 1,
    "nature": "concept",
    "difficulty": 4,
    "figure": null,
    "explanation": [
-    "Use TV^(γ−1)=constant on both adiabatic legs.",
-    "The two isochoric temperature changes have ratio Q_out/Q_in=r^(1−γ).",
-    "$1-r^{1-\\gamma}$"
+    "Label the states A, B, C, D in cycle order, starting with isothermal expansion at the hot-reservoir temperature Tₕ. Then $V_A=V_{\\min}$, $V_B=2V_A$ and $V_C=V_{\\max}=rV_A$.",
+    "On adiabatic expansion B → C, $T_hV_B^{\\gamma-1}=T_cV_C^{\\gamma-1}$, hence $T_c/T_h=(2/r)^{\\gamma-1}$.",
+    "The Carnot efficiency is $1-T_c/T_h=1-\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$."
    ],
    "distractors": {
-    "2": "This is the heat-rejection fraction rather than efficiency.",
-    "3": "This reverses the compression ratio and predicts negative engine efficiency.",
-    "4": "The temperature-volume adiabat exponent is γ−1, not γ."
+    "2": "This treats the maximum-to-minimum volume ratio r as the volume ratio along the adiabatic expansion; the latter is r/2.",
+    "3": "This multiplies the overall volume ratio by the isothermal expansion factor instead of dividing by that factor.",
+    "4": "The temperature-volume adiabatic relation contains the exponent γ−1; γ is the exponent in the pressure-volume relation."
    },
    "chunk_ids": [],
    "solution": {
-    "title": "Otto and Carnot geometry",
-    "ask": "Find the Otto-cycle thermal efficiency.",
-    "plan": "Use TV^(γ−1)=constant on both adiabatic legs.",
+    "title": "Carnot efficiency from volume ratios",
+    "ask": "Express the efficiency in terms of r and γ.",
+    "plan": "Find the volume ratio along the adiabatic expansion, use it to obtain the reservoir temperature ratio, and apply Carnot efficiency.",
     "steps": [
      {
-      "title": "Physical relation",
+      "title": "Locate the volume extrema",
       "lines": [
-       "Use TV^(γ−1)=constant on both adiabatic legs.",
-       "The two isochoric temperature changes have ratio Q_out/Q_in=r^(1−γ)."
+       "Let A → B be isothermal expansion at $T_h$, followed by adiabatic expansion B → C to $T_c$.",
+       "The minimum volume is at A and the maximum at C, so $V_B=2V_A$, $V_C=rV_A$ and $V_C/V_B=r/2$."
       ]
      },
      {
-      "title": "Result",
+      "title": "Relate the reservoir temperatures",
       "lines": [
-       "$1-r^{1-\\gamma}$"
+       "On B → C, $T_hV_B^{\\gamma-1}=T_cV_C^{\\gamma-1}$.",
+       "Thus $\\dfrac{T_c}{T_h}=\\left(\\dfrac{V_B}{V_C}\\right)^{\\gamma-1}=\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$."
+      ]
+     },
+     {
+      "title": "Find the efficiency",
+      "lines": [
+       "$\\eta=1-\\dfrac{T_c}{T_h}=1-\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$."
       ]
      }
     ],
-    "mistake": "The temperature-volume adiabat exponent is γ−1, not γ.",
-    "remember": "Use TV^(γ−1)=constant on both adiabatic legs."
+    "mistake": "The maximum-to-minimum volume ratio spans both an isothermal expansion and an adiabatic expansion.",
+    "remember": "Use the volume ratio of the adiabatic leg to relate the hot and cold temperatures."
    },
    "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 1,
-   "agrees": true,
-   "reason": "The Otto-cycle efficiency is 1−1/r^(γ−1), equivalent to 1−r^(1−γ).",
-   "doubt": ""
   },
   "checks": {
    "problems": [],
@@ -9472,59 +9471,54 @@
   ],
   "item": {
    "variant": "G3.3",
-   "question": "For a cyclic device, let I=∮δQ/T_res, with heat into the device positive. The Clausius inequality is I≤0. Which combination correctly identifies reversible and irreversible cycles?",
+   "question": "A reversible and an irreversible heat engine operate between the same reservoirs and deliver equal work per cycle. Compared with the reversible engine, the irreversible engine absorbs and rejects, respectively:",
    "options": [
-    "I=0 reversible; I>0 irreversible",
-    "I>0 reversible; I<0 irreversible",
-    "I<0 reversible; I=0 irreversible",
-    "I=0 reversible; I<0 irreversible"
+    "less heat and less heat",
+    "more heat and more heat",
+    "the same heat and the same heat",
+    "more heat and less heat"
    ],
-   "answer": 4,
+   "answer": 2,
    "nature": "concept",
    "difficulty": 3,
    "figure": null,
    "explanation": [
-    "Entropy production of the device plus its reservoirs is −I for a complete device cycle.",
-    "It is zero for reversible operation and positive for irreversible operation.",
-    "I=0 reversible; I<0 irreversible"
+    "Between the same reservoirs, the irreversible engine has lower efficiency than the reversible engine.",
+    "Since $Q_{\\mathrm{in}}=W/\\eta$ and W is the same, the irreversible engine absorbs more heat.",
+    "For each cycle, $Q_{\\mathrm{out}}=Q_{\\mathrm{in}}-W$, so it also rejects more heat.",
+    "The irreversible engine absorbs more heat and rejects more heat."
    ],
    "distractors": {
-    "1": "Positive I is excluded, not an allowed irreversible case.",
-    "2": "A positive cyclic integral violates the supplied inequality.",
-    "3": "Equality corresponds to zero entropy production, hence reversibility."
+    "1": "For the same work, absorbing less heat would give the irreversible engine a higher efficiency than the reversible engine.",
+    "3": "Equal heat input and equal work would imply equal efficiencies, contrary to the strict efficiency bound for an irreversible engine.",
+    "4": "At fixed work output, an increase in absorbed heat must be accompanied by an equal increase in rejected heat."
    },
    "chunk_ids": [],
    "solution": {
-    "title": "Clausius inequality",
-    "ask": "Identify the entropy-integral conditions for the two types of cycle.",
-    "plan": "Entropy production of the device plus its reservoirs is −I for a complete device cycle.",
+    "title": "Heat transfers in reversible and irreversible engines",
+    "ask": "Compare the absorbed and rejected heats when the two engines deliver equal work.",
+    "plan": "Use the reversible efficiency bound to compare heat inputs, then apply energy conservation over a cycle.",
     "steps": [
      {
-      "title": "Physical relation",
+      "title": "Compare efficiencies",
       "lines": [
-       "Entropy production of the device plus its reservoirs is −I for a complete device cycle.",
-       "It is zero for reversible operation and positive for irreversible operation."
+       "For the same reservoirs, $\\eta_{\\mathrm{irr}}<\\eta_{\\mathrm{rev}}$.",
+       "With equal W and $Q_{\\mathrm{in}}=W/\\eta$, $Q_{\\mathrm{in,irr}}>Q_{\\mathrm{in,rev}}$."
       ]
      },
      {
-      "title": "Result",
+      "title": "Compare rejected heats",
       "lines": [
-       "I=0 reversible; I<0 irreversible"
+       "The working substance returns to its initial state, so $Q_{\\mathrm{out}}=Q_{\\mathrm{in}}-W$.",
+       "The work outputs are equal, so the larger heat input also gives a larger rejected heat.",
+       "The irreversible engine absorbs more heat and rejects more heat."
       ]
      }
     ],
-    "mistake": "Equality corresponds to zero entropy production, hence reversibility.",
-    "remember": "Entropy production of the device plus its reservoirs is −I for a complete device cycle."
+    "mistake": "Equal work output does not imply equal heat input when the efficiencies differ.",
+    "remember": "At fixed work output, a less efficient engine needs more heat input and rejects more heat."
    },
    "plan": null
-  },
-  "blind": {
-   "kind": "reason",
-   "ok": true,
-   "answer": 4,
-   "agrees": true,
-   "reason": "The Clausius inequality is an equality for reversible cycles and strict for irreversible cycles.",
-   "doubt": ""
   },
   "checks": {
    "problems": [],

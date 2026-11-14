@@ -230,49 +230,57 @@
     },
     {
       "variant": "D1.3",
-      "question": "Match the ideal-gas processes P, Q, R, S to their defining conditions.\nP: isothermal; Q: adiabatic; R: isochoric; S: isobaric.\n1: δQ=0; 2: dV=0; 3: dP=0; 4: dT=0.",
+      "question": "Match List-I with List-II for a monatomic ideal gas. Here Q is heat supplied, W is work done by the gas and ΔU is the change in internal energy.\n\nList-I (Process)\n(A) Isothermal expansion\n(B) Adiabatic expansion\n(C) Isochoric heating\n(D) Isobaric heating\n\nList-II (Relation)\n(I) Q = ΔU\n(II) Q = (5/2)W\n(III) Q = W\n(IV) ΔU = −W\n\nChoose the correct answer from the options given below:",
       "options": [
-        "P-4, Q-1, R-2, S-3",
-        "P-1, Q-4, R-2, S-3",
-        "P-4, Q-1, R-3, S-2",
-        "P-2, Q-3, R-1, S-4"
+        "A-III, B-IV, C-II, D-I",
+        "A-III, B-IV, C-I, D-II",
+        "A-IV, B-III, C-I, D-II",
+        "A-I, B-IV, C-III, D-II"
       ],
-      "answer": 1,
+      "answer": 2,
       "nature": "match",
       "difficulty": 2,
       "figure": null,
       "explanation": [
-        "Match each name to its defining fixed quantity or transfer.",
-        "Isothermal fixes T, adiabatic suppresses heat, isochoric fixes V and isobaric fixes P.",
-        "P-4, Q-1, R-2, S-3"
+        "For isothermal expansion, ΔU = 0, so Q = W. For adiabatic expansion, Q = 0, so ΔU = −W.",
+        "For isochoric heating, W = 0, so Q = ΔU.",
+        "For isobaric heating of a monatomic ideal gas, $Q=nC_p\\Delta T=(5/2)nR\\Delta T$ and $W=nR\\Delta T$, giving Q = (5/2)W.",
+        "A-III, B-IV, C-I, D-II"
       ],
       "distractors": {
-        "2": "This interchanges thermal insulation with constant temperature.",
-        "3": "This interchanges fixed volume with fixed pressure.",
-        "4": "These assignments mix mechanical and thermal constraints."
+        "1": "This interchanges the heat relations for constant-volume and constant-pressure heating; only constant-volume heating has zero work.",
+        "3": "This interchanges isothermal and adiabatic expansion: zero temperature change gives ΔU = 0, whereas thermal insulation gives Q = 0.",
+        "4": "This assigns zero work to isothermal expansion and zero internal-energy change to isochoric heating."
       },
       "chunk_ids": [],
       "solution": {
-        "title": "Process matching",
-        "ask": "Match the four processes to their defining conditions.",
-        "plan": "Match each name to its defining fixed quantity or transfer.",
+        "title": "First Law relations for ideal-gas processes",
+        "ask": "Match each process to its heat, work or internal-energy relation.",
+        "plan": "Apply the First Law with each process constraint and use the monatomic heat capacity for isobaric heating.",
         "steps": [
           {
-            "title": "Physical relation",
+            "title": "Isothermal and adiabatic expansion",
             "lines": [
-              "Match each name to its defining fixed quantity or transfer.",
-              "Isothermal fixes T, adiabatic suppresses heat, isochoric fixes V and isobaric fixes P."
+              "$Q=\\Delta U+W$. Isothermal expansion of an ideal gas has ΔU = 0, hence Q = W.",
+              "Adiabatic expansion has Q = 0, hence ΔU = −W."
             ]
           },
           {
-            "title": "Result",
+            "title": "Heating at fixed volume and pressure",
             "lines": [
-              "P-4, Q-1, R-2, S-3"
+              "At fixed volume, W = 0, so Q = ΔU.",
+              "At fixed pressure, $W=nR\\Delta T$ and $Q=nC_p\\Delta T$. Since $C_p=5R/2$, Q = (5/2)W."
+            ]
+          },
+          {
+            "title": "Matching",
+            "lines": [
+              "A-III, B-IV, C-I, D-II"
             ]
           }
         ],
-        "mistake": "Constant temperature and thermal insulation are distinct conditions.",
-        "remember": "Match each name to its defining fixed quantity or transfer."
+        "mistake": "Isothermal expansion involves heat transfer even though the internal energy remains constant.",
+        "remember": "Apply the process constraint to the First Law before relating heat and work."
       },
       "plan": null
     }

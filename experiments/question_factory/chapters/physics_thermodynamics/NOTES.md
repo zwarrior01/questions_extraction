@@ -38,3 +38,10 @@
 ## Blind-disagreement review
 
 - Reviewed B2.2, E1.1, E1.2 and E2.1; their keyed answers are correct. Recorded the calculations and graph ordering in `auto/disputes.json`. No draft changes were needed.
+
+## Exam-realism fixes — 2026-11-14
+
+- Rewrote D1.3 in List-I/List-II format with A–D labels and First Law relations, including monatomic isobaric heat partition.
+- Replaced G3.3's supplied Clausius inequality with an equal-work comparison of reversible and irreversible engines, retaining second-law inequality reasoning through the reversible efficiency bound.
+- Replaced E3.3's Otto-formula recall with a Carnot-cycle derivation from the overall volume ratio and isothermal expansion factor. Updated all three keys, distractors and worked solutions; retained variant IDs, natures and difficulties.
+- Required D1, G3 and E3 checks: each 3/3 pass. Finalize: 68 items, 0 fail after shuffling. No new disputes or factory issues; no git, blind pack, render or export commands run.

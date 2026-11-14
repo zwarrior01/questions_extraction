@@ -168,49 +168,56 @@
     },
     {
       "variant": "E3.3",
-      "question": "A reversible Otto cycle has two isochores joined by two ideal-gas adiabatics, with compression ratio r and constant γ. Its thermal efficiency is:",
+      "question": "A Carnot engine uses an ideal gas with constant γ = Cₚ/Cᵥ. The ratio of maximum to minimum gas volume is r. If the volume doubles during isothermal expansion (r > 2), its efficiency is:",
       "options": [
-        "$1-r^{-\\gamma}$",
-        "$r^{1-\\gamma}$",
-        "$1-r^{\\gamma-1}$",
-        "$1-r^{1-\\gamma}$"
+        "$1-\\dfrac{1}{r^{\\gamma-1}}$",
+        "$1-\\left(\\dfrac{2}{r}\\right)^{\\gamma}$",
+        "$1-\\dfrac{1}{(2r)^{\\gamma-1}}$",
+        "$1-\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$"
       ],
       "answer": 4,
       "nature": "concept",
       "difficulty": 4,
       "figure": null,
       "explanation": [
-        "Use TV^(γ−1)=constant on both adiabatic legs.",
-        "The two isochoric temperature changes have ratio Q_out/Q_in=r^(1−γ).",
-        "$1-r^{1-\\gamma}$"
+        "Label the states A, B, C, D in cycle order, starting with isothermal expansion at the hot-reservoir temperature Tₕ. Then $V_A=V_{\\min}$, $V_B=2V_A$ and $V_C=V_{\\max}=rV_A$.",
+        "On adiabatic expansion B → C, $T_hV_B^{\\gamma-1}=T_cV_C^{\\gamma-1}$, hence $T_c/T_h=(2/r)^{\\gamma-1}$.",
+        "The Carnot efficiency is $1-T_c/T_h=1-\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$."
       ],
       "distractors": {
-        "1": "The temperature-volume adiabat exponent is γ−1, not γ.",
-        "2": "This is the heat-rejection fraction rather than efficiency.",
-        "3": "This reverses the compression ratio and predicts negative engine efficiency."
+        "1": "This treats the maximum-to-minimum volume ratio r as the volume ratio along the adiabatic expansion; the latter is r/2.",
+        "2": "The temperature-volume adiabatic relation contains the exponent γ−1; γ is the exponent in the pressure-volume relation.",
+        "3": "This multiplies the overall volume ratio by the isothermal expansion factor instead of dividing by that factor."
       },
       "chunk_ids": [],
       "solution": {
-        "title": "Otto and Carnot geometry",
-        "ask": "Find the Otto-cycle thermal efficiency.",
-        "plan": "Use TV^(γ−1)=constant on both adiabatic legs.",
+        "title": "Carnot efficiency from volume ratios",
+        "ask": "Express the efficiency in terms of r and γ.",
+        "plan": "Find the volume ratio along the adiabatic expansion, use it to obtain the reservoir temperature ratio, and apply Carnot efficiency.",
         "steps": [
           {
-            "title": "Physical relation",
+            "title": "Locate the volume extrema",
             "lines": [
-              "Use TV^(γ−1)=constant on both adiabatic legs.",
-              "The two isochoric temperature changes have ratio Q_out/Q_in=r^(1−γ)."
+              "Let A → B be isothermal expansion at $T_h$, followed by adiabatic expansion B → C to $T_c$.",
+              "The minimum volume is at A and the maximum at C, so $V_B=2V_A$, $V_C=rV_A$ and $V_C/V_B=r/2$."
             ]
           },
           {
-            "title": "Result",
+            "title": "Relate the reservoir temperatures",
             "lines": [
-              "$1-r^{1-\\gamma}$"
+              "On B → C, $T_hV_B^{\\gamma-1}=T_cV_C^{\\gamma-1}$.",
+              "Thus $\\dfrac{T_c}{T_h}=\\left(\\dfrac{V_B}{V_C}\\right)^{\\gamma-1}=\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$."
+            ]
+          },
+          {
+            "title": "Find the efficiency",
+            "lines": [
+              "$\\eta=1-\\dfrac{T_c}{T_h}=1-\\left(\\dfrac{2}{r}\\right)^{\\gamma-1}$."
             ]
           }
         ],
-        "mistake": "The temperature-volume adiabat exponent is γ−1, not γ.",
-        "remember": "Use TV^(γ−1)=constant on both adiabatic legs."
+        "mistake": "The maximum-to-minimum volume ratio spans both an isothermal expansion and an adiabatic expansion.",
+        "remember": "Use the volume ratio of the adiabatic leg to relate the hot and cold temperatures."
       },
       "plan": null
     }
