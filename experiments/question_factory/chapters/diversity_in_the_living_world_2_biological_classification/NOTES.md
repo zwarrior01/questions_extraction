@@ -203,3 +203,9 @@ Revised the item to ask only for the character Aristotle used to divide animals,
 ### E4.3-s2 explanation fix
 
 Updated the explanation and worked solution to classify the groups in the options directly. E4 set 2 passes 3/3; finalize reports 188 items and 0 failures. No new factory issues or uncertainty for this fix.
+
+### Set 2 continuation
+
+- Completed A4, C5 and E5, adding 11 questions; each level passes its set 2 check. Used standard exam terminology and relevant distractors. A4.2 changes the initial fraction and doubling interval; its numerical plan is checked by the solver. C5.4 asks for the compounds in the named mushroom, changing the direction of the narrow identification skill. That variant and E5.4 remain close in underlying factual content to set 1 and merit editorial review.
+- E2.2 still fails the similarity check on the prescribed matching-list numbers. Retained the required format rather than bypassing the check. Six levels still require drafts and checks: A3, A6, B1, C3, C6 and D2. Set 2 is incomplete.
+- Figures reports 0 questions waiting. Finalize reports 199 items and 0 failures after shuffling; this covers the drafts present, not the complete requested set. The pre-existing A4 numerical law-catalogue warning remains non-blocking. No git, blind pack, render or export was run.

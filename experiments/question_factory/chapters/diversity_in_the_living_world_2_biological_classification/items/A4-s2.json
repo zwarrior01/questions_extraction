@@ -1,0 +1,269 @@
+{
+ "level": "A4",
+ "set": 2,
+ "model": "A",
+ "items": [
+  {
+   "variant": "A4.1",
+   "set": 2,
+   "tag": "A4.1-s2",
+   "item": {
+    "variant": "A4.1",
+    "question": "Which statement correctly distinguishes bacterial reproduction from spore formation?",
+    "options": [
+     "Fission increases cell number, whereas resistant spores aid survival.",
+     "Both fission and spore formation necessarily double cell number.",
+     "Spores transfer DNA between bacteria, whereas fission ensures dormancy.",
+     "Fission produces gametes, whereas spores result from fertilisation."
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Binary fission is the main means of multiplication in bacteria.",
+     "Resistant spores help survival in unfavourable conditions rather than serving as a multiplication event. Fission increases cell number, whereas resistant spores aid survival."
+    ],
+    "distractors": {
+     "2": "Formation of a resistant spore does not by itself double the population.",
+     "3": "DNA transfer and survival spore formation are different processes.",
+     "4": "Bacterial fission does not involve gamete formation or fertilisation."
+    },
+    "chunk_ids": [
+     "b16fbe8c-4af3-48d4-b253-6fc42a84efee",
+     "bbd8ce44-2f83-4a36-9550-4cb603516dc3"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Survival versus multiplication",
+     "ask": "Which statement correctly distinguishes bacterial reproduction from spore formation?",
+     "plan": "Apply the relevant bacterial process to the alternatives.",
+     "steps": [
+      {
+       "title": "Recall",
+       "lines": [
+        "Binary fission is the main means of multiplication in bacteria."
+       ]
+      },
+      {
+       "title": "Apply",
+       "lines": [
+        "Resistant spores help survival in unfavourable conditions rather than serving as a multiplication event. Fission increases cell number, whereas resistant spores aid survival."
+       ]
+      }
+     ],
+     "mistake": "Formation of a resistant spore does not by itself double the population.",
+     "remember": "Binary fission is the main means of multiplication in bacteria."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "A4.2",
+   "set": 2,
+   "tag": "A4.2-s2",
+   "item": {
+    "variant": "A4.2",
+    "question": "A bacterial culture fills 1/32 of a flask and doubles every 5 min. Assuming occupied volume doubles accordingly, after how long will it fill the flask?",
+    "options": [
+     "15 min",
+     "20 min",
+     "25 min",
+     "160 min"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The culture must double five times to increase its occupied volume from 1/32 to the full flask.",
+     "At 5 min per doubling the elapsed time is 25 min."
+    ],
+    "distractors": {
+     "1": "This allows too few doublings.",
+     "2": "This allows four rather than five doublings.",
+     "4": "Multiplying the denominator by the interval does not count exponential doublings."
+    },
+    "chunk_ids": [
+     "b16fbe8c-4af3-48d4-b253-6fc42a84efee",
+     "bbd8ce44-2f83-4a36-9550-4cb603516dc3"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "A4.2",
+     "subject": "maths",
+     "question": "A bacterial culture fills 1/32 of a flask and doubles every 5 min. Assuming occupied volume doubles accordingly, after how long will it fill the flask?",
+     "unit_mode": "as_given",
+     "quantities": [
+      {
+       "id": "tau",
+       "symbol": "t_d",
+       "unit": "min",
+       "role": "given",
+       "value": "5",
+       "quote": "5 min"
+      },
+      {
+       "id": "f",
+       "symbol": "f",
+       "unit": "",
+       "role": "given",
+       "value": "1/32",
+       "quote": "1/32"
+      },
+      {
+       "id": "n",
+       "symbol": "n",
+       "unit": "",
+       "role": "intermediate"
+      },
+      {
+       "id": "t",
+       "symbol": "t",
+       "unit": "min",
+       "role": "find",
+       "quote": "after how long"
+      }
+     ],
+     "steps": [
+      {
+       "find": "n",
+       "equation": "n = ln(1/f)/ln(2)",
+       "law": "binary-fission doubling"
+      },
+      {
+       "find": "t",
+       "equation": "t = n*tau"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "15",
+       "unit": "min"
+      },
+      {
+       "label": "b",
+       "value": "20",
+       "unit": "min"
+      },
+      {
+       "label": "c",
+       "value": "25",
+       "unit": "min"
+      },
+      {
+       "label": "d",
+       "value": "160",
+       "unit": "min"
+      }
+     ],
+     "answer_for_options": "t"
+    },
+    "solution": {
+     "title": "Doubling interval",
+     "ask": "A bacterial culture fills 1/32 of a flask and doubles every 5 min. Assuming occupied volume doubles accordingly, after how long will it fill the flask?",
+     "plan": "Apply the relevant bacterial process to the alternatives.",
+     "steps": [
+      {
+       "title": "Recall",
+       "lines": [
+        "The culture must double five times to increase its occupied volume from 1/32 to the full flask."
+       ]
+      },
+      {
+       "title": "Apply",
+       "lines": [
+        "At 5 min per doubling the elapsed time is 25 min."
+       ]
+      }
+     ],
+     "mistake": "This allows too few doublings.",
+     "remember": "The culture must double five times to increase its occupied volume from 1/32 to the full flask."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t": {
+      "value": 25.0,
+      "unit": "min",
+      "tex": "25",
+      "part": null,
+      "symbol": "t"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (n)",
+      "message": "'binary-fission doubling' (n = ln(1/f)/ln(2)) is not in laws/maths.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "A4.3",
+   "set": 2,
+   "tag": "A4.3-s2",
+   "item": {
+    "variant": "A4.3",
+    "question": "Bacterial conjugation differs from a sexual cycle with alternation of generations because:",
+    "options": [
+     "DNA transfer does not involve a regular fusion of gametes followed by meiosis",
+     "A diploid multicellular generation develops after every transfer",
+     "Gametes fuse and immediately undergo meiosis during conjugation",
+     "Conjugation is followed by a regular haploid and diploid alternation"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Conjugation transfers DNA between bacterial cells without gamete fusion.",
+     "It does not establish a regular syngamy–meiosis cycle. DNA transfer does not involve a regular fusion of gametes followed by meiosis."
+    ],
+    "distractors": {
+     "2": "Bacterial conjugation does not produce a multicellular diploid generation.",
+     "3": "Conjugation is not gamete fusion followed by meiosis.",
+     "4": "There is no regular alternation of haploid and diploid generations."
+    },
+    "chunk_ids": [
+     "b16fbe8c-4af3-48d4-b253-6fc42a84efee",
+     "bbd8ce44-2f83-4a36-9550-4cb603516dc3"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Absence of alternating generations",
+     "ask": "Bacterial conjugation differs from a sexual cycle with alternation of generations because:",
+     "plan": "Apply the relevant bacterial process to the alternatives.",
+     "steps": [
+      {
+       "title": "Recall",
+       "lines": [
+        "Conjugation transfers DNA between bacterial cells without gamete fusion."
+       ]
+      },
+      {
+       "title": "Apply",
+       "lines": [
+        "It does not establish a regular syngamy–meiosis cycle. DNA transfer does not involve a regular fusion of gametes followed by meiosis."
+       ]
+      }
+     ],
+     "mistake": "Bacterial conjugation does not produce a multicellular diploid generation.",
+     "remember": "Conjugation transfers DNA between bacterial cells without gamete fusion."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
