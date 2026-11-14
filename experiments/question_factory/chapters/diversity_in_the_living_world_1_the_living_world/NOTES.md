@@ -44,3 +44,9 @@ No git commands, blind packing, rendering, exporting, promotion or loading were 
 No unresolved factory failures and no factory, solver, figkit or book-pack changes. The system `python3` lacks sympy; the factory's existing `.venv/bin/python` contains it and successfully ran the two counting plans. Initial chunk-link mistakes were corrected using the digest's eligible chunks; this was an authoring correction, not a bypass of a check.
 
 The principal review consideration is the scope difference between the current supplied textbook passages and the owner's older reference material, documented above. The content has been reviewed in this writing session; the launcher's independent blind solve remains pending by design.
+
+## Realism fixes — 14 November 2026
+
+Revised A1.3, A3.2, B2.3, C2.2 and C3.1 after reading the factory rules, exam profile, level prompts and relevant supplied references. Replaced the sand-dune cell-division claim with a valid accretion explanation; tested the NCERT living-reaction/organism distinction using isolated amylase; applied naming priority to publication dates with synonym-based options; used standard taxonomic distractors for sibling species; and simplified the hierarchy question to natural exam wording. Updated keys, explanations, distractor reasons and structured solutions as needed. Preserved each variant, nature, difficulty and chunk links; all other draft items are unchanged.
+
+All five required level checks passed (3/3 each). Finalize passed: 55 items, 0 fail after shuffling. No disputes or unresolved factory issues. No git commands, blind pack, render or export were run.
