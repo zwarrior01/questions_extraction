@@ -119,3 +119,8 @@ All 19 levels were checked: 69 of 70 set 2 items pass. E1.2 remains in the draft
 - Updated explanations, solutions and distractors. Preserved variant IDs, skills, difficulties, natures and chunk IDs; snapshot comparison confirms every other item in the five draft files is unchanged. No figures or disputes were needed.
 - Initial checks rejected A2.4's similarity to set 1 and counted F1.2's matching labels as repeated numerical data. Recast A2.4 around singly occupied 4d/5s orbitals and F1.2 around concrete examples, including the seven-position Li–Na separation in Newlands' arrangement. No checker was changed.
 - Required set-2 checks pass: B1 4/4, A2 8/8, C2 3/3, E2 4/4 and F1 3/3. Finalization: **139 items; 0 fail after shuffling**. The previously documented, unrelated E1.2-s2 rejection remains outside this fix's scope. No requested fixes remain; no git, blind pack, render or export commands were run.
+
+### Set 2 completion
+
+- Continued from the prior session's checks: retained the four-class oxide matching skill in E1.2, but used an ordered set of oxides matched to named classes, with the same distinct oxides and plausible swapped assignments. This removes the repeated numbered matching labels that the earlier-set check interpreted as repeated data. Corrected E1.4's stale solution prompt to match its assertion.
+- All 19 set-2 levels pass (70/70 questions). Figures: 0 questions wait. Finalize: 140 items, 0 fail after shuffling. No new figure tools were needed. The prior E1.2 check issue is resolved for this draft; the checker was not changed. No git, blind pack, render or export was run.
