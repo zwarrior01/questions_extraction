@@ -792,7 +792,9 @@ def run(slug, max_rounds=3, sets=None):
                 if tries[str(k)] > 3:
                     raise Stop(f"set {k} is still not complete after 3 writing sessions")
                 again = "" if tries[str(k)] == 1 else "\nA previous session stopped before the end: continue where the checks say.\n"
-                if tries[str(k)] > 1:
+                # only when the cheaper model wrote the previous session of this set (a set written before the model split,
+                # or new variants added by the extension since, is not its failure)
+                if tries[str(k)] > 1 and st.get("set_writer", {}).get(str(k)) == list(ROLES["more"]) != list(ESCALATE["more"]):
                     escalate(st, "more", f"set {k} was not complete after one session")
                 lessons = ""
                 if os.path.exists(f"{ch.auto}/BENCHMARK.md"):
