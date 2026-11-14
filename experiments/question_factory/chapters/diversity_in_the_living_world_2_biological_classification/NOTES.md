@@ -195,3 +195,7 @@ Generated prompts for all 27 levels and checked the existing set 2 drafts. Compl
 Completed and checked B3, B5, C1, C2, C4, D3 and E1; each passes. Reworked E4.3 to remove the circular and nonstandard options identified by the benchmark; E4 passes. Used standard terminology and more relevant distractors, and varied the aspect asked in narrow identification variants. Some narrowly specified recall variants, especially E1.3–E1.5 and C4.4, still merit editorial review for sufficient distinction from set 1 even though the checker passes them.
 
 Set 2 is incomplete: A3, A4, A6, B1, C3, C5, C6, D2 and E5 still need drafts and checks. E2.2 remains blocked by the previously documented matching-list number false positive. The figure scan reports 0 waiting and finalize reports 188 items, 0 fail after shuffling; these counts cover accepted drafts only and do not establish set 2 completeness. No git, blind pack, render or export was run.
+
+### E1.4-s2 blind-solve fix
+
+Revised the item to ask only for the character Aristotle used to divide animals, avoiding the disputed combined attribution. Updated the options, key and solution. E1 set 2 passes 5/5; finalize reports 188 items and 0 failures. No new factory issues or unresolved uncertainty for this fix.
