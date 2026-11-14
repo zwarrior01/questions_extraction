@@ -31,7 +31,8 @@ def stem(it):
 def solve(b, ledger):
     it = b["item"]
     opts = it["options"]
-    numeric = all(re.match(r"\s*[-−]?\d", o) for o in opts)
+    from generate import numeric_options
+    numeric = numeric_options(opts)
     if numeric:
         q = (f"Question id: {b['id']}\nSubject: physics\nQuestion: {it['question']}\nOptions: " +
              "  ".join(f"({'abcd'[i]}) {o}" for i, o in enumerate(opts)))

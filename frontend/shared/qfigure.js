@@ -47,8 +47,12 @@
                 document.head.appendChild(s);
             }
             // a page that already has the library (the notes, the solution page) does not load it twice
-            ready = window.QXFigures && QXFigures.catalog({}).length > 100 ? Promise.resolve()
-                : FILES.reduce((p, f) => p.then(() => script(base + f)), Promise.resolve());   // in order: each file extends the ones before it
+            ready = (window.QXFigures && QXFigures.catalog({}).length > 100 ? Promise.resolve()
+                : FILES.reduce((p, f) => p.then(() => script(base + f)), Promise.resolve()))   // in order: each file extends the ones before it
+                // the chemistry figures read the element data (atoms, configurations)
+                .then(() => (window.QXFigures && QXFigures.chem && QXFigures.chem.setData && !api.elements
+                    ? fetch(base + 'data/elements.json').then(r => r.json()).then(d => { QXFigures.chem.setData(d); api.elements = true; }).catch(() => {})
+                    : null));
         }
         return ready;
     }

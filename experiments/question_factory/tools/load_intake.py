@@ -51,7 +51,17 @@ def run(args, env=None):
     return r.stdout
 
 
-def main(slug, batch, prefix, commit):
+def accepted(path):
+    """ids the owner accepted in the review sheet (exported as CSV): an Accept column saying yes, y, ok, 1 or true"""
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8-sig")))
+    col = next((c for c in (rows[0] if rows else {}) if c.strip().lower().startswith("accept")), None)
+    idc = next((c for c in (rows[0] if rows else {}) if c.strip().lower() in ("id", "question id")), None)
+    if not col or not idc:
+        sys.exit(f"{path}: needs an Accept column and an ID column")
+    return {r[idc].strip() for r in rows if (r.get(col) or "").strip().lower() in ("yes", "y", "ok", "1", "true", "accept", "accepted")}
+
+
+def main(slug, batch, prefix, commit, accept=None):
     d = chapter_dir(slug)
     out = os.path.join(d, "export")
     ver = os.path.join(out, "questions.verified.csv")
@@ -67,6 +77,9 @@ def main(slug, batch, prefix, commit):
     keep, held = [], []
     for r in rows:
         if r["id"] in loaded:
+            continue
+        if accept is not None and r["id"] not in accept:
+            held.append((r["id"], "not accepted", "the owner did not mark it yes in the review sheet"))
             continue
         v = (r.get("verdict") or "").strip().lower()
         if v != "ok":

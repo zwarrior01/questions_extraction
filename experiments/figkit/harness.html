@@ -8,6 +8,8 @@
      colours) and measures it. figkit.py serves the repository root and drives this page with Playwright. -->
 <!-- the app's handwriting fonts, kept locally so every machine measures the same text widths -->
 <link rel="stylesheet" href="fonts/fonts.css">
+<!-- the app's figure stylesheet (frontend/shared/qfigure.js loads it too); the card style below pins its colours -->
+<link rel="stylesheet" href="../../frontend/notes/figures.css">
 <style>
   body { margin: 0; background: #fff; }
   /* the white card of frontend/shared/qfigure.js, so the figure looks as it will in a question */
@@ -160,7 +162,14 @@ async function draw(spec, width) {
     return { problems, parts, texts: texts.map(a => ({ s: a.s, px: a.px })), ms: Math.round(ms), height: Math.round(host.getBoundingClientRect().height) };
 }
 window.FK = { draw };
-document.body.dataset.ready = '1';
+// the chemistry figures read the element data (atoms, configurations): loaded as the app pages load it
+(async () => {
+    try {
+        if (F.chem && typeof F.chem.setData === 'function')
+            F.chem.setData(await (await fetch('../../frontend/notes/data/elements.json')).json());
+    } catch (e) { console.warn('element data not loaded', e); }
+    document.body.dataset.ready = '1';
+})();
 </script>
 </body>
 </html>
