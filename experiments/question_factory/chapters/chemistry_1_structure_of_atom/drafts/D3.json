@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "variant": "D3.1",
+      "question": "An excited atomic level has lifetime τ = 2.00 × 10⁻⁸ s. Using ΔEτ ≥ ℏ/2, estimate its minimum energy uncertainty. Take ℏ = 1.06 × 10⁻³⁴ J s.",
+      "options": [
+        "5.3 × 10⁻²⁷ J",
+        "2.65 × 10⁻²⁷ J",
+        "1.33 × 10⁻²⁷ J",
+        "1.06 × 10⁻²⁶ J"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "ΔEmin = ℏ/(2τ), using Δt = τ in the stated estimate.",
+        "ΔEmin = (1.06 × 10⁻³⁴)/[2(2.00 × 10⁻⁸)] J.",
+        "The required value is 2.65 × 10⁻²⁷ J."
+      ],
+      "distractors": {
+        "1": "This uses ℏ/τ, the full-width scale, rather than the bound specified in the question.",
+        "3": "This introduces another factor of two in the denominator.",
+        "4": "This uses 2ℏ/τ instead of the stated lower bound."
+      },
+      "chunk_ids": [
+        "1f2a6a7d-58d9-40cc-9c99-ded26a56d7b3",
+        "1f790ef7-3ae9-4c2b-90d4-40e4b5d49604",
+        "fb106d85-a589-4096-a388-c275b3cd18a7",
+        "f4f15aa4-678f-4fb3-acfe-a205305262b1"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "atom-D3.1",
+        "subject": "chemistry",
+        "question": "An excited atomic level has lifetime τ = 2.00 × 10⁻⁸ s. Using ΔEτ ≥ ℏ/2, estimate its minimum energy uncertainty. Take ℏ = 1.06 × 10⁻³⁴ J s.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "tau",
+            "symbol": "tau",
+            "unit": "s",
+            "role": "given",
+            "quote": "τ = 2.00 × 10⁻⁸ s",
+            "value": "2.00e-8"
+          },
+          {
+            "id": "hbar",
+            "symbol": "hbar",
+            "unit": "J s",
+            "role": "given",
+            "quote": "ℏ = 1.06 × 10⁻³⁴ J s",
+            "value": "1.06e-34"
+          },
+          {
+            "id": "dE",
+            "symbol": "dE",
+            "unit": "J",
+            "role": "find",
+            "quote": "minimum energy uncertainty"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dE",
+            "equation": "dE = hbar/(2*tau)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dE",
+        "options": [
+          {
+            "label": "a",
+            "value": "5.3e-27",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "2.65e-27",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "1.33e-27",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "1.06e-26",
+            "unit": "J"
+          }
+        ]
+      },
+      "solution": {
+        "title": "Lifetime–energy uncertainty estimate",
+        "ask": "Estimate the minimum ΔE using the specified uncertainty convention.",
+        "plan": "Identify the relevant quantum number or energy relation, then substitute the given data.",
+        "steps": [
+          {
+            "title": "Use the relation",
+            "lines": [
+              "ΔEmin = ℏ/(2τ), using Δt = τ in the stated estimate."
+            ]
+          },
+          {
+            "title": "Substitute",
+            "lines": [
+              "ΔEmin = (1.06 × 10⁻³⁴)/[2(2.00 × 10⁻⁸)] J."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "The required value is 2.65 × 10⁻²⁷ J."
+            ]
+          }
+        ],
+        "mistake": "Confusing ℏ/(2τ) in the stated uncertainty estimate with the full linewidth ℏ/τ.",
+        "remember": "ΔEmin = ℏ/(2τ), using Δt = τ in the stated estimate."
+      }
+    }
+  ]
+}

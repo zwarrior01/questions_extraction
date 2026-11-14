@@ -277,6 +277,132 @@
         "mistake": "Omitting 2pi.",
         "remember": "Bohr angular momentum is nℏ for every one-electron species."
       }
+    },
+    {
+      "variant": "B1.5",
+      "question": "A He⁺ ion has electron energy −3.40 eV. Its principal quantum number is (hydrogen ground-state binding energy = 13.6 eV)",
+      "options": [
+        "2",
+        "8",
+        "4",
+        "16"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "n = Z√(E₀/|Eₙ|).",
+        "Use Z = 2 and |Eₙ| = 3.40 eV: n = 2√(13.6/3.40).",
+        "The required value is 4."
+      ],
+      "distractors": {
+        "1": "This treats He⁺ as hydrogen with Z = 1.",
+        "2": "This uses Z² instead of Z after taking the square root.",
+        "4": "This gives n² instead of n."
+      },
+      "chunk_ids": [
+        "404cc1b7-b0bf-4457-a45b-f4ca07e62c50",
+        "9cf59f30-2e9a-4f9a-9fc7-42e3ec72e96f",
+        "694dffbd-c7d8-48de-890f-1b8c047ae4d8"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "atom-B1.5",
+        "subject": "chemistry",
+        "question": "A He⁺ ion has electron energy −3.40 eV. Its principal quantum number is (hydrogen ground-state binding energy = 13.6 eV)",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Z",
+            "symbol": "Z",
+            "unit": "",
+            "role": "constant",
+            "quote": "He⁺ ion",
+            "value": "2"
+          },
+          {
+            "id": "binding",
+            "symbol": "binding",
+            "unit": "eV",
+            "role": "given",
+            "quote": "−3.40 eV",
+            "value": "3.40"
+          },
+          {
+            "id": "Ezero",
+            "symbol": "Ezero",
+            "unit": "eV",
+            "role": "given",
+            "quote": "13.6 eV",
+            "value": "13.6"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "unit": "",
+            "role": "find",
+            "quote": "principal quantum number"
+          }
+        ],
+        "steps": [
+          {
+            "find": "n",
+            "equation": "n = Z*sqrt(Ezero/binding)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "n",
+        "options": [
+          {
+            "label": "a",
+            "value": "2",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "8",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "4",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "16",
+            "unit": ""
+          }
+        ]
+      },
+      "solution": {
+        "title": "Principal shell from bound energy",
+        "ask": "Infer n from the ion’s bound energy.",
+        "plan": "Identify the relevant quantum number or energy relation, then substitute the given data.",
+        "steps": [
+          {
+            "title": "Use the relation",
+            "lines": [
+              "n = Z√(E₀/|Eₙ|)."
+            ]
+          },
+          {
+            "title": "Substitute",
+            "lines": [
+              "Use Z = 2 and |Eₙ| = 3.40 eV: n = 2√(13.6/3.40)."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "The required value is 4."
+            ]
+          }
+        ],
+        "mistake": "Missing the square root when solving for n.",
+        "remember": "n = Z√(E₀/|Eₙ|)."
+      }
     }
   ]
 }
