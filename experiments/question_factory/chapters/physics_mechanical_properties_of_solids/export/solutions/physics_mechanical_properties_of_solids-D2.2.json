@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Density after small uniform compression with mass conserved",
+  "title": "Density of a compressed liquid",
   "chip": "Physics · Mechanical Properties of Solids · Bulk Modulus and Hydraulic Compression",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,23 +12,23 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A liquid initially has density 1.05 × 10³ kg m⁻³. Its pressure is increased by 24 MPa. Over this small compression its bulk modulus may be taken as 1.2 GPa. Use ΔV/V_initial = −Δp/B and conserve mass. What is its final density?"
+   "A liquid of density 960 kg m⁻³ has bulk modulus 2.0 GPa. When its pressure is increased by 80 MPa, its density becomes approximately"
   ],
   "options": [
    {
-    "text": "1070 kg m⁻³"
+    "text": "1.00 × 10³ kg m⁻³"
    },
    {
-    "text": "52500 kg m⁻³",
-    "why_wrong": "The lost fraction is not the remaining fraction of volume."
+    "text": "960 kg m⁻³",
+    "why_wrong": "Compression reduces volume even though mass is unchanged, so density cannot remain unchanged."
    },
    {
-    "text": "1030 kg m⁻³",
-    "why_wrong": "This multiplies density by the volume fraction instead of dividing by it."
+    "text": "922 kg m⁻³",
+    "why_wrong": "Multiplying by the remaining volume fraction makes the density decrease on compression."
    },
    {
-    "text": "1120 kg m⁻³",
-    "why_wrong": "This counts the volume contraction three times."
+    "text": "1.09 × 10³ kg m⁻³",
+    "why_wrong": "Multiplying the volume contraction by three counts it as three separate linear contractions."
    }
   ],
   "answer": 1
@@ -36,40 +36,27 @@
  "ask": "Find the final density.",
  "steps": [
   {
-   "title": "Physical model",
+   "title": "Find the remaining volume",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
-       "Here ρᵢ and ρ_f are the initial and final densities, respectively."
+       "$V_f=V_i(1-\\Delta p/B)$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the relations",
+   "title": "Use the density relation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$\\rho_f\\left(1-\\frac{\\Delta p}{B}\\right)=\\rho_i$"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Result",
-   "blocks": [
-    {
-     "tool": "text",
-     "data": {
-      "lines": [
-       "final density = 1070 kg m⁻³."
+       "$\\rho_f=\\rho_i/(1-\\Delta p/B)$.",
+       "The final density is approximately 1.00 × 10³ kg m⁻³."
       ]
      }
     }
@@ -83,9 +70,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "First determine the fraction of volume remaining; density increases because the same mass occupies less volume.",
- "mistake": "Treating density change as a volume increase.",
- "remember": "For conserved mass, final density is initial density divided by the remaining volume fraction.",
+ "plan": "Obtain the volume contraction from bulk modulus and use the unchanged mass.",
+ "mistake": "Compression decreases volume and increases density.",
+ "remember": "For fixed mass, density is inversely proportional to volume.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-D2.2",
   "variant": "D2.2",

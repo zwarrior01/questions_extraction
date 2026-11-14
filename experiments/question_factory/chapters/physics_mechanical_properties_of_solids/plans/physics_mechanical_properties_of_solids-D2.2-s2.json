@@ -2,79 +2,86 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_solids-D2.2-s2",
  "subject": "physics",
- "question": "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?",
+ "question": "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately",
  "unit_mode": "si",
  "quantities": [
   {
    "id": "rho",
-   "symbol": "\\rho_0",
-   "value": "8.8e2",
+   "symbol": "rho",
+   "value": "855",
    "unit": "kg m^-3",
    "role": "given",
-   "quote": "8.8 × 10² kg m⁻³"
-  },
-  {
-   "id": "p",
-   "symbol": "\\Delta p",
-   "value": "48",
-   "unit": "MPa",
-   "role": "given",
-   "quote": "48 MPa"
+   "quote": "855 kg m⁻³"
   },
   {
    "id": "B",
    "symbol": "B",
-   "value": "1.6",
+   "value": "2.0",
    "unit": "GPa",
    "role": "given",
-   "quote": "1.6 GPa"
+   "quote": "2.0 GPa"
   },
   {
-   "id": "f",
-   "symbol": "f",
-   "unit": "",
+   "id": "p1",
+   "symbol": "p1",
+   "value": "10",
+   "unit": "MPa",
+   "role": "given",
+   "quote": "10 MPa"
+  },
+  {
+   "id": "p2",
+   "symbol": "p2",
+   "value": "110",
+   "unit": "MPa",
+   "role": "given",
+   "quote": "110 MPa"
+  },
+  {
+   "id": "dp",
+   "symbol": "\\Delta p",
+   "unit": "MPa",
    "role": "intermediate"
   },
   {
    "id": "r",
-   "symbol": "\\rho_f",
+   "symbol": "r",
    "unit": "kg m^-3",
    "role": "find",
-   "quote": "What final density does this model predict?"
+   "quote": "its density at a pressure of 110 MPa"
   }
  ],
  "steps": [
   {
-   "find": "f",
-   "equation": "f=p/B",
-   "law": "fractional volume loss"
+   "find": "dp",
+   "equation": "dp=p2-p1"
   },
   {
    "find": "r",
-   "equation": "r*(1-f)=rho",
-   "law": "mass conservation"
+   "equation": "r*(1-dp/B)=rho",
+   "law": "bulk modulus and conservation of mass"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "854",
+   "value": "810",
    "unit": "kg m^-3"
   },
   {
    "label": "b",
-   "value": "967",
+   "value": "950",
    "unit": "kg m^-3"
   },
   {
    "label": "c",
-   "value": "880",
+   "value": "900",
    "unit": "kg m^-3"
   },
   {
    "label": "d",
-   "value": "907",
+   "value": "855",
    "unit": "kg m^-3"
   }
  ],

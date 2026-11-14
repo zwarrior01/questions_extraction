@@ -2,32 +2,48 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_solids-E3.2",
  "subject": "physics",
- "question": "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?",
+ "question": "A mass of 1 kg attached to the lower end of a vertical steel wire is released from rest 1.2 mm above the position where the wire just becomes taut. The wire has length 2 m, cross-sectional area 1 mm² and Young’s modulus 2 × 10¹¹ Pa. Take g = 10 m s⁻². The maximum extension of the wire is",
  "unit_mode": "si",
  "quantities": [
   {
    "id": "m",
    "symbol": "m",
-   "value": "0.15",
+   "value": "1",
    "unit": "kg",
    "role": "given",
-   "quote": "0.15 kg"
+   "quote": "1 kg"
   },
   {
    "id": "h",
    "symbol": "h",
-   "value": "0.3",
-   "unit": "m",
+   "value": "1.2",
+   "unit": "mm",
    "role": "given",
-   "quote": "0.30 m"
+   "quote": "1.2 mm"
   },
   {
-   "id": "k",
-   "symbol": "k",
-   "value": "75",
-   "unit": "N m^-1",
+   "id": "L",
+   "symbol": "L",
+   "value": "2",
+   "unit": "m",
    "role": "given",
-   "quote": "75 N m⁻¹"
+   "quote": "2 m"
+  },
+  {
+   "id": "A",
+   "symbol": "A",
+   "value": "1",
+   "unit": "mm^2",
+   "role": "given",
+   "quote": "1 mm²"
+  },
+  {
+   "id": "Y",
+   "symbol": "Y",
+   "value": "2e11",
+   "unit": "Pa",
+   "role": "given",
+   "quote": "2 × 10¹¹ Pa"
   },
   {
    "id": "g",
@@ -40,16 +56,16 @@
   {
    "id": "x",
    "symbol": "x",
-   "unit": "m",
+   "unit": "mm",
    "role": "find",
-   "quote": "What is the maximum extension beyond its natural length?"
+   "quote": "The maximum extension of the wire"
   }
  ],
  "steps": [
   {
    "find": "x",
-   "equation": "m*g*(h+x)=k*x^2/2",
-   "law": "energy conservation",
+   "equation": "m*g*(h+x)=Y*A*x^2/(2*L)",
+   "law": "conservation of mechanical energy",
    "root": "larger"
   }
  ],
@@ -57,23 +73,23 @@
  "options": [
   {
    "label": "a",
-   "value": "0.11",
-   "unit": "m"
+   "value": "0.60",
+   "unit": "mm"
   },
   {
    "label": "b",
-   "value": "0.131",
-   "unit": "m"
+   "value": "0.20",
+   "unit": "mm"
   },
   {
    "label": "c",
-   "value": "0.02",
-   "unit": "m"
+   "value": "0.10",
+   "unit": "mm"
   },
   {
    "label": "d",
-   "value": "0.0881",
-   "unit": "m"
+   "value": "0.40",
+   "unit": "mm"
   }
  ],
  "answer_for_options": "x"

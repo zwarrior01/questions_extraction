@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Energy-density ratio under equal forces with unequal diameters",
+  "title": "Energy density for equal tensile forces",
   "chip": "Physics · Mechanical Properties of Solids · Elastic Potential Energy of a Stretched Wire",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,64 +12,51 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "Two wires P and Q are made of the same material and carry equal tensile forces within the linear elastic range. The diameter of Q is 1.5 times the diameter of P. What is the ratio of stored elastic energy per unit volume in P to that in Q?"
+   "Two wires P and Q of the same material are stretched by equal forces. Their diameters are in the ratio 2 : 3. The ratio of elastic energy stored per unit volume in P and Q is"
   ],
   "options": [
    {
-    "text": "5.06"
+    "text": "3 : 2",
+    "why_wrong": "This uses the diameter ratio without either of the required squares."
    },
    {
-    "text": "2.25",
-    "why_wrong": "This includes the area dependence but misses the second stress factor."
+    "text": "16 : 81",
+    "why_wrong": "This reverses the requested ratio of energy densities."
    },
    {
-    "text": "0.198",
-    "why_wrong": "This inverts the requested energy-density ratio."
+    "text": "9 : 4",
+    "why_wrong": "This gives the stress ratio; energy density depends on the square of stress."
    },
    {
-    "text": "1.5",
-    "why_wrong": "Energy density is not proportional to a single power of diameter."
+    "text": "81 : 16"
    }
   ],
-  "answer": 1
+  "answer": 4
  },
- "ask": "Find the energy-density ratio P/Q.",
+ "ask": "Find the ratio of elastic energy densities P : Q.",
  "steps": [
   {
-   "title": "Physical model",
+   "title": "Compare stresses",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
-       "Let r denote the requested ratio."
+       "For equal forces, $\\sigma_P/\\sigma_Q=A_Q/A_P=(3/2)^2=9/4$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the relations",
+   "title": "Compare energy densities",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$r = d^{4}$"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Result",
-   "blocks": [
-    {
-     "tool": "text",
-     "data": {
-      "lines": [
-       "energy-density ratio P/Q = 5.06."
+       "$u=\\sigma^2/(2Y)$, and the material is the same.",
+       "$u_P/u_Q=(9/4)^2$. The required ratio is 81 : 16."
       ]
      }
     }
@@ -77,15 +64,15 @@
   }
  ],
  "answer": {
-  "option": 1
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "At fixed force, stress varies as inverse area and energy density varies as stress squared.",
- "mistake": "Using diameter squared rather than fourth power.",
- "remember": "Under equal force, energy density varies as the inverse fourth power of diameter.",
+ "plan": "Combine the area dependence of stress with the stress dependence of energy density.",
+ "mistake": "The area ratio gives the stress ratio, which must be squared once more.",
+ "remember": "At equal tensile force and Young’s modulus, energy density varies as the inverse fourth power of diameter.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-E2.2",
   "variant": "E2.2",

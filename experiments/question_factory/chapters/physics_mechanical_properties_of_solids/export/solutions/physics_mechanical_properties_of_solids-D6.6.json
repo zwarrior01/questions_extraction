@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Compare Young and shear moduli with stability bounds",
+  "title": "Allowed ratio of Young’s modulus to rigidity modulus",
   "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,50 +12,51 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "For stable isotropic linearly elastic solids with positive finite bulk and shear moduli, which is the complete possible range of Y/G?"
+   "For an isotropic elastic material, Y and G denote Young’s modulus and modulus of rigidity, respectively. Which of the following values of Y/G is NOT possible?"
   ],
   "options": [
    {
-    "text": "Y/G > 3",
-    "why_wrong": "A ratio greater than three would require ν > 1/2, outside the stability range."
+    "text": "3/2",
+    "why_wrong": "A ratio of three-halves is possible for a material with negative Poisson’s ratio."
    },
    {
-    "text": "0 < Y/G < 3"
+    "text": "1/2",
+    "why_wrong": "A ratio of one-half is possible for a material with negative Poisson’s ratio."
    },
    {
-    "text": "2 < Y/G < 3",
-    "why_wrong": "This only describes positive Poisson ratios and excludes permitted negative values."
+    "text": "5/2",
+    "why_wrong": "A ratio of five-halves corresponds to Poisson’s ratio one-quarter and is possible."
    },
    {
-    "text": "1 < Y/G < 3",
-    "why_wrong": "Values below unity are allowed when ν < −1/2."
+    "text": "7/2"
    }
   ],
-  "answer": 2
+  "answer": 4
  },
- "ask": "Find the full possible range of the Young-to-shear modulus ratio.",
+ "ask": "Identify the correct response.",
  "steps": [
   {
-   "title": "Identify the response",
+   "title": "Relate the elastic moduli",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The general stability range is −1 < ν < 1/2, including negative Poisson ratios."
+       "Writing the bulk modulus as B, $Y/G=9B/(3B+G)$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the relation",
+   "title": "Apply positivity",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "Since Y/G = 2(1 + ν), the complete possible range is 0 < Y/G < 3."
+       "Since B and G are positive, $0<Y/G<3$.",
+       "The value 7/2 exceeds 3 and is not possible."
       ]
      }
     }
@@ -63,15 +64,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 4
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Substitute the full Poisson-ratio bounds into the Young-to-shear modulus identity.",
- "mistake": "Assuming every isotropic solid has a positive Poisson ratio.",
- "remember": "The universal stable isotropic bound is 0 < Y/G < 3.",
+ "plan": "For an isotropic elastic material, Young’s modulus is less than three times its modulus of rigidity.",
+ "mistake": "A ratio of one-half is possible for a material with negative Poisson’s ratio.",
+ "remember": "For an isotropic elastic material, Young’s modulus is less than three times its modulus of rigidity.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-D6.6",
   "variant": "D6.6",

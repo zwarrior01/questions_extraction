@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Density after small uniform compression with mass conserved",
+  "title": "Density change between two pressures",
   "chip": "Physics · Mechanical Properties of Solids · Bulk Modulus and Hydraulic Compression",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,63 +12,64 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A sealed hydraulic oil charge starts at density 8.8 × 10² kg m⁻³. A pressure increment of 48 MPa is then applied uniformly. Take its bulk modulus as 1.6 GPa over this interval and use the model ΔV/V_initial = −Δp/B. No oil enters or escapes. What final density does this model predict?"
+   "The density of oil at a pressure of 10 MPa is 855 kg m⁻³. If its bulk modulus is 2.0 GPa, its density at a pressure of 110 MPa is approximately"
   ],
   "options": [
    {
-    "text": "854 kg m⁻³",
-    "why_wrong": "Compression reduces the volume; using a larger volume predicts the wrong direction of density change."
+    "text": "810 kg m⁻³",
+    "why_wrong": "Density increases, rather than decreases, when the liquid is compressed."
    },
    {
-    "text": "967 kg m⁻³",
-    "why_wrong": "The supplied bulk law already gives the total volume strain; multiplying it by three overcounts compression."
+    "text": "950 kg m⁻³",
+    "why_wrong": "Counting the volume contraction twice overestimates the increase in density."
    },
    {
-    "text": "880 kg m⁻³",
-    "why_wrong": "Unchanged mass does not imply unchanged density when the volume contracts."
+    "text": "900 kg m⁻³"
    },
    {
-    "text": "907 kg m⁻³"
+    "text": "855 kg m⁻³",
+    "why_wrong": "The mass is unchanged but the volume decreases, so the density cannot remain unchanged."
    }
   ],
-  "answer": 4
+  "answer": 3
  },
- "ask": "Find the final density.",
+ "ask": "Find the density of the oil at the higher pressure.",
  "steps": [
   {
-   "title": "Determine the volume ratio",
+   "title": "Calculate the pressure change",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$V_f/V_0=1-\\Delta p/B$."
+       "$\\Delta p=p_2-p_1=100$ MPa."
       ]
      }
     }
    ]
   },
   {
-   "title": "Conserve mass",
+   "title": "Find the remaining volume",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$\\rho_fV_f=\\rho_0V_0$ gives $\\rho_f=\\rho_0/(1-\\Delta p/B)$."
+       "$V_f/V_i=1-\\Delta p/B=0.95$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Evaluate in consistent units",
+   "title": "Use the density relation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The required value is 907 kg m⁻³."
+       "$\\rho_f=\\rho_i/0.95$.",
+       "The density is approximately 900 kg m⁻³."
       ]
      }
     }
@@ -76,15 +77,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 3
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Find the remaining volume fraction, then conserve the mass of oil.",
- "mistake": "Unchanged mass does not imply unchanged density when the volume contracts.",
- "remember": "For fixed mass, density varies inversely with volume.",
+ "plan": "Use the pressure difference to find the volume contraction, then conserve mass.",
+ "mistake": "Use the pressure increment rather than the final pressure.",
+ "remember": "Bulk modulus relates volume strain to the change in pressure.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-D2.2-s2",
   "variant": "D2.2",

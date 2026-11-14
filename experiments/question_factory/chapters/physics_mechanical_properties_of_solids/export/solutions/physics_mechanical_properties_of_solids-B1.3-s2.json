@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Young modulus uncertainty from two extension-gauge readings",
+  "title": "Young’s modulus error from vernier readings",
   "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,63 +12,65 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "In a wire experiment, a travelling microscope reads 1.120 mm before an extra load and 1.920 mm afterwards. Each reading has maximum absolute uncertainty 0.0040 mm. The maximum fractional uncertainties of the load increment, unloaded wire length and wire diameter are respectively 0.015, 0.0030 and 0.0040. What is the maximum fractional uncertainty in the inferred Young’s modulus, using first-order worst-case propagation?"
+   "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is 0.01 mm. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is"
   ],
   "options": [
    {
+    "text": "0.062",
+    "why_wrong": "This counts the diameter error once instead of twice."
+   },
+   {
+    "text": "0.066"
+   },
+   {
     "text": "0.026",
-    "why_wrong": "Ignoring the two microscope uncertainties leaves out the extension error."
+    "why_wrong": "This omits the error in the extension."
    },
    {
-    "text": "0.0286",
-    "why_wrong": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error."
-   },
-   {
-    "text": "0.03",
-    "why_wrong": "A squared diameter doubles its fractional contribution; it does not halve it."
-   },
-   {
-    "text": "0.036"
+    "text": "0.046",
+    "why_wrong": "This includes the error of only one vernier reading."
    }
   ],
-  "answer": 4
+  "answer": 2
  },
- "ask": "Find the maximum fractional uncertainty in Young’s modulus.",
+ "ask": "Find the maximum fractional error in Young’s modulus.",
  "steps": [
   {
-   "title": "Propagate the measured difference",
+   "title": "Find the extension",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$x=r_2-r_1$, $\\delta x=2\\delta r$, so $\\delta x/x=2\\delta r/(r_2-r_1)$."
+       "$x=(60-10)\\times0.01=0.50$ mm.",
+       "The maximum error in the difference is $2\\times0.01=0.02$ mm."
       ]
      }
     }
    ]
   },
   {
-   "title": "Propagate the modulus",
+   "title": "Add the fractional contributions",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$Y=4FL/(\\pi d^2x)$ gives $\\delta Y/Y=\\delta F/F+\\delta L/L+2\\delta d/d+\\delta x/x$."
+       "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Evaluate in consistent units",
+   "title": "Evaluate",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The required value is 0.036."
+       "The contributions are 0.015, 0.003, 0.008 and 0.040.",
+       "The maximum fractional error is 0.066."
       ]
      }
     }
@@ -76,15 +78,15 @@
   }
  ],
  "answer": {
-  "option": 4
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Find the uncertainty of the difference of microscope readings, then add the fractional contributions in the modulus formula.",
- "mistake": "Gauge offsets do not add to form the extension; use the difference of readings in its fractional error.",
- "remember": "Offsets cancel in a difference, but independent worst-case absolute errors add.",
+ "plan": "Find the extension from the change of coinciding division, then add the fractional error contributions.",
+ "mistake": "The main-scale reading cancels, but the maximum errors in both readings still contribute.",
+ "remember": "A change in vernier coincidence gives the extension; both reading errors contribute to its maximum error.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-B1.3-s2",
   "variant": "B1.3",

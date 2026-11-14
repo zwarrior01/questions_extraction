@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Falling mass caught by elastic string: maximum extension",
+  "title": "Maximum extension of a wire under a falling load",
   "chip": "Physics · Mechanical Properties of Solids · Elastic Potential Energy of a Stretched Wire",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,63 +12,64 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A mass of 0.15 kg falls vertically from rest and travels 0.30 m before a light elastic string attached to it first becomes taut. The upper end of the string is fixed. Beyond its natural length the string obeys Hooke’s law with stiffness 75 N m⁻¹. Take g = 10 m s⁻². Neglect resistance and losses, and assume the string remains elastic throughout. What is the maximum extension beyond its natural length?"
+   "A mass of 1 kg attached to the lower end of a vertical steel wire is released from rest 1.2 mm above the position where the wire just becomes taut. The wire has length 2 m, cross-sectional area 1 mm² and Young’s modulus 2 × 10¹¹ Pa. Take g = 10 m s⁻². The maximum extension of the wire is"
   ],
   "options": [
    {
-    "text": "0.11 m",
-    "why_wrong": "This omits gravitational work while the string stretches."
+    "text": "0.60 mm"
    },
    {
-    "text": "0.131 m"
+    "text": "0.20 mm",
+    "why_wrong": "This is the maximum extension for a suddenly applied load with no initial fall."
    },
    {
-    "text": "0.02 m",
-    "why_wrong": "Static force balance does not give the lowest point reached during a fall."
+    "text": "0.10 mm",
+    "why_wrong": "Static force balance gives the equilibrium extension, not the maximum extension during the fall."
    },
    {
-    "text": "0.0881 m",
-    "why_wrong": "This doubles the elastic-energy coefficient."
+    "text": "0.40 mm",
+    "why_wrong": "This omits the factor one-half in the elastic energy."
    }
   ],
-  "answer": 2
+  "answer": 1
  },
  "ask": "Find the maximum extension.",
  "steps": [
   {
-   "title": "Physical model",
+   "title": "Account for the full fall",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension."
+       "At maximum extension, the mass has fallen through $h+x$ and is momentarily at rest."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply the relations",
+   "title": "Apply energy conservation",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$g m \\left(h + x\\right) = \\frac{k x^{2}}{2}$"
+       "$mg(h+x)=YA x^2/(2L)$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Result",
+   "title": "Solve for the extension",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "maximum extension = 0.131 m."
+       "With $x$ in metres, $5.0\\times10^4x^2-10x-0.012=0$.",
+       "The positive root gives a maximum extension of 0.60 mm."
       ]
      }
     }
@@ -76,15 +77,15 @@
   }
  ],
  "answer": {
-  "option": 2
+  "option": 1
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "At the lowest point kinetic energy is zero; gravity has done work during both the free fall and the extension.",
- "mistake": "Omitting gravity during the extension.",
- "remember": "The total gravitational fall is the slack-fall distance plus the extension.",
+ "plan": "Equate the loss of gravitational potential energy to the strain energy stored in the wire.",
+ "mistake": "Include gravitational work while the wire is stretching.",
+ "remember": "A falling load stores strain energy; static force balance does not give its turning point.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-E3.2",
   "variant": "E3.2",

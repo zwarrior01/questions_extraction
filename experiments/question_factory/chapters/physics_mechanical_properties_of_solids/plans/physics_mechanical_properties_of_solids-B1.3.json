@@ -2,81 +2,94 @@
  "schema": "wsp-1",
  "id": "physics_mechanical_properties_of_solids-B1.3",
  "subject": "physics",
- "question": "Young’s modulus of a wire is measured using an added load and the resulting extension. The maximum fractional uncertainties in the load increment, natural length and diameter are 0.010, 0.0020 and 0.0050, respectively. The extension-gauge readings before and after adding the load are 0.160 mm and 0.660 mm. Each reading has a maximum absolute uncertainty of 0.0050 mm. Using first-order worst-case propagation, what is the maximum fractional uncertainty in Young’s modulus?",
+ "question": "In Searle’s experiment, the added mass, wire length and wire diameter are measured as (1.000 ± 0.010) kg, (1.000 ± 0.002) m and (1.000 ± 0.005) mm, respectively. The micrometer readings before and after adding the mass are 0.160 mm and 0.660 mm, each with a maximum error of 0.005 mm. The maximum fractional error in Young’s modulus is",
  "unit_mode": "si",
  "quantities": [
   {
-   "id": "aF",
-   "symbol": "\\delta F/F",
-   "value": "0.01",
-   "unit": "",
+   "id": "m",
+   "symbol": "m",
+   "value": "1.000",
+   "unit": "kg",
    "role": "given",
-   "quote": "0.010"
+   "quote": "(1.000 ± 0.010) kg"
   },
   {
-   "id": "aL",
-   "symbol": "\\delta L/L",
+   "id": "dm",
+   "symbol": "dm",
+   "value": "0.010",
+   "unit": "kg",
+   "role": "given",
+   "quote": "(1.000 ± 0.010) kg"
+  },
+  {
+   "id": "L",
+   "symbol": "L",
+   "value": "1.000",
+   "unit": "m",
+   "role": "given",
+   "quote": "(1.000 ± 0.002) m"
+  },
+  {
+   "id": "dL",
+   "symbol": "dL",
    "value": "0.002",
-   "unit": "",
+   "unit": "m",
    "role": "given",
-   "quote": "0.0020"
+   "quote": "(1.000 ± 0.002) m"
   },
   {
-   "id": "ad",
-   "symbol": "\\delta d/d",
-   "value": "0.005",
-   "unit": "",
+   "id": "d",
+   "symbol": "d",
+   "value": "1.000",
+   "unit": "mm",
    "role": "given",
-   "quote": "0.0050"
+   "quote": "(1.000 ± 0.005) mm"
+  },
+  {
+   "id": "dd",
+   "symbol": "dd",
+   "value": "0.005",
+   "unit": "mm",
+   "role": "given",
+   "quote": "(1.000 ± 0.005) mm"
   },
   {
    "id": "r1",
-   "symbol": "r_1",
-   "value": "0.16",
+   "symbol": "r1",
+   "value": "0.160",
    "unit": "mm",
    "role": "given",
    "quote": "0.160 mm"
   },
   {
    "id": "r2",
-   "symbol": "r_2",
-   "value": "0.66",
+   "symbol": "r2",
+   "value": "0.660",
    "unit": "mm",
    "role": "given",
    "quote": "0.660 mm"
   },
   {
-   "id": "u",
-   "symbol": "\\delta r",
+   "id": "dr",
+   "symbol": "dr",
    "value": "0.005",
    "unit": "mm",
    "role": "given",
-   "quote": "0.0050 mm"
-  },
-  {
-   "id": "ax",
-   "symbol": "\\delta x/x",
-   "unit": "",
-   "role": "intermediate"
+   "quote": "0.005 mm"
   },
   {
    "id": "aY",
-   "symbol": "\\delta Y/Y",
+   "symbol": "aY",
    "unit": "",
    "role": "find",
-   "quote": "maximum fractional uncertainty in Young’s modulus"
+   "quote": "The maximum fractional error in Young’s modulus"
   }
  ],
  "steps": [
   {
-   "find": "ax",
-   "equation": "ax=2*u/(r2-r1)",
-   "law": "uncertainty in a difference"
-  },
-  {
    "find": "aY",
-   "equation": "aY=aF+aL+2*ad+ax",
-   "law": "maximum fractional uncertainty"
+   "equation": "aY=dm/m+dL/L+2*dd/d+2*dr/(r2-r1)",
+   "law": "maximum fractional error"
   }
  ],
  "figure": null,
@@ -88,17 +101,17 @@
   },
   {
    "label": "b",
-   "value": "0.042",
-   "unit": ""
-  },
-  {
-   "label": "c",
    "value": "0.037",
    "unit": ""
   },
   {
+   "label": "c",
+   "value": "0.042",
+   "unit": ""
+  },
+  {
    "label": "d",
-   "value": "0.0246",
+   "value": "0.022",
    "unit": ""
   }
  ],

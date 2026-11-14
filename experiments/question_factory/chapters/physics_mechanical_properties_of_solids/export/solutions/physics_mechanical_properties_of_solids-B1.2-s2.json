@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Infer modulus from two separate load-length tests",
+  "title": "Young’s modulus from two load readings",
   "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
   "subject": "Physics",
   "chapter": "Mechanical Properties of Solids",
@@ -12,80 +12,68 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "A fine alloy suspension wire is tested in two separate trials, not with simultaneous loads. Its natural length is 1.25 m and cross-sectional area is 0.30 mm². Trial 1 gives total length l₁ = 1.2504 m with W₁ = 9.0 N; trial 2 gives l₂ = 1.2510 m with W₂ = 22.5 N. Both loads are within the linear range. What Young’s modulus follows from the change between the two trials?"
+   "A wire of natural length 1.50 m and cross-sectional area 0.50 mm² has lengths l₁ = 1.5002 m and l₂ = 1.5008 m under loads W₁ = 10 N and W₂ = 40 N, respectively. Its Young’s modulus is"
   ],
   "options": [
    {
-    "text": "4.02 × 10¹⁰ Pa",
-    "why_wrong": "Adding the two extensions incorrectly replaces their difference in the incremental test."
+    "text": "2.50 × 10¹¹ Pa",
+    "why_wrong": "This adds the loads instead of subtracting them."
    },
    {
-    "text": "6.25 × 10¹⁰ Pa",
-    "why_wrong": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus."
+    "text": "1.50 × 10¹¹ Pa"
    },
    {
-    "text": "9.38 × 10¹⁰ Pa"
+    "text": "5.00 × 10¹⁰ Pa",
+    "why_wrong": "This uses the smaller load rather than the increase in load."
    },
    {
-    "text": "5.62 × 10¹⁰ Pa",
-    "why_wrong": "The length difference between trials must accompany the load difference; the larger trial’s total extension is a different change."
+    "text": "2.00 × 10¹¹ Pa",
+    "why_wrong": "This uses the final load instead of the load increment."
    }
   ],
-  "answer": 3,
+  "answer": 2,
   "figure": {
    "fig": "wire_load_tests",
    "params": {
     "tests": [
      {
-      "F": 9,
-      "length": 1.2504
+      "F": 10,
+      "length": 1.5002
      },
      {
-      "F": 22.5,
-      "length": 1.251
+      "F": 40,
+      "length": 1.5008
      }
     ],
-    "name": "Alloy wire",
+    "name": "Same wire",
     "values": false
    }
   }
  },
- "ask": "Find the Young’s modulus.",
+ "ask": "Find Young’s modulus.",
  "steps": [
   {
-   "title": "Take corresponding differences",
+   "title": "Subtract the two load relations",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$\\Delta W=W_2-W_1$, $\\Delta\\ell=\\ell_2-\\ell_1$."
+       "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$."
       ]
      }
     }
    ]
   },
   {
-   "title": "Infer the material modulus",
+   "title": "Calculate the modulus",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "$Y=\\dfrac{(W_2-W_1)L}{A(\\ell_2-\\ell_1)}$."
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "title": "Evaluate in consistent units",
-   "blocks": [
-    {
-     "tool": "text",
-     "data": {
-      "lines": [
-       "The required value is 9.38 × 10¹⁰ Pa."
+       "$Y=(W_2-W_1)L/[A(l_2-l_1)]$.",
+       "Young’s modulus is 1.50 × 10¹¹ Pa."
       ]
      }
     }
@@ -93,15 +81,15 @@
   }
  ],
  "answer": {
-  "option": 3
+  "option": 2
  },
  "gate": {
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Subtract the two load–length equations so the natural-length offset cancels.",
- "mistake": "Using the smaller load rather than the increase in load with the measured length change gives too small a modulus.",
- "remember": "Use matching load and length differences from separate trials.",
+ "plan": "Use the increase in load and the corresponding increase in length.",
+ "mistake": "The change in length must be paired with the change in load.",
+ "remember": "Subtracting the two Hooke’s law equations removes the common length offset.",
  "source": {
   "factory_id": "physics_mechanical_properties_of_solids-B1.2-s2",
   "variant": "B1.2",

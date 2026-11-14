@@ -281,10 +281,6 @@
     "remember": "Elastic deformation is recovered on unloading; plastic deformation leaves a permanent set."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -292,6 +288,10 @@
    "agrees": true,
    "reason": "The recovered extension is elastic, while the extension that remains after unloading is plastic.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -2210,28 +2210,6 @@
     "remember": "The maximum absolute errors in a difference add; the diameter contributes twice its fractional error."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "aY": {
-      "value": 0.042,
-      "unit": "",
-      "tex": "0.042",
-      "part": null,
-      "symbol": "aY"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (aY)",
-      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*dr/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -2373,6 +2351,28 @@
    },
    "values": {
     "err": "0.042 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "aY": {
+      "value": 0.042,
+      "unit": "",
+      "tex": "0.042",
+      "part": null,
+      "symbol": "aY"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (aY)",
+      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*dr/(r2-r1)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -6643,10 +6643,6 @@
     "remember": "Permanent shape change alone does not determine resistance to volume compression."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -6654,6 +6650,10 @@
    "agrees": true,
    "reason": "A permanent shear deformation does not specify the material’s resistance to volume change, so its bulk modulus is undetermined.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -7774,28 +7774,6 @@
     "remember": "For fixed mass, density is inversely proportional to volume."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "r": {
-      "value": 1000.0,
-      "unit": "kg m^-3",
-      "tex": "1000",
-      "part": null,
-      "symbol": "r"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (r)",
-      "message": "'bulk modulus and conservation of mass' (r*(1-p/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -7874,6 +7852,28 @@
    },
    "values": {
     "rho2": "1000 kg m^-3"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 1000.0,
+      "unit": "kg m^-3",
+      "tex": "1000",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'bulk modulus and conservation of mass' (r*(1-p/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -10085,10 +10085,6 @@
     "remember": "For an isotropic elastic material, Young’s modulus is less than three times its modulus of rigidity."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -10096,6 +10092,10 @@
    "agrees": true,
    "reason": "For a stable isotropic elastic material, Y/G = 2(1 + ν) lies between 0 and 3, so 7/2 is impossible.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -12881,28 +12881,6 @@
     "remember": "At equal tensile force and Young’s modulus, energy density varies as the inverse fourth power of diameter."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "r": {
-      "value": 5.0625,
-      "unit": "",
-      "tex": "5.06",
-      "part": null,
-      "symbol": "r"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (r)",
-      "message": "'elastic energy per unit volume' (r=(dQ/dP)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -12969,6 +12947,28 @@
    },
    "values": {
     "R": "5.06 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 5.0625,
+      "unit": "",
+      "tex": "5.06",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'elastic energy per unit volume' (r=(dQ/dP)^4) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -13423,28 +13423,6 @@
     "remember": "A falling load stores strain energy; static force balance does not give its turning point."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.6,
-      "unit": "mm",
-      "tex": "0.6",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "a",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'conservation of mechanical energy' (m*g*(h+x)=Y*A*x^2/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -13548,6 +13526,28 @@
    },
    "values": {
     "x": "0.6 mm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.6,
+      "unit": "mm",
+      "tex": "0.6",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "a",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'conservation of mechanical energy' (m*g*(h+x)=Y*A*x^2/(2*L)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -14812,10 +14812,6 @@
     "remember": "Beam depth reduces bending effectively; an I-section retains depth with less material."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -14823,6 +14819,10 @@
    "agrees": true,
    "reason": "Beam sag is more sensitive to depth than breadth, I-sections place material efficiently, and rounded ends reduce a pillar’s buckling load.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -15495,10 +15495,6 @@
     "remember": "Complete recovery, rather than proportionality of stress and strain, defines elastic deformation."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -15506,6 +15502,10 @@
    "agrees": true,
    "reason": "Elastic deformation is identified by recovery of the original dimensions, even when stress and strain are not proportional.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -15650,28 +15650,6 @@
     "remember": "Both normal force and inclined area supply an angular factor."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "s": {
-      "value": 2999999.9999999995,
-      "unit": "Pa",
-      "tex": "3\\times10^{6}",
-      "part": null,
-      "symbol": "s"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (s)",
-      "message": "'normal stress on an inclined section' (s=F*sin(alpha)^2/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -15750,6 +15728,28 @@
    },
    "values": {
     "sigma": "3\\times10^{6} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "s": {
+      "value": 2999999.9999999995,
+      "unit": "Pa",
+      "tex": "3\\times10^{6}",
+      "part": null,
+      "symbol": "s"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (s)",
+      "message": "'normal stress on an inclined section' (s=F*sin(alpha)^2/A) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -16201,10 +16201,6 @@
     "remember": "At the same strain, the material with greater Young’s modulus requires greater stress."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -16212,6 +16208,10 @@
    "agrees": true,
    "reason": "The assertion is false because rubber has a much lower Young’s modulus than steel, while the reason correctly defines Young’s modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -16329,28 +16329,6 @@
     "remember": "The Young’s modulus of aluminium is about 70 GPa."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Y": {
-      "value": 70000000000.0,
-      "unit": "Pa",
-      "tex": "7\\times10^{10}",
-      "part": null,
-      "symbol": "Y"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Y)",
-      "message": "'tabulated Young modulus of aluminium' (Y=Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -16411,6 +16389,28 @@
    },
    "values": {
     "Y": "7\\times10^{10} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 70000000000.0,
+      "unit": "Pa",
+      "tex": "7\\times10^{10}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'tabulated Young modulus of aluminium' (Y=Ya) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -16846,28 +16846,6 @@
     "remember": "Subtracting the two Hooke’s law equations removes the common length offset."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "Y": {
-      "value": 150000000000.0,
-      "unit": "Pa",
-      "tex": "1.5\\times10^{11}",
-      "part": null,
-      "symbol": "Y"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (Y)",
-      "message": "'Hooke’s law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -16990,6 +16968,28 @@
    },
    "values": {
     "Y": "1.5\\times10^{11} Pa"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Y": {
+      "value": 150000000000.0,
+      "unit": "Pa",
+      "tex": "1.5\\times10^{11}",
+      "part": null,
+      "symbol": "Y"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (Y)",
+      "message": "'Hooke’s law' (F2-F1=Y*A*(l2-l1)/L) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -17195,33 +17195,6 @@
     "remember": "A change in vernier coincidence gives the extension; both reading errors contribute to its maximum error."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "aY": {
-      "value": 0.066,
-      "unit": "",
-      "tex": "0.066",
-      "part": null,
-      "symbol": "aY"
-     }
-    },
-    "chosen": "b",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (ext)",
-      "message": "'vernier reading difference' (ext=(n2-n1)*lc) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     },
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (aY)",
-      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*lc/ext) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -17363,6 +17336,33 @@
    },
    "values": {
     "err": "0.066 "
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "aY": {
+      "value": 0.066,
+      "unit": "",
+      "tex": "0.066",
+      "part": null,
+      "symbol": "aY"
+     }
+    },
+    "chosen": "b",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (ext)",
+      "message": "'vernier reading difference' (ext=(n2-n1)*lc) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     },
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (aY)",
+      "message": "'maximum fractional error' (aY=dm/m+dL/L+2*dd/d+2*lc/ext) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -20460,28 +20460,6 @@
     "remember": "The attached mass contributes constant tension; the wire’s own weight contributes tension increasing with height."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "x": {
-      "value": 0.28,
-      "unit": "mm",
-      "tex": "0.28",
-      "part": null,
-      "symbol": "x"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (x)",
-      "message": "'elongation under varying tension' (x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -20584,6 +20562,28 @@
    },
    "values": {
     "x": "0.28 mm"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "x": {
+      "value": 0.28,
+      "unit": "mm",
+      "tex": "0.28",
+      "part": null,
+      "symbol": "x"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (x)",
+      "message": "'elongation under varying tension' (x=M*g*L/(A*Y)+rho*g*L^2/(2*Y)) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -20846,28 +20846,6 @@
     "remember": "Two equal inclined tensions share the weight through their vertical components."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "T": {
-      "value": 25.0,
-      "unit": "N",
-      "tex": "25",
-      "part": null,
-      "symbol": "T"
-     }
-    },
-    "chosen": "d",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[0] (T)",
-      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -20974,6 +20952,28 @@
    },
    "values": {
     "T": "25 N"
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "T": {
+      "value": 25.0,
+      "unit": "N",
+      "tex": "25",
+      "part": null,
+      "symbol": "T"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (T)",
+      "message": "'vertical force equilibrium' (2*T*h/sqrt((s/2)^2+h^2)=m*g) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
    }
   }
  },
@@ -21485,10 +21485,6 @@
     "remember": "The proportional limit and elastic limit need not coincide."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -21496,6 +21492,10 @@
    "agrees": true,
    "reason": "On the standard metal stress–strain curve, A is the proportional limit, B the elastic limit, D the ultimate tensile strength, and E the fracture point.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -22816,28 +22816,6 @@
     "remember": "Bulk modulus relates volume strain to the change in pressure."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": {
-    "answers": {
-     "r": {
-      "value": 900.0,
-      "unit": "kg m^-3",
-      "tex": "900",
-      "part": null,
-      "symbol": "r"
-     }
-    },
-    "chosen": "c",
-    "warnings": [
-     {
-      "code": "LAW_NEW",
-      "where": "steps[1] (r)",
-      "message": "'bulk modulus and conservation of mass' (r*(1-dp/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
-     }
-    ]
-   }
-  },
   "blind": {
    "kind": "plan",
    "ok": true,
@@ -22935,6 +22913,28 @@
    "values": {
     "rho2": "900 kg m^-3"
    }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 900.0,
+      "unit": "kg m^-3",
+      "tex": "900",
+      "part": null,
+      "symbol": "r"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[1] (r)",
+      "message": "'bulk modulus and conservation of mass' (r*(1-dp/B)=rho) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
   }
  },
  {
@@ -23003,10 +23003,6 @@
     "remember": "Greater bulk modulus means smaller compressibility."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -23014,6 +23010,10 @@
    "agrees": true,
    "reason": "Compressibility is the reciprocal of bulk modulus, so the increasing order is A, C, B.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -23352,10 +23352,6 @@
     "remember": "Compressibility measures fractional volume contraction per unit pressure increase."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -23363,6 +23359,10 @@
    "agrees": true,
    "reason": "The fractional volume decrease per unit pressure increase is the definition of compressibility.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -23429,10 +23429,6 @@
     "remember": "The incompressible limit has infinite bulk modulus and zero compressibility."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -23440,6 +23436,10 @@
    "agrees": true,
    "reason": "An incompressible material has zero compressibility and therefore an infinite bulk modulus.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  },
  {
@@ -27281,10 +27281,6 @@
     "remember": "Mountain-base loading is not uniform pressure on all faces."
    }
   },
-  "checks": {
-   "problems": [],
-   "solved": null
-  },
   "blind": {
    "kind": "reason",
    "ok": true,
@@ -27292,6 +27288,10 @@
    "agrees": true,
    "reason": "Overlying rock compresses the rock below while the mountain’s geometry also creates a shear component.",
    "doubt": ""
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
   }
  }
 ]
