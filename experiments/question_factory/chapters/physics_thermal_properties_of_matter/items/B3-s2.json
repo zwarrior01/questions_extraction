@@ -1,0 +1,361 @@
+{
+ "level": "B3",
+ "set": 2,
+ "model": "B",
+ "items": [
+  {
+   "variant": "B3.1",
+   "set": 2,
+   "tag": "B3.1-s2",
+   "item": {
+    "variant": "B3.1",
+    "question": "A calorimeter of water equivalent 100 g contains 100 g water at 20 °C. Into it, 100 g water at 80 °C is poured. Neglecting heat loss, the equilibrium temperature in kelvin is",
+    "options": [
+     "333 K",
+     "40 K",
+     "313 K",
+     "323 K"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The calorimeter and cold water together have the heat capacity of 200 g water.",
+     "Heat balance gives 100(80 − t) = 200(t − 20).",
+     "Convert the resulting Celsius temperature to kelvin: 313 K."
+    ],
+    "distractors": {
+     "1": "This places the calorimeter initially at the hot-water temperature.",
+     "2": "This is the Celsius reading expressed incorrectly in kelvin.",
+     "4": "This neglects the heat absorbed by the calorimeter."
+    },
+    "chunk_ids": [
+     "6985d565-ce37-45a7-9137-ebbe6668fdf2",
+     "2bce44aa-b1f5-42c9-9684-83a77d875379"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "B3.1",
+     "subject": "physics",
+     "question": "A calorimeter of water equivalent 100 g contains 100 g water at 20 °C. Into it, 100 g water at 80 °C is poured. Neglecting heat loss, the equilibrium temperature in kelvin is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "equiv",
+       "symbol": "equiv",
+       "value": "100",
+       "unit": "g",
+       "quote": "100 g",
+       "role": "given"
+      },
+      {
+       "id": "coldmass",
+       "symbol": "coldmass",
+       "value": "100",
+       "unit": "g",
+       "quote": "100 g",
+       "role": "given"
+      },
+      {
+       "id": "cold",
+       "symbol": "cold",
+       "value": "20",
+       "unit": "°C",
+       "quote": "20 °C",
+       "role": "given"
+      },
+      {
+       "id": "hotmass",
+       "symbol": "hotmass",
+       "value": "100",
+       "unit": "g",
+       "quote": "100 g",
+       "role": "given"
+      },
+      {
+       "id": "hot",
+       "symbol": "hot",
+       "value": "80",
+       "unit": "°C",
+       "quote": "80 °C",
+       "role": "given"
+      },
+      {
+       "id": "final",
+       "symbol": "final",
+       "unit": "K",
+       "role": "find",
+       "quote": "A calorimeter of water equivalent 100 g contains 100 g water at 20 °C. Into it, 100 g water at 80 °C is poured. Neglecting heat loss, the equilibrium temperature in kelvin is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "final",
+       "equation": "hotmass*(hot-final)=(coldmass+equiv)*(final-cold)"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "333",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "40",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "313",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "323",
+       "unit": "K"
+      }
+     ],
+     "answer_for_options": "final"
+    },
+    "solution": {
+     "title": "Calorimeter balance",
+     "ask": "Find the equilibrium temperature.",
+     "plan": "The calorimeter and cold water together have the heat capacity of 200 g water.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "The calorimeter and cold water together have the heat capacity of 200 g water."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Heat balance gives 100(80 − t) = 200(t − 20)."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "Convert the resulting Celsius temperature to kelvin: 313 K."
+       ]
+      }
+     ],
+     "mistake": "This neglects the heat absorbed by the calorimeter.",
+     "remember": "Add water equivalent to the water initially in the calorimeter."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "final": {
+      "value": 313.15,
+      "unit": "K",
+      "tex": "313",
+      "part": null,
+      "symbol": "final"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "B3.2",
+   "set": 2,
+   "tag": "B3.2-s2",
+   "item": {
+    "variant": "B3.2",
+    "question": "Equal masses of liquids A and B at 20 °C and 80 °C mix to 40 °C. Equal masses of B and C at 20 °C and 80 °C mix to 60 °C. Neglect heat loss. Their specific heats satisfy",
+    "options": [
+     "c_B = 2c_A = 2c_C",
+     "c_A = 2c_B = 4c_C",
+     "c_C = 2c_B = 4c_A",
+     "c_A = c_C = 2c_B"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "For the first mixture, c_A(40 − 20) = c_B(80 − 40), so c_A = 2c_B.",
+     "For the second, c_B(60 − 20) = c_C(80 − 60), so c_C = 2c_B.",
+     "Combining gives c_A = c_C = 2c_B."
+    ],
+    "distractors": {
+     "1": "This reverses which liquid undergoes the smaller temperature change in each mixture.",
+     "2": "The second mixture gives c_C greater than c_B, not smaller.",
+     "3": "The first mixture gives c_A greater than c_B, not smaller."
+    },
+    "chunk_ids": [
+     "6985d565-ce37-45a7-9137-ebbe6668fdf2",
+     "2bce44aa-b1f5-42c9-9684-83a77d875379"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Repeated mixing",
+     "ask": "Compare the three specific heats.",
+     "plan": "For the first mixture, c_A(40 − 20) = c_B(80 − 40), so c_A = 2c_B.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "For the first mixture, c_A(40 − 20) = c_B(80 − 40), so c_A = 2c_B."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "For the second, c_B(60 − 20) = c_C(80 − 60), so c_C = 2c_B."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "Combining gives c_A = c_C = 2c_B."
+       ]
+      }
+     ],
+     "mistake": "This reverses which liquid undergoes the smaller temperature change in each mixture.",
+     "remember": "Infer each capacity ratio from its own heat balance before combining them."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B3.3",
+   "set": 2,
+   "tag": "B3.3-s2",
+   "item": {
+    "variant": "B3.3",
+    "question": "A hot metal is added to cold water in a copper calorimeter. Heat loss is negligible, but the calorimeter’s heat capacity is omitted in the calculation. The calculated specific heat of the metal is",
+    "options": [
+     "Less than its true value",
+     "Greater than its true value",
+     "Equal to its true value",
+     "Negative"
+    ],
+    "answer": 1,
+    "nature": "concept",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "The metal supplies heat to both the water and the copper vessel.",
+     "Omitting the vessel counts too little heat gained for the measured metal temperature fall.",
+     "The calculated specific heat is less than its true value."
+    ],
+    "distractors": {
+     "2": "The omitted vessel heat reduces the inferred heat released by the metal.",
+     "3": "Negligible external heat loss does not remove the vessel’s heat capacity.",
+     "4": "The water warms and the metal cools, so the inferred heat capacity remains positive."
+    },
+    "chunk_ids": [
+     "6985d565-ce37-45a7-9137-ebbe6668fdf2",
+     "2bce44aa-b1f5-42c9-9684-83a77d875379"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Experimental choices and loss",
+     "ask": "Identify the bias in the calculated specific heat.",
+     "plan": "The metal supplies heat to both the water and the copper vessel.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "The metal supplies heat to both the water and the copper vessel."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Omitting the vessel counts too little heat gained for the measured metal temperature fall."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "The calculated specific heat is less than its true value."
+       ]
+      }
+     ],
+     "mistake": "The omitted vessel heat reduces the inferred heat released by the metal.",
+     "remember": "Include every body whose temperature changes in the heat balance."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "B3.4",
+   "set": 2,
+   "tag": "B3.4-s2",
+   "item": {
+    "variant": "B3.4",
+    "question": "A thin copper calorimeter is surrounded by glass wool. The main purpose of the glass wool is to",
+    "options": [
+     "Absorb heat released by the water",
+     "Reduce heat exchange with the surroundings",
+     "Make the water and copper reach the same temperature faster",
+     "Increase the heat capacity of the copper vessel"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 1,
+    "figure": null,
+    "explanation": [
+     "Copper helps the inner vessel reach a uniform temperature.",
+     "Glass wool is a poor conductor and acts as an insulating jacket.",
+     "It reduces heat exchange with the surroundings."
+    ],
+    "distractors": {
+     "1": "Absorbing the sample’s heat would defeat the calorimeter’s isolation.",
+     "3": "Thermal contact and copper’s conductivity equalise the inner temperatures.",
+     "4": "The jacket is used for insulation, not to increase the measured heat capacity."
+    },
+    "chunk_ids": [
+     "6985d565-ce37-45a7-9137-ebbe6668fdf2",
+     "2bce44aa-b1f5-42c9-9684-83a77d875379"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Calorimeter construction",
+     "ask": "Identify the purpose of the outer jacket.",
+     "plan": "Copper helps the inner vessel reach a uniform temperature.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "Copper helps the inner vessel reach a uniform temperature."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Glass wool is a poor conductor and acts as an insulating jacket."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "It reduces heat exchange with the surroundings."
+       ]
+      }
+     ],
+     "mistake": "Thermal contact and copper’s conductivity equalise the inner temperatures.",
+     "remember": "The inner vessel conducts well; the outer jacket insulates."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

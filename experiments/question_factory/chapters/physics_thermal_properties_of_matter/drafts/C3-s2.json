@@ -1,0 +1,593 @@
+{
+  "items": [
+    {
+      "variant": "C3.1",
+      "question": "Four identical insulated rods, each of thermal resistance 5 K W⁻¹, meet at O. Their ends A, B, C and D are at 500 K, 400 K, 300 K and 200 K. The steady rate of heat flow from O to D is",
+      "options": [
+        "20 W",
+        "7.5 W",
+        "30 W",
+        "60 W"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": {
+        "fig": "vector_diagram",
+        "params": {
+          "points": [
+            {
+              "id": "O",
+              "at": [
+                0,
+                0
+              ],
+              "label": "O",
+              "pos": "ne",
+              "dot": true
+            },
+            {
+              "id": "A",
+              "at": [
+                -2,
+                0
+              ],
+              "label": "A",
+              "pos": "w",
+              "dot": true
+            },
+            {
+              "id": "B",
+              "at": [
+                0,
+                2
+              ],
+              "label": "B",
+              "pos": "n",
+              "dot": true
+            },
+            {
+              "id": "C",
+              "at": [
+                2,
+                0
+              ],
+              "label": "C",
+              "pos": "e",
+              "dot": true
+            },
+            {
+              "id": "D",
+              "at": [
+                0,
+                -2
+              ],
+              "label": "D",
+              "pos": "s",
+              "dot": true
+            }
+          ],
+          "values": false,
+          "lines": [
+            {
+              "from": "A",
+              "to": "O",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "B",
+              "to": "O",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "C",
+              "to": "O",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "D",
+              "to": "O",
+              "dashed": false,
+              "color": "ink"
+            }
+          ],
+          "texts": []
+        },
+        "caption": "Insulated conducting rods"
+      },
+      "explanation": [
+        "At O, the sum of rates of heat flow into the junction is zero.",
+        "Equal resistances give T_O = (500 + 400 + 300 + 200)/4.",
+        "The rate through OD is (T_O − 200)/R = 30 W."
+      ],
+      "distractors": {
+        "1": "The junction is not held at the temperature of end C.",
+        "2": "The four rods are not a single series chain.",
+        "4": "The rod OD begins at the junction temperature, not the hottest reservoir temperature."
+      },
+      "chunk_ids": [
+        "bb4e5d28-caa6-4826-9531-832d5b6df250",
+        "cff382ec-20c4-4180-a8ec-13c698f1976b",
+        "e2dcf6ac-5f06-4c38-a580-cc0adbf5d5d5",
+        "3093abde-29c5-4323-a762-1f53c10c69f8",
+        "754ea408-f8c2-4396-9ca2-bc116444b972",
+        "c5a9ae4d-1b3a-4f68-b2ee-0451cfa6a069"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-C3.1-s2",
+        "subject": "physics",
+        "question": "Four identical insulated rods, each of thermal resistance 5 K W⁻¹, meet at O. Their ends A, B, C and D are at 500 K, 400 K, 300 K and 200 K. The steady rate of heat flow from O to D is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "resistance",
+            "symbol": "resistance",
+            "value": "5",
+            "unit": "K W^-1",
+            "quote": "5 K W⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "ta",
+            "symbol": "ta",
+            "value": "500",
+            "unit": "K",
+            "quote": "500 K",
+            "role": "given"
+          },
+          {
+            "id": "tb",
+            "symbol": "tb",
+            "value": "400",
+            "unit": "K",
+            "quote": "400 K",
+            "role": "given"
+          },
+          {
+            "id": "tc",
+            "symbol": "tc",
+            "value": "300",
+            "unit": "K",
+            "quote": "300 K",
+            "role": "given"
+          },
+          {
+            "id": "td",
+            "symbol": "td",
+            "value": "200",
+            "unit": "K",
+            "quote": "200 K",
+            "role": "given"
+          },
+          {
+            "id": "junction",
+            "symbol": "junction",
+            "unit": "K",
+            "role": "intermediate"
+          },
+          {
+            "id": "rate",
+            "symbol": "rate",
+            "unit": "W",
+            "role": "find",
+            "quote": "Four identical insulated rods, each of thermal resistance 5 K W⁻¹, meet at O. Their ends A, B, C and D are at 500 K, 400 K, 300 K and 200 K. The steady rate of heat flow from O to D is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "junction",
+            "equation": "junction=(ta+tb+tc+td)/4"
+          },
+          {
+            "find": "rate",
+            "equation": "rate=(junction-td)/resistance"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "20",
+            "unit": "W"
+          },
+          {
+            "label": "b",
+            "value": "7.5",
+            "unit": "W"
+          },
+          {
+            "label": "c",
+            "value": "30",
+            "unit": "W"
+          },
+          {
+            "label": "d",
+            "value": "60",
+            "unit": "W"
+          }
+        ],
+        "answer_for_options": "rate"
+      },
+      "solution": {
+        "title": "Several reservoirs",
+        "ask": "Find the rate of heat flow from O to D.",
+        "plan": "At O, the sum of rates of heat flow into the junction is zero.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "At O, the sum of rates of heat flow into the junction is zero."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Equal resistances give T_O = (500 + 400 + 300 + 200)/4."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "The rate through OD is (T_O − 200)/R = 30 W."
+            ]
+          }
+        ],
+        "mistake": "The rod OD begins at the junction temperature, not the hottest reservoir temperature.",
+        "remember": "First balance all junction flows, then use the temperature drop across the requested arm."
+      }
+    },
+    {
+      "variant": "C3.2",
+      "question": "Five rods of equal thermal resistance form square ABCD and diagonal BD, as shown. A and B are maintained at different temperatures. If the rate of heat flow through AB is H, its magnitude through BD in steady state is",
+      "options": [
+        "H/5",
+        "H/2",
+        "Zero",
+        "2H/5"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": {
+        "fig": "vector_diagram",
+        "params": {
+          "points": [
+            {
+              "id": "A",
+              "at": [
+                -2,
+                2
+              ],
+              "label": "A",
+              "pos": "nw",
+              "dot": true
+            },
+            {
+              "id": "B",
+              "at": [
+                2,
+                2
+              ],
+              "label": "B",
+              "pos": "ne",
+              "dot": true
+            },
+            {
+              "id": "C",
+              "at": [
+                2,
+                -2
+              ],
+              "label": "C",
+              "pos": "se",
+              "dot": true
+            },
+            {
+              "id": "D",
+              "at": [
+                -2,
+                -2
+              ],
+              "label": "D",
+              "pos": "sw",
+              "dot": true
+            }
+          ],
+          "values": false,
+          "lines": [
+            {
+              "from": "A",
+              "to": "B",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "D",
+              "to": "A",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "B",
+              "to": "D",
+              "dashed": false,
+              "color": "ink"
+            }
+          ],
+          "texts": []
+        },
+        "caption": "Insulated conducting rods"
+      },
+      "explanation": [
+        "The direct branch AB is in parallel with the rest of the network.",
+        "Between D and B, rod DB of resistance R is parallel to DCB of resistance 2R, giving 2R/3.",
+        "Branch ADB therefore has resistance R + 2R/3 = 5R/3; its rate is 3H/5.",
+        "Two-thirds of that rate passes through DB, giving 2H/5."
+      ],
+      "distractors": {
+        "1": "This is the rate through the two-rod path DCB.",
+        "2": "The diagonal changes the division of temperature drops.",
+        "3": "The fixed-temperature vertices are adjacent, so B and D are not symmetry-equivalent."
+      },
+      "chunk_ids": [
+        "bb4e5d28-caa6-4826-9531-832d5b6df250",
+        "cff382ec-20c4-4180-a8ec-13c698f1976b",
+        "e2dcf6ac-5f06-4c38-a580-cc0adbf5d5d5",
+        "3093abde-29c5-4323-a762-1f53c10c69f8",
+        "754ea408-f8c2-4396-9ca2-bc116444b972",
+        "c5a9ae4d-1b3a-4f68-b2ee-0451cfa6a069"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Symmetric network",
+        "ask": "Find the rate of heat flow through the diagonal.",
+        "plan": "The direct branch AB is in parallel with the rest of the network.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "The direct branch AB is in parallel with the rest of the network."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Between D and B, rod DB of resistance R is parallel to DCB of resistance 2R, giving 2R/3."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "Branch ADB therefore has resistance R + 2R/3 = 5R/3; its rate is 3H/5."
+            ]
+          },
+          {
+            "title": "Conclude",
+            "lines": [
+              "Two-thirds of that rate passes through DB, giving 2H/5."
+            ]
+          }
+        ],
+        "mistake": "This is the rate through the two-rod path DCB.",
+        "remember": "Check which vertices are held fixed before using a symmetry argument."
+      }
+    },
+    {
+      "variant": "C3.3",
+      "question": "In the figure, each rod has thermal resistance R. The solid paths AB and ACB carry total heat at rate H between fixed-temperature ends A and B. Two more rods AD and DB are added. The new total rate is",
+      "options": [
+        "4H/3",
+        "3H/4",
+        "2H",
+        "3H/2"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": {
+        "fig": "vector_diagram",
+        "params": {
+          "points": [
+            {
+              "id": "A",
+              "at": [
+                -2,
+                0
+              ],
+              "label": "A",
+              "pos": "w",
+              "dot": true
+            },
+            {
+              "id": "B",
+              "at": [
+                2,
+                0
+              ],
+              "label": "B",
+              "pos": "e",
+              "dot": true
+            },
+            {
+              "id": "C",
+              "at": [
+                0,
+                2
+              ],
+              "label": "C",
+              "pos": "n",
+              "dot": true
+            },
+            {
+              "id": "D",
+              "at": [
+                0,
+                -2
+              ],
+              "label": "D",
+              "pos": "s",
+              "dot": true
+            }
+          ],
+          "values": false,
+          "lines": [
+            {
+              "from": "A",
+              "to": "B",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "C",
+              "to": "B",
+              "dashed": false,
+              "color": "ink"
+            },
+            {
+              "from": "A",
+              "to": "D",
+              "dashed": true,
+              "color": "ink"
+            },
+            {
+              "from": "D",
+              "to": "B",
+              "dashed": true,
+              "color": "ink"
+            }
+          ],
+          "texts": []
+        },
+        "caption": "Thermal network: dashed rods are added"
+      },
+      "explanation": [
+        "Initially R is parallel to 2R, so the total conductance is 3/(2R).",
+        "The added two-rod branch contributes conductance 1/(2R).",
+        "The new-to-old conductance ratio is [2/R]/[3/(2R)] = 4/3; the new rate is 4H/3."
+      ],
+      "distractors": {
+        "2": "This reverses the conductance ratio.",
+        "3": "The added branch has two rods in series and does not double the initial conductance.",
+        "4": "This counts only two initial rods rather than the full parallel network."
+      },
+      "chunk_ids": [
+        "bb4e5d28-caa6-4826-9531-832d5b6df250",
+        "cff382ec-20c4-4180-a8ec-13c698f1976b",
+        "e2dcf6ac-5f06-4c38-a580-cc0adbf5d5d5",
+        "3093abde-29c5-4323-a762-1f53c10c69f8",
+        "754ea408-f8c2-4396-9ca2-bc116444b972",
+        "c5a9ae4d-1b3a-4f68-b2ee-0451cfa6a069"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Series-parallel rearrangement",
+        "ask": "Find the total rate after adding the branch.",
+        "plan": "Initially R is parallel to 2R, so the total conductance is 3/(2R).",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "Initially R is parallel to 2R, so the total conductance is 3/(2R)."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "The added two-rod branch contributes conductance 1/(2R)."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "The new-to-old conductance ratio is [2/R]/[3/(2R)] = 4/3; the new rate is 4H/3."
+            ]
+          }
+        ],
+        "mistake": "This reverses the conductance ratio.",
+        "remember": "Adding a path adds conductance while the end temperatures stay fixed."
+      }
+    },
+    {
+      "variant": "C3.4",
+      "question": "A conductor with insulated sides becomes narrower towards its cold end. Its conductivity is constant. In steady state, the magnitude of the temperature gradient towards the cold end",
+      "options": [
+        "Becomes zero",
+        "Increases",
+        "Decreases",
+        "Remains constant"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The rate of heat flow is the same across every section.",
+        "Fourier’s law gives |dT/dx| = H/[kA(x)].",
+        "As the area decreases towards the cold end, the gradient magnitude increases."
+      ],
+      "distractors": {
+        "1": "A zero gradient cannot carry a nonzero rate of heat flow through finite conductivity.",
+        "3": "A smaller area requires a larger gradient to carry the same heat per second.",
+        "4": "A constant gradient would require constant cross-sectional area."
+      },
+      "chunk_ids": [
+        "bb4e5d28-caa6-4826-9531-832d5b6df250",
+        "cff382ec-20c4-4180-a8ec-13c698f1976b",
+        "e2dcf6ac-5f06-4c38-a580-cc0adbf5d5d5",
+        "3093abde-29c5-4323-a762-1f53c10c69f8",
+        "754ea408-f8c2-4396-9ca2-bc116444b972",
+        "c5a9ae4d-1b3a-4f68-b2ee-0451cfa6a069"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Steady current conservation",
+        "ask": "Determine how the temperature gradient changes.",
+        "plan": "The rate of heat flow is the same across every section.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "The rate of heat flow is the same across every section."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Fourier’s law gives |dT/dx| = H/[kA(x)]."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "As the area decreases towards the cold end, the gradient magnitude increases."
+            ]
+          }
+        ],
+        "mistake": "A smaller area requires a larger gradient to carry the same heat per second.",
+        "remember": "Constant rate of heat flow does not mean constant temperature gradient."
+      }
+    }
+  ]
+}

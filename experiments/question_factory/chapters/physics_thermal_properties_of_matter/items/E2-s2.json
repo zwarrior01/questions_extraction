@@ -1,0 +1,602 @@
+{
+ "level": "E2",
+ "set": 2,
+ "model": "E",
+ "items": [
+  {
+   "variant": "E2.1",
+   "set": 2,
+   "tag": "E2.1-s2",
+   "item": {
+    "variant": "E2.1",
+    "question": "A body obeying Newton’s law cools from 50 °C to 42 °C in 5 min and to 38 °C in the next 5 min. The room temperature in kelvin is",
+    "options": [
+     "323 K",
+     "34 K",
+     "307 K",
+     "317 K"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Equal time intervals multiply the temperature excess by the same factor.",
+     "(42 − t_room)/(50 − t_room) = (38 − t_room)/(42 − t_room).",
+     "Solving for the room temperature and expressing it in kelvin gives 307 K."
+    ],
+    "distractors": {
+     "1": "The initial body temperature is not the room temperature.",
+     "2": "This gives the Celsius room reading rather than its kelvin value.",
+     "4": "This averages body temperatures instead of using equal fractional decreases in excess temperature."
+    },
+    "chunk_ids": [
+     "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+     "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+     "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+     "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.1",
+     "subject": "physics",
+     "question": "A body obeying Newton’s law cools from 50 °C to 42 °C in 5 min and to 38 °C in the next 5 min. The room temperature in kelvin is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "first",
+       "symbol": "first",
+       "value": "50",
+       "unit": "°C",
+       "quote": "50 °C",
+       "role": "given"
+      },
+      {
+       "id": "second",
+       "symbol": "second",
+       "value": "42",
+       "unit": "°C",
+       "quote": "42 °C",
+       "role": "given"
+      },
+      {
+       "id": "third",
+       "symbol": "third",
+       "value": "38",
+       "unit": "°C",
+       "quote": "38 °C",
+       "role": "given"
+      },
+      {
+       "id": "room",
+       "symbol": "room",
+       "unit": "K",
+       "role": "find",
+       "quote": "A body obeying Newton’s law cools from 50 °C to 42 °C in 5 min and to 38 °C in the next 5 min. The room temperature in kelvin is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "room",
+       "equation": "(second-room)^2=(first-room)*(third-room)"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "323",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "34",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "307",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "317",
+       "unit": "K"
+      }
+     ],
+     "answer_for_options": "room"
+    },
+    "solution": {
+     "title": "Successive equal intervals",
+     "ask": "Find the room temperature.",
+     "plan": "Equal time intervals multiply the temperature excess by the same factor.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "Equal time intervals multiply the temperature excess by the same factor."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "(42 − t_room)/(50 − t_room) = (38 − t_room)/(42 − t_room)."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "Solving for the room temperature and expressing it in kelvin gives 307 K."
+       ]
+      }
+     ],
+     "mistake": "This averages body temperatures instead of using equal fractional decreases in excess temperature.",
+     "remember": "Successive temperature drops shrink as the body approaches room temperature."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "room": {
+      "value": 307.15,
+      "unit": "K",
+      "tex": "307",
+      "part": null,
+      "symbol": "room"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E2.2",
+   "set": 2,
+   "tag": "E2.2-s2",
+   "item": {
+    "variant": "E2.2",
+    "question": "A body in a room at 310 K cools from 350 K to 330 K in 6 min. If it obeys Newton’s law, the time to cool from 350 K to 315 K is",
+    "options": [
+     "10.5 min",
+     "12 min",
+     "48 min",
+     "18 min"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "The first interval halves the temperature excess from 40 K to 20 K.",
+     "Reaching 315 K means reducing the excess from 40 K to 5 K: three halvings.",
+     "The required time is 18 min."
+    ],
+    "distractors": {
+     "1": "This assumes a constant temperature-fall rate throughout cooling.",
+     "2": "Reaching 315 K requires three halvings of the excess, not two.",
+     "3": "This treats the excess ratio as a linear time factor rather than taking its logarithm."
+    },
+    "chunk_ids": [
+     "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+     "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+     "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+     "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.2",
+     "subject": "physics",
+     "question": "A body in a room at 310 K cools from 350 K to 330 K in 6 min. If it obeys Newton’s law, the time to cool from 350 K to 315 K is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "room",
+       "symbol": "room",
+       "value": "310",
+       "unit": "K",
+       "quote": "310 K",
+       "role": "given"
+      },
+      {
+       "id": "initial",
+       "symbol": "initial",
+       "value": "350",
+       "unit": "K",
+       "quote": "350 K",
+       "role": "given"
+      },
+      {
+       "id": "middle",
+       "symbol": "middle",
+       "value": "330",
+       "unit": "K",
+       "quote": "330 K",
+       "role": "given"
+      },
+      {
+       "id": "time",
+       "symbol": "time",
+       "value": "6",
+       "unit": "min",
+       "quote": "6 min",
+       "role": "given"
+      },
+      {
+       "id": "target",
+       "symbol": "target",
+       "value": "315",
+       "unit": "K",
+       "quote": "315 K",
+       "role": "given"
+      },
+      {
+       "id": "total",
+       "symbol": "total",
+       "unit": "min",
+       "role": "find",
+       "quote": "A body in a room at 310 K cools from 350 K to 330 K in 6 min. If it obeys Newton’s law, the time to cool from 350 K to 315 K is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "total",
+       "equation": "total=time*ln((initial-room)/(target-room))/ln((initial-room)/(middle-room))"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "10.5",
+       "unit": "min"
+      },
+      {
+       "label": "b",
+       "value": "12",
+       "unit": "min"
+      },
+      {
+       "label": "c",
+       "value": "48",
+       "unit": "min"
+      },
+      {
+       "label": "d",
+       "value": "18",
+       "unit": "min"
+      }
+     ],
+     "answer_for_options": "total"
+    },
+    "solution": {
+     "title": "Cooling time",
+     "ask": "Find the cooling time to 315 K.",
+     "plan": "The first interval halves the temperature excess from 40 K to 20 K.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "The first interval halves the temperature excess from 40 K to 20 K."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "Reaching 315 K means reducing the excess from 40 K to 5 K: three halvings."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "The required time is 18 min."
+       ]
+      }
+     ],
+     "mistake": "This assumes a constant temperature-fall rate throughout cooling.",
+     "remember": "Equal fractional reductions of temperature excess take equal times."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "total": {
+      "value": 18.0,
+      "unit": "min",
+      "tex": "18",
+      "part": null,
+      "symbol": "total"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E2.3",
+   "set": 2,
+   "tag": "E2.3-s2",
+   "item": {
+    "variant": "E2.3",
+    "question": "Bodies P and Q of masses m and 2m obey Newton’s law with the same heat-loss coefficient. Their logarithmic cooling plots are shown, with θ the temperature excess. Their specific heats satisfy",
+    "options": [
+     "c_P = 3c_Q",
+     "c_Q = 3c_P",
+     "2c_P = 3c_Q",
+     "c_P = 2c_Q"
+    ],
+    "answer": 1,
+    "nature": "graph",
+    "difficulty": 3,
+    "figure": {
+     "fig": "graph",
+     "params": {
+      "x": {
+       "label": "t / min",
+       "min": 0,
+       "max": 6,
+       "ticks": 1
+      },
+      "y": {
+       "label": "ln(θ / K)",
+       "min": 0,
+       "max": 5,
+       "ticks": 1
+      },
+      "items": [
+       {
+        "id": "P",
+        "type": "line",
+        "from": [
+         0,
+         4
+        ],
+        "to": [
+         5,
+         3
+        ],
+        "label": "P",
+        "color": "ink"
+       },
+       {
+        "id": "Q",
+        "type": "line",
+        "from": [
+         0,
+         4
+        ],
+        "to": [
+         5,
+         2.5
+        ],
+        "label": "Q",
+        "color": "a"
+       }
+      ]
+     },
+     "caption": "Given graph"
+    },
+    "explanation": [
+     "For Newton cooling, the magnitude of the logarithmic slope is h/(mc).",
+     "The graph gives slope magnitudes 0.2 min⁻¹ for P and 0.3 min⁻¹ for Q.",
+     "Thus c_P/c_Q = (2m × 0.3)/(m × 0.2) = 3, so c_P = 3c_Q."
+    ],
+    "distractors": {
+     "2": "This reverses the relation between cooling slope and heat capacity.",
+     "3": "This uses the slope ratio but ignores the mass ratio.",
+     "4": "This uses only the masses and ignores the different cooling slopes."
+    },
+    "chunk_ids": [
+     "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+     "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+     "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+     "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+    ],
+    "plan": null,
+    "solution": {
+     "title": "Logarithmic cooling graph",
+     "ask": "Compare the specific heats.",
+     "plan": "For Newton cooling, the magnitude of the logarithmic slope is h/(mc).",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "For Newton cooling, the magnitude of the logarithmic slope is h/(mc)."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The graph gives slope magnitudes 0.2 min⁻¹ for P and 0.3 min⁻¹ for Q."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "Thus c_P/c_Q = (2m × 0.3)/(m × 0.2) = 3, so c_P = 3c_Q."
+       ]
+      }
+     ],
+     "mistake": "This reverses the relation between cooling slope and heat capacity.",
+     "remember": "A logarithmic cooling slope measures the reciprocal of total heat capacity."
+    }
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E2.4",
+   "set": 2,
+   "tag": "E2.4-s2",
+   "item": {
+    "variant": "E2.4",
+    "question": "A liquid cools from 52 °C to 50 °C in 2 min and from 42 °C to 40 °C in 3 min. Using the mean-temperature approximation to Newton’s law, the room temperature in kelvin is",
+    "options": [
+     "21 K",
+     "294 K",
+     "344 K",
+     "319 K"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Replace each short interval by its mean temperature: 51 °C and 41 °C.",
+     "The equal 2 °C falls give 2(51 − t_room) = 3(41 − t_room).",
+     "The room temperature, expressed in kelvin, is 294 K."
+    ],
+    "distractors": {
+     "1": "This is the Celsius reading, not the room temperature in kelvin.",
+     "3": "This reverses the cooling-time ratio when comparing the two mean excesses.",
+     "4": "This averages the liquid temperatures instead of finding the surroundings temperature."
+    },
+    "chunk_ids": [
+     "0cb4ba84-069b-45c5-8018-9e18309bb5ee",
+     "f248990e-8dd7-4b9a-82ec-ebbbb327d377",
+     "04795c0a-79ab-4bc1-ac43-a1cd218ff5ee",
+     "0150cddb-cf22-42e3-ab40-92742b6ba2af"
+    ],
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E2.4",
+     "subject": "physics",
+     "question": "A liquid cools from 52 °C to 50 °C in 2 min and from 42 °C to 40 °C in 3 min. Using the mean-temperature approximation to Newton’s law, the room temperature in kelvin is",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "a",
+       "symbol": "a",
+       "value": "52",
+       "unit": "°C",
+       "quote": "52 °C",
+       "role": "given"
+      },
+      {
+       "id": "b",
+       "symbol": "b",
+       "value": "50",
+       "unit": "°C",
+       "quote": "50 °C",
+       "role": "given"
+      },
+      {
+       "id": "time1",
+       "symbol": "time1",
+       "value": "2",
+       "unit": "min",
+       "quote": "2 min",
+       "role": "given"
+      },
+      {
+       "id": "c",
+       "symbol": "c",
+       "value": "42",
+       "unit": "°C",
+       "quote": "42 °C",
+       "role": "given"
+      },
+      {
+       "id": "d",
+       "symbol": "d",
+       "value": "40",
+       "unit": "°C",
+       "quote": "40 °C",
+       "role": "given"
+      },
+      {
+       "id": "time2",
+       "symbol": "time2",
+       "value": "3",
+       "unit": "min",
+       "quote": "3 min",
+       "role": "given"
+      },
+      {
+       "id": "room",
+       "symbol": "room",
+       "unit": "K",
+       "role": "find",
+       "quote": "A liquid cools from 52 °C to 50 °C in 2 min and from 42 °C to 40 °C in 3 min. Using the mean-temperature approximation to Newton’s law, the room temperature in kelvin is"
+      }
+     ],
+     "steps": [
+      {
+       "find": "room",
+       "equation": "((a-b)/time1)/((c-d)/time2)=((a+b)/2-room)/((c+d)/2-room)"
+      }
+     ],
+     "figure": null,
+     "options": [
+      {
+       "label": "a",
+       "value": "21",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "294",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "344",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "319",
+       "unit": "K"
+      }
+     ],
+     "answer_for_options": "room"
+    },
+    "solution": {
+     "title": "Mean-temperature cooling",
+     "ask": "Find the room temperature using mean temperatures.",
+     "plan": "Replace each short interval by its mean temperature: 51 °C and 41 °C.",
+     "steps": [
+      {
+       "title": "Set up",
+       "lines": [
+        "Replace each short interval by its mean temperature: 51 °C and 41 °C."
+       ]
+      },
+      {
+       "title": "Apply the relation",
+       "lines": [
+        "The equal 2 °C falls give 2(51 − t_room) = 3(41 − t_room)."
+       ]
+      },
+      {
+       "title": "Evaluate",
+       "lines": [
+        "The room temperature, expressed in kelvin, is 294 K."
+       ]
+      }
+     ],
+     "mistake": "This reverses the cooling-time ratio when comparing the two mean excesses.",
+     "remember": "For a fixed short temperature fall, time is inversely proportional to mean excess."
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "room": {
+      "value": 294.15,
+      "unit": "K",
+      "tex": "294",
+      "part": null,
+      "symbol": "room"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

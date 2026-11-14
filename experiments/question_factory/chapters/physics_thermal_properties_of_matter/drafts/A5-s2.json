@@ -1,0 +1,398 @@
+{
+  "items": [
+    {
+      "variant": "A5.1",
+      "question": "A 250 cm³ glass flask, filled with oil, spills 4 cm³ when heated through 40 K. The linear expansion coefficient of glass is 1 × 10⁻⁵ K⁻¹. The coefficient of volume expansion of the oil is",
+      "options": [
+        "4.1 × 10⁻⁴ K⁻¹",
+        "3.7 × 10⁻⁴ K⁻¹",
+        "4.3 × 10⁻⁴ K⁻¹",
+        "4 × 10⁻⁴ K⁻¹"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Overflow equals liquid expansion minus the increase in flask capacity.",
+        "V_spill = V(β_oil − 3α_glass)ΔT.",
+        "The oil’s volume expansion coefficient is 4.3 × 10⁻⁴ K⁻¹."
+      ],
+      "distractors": {
+        "1": "The flask’s volume coefficient is three times its linear coefficient.",
+        "2": "Vessel expansion must be added to the apparent coefficient.",
+        "4": "This is the apparent coefficient, which omits expansion of the flask."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-A5.1-s2",
+        "subject": "physics",
+        "question": "A 250 cm³ glass flask, filled with oil, spills 4 cm³ when heated through 40 K. The linear expansion coefficient of glass is 1 × 10⁻⁵ K⁻¹. The coefficient of volume expansion of the oil is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "volume",
+            "symbol": "volume",
+            "value": "250",
+            "unit": "cm^3",
+            "quote": "250 cm³",
+            "role": "given"
+          },
+          {
+            "id": "spill",
+            "symbol": "spill",
+            "value": "4",
+            "unit": "cm^3",
+            "quote": "4 cm³",
+            "role": "given"
+          },
+          {
+            "id": "rise",
+            "symbol": "rise",
+            "value": "40",
+            "unit": "K",
+            "quote": "40 K",
+            "role": "given"
+          },
+          {
+            "id": "alpha",
+            "symbol": "alpha",
+            "value": "1e-05",
+            "unit": "K^-1",
+            "quote": "1 × 10⁻⁵ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "beta",
+            "symbol": "beta",
+            "unit": "K^-1",
+            "role": "find",
+            "quote": "A 250 cm³ glass flask, filled with oil, spills 4 cm³ when heated through 40 K. The linear expansion coefficient of glass is 1 × 10⁻⁵ K⁻¹. The coefficient of volume expansion of the oil is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "beta",
+            "equation": "spill=volume*(beta-3*alpha)*rise"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "4.1e-4",
+            "unit": "K^-1"
+          },
+          {
+            "label": "b",
+            "value": "3.7e-4",
+            "unit": "K^-1"
+          },
+          {
+            "label": "c",
+            "value": "4.3e-4",
+            "unit": "K^-1"
+          },
+          {
+            "label": "d",
+            "value": "4e-4",
+            "unit": "K^-1"
+          }
+        ],
+        "answer_for_options": "beta"
+      },
+      "solution": {
+        "title": "Apparent overflow",
+        "ask": "Find the oil’s volume expansion coefficient.",
+        "plan": "Overflow equals liquid expansion minus the increase in flask capacity.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "Overflow equals liquid expansion minus the increase in flask capacity."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "V_spill = V(β_oil − 3α_glass)ΔT."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "The oil’s volume expansion coefficient is 4.3 × 10⁻⁴ K⁻¹."
+            ]
+          }
+        ],
+        "mistake": "This is the apparent coefficient, which omits expansion of the flask.",
+        "remember": "Convert the vessel’s linear coefficient to its volume coefficient."
+      }
+    },
+    {
+      "variant": "A5.2",
+      "question": "A vessel is half-filled with a liquid. Their coefficients of volume expansion are βᵥ and βₗ, respectively. On a small temperature rise, the empty volume decreases if",
+      "options": [
+        "βₗ > βᵥ/2",
+        "βₗ < βᵥ",
+        "βₗ = βᵥ",
+        "βₗ > 2βᵥ"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Write empty volume as vessel capacity minus liquid volume.",
+        "Its change is VβᵥΔT − (V/2)βₗΔT.",
+        "This is negative when βₗ > 2βᵥ."
+      ],
+      "distractors": {
+        "1": "This reverses the factor caused by the half-filled vessel.",
+        "2": "A liquid expanding more slowly than the vessel cannot reduce the empty volume.",
+        "3": "Equal fractional expansions increase the initial empty volume."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Constant empty volume",
+        "ask": "Find the condition for the empty volume to decrease.",
+        "plan": "Write empty volume as vessel capacity minus liquid volume.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "Write empty volume as vessel capacity minus liquid volume."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Its change is VβᵥΔT − (V/2)βₗΔT."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "This is negative when βₗ > 2βᵥ."
+            ]
+          }
+        ],
+        "mistake": "This reverses the factor caused by the half-filled vessel.",
+        "remember": "Compare absolute volume changes, including the fill fraction."
+      }
+    },
+    {
+      "variant": "A5.3",
+      "question": "Assertion (A): Water expands on cooling from 4 °C to 2 °C. Reason (R): The coefficient of volume expansion of water is positive between 0 °C and 4 °C.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is not the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true"
+      ],
+      "answer": 3,
+      "nature": "assertion_reason",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Below 4 °C, water’s density decreases on cooling.",
+        "Its volume therefore increases, so the assertion is true.",
+        "Since volume decreases when temperature increases in this interval, its expansion coefficient is negative; the reason is false."
+      ],
+      "distractors": {
+        "1": "The reason has the wrong sign below 4 °C.",
+        "2": "The reason is false, so both statements cannot be true.",
+        "4": "The assertion is true: water expands on cooling below 4 °C."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Water anomaly",
+        "ask": "Assess the assertion and reason.",
+        "plan": "Below 4 °C, water’s density decreases on cooling.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "Below 4 °C, water’s density decreases on cooling."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "Its volume therefore increases, so the assertion is true."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "Since volume decreases when temperature increases in this interval, its expansion coefficient is negative; the reason is false."
+            ]
+          }
+        ],
+        "mistake": "The reason has the wrong sign for water below 4 °C.",
+        "remember": "Water has a negative volume expansion coefficient below 4 °C."
+      }
+    },
+    {
+      "variant": "A5.4",
+      "question": "For the same temperature rise, a liquid in two identical-capacity vessels shows apparent expansions in the ratio 3 : 4. Its true volume expansion coefficient is 3.0 × 10⁻⁴ K⁻¹. If the first vessel has linear expansion coefficient 4 × 10⁻⁵ K⁻¹, that of the second is",
+      "options": [
+        "-1.56 × 10⁻⁵ K⁻¹",
+        "2 × 10⁻⁵ K⁻¹",
+        "4 × 10⁻⁵ K⁻¹",
+        "5.5 × 10⁻⁵ K⁻¹"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For equal initial volumes and temperature rises, apparent expansion is proportional to β − 3α.",
+        "(β − 3α₁)/(β − 3α₂) = 3/4.",
+        "The second vessel’s linear expansion coefficient is 2 × 10⁻⁵ K⁻¹."
+      ],
+      "distractors": {
+        "1": "This uses the first vessel’s linear coefficient as its volume coefficient.",
+        "3": "Equal vessel coefficients would give equal apparent expansions.",
+        "4": "This reverses the ratio of the apparent coefficients."
+      },
+      "chunk_ids": [
+        "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+        "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+        "a5edab93-24ac-419d-9431-d786353dbc54",
+        "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+        "92669091-28ab-47fe-b0dd-2ef394d041fe",
+        "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+        "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+        "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-A5.4-s2",
+        "subject": "physics",
+        "question": "For the same temperature rise, a liquid in two identical-capacity vessels shows apparent expansions in the ratio 3 : 4. Its true volume expansion coefficient is 3.0 × 10⁻⁴ K⁻¹. If the first vessel has linear expansion coefficient 4 × 10⁻⁵ K⁻¹, that of the second is",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "ratio",
+            "symbol": "ratio",
+            "value": "3/4",
+            "unit": "",
+            "quote": "3 : 4",
+            "role": "given"
+          },
+          {
+            "id": "beta",
+            "symbol": "beta",
+            "value": "0.0003",
+            "unit": "K^-1",
+            "quote": "3.0 × 10⁻⁴ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "a1",
+            "symbol": "a1",
+            "value": "4e-05",
+            "unit": "K^-1",
+            "quote": "4 × 10⁻⁵ K⁻¹",
+            "role": "given"
+          },
+          {
+            "id": "a2",
+            "symbol": "a2",
+            "unit": "K^-1",
+            "role": "find",
+            "quote": "For the same temperature rise, a liquid in two identical-capacity vessels shows apparent expansions in the ratio 3 : 4. Its true volume expansion coefficient is 3.0 × 10⁻⁴ K⁻¹. If the first vessel has linear expansion coefficient 4 × 10⁻⁵ K⁻¹, that of the second is"
+          }
+        ],
+        "steps": [
+          {
+            "find": "a2",
+            "equation": "ratio=(beta-3*a1)/(beta-3*a2)"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "-1.56e-5",
+            "unit": "K^-1"
+          },
+          {
+            "label": "b",
+            "value": "2e-5",
+            "unit": "K^-1"
+          },
+          {
+            "label": "c",
+            "value": "4e-5",
+            "unit": "K^-1"
+          },
+          {
+            "label": "d",
+            "value": "5.5e-5",
+            "unit": "K^-1"
+          }
+        ],
+        "answer_for_options": "a2"
+      },
+      "solution": {
+        "title": "Two apparent coefficients",
+        "ask": "Find the second vessel’s linear expansion coefficient.",
+        "plan": "For equal initial volumes and temperature rises, apparent expansion is proportional to β − 3α.",
+        "steps": [
+          {
+            "title": "Set up",
+            "lines": [
+              "For equal initial volumes and temperature rises, apparent expansion is proportional to β − 3α."
+            ]
+          },
+          {
+            "title": "Apply the relation",
+            "lines": [
+              "(β − 3α₁)/(β − 3α₂) = 3/4."
+            ]
+          },
+          {
+            "title": "Evaluate",
+            "lines": [
+              "The second vessel’s linear expansion coefficient is 2 × 10⁻⁵ K⁻¹."
+            ]
+          }
+        ],
+        "mistake": "Equal vessel coefficients would give equal apparent expansions.",
+        "remember": "Greater apparent liquid expansion means smaller vessel expansion."
+      }
+    }
+  ]
+}
