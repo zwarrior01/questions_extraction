@@ -217,3 +217,7 @@ Drafted A3, A6, B1, C3, C6 and D2 and checked every level. Revised the benchmark
 Figures reports 0 questions waiting. Finalize reports 242 items and 0 failures after shuffling, covering accepted items only; it does not establish set 2 completeness. No git, blind pack, render or export was run.
 
 - Clarified C6.7-s2 to ask for the pycnial fusion site, distinguishing it from the later aecial location. Finalization passed (242 items, 0 fail). The C6 set 2 level check reports an existing C6.4-s2 duplicate-number issue (7 of 8 pass); that unassigned variant remains unchanged and needs review.
+
+### C6.7-s2 stem fix — 2026-11-14
+
+Replaced the leaf-surface wording with the reviewer's requested “where” stem so all four location options fit the question. Options, key and solution remain valid. C6 set 2 check: 7 of 8 pass, with only the existing C6.4-s2 matching-label duplicate-number factory issue; that unassigned item remains unchanged. Finalize: 242 items, 0 fail after shuffling. Nothing remains for C6.7-s2; no git, blind pack, render or export was run.
