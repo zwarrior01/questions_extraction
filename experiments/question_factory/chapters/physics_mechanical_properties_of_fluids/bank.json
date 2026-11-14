@@ -22192,6 +22192,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Impulse per unit area and coefficient of viscosity have the same dimensions, while viscous shear stress is proportional to the rate of shear strain.",
+   "doubt": ""
   }
  },
  {
@@ -37363,9 +37371,9 @@
   "blind": {
    "kind": "reason",
    "ok": true,
-   "answer": 4,
-   "agrees": false,
-   "reason": "The clockwise surface motion opposes the leftward flow above the ball, increasing the relative air speed there, and the resulting Magnus force points toward the top of the page.",
+   "answer": 1,
+   "agrees": true,
+   "reason": "The ball's lower surface moves with the leftward airflow, making the air faster below and the transverse force point toward the bottom.",
    "doubt": ""
   },
   "checks": {
@@ -43431,6 +43439,168 @@
       "message": "'capillary hydrostatics' (rho*g*h=Pg-Pa+2*T/r) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
      }
     ]
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_mechanical_properties_of_fluids-F3.2-s2",
+    "subject": "physics",
+    "question": "Air above a water reservoir is compressed isothermally from 1001 cm³ at atmospheric pressure 10⁵ Pa to 1000 cm³. The resulting total equilibrium height of the liquid column in the open capillary above the reservoir surface is (r = 0.20 mm, T = 0.040 N m⁻¹, θ = 0°, ρ = 1000 kg m⁻³, g = 10 m s⁻²).",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "V1",
+      "symbol": "V_1",
+      "unit": "cm^3",
+      "role": "given",
+      "value": "1001",
+      "quote": "1001 cm³"
+     },
+     {
+      "id": "P1",
+      "symbol": "P_1",
+      "unit": "Pa",
+      "role": "given",
+      "value": "10^5",
+      "quote": "10⁵ Pa"
+     },
+     {
+      "id": "V2",
+      "symbol": "V_2",
+      "unit": "cm^3",
+      "role": "given",
+      "value": "1000",
+      "quote": "1000 cm³"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "unit": "mm",
+      "role": "given",
+      "value": "0.20",
+      "quote": "r = 0.20 mm"
+     },
+     {
+      "id": "T",
+      "symbol": "T",
+      "unit": "N m^-1",
+      "role": "given",
+      "value": "0.040",
+      "quote": "T = 0.040 N m⁻¹"
+     },
+     {
+      "id": "theta",
+      "symbol": "\\theta",
+      "unit": "°",
+      "role": "given",
+      "value": "0",
+      "quote": "θ = 0°"
+     },
+     {
+      "id": "rho",
+      "symbol": "\\rho",
+      "unit": "kg m^-3",
+      "role": "given",
+      "value": "1000",
+      "quote": "ρ = 1000 kg m⁻³"
+     },
+     {
+      "id": "g",
+      "symbol": "g",
+      "unit": "m s^-2",
+      "role": "given",
+      "value": "10",
+      "quote": "g = 10 m s⁻²"
+     },
+     {
+      "id": "P2",
+      "symbol": "P_2",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "dP",
+      "symbol": "\\Delta P",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "Pcap",
+      "symbol": "P_{cap}",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "Ptotal",
+      "symbol": "P_{total}",
+      "unit": "Pa",
+      "role": "intermediate"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "cm",
+      "role": "find",
+      "quote": "total equilibrium height of the liquid column in the open capillary above the reservoir surface"
+     }
+    ],
+    "steps": [
+     {
+      "find": "P2",
+      "equation": "P1*V1 = P2*V2",
+      "law": "Boyle's law"
+     },
+     {
+      "find": "dP",
+      "equation": "dP = P2 - P1"
+     },
+     {
+      "find": "Pcap",
+      "equation": "Pcap = 2*T*cos(theta)/r",
+      "law": "capillary rise"
+     },
+     {
+      "find": "Ptotal",
+      "equation": "Ptotal = dP + Pcap"
+     },
+     {
+      "find": "h",
+      "equation": "Ptotal = rho*g*h",
+      "law": "hydrostatic pressure"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.0",
+      "unit": "cm"
+     },
+     {
+      "label": "b",
+      "value": "5.0",
+      "unit": "cm"
+     },
+     {
+      "label": "c",
+      "value": "3.0",
+      "unit": "cm"
+     },
+     {
+      "label": "d",
+      "value": "4.0",
+      "unit": "cm"
+     }
+    ],
+    "answer_for_options": "h"
+   },
+   "values": {
+    "h": "5 cm"
    }
   }
  },

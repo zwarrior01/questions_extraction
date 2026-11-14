@@ -1,53 +1,77 @@
 {
- "physics_mechanical_properties_of_fluids-A3.4": {
+ "physics_mechanical_properties_of_fluids-A1.6-s2": {
+  "answer": 4,
+  "reason": "Impulse per unit area and coefficient of viscosity have the same dimensions, while viscous shear stress is proportional to the rate of shear strain.",
+  "doubt": ""
+ },
+ "physics_mechanical_properties_of_fluids-C3.2-s2": {
   "answer": 1,
-  "reason": "Using the ground-level density at every height overestimates the density aloft, so the predicted pressure falls too much with altitude.",
+  "reason": "The ball's lower surface moves with the leftward airflow, making the air faster below and the transverse force point toward the bottom.",
   "doubt": ""
  },
- "physics_mechanical_properties_of_fluids-A8.1-s2": {
-  "answer": 2,
-  "reason": "In fresh water, the meltwater replaces exactly the displaced volume, while in the denser salt solution it occupies more volume than the ice displaced, so the level rises.",
-  "doubt": ""
- },
- "physics_mechanical_properties_of_fluids-C1.3-s2": {
+ "physics_mechanical_properties_of_fluids-F3.2-s2": {
   "plan": {
    "schema": "wsp-1",
-   "id": "physics_mechanical_properties_of_fluids-C1.3-s2",
+   "id": "physics_mechanical_properties_of_fluids-F3.2-s2",
    "subject": "physics",
-   "question": "An open cylindrical tank of cross-sectional area 0.20 m² drains water through a small bottom opening of area 2 cm². Assume ideal flow with efflux speed √(2gh) at water depth h. The time for the depth to fall from 1.8 m to 0.8 m is (g = 10 m s⁻²)",
+   "question": "Air above a water reservoir is compressed isothermally from 1001 cm³ at atmospheric pressure 10⁵ Pa to 1000 cm³. The resulting total equilibrium height of the liquid column in the open capillary above the reservoir surface is (r = 0.20 mm, T = 0.040 N m⁻¹, θ = 0°, ρ = 1000 kg m⁻³, g = 10 m s⁻²).",
    "unit_mode": "si",
    "quantities": [
     {
-     "id": "A",
-     "symbol": "A",
-     "unit": "m^2",
+     "id": "V1",
+     "symbol": "V_1",
+     "unit": "cm^3",
+     "role": "given",
+     "value": "1001",
+     "quote": "1001 cm³"
+    },
+    {
+     "id": "P1",
+     "symbol": "P_1",
+     "unit": "Pa",
+     "role": "given",
+     "value": "10^5",
+     "quote": "10⁵ Pa"
+    },
+    {
+     "id": "V2",
+     "symbol": "V_2",
+     "unit": "cm^3",
+     "role": "given",
+     "value": "1000",
+     "quote": "1000 cm³"
+    },
+    {
+     "id": "r",
+     "symbol": "r",
+     "unit": "mm",
      "role": "given",
      "value": "0.20",
-     "quote": "0.20 m²"
+     "quote": "r = 0.20 mm"
     },
     {
-     "id": "a",
-     "symbol": "a",
-     "unit": "cm^2",
+     "id": "T",
+     "symbol": "T",
+     "unit": "N m^-1",
      "role": "given",
-     "value": "2",
-     "quote": "2 cm²"
+     "value": "0.040",
+     "quote": "T = 0.040 N m⁻¹"
     },
     {
-     "id": "h1",
-     "symbol": "h_1",
-     "unit": "m",
+     "id": "theta",
+     "symbol": "\\theta",
+     "unit": "°",
      "role": "given",
-     "value": "1.8",
-     "quote": "1.8 m"
+     "value": "0",
+     "quote": "θ = 0°"
     },
     {
-     "id": "h2",
-     "symbol": "h_2",
-     "unit": "m",
+     "id": "rho",
+     "symbol": "\\rho",
+     "unit": "kg m^-3",
      "role": "given",
-     "value": "0.8",
-     "quote": "0.8 m"
+     "value": "1000",
+     "quote": "ρ = 1000 kg m⁻³"
     },
     {
      "id": "g",
@@ -58,56 +82,96 @@
      "quote": "g = 10 m s⁻²"
     },
     {
-     "id": "t",
-     "symbol": "t",
-     "unit": "s",
+     "id": "P2",
+     "symbol": "P_2",
+     "unit": "Pa",
+     "role": "intermediate"
+    },
+    {
+     "id": "dP",
+     "symbol": "\\Delta P",
+     "unit": "Pa",
+     "role": "intermediate"
+    },
+    {
+     "id": "Pcap",
+     "symbol": "P_{cap}",
+     "unit": "Pa",
+     "role": "intermediate"
+    },
+    {
+     "id": "Ptotal",
+     "symbol": "P_{total}",
+     "unit": "Pa",
+     "role": "intermediate"
+    },
+    {
+     "id": "h",
+     "symbol": "h",
+     "unit": "cm",
      "role": "find",
-     "quote": "The time for the depth to fall from 1.8 m to 0.8 m"
+     "quote": "total equilibrium height of the liquid column in the open capillary above the reservoir surface"
     }
    ],
    "steps": [
     {
-     "find": "t",
-     "equation": "t = 2*A/a*(sqrt(h1)-sqrt(h2))/sqrt(2*g)",
-     "law": "continuity"
+     "find": "P2",
+     "equation": "P1*V1 = P2*V2",
+     "law": "Boyle's law"
+    },
+    {
+     "find": "dP",
+     "equation": "dP = P2 - P1"
+    },
+    {
+     "find": "Pcap",
+     "equation": "Pcap = 2*T*cos(theta)/r",
+     "law": "capillary rise"
+    },
+    {
+     "find": "Ptotal",
+     "equation": "Ptotal = dP + Pcap"
+    },
+    {
+     "find": "h",
+     "equation": "Ptotal = rho*g*h",
+     "law": "hydrostatic pressure"
     }
    ],
    "figure": {
-    "tool": "Cylinder",
+    "tool": "Capillary",
     "bind": {
-     "base_area": "A",
-     "height": "h1"
-    },
-    "skip": []
+     "radius": "r",
+     "height": "h",
+     "T": "T",
+     "angle": "theta",
+     "rho": "rho",
+     "g": "g"
+    }
    },
    "options": [
     {
      "label": "a",
-     "value": "400",
-     "unit": "s"
+     "value": "1.0",
+     "unit": "cm"
     },
     {
      "label": "b",
-     "value": "200",
-     "unit": "s"
+     "value": "5.0",
+     "unit": "cm"
     },
     {
      "label": "c",
-     "value": "100",
-     "unit": "s"
+     "value": "3.0",
+     "unit": "cm"
     },
     {
      "label": "d",
-     "value": "600",
-     "unit": "s"
+     "value": "4.0",
+     "unit": "cm"
     }
    ],
-   "answer_for_options": "t"
+   "answer_for_options": "h"
   }
- },
- "physics_mechanical_properties_of_fluids-C3.2-s2": {
-  "answer": 4,
-  "reason": "The clockwise surface motion opposes the leftward flow above the ball, increasing the relative air speed there, and the resulting Magnus force points toward the top of the page.",
-  "doubt": ""
  }
 }
