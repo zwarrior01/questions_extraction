@@ -3,7 +3,7 @@
  "schema_version": "3.2",
  "question_id": "QFAC_Q001",
  "meta": {
-  "title": "Covalent radius calculation",
+  "title": "Inferring a covalent radius",
   "chip": "Chemistry · Classification of Elements and Periodicity in Properties · Atomic Radius",
   "subject": "Chemistry",
   "chapter": "Classification of Elements and Periodicity in Properties",
@@ -12,50 +12,52 @@
  "question": {
   "type": "mcq",
   "stem": [
-   "The I–I bond length in iodine is 266 pm. Its covalent radius is"
+   "The X–X and X–Y single-bond lengths are 154 pm and 187 pm, respectively. Assuming additive covalent radii, the covalent radius of Y is"
   ],
   "options": [
    {
-    "text": "133 pm"
+    "text": "110 pm"
    },
    {
-    "text": "266 pm",
-    "why_wrong": "This is the complete internuclear distance."
+    "text": "33 pm",
+    "why_wrong": "This subtracts the entire X–X bond length rather than the radius of one X atom."
    },
    {
-    "text": "66.5 pm",
-    "why_wrong": "This divides the bond length by four."
+    "text": "77 pm",
+    "why_wrong": "This is the covalent radius of X, obtained by halving the X–X bond length."
    },
    {
-    "text": "532 pm",
-    "why_wrong": "This doubles the bond length."
+    "text": "93.5 pm",
+    "why_wrong": "Halving the heteronuclear X–Y bond length incorrectly assigns equal radii to X and Y."
    }
   ],
   "answer": 1
  },
- "ask": "The I–I bond length in iodine is 266 pm. Its covalent radius is",
+ "ask": "Find the covalent radius of Y from the two single-bond lengths.",
  "steps": [
   {
-   "title": "Identify the principle",
+   "title": "Find the radius of X",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "A homonuclear bond length equals twice the covalent radius."
+       "The X–X single bond joins two identical atoms.",
+       "r(X) = 154/2 = 77 pm."
       ]
      }
     }
    ]
   },
   {
-   "title": "Apply it",
+   "title": "Use the X–Y bond",
    "blocks": [
     {
      "tool": "text",
      "data": {
       "lines": [
-       "The covalent radius is 266/2 = 133 pm."
+       "With additive covalent radii, r(X) + r(Y) = 187 pm.",
+       "r(Y) = 187 − 77 = 110 pm."
       ]
      }
     }
@@ -69,9 +71,9 @@
   "seconds": 8,
   "text": "Think how you would answer first."
  },
- "plan": "Apply the relevant principle to the species or statements given.",
- "mistake": "Using the full bond length as one radius.",
- "remember": "The covalent radius is half the homonuclear bond length.",
+ "plan": "Use the homonuclear bond to find the radius of X, then subtract it from the heteronuclear bond length.",
+ "mistake": "Halving a heteronuclear bond length as though its atoms had equal radii.",
+ "remember": "Halve a homonuclear single-bond length; for a heteronuclear bond, subtract the known covalent radius.",
  "source": {
   "factory_id": "chemistry_1_classification_of_elements_and_periodicity_in_pr-B1.2-s2",
   "variant": "B1.2",

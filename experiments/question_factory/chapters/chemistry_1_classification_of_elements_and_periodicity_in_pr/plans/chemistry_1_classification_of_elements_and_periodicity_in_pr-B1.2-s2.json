@@ -2,54 +2,73 @@
  "schema": "wsp-1",
  "id": "chemistry_1_classification_of_elements_and_periodicity_in_pr-B1.2-s2",
  "subject": "chemistry",
- "question": "The I–I bond length in iodine is 266 pm. Its covalent radius is",
+ "question": "The X–X and X–Y single-bond lengths are 154 pm and 187 pm, respectively. Assuming additive covalent radii, the covalent radius of Y is",
  "unit_mode": "as_given",
  "quantities": [
   {
-   "id": "b",
-   "symbol": "b",
+   "id": "bxx",
+   "symbol": "b_{XX}",
    "unit": "pm",
    "role": "given",
-   "value": "266",
-   "quote": "266 pm"
+   "value": "154",
+   "quote": "154 pm"
   },
   {
-   "id": "r",
-   "symbol": "r",
+   "id": "bxy",
+   "symbol": "b_{XY}",
+   "unit": "pm",
+   "role": "given",
+   "value": "187",
+   "quote": "187 pm"
+  },
+  {
+   "id": "rx",
+   "symbol": "r_X",
+   "unit": "pm",
+   "role": "intermediate"
+  },
+  {
+   "id": "ry",
+   "symbol": "r_Y",
    "unit": "pm",
    "role": "find",
-   "quote": "covalent radius"
+   "quote": "covalent radius of Y"
   }
  ],
  "steps": [
   {
-   "find": "r",
-   "equation": "b=2*r",
+   "find": "rx",
+   "equation": "bxx=2*rx",
    "law": "covalent radius"
+  },
+  {
+   "find": "ry",
+   "equation": "bxy=rx+ry",
+   "law": "additivity of covalent radii"
   }
  ],
  "figure": null,
  "options": [
   {
    "label": "a",
-   "value": "133",
+   "value": "110",
    "unit": "pm"
   },
   {
    "label": "b",
-   "value": "266",
+   "value": "33",
    "unit": "pm"
   },
   {
    "label": "c",
-   "value": "66.5",
+   "value": "77",
    "unit": "pm"
   },
   {
    "label": "d",
-   "value": "532",
+   "value": "93.5",
    "unit": "pm"
   }
  ],
- "answer_for_options": "r"
+ "answer_for_options": "ry"
 }
