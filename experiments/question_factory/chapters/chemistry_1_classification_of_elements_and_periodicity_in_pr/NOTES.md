@@ -40,3 +40,56 @@ Scope: set 1 for `chemistry_1_classification_of_elements_and_periodicity_in_pr`,
 - No unresolved scientific ambiguity is known in the authored items. The factory’s rule checks and this writing-session review do not replace the independent blind solve, which is intentionally left to the program’s later workflow.
 
 - Blind-solve review: retained D2.2 and recorded a dispute; F is more electronegative and has a greater (less negative) signed electron gain enthalpy than Cl. D2 passed 3/3 and finalization passed 51/51.
+
+
+## Exam-gap extension — 2026-11-14
+
+Completed the unattended extension requested from the 187 `fit: none` records in `auto/coverage_refs.json`. Read CODEX_FACTORY.md, the map and level instructions, refs/PROFILE.md, the Aakash/owner reference texts, and the relevant supplied textbook passages. The 187 records comprise 167 non-solvable benchmark placeholders, 19 substantive periodicity forms, and one nitrogen-oxide anhydride item. Added 19 exam variants and 19 original set-1 questions; the chapter now has 70 variants/questions across 19 levels in the same six models.
+
+### New variants and why
+
+| Variant | Exam skill added | Motivating reference in refs/ |
+| --- | --- | --- |
+| A1.4 | Detect a mismatched period/block assignment from atomic numbers; use configurations rather than recognise one supplied position. | aakash:3 |
+| A2.5 | Assertion–reason on coinage metals in the d block and their filled neutral d subshells. | aakash:87 |
+| A2.6 | Recognise transition elements from variable oxidation states and coloured ions. | aakash:6 |
+| A2.7 | Recognise the general d-block outer configuration, including exceptional s occupancy. | aakash:1 |
+| A2.8 | Select a particular d-block configuration among s-, p- and f-block alternatives. | aakash:31 |
+| A4.3 | Identify the common shell structure of all third-period atoms, distinguishing occupied from complete shells. | aakash:30 |
+| B1.4 | Explain increasing size down a group by additional shells and shielding. | aakash:38 |
+| B2.4 | Evaluate the electron-count definition and charge characteristics of isoelectronic ions. | aakash:9 |
+| B2.5 | Select the ordered ion pair with a larger second member. | aakash:39 |
+| B2.6 | Identify an isoelectronic partner by electron counting without an additional radius-order task. | aakash:26 |
+| B2.7 | Express the direction of the charge–radius dependence through a justified symbolic inequality for isoelectronic cations. | aakash:16; readable parallel aakash:71 |
+| C1.4 | Assertion–reason on the down-group first-ionization trend and its shielding explanation. | aakash:82 |
+| C1.5 | Distinguish endothermic gaseous ionization from exothermic first electron addition. | aakash:45 |
+| C5.1 | Audit independently labelled property sequences, including an ionization exception and signed electron gain enthalpy. | aakash:51 |
+| C5.2 | Evaluate independent trend/anomaly statements across ionization, electron gain and electronegativity. | aakash:37 |
+| D1.4 | Identify a positive first electron gain enthalpy caused by a closed noble-gas shell. | pyq_curated_anchors:30 |
+| D2.4 | Select the least electronegative element from same-period valence configurations. | aakash:46 |
+| E1.4 | Assertion–reason connecting electropositivity and normal-oxide basicity across a period. | aakash:85 |
+| E2.4 | Infer an element's oxide chemistry from its supplied configuration. | aakash:27 |
+
+C5 is the next free level in Model C, with C5.1 as its single anchor. It contains combined checks in which an ionization anomaly must be distinguished from independent radius, electron-addition and electronegativity trends. Every other addition uses the next free code in the fitting existing level. All 19 variants carry `"extension": "exam"`. A2.5 explicitly says **“beyond the textbook passages”** for the coinage identities and neutral configurations; the remaining skills follow the supplied passages and their standard configuration/trend reasoning. The new descriptions identify the source forms; existing variant refs and the legacy reference_map remain untouched so that no existing variant is modified.
+
+### Unattended scope and repair decisions
+
+- Skipped all 167 artificial/synthetic/generic/mock benchmark records (Advanced 4–35, Main 6–95, NEET 11–55). Their unspecified calculations, arbitrary numerical options, relativistic/nuclear-potential prose and absent data do not define solvable chapter questions. Did not create spurious numerical variants or infer advanced difficulty from these records.
+- Skipped pyq_curated_anchors:45 (N₂O₅ as nitric-acid anhydride): this is a specific nitrogen-compound fact for p-block chemistry, rather than periodic classification/trend reasoning. No new variant was made for it.
+- aakash:16 has broken fraction layout, and aakash:71 repeats an unrestricted inverse-proportionality claim. The scientifically valid core is retained in B2.7 as a qualitative inequality with fixed electron count. No universal exact r ∝ 1/Zeff or inverse-square law is asserted for many-electron ions; the reference's quantitative claim is intentionally excluded.
+- aakash:30 does not reliably offer a correct common feature. A4.3 repairs the form with the filled second shell and occupied third shell; it does not assert three complete shells or a constant valence count.
+- aakash:39 has no reliable increasing pair as extracted and mixes radius conventions. B2.5 uses four unambiguous ion pairs with exactly one larger second ion.
+- aakash:46 offers a noble-gas configuration without a clear period or usable conventional Pauling comparison. D2.4 fixes period 3 and compares only elements with conventional electronegativities.
+- aakash:51 mixes an ambiguous electron-gain convention with an ionization exception. C5.1 labels the electron gain enthalpy as signed and has exactly one incorrect order.
+- Preserved the short conceptual reference style; assertion–reason and statement forms are included where these newly uncovered forms explicitly require them. Used fresh configurations, elements, combinations and distractors rather than copying the source questions. All new options are chemical statements/configurations or symbolic relations, so no new numerical solver plan is needed.
+- No figure is needed to pose these configuration, process, statement and ordering questions. All have complete verbal stems, worked solutions and an individual explanation for each wrong choice.
+
+### Verification and stopping point
+
+- Preservation audit against a pre-edit snapshot: all six original model metadata records, all 18 original level metadata records, all 51 original variant objects, all 51 original draft items (in their original order), all 321 legacy reference placements and uncovered_subtopics are unchanged.
+- `./qf.sh check map chemistry_1_classification_of_elements_and_periodicity_in_pr`: **0 problems**, 20/20 subtopics, 70 variants.
+- `./qf.sh check level chemistry_1_classification_of_elements_and_periodicity_in_pr all`: **70/70 pass** across all 19 levels, including all 11 levels with additions.
+- Reviewed every new key, the assertion/reason explanation links, ionic electron counts, the signs of electron-gain comparisons, and uniqueness of the incorrect sequences. The Sc³⁺/Ar electron-count comparison was also checked by code.
+- `./qf.sh figures chemistry_1_classification_of_elements_and_periodicity_in_pr`: **0 questions wait for a drawing**.
+- `./qf.sh finalize chemistry_1_classification_of_elements_and_periodicity_in_pr`: **70 items; 0 fail after shuffling**.
+- No git, blind pack, render, export or loading commands were run. Existing blind/export/auto coverage artifacts were not regenerated; they describe the earlier bank, while bank.json and the checked items contain this extension. No requested work remains and no factory issue was encountered in this extension. Independent blind solving remains a later program-controlled step.
