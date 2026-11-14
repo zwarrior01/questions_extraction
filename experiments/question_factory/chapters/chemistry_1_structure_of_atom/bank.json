@@ -10025,6 +10025,70 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A1.1-s2",
+    "subject": "chemistry",
+    "question": "The wavenumber of ultraviolet radiation of wavelength 200 nm, in cm⁻¹, is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "given",
+      "value": "200",
+      "quote": "200 nm"
+     },
+     {
+      "id": "wn",
+      "symbol": "\\tilde{\\nu}",
+      "unit": "cm^-1",
+      "role": "find",
+      "quote": "wavenumber"
+     }
+    ],
+    "steps": [
+     {
+      "find": "wn",
+      "equation": "wn = 1/lam",
+      "law": "definition"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2 × 10⁵",
+      "unit": "cm^-1"
+     },
+     {
+      "label": "b",
+      "value": "2 × 10⁴",
+      "unit": "cm^-1"
+     },
+     {
+      "label": "c",
+      "value": "5 × 10⁴",
+      "unit": "cm^-1"
+     },
+     {
+      "label": "d",
+      "value": "5 × 10⁶",
+      "unit": "cm^-1"
+     }
+    ],
+    "answer_for_options": "wn"
+   },
+   "values": {
+    "wn": "50000 cm^-1"
+   }
   }
  },
  {
@@ -10098,6 +10162,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "X-rays have greater frequency and therefore greater photon energy, while diffraction demonstrates the wave nature of light.",
+   "doubt": ""
   }
  },
  {
@@ -10257,6 +10329,105 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A1.3-s2",
+    "subject": "chemistry",
+    "question": "A monochromatic source of wavelength 500 nm radiates 3.0 mW. The number of photons emitted per second is approximately (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "given",
+      "value": "500",
+      "quote": "500 nm"
+     },
+     {
+      "id": "P",
+      "symbol": "P",
+      "unit": "mW",
+      "role": "given",
+      "value": "3.0",
+      "quote": "3.0 mW"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.63e-34",
+      "quote": "h = 6.63 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "3.00e8",
+      "quote": "c = 3.00 × 10⁸ m s⁻¹"
+     },
+     {
+      "id": "E",
+      "symbol": "E",
+      "unit": "J",
+      "role": "intermediate"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "s^-1",
+      "role": "find",
+      "quote": "number of photons emitted per second"
+     }
+    ],
+    "steps": [
+     {
+      "find": "E",
+      "equation": "E = h*c/lam",
+      "law": "photon energy"
+     },
+     {
+      "find": "N",
+      "equation": "N = P/E",
+      "law": "photon rate"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "3.77 × 10¹⁵",
+      "unit": "s^-1"
+     },
+     {
+      "label": "b",
+      "value": "7.54 × 10¹⁵",
+      "unit": "s^-1"
+     },
+     {
+      "label": "c",
+      "value": "6.03 × 10¹⁵",
+      "unit": "s^-1"
+     },
+     {
+      "label": "d",
+      "value": "1.51 × 10¹⁶",
+      "unit": "s^-1"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "7.54\\times10^{15} s^-1"
+   }
   }
  },
  {
@@ -10408,6 +10579,86 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A1.4-s2",
+    "subject": "chemistry",
+    "question": "A laser emits light of wavelength 400 nm. The energy in joules of a single quantum of this light is (h = 6.60 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "given",
+      "value": "400",
+      "quote": "400 nm"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.60e-34",
+      "quote": "h = 6.60 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "3.00e8",
+      "quote": "c = 3.00 × 10⁸ m s⁻¹"
+     },
+     {
+      "id": "E",
+      "symbol": "E",
+      "unit": "J",
+      "role": "find",
+      "quote": "energy in joules of a single quantum"
+     }
+    ],
+    "steps": [
+     {
+      "find": "E",
+      "equation": "E = h*c/lam",
+      "law": "photon energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4.95 × 10⁻¹⁹",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "1.98 × 10⁻¹⁹",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "4.95 × 10⁻²⁰",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "2.97 × 10⁵",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "E"
+   },
+   "values": {
+    "E": "4.95\\times10^{-19} J"
+   }
   }
  },
  {
@@ -10550,6 +10801,78 @@
     },
     "chosen": "a",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A1.5-s2",
+    "subject": "chemistry",
+    "question": "A spectral line of frequency 6.00 × 10¹⁴ s⁻¹ is observed in vacuum. The corresponding wavelength in nanometres is (c = 3.00 × 10⁸ m s⁻¹):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "nu",
+      "symbol": "\\nu",
+      "unit": "s^-1",
+      "role": "given",
+      "value": "6.00e14",
+      "quote": "6.00 × 10¹⁴ s⁻¹"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "3.00e8",
+      "quote": "c = 3.00 × 10⁸ m s⁻¹"
+     },
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "find",
+      "quote": "wavelength"
+     }
+    ],
+    "steps": [
+     {
+      "find": "lam",
+      "equation": "c = nu*lam",
+      "law": "wave relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "500",
+      "unit": "nm"
+     },
+     {
+      "label": "b",
+      "value": "600",
+      "unit": "nm"
+     },
+     {
+      "label": "c",
+      "value": "50",
+      "unit": "nm"
+     },
+     {
+      "label": "d",
+      "value": "5 × 10³",
+      "unit": "nm"
+     }
+    ],
+    "answer_for_options": "lam"
+   },
+   "values": {
+    "lam": "500 nm"
    }
   }
  },
@@ -10700,6 +11023,105 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A2.1-s2",
+    "subject": "chemistry",
+    "question": "A photosensitive surface has a work function of 2.2 eV. Its threshold wavelength in nm is approximately (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, 1 eV = 1.60 × 10⁻¹⁹ J):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "W_eV",
+      "symbol": "\\Phi",
+      "unit": "eV",
+      "role": "given",
+      "value": "2.2",
+      "quote": "2.2 eV"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.63e-34",
+      "quote": "h = 6.63 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "3.00e8",
+      "quote": "c = 3.00 × 10⁸ m s⁻¹"
+     },
+     {
+      "id": "J_eV",
+      "symbol": "J_{eV}",
+      "unit": "J/eV",
+      "role": "given",
+      "value": "1.60e-19",
+      "quote": "1 eV = 1.60 × 10⁻¹⁹ J"
+     },
+     {
+      "id": "W",
+      "symbol": "W",
+      "unit": "J",
+      "role": "intermediate"
+     },
+     {
+      "id": "lam0",
+      "symbol": "\\lambda_0",
+      "unit": "nm",
+      "role": "find",
+      "quote": "threshold wavelength"
+     }
+    ],
+    "steps": [
+     {
+      "find": "W",
+      "equation": "W = W_eV*J_eV",
+      "law": "unit conversion"
+     },
+     {
+      "find": "lam0",
+      "equation": "W = h*c/lam0",
+      "law": "threshold photon energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1130",
+      "unit": "nm"
+     },
+     {
+      "label": "b",
+      "value": "565",
+      "unit": "nm"
+     },
+     {
+      "label": "c",
+      "value": "452",
+      "unit": "nm"
+     },
+     {
+      "label": "d",
+      "value": "282",
+      "unit": "nm"
+     }
+    ],
+    "answer_for_options": "lam0"
+   },
+   "values": {
+    "lam0": "565 nm"
+   }
   }
  },
  {
@@ -10768,6 +11190,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Below the threshold frequency, each photon lacks the energy needed to eject an electron, regardless of intensity.",
+   "doubt": ""
   }
  },
  {
@@ -10917,6 +11347,86 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A2.3-s2",
+    "subject": "chemistry",
+    "question": "When light of frequencies 8.0 × 10¹⁴ Hz and 1.4 × 10¹⁵ Hz falls on a surface, the maximum kinetic energies of the emitted electrons are in the ratio 1:2, respectively. The threshold frequency in Hz is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "nu1",
+      "symbol": "\\nu_1",
+      "unit": "Hz",
+      "role": "given",
+      "value": "8.0e14",
+      "quote": "8.0 × 10¹⁴ Hz"
+     },
+     {
+      "id": "nu2",
+      "symbol": "\\nu_2",
+      "unit": "Hz",
+      "role": "given",
+      "value": "1.4e15",
+      "quote": "1.4 × 10¹⁵ Hz"
+     },
+     {
+      "id": "ratio",
+      "symbol": "r",
+      "unit": "",
+      "role": "given",
+      "value": "1/2",
+      "quote": "ratio 1:2"
+     },
+     {
+      "id": "nu0",
+      "symbol": "\\nu_0",
+      "unit": "Hz",
+      "role": "find",
+      "quote": "threshold frequency"
+     }
+    ],
+    "steps": [
+     {
+      "find": "nu0",
+      "equation": "(nu1-nu0)/(nu2-nu0) = ratio",
+      "law": "Einstein photoelectric equation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2.0 × 10¹⁴",
+      "unit": "Hz"
+     },
+     {
+      "label": "b",
+      "value": "8.0 × 10¹⁴",
+      "unit": "Hz"
+     },
+     {
+      "label": "c",
+      "value": "6.0 × 10¹⁴",
+      "unit": "Hz"
+     },
+     {
+      "label": "d",
+      "value": "4.0 × 10¹⁴",
+      "unit": "Hz"
+     }
+    ],
+    "answer_for_options": "nu0"
+   },
+   "values": {
+    "nu0": "2\\times10^{14} Hz"
+   }
   }
  },
  {
@@ -11050,6 +11560,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "At the frequency intercept the stopping potential is zero, so the photon energy hν₀ equals the work function.",
+   "doubt": ""
   }
  },
  {
@@ -11118,6 +11636,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Einstein’s photoelectric equation gives the maximum kinetic energy as hν − Φ.",
+   "doubt": ""
   }
  },
  {
@@ -11293,6 +11819,113 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A3.1-s2",
+    "subject": "chemistry",
+    "question": "Radiation of wavelength 400 nm ejects electrons from a metal with maximum kinetic energy 57 kJ mol⁻¹. The molar work function in kJ mol⁻¹ is (h = 6.60 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, Nₐ = 6.00 × 10²³ mol⁻¹):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "given",
+      "value": "400",
+      "quote": "400 nm"
+     },
+     {
+      "id": "KE",
+      "symbol": "KE",
+      "unit": "kJ/mol",
+      "role": "given",
+      "value": "57",
+      "quote": "57 kJ mol⁻¹"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.60e-34",
+      "quote": "h = 6.60 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "3.00e8",
+      "quote": "c = 3.00 × 10⁸ m s⁻¹"
+     },
+     {
+      "id": "NA",
+      "symbol": "N_A",
+      "unit": "mol^-1",
+      "role": "given",
+      "value": "6.00e23",
+      "quote": "Nₐ = 6.00 × 10²³ mol⁻¹"
+     },
+     {
+      "id": "Eph",
+      "symbol": "E_{ph}",
+      "unit": "J/mol",
+      "role": "intermediate"
+     },
+     {
+      "id": "W",
+      "symbol": "\\Phi_m",
+      "unit": "kJ/mol",
+      "role": "find",
+      "quote": "molar work function"
+     }
+    ],
+    "steps": [
+     {
+      "find": "Eph",
+      "equation": "Eph = h*c*NA/lam",
+      "law": "photon energy per mole"
+     },
+     {
+      "find": "W",
+      "equation": "W = Eph-KE",
+      "law": "Einstein photoelectric equation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "240",
+      "unit": "kJ/mol"
+     },
+     {
+      "label": "b",
+      "value": "297",
+      "unit": "kJ/mol"
+     },
+     {
+      "label": "c",
+      "value": "57",
+      "unit": "kJ/mol"
+     },
+     {
+      "label": "d",
+      "value": "354",
+      "unit": "kJ/mol"
+     }
+    ],
+    "answer_for_options": "W"
+   },
+   "values": {
+    "W": "240 kJ/mol"
+   }
   }
  },
  {
@@ -11361,6 +11994,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The photon energy is hc/λ and the electron kinetic energy is (eBR)²/(2m), so the work function is their difference.",
+   "doubt": ""
   }
  },
  {
@@ -11502,6 +12143,78 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-A3.3-s2",
+    "subject": "chemistry",
+    "question": "A stationary Cl₂ molecule absorbs a photon of energy 6.0 × 10⁻¹⁹ J and dissociates. If the dissociation energy is 4.0 × 10⁻¹⁹ J, the kinetic energy in J of each atom is (neglect photon momentum):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "Eph",
+      "symbol": "E_{ph}",
+      "unit": "J",
+      "role": "given",
+      "value": "6.0e-19",
+      "quote": "6.0 × 10⁻¹⁹ J"
+     },
+     {
+      "id": "D",
+      "symbol": "D",
+      "unit": "J",
+      "role": "given",
+      "value": "4.0e-19",
+      "quote": "4.0 × 10⁻¹⁹ J"
+     },
+     {
+      "id": "KE",
+      "symbol": "KE",
+      "unit": "J",
+      "role": "find",
+      "quote": "kinetic energy in J of each atom"
+     }
+    ],
+    "steps": [
+     {
+      "find": "KE",
+      "equation": "2*KE = Eph-D",
+      "law": "energy conservation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.0 × 10⁻¹⁹",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "2.0 × 10⁻¹⁹",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "3.0 × 10⁻¹⁹",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "5.0 × 10⁻¹⁹",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "KE"
+   },
+   "values": {
+    "KE": "1\\times10^{-19} J"
+   }
   }
  },
  {
@@ -11571,6 +12284,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "Bohr radii scale as n²/Z, giving the He⁺ second orbit relative to hydrogen’s third orbit as 2/9.",
+   "doubt": ""
   }
  },
  {
@@ -11721,6 +12442,84 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-B1.2-s2",
+    "subject": "chemistry",
+    "question": "The ionisation energy in eV of Li²⁺ in its first excited state is (ionisation energy of ground-state hydrogen = 13.6 eV):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "IH",
+      "symbol": "I_H",
+      "unit": "eV",
+      "role": "given",
+      "value": "13.6",
+      "quote": "13.6 eV"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "constant",
+      "value": "3"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "constant",
+      "value": "2"
+     },
+     {
+      "id": "I",
+      "symbol": "I",
+      "unit": "eV",
+      "role": "find",
+      "quote": "ionisation energy"
+     }
+    ],
+    "steps": [
+     {
+      "find": "I",
+      "equation": "I = IH*Z^2/n^2",
+      "law": "hydrogen-like ion energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "20.4",
+      "unit": "eV"
+     },
+     {
+      "label": "b",
+      "value": "40.8",
+      "unit": "eV"
+     },
+     {
+      "label": "c",
+      "value": "30.6",
+      "unit": "eV"
+     },
+     {
+      "label": "d",
+      "value": "122",
+      "unit": "eV"
+     }
+    ],
+    "answer_for_options": "I"
+   },
+   "values": {
+    "I": "30.6 eV"
+   }
   }
  },
  {
@@ -11790,6 +12589,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "The Bohr period scales as n³/Z², so the ratio is 3³/(2³/2²) = 27/2.",
+   "doubt": ""
   }
  },
  {
@@ -11859,6 +12666,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Since the Bohr radius scales as n², sixteen times the first-orbit radius means n = 4 and angular momentum 4h/(2π) = 2h/π.",
+   "doubt": ""
   }
  },
  {
@@ -12009,6 +12824,82 @@
     "chosen": "d",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-B1.5-s2",
+    "subject": "chemistry",
+    "question": "For Li²⁺ the energy of an electron is −13.6 eV. The principal quantum number of this state is (hydrogen ground-state energy = −13.6 eV):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "E",
+      "symbol": "E",
+      "unit": "eV",
+      "role": "given",
+      "value": "-13.6",
+      "quote": "−13.6 eV"
+     },
+     {
+      "id": "IH",
+      "symbol": "I_H",
+      "unit": "eV",
+      "role": "given",
+      "value": "13.6",
+      "quote": "−13.6 eV"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "constant",
+      "value": "3"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "find",
+      "quote": "principal quantum number",
+      "allow_negative": false
+     }
+    ],
+    "steps": [
+     {
+      "find": "n",
+      "equation": "E = -IH*Z^2/n^2",
+      "law": "hydrogen-like ion energy"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1"
+     },
+     {
+      "label": "b",
+      "value": "6"
+     },
+     {
+      "label": "c",
+      "value": "9"
+     },
+     {
+      "label": "d",
+      "value": "3"
+     }
+    ],
+    "answer_for_options": "n"
+   },
+   "values": {
+    "n": "3 "
+   }
   }
  },
  {
@@ -12080,6 +12971,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": false,
+   "reason": "The first Balmer line is 3 → 2 and the second is 4 → 2.",
+   "doubt": ""
   }
  },
  {
@@ -12237,6 +13136,91 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-B2.2-s2",
+    "subject": "chemistry",
+    "question": "The wavelength in nm of radiation emitted by He⁺ in the transition n = 5 → 2 is approximately (R = 1.10 × 10⁷ m⁻¹):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "R",
+      "symbol": "R",
+      "unit": "m^-1",
+      "role": "given",
+      "value": "1.10e7",
+      "quote": "R = 1.10 × 10⁷ m⁻¹"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "constant",
+      "value": "2"
+     },
+     {
+      "id": "ni",
+      "symbol": "n_i",
+      "unit": "",
+      "role": "constant",
+      "value": "5"
+     },
+     {
+      "id": "nf",
+      "symbol": "n_f",
+      "unit": "",
+      "role": "constant",
+      "value": "2"
+     },
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "nm",
+      "role": "find",
+      "quote": "wavelength"
+     }
+    ],
+    "steps": [
+     {
+      "find": "lam",
+      "equation": "1/lam = R*Z^2*(1/nf^2-1/ni^2)",
+      "law": "Rydberg formula"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "433",
+      "unit": "nm"
+     },
+     {
+      "label": "b",
+      "value": "216",
+      "unit": "nm"
+     },
+     {
+      "label": "c",
+      "value": "108",
+      "unit": "nm"
+     },
+     {
+      "label": "d",
+      "value": "173",
+      "unit": "nm"
+     }
+    ],
+    "answer_for_options": "lam"
+   },
+   "values": {
+    "lam": "108 nm"
+   }
   }
  },
  {
@@ -12305,6 +13289,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "For hydrogen-like ions the transition frequency scales as Z²(1/n_f² − 1/n_i²), and 9 → 3 in Li²⁺ matches 2 → 1 in hydrogen.",
+   "doubt": ""
   }
  },
  {
@@ -12445,6 +13437,66 @@
     "chosen": "d",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-B2.4-s2",
+    "subject": "chemistry",
+    "question": "Hydrogen atoms are excited to n = 9. The number of different Balmer lines emitted as the atoms return to lower states is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "given",
+      "value": "9",
+      "quote": "n = 9"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "number of different Balmer lines"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = n-2",
+      "law": "Balmer transitions"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "36"
+     },
+     {
+      "label": "b",
+      "value": "8"
+     },
+     {
+      "label": "c",
+      "value": "6"
+     },
+     {
+      "label": "d",
+      "value": "7"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "7 "
+   }
   }
  },
  {
@@ -12513,6 +13565,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The Rydberg relation 1/λ = R(1/9 − 1/n²) rearranges to n = 3√(Rλ/(Rλ − 9)).",
+   "doubt": ""
   }
  },
  {
@@ -12581,6 +13641,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "The series limit is proportional to 1/n_f², so the Balmer limit at n_f = 2 has four times the Lyman limit wavelength.",
+   "doubt": ""
   }
  },
  {
@@ -12650,6 +13718,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "For a Coulomb bound orbit, kinetic energy is −E and potential energy is 2E.",
+   "doubt": ""
   }
  },
  {
@@ -12718,6 +13794,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The 1 → 2 absorption spans the largest energy gap because hydrogen levels get closer together as n increases.",
+   "doubt": ""
   }
  },
  {
@@ -12786,6 +13870,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The successive level gaps decrease with increasing n, so Δ₁ > Δ₂ > Δ₃.",
+   "doubt": ""
   }
  },
  {
@@ -12855,6 +13947,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "In Bohr’s model an electron in an allowed stationary orbit moves without radiating energy.",
+   "doubt": ""
   }
  },
  {
@@ -12922,6 +14022,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Electric-field splitting is the Stark effect, which the Bohr model does not explain.",
+   "doubt": ""
   }
  },
  {
@@ -12991,6 +14099,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Moving from n = 3 to n = 4 raises the atom’s energy, so it absorbs a photon.",
+   "doubt": ""
   }
  },
  {
@@ -13060,6 +14176,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The ground orbit n = 1 has no lower orbit to which it can emit a transition.",
+   "doubt": ""
   }
  },
  {
@@ -13127,6 +14251,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Sommerfeld extended Bohr’s model by introducing elliptical orbits.",
+   "doubt": ""
   }
  },
  {
@@ -13276,6 +14408,86 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-C1.1-s2",
+    "subject": "chemistry",
+    "question": "A 2.00 mg dust grain moves at 300 cm s⁻¹. The wavelength associated with its motion in m is (h = 6.60 × 10⁻³⁴ J s):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.60e-34",
+      "quote": "h = 6.60 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "m",
+      "symbol": "m",
+      "unit": "mg",
+      "role": "given",
+      "value": "2.00",
+      "quote": "2.00 mg"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "unit": "cm s^-1",
+      "role": "given",
+      "value": "300",
+      "quote": "300 cm s⁻¹"
+     },
+     {
+      "id": "lam",
+      "symbol": "\\lambda",
+      "unit": "m",
+      "role": "find",
+      "quote": "wavelength associated with its motion"
+     }
+    ],
+    "steps": [
+     {
+      "find": "lam",
+      "equation": "lam = h/(m*v)",
+      "law": "de Broglie relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.10 × 10⁻²⁸",
+      "unit": "m"
+     },
+     {
+      "label": "b",
+      "value": "1.10 × 10⁻³¹",
+      "unit": "m"
+     },
+     {
+      "label": "c",
+      "value": "3.30 × 10⁻²⁸",
+      "unit": "m"
+     },
+     {
+      "label": "d",
+      "value": "2.20 × 10⁻²⁸",
+      "unit": "m"
+     }
+    ],
+    "answer_for_options": "lam"
+   },
+   "values": {
+    "lam": "1.1\\times10^{-28} m"
+   }
   }
  },
  {
@@ -13344,6 +14556,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Since λ = h/√(2mK), the ratio λA/λB is √(4mK/(18mK)) = 2/3.",
+   "doubt": ""
   }
  },
  {
@@ -13412,6 +14632,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Using λ = h/√(2mqV), the proton to alpha wavelength ratio is 4/√6 = 2√6/3, which matches option d.",
+   "doubt": ""
   }
  },
  {
@@ -13484,6 +14712,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Four wavelengths around the orbit give 2πr = 4λ, so the angular momentum is 4h/(2π) = 2h/π.",
+   "doubt": ""
   }
  },
  {
@@ -13552,6 +14788,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Equal de Broglie wavelengths require equal rms momentum, and since momentum squared is proportional to mass times temperature, helium needs T/4.",
+   "doubt": ""
   }
  },
  {
@@ -13702,6 +14946,86 @@
     },
     "chosen": "a",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-D1.1-s2",
+    "subject": "chemistry",
+    "question": "The uncertainty in the speed of a proton is 100 m s⁻¹. Its minimum position uncertainty in nm is approximately (proton mass = 1.67 × 10⁻²⁷ kg, h = 6.63 × 10⁻³⁴ J s):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "dv",
+      "symbol": "\\Delta v",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "100",
+      "quote": "100 m s⁻¹"
+     },
+     {
+      "id": "m",
+      "symbol": "m_p",
+      "unit": "kg",
+      "role": "given",
+      "value": "1.67e-27",
+      "quote": "1.67 × 10⁻²⁷ kg"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.63e-34",
+      "quote": "h = 6.63 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "dx",
+      "symbol": "\\Delta x",
+      "unit": "nm",
+      "role": "find",
+      "quote": "minimum position uncertainty"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dx",
+      "equation": "dx = h/(4*pi*m*dv)",
+      "law": "Heisenberg uncertainty relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.316",
+      "unit": "nm"
+     },
+     {
+      "label": "b",
+      "value": "3.97",
+      "unit": "nm"
+     },
+     {
+      "label": "c",
+      "value": "0.632",
+      "unit": "nm"
+     },
+     {
+      "label": "d",
+      "value": "0.0316",
+      "unit": "nm"
+     }
+    ],
+    "answer_for_options": "dx"
+   },
+   "values": {
+    "dx": "0.316 nm"
    }
   }
  },
@@ -13872,6 +15196,105 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-D1.2-s2",
+    "subject": "chemistry",
+    "question": "A dust particle of mass 1.00 mg moves at 2.00 m s⁻¹, measured to an uncertainty of 1.00%. Its minimum position uncertainty in m is approximately (h = 6.60 × 10⁻³⁴ J s):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "m",
+      "symbol": "m",
+      "unit": "mg",
+      "role": "given",
+      "value": "1.00",
+      "quote": "1.00 mg"
+     },
+     {
+      "id": "v",
+      "symbol": "v",
+      "unit": "m s^-1",
+      "role": "given",
+      "value": "2.00",
+      "quote": "2.00 m s⁻¹"
+     },
+     {
+      "id": "percent",
+      "symbol": "p",
+      "unit": "%",
+      "role": "given",
+      "value": "1.00",
+      "quote": "1.00%"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.60e-34",
+      "quote": "h = 6.60 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "dv",
+      "symbol": "\\Delta v",
+      "unit": "m s^-1",
+      "role": "intermediate"
+     },
+     {
+      "id": "dx",
+      "symbol": "\\Delta x",
+      "unit": "m",
+      "role": "find",
+      "quote": "minimum position uncertainty"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dv",
+      "equation": "dv = v*percent",
+      "law": "fractional uncertainty"
+     },
+     {
+      "find": "dx",
+      "equation": "dx = h/(4*pi*m*dv)",
+      "law": "Heisenberg uncertainty relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "2.63 × 10⁻³⁰",
+      "unit": "m"
+     },
+     {
+      "label": "b",
+      "value": "2.63 × 10⁻²⁹",
+      "unit": "m"
+     },
+     {
+      "label": "c",
+      "value": "2.63 × 10⁻²⁷",
+      "unit": "m"
+     },
+     {
+      "label": "d",
+      "value": "5.25 × 10⁻²⁷",
+      "unit": "m"
+     }
+    ],
+    "answer_for_options": "dx"
+   },
+   "values": {
+    "dx": "2.63\\times10^{-27} m"
+   }
   }
  },
  {
@@ -13942,6 +15365,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "For equal position uncertainty the minimum momentum uncertainties are equal, and neither particle can have an exact orbit.",
+   "doubt": ""
   }
  },
  {
@@ -14085,6 +15516,78 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-D2.1-s2",
+    "subject": "chemistry",
+    "question": "The uncertainty in momentum of a proton is 8.35 × 10⁻²⁵ kg m s⁻¹. Its velocity uncertainty in m s⁻¹ is (proton mass = 1.67 × 10⁻²⁷ kg):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "dp",
+      "symbol": "\\Delta p",
+      "unit": "kg m s^-1",
+      "role": "given",
+      "value": "8.35e-25",
+      "quote": "8.35 × 10⁻²⁵ kg m s⁻¹"
+     },
+     {
+      "id": "m",
+      "symbol": "m_p",
+      "unit": "kg",
+      "role": "given",
+      "value": "1.67e-27",
+      "quote": "1.67 × 10⁻²⁷ kg"
+     },
+     {
+      "id": "dv",
+      "symbol": "\\Delta v",
+      "unit": "m s^-1",
+      "role": "find",
+      "quote": "velocity uncertainty"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dv",
+      "equation": "dp = m*dv",
+      "law": "momentum"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "50",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "b",
+      "value": "500",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "c",
+      "value": "250",
+      "unit": "m s^-1"
+     },
+     {
+      "label": "d",
+      "value": "1000",
+      "unit": "m s^-1"
+     }
+    ],
+    "answer_for_options": "dv"
+   },
+   "values": {
+    "dv": "500 m s^-1"
+   }
   }
  },
  {
@@ -14155,6 +15658,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Because Δx_min is inversely proportional to mΔv, the alpha particle’s fourfold mass and twofold speed uncertainty give Δxα = Δxp/8.",
+   "doubt": ""
   }
  },
  {
@@ -14298,6 +15809,78 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-D3.1-s2",
+    "subject": "chemistry",
+    "question": "The lifetime of an excited state is 1.0 × 10⁻⁸ s. Using ΔEΔt ≥ h/(4π) with Δt equal to the lifetime, the minimum energy uncertainty in J is approximately (h = 6.60 × 10⁻³⁴ J s):",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "dt",
+      "symbol": "\\Delta t",
+      "unit": "s",
+      "role": "given",
+      "value": "1.0e-8",
+      "quote": "1.0 × 10⁻⁸ s"
+     },
+     {
+      "id": "h",
+      "symbol": "h",
+      "unit": "J s",
+      "role": "given",
+      "value": "6.60e-34",
+      "quote": "h = 6.60 × 10⁻³⁴ J s"
+     },
+     {
+      "id": "dE",
+      "symbol": "\\Delta E",
+      "unit": "J",
+      "role": "find",
+      "quote": "minimum energy uncertainty"
+     }
+    ],
+    "steps": [
+     {
+      "find": "dE",
+      "equation": "dE*dt = h/(4*pi)",
+      "law": "energy-time uncertainty relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "5.25 × 10⁻²⁷",
+      "unit": "J"
+     },
+     {
+      "label": "b",
+      "value": "2.63 × 10⁻²⁷",
+      "unit": "J"
+     },
+     {
+      "label": "c",
+      "value": "1.05 × 10⁻²⁶",
+      "unit": "J"
+     },
+     {
+      "label": "d",
+      "value": "1.65 × 10⁻²⁶",
+      "unit": "J"
+     }
+    ],
+    "answer_for_options": "dE"
+   },
+   "values": {
+    "dE": "5.25\\times10^{-27} J"
+   }
   }
  },
  {
@@ -14369,6 +15952,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Only (3, 2, +1, −½) satisfies 0 ≤ l < n, |mₗ| ≤ l, and mₛ = ±½.",
+   "doubt": ""
   }
  },
  {
@@ -14442,6 +16033,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "A subshell has 2l + 1 orbitals and each orbital holds two electrons.",
+   "doubt": ""
   }
  },
  {
@@ -14588,6 +16187,66 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.3-s2",
+    "subject": "chemistry",
+    "question": "The N shell (n = 4) is fully occupied. Among its electrons, how many have magnetic quantum number mₗ = 0?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "n = 4"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "how many have magnetic quantum number mₗ = 0"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = 2*n",
+      "law": "magnetic quantum number states"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "6"
+     },
+     {
+      "label": "b",
+      "value": "8"
+     },
+     {
+      "label": "c",
+      "value": "16"
+     },
+     {
+      "label": "d",
+      "value": "4"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "8 "
+   }
   }
  },
  {
@@ -14659,6 +16318,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "For a d electron l = 2, so its orbital angular momentum magnitude is √(l(l+1))ℏ = √6ℏ.",
+   "doubt": ""
   }
  },
  {
@@ -14730,6 +16397,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "The magnetic quantum number mₗ describes orbital orientation, while spin is described by mₛ.",
+   "doubt": ""
   }
  },
  {
@@ -14801,6 +16476,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "An f subshell has l = 3 and the leading 4 gives n = 4.",
+   "doubt": ""
   }
  },
  {
@@ -14936,6 +16619,66 @@
     },
     "chosen": "b",
     "warnings": []
+   }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.7-s2",
+    "subject": "chemistry",
+    "question": "A subshell designated g corresponds to l = 4. The first principal shell in which a g orbital can occur has n equal to:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "l",
+      "symbol": "l",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "l = 4"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "find",
+      "quote": "principal shell"
+     }
+    ],
+    "steps": [
+     {
+      "find": "n",
+      "equation": "n = l+1",
+      "law": "quantum number rule"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4"
+     },
+     {
+      "label": "b",
+      "value": "5"
+     },
+     {
+      "label": "c",
+      "value": "3"
+     },
+     {
+      "label": "d",
+      "value": "6"
+     }
+    ],
+    "answer_for_options": "n"
+   },
+   "values": {
+    "n": "5 "
    }
   }
  },
@@ -15075,6 +16818,66 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.8-s2",
+    "subject": "chemistry",
+    "question": "For l = 3, the number of orbitals in the subshell is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "l",
+      "symbol": "l",
+      "unit": "",
+      "role": "given",
+      "value": "3",
+      "quote": "l = 3"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "number of orbitals"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = 2*l+1",
+      "law": "magnetic quantum numbers"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "7"
+     },
+     {
+      "label": "b",
+      "value": "14"
+     },
+     {
+      "label": "c",
+      "value": "5"
+     },
+     {
+      "label": "d",
+      "value": "3"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "7 "
+   }
   }
  },
  {
@@ -15213,6 +17016,66 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E1.9-s2",
+    "subject": "chemistry",
+    "question": "The largest number of electrons that can occupy the shell with principal quantum number n = 4 is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "n = 4"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "largest number of electrons"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = 2*n^2",
+      "law": "shell capacity"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "8"
+     },
+     {
+      "label": "b",
+      "value": "32"
+     },
+     {
+      "label": "c",
+      "value": "18"
+     },
+     {
+      "label": "d",
+      "value": "16"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "32 "
+   }
   }
  },
  {
@@ -15283,6 +17146,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "Two lobes along x with a nodal yz-plane identify the 2pₓ orbital.",
+   "doubt": ""
   }
  },
  {
@@ -15378,6 +17249,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The graph is a monotonic exponential decay with no radial node, characteristic of 1s.",
+   "doubt": ""
   }
  },
  {
@@ -15448,6 +17327,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "A p subshell has one angular nodal plane, and two radial nodes require n − l − 1 = 2, hence 4p.",
+   "doubt": ""
   }
  },
  {
@@ -15522,6 +17409,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "A real wavefunction ψ can be negative, whereas its squared magnitude and probabilities cannot.",
+   "doubt": ""
   }
  },
  {
@@ -15592,6 +17487,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "The d_z² orbital has two lobes along z and a toroidal ring around the centre.",
+   "doubt": ""
   }
  },
  {
@@ -15755,6 +17658,92 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E2.6-s2",
+    "subject": "chemistry",
+    "question": "The mean electron–nucleus distance for a 2s electron in Li²⁺, in nm, is given by ⟨r⟩ = a₀[3n² − l(l + 1)]/(2Z). Take a₀ = 0.0530 nm.",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "a0",
+      "symbol": "a_0",
+      "unit": "nm",
+      "role": "given",
+      "value": "0.0530",
+      "quote": "a₀ = 0.0530 nm"
+     },
+     {
+      "id": "n",
+      "symbol": "n",
+      "unit": "",
+      "role": "given",
+      "value": "2",
+      "quote": "2s"
+     },
+     {
+      "id": "l",
+      "symbol": "l",
+      "unit": "",
+      "role": "constant",
+      "value": "0"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "constant",
+      "value": "3"
+     },
+     {
+      "id": "r",
+      "symbol": "\\langle r\\rangle",
+      "unit": "nm",
+      "role": "find",
+      "quote": "mean electron–nucleus distance"
+     }
+    ],
+    "steps": [
+     {
+      "find": "r",
+      "equation": "r = a0*(3*n^2-l*(l+1))/(2*Z)",
+      "law": "mean radius"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.0707",
+      "unit": "nm"
+     },
+     {
+      "label": "b",
+      "value": "0.159",
+      "unit": "nm"
+     },
+     {
+      "label": "c",
+      "value": "0.106",
+      "unit": "nm"
+     },
+     {
+      "label": "d",
+      "value": "0.212",
+      "unit": "nm"
+     }
+    ],
+    "answer_for_options": "r"
+   },
+   "values": {
+    "r": "0.106 nm"
+   }
   }
  },
  {
@@ -15827,6 +17816,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": false,
+   "reason": "By the n + l rule, the listed order is 4s, 4p, 3d, 5s.",
+   "doubt": ""
   }
  },
  {
@@ -15897,6 +17894,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "In hydrogen, orbital energy depends only on n, so 3s, 3p and 3d are degenerate.",
+   "doubt": ""
   }
  },
  {
@@ -15967,6 +17972,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The 4p orbital penetrates closer to the nucleus than 4d and therefore experiences greater nuclear attraction.",
+   "doubt": ""
   }
  },
  {
@@ -16055,6 +18068,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "The two electrons pair in two different degenerate 3p orbitals instead of occupying all three singly first, violating Hund’s rule only.",
+   "doubt": ""
   }
  },
  {
@@ -16122,6 +18143,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "The two 1s electrons share n, l and mₗ, so they differ in spin quantum number.",
+   "doubt": ""
   }
  },
  {
@@ -16198,6 +18227,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Copper’s ground state is [Ar] 3d¹⁰ 4s¹ because the filled 3d subshell is especially stable.",
+   "doubt": ""
   }
  },
  {
@@ -16347,6 +18384,85 @@
     "chosen": "b",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E4.4-s2",
+    "subject": "chemistry",
+    "question": "A tripositive ion M³⁺ has the configuration [Ar] 3d⁵. The atomic number of M is:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "charge",
+      "symbol": "q",
+      "unit": "",
+      "role": "given",
+      "value": "3",
+      "quote": "M³⁺"
+     },
+     {
+      "id": "d",
+      "symbol": "d",
+      "unit": "",
+      "role": "given",
+      "value": "5",
+      "quote": "3d⁵"
+     },
+     {
+      "id": "eion",
+      "symbol": "N_{ion}",
+      "unit": "",
+      "role": "intermediate"
+     },
+     {
+      "id": "Z",
+      "symbol": "Z",
+      "unit": "",
+      "role": "find",
+      "quote": "atomic number"
+     }
+    ],
+    "steps": [
+     {
+      "find": "eion",
+      "equation": "eion = 18+d",
+      "law": "electron configuration"
+     },
+     {
+      "find": "Z",
+      "equation": "Z = eion+charge",
+      "law": "ion charge relation"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "25"
+     },
+     {
+      "label": "b",
+      "value": "26"
+     },
+     {
+      "label": "c",
+      "value": "23"
+     },
+     {
+      "label": "d",
+      "value": "28"
+     }
+    ],
+    "answer_for_options": "Z"
+   },
+   "values": {
+    "Z": "26 "
+   }
   }
  },
  {
@@ -16418,6 +18534,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Mn²⁺ has a half-filled 3d⁵ subshell with five unpaired electrons, the most among these ions.",
+   "doubt": ""
   }
  },
  {
@@ -16564,6 +18688,66 @@
     "chosen": "a",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-E5.2-s2",
+    "subject": "chemistry",
+    "question": "If an orbital could hold four electrons, the number of elements in the first period would be:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "capacity",
+      "symbol": "c",
+      "unit": "",
+      "role": "given",
+      "value": "4",
+      "quote": "four electrons"
+     },
+     {
+      "id": "N",
+      "symbol": "N",
+      "unit": "",
+      "role": "find",
+      "quote": "number of elements in the first period"
+     }
+    ],
+    "steps": [
+     {
+      "find": "N",
+      "equation": "N = capacity",
+      "law": "first-shell capacity"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "4"
+     },
+     {
+      "label": "b",
+      "value": "8"
+     },
+     {
+      "label": "c",
+      "value": "16"
+     },
+     {
+      "label": "d",
+      "value": "2"
+     }
+    ],
+    "answer_for_options": "N"
+   },
+   "values": {
+    "N": "4 "
+   }
   }
  },
  {
@@ -16636,6 +18820,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 1,
+   "agrees": true,
+   "reason": "Silver favours [Kr] 4d¹⁰ 5s¹ because the filled d subshell gains symmetry and exchange stabilisation.",
+   "doubt": ""
   }
  },
  {
@@ -16709,6 +18901,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Cathode rays are electrons independent of the tube gas, while positive rays are gas ions whose mass depends on that gas.",
+   "doubt": ""
   }
  },
  {
@@ -16869,6 +19069,97 @@
     "chosen": "c",
     "warnings": []
    }
+  },
+  "blind": {
+   "kind": "plan",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "plan": {
+    "schema": "wsp-1",
+    "id": "chemistry_1_structure_of_atom-F1.2-s2",
+    "subject": "chemistry",
+    "question": "The magnitude of charge on an oil drop increases by 4.80 × 10⁻¹⁹ C when it gains three electrons. If e/mₑ = 1.76 × 10¹¹ C kg⁻¹, the electron mass in kg is approximately:",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "dq",
+      "symbol": "\\Delta q",
+      "unit": "C",
+      "role": "given",
+      "value": "4.80e-19",
+      "quote": "4.80 × 10⁻¹⁹ C"
+     },
+     {
+      "id": "ne",
+      "symbol": "n_e",
+      "unit": "",
+      "role": "given",
+      "value": "3",
+      "quote": "three electrons"
+     },
+     {
+      "id": "em",
+      "symbol": "e/m_e",
+      "unit": "C kg^-1",
+      "role": "given",
+      "value": "1.76e11",
+      "quote": "e/mₑ = 1.76 × 10¹¹ C kg⁻¹"
+     },
+     {
+      "id": "e",
+      "symbol": "e",
+      "unit": "C",
+      "role": "intermediate"
+     },
+     {
+      "id": "m",
+      "symbol": "m_e",
+      "unit": "kg",
+      "role": "find",
+      "quote": "electron mass"
+     }
+    ],
+    "steps": [
+     {
+      "find": "e",
+      "equation": "e = dq/ne",
+      "law": "charge quantisation"
+     },
+     {
+      "find": "m",
+      "equation": "em = e/m",
+      "law": "charge-to-mass ratio"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "1.82 × 10⁻³⁰",
+      "unit": "kg"
+     },
+     {
+      "label": "b",
+      "value": "2.73 × 10⁻³⁰",
+      "unit": "kg"
+     },
+     {
+      "label": "c",
+      "value": "9.09 × 10⁻³¹",
+      "unit": "kg"
+     },
+     {
+      "label": "d",
+      "value": "4.55 × 10⁻³¹",
+      "unit": "kg"
+     }
+    ],
+    "answer_for_options": "m"
+   },
+   "values": {
+    "m": "9.09\\times10^{-31} kg"
+   }
   }
  },
  {
@@ -16936,6 +19227,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Chadwick’s neutron is electrically neutral and has a mass close to that of a proton.",
+   "doubt": ""
   }
  },
  {
@@ -17004,6 +19303,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Both nuclides have mass number 14 but different atomic numbers, so they are isobars.",
+   "doubt": ""
   }
  },
  {
@@ -17074,6 +19381,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "F⁻ has 9 + 1 = 10 electrons, the same number as neon.",
+   "doubt": ""
   }
  },
  {
@@ -17142,6 +19457,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 2,
+   "agrees": true,
+   "reason": "Rare large-angle scattering shows that positive charge is concentrated in a very small region.",
+   "doubt": ""
   }
  },
  {
@@ -17214,6 +19537,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 3,
+   "agrees": true,
+   "reason": "Thomson spread positive charge throughout the atom, whereas Rutherford’s classical orbiting electrons would radiate.",
+   "doubt": ""
   }
  },
  {
@@ -17282,6 +19613,14 @@
   "checks": {
    "problems": [],
    "solved": null
+  },
+  "blind": {
+   "kind": "reason",
+   "ok": true,
+   "answer": 4,
+   "agrees": true,
+   "reason": "M²⁺ has 26 protons, 56 − 26 = 30 neutrons, and 26 − 2 = 24 electrons.",
+   "doubt": ""
   }
  }
 ]
