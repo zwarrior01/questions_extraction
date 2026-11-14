@@ -1,0 +1,178 @@
+{
+  "items": [
+    {
+      "variant": "A4.1",
+      "question": "Which bacterial event primarily ensures persistence during unfavourable conditions?",
+      "options": [
+        "Formation of resistant spores",
+        "Repeated binary fission",
+        "Transfer of DNA to another bacterium",
+        "Formation of photosynthetic pigments"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Fission mainly increases bacterial numbers; spores formed under stress help bacteria persist.",
+        "Resistant spores allow survival through adverse conditions. Formation of resistant spores."
+      ],
+      "distractors": {
+        "2": "Rapid fission is associated with multiplication under favourable conditions.",
+        "3": "DNA transfer changes genetic information and is distinct from stress survival.",
+        "4": "Photosynthetic pigments do not generally account for persistence during adverse conditions."
+      },
+      "chunk_ids": [
+        "b16fbe8c-4af3-48d4-b253-6fc42a84efee",
+        "bbd8ce44-2f83-4a36-9550-4cb603516dc3"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Survival versus multiplication",
+        "ask": "Identify the event that helps bacteria survive adverse conditions.",
+        "plan": "Separate survival, multiplication and genetic exchange.",
+        "steps": [
+          {
+            "title": "Use the diagnostic feature",
+            "lines": [
+              "Fission mainly increases bacterial numbers; spores formed under stress help bacteria persist."
+            ]
+          },
+          {
+            "title": "Apply it to the question",
+            "lines": [
+              "Resistant spores allow survival through adverse conditions. Formation of resistant spores."
+            ]
+          }
+        ],
+        "mistake": "Treating a survival structure as equivalent to repeated multiplication.",
+        "remember": "Distinguish fission for multiplication, resistant spores for survival, and DNA transfer for genetic exchange."
+      }
+    },
+    {
+      "variant": "A4.2",
+      "question": "Bacteria occupy 1/16 of a vessel and double in number every 3 min. Assuming occupied volume doubles likewise, after how long will they fill it?",
+      "options": [
+        "6 min",
+        "9 min",
+        "12 min",
+        "48 min"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The culture must grow by a factor of 16.",
+        "2ⁿ = 16 determines the number of doubling intervals.",
+        "n = log₂16 = 4.",
+        "The elapsed time is n × 3 min = 12 min."
+      ],
+      "distractors": {
+        "1": "This allows only two doubling intervals and leaves the vessel short of full.",
+        "2": "This allows only three doubling intervals and leaves the vessel half-full.",
+        "4": "This treats the initial fraction as a linear growth factor rather than exponential doubling."
+      },
+      "chunk_ids": [
+        "b16fbe8c-4af3-48d4-b253-6fc42a84efee",
+        "bbd8ce44-2f83-4a36-9550-4cb603516dc3"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A4.2",
+        "subject": "maths",
+        "question": "Bacteria occupy 1/16 of a vessel and double in number every 3 min. Assuming occupied volume doubles likewise, after how long will they fill it?",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "tau",
+            "symbol": "t_d",
+            "unit": "min",
+            "role": "given",
+            "value": "3",
+            "quote": "3 min"
+          },
+          {
+            "id": "f",
+            "symbol": "f",
+            "unit": "",
+            "role": "given",
+            "value": "1/16",
+            "quote": "1/16"
+          },
+          {
+            "id": "n",
+            "symbol": "n",
+            "unit": "",
+            "role": "intermediate"
+          },
+          {
+            "id": "t",
+            "symbol": "t",
+            "unit": "min",
+            "role": "find",
+            "quote": "after how long"
+          }
+        ],
+        "steps": [
+          {
+            "find": "n",
+            "equation": "n = ln(1/f)/ln(2)",
+            "law": "binary-fission doubling"
+          },
+          {
+            "find": "t",
+            "equation": "t = n*tau"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "6",
+            "unit": "min"
+          },
+          {
+            "label": "b",
+            "value": "9",
+            "unit": "min"
+          },
+          {
+            "label": "c",
+            "value": "12",
+            "unit": "min"
+          },
+          {
+            "label": "d",
+            "value": "48",
+            "unit": "min"
+          }
+        ],
+        "answer_for_options": "t"
+      },
+      "solution": {
+        "title": "Doubling interval",
+        "ask": "Find the elapsed time needed to fill the vessel.",
+        "plan": "Find the number of doublings needed, then multiply by the doubling interval.",
+        "steps": [
+          {
+            "title": "Find the required multiplication",
+            "lines": [
+              "The culture must grow by a factor of 16.",
+              "2ⁿ = 16 determines the number of doubling intervals."
+            ]
+          },
+          {
+            "title": "Use the fixed interval",
+            "lines": [
+              "n = log₂16 = 4.",
+              "The elapsed time is n × 3 min = 12 min."
+            ]
+          }
+        ],
+        "mistake": "Multiplying the doubling interval by the denominator of the initial fraction.",
+        "remember": "Successive equal-time doublings multiply the occupied fraction by powers of two."
+      }
+    }
+  ]
+}
