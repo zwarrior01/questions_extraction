@@ -1,18 +1,19 @@
 # Automatic run: Mechanical Properties of Fluids
 
-**STOPPED**: 3 fix rounds done and questions still need fixing
+**READY**: the reviewer's verdicts
 
-- branch `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, updated 2026-11-14 11:49
-- 224 questions; blind solve agrees on 220; review: 161 ok, 0 fix, 0 drop
-- questions per variant (sets): 2; fix rounds: 3; writing sessions: 0
+- branch `codex/qf-physics_mechanical_properties_of_fluids-2026-11-13`, updated 2026-11-14 12:49
+- 224 questions; blind solve agrees on 224; review: 224 ok, 0 fix, 0 drop
+- questions per variant (sets): 2; fix rounds: 2; writing sessions: 0
 - new figure tools waiting for Claude's review and promotion: none
 - allowances at the start: Codex 5h 0% (resets Fri 13 Nov 21:27), week 40% (resets Mon 16 Nov 17:25); Gemini 5h 1% (resets Fri 13 Nov 21:22), week 1% (resets Fri 20 Nov 16:22)
-- allowances now: Codex 5h 79% (resets Sat 14 Nov 12:34), week 92% (resets Mon 16 Nov 17:25); Gemini 5h 4% (resets Sat 14 Nov 14:51), week 37% (resets Fri 20 Nov 23:51)
+- allowances now: Codex 5h 2% (resets Sat 14 Nov 17:36), week 94% (resets Mon 16 Nov 17:25); Gemini 5h 13% (resets Sat 14 Nov 14:51), week 40% (resets Fri 20 Nov 23:51)
 
-## Disputed (Codex left these unchanged; Claude and the owner decide)
+## Disputes settled
 
-- **A8.2**: reviewer: (blind solve disagreed) — Codex: For floating equilibrium the initial displaced water volume equals the total mass divided by water density. The air mass is negligible, so the meltwater has the same volume as the initial displacement; the cavity does not cause a level change.
-- **A3.4**: reviewer: (blind solve disagreed) — Codex: The draft already keys option 2, which is the blind solver’s answer. In an isothermal atmosphere density decreases with altitude, so using ground-level density throughout overestimates the pressure loss and predicts too low a pressure.
+- **A8.2**: Gemini's review passed the key Codex kept: For floating equilibrium the initial displaced water volume equals the total mass divided by water density. The air mass is negligible, so the meltwater has the same volume as the initial displacement; the cavity does not cause a level change.
+- **A3.4**: Gemini's review passed the key Codex kept: The draft already keys option 2, which is the blind solver’s answer. In an isothermal atmosphere density decreases with altitude, so using ground-level density throughout overestimates the pressure loss and predicts too low a pressure.
+- **C3.2-s2**: Gemini's review passed the key Codex kept: The reported blind answer, option 4, is already the keyed answer. Clockwise rotation moves the lower surface leftward, along the incident flow, so the lower side has faster flow and the Magnus force is toward the bottom.
 
 ## Steps
 
@@ -44,6 +45,15 @@
 | 2026-11-14 10:32 | benchmark | benchmark: realism 3.35 average over 161; 2 at 2 or below / by set: set 1 3.42, set 2 3.20 |
 | 2026-11-14 10:56 | more | set 2, writing session 2: written and checked |
 | 2026-11-14 11:49 | blind | blind solve: 102 agree, 4 disagree, 0 not answered |
+| 2026-11-14 11:52 | fix-blind | fix round 1 (the blind solve disagreed): 3 questions; unchanged (disputed): ['C3.2-s2'] |
+| 2026-11-14 11:54 | blind | blind solve: 3 agree, 1 disagree, 0 not answered |
+| 2026-11-14 11:55 | export | render + export: 15 figures drawn into chapters/physics_mechanical_properties_of_fluids/figs/ / 224 questions, 136 wordless solutions  , 0 figure requests / 120 rows keep their earlier 'ok'; 104 need review / patterns.csv, 224 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 12:25 | review | Gemini reviewed 104 of 104: 102 ok, 2 fix, 0 drop |
+| 2026-11-14 12:37 | fix-review | fix round 2 (the reviewer's verdicts): 2 questions; unchanged (disputed): [] |
+| 2026-11-14 12:38 | blind | blind solve: 3 agree, 0 disagree, 0 not answered |
+| 2026-11-14 12:39 | export | render + export: 15 figures drawn into chapters/physics_mechanical_properties_of_fluids/figs/ / 224 questions, 136 wordless solutions  , 0 figure requests / 222 rows keep their earlier 'ok'; 2 need review / patterns.csv, 224 solutions (0 do not build), fingerprints, REVIEW_PACK.md |
+| 2026-11-14 12:40 | review | Gemini reviewed 2 of 2: 2 ok, 0 fix, 0 drop |
+| 2026-11-14 12:49 | benchmark | benchmark: realism 3.45 average over 224; 5 at 2 or below / by set: set 1 3.42, set 2 3.47 |
 
 ## Usage (every session)
 
@@ -92,10 +102,34 @@
 | 2026-11-14 10:32 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 4.9 | 0 (0) | 0 | 5 % | 38 % |
 | 2026-11-14 10:56 | codex | more-s2 [gpt-6.1-sol high] | 23.8 | 7158k (7014k) | 55k | 79.0 % | 92.0 % |
 | 2026-11-14 11:49 | codex | blind [gpt-6-luna high] | 9.4 | 905k (838k) | 27k | 79.0 % | 92.0 % |
+| 2026-11-14 11:52 | codex | fix [gpt-6.1-terra medium] | 1.6 | 386k (345k) | 2k | 80.0 % | 92.0 % |
+| 2026-11-14 11:54 | codex | blind [gpt-6-luna high] | 1.4 | 143k (112k) | 3k | 80.0 % | 92.0 % |
+| 2026-11-14 11:58 | gemini | review 6 | 2.7 | 28k (50k) | 34k | 6 % | 38 % |
+| 2026-11-14 12:00 | gemini | review 6 | 1.5 | 15k (9k) | 21k | 6 % | 38 % |
+| 2026-11-14 12:01 | gemini | review 6 | 1.2 | 14k (11k) | 18k | 6 % | 38 % |
+| 2026-11-14 12:02 | gemini | review 6 | 1.0 | 11k (0) | 14k | 7 % | 38 % |
+| 2026-11-14 12:03 | gemini | review 6 | 0.9 | 11k (0) | 14k | 7 % | 38 % |
+| 2026-11-14 12:04 | gemini | review 6 | 0.9 | 11k (0) | 11k | 8 % | 39 % |
+| 2026-11-14 12:06 | gemini | review 6 | 2.0 | 15k (9k) | 29k | 9 % | 39 % |
+| 2026-11-14 12:09 | gemini | review 6 | 3.2 | 14k (11k) | 46k | 9 % | 39 % |
+| 2026-11-14 12:10 | gemini | review 6 | 1.2 | 15k (9k) | 18k | 9 % | 39 % |
+| 2026-11-14 12:11 | gemini | review 6 | 1.0 | 15k (9k) | 13k | 9 % | 39 % |
+| 2026-11-14 12:12 | gemini | review 6 | 1.0 | 11k (0) | 14k | 9 % | 39 % |
+| 2026-11-14 12:14 | gemini | review 6 | 1.7 | 14k (12k) | 28k | 9 % | 39 % |
+| 2026-11-14 12:16 | gemini | review 6 | 1.4 | 15k (9k) | 16k | 9 % | 39 % |
+| 2026-11-14 12:17 | gemini | review 6 | 1.3 | 11k (0) | 17k | 10 % | 39 % |
+| 2026-11-14 12:18 | gemini | review 6 | 0.9 | 11k (0) | 12k | 10 % | 39 % |
+| 2026-11-14 12:20 | gemini | review 6 | 1.7 | 15k (9k) | 22k | 10 % | 40 % |
+| 2026-11-14 12:25 | gemini | review 6 | 5.1 | 16k (10k) | 67k | 11 % | 40 % |
+| 2026-11-14 12:25 | gemini | review 2 | 0.6 | 10k (0) | 8k | 11 % | 40 % |
+| 2026-11-14 12:37 | codex | fix [gpt-6.1-terra medium] | 0.9 | 225k (205k) | 1k | 1.0 % | 94.0 % |
+| 2026-11-14 12:38 | codex | blind [gpt-6-luna high] | 0.9 | 114k (98k) | 2k | 1.0 % | 94.0 % |
+| 2026-11-14 12:40 | gemini | review 2 | 0.7 | 10k (0) | 8k | 11 % | 40 % |
+| 2026-11-14 12:49 | gemini | benchmark [gemini-3.8-flash-high / gemini-3.8-flash-medium] | 8.3 | 0 (0) | 0 | 13 % | 40 % |
 
-**codex**: 13 sessions, 99 minutes, 19579k input (18911k cached), 226k output
+**codex**: 17 sessions, 104 minutes, 20446k input (19672k cached), 235k output
 
-**gemini**: 30 sessions, 45 minutes, 305k input (19k cached), 452k output
+**gemini**: 50 sessions, 83 minutes, 569k input (168k cached), 859k output
 
 ## Next
 
