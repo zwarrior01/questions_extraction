@@ -1719,7 +1719,7 @@
         }
         FAMILIES[name] = Object.assign({ subjects: [], params: {}, parts: '', example: {} }, fam);
     }
-    const kit = { esc, num, deg, cvar, P, richText, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
+    const kit = { esc, num, deg, cvar, P, richText, superscripts, visibleText, texToSvg, partKey, checkParams, textBox, labelPlacer, compileFn, defs, svg, T, arrow, labelAt, axes, MK, COLORS };
 
     /* What a figure works out, as data (for an LLM writing the explanation, and for checks): a family's own
        compute(params), else its readout rows as {label: value}. The figure and the text then use the same numbers. */
