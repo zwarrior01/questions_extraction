@@ -14184,5 +14184,1321 @@
    "problems": [],
    "solved": null
   }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A1.1-s2",
+  "variant": "A1.1",
+  "set": 2,
+  "tag": "A1.1-s2",
+  "level": "A1",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Temperature scales and gas thermometry",
+  "variant_name": "Linear calibration",
+  "role": "anchor",
+  "subtopic_ids": [
+   "2a240971-2df6-4dfb-8360-5a63c1ff6b57",
+   "ea1ae401-e57b-4e0e-95e0-e17c27ce5fd7",
+   "7e511bcc-7f6a-4a6d-8369-1e939c091ee5"
+  ],
+  "item": {
+   "variant": "A1.1",
+   "question": "A thermometer with a linear scale reads 20°X in melting ice and 170°X in steam at standard pressure. What will it read at 60 °C?",
+   "options": [
+    "90°X",
+    "150°X",
+    "110°X",
+    "120°X"
+   ],
+   "answer": 3,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "The interval of 100 °C corresponds to 150°X.",
+    "At 60 °C the reading is 20 + (150/100) × 60 = 110°X."
+   ],
+   "distractors": {
+    "1": "This incorrectly treats the fixed-point interval as 100°X.",
+    "2": "This uses the steam-point reading as the scale interval.",
+    "4": "This omits the ice-point offset."
+   },
+   "chunk_ids": [
+    "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+    "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+    "814f27a0-d14a-4e8b-89b9-608808fec479",
+    "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-A1.1-s2",
+    "subject": "physics",
+    "question": "A thermometer with a linear scale reads 20°X in melting ice and 170°X in steam at standard pressure. What will it read at 60 °C?",
+    "unit_mode": "as_given",
+    "quantities": [
+     {
+      "id": "lo",
+      "symbol": "X_0",
+      "unit": "",
+      "role": "given",
+      "value": "20",
+      "quote": "20°X"
+     },
+     {
+      "id": "hi",
+      "symbol": "X_1",
+      "unit": "",
+      "role": "given",
+      "value": "170",
+      "quote": "170°X"
+     },
+     {
+      "id": "t",
+      "symbol": "t",
+      "unit": "",
+      "role": "given",
+      "value": "60",
+      "quote": "60 °C"
+     },
+     {
+      "id": "r",
+      "symbol": "X",
+      "unit": "",
+      "role": "find",
+      "quote": "What will it read at 60 °C?"
+     }
+    ],
+    "steps": [
+     {
+      "find": "r",
+      "equation": "(r-lo)/(hi-lo)=t/100",
+      "law": "linear calibration"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "90",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "150",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "110",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "120",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "r"
+   },
+   "solution": {
+    "title": "Thermometer calibration",
+    "ask": "Find the reading at 60 °C.",
+    "plan": "Compare the fractions of the two scale intervals.",
+    "steps": [
+     {
+      "title": "Fixed points",
+      "lines": [
+       "100 °C corresponds to 150°X."
+      ]
+     },
+     {
+      "title": "Reading",
+      "lines": [
+       "20 + 150 × 60/100 = 110°X."
+      ]
+     }
+    ],
+    "mistake": "This omits the ice-point offset.",
+    "remember": "Include the offset as well as the scale interval."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "r": {
+      "value": 110.0,
+      "unit": "",
+      "tex": "110",
+      "part": null,
+      "symbol": "X"
+     }
+    },
+    "chosen": "c",
+    "warnings": [
+     {
+      "code": "LAW_NEW",
+      "where": "steps[0] (r)",
+      "message": "'linear calibration' ((r-lo)/(hi-lo)=t/100) is not in laws/physics.json: a human adds it (or a name it should match) to the catalogue."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A1.2-s2",
+  "variant": "A1.2",
+  "set": 2,
+  "tag": "A1.2-s2",
+  "level": "A1",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Temperature scales and gas thermometry",
+  "variant_name": "Temperature intervals and graph",
+  "role": "practice",
+  "subtopic_ids": [
+   "2a240971-2df6-4dfb-8360-5a63c1ff6b57",
+   "ea1ae401-e57b-4e0e-95e0-e17c27ce5fd7",
+   "7e511bcc-7f6a-4a6d-8369-1e939c091ee5"
+  ],
+  "item": {
+   "variant": "A1.2",
+   "question": "The graph shows the reading X of a linear thermometer against temperature θ. For the same temperature change, the interval on the Celsius scale is",
+   "options": [
+    "ten divisions more than the interval on X",
+    "twice the interval on X",
+    "half the interval on X",
+    "equal to the interval on X"
+   ],
+   "answer": 2,
+   "nature": "graph",
+   "difficulty": 2,
+   "figure": {
+    "fig": "graph",
+    "params": {
+     "x": {
+      "label": "θ / °C",
+      "min": 0,
+      "max": 80,
+      "ticks": 20
+     },
+     "y": {
+      "label": "X / divisions",
+      "min": 0,
+      "max": 60,
+      "ticks": 10
+     },
+     "items": [
+      {
+       "id": "line",
+       "type": "line",
+       "from": [
+        0,
+        10
+       ],
+       "to": [
+        80,
+        50
+       ],
+       "color": "ink"
+      },
+      {
+       "id": "p",
+       "type": "point",
+       "at": [
+        0,
+        10
+       ]
+      },
+      {
+       "id": "q",
+       "type": "point",
+       "at": [
+        80,
+        50
+       ]
+      }
+     ]
+    },
+    "caption": "Calibration of the thermometer"
+   },
+   "explanation": [
+    "A rise of 80 °C corresponds to 40 divisions on X.",
+    "The Celsius interval is twice the interval on X."
+   ],
+   "distractors": {
+    "1": "The offset does not enter a difference of readings.",
+    "3": "This reverses the slope ratio.",
+    "4": "The graph does not have unit slope."
+   },
+   "chunk_ids": [
+    "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+    "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+    "814f27a0-d14a-4e8b-89b9-608808fec479",
+    "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Temperature intervals",
+    "ask": "Compare the two scale intervals.",
+    "plan": "Compare changes along the two axes.",
+    "steps": [
+     {
+      "title": "Graph",
+      "lines": [
+       "A rise of 80 °C corresponds to 40 divisions on X."
+      ]
+     },
+     {
+      "title": "Comparison",
+      "lines": [
+       "The Celsius interval is twice the interval on X."
+      ]
+     }
+    ],
+    "mistake": "Using the reciprocal slope.",
+    "remember": "Offsets cancel when readings are subtracted."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A1.3-s2",
+  "variant": "A1.3",
+  "set": 2,
+  "tag": "A1.3-s2",
+  "level": "A1",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Temperature scales and gas thermometry",
+  "variant_name": "Gas thermometer and heat",
+  "role": "practice",
+  "subtopic_ids": [
+   "2a240971-2df6-4dfb-8360-5a63c1ff6b57",
+   "ea1ae401-e57b-4e0e-95e0-e17c27ce5fd7",
+   "7e511bcc-7f6a-4a6d-8369-1e939c091ee5"
+  ],
+  "item": {
+   "variant": "A1.3",
+   "question": "In a constant-volume gas thermometer, the pressure of the gas at 300 K is p. Its pressure at 450 K is",
+   "options": [
+    "3p/2",
+    "2p",
+    "2p/3",
+    "p/2"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "At constant volume, pressure is proportional to absolute temperature.",
+    "The pressure at 450 K is p × 450/300 = 3p/2."
+   ],
+   "distractors": {
+    "2": "This uses the wrong temperature ratio.",
+    "3": "This reverses the temperature ratio.",
+    "4": "The pressure increases with absolute temperature."
+   },
+   "chunk_ids": [
+    "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+    "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+    "814f27a0-d14a-4e8b-89b9-608808fec479",
+    "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Constant-volume gas thermometer",
+    "ask": "Find the pressure at 450 K.",
+    "plan": "Use the pressure ratio at constant volume.",
+    "steps": [
+     {
+      "title": "Relation",
+      "lines": [
+       "p₂/p₁ = T₂/T₁."
+      ]
+     },
+     {
+      "title": "Pressure",
+      "lines": [
+       "p₂ = p × 450/300 = 3p/2."
+      ]
+     }
+    ],
+    "mistake": "This reverses the temperature ratio.",
+    "remember": "Use temperatures on the Kelvin scale."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A1.4-s2",
+  "variant": "A1.4",
+  "set": 2,
+  "tag": "A1.4-s2",
+  "level": "A1",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Temperature scales and gas thermometry",
+  "variant_name": "Heat and temperature",
+  "role": "practice",
+  "subtopic_ids": [
+   "2a240971-2df6-4dfb-8360-5a63c1ff6b57",
+   "ea1ae401-e57b-4e0e-95e0-e17c27ce5fd7",
+   "7e511bcc-7f6a-4a6d-8369-1e939c091ee5"
+  ],
+  "item": {
+   "variant": "A1.4",
+   "question": "A hot copper block is placed in contact with a cold iron block. During heat transfer, which of the following is correct?",
+   "options": [
+    "Heat flows from iron to copper",
+    "Both blocks contain equal heat",
+    "Temperature flows from copper to iron",
+    "Heat flows from copper to iron"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 1,
+   "figure": null,
+   "explanation": [
+    "Energy is transferred as heat because the temperatures differ.",
+    "Heat flows from the hot copper block to the cold iron block."
+   ],
+   "distractors": {
+    "1": "Heat flows spontaneously from higher to lower temperature.",
+    "2": "Heat is energy in transfer, not a quantity contained in a body.",
+    "3": "Temperature measures thermal state; it is not transferred."
+   },
+   "chunk_ids": [
+    "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+    "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+    "814f27a0-d14a-4e8b-89b9-608808fec479",
+    "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Heat transfer",
+    "ask": "Identify the direction of heat transfer.",
+    "plan": "Compare the temperatures of the blocks.",
+    "steps": [
+     {
+      "title": "Temperatures",
+      "lines": [
+       "Copper is hotter than iron."
+      ]
+     },
+     {
+      "title": "Transfer",
+      "lines": [
+       "Heat flows from copper to iron."
+      ]
+     }
+    ],
+    "mistake": "Temperature measures thermal state; it is not transferred.",
+    "remember": "Heat is energy transferred because of a temperature difference."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A2.1-s2",
+  "variant": "A2.1",
+  "set": 2,
+  "tag": "A2.1-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Dimensions, holes and density",
+  "variant_name": "Free expansion",
+  "role": "anchor",
+  "subtopic_ids": [
+   "69442480-9c38-4add-9799-7127e47035aa"
+  ],
+  "item": {
+   "variant": "A2.1",
+   "question": "A metal rod of length 2 m at 20 °C is heated to 120 °C. Its coefficient of linear expansion is 1.5 × 10⁻⁵ K⁻¹. What is the increase in length?",
+   "options": [
+    "6 mm",
+    "1.5 mm",
+    "4.5 mm",
+    "3 mm"
+   ],
+   "answer": 4,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "The rise in temperature is 100 K and Δl = lαΔT.",
+    "The increase in length is 3 mm."
+   ],
+   "distractors": {
+    "1": "This uses the area expansion coefficient for a length.",
+    "2": "This uses half the temperature rise.",
+    "3": "This uses the volume expansion coefficient for a length."
+   },
+   "chunk_ids": [
+    "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+    "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+    "a5edab93-24ac-419d-9431-d786353dbc54",
+    "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+    "92669091-28ab-47fe-b0dd-2ef394d041fe",
+    "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+    "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+    "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-A2.1-s2",
+    "subject": "physics",
+    "question": "A metal rod of length 2 m at 20 °C is heated to 120 °C. Its coefficient of linear expansion is 1.5 × 10⁻⁵ K⁻¹. What is the increase in length?",
+    "unit_mode": "si",
+    "quantities": [
+     {
+      "id": "l",
+      "symbol": "l",
+      "value": "2",
+      "unit": "m",
+      "role": "given",
+      "quote": "2 m"
+     },
+     {
+      "id": "a",
+      "symbol": "a",
+      "value": "1.5e-5",
+      "unit": "K^-1",
+      "role": "given",
+      "quote": "1.5 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "t1",
+      "symbol": "t1",
+      "value": "20",
+      "unit": "°C",
+      "role": "given",
+      "quote": "20 °C"
+     },
+     {
+      "id": "t2",
+      "symbol": "t2",
+      "value": "120",
+      "unit": "°C",
+      "role": "given",
+      "quote": "120 °C"
+     },
+     {
+      "id": "result",
+      "symbol": "result",
+      "unit": "mm",
+      "role": "find",
+      "quote": "increase in length"
+     }
+    ],
+    "steps": [
+     {
+      "find": "result",
+      "equation": "result=l*a*(t2-t1)"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "6",
+      "unit": "mm"
+     },
+     {
+      "label": "b",
+      "value": "1.5",
+      "unit": "mm"
+     },
+     {
+      "label": "c",
+      "value": "4.5",
+      "unit": "mm"
+     },
+     {
+      "label": "d",
+      "value": "3",
+      "unit": "mm"
+     }
+    ],
+    "answer_for_options": "result"
+   },
+   "solution": {
+    "title": "A2.1 Thermal expansion",
+    "ask": "Find the required change.",
+    "plan": "Use the relation for thermal expansion.",
+    "steps": [
+     {
+      "title": "Relation",
+      "lines": [
+       "The rise in temperature is 100 K and Δl = lαΔT."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "The increase in length is 3 mm."
+      ]
+     }
+    ],
+    "mistake": "This uses half the temperature rise.",
+    "remember": "A length changes by lαΔT."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "result": {
+      "value": 3.0,
+      "unit": "mm",
+      "tex": "3",
+      "part": null,
+      "symbol": "result"
+     }
+    },
+    "chosen": "d",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A2.2-s2",
+  "variant": "A2.2",
+  "set": 2,
+  "tag": "A2.2-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Dimensions, holes and density",
+  "variant_name": "Density and buoyancy",
+  "role": "practice",
+  "subtopic_ids": [
+   "69442480-9c38-4add-9799-7127e47035aa"
+  ],
+  "item": {
+   "variant": "A2.2",
+   "question": "A wooden block floats in a liquid. On warming both, the fraction of the block immersed decreases. Which has the greater coefficient of volume expansion?",
+   "options": [
+    "The block",
+    "Both are equal",
+    "It cannot be compared",
+    "The liquid"
+   ],
+   "answer": 1,
+   "nature": "concept",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The immersed fraction equals the ratio of the density of the block to that of the liquid.",
+    "Its decrease shows that the block expands more than the liquid."
+   ],
+   "distractors": {
+    "2": "Equal volume expansion coefficients leave the immersed fraction unchanged.",
+    "3": "The change in immersed fraction determines the ordering of the coefficients.",
+    "4": "A faster expansion of the liquid would increase the immersed fraction."
+   },
+   "chunk_ids": [
+    "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+    "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+    "a5edab93-24ac-419d-9431-d786353dbc54",
+    "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+    "92669091-28ab-47fe-b0dd-2ef394d041fe",
+    "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+    "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+    "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Floating block on heating",
+    "ask": "Compare the volume expansion coefficients.",
+    "plan": "Relate the immersed fraction to the two densities.",
+    "steps": [
+     {
+      "title": "Floatation",
+      "lines": [
+       "The immersed fraction is the ratio of block density to liquid density."
+      ]
+     },
+     {
+      "title": "Comparison",
+      "lines": [
+       "The decreasing ratio means the block expands more than the liquid."
+      ]
+     }
+    ],
+    "mistake": "Assuming the liquid must expand more.",
+    "remember": "A floating body displaces its own weight of liquid."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A2.3-s2",
+  "variant": "A2.3",
+  "set": 2,
+  "tag": "A2.3-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Dimensions, holes and density",
+  "variant_name": "Anisotropic expansion",
+  "role": "practice",
+  "subtopic_ids": [
+   "69442480-9c38-4add-9799-7127e47035aa"
+  ],
+  "item": {
+   "variant": "A2.3",
+   "question": "The coefficients of linear expansion along three perpendicular edges of a crystal are 1 × 10⁻⁵ K⁻¹, 3 × 10⁻⁵ K⁻¹ and 5 × 10⁻⁵ K⁻¹. Its coefficient of volume expansion is",
+   "options": [
+    "9 × 10⁻⁵ K⁻¹",
+    "1.5 × 10⁻⁴ K⁻¹",
+    "3 × 10⁻⁵ K⁻¹",
+    "5 × 10⁻⁵ K⁻¹"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 3,
+   "figure": null,
+   "explanation": [
+    "The volume expansion coefficient is the sum of the three linear coefficients.",
+    "It is 9 × 10⁻⁵ K⁻¹."
+   ],
+   "distractors": {
+    "2": "This assumes the largest coefficient applies along all three directions.",
+    "3": "This is the average linear coefficient.",
+    "4": "This uses only the largest linear coefficient."
+   },
+   "chunk_ids": [
+    "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+    "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+    "a5edab93-24ac-419d-9431-d786353dbc54",
+    "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+    "92669091-28ab-47fe-b0dd-2ef394d041fe",
+    "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+    "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+    "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-A2.3-s2",
+    "subject": "physics",
+    "question": "The coefficients of linear expansion along three perpendicular edges of a crystal are 1 × 10⁻⁵ K⁻¹, 3 × 10⁻⁵ K⁻¹ and 5 × 10⁻⁵ K⁻¹. Its coefficient of volume expansion is",
+    "unit_mode": "as_given",
+    "quantities": [
+     {
+      "id": "a",
+      "symbol": "a",
+      "value": "1e-5",
+      "unit": "K^-1",
+      "role": "given",
+      "quote": "1 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "b",
+      "symbol": "b",
+      "value": "3e-5",
+      "unit": "K^-1",
+      "role": "given",
+      "quote": "3 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "c",
+      "symbol": "c",
+      "value": "5e-5",
+      "unit": "K^-1",
+      "role": "given",
+      "quote": "5 × 10⁻⁵ K⁻¹"
+     },
+     {
+      "id": "result",
+      "symbol": "result",
+      "unit": "K^-1",
+      "role": "find",
+      "quote": "The coefficients of linear expansion along three perpendicular edges of a crystal are 1 × 10⁻⁵ K⁻¹, 3 × 10⁻⁵ K⁻¹ and 5 × 10⁻⁵ K⁻¹. Its coefficient of volume expansion is"
+     }
+    ],
+    "steps": [
+     {
+      "find": "result",
+      "equation": "result=a+b+c"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "9e-5",
+      "unit": "K^-1"
+     },
+     {
+      "label": "b",
+      "value": "1.5e-4",
+      "unit": "K^-1"
+     },
+     {
+      "label": "c",
+      "value": "3e-5",
+      "unit": "K^-1"
+     },
+     {
+      "label": "d",
+      "value": "5e-5",
+      "unit": "K^-1"
+     }
+    ],
+    "answer_for_options": "result"
+   },
+   "solution": {
+    "title": "A2.3 Thermal expansion",
+    "ask": "Find the required change.",
+    "plan": "Use the relation for thermal expansion.",
+    "steps": [
+     {
+      "title": "Relation",
+      "lines": [
+       "The volume expansion coefficient is the sum of the three linear coefficients."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "It is 9 × 10⁻⁵ K⁻¹."
+      ]
+     }
+    ],
+    "mistake": "This is the average linear coefficient.",
+    "remember": "Add the linear coefficients in three perpendicular directions."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "result": {
+      "value": 9e-05,
+      "unit": "K^-1",
+      "tex": "9\\times10^{-5}",
+      "part": null,
+      "symbol": "result"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-A2.4-s2",
+  "variant": "A2.4",
+  "set": 2,
+  "tag": "A2.4-s2",
+  "level": "A2",
+  "model": "A",
+  "model_name": "Thermometry and thermal expansion",
+  "level_name": "Dimensions, holes and density",
+  "variant_name": "Volume and density scaling",
+  "role": "practice",
+  "subtopic_ids": [
+   "69442480-9c38-4add-9799-7127e47035aa"
+  ],
+  "item": {
+   "variant": "A2.4",
+   "question": "On heating a metal sphere, its diameter increases by 0.02%. The percentage increase in its volume is approximately",
+   "options": [
+    "0.06 %",
+    "0.04 %",
+    "0.08 %",
+    "0.02 %"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "The fractional volume change is approximately three times the linear strain.",
+    "The volume increases by 0.06%."
+   ],
+   "distractors": {
+    "2": "Twice the linear strain gives the area strain.",
+    "3": "Four times the linear strain is not the volume strain.",
+    "4": "This uses the linear strain for the volume strain."
+   },
+   "chunk_ids": [
+    "0c80ae5c-12f1-4dd2-9812-a8f27bf8cf4d",
+    "1855c9f0-4686-437a-b10b-d34ecfeaf7bd",
+    "a5edab93-24ac-419d-9431-d786353dbc54",
+    "b033b834-60ca-4e0e-89ad-f0e205d0bb86",
+    "92669091-28ab-47fe-b0dd-2ef394d041fe",
+    "8ad1d121-fbc8-4134-87e4-4f575e2281d1",
+    "e877b299-3ad6-41a1-b22e-34a98f224b1e",
+    "ec6bd589-c0e2-4a60-abd7-739208db02b6"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-A2.4-s2",
+    "subject": "physics",
+    "question": "On heating a metal sphere, its diameter increases by 0.02%. The percentage increase in its volume is approximately",
+    "unit_mode": "as_given",
+    "quantities": [
+     {
+      "id": "strain",
+      "symbol": "strain",
+      "value": "0.02",
+      "unit": "%",
+      "role": "given",
+      "quote": "0.02%"
+     },
+     {
+      "id": "result",
+      "symbol": "result",
+      "unit": "%",
+      "role": "find",
+      "quote": "On heating a metal sphere, its diameter increases by 0.02%. The percentage increase in its volume is approximately"
+     }
+    ],
+    "steps": [
+     {
+      "find": "result",
+      "equation": "result=3*strain"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.06",
+      "unit": "%"
+     },
+     {
+      "label": "b",
+      "value": "0.04",
+      "unit": "%"
+     },
+     {
+      "label": "c",
+      "value": "0.08",
+      "unit": "%"
+     },
+     {
+      "label": "d",
+      "value": "0.02",
+      "unit": "%"
+     }
+    ],
+    "answer_for_options": "result"
+   },
+   "solution": {
+    "title": "A2.4 Thermal expansion",
+    "ask": "Find the required change.",
+    "plan": "Use the relation for thermal expansion.",
+    "steps": [
+     {
+      "title": "Relation",
+      "lines": [
+       "The fractional volume change is approximately three times the linear strain."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "The volume increases by 0.06%."
+      ]
+     }
+    ],
+    "mistake": "This uses the linear strain for the volume strain.",
+    "remember": "For small isotropic expansion, volume strain is three times linear strain."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "result": {
+      "value": 0.06,
+      "unit": "%",
+      "tex": "0.06",
+      "part": null,
+      "symbol": "result"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-D1.1-s2",
+  "variant": "D1.1",
+  "set": 2,
+  "tag": "D1.1-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Thermal radiation and radiative equilibrium",
+  "level_name": "Absorption, emission and black bodies",
+  "variant_name": "Kirchhoff and cavity",
+  "role": "anchor",
+  "subtopic_ids": [
+   "e4385dfb-b108-4b71-adf5-10b660c6a580",
+   "6670048f-678c-4368-b6c3-1a225401dd83"
+  ],
+  "item": {
+   "variant": "D1.1",
+   "question": "Two identical metal plates, one blackened and the other polished, are heated to the same temperature. Which plate radiates more energy per second?",
+   "options": [
+    "Both radiate equally",
+    "Neither radiates",
+    "Polished plate",
+    "Blackened plate"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 1,
+   "figure": null,
+   "explanation": [
+    "A good absorber is also a good emitter at the same temperature.",
+    "The blackened plate radiates more energy per second."
+   ],
+   "distractors": {
+    "1": "Equal temperatures do not imply equal emissivities.",
+    "2": "Bodies above absolute zero emit thermal radiation.",
+    "3": "A polished surface is a poorer emitter."
+   },
+   "chunk_ids": [
+    "6b372d7e-a7ce-4869-bb83-9dda749019d0",
+    "1e51f73f-63e1-4277-a9d5-12982dedc552",
+    "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+    "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+    "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Absorption and emission",
+    "ask": "Identify the correct result.",
+    "plan": "Apply the laws of thermal radiation.",
+    "steps": [
+     {
+      "title": "Principle",
+      "lines": [
+       "A good absorber is also a good emitter at the same temperature."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "The blackened plate radiates more energy per second."
+      ]
+     }
+    ],
+    "mistake": "A polished surface is a poorer emitter.",
+    "remember": "Good absorbers are good emitters."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-D1.2-s2",
+  "variant": "D1.2",
+  "set": 2,
+  "tag": "D1.2-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Thermal radiation and radiative equilibrium",
+  "level_name": "Absorption, emission and black bodies",
+  "variant_name": "Radiation at all temperatures",
+  "role": "practice",
+  "subtopic_ids": [
+   "e4385dfb-b108-4b71-adf5-10b660c6a580",
+   "6670048f-678c-4368-b6c3-1a225401dd83"
+  ],
+  "item": {
+   "variant": "D1.2",
+   "question": "Consider the following statements about a person in a room: I. The person emits infrared radiation. II. The person absorbs radiation from the surroundings. III. At thermal equilibrium with the surroundings, emission stops. Which statements are correct?",
+   "options": [
+    "I and III only",
+    "I, II and III",
+    "I and II only",
+    "II and III only"
+   ],
+   "answer": 3,
+   "nature": "statements",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "Both the person and the surroundings emit and absorb radiation.",
+    "At thermal equilibrium the rates balance; I and II are correct."
+   ],
+   "distractors": {
+    "1": "Absorption continues at equilibrium.",
+    "2": "At equilibrium emission continues and balances absorption.",
+    "4": "A person emits infrared radiation."
+   },
+   "chunk_ids": [
+    "6b372d7e-a7ce-4869-bb83-9dda749019d0",
+    "1e51f73f-63e1-4277-a9d5-12982dedc552",
+    "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+    "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+    "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Thermal radiation",
+    "ask": "Identify the correct result.",
+    "plan": "Apply the laws of thermal radiation.",
+    "steps": [
+     {
+      "title": "Principle",
+      "lines": [
+       "Both the person and the surroundings emit and absorb radiation."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "At thermal equilibrium the rates balance; I and II are correct."
+      ]
+     }
+    ],
+    "mistake": "Absorption continues at equilibrium.",
+    "remember": "Thermal equilibrium means zero net transfer, not zero emission."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-D1.3-s2",
+  "variant": "D1.3",
+  "set": 2,
+  "tag": "D1.3-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Thermal radiation and radiative equilibrium",
+  "level_name": "Absorption, emission and black bodies",
+  "variant_name": "Optical energy balance",
+  "role": "practice",
+  "subtopic_ids": [
+   "e4385dfb-b108-4b71-adf5-10b660c6a580",
+   "6670048f-678c-4368-b6c3-1a225401dd83"
+  ],
+  "item": {
+   "variant": "D1.3",
+   "question": "A sheet absorbs 0.3 and reflects 0.5 of the radiation incident on it. What fraction is transmitted?",
+   "options": [
+    "0.2",
+    "0.3",
+    "0.8",
+    "0.1"
+   ],
+   "answer": 1,
+   "nature": "numerical",
+   "difficulty": 1,
+   "figure": null,
+   "explanation": [
+    "The absorbed, reflected and transmitted fractions add to unity.",
+    "The transmitted fraction is 1 − 0.3 − 0.5 = 0.2."
+   ],
+   "distractors": {
+    "2": "This is the absorbed fraction.",
+    "3": "This adds the absorbed and reflected fractions.",
+    "4": "This does not account for both given energy fractions."
+   },
+   "chunk_ids": [
+    "6b372d7e-a7ce-4869-bb83-9dda749019d0",
+    "1e51f73f-63e1-4277-a9d5-12982dedc552",
+    "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+    "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+    "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+   ],
+   "plan": {
+    "schema": "wsp-1",
+    "id": "physics_thermal_properties_of_matter-D1.3-s2",
+    "subject": "physics",
+    "question": "A sheet absorbs 0.3 and reflects 0.5 of the radiation incident on it. What fraction is transmitted?",
+    "unit_mode": "as_given",
+    "quantities": [
+     {
+      "id": "a",
+      "symbol": "a",
+      "value": "0.3",
+      "unit": "",
+      "role": "given",
+      "quote": "0.3"
+     },
+     {
+      "id": "r",
+      "symbol": "r",
+      "value": "0.5",
+      "unit": "",
+      "role": "given",
+      "quote": "0.5"
+     },
+     {
+      "id": "t",
+      "symbol": "t",
+      "unit": "",
+      "role": "find",
+      "quote": "What fraction is transmitted?"
+     }
+    ],
+    "steps": [
+     {
+      "find": "t",
+      "equation": "a+r+t=1"
+     }
+    ],
+    "figure": null,
+    "options": [
+     {
+      "label": "a",
+      "value": "0.2",
+      "unit": ""
+     },
+     {
+      "label": "b",
+      "value": "0.3",
+      "unit": ""
+     },
+     {
+      "label": "c",
+      "value": "0.8",
+      "unit": ""
+     },
+     {
+      "label": "d",
+      "value": "0.1",
+      "unit": ""
+     }
+    ],
+    "answer_for_options": "t"
+   },
+   "solution": {
+    "title": "Radiation energy balance",
+    "ask": "Identify the correct result.",
+    "plan": "Apply the laws of thermal radiation.",
+    "steps": [
+     {
+      "title": "Principle",
+      "lines": [
+       "The absorbed, reflected and transmitted fractions add to unity."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "The transmitted fraction is 1 − 0.3 − 0.5 = 0.2."
+      ]
+     }
+    ],
+    "mistake": "Adding the absorbed and reflected fractions gives the fraction not transmitted.",
+    "remember": "Incident energy is absorbed, reflected or transmitted."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": {
+    "answers": {
+     "t": {
+      "value": 0.2,
+      "unit": "",
+      "tex": "0.2",
+      "part": null,
+      "symbol": "t"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   }
+  }
+ },
+ {
+  "id": "physics_thermal_properties_of_matter-D1.4-s2",
+  "variant": "D1.4",
+  "set": 2,
+  "tag": "D1.4-s2",
+  "level": "D1",
+  "model": "D",
+  "model_name": "Thermal radiation and radiative equilibrium",
+  "level_name": "Absorption, emission and black bodies",
+  "variant_name": "Kirchhoff and surface finish",
+  "role": "practice",
+  "subtopic_ids": [
+   "e4385dfb-b108-4b71-adf5-10b660c6a580",
+   "6670048f-678c-4368-b6c3-1a225401dd83"
+  ],
+  "item": {
+   "variant": "D1.4",
+   "question": "Two opaque surfaces at the same temperature have reflectivities 0.2 and 0.8 at a given wavelength. Which is the better emitter at that wavelength?",
+   "options": [
+    "The surface of reflectivity 0.8",
+    "The comparison requires their areas",
+    "Both emit equally",
+    "The surface of reflectivity 0.2"
+   ],
+   "answer": 4,
+   "nature": "concept",
+   "difficulty": 2,
+   "figure": null,
+   "explanation": [
+    "For an opaque surface absorptivity equals one minus reflectivity.",
+    "The surface of reflectivity 0.2 absorbs and emits better."
+   ],
+   "distractors": {
+    "1": "Greater reflectivity means smaller absorptivity for an opaque surface.",
+    "2": "Emissivity is a surface property independent of area.",
+    "3": "The two surfaces have different absorptivities."
+   },
+   "chunk_ids": [
+    "6b372d7e-a7ce-4869-bb83-9dda749019d0",
+    "1e51f73f-63e1-4277-a9d5-12982dedc552",
+    "5daff8ae-fd91-4289-ac61-d669e692cdd2",
+    "191be0d3-c0c6-451f-99d8-6455a61b1d7c",
+    "52d51afa-9a71-43cd-b9fa-1bd9e0950456"
+   ],
+   "plan": null,
+   "solution": {
+    "title": "Surface radiation",
+    "ask": "Identify the correct result.",
+    "plan": "Apply the laws of thermal radiation.",
+    "steps": [
+     {
+      "title": "Principle",
+      "lines": [
+       "For an opaque surface absorptivity equals one minus reflectivity."
+      ]
+     },
+     {
+      "title": "Result",
+      "lines": [
+       "The surface of reflectivity 0.2 absorbs and emits better."
+      ]
+     }
+    ],
+    "mistake": "Greater reflectivity means smaller absorptivity for an opaque surface.",
+    "remember": "At a given wavelength, emissivity equals absorptivity in thermal equilibrium."
+   }
+  },
+  "checks": {
+   "problems": [],
+   "solved": null
+  }
  }
 ]

@@ -1,0 +1,326 @@
+{
+  "items": [
+    {
+      "variant": "A1.1",
+      "question": "A thermometer with a linear scale reads 20°X in melting ice and 170°X in steam at standard pressure. What will it read at 60 °C?",
+      "options": [
+        "90°X",
+        "110°X",
+        "120°X",
+        "150°X"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "The interval of 100 °C corresponds to 150°X.",
+        "At 60 °C the reading is 20 + (150/100) × 60 = 110°X."
+      ],
+      "distractors": {
+        "1": "This incorrectly treats the fixed-point interval as 100°X.",
+        "3": "This omits the ice-point offset.",
+        "4": "This uses the steam-point reading as the scale interval."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": {
+        "schema": "wsp-1",
+        "id": "physics_thermal_properties_of_matter-A1.1-s2",
+        "subject": "physics",
+        "question": "A thermometer with a linear scale reads 20°X in melting ice and 170°X in steam at standard pressure. What will it read at 60 °C?",
+        "unit_mode": "as_given",
+        "quantities": [
+          {
+            "id": "lo",
+            "symbol": "X_0",
+            "unit": "",
+            "role": "given",
+            "value": "20",
+            "quote": "20°X"
+          },
+          {
+            "id": "hi",
+            "symbol": "X_1",
+            "unit": "",
+            "role": "given",
+            "value": "170",
+            "quote": "170°X"
+          },
+          {
+            "id": "t",
+            "symbol": "t",
+            "unit": "",
+            "role": "given",
+            "value": "60",
+            "quote": "60 °C"
+          },
+          {
+            "id": "r",
+            "symbol": "X",
+            "unit": "",
+            "role": "find",
+            "quote": "What will it read at 60 °C?"
+          }
+        ],
+        "steps": [
+          {
+            "find": "r",
+            "equation": "(r-lo)/(hi-lo)=t/100",
+            "law": "linear calibration"
+          }
+        ],
+        "figure": null,
+        "options": [
+          {
+            "label": "a",
+            "value": "90",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "110",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "120",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "150",
+            "unit": ""
+          }
+        ],
+        "answer_for_options": "r"
+      },
+      "solution": {
+        "title": "Thermometer calibration",
+        "ask": "Find the reading at 60 °C.",
+        "plan": "Compare the fractions of the two scale intervals.",
+        "steps": [
+          {
+            "title": "Fixed points",
+            "lines": [
+              "100 °C corresponds to 150°X."
+            ]
+          },
+          {
+            "title": "Reading",
+            "lines": [
+              "20 + 150 × 60/100 = 110°X."
+            ]
+          }
+        ],
+        "mistake": "This omits the ice-point offset.",
+        "remember": "Include the offset as well as the scale interval."
+      }
+    },
+    {
+      "variant": "A1.2",
+      "question": "The graph shows the reading X of a linear thermometer against temperature θ. For the same temperature change, the interval on the Celsius scale is",
+      "options": [
+        "twice the interval on X",
+        "half the interval on X",
+        "equal to the interval on X",
+        "ten divisions more than the interval on X"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 2,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "θ / °C",
+            "min": 0,
+            "max": 80,
+            "ticks": 20
+          },
+          "y": {
+            "label": "X / divisions",
+            "min": 0,
+            "max": 60,
+            "ticks": 10
+          },
+          "items": [
+            {
+              "id": "line",
+              "type": "line",
+              "from": [
+                0,
+                10
+              ],
+              "to": [
+                80,
+                50
+              ],
+              "color": "ink"
+            },
+            {
+              "id": "p",
+              "type": "point",
+              "at": [
+                0,
+                10
+              ]
+            },
+            {
+              "id": "q",
+              "type": "point",
+              "at": [
+                80,
+                50
+              ]
+            }
+          ]
+        },
+        "caption": "Calibration of the thermometer"
+      },
+      "explanation": [
+        "A rise of 80 °C corresponds to 40 divisions on X.",
+        "The Celsius interval is twice the interval on X."
+      ],
+      "distractors": {
+        "2": "This reverses the slope ratio.",
+        "3": "The graph does not have unit slope.",
+        "4": "The offset does not enter a difference of readings."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Temperature intervals",
+        "ask": "Compare the two scale intervals.",
+        "plan": "Compare changes along the two axes.",
+        "steps": [
+          {
+            "title": "Graph",
+            "lines": [
+              "A rise of 80 °C corresponds to 40 divisions on X."
+            ]
+          },
+          {
+            "title": "Comparison",
+            "lines": [
+              "The Celsius interval is twice the interval on X."
+            ]
+          }
+        ],
+        "mistake": "Using the reciprocal slope.",
+        "remember": "Offsets cancel when readings are subtracted."
+      }
+    },
+    {
+      "variant": "A1.3",
+      "question": "In a constant-volume gas thermometer, the pressure of the gas at 300 K is p. Its pressure at 450 K is",
+      "options": [
+        "p/2",
+        "2p/3",
+        "3p/2",
+        "2p"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "At constant volume, pressure is proportional to absolute temperature.",
+        "The pressure at 450 K is p × 450/300 = 3p/2."
+      ],
+      "distractors": {
+        "1": "The pressure increases with absolute temperature.",
+        "2": "This reverses the temperature ratio.",
+        "4": "This uses the wrong temperature ratio."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Constant-volume gas thermometer",
+        "ask": "Find the pressure at 450 K.",
+        "plan": "Use the pressure ratio at constant volume.",
+        "steps": [
+          {
+            "title": "Relation",
+            "lines": [
+              "p₂/p₁ = T₂/T₁."
+            ]
+          },
+          {
+            "title": "Pressure",
+            "lines": [
+              "p₂ = p × 450/300 = 3p/2."
+            ]
+          }
+        ],
+        "mistake": "This reverses the temperature ratio.",
+        "remember": "Use temperatures on the Kelvin scale."
+      }
+    },
+    {
+      "variant": "A1.4",
+      "question": "A hot copper block is placed in contact with a cold iron block. During heat transfer, which of the following is correct?",
+      "options": [
+        "Heat flows from copper to iron",
+        "Temperature flows from copper to iron",
+        "Heat flows from iron to copper",
+        "Both blocks contain equal heat"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 1,
+      "figure": null,
+      "explanation": [
+        "Energy is transferred as heat because the temperatures differ.",
+        "Heat flows from the hot copper block to the cold iron block."
+      ],
+      "distractors": {
+        "2": "Temperature measures thermal state; it is not transferred.",
+        "3": "Heat flows spontaneously from higher to lower temperature.",
+        "4": "Heat is energy in transfer, not a quantity contained in a body."
+      },
+      "chunk_ids": [
+        "daa9d1ca-18b2-4f9f-a2bc-4189f4cb3c63",
+        "a0624c7d-1ebd-4422-ae28-65c67d7d999c",
+        "814f27a0-d14a-4e8b-89b9-608808fec479",
+        "fe82db00-7660-4b25-ac1f-1eccc5ae7a0a"
+      ],
+      "plan": null,
+      "solution": {
+        "title": "Heat transfer",
+        "ask": "Identify the direction of heat transfer.",
+        "plan": "Compare the temperatures of the blocks.",
+        "steps": [
+          {
+            "title": "Temperatures",
+            "lines": [
+              "Copper is hotter than iron."
+            ]
+          },
+          {
+            "title": "Transfer",
+            "lines": [
+              "Heat flows from copper to iron."
+            ]
+          }
+        ],
+        "mistake": "Temperature measures thermal state; it is not transferred.",
+        "remember": "Heat is energy transferred because of a temperature difference."
+      }
+    }
+  ]
+}

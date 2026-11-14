@@ -55,3 +55,7 @@ Rewrote A4.2, B2.3, B3.1–B3.4, B5.3 and E3.4 against the reference profile. Re
 - Final verification: map check reports 0 problems (80 variants, 327 reference entries); `./qf.sh check level physics_thermal_properties_of_matter all` passes all 20 levels, 80/80 questions; `./qf.sh figures physics_thermal_properties_of_matter` reports 0 questions waiting; `./qf.sh finalize physics_thermal_properties_of_matter` reports 80 items and 0 fail after shuffling. Key positions: 24, 21, 17, 18 across positions 1–4.
 - No new source uncertainties or factory issues were found. Earlier source and solver limitations remain documented above. No git, blind pack, render or export commands were run in this continuation; existing downstream artifacts were left for the starting program to refresh.
 - All requested authoring and validation work is complete.
+
+## Set 2 (partial)
+
+Prepared and checked A1, A2 and D1 (four questions each). Chose short exam-style stems and options, physical contexts, and distinct situations and mistakes in response to the benchmark. Prompts were generated for all 20 levels. The other 17 levels (A3–A5, B1–B5, C1–C4, D2–D3 and E1–E3) still need drafts and level checks; set 2 is incomplete. Figures reported 0 waiting, and finalize reported 92 items with 0 failures; these results cover only the drafts present, not the missing levels. No blind pack, render or export was run. Factory issues: none established.
