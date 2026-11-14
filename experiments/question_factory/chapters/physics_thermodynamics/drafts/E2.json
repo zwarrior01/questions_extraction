@@ -1,0 +1,356 @@
+{
+  "items": [
+    {
+      "variant": "E2.1",
+      "question": "The four paths shown start from the same ideal-gas state. Which pair identifies the reversible adiabatic and isothermal expansion paths, respectively?",
+      "options": [
+        "r and s",
+        "s and r",
+        "p and q",
+        "q and p"
+      ],
+      "answer": 3,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V",
+            "min": 0,
+            "max": 5,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "vertical",
+              "type": "line",
+              "from": [
+                1,
+                4
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "label": "r",
+              "color": "ink"
+            },
+            {
+              "id": "horizontal",
+              "type": "line",
+              "from": [
+                1,
+                4
+              ],
+              "to": [
+                4,
+                4
+              ],
+              "label": "s",
+              "color": "ink"
+            },
+            {
+              "id": "iso",
+              "type": "curve",
+              "fn": "4/x",
+              "from": 1,
+              "to": 4,
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "adia",
+              "type": "curve",
+              "fn": "4/(x^(5/3))",
+              "from": 1,
+              "to": 4,
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "q_label",
+              "type": "text",
+              "at": [
+                2.3,
+                2.2
+              ],
+              "text": "q"
+            },
+            {
+              "id": "p_label",
+              "type": "text",
+              "at": [
+                2.7,
+                0.45
+              ],
+              "text": "p"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "An ideal-gas adiabat is steeper than an isotherm at a common state.",
+        "Among the two falling curves, p lies below q during expansion.",
+        "p and q"
+      ],
+      "distractors": {
+        "1": "A vertical line cannot describe expansion; the horizontal line is isobaric.",
+        "2": "The horizontal path is isobaric and the vertical one is isochoric.",
+        "4": "The adiabatic pressure falls faster than the isothermal pressure."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Identify P-V curves",
+        "ask": "Identify the adiabatic and isothermal paths.",
+        "plan": "An ideal-gas adiabat is steeper than an isotherm at a common state.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "An ideal-gas adiabat is steeper than an isotherm at a common state.",
+              "Among the two falling curves, p lies below q during expansion."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "p and q"
+            ]
+          }
+        ],
+        "mistake": "The adiabatic pressure falls faster than the isothermal pressure.",
+        "remember": "An ideal-gas adiabat is steeper than an isotherm at a common state."
+      },
+      "plan": null
+    },
+    {
+      "variant": "E2.2",
+      "question": "An ideal gas follows A→B→C→A on the P–T diagram. Which description gives the successive changes of its volume?",
+      "options": [
+        "Remains constant, increases, decreases",
+        "Increases, remains constant, decreases",
+        "Decreases, increases, remains constant",
+        "Increases, decreases, remains constant"
+      ],
+      "answer": 4,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "T/T₀",
+            "min": 0,
+            "max": 2.6,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P/P₀",
+            "min": 0,
+            "max": 2.8,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "ab",
+              "type": "line",
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                2,
+                1
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "bc",
+              "type": "line",
+              "from": [
+                2,
+                1
+              ],
+              "to": [
+                2,
+                2
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "ca",
+              "type": "line",
+              "from": [
+                2,
+                2
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                1
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                2,
+                1
+              ],
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "type": "point",
+              "at": [
+                2,
+                2
+              ],
+              "label": "C"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "Use V=nRT/P separately on each leg.",
+        "AB increases T at fixed P; BC raises P at fixed T; CA keeps P/T fixed.",
+        "Increases, decreases, remains constant"
+      ],
+      "distractors": {
+        "1": "The horizontal P–T leg is isobaric heating and increases volume.",
+        "2": "At constant T, rising P compresses the gas; the final radial line is an isochore.",
+        "3": "The first leg heats at constant P and therefore expands the gas."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Transform a cycle",
+        "ask": "Determine the successive volume changes.",
+        "plan": "Use V=nRT/P separately on each leg.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Use V=nRT/P separately on each leg.",
+              "AB increases T at fixed P; BC raises P at fixed T; CA keeps P/T fixed."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Increases, decreases, remains constant"
+            ]
+          }
+        ],
+        "mistake": "The horizontal P–T leg is isobaric heating and increases volume.",
+        "remember": "Use V=nRT/P separately on each leg."
+      },
+      "plan": null
+    },
+    {
+      "variant": "E2.3",
+      "question": "The two P–V curves are isotherms of the same fixed amount of ideal gas. At every shown volume, curve r lies above s. Which statement is correct?",
+      "options": [
+        "The temperature of r exceeds that of s",
+        "The temperature of r is less than that of s",
+        "Both curves have the same temperature",
+        "Temperature ordering changes with volume"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 2,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "hot",
+              "type": "curve",
+              "fn": "6/x",
+              "from": 1,
+              "to": 5,
+              "label": "r",
+              "color": "ink"
+            },
+            {
+              "id": "cold",
+              "type": "curve",
+              "fn": "3/x",
+              "from": 1,
+              "to": 5,
+              "label": "s",
+              "color": "ink"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "At a selected common volume, temperature is proportional to pressure.",
+        "Curve r has the larger PV product everywhere.",
+        "The temperature of r exceeds that of s"
+      ],
+      "distractors": {
+        "2": "At equal volume, higher pressure means higher absolute temperature.",
+        "3": "Distinct PV products correspond to distinct temperatures.",
+        "4": "Each ideal-gas isotherm has a fixed temperature."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Isotherm ordering",
+        "ask": "Compare the two isotherm temperatures.",
+        "plan": "At a selected common volume, temperature is proportional to pressure.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "At a selected common volume, temperature is proportional to pressure.",
+              "Curve r has the larger PV product everywhere."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "The temperature of r exceeds that of s"
+            ]
+          }
+        ],
+        "mistake": "At equal volume, higher pressure means higher absolute temperature.",
+        "remember": "At a selected common volume, temperature is proportional to pressure."
+      },
+      "plan": null
+    }
+  ]
+}

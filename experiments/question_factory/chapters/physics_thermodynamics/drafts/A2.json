@@ -1,0 +1,478 @@
+{
+  "items": [
+    {
+      "variant": "A2.1",
+      "question": "An ideal gas in a sealed rigid vessel exerts 90 kPa at 320 K. At what temperature will its pressure reach 135 kPa?",
+      "options": [
+        "365 K",
+        "640 K",
+        "480 K",
+        "213 K"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "At fixed amount and volume, P/T is constant.",
+        "Use T_f/T_i=P_f/P_i.",
+        "480 K"
+      ],
+      "distractors": {
+        "1": "Adding the pressure difference directly to temperature mixes units.",
+        "2": "A doubled temperature would double pressure.",
+        "4": "This inverts the pressure ratio."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Rigid vessel and density",
+        "ask": "Find the required absolute temperature.",
+        "plan": "At fixed amount and volume, P/T is constant.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "At fixed amount and volume, P/T is constant.",
+              "Use T_f/T_i=P_f/P_i."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "480 K"
+            ]
+          }
+        ],
+        "mistake": "Inverting the pressure ratio predicts cooling while the pressure rises at fixed volume.",
+        "remember": "At fixed amount and volume, P/T is constant."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.1",
+        "subject": "physics",
+        "question": "An ideal gas in a sealed rigid vessel exerts 90 kPa at 320 K. At what temperature will its pressure reach 135 kPa?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Pi",
+            "symbol": "Pi",
+            "value": "90",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "90 kPa"
+          },
+          {
+            "id": "Ti",
+            "symbol": "Ti",
+            "value": "320",
+            "unit": "K",
+            "role": "given",
+            "quote": "320 K"
+          },
+          {
+            "id": "Pf",
+            "symbol": "Pf",
+            "value": "135",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "135 kPa"
+          },
+          {
+            "id": "Tf",
+            "symbol": "Tf",
+            "unit": "K",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "what temperature"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Tf",
+            "equation": "Pi/Ti=Pf/Tf"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "Tf",
+        "options": [
+          {
+            "label": "a",
+            "value": "365",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "640",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "480",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "213",
+            "unit": "K"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "A2.2",
+      "question": "Equal ideal-gas samples follow isobars p and q. At T=4T₀ their volumes are 4V₀ and 2V₀, respectively. Find P_p/P_q.",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "0.5"
+      ],
+      "answer": 4,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "T/T₀",
+            "min": 0,
+            "max": 5,
+            "ticks": 1
+          },
+          "y": {
+            "label": "V/V₀",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "p",
+              "type": "line",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4,
+                4
+              ],
+              "label": "p",
+              "color": "ink"
+            },
+            {
+              "id": "q",
+              "type": "line",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                4,
+                2
+              ],
+              "label": "q",
+              "color": "ink"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "At common temperature, PV is equal for equal ideal-gas mole numbers.",
+        "Thus P_p/P_q=V_q/V_p; p has twice the slope and half the pressure.",
+        "0.5"
+      ],
+      "distractors": {
+        "1": "This reverses the inverse pressure-slope relation.",
+        "2": "Equal temperature alone does not make the pressures equal.",
+        "3": "This squares rather than inverts the slope ratio."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Graph transformations",
+        "ask": "Find the pressure ratio P_p/P_q.",
+        "plan": "At common temperature, PV is equal for equal ideal-gas mole numbers.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "At common temperature, PV is equal for equal ideal-gas mole numbers.",
+              "Thus P_p/P_q=V_q/V_p; p has twice the slope and half the pressure."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "0.5"
+            ]
+          }
+        ],
+        "mistake": "Pressure is inversely proportional to the V–T slope, not directly proportional.",
+        "remember": "At common temperature, PV is equal for equal ideal-gas mole numbers."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.2",
+        "subject": "physics",
+        "question": "Equal ideal-gas samples follow isobars p and q. At T=4T₀ their volumes are 4V₀ and 2V₀, respectively. Find P_p/P_q.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "vp",
+            "symbol": "vp",
+            "value": "4",
+            "unit": "",
+            "role": "given",
+            "quote": "4V₀"
+          },
+          {
+            "id": "vq",
+            "symbol": "vq",
+            "value": "2",
+            "unit": "",
+            "role": "given",
+            "quote": "2V₀"
+          },
+          {
+            "id": "ratio",
+            "symbol": "ratio",
+            "unit": "",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "P_p/P_q"
+          }
+        ],
+        "steps": [
+          {
+            "find": "ratio",
+            "equation": "ratio=vq/vp"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "ratio",
+        "options": [
+          {
+            "label": "a",
+            "value": "2",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "4",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "0.5",
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "variant": "A2.3",
+      "question": "An ideal gas follows the straight path from A (1 L, 6 kPa) to B (6 L, 1 kPa). At what volume is its temperature maximum?",
+      "options": [
+        "3.5 L",
+        "2.5 L",
+        "5 L",
+        "7 L"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V (L)",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P (kPa)",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "ab",
+              "type": "line",
+              "from": [
+                1,
+                6
+              ],
+              "to": [
+                6,
+                1
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                6
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                6,
+                1
+              ],
+              "label": "B"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "Temperature is proportional to PV for a fixed ideal-gas sample.",
+        "The line is P=(7−V) in the plotted units; d(PV)/dV=7−2V.",
+        "3.5 L"
+      ],
+      "distractors": {
+        "2": "This does not maximize the product PV.",
+        "3": "Pressure falls as volume rises, so the maximum is before this volume.",
+        "4": "This is the volume-axis intercept where the extrapolated pressure vanishes."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Temperature along a path",
+        "ask": "Find the volume at maximum gas temperature.",
+        "plan": "Temperature is proportional to PV for a fixed ideal-gas sample.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Temperature is proportional to PV for a fixed ideal-gas sample.",
+              "The line is P=(7−V) in the plotted units; d(PV)/dV=7−2V."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "3.5 L"
+            ]
+          }
+        ],
+        "mistake": "Maximising P or V separately does not maximise the temperature; maximise their product.",
+        "remember": "Temperature is proportional to PV for a fixed ideal-gas sample."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "A2.3",
+        "subject": "physics",
+        "question": "An ideal gas follows the straight path from A (1 L, 6 kPa) to B (6 L, 1 kPa). At what volume is its temperature maximum?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Vi",
+            "symbol": "Vi",
+            "value": "1",
+            "unit": "L",
+            "role": "given",
+            "quote": "1 L"
+          },
+          {
+            "id": "Pi",
+            "symbol": "Pi",
+            "value": "6",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "6 kPa"
+          },
+          {
+            "id": "Vf",
+            "symbol": "Vf",
+            "value": "6",
+            "unit": "L",
+            "role": "given",
+            "quote": "6 L"
+          },
+          {
+            "id": "Pf",
+            "symbol": "Pf",
+            "value": "1",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "1 kPa"
+          },
+          {
+            "id": "k",
+            "symbol": "k",
+            "unit": "kPa/L",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "s",
+            "symbol": "s",
+            "unit": "kPa",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "v",
+            "symbol": "v",
+            "unit": "L",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "what volume"
+          }
+        ],
+        "steps": [
+          {
+            "find": "k",
+            "equation": "k=(Pi-Pf)/(Vf-Vi)"
+          },
+          {
+            "find": "s",
+            "equation": "s=Pi+k*Vi"
+          },
+          {
+            "find": "v",
+            "equation": "v=s/(2*k)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "v",
+        "options": [
+          {
+            "label": "a",
+            "value": "3.5",
+            "unit": "L"
+          },
+          {
+            "label": "b",
+            "value": "2.5",
+            "unit": "L"
+          },
+          {
+            "label": "c",
+            "value": "5",
+            "unit": "L"
+          },
+          {
+            "label": "d",
+            "value": "7",
+            "unit": "L"
+          }
+        ]
+      }
+    }
+  ]
+}

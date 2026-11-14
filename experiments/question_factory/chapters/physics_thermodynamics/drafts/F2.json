@@ -1,0 +1,299 @@
+{
+  "items": [
+    {
+      "variant": "F2.1",
+      "question": "A Carnot engine operates between 750 K and 450 K. If it rejects 900 J per cycle, its work output per cycle is:",
+      "options": [
+        "360 J",
+        "900 J",
+        "1500 J",
+        "600 J"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "For a reversible engine Q_H/T_H=Q_C/T_C.",
+        "Find the heat input from the temperature ratio, then subtract heat rejected.",
+        "600 J"
+      ],
+      "distractors": {
+        "1": "This multiplies the rejected heat, rather than input heat, by efficiency.",
+        "2": "This equates heat rejected with work output.",
+        "3": "This gives the heat absorbed rather than work."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Efficiency and heat",
+        "ask": "Find the engine work output per cycle.",
+        "plan": "For a reversible engine Q_H/T_H=Q_C/T_C.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "For a reversible engine Q_H/T_H=Q_C/T_C.",
+              "Find the heat input from the temperature ratio, then subtract heat rejected."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "600 J"
+            ]
+          }
+        ],
+        "mistake": "The rejected heat is not the input heat; subtract it from the larger absorbed heat.",
+        "remember": "For a reversible engine Q_H/T_H=Q_C/T_C."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F2.1",
+        "subject": "physics",
+        "question": "A Carnot engine operates between 750 K and 450 K. If it rejects 900 J per cycle, its work output per cycle is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Th",
+            "symbol": "Th",
+            "value": "750",
+            "unit": "K",
+            "role": "given",
+            "quote": "750 K"
+          },
+          {
+            "id": "Tc",
+            "symbol": "Tc",
+            "value": "450",
+            "unit": "K",
+            "role": "given",
+            "quote": "450 K"
+          },
+          {
+            "id": "Qc",
+            "symbol": "Qc",
+            "value": "900",
+            "unit": "J",
+            "role": "given",
+            "quote": "900 J"
+          },
+          {
+            "id": "Qh",
+            "symbol": "Qh",
+            "unit": "J",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "work output"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Qh",
+            "equation": "Qc/Tc=Qh/Th"
+          },
+          {
+            "find": "W",
+            "equation": "Qh=Qc+W"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "W",
+        "options": [
+          {
+            "label": "a",
+            "value": "360",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "900",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "1.5e+03",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "600",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "F2.2",
+      "question": "An engine working between 500 K and 350 K is claimed to convert 35% of its absorbed heat into work. Which assessment follows from thermodynamics?",
+      "options": [
+        "Impossible, since its efficiency exceeds the reversible limit",
+        "Possible, since its efficiency is below unity",
+        "Possible only with a monatomic working gas",
+        "Possible only if the cycle is traversed slowly"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Compare the claim with η_max=1−T_C/T_H.",
+        "The limiting efficiency is 30%, smaller than the claimed 35%.",
+        "Impossible, since its efficiency exceeds the reversible limit"
+      ],
+      "distractors": {
+        "2": "Being below unity is necessary but does not ensure the Carnot bound.",
+        "3": "Changing working substance cannot raise the reversible bound.",
+        "4": "Slowness alone cannot exceed the maximum reversible efficiency."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Feasibility bound",
+        "ask": "Assess whether the claimed efficiency is possible.",
+        "plan": "Compare the claim with η_max=1−T_C/T_H.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Compare the claim with η_max=1−T_C/T_H.",
+              "The limiting efficiency is 30%, smaller than the claimed 35%."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Impossible, since its efficiency exceeds the reversible limit"
+            ]
+          }
+        ],
+        "mistake": "Being below unity is necessary but does not ensure the Carnot bound.",
+        "remember": "Compare the claim with η_max=1−T_C/T_H."
+      },
+      "plan": null
+    },
+    {
+      "variant": "F2.3",
+      "question": "A Carnot engine between 3T and 2T drives a Carnot refrigerator between T and 2T. What fraction of the engine’s heat input is removed from the cold space?",
+      "options": [
+        "2/3",
+        "1",
+        "3",
+        "1/3"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "Equate engine work output and refrigerator work input.",
+        "The desired ratio equals engine efficiency times refrigerator COP.",
+        "1/3"
+      ],
+      "distractors": {
+        "1": "This confuses engine heat rejection with refrigerator heat extraction.",
+        "2": "This omits the engine efficiency when coupling the devices.",
+        "3": "This inverts the engine efficiency."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Engine-driven cooler",
+        "ask": "Find the heat-removal to engine-heat-input ratio.",
+        "plan": "Equate engine work output and refrigerator work input.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Equate engine work output and refrigerator work input.",
+              "The desired ratio equals engine efficiency times refrigerator COP."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "1/3"
+            ]
+          }
+        ],
+        "mistake": "The coupled ratio includes both engine efficiency and refrigerator COP.",
+        "remember": "Equate engine work output and refrigerator work input."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F2.3",
+        "subject": "physics",
+        "question": "A Carnot engine between 3T and 2T drives a Carnot refrigerator between T and 2T. What fraction of the engine’s heat input is removed from the cold space?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "he",
+            "symbol": "he",
+            "value": "3",
+            "unit": "",
+            "role": "given",
+            "quote": "3T"
+          },
+          {
+            "id": "ce",
+            "symbol": "ce",
+            "value": "2",
+            "unit": "",
+            "role": "given",
+            "quote": "2T"
+          },
+          {
+            "id": "cr",
+            "symbol": "cr",
+            "value": "1",
+            "unit": "",
+            "role": "given",
+            "quote": "between T and 2T"
+          },
+          {
+            "id": "ratio",
+            "symbol": "ratio",
+            "unit": "",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "What fraction"
+          }
+        ],
+        "steps": [
+          {
+            "find": "ratio",
+            "equation": "ratio=(1-ce/he)*cr/(ce-cr)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "ratio",
+        "options": [
+          {
+            "label": "a",
+            "value": "2/3",
+            "unit": ""
+          },
+          {
+            "label": "b",
+            "value": "1",
+            "unit": ""
+          },
+          {
+            "label": "c",
+            "value": "3",
+            "unit": ""
+          },
+          {
+            "label": "d",
+            "value": "1/3",
+            "unit": ""
+          }
+        ]
+      }
+    }
+  ]
+}

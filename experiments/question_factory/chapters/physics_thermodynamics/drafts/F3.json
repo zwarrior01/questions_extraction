@@ -1,0 +1,262 @@
+{
+  "items": [
+    {
+      "variant": "F3.1",
+      "question": "A Carnot engine has efficiency 25% with its sink at 360 K. Keeping this sink fixed, by how much must the source temperature rise to make efficiency 40%?",
+      "options": [
+        "180 K",
+        "240 K",
+        "120 K",
+        "72 K"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Use absolute temperatures in η=1−T_C/T_H for each engine setting.",
+        "Compute each source temperature with the same T_C and subtract.",
+        "120 K"
+      ],
+      "distractors": {
+        "1": "This uses the sink temperature times an incorrect fractional change.",
+        "2": "This doubles the required temperature rise.",
+        "4": "This applies the efficiency difference to the old source temperature without accounting for the reciprocal dependence."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Source change",
+        "ask": "Find the required rise in source temperature.",
+        "plan": "Use absolute temperatures in η=1−T_C/T_H for each engine setting.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Use absolute temperatures in η=1−T_C/T_H for each engine setting.",
+              "Compute each source temperature with the same T_C and subtract."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "120 K"
+            ]
+          }
+        ],
+        "mistake": "Efficiency depends on the reciprocal of source temperature when the sink is fixed.",
+        "remember": "Use absolute temperatures in η=1−T_C/T_H for each engine setting."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F3.1",
+        "subject": "physics",
+        "question": "A Carnot engine has efficiency 25% with its sink at 360 K. Keeping this sink fixed, by how much must the source temperature rise to make efficiency 40%?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Tc",
+            "symbol": "Tc",
+            "value": "360",
+            "unit": "K",
+            "role": "given",
+            "quote": "360 K"
+          },
+          {
+            "id": "e1",
+            "symbol": "e1",
+            "value": "25",
+            "unit": "%",
+            "role": "given",
+            "quote": "25%"
+          },
+          {
+            "id": "e2",
+            "symbol": "e2",
+            "value": "40",
+            "unit": "%",
+            "role": "given",
+            "quote": "40%"
+          },
+          {
+            "id": "T1",
+            "symbol": "T1",
+            "unit": "K",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "T2",
+            "symbol": "T2",
+            "unit": "K",
+            "role": "intermediate",
+            "allow_negative": true
+          },
+          {
+            "id": "dT",
+            "symbol": "dT",
+            "unit": "K",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "how much must the source temperature rise"
+          }
+        ],
+        "steps": [
+          {
+            "find": "T1",
+            "equation": "e1=1-Tc/T1"
+          },
+          {
+            "find": "T2",
+            "equation": "e2=1-Tc/T2"
+          },
+          {
+            "find": "dT",
+            "equation": "dT=T2-T1"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dT",
+        "options": [
+          {
+            "label": "a",
+            "value": "180",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "240",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "120",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "72",
+            "unit": "K"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "F3.2",
+      "question": "Lowering a Carnot engine’s sink temperature by 80 K, with its source unchanged, increases its efficiency from 20% to 30%. Its source temperature is:",
+      "options": [
+        "400 K",
+        "267 K",
+        "640 K",
+        "800 K"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "At fixed source temperature, the efficiency increase is the sink-temperature fall divided by T_H.",
+        "Use the difference of efficiencies, expressed as fractions.",
+        "800 K"
+      ],
+      "distractors": {
+        "1": "This divides by the initial efficiency instead of its change.",
+        "2": "This divides by the final efficiency instead of its change.",
+        "3": "This gives the initial sink temperature."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Sink change",
+        "ask": "Find the engine source temperature.",
+        "plan": "At fixed source temperature, the efficiency increase is the sink-temperature fall divided by T_H.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "At fixed source temperature, the efficiency increase is the sink-temperature fall divided by T_H.",
+              "Use the difference of efficiencies, expressed as fractions."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "800 K"
+            ]
+          }
+        ],
+        "mistake": "Use the increase in efficiency, rather than either efficiency alone.",
+        "remember": "At fixed source temperature, the efficiency increase is the sink-temperature fall divided by T_H."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "F3.2",
+        "subject": "physics",
+        "question": "Lowering a Carnot engine’s sink temperature by 80 K, with its source unchanged, increases its efficiency from 20% to 30%. Its source temperature is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "dT",
+            "symbol": "dT",
+            "value": "80",
+            "unit": "K",
+            "role": "given",
+            "quote": "80 K"
+          },
+          {
+            "id": "e1",
+            "symbol": "e1",
+            "value": "20",
+            "unit": "%",
+            "role": "given",
+            "quote": "20%"
+          },
+          {
+            "id": "e2",
+            "symbol": "e2",
+            "value": "30",
+            "unit": "%",
+            "role": "given",
+            "quote": "30%"
+          },
+          {
+            "id": "Th",
+            "symbol": "Th",
+            "unit": "K",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "source temperature"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Th",
+            "equation": "e2-e1=dT/Th"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "Th",
+        "options": [
+          {
+            "label": "a",
+            "value": "400",
+            "unit": "K"
+          },
+          {
+            "label": "b",
+            "value": "267",
+            "unit": "K"
+          },
+          {
+            "label": "c",
+            "value": "640",
+            "unit": "K"
+          },
+          {
+            "label": "d",
+            "value": "800",
+            "unit": "K"
+          }
+        ]
+      }
+    }
+  ]
+}

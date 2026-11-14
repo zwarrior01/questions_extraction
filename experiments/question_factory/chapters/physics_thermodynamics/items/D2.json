@@ -1,0 +1,454 @@
+{
+ "level": "D2",
+ "set": 1,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D2.1",
+   "set": 1,
+   "tag": "D2.1",
+   "item": {
+    "variant": "D2.1",
+    "question": "An ideal gas with γ=1.5 expands reversibly and adiabatically from 450 K until its volume becomes nine times the initial volume. Its final temperature is:",
+    "options": [
+     "1350 K",
+     "150 K",
+     "50 K",
+     "450 K"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For a reversible ideal-gas adiabat, TV^(γ−1) is constant.",
+     "Use the volume ratio raised to γ−1, not γ.",
+     "150 K"
+    ],
+    "distractors": {
+     "1": "This predicts heating during an adiabatic expansion.",
+     "3": "This uses exponent 1 instead of γ−1.",
+     "4": "This wrongly treats the adiabatic path as isothermal."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Temperature-volume scaling",
+     "ask": "Find the final gas temperature.",
+     "plan": "For a reversible ideal-gas adiabat, TV^(γ−1) is constant.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "For a reversible ideal-gas adiabat, TV^(γ−1) is constant.",
+        "Use the volume ratio raised to γ−1, not γ."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "150 K"
+       ]
+      }
+     ],
+     "mistake": "The exponent in the temperature-volume adiabat is γ−1, not γ or 1.",
+     "remember": "For a reversible ideal-gas adiabat, TV^(γ−1) is constant."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.1",
+     "subject": "physics",
+     "question": "An ideal gas with γ=1.5 expands reversibly and adiabatically from 450 K until its volume becomes nine times the initial volume. Its final temperature is:",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "gam",
+       "symbol": "gam",
+       "value": "1.5",
+       "unit": "",
+       "role": "given",
+       "quote": "γ=1.5"
+      },
+      {
+       "id": "Ti",
+       "symbol": "Ti",
+       "value": "450",
+       "unit": "K",
+       "role": "given",
+       "quote": "450 K"
+      },
+      {
+       "id": "r",
+       "symbol": "r",
+       "value": "9",
+       "unit": "",
+       "role": "given",
+       "quote": "nine times"
+      },
+      {
+       "id": "Tf",
+       "symbol": "Tf",
+       "unit": "K",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "final temperature"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Tf",
+       "equation": "Tf*r^(gam-1)=Ti"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "Tf",
+     "options": [
+      {
+       "label": "a",
+       "value": "1.35e+03",
+       "unit": "K"
+      },
+      {
+       "label": "b",
+       "value": "150",
+       "unit": "K"
+      },
+      {
+       "label": "c",
+       "value": "50",
+       "unit": "K"
+      },
+      {
+       "label": "d",
+       "value": "450",
+       "unit": "K"
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Tf": {
+      "value": 150.0,
+      "unit": "K",
+      "tex": "150",
+      "part": null,
+      "symbol": "Tf"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.2",
+   "set": 1,
+   "tag": "D2.2",
+   "item": {
+    "variant": "D2.2",
+    "question": "Along a reversible adiabat of an ideal gas, pressure is proportional to the fourth power of absolute temperature. What is the ratio γ=Cₚ/Cᵥ?",
+    "options": [
+     "1.67",
+     "4",
+     "1.33",
+     "0.75"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Eliminate volume between PV=nRT and PV^γ=constant.",
+     "The resulting power of temperature is γ/(γ−1).",
+     "1.33"
+    ],
+    "distractors": {
+     "1": "This uses the monatomic value without using the measured exponent.",
+     "2": "The pressure-temperature exponent is γ/(γ−1), not γ.",
+     "4": "This inverts γ and gives a value below unity."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Pressure and temperature exponents",
+     "ask": "Find γ from the pressure-temperature exponent.",
+     "plan": "Eliminate volume between PV=nRT and PV^γ=constant.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Eliminate volume between PV=nRT and PV^γ=constant.",
+        "The resulting power of temperature is γ/(γ−1)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "1.33"
+       ]
+      }
+     ],
+     "mistake": "The pressure-temperature exponent is γ/(γ−1), not γ.",
+     "remember": "Eliminate volume between PV=nRT and PV^γ=constant."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.2",
+     "subject": "physics",
+     "question": "Along a reversible adiabat of an ideal gas, pressure is proportional to the fourth power of absolute temperature. What is the ratio γ=Cₚ/Cᵥ?",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "k",
+       "symbol": "k",
+       "value": "4",
+       "unit": "",
+       "role": "given",
+       "quote": "fourth power"
+      },
+      {
+       "id": "gam",
+       "symbol": "gam",
+       "unit": "",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "ratio γ"
+      }
+     ],
+     "steps": [
+      {
+       "find": "gam",
+       "equation": "k=gam/(gam-1)"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "gam",
+     "options": [
+      {
+       "label": "a",
+       "value": "1.67",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "4",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.33",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.75",
+       "unit": ""
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "gam": {
+      "value": 1.3333333333333333,
+      "unit": "",
+      "tex": "1.33",
+      "part": null,
+      "symbol": "gam"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D2.3",
+   "set": 1,
+   "tag": "D2.3",
+   "item": {
+    "variant": "D2.3",
+    "question": "A gas with constant molar Cᵥ does work w during an adiabatic expansion. For n moles initially at temperature T₀, its final temperature is:",
+    "options": [
+     "T₀+w/(nCᵥ)",
+     "T₀−w/(nCₚ)",
+     "T₀",
+     "T₀−w/(nCᵥ)"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Set Q=0 in the first law.",
+     "Then nCᵥ(T_f−T₀)=−w.",
+     "T₀−w/(nCᵥ)"
+    ],
+    "distractors": {
+     "1": "Work output lowers internal energy in the absence of heat input.",
+     "2": "Cᵥ, not Cₚ, relates ideal-gas internal energy to temperature.",
+     "3": "Adiabatic expansion with positive work is not isothermal."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Adiabatic work",
+     "ask": "Find the final temperature after adiabatic work output.",
+     "plan": "Set Q=0 in the first law.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Set Q=0 in the first law.",
+        "Then nCᵥ(T_f−T₀)=−w."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "T₀−w/(nCᵥ)"
+       ]
+      }
+     ],
+     "mistake": "Work output lowers internal energy in the absence of heat input.",
+     "remember": "Set Q=0 in the first law."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "D2.4",
+   "set": 1,
+   "tag": "D2.4",
+   "item": {
+    "variant": "D2.4",
+    "question": "At the same equilibrium state, an ideal gas has isothermal bulk modulus 120 kPa and γ=1.4. Its reversible adiabatic bulk modulus is:",
+    "options": [
+     "168 kPa",
+     "85.7 kPa",
+     "120 kPa",
+     "48 kPa"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Differentiate PV=constant and PV^γ=constant at the same state.",
+     "Since B=−V dP/dV, B_ad=γB_iso.",
+     "168 kPa"
+    ],
+    "distractors": {
+     "2": "This divides by γ instead of multiplying.",
+     "3": "Adiabatic compression heats the gas and makes its response stiffer.",
+     "4": "This uses γ−1 instead of γ."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Slope and elasticity",
+     "ask": "Find the adiabatic bulk modulus.",
+     "plan": "Differentiate PV=constant and PV^γ=constant at the same state.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Differentiate PV=constant and PV^γ=constant at the same state.",
+        "Since B=−V dP/dV, B_ad=γB_iso."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "168 kPa"
+       ]
+      }
+     ],
+     "mistake": "Dividing the isothermal modulus by γ reverses the increased stiffness of an adiabat.",
+     "remember": "Differentiate PV=constant and PV^γ=constant at the same state."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D2.4",
+     "subject": "physics",
+     "question": "At the same equilibrium state, an ideal gas has isothermal bulk modulus 120 kPa and γ=1.4. Its reversible adiabatic bulk modulus is:",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Bi",
+       "symbol": "Bi",
+       "value": "120",
+       "unit": "kPa",
+       "role": "given",
+       "quote": "120 kPa"
+      },
+      {
+       "id": "gam",
+       "symbol": "gam",
+       "value": "1.4",
+       "unit": "",
+       "role": "given",
+       "quote": "γ=1.4"
+      },
+      {
+       "id": "Ba",
+       "symbol": "Ba",
+       "unit": "kPa",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "adiabatic bulk modulus"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Ba",
+       "equation": "Ba=gam*Bi"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "Ba",
+     "options": [
+      {
+       "label": "a",
+       "value": "168",
+       "unit": "kPa"
+      },
+      {
+       "label": "b",
+       "value": "85.7",
+       "unit": "kPa"
+      },
+      {
+       "label": "c",
+       "value": "120",
+       "unit": "kPa"
+      },
+      {
+       "label": "d",
+       "value": "48",
+       "unit": "kPa"
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Ba": {
+      "value": 168.0,
+      "unit": "kPa",
+      "tex": "168",
+      "part": null,
+      "symbol": "Ba"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

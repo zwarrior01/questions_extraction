@@ -1,0 +1,343 @@
+{
+ "level": "D1",
+ "set": 1,
+ "model": "D",
+ "items": [
+  {
+   "variant": "D1.1",
+   "set": 1,
+   "tag": "D1.1",
+   "item": {
+    "variant": "D1.1",
+    "question": "A rigid-diatomic ideal gas performs 160 J of work in an isobaric expansion. The heat absorbed by the gas is:",
+    "options": [
+     "224 J",
+     "160 J",
+     "560 J",
+     "400 J"
+    ],
+    "answer": 3,
+    "nature": "numerical",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "At constant pressure, W=nRΔT and Q=nCₚΔT.",
+     "Rigid-diatomic Cₚ=7R/2, so Q/W=7/2.",
+     "560 J"
+    ],
+    "distractors": {
+     "1": "This multiplies W by γ instead of Cₚ/R.",
+     "2": "This assumes the expansion is isothermal.",
+     "4": "This gives ΔU=(5/2)W rather than the total heat."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Isobaric energy partition",
+     "ask": "Find the heat absorbed.",
+     "plan": "At constant pressure, W=nRΔT and Q=nCₚΔT.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "At constant pressure, W=nRΔT and Q=nCₚΔT.",
+        "Rigid-diatomic Cₚ=7R/2, so Q/W=7/2."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "560 J"
+       ]
+      }
+     ],
+     "mistake": "The internal-energy increase is only part of the heat input during an isobaric expansion.",
+     "remember": "At constant pressure, W=nRΔT and Q=nCₚΔT."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D1.1",
+     "subject": "physics",
+     "question": "A rigid-diatomic ideal gas performs 160 J of work in an isobaric expansion. The heat absorbed by the gas is:",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "W",
+       "symbol": "W",
+       "value": "160",
+       "unit": "J",
+       "role": "given",
+       "quote": "160 J"
+      },
+      {
+       "id": "Q",
+       "symbol": "Q",
+       "unit": "J",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "heat absorbed"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Q",
+       "equation": "Q=(7/2)*W"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "Q",
+     "options": [
+      {
+       "label": "a",
+       "value": "224",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "160",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "560",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "400",
+       "unit": "J"
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Q": {
+      "value": 560.0,
+      "unit": "J",
+      "tex": "560",
+      "part": null,
+      "symbol": "Q"
+     }
+    },
+    "chosen": "c",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D1.2",
+   "set": 1,
+   "tag": "D1.2",
+   "item": {
+    "variant": "D1.2",
+    "question": "An ideal gas expands reversibly at constant temperature from 3 L to 9 L. Initially PV=360 J. Find the heat absorbed. Take ln 3=1.10.",
+    "options": [
+     "720 J",
+     "1080 J",
+     "0 J",
+     "396 J"
+    ],
+    "answer": 4,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "For an ideal gas, an isothermal change has ΔU=0 and Q=W.",
+     "Use W=(PV)_initial ln(V_f/V_i).",
+     "396 J"
+    ],
+    "distractors": {
+     "1": "This uses P_initial ΔV and ignores the falling pressure.",
+     "2": "This multiplies by the volume ratio rather than its logarithm.",
+     "3": "Isothermal means ΔU=0, not Q=0."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Isothermal logarithmic work",
+     "ask": "Find the heat absorbed during the isothermal expansion.",
+     "plan": "For an ideal gas, an isothermal change has ΔU=0 and Q=W.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "For an ideal gas, an isothermal change has ΔU=0 and Q=W.",
+        "Use W=(PV)_initial ln(V_f/V_i)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "396 J"
+       ]
+      }
+     ],
+     "mistake": "Using initial pressure over the full expansion ignores the pressure decrease.",
+     "remember": "For an ideal gas, an isothermal change has ΔU=0 and Q=W."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "D1.2",
+     "subject": "physics",
+     "question": "An ideal gas expands reversibly at constant temperature from 3 L to 9 L. Initially PV=360 J. Find the heat absorbed. Take ln 3=1.10.",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "Vi",
+       "symbol": "Vi",
+       "value": "3",
+       "unit": "L",
+       "role": "given",
+       "quote": "3 L"
+      },
+      {
+       "id": "Vf",
+       "symbol": "Vf",
+       "value": "9",
+       "unit": "L",
+       "role": "given",
+       "quote": "9 L"
+      },
+      {
+       "id": "E",
+       "symbol": "E",
+       "value": "360",
+       "unit": "J",
+       "role": "given",
+       "quote": "PV=360 J"
+      },
+      {
+       "id": "lg",
+       "symbol": "lg",
+       "value": "1.1",
+       "unit": "",
+       "role": "given",
+       "quote": "ln 3=1.10"
+      },
+      {
+       "id": "Q",
+       "symbol": "Q",
+       "unit": "J",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "heat absorbed"
+      }
+     ],
+     "steps": [
+      {
+       "find": "Q",
+       "equation": "Q=E*lg"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "Q",
+     "options": [
+      {
+       "label": "a",
+       "value": "720",
+       "unit": "J"
+      },
+      {
+       "label": "b",
+       "value": "1.08e+03",
+       "unit": "J"
+      },
+      {
+       "label": "c",
+       "value": "0",
+       "unit": "J"
+      },
+      {
+       "label": "d",
+       "value": "396",
+       "unit": "J"
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "Q": {
+      "value": 396.0,
+      "unit": "J",
+      "tex": "396",
+      "part": null,
+      "symbol": "Q"
+     }
+    },
+    "chosen": "d",
+    "warnings": [
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'Vi'",
+      "message": "the given 'Vi' is not used in any equation."
+     },
+     {
+      "code": "UNUSED_GIVEN",
+      "where": "quantity 'Vf'",
+      "message": "the given 'Vf' is not used in any equation."
+     }
+    ]
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "D1.3",
+   "set": 1,
+   "tag": "D1.3",
+   "item": {
+    "variant": "D1.3",
+    "question": "Match the ideal-gas processes P, Q, R, S to their defining conditions.\nP: isothermal; Q: adiabatic; R: isochoric; S: isobaric.\n1: δQ=0; 2: dV=0; 3: dP=0; 4: dT=0.",
+    "options": [
+     "P-4, Q-1, R-2, S-3",
+     "P-1, Q-4, R-2, S-3",
+     "P-4, Q-1, R-3, S-2",
+     "P-2, Q-3, R-1, S-4"
+    ],
+    "answer": 1,
+    "nature": "match",
+    "difficulty": 2,
+    "figure": null,
+    "explanation": [
+     "Match each name to its defining fixed quantity or transfer.",
+     "Isothermal fixes T, adiabatic suppresses heat, isochoric fixes V and isobaric fixes P.",
+     "P-4, Q-1, R-2, S-3"
+    ],
+    "distractors": {
+     "2": "This interchanges thermal insulation with constant temperature.",
+     "3": "This interchanges fixed volume with fixed pressure.",
+     "4": "These assignments mix mechanical and thermal constraints."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Process matching",
+     "ask": "Match the four processes to their defining conditions.",
+     "plan": "Match each name to its defining fixed quantity or transfer.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Match each name to its defining fixed quantity or transfer.",
+        "Isothermal fixes T, adiabatic suppresses heat, isochoric fixes V and isobaric fixes P."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "P-4, Q-1, R-2, S-3"
+       ]
+      }
+     ],
+     "mistake": "Constant temperature and thermal insulation are distinct conditions.",
+     "remember": "Match each name to its defining fixed quantity or transfer."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

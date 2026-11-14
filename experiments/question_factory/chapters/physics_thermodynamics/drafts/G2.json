@@ -1,0 +1,259 @@
+{
+  "items": [
+    {
+      "variant": "G2.1",
+      "question": "A pure substance freezes reversibly at temperature T, releasing latent heat mL. Using dS=δQ_rev/T, what is the entropy change of the substance?",
+      "options": [
+        "Zero",
+        "−mL/T",
+        "mL/T",
+        "−mLT"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Use heat into the substance as positive in the entropy definition.",
+        "Freezing transfers Q_rev=−mL into the substance at constant T.",
+        "−mL/T"
+      ],
+      "distractors": {
+        "1": "Constant temperature does not imply constant entropy during phase change.",
+        "3": "The substance releases heat, so its entropy change is negative.",
+        "4": "Entropy has energy-per-temperature units, so divide by T."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Isothermal entropy",
+        "ask": "Find the entropy change of the freezing substance.",
+        "plan": "Use heat into the substance as positive in the entropy definition.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Use heat into the substance as positive in the entropy definition.",
+              "Freezing transfers Q_rev=−mL into the substance at constant T."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "−mL/T"
+            ]
+          }
+        ],
+        "mistake": "The substance releases heat, so its entropy change is negative.",
+        "remember": "Use heat into the substance as positive in the entropy definition."
+      },
+      "plan": null
+    },
+    {
+      "variant": "G2.2",
+      "question": "A body of constant heat capacity C warms reversibly from T to 3T. Using dS=δQ_rev/T, its entropy change is:",
+      "options": [
+        "3C ln 3",
+        "C ln(1/3)",
+        "C ln 3",
+        "2C"
+      ],
+      "answer": 3,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "With constant heat capacity, δQ_rev=C dT.",
+        "Integrate C dT/T between the two absolute temperatures.",
+        "C ln 3"
+      ],
+      "distractors": {
+        "1": "This multiplies the logarithmic result by an extra temperature ratio.",
+        "2": "Heating increases the body’s entropy, not decreases it.",
+        "4": "This divides the total heat by the initial temperature instead of integrating."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Heat capacity and entropy",
+        "ask": "Find the body’s entropy increase.",
+        "plan": "With constant heat capacity, δQ_rev=C dT.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "With constant heat capacity, δQ_rev=C dT.",
+              "Integrate C dT/T between the two absolute temperatures."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "C ln 3"
+            ]
+          }
+        ],
+        "mistake": "Dividing the total heat by the initial temperature ignores the varying denominator during heating.",
+        "remember": "With constant heat capacity, δQ_rev=C dT."
+      },
+      "plan": null
+    },
+    {
+      "variant": "G2.3",
+      "question": "The reversible cycle A→B→C→D→A is plotted on T–S axes. Given δQ_rev=T dS, which legs have zero heat transfer?",
+      "options": [
+        "AB and CD",
+        "AB and BC",
+        "CD and DA",
+        "BC and DA"
+      ],
+      "answer": 4,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "S/S₀",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "y": {
+            "label": "T/T₀",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "ab",
+              "type": "line",
+              "from": [
+                1,
+                5
+              ],
+              "to": [
+                4,
+                5
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "bc",
+              "type": "line",
+              "from": [
+                4,
+                5
+              ],
+              "to": [
+                4,
+                2
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "cd",
+              "type": "line",
+              "from": [
+                4,
+                2
+              ],
+              "to": [
+                1,
+                2
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "da",
+              "type": "line",
+              "from": [
+                1,
+                2
+              ],
+              "to": [
+                1,
+                5
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                5
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                4,
+                5
+              ],
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "type": "point",
+              "at": [
+                4,
+                2
+              ],
+              "label": "C"
+            },
+            {
+              "id": "d",
+              "type": "point",
+              "at": [
+                1,
+                2
+              ],
+              "label": "D"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "On a reversible path, zero entropy change implies zero heat transfer.",
+        "The vertical T–S legs BC and DA have dS=0 throughout.",
+        "BC and DA"
+      ],
+      "distractors": {
+        "1": "The horizontal legs change entropy at fixed nonzero temperature and exchange heat.",
+        "2": "AB has nonzero entropy change and therefore nonzero heat transfer.",
+        "3": "CD has nonzero entropy change and therefore nonzero heat transfer."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Reversible cycles and T-S graph",
+        "ask": "Identify the zero-heat-transfer legs.",
+        "plan": "On a reversible path, zero entropy change implies zero heat transfer.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "On a reversible path, zero entropy change implies zero heat transfer.",
+              "The vertical T–S legs BC and DA have dS=0 throughout."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "BC and DA"
+            ]
+          }
+        ],
+        "mistake": "The horizontal legs change entropy at fixed nonzero temperature and exchange heat.",
+        "remember": "On a reversible path, zero entropy change implies zero heat transfer."
+      },
+      "plan": null
+    }
+  ]
+}

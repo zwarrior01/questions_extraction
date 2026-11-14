@@ -1,0 +1,346 @@
+{
+  "items": [
+    {
+      "variant": "B2.1",
+      "question": "A gas expands quasi-statically along the straight path A (1 m³, 2 kPa) to B (4 m³, 6 kPa). Its work is:",
+      "options": [
+        "12 kJ",
+        "6 kJ",
+        "18 kJ",
+        "24 kJ"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V (m³)",
+            "min": 0,
+            "max": 5,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P (kPa)",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "ab",
+              "type": "line",
+              "from": [
+                1,
+                2
+              ],
+              "to": [
+                4,
+                6
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                2
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                4,
+                6
+              ],
+              "label": "B"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "Work by the gas is the area under its P–V path.",
+        "For a straight segment, use the average endpoint pressure times ΔV.",
+        "12 kJ"
+      ],
+      "distractors": {
+        "2": "This uses only the initial pressure.",
+        "3": "This uses only the final pressure.",
+        "4": "This omits division by two when calculating the average endpoint pressure."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Linear-path work",
+        "ask": "Find the work done along the linear expansion.",
+        "plan": "Work by the gas is the area under its P–V path.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Work by the gas is the area under its P–V path.",
+              "For a straight segment, use the average endpoint pressure times ΔV."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "12 kJ"
+            ]
+          }
+        ],
+        "mistake": "Holding pressure at either endpoint over the entire expansion gives the wrong work.",
+        "remember": "Work by the gas is the area under its P–V path."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B2.1",
+        "subject": "physics",
+        "question": "A gas expands quasi-statically along the straight path A (1 m³, 2 kPa) to B (4 m³, 6 kPa). Its work is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Pi",
+            "symbol": "Pi",
+            "value": "2",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "2 kPa"
+          },
+          {
+            "id": "Pf",
+            "symbol": "Pf",
+            "value": "6",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "6 kPa"
+          },
+          {
+            "id": "Vi",
+            "symbol": "Vi",
+            "value": "1",
+            "unit": "m^3",
+            "role": "given",
+            "quote": "1 m³"
+          },
+          {
+            "id": "Vf",
+            "symbol": "Vf",
+            "value": "4",
+            "unit": "m^3",
+            "role": "given",
+            "quote": "4 m³"
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "unit": "kJ",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "work"
+          }
+        ],
+        "steps": [
+          {
+            "find": "W",
+            "equation": "W=(Pi+Pf)*(Vf-Vi)/2"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "W",
+        "options": [
+          {
+            "label": "a",
+            "value": "12",
+            "unit": "kJ"
+          },
+          {
+            "label": "b",
+            "value": "6",
+            "unit": "kJ"
+          },
+          {
+            "label": "c",
+            "value": "18",
+            "unit": "kJ"
+          },
+          {
+            "label": "d",
+            "value": "24",
+            "unit": "kJ"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "B2.2",
+      "question": "A gas expands quasi-statically from V₀ to 3V₀ along P=bV, where b is positive. The work done by the gas is:",
+      "options": [
+        "3bV₀²",
+        "4bV₀²",
+        "2bV₀²",
+        "8bV₀²"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Work is the integral of pressure with respect to volume.",
+        "Integrating bV gives b[(3V₀)²−V₀²]/2.",
+        "4bV₀²"
+      ],
+      "distractors": {
+        "1": "This uses a rectangle instead of integrating the linear pressure.",
+        "3": "This treats pressure as fixed at its initial value.",
+        "4": "This omits the factor 1/2 in the integral of V."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Power-law work",
+        "ask": "Find the work done on the specified power-law path.",
+        "plan": "Work is the integral of pressure with respect to volume.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Work is the integral of pressure with respect to volume.",
+              "Integrating bV gives b[(3V₀)²−V₀²]/2."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "4bV₀²"
+            ]
+          }
+        ],
+        "mistake": "Treating the pressure as constant loses the area added by its rise during expansion.",
+        "remember": "Work is the integral of pressure with respect to volume."
+      },
+      "plan": null
+    },
+    {
+      "variant": "B2.3",
+      "question": "A gas expands from A to B along either path p or q shown. With Q denoting heat absorbed and W work by the gas, which comparison is correct?",
+      "options": [
+        "W_p=W_q and Q_p>Q_q",
+        "W_p<W_q and Q_p<Q_q",
+        "W_p>W_q and Q_p>Q_q",
+        "W_p>W_q and Q_p=Q_q"
+      ],
+      "answer": 3,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V",
+            "min": 0,
+            "max": 5,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "upper",
+              "type": "curve",
+              "fn": "2+2*sin(pi*(x-1)/3)",
+              "from": 1,
+              "to": 4,
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "lower",
+              "type": "line",
+              "from": [
+                1,
+                2
+              ],
+              "to": [
+                4,
+                2
+              ],
+              "label": "q",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                2
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                4,
+                2
+              ],
+              "label": "B"
+            },
+            {
+              "id": "p_label",
+              "type": "text",
+              "at": [
+                2.4,
+                4.6
+              ],
+              "text": "p"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "Common endpoints give equal internal-energy changes.",
+        "Path p has more area under it, hence larger W; Q=ΔU+W then gives larger Q.",
+        "W_p>W_q and Q_p>Q_q"
+      ],
+      "distractors": {
+        "1": "The areas under the two pressure curves differ.",
+        "2": "The upper pressure route has larger positive expansion work.",
+        "4": "Equal endpoint ΔU does not imply equal heat when work differs."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Two-route ordering",
+        "ask": "Compare heat and work for the two routes.",
+        "plan": "Common endpoints give equal internal-energy changes.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Common endpoints give equal internal-energy changes.",
+              "Path p has more area under it, hence larger W; Q=ΔU+W then gives larger Q."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "W_p>W_q and Q_p>Q_q"
+            ]
+          }
+        ],
+        "mistake": "Equal endpoint ΔU does not imply equal heat when work differs.",
+        "remember": "Common endpoints give equal internal-energy changes."
+      },
+      "plan": null
+    }
+  ]
+}

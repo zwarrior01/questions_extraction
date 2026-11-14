@@ -1,0 +1,358 @@
+{
+  "items": [
+    {
+      "variant": "B1.1",
+      "question": "A closed system initially has internal energy 180 J. It releases 70 J of heat while 25 J of work is done on it. Its final internal energy is:",
+      "options": [
+        "275 J",
+        "135 J",
+        "85 J",
+        "225 J"
+      ],
+      "answer": 2,
+      "nature": "numerical",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Use ΔU=Q−W with heat into and work by the system positive.",
+        "Here Q is negative and W=−W_on.",
+        "135 J"
+      ],
+      "distractors": {
+        "1": "This adds the magnitude of both transfers to internal energy.",
+        "3": "This treats compression work as work done by the system.",
+        "4": "This incorrectly treats the released heat as absorbed heat."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Signed first law",
+        "ask": "Find the final internal energy.",
+        "plan": "Use ΔU=Q−W with heat into and work by the system positive.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Use ΔU=Q−W with heat into and work by the system positive.",
+              "Here Q is negative and W=−W_on."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "135 J"
+            ]
+          }
+        ],
+        "mistake": "Counting work done on the system as work done by it gives the wrong sign.",
+        "remember": "Use ΔU=Q−W with heat into and work by the system positive."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.1",
+        "subject": "physics",
+        "question": "A closed system initially has internal energy 180 J. It releases 70 J of heat while 25 J of work is done on it. Its final internal energy is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Ui",
+            "symbol": "Ui",
+            "value": "180",
+            "unit": "J",
+            "role": "given",
+            "quote": "180 J"
+          },
+          {
+            "id": "loss",
+            "symbol": "loss",
+            "value": "70",
+            "unit": "J",
+            "role": "given",
+            "quote": "70 J"
+          },
+          {
+            "id": "Won",
+            "symbol": "Won",
+            "value": "25",
+            "unit": "J",
+            "role": "given",
+            "quote": "25 J"
+          },
+          {
+            "id": "Uf",
+            "symbol": "Uf",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "final internal energy"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Uf",
+            "equation": "Uf-Ui=-loss+Won"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "Uf",
+        "options": [
+          {
+            "label": "a",
+            "value": "275",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "135",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "85",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "225",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "B1.2",
+      "question": "A gas absorbs 150 J and does 55 J of work along one route between two states. Along another route it does 20 J of work. The heat absorbed is:",
+      "options": [
+        "130 J",
+        "185 J",
+        "115 J",
+        "75 J"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Internal-energy change is identical for paths with the same endpoints.",
+        "Set Q₁−W₁=Q₂−W₂.",
+        "115 J"
+      ],
+      "distractors": {
+        "1": "This ignores the first route’s work.",
+        "2": "This reverses the correction for the work difference.",
+        "4": "This subtracts second-route work instead of adding it to ΔU."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Alternative paths",
+        "ask": "Find the heat absorbed along the second route.",
+        "plan": "Internal-energy change is identical for paths with the same endpoints.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Internal-energy change is identical for paths with the same endpoints.",
+              "Set Q₁−W₁=Q₂−W₂."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "115 J"
+            ]
+          }
+        ],
+        "mistake": "Subtracting the second-route work from ΔU instead of adding it confuses heat input with stored energy.",
+        "remember": "Internal-energy change is identical for paths with the same endpoints."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.2",
+        "subject": "physics",
+        "question": "A gas absorbs 150 J and does 55 J of work along one route between two states. Along another route it does 20 J of work. The heat absorbed is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Q1",
+            "symbol": "Q1",
+            "value": "150",
+            "unit": "J",
+            "role": "given",
+            "quote": "150 J"
+          },
+          {
+            "id": "W1",
+            "symbol": "W1",
+            "value": "55",
+            "unit": "J",
+            "role": "given",
+            "quote": "55 J"
+          },
+          {
+            "id": "W2",
+            "symbol": "W2",
+            "value": "20",
+            "unit": "J",
+            "role": "given",
+            "quote": "20 J"
+          },
+          {
+            "id": "Q2",
+            "symbol": "Q2",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "heat absorbed"
+          }
+        ],
+        "steps": [
+          {
+            "find": "Q2",
+            "equation": "Q1-W1=Q2-W2"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "Q2",
+        "options": [
+          {
+            "label": "a",
+            "value": "130",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "185",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "115",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "75",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "B1.3",
+      "question": "A system absorbs heat at 720 W and performs work at 180 W. How much does its internal energy increase in 5 s?",
+      "options": [
+        "4500 J",
+        "3600 J",
+        "900 J",
+        "2700 J"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "The rate of energy storage equals heat input power minus work output power.",
+        "Multiply the net input power by the elapsed time.",
+        "2700 J"
+      ],
+      "distractors": {
+        "1": "This adds the output power to the input power.",
+        "2": "This ignores the energy carried away as work.",
+        "3": "This counts only the work output."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Power and useful work",
+        "ask": "Find the internal-energy increase during the stated interval.",
+        "plan": "The rate of energy storage equals heat input power minus work output power.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "The rate of energy storage equals heat input power minus work output power.",
+              "Multiply the net input power by the elapsed time."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "2700 J"
+            ]
+          }
+        ],
+        "mistake": "Adding output power to input power violates the system energy balance.",
+        "remember": "The rate of energy storage equals heat input power minus work output power."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B1.3",
+        "subject": "physics",
+        "question": "A system absorbs heat at 720 W and performs work at 180 W. How much does its internal energy increase in 5 s?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "H",
+            "symbol": "H",
+            "value": "720",
+            "unit": "W",
+            "role": "given",
+            "quote": "720 W"
+          },
+          {
+            "id": "P",
+            "symbol": "P",
+            "value": "180",
+            "unit": "W",
+            "role": "given",
+            "quote": "180 W"
+          },
+          {
+            "id": "t",
+            "symbol": "t",
+            "value": "5",
+            "unit": "s",
+            "role": "given",
+            "quote": "5 s"
+          },
+          {
+            "id": "dU",
+            "symbol": "dU",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "internal energy increase"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dU",
+            "equation": "dU=(H-P)*t"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dU",
+        "options": [
+          {
+            "label": "a",
+            "value": "4.5e+03",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "3.6e+03",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "900",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "2.7e+03",
+            "unit": "J"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+ "level": "C3",
+ "set": 1,
+ "model": "C",
+ "items": [
+  {
+   "variant": "C3.1",
+   "set": 1,
+   "tag": "C3.1",
+   "item": {
+    "variant": "C3.1",
+    "question": "A mixture contains 1 mol of ideal monatomic gas and 2 mol of rigid-diatomic gas. Its ratio of heat capacities γ is:",
+    "options": [
+     "1.46",
+     "1.67",
+     "1.4",
+     "1.53"
+    ],
+    "answer": 1,
+    "nature": "numerical",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Add constituent heat capacities before taking their ratio.",
+     "Use Cᵥ,total=(3n_m+5n_d)R/2 and Cₚ,total=Cᵥ,total+(n_m+n_d)R.",
+     "1.46"
+    ],
+    "distractors": {
+     "2": "This treats the entire mixture as monatomic.",
+     "3": "This treats the entire mixture as diatomic.",
+     "4": "This is an arithmetic average of constituent γ values rather than a ratio of total capacities."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Gas mixture",
+     "ask": "Find γ for the gas mixture.",
+     "plan": "Add constituent heat capacities before taking their ratio.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Add constituent heat capacities before taking their ratio.",
+        "Use Cᵥ,total=(3n_m+5n_d)R/2 and Cₚ,total=Cᵥ,total+(n_m+n_d)R."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "1.46"
+       ]
+      }
+     ],
+     "mistake": "Averaging constituent γ values does not give mixture γ; add the capacities first.",
+     "remember": "Add constituent heat capacities before taking their ratio."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "C3.1",
+     "subject": "physics",
+     "question": "A mixture contains 1 mol of ideal monatomic gas and 2 mol of rigid-diatomic gas. Its ratio of heat capacities γ is:",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "nm",
+       "symbol": "nm",
+       "value": "1",
+       "unit": "mol",
+       "role": "given",
+       "quote": "1 mol"
+      },
+      {
+       "id": "nd",
+       "symbol": "nd",
+       "value": "2",
+       "unit": "mol",
+       "role": "given",
+       "quote": "2 mol"
+      },
+      {
+       "id": "gam",
+       "symbol": "gam",
+       "unit": "",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "ratio of heat capacities γ"
+      }
+     ],
+     "steps": [
+      {
+       "find": "gam",
+       "equation": "gam=((5/2)*nm+(7/2)*nd)/((3/2)*nm+(5/2)*nd)"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "gam",
+     "options": [
+      {
+       "label": "a",
+       "value": "1.46",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "1.67",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "1.4",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "1.53",
+       "unit": ""
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "gam": {
+      "value": 1.4615384615384615,
+      "unit": "",
+      "tex": "1.46",
+      "part": null,
+      "symbol": "gam"
+     }
+    },
+    "chosen": "a",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "C3.2",
+   "set": 1,
+   "tag": "C3.2",
+   "item": {
+    "variant": "C3.2",
+    "question": "In a rigid vessel, x mol of initially rigid-diatomic ideal gas dissociates into atoms at fixed temperature T. Neglecting bond energy, the heat absorbed due to changed active modes is:",
+    "options": [
+     "5xRT/2",
+     "xRT/2",
+     "xRT",
+     "3xRT"
+    ],
+    "answer": 2,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "At fixed vessel volume, heat absorbed equals the thermal internal-energy increase.",
+     "For each dissociated mole, the final thermal energy is 2×3RT/2 instead of 5RT/2.",
+     "xRT/2"
+    ],
+    "distractors": {
+     "1": "This counts the initial diatomic energy rather than its increase.",
+     "3": "Dissociation creates two moles of atoms per mole of molecules, but the initial energy must also be subtracted.",
+     "4": "This counts only the final atomic thermal energy."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Dissociation energy bookkeeping",
+     "ask": "Find the thermal-mode contribution to heat absorbed.",
+     "plan": "At fixed vessel volume, heat absorbed equals the thermal internal-energy increase.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "At fixed vessel volume, heat absorbed equals the thermal internal-energy increase.",
+        "For each dissociated mole, the final thermal energy is 2×3RT/2 instead of 5RT/2."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "xRT/2"
+       ]
+      }
+     ],
+     "mistake": "Dissociation creates two moles of atoms per mole of molecules, but the initial energy must also be subtracted.",
+     "remember": "At fixed vessel volume, heat absorbed equals the thermal internal-energy increase."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}

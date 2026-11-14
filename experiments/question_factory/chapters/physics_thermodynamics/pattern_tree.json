@@ -1,0 +1,4233 @@
+{
+ "models": [
+  {
+   "code": "A",
+   "name": "Equilibrium and thermodynamic description",
+   "description": "Equilibrium and thermodynamic description",
+   "levels": [
+    {
+     "code": "A1",
+     "name": "Equilibrium and state variables",
+     "description": "Equilibrium and state variables",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "A1.1",
+       "name": "Thermal transitivity",
+       "form": "Three bodies in pairwise equilibrium; infer temperature without inferring equal energies",
+       "nature": "concept",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "1ef11aba-bd08-4c77-9e98-562dd4daac9b",
+        "d9bcb4a3-6fd3-4e47-990b-271c754ae634",
+        "787eb76b-c379-450a-a5bd-7de50130c660"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "T_A=T_B=T_C"
+       ],
+       "common_mistakes": [
+        "Equal temperature does not require equal mass or material.",
+        "Heat capacity also depends on material and amount.",
+        "Density is not fixed by thermal equilibrium."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:1"
+       ]
+      },
+      {
+       "code": "A1.2",
+       "name": "State and path quantities",
+       "form": "Select state variables from heat, work, pressure, volume and internal energy",
+       "nature": "statements",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "36769154-79f0-4f1f-a3c4-419821c36015",
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔU=U_f-U_i"
+       ],
+       "common_mistakes": [
+        "Work describes energy transfer, not a stored property.",
+        "This rejects the state-function character of internal energy.",
+        "Work depends on the process and is not stored."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:7",
+        "aakash:144",
+        "pyq_curated_anchors:3",
+        "pyq_jee_main_pyq:11",
+        "pyq_neet_pyq:2",
+        "pyq_neet_pyq:41"
+       ]
+      },
+      {
+       "code": "A1.3",
+       "name": "Extensive and intensive quantities",
+       "form": "Divide an equilibrium sample; compare density, temperature and total energy",
+       "nature": "concept",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ρ=m/V"
+       ],
+       "common_mistakes": [
+        "Total heat capacity halves with the amount of gas.",
+        "Both internal energy and volume are extensive and halve.",
+        "Mass halves, although pressure stays unchanged."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_main_pyq:3"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "A2",
+     "name": "Equation of state and graph reading",
+     "description": "Equation of state and graph reading",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "A2.1",
+       "name": "Rigid vessel and density",
+       "form": "Use absolute temperature for pressure or density ratio of fixed gas",
+       "nature": "numerical",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+        "9549badc-c579-4dec-a804-718afff7518f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "P/T=constant"
+       ],
+       "common_mistakes": [
+        "Adding the pressure difference directly to temperature mixes units.",
+        "A doubled temperature would double pressure.",
+        "This inverts the pressure ratio."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:71",
+        "aakash:104",
+        "aakash:137",
+        "pyq_jee_main_pyq:40"
+       ]
+      },
+      {
+       "code": "A2.2",
+       "name": "Graph transformations",
+       "form": "Read straight isobars on V-T or isochores on P-T axes and compare slopes",
+       "nature": "graph",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+        "9320da82-455d-43dc-b8d2-deb6e06fc07b",
+        "9549badc-c579-4dec-a804-718afff7518f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "V/T=nR/P"
+       ],
+       "common_mistakes": [
+        "This reverses the inverse pressure-slope relation.",
+        "Equal temperature alone does not make the pressures equal.",
+        "This squares rather than inverts the slope ratio."
+       ],
+       "figure": true,
+       "figure_idea": "Read straight isobars on V-T or isochores on P-T axes and compare slopes",
+       "owner_code": null,
+       "refs": [
+        "aakash:16",
+        "aakash:92",
+        "pyq_jee_main_pyq:48"
+       ]
+      },
+      {
+       "code": "A2.3",
+       "name": "Temperature along a path",
+       "form": "Use PV to find a temperature extremum along a falling linear P-V path",
+       "nature": "graph",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+        "36769154-79f0-4f1f-a3c4-419821c36015"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "T=PV/(nR)"
+       ],
+       "common_mistakes": [
+        "This does not maximize the product PV.",
+        "Pressure falls as volume rises, so the maximum is before this volume.",
+        "This is the volume-axis intercept where the extrapolated pressure vanishes."
+       ],
+       "figure": true,
+       "figure_idea": "Use PV to find a temperature extremum along a falling linear P-V path",
+       "owner_code": null,
+       "refs": [
+        "aakash:29",
+        "aakash:69"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "A3",
+     "name": "Reference extensions: molecular and real-gas models",
+     "description": "Reference extensions: molecular and real-gas models",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "A3.1",
+       "name": "Molecular scaling",
+       "form": "Use kinetic pressure and mean-free-path scaling under specified molecular changes",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "P=Nm<v²>/(3V)",
+        "λ∝1/d²"
+       ],
+       "common_mistakes": [
+        "The mass-speed changes halve the pressure, not the free path.",
+        "Pressure depends on the square of speed.",
+        "Mean free path depends on number density and collision diameter."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:131",
+        "aakash:132",
+        "aakash:133"
+       ]
+      },
+      {
+       "code": "A3.2",
+       "name": "Real-gas internal energy",
+       "form": "Contrast ideal-gas U(T) with attractive intermolecular potential energy at fixed T",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "36769154-79f0-4f1f-a3c4-419821c36015"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "U=U(T,V)"
+       ],
+       "common_mistakes": [
+        "Temperature alone fixes U only for an ideal gas.",
+        "Ideal-gas internal energy depends only on temperature.",
+        "The negative attraction term becomes less negative as V increases."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:4",
+        "aakash:130",
+        "pyq_neet_pyq:40"
+       ]
+      },
+      {
+       "code": "A3.3",
+       "name": "Specified nonideal equation",
+       "form": "Differentiate a supplied nonideal equation of state for response coefficients or critical scaling",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "B=-V dP/dV",
+        "T_c=8a/(27Rb)"
+       ],
+       "common_mistakes": [
+        "This inverts the exponent introduced by differentiation.",
+        "B=P holds for the ideal-gas isotherm PV=constant.",
+        "The minus sign in the definition cancels the negative derivative."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:134",
+        "pyq_jee_main_pyq:52",
+        "pyq_jee_main_pyq:64"
+       ]
+      },
+      {
+       "code": "A3.4",
+       "name": "Heating and phase change",
+       "form": "Identify plateau in constant-power heating and balance latent heat with energy change",
+       "nature": "graph",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q=mL"
+       ],
+       "common_mistakes": [
+        "Temperature remains fixed, so mean thermal kinetic energy does not rise.",
+        "A powered heater still supplies energy during the plateau.",
+        "At constant pressure the added heat raises enthalpy."
+       ],
+       "figure": true,
+       "figure_idea": "Identify plateau in constant-power heating and balance latent heat with energy change",
+       "owner_code": null,
+       "refs": [
+        "aakash:52",
+        "pyq_jee_main_pyq:93"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "B",
+   "name": "First law and mechanical work",
+   "description": "First law and mechanical work",
+   "levels": [
+    {
+     "code": "B1",
+     "name": "Energy balance",
+     "description": "Energy balance",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "B1.1",
+       "name": "Signed first law",
+       "form": "Heat loss and compression work; find final internal energy",
+       "nature": "numerical",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔU=Q-W"
+       ],
+       "common_mistakes": [
+        "This adds the magnitude of both transfers to internal energy.",
+        "This treats compression work as work done by the system.",
+        "This incorrectly treats the released heat as absorbed heat."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:6",
+        "aakash:12",
+        "aakash:102",
+        "pyq_curated_anchors:1",
+        "pyq_jee_main_pyq:6",
+        "pyq_neet_pyq:29",
+        "pyq_neet_pyq:39",
+        "pyq_neet_pyq:45"
+       ]
+      },
+      {
+       "code": "B1.2",
+       "name": "Alternative paths",
+       "form": "Infer heat on a second route using invariant internal-energy change",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+        "36769154-79f0-4f1f-a3c4-419821c36015"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q_1-W_1=Q_2-W_2"
+       ],
+       "common_mistakes": [
+        "This ignores the first route’s work.",
+        "This reverses the correction for the work difference.",
+        "This subtracts second-route work instead of adding it to ΔU."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:13",
+        "aakash:21",
+        "aakash:68",
+        "aakash:86",
+        "aakash:110",
+        "pyq_curated_anchors:8",
+        "pyq_jee_main_pyq:24",
+        "pyq_neet_pyq:13"
+       ]
+      },
+      {
+       "code": "B1.3",
+       "name": "Power and useful work",
+       "form": "Relate rates or heat-to-mechanical conversion including efficiency",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "dU/dt=Qdot-Wdot"
+       ],
+       "common_mistakes": [
+        "This adds the output power to the input power.",
+        "This ignores the energy carried away as work.",
+        "This counts only the work output."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:8",
+        "pyq_jee_main_pyq:10"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "B2",
+     "name": "Work from pressure-volume paths",
+     "description": "Work from pressure-volume paths",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "B2.1",
+       "name": "Linear-path work",
+       "form": "Read endpoints of a linear pressure-volume path and integrate its work",
+       "nature": "graph",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "36769154-79f0-4f1f-a3c4-419821c36015",
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=(P_i+P_f)(V_f-V_i)/2"
+       ],
+       "common_mistakes": [
+        "This uses only the initial pressure.",
+        "This uses only the final pressure.",
+        "This omits division by two when calculating the average endpoint pressure."
+       ],
+       "figure": true,
+       "figure_idea": "Read endpoints of a linear pressure-volume path and integrate its work",
+       "owner_code": null,
+       "refs": [
+        "aakash:33",
+        "pyq_jee_main_pyq:12",
+        "pyq_jee_main_pyq:70",
+        "pyq_neet_pyq:4",
+        "pyq_neet_pyq:43"
+       ]
+      },
+      {
+       "code": "B2.2",
+       "name": "Power-law work",
+       "form": "Integrate specified P=aV^k or infer work from a P-T/V-T power law",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "36769154-79f0-4f1f-a3c4-419821c36015",
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=∫P dV"
+       ],
+       "common_mistakes": [
+        "This uses a rectangle instead of integrating the linear pressure.",
+        "This treats pressure as fixed at its initial value.",
+        "This omits the factor 1/2 in the integral of V."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:37",
+        "pyq_curated_anchors:4",
+        "pyq_jee_main_pyq:21",
+        "pyq_jee_main_pyq:49",
+        "pyq_jee_main_pyq:75"
+       ]
+      },
+      {
+       "code": "B2.3",
+       "name": "Two-route ordering",
+       "form": "Compare work and heat for common endpoints on upper and lower P-V routes",
+       "nature": "graph",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+        "36769154-79f0-4f1f-a3c4-419821c36015"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔU_1=ΔU_2",
+        "Q_1-Q_2=W_1-W_2"
+       ],
+       "common_mistakes": [
+        "The areas under the two pressure curves differ.",
+        "The upper pressure route has larger positive expansion work.",
+        "Equal endpoint ΔU does not imply equal heat when work differs."
+       ],
+       "figure": true,
+       "figure_idea": "Compare work and heat for common endpoints on upper and lower P-V routes",
+       "owner_code": null,
+       "refs": [
+        "aakash:14",
+        "aakash:95",
+        "pyq_neet_pyq:21"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "B3",
+     "name": "Internal energy and compound balances",
+     "description": "Internal energy and compound balances",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "B3.1",
+       "name": "Endpoint internal energy",
+       "form": "Find ideal-gas ΔU from two P,V endpoints independent of route",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "36769154-79f0-4f1f-a3c4-419821c36015",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔU=(P_fV_f-P_iV_i)/(γ-1)"
+       ],
+       "common_mistakes": [
+        "This uses monatomic heat capacity.",
+        "This equates ΔU with Δ(PV).",
+        "This reverses the final-minus-initial sign."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:31",
+        "aakash:55",
+        "aakash:84",
+        "aakash:120",
+        "pyq_curated_anchors:2",
+        "pyq_jee_main_pyq:41",
+        "pyq_jee_main_pyq:77",
+        "pyq_neet_pyq:15",
+        "pyq_neet_pyq:33"
+       ]
+      },
+      {
+       "code": "B3.2",
+       "name": "Phase-change first law",
+       "form": "Subtract atmospheric displacement work from latent heat",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔU=mL-PΔV"
+       ],
+       "common_mistakes": [
+        "This adds expansion work instead of subtracting it from heat.",
+        "Some absorbed heat is transferred as expansion work.",
+        "This gives the work alone, not stored energy."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_main_pyq:1",
+        "pyq_jee_main_pyq:7",
+        "pyq_jee_main_pyq:9",
+        "pyq_neet_pyq:11"
+       ]
+      },
+      {
+       "code": "B3.3",
+       "name": "Isolated equilibration",
+       "form": "Convert bulk kinetic energy or initial thermal imbalance to final gas temperature",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3",
+        "d9bcb4a3-6fd3-4e47-990b-271c754ae634"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΣnC_vΔT=0",
+        "ΔU=K_initial"
+       ],
+       "common_mistakes": [
+        "This reverses which heat capacity belongs to the hotter gas.",
+        "A simple average ignores different molar heat capacities.",
+        "This incorrectly inverts the heat-capacity-weighted temperature."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_advanced_pyq:3",
+        "pyq_jee_main_pyq:18",
+        "pyq_jee_main_pyq:86"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "C",
+   "name": "Heat capacities and microscopic degrees of freedom",
+   "description": "Heat capacities and microscopic degrees of freedom",
+   "levels": [
+    {
+     "code": "C1",
+     "name": "Heat-capacity relations",
+     "description": "Heat-capacity relations",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "C1.1",
+       "name": "Mayer and gamma",
+       "form": "Connect C_p,C_v,γ and mass-specific quantities; identify incorrect relation",
+       "nature": "concept",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "C_p-C_v=R",
+        "γ=C_p/C_v"
+       ],
+       "common_mistakes": [
+        "This follows by substituting cₚ=γcᵥ into the mass-specific Mayer relation.",
+        "Multiplying the valid expression for cᵥ by γ gives this relation.",
+        "Dividing molar Mayer’s relation by molar mass gives this valid mass-specific relation."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:3",
+        "aakash:81",
+        "aakash:90",
+        "aakash:99",
+        "aakash:107"
+       ]
+      },
+      {
+       "code": "C1.2",
+       "name": "Same heat under constraints",
+       "form": "Compare isochoric and isobaric heating or piston displacements",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598",
+        "9549badc-c579-4dec-a804-718afff7518f",
+        "9320da82-455d-43dc-b8d2-deb6e06fc07b"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q_V=nC_vΔT",
+        "Q_P=nC_pΔT"
+       ],
+       "common_mistakes": [
+        "This inverts Cₚ/Cᵥ.",
+        "This confuses γ with Cₚ/R.",
+        "This uses the mean of the two temperature rises instead of the isochoric rise."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:18",
+        "aakash:19",
+        "aakash:57",
+        "aakash:128",
+        "pyq_jee_main_pyq:17",
+        "pyq_neet_pyq:1",
+        "pyq_neet_pyq:44"
+       ]
+      },
+      {
+       "code": "C1.3",
+       "name": "Degrees of freedom",
+       "form": "Relate active molecular modes to γ or energy and work fractions",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "C_v=fR/2",
+        "γ=1+2/f"
+       ],
+       "common_mistakes": [
+        "More active modes increase Cᵥ, reducing both γ and R/Cₚ.",
+        "The added modes increase Cₚ and reduce the work fraction.",
+        "Increasing degrees of freedom lowers γ, not raises it."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:56",
+        "aakash:135",
+        "aakash:136",
+        "pyq_jee_main_pyq:19"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "C2",
+     "name": "Process-dependent heat capacity",
+     "description": "Process-dependent heat capacity",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "C2.1",
+       "name": "Work fraction",
+       "form": "Derive heat capacity from specified ratio W/Q",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "C=C_v/(1-W/Q)"
+       ],
+       "common_mistakes": [
+        "Cₚ applies only when pressure is constant.",
+        "This incorrectly subtracts work from Cᵥ itself.",
+        "The heat capacity exceeds Cᵥ because heat also supplies work."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_main_pyq:20",
+        "pyq_jee_main_pyq:23",
+        "pyq_jee_main_pyq:68"
+       ]
+      },
+      {
+       "code": "C2.2",
+       "name": "Polytropic heat capacity",
+       "form": "Derive C for a specified P-V or P-T power law; include heat signs",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598",
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "C=C_v+R/(1-k)"
+       ],
+       "common_mistakes": [
+        "This subtracts the path-work term instead of adding it.",
+        "This differentiates T proportional to V⁴ as though it were V^(4/3).",
+        "Cₚ is appropriate for constant pressure, not P proportional to V³."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:35",
+        "aakash:36",
+        "aakash:73",
+        "aakash:75",
+        "pyq_curated_anchors:14",
+        "pyq_curated_anchors:17",
+        "pyq_jee_advanced_pyq:1",
+        "pyq_jee_main_pyq:45"
+       ]
+      },
+      {
+       "code": "C2.3",
+       "name": "Limiting processes",
+       "form": "Compare zero, infinite and negative process heat capacities",
+       "nature": "statements",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "C=δQ/(n dT)"
+       ],
+       "common_mistakes": [
+        "Nonzero heat input at zero temperature change has no finite heat capacity.",
+        "The adiabatic heat input vanishes.",
+        "The isothermal statement is false."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:9",
+        "aakash:143",
+        "pyq_jee_main_pyq:46"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "C3",
+     "name": "Mixtures and variable modes",
+     "description": "Mixtures and variable modes",
+     "owner_code": "pyq_model_guide_taxonomy:Model A",
+     "variants": [
+      {
+       "code": "C3.1",
+       "name": "Gas mixture",
+       "form": "Combine constituent heat capacities to obtain mixture γ or C_v",
+       "nature": "numerical",
+       "difficulty": 4,
+       "role": "anchor",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "C_v,mix=Σn_iC_vi/Σn_i"
+       ],
+       "common_mistakes": [
+        "This treats the entire mixture as monatomic.",
+        "This treats the entire mixture as diatomic.",
+        "This is an arithmetic average of constituent γ values rather than a ratio of total capacities."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_curated_anchors:5",
+        "pyq_jee_main_pyq:47"
+       ]
+      },
+      {
+       "code": "C3.2",
+       "name": "Dissociation energy bookkeeping",
+       "form": "Count active modes before and after dissociation with explicitly neglected binding energy",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "96e1e8e1-596e-4c39-b290-40e3e875c598",
+        "36769154-79f0-4f1f-a3c4-419821c36015"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "U=Σn_i f_i RT/2"
+       ],
+       "common_mistakes": [
+        "This counts the initial diatomic energy rather than its increase.",
+        "Dissociation creates two moles of atoms per mole of molecules, but the initial energy must also be subtracted.",
+        "This counts only the final atomic thermal energy."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:51",
+        "aakash:59"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "D",
+   "name": "Canonical processes and their combinations",
+   "description": "Canonical processes and their combinations",
+   "levels": [
+    {
+     "code": "D1",
+     "name": "Isobaric, isochoric and isothermal changes",
+     "description": "Isobaric, isochoric and isothermal changes",
+     "owner_code": "pyq_model_guide_taxonomy:Model B",
+     "variants": [
+      {
+       "code": "D1.1",
+       "name": "Isobaric energy partition",
+       "form": "Infer work, heat or internal-energy fraction from gas type and temperature change",
+       "nature": "numerical",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "9320da82-455d-43dc-b8d2-deb6e06fc07b",
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=nRΔT",
+        "Q=nC_pΔT"
+       ],
+       "common_mistakes": [
+        "This multiplies W by γ instead of Cₚ/R.",
+        "This assumes the expansion is isothermal.",
+        "This gives ΔU=(5/2)W rather than the total heat."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:17",
+        "aakash:53",
+        "aakash:54",
+        "aakash:58",
+        "pyq_curated_anchors:6",
+        "pyq_curated_anchors:7",
+        "pyq_jee_main_pyq:4",
+        "pyq_jee_main_pyq:25",
+        "pyq_jee_main_pyq:29",
+        "pyq_jee_main_pyq:35",
+        "pyq_jee_main_pyq:36",
+        "pyq_jee_main_pyq:54",
+        "pyq_jee_main_pyq:69",
+        "pyq_jee_main_pyq:87",
+        "pyq_neet_pyq:10"
+       ]
+      },
+      {
+       "code": "D1.2",
+       "name": "Isothermal logarithmic work",
+       "form": "Calculate reversible isothermal heat or work with a supplied logarithm",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=nRT ln(V_f/V_i)"
+       ],
+       "common_mistakes": [
+        "This uses P_initial ΔV and ignores the falling pressure.",
+        "This multiplies by the volume ratio rather than its logarithm.",
+        "Isothermal means ΔU=0, not Q=0."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:15",
+        "aakash:20",
+        "aakash:34",
+        "aakash:96",
+        "aakash:145",
+        "pyq_curated_anchors:10",
+        "pyq_jee_main_pyq:14",
+        "pyq_jee_main_pyq:32",
+        "pyq_jee_main_pyq:34",
+        "pyq_jee_main_pyq:42",
+        "pyq_jee_main_pyq:63",
+        "pyq_jee_main_pyq:74",
+        "pyq_neet_pyq:25",
+        "pyq_neet_pyq:34"
+       ]
+      },
+      {
+       "code": "D1.3",
+       "name": "Process matching",
+       "form": "Match four canonical processes to their invariant or first-law property",
+       "nature": "match",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "9549badc-c579-4dec-a804-718afff7518f",
+        "9320da82-455d-43dc-b8d2-deb6e06fc07b"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q=ΔU+W"
+       ],
+       "common_mistakes": [
+        "This interchanges thermal insulation with constant temperature.",
+        "This interchanges fixed volume with fixed pressure.",
+        "These assignments mix mechanical and thermal constraints."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:25",
+        "aakash:27",
+        "aakash:101",
+        "pyq_curated_anchors:9",
+        "pyq_jee_main_pyq:27",
+        "pyq_jee_main_pyq:62",
+        "pyq_jee_main_pyq:81",
+        "pyq_neet_pyq:8",
+        "pyq_neet_pyq:9",
+        "pyq_neet_pyq:12",
+        "pyq_neet_pyq:28"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "D2",
+     "name": "Reversible adiabatic relations",
+     "description": "Reversible adiabatic relations",
+     "owner_code": "pyq_model_guide_taxonomy:Model B",
+     "variants": [
+      {
+       "code": "D2.1",
+       "name": "Temperature-volume scaling",
+       "form": "Use TV^(γ-1) invariance for finite compression or expansion",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "TV^(γ-1)=constant"
+       ],
+       "common_mistakes": [
+        "This predicts heating during an adiabatic expansion.",
+        "This uses exponent 1 instead of γ−1.",
+        "This wrongly treats the adiabatic path as isothermal."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:26",
+        "aakash:61",
+        "aakash:115",
+        "aakash:121",
+        "pyq_curated_anchors:13",
+        "pyq_jee_main_pyq:28",
+        "pyq_jee_main_pyq:80",
+        "pyq_jee_main_pyq:85",
+        "pyq_neet_pyq:37"
+       ]
+      },
+      {
+       "code": "D2.2",
+       "name": "Pressure and temperature exponents",
+       "form": "Infer γ or pressure ratios from adiabatic P-V, P-T or density scalings",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "PV^γ=constant",
+        "P^(1-γ)T^γ=constant"
+       ],
+       "common_mistakes": [
+        "This uses the monatomic value without using the measured exponent.",
+        "The pressure-temperature exponent is γ/(γ−1), not γ.",
+        "This inverts γ and gives a value below unity."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:22",
+        "aakash:39",
+        "aakash:65",
+        "aakash:91",
+        "aakash:97",
+        "aakash:100",
+        "aakash:113",
+        "aakash:116",
+        "aakash:129",
+        "pyq_curated_anchors:11",
+        "pyq_jee_main_pyq:30",
+        "pyq_jee_main_pyq:33",
+        "pyq_jee_main_pyq:43",
+        "pyq_jee_main_pyq:51",
+        "pyq_jee_main_pyq:55",
+        "pyq_jee_main_pyq:59",
+        "pyq_jee_main_pyq:67",
+        "pyq_jee_main_pyq:72",
+        "pyq_jee_main_pyq:78",
+        "pyq_jee_main_pyq:88",
+        "pyq_neet_pyq:19",
+        "pyq_neet_pyq:24",
+        "pyq_neet_pyq:26",
+        "pyq_neet_pyq:36",
+        "pyq_neet_pyq:38"
+       ]
+      },
+      {
+       "code": "D2.3",
+       "name": "Adiabatic work",
+       "form": "Relate work to temperature fall or endpoint PV values",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=nC_v(T_i-T_f)"
+       ],
+       "common_mistakes": [
+        "Work output lowers internal energy in the absence of heat input.",
+        "Cᵥ, not Cₚ, relates ideal-gas internal energy to temperature.",
+        "Adiabatic expansion with positive work is not isothermal."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:98",
+        "aakash:119",
+        "aakash:127",
+        "aakash:142",
+        "pyq_curated_anchors:15",
+        "pyq_jee_advanced_pyq:2",
+        "pyq_jee_main_pyq:15",
+        "pyq_jee_main_pyq:39",
+        "pyq_jee_main_pyq:50",
+        "pyq_jee_main_pyq:56",
+        "pyq_jee_main_pyq:58",
+        "pyq_jee_main_pyq:61",
+        "pyq_jee_main_pyq:79",
+        "pyq_neet_pyq:27",
+        "pyq_neet_pyq:31"
+       ]
+      },
+      {
+       "code": "D2.4",
+       "name": "Slope and elasticity",
+       "form": "Differentiate adiabatic relation; compare slope or bulk modulus with isothermal",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "B_ad=γP",
+        "dP/P=-γdV/V"
+       ],
+       "common_mistakes": [
+        "This divides by γ instead of multiplying.",
+        "Adiabatic compression heats the gas and makes its response stiffer.",
+        "This uses γ−1 instead of γ."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:5",
+        "aakash:24",
+        "aakash:28",
+        "aakash:62",
+        "aakash:63",
+        "aakash:64",
+        "pyq_curated_anchors:12"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "D3",
+     "name": "Comparison and irreversibility",
+     "description": "Comparison and irreversibility",
+     "owner_code": "pyq_model_guide_taxonomy:Model B",
+     "variants": [
+      {
+       "code": "D3.1",
+       "name": "Compression-work ranking",
+       "form": "Rank isobaric, isothermal and reversible adiabatic work from common initial state",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+        "9320da82-455d-43dc-b8d2-deb6e06fc07b"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=∫P dV"
+       ],
+       "common_mistakes": [
+        "The ranking holds for each equal sample because γ>1.",
+        "The adiabatic pressure rises more rapidly as the gas heats.",
+        "The two pressure-volume areas are different."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:23",
+        "aakash:83",
+        "aakash:117",
+        "aakash:138",
+        "pyq_curated_anchors:18",
+        "pyq_jee_main_pyq:60",
+        "pyq_neet_pyq:14",
+        "pyq_neet_pyq:16",
+        "pyq_neet_pyq:35"
+       ]
+      },
+      {
+       "code": "D3.2",
+       "name": "Free expansion",
+       "form": "Apply first law to insulated expansion into vacuum and distinguish reversibility",
+       "nature": "assertion_reason",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q=W=ΔU=0"
+       ],
+       "common_mistakes": [
+        "The stated zero heat and work directly explain the unchanged internal energy and temperature.",
+        "The vacuum gives zero external-pressure work and insulation gives zero heat.",
+        "For an ideal gas, ΔU=0 implies unchanged temperature."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_curated_anchors:16",
+        "pyq_jee_main_pyq:38",
+        "pyq_neet_pyq:7"
+       ]
+      },
+      {
+       "code": "D3.3",
+       "name": "Quasi-static and rapid changes",
+       "form": "Distinguish mechanical equilibrium, friction and rapid insulated change",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "P_gas≈P_ext"
+       ],
+       "common_mistakes": [
+        "Finite pressure imbalance makes the stated rapid expansion irreversible.",
+        "Dissipation prevents reversibility even if the motion is slow.",
+        "This is the defining equilibrium property of a quasi-static path."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:108",
+        "aakash:146",
+        "pyq_jee_advanced_pyq:5",
+        "pyq_jee_main_pyq:83",
+        "pyq_neet_pyq:46"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "D4",
+     "name": "Combined and polytropic paths",
+     "description": "Combined and polytropic paths",
+     "owner_code": "pyq_model_guide_taxonomy:Model B",
+     "variants": [
+      {
+       "code": "D4.1",
+       "name": "Sequential processes",
+       "form": "Combine isothermal and adiabatic stages with different final volumes",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "anchor",
+       "subtopic_ids": [
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "P_1V_1=P_2V_2",
+        "P_2V_2^γ=P_3V_3^γ"
+       ],
+       "common_mistakes": [
+        "This uses the adiabatic pressure factor without the preceding isothermal reduction.",
+        "Compression raises the pressure; the exponent sign is reversed here.",
+        "The final volume matches the initial one, but the final temperature is higher."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:72",
+        "aakash:87",
+        "pyq_jee_main_pyq:84",
+        "pyq_neet_pyq:18",
+        "pyq_neet_pyq:32"
+       ]
+      },
+      {
+       "code": "D4.2",
+       "name": "Polytropic energy direction",
+       "form": "Infer temperature and heat signs for a supplied PV^k law",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "T∝V^(1-k)"
+       ],
+       "common_mistakes": [
+        "The path exponent differs from the isothermal value 1.",
+        "Work exceeds the loss of internal energy on this path.",
+        "PV is proportional to V^(−0.2), so temperature falls."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:67",
+        "aakash:74",
+        "pyq_neet_pyq:5"
+       ]
+      },
+      {
+       "code": "D4.3",
+       "name": "Constrained piston",
+       "form": "Find work or heat for spring-loaded piston using mechanical equilibrium and first law",
+       "nature": "concept",
+       "difficulty": 5,
+       "role": "challenge",
+       "subtopic_ids": [
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "P=P_atm+F_spring/A",
+        "Q=ΔU+∫P dV"
+       ],
+       "common_mistakes": [
+        "This misses the doubled final volume in the spring contribution to final PV.",
+        "This counts only ΔU and omits work.",
+        "This counts only work, omitting the internal-energy rise."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_main_pyq:2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "E",
+   "name": "Cycles and thermodynamic diagrams",
+   "description": "Cycles and thermodynamic diagrams",
+   "levels": [
+    {
+     "code": "E1",
+     "name": "Cycle work and conservation",
+     "description": "Cycle work and conservation",
+     "owner_code": "pyq_model_guide_taxonomy:Model C",
+     "variants": [
+      {
+       "code": "E1.1",
+       "name": "Signed rectangular or triangular area",
+       "form": "Calculate net work with direction from a polygonal P-V cycle",
+       "nature": "graph",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "1863100e-865b-4891-871a-6e8c24532ea7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=oriented enclosed area"
+       ],
+       "common_mistakes": [
+        "This assigns a negative sign to a clockwise cycle.",
+        "This uses the whole bounding rectangle instead of half.",
+        "This combines the rectangle-area and orientation errors."
+       ],
+       "figure": true,
+       "figure_idea": "Calculate net work with direction from a polygonal P-V cycle",
+       "owner_code": null,
+       "refs": [
+        "aakash:10",
+        "aakash:89",
+        "aakash:94",
+        "pyq_curated_anchors:20",
+        "pyq_curated_anchors:24",
+        "pyq_curated_anchors:25",
+        "pyq_jee_advanced_pyq:6",
+        "pyq_jee_main_pyq:5",
+        "pyq_jee_main_pyq:8",
+        "pyq_jee_main_pyq:44",
+        "pyq_neet_pyq:3",
+        "pyq_neet_pyq:20",
+        "pyq_neet_pyq:22",
+        "pyq_neet_pyq:42"
+       ]
+      },
+      {
+       "code": "E1.2",
+       "name": "Curved and crossing loops",
+       "form": "Find signed area of ellipse or cancellation in a figure-eight cycle",
+       "nature": "graph",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "1863100e-865b-4891-871a-6e8c24532ea7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "W=∮P dV"
+       ],
+       "common_mistakes": [
+        "This reverses the clockwise orientation.",
+        "This doubles the elliptical area.",
+        "This inserts an unnecessary factor 1/2 as for a triangle."
+       ],
+       "figure": true,
+       "figure_idea": "Find signed area of ellipse or cancellation in a figure-eight cycle",
+       "owner_code": null,
+       "refs": [
+        "aakash:88",
+        "pyq_curated_anchors:19",
+        "pyq_jee_main_pyq:22",
+        "pyq_jee_main_pyq:26",
+        "pyq_jee_main_pyq:57",
+        "pyq_neet_pyq:17"
+       ]
+      },
+      {
+       "code": "E1.3",
+       "name": "Cycle state-function balance",
+       "form": "Use ΔU_cycle=0 and net heat balance; reject zero-work misconception",
+       "nature": "concept",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "1863100e-865b-4891-871a-6e8c24532ea7",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔU_cycle=0",
+        "Q_net=W_net"
+       ],
+       "common_mistakes": [
+        "Heat rejection is generally needed for a cyclic engine.",
+        "Net heat equals net work and can be nonzero.",
+        "A closed loop can enclose nonzero area."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:2",
+        "aakash:11",
+        "aakash:103",
+        "aakash:140",
+        "aakash:147",
+        "pyq_curated_anchors:21",
+        "pyq_curated_anchors:27",
+        "pyq_jee_advanced_pyq:4",
+        "pyq_jee_main_pyq:13",
+        "pyq_jee_main_pyq:16",
+        "pyq_jee_main_pyq:71",
+        "pyq_neet_pyq:30"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "E2",
+     "name": "Process diagrams",
+     "description": "Process diagrams",
+     "owner_code": "pyq_model_guide_taxonomy:Model C",
+     "variants": [
+      {
+       "code": "E2.1",
+       "name": "Identify P-V curves",
+       "form": "Identify isochoric, isobaric, isothermal and adiabatic curves from a common state",
+       "nature": "graph",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "867b1d77-c0f3-4206-8c7e-143976fce3fc",
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "PV=nRT"
+       ],
+       "common_mistakes": [
+        "A vertical line cannot describe expansion; the horizontal line is isobaric.",
+        "The horizontal path is isobaric and the vertical one is isochoric.",
+        "The adiabatic pressure falls faster than the isothermal pressure."
+       ],
+       "figure": true,
+       "figure_idea": "Identify isochoric, isobaric, isothermal and adiabatic curves from a common state",
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_main_pyq:89",
+        "pyq_neet_pyq:6"
+       ]
+      },
+      {
+       "code": "E2.2",
+       "name": "Transform a cycle",
+       "form": "Map process slopes and state ordering between P-V, P-T and V-T representations",
+       "nature": "graph",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7",
+        "1863100e-865b-4891-871a-6e8c24532ea7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "PV=nRT"
+       ],
+       "common_mistakes": [
+        "The horizontal P–T leg is isobaric heating and increases volume.",
+        "At constant T, rising P compresses the gas; the final radial line is an isochore.",
+        "The first leg heats at constant P and therefore expands the gas."
+       ],
+       "figure": true,
+       "figure_idea": "Map process slopes and state ordering between P-V, P-T and V-T representations",
+       "owner_code": null,
+       "refs": [
+        "aakash:30",
+        "aakash:32",
+        "aakash:70",
+        "aakash:93",
+        "pyq_jee_main_pyq:31",
+        "pyq_jee_main_pyq:76",
+        "pyq_jee_main_pyq:82",
+        "pyq_neet_pyq:23"
+       ]
+      },
+      {
+       "code": "E2.3",
+       "name": "Isotherm ordering",
+       "form": "Compare temperatures from P-V curves or reciprocal-axis straight lines",
+       "nature": "graph",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+        "dc3ce9ba-e406-4995-90c9-b533d419bcc7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "PV=nRT"
+       ],
+       "common_mistakes": [
+        "At equal volume, higher pressure means higher absolute temperature.",
+        "Distinct PV products correspond to distinct temperatures.",
+        "Each ideal-gas isotherm has a fixed temperature."
+       ],
+       "figure": true,
+       "figure_idea": "Compare temperatures from P-V curves or reciprocal-axis straight lines",
+       "owner_code": null,
+       "refs": [
+        "aakash:60",
+        "pyq_jee_main_pyq:65"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "E3",
+     "name": "Cycle efficiency",
+     "description": "Cycle efficiency",
+     "owner_code": "pyq_model_guide_taxonomy:Model C",
+     "variants": [
+      {
+       "code": "E3.1",
+       "name": "Engine heat accounting",
+       "form": "Calculate engine efficiency using total positive heat rather than net heat",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "1863100e-865b-4891-871a-6e8c24532ea7",
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η=W_net/Q_in"
+       ],
+       "common_mistakes": [
+        "This divides work by net heat instead of total heat input.",
+        "This divides work only by the first heat input.",
+        "This gives the rejected fraction rather than the work fraction."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:66",
+        "pyq_curated_anchors:22",
+        "pyq_jee_main_pyq:66"
+       ]
+      },
+      {
+       "code": "E3.2",
+       "name": "Mixed-path engine",
+       "form": "Isothermal compression at the cold temperature, isochoric heating and adiabatic return; infer hot temperature before finding efficiency.",
+       "nature": "concept",
+       "difficulty": 5,
+       "role": "challenge",
+       "subtopic_ids": [
+        "1863100e-865b-4891-871a-6e8c24532ea7",
+        "b44a5a97-be2c-4682-ad51-7099c8b0b051",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η=1-Q_out/Q_in"
+       ],
+       "common_mistakes": [
+        "This uses Cₚ instead of Cᵥ for isochoric heat input.",
+        "This is the rejected-heat fraction, not the efficiency.",
+        "This substitutes the Carnot bound for a cycle whose heat input occurs over changing temperatures."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_curated_anchors:23",
+        "pyq_jee_advanced_pyq:7",
+        "pyq_jee_main_pyq:37",
+        "pyq_jee_main_pyq:73"
+       ]
+      },
+      {
+       "code": "E3.3",
+       "name": "Otto and Carnot geometry",
+       "form": "Derive adiabatic volume-ratio constraints and efficiency for paired-adiabat cycles",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "1863100e-865b-4891-871a-6e8c24532ea7",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f",
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "TV^(γ-1)=constant"
+       ],
+       "common_mistakes": [
+        "The temperature-volume adiabat exponent is γ−1, not γ.",
+        "This is the heat-rejection fraction rather than efficiency.",
+        "This reverses the compression ratio and predicts negative engine efficiency."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:76",
+        "pyq_jee_advanced_pyq:8",
+        "pyq_jee_advanced_pyq:9",
+        "pyq_jee_main_pyq:53"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F",
+   "name": "Second law and reversible engines",
+   "description": "Second law and reversible engines",
+   "levels": [
+    {
+     "code": "F1",
+     "name": "Limits and reversibility",
+     "description": "Limits and reversibility",
+     "owner_code": "pyq_model_guide_taxonomy:Model D",
+     "variants": [
+      {
+       "code": "F1.1",
+       "name": "Second-law restriction",
+       "form": "Identify single-reservoir engine or unpowered cold-to-hot transfer violation",
+       "nature": "concept",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η<1 for finite positive reservoir temperatures"
+       ],
+       "common_mistakes": [
+        "The stated energy input equals work output, so energy conservation alone is satisfied.",
+        "The zeroth law defines thermal equilibrium, not conversion limits.",
+        "The working substance need not even be an ideal gas."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:45",
+        "aakash:139",
+        "pyq_curated_anchors:35",
+        "pyq_curated_anchors:36",
+        "pyq_jee_main_pyq:92"
+       ]
+      },
+      {
+       "code": "F1.2",
+       "name": "Reversible engine comparison",
+       "form": "Compare working substances and irreversible engines at fixed reservoirs",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η_irrev≤η_Carnot"
+       ],
+       "common_mistakes": [
+        "Reducing friction cannot raise efficiency above the Carnot limit.",
+        "Reversible efficiency is independent of the working substance.",
+        "Irreversibility lowers efficiency below the reversible limit."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:44",
+        "aakash:46",
+        "pyq_curated_anchors:30",
+        "pyq_jee_advanced_pyq:14"
+       ]
+      },
+      {
+       "code": "F1.3",
+       "name": "Carnot heat-transfer stages",
+       "form": "Identify reservoirs and heat signs on the four Carnot stages",
+       "nature": "concept",
+       "difficulty": 2,
+       "role": "practice",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q_H/T_H=Q_C/T_C"
+       ],
+       "common_mistakes": [
+        "The isothermal compression rejects heat to the cold reservoir.",
+        "An adiabatic compression raises temperature through work input alone.",
+        "An adiabatic leg has no heat transfer."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:41",
+        "aakash:78",
+        "pyq_curated_anchors:34"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F2",
+     "name": "Carnot energy balance",
+     "description": "Carnot energy balance",
+     "owner_code": "pyq_model_guide_taxonomy:Model D",
+     "variants": [
+      {
+       "code": "F2.1",
+       "name": "Efficiency and heat",
+       "form": "Calculate heat, work or reservoir temperature using absolute temperatures",
+       "nature": "numerical",
+       "difficulty": 2,
+       "role": "anchor",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η=1-T_C/T_H"
+       ],
+       "common_mistakes": [
+        "This multiplies the rejected heat, rather than input heat, by efficiency.",
+        "This equates heat rejected with work output.",
+        "This gives the heat absorbed rather than work."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:42",
+        "aakash:43",
+        "aakash:80",
+        "aakash:109",
+        "aakash:112",
+        "aakash:118",
+        "aakash:126",
+        "pyq_curated_anchors:28",
+        "pyq_curated_anchors:33",
+        "pyq_jee_advanced_pyq:12",
+        "pyq_jee_main_pyq:94",
+        "pyq_jee_main_pyq:95",
+        "pyq_jee_main_pyq:97",
+        "pyq_jee_main_pyq:102",
+        "pyq_jee_main_pyq:103",
+        "pyq_jee_main_pyq:105",
+        "pyq_jee_main_pyq:107"
+       ]
+      },
+      {
+       "code": "F2.2",
+       "name": "Feasibility bound",
+       "form": "Test claimed efficiency or minimum hot-reservoir temperature",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487",
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η≤1-T_C/T_H"
+       ],
+       "common_mistakes": [
+        "Being below unity is necessary but does not ensure the Carnot bound.",
+        "Changing working substance cannot raise the reversible bound.",
+        "Slowness alone cannot exceed the maximum reversible efficiency."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:124",
+        "pyq_jee_main_pyq:96"
+       ]
+      },
+      {
+       "code": "F2.3",
+       "name": "Engine-driven cooler",
+       "form": "Couple a Carnot engine to a refrigerator and eliminate exchanged work",
+       "nature": "numerical",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487",
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q_cool/Q_H=η_engine β"
+       ],
+       "common_mistakes": [
+        "This confuses engine heat rejection with refrigerator heat extraction.",
+        "This omits the engine efficiency when coupling the devices.",
+        "This inverts the engine efficiency."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_advanced_pyq:15"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F3",
+     "name": "Changing reservoirs",
+     "description": "Changing reservoirs",
+     "owner_code": "pyq_model_guide_taxonomy:Model D",
+     "variants": [
+      {
+       "code": "F3.1",
+       "name": "Source change",
+       "form": "Infer source rise for a specified increase in engine efficiency",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "η=1-T_C/T_H"
+       ],
+       "common_mistakes": [
+        "This uses the sink temperature times an incorrect fractional change.",
+        "This doubles the required temperature rise.",
+        "This applies the efficiency difference to the old source temperature without accounting for the reciprocal dependence."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:50",
+        "aakash:106",
+        "aakash:114",
+        "pyq_curated_anchors:29"
+       ]
+      },
+      {
+       "code": "F3.2",
+       "name": "Sink change",
+       "form": "Infer unknown source from efficiency change after lowering the sink",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Δη=ΔT_C/T_H"
+       ],
+       "common_mistakes": [
+        "This divides by the initial efficiency instead of its change.",
+        "This divides by the final efficiency instead of its change.",
+        "This gives the initial sink temperature."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:105",
+        "aakash:123",
+        "aakash:125",
+        "pyq_jee_advanced_pyq:10",
+        "pyq_jee_advanced_pyq:11",
+        "pyq_jee_main_pyq:98",
+        "pyq_jee_main_pyq:101"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "F4",
+     "name": "Engines in series",
+     "description": "Engines in series",
+     "owner_code": "pyq_model_guide_taxonomy:Model D",
+     "variants": [
+      {
+       "code": "F4.1",
+       "name": "Equal efficiencies",
+       "form": "Infer geometric progression of reservoir temperatures",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "anchor",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "T_mid²=T_HT_C"
+       ],
+       "common_mistakes": [
+        "Equal efficiencies give equal temperature ratios, not equal differences.",
+        "Equal reciprocal-temperature differences do not follow from Carnot efficiency.",
+        "The equality condition is on adjacent ratios, not squared differences."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:122",
+        "pyq_curated_anchors:32",
+        "pyq_jee_advanced_pyq:13"
+       ]
+      },
+      {
+       "code": "F4.2",
+       "name": "Equal work and combined engine",
+       "form": "Use cascading heat to infer intermediate temperature or combined efficiency",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "d2a5804a-5070-4a32-8e25-971cc53aa487",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "T_mid=(T_H+T_C)/2 for equal work"
+       ],
+       "common_mistakes": [
+        "This subtracts rather than adds reservoir temperatures.",
+        "The geometric mean gives equal efficiencies, not equal work.",
+        "The harmonic mean does not balance the cascading heat and equal work."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_curated_anchors:31",
+        "pyq_jee_main_pyq:91",
+        "pyq_jee_main_pyq:106"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "G",
+   "name": "Refrigeration and entropy extensions",
+   "description": "Refrigeration and entropy extensions",
+   "levels": [
+    {
+     "code": "G1",
+     "name": "Refrigerators and heat pumps",
+     "description": "Refrigerators and heat pumps",
+     "owner_code": "pyq_model_guide_taxonomy:Model E",
+     "variants": [
+      {
+       "code": "G1.1",
+       "name": "Refrigerator work and COP",
+       "form": "Calculate input work or heat removed from supplied or ideal COP",
+       "nature": "numerical",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "β=Q_C/W=T_C/(T_H-T_C)"
+       ],
+       "common_mistakes": [
+        "This gives the heat rejected to the surroundings.",
+        "This multiplies by refrigerator COP instead of dividing.",
+        "This divides cold heat by heat-pump COP rather than refrigerator COP."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:82",
+        "pyq_curated_anchors:37",
+        "pyq_curated_anchors:40",
+        "pyq_curated_anchors:45",
+        "pyq_jee_advanced_pyq:25"
+       ]
+      },
+      {
+       "code": "G1.2",
+       "name": "Heat-pump and engine relation",
+       "form": "Distinguish Q_H/W, Q_C/W and efficiency for shared reservoirs",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "α=β+1=1/η"
+       ],
+       "common_mistakes": [
+        "This is the refrigerator’s cooling coefficient Q_C/W.",
+        "This is the reciprocal of refrigerator COP.",
+        "This is the engine’s heat-rejection fraction."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:40",
+        "aakash:48",
+        "aakash:79",
+        "aakash:85",
+        "pyq_curated_anchors:38",
+        "pyq_jee_advanced_pyq:21",
+        "pyq_jee_advanced_pyq:22",
+        "pyq_jee_advanced_pyq:24",
+        "pyq_jee_main_pyq:104"
+       ]
+      },
+      {
+       "code": "G1.3",
+       "name": "COP misconceptions",
+       "form": "Assess COP bounds, reservoir changes and open-door room heating",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+        "1e3021bc-97c2-4251-b733-c6677c6a78e3"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "Q_H=Q_C+W"
+       ],
+       "common_mistakes": [
+        "The expelled heat exceeds the heat extracted from the room.",
+        "The walls prevent heat transfer, but electrical energy still enters.",
+        "COP compares cooling with work and does not remove the energy input."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:47",
+        "aakash:49",
+        "aakash:141",
+        "pyq_curated_anchors:39",
+        "pyq_jee_advanced_pyq:23"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "G2",
+     "name": "Reversible entropy bookkeeping",
+     "description": "Reversible entropy bookkeeping",
+     "owner_code": "pyq_model_guide_taxonomy:Model E",
+     "variants": [
+      {
+       "code": "G2.1",
+       "name": "Isothermal entropy",
+       "form": "Use supplied entropy definition for expansion or phase change and its sign",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "anchor",
+       "subtopic_ids": [
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔS=Q_rev/T"
+       ],
+       "common_mistakes": [
+        "Constant temperature does not imply constant entropy during phase change.",
+        "The substance releases heat, so its entropy change is negative.",
+        "Entropy has energy-per-temperature units, so divide by T."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:38",
+        "aakash:77",
+        "pyq_curated_anchors:41",
+        "pyq_curated_anchors:43",
+        "pyq_jee_advanced_pyq:19"
+       ]
+      },
+      {
+       "code": "G2.2",
+       "name": "Heat capacity and entropy",
+       "form": "Use logarithmic temperature dependence or additivity and dimensions of entropy",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+        "96e1e8e1-596e-4c39-b290-40e3e875c598"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔS=C ln(T_f/T_i)"
+       ],
+       "common_mistakes": [
+        "This multiplies the logarithmic result by an extra temperature ratio.",
+        "Heating increases the body’s entropy, not decreases it.",
+        "This divides the total heat by the initial temperature instead of integrating."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_main_pyq:90",
+        "pyq_jee_main_pyq:99",
+        "pyq_jee_main_pyq:100"
+       ]
+      },
+      {
+       "code": "G2.3",
+       "name": "Reversible cycles and T-S graph",
+       "form": "Interpret zero cyclic entropy integral and rectangle of a Carnot T-S cycle",
+       "nature": "graph",
+       "difficulty": 4,
+       "role": "challenge",
+       "subtopic_ids": [
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+        "d2a5804a-5070-4a32-8e25-971cc53aa487"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "∮δQ_rev/T=0"
+       ],
+       "common_mistakes": [
+        "The horizontal legs change entropy at fixed nonzero temperature and exchange heat.",
+        "AB has nonzero entropy change and therefore nonzero heat transfer.",
+        "CD has nonzero entropy change and therefore nonzero heat transfer."
+       ],
+       "figure": true,
+       "figure_idea": "Interpret zero cyclic entropy integral and rectangle of a Carnot T-S cycle",
+       "owner_code": null,
+       "refs": [
+        "pyq_curated_anchors:26",
+        "pyq_curated_anchors:42",
+        "pyq_jee_advanced_pyq:16"
+       ]
+      }
+     ]
+    },
+    {
+     "code": "G3",
+     "name": "Entropy generation",
+     "description": "Entropy generation",
+     "owner_code": "pyq_model_guide_taxonomy:Model E",
+     "variants": [
+      {
+       "code": "G3.1",
+       "name": "Free-expansion entropy",
+       "form": "Contrast zero actual heat with positive ideal-gas entropy change",
+       "nature": "concept",
+       "difficulty": 4,
+       "role": "anchor",
+       "subtopic_ids": [
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d",
+        "16388da4-efc7-41c8-8a08-d80dd97f0f7f"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔS=nR ln(V_f/V_i)"
+       ],
+       "common_mistakes": [
+        "Zero actual heat does not make an irreversible expansion isentropic.",
+        "Increasing accessible volume increases entropy.",
+        "The volume ratio belongs inside a logarithm."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "aakash:111",
+        "pyq_curated_anchors:44",
+        "pyq_jee_advanced_pyq:20"
+       ]
+      },
+      {
+       "code": "G3.2",
+       "name": "Thermal-contact entropy",
+       "form": "Combine energy conservation with logarithmic entropy changes of isolated bodies",
+       "nature": "concept",
+       "difficulty": 5,
+       "role": "challenge",
+       "subtopic_ids": [
+        "d9bcb4a3-6fd3-4e47-990b-271c754ae634",
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "ΔS_total=C ln(T_f²/(T_1T_2))"
+       ],
+       "common_mistakes": [
+        "Spontaneous thermal equilibration produces positive total entropy.",
+        "This uses a geometric-mean final temperature instead of the energy-conserving arithmetic mean.",
+        "No external heat does not mean zero entropy production."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_advanced_pyq:18"
+       ]
+      },
+      {
+       "code": "G3.3",
+       "name": "Clausius inequality",
+       "form": "Use supplied cyclic entropy inequality to distinguish irreversible and reversible cases",
+       "nature": "concept",
+       "difficulty": 3,
+       "role": "practice",
+       "subtopic_ids": [
+        "d390d1d6-7d7d-4af2-8ab8-e7d5017a4ca7",
+        "883f3ff9-b02e-4e1a-9b47-eddbd17f0b5d"
+       ],
+       "chunk_ids": [],
+       "formulas": [
+        "∮δQ/T_res≤0"
+       ],
+       "common_mistakes": [
+        "A positive cyclic integral violates the supplied inequality.",
+        "Positive I is excluded, not an allowed irreversible case.",
+        "Equality corresponds to zero entropy production, hence reversibility."
+       ],
+       "figure": false,
+       "figure_idea": null,
+       "owner_code": null,
+       "refs": [
+        "pyq_jee_advanced_pyq:17"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reference_map": [
+  {
+   "ref": "aakash:1",
+   "variant": "A1.1",
+   "note": "Identifiable skill: Thermal transitivity."
+  },
+  {
+   "ref": "aakash:2",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "aakash:3",
+   "variant": "C1.1",
+   "note": "Identifiable skill: Mayer and gamma."
+  },
+  {
+   "ref": "aakash:4",
+   "variant": "A3.2",
+   "note": "Identifiable skill: Real-gas internal energy."
+  },
+  {
+   "ref": "aakash:5",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "aakash:6",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "aakash:7",
+   "variant": "A1.2",
+   "note": "Identifiable skill: State and path quantities."
+  },
+  {
+   "ref": "aakash:8",
+   "variant": "B1.3",
+   "note": "Identifiable skill: Power and useful work."
+  },
+  {
+   "ref": "aakash:9",
+   "variant": "C2.3",
+   "note": "Identifiable skill: Limiting processes."
+  },
+  {
+   "ref": "aakash:10",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "aakash:11",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "aakash:12",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "aakash:13",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "aakash:14",
+   "variant": "B2.3",
+   "note": "Identifiable skill: Two-route ordering."
+  },
+  {
+   "ref": "aakash:15",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "aakash:16",
+   "variant": "A2.2",
+   "note": "Identifiable skill: Graph transformations."
+  },
+  {
+   "ref": "aakash:17",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "aakash:18",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "aakash:19",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "aakash:20",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "aakash:21",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "aakash:22",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:23",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "aakash:24",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "aakash:25",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "aakash:26",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "aakash:27",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "aakash:28",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "aakash:29",
+   "variant": "A2.3",
+   "note": "Identifiable skill: Temperature along a path."
+  },
+  {
+   "ref": "aakash:30",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "aakash:31",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "aakash:32",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "aakash:33",
+   "variant": "B2.1",
+   "note": "Identifiable skill: Linear-path work."
+  },
+  {
+   "ref": "aakash:34",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "aakash:35",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "aakash:36",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "aakash:37",
+   "variant": "B2.2",
+   "note": "Identifiable skill: Power-law work."
+  },
+  {
+   "ref": "aakash:38",
+   "variant": "G2.1",
+   "note": "Identifiable skill: Isothermal entropy."
+  },
+  {
+   "ref": "aakash:39",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:40",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "aakash:41",
+   "variant": "F1.3",
+   "note": "Identifiable skill: Carnot heat-transfer stages."
+  },
+  {
+   "ref": "aakash:42",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:43",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:44",
+   "variant": "F1.2",
+   "note": "Identifiable skill: Reversible engine comparison."
+  },
+  {
+   "ref": "aakash:45",
+   "variant": "F1.1",
+   "note": "Identifiable skill: Second-law restriction."
+  },
+  {
+   "ref": "aakash:46",
+   "variant": "F1.2",
+   "note": "Identifiable skill: Reversible engine comparison."
+  },
+  {
+   "ref": "aakash:47",
+   "variant": "G1.3",
+   "note": "Identifiable skill: COP misconceptions."
+  },
+  {
+   "ref": "aakash:48",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "aakash:49",
+   "variant": "G1.3",
+   "note": "Identifiable skill: COP misconceptions."
+  },
+  {
+   "ref": "aakash:50",
+   "variant": "F3.1",
+   "note": "Identifiable skill: Source change."
+  },
+  {
+   "ref": "aakash:51",
+   "variant": "C3.2",
+   "note": "Identifiable skill: Dissociation energy bookkeeping."
+  },
+  {
+   "ref": "aakash:52",
+   "variant": "A3.4",
+   "note": "Identifiable skill: Heating and phase change."
+  },
+  {
+   "ref": "aakash:53",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "aakash:54",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "aakash:55",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "aakash:56",
+   "variant": "C1.3",
+   "note": "Identifiable skill: Degrees of freedom."
+  },
+  {
+   "ref": "aakash:57",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "aakash:58",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "aakash:59",
+   "variant": "C3.2",
+   "note": "Identifiable skill: Dissociation energy bookkeeping."
+  },
+  {
+   "ref": "aakash:60",
+   "variant": "E2.3",
+   "note": "Identifiable skill: Isotherm ordering."
+  },
+  {
+   "ref": "aakash:61",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "aakash:62",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "aakash:63",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "aakash:64",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "aakash:65",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:66",
+   "variant": "E3.1",
+   "note": "Identifiable skill: Engine heat accounting."
+  },
+  {
+   "ref": "aakash:67",
+   "variant": "D4.2",
+   "note": "Identifiable skill: Polytropic energy direction."
+  },
+  {
+   "ref": "aakash:68",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "aakash:69",
+   "variant": "A2.3",
+   "note": "Identifiable skill: Temperature along a path."
+  },
+  {
+   "ref": "aakash:70",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "aakash:71",
+   "variant": "A2.1",
+   "note": "Identifiable skill: Rigid vessel and density."
+  },
+  {
+   "ref": "aakash:72",
+   "variant": "D4.1",
+   "note": "Identifiable skill: Sequential processes."
+  },
+  {
+   "ref": "aakash:73",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "aakash:74",
+   "variant": "D4.2",
+   "note": "Identifiable skill: Polytropic energy direction."
+  },
+  {
+   "ref": "aakash:75",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "aakash:76",
+   "variant": "E3.3",
+   "note": "Identifiable skill: Otto and Carnot geometry."
+  },
+  {
+   "ref": "aakash:77",
+   "variant": "G2.1",
+   "note": "Identifiable skill: Isothermal entropy."
+  },
+  {
+   "ref": "aakash:78",
+   "variant": "F1.3",
+   "note": "Identifiable skill: Carnot heat-transfer stages."
+  },
+  {
+   "ref": "aakash:79",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "aakash:80",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:81",
+   "variant": "C1.1",
+   "note": "Identifiable skill: Mayer and gamma."
+  },
+  {
+   "ref": "aakash:82",
+   "variant": "G1.1",
+   "note": "Identifiable skill: Refrigerator work and COP."
+  },
+  {
+   "ref": "aakash:83",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "aakash:84",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "aakash:85",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "aakash:86",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "aakash:87",
+   "variant": "D4.1",
+   "note": "Identifiable skill: Sequential processes."
+  },
+  {
+   "ref": "aakash:88",
+   "variant": "E1.2",
+   "note": "Identifiable skill: Curved and crossing loops."
+  },
+  {
+   "ref": "aakash:89",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "aakash:90",
+   "variant": "C1.1",
+   "note": "Identifiable skill: Mayer and gamma."
+  },
+  {
+   "ref": "aakash:91",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:92",
+   "variant": "A2.2",
+   "note": "Identifiable skill: Graph transformations."
+  },
+  {
+   "ref": "aakash:93",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "aakash:94",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "aakash:95",
+   "variant": "B2.3",
+   "note": "Identifiable skill: Two-route ordering."
+  },
+  {
+   "ref": "aakash:96",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "aakash:97",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:98",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "aakash:99",
+   "variant": "C1.1",
+   "note": "Identifiable skill: Mayer and gamma."
+  },
+  {
+   "ref": "aakash:100",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:101",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "aakash:102",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "aakash:103",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "aakash:104",
+   "variant": "A2.1",
+   "note": "Identifiable skill: Rigid vessel and density."
+  },
+  {
+   "ref": "aakash:105",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "aakash:106",
+   "variant": "F3.1",
+   "note": "Identifiable skill: Source change."
+  },
+  {
+   "ref": "aakash:107",
+   "variant": "C1.1",
+   "note": "Identifiable skill: Mayer and gamma."
+  },
+  {
+   "ref": "aakash:108",
+   "variant": "D3.3",
+   "note": "Identifiable skill: Quasi-static and rapid changes."
+  },
+  {
+   "ref": "aakash:109",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:110",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "aakash:111",
+   "variant": "G3.1",
+   "note": "Identifiable skill: Free-expansion entropy."
+  },
+  {
+   "ref": "aakash:112",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:113",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:114",
+   "variant": "F3.1",
+   "note": "Identifiable skill: Source change."
+  },
+  {
+   "ref": "aakash:115",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "aakash:116",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:117",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "aakash:118",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:119",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "aakash:120",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "aakash:121",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "aakash:122",
+   "variant": "F4.1",
+   "note": "Identifiable skill: Equal efficiencies."
+  },
+  {
+   "ref": "aakash:123",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "aakash:124",
+   "variant": "F2.2",
+   "note": "Identifiable skill: Feasibility bound."
+  },
+  {
+   "ref": "aakash:125",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "aakash:126",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "aakash:127",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "aakash:128",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "aakash:129",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "aakash:130",
+   "variant": "A3.2",
+   "note": "Identifiable skill: Real-gas internal energy."
+  },
+  {
+   "ref": "aakash:131",
+   "variant": "A3.1",
+   "note": "Identifiable skill: Molecular scaling."
+  },
+  {
+   "ref": "aakash:132",
+   "variant": "A3.1",
+   "note": "Identifiable skill: Molecular scaling."
+  },
+  {
+   "ref": "aakash:133",
+   "variant": "A3.1",
+   "note": "Identifiable skill: Molecular scaling."
+  },
+  {
+   "ref": "aakash:134",
+   "variant": "A3.3",
+   "note": "Identifiable skill: Specified nonideal equation."
+  },
+  {
+   "ref": "aakash:135",
+   "variant": "C1.3",
+   "note": "Identifiable skill: Degrees of freedom."
+  },
+  {
+   "ref": "aakash:136",
+   "variant": "C1.3",
+   "note": "Identifiable skill: Degrees of freedom."
+  },
+  {
+   "ref": "aakash:137",
+   "variant": "A2.1",
+   "note": "Identifiable skill: Rigid vessel and density."
+  },
+  {
+   "ref": "aakash:138",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "aakash:139",
+   "variant": "F1.1",
+   "note": "Identifiable skill: Second-law restriction."
+  },
+  {
+   "ref": "aakash:140",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "aakash:141",
+   "variant": "G1.3",
+   "note": "Identifiable skill: COP misconceptions."
+  },
+  {
+   "ref": "aakash:142",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "aakash:143",
+   "variant": "C2.3",
+   "note": "Identifiable skill: Limiting processes."
+  },
+  {
+   "ref": "aakash:144",
+   "variant": "A1.2",
+   "note": "Identifiable skill: State and path quantities."
+  },
+  {
+   "ref": "aakash:145",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "aakash:146",
+   "variant": "D3.3",
+   "note": "Identifiable skill: Quasi-static and rapid changes."
+  },
+  {
+   "ref": "aakash:147",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_curated_anchors:1",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "pyq_curated_anchors:2",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "pyq_curated_anchors:3",
+   "variant": "A1.2",
+   "note": "Identifiable skill: State and path quantities."
+  },
+  {
+   "ref": "pyq_curated_anchors:4",
+   "variant": "B2.2",
+   "note": "Identifiable skill: Power-law work."
+  },
+  {
+   "ref": "pyq_curated_anchors:5",
+   "variant": "C3.1",
+   "note": "Identifiable skill: Gas mixture."
+  },
+  {
+   "ref": "pyq_curated_anchors:6",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_curated_anchors:7",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_curated_anchors:8",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "pyq_curated_anchors:9",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_curated_anchors:10",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_curated_anchors:11",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_curated_anchors:12",
+   "variant": "D2.4",
+   "note": "Identifiable skill: Slope and elasticity."
+  },
+  {
+   "ref": "pyq_curated_anchors:13",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "pyq_curated_anchors:14",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "pyq_curated_anchors:15",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_curated_anchors:16",
+   "variant": "D3.2",
+   "note": "Identifiable skill: Free expansion."
+  },
+  {
+   "ref": "pyq_curated_anchors:17",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "pyq_curated_anchors:18",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "pyq_curated_anchors:19",
+   "variant": "E1.2",
+   "note": "Identifiable skill: Curved and crossing loops."
+  },
+  {
+   "ref": "pyq_curated_anchors:20",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_curated_anchors:21",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_curated_anchors:22",
+   "variant": "E3.1",
+   "note": "Identifiable skill: Engine heat accounting."
+  },
+  {
+   "ref": "pyq_curated_anchors:23",
+   "variant": "E3.2",
+   "note": "Identifiable skill: Mixed-path engine."
+  },
+  {
+   "ref": "pyq_curated_anchors:24",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_curated_anchors:25",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_curated_anchors:26",
+   "variant": "G2.3",
+   "note": "Identifiable skill: Reversible cycles and T-S graph."
+  },
+  {
+   "ref": "pyq_curated_anchors:27",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_curated_anchors:28",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_curated_anchors:29",
+   "variant": "F3.1",
+   "note": "Identifiable skill: Source change."
+  },
+  {
+   "ref": "pyq_curated_anchors:30",
+   "variant": "F1.2",
+   "note": "Identifiable skill: Reversible engine comparison."
+  },
+  {
+   "ref": "pyq_curated_anchors:31",
+   "variant": "F4.2",
+   "note": "Identifiable skill: Equal work and combined engine."
+  },
+  {
+   "ref": "pyq_curated_anchors:32",
+   "variant": "F4.1",
+   "note": "Identifiable skill: Equal efficiencies."
+  },
+  {
+   "ref": "pyq_curated_anchors:33",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_curated_anchors:34",
+   "variant": "F1.3",
+   "note": "Identifiable skill: Carnot heat-transfer stages."
+  },
+  {
+   "ref": "pyq_curated_anchors:35",
+   "variant": "F1.1",
+   "note": "Identifiable skill: Second-law restriction."
+  },
+  {
+   "ref": "pyq_curated_anchors:36",
+   "variant": "F1.1",
+   "note": "Identifiable skill: Second-law restriction."
+  },
+  {
+   "ref": "pyq_curated_anchors:37",
+   "variant": "G1.1",
+   "note": "Identifiable skill: Refrigerator work and COP."
+  },
+  {
+   "ref": "pyq_curated_anchors:38",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "pyq_curated_anchors:39",
+   "variant": "G1.3",
+   "note": "Identifiable skill: COP misconceptions."
+  },
+  {
+   "ref": "pyq_curated_anchors:40",
+   "variant": "G1.1",
+   "note": "Identifiable skill: Refrigerator work and COP."
+  },
+  {
+   "ref": "pyq_curated_anchors:41",
+   "variant": "G2.1",
+   "note": "Identifiable skill: Isothermal entropy."
+  },
+  {
+   "ref": "pyq_curated_anchors:42",
+   "variant": "G2.3",
+   "note": "Identifiable skill: Reversible cycles and T-S graph."
+  },
+  {
+   "ref": "pyq_curated_anchors:43",
+   "variant": "G2.1",
+   "note": "Identifiable skill: Isothermal entropy."
+  },
+  {
+   "ref": "pyq_curated_anchors:44",
+   "variant": "G3.1",
+   "note": "Identifiable skill: Free-expansion entropy."
+  },
+  {
+   "ref": "pyq_curated_anchors:45",
+   "variant": "G1.1",
+   "note": "Identifiable skill: Refrigerator work and COP."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:1",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:2",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:3",
+   "variant": "B3.3",
+   "note": "Identifiable skill: Isolated equilibration."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:4",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:5",
+   "variant": "D3.3",
+   "note": "Identifiable skill: Quasi-static and rapid changes."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:6",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:7",
+   "variant": "E3.2",
+   "note": "Identifiable skill: Mixed-path engine."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:8",
+   "variant": "E3.3",
+   "note": "Identifiable skill: Otto and Carnot geometry."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:9",
+   "variant": "E3.3",
+   "note": "Identifiable skill: Otto and Carnot geometry."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:10",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:11",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:12",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:13",
+   "variant": "F4.1",
+   "note": "Identifiable skill: Equal efficiencies."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:14",
+   "variant": "F1.2",
+   "note": "Identifiable skill: Reversible engine comparison."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:15",
+   "variant": "F2.3",
+   "note": "Identifiable skill: Engine-driven cooler."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:16",
+   "variant": "G2.3",
+   "note": "Identifiable skill: Reversible cycles and T-S graph."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:17",
+   "variant": "G3.3",
+   "note": "Identifiable skill: Clausius inequality."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:18",
+   "variant": "G3.2",
+   "note": "Identifiable skill: Thermal-contact entropy."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:19",
+   "variant": "G2.1",
+   "note": "Identifiable skill: Isothermal entropy."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:20",
+   "variant": "G3.1",
+   "note": "Identifiable skill: Free-expansion entropy."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:21",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:22",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:23",
+   "variant": "G1.3",
+   "note": "Identifiable skill: COP misconceptions."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:24",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "pyq_jee_advanced_pyq:25",
+   "variant": "G1.1",
+   "note": "Identifiable skill: Refrigerator work and COP."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:1",
+   "variant": "B3.2",
+   "note": "Identifiable skill: Phase-change first law."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:2",
+   "variant": "D4.3",
+   "note": "Identifiable skill: Constrained piston. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:3",
+   "variant": "A1.3",
+   "note": "Identifiable skill: Extensive and intensive quantities. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:4",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:5",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:6",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:7",
+   "variant": "B3.2",
+   "note": "Identifiable skill: Phase-change first law."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:8",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:9",
+   "variant": "B3.2",
+   "note": "Identifiable skill: Phase-change first law."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:10",
+   "variant": "B1.3",
+   "note": "Identifiable skill: Power and useful work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:11",
+   "variant": "A1.2",
+   "note": "Identifiable skill: State and path quantities. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:12",
+   "variant": "B2.1",
+   "note": "Identifiable skill: Linear-path work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:13",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:14",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:15",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:16",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:17",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:18",
+   "variant": "B3.3",
+   "note": "Identifiable skill: Isolated equilibration."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:19",
+   "variant": "C1.3",
+   "note": "Identifiable skill: Degrees of freedom."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:20",
+   "variant": "C2.1",
+   "note": "Identifiable skill: Work fraction."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:21",
+   "variant": "B2.2",
+   "note": "Identifiable skill: Power-law work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:22",
+   "variant": "E1.2",
+   "note": "Identifiable skill: Curved and crossing loops."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:23",
+   "variant": "C2.1",
+   "note": "Identifiable skill: Work fraction."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:24",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:25",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:26",
+   "variant": "E1.2",
+   "note": "Identifiable skill: Curved and crossing loops."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:27",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:28",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:29",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:30",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:31",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:32",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:33",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:34",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:35",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:36",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:37",
+   "variant": "E3.2",
+   "note": "Identifiable skill: Mixed-path engine. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:38",
+   "variant": "D3.2",
+   "note": "Identifiable skill: Free expansion. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:39",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:40",
+   "variant": "A2.1",
+   "note": "Identifiable skill: Rigid vessel and density."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:41",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:42",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:43",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:44",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:45",
+   "variant": "C2.2",
+   "note": "Identifiable skill: Polytropic heat capacity."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:46",
+   "variant": "C2.3",
+   "note": "Identifiable skill: Limiting processes."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:47",
+   "variant": "C3.1",
+   "note": "Identifiable skill: Gas mixture."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:48",
+   "variant": "A2.2",
+   "note": "Identifiable skill: Graph transformations."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:49",
+   "variant": "B2.2",
+   "note": "Identifiable skill: Power-law work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:50",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:51",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:52",
+   "variant": "A3.3",
+   "note": "Identifiable skill: Specified nonideal equation."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:53",
+   "variant": "E3.3",
+   "note": "Identifiable skill: Otto and Carnot geometry."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:54",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:55",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:56",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:57",
+   "variant": "E1.2",
+   "note": "Identifiable skill: Curved and crossing loops. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:58",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:59",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:60",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:61",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:62",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:63",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:64",
+   "variant": "A3.3",
+   "note": "Identifiable skill: Specified nonideal equation."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:65",
+   "variant": "E2.3",
+   "note": "Identifiable skill: Isotherm ordering."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:66",
+   "variant": "E3.1",
+   "note": "Identifiable skill: Engine heat accounting."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:67",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:68",
+   "variant": "C2.1",
+   "note": "Identifiable skill: Work fraction."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:69",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:70",
+   "variant": "B2.1",
+   "note": "Identifiable skill: Linear-path work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:71",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:72",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:73",
+   "variant": "E3.2",
+   "note": "Identifiable skill: Mixed-path engine."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:74",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:75",
+   "variant": "B2.2",
+   "note": "Identifiable skill: Power-law work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:76",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:77",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:78",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:79",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:80",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:81",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:82",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:83",
+   "variant": "D3.3",
+   "note": "Identifiable skill: Quasi-static and rapid changes."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:84",
+   "variant": "D4.1",
+   "note": "Identifiable skill: Sequential processes."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:85",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:86",
+   "variant": "B3.3",
+   "note": "Identifiable skill: Isolated equilibration. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:87",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:88",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:89",
+   "variant": "E2.1",
+   "note": "Identifiable skill: Identify P-V curves."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:90",
+   "variant": "G2.2",
+   "note": "Identifiable skill: Heat capacity and entropy."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:91",
+   "variant": "F4.2",
+   "note": "Identifiable skill: Equal work and combined engine."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:92",
+   "variant": "F1.1",
+   "note": "Identifiable skill: Second-law restriction."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:93",
+   "variant": "A3.4",
+   "note": "Identifiable skill: Heating and phase change. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:94",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:95",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:96",
+   "variant": "F2.2",
+   "note": "Identifiable skill: Feasibility bound."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:97",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:98",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:99",
+   "variant": "G2.2",
+   "note": "Identifiable skill: Heat capacity and entropy. OCR incomplete/mixed; placement provisional, using surviving physical terms; no corrupted key trusted."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:100",
+   "variant": "G2.2",
+   "note": "Identifiable skill: Heat capacity and entropy."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:101",
+   "variant": "F3.2",
+   "note": "Identifiable skill: Sink change."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:102",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:103",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:104",
+   "variant": "G1.2",
+   "note": "Identifiable skill: Heat-pump and engine relation."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:105",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:106",
+   "variant": "F4.2",
+   "note": "Identifiable skill: Equal work and combined engine."
+  },
+  {
+   "ref": "pyq_jee_main_pyq:107",
+   "variant": "F2.1",
+   "note": "Identifiable skill: Efficiency and heat."
+  },
+  {
+   "ref": "pyq_neet_pyq:1",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "pyq_neet_pyq:2",
+   "variant": "A1.2",
+   "note": "Identifiable skill: State and path quantities."
+  },
+  {
+   "ref": "pyq_neet_pyq:3",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_neet_pyq:4",
+   "variant": "B2.1",
+   "note": "Identifiable skill: Linear-path work."
+  },
+  {
+   "ref": "pyq_neet_pyq:5",
+   "variant": "D4.2",
+   "note": "Identifiable skill: Polytropic energy direction."
+  },
+  {
+   "ref": "pyq_neet_pyq:6",
+   "variant": "E2.1",
+   "note": "Identifiable skill: Identify P-V curves."
+  },
+  {
+   "ref": "pyq_neet_pyq:7",
+   "variant": "D3.2",
+   "note": "Identifiable skill: Free expansion."
+  },
+  {
+   "ref": "pyq_neet_pyq:8",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_neet_pyq:9",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_neet_pyq:10",
+   "variant": "D1.1",
+   "note": "Identifiable skill: Isobaric energy partition."
+  },
+  {
+   "ref": "pyq_neet_pyq:11",
+   "variant": "B3.2",
+   "note": "Identifiable skill: Phase-change first law."
+  },
+  {
+   "ref": "pyq_neet_pyq:12",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_neet_pyq:13",
+   "variant": "B1.2",
+   "note": "Identifiable skill: Alternative paths."
+  },
+  {
+   "ref": "pyq_neet_pyq:14",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "pyq_neet_pyq:15",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "pyq_neet_pyq:16",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "pyq_neet_pyq:17",
+   "variant": "E1.2",
+   "note": "Identifiable skill: Curved and crossing loops."
+  },
+  {
+   "ref": "pyq_neet_pyq:18",
+   "variant": "D4.1",
+   "note": "Identifiable skill: Sequential processes."
+  },
+  {
+   "ref": "pyq_neet_pyq:19",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_neet_pyq:20",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_neet_pyq:21",
+   "variant": "B2.3",
+   "note": "Identifiable skill: Two-route ordering."
+  },
+  {
+   "ref": "pyq_neet_pyq:22",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_neet_pyq:23",
+   "variant": "E2.2",
+   "note": "Identifiable skill: Transform a cycle."
+  },
+  {
+   "ref": "pyq_neet_pyq:24",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_neet_pyq:25",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_neet_pyq:26",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_neet_pyq:27",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_neet_pyq:28",
+   "variant": "D1.3",
+   "note": "Identifiable skill: Process matching."
+  },
+  {
+   "ref": "pyq_neet_pyq:29",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "pyq_neet_pyq:30",
+   "variant": "E1.3",
+   "note": "Identifiable skill: Cycle state-function balance."
+  },
+  {
+   "ref": "pyq_neet_pyq:31",
+   "variant": "D2.3",
+   "note": "Identifiable skill: Adiabatic work."
+  },
+  {
+   "ref": "pyq_neet_pyq:32",
+   "variant": "D4.1",
+   "note": "Identifiable skill: Sequential processes."
+  },
+  {
+   "ref": "pyq_neet_pyq:33",
+   "variant": "B3.1",
+   "note": "Identifiable skill: Endpoint internal energy."
+  },
+  {
+   "ref": "pyq_neet_pyq:34",
+   "variant": "D1.2",
+   "note": "Identifiable skill: Isothermal logarithmic work."
+  },
+  {
+   "ref": "pyq_neet_pyq:35",
+   "variant": "D3.1",
+   "note": "Identifiable skill: Compression-work ranking."
+  },
+  {
+   "ref": "pyq_neet_pyq:36",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_neet_pyq:37",
+   "variant": "D2.1",
+   "note": "Identifiable skill: Temperature-volume scaling."
+  },
+  {
+   "ref": "pyq_neet_pyq:38",
+   "variant": "D2.2",
+   "note": "Identifiable skill: Pressure and temperature exponents."
+  },
+  {
+   "ref": "pyq_neet_pyq:39",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "pyq_neet_pyq:40",
+   "variant": "A3.2",
+   "note": "Identifiable skill: Real-gas internal energy."
+  },
+  {
+   "ref": "pyq_neet_pyq:41",
+   "variant": "A1.2",
+   "note": "Identifiable skill: State and path quantities."
+  },
+  {
+   "ref": "pyq_neet_pyq:42",
+   "variant": "E1.1",
+   "note": "Identifiable skill: Signed rectangular or triangular area."
+  },
+  {
+   "ref": "pyq_neet_pyq:43",
+   "variant": "B2.1",
+   "note": "Identifiable skill: Linear-path work."
+  },
+  {
+   "ref": "pyq_neet_pyq:44",
+   "variant": "C1.2",
+   "note": "Identifiable skill: Same heat under constraints."
+  },
+  {
+   "ref": "pyq_neet_pyq:45",
+   "variant": "B1.1",
+   "note": "Identifiable skill: Signed first law."
+  },
+  {
+   "ref": "pyq_neet_pyq:46",
+   "variant": "D3.3",
+   "note": "Identifiable skill: Quasi-static and rapid changes."
+  }
+ ],
+ "uncovered_subtopics": [],
+ "owner_taxonomy_note": "Five owner model-guide rows retained across A/B/C (owner A), D (owner B), E (owner C), F (owner D), G (owner E). They are taxonomy, not five extra questions."
+}

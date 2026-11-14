@@ -1,0 +1,280 @@
+{
+  "items": [
+    {
+      "variant": "B3.1",
+      "question": "A rigid-diatomic ideal gas changes from a state with PV=800 J to one with PV=560 J. What is its change in internal energy?",
+      "options": [
+        "-360 J",
+        "-240 J",
+        "600 J",
+        "-600 J"
+      ],
+      "answer": 4,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a rigid-diatomic ideal gas, U=5nRT/2=5PV/2.",
+        "Take the difference of final and initial PV, then multiply by 5/2.",
+        "-600 J"
+      ],
+      "distractors": {
+        "1": "This uses monatomic heat capacity.",
+        "2": "This equates ΔU with Δ(PV).",
+        "3": "This reverses the final-minus-initial sign."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Endpoint internal energy",
+        "ask": "Find the change in internal energy.",
+        "plan": "For a rigid-diatomic ideal gas, U=5nRT/2=5PV/2.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "For a rigid-diatomic ideal gas, U=5nRT/2=5PV/2.",
+              "Take the difference of final and initial PV, then multiply by 5/2."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "-600 J"
+            ]
+          }
+        ],
+        "mistake": "Using monatomic Cᵥ for a rigid-diatomic gas underestimates the internal-energy change.",
+        "remember": "For a rigid-diatomic ideal gas, U=5nRT/2=5PV/2."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.1",
+        "subject": "physics",
+        "question": "A rigid-diatomic ideal gas changes from a state with PV=800 J to one with PV=560 J. What is its change in internal energy?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Ai",
+            "symbol": "Ai",
+            "value": "800",
+            "unit": "J",
+            "role": "given",
+            "quote": "PV=800 J"
+          },
+          {
+            "id": "Af",
+            "symbol": "Af",
+            "value": "560",
+            "unit": "J",
+            "role": "given",
+            "quote": "PV=560 J"
+          },
+          {
+            "id": "dU",
+            "symbol": "dU",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "change in internal energy"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dU",
+            "equation": "dU=5*(Af-Ai)/2"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dU",
+        "options": [
+          {
+            "label": "a",
+            "value": "-360",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "-240",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "600",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "-600",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "B3.2",
+      "question": "During vaporisation at 100 kPa, a liquid absorbs 2.8 kJ and its volume increases by 6 L. What is the increase in internal energy?",
+      "options": [
+        "2.2 kJ",
+        "3.4 kJ",
+        "2.8 kJ",
+        "0.6 kJ"
+      ],
+      "answer": 1,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Latent heat supplies both internal-energy increase and expansion work.",
+        "Use ΔU=Q−PΔV with consistent units.",
+        "2.2 kJ"
+      ],
+      "distractors": {
+        "2": "This adds expansion work instead of subtracting it from heat.",
+        "3": "Some absorbed heat is transferred as expansion work.",
+        "4": "This gives the work alone, not stored energy."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Phase-change first law",
+        "ask": "Find the internal-energy increase during vaporisation.",
+        "plan": "Latent heat supplies both internal-energy increase and expansion work.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Latent heat supplies both internal-energy increase and expansion work.",
+              "Use ΔU=Q−PΔV with consistent units."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "2.2 kJ"
+            ]
+          }
+        ],
+        "mistake": "Adding expansion work to the latent heat double-counts the energy leaving the system.",
+        "remember": "Latent heat supplies both internal-energy increase and expansion work."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "B3.2",
+        "subject": "physics",
+        "question": "During vaporisation at 100 kPa, a liquid absorbs 2.8 kJ and its volume increases by 6 L. What is the increase in internal energy?",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "P",
+            "symbol": "P",
+            "value": "100",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "100 kPa"
+          },
+          {
+            "id": "Q",
+            "symbol": "Q",
+            "value": "2.8",
+            "unit": "kJ",
+            "role": "given",
+            "quote": "2.8 kJ"
+          },
+          {
+            "id": "dV",
+            "symbol": "dV",
+            "value": "6",
+            "unit": "L",
+            "role": "given",
+            "quote": "6 L"
+          },
+          {
+            "id": "dU",
+            "symbol": "dU",
+            "unit": "kJ",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "increase in internal energy"
+          }
+        ],
+        "steps": [
+          {
+            "find": "dU",
+            "equation": "Q=dU+P*dV"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "dU",
+        "options": [
+          {
+            "label": "a",
+            "value": "2.2",
+            "unit": "kJ"
+          },
+          {
+            "label": "b",
+            "value": "3.4",
+            "unit": "kJ"
+          },
+          {
+            "label": "c",
+            "value": "2.8",
+            "unit": "kJ"
+          },
+          {
+            "label": "d",
+            "value": "0.6",
+            "unit": "kJ"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "B3.3",
+      "question": "Equal mole numbers of ideal monatomic and rigid-diatomic gases at 2T₀ and T₀ mix in an insulated rigid vessel. Neglecting interaction energy, their final temperature is:",
+      "options": [
+        "13T₀/8",
+        "11T₀/8",
+        "3T₀/2",
+        "8T₀/11"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 4,
+      "figure": null,
+      "explanation": [
+        "The total internal energy is conserved in the insulated rigid vessel.",
+        "Use (3R/2)(2T₀−T_f)=(5R/2)(T_f−T₀).",
+        "11T₀/8"
+      ],
+      "distractors": {
+        "1": "This reverses which heat capacity belongs to the hotter gas.",
+        "3": "A simple average ignores different molar heat capacities.",
+        "4": "This incorrectly inverts the heat-capacity-weighted temperature."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Isolated equilibration",
+        "ask": "Find the final equilibrium temperature.",
+        "plan": "The total internal energy is conserved in the insulated rigid vessel.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "The total internal energy is conserved in the insulated rigid vessel.",
+              "Use (3R/2)(2T₀−T_f)=(5R/2)(T_f−T₀)."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "11T₀/8"
+            ]
+          }
+        ],
+        "mistake": "A simple average ignores different molar heat capacities.",
+        "remember": "The total internal energy is conserved in the insulated rigid vessel."
+      },
+      "plan": null
+    }
+  ]
+}

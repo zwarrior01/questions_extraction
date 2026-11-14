@@ -1,0 +1,457 @@
+{
+  "items": [
+    {
+      "variant": "E1.1",
+      "question": "A gas traverses A→B→C→A in the plotted P–V cycle. A=(1 L, 2 kPa), B=(1 L, 6 kPa), C=(5 L, 2 kPa). Its net work is:",
+      "options": [
+        "-8 J",
+        "16 J",
+        "-16 J",
+        "8 J"
+      ],
+      "answer": 4,
+      "nature": "graph",
+      "difficulty": 3,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V (L)",
+            "min": 0,
+            "max": 6,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P (kPa)",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "ab",
+              "type": "line",
+              "from": [
+                1,
+                2
+              ],
+              "to": [
+                1,
+                6
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "bc",
+              "type": "line",
+              "from": [
+                1,
+                6
+              ],
+              "to": [
+                5,
+                2
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "ca",
+              "type": "line",
+              "from": [
+                5,
+                2
+              ],
+              "to": [
+                1,
+                2
+              ],
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                2
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                1,
+                6
+              ],
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "type": "point",
+              "at": [
+                5,
+                2
+              ],
+              "label": "C"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "Net work equals signed enclosed P–V area.",
+        "The path is clockwise and encloses a triangle.",
+        "8 J"
+      ],
+      "distractors": {
+        "1": "This assigns a negative sign to a clockwise cycle.",
+        "2": "This uses the whole bounding rectangle instead of half.",
+        "3": "This combines the rectangle-area and orientation errors."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Signed rectangular or triangular area",
+        "ask": "Find the net work done by the gas in the cycle.",
+        "plan": "Net work equals signed enclosed P–V area.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Net work equals signed enclosed P–V area.",
+              "The path is clockwise and encloses a triangle."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "8 J"
+            ]
+          }
+        ],
+        "mistake": "Using the bounding rectangle misses the triangle’s factor of one half.",
+        "remember": "Net work equals signed enclosed P–V area."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E1.1",
+        "subject": "physics",
+        "question": "A gas traverses A→B→C→A in the plotted P–V cycle. A=(1 L, 2 kPa), B=(1 L, 6 kPa), C=(5 L, 2 kPa). Its net work is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Pl",
+            "symbol": "Pl",
+            "value": "2",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "2 kPa"
+          },
+          {
+            "id": "Ph",
+            "symbol": "Ph",
+            "value": "6",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "6 kPa"
+          },
+          {
+            "id": "Vl",
+            "symbol": "Vl",
+            "value": "1",
+            "unit": "L",
+            "role": "given",
+            "quote": "1 L"
+          },
+          {
+            "id": "Vh",
+            "symbol": "Vh",
+            "value": "5",
+            "unit": "L",
+            "role": "given",
+            "quote": "5 L"
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "net work"
+          }
+        ],
+        "steps": [
+          {
+            "find": "W",
+            "equation": "W=(Ph-Pl)*(Vh-Vl)/2"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "W",
+        "options": [
+          {
+            "label": "a",
+            "value": "-8",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "16",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "-16",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "8",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "E1.2",
+      "question": "The elliptical cycle A→B→C→D→A has pressure semiaxis 2 kPa and volume semiaxis 2 L. Find net work by the gas. Take π=3.14.",
+      "options": [
+        "12.6 J",
+        "-12.6 J",
+        "25.1 J",
+        "6.28 J"
+      ],
+      "answer": 1,
+      "nature": "graph",
+      "difficulty": 4,
+      "figure": {
+        "fig": "graph",
+        "params": {
+          "x": {
+            "label": "V (L)",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "y": {
+            "label": "P (kPa)",
+            "min": 0,
+            "max": 7,
+            "ticks": 1
+          },
+          "items": [
+            {
+              "id": "upper",
+              "type": "curve",
+              "fn": "3+2*sqrt(1-((x-3)/2)^2)",
+              "from": 1,
+              "to": 5,
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "lower",
+              "type": "curve",
+              "fn": "3-2*sqrt(1-((x-3)/2)^2)",
+              "from": 1,
+              "to": 5,
+              "label": "",
+              "color": "ink"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "at": [
+                1,
+                3
+              ],
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "type": "point",
+              "at": [
+                3,
+                5
+              ],
+              "label": "B"
+            },
+            {
+              "id": "c",
+              "type": "point",
+              "at": [
+                5,
+                3
+              ],
+              "label": "C"
+            },
+            {
+              "id": "d",
+              "type": "point",
+              "at": [
+                3,
+                1
+              ],
+              "label": "D"
+            }
+          ],
+          "grid": false
+        }
+      },
+      "explanation": [
+        "The work of a clockwise P–V cycle is positive and equals enclosed area.",
+        "For an ellipse use π times its pressure and volume semiaxes.",
+        "12.6 J"
+      ],
+      "distractors": {
+        "2": "This reverses the clockwise orientation.",
+        "3": "This doubles the elliptical area.",
+        "4": "This inserts an unnecessary factor 1/2 as for a triangle."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Curved and crossing loops",
+        "ask": "Find the signed work of the elliptical cycle.",
+        "plan": "The work of a clockwise P–V cycle is positive and equals enclosed area.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "The work of a clockwise P–V cycle is positive and equals enclosed area.",
+              "For an ellipse use π times its pressure and volume semiaxes."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "12.6 J"
+            ]
+          }
+        ],
+        "mistake": "The semiaxes multiply to form the elliptical area; there is no triangle factor of one half.",
+        "remember": "The work of a clockwise P–V cycle is positive and equals enclosed area."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "E1.2",
+        "subject": "physics",
+        "question": "The elliptical cycle A→B→C→D→A has pressure semiaxis 2 kPa and volume semiaxis 2 L. Find net work by the gas. Take π=3.14.",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "dp",
+            "symbol": "dp",
+            "value": "2",
+            "unit": "kPa",
+            "role": "given",
+            "quote": "2 kPa"
+          },
+          {
+            "id": "dv",
+            "symbol": "dv",
+            "value": "2",
+            "unit": "L",
+            "role": "given",
+            "quote": "2 L"
+          },
+          {
+            "id": "pival",
+            "symbol": "pival",
+            "value": "3.14",
+            "unit": "",
+            "role": "given",
+            "quote": "π=3.14"
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "net work"
+          }
+        ],
+        "steps": [
+          {
+            "find": "W",
+            "equation": "W=pival*dp*dv"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "W",
+        "options": [
+          {
+            "label": "a",
+            "value": "12.6",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "-12.6",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "25.1",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "6.28",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "E1.3",
+      "question": "A working gas completes a cycle, absorbing heat Qₕ and rejecting heat Q𝚌, both positive magnitudes. Which quantity must vanish, irrespective of cycle shape?",
+      "options": [
+        "The heat rejected Q𝚌",
+        "The change in internal energy",
+        "The net heat Qₕ−Q𝚌",
+        "The net work by the gas"
+      ],
+      "answer": 2,
+      "nature": "concept",
+      "difficulty": 2,
+      "figure": null,
+      "explanation": [
+        "Internal energy is a state function.",
+        "Returning to the initial state makes its change zero even when heat and work are nonzero.",
+        "The change in internal energy"
+      ],
+      "distractors": {
+        "1": "Heat rejection is generally needed for a cyclic engine.",
+        "3": "Net heat equals net work and can be nonzero.",
+        "4": "A closed loop can enclose nonzero area."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Cycle state-function balance",
+        "ask": "Identify the quantity that vanishes in every complete cycle.",
+        "plan": "Internal energy is a state function.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Internal energy is a state function.",
+              "Returning to the initial state makes its change zero even when heat and work are nonzero."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "The change in internal energy"
+            ]
+          }
+        ],
+        "mistake": "Net heat equals net work and can be nonzero.",
+        "remember": "Internal energy is a state function."
+      },
+      "plan": null
+    }
+  ]
+}

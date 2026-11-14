@@ -1,0 +1,218 @@
+{
+  "items": [
+    {
+      "variant": "G1.1",
+      "question": "A Carnot refrigerator removes 480 J per cycle from a space at 240 K and rejects heat to surroundings at 300 K. Its work input per cycle is:",
+      "options": [
+        "600 J",
+        "1920 J",
+        "120 J",
+        "96 J"
+      ],
+      "answer": 3,
+      "nature": "numerical",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For a Carnot refrigerator β=T_C/(T_H−T_C).",
+        "Its input work is Q_C/β.",
+        "120 J"
+      ],
+      "distractors": {
+        "1": "This gives the heat rejected to the surroundings.",
+        "2": "This multiplies by refrigerator COP instead of dividing.",
+        "4": "This divides cold heat by heat-pump COP rather than refrigerator COP."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Refrigerator work and COP",
+        "ask": "Find the refrigerator work input per cycle.",
+        "plan": "For a Carnot refrigerator β=T_C/(T_H−T_C).",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "For a Carnot refrigerator β=T_C/(T_H−T_C).",
+              "Its input work is Q_C/β."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "120 J"
+            ]
+          }
+        ],
+        "mistake": "Refrigerator COP uses heat extracted from the cold space, not heat delivered to the room.",
+        "remember": "For a Carnot refrigerator β=T_C/(T_H−T_C)."
+      },
+      "plan": {
+        "schema": "wsp-1",
+        "id": "G1.1",
+        "subject": "physics",
+        "question": "A Carnot refrigerator removes 480 J per cycle from a space at 240 K and rejects heat to surroundings at 300 K. Its work input per cycle is:",
+        "unit_mode": "si",
+        "quantities": [
+          {
+            "id": "Qc",
+            "symbol": "Qc",
+            "value": "480",
+            "unit": "J",
+            "role": "given",
+            "quote": "480 J"
+          },
+          {
+            "id": "Tc",
+            "symbol": "Tc",
+            "value": "240",
+            "unit": "K",
+            "role": "given",
+            "quote": "240 K"
+          },
+          {
+            "id": "Th",
+            "symbol": "Th",
+            "value": "300",
+            "unit": "K",
+            "role": "given",
+            "quote": "300 K"
+          },
+          {
+            "id": "W",
+            "symbol": "W",
+            "unit": "J",
+            "role": "find",
+            "allow_negative": true,
+            "quote": "work input"
+          }
+        ],
+        "steps": [
+          {
+            "find": "W",
+            "equation": "Qc/W=Tc/(Th-Tc)"
+          }
+        ],
+        "figure": null,
+        "answer_for_options": "W",
+        "options": [
+          {
+            "label": "a",
+            "value": "600",
+            "unit": "J"
+          },
+          {
+            "label": "b",
+            "value": "1.92e+03",
+            "unit": "J"
+          },
+          {
+            "label": "c",
+            "value": "120",
+            "unit": "J"
+          },
+          {
+            "label": "d",
+            "value": "96",
+            "unit": "J"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "G1.2",
+      "question": "A reversible heat pump and a Carnot engine operate between the same reservoirs. If the engine efficiency is η, the heat pump’s heating coefficient Qₕ/W is:",
+      "options": [
+        "(1−η)/η",
+        "η/(1−η)",
+        "1−η",
+        "1/η"
+      ],
+      "answer": 4,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "For reversed operation, heat-pump input work has the magnitude of engine output work.",
+        "The engine efficiency is W/Q_H, so the heating coefficient is its reciprocal.",
+        "1/η"
+      ],
+      "distractors": {
+        "1": "This is the refrigerator’s cooling coefficient Q_C/W.",
+        "2": "This is the reciprocal of refrigerator COP.",
+        "3": "This is the engine’s heat-rejection fraction."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "Heat-pump and engine relation",
+        "ask": "Find the heat-pump heating coefficient in terms of η.",
+        "plan": "For reversed operation, heat-pump input work has the magnitude of engine output work.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "For reversed operation, heat-pump input work has the magnitude of engine output work.",
+              "The engine efficiency is W/Q_H, so the heating coefficient is its reciprocal."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "1/η"
+            ]
+          }
+        ],
+        "mistake": "Refrigerator COP uses heat extracted from the cold space; heating COP uses heat delivered to the hot space.",
+        "remember": "For reversed operation, heat-pump input work has the magnitude of engine output work."
+      },
+      "plan": null
+    },
+    {
+      "variant": "G1.3",
+      "question": "A refrigerator draws electrical power from outside a thermally insulated room and runs with its door open. The room’s total internal energy, including the refrigerator:",
+      "options": [
+        "Increases because electrical work enters the room",
+        "Decreases because cold air leaves the refrigerator",
+        "Remains fixed because no heat crosses the room walls",
+        "Decreases only when the refrigerator COP exceeds unity"
+      ],
+      "answer": 1,
+      "nature": "concept",
+      "difficulty": 3,
+      "figure": null,
+      "explanation": [
+        "Take the whole room, including the refrigerator, as the system.",
+        "Internal heat transfers cancel; incoming electrical work increases the system’s internal energy.",
+        "Increases because electrical work enters the room"
+      ],
+      "distractors": {
+        "2": "The expelled heat exceeds the heat extracted from the room.",
+        "3": "The walls prevent heat transfer, but electrical energy still enters.",
+        "4": "COP compares cooling with work and does not remove the energy input."
+      },
+      "chunk_ids": [],
+      "solution": {
+        "title": "COP misconceptions",
+        "ask": "Determine the room’s internal-energy change.",
+        "plan": "Take the whole room, including the refrigerator, as the system.",
+        "steps": [
+          {
+            "title": "Physical relation",
+            "lines": [
+              "Take the whole room, including the refrigerator, as the system.",
+              "Internal heat transfers cancel; incoming electrical work increases the system’s internal energy."
+            ]
+          },
+          {
+            "title": "Result",
+            "lines": [
+              "Increases because electrical work enters the room"
+            ]
+          }
+        ],
+        "mistake": "The expelled heat exceeds the heat extracted from the room.",
+        "remember": "Take the whole room, including the refrigerator, as the system."
+      },
+      "plan": null
+    }
+  ]
+}

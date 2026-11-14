@@ -1,0 +1,258 @@
+{
+ "level": "E3",
+ "set": 1,
+ "model": "E",
+ "items": [
+  {
+   "variant": "E3.1",
+   "set": 1,
+   "tag": "E3.1",
+   "item": {
+    "variant": "E3.1",
+    "question": "A cyclic engine absorbs 1.8 kJ during one stage and 1.2 kJ during another. It rejects 2.1 kJ in the remaining stages. Its thermal efficiency is:",
+    "options": [
+     "1",
+     "0.3",
+     "0.5",
+     "0.7"
+    ],
+    "answer": 2,
+    "nature": "numerical",
+    "difficulty": 3,
+    "figure": null,
+    "explanation": [
+     "Thermal efficiency is net work divided by the sum of all positive heat inputs.",
+     "Use cycle conservation W=Q_in−Q_out.",
+     "0.3"
+    ],
+    "distractors": {
+     "1": "This divides work by net heat instead of total heat input.",
+     "3": "This divides work only by the first heat input.",
+     "4": "This gives the rejected fraction rather than the work fraction."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Engine heat accounting",
+     "ask": "Find the thermal efficiency of the engine.",
+     "plan": "Thermal efficiency is net work divided by the sum of all positive heat inputs.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Thermal efficiency is net work divided by the sum of all positive heat inputs.",
+        "Use cycle conservation W=Q_in−Q_out."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "0.3"
+       ]
+      }
+     ],
+     "mistake": "Net heat equals work, but efficiency divides work by gross positive heat input.",
+     "remember": "Thermal efficiency is net work divided by the sum of all positive heat inputs."
+    },
+    "plan": {
+     "schema": "wsp-1",
+     "id": "E3.1",
+     "subject": "physics",
+     "question": "A cyclic engine absorbs 1.8 kJ during one stage and 1.2 kJ during another. It rejects 2.1 kJ in the remaining stages. Its thermal efficiency is:",
+     "unit_mode": "si",
+     "quantities": [
+      {
+       "id": "q1",
+       "symbol": "q1",
+       "value": "1.8",
+       "unit": "kJ",
+       "role": "given",
+       "quote": "1.8 kJ"
+      },
+      {
+       "id": "q2",
+       "symbol": "q2",
+       "value": "1.2",
+       "unit": "kJ",
+       "role": "given",
+       "quote": "1.2 kJ"
+      },
+      {
+       "id": "qc",
+       "symbol": "qc",
+       "value": "2.1",
+       "unit": "kJ",
+       "role": "given",
+       "quote": "2.1 kJ"
+      },
+      {
+       "id": "eta",
+       "symbol": "eta",
+       "unit": "",
+       "role": "find",
+       "allow_negative": true,
+       "quote": "thermal efficiency"
+      }
+     ],
+     "steps": [
+      {
+       "find": "eta",
+       "equation": "eta=(q1+q2-qc)/(q1+q2)"
+      }
+     ],
+     "figure": null,
+     "answer_for_options": "eta",
+     "options": [
+      {
+       "label": "a",
+       "value": "1",
+       "unit": ""
+      },
+      {
+       "label": "b",
+       "value": "0.3",
+       "unit": ""
+      },
+      {
+       "label": "c",
+       "value": "0.5",
+       "unit": ""
+      },
+      {
+       "label": "d",
+       "value": "0.7",
+       "unit": ""
+      }
+     ]
+    }
+   },
+   "problems": [],
+   "solved": {
+    "answers": {
+     "eta": {
+      "value": 0.3,
+      "unit": "",
+      "tex": "0.3",
+      "part": null,
+      "symbol": "eta"
+     }
+    },
+    "chosen": "b",
+    "warnings": []
+   },
+   "round": "codex"
+  },
+  {
+   "variant": "E3.2",
+   "set": 1,
+   "tag": "E3.2",
+   "item": {
+    "variant": "E3.2",
+    "question": "A monatomic ideal-gas engine compresses isothermally at T₀ from 4V₀ to V₀, heats isochorically, then expands reversibly adiabatically to its initial state. Its efficiency is:",
+    "options": [
+     "$1-\\frac{2\\ln 4}{5(4^{2/3}-1)}$",
+     "$\\frac{2\\ln 4}{3(4^{2/3}-1)}$",
+     "$1-\\frac{2\\ln 4}{3(4^{2/3}-1)}$",
+     "$1-4^{-2/3}$"
+    ],
+    "answer": 3,
+    "nature": "concept",
+    "difficulty": 5,
+    "figure": null,
+    "explanation": [
+     "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.",
+     "The upper temperature is $4^{2/3}T_0$; $Q_{in}=(3R/2)T_0(4^{2/3}-1)$ and $Q_{out}=RT_0\\ln4$.",
+     "$1-\\frac{2\\ln 4}{3(4^{2/3}-1)}$"
+    ],
+    "distractors": {
+     "1": "This uses Cₚ instead of Cᵥ for isochoric heat input.",
+     "2": "This is the rejected-heat fraction, not the efficiency.",
+     "4": "This substitutes the Carnot bound for a cycle whose heat input occurs over changing temperatures."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Mixed-path engine",
+     "ask": "Find the efficiency using heat input and heat rejection.",
+     "plan": "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.",
+        "The upper temperature is $4^{2/3}T_0$; $Q_{in}=(3R/2)T_0(4^{2/3}-1)$ and $Q_{out}=RT_0\\ln4$."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "$1-\\frac{2\\ln 4}{3(4^{2/3}-1)}$"
+       ]
+      }
+     ],
+     "mistake": "The Carnot bound is not the efficiency of this cycle because heat is absorbed over a temperature range.",
+     "remember": "Use the closing adiabat to determine the upper temperature before evaluating heat transfers."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  },
+  {
+   "variant": "E3.3",
+   "set": 1,
+   "tag": "E3.3",
+   "item": {
+    "variant": "E3.3",
+    "question": "A reversible Otto cycle has two isochores joined by two ideal-gas adiabatics, with compression ratio r and constant γ. Its thermal efficiency is:",
+    "options": [
+     "$1-r^{-\\gamma}$",
+     "$r^{1-\\gamma}$",
+     "$1-r^{\\gamma-1}$",
+     "$1-r^{1-\\gamma}$"
+    ],
+    "answer": 4,
+    "nature": "concept",
+    "difficulty": 4,
+    "figure": null,
+    "explanation": [
+     "Use TV^(γ−1)=constant on both adiabatic legs.",
+     "The two isochoric temperature changes have ratio Q_out/Q_in=r^(1−γ).",
+     "$1-r^{1-\\gamma}$"
+    ],
+    "distractors": {
+     "1": "The temperature-volume adiabat exponent is γ−1, not γ.",
+     "2": "This is the heat-rejection fraction rather than efficiency.",
+     "3": "This reverses the compression ratio and predicts negative engine efficiency."
+    },
+    "chunk_ids": [],
+    "solution": {
+     "title": "Otto and Carnot geometry",
+     "ask": "Find the Otto-cycle thermal efficiency.",
+     "plan": "Use TV^(γ−1)=constant on both adiabatic legs.",
+     "steps": [
+      {
+       "title": "Physical relation",
+       "lines": [
+        "Use TV^(γ−1)=constant on both adiabatic legs.",
+        "The two isochoric temperature changes have ratio Q_out/Q_in=r^(1−γ)."
+       ]
+      },
+      {
+       "title": "Result",
+       "lines": [
+        "$1-r^{1-\\gamma}$"
+       ]
+      }
+     ],
+     "mistake": "The temperature-volume adiabat exponent is γ−1, not γ.",
+     "remember": "Use TV^(γ−1)=constant on both adiabatic legs."
+    },
+    "plan": null
+   },
+   "problems": [],
+   "solved": null,
+   "round": "codex"
+  }
+ ],
+ "usage": []
+}
