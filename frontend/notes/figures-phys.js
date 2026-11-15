@@ -4975,7 +4975,7 @@
         title: 'Angular momentum of a particle moving in a straight line: l = m v r sin θ is constant',
         use_when: 'Angular momentum l = r × p of a particle about a point O: as it moves uniformly along a line, r and θ change but r sin θ (= OM, the perpendicular distance of the line) does not, so l stays the same (Example 6.5, Fig 6.19).',
         params: {
-            d: { type: 'number', min: 0.1, desc: 'perpendicular distance OM of the line from O, m (default 2)' },
+            d: { type: 'number', min: 0, desc: 'perpendicular distance OM of the line from O, m (default 2)' },
             v: { type: 'number', min: 0.01, desc: 'speed, m/s (default 3)' }, m: { type: 'number', min: 0.001, desc: 'mass, kg (default 1)' },
             x: { type: 'number', desc: 'distance MP on the still figure, m (default 3)' },
             hints: HINTS6,
@@ -5004,6 +5004,141 @@
             body += part(id, 'angle', ln(P[0], P[1], P[0] + u[0] * 60, P[1] + u[1] * 60, 'ink', 1.2, '5 4') + arc(P[0], P[1], 26, Math.min(0, a1), Math.max(0, a1), 'ink', 1.3) + tx(P[0] + 34 * Math.cos(a1 / 2 * Math.PI / 180), P[1] - 34 * Math.sin(a1 / 2 * Math.PI / 180) + 6, 'θ', { size: 18 }));
             if (p.hints !== false) body += tx(W / 2, H - 10, `r and θ change, r sin θ = OM does not: l = m v r sin θ stays ${p.m != null || p.v != null ? `${fmt((p.m || 1) * v * d)} kg m²/s` : 'the same'}`, { anchor: 'middle', size: 16, color: 'v' });
             return figure(id, W, H, body, label, key([['line', 'the line of motion'], ['O', 'the point O'], ['r', 'position vector r'], ['v', 'velocity v'], ['angle', 'angle θ between r and v'], ['perpendicular', 'OM = r sin θ']]));
+        }
+    });
+
+    /* Section 6.7 (presentation tool)  a door seen from above: where and how a push turns it. One story for the whole
+       torque lesson: r, θ and F move with sliders or jump with case chips; the push splits into the part along the door
+       (pulls the hinge, turns nothing) and the part across it (turns); the line of action and r⊥ are drawn; a small
+       τ–θ graph marks where this push sits on the sine curve; the readout writes the answer large. */
+    reg('door_torque', {
+        title: 'Torque on a door: τ = r F sin θ = r⊥ F, with the push split and its line of action drawn',
+        use_when: 'Teaching torque from a door or spanner: the same force turns more at the edge than at the middle, '
+            + 'and not at all along the door or at the hinge. Shows F sin θ (turning part), F cos θ (pulls the hinge), r⊥ to the line of action, and τ against θ.',
+        params: {
+            L: { type: 'number', min: 0.2, max: 3, desc: 'width of the door (hinge to edge), m (default 0.8)' },
+            r: { type: 'number', min: 0, desc: 'distance of the push from the hinge, m (default L)' },
+            F: { type: 'number', min: 0, max: 40, desc: 'size of the push, N (default 20)' },
+            theta: { type: 'number', min: 0, max: 180, desc: 'angle between the door (hinge → push point) and the push, degrees (default 90)' },
+            split: { type: 'boolean', desc: 'draw the two parts of the push, F sin θ and F cos θ (default true)' },
+            arm: { type: 'boolean', desc: 'draw the line of action and r⊥ from the hinge (default true)' },
+            graph: { type: 'boolean', desc: 'draw the small τ–θ graph with this push marked (default true)' },
+            hints: HINTS6
+        },
+        parts: 'hinge, door, r, F, along, across, line, rperp, turn, graph',
+        example: { L: 0.8, r: 0.8, F: 20, theta: 90 },
+        controls: p => [
+            { param: 'r', label: 'push point r (from the hinge)', min: 0, max: p.L || 0.8, step: 0.05, unit: 'm' },
+            { param: 'theta', label: 'angle θ (door to push)', min: 0, max: 180, step: 5, unit: '°' },
+            { param: 'F', label: 'push F', min: 0, max: 40, step: 1, unit: 'N' }],
+        presets: [
+            { label: 'Edge, at 90°', values: { r: 0.8, theta: 90 } }, { label: 'Middle, at 90°', values: { r: 0.4, theta: 90 } },
+            { label: 'Edge, slanting 30°', values: { r: 0.8, theta: 30 } }, { label: 'Towards the hinge', values: { r: 0.8, theta: 180 } },
+            { label: 'At the hinge', values: { r: 0, theta: 90 } }],
+        cards: true,
+        compute(p) {
+            const L = p.L || 0.8, r = p.r != null ? p.r : L, F = p.F != null ? p.F : 20, th = p.theta != null ? p.theta : 90, sn = Math.sin(th * Math.PI / 180);
+            return { tau: r4(r * F * sn), F_perp: r4(F * sn), F_along: r4(F * Math.cos(th * Math.PI / 180)), r_perp: r4(r * sn) };
+        },
+        readout(p) {
+            if (p.hints === false) return [];
+            const c = this.compute(p), r = p.r != null ? p.r : (p.L || 0.8);
+            return [['r (hinge to push)', fmt(r, 'm'), 'green'], ['turning part F sin θ', fmt(c.F_perp, 'N'), 'blue'],
+                ['r⊥ = r sin θ', fmt(c.r_perp, 'm'), 'green'], ['torque τ = r F sin θ', fmt(c.tau, 'N m'), 'red']];
+        },
+        validate(p) { const e = checkParams(this.params, p); if (p.r != null && p.r > (p.L || 0.8) + 1e-9) e.push('r cannot be more than the door width L'); return e; },
+        render(p, id, label) {
+            const L = p.L || 0.8, r = p.r != null ? p.r : L, F = p.F != null ? p.F : 20, th = p.theta != null ? p.theta : 90, rad = th * Math.PI / 180;
+            const sn = Math.sin(rad), cs = Math.cos(rad), tau = r * F * sn, hints = p.hints !== false, graph = p.graph !== false;
+            const W = 560, H = graph ? 480 : 290, Hx = 70, Hy = 180, Lp = 300, k = Lp / L, P = [Hx + r * k, Hy], Fp = 4.2 * F, d = [cs, -sn];
+            const Q = [P[0] + Fp * d[0], P[1] + Fp * d[1]], yLow = graph ? 335 : 280;
+            let body = '';
+            // the line of action, both ways, kept inside the scene (behind everything)
+            if (p.arm !== false && F > 0) {
+                const lim = (q, dd) => { let t = 600; if (dd[0]) t = Math.min(t, ((dd[0] > 0 ? W - 12 : 12) - q[0]) / dd[0]); if (dd[1]) t = Math.min(t, ((dd[1] > 0 ? yLow : 16) - q[1]) / dd[1]); return Math.max(0, t); };
+                const t1 = lim(P, d), t0 = lim(P, [-d[0], -d[1]]), lab = [P[0] - Math.min(t0, 150) * d[0], P[1] - Math.min(t0, 150) * d[1]];
+                body += part(id, 'line', ln(P[0] - t0 * d[0], P[1] - t0 * d[1], P[0] + t1 * d[0], P[1] + t1 * d[1], 'pencil', 1.2, '3 5')
+                    + (t0 > 60 ? tx(lab[0] + 6 * sn, lab[1] + 6 * cs + 16, 'line of action', { size: 15, color: 'pencil', anchor: 'middle', rotate: -th > -90 ? -th : 180 - th }) : ''));
+            }
+            // the door from above, hinge at the left
+            body += part(id, 'door', `<rect x="${Hx}" y="${Hy - 7}" width="${Lp}" height="14" rx="3" style="fill:var(--paper-edge, #E4DDCC);stroke:var(--ink)" stroke-width="2"/>`
+);
+            body += part(id, 'hinge', `<circle cx="${Hx}" cy="${Hy}" r="9" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.4"/><circle cx="${Hx}" cy="${Hy}" r="2.5" style="fill:var(--ink)"/>`
+                + tx(Hx - 14, Hy + 6, 'hinge', { size: 17, anchor: 'end' }));
+            // r along the door
+            if (r > 0) body += part(id, 'r', dim(id, Hx, Hy + 26, P[0], Hy + 26, 'green', 1.6) + tx((Hx + P[0]) / 2 + 30, Hy + 48, `r${hints ? ` = ${fmt(r, 'm')}` : ''}`, { size: 18, color: 'green', anchor: 'middle', weight: 700 }));
+            // r⊥: from the hinge to the line of action, at right angles
+            if (p.arm !== false && F > 0 && r > 0 && sn > 0.02) {
+                const t = (Hx - P[0]) * d[0] + (Hy - P[1]) * d[1], foot = [P[0] + t * d[0], P[1] + t * d[1]], u = [(Hx - foot[0]), (Hy - foot[1])], m = Math.hypot(u[0], u[1]) || 1;
+                body += part(id, 'rperp', ln(Hx, Hy, foot[0], foot[1], 'green', 2.2, '7 5') + rightMark(foot[0], foot[1], [u[0] / m, u[1] / m], [-d[0], -d[1]], 9, 'green')
+                    + tx((Hx + foot[0]) / 2 - 10, (Hy + foot[1]) / 2 - 6, 'r⊥', { size: 19, color: 'green', anchor: 'end', weight: 700 }));
+            }
+            // the push and its two parts
+            body += `<circle cx="${num(P[0], 1)}" cy="${P[1]}" r="5" style="fill:var(--ink)"/>` + tx(P[0] - 6, P[1] - 12, 'P', { size: 17, anchor: 'end' });
+            if (F > 0) {
+                if (p.split !== false && sn > 0.02 && Math.abs(cs) > 0.02) {
+                    body += part(id, 'along', arr(id, P[0], P[1], P[0] + Fp * cs, P[1], 'pencil', 2, true) + tx(Math.min(470, Math.max(90, P[0] + Fp * cs)), P[1] + 22, 'F cos θ: pulls the hinge', { size: 15, color: 'pencil', anchor: 'middle' }));
+                    body += part(id, 'across', arr(id, P[0], P[1], P[0], P[1] - Fp * sn, 'v', 2.4, true) + tx(P[0] - 8, P[1] - Fp * sn + 6, 'F sin θ: turns', { size: 15, color: 'v', anchor: 'end' }));
+                }
+                body += part(id, 'F', arr(id, P[0], P[1], Q[0], Q[1], 'v', 3) + tx(Q[0] + (cs >= 0 && Q[0] < 460 ? 8 : -8), Q[1] - 8, `F${hints ? ` = ${fmt(F, 'N')}` : ''}`, { size: 19, color: 'v', weight: 700, anchor: cs >= 0 && Q[0] < 460 ? 'start' : 'end' }));
+                if (th > 2 && th < 178) body += arc(P[0], P[1], 30, 0, th, 'ink', 1.4) + tx(P[0] + 40 * Math.cos(rad / 2), P[1] - 40 * Math.sin(rad / 2) + 6, 'θ', { size: 18 });
+            }
+            // the turning: an arc at the hinge, as long as the torque is large
+            const tmax = L * 40, sweep = tmax ? Math.max(0, tau) / tmax * 150 : 0;
+            if (hints) body += part(id, 'turn', sweep > 3
+                ? arc(Hx, Hy, 46, 10, 10 + sweep, 'red', 3) + tx(Hx + 4, Hy - 58, `τ = ${fmt(tau, 'N m')}`, { size: 19, color: 'red', weight: 700 })
+                : tx(Hx + 4, Hy - 30, 'τ = 0: no turning', { size: 19, color: 'red', weight: 700 }));
+            // τ against θ for this r and F: the sine curve, this push marked
+            if (p.graph !== false) {
+                const ymax = Math.max(1, L * 40), fr = frame({ id, L: 330, R: 500, T: 350, B: 440, x0: 0, x1: 180, y0: 0, y1: ymax, xLabel: '', yLabel: 'τ',
+                    xTicks: [0, 90, 180].map(v => ({ at: v, label: `${v}°` })), yTicks: [] });
+                let curve = '';
+                for (let a = 0; a <= 180; a += 5) curve += `${a ? ' L' : 'M'}${num(fr.X(a), 1)},${num(fr.Y(r * F * Math.sin(a * Math.PI / 180)), 1)}`;
+                body += part(id, 'graph', fr.body + tx(540, fr.ax - 8, 'θ', { size: 20, anchor: 'end' }) + `<path d="${curve}" style="fill:none;stroke:var(--red)" stroke-width="2.2"/>`
+                    + `<circle cx="${num(fr.X(th), 1)}" cy="${num(fr.Y(tau), 1)}" r="6" style="fill:var(--red)"/>`);
+                if (hints) {
+                    body += tx(24, 372, 'τ = r × F × sin θ', { size: 20, weight: 700 });
+                    body += tx(24, 404, `= ${fmt(r)} × ${fmt(F)} × ${num(sn, 2)}`, { size: 20 });
+                    body += tx(24, 438, `= ${fmt(tau, 'N m')}`, { size: 22, color: 'red', weight: 700 });
+                }
+            }
+            return figure(id, W, H, body, label, key([['hinge', 'the hinge (the axis)'], ['door', 'the door'], ['r', 'r, hinge to the push'], ['F', 'the push F'],
+                ['along', 'F cos θ, along the door'], ['across', 'F sin θ, across the door'], ['line', 'line of action of F'], ['rperp', 'r⊥, hinge to the line of action'],
+                ['turn', 'the turning effect τ'], ['graph', 'τ against θ']]));
+        }
+    });
+
+    /* Section 6.7 (presentation tool)  several balls moving in straight lines past one point O, in one scene: a path through
+       O has r⊥ = 0 and no angular momentum about O; a path that misses O by r⊥ has l = r⊥ p. Plays: the balls move,
+       r⊥ stays put. */
+    reg('paths_about_point', {
+        title: 'Straight paths past a point O: l = r⊥ p, zero when the path goes through O',
+        use_when: 'Angular momentum of particles moving in straight lines about a point: compare a path through O with paths that miss it (l = r⊥ p), in one picture.',
+        params: {
+            m: { type: 'number', min: 0.01, desc: 'mass of each ball, kg (default 2)' },
+            v: { type: 'number', min: 0.01, desc: 'speed of each ball, m/s (default 3)' },
+            paths: { type: 'array', required: true, desc: '1–3 paths {d (m from O, ≥ 0), label, color (blue|green|red|amber)}' },
+            hints: HINTS6,
+            at: { type: 'number', min: 0, desc: 'time when played' }
+        },
+        parts: 'O, path-0, path-1, path-2, rperp',
+        example: { m: 2, v: 3, paths: [{ d: 0, label: 'A' }, { d: 4, label: 'B', color: 'green' }] },
+        animate: { param: 'at', end: () => 4, label: 't' },
+        validate(p) { const e = checkParams(this.params, p); if (!(p.paths || []).length || p.paths.length > 3) e.push('paths: 1 to 3'); (p.paths || []).forEach((q, i) => { if (!(q.d >= 0)) e.push(`paths[${i}].d must be 0 or more`); }); return e; },
+        render(p, id, label) {
+            const m = p.m || 2, v = p.v || 3, ps = p.paths || [], hints = p.hints !== false, W = 560;
+            const dmax = Math.max(1, ...ps.map(q => q.d)), k = 150 / dmax, O = [120, 70 + dmax * k], H = O[1] + 50;
+            const x = p.at == null ? 300 : 40 + p.at * 110;
+            let body = part(id, 'O', `<circle cx="${O[0]}" cy="${O[1]}" r="5" style="fill:var(--ink)"/>` + tx(O[0] - 10, O[1] + 22, 'O', { size: 20, anchor: 'end' }));
+            ps.forEach((q, i) => {
+                const y = O[1] - q.d * k, c = q.color || ['blue', 'green', 'red'][i] || 'blue', l = m * v * q.d;
+                let g = ln(20, y, 540, y, c, 1.6, '2 6') + `<circle cx="${num(x, 1)}" cy="${num(y, 1)}" r="9" style="fill:${cvar(c)}"/>` + arr(id, x + 12, y, x + 62, y, c, 2.6)
+                    + tx(30, y - 10, q.label || String.fromCharCode(65 + i), { size: 20, color: c, weight: 700 });
+                if (hints) g += tx(540, y - 10, q.d ? `l = ${fmt(q.d)} × ${fmt(m * v)} = ${fmt(l)}` : 'through O: l = 0', { size: 17, color: c, anchor: 'end', weight: 700 });
+                if (q.d > 0) g += part(id, 'rperp', ln(O[0], O[1], O[0], y, c, 2, '6 4') + rightMark(O[0], y, [0, 1], [1, 0], 9, c) + tx(O[0] - 8, (O[1] + y) / 2 + 6, `r⊥ = ${fmt(q.d, 'm')}`, { size: 17, color: c, anchor: 'end' }));
+                body += part(id, `path-${i}`, g);
+            });
+            return figure(id, W, H, body, label, key(ps.map((q, i) => [`path-${i}`, `path ${q.label || i + 1}`]).concat([['O', 'the point O'], ['rperp', 'r⊥, O to a path']])));
         }
     });
 

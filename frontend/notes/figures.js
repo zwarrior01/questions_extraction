@@ -1413,6 +1413,11 @@
        render(): its own fixed numbers, no sliders and no readout, so the figure never gives the answer away.
        A figure in a note or the bank can narrow or retune its sliders: controls: ['theta', {param: 'd', max: 20}].
        A slider may name its values (names: ['real', 'aufbau guess'], from min upwards) to choose between modes.
+       Presentation (2026-11-15): a family or a note block may also give
+         presets: [{label, values: {param: v, ...}}]   chips above the sliders that jump to a named case ("Edge",
+                   "Towards the hinge"); the chosen chip stays lit until a slider moves
+         cards: true   the readout drawn as big coloured numbers (tone = the quantity's colour: blue, green, red,
+                   amber, good), the way a teacher writes the answer large on the board
        A family may also declare
          act(params, action) → params   parts drawn with data-act="<action>" (and tabindex="0") respond to a tap, a
                    click or Enter: the figure is redrawn with the returned values (e.g. place an electron in a box).
@@ -1456,6 +1461,8 @@
     }
     const readoutHtml = rows => rows.map(([k, v, tone]) =>
         `<div class="fl-row${tone ? ` fl-${esc(tone)}` : ''}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const livePresets = (tool, opts) => (Array.isArray(opts.presets) ? opts.presets : (FAMILIES[tool] || {}).presets || [])
+        .filter(q => q && q.label && q.values && typeof q.values === 'object');
     const ctlValue = (c, v) => (c.names && c.names[Math.round(v - (c.min || 0))] != null ? c.names[Math.round(v - (c.min || 0))]
         : `${num(v, c.digits != null ? c.digits : stepDigits(c.step))}${c.unit ? ` ${c.unit}` : ''}`);
     function liveAnim(tool, params) {
@@ -1473,13 +1480,16 @@
         const an = opts.interactive === false || opts.animate === false ? null : liveAnim(tool, params);
         const fm = FAMILIES[tool] || {}, acts = opts.interactive !== false && typeof fm.act === 'function' && (typeof fm.tappable !== 'function' || !!fm.tappable(params || {}));
         if (!ctl.length && !an && !acts) return art;
+        const pre = opts.interactive === false ? [] : livePresets(tool, opts), cards = opts.cards != null ? !!opts.cards : !!fm.cards;
+        const chips = pre.length ? `<div class="fl-presets" role="group" aria-label="cases">${pre.map((q, i) =>
+            `<button type="button" class="fl-preset" data-preset="${i}" aria-pressed="false">${esc(q.label)}</button>`).join('')}</div>` : '';
         const sliders = ctl.map(c => {
             const v = getPath(params, c.param);
             return `<label class="fl-ctl"><span class="fl-name">${esc(c.label || c.param)}</span>
                 <input type="range" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${v}" data-param="${esc(c.param)}"${c.paths ? ` data-paths="${esc(c.paths.join(' '))}"` : ''} aria-label="${esc(c.label || c.param)}">
                 <output>${esc(ctlValue(c, v))}</output></label>`;
         }).join('');
-        const state = { tool, params, opts: { id: opts.id, label: opts.label }, controls: ctl, anim: an };
+        const state = { tool, params, opts: { id: opts.id, label: opts.label }, controls: ctl, anim: an, presets: pre };
         const play = an ? `<div class="fl-play"><button type="button" class="fl-go" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play</span></button>
                 <input type="range" class="fl-time" min="0" max="${num(an.end, 3)}" step="0.01" value="0" aria-label="time">
                 <output class="fl-tout">${esc(timeText(an, 0))}</output>
@@ -1490,7 +1500,7 @@
         return `<div class="fig-live" data-live="${esc(JSON.stringify(state))}"><div class="fl-art">${art}</div>
             <div class="fl-panel"><div class="fl-head"><span><i class="fa-solid fa-${an ? 'film' : 'sliders'}" aria-hidden="true"></i> ${head}</span>
                 <button type="button" class="fl-reset">Reset</button></div>
-                ${play}<div class="fl-ctls">${sliders}</div><dl class="fl-out">${readoutHtml(readoutRows(tool, params))}</dl></div></div>`;
+                ${play}${chips}<div class="fl-ctls">${sliders}</div><dl class="fl-out${cards ? ' fl-cards' : ''}">${readoutHtml(readoutRows(tool, params))}</dl></div></div>`;
     }
     function wireLive(root) {
         if (!root || !root.querySelectorAll) return;
@@ -1608,9 +1618,26 @@
                 follow.addEventListener('click', () => { stop(); setFollow(!following); onScroll(); });
                 onScroll();
             }
+            // presets: a chip sets several values at once and moves their sliders
+            const lightPreset = i => box.querySelectorAll('.fl-preset').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.preset === i)));
+            box.addEventListener('click', e => {
+                const b = e.target.closest('.fl-preset');
+                if (!b || !st.presets) return;
+                const q = st.presets[+b.dataset.preset];
+                if (!q) return;
+                Object.entries(q.values).forEach(([pth, v]) => { params = setPath(params, pth, v); });
+                box.querySelectorAll('input[data-param]').forEach(r => {
+                    const v = getPath(params, r.dataset.param);
+                    if (typeof v === 'number') { r.value = v; r.nextElementSibling.textContent = ctlValue(st.controls.find(x => x.param === r.dataset.param) || {}, v); }
+                });
+                lightPreset(+b.dataset.preset);
+                if (an) newEnd();
+                draw();
+            });
             box.addEventListener('input', e => {
                 const r = e.target.closest('input[data-param]');
                 if (!r) return;
+                lightPreset(-1);
                 const v = +r.value, paths = r.dataset.paths ? r.dataset.paths.split(' ') : [r.dataset.param];
                 paths.forEach(pth => { params = setPath(params, pth, v); });
                 const c = st.controls.find(x => x.param === r.dataset.param) || {};
@@ -1645,6 +1672,7 @@
             box.querySelector('.fl-reset').addEventListener('click', () => {
                 if (an) { stop(); t = null; end = an.end; bar.max = num(end, 3); bar.value = 0; tout.textContent = timeText(an, 0); setPlaying(false); }
                 params = base;
+                lightPreset(-1);
                 box.querySelectorAll('input[data-param]').forEach(r => {
                     const c = st.controls.find(x => x.param === r.dataset.param) || {}, v = getPath(base, r.dataset.param);
                     r.value = v;

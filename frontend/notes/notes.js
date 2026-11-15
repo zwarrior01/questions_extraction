@@ -296,7 +296,7 @@
                 // v1.1: {tool, params, fig_id} from the figure library; older notes: template / spec
                 const tpl = b.template || b.figure;
                 // tools with sliders come with them in the notes (renderLive); a block can narrow them (controls) or turn them off (interactive: false)
-                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: plainLabel(b.caption), controls: b.controls, interactive: b.interactive, animate: b.animate })
+                const art = b.tool ? (QF.renderLive || QF.renderSafe)(b.tool, b.params || {}, { id: b.fig_id || `fig-${b.id}`, label: plainLabel(b.caption), controls: b.controls, interactive: b.interactive, animate: b.animate, presets: b.presets, cards: b.cards })
                     : b.spec ? plotSpec(b.spec, b.caption || '') : FIG[tpl] ? FIG[tpl](b.caption || '')
                     : `<p class="fig-missing">Figure "${esc(tpl)}" isn't in the template library.</p>`;
                 main = `<figure class="figure">${art}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
@@ -308,6 +308,10 @@
                 main = renderTable(b); break;
             case 'derivation':
                 main = renderDerivation(b); break;
+            case 'contrast':
+                main = renderContrast(b); break;
+            case 'cards':
+                main = renderCards(b); break;
             case 'tip':
                 main = `<div class="tipbox">${label('fa-star', 'Exam tip')}<p>${inline(b.text)}</p></div>`; break;
             case 'topper':
@@ -414,6 +418,30 @@
     /* practice: questions from the question bank (e.g. NCERT Exemplar) on this subtopic. Options are answered like the
        check; written questions are drafted in the browser and compared with the model answer. */
     const srcTag = q => q.src ? `<span class="src-tag">${esc(q.src)}</span>` : '';
+    /* Presentation blocks (2026-11-15).
+       contrast: one shared scene (any figure tool, also panels) with two cases side by side under it, each a coloured
+         title and its facts, then the one-line verdict: "same speed, different velocity".
+         {title?, figure?: {tool, params, fig_id?, presets?, cards?}, sides: [{title, tone, facts: [[label, value]]}] (2), verdict, caption?}
+       cards: twin formula cards: each the formula, the story's numbers put in, and the answer large in its colour.
+         {title?, cards: [{title, tone, latex: [line, ...], result}] (2-3), caption?}
+       tone = the quantity's colour across the topic: blue, green, red, amber. */
+    const TONES = new Set(['blue', 'green', 'red', 'amber']);
+    const tone = t => (TONES.has(t) ? t : 'blue');
+    function renderContrast(b) {
+        const f = b.figure || {};
+        const fig = f.tool ? `<div class="ct-fig">${(QF.renderLive || QF.renderSafe)(f.tool, f.params || {}, { id: f.fig_id || `ct-${b.id}`, label: plainLabel(b.title || b.verdict), interactive: f.interactive, controls: f.controls, presets: f.presets, cards: f.cards })}</div>` : '';
+        const sides = (b.sides || []).map(sd => `<div class="ct-side ct-${tone(sd.tone)}"><div class="ct-name">${inline(sd.title)}</div>
+            <dl>${(sd.facts || []).map(([k, v]) => `<div><dt>${inline(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl></div>`).join('');
+        return `<div class="contrast">${b.title ? `<span class="box-label">${inline(b.title)}</span>` : ''}${fig}<div class="ct-sides">${sides}</div>
+            ${b.verdict ? `<p class="ct-verdict">${inline(b.verdict)}</p>` : ''}${b.caption ? `<p class="ct-cap">${inline(b.caption)}</p>` : ''}</div>`;
+    }
+    function renderCards(b) {
+        const cards = (b.cards || []).map(c => `<div class="fc-card fc-${tone(c.tone)}"><div class="fc-name">${inline(c.title)}</div>
+            ${(c.latex || c.lines || []).map(l => `<div class="fc-line">$$${esc(l)}$$</div>`).join('')}
+            <div class="fc-result">${inline(c.result)}</div></div>`).join('');
+        return `<div class="fcards">${b.title ? `<span class="box-label">${inline(b.title)}</span>` : ''}<div class="fc-row">${cards}</div>
+            ${b.caption ? `<p class="fc-cap">${inline(b.caption)}</p>` : ''}</div>`;
+    }
     function renderPractice(b) {
         const qs = (b.questions || []).map(renderQuestion).join('');
         const ws = (b.written || []).map(renderWritten).join('');

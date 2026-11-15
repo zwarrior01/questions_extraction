@@ -6,6 +6,7 @@ Each idea: everyday picture first, then the exam definition, the formula with ev
 why it is so, the trap, how to solve, and a check that tests understanding (not recall).
 """
 from build import *
+from build import _opt
 
 TOPIC = {"id": "60ed1531-3390-4ce2-a3e3-84834bfe2d7a", "number": "6.7", "name": "Torque and angular momentum"}
 SUB = {
@@ -71,17 +72,29 @@ FADED_LINE = {"type": "faded", "label": "Your turn: angular momentum of a moving
     "result": r"$6\ \mathrm{kg\,m^2\,s^{-1}}$ about O, zero about $(0,3\ \mathrm m)$"}}
 
 
-DOOR = {"columns": 1, "sequence": True, "panels": [
-    {"tool": "rod_forces", "params": {"length": 1, "body": "bar", "ends": ["hinge", ""], "pivot": "A", "supports": [{"at": "A", "kind": "pivot"}],
-                                      "forces": [{"label": "F", "at": "B", "mag": 10, "dir": "normal", "arc": True}], "move": True, "net": True},
-     "caption": "at the edge"},
-    {"tool": "rod_forces", "params": {"length": 1, "body": "bar", "ends": ["hinge", ""], "pivot": "A", "supports": [{"at": "A", "kind": "pivot"}],
-                                      "forces": [{"label": "F", "at": 0.5, "mag": 10, "dir": "normal", "arc": True}], "move": True, "net": True},
-     "caption": "at the middle"},
-    {"tool": "rod_forces", "params": {"length": 1, "body": "bar", "ends": ["hinge", ""], "pivot": "A", "supports": [{"at": "A", "kind": "pivot"}],
-                                      "forces": [{"label": "F", "at": "B", "mag": 10, "dir": "left"}], "move": True, "net": True},
-     "caption": "towards the hinge"},
-]}
+# The story of the torque lesson: one door, 0.8 m wide, one push of 20 N. Every picture, number and card uses it.
+DOOR_L, PUSH = 0.8, 20
+door = lambda **k: dict({"L": DOOR_L, "r": DOOR_L, "F": PUSH, "theta": 90}, **k)
+LAB_PRESETS = [{"label": "Edge, at 90°", "values": {"r": 0.8, "theta": 90}}, {"label": "Middle, at 90°", "values": {"r": 0.4, "theta": 90}},
+               {"label": "Edge, slanting 30°", "values": {"r": 0.8, "theta": 30}}, {"label": "Towards the hinge", "values": {"r": 0.8, "theta": 180}},
+               {"label": "At the hinge", "values": {"r": 0, "theta": 90}}]
+
+
+def CONTRAST(i, title, figure, sides, verdict, c=None, caption=None):
+    """Presentation: one shared scene, two cases side by side under it (coloured title + facts), the verdict."""
+    b = {"id": i, "type": "contrast", "level": "core", "title": title, "figure": figure, "sides": sides, "verdict": verdict}
+    if caption:
+        b["caption"] = caption
+    return _opt(b, None, c)
+
+
+def CARDS(i, title, cards, caption=None, c=None):
+    """Presentation: twin formula cards, each with the story's numbers put in and the answer large in its colour."""
+    b = {"id": i, "type": "cards", "level": "core", "title": title, "cards": cards}
+    if caption:
+        b["caption"] = caption
+    return _opt(b, None, c)
+
 
 INTRO = [
     P("in-p1", r"Up to now a force did one job: it changed how fast a body **moves along**. But a door, a wheel or a spanner does not "
@@ -98,19 +111,22 @@ INTRO = [
 
 # ============================================================== 1. Torque
 torque = [
-    P("tq-p1", r"**Start with a door.** It is a rigid body that can only turn about the vertical line through its hinges. Try three pushes "
-               r"of the **same** size: at the outer edge at right angles to the door, at the middle, and at the edge but pointing "
-               r"towards the hinge. **Predict before you press Play:** which push turns the door fastest, and which does "
-               r"nothing at all? Then play the figure and check."),
-    F("phy11-06-extra-door-torque", "panels", DOOR,
-      "A door seen from above, hinged at its left end. Play: the same push turns it fastest at the edge, half as well at the middle, and not at all "
-      "when it points towards the hinge.", c=["torque-idea"]),
-    P("tq-p2", r"{{phy11-06-extra-door-torque-a.force-f|The push at the edge}} swings the door round fastest; "
-               r"{{phy11-06-extra-door-torque-b.force-f|the same push at the middle}} turns it only half as well; "
-               r"{{phy11-06-extra-door-torque-c.force-f|the push towards the hinge}} does not turn it at all. The same force gave three different results. So for turning, **the force alone is not enough**: what also matters is "
-               r"**where** it acts (how far from the hinge) and **how** it acts (its direction). A force applied on the hinge line itself "
-               r"cannot turn the door at all. This is why a door handle is fixed at the edge far from the hinges, and why a long spanner "
-               r"loosens a tight nut that a short one cannot.", c=["torque-idea"]),
+    P("tq-p1", r"**Start with a door.** It turns only about the vertical line through its hinges. Take a door **0.8 m** wide and push "
+               r"it with the **same 20 N** each time. **Predict first:** does it matter where you push?"),
+    CONTRAST("tq-ct1", "Same push, two places",
+             {"tool": "panels", "fig_id": "door-two", "params": {"columns": 1, "letters": False, "panels": [
+                 {"tool": "door_torque", "params": door(graph=False, split=False, arm=False), "caption": "Push A: at the edge"},
+                 {"tool": "door_torque", "params": door(r=0.4, graph=False, split=False, arm=False), "caption": "Push B: at the middle"}]}},
+             [{"title": "Push A: edge", "tone": "blue", "facts": [["distance from hinge", r"$r=0.8\ \mathrm m$"], ["push", r"$20\ \mathrm N$, at $90^\circ$"],
+                                                                 ["turning effect", r"$\tau=16\ \mathrm{N\,m}$"]]},
+              {"title": "Push B: middle", "tone": "green", "facts": [["distance from hinge", r"$r=0.4\ \mathrm m$"], ["push", r"$20\ \mathrm N$, at $90^\circ$"],
+                                                                    ["turning effect", r"$\tau=8\ \mathrm{N\,m}$"]]}],
+             r"Same force, half the distance, half the turning. For turning, **where** you push matters, not only how hard.",
+             c=["torque-idea"]),
+    P("tq-p2", r"And **how** you push matters too: the same 20 N at the edge but pointing **towards the hinge** does not turn the door at "
+               r"all, and a push **at the hinge** does nothing however hard it is. That is why a door handle is fixed at the edge, far from "
+               r"the hinges, and why a long spanner loosens a nut that a short one cannot. The turning effect of a force has its own name.",
+      c=["torque-idea"]),
     D("tq-d1", "Moment of force (torque)", r"The rotational analogue of force. If a force $\mathbf F$ acts on a particle at a point P whose "
                r"position vector from the origin O is $\mathbf r$, the moment of the force about O is the vector product "
                r"$\boldsymbol\tau=\mathbf r\times\mathbf F$. It is also called **torque** or **couple**.",
@@ -131,23 +147,29 @@ torque = [
               (r"r_\perp=r\sin\theta", "perpendicular distance from O to the line of action of the force (the moment arm)"),
               (r"F_\perp=F\sin\theta", r"part of the force at right angles to $\mathbf r$")],
        note=r"SI unit newton metre (N m); dimensions $[\mathrm{ML^2T^{-2}}]$.", c=["torque-size"]),
-    P("tq-p4", r"**Why $\sin\theta$?** Split the force into two parts. The part **along** $\mathbf r$ only pushes or pulls on O (on the "
-               r"hinge); it cannot turn anything. Only the part **across** $\mathbf r$, $F_\perp=F\sin\theta$, turns the body, so "
-               r"$\tau=rF_\perp$. Or keep the whole force and use its {{phy11-06-fig-6-18.perpendicular|perpendicular distance}} "
-               r"from O: $\tau=r_\perp F$. Both give the same number; use whichever is easier in the question.", c=["torque-size"]),
-    L("tq-l1", [r"$r=0.5\ \mathrm m$, $F=20\ \mathrm N$, $\theta=90^\circ$: $\tau=0.5\times20\times1=10\ \mathrm{N\,m}$ (the most this force can do here).",
-                r"Same, $\theta=30^\circ$: $\tau=0.5\times20\times0.5=5\ \mathrm{N\,m}$ (half).",
-                r"Same, $\theta=0^\circ$ (pulling straight out along $\mathbf r$): $\tau=0$.",
-                r"Double the distance, $r=1\ \mathrm m$, $\theta=90^\circ$: $\tau=20\ \mathrm{N\,m}$ (double). Torque grows in step with $r$ and with $F$."],
-      title="Put numbers in: what changes the torque?", quick=r"$\tau$ doubles with $r$ or $F$; it is largest at $90^\circ$ and zero at $0^\circ$.",
-      c=["torque-size"]),
-    T("tq-t1", ["The door push", "In the formula", "Torque"], [
-        ["At the hinge", "$r=0$", "zero"],
-        ["No push at all", "$F=0$", "zero"],
-        ["At the edge, towards the hinge", "$\\theta=180^\\circ$, line of action through O", "zero"],
-        ["At the middle, at right angles", "$r=\\tfrac{1}{2}$ width, $\\theta=90^\\circ$", "half of the best"],
-        ["At the edge, at right angles", "$r$ largest, $\\sin\\theta=1$", "largest"],
-    ], title="When is the torque zero?", quick=r"$\tau=0$ when $r=0$, $F=0$, or the line of the force passes through O ($\theta=0^\circ$ or $180^\circ$).",
+    P("tq-p4", r"**Experiment: where does $\sin\theta$ come from?** Back to our door. Tap the cases, or slide $r$, $\theta$ and $F$, and "
+               r"watch the push split in two. {{door-lab.along|The part along the door}}, $F\cos\theta$, only pulls on the hinge; "
+               r"it turns nothing. Only {{door-lab.across|the part across the door}}, $F\sin\theta$, turns it. That is the $\sin\theta$. "
+               r"The same number comes another way: extend {{door-lab.line|the line of the push}} and measure "
+               r"{{door-lab.rperp|$r_\perp$, the hinge's perpendicular distance from it}}. {{door-lab.graph|The small graph}} shows "
+               r"$\tau$ for every angle: zero along the door, largest at $90^\circ$.", c=["torque-size"]),
+    {"id": "blk-door-lab", "type": "figure", "level": "core", "fig_id": "door-lab", "tool": "door_torque", "params": door(),
+     "caption": r"The 0.8 m door, a 20 N push. Tap a case, then slide. The big numbers are the answer for the push you set.",
+     "presets": LAB_PRESETS, "cards": True, "concepts": ["torque-size", "torque-zero"]},
+    CARDS("tq-cards", r"Two ways to the same answer (the slanting push, $\theta=30^\circ$)", [
+        {"title": r"Use the part of the force: $\tau=rF_\perp$", "tone": "blue",
+         "latex": [r"\tau=r\,(F\sin\theta)", r"=0.8\times(20\times0.5)", r"=0.8\times10"], "result": r"$8\ \mathrm{N\,m}$"},
+        {"title": r"Use the moment arm: $\tau=r_\perp F$", "tone": "green",
+         "latex": [r"\tau=(r\sin\theta)\,F", r"=(0.8\times0.5)\times20", r"=0.4\times20"], "result": r"$8\ \mathrm{N\,m}$"}],
+          caption=r"Pick whichever is easier in the question: the part of the force across $\mathbf r$, or the perpendicular distance of the force's line.",
+          c=["torque-size"]),
+    T("tq-t1", ["The 20 N push on the 0.8 m door", "In the formula", "Torque"], [
+        ["At the hinge", "$r=0$", "$0$"],
+        ["At the edge, towards the hinge", "$\\theta=180^\\circ$: line of action through the hinge", "$0$"],
+        ["At the edge, slanting $30^\\circ$", "$\\sin30^\\circ=0.5$", "$8\\ \\mathrm{N\\,m}$"],
+        ["At the middle, at $90^\\circ$", "$r=0.4\\ \\mathrm m$", "$8\\ \\mathrm{N\\,m}$"],
+        ["At the edge, at $90^\\circ$", "$r$ largest, $\\sin\\theta=1$", "$16\\ \\mathrm{N\\,m}$ (the most)"],
+    ], title="Every case of the story in one table", quick=r"$\tau=0$ when $r=0$, $F=0$, or the line of the force passes through O ($\theta=0^\circ$ or $180^\circ$).",
       c=["torque-zero"]),
     P("tq-p5", r"So a force can be large and still give **no torque**: it only has to point along a line that passes through the origin. "
                r"Two more rules come straight from the vector product: if $\mathbf F$ is reversed, $\boldsymbol\tau$ is reversed; if both "
@@ -226,6 +248,15 @@ particle = [
       title=r"Read it like torque: $l=0$ when", quick=r"$l=0$ if $p=0$, $r=0$, or the particle moves along a line through O.", c=["am-size"]),
     P("am-p2", r"A particle heading straight at O, or straight away from it, is not going **round** O at all, so it has no angular momentum about O. The most common exam case is the opposite one: a particle going round a circle of radius $r$ "
                r"with speed $v$, about the centre. There $\mathbf r\perp\mathbf v$, so $l=mvr$.", c=["am-size"]),
+    CONTRAST("am-ct1", "Same ball, two paths",
+             {"tool": "paths_about_point", "fig_id": "ball-two", "params": {"m": 2, "v": 3, "paths": [
+                 {"d": 0, "label": "A", "color": "blue"}, {"d": 4, "label": "B", "color": "green"}]}},
+             [{"title": "Ball A", "tone": "blue", "facts": [["momentum", r"$p=2\times3=6\ \mathrm{kg\,m\,s^{-1}}$"], ["distance of its line from O", r"$r_\perp=0$"],
+                                                           ["angular momentum", r"$l=0$"]]},
+              {"title": "Ball B", "tone": "green", "facts": [["momentum", r"$p=6\ \mathrm{kg\,m\,s^{-1}}$"], ["distance of its line from O", r"$r_\perp=4\ \mathrm m$"],
+                                                            ["angular momentum", r"$l=4\times6=24\ \mathrm{kg\,m^2\,s^{-1}}$"]]}],
+             r"Same mass, same speed, both in straight lines: only the ball whose path **misses** O goes round O, so only it has angular momentum about O.",
+             c=["am-size", "am-line"]),
     L("am-l2", [r"A 2 kg ball at 3 m/s ($p=6\ \mathrm{kg\,m\,s^{-1}}$) moving along a line 4 m from O: $l=r_\perp p=4\times6=24\ \mathrm{kg\,m^2\,s^{-1}}$.",
                 r"The same ball moving along a line **through** O: $r_\perp=0$, so $l=0$.",
                 r"The same ball going round a circle of radius 0.5 m about O: $l=mvr=2\times3\times0.5=3\ \mathrm{kg\,m^2\,s^{-1}}$."],
@@ -277,6 +308,12 @@ relation = [
         c=["dl-dt"]),
     FX("rl-f1", "Torque and angular momentum", r"\boldsymbol\tau=\frac{d\boldsymbol{l}}{dt}", r"$\boldsymbol\tau=\dfrac{d\boldsymbol{l}}{dt}$ (twin of $\mathbf F=\dfrac{d\mathbf p}{dt}$)",
        note="Both taken about the same origin O.", c=["dl-dt"]),
+    CARDS("rl-cards", "The twin laws, same numbers", [
+        {"title": r"Moving along: $\mathbf F=\dfrac{d\mathbf p}{dt}$", "tone": "blue",
+         "latex": [r"p:\ 4\to10\ \text{in}\ 2\ \mathrm s", r"F=\frac{\Delta p}{\Delta t}=\frac{10-4}{2}"], "result": r"$F=3\ \mathrm N$"},
+        {"title": r"Turning: $\boldsymbol\tau=\dfrac{d\boldsymbol{l}}{dt}$", "tone": "red",
+         "latex": [r"l:\ 4\to10\ \text{in}\ 2\ \mathrm s", r"\tau=\frac{\Delta l}{\Delta t}=\frac{10-4}{2}"], "result": r"$\tau=3\ \mathrm{N\,m}$"}],
+          caption=r"$p$ in $\mathrm{kg\,m\,s^{-1}}$, $l$ in $\mathrm{kg\,m^2\,s^{-1}}$. The same arithmetic: a force is how fast momentum changes; a torque is how fast angular momentum changes.", c=["dl-dt"]),
     P("rl-p2", r"**What it means.** The time rate of change of the angular momentum of a particle equals the torque on it. A torque is "
                r"what speeds up, slows down or re-points turning motion, just as a force does for motion in a line. And the reverse: "
                r"if the angular momentum of a particle changes, some torque must be acting.", c=["dl-dt"]),
@@ -292,9 +329,9 @@ relation = [
          [r"$\mathbf v$ and $\mathbf p$ point the same way", r"$\mathbf v$ is perpendicular to $\mathbf p$",
           "the particle is at the origin", "the speed is constant"], 0,
          r"$\mathbf v\times m\mathbf v$: a vector crossed with a parallel vector is zero."),
-        (r"The angular momentum of a particle about O changes from $4\hat{\mathbf k}$ to $10\hat{\mathbf k}$ $\mathrm{kg\,m^2\,s^{-1}}$ in 2 s, at a steady rate. The torque on it about O is:",
-         [r"$3\hat{\mathbf k}$ N m", r"$6\hat{\mathbf k}$ N m", r"$7\hat{\mathbf k}$ N m", r"$12\hat{\mathbf k}$ N m"], 0,
-         r"$\boldsymbol\tau=\Delta\boldsymbol{l}/\Delta t=6\hat{\mathbf k}/2=3\hat{\mathbf k}$ N m."),
+        (r"The angular momentum of a particle about O rises steadily from $2\hat{\mathbf k}$ to $14\hat{\mathbf k}$ $\mathrm{kg\,m^2\,s^{-1}}$ in 3 s. The torque on it about O is:",
+         [r"$4\hat{\mathbf k}$ N m", r"$12\hat{\mathbf k}$ N m", r"$\tfrac{16}{3}\hat{\mathbf k}$ N m", r"$36\hat{\mathbf k}$ N m"], 0,
+         r"$\boldsymbol\tau=\Delta\boldsymbol{l}/\Delta t=12\hat{\mathbf k}/3=4\hat{\mathbf k}$ N m. 12 forgets to divide by the time; $16/3$ adds the two values instead of subtracting."),
     ], explain=(r"State the rotational twin of $\mathbf F=d\mathbf p/dt$ and say in words what it tells you.",
                 ["τ = dl/dt", "torque is the rate of change of angular momentum", "both about the same origin"]), c=["dl-dt"]),
 ]

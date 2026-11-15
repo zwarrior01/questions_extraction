@@ -149,110 +149,88 @@
      "id": "tq-p1",
      "type": "para",
      "level": "core",
-     "text": "**Start with a door.** It is a rigid body that can only turn about the vertical line through its hinges. Try three pushes of the **same** size: at the outer edge at right {{phy11-06-fig-6-18.angle|angles}} to the door, at the middle, and at the edge but pointing towards the hinge. **Predict before you press Play:** which push turns the door fastest, and which does nothing at all? Then play the figure and check."
+     "text": "**Start with a {{door-lab.door|door}}.** It {{door-lab.turn|turns}} only about the vertical line through its {{door-lab.hinge|hinges}}. Take a door **0.8 m** wide and push it with the **same 20 N** each time. **Predict first:** does it matter where you push?"
     },
     {
-     "id": "blk-phy11-06-extra-door-torque",
-     "type": "figure",
+     "id": "tq-ct1",
+     "type": "contrast",
      "level": "core",
-     "fig_id": "phy11-06-extra-door-torque",
-     "tool": "panels",
-     "params": {
-      "columns": 1,
-      "sequence": true,
-      "panels": [
-       {
-        "tool": "rod_forces",
-        "params": {
-         "length": 1,
-         "body": "bar",
-         "ends": [
-          "hinge",
-          ""
-         ],
-         "pivot": "A",
-         "supports": [
-          {
-           "at": "A",
-           "kind": "pivot"
-          }
-         ],
-         "forces": [
-          {
-           "label": "F",
-           "at": "B",
-           "mag": 10,
-           "dir": "normal",
-           "arc": true
-          }
-         ],
-         "move": true,
-         "net": true
+     "title": "Same push, two places",
+     "figure": {
+      "tool": "panels",
+      "fig_id": "door-two",
+      "params": {
+       "columns": 1,
+       "letters": false,
+       "panels": [
+        {
+         "tool": "door_torque",
+         "params": {
+          "L": 0.8,
+          "r": 0.8,
+          "F": 20,
+          "theta": 90,
+          "graph": false,
+          "split": false,
+          "arm": false
+         },
+         "caption": "Push A: at the edge"
         },
-        "caption": "at the edge"
-       },
-       {
-        "tool": "rod_forces",
-        "params": {
-         "length": 1,
-         "body": "bar",
-         "ends": [
-          "hinge",
-          ""
-         ],
-         "pivot": "A",
-         "supports": [
-          {
-           "at": "A",
-           "kind": "pivot"
-          }
-         ],
-         "forces": [
-          {
-           "label": "F",
-           "at": 0.5,
-           "mag": 10,
-           "dir": "normal",
-           "arc": true
-          }
-         ],
-         "move": true,
-         "net": true
-        },
-        "caption": "at the middle"
-       },
-       {
-        "tool": "rod_forces",
-        "params": {
-         "length": 1,
-         "body": "bar",
-         "ends": [
-          "hinge",
-          ""
-         ],
-         "pivot": "A",
-         "supports": [
-          {
-           "at": "A",
-           "kind": "pivot"
-          }
-         ],
-         "forces": [
-          {
-           "label": "F",
-           "at": "B",
-           "mag": 10,
-           "dir": "left"
-          }
-         ],
-         "move": true,
-         "net": true
-        },
-        "caption": "towards the hinge"
-       }
-      ]
+        {
+         "tool": "door_torque",
+         "params": {
+          "L": 0.8,
+          "r": 0.4,
+          "F": 20,
+          "theta": 90,
+          "graph": false,
+          "split": false,
+          "arm": false
+         },
+         "caption": "Push B: at the middle"
+        }
+       ]
+      }
      },
-     "caption": "A door seen from above, hinged at its left end. Play: the same push turns it fastest at the edge, half as well at the middle, and not at all when it points towards the hinge.",
+     "sides": [
+      {
+       "title": "Push A: edge",
+       "tone": "blue",
+       "facts": [
+        [
+         "distance from hinge",
+         "$r=0.8\\ \\mathrm m$"
+        ],
+        [
+         "push",
+         "$20\\ \\mathrm N$, at $90^\\circ$"
+        ],
+        [
+         "turning effect",
+         "$\\tau=16\\ \\mathrm{N\\,m}$"
+        ]
+       ]
+      },
+      {
+       "title": "Push B: middle",
+       "tone": "green",
+       "facts": [
+        [
+         "distance from hinge",
+         "$r=0.4\\ \\mathrm m$"
+        ],
+        [
+         "push",
+         "$20\\ \\mathrm N$, at $90^\\circ$"
+        ],
+        [
+         "turning effect",
+         "$\\tau=8\\ \\mathrm{N\\,m}$"
+        ]
+       ]
+      }
+     ],
+     "verdict": "Same force, half the distance, half the turning. For turning, **where** you push matters, not only how hard.",
      "concepts": [
       "torque-idea"
      ]
@@ -261,7 +239,7 @@
      "id": "tq-p2",
      "type": "para",
      "level": "core",
-     "text": "{{phy11-06-extra-door-torque-a.force-f|The push at the edge}} swings the door round fastest; {{phy11-06-extra-door-torque-b.force-f|the same push at the middle}} turns it only half as well; {{phy11-06-extra-door-torque-c.force-f|the push towards the hinge}} does not turn it at all. The same force gave three different results. So for turning, **the force alone is not enough**: what also matters is **where** it acts (how far from the hinge) and **how** it acts (its direction). A force applied on the hinge line itself cannot turn the door at all. This is why a door handle is fixed at the edge far from the hinges, and why a long spanner loosens a tight nut that a short one cannot.",
+     "text": "And **how** you push matters too: the same 20 N at the edge but pointing **towards the {{door-lab.hinge|hinge}}** does not {{door-lab.turn|turn}} {{door-lab.door|the door}} at all, and a push **at the hinge** does nothing however hard it is. That is why a door handle is fixed at the edge, far from the hinges, and why a long spanner loosens a nut that a short one cannot. The turning effect of a force has its own name.",
      "concepts": [
       "torque-idea"
      ]
@@ -282,7 +260,7 @@
      "id": "tq-p3",
      "type": "para",
      "level": "core",
-     "text": "{{phy11-06-fig-6-18.a|The position vector $\\mathbf r$}} runs from O to the point P where {{phy11-06-fig-6-18.b|the force $\\mathbf F$}} acts, and the two make {{phy11-06-fig-6-18.angle|an angle $\\theta$}}. {{phy11-06-fig-6-18.c|The torque $\\boldsymbol\\tau$}} comes out **{{phy11-06-fig-6-18.perpendicular|perpendicular}} to the plane** that holds $\\mathbf r$ and $\\mathbf F$ (the plane of the {{phy11-06-fig-6-18.axes|$x$- and $y$-axes}}). Its direction is given by the **right-handed screw rule**: turn a screw from $\\mathbf r$ towards $\\mathbf F$; the way it moves is the way $\\boldsymbol\\tau$ points.",
+     "text": "{{phy11-06-fig-6-18.a|The position vector $\\mathbf r$}} runs from O to the point P where {{phy11-06-fig-6-18.b|the force $\\mathbf F$}} acts, and the two make {{phy11-06-fig-6-18.angle|an angle $\\theta$}}. {{phy11-06-fig-6-18.c|The torque $\\boldsymbol\\tau$}} comes out **{{phy11-06-fig-6-18.perpendicular|perpendicular}} to the plane** that holds $\\mathbf r$ and $\\mathbf F$ (the plane of the {{phy11-06-fig-6-18.axes|$x$- and $y$-axes}}). Its direction is given by the **right-handed screw rule**: {{door-lab.turn|turn}} a screw from $\\mathbf r$ towards $\\mathbf F$; the way it moves is the way $\\boldsymbol\\tau$ points.",
      "concepts": [
       "torque-def"
      ]
@@ -340,24 +318,95 @@
      "id": "tq-p4",
      "type": "para",
      "level": "core",
-     "text": "**Why $\\sin\\theta$?** Split the force into two parts. The part **along** $\\mathbf r$ only pushes or pulls on O (on the hinge); it cannot turn anything. Only the part **across** $\\mathbf r$, $F_\\perp=F\\sin\\theta$, turns the body, so $\\tau=rF_\\perp$. Or keep the whole force and use its {{phy11-06-fig-6-18.perpendicular|perpendicular distance}} from O: $\\tau=r_\\perp F$. Both give the same number; use whichever is easier in the question.",
+     "text": "**Experiment: where does $\\sin\\theta$ come from?** Back to our door. Tap the cases, or slide $r$, $\\theta$ and $F$, and watch the push split in two. {{door-lab.along|The part along the door}}, $F\\cos\\theta$, only pulls on the {{door-lab.hinge|hinge}}; it turns nothing. Only {{door-lab.across|the part across the door}}, $F\\sin\\theta$, turns it. That is the $\\sin\\theta$. The same number comes another way: extend {{door-lab.line|the line of the push}} and measure {{door-lab.rperp|$r_\\perp$, the hinge's perpendicular distance from it}}. {{door-lab.graph|The small graph}} shows $\\tau$ for every {{phy11-06-fig-6-18.angle|angle}}: zero along {{door-lab.door|the door}}, largest at $90^\\circ$.",
      "concepts": [
       "torque-size"
      ]
     },
     {
-     "id": "tq-l1",
-     "type": "list",
+     "id": "blk-door-lab",
+     "type": "figure",
      "level": "core",
-     "style": "bullet",
-     "items": [
-      "$r=0.5\\ \\mathrm m$, $F=20\\ \\mathrm N$, $\\theta=90^\\circ$: $\\tau=0.5\\times20\\times1=10\\ \\mathrm{N\\,m}$ (the most this force can do here).",
-      "Same, $\\theta=30^\\circ$: $\\tau=0.5\\times20\\times0.5=5\\ \\mathrm{N\\,m}$ (half).",
-      "Same, $\\theta=0^\\circ$ (pulling straight out along $\\mathbf r$): $\\tau=0$.",
-      "Double the distance, $r=1\\ \\mathrm m$, $\\theta=90^\\circ$: $\\tau=20\\ \\mathrm{N\\,m}$ (double). Torque grows in step with $r$ and with $F$."
+     "fig_id": "door-lab",
+     "tool": "door_torque",
+     "params": {
+      "L": 0.8,
+      "r": 0.8,
+      "F": 20,
+      "theta": 90
+     },
+     "caption": "The 0.8 m door, a 20 N push. Tap a case, then slide. The big numbers are the answer for the push you set.",
+     "presets": [
+      {
+       "label": "Edge, at 90°",
+       "values": {
+        "r": 0.8,
+        "theta": 90
+       }
+      },
+      {
+       "label": "Middle, at 90°",
+       "values": {
+        "r": 0.4,
+        "theta": 90
+       }
+      },
+      {
+       "label": "Edge, slanting 30°",
+       "values": {
+        "r": 0.8,
+        "theta": 30
+       }
+      },
+      {
+       "label": "Towards the hinge",
+       "values": {
+        "r": 0.8,
+        "theta": 180
+       }
+      },
+      {
+       "label": "At the hinge",
+       "values": {
+        "r": 0,
+        "theta": 90
+       }
+      }
      ],
-     "title": "Put numbers in: what changes the torque?",
-     "quick": "$\\tau$ doubles with $r$ or $F$; it is largest at $90^\\circ$ and zero at $0^\\circ$.",
+     "cards": true,
+     "concepts": [
+      "torque-size",
+      "torque-zero"
+     ]
+    },
+    {
+     "id": "tq-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Two ways to the same answer (the slanting push, $\\theta=30^\\circ$)",
+     "cards": [
+      {
+       "title": "Use the part of the force: $\\tau=rF_\\perp$",
+       "tone": "blue",
+       "latex": [
+        "\\tau=r\\,(F\\sin\\theta)",
+        "=0.8\\times(20\\times0.5)",
+        "=0.8\\times10"
+       ],
+       "result": "$8\\ \\mathrm{N\\,m}$"
+      },
+      {
+       "title": "Use the moment arm: $\\tau=r_\\perp F$",
+       "tone": "green",
+       "latex": [
+        "\\tau=(r\\sin\\theta)\\,F",
+        "=(0.8\\times0.5)\\times20",
+        "=0.4\\times20"
+       ],
+       "result": "$8\\ \\mathrm{N\\,m}$"
+      }
+     ],
+     "caption": "Pick whichever is easier in the question: the part of the force across $\\mathbf r$, or the perpendicular distance of the force's line.",
      "concepts": [
       "torque-size"
      ]
@@ -367,7 +416,7 @@
      "type": "table",
      "level": "core",
      "columns": [
-      "The door push",
+      "The 20 N push on the 0.8 m door",
       "In the formula",
       "Torque"
      ],
@@ -375,30 +424,30 @@
       [
        "At the hinge",
        "$r=0$",
-       "zero"
-      ],
-      [
-       "No push at all",
-       "$F=0$",
-       "zero"
+       "$0$"
       ],
       [
        "At the edge, towards the hinge",
-       "$\\theta=180^\\circ$, line of action through O",
-       "zero"
+       "$\\theta=180^\\circ$: line of action through the {{door-lab.hinge|hinge}}",
+       "$0$"
       ],
       [
-       "At the middle, at right angles",
-       "$r=\\tfrac{1}{2}$ width, $\\theta=90^\\circ$",
-       "half of the best"
+       "At the edge, slanting $30^\\circ$",
+       "$\\sin30^\\circ=0.5$",
+       "$8\\ \\mathrm{N\\,m}$"
       ],
       [
-       "At the edge, at right angles",
+       "At the middle, at $90^\\circ$",
+       "$r=0.4\\ \\mathrm m$",
+       "$8\\ \\mathrm{N\\,m}$"
+      ],
+      [
+       "At the edge, at $90^\\circ$",
        "$r$ largest, $\\sin\\theta=1$",
-       "largest"
+       "$16\\ \\mathrm{N\\,m}$ (the most)"
       ]
      ],
-     "title": "When is the torque zero?",
+     "title": "Every case of the story in one table",
      "quick": "$\\tau=0$ when $r=0$, $F=0$, or the line of the force passes through O ($\\theta=0^\\circ$ or $180^\\circ$).",
      "concepts": [
       "torque-zero"
@@ -418,7 +467,7 @@
      "id": "tq-p6",
      "type": "para",
      "level": "core",
-     "text": "**Direction in a flat (2D) problem.** When $\\mathbf r$ and $\\mathbf F$ lie in the page, $\\boldsymbol\\tau$ is {{phy11-06-fig-6-18.perpendicular|perpendicular}} to the page. A force that turns the body **anticlockwise** gives a torque **out of** the page; **clockwise** gives a torque **into** the page. That is all the right-hand rule says in such problems.",
+     "text": "**Direction in a flat (2D) problem.** When $\\mathbf r$ and $\\mathbf F$ lie in the page, $\\boldsymbol\\tau$ is {{phy11-06-fig-6-18.perpendicular|perpendicular}} to the page. A force that {{door-lab.turn|turns}} the body **anticlockwise** gives a torque **out of** the page; **clockwise** gives a torque **into** the page. That is all the right-hand rule says in such problems.",
      "concepts": [
       "torque-direction"
      ]
@@ -586,7 +635,7 @@
      "id": "tq-tip2",
      "type": "tip",
      "level": "core",
-     "text": "**How it is asked.** (a) $\\boldsymbol\\tau$ of a force given in $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$ about the origin or about another point (then use $\\mathbf r-\\mathbf r_0$); (b) a force on a rod or door at an {{phy11-06-fig-6-18.angle|angle}}: find $\\tau$; (c) statements: when is $\\tau=0$, is torque a vector, its unit and dimensions."
+     "text": "**How it is asked.** (a) $\\boldsymbol\\tau$ of a force given in $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$ about the origin or about another point (then use $\\mathbf r-\\mathbf r_0$); (b) a force on a rod or {{door-lab.door|door}} at an {{phy11-06-fig-6-18.angle|angle}}: find $\\tau$; (c) statements: when is $\\tau=0$, is torque a vector, its unit and dimensions."
     },
     {
      "id": "tq-chk",
@@ -708,6 +757,75 @@
      "text": "A particle heading straight at O, or straight away from it, is not going **round** O at all, so it has no angular momentum about O. The most common exam case is the opposite one: a particle going round a circle of radius $r$ with speed $v$, about the centre. There $\\mathbf r\\perp\\mathbf v$, so $l=mvr$.",
      "concepts": [
       "am-size"
+     ]
+    },
+    {
+     "id": "am-ct1",
+     "type": "contrast",
+     "level": "core",
+     "title": "Same ball, two paths",
+     "figure": {
+      "tool": "paths_about_point",
+      "fig_id": "ball-two",
+      "params": {
+       "m": 2,
+       "v": 3,
+       "paths": [
+        {
+         "d": 0,
+         "label": "A",
+         "color": "blue"
+        },
+        {
+         "d": 4,
+         "label": "B",
+         "color": "green"
+        }
+       ]
+      }
+     },
+     "sides": [
+      {
+       "title": "Ball A",
+       "tone": "blue",
+       "facts": [
+        [
+         "momentum",
+         "$p=2\\times3=6\\ \\mathrm{kg\\,m\\,s^{-1}}$"
+        ],
+        [
+         "distance of its line from O",
+         "$r_\\perp=0$"
+        ],
+        [
+         "angular momentum",
+         "$l=0$"
+        ]
+       ]
+      },
+      {
+       "title": "Ball B",
+       "tone": "green",
+       "facts": [
+        [
+         "momentum",
+         "$p=6\\ \\mathrm{kg\\,m\\,s^{-1}}$"
+        ],
+        [
+         "distance of its line from O",
+         "$r_\\perp=4\\ \\mathrm m$"
+        ],
+        [
+         "angular momentum",
+         "$l=4\\times6=24\\ \\mathrm{kg\\,m^2\\,s^{-1}}$"
+        ]
+       ]
+      }
+     ],
+     "verdict": "Same mass, same speed, both in straight lines: only the ball whose path **misses** O goes round O, so only it has angular momentum about O.",
+     "concepts": [
+      "am-size",
+      "am-line"
      ]
     },
     {
@@ -928,6 +1046,36 @@
      ]
     },
     {
+     "id": "rl-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "The twin laws, same numbers",
+     "cards": [
+      {
+       "title": "Moving along: $\\mathbf F=\\dfrac{d\\mathbf p}{dt}$",
+       "tone": "blue",
+       "latex": [
+        "p:\\ 4\\to10\\ \\text{in}\\ 2\\ \\mathrm s",
+        "F=\\frac{\\Delta p}{\\Delta t}=\\frac{10-4}{2}"
+       ],
+       "result": "$F=3\\ \\mathrm N$"
+      },
+      {
+       "title": "Turning: $\\boldsymbol\\tau=\\dfrac{d\\boldsymbol{l}}{dt}$",
+       "tone": "red",
+       "latex": [
+        "l:\\ 4\\to10\\ \\text{in}\\ 2\\ \\mathrm s",
+        "\\tau=\\frac{\\Delta l}{\\Delta t}=\\frac{10-4}{2}"
+       ],
+       "result": "$\\tau=3\\ \\mathrm{N\\,m}$"
+      }
+     ],
+     "caption": "$p$ in $\\mathrm{kg\\,m\\,s^{-1}}$, $l$ in $\\mathrm{kg\\,m^2\\,s^{-1}}$. The same arithmetic: a force is how fast momentum changes; a torque is how fast angular momentum changes.",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
      "id": "rl-p2",
      "type": "para",
      "level": "core",
@@ -980,15 +1128,15 @@
       },
       {
        "id": "rl-chk-q2",
-       "q": "The angular momentum of a particle about O changes from $4\\hat{\\mathbf k}$ to $10\\hat{\\mathbf k}$ $\\mathrm{kg\\,m^2\\,s^{-1}}$ in 2 s, at a steady rate. The torque on it about O is:",
+       "q": "The angular momentum of a particle about O rises steadily from $2\\hat{\\mathbf k}$ to $14\\hat{\\mathbf k}$ $\\mathrm{kg\\,m^2\\,s^{-1}}$ in 3 s. The torque on it about O is:",
        "options": [
-        "$3\\hat{\\mathbf k}$ N m",
-        "$6\\hat{\\mathbf k}$ N m",
-        "$7\\hat{\\mathbf k}$ N m",
-        "$12\\hat{\\mathbf k}$ N m"
+        "$4\\hat{\\mathbf k}$ N m",
+        "$12\\hat{\\mathbf k}$ N m",
+        "$\\tfrac{16}{3}\\hat{\\mathbf k}$ N m",
+        "$36\\hat{\\mathbf k}$ N m"
        ],
        "answer": 0,
-       "why": "$\\boldsymbol\\tau=\\Delta\\boldsymbol{l}/\\Delta t=6\\hat{\\mathbf k}/2=3\\hat{\\mathbf k}$ N m."
+       "why": "$\\boldsymbol\\tau=\\Delta\\boldsymbol{l}/\\Delta t=12\\hat{\\mathbf k}/3=4\\hat{\\mathbf k}$ N m. 12 forgets to divide by the time; $16/3$ adds the two values instead of subtracting."
       }
      ],
      "explain": {
