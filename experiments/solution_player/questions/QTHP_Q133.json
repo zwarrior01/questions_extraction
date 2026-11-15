@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTHP_Q133",
+ "meta": {
+  "title": "Variable conduction",
+  "chip": "Physics · Thermal Properties of Matter · Conduction",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Conduction"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An insulated rod of length L and area A has conductivity k(x) = $k_{0}$/(1 + x/L), measured from its hot end. For end temperature difference $\\Delta T$, its steady rate of heat flow is"
+  ],
+  "options": [
+   {
+    "text": "k₀AΔT/(L ln 2)",
+    "why_wrong": "This integrates k rather than 1/k along the rod."
+   },
+   {
+    "text": "3k₀AΔT/($2\\,\\text{L}$)",
+    "why_wrong": "This interchanges resistance and conductance factors."
+   },
+   {
+    "text": "2k₀AΔT/($3\\,\\text{L}$)"
+   },
+   {
+    "text": "k₀AΔT/($2\\,\\text{L}$)",
+    "why_wrong": "This uses the cold-end conductivity for the entire rod."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the steady rate of heat flow.",
+ "steps": [
+  {
+   "title": "Set up",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Add the resistances of thin elements in series: dR = dx/[Ak(x)]."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "R = (1/Ak₀)∫₀ᴸ(1 + x/L)dx = 3L/(2Ak₀)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Therefore H = ΔT/R = 2k₀AΔT/(3L)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Add the resistances of thin elements in series: dR = dx/[Ak(x)].",
+ "mistake": "This interchanges resistance and conductance factors.",
+ "remember": "Spatially varying conductivity enters the integral of 1/k(x).",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermal:physics_thermal_properties_of_matter-C4.1-s2",
+  "explanation": "Add the resistances of thin elements in series: dR = dx/[Ak(x)].\nR = (1/Ak₀)∫₀ᴸ(1 + x/L)dx = 3L/(2Ak₀).\nTherefore H = ΔT/R = 2k₀AΔT/(3L).",
+  "factory_id": "physics_thermal_properties_of_matter-C4.1-s2",
+  "variant": "C4.1",
+  "role": "anchor"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTHP_Q155",
+ "meta": {
+  "title": "Logarithmic cooling graph",
+  "chip": "Physics · Thermal Properties of Matter · Newton’s Law Of Cooling",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Newton’s Law Of Cooling"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Bodies P and Q of masses m and $2\\,\\text{m}$ obey Newton’s law with the same heat-loss coefficient. Their logarithmic cooling plots are shown, with $\\theta$ the temperature excess. Their specific heats satisfy"
+  ],
+  "options": [
+   {
+    "text": "c_P = 3c_Q"
+   },
+   {
+    "text": "c_P = 2c_Q",
+    "why_wrong": "This uses only the masses and ignores the different cooling slopes."
+   },
+   {
+    "text": "2c_P = 3c_Q",
+    "why_wrong": "This uses the slope ratio but ignores the mass ratio."
+   },
+   {
+    "text": "c_Q = 3c_P",
+    "why_wrong": "This reverses the relation between cooling slope and heat capacity."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "t / min",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "ln(θ / K)",
+     "min": 0,
+     "max": 5,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "P",
+      "type": "line",
+      "from": [
+       0,
+       4
+      ],
+      "to": [
+       5,
+       3
+      ],
+      "label": "P",
+      "color": "ink"
+     },
+     {
+      "id": "Q",
+      "type": "line",
+      "from": [
+       0,
+       4
+      ],
+      "to": [
+       5,
+       2.5
+      ],
+      "label": "Q",
+      "color": "a"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Compare the specific heats.",
+ "steps": [
+  {
+   "title": "Set up",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For Newton cooling, the magnitude of the logarithmic slope is h/(mc)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The graph gives slope magnitudes 0.2 min⁻¹ for P and 0.3 min⁻¹ for Q."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Thus c_P/c_Q = (2m × 0.3)/(m × 0.2) = 3, so c_P = 3c_Q."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "For Newton cooling, the magnitude of the logarithmic slope is h/(mc).",
+ "mistake": "This reverses the relation between cooling slope and heat capacity.",
+ "remember": "A logarithmic cooling slope measures the reciprocal of total heat capacity.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermal:physics_thermal_properties_of_matter-E2.3-s2",
+  "explanation": "For Newton cooling, the magnitude of the logarithmic slope is h/(mc).\nThe graph gives slope magnitudes 0.2 min⁻¹ for P and 0.3 min⁻¹ for Q.\nThus c_P/c_Q = (2m × 0.3)/(m × 0.2) = 3, so c_P = 3c_Q.",
+  "factory_id": "physics_thermal_properties_of_matter-E2.3-s2",
+  "variant": "E2.3",
+  "role": "practice"
+ }
+}

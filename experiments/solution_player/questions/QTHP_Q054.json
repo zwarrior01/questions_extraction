@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTHP_Q054",
+ "meta": {
+  "title": "Radial conduction",
+  "chip": "Physics · Thermal Properties of Matter · Conduction",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Conduction"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A spherical insulating shell has inner radius a, outer radius b and constant conductivity k. Its inner and outer surfaces are held at T_h and T_c. The steady radial thermal resistance is"
+  ],
+  "options": [
+   {
+    "text": "4πkab/(b − a)",
+    "why_wrong": "This is conductance, the reciprocal of resistance."
+   },
+   {
+    "text": "ln(b/a)/(2πk)",
+    "why_wrong": "A logarithm describes cylindrical rather than spherical radial area."
+   },
+   {
+    "text": "(b − a)/(4πka²)",
+    "why_wrong": "This holds the conducting area at its inner-surface value throughout the shell."
+   },
+   {
+    "text": "(b − a)/(4πkab)"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Determine the requested radial conduction.",
+ "steps": [
+  {
+   "title": "Step 1",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At radius r, the conduction area is 4πr²."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 2",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Integrate dR = dr/(4πkr²) from a to b."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 3",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "R = (1/4πk)(1/a − 1/b) = (b − a)/(4πkab)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "At radius r, the conduction area is 4πr².",
+ "mistake": "This holds the conducting area at its inner-surface value throughout the shell.",
+ "remember": "Radial thermal resistance requires the area at each radius.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermal:physics_thermal_properties_of_matter-C4.2",
+  "explanation": "At radius r, the conduction area is 4πr².\nIntegrate dR = dr/(4πkr²) from a to b.\nR = (1/4πk)(1/a − 1/b) = (b − a)/(4πkab).",
+  "factory_id": "physics_thermal_properties_of_matter-C4.2",
+  "variant": "C4.2",
+  "role": "challenge"
+ }
+}

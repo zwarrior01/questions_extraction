@@ -1,0 +1,134 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTHP_Q082",
+ "meta": {
+  "title": "Temperature change from a calibration graph",
+  "chip": "Physics · Thermal Properties of Matter · Temperature And Heat",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Temperature And Heat"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The calibration graph of a linear thermometer is shown. If its reading decreases by n divisions, the corresponding fall in temperature is"
+  ],
+  "options": [
+   {
+    "text": "2n K"
+   },
+   {
+    "text": "3n/$2\\,\\text{K}$",
+    "why_wrong": "This uses the ratio of the final readings, 60/40, instead of the ratio of their changes."
+   },
+   {
+    "text": "n K",
+    "why_wrong": "This assumes that one thermometer division equals one kelvin."
+   },
+   {
+    "text": "n/$2\\,\\text{K}$",
+    "why_wrong": "This uses the slope ΔX/Δθ instead of its reciprocal to convert divisions to a temperature interval."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "θ / °C",
+     "min": 0,
+     "max": 80,
+     "ticks": 20
+    },
+    "y": {
+     "label": "X / divisions",
+     "min": 0,
+     "max": 50,
+     "ticks": 10
+    },
+    "grid": true,
+    "items": [
+     {
+      "id": "calibration",
+      "type": "line",
+      "from": [
+       0,
+       10
+      ],
+      "to": [
+       60,
+       40
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "p",
+      "type": "point",
+      "at": [
+       0,
+       10
+      ],
+      "label": "P (0, 10)"
+     },
+     {
+      "id": "q",
+      "type": "point",
+      "at": [
+       60,
+       40
+      ],
+      "label": "Q (60, 40)"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Find the fall in temperature for a decrease of n divisions.",
+ "steps": [
+  {
+   "title": "Read changes on the graph",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔX/Δθ = (40 − 10)/(60 − 0) = 1/2 division per °C."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Convert the interval",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "A decrease of n divisions represents a fall of 2n °C.",
+       "A temperature interval has the same magnitude in Celsius degrees and kelvin; the fall is 2n K."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the slope of the calibration line to convert a reading change into a temperature interval.",
+ "mistake": "Taking the ratio of two readings retains the offset and gives the wrong scale factor.",
+ "remember": "Use differences to obtain the slope; Celsius and kelvin temperature intervals are equal.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermal:physics_thermal_properties_of_matter-A1.2-s2",
+  "explanation": "The graph gives a change of 30 divisions for a temperature change of 60 °C.\nThus n divisions correspond to a temperature interval of 2n °C.\nCelsius and kelvin intervals have the same magnitude, so the fall is 2n K.",
+  "factory_id": "physics_thermal_properties_of_matter-A1.2-s2",
+  "variant": "A1.2",
+  "role": "practice"
+ }
+}

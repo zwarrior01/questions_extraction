@@ -1,0 +1,148 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTHP_Q071",
+ "meta": {
+  "title": "Peak comparison",
+  "chip": "Physics · Thermal Properties of Matter · Blackbody Radiation",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Blackbody Radiation"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The figure shows blackbody spectra P and Q on a common vertical scale. Which temperature ordering follows from their peak wavelengths?"
+  ],
+  "options": [
+   {
+    "text": "The ordering depends on their radii",
+    "why_wrong": "Blackbody peak wavelength depends on temperature, not radius."
+   },
+   {
+    "text": "T_P < T_Q",
+    "why_wrong": "Peak wavelength varies inversely with temperature."
+   },
+   {
+    "text": "T_P > T_Q"
+   },
+   {
+    "text": "T_P = T_Q",
+    "why_wrong": "Equal temperatures would give equal peak wavelengths."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "Wavelength / μm",
+     "min": 0,
+     "max": 2.5,
+     "ticks": 0.5
+    },
+    "y": {
+     "label": "Spectral power / arb. units",
+     "min": 0,
+     "max": 18,
+     "ticks": 3
+    },
+    "items": [
+     {
+      "id": "P",
+      "type": "curve",
+      "fn": "100/(x^5*(exp(8/(3*x))-1))",
+      "from": 0.06,
+      "to": 2.5,
+      "color": "a"
+     },
+     {
+      "id": "Q",
+      "type": "curve",
+      "fn": "100/(x^5*(exp(4/x)-1))",
+      "from": 0.06,
+      "to": 2.5,
+      "color": "v"
+     },
+     {
+      "id": "labelP",
+      "type": "text",
+      "at": [
+       0.72,
+       16
+      ],
+      "text": "P"
+     },
+     {
+      "id": "labelQ",
+      "type": "text",
+      "at": [
+       1.02,
+       2.8
+      ],
+      "text": "Q"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the requested peak comparison.",
+ "steps": [
+  {
+   "title": "Step 1",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Wien’s displacement law gives λ_peak T = constant."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 2",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The smaller peak wavelength therefore corresponds to the higher temperature."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 3",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Thus T_P > T_Q."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Wien’s displacement law gives λ_peak T = constant.",
+ "mistake": "Peak wavelength varies inversely with temperature.",
+ "remember": "Read temperature from peak position, not object size.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermal:physics_thermal_properties_of_matter-E1.3",
+  "explanation": "Wien’s displacement law gives λ_peak T = constant.\nThe smaller peak wavelength therefore corresponds to the higher temperature.\nThus T_P > T_Q.",
+  "factory_id": "physics_thermal_properties_of_matter-E1.3",
+  "variant": "E1.3",
+  "role": "practice"
+ }
+}

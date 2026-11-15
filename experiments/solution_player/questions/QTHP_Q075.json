@@ -1,0 +1,142 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTHP_Q075",
+ "meta": {
+  "title": "Logarithmic cooling graph",
+  "chip": "Physics · Thermal Properties of Matter · Newton’s Law Of Cooling",
+  "subject": "Physics",
+  "chapter": "Thermal Properties of Matter",
+  "subtopic": "Newton’s Law Of Cooling"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Equal-mass bodies P and Q cool under Newton’s law with the same heat-loss coefficient h. The plotted logarithms use $\\theta$ = T − T_room. Which specific-heat relation follows from the slopes?"
+  ],
+  "options": [
+   {
+    "text": "c_Q = c_P",
+    "why_wrong": "Equal heat capacities would give equal slopes."
+   },
+   {
+    "text": "c_Q = c_P/2"
+   },
+   {
+    "text": "c_Q = 2c_P",
+    "why_wrong": "A steeper cooling line means a smaller heat capacity."
+   },
+   {
+    "text": "c_Q = c_P/4",
+    "why_wrong": "The heat capacity depends on the first power of the inverse slope, not its square."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "t / min",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "ln(θ / K)",
+     "min": 0,
+     "max": 4,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "P",
+      "type": "line",
+      "from": [
+       0,
+       3.6
+      ],
+      "to": [
+       5,
+       2.6
+      ],
+      "label": "P",
+      "color": "a"
+     },
+     {
+      "id": "Q",
+      "type": "line",
+      "from": [
+       0,
+       3.6
+      ],
+      "to": [
+       5,
+       1.6
+      ],
+      "label": "Q",
+      "color": "v"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the requested logarithmic cooling graph.",
+ "steps": [
+  {
+   "title": "Step 1",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The slope of ln θ against time is −h/(mc)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 2",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The magnitude of Q’s slope is twice that of P."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Step 3",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At the same mass and h, c_Q = c_P/2."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The slope of ln θ against time is −h/(mc).",
+ "mistake": "A steeper cooling line means a smaller heat capacity.",
+ "remember": "The magnitude of a log-cooling slope is inversely proportional to heat capacity.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermal:physics_thermal_properties_of_matter-E2.3",
+  "explanation": "The slope of ln θ against time is −h/(mc).\nThe magnitude of Q’s slope is twice that of P.\nAt the same mass and h, c_Q = c_P/2.",
+  "factory_id": "physics_thermal_properties_of_matter-E2.3",
+  "variant": "E2.3",
+  "role": "practice"
+ }
+}
