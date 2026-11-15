@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q073",
+ "meta": {
+  "title": "Depth for a specified fractional volume compression",
+  "chip": "Physics · Mechanical Properties of Solids · Bulk Modulus and Hydraulic Compression",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Bulk Modulus and Hydraulic Compression"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A solid sphere of bulk modulus $4.0 \\times 10^{8}\\,\\text{Pa}$ is lowered into oil of density $8.0 \\times 10^{2}\\,\\text{kg}\\,\\text{m}^{-3}$. At what depth below the surface does its volume decrease by $0.12\\,\\%$? Take g = $10\\,\\text{m}\\,\\text{s}^{-2}$."
+  ],
+  "options": [
+   {
+    "text": "$6000\\,\\text{m}$",
+    "why_wrong": "Using a percentage as an ordinary fraction makes the required pressure and depth 100 times too large."
+   },
+   {
+    "text": "$180\\,\\text{m}$",
+    "why_wrong": "The stated decrease is a volume fraction; treating it as a linear strain and tripling it overestimates depth."
+   },
+   {
+    "text": "$0.6\\,\\text{m}$",
+    "why_wrong": "The percent unit already supplies the factor of one hundred; applying it twice makes the depth too small."
+   },
+   {
+    "text": "$60\\,\\text{m}$"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the depth below the surface.",
+ "steps": [
+  {
+   "title": "Measure pressure from the surface",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta p=\\rho gh$; surface pressure is already included in the reference volume."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply bulk compression",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta p=Bf$, so $h=Bf/(\\rho g)$ with $f$ expressed as a fraction."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 60 m."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Match the extra hydrostatic pressure at depth to the pressure needed for the specified volume fraction.",
+ "mistake": "Using a percentage as an ordinary fraction makes the required pressure and depth 100 times too large.",
+ "remember": "A change relative to the surface volume depends on the pressure increase from the surface.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-D3.2-s2",
+  "explanation": "$\\Delta p=\\rho gh$; surface pressure is already included in the reference volume.\n$\\Delta p=Bf$, so $h=Bf/(\\rho g)$ with $f$ expressed as a fraction.\nThe required value is 60 m.",
+  "factory_id": "physics_mechanical_properties_of_solids-D3.2-s2",
+  "variant": "D3.2",
+  "role": "practice"
+ }
+}

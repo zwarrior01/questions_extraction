@@ -1,0 +1,115 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q049",
+ "meta": {
+  "title": "Two end-to-end wires under a common tensile load: total extension",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A brass wire (length $0.60\\,\\text{m}$, diameter $0.80\\,\\text{mm}$) is joined end to end to an aluminium wire (length $1.20\\,\\text{m}$, diameter $1.00\\,\\text{mm}$). The top is fixed and a force of $18\\,\\text{N}$ acts at the bottom. Given Y = $9.0 \\times 10^{10}\\,\\text{Pa}$ for brass and $7.0 \\times 10^{10}\\,\\text{Pa}$ for aluminium, what is their total extension?"
+  ],
+  "options": [
+   {
+    "text": "$0.158\\,\\text{mm}$",
+    "why_wrong": "Using each diameter as its radius makes both cross-sectional areas four times too large."
+   },
+   {
+    "text": "$0.632\\,\\text{mm}$"
+   },
+   {
+    "text": "$0.316\\,\\text{mm}$",
+    "why_wrong": "The full force passes through both series wires; it is not shared equally between them."
+   },
+   {
+    "text": "$0.393\\,\\text{mm}$",
+    "why_wrong": "Counting only the lower aluminium wire ignores the extension of the brass suspension."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "hanging_wires",
+   "params": {
+    "wires": [
+     {
+      "L": 0.6,
+      "d_mm": 0.8,
+      "Y": 90,
+      "name": "Brass"
+     },
+     {
+      "L": 1.2,
+      "d_mm": 1,
+      "Y": 70,
+      "name": "Aluminium"
+     }
+    ],
+    "F": 18
+   }
+  }
+ },
+ "ask": "Find the total extension.",
+ "steps": [
+  {
+   "title": "Find the loading",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "A cut through either light wire transmits the same 18 N bottom force."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Add the series extensions",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$x=\\dfrac{4F}{\\pi}\\left(\\dfrac{L_b}{d_b^2Y_b}+\\dfrac{L_a}{d_a^2Y_a}\\right)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.632 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the same transmitted force in both wires and add their separate extensions.",
+ "mistake": "Counting only the lower aluminium wire ignores the extension of the brass suspension.",
+ "remember": "Series elements share force, while their extensions add.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B3.1-s2",
+  "explanation": "A cut through either light wire transmits the same 18 N bottom force.\n$x=\\dfrac{4F}{\\pi}\\left(\\dfrac{L_b}{d_b^2Y_b}+\\dfrac{L_a}{d_a^2Y_a}\\right)$.\nThe required value is 0.632 mm.",
+  "factory_id": "physics_mechanical_properties_of_solids-B3.1-s2",
+  "variant": "B3.1",
+  "role": "anchor"
+ }
+}

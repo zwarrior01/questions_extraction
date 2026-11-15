@@ -1,0 +1,112 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q057",
+ "meta": {
+  "title": "Young modulus from a calibrated stress-strain graph",
+  "chip": "Physics · Mechanical Properties of Solids · Stress-Strain Testing and the Elastic Region",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Stress-Strain Testing and the Elastic Region"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Young’s modulus of the material whose stress–strain graph is shown is"
+  ],
+  "options": [
+   {
+    "text": "$4.8 \\times 10^{10}\\,\\text{Pa}$",
+    "why_wrong": "Pairing the stress increment with the final strain uses inconsistent endpoints."
+   },
+   {
+    "text": "$8 \\times 10^{10}\\,\\text{Pa}$"
+   },
+   {
+    "text": "$80000\\,\\text{Pa}$",
+    "why_wrong": "The stress values are in MPa; reading them as Pa misses a factor of one million."
+   },
+   {
+    "text": "$3.43 \\times 10^{10}\\,\\text{Pa}$",
+    "why_wrong": "The slope uses the difference of strains, not their sum."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "stress_strain",
+   "params": {
+    "curve": "points",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      80
+     ]
+    ],
+    "straight": 1,
+    "x": {
+     "label": "ε (%)",
+     "max": 0.12,
+     "ticks": 0.04,
+     "scale": 0.01
+    },
+    "y": {
+     "label": "σ (MPa)",
+     "max": 100,
+     "ticks": 20,
+     "scale": 1000000.0
+    },
+    "grid": true
+   }
+  }
+ },
+ "ask": "Find the Young’s modulus.",
+ "steps": [
+  {
+   "title": "Read the graph",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The line passes through strain $0.10\\%=10^{-3}$ and stress $80\\,\\mathrm{MPa}$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use the slope",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$Y=\\sigma/\\epsilon=8\\times10^{10}\\,\\mathrm{Pa}$."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Read the straight-line slope using the axis scales.",
+ "mistake": "The slope uses the difference of strains, not their sum.",
+ "remember": "Young’s modulus is the physical slope after axis calibration.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-C1.1-s2",
+  "explanation": "Young’s modulus is the slope of the stress–strain graph.\n$Y=(80\\times10^6)/(10\\times10^{-4})$.\nYoung’s modulus is 8 × 10¹⁰ Pa.",
+  "factory_id": "physics_mechanical_properties_of_solids-C1.1-s2",
+  "variant": "C1.1",
+  "role": "anchor"
+ }
+}

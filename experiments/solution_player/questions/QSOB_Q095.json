@@ -1,0 +1,83 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q095",
+ "meta": {
+  "title": "Hollow versus solid torsional strength",
+  "chip": "Physics · Mechanical Properties of Solids · Shear Modulus and Modulus of Rigidity",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Shear Modulus and Modulus of Rigidity"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A solid rod of radius b is replaced by a hollow rod of outer radius R and inner radius a, with the same mass, length and material. Both have the same limiting shear stress. The maximum safe twisting couple of the hollow rod divided by that of the solid rod is"
+  ],
+  "options": [
+   {
+    "text": "R/b",
+    "why_wrong": "The inner-radius contribution a² is missing from the numerator."
+   },
+   {
+    "text": "b/R",
+    "why_wrong": "Equal mass fixes area, but it does not make torque proportional to the reciprocal outer radius."
+   },
+   {
+    "text": "($R^{2}$ + $a^{2}$)/(Rb)"
+   },
+   {
+    "text": "($R^{2}$ − $a^{2}$)/(Rb)",
+    "why_wrong": "This replaces the sum R² + a² by the area difference."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Choose the correct description.",
+ "steps": [
+  {
+   "title": "Use equal mass",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Equal mass and length give b² = R² − a²."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare the torque limits",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The maximum safe couple is proportional to the polar second moment divided by the outer radius.",
+       "The ratio is (R⁴ − a⁴)/(Rb³) = (R² + a²)/(Rb)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use equal cross-sectional areas and compare J divided by outer radius.",
+ "mistake": "Equal mass does not make the torque limit inversely proportional to outer radius alone.",
+ "remember": "Equal mass fixes area, but torsional strength depends on how that area is distributed.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-D8.4-s2",
+  "explanation": "Equal mass and length give b² = R² − a².\nThe maximum safe couple is proportional to the polar second moment divided by the outer radius.\nThe ratio is (R⁴ − a⁴)/(Rb³) = (R² + a²)/(Rb).",
+  "factory_id": "physics_mechanical_properties_of_solids-D8.4-s2",
+  "variant": "D8.4",
+  "role": "read"
+ }
+}

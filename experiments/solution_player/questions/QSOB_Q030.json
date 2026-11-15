@@ -1,0 +1,91 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q030",
+ "meta": {
+  "title": "Elastic energy stored in torsion",
+  "chip": "Physics · Mechanical Properties of Solids · Elastic Potential Energy of a Stretched Wire",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Elastic Potential Energy of a Stretched Wire"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A solid circular wire of length L, radius r and shear modulus G is twisted elastically through a small angle $\\phi$ at one end while the other end is fixed. The stored elastic energy is"
+  ],
+  "options": [
+   {
+    "text": "πGr⁴φ/($4\\,\\text{L}$)",
+    "why_wrong": "Energy is quadratic in twist because the restoring couple itself increases linearly with twist."
+   },
+   {
+    "text": "πGr⁴φ²/($4\\,\\text{L}$)"
+   },
+   {
+    "text": "πGr²φ²/($4\\,\\text{L}$)",
+    "why_wrong": "Torsional stiffness contains the fourth power of radius, not its square."
+   },
+   {
+    "text": "πGr⁴φ²/($2\\,\\text{L}$)",
+    "why_wrong": "Using the final torque throughout twisting omits the factor one-half in the work."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "torsion_shaft",
+   "params": {
+    "r_mm": 1,
+    "L": 0.5,
+    "phi": 0.2,
+    "values": false
+   }
+  }
+ },
+ "ask": "Find the stored elastic energy of the twisted wire.",
+ "steps": [
+  {
+   "title": "Identify the response",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The restoring couple grows linearly with twist: M = Cφ, where C = πGr⁴/(2L)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The work stored is the area under the couple-twist line, U = ½Cφ² = πGr⁴φ²/(4L)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Integrate the linearly increasing restoring couple over the twist.",
+ "mistake": "Multiplying final torque by the full angle without averaging.",
+ "remember": "Torsional elastic energy is ½ times final couple times twist.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-E1.3",
+  "explanation": "The restoring couple grows linearly with twist: M = Cφ, where C = πGr⁴/(2L).\nThe work stored is the area under the couple-twist line, U = ½Cφ² = πGr⁴φ²/(4L).",
+  "factory_id": "physics_mechanical_properties_of_solids-E1.3",
+  "variant": "E1.3",
+  "role": "read"
+ }
+}

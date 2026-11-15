@@ -1,0 +1,100 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q044",
+ "meta": {
+  "title": "Young’s modulus from two load readings",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A wire of natural length $1.50\\,\\text{m}$ and cross-sectional area $0.50\\,\\text{mm}^{2}$ has lengths $l_{1}$ = $1.5002\\,\\text{m}$ and $l_{2}$ = $1.5008\\,\\text{m}$ under loads $W_{1}$ = $10\\,\\text{N}$ and $W_{2}$ = $40\\,\\text{N}$, respectively. Its Young’s modulus is"
+  ],
+  "options": [
+   {
+    "text": "$2.50 \\times 10^{11}\\,\\text{Pa}$",
+    "why_wrong": "This adds the loads instead of subtracting them."
+   },
+   {
+    "text": "$1.50 \\times 10^{11}\\,\\text{Pa}$"
+   },
+   {
+    "text": "$5.00 \\times 10^{10}\\,\\text{Pa}$",
+    "why_wrong": "This uses the smaller load rather than the increase in load."
+   },
+   {
+    "text": "$2.00 \\times 10^{11}\\,\\text{Pa}$",
+    "why_wrong": "This uses the final load instead of the load increment."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "wire_load_tests",
+   "params": {
+    "tests": [
+     {
+      "F": 10,
+      "length": 1.5002
+     },
+     {
+      "F": 40,
+      "length": 1.5008
+     }
+    ],
+    "name": "Same wire",
+    "values": false
+   }
+  }
+ },
+ "ask": "Find Young’s modulus.",
+ "steps": [
+  {
+   "title": "Subtract the two load relations",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate the modulus",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$Y=(W_2-W_1)L/[A(l_2-l_1)]$.",
+       "Young’s modulus is 1.50 × 10¹¹ Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the increase in load and the corresponding increase in length.",
+ "mistake": "The change in length must be paired with the change in load.",
+ "remember": "Subtracting the two Hooke’s law equations removes the common length offset.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B1.2-s2",
+  "explanation": "$\\Delta F=W_2-W_1$ and $\\Delta l=l_2-l_1$.\n$Y=(W_2-W_1)L/[A(l_2-l_1)]$.\nYoung’s modulus is 1.50 × 10¹¹ Pa.",
+  "factory_id": "physics_mechanical_properties_of_solids-B1.2-s2",
+  "variant": "B1.2",
+  "role": "practice"
+ }
+}

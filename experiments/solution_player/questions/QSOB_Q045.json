@@ -1,0 +1,97 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q045",
+ "meta": {
+  "title": "Young’s modulus error from vernier readings",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "When a load of (2.000 ± 0.030) kg is added in Searle’s experiment, the coinciding vernier division changes from 10 to 60 without a change in the main-scale reading. The vernier least count is $0.01\\,\\text{mm}$. The wire length and diameter are (1.000 ± 0.003) m and (0.500 ± 0.002) mm. Taking the maximum error in each vernier reading as one least count, the maximum fractional error in Young’s modulus is"
+  ],
+  "options": [
+   {
+    "text": "0.062",
+    "why_wrong": "This counts the diameter error once instead of twice."
+   },
+   {
+    "text": "0.066"
+   },
+   {
+    "text": "0.026",
+    "why_wrong": "This omits the error in the extension."
+   },
+   {
+    "text": "0.046",
+    "why_wrong": "This includes the error of only one vernier reading."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the maximum fractional error in Young’s modulus.",
+ "steps": [
+  {
+   "title": "Find the extension",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$x=(60-10)\\times0.01=0.50$ mm.",
+       "The maximum error in the difference is $2\\times0.01=0.02$ mm."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Add the fractional contributions",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The contributions are 0.015, 0.003, 0.008 and 0.040.",
+       "The maximum fractional error is 0.066."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find the extension from the change of coinciding division, then add the fractional error contributions.",
+ "mistake": "The main-scale reading cancels, but the maximum errors in both readings still contribute.",
+ "remember": "A change in vernier coincidence gives the extension; both reading errors contribute to its maximum error.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B1.3-s2",
+  "explanation": "$x=(60-10)\\times0.01=0.50$ mm.\nThe maximum error in the difference is $2\\times0.01=0.02$ mm.\n$\\Delta Y/Y=\\Delta m/m+\\Delta L/L+2\\Delta d/d+\\Delta x/x$.\nThe contributions are 0.015, 0.003, 0.008 and 0.040.\nThe maximum fractional error is 0.066.",
+  "factory_id": "physics_mechanical_properties_of_solids-B1.3-s2",
+  "variant": "B1.3",
+  "role": "challenge"
+ }
+}

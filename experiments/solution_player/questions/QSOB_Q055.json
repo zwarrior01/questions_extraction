@@ -1,0 +1,96 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q055",
+ "meta": {
+  "title": "Elongation due to an end load and the wire’s own weight",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A uniform wire of length $20\\,\\text{m}$ and cross-sectional area $1.0\\,\\text{mm}^{2}$ is suspended vertically with a mass of $0.20\\,\\text{kg}$ attached to its lower end. The density and Young’s modulus of its material are $8.0 \\times 10^{3}\\,\\text{kg}\\,\\text{m}^{-3}$ and $2.0 \\times 10^{11}\\,\\text{Pa}$, respectively. Take g = $10\\,\\text{m}\\,\\text{s}^{-2}$. The total extension of the wire is"
+  ],
+  "options": [
+   {
+    "text": "$0.18\\,\\text{mm}$",
+    "why_wrong": "Only the wire’s own weight has a varying contribution; the tension due to the attached mass must not be halved."
+   },
+   {
+    "text": "$0.08\\,\\text{mm}$",
+    "why_wrong": "This includes only the wire’s own weight and omits the attached mass."
+   },
+   {
+    "text": "$0.36\\,\\text{mm}$",
+    "why_wrong": "Using the top tension throughout the wire overestimates the extension due to its own weight."
+   },
+   {
+    "text": "$0.28\\,\\text{mm}$"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the total extension.",
+ "steps": [
+  {
+   "title": "Find the tension",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At distance $z$ above the bottom, $T(z)=Mg+\\rho Agz$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Integrate the strain",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$\\Delta L=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Add the two contributions",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The attached mass produces 0.20 mm and the wire’s own weight produces 0.08 mm.",
+       "The total extension is 0.28 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Integrate the strain produced by the weight supported at each section.",
+ "mistake": "The top tension does not act throughout the wire.",
+ "remember": "The attached mass contributes constant tension; the wire’s own weight contributes tension increasing with height.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B5.2-s2",
+  "explanation": "At distance $z$ above the bottom, $T(z)=Mg+\\rho Agz$.\n$\\Delta L=\\int_0^L T(z)/(AY)\\,dz=MgL/(AY)+\\rho gL^2/(2Y)$.\nThe attached mass produces 0.20 mm and the wire’s own weight produces 0.08 mm.\nThe total extension is 0.28 mm.",
+  "factory_id": "physics_mechanical_properties_of_solids-B5.2-s2",
+  "variant": "B5.2",
+  "role": "challenge"
+ }
+}

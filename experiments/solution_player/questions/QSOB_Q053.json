@@ -1,0 +1,118 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q053",
+ "meta": {
+  "title": "Two heated series rods between walls: common force from zero total extension",
+  "chip": "Physics · Mechanical Properties of Solids · Longitudinal Deformation of Rods and Connected",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Longitudinal Deformation of Rods and Connected Wires"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Rods R and S fit without stress end to end between fixed walls. R has L = $0.40\\,\\text{m}$, A = $1.0\\,\\text{cm}^{2}$, Y = $2.0 \\times 10^{11}\\,\\text{Pa}$ and $\\alpha$ = $1.2 \\times 10^{-5}\\,\\text{K}^{-1}$; S has L = $0.80\\,\\text{m}$, A = $2.0\\,\\text{cm}^{2}$, Y = $7.0 \\times 10^{10}\\,\\text{Pa}$ and $\\alpha$ = $2.4 \\times 10^{-5}\\,\\text{K}^{-1}$. When both are heated by $25\\,\\text{K}$, what is the common compressive force?"
+  ],
+  "options": [
+   {
+    "text": "$10500\\,\\text{N}$",
+    "why_wrong": "Ignoring the elastic shortening of R underestimates total compliance."
+   },
+   {
+    "text": "$1560\\,\\text{N}$",
+    "why_wrong": "The free thermal expansion of S also has to be cancelled; leaving it out underestimates the force."
+   },
+   {
+    "text": "$30000\\,\\text{N}$",
+    "why_wrong": "Both rods shorten elastically; omitting the compliance of S makes the predicted force too large."
+   },
+   {
+    "text": "$7780\\,\\text{N}$"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "rods_between_plates",
+   "params": {
+    "arrangement": "series",
+    "rods": [
+     {
+      "name": "R",
+      "Y": 200,
+      "A_cm2": 1,
+      "L": 0.4,
+      "alpha": 1.2e-05
+     },
+     {
+      "name": "S",
+      "Y": 70,
+      "A_cm2": 2,
+      "L": 0.8,
+      "alpha": 2.4e-05
+     }
+    ],
+    "dT": 25
+   }
+  }
+ },
+ "ask": "Find the common compressive force.",
+ "steps": [
+  {
+   "title": "Use series equilibrium",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The movable joint transmits a common force; the individual length changes need not vanish."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Impose zero net length change",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$F\\left(\\dfrac{L_R}{A_RY_R}+\\dfrac{L_S}{A_SY_S}\\right)=\\Delta T(\\alpha_R L_R+\\alpha_S L_S)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 7780 N."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Equate the sum of free thermal expansions to the sum of elastic shortenings under the same force.",
+ "mistake": "Both rods shorten elastically; omitting the compliance of S makes the predicted force too large.",
+ "remember": "Fixed walls constrain total length, while a free internal joint can move.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B4.2-s2",
+  "explanation": "The movable joint transmits a common force; the individual length changes need not vanish.\n$F\\left(\\dfrac{L_R}{A_RY_R}+\\dfrac{L_S}{A_SY_S}\\right)=\\Delta T(\\alpha_R L_R+\\alpha_S L_S)$.\nThe required value is 7780 N.",
+  "factory_id": "physics_mechanical_properties_of_solids-B4.2-s2",
+  "variant": "B4.2",
+  "role": "challenge"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q047",
+ "meta": {
+  "title": "Equal material volume: force ratio for equal extension",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Wires U and V are made from equal volumes of the same metal. V is 1.5 times as long as U. For equal extensions, what is the tensile force in V divided by that in U?"
+  ],
+  "options": [
+   {
+    "text": "3/2",
+    "why_wrong": "The longer equal-volume wire is less stiff, not more stiff."
+   },
+   {
+    "text": "4/9"
+   },
+   {
+    "text": "8/27",
+    "why_wrong": "Area is inversely proportional to length at fixed volume; adding another inverse length factor overcorrects."
+   },
+   {
+    "text": "2/3",
+    "why_wrong": "This includes the longer length but ignores the reduction in area at fixed volume."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the force ratio.",
+ "steps": [
+  {
+   "title": "Conserve the metal volume",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$A_U L_U=A_V L_V$, so $A_V/A_U=L_U/L_V$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Compare the stiffnesses",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$F=YAx/L$; equal $Y$ and $x$ give $F_V/F_U=(L_U/L_V)^2$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required ratio is 4/9."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use volume conservation to replace area, then compare the forces required for equal extensions.",
+ "mistake": "This includes the longer length but ignores the reduction in area at fixed volume.",
+ "remember": "For equal material volumes, axial stiffness varies as the inverse square of length.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B2.2-s2",
+  "explanation": "$A_U L_U=A_V L_V$, so $A_V/A_U=L_U/L_V$.\n$F=YAx/L$; equal $Y$ and $x$ give $F_V/F_U=(L_U/L_V)^2$.\nThe required ratio is 4/9.",
+  "factory_id": "physics_mechanical_properties_of_solids-B2.2-s2",
+  "variant": "B2.2",
+  "role": "practice"
+ }
+}

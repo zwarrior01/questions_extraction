@@ -1,0 +1,106 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q054",
+ "meta": {
+  "title": "Wire at bottom of vertical circle: use weight plus centripetal force",
+  "chip": "Physics · Mechanical Properties of Solids · Young's Modulus and Longitudinal Extension",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Young's Modulus and Longitudinal Extension"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A $0.12\\,\\text{kg}$ mass on a metal wire moves in a vertical circle with speed $8.0\\,\\text{m}\\,\\text{s}^{-1}$ at the lowest point. The wire has natural length $1.25\\,\\text{m}$, area $0.15\\,\\text{mm}^{2}$ and Young’s modulus $1.1 \\times 10^{11}\\,\\text{Pa}$. Take g = $10\\,\\text{m}\\,\\text{s}^{-2}$. What is the wire’s extension at the lowest point?"
+  ],
+  "options": [
+   {
+    "text": "$0.0909\\,\\text{mm}$",
+    "why_wrong": "Using static weight alone omits the radial acceleration of the moving mass."
+   },
+   {
+    "text": "$0.556\\,\\text{mm}$"
+   },
+   {
+    "text": "$1.11\\,\\text{mm}$",
+    "why_wrong": "The tension is the force across one section; counting the support reaction again doubles the extension."
+   },
+   {
+    "text": "$0.375\\,\\text{mm}$",
+    "why_wrong": "At the bottom, tension must exceed the weight by the required inward force; subtracting weight gives the top-point relation."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "vertical_circle",
+   "params": {
+    "L": 1.25,
+    "v0": 8,
+    "m": 0.12,
+    "g": 10,
+    "hints": false,
+    "values": true
+   }
+  }
+ },
+ "ask": "Find the wire’s extension.",
+ "steps": [
+  {
+   "title": "Resolve forces toward the centre",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$T-mg=mv^2/L$, so $T=mg+mv^2/L$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use this tension in the wire law",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$x=TL/(AY)$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 0.556 mm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find the bottom tension from radial dynamics before applying the elastic law.",
+ "mistake": "At the bottom, tension must exceed the weight by the required inward force; subtracting weight gives the top-point relation.",
+ "remember": "The centripetal force is the net radial force, not an extra force added to the diagram.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-B5.1-s2",
+  "explanation": "$T-mg=mv^2/L$, so $T=mg+mv^2/L$.\n$x=TL/(AY)$.\nThe required value is 0.556 mm.",
+  "factory_id": "physics_mechanical_properties_of_solids-B5.1-s2",
+  "variant": "B5.1",
+  "role": "anchor"
+ }
+}

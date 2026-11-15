@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QSOB_Q080",
+ "meta": {
+  "title": "Bulk modulus from measured pressure and volume change",
+  "chip": "Physics · Mechanical Properties of Solids · Bulk Modulus and Hydraulic Compression",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Solids",
+  "subtopic": "Bulk Modulus and Hydraulic Compression"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A solid of volume $80\\,\\text{cm}^{3}$ loses $0.016\\,\\text{cm}^{3}$ when the surrounding pressure increases by $12\\,\\text{MPa}$. What is its bulk modulus?"
+  ],
+  "options": [
+   {
+    "text": "$2400\\,\\text{Pa}$",
+    "why_wrong": "The modulus is pressure divided by fractional volume loss, not multiplied by it."
+   },
+   {
+    "text": "$6 \\times 10^{10}\\,\\text{Pa}$"
+   },
+   {
+    "text": "$1.8 \\times 10^{11}\\,\\text{Pa}$",
+    "why_wrong": "The measured change is volumetric already; treating it as a change in one direction inserts an extra factor of three."
+   },
+   {
+    "text": "$2 \\times 10^{10}\\,\\text{Pa}$",
+    "why_wrong": "Adding three identical volume changes counts the measured loss three times."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the bulk modulus.",
+ "steps": [
+  {
+   "title": "Calculate the measured volume strain",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$|\\epsilon_V|=|\\Delta V|/V_0$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Infer resistance to compression",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$B=\\Delta p/|\\epsilon_V|=\\Delta p\\,V_0/|\\Delta V|$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate in consistent units",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 6 × 10¹⁰ Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Divide the pressure increment by the observed volume loss as a fraction of the initial volume.",
+ "mistake": "The modulus is pressure divided by fractional volume loss, not multiplied by it.",
+ "remember": "Bulk modulus uses fractional, rather than absolute, volume change.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_solids_s2:physics_mechanical_properties_of_solids-D5.1-s2",
+  "explanation": "$|\\epsilon_V|=|\\Delta V|/V_0$.\n$B=\\Delta p/|\\epsilon_V|=\\Delta p\\,V_0/|\\Delta V|$.\nThe required value is 6 × 10¹⁰ Pa.",
+  "factory_id": "physics_mechanical_properties_of_solids-D5.1-s2",
+  "variant": "D5.1",
+  "role": "anchor"
+ }
+}
