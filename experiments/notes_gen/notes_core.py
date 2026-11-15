@@ -523,6 +523,10 @@ def v2_problems(note: dict, figs: list) -> list:
             if b.get("type") == "check":
                 answers += [q.get("answer") for q in b.get("questions") or []]
     placed = {b.get("fig_id"): b for _, b in _blocks(note) if b.get("type") == "figure"}
+    for _, b in _blocks(note):   # a contrast block draws its shared scene, so that figure is placed too
+        f = (b.get("figure") or {}) if b.get("type") == "contrast" else {}
+        if f.get("fig_id") in by_id and f["fig_id"] not in placed:
+            placed[f["fig_id"]] = f
     for fid, b in placed.items():
         # an upgrade in the note (extra labels, highlights, a drawn extra) is fine; a different drawing is not
         if fid in by_id and (b.get("tool") != by_id[fid]["tool"] or drawing(b) != drawing(by_id[fid])):

@@ -1,0 +1,119 @@
+{
+  "topic": "6.2",
+  "problems": [
+    {
+      "where": "cm-p1",
+      "kind": "method",
+      "what": "The answer appears before the balance figure, so the opening is not picture-first.",
+      "fix": "Place the linked balance figure immediately after the prediction, then explain the answer X = 2 m."
+    },
+    {
+      "where": "blk-phy11-06-extra-cm-balance",
+      "kind": "tools",
+      "what": "The balance renderer draws masses and a support but no rod, although the note describes a rod balancing.",
+      "fix": "Request a balance scene that draws a light rod joining the masses and a support under C; use it for the opening when available."
+    },
+    {
+      "where": "cm-contrast",
+      "kind": "tools",
+      "what": "The comparison scenes omit balance:true and build:true, so they do not show the planned rod, support or build-up.",
+      "fix": "Use balance:true and build:true for both scenes once the renderer draws the rod, or use the supplied balance figure with a two-column text contrast."
+    },
+    {
+      "where": "cm-p1",
+      "kind": "language",
+      "what": "The last sentence repeats that a light rod connects the masses.",
+      "fix": "Delete “For this balance picture, imagine a light rod connecting the masses.”"
+    },
+    {
+      "where": "cm-p5-answer",
+      "kind": "language",
+      "what": "The equal-mass midpoint result repeats the contrast.",
+      "fix": "Delete cm-p5-answer; write “X = (1 + 5)/2 = 3 m” in the equal-mass side of cm-contrast."
+    },
+    {
+      "where": "cm-p7",
+      "kind": "language",
+      "what": "The summation sign is called a Greek letter rather than a symbol based on capital sigma.",
+      "fix": "The symbol $\\sum$ (capital sigma) means add the terms for every index from 1 to $n$."
+    },
+    {
+      "where": "ct-list1",
+      "kind": "language",
+      "what": "Reflection symmetry and geometric centre are used without explaining these terms.",
+      "fix": "Reflection symmetry here means that each mass element has an equal partner at the opposite position; the geometric centre is the centre determined by the shape."
+    },
+    {
+      "where": "ct-tr1",
+      "kind": "method",
+      "what": "The planned essential trap that the centre of mass need not lie in the material is collapsed.",
+      "fix": "Set ct-tr1 to level core: “The centre of mass need not lie in the material: a uniform ring has its centre of mass at its empty centre.”"
+    },
+    {
+      "where": "blk-phy11-06-fig-6-10",
+      "kind": "tools",
+      "what": "The supplied hints:false parameter hides medians MQ and NR and points Q, R and G, although the caption and linked paragraph say they appear.",
+      "fix": "Request a triangle scene that shows LP, MQ, NR and P, Q, R, G during the solution while retaining the supplied parameters; until available, explain the missing medians and centroid in text without claiming they are displayed."
+    },
+    {
+      "where": "ct-ex3",
+      "kind": "coverage",
+      "what": "The example never identifies OD as the symmetry line, a stated result of the source and plan.",
+      "fix": "Check: $X=Y$ places C on line OD, the reflection symmetry line of the L-shaped lamina."
+    },
+    {
+      "where": "ct-ex3",
+      "kind": "physics",
+      "what": "The faded example attributes the answer being on x = y to shape symmetry alone, although unequal square masses can break mass symmetry.",
+      "fix": "The two outer squares have equal masses and exchange places across $x=y$; the central square is symmetric too, so the mass distribution and C are symmetric about that line."
+    },
+    {
+      "where": "ct-ex3",
+      "kind": "number",
+      "what": "The explanation that 0.5 m comes from ignoring the upper square is incomplete: omitting its numerator contribution while retaining the stated total mass gives 1.5/4 = 0.375 m.",
+      "fix": "Replace the 0.5 m explanation with “That is the lower squares’ common y-coordinate and ignores the upper square’s effect.”"
+    },
+    {
+      "where": "cm-ex1",
+      "kind": "physics",
+      "what": "The check implies unequal masses alone always make the centre of mass differ from the geometric centroid, which is not generally true.",
+      "fix": "Check: units are g m/g = m. The geometric centroid is $(0.25,\\sqrt3/12)\\approx(0.25,0.1443)$ m, which differs from the calculated C for these masses."
+    },
+    {
+      "where": "ct-p4",
+      "kind": "language",
+      "what": "The integration uses dx without explaining it, making the substitution hard to follow for a student new to integrals.",
+      "fix": "For the uniform 4 kg rod from $x=1$ to $x=5$ m, mass per length is $\\lambda=4/4=1\\ \\mathrm{kg\\,m^{-1}}$. A tiny length $dx$ has mass $dm=\\lambda\\,dx$. Then $X=\\frac14\\int_1^5 x(1)\\,dx=\\frac14[x^2/2]_1^5=3\\ \\mathrm m$, the midpoint as expected. If C is the origin, the rod runs from $x=-2$ m to $x=+2$ m, and $\\int_{-2}^{2}x(1)\\,dx=0\\ \\mathrm{kg\\,m}$."
+    },
+    {
+      "where": "cm-f1",
+      "kind": "coverage",
+      "what": "The source derives the midpoint formula for arbitrary equal masses, but the note gives only the numerical equal-mass case.",
+      "fix": "For $m_1=m_2=m$, $X=(mx_1+mx_2)/(2m)=(x_1+x_2)/2$: equal masses put C at the midpoint."
+    },
+    {
+      "where": "cm-p2",
+      "kind": "coverage",
+      "what": "The balance calculation omits the plan’s uniform gravitational field, needed to use the same g for both weights.",
+      "fix": "In a uniform gravitational field, the weights are $3g$ and $g$; their turning effects about the support are $3g\\times1$ and $g\\times3$, so they balance at $X=2\\ \\mathrm m$."
+    },
+    {
+      "where": "ct-ex3-fig-p",
+      "kind": "tools",
+      "what": "The corner names link to the squares part, but the renderer draws corner labels outside that part.",
+      "fix": "The axes meet at O. The three squares form the L-shaped plate, with corners F, E, D, B, A and O. Replace each square by its mass at its centre $C_1,C_2,C_3$, then find their combined centre C; link only the square shapes, centres and C to their matching parts."
+    },
+    {
+      "where": "ct-p3",
+      "kind": "tools",
+      "what": "The rigid-body definition links to centres of three squares in a later example, which do not illustrate fixed distances during motion.",
+      "fix": "A rigid body is a body whose parts keep fixed distances from one another. Remove the link to phy11-06-fig-6-11.parts from this sentence."
+    },
+    {
+      "where": "ct-p4",
+      "kind": "tools",
+      "what": "The numerical rod from x = 1 m to x = 5 m links to a different figure whose origin is at its centre.",
+      "fix": "For the uniform 4 kg rod from $x=1$ to $x=5$ m, mass per length is $\\lambda=1\\ \\mathrm{kg\\,m^{-1}}$; remove the link to the centred rod figure from this numerical case."
+    }
+  ]
+}

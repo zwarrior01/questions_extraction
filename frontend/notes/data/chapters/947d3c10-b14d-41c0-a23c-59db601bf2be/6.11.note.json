@@ -20,122 +20,334 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
+  "components-effective-for-fixed-axis-rota-axis": {
+   "label": "Effective torque along the axis",
+   "block": "fx-definition",
+   "tip": "Only the torque component along the fixed axle changes rotation about it."
+  },
+  "components-effective-for-fixed-axis-rota-force": {
+   "label": "Effective force and position components",
+   "block": "fx-formula",
+   "tip": "Use only parts perpendicular to the axle to find axial torque."
+  },
   "work-power-and-energy-in-rotational-moti-work": {
-   "label": "Work by torque",
-   "block": "work-derivation",
-   "tip": "$dW=\\tau d\\theta$."
+   "label": "Work by axial torque",
+   "block": "we-derivation",
+   "tip": "$dW=\\tau_zd\\theta$; for constant torque, $W=\\tau_z\\Delta\\theta$."
   },
   "work-power-and-energy-in-rotational-moti-power": {
-   "label": "Rotational power",
-   "block": "work-derivation",
-   "tip": "$P=\\tau\\omega$."
+   "label": "Instantaneous rotational power",
+   "block": "we-formulas",
+   "tip": "$P=\\tau_z\\omega$."
   },
-  "components-effective-for-fixed-axis-rota-axis": {
-   "label": "Axial torque",
-   "block": "constraints",
-   "tip": "Only the axial component drives rotation."
-  },
-  "components-effective-for-fixed-axis-rota-position": {
-   "label": "Effective position",
-   "block": "position-split",
-   "tip": "Use the perpendicular component of position."
+  "work-power-and-energy-in-rotational-moti-energy": {
+   "label": "Rotational kinetic energy",
+   "block": "we-formulas",
+   "tip": "$K=\\frac12I\\omega^2$."
   },
   "torque-and-angular-acceleration-tau-i-al-law": {
-   "label": "Rotational dynamics",
-   "block": "second-law",
-   "tip": "$\\tau=I\\alpha$ for fixed $I$."
+   "label": "Fixed-axis rotational dynamics",
+   "block": "dyn-formula",
+   "tip": "For constant $I$, $\\tau_z=I\\alpha$."
   },
   "torque-and-angular-acceleration-tau-i-al-energy": {
-   "label": "Energy transfer",
-   "block": "flywheel",
-   "tip": "Work becomes kinetic energy when no energy is lost."
+   "label": "Work becomes rotational kinetic energy",
+   "block": "dyn-derivation",
+   "tip": "With no friction loss, external work equals the gain in rotational kinetic energy."
   }
  },
  "intro": [],
  "subtopics": [
+  {
+   "key": "components-effective-for-fixed-axis-rota",
+   "id": "86db552d-512a-42dd-ac50-843a67bcf7c4",
+   "name": "Components Effective for Fixed-Axis Rotation",
+   "blocks": [
+    {
+     "id": "fx-predict",
+     "type": "para",
+     "level": "core",
+     "text": "A flywheel turns about a fixed line called its axle. Pull the cord around the rim, then push along the axle. **Predict first:** which force changes the wheel’s rotation about its axle? The cord pulls steadily with $25\\ \\mathrm N$ on a rim of radius $0.20\\ \\mathrm m$.",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis"
+     ]
+    },
+    {
+     "id": "fx-contrast",
+     "type": "contrast",
+     "level": "core",
+     "title": "Two directions of push at the rim",
+     "figure": {
+      "tool": "vector_diagram",
+      "fig_id": "wheel-force-contrast",
+      "params": {
+       "circles": [
+        {
+         "at": [
+          0,
+          0
+         ],
+         "r": 2
+        }
+       ],
+       "points": [
+        {
+         "id": "P",
+         "at": [
+          2,
+          0
+         ],
+         "label": "P",
+         "dot": true
+        }
+       ],
+       "vectors": [
+        {
+         "label": "F_t",
+         "from": "P",
+         "mag": 1.5,
+         "angle": 270,
+         "color": "v"
+        },
+        {
+         "label": "F_r",
+         "from": "P",
+         "mag": 1.5,
+         "angle": 0,
+         "color": "green"
+        }
+       ],
+       "axes": {
+        "at": [
+         0,
+         0
+        ],
+        "x": 2.8,
+        "y": 2.5,
+        "origin": "C"
+       }
+      }
+     },
+     "sides": [
+      {
+       "title": "Tangential pull",
+       "tone": "blue",
+       "facts": [
+        [
+         "force",
+         "$F=25\\ \\mathrm N$"
+        ],
+        [
+         "rim radius",
+         "$R=0.20\\ \\mathrm m$"
+        ],
+        [
+         "axial torque",
+         "$\\tau_z=5.0\\ \\mathrm{N\\,m}$"
+        ]
+       ]
+      },
+      {
+       "title": "Radial pull",
+       "tone": "green",
+       "facts": [
+        [
+         "force",
+         "$F=25\\ \\mathrm N$"
+        ],
+        [
+         "rim radius",
+         "$R=0.20\\ \\mathrm m$"
+        ],
+        [
+         "axial torque",
+         "$\\tau_z=0$ "
+        ]
+       ]
+      }
+     ],
+     "verdict": "The component across the radius turns the wheel. The radial component has no torque along the axle. These are alternative pushes, not two forces applied together.",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis",
+      "components-effective-for-fixed-axis-rota-force"
+     ]
+    },
+    {
+     "id": "fx-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Effective torque about a fixed axis",
+     "text": "Since the axis is fixed, only those components of torques, which are along the direction of the fixed axis need to be considered in our discussion. Only these components can cause the body to rotate about the axis.",
+     "latex": "\\tau_z=(\\mathbf r\\times\\mathbf F)\\cdot\\hat{\\mathbf z}",
+     "quick": "Only the component of torque along the fixed axis changes rotation about that axis.",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis"
+     ]
+    },
+    {
+     "id": "fx-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Effective torque about the fixed axis",
+     "latex": "\\tau_z=(\\mathbf r\\times\\mathbf F)\\cdot\\hat{\\mathbf z}=(\\mathbf r_\\perp\\times\\mathbf F_\\perp)\\cdot\\hat{\\mathbf z}=r_\\perp F_\\perp\\sin\\beta",
+     "where": [
+      [
+       "\\hat{\\mathbf z}",
+       "unit vector along the axle; choose its direction so clockwise rotation in this story is positive"
+      ],
+      [
+       "\\mathbf r",
+       "position from an origin on the axle to the point where the force acts"
+      ],
+      [
+       "\\mathbf r_\\perp",
+       "part of the position vector perpendicular to the axle"
+      ],
+      [
+       "\\mathbf F_\\perp",
+       "part of the force perpendicular to the axle"
+      ],
+      [
+       "\\beta",
+       "signed angle from $\\mathbf r_\\perp$ to $\\mathbf F_\\perp$, positive when the right-hand rule points along $\\hat{\\mathbf z}$"
+      ],
+      [
+       "\\tau_z",
+       "signed torque component along the axle"
+      ]
+     ],
+     "note": "Unit: N m. Dimensions: $[\\mathrm{ML^2T^{-2}}]$. For the story pull, $\\tau_z=0.20\\times25\\times\\sin90^\\circ=5.0\\ \\mathrm{N\\,m}$; a radial pull gives $0.20\\times25\\times\\sin0^\\circ=0$.",
+     "quick": "$\\tau_z$ is the signed component of torque along the fixed axis.",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis",
+      "components-effective-for-fixed-axis-rota-force"
+     ]
+    },
+    {
+     "id": "fx-why",
+     "type": "para",
+     "level": "core",
+     "text": "The bearings restrict the axle's motion: their forces keep its direction fixed against the turning effect of a perpendicular torque. A force along the axle is called an axial force. For axial torque, use the parts of the force and position that lie perpendicular to the axle:",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis"
+     ]
+    },
+    {
+     "id": "fx-effective-parts",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "A force parallel to the axle gives torque perpendicular to it, so its axial torque is zero.",
+      "A position component along the axle also gives torque perpendicular to it.",
+      "Use the perpendicular-to-axis parts of both vectors to find the torque that turns the wheel about its axle."
+     ],
+     "title": "Keep the parts that turn about this axis",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-force"
+     ]
+    },
+    {
+     "id": "fx-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "A nonzero force does not always produce rotation about the axle. A force along the axle or a radial force at the rim has zero axial torque, even though the force itself is not zero.",
+     "quick": "A force can be nonzero while its torque about the fixed axis is zero.",
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis",
+      "components-effective-for-fixed-axis-rota-force"
+     ]
+    },
+    {
+     "id": "fx-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Mark the axle and choose a positive turning direction. Resolve position and force into parts perpendicular to the axle, find the signed axial torque, then add all external axial torques with their signs."
+    },
+    {
+     "id": "fx-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "fx-check-q1",
+       "q": "A $25\\ \\mathrm N$ force acts radially at the $0.20\\ \\mathrm m$ rim. Its axial torque is",
+       "options": [
+        "$5.0\\ \\mathrm{N\\,m}$",
+        "$0$",
+        "$125\\ \\mathrm{N\\,m}$",
+        "$0.20\\ \\mathrm{N\\,m}$"
+       ],
+       "answer": 1,
+       "why": "The radial force is parallel to the radius, so $\\beta=0$ and $\\tau_z=RF\\sin0=0$. $5.0$ ignores the angle; $125$ comes from dividing force by radius instead of multiplying; $0.20$ uses only the distance."
+      },
+      {
+       "id": "fx-check-q2",
+       "q": "An axial force acts at the rim while the axle is held fixed. What follows?",
+       "options": [
+        "Its torque has no component along the axle.",
+        "It has zero total torque about every point.",
+        "It necessarily turns the axle away from its direction.",
+        "It must produce axial torque $FR$."
+       ],
+       "answer": 0,
+       "why": "The force is parallel to the axle, so its torque is perpendicular to the axle. $FR$ is the torque for a tangential force, not a force along the axle. Zero axial torque does not mean zero torque vector; the bearings keep the axis fixed."
+      }
+     ],
+     "explain": {
+      "prompt": "Why do we keep only axial torque in a fixed-axis problem?",
+      "key_points": [
+       "Only its axial component changes rotation about the axle.",
+       "A perpendicular torque tends to redirect the axle.",
+       "Constraint forces keep the axle fixed.",
+       "Axial force and axial position components do not contribute to axial torque."
+      ]
+     },
+     "concepts": [
+      "components-effective-for-fixed-axis-rota-axis"
+     ]
+    }
+   ]
+  },
   {
    "key": "work-power-and-energy-in-rotational-moti",
    "id": "3626b8c3-cf0f-4f69-99fc-5e4d0f4c1c06",
    "name": "Work, Power, and Energy in Rotational Motion",
    "blocks": [
     {
-     "id": "analogues",
+     "id": "we-predict",
      "type": "para",
      "level": "core",
-     "text": "The {{phy11-06-table-6-2.head|comparison}} pairs linear and fixed-axis rotational quantities: {{phy11-06-table-6-2.row-1|displacement}} $x$ with $\\theta$; {{phy11-06-table-6-2.row-2|velocity}} $v=dx/dt$ with $\\omega=d\\theta/dt$; {{phy11-06-table-6-2.row-3|acceleration}} $a=dv/dt$ with $\\alpha=d\\omega/dt$; and {{phy11-06-table-6-2.row-4|mass}} $M$ with moment of inertia $I$. The remaining pairs are {{phy11-06-table-6-2.row-5|force and torque}}, {{phy11-06-table-6-2.row-6|work}}, {{phy11-06-table-6-2.row-7|kinetic energy}}, {{phy11-06-table-6-2.row-8|power}}, and {{phy11-06-table-6-2.row-9|linear and angular momentum}}."
+     "text": "Pull the same cord through $2.0\\ \\mathrm m$. The rim moves with the cord. **Predict first:** is the work $25\\times2.0\\ \\mathrm J$, or must it be found in a completely different way because the wheel turns?",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
     },
     {
-     "id": "blk-phy11-06-table-6-2",
-     "type": "figure",
+     "id": "we-definition",
+     "type": "definition",
      "level": "core",
-     "fig_id": "phy11-06-table-6-2",
-     "tool": "table",
-     "params": {
-      "columns": [
-       "",
-       "Linear Motion",
-       "Rotational Motion about a Fixed Axis"
-      ],
-      "rows": [
-       [
-        "1",
-        "Displacement x",
-        "Angular displacement θ"
-       ],
-       [
-        "2",
-        "Velocity v = dx/dt",
-        "Angular velocity ω = dθ/dt"
-       ],
-       [
-        "3",
-        "Acceleration a = dv/dt",
-        "Angular acceleration α = dω/dt"
-       ],
-       [
-        "4",
-        "Mass M",
-        "Moment of inertia I"
-       ],
-       [
-        "5",
-        "Force F = Ma",
-        "Torque τ = I α"
-       ],
-       [
-        "6",
-        "Work dW = F ds",
-        "Work W = τ dθ"
-       ],
-       [
-        "7",
-        "Kinetic energy K = Mv²/2",
-        "Kinetic energy K = Iω²/2"
-       ],
-       [
-        "8",
-        "Power P = F v",
-        "Power P = τω"
-       ],
-       [
-        "9",
-        "Linear momentum p = Mv",
-        "Angular momentum L = Iω"
-       ]
-      ]
-     },
-     "caption": "Tap each row to compare the corresponding linear and rotational quantities."
+     "term": "Instantaneous power",
+     "text": "Instantaneous power is the rate of doing work at one particular moment: $P=dW/dt$.",
+     "latex": "P=\\frac{dW}{dt}",
+     "quick": "Instantaneous power is the rate of doing work at a particular moment.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-power"
+     ]
     },
     {
-     "id": "work-geometry",
+     "id": "we-geometry",
      "type": "para",
      "level": "core",
-     "text": "A particle at {{phy11-06-fig-6-30.points|$P_1$}} moves on a {{phy11-06-fig-6-30.curve-1|circle}} centred at $C$ on the fixed axis. Its {{phy11-06-fig-6-30.vector-1|radius vector}} has magnitude $r_1$ and the {{phy11-06-fig-6-30.vector-2|force}} $\\mathbf F_1$ lies in the plane perpendicular to the axis; the {{phy11-06-fig-6-30.axes|axes}} $x^\\prime,y^\\prime$ lie in that plane. In angular displacement $d\\theta$ it reaches $P_1^\\prime$, moving tangentially through $ds_1=r_1d\\theta$."
+     "text": "A rigid body keeps the distances between its particles fixed. Look at one particle in the wheel's cross-section. The {{phy11-06-fig-6-30.axes|$x'$–$y'$ plane through $C$}} is perpendicular to the axle. The particle moves from {{phy11-06-fig-6-30.points|$P_1$ to $P'_1$}} along {{phy11-06-fig-6-30.curve-1|a circular path}} with {{phy11-06-fig-6-30.vector-1|radius $\\mathbf{CP}_1$}} of length $r_1$; {{phy11-06-fig-6-30.vector-2|the force $\\mathbf F_1$}} lies in that plane. The angle $\\theta$ gives the angular position of $CP_1$ measured from the $x'$ axis. In time $\\Delta t$ the angular displacement is $d\\theta=\\angle P_1CP'_1$. A tangent is the direction along the circle at a point, perpendicular to its radius; the small tangent displacement has length $ds_1=r_1d\\theta$. The angles $\\phi_1$ and $\\alpha_1$ are between the force and tangent, and force and effective radius, respectively; for the shown acute angles, $\\phi_1+\\alpha_1=90^\\circ$.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-30",
@@ -341,130 +553,295 @@
        }
       ]
      },
-     "caption": "Trace the radius, force and tangent as the particle moves through $d\\theta$."
-    },
-    {
-     "id": "work-derivation",
-     "type": "para",
-     "level": "core",
-     "text": "If $\\phi_1$ is the angle between force and tangent and $\\alpha_1$ is the angle between force and radius, $\\phi_1+\\alpha_1=90^\\circ$. Thus $dW_1=F_1ds_1\\cos\\phi_1=F_1r_1d\\theta\\sin\\alpha_1=\\tau_1d\\theta$, where the effective axial torque is $\\tau_1=r_1F_1\\sin\\alpha_1$. All particles share $d\\theta$, so the algebraic sum of axial torques gives $dW=\\tau d\\theta$. Dividing by time gives instantaneous power $P=\\tau\\omega$."
-    },
-    {
-     "id": "energy-comparison",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Translation: $dW=F\\,ds$, $P=Fv$, $K=\\frac12Mv^2$, and $p=Mv$.",
-      "Fixed-axis rotation: $dW=\\tau d\\theta$, $P=\\tau\\omega$, $K=\\frac12I\\omega^2$, and $L=I\\omega$."
+     "caption": "One particle moves tangentially through $ds_1=r_1d\\theta$ while the body turns through $d\\theta$.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
      ]
     },
     {
-     "id": "work-check",
-     "type": "check",
-     "level": "more",
-     "questions": [
+     "id": "we-derivation",
+     "type": "derivation",
+     "level": "core",
+     "title": "Work done by torque",
+     "given": "$dW_1=\\mathbf F_1\\cdot d\\mathbf s_1;\\quad ds_1=r_1d\\theta;\\quad \\phi_1+\\alpha_1=90^\\circ$",
+     "steps": [
       {
-       "id": "work-check-q1",
-       "q": "What angular displacement enters the work of each force on a rigid body?",
-       "options": [
-        "A different angle for each particle",
-        "The same $d\\theta$",
-        "Always zero",
-        "$r_1d\\theta$"
-       ],
-       "answer": 1,
-       "why": "The body is rigid, so all particles turn through the same angle."
+       "latex": "dW_1=\\mathbf F_1\\cdot d\\mathbf s_1=F_1ds_1\\cos\\phi_1",
+       "why": "The dot product uses the part of the force along the displacement."
       },
       {
-       "id": "work-check-q2",
-       "q": "Instantaneous rotational power is:",
-       "options": [
-        "$\\tau\\omega$",
-        "$I\\alpha^2$",
-        "$\\tau/\\omega$",
-        "$I\\omega$"
-       ],
-       "answer": 0,
-       "why": "Power is $dW/dt=\\tau\\omega$."
+       "latex": "=F_1r_1d\\theta\\sin\\alpha_1",
+       "why": "The displacement is a circular arc, and the two shown angles are complementary."
+      },
+      {
+       "latex": "\\tau_{1z}=(\\mathbf{CP}_1\\times\\mathbf F_1)_z=r_1F_1\\sin\\alpha_1",
+       "why": "This is the signed torque from the effective radius in the chosen turning direction."
+      },
+      {
+       "latex": "\\therefore\\ dW_1=\\tau_{1z}d\\theta",
+       "why": "Substitute the torque expression into the work."
+      },
+      {
+       "latex": "\\mathbf{OP}_1=\\mathbf{OC}+\\mathbf{CP}_1",
+       "why": "The position vector splits into an axial part and a part in the cross-sectional plane."
+      },
+      {
+       "latex": "(\\mathbf{OC}\\times\\mathbf F_1)_z=0",
+       "why": "The axial vector $\\mathbf{OC}$ crossed with an in-plane force has no axial component."
+      },
+      {
+       "latex": "dW=\\sum_i\\tau_{iz}d\\theta=\\tau_zd\\theta,\\qquad \\tau_z=\\sum_i\\tau_{iz}",
+       "why": "Every particle of a rigid body has the same $d\theta$, so the signed external axial torques add."
       }
      ],
-     "explain": {
-      "prompt": "Explain the work–torque relation.",
-      "key_points": [
-       "The displacement is tangential and has magnitude $r_1d\theta$.",
-       "The tangential force component does work.",
-       "Summing signed axial torques gives $dW=\\tau d\\theta$."
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "key": "components-effective-for-fixed-axis-rota",
-   "id": "86db552d-512a-42dd-ac50-843a67bcf7c4",
-   "name": "Components Effective for Fixed-Axis Rotation",
-   "blocks": [
-    {
-     "id": "constraints",
-     "type": "para",
-     "level": "core",
-     "text": "Only torque components along the fixed axis cause rotation about that axis. Perpendicular components tend to turn the axis; constraint forces are assumed to cancel their effect and keep the axis fixed."
+     "result": "dW=\\tau_zd\\theta",
+     "quick": "Net external axial torque does differential work $dW=\\tau_zd\\theta$.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
     },
     {
-     "id": "effective-components",
+     "id": "we-differential-note",
+     "type": "para",
+     "level": "core",
+     "text": "The table prints $W=\\tau\\,d\\theta$; the differential work is $dW=\\tau\\,d\\theta$.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
+    },
+    {
+     "id": "we-formulas",
+     "type": "formula",
+     "level": "core",
+     "name": "Work, power and rotational kinetic energy",
+     "latex": "dW=\\tau_zd\\theta;\\quad W=\\tau_z\\Delta\\theta\\ (\\tau_z\\text{ constant});\\quad P=\\frac{dW}{dt}=\\tau_z\\omega;\\quad K=\\frac12I\\omega^2",
+     "where": [
+      [
+       "dW, W",
+       "differential work and work; joules, $[\\mathrm{ML^2T^{-2}}]$"
+      ],
+      [
+       "\\tau_z",
+       "signed net external torque along the fixed axis; N m"
+      ],
+      [
+       "d\\theta, \\Delta\\theta",
+       "small and total signed angular displacement; radians"
+      ],
+      [
+       "P",
+       "instantaneous power; watts, $[\\mathrm{ML^2T^{-3}}]$"
+      ],
+      [
+       "\\omega=d\\theta/dt",
+       "signed angular velocity; rad/s, $[\\mathrm{T^{-1}}]$"
+      ],
+      [
+       "t",
+       "time in seconds"
+      ],
+      [
+       "K",
+       "rotational kinetic energy; joules, $[\\mathrm{ML^2T^{-2}}]$"
+      ],
+      [
+       "I",
+       "moment of inertia about the fixed axis; kg m$^2$, $[\\mathrm{ML^2}]$"
+      ]
+     ],
+     "note": "The general work relation is differential. Multiply by the angle change only for constant torque. A resisting torque can do negative work.",
+     "quick": "$dW=\\tau_zd\\theta$; $P=\\tau_z\\omega$; $K=\\frac12I\\omega^2$.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work",
+      "work-power-and-energy-in-rotational-moti-power",
+      "work-power-and-energy-in-rotational-moti-energy"
+     ]
+    },
+    {
+     "id": "we-work-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Same work, two routes",
+     "cards": [
+      {
+       "title": "Pulling the cord",
+       "tone": "blue",
+       "latex": [
+        "W=Fs",
+        "=25\\times2.0"
+       ],
+       "result": "$50\\ \\mathrm J$"
+      },
+      {
+       "title": "Turning the wheel",
+       "tone": "green",
+       "latex": [
+        "\\theta=s/R=2.0/0.20=10\\ \\mathrm{rad}",
+        "\\tau=FR=25\\times0.20=5.0\\ \\mathrm{N\\,m}",
+        "W=\\tau\\theta=5.0\\times10"
+       ],
+       "result": "$50\\ \\mathrm J$"
+      }
+     ],
+     "caption": "Both routes agree: the pull and the rim’s displacement point the same way. The same point of contact moves along the pull, so both calculations give the same work.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
+    },
+    {
+     "id": "we-power-example",
+     "type": "para",
+     "level": "core",
+     "text": "At one instant in the same run, let $\\omega=4.0\\ \\mathrm{rad\\,s^{-1}}$. Then $P=\\tau_z\\omega=5.0\\times4.0=20\\ \\mathrm W$. The rim speed is $v=R\\omega=0.20\\times4.0=0.80\\ \\mathrm{m\\,s^{-1}}$, so the straight-line expression gives $Fv=25\\times0.80=20\\ \\mathrm W$ too.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-power"
+     ]
+    },
+    {
+     "id": "we-table-intro",
+     "type": "para",
+     "level": "core",
+     "text": "{{phy11-06-table-6-2.head|Compare the linear and rotational quantities}}. Correspondence suggests a formula, but the dynamical derivation establishes it. Compare {{phy11-06-table-6-2.row-1|$x$ with $\\theta$}}, {{phy11-06-table-6-2.row-2|$v=dx/dt$ with $\\omega=d\\theta/dt$}}, {{phy11-06-table-6-2.row-3|$a=dv/dt$ with $\\alpha=d\\omega/dt$}}, {{phy11-06-table-6-2.row-4|$M$ with $I$}}, {{phy11-06-table-6-2.row-5|$F=Ma$ with $\\tau=I\\alpha$}}, {{phy11-06-table-6-2.row-6|$dW=Fds$ with $dW=\\tau d\\theta$}}, {{phy11-06-table-6-2.row-7|$K=Mv^2/2$ with $K=I\\omega^2/2$}}, {{phy11-06-table-6-2.row-8|$P=Fv$ with $P=\\tau\\omega$}}, and {{phy11-06-table-6-2.row-9|$p=Mv$ with $L=I\\omega$}}. Here $x$ and $s$ are position and displacement along a line; $v$, $a$, $p$, $M$ and $F$ are velocity, acceleration, momentum, mass and force; $L$ is axial angular momentum. Momentum $p$ has units $\\mathrm{kg\\,m\\,s^{-1}}$ and dimensions $[\\mathrm{MLT^{-1}}]$; $L$ has units $\\mathrm{kg\\,m^2\\,s^{-1}}$ and dimensions $[\\mathrm{ML^2T^{-1}}]$. The linear work and power formulas shown apply when force is along the motion.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work",
+      "work-power-and-energy-in-rotational-moti-energy"
+     ]
+    },
+    {
+     "id": "blk-phy11-06-table-6-2",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-table-6-2",
+     "tool": "table",
+     "params": {
+      "columns": [
+       "",
+       "Linear Motion",
+       "Rotational Motion about a Fixed Axis"
+      ],
+      "rows": [
+       [
+        "1",
+        "Displacement x",
+        "Angular displacement θ"
+       ],
+       [
+        "2",
+        "Velocity v = dx/dt",
+        "Angular velocity ω = dθ/dt"
+       ],
+       [
+        "3",
+        "Acceleration a = dv/dt",
+        "Angular acceleration α = dω/dt"
+       ],
+       [
+        "4",
+        "Mass M",
+        "Moment of inertia I"
+       ],
+       [
+        "5",
+        "Force F = Ma",
+        "Torque τ = I α"
+       ],
+       [
+        "6",
+        "Work dW = F ds",
+        "Work W = τ dθ"
+       ],
+       [
+        "7",
+        "Kinetic energy K = Mv²/2",
+        "Kinetic energy K = Iω²/2"
+       ],
+       [
+        "8",
+        "Power P = F v",
+        "Power P = τω"
+       ],
+       [
+        "9",
+        "Linear momentum p = Mv",
+        "Angular momentum L = Iω"
+       ]
+      ]
+     },
+     "caption": "Table 6.2: compare each linear quantity with its fixed-axis rotational analogue.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work",
+      "work-power-and-energy-in-rotational-moti-energy"
+     ]
+    },
+    {
+     "id": "we-solve",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "Consider force components in planes perpendicular to the axis. A force parallel to the axis produces torque perpendicular to it.",
-      "Consider position-vector components perpendicular to the axis. Components along the axis produce torque perpendicular to it."
+      "Choose the axis and positive rotation.",
+      "Find the signed net external axial torque and angular displacement.",
+      "Use $dW=\\tau_zd\\theta$, or $W=\\tau_z\\Delta\\theta$ for constant torque.",
+      "For instantaneous power, use $P=\\tau_z\\omega$ at the requested instant; check joules for work and watts for power."
+     ],
+     "title": "How to use work and power",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work",
+      "work-power-and-energy-in-rotational-moti-power"
      ]
     },
     {
-     "id": "position-split",
-     "type": "para",
+     "id": "we-trap",
+     "type": "trap",
      "level": "core",
-     "text": "For the particle, $\\mathbf{OP}_1=\\mathbf{OC}+\\mathbf{CP}_1$. The contribution of $\\mathbf{OC}$ to torque is perpendicular to the axis and is excluded; the effective torque is $\\mathbf{CP}_1\\times\\mathbf F_1$."
+     "text": "Do not use $W=\\tau\\theta$ unchanged when torque varies. Add the small signed contributions $dW=\\tau_zd\\theta$ over the turn. For constant torque, this becomes $W=\\tau_z\\Delta\\theta$.",
+     "quick": "For changing torque, add $\\tau_zd\\theta$; constant torque gives $W=\\tau_z\\Delta\\theta$.",
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
     },
     {
-     "id": "components-check",
+     "id": "we-check",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "components-check-q1",
-       "q": "Which torque component drives fixed-axis rotation?",
+       "id": "we-check-q1",
+       "q": "The story's steady pull unwinds $2.0\\ \\mathrm m$. What is the work?",
        "options": [
-        "No component",
-        "Only the perpendicular component",
-        "Any component parallel to the plane of motion",
-        "The axial component"
+        "$5\\ \\mathrm J$",
+        "$10\\ \\mathrm J$",
+        "$125\\ \\mathrm J$",
+        "$50\\ \\mathrm J$"
        ],
        "answer": 3,
-       "why": "Only the axial component produces rotation about the fixed axis."
+       "why": "$W=Fs=25\\times2.0=50\\ \\mathrm J$. $5$ is the torque alone; $10$ is the angular displacement alone; $125$ divides force by radius and omits displacement."
       },
       {
-       "id": "components-check-q2",
-       "q": "What maintains the fixed direction of the axis?",
+       "id": "we-check-q2",
+       "q": "At $\\omega=4.0\\ \\mathrm{rad\\,s^{-1}}$, the story wheel's instantaneous power is",
        "options": [
-        "Zero angular velocity",
-        "The axial torque alone",
-        "Constraint forces",
-        "A change in mass"
+        "$5\\ \\mathrm W$",
+        "$50\\ \\mathrm W$",
+        "$20\\ \\mathrm W$",
+        "$125\\ \\mathrm W$"
        ],
        "answer": 2,
-       "why": "Constraint forces cancel the effects of perpendicular torque components."
+       "why": "$P=\\tau_z\\omega=5.0\\times4.0=20\\ \\mathrm W$. $50$ J is total work after $2.0$ m, $5$ is torque, and $125$ uses $F/R$ with the wrong dimensions."
       }
      ],
      "explain": {
-      "prompt": "Why can perpendicular torque components be omitted?",
+      "prompt": "Why is $dW=\\tau_zd\\theta$ for a rigid body?",
       "key_points": [
-       "They tend to turn the axis.",
-       "Constraint forces cancel their effect.",
-       "The axial torque determines rotation about the fixed axis."
+       "Each particle's tangent displacement is $r_i d\\theta$.",
+       "Only the force component along that displacement does work.",
+       "Each particle has $dW_i=\\tau_{iz}d\\theta$.",
+       "All particles share the same angular displacement, so signed torques add."
       ]
-     }
+     },
+     "concepts": [
+      "work-power-and-energy-in-rotational-moti-work"
+     ]
     }
    ]
   },
@@ -474,33 +851,104 @@
    "name": "Torque and Angular Acceleration (Tau = I alpha)",
    "blocks": [
     {
-     "id": "second-law",
+     "id": "dyn-predict",
      "type": "para",
      "level": "core",
-     "text": "A perfectly rigid body has no internal motion, so work by external torque increases its kinetic energy. For constant $I$, $d(\\frac12I\\omega^2)/dt=I\\omega\\alpha$. Equating this to $\\tau\\omega$ gives $\\tau=I\\alpha$, the rotational counterpart of $F=Ma$."
-    },
-    {
-     "id": "constant-inertia",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Mass remains unchanged.",
-      "The body remains rigid.",
-      "The axis maintains its position relative to the body."
+     "text": "The same flywheel starts from rest. **Predict first:** does pulling harder make its angular speed rise faster? What if the {{phy11-06-fig-6-31.wheel|wheel}} has twice the mass but the same shape and radius? Moment of inertia measures how the mass is distributed about the axis and how strongly the wheel resists angular acceleration.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law"
      ]
     },
     {
-     "id": "alpha-effect",
-     "type": "para",
+     "id": "dyn-definition",
+     "type": "definition",
      "level": "core",
-     "text": "Torque produces angular acceleration. For a given $I$, $\\alpha$ is proportional to torque; for a given torque it is inversely proportional to $I$."
+     "term": "Newton's second law for rotational motion about a fixed axis",
+     "text": "The angular acceleration is directly proportional to the applied torque and is inversely proportional to the moment of inertia of the body.",
+     "latex": "\\alpha\\propto\\tau_z,\\qquad \\alpha\\propto\\frac1I",
+     "quick": "For fixed $I$, angular acceleration is net axial torque divided by $I$.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law"
+     ]
     },
     {
-     "id": "flywheel",
+     "id": "dyn-derivation",
+     "type": "derivation",
+     "level": "core",
+     "title": "Derive the fixed-axis rotational law",
+     "given": "$K=\\frac12I\\omega^2;\\quad P=\\tau_z\\omega;\\quad I\\text{ constant}$",
+     "steps": [
+      {
+       "latex": "\\frac{dK}{dt}=\\frac{d}{dt}\\left(\\frac12I\\omega^2\\right)=I\\omega\\frac{d\\omega}{dt}",
+       "why": "The mass stays fixed, the body stays rigid, and the axis stays in the same place in the body, so $I$ is constant; differentiating $\\omega^2$ gives $2\\omega\\,d\\omega/dt$."
+      },
+      {
+       "latex": "=I\\omega\\alpha",
+       "why": "Angular acceleration is $\\alpha=d\\omega/dt$."
+      },
+      {
+       "latex": "P=\\tau_z\\omega=\\frac{dK}{dt}=I\\omega\\alpha",
+       "why": "A perfectly rigid body has no internal motion, and the frictionless axle takes no energy away; net external work increases rotational kinetic energy."
+      },
+      {
+       "latex": "\\tau_z=I\\alpha\\qquad(\\omega\\ne0)",
+       "why": "Cancel $\\omega$ at a nonzero angular speed."
+      },
+      {
+       "latex": "\\tau_z=I\\alpha\\quad\\text{also at an instant of rest by continuity}",
+       "why": "As the wheel passes smoothly through rest, the same relation holds at that instant."
+      }
+     ],
+     "result": "\\tau_z=I\\alpha",
+     "quick": "For constant $I$, signed net axial torque equals $I\\alpha$.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law",
+      "torque-and-angular-acceleration-tau-i-al-energy"
+     ]
+    },
+    {
+     "id": "dyn-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Torque and angular acceleration",
+     "latex": "\\tau_z=I\\alpha;\\qquad \\alpha=\\frac{d\\omega}{dt}",
+     "where": [
+      [
+       "\\tau_z",
+       "signed net external torque along the fixed axis; N m, $[\\mathrm{ML^2T^{-2}}]$"
+      ],
+      [
+       "I",
+       "moment of inertia about that axis; kg m$^2$, $[\\mathrm{ML^2}]$"
+      ],
+      [
+       "\\alpha",
+       "angular acceleration; rad/s$^2$, $[\\mathrm{T^{-2}}]$"
+      ],
+      [
+       "\\omega",
+       "angular velocity; rad/s"
+      ],
+      [
+       "t",
+       "time; seconds"
+      ]
+     ],
+     "note": "Like $F_{\\rm net}=Ma$, torque produces angular acceleration and $I$ resists it. In the story, $I=MR^2/2=20(0.20)^2/2=0.40\\ \\mathrm{kg\\,m^2}$, $\\tau_z=FR=25(0.20)=5.0\\ \\mathrm{N\\,m}$, and $\\alpha=5.0/0.40=12.5\\ \\mathrm{rad\\,s^{-2}}$.",
+     "quick": "$\\alpha=\\tau_z/I$ for a fixed $I$.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law"
+     ]
+    },
+    {
+     "id": "dyn-flywheel-description",
      "type": "para",
      "level": "core",
-     "text": "A negligible-mass {{phy11-06-fig-6-31.cord|cord}} is wound around a $20\\ \\mathrm{kg}$ {{phy11-06-fig-6-31.wheel|flywheel}} of radius $20\\ \\mathrm{cm}$. A steady $25\\ \\mathrm N$ pull unwinds it; its horizontal axle has frictionless bearings and the wheel starts from rest."
+     "text": "A flywheel is a wheel used to store rotational energy. The story wheel is a uniform-disc model of mass $20\\ \\mathrm{kg}$ and radius $0.20\\ \\mathrm m$. A cord whose mass is small enough to ignore is pulled tangentially with $25\\ \\mathrm N$. Its horizontal axle is held by bearings that exert no resisting friction torque. The wheel starts from rest, and $2.0\\ \\mathrm m$ of cord unwinds without slipping. Clockwise is positive. Mass and radius alone do not fix a general flywheel's moment of inertia; for this disc use $I=MR^2/2$. The {{phy11-06-fig-6-31.wheel|flywheel}} turns about its central axle as the {{phy11-06-fig-6-31.cord|cord}} is pulled.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law",
+      "torque-and-angular-acceleration-tau-i-al-energy"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-31",
@@ -514,397 +962,180 @@
       "F": 25,
       "s": 2
      },
-     "caption": "Press Play to unwind the cord and compare the work done with the wheel’s kinetic energy."
+     "caption": "Story wheel: $M=20$ kg, $R=0.20$ m, $F=25$ N, and $s=2.0$ m. Compare the moment of inertia, torque, acceleration and energy.",
+     "presets": [
+      {
+       "label": "Story",
+       "values": {
+        "M": 20,
+        "F": 25
+       }
+      },
+      {
+       "label": "Double pull",
+       "values": {
+        "M": 20,
+        "F": 50
+       }
+      },
+      {
+       "label": "Double mass",
+       "values": {
+        "M": 40,
+        "F": 25
+       }
+      },
+      {
+       "label": "10 N pull",
+       "values": {
+        "M": 20,
+        "F": 10
+       }
+      }
+     ],
+     "cards": true,
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law",
+      "torque-and-angular-acceleration-tau-i-al-energy"
+     ]
     },
     {
-     "id": "example-612",
+     "id": "dyn-lab-readout",
+     "type": "para",
+     "level": "core",
+     "text": "Keep $R=0.20\\ \\mathrm m$ and $s=2.0\\ \\mathrm m$. Compare the live values of $I$, $\\tau_z$ and $\\alpha$: doubling the pull doubles torque and angular acceleration; doubling the disc mass doubles $I$ and halves the acceleration.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law",
+      "torque-and-angular-acceleration-tau-i-al-energy"
+     ]
+    },
+    {
+     "id": "dyn-solve",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Identify the external torque and the fixed axis.",
+      "Calculate $I$ from the stated mass distribution and axis.",
+      "Find $\\alpha=\\tau_z/I$.",
+      "Relate {{phy11-06-fig-6-31.cord|cord}} length and angle by $s=R\\theta$ when the cord does not slip.",
+      "Use work or constant-angular-acceleration kinematics, then check energy and units."
+     ],
+     "title": "How to solve a fixed-axis dynamics question",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law"
+     ]
+    },
+    {
+     "id": "dyn-trap-mass",
+     "type": "trap",
+     "level": "core",
+     "text": "At fixed torque, doubling a disc's mass while keeping its radius and shape doubles $I$, so $\\alpha$ halves: $12.5\\to6.25\\ \\mathrm{rad\\,s^{-2}}$. It does not double.",
+     "quick": "At fixed torque, doubling $I$ halves $\\alpha$.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law"
+     ]
+    },
+    {
+     "id": "dyn-trap-disc",
+     "type": "trap",
+     "level": "more",
+     "text": "Do not use $I=MR^2/2$ for every {{phy11-06-fig-6-31.wheel|wheel}}. That formula is for a uniform disc about its central axis. Other mass distributions have different moments of inertia.",
+     "quick": "Use the moment of inertia for the stated mass distribution and axis.",
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law"
+     ]
+    },
+    {
+     "id": "dyn-example-612",
      "type": "example",
      "level": "core",
-     "problem": "A cord is pulled with $25\\ \\mathrm N$ on a flywheel of mass $20\\ \\mathrm{kg}$ and radius $20\\ \\mathrm{cm}$. Find angular acceleration, work done as $2\\ \\mathrm m$ unwinds, and kinetic energy; compare them. The wheel starts from rest and bearings are frictionless.",
+     "problem": "(Example 6.12) A cord of negligible mass is wound around the rim of a $20\\ \\mathrm{kg}$ flywheel of radius $20\\ \\mathrm{cm}$. A steady $25\\ \\mathrm N$ pull is applied. Its horizontal axle has frictionless bearings, and it starts from rest. Find (a) angular acceleration, (b) work done as $2.0\\ \\mathrm m$ of cord unwinds, (c) kinetic energy at this point, and (d) compare the answers.",
      "steps": [
-      "$R=0.20\\ \\mathrm m$ and $\\tau=FR$.",
-      "$25\\times0.2=5\\times10^{0}$",
-      "$I=MR^2/2$.",
-      "$0.2\\times0.2=4\\times10^{-2}$",
-      "$20\\times0.04=8\\times10^{-1}$",
-      "$2I=0.8$, so $I = 0.4$",
-      "$0.4\\alpha=5$, so $\\alpha=50\\div4=12.5$.",
-      "Therefore $\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$.",
-      "$25\\times2=5\\times10^{1}$",
-      "The work is $50\\ \\mathrm J$.",
-      "$0.2\\theta=2$, so $\\theta=20\\div2=10$.",
-      "Hence $\\theta=10\\ \\mathrm{rad}$.",
-      "$2\\times12.5=2.5\\times10^{1}$",
-      "$25\\times10=2.5\\times10^{2}$",
-      "$\\omega^2=2\\alpha\\theta=250\\ (\\mathrm{rad\\,s^{-1}})^2$ and $K=\\frac12I\\omega^2=0.2\\times250$.",
-      "$0.2\\times250=5\\times10^{1}$",
-      "The $50\\ \\mathrm J$ gained equals the work done; no energy is lost to friction."
+      "**Which rule?** Use $\\tau_z=I\\alpha$, $W=Fs$, $\\omega^2=\\omega_0^2+2\\alpha\\theta$, $K=\\frac12I\\omega^2$, and the uniform-disc formula $I=MR^2/2$. Take clockwise as positive.",
+      "Convert $R=20\\ \\mathrm{cm}=0.20\\ \\mathrm m$. The pull gives $\\tau_z=FR=25\\times0.20=5.0\\ \\mathrm{N\\,m}$. The disc inertia is $I=20(0.20)^2/2=0.40\\ \\mathrm{kg\\,m^2}$, so $\\alpha=5.0/0.40=12.5\\ \\mathrm{rad\\,s^{-2}}$.",
+      "The work is $W=Fs=25\\times2.0=50\\ \\mathrm J$. Since the cord does not slip, $\\theta=s/R=2.0/0.20=10\\ \\mathrm{rad}$; also $W=\\tau_z\\theta=5.0\\times10=50\\ \\mathrm J$.",
+      "From rest, $\\omega_0=0$ and $\\omega^2=0^2+2(12.5)(10)=250\\ \\mathrm{rad^2\\,s^{-2}}$. Thus $\\omega=\\sqrt{250}\\approx15.81\\ \\mathrm{rad\\,s^{-1}}$ and $K=\\frac12(0.40)(250)=50\\ \\mathrm J$.",
+      "At this final instant, $P=\\tau_z\\omega=5.0\\sqrt{250}\\approx79.06\\ \\mathrm W$.",
+      "**Check:** the work and kinetic-energy gain are both $50\\ \\mathrm J$, as expected with a frictionless axle. Also $\\tau_z/I$ has units $\\mathrm{s^{-2}}$, or $\\mathrm{rad\\,s^{-2}}$ when expressed as angular acceleration."
      ],
-     "solution": {
-      "schema": "qx-solution",
-      "schema_version": "3.2",
-      "question_id": "PHYS_Q012",
-      "source": {
-       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
-       "note_block": "example-612"
-      },
-      "meta": {
-       "title": "Find $\\alpha$, work and kinetic energy.",
-       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
-       "subject": "Physics",
-       "chapter": "Systems Of Particles And Rotational Motion",
-       "class": 11
-      },
-      "question": {
-       "type": "open",
-       "stem": [
-        "A cord is pulled with $25\\ \\mathrm N$ on a flywheel of mass $20\\ \\mathrm{kg}$ and radius $20\\ \\mathrm{cm}$. Find angular acceleration, work done as $2\\ \\mathrm m$ unwinds, and kinetic energy; compare them. The wheel starts from rest and bearings are frictionless."
-       ],
-       "answer": null
-      },
-      "ask": "Find $\\alpha$, work and kinetic energy.",
-      "steps": [
-       {
-        "title": "Torque",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$R=0.20\\ \\mathrm m$ and $\\tau=FR$.",
-            "$25\\times0.2=5\\times10^{0}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "25",
-            "b": "0.2"
-           },
-           "in": "25",
-           "out": "$5\\times10^{0}$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Inertia",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$I=MR^2/2$.",
-            "$0.2\\times0.2=4\\times10^{-2}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "0.2",
-            "b": "0.2"
-           },
-           "in": "0.2",
-           "out": "$4\\times10^{-2}$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Inertia value",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$20\\times0.04=8\\times10^{-1}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "20",
-            "b": "0.04"
-           },
-           "in": "20",
-           "out": "$8\\times10^{-1}$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$2I=0.8$, so $I = 0.4$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "eq": "2I = 0.8",
-           "solve": "I",
-           "in": "0.8",
-           "out": "$I = 0.4$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Acceleration",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$0.4\\alpha=5$, so $\\alpha=50\\div4=12.5$."
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "longdiv": [
-            50,
-            4
-           ],
-           "in": "50",
-           "out": "$12.5$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "Therefore $\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Work",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$25\\times2=5\\times10^{1}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "25",
-            "b": "2"
-           },
-           "in": "25",
-           "out": "$5\\times10^{1}$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "The work is $50\\ \\mathrm J$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Angular displacement",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$0.2\\theta=2$, so $\\theta=20\\div2=10$."
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "longdiv": [
-            20,
-            2
-           ],
-           "in": "20",
-           "out": "$10$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "Hence $\\theta=10\\ \\mathrm{rad}$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Final speed",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$2\\times12.5=2.5\\times10^{1}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "2",
-            "b": "12.5"
-           },
-           "in": "12.5",
-           "out": "$2.5\\times10^{1}$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$25\\times10=2.5\\times10^{2}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "25",
-            "b": "10"
-           },
-           "in": "25",
-           "out": "$2.5\\times10^{2}$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Kinetic energy",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$\\omega^2=2\\alpha\\theta=250\\ (\\mathrm{rad\\,s^{-1}})^2$ and $K=\\frac12I\\omega^2=0.2\\times250$.",
-            "$0.2\\times250=5\\times10^{1}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "0.2",
-            "b": "250"
-           },
-           "in": "250",
-           "out": "$5\\times10^{1}$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "The $50\\ \\mathrm J$ gained equals the work done; no energy is lost to friction."
-           ]
-          }
-         }
-        ]
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law",
+      "torque-and-angular-acceleration-tau-i-al-energy"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Spot the mistake: the inertia",
+       "data": {
+        "title": "Find the incorrect moment of inertia",
+        "problem": "Use $M=20\\ \\mathrm{kg}$, $R=0.20\\ \\mathrm m$, $F=25\\ \\mathrm N$ and the disc formula.",
+        "lines": [
+         "$I=MR^2/2$",
+         "$I=20\\times0.20/2=2.0\\ \\mathrm{kg\\,m^2}$",
+         "$\\tau=25\\times0.20=5.0\\ \\mathrm{N\\,m}$",
+         "$\\alpha=5.0/2.0=2.5\\ \\mathrm{rad\\,s^{-2}}$"
+        ],
+        "wrong": 1,
+        "why": "The radius must be squared.",
+        "fix": "$I=20(0.20)^2/2=0.40\\ \\mathrm{kg\\,m^2}$ and $\\alpha=5.0/0.40=12.5\\ \\mathrm{rad\\,s^{-2}}$."
        }
-      ],
-      "answer": {
-       "model": [
-        "$\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$; work and kinetic energy are each $50\\ \\mathrm J$."
-       ]
-      },
-      "computed": {
-       "built_by": "solspec-3.2",
-       "source_hash": "02f9c4568f35ad6c90d47a64ad058675",
-       "quantities": {},
-       "tools": [
-        "maths",
-        "text"
-       ]
       }
-     }
+     ]
     },
     {
-     "id": "dynamics-check",
+     "id": "dyn-check",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "dynamics-check-q1",
-       "q": "At fixed torque, doubling $I$ does what to $\\alpha$?",
+       "id": "dyn-check-q1",
+       "q": "The same $20\\ \\mathrm{kg}$ disc receives a $50\\ \\mathrm N$ tangential pull at the same radius. Its angular acceleration is",
        "options": [
-        "Doubles it",
-        "Halves it",
-        "Leaves it unchanged",
-        "Makes it zero"
+        "$6.25\\ \\mathrm{rad\\,s^{-2}}$",
+        "$25\\ \\mathrm{rad\\,s^{-2}}$",
+        "$50\\ \\mathrm{rad\\,s^{-2}}$",
+        "$12.5\\ \\mathrm{rad\\,s^{-2}}$"
        ],
        "answer": 1,
-       "why": "$\\alpha=\\tau/I$."
+       "why": "The torque doubles to $10\\ \\mathrm{N\\,m}$ while $I=0.40\\ \\mathrm{kg\\,m^2}$, so $\\alpha=10/0.40=25\\ \\mathrm{rad\\,s^{-2}}$. $6.25$ halves instead; $12.5$ ignores the larger torque; $50$ mistakes force for acceleration."
       },
       {
-       "id": "dynamics-check-q2",
-       "q": "For the frictionless flywheel, work done equals:",
+       "id": "dyn-check-q2",
+       "q": "For the original wheel, what is the gain in kinetic energy after $2.0\\ \\mathrm m$ of cord unwinds?",
        "options": [
-        "The gain in kinetic energy",
-        "The torque alone",
-        "The angular speed",
-        "The moment of inertia"
+        "$50\\ \\mathrm J$",
+        "$5\\ \\mathrm J$",
+        "$25\\ \\mathrm J$",
+        "$125\\ \\mathrm J$"
        ],
        "answer": 0,
-       "why": "The work increases rotational kinetic energy."
+       "why": "The pull does $W=Fs=25\\times2.0=50\\ \\mathrm J$. With no friction loss this is the kinetic-energy gain. $5$ is torque, $25$ omits displacement, and $125$ divides force by radius."
       }
      ],
      "explain": {
-      "prompt": "Derive the fixed-axis equation of rotational dynamics.",
+      "prompt": "Derive the fixed-axis law from the energy rate.",
       "key_points": [
-       "The power supplied is $\\tau\\omega$.",
-       "For constant $I$, the kinetic-energy rate is $I\\omega\\alpha$.",
-       "Equating the rates gives $\\tau=I\\alpha$."
+       "For fixed $I$, $dK/dt=I\\omega\\alpha$.",
+       "The power supplied is $P=\\tau_z\\omega$.",
+       "Equate the rates and cancel nonzero $\\omega$ to get $\\tau_z=I\\alpha$.",
+       "At an instant of rest, the smooth law follows by continuity."
       ]
-     }
+     },
+     "concepts": [
+      "torque-and-angular-acceleration-tau-i-al-law",
+      "torque-and-angular-acceleration-tau-i-al-energy"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$dW=\\tau d\\theta$.",
-  "$P=\\tau\\omega$.",
-  "Only axial torque drives fixed-axis rotation.",
-  "$\\tau=I\\alpha$ for constant $I$.",
-  "Rotational kinetic energy is $\\frac12I\\omega^2$."
+  "Only the torque component along the fixed axis changes rotation about that axis; bearings constrain perpendicular effects.",
+  "For a particle, $dW=\\tau_zd\\theta$; for constant torque, $W=\\tau_z\\Delta\\theta$.",
+  "Instantaneous rotational power is $P=\\tau_z\\omega$; rotational kinetic energy is $K=\\frac12I\\omega^2$.",
+  "For fixed $I$, $\\tau_z=I\\alpha$, with $\\alpha=d\\omega/dt$.",
+  "For the story disc, $I=0.40\\ \\mathrm{kg\\,m^2}$, $\\tau_z=5.0\\ \\mathrm{N\\,m}$, and $\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$.",
+  "After $2.0\\ \\mathrm m$ unwinds, $W=K=50\\ \\mathrm J$ and $\\omega\\approx15.81\\ \\mathrm{rad\\,s^{-1}}$."
  ]
 }

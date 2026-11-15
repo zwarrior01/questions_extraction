@@ -1,0 +1,41 @@
+{
+  "topic": "6.10",
+  "problems": [
+    {
+      "where": "eq-t1",
+      "kind": "language",
+      "what": "The rotational column heading contains a control character in place of the LaTeX command for alpha, so the symbol will not render.",
+      "fix": "Replace the heading with \"Rotation, constant $\\alpha$\" and use a raw Python string so the backslash is preserved."
+    },
+    {
+      "where": "pos-f1",
+      "kind": "coverage",
+      "what": "The source and plan ask for the fixed-axis simplification that angular velocity need not be treated as a vector, but the note only introduces signs.",
+      "fix": "Write: \"For a fixed axis, use a signed angular velocity: positive and negative distinguish the two senses of rotation, so this treatment does not need vector notation.\""
+    },
+    {
+      "where": "eq-ex610",
+      "kind": "method",
+      "what": "Example 6.10 is a derivation but is presented as an example rather than a derivation block with a quick line.",
+      "fix": "Recast Example 6.10 as a derivation block titled \"Example 6.10: Obtain Eq. (6.36) from first principles\", retain the Which rule, each equation and its reason and the check, and add quick: \"Integrate constant $\\alpha$ and use $\\omega(0)=\\omega_0$.\""
+    },
+    {
+      "where": "eq-der2",
+      "kind": "physics",
+      "what": "The check says the squared velocity equation gives $\\omega=\\omega_0$ at $t=0$, although that equation alone gives only equal squares.",
+      "fix": "Replace the quick line with \"At $t=0$, $\\theta=\\theta_0$ and $\\omega^2=\\omega_0^2$; at $\\alpha=0$, $\\omega^2=\\omega_0^2$.\""
+    },
+    {
+      "where": "blk-phy11-06-fig-6-29",
+      "kind": "tools",
+      "what": "Before Play, the figure draws P at a later angle than $P_0$ while its readout reports zero angular displacement.",
+      "fix": "Request an axis_rotation figure correction: before Play draw P at the initial angle so it coincides with P₀ and agrees with the zero-displacement readout."
+    },
+    {
+      "where": "eq-area-lab",
+      "kind": "tools",
+      "what": "In rotation mode the figure legend still calls the wheel a car and labels the angular graph with linear-motion formulas.",
+      "fix": "Request a rotation-mode vt_area legend that reads \"wheel: angle turned\", \"angular velocity ω = ω₀ + αt\", and \"ω − ω₀ = αt\"."
+    }
+  ]
+}

@@ -20,192 +20,613 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
-  "torque-angular-momentum-relation-for-fix-particle": {
-   "label": "Particle angular momentum",
-   "block": "particle-components",
-   "tip": "Resolve the position into axial and perpendicular parts."
+  "e44-particle": {
+   "label": "Angular momentum of one particle",
+   "block": "ex-f1",
+   "tip": "Use $\\mathbf l=\\mathbf r\\times\\mathbf p$ about the chosen point."
   },
-  "torque-angular-momentum-relation-for-fix-direction": {
-   "label": "Direction of angular momentum",
-   "block": "particle-axial",
-   "tip": "Only its axial component must lie along the axis."
+  "e44-components": {
+   "label": "Axial part versus full vector",
+   "block": "ex-der1",
+   "tip": "Separate the axial and perpendicular contributions before using $I\\omega$."
   },
-  "expression-for-angular-momentum-l-i-w-axial": {
-   "label": "Axial angular momentum",
-   "block": "body-components",
-   "tip": "Sum the axial contributions to obtain $I\\omega$."
+  "e44-body": {
+   "label": "Angular momentum of a rotating body",
+   "block": "ex-der2",
+   "tip": "Sum the axial terms as $I\\omega\\hat{\\mathbf k}$ and check whether the other terms cancel."
   },
-  "expression-for-angular-momentum-l-i-w-symmetry": {
-   "label": "Symmetry and angular momentum",
-   "block": "symmetry-cancellation",
-   "tip": "Opposite particle contributions cancel perpendicular to the axis."
+  "ac212-law": {
+   "label": "Torque changes axial angular momentum",
+   "block": "tr-der1",
+   "tip": "Project $d\\mathbf L/dt=\\boldsymbol\\tau_{ext}$ onto the fixed axis."
   },
-  "6-12-1-conservation-of-angular-momentum-law": {
-   "label": "Conservation about the axis",
-   "block": "conservation-axis",
-   "tip": "Zero axial external torque makes $I\\omega$ constant."
+  "ac212-fixed": {
+   "label": "When $\\tau_z=I\\alpha$ applies",
+   "block": "tr-f1",
+   "tip": "Use $\\tau_z=I\\alpha$ only for constant $I$; otherwise use $d(I\\omega)/dt."
   },
-  "6-12-1-conservation-of-angular-momentum-application": {
-   "label": "Changing spin speed",
-   "block": "chair-diver",
-   "tip": "Reducing moment of inertia increases angular speed when axial angular momentum is conserved."
+  "908-law": {
+   "label": "Conservation about a fixed axis",
+   "block": "co-d1",
+   "tip": "Zero external axial torque keeps $L_z=I\\omega$ constant."
+  },
+  "908-app": {
+   "label": "Changing spin by moving mass",
+   "block": "co-p2",
+   "tip": "Pulling mass inward lowers I and raises angular speed when axial angular momentum is conserved."
   }
  },
  "intro": [],
  "subtopics": [
-  {
-   "key": "torque-angular-momentum-relation-for-fix",
-   "id": "ac21221e-662c-45fd-90a3-078784af7d5f",
-   "name": "Torque-angular momentum relation for fixed-axis rotation",
-   "blocks": [
-    {
-     "id": "angular-momentum-particle",
-     "type": "para",
-     "level": "core",
-     "text": "The total external torque about a point equals the time rate of change of the total angular momentum about that point. If the total external torque is zero, the total angular momentum is conserved. For a rigid body rotating about a fixed axis, $\\mathbf L=\\sum_i\\mathbf r_i\\times\\mathbf p_i$; the contribution of each particle must be added as a vector."
-    },
-    {
-     "id": "particle-components",
-     "type": "para",
-     "level": "core",
-     "text": "For a particle at $P$, write $\\mathbf r=\\mathbf{OC}+\\mathbf{CP}$, where $C$ is the centre of its circular path on the fixed $z$-axis. Its velocity is tangential, with $v=\\omega r_\\perp$, where $r_\\perp=CP$. With $\\mathbf p=m\\mathbf v$, its angular momentum is $\\mathbf l=\\mathbf{OC}\\times m\\mathbf v+\\mathbf{CP}\\times m\\mathbf v$."
-    },
-    {
-     "id": "particle-axial",
-     "type": "para",
-     "level": "core",
-     "text": "By the right-hand rule, $\\mathbf{CP}\\times m\\mathbf v=mr_\\perp^2\\omega\\hat{\\mathbf k}$ is along the axis, while $\\mathbf{OC}\\times m\\mathbf v$ is perpendicular to it. Thus the axial part $\\mathbf l_z$ is parallel to $\\boldsymbol\\omega$, but the full $\\mathbf l$ need not be. In translation, by contrast, $\\mathbf p=m\\mathbf v$ is always parallel to $\\mathbf v$."
-    },
-    {
-     "id": "particle-contributions",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "$\\mathbf l_z=mr_\\perp^2\\omega\\hat{\\mathbf k}$.",
-      "$\\mathbf l=\\mathbf l_z+\\mathbf{OC}\\times m\\mathbf v$.",
-      "$\\hat{\\mathbf k}$ is the unit vector along the fixed $z$-axis."
-     ]
-    },
-    {
-     "id": "particle-check",
-     "type": "check",
-     "level": "more",
-     "questions": [
-      {
-       "id": "particle-check-q1",
-       "q": "Which part of a particle’s angular momentum is along the fixed axis?",
-       "options": [
-        "$\\mathbf{OC}\\times m\\mathbf v$",
-        "$\\mathbf{CP}\\times m\\mathbf v$",
-        "$m\\mathbf v$",
-        "$\\mathbf{OC}$"
-       ],
-       "answer": 1,
-       "why": "The radial vector from the axis crossed with the tangential velocity points along the axis."
-      },
-      {
-       "id": "particle-check-q2",
-       "q": "Which vectors are necessarily parallel for a particle?",
-       "options": [
-        "$\\mathbf p$ and $\\mathbf v$",
-        "$\\mathbf l$ and $\\boldsymbol\\omega$",
-        "$\\mathbf r$ and $\\mathbf v$",
-        "$\\mathbf l$ and $\\mathbf p$"
-       ],
-       "answer": 0,
-       "why": "$\\mathbf p=m\\mathbf v$, whereas $\\mathbf l$ can have a perpendicular component."
-      }
-     ],
-     "explain": {
-      "prompt": "Explain how the angular momentum of a rotating particle is resolved.",
-      "key_points": [
-       "Split its position vector into axial and perpendicular parts.",
-       "Its velocity is tangential and has magnitude $\\omega r_\\perp$.",
-       "The perpendicular position component gives axial angular momentum.",
-       "The axial position component gives a contribution perpendicular to the axis."
-      ]
-     }
-    }
-   ]
-  },
   {
    "key": "expression-for-angular-momentum-l-i-w",
    "id": "e44a8515-b0b7-41fe-a304-b32aa6a58c5a",
    "name": "Expression for Angular Momentum (L = I w)",
    "blocks": [
     {
-     "id": "body-components",
+     "id": "ex-p1",
      "type": "para",
      "level": "core",
-     "text": "Adding the particles gives $\\mathbf L=\\mathbf L_z+\\mathbf L_\\perp$, with $\\mathbf L_\\perp=\\sum_i\\mathbf{OC}_i\\times m_i\\mathbf v_i$. Here $C_i$ is the centre of the circle described by particle $i$. Its axial component is $\\mathbf L_z=(\\sum_i m_i r_i^2)\\omega\\hat{\\mathbf k}=I\\omega\\hat{\\mathbf k}$, because $I=\\sum_i m_i r_i^2$ about the axis."
+     "text": "A rider on a swivel chair holds a $1\\ \\mathrm{kg}$ weight in each hand. The two 1 kg weights are opposite each other, each 0.5 m from the axis and 1 m above O. The rest of the rider and chair forms a symmetric core with moment of inertia $1.5\\ \\mathrm{kg\\,m^2}$, unchanged as the hands move. **Predict first:** must one weight's angular momentum about O point straight up the axis?",
+     "concepts": [
+      "e44-particle",
+      "e44-components"
+     ]
     },
     {
-     "id": "symmetry-cancellation",
+     "id": "ex-ct1",
+     "type": "contrast",
+     "level": "core",
+     "title": "One weight, two origins",
+     "figure": {
+      "tool": "axis_rotation",
+      "fig_id": "axis-particle",
+      "params": {
+       "mode": "omega",
+       "hints": false
+      }
+     },
+     "sides": [
+      {
+       "title": "Origin O below C",
+       "tone": "blue",
+       "facts": [
+        [
+         "height",
+         "$OC=1\\ \\mathrm m$"
+        ],
+        [
+         "radius",
+         "$CP=0.5\\ \\mathrm m$"
+        ],
+        [
+         "full angular momentum",
+         "$\\mathbf l=(-\\hat{\\mathbf i}+0.5\\hat{\\mathbf k})\\ \\mathrm{kg\\,m^2\\,s^{-1}}$"
+        ]
+       ]
+      },
+      {
+       "title": "Origin C",
+       "tone": "green",
+       "facts": [
+        [
+         "radius",
+         "$CP=0.5\\ \\mathrm m$"
+        ],
+        [
+         "full angular momentum",
+         "$\\mathbf l=0.5\\hat{\\mathbf k}\\ \\mathrm{kg\\,m^2\\,s^{-1}}$"
+        ]
+       ]
+      }
+     ],
+     "verdict": "The same $1\\ \\mathrm{kg}$ weight spins at $2\\ \\mathrm{rad\\,s^{-1}}$ in both cases. Angular momentum is about a chosen point; its perpendicular component can depend on that choice.",
+     "caption": "P circles C; CP is perpendicular to the axis and OP runs from O to P.",
+     "concepts": [
+      "e44-particle",
+      "e44-components"
+     ]
+    },
+    {
+     "id": "ex-p2",
      "type": "para",
      "level": "core",
-     "text": "For a body symmetric about the rotation axis, each particle has a diametrically opposite partner with the same $\\mathbf{OC}_i$ and opposite velocity. Their contributions to $\\mathbf L_\\perp$ cancel. Therefore $\\mathbf L=\\mathbf L_z=I\\omega\\hat{\\mathbf k}$ for such a body; for a body without this symmetry, in general $\\mathbf L\\ne\\mathbf L_z$ and the total angular momentum does not lie along the axis."
+     "text": "The scene is qualitative. In our story, the fixed $z$-axis passes through O and C. {{axis-particle.axes|The fixed $z$-axis through O}} sets the direction of $\\hat{\\mathbf k}$. {{axis-particle.points|The particle P and its circle centre C}} show the path; {{axis-particle.points|the position and perpendicular radius}} are $\\mathbf{OP}$ and $\\mathbf{CP}$. At P, {{axis-particle.velocity|the tangential velocity}} points along the motion, while {{axis-particle.omega|angular velocity along the axis}} points along $+z$. Tangential means along the direction of motion, at right angles to the circle's radius.",
+     "concepts": [
+      "e44-particle"
+     ]
     },
     {
-     "id": "axis-relations",
+     "id": "ex-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular momentum of a particle and a system",
+     "text": "For a typical particle $\\mathbf l=\\mathbf r\\times\\mathbf p$. For a system of $N$ particles, $\\mathbf L=\\sum_{i=1}^{N}\\mathbf r_i\\times\\mathbf p_i$. Here $N$ is the number of particles in the system, $\\mathbf r_i=\\mathbf{OP}_i$ is the position vector from O, $\\mathbf p_i=m_i\\mathbf v_i$ is linear momentum, and $\\mathbf L$ is the vector sum of the particles' angular momenta.",
+     "latex": "\\mathbf l=\\mathbf r\\times\\mathbf p,\\qquad \\mathbf L=\\sum_{i=1}^{N}\\mathbf r_i\\times\\mathbf p_i",
+     "quick": "$\\mathbf l=\\mathbf r\\times\\mathbf p$; add each particle's vector to get $\\mathbf L$.",
+     "concepts": [
+      "e44-particle"
+     ]
+    },
+    {
+     "id": "ex-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Angular momentum and its axial component",
+     "latex": "\\mathbf l=\\mathbf r\\times\\mathbf p;\\quad \\mathbf l_z=mr_\\perp^2\\omega\\hat{\\mathbf k}",
+     "where": [
+      [
+       "\\mathbf r=\\mathbf{OP}",
+       "position vector from O to the particle P"
+      ],
+      [
+       "\\mathbf p=m\\mathbf v",
+       "linear momentum; $m$ is mass and $\\mathbf v$ is velocity"
+      ],
+      [
+       "r_\\perp=CP",
+       "perpendicular distance of P from the axis"
+      ],
+      [
+       "\\omega",
+       "signed angular velocity component along the axis"
+      ],
+      [
+       "\\hat{\\mathbf k}",
+       "unit vector along the positive $z$-axis"
+      ]
+     ],
+     "note": "$\\mathbf l$ and $\\mathbf l_z$ have unit $\\mathrm{kg\\,m^2\\,s^{-1}}$ and dimensions $[\\mathrm{ML^2T^{-1}}]$. The full vector need not point along $z$.",
+     "quick": "$\\mathbf l=\\mathbf r\\times\\mathbf p$ and $\\mathbf l_z=mr_\\perp^2\\omega\\hat{\\mathbf k}$",
+     "concepts": [
+      "e44-particle",
+      "e44-components"
+     ]
+    },
+    {
+     "id": "ex-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "Split one particle's angular momentum",
+     "given": "$\\mathbf r=\\mathbf{OP}=\\mathbf{OC}+\\mathbf{CP}$; $\\mathbf p=m\\mathbf v$; in general $v=|\\omega|r_\\perp$; for this derivation $\\omega$ is positive along $+z$.",
+     "steps": [
+      {
+       "latex": "\\mathbf r=\\mathbf{OC}+\\mathbf{CP}",
+       "why": "Walk from O to C, then from C to P."
+      },
+      {
+       "latex": "\\mathbf l=(\\mathbf{OC}+\\mathbf{CP})\\times m\\mathbf v=\\mathbf{OC}\\times m\\mathbf v+\\mathbf{CP}\\times m\\mathbf v",
+       "why": "Distribute the vector product and use $\\mathbf p=m\\mathbf v$."
+      },
+      {
+       "latex": "v=|\\omega|r_\\perp",
+       "why": "P's speed is nonnegative; here $\\omega>0$, so $v=\\omega r_\\perp$."
+      },
+      {
+       "latex": "\\mathbf{CP}\\times m\\mathbf v=r_\\perp mv\\hat{\\mathbf k}=mr_\\perp^2\\omega\\hat{\\mathbf k}=\\mathbf l_z",
+       "why": "CP and the tangent are perpendicular; the right-hand rule gives $+z$."
+      },
+      {
+       "latex": "\\mathbf l=\\mathbf l_z+\\mathbf{OC}\\times m\\mathbf v",
+       "why": "OC lies on the axis, so its cross product with the tangent is perpendicular to $z$."
+      }
+     ],
+     "result": "\\mathbf l_z=mr_\\perp^2\\omega\\hat{\\mathbf k},\\qquad \\mathbf l_\\perp=\\mathbf{OC}\\times m\\mathbf v,\\qquad \\mathbf l=\\mathbf l_z+\\mathbf l_\\perp",
+     "quick": "A particle's axial angular momentum is $mr_\\perp^2\\omega$; its full angular momentum can tilt.",
+     "concepts": [
+      "e44-particle",
+      "e44-components"
+     ]
+    },
+    {
+     "id": "ex-p3",
+     "type": "para",
+     "level": "core",
+     "text": "At this instant, $\\mathbf{CP}=0.5\\hat{\\mathbf i}\\ \\mathrm m$, $\\mathbf{OC}=1\\hat{\\mathbf k}\\ \\mathrm m$, and $\\boldsymbol\\omega=2\\hat{\\mathbf k}\\ \\mathrm{rad\\,s^{-1}}$. Thus $\\mathbf v=1\\hat{\\mathbf j}\\ \\mathrm{m\\,s^{-1}}$ and $\\mathbf p=1\\hat{\\mathbf j}\\ \\mathrm{kg\\,m\\,s^{-1}}$. The axial part is $\\mathbf l_z=0.5\\hat{\\mathbf k}$; the other part is $\\mathbf{OC}\\times\\mathbf p=-1\\hat{\\mathbf i}$. So $\\mathbf l=(-\\hat{\\mathbf i}+0.5\\hat{\\mathbf k})\\ \\mathrm{kg\\,m^2\\,s^{-1}}$. Its full vector tilts although its $z$-part points up.",
+     "concepts": [
+      "e44-components"
+     ]
+    },
+    {
+     "id": "ex-der2",
+     "type": "derivation",
+     "level": "core",
+     "title": "Add the particles of a rigid body",
+     "given": "Each particle has perpendicular radius $r_i$, mass $m_i$, circle centre $C_i$ and velocity $\\mathbf v_i$. All particles share $\\omega$.",
+     "steps": [
+      {
+       "latex": "\\mathbf L=\\sum_i\\mathbf l_i=\\sum_i\\mathbf l_{iz}+\\sum_i\\mathbf{OC}_i\\times m_i\\mathbf v_i",
+       "why": "Add the particle angular-momentum vectors."
+      },
+      {
+       "latex": "\\mathbf L_\\perp=\\sum_i\\mathbf{OC}_i\\times m_i\\mathbf v_i",
+       "why": "These terms are perpendicular to the axis."
+      },
+      {
+       "latex": "\\mathbf L_z=(\\sum_i m_i r_i^2)\\omega\\hat{\\mathbf k}=I\\omega\\hat{\\mathbf k}",
+       "why": "Every particle has the body's same $\\omega$; by definition $I=\\sum_i m_i r_i^2$."
+      },
+      {
+       "latex": "\\mathbf L=\\mathbf L_z+\\mathbf L_\\perp",
+       "why": "The axial and perpendicular components make the full vector."
+      }
+     ],
+     "result": "\\mathbf L_z=I\\omega\\hat{\\mathbf k},\\qquad \\mathbf L_\\perp=\\sum_i\\mathbf{OC}_i\\times m_i\\mathbf v_i,\\qquad \\mathbf L=\\mathbf L_z+\\mathbf L_\\perp",
+     "quick": "For a symmetric body, opposite particles cancel $\\mathbf L_\\perp$; then $\\mathbf L=I\\omega\\hat{\\mathbf k}$.",
+     "concepts": [
+      "e44-body",
+      "e44-components"
+     ]
+    },
+    {
+     "id": "ex-f2",
+     "type": "formula",
+     "level": "core",
+     "name": "Moment of inertia and total angular momentum",
+     "latex": "I=\\sum_i m_i r_i^2;\\quad \\mathbf L_z=I\\omega\\hat{\\mathbf k};\\quad \\mathbf L=\\mathbf L_z+\\mathbf L_\\perp",
+     "where": [
+      [
+       "I",
+       "moment of inertia about the fixed axis"
+      ],
+      [
+       "m_i",
+       "mass of particle $i$"
+      ],
+      [
+       "r_i",
+       "perpendicular distance of particle $i$ from the axis"
+      ],
+      [
+       "\\omega",
+       "common signed angular velocity component along the axis"
+      ],
+      [
+       "\\mathbf L_\\perp",
+       "total angular momentum perpendicular to the axis"
+      ]
+     ],
+     "note": "$I$: $\\mathrm{kg\\,m^2}$, dimensions $[\\mathrm{ML^2}]$. $\\omega$: $\\mathrm{rad\\,s^{-1}}$, dimensions $[\\mathrm{T^{-1}}]$.",
+     "quick": "$I=\\sum_i m_i r_i^2$ and $\\mathbf L_z=I\\omega\\hat{\\mathbf k}$",
+     "concepts": [
+      "e44-body"
+     ]
+    },
+    {
+     "id": "ex-p4",
+     "type": "para",
+     "level": "core",
+     "text": "Symmetry here means the mass distribution matches after a half-turn around the axis. Each particle then has an equal-mass partner on opposite sides of the same circle, across its centre, with the same $\\mathbf{OC}_i$ and the opposite velocity. Their perpendicular contributions cancel, while their axial contributions add. Thus for these symmetric bodies, $\\mathbf L_\\perp=0$ and $\\mathbf L=\\mathbf L_z=I\\omega\\hat{\\mathbf k}$. Without that symmetry, the full $\\mathbf L$ need not lie along the axis. In translation, $\\mathbf p=m\\mathbf v$ is always parallel to $\\mathbf v$; rotation does not guarantee that $\\mathbf l$ is parallel to $\\boldsymbol\\omega$.",
+     "concepts": [
+      "e44-body",
+      "e44-components"
+     ]
+    },
+    {
+     "id": "ex-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "One weight and its opposite",
+     "cards": [
+      {
+       "title": "Weight A",
+       "tone": "red",
+       "latex": [
+        "\\mathbf l_A=-1\\hat{\\mathbf i}+0.5\\hat{\\mathbf k}"
+       ],
+       "result": "$\\mathrm{kg\\,m^2\\,s^{-1}}$"
+      },
+      {
+       "title": "Weight B",
+       "tone": "blue",
+       "latex": [
+        "\\mathbf{CP}_B=-0.5\\hat{\\mathbf i}",
+        "\\mathbf v_B=-1\\hat{\\mathbf j}",
+        "\\mathbf l_B=+1\\hat{\\mathbf i}+0.5\\hat{\\mathbf k}"
+       ],
+       "result": "$\\mathrm{kg\\,m^2\\,s^{-1}}$"
+      }
+     ],
+     "caption": "Across-axis parts cancel; the axial parts give $1\\hat{\\mathbf k}$. The symmetric core contributes $1.5(2)\\hat{\\mathbf k}=3\\hat{\\mathbf k}$, making $\\mathbf L=4\\hat{\\mathbf k}\\ \\mathrm{kg\\,m^2\\,s^{-1}}$.",
+     "concepts": [
+      "e44-body"
+     ]
+    },
+    {
+     "id": "ex-l1",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "The axial component always obeys $\\mathbf L_z=I\\omega\\hat{\\mathbf k}$.",
-      "The full vector is $\\mathbf L=\\mathbf L_z+\\mathbf L_\\perp$.",
-      "For the symmetric bodies considered here, opposite contributions cancel and $\\mathbf L_\\perp=0$."
+      "$\\mathbf L_z=I\\omega\\hat{\\mathbf k}$ for fixed-axis rotation.",
+      "The full vector equals $\\mathbf L_z$ when the perpendicular contributions cancel.",
+      "In general, $\\mathbf L$ can have a perpendicular part.",
+      "For a thin rod of mass $M$ and length $a$ rotating about an axis through one end perpendicular to the rod, $I=Ma^2/3$. Choose O on the axis away from the rod's plane: the rod has no equal-mass partners on opposite sides of the axis to cancel the perpendicular contributions, so the full $\\mathbf L$ need not equal $\\mathbf L_z$."
+     ],
+     "title": "Read the result correctly",
+     "concepts": [
+      "e44-body",
+      "e44-components"
      ]
     },
     {
-     "id": "axis-torque",
-     "type": "para",
+     "id": "ex-tr1",
+     "type": "trap",
      "level": "core",
-     "text": "The axis direction $\\hat{\\mathbf k}$ is fixed, so $d\\mathbf L_z/dt=[d(I\\omega)/dt]\\hat{\\mathbf k}$. The axial component of $d\\mathbf L/dt=\\boldsymbol\\tau$ gives $d(I\\omega)/dt=\\tau_z$. If $I$ is constant, this becomes $\\tau_z=I\\alpha$. In the fixed-axis treatment where perpendicular torque components vanish, $d\\mathbf L_\\perp/dt=0$, so $\\mathbf L_\\perp$ is constant. Perpendicular torque components can otherwise change it."
+     "text": "Do not use $\\mathbf L=I\\boldsymbol\\omega$ for every rigid body. Only the axial component is always $I\\omega\\hat{\\mathbf k}$. Check that perpendicular contributions cancel before claiming equality for the full vector.",
+     "quick": "$I\\omega$ is axial angular momentum; the full vector can tilt.",
+     "concepts": [
+      "e44-components"
+     ]
     },
     {
-     "id": "body-check",
+     "id": "ex-tip1",
+     "type": "tip",
+     "level": "core",
+     "text": "Fix O and the axis. Resolve each $\\mathbf r$ into $\\mathbf{OC}+\\mathbf{CP}$. Sum axial parts using $I\\omega$; test whether perpendicular parts cancel."
+    },
+    {
+     "id": "ex-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "body-check-q1",
-       "q": "What is the axial angular momentum of the rigid body?",
+       "id": "ex-chk-q1",
+       "q": "At the stated instant, what is the first weight's angular momentum about O?",
        "options": [
-        "$m\\mathbf v$",
-        "$I\\alpha\\hat{\\mathbf k}$",
-        "$\\mathbf L_\\perp$",
-        "$I\\omega\\hat{\\mathbf k}$"
+        "$0.5\\hat{\\mathbf k}$",
+        "$(-\\hat{\\mathbf i}+0.5\\hat{\\mathbf k})\\ \\mathrm{kg\\,m^2\\,s^{-1}}$",
+        "$(\\hat{\\mathbf i}+0.5\\hat{\\mathbf k})\\ \\mathrm{kg\\,m^2\\,s^{-1}}$",
+        "$1\\hat{\\mathbf j}\\ \\mathrm{kg\\,m^2\\,s^{-1}}$"
        ],
-       "answer": 3,
-       "why": "Summing the axial particle contributions gives $I\\omega\\hat{\\mathbf k}$."
+       "answer": 1,
+       "why": "A drops $\\mathbf{OC}\\times\\mathbf p$; C reverses $\\hat{\\mathbf k}\\times\\hat{\\mathbf j}=-\\hat{\\mathbf i}$; D confuses angular momentum with momentum and has the wrong direction."
       },
       {
-       "id": "body-check-q2",
-       "q": "When does $\\tau_z=I\\alpha$ follow from $d(I\\omega)/dt=\\tau_z$?",
+       "id": "ex-chk-q2",
+       "q": "For the two opposite weights, which contributions cancel?",
        "options": [
-        "Only when $I$ is zero",
-        "Only when $\\omega$ is zero",
-        "When $I$ is constant",
-        "When the axis changes direction"
+        "axial parts",
+        "both axial and perpendicular parts",
+        "perpendicular parts",
+        "velocities are equal, so neither cancels"
        ],
        "answer": 2,
-       "why": "A constant moment of inertia can be taken outside the derivative."
+       "why": "A is wrong because axial parts both point along +z; B is wrong because the axial parts add; D is wrong because the velocities are opposite, not equal."
       }
      ],
      "explain": {
-      "prompt": "Why can a symmetric rotating body have angular momentum along its axis?",
+      "prompt": "Why can one weight's full angular momentum tilt while the whole symmetric chair's angular momentum points along the axis?",
       "key_points": [
-       "Opposite particles have equal axial positions and opposite velocities.",
-       "Their perpendicular contributions cancel in pairs.",
-       "Their axial contributions add to $I\\omega\\hat{\\mathbf k}$."
+       "Split $\\mathbf r$ into axial and radial parts; their products give perpendicular and axial terms.",
+       "Opposite equal weights have opposite perpendicular terms.",
+       "Their axial parts add, as do those of the symmetric core."
       ]
-     }
+     },
+     "concepts": [
+      "e44-body",
+      "e44-components"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "torque-angular-momentum-relation-for-fix",
+   "id": "ac21221e-662c-45fd-90a3-078784af7d5f",
+   "name": "Torque-angular momentum relation for fixed-axis rotation",
+   "blocks": [
+    {
+     "id": "tr-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Keep the same rider's arms out, so $I=2\\ \\mathrm{kg\\,m^2}$. A friend applies a steady $2\\ \\mathrm{N\\,m}$ external torque about the chair's vertical axis, starting from rest. **Predict first:** if the push lasts twice as long, what happens to the change in $L_z$? In $2\\ \\mathrm s$ the change is $4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$; in $1\\ \\mathrm s$ it is $2\\ \\mathrm{kg\\,m^2\\,s^{-1}}$. The torque is external because it comes from outside the rider–chair system.",
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ]
+    },
+    {
+     "id": "tr-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Torque-angular momentum relation",
+     "text": "The time rate of total angular momentum of a system of particles about a point is equal to the total external torque on the system taken about the same point. A rate is a change per unit time.",
+     "latex": "\\frac{d\\mathbf L}{dt}=\\boldsymbol\\tau_{\\mathrm{ext}}",
+     "quick": "$d\\mathbf L/dt=\\boldsymbol\\tau_{\\mathrm{ext}}$, about the same point.",
+     "concepts": [
+      "ac212-law"
+     ]
+    },
+    {
+     "id": "tr-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Axial torque for fixed-axis rotation",
+     "latex": "\\tau_z=\\frac{d}{dt}(I\\omega);\\quad I\\text{ constant}:\\ \\tau_z=I\\alpha",
+     "where": [
+      [
+       "\\tau_z",
+       "signed external torque component along the fixed $z$-axis"
+      ],
+      [
+       "I",
+       "moment of inertia about that axis"
+      ],
+      [
+       "\\omega",
+       "signed angular velocity component along the axis"
+      ],
+      [
+       "\\alpha=d\\omega/dt",
+       "signed angular acceleration"
+      ]
+     ],
+     "note": "$\\tau_z$: $\\mathrm{N\\,m}$, dimensions $[\\mathrm{ML^2T^{-2}}]$. $\\alpha$: $\\mathrm{rad\\,s^{-2}}$, dimensions $[\\mathrm{T^{-2}}]$.",
+     "quick": "$\\tau_z=d(I\\omega)/dt$; when $I$ is constant, $\\tau_z=I\\alpha$",
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ]
+    },
+    {
+     "id": "tr-der1",
+     "type": "derivation",
+     "level": "core",
+     "title": "Derive the fixed-axis torque equation",
+     "given": "The system law is $d\\mathbf L/dt=\\boldsymbol\\tau_{\\mathrm{ext}}$; $\\hat{\\mathbf k}$ is fixed.",
+     "steps": [
+      {
+       "latex": "\\mathbf L_z=I\\omega\\hat{\\mathbf k}",
+       "why": "Sum the axial particle contributions found above."
+      },
+      {
+       "latex": "\\frac{d\\mathbf L_z}{dt}=\\left[\\frac{d(I\\omega)}{dt}\\right]\\hat{\\mathbf k}",
+       "why": "The axis is fixed, so $\\hat{\\mathbf k}$ does not change."
+      },
+      {
+       "latex": "\\tau_z=\\frac{d(I\\omega)}{dt}",
+       "why": "Take the $z$ component of the system law; $\\tau_z$ is signed."
+      },
+      {
+       "latex": "I\\text{ constant}:\\quad \\tau_z=I\\frac{d\\omega}{dt}=I\\alpha",
+       "why": "Take constant $I$ outside the derivative and use $\\alpha=d\\omega/dt$."
+      }
+     ],
+     "result": "\\tau_z=\\frac{d(I\\omega)}{dt};\\qquad I\\text{ constant}:\\ \\tau_z=I\\alpha",
+     "quick": "$\\tau_z=d(I\\omega)/dt$; for constant $I$, $\\tau_z=I\\alpha$.",
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ]
+    },
+    {
+     "id": "tr-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Only the external torque component along the axis controls $L_z$. If the **total** external torque is purely axial, $\\boldsymbol\\tau_{\\mathrm{ext}}=\\tau_z\\hat{\\mathbf k}$, then $d\\mathbf L_z/dt=\\tau_z\\hat{\\mathbf k}$ and $d\\mathbf L_\\perp/dt=0$: the perpendicular component stays constant. A fixed axis alone does not promise zero perpendicular torque; supports can exert one. The relation $\\tau_z=I\\alpha$ also needs fixed $I$.",
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ]
+    },
+    {
+     "id": "tr-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Use the same origin for torque and angular momentum.",
+      "Project the vector equation onto the fixed axis.",
+      "Use $\\tau_z=I\\alpha$ only when $I$ is constant.",
+      "If $I$ changes, use $\\tau_z=d(I\\omega)/dt$.",
+      "The earlier work–kinetic-energy route also gives $\\tau=I\\alpha$ for constant $I$."
+     ],
+     "title": "Choose the right fixed-axis rule",
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ]
+    },
+    {
+     "id": "tr-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "The rider and chair start from rest with arms out. A constant $2\\ \\mathrm{N\\,m}$ external axial torque acts for $2\\ \\mathrm s$. Find $\\alpha$, final $\\omega$, and $L_z$.",
+     "steps": [
+      "**Which rule?** $\\tau_z=I\\alpha$ because the arms stay out and $I=2\\ \\mathrm{kg\\,m^2}$ is fixed.",
+      "$\\alpha=\\tau_z/I=2/2=1\\ \\mathrm{rad\\,s^{-2}}$.",
+      "Starting from rest, $\\omega=0+\\alpha t=1(2)=2\\ \\mathrm{rad\\,s^{-1}}$.",
+      "$L_z=I\\omega=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$.",
+      "Check independently: $\\Delta L_z=\\tau_z\\Delta t=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$, matching the final value from rest."
+     ],
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Find the missing time",
+       "data": {
+        "title": "One line is wrong",
+        "problem": "The rider starts from rest. A steady axial torque $2\\ \\mathrm{N\\,m}$ acts for $2\\ \\mathrm s$ while $I=2\\ \\mathrm{kg\\,m^2}$. Find the change in $L_z$.",
+        "lines": [
+         "$I=2\\ \\mathrm{kg\\,m^2}$, $\\tau_z=2\\ \\mathrm{N\\,m}$, $t=2\\ \\mathrm s$",
+         "$\\alpha=\\tau_z/I=1\\ \\mathrm{rad\\,s^{-2}}$",
+         "$\\Delta L_z=\\tau_z=2\\ \\mathrm{kg\\,m^2\\,s^{-1}}$",
+         "$\\Delta L_z=2\\ \\mathrm{kg\\,m^2\\,s^{-1}}$"
+        ],
+        "wrong": 2,
+        "why": "Torque is the rate of change, not the change itself.",
+        "fix": "$\\Delta L_z=\\tau_z t=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$."
+       }
+      }
+     ]
+    },
+    {
+     "id": "tr-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "Do not conclude $\\alpha=0$ from $\\tau_z=0$ while the rider moves her arms. When $I$ changes, use $d(I\\omega)/dt=0$: $\\omega$ can change.",
+     "quick": "$\\tau_z=I\\alpha$ requires constant $I$.",
+     "concepts": [
+      "ac212-fixed"
+     ]
+    },
+    {
+     "id": "tr-tip1",
+     "type": "tip",
+     "level": "core",
+     "text": "Write the axis equation first. Test whether $I$ is fixed. Then check units and the sign of the result."
+    },
+    {
+     "id": "tr-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "tr-chk-q1",
+       "q": "The arms-out chair has $I=2\\ \\mathrm{kg\\,m^2}$ and $\\alpha=1\\ \\mathrm{rad\\,s^{-2}}$. Its external axial torque is:",
+       "options": [
+        "$2\\ \\mathrm{N\\,m}$",
+        "$4\\ \\mathrm{N\\,m}$",
+        "$0.5\\ \\mathrm{N\\,m}$",
+        "$1\\ \\mathrm{N\\,m}$"
+       ],
+       "answer": 0,
+       "why": "$I\\alpha=2(1)=2\\ \\mathrm{N\\,m}$. $4$ squares $I$; $0.5$ divides $\\alpha$ by $I$; $1$ ignores $I$."
+      },
+      {
+       "id": "tr-chk-q2",
+       "q": "Which conclusion follows if the total external torque has only a z component?",
+       "options": [
+        "$\\mathbf L_\\perp=0$",
+        "$I$ must be constant",
+        "$L_z$ must be constant",
+        "$\\mathbf L_\\perp$ is constant"
+       ],
+       "answer": 3,
+       "why": "A constant need not be zero; nonzero axial torque changes $L_z$; and torque direction does not fix the mass distribution."
+      }
+     ],
+     "explain": {
+      "prompt": "Derive the fixed-axis torque law and say when it reduces to $I\\alpha$.",
+      "key_points": [
+       "$\\mathbf L_z=I\\omega\\hat{\\mathbf k}$.",
+       "$\\hat{\\mathbf k}$ is fixed.",
+       "Project $d\\mathbf L/dt=\\boldsymbol\\tau_{\\mathrm{ext}}$ onto $z$.",
+       "Constant $I$ gives $I\\,d\\omega/dt=I\\alpha$. "
+      ]
+     },
+     "concepts": [
+      "ac212-law",
+      "ac212-fixed"
+     ]
     }
    ]
   },
@@ -215,16 +636,14 @@
    "name": "6.12.1 Conservation of angular momentum",
    "blocks": [
     {
-     "id": "conservation-axis",
+     "id": "co-p1",
      "type": "para",
      "level": "core",
-     "text": "If the external torque about the fixed {{phy11-06-fig-6-32-a.axis|axis}} is zero, $L_z=I\\omega$ is constant. For a body symmetric about that axis, the magnitude $L$ may replace $L_z$. A change in $I$ is accompanied by an inverse change in angular speed."
-    },
-    {
-     "id": "chair-diver",
-     "type": "para",
-     "level": "core",
-     "text": "On a {{phy11-06-fig-6-32-a.chair|swivel chair}}, the {{phy11-06-fig-6-32-a.person|person}} sits with arms folded and feet off the ground while a friend rotates the chair rapidly about its {{phy11-06-fig-6-32-a.axis|axis}}. She then stretches her arms horizontally and spins more slowly; bringing them closer increases her speed. If friction is neglected there is no external axial torque: extended arms increase $I$, so $\\omega$ decreases. A {{phy11-06-fig-6-32-b.person|diver}} can similarly tuck in to spin faster; the {{phy11-06-fig-6-32-b.board|board}} is the diving board."
+     "text": "Sit on a {{phy11-06-fig-6-32-a.chair|swivel chair, whose seat turns about a pivot}}, feet off the ground. A friend spins the {{phy11-06-fig-6-32-a.person|rider}} with arms close, then releases the chair. **Predict first:** when she stretches her arms horizontally, does she spin faster, slower, or at the same speed? The {{phy11-06-fig-6-32-a.axis|fixed vertical axis}} is the axis to track. A {{phy11-06-fig-6-32-b.person|diver}} leaves the {{phy11-06-fig-6-32-b.board|diving board}} and can tuck to turn faster; the board is the platform from which the diver jumps.",
+     "concepts": [
+      "908-law",
+      "908-app"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-32",
@@ -249,68 +668,294 @@
        }
       ]
      },
-     "caption": "Press Play to compare the spin as the chair rider and diver change their body positions."
+     "caption": "Press Play: compare extended and tucked positions.",
+     "concepts": [
+      "908-app"
+     ]
     },
     {
-     "id": "applications",
+     "id": "co-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Conservation of angular momentum",
+     "text": "When the total external torque is zero, the total angular momentum of the system is conserved. For rotation about a fixed axis, if the external axial torque $\\tau_z=0$, then $L_z=I\\omega=\\text{constant}$.",
+     "latex": "\\tau_z=0\\ \\Rightarrow\\ L_z=I\\omega=\\text{constant}",
+     "quick": "Zero axial torque conserves $L_z=I\\omega$.",
+     "concepts": [
+      "908-law"
+     ]
+    },
+    {
+     "id": "co-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Conserved angular momentum for the story",
+     "latex": "L_z=I\\omega=\\text{constant}",
+     "where": [
+      [
+       "L_z",
+       "signed angular-momentum component along the chair's fixed axis"
+      ],
+      [
+       "I",
+       "moment of inertia about that axis"
+      ],
+      [
+       "\\omega",
+       "signed angular velocity component along the axis"
+      ],
+      [
+       "\\tau_z",
+       "external torque component along the axis"
+      ]
+     ],
+     "note": "For the symmetric chair spinning in the positive direction, $L=L_z$.",
+     "quick": "$L_z=I\\omega$ stays constant when $\\tau_z=0$",
+     "concepts": [
+      "908-law"
+     ]
+    },
+    {
+     "id": "co-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Keep the feet clear of the ground and neglect friction in the {{phy11-06-fig-6-32-a.chair|chair}} mechanism. After the friend releases the chair, external axial torque is negligible. Extending the arms moves mass farther from the axis, raising $I$ and lowering $\\omega$; pulling them in reverses the change. The lab shows only the two weights. Add the chair-and-rider core's $1.5\\ \\mathrm{kg\\,m^2}$ to their moment of inertia to get the whole-system value. As the {{weights-lab.axis|axis}} distance changes, what happens to the inertia of the {{weights-lab.masses|weights}}? The {{weights-lab.dims|distances}} shown are each half the separation slider $L$.",
+     "concepts": [
+      "908-law",
+      "908-app"
+     ]
+    },
+    {
+     "id": "weights-lab",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "weights-lab",
+     "tool": "moment_of_inertia",
+     "params": {
+      "body": "dumbbell",
+      "M": 2,
+      "L": 1,
+      "omega": 2,
+      "values": true,
+      "scale": true
+     },
+     "caption": "Move the two $1\\ \\mathrm{kg}$ weights inward. Their $I$ values are $0.50$, $0.32$, $0.18$ and $0.02\\ \\mathrm{kg\\,m^2}$; add the $1.5\\ \\mathrm{kg\\,m^2}$ core. If total $I\\omega$ is fixed, what must happen to speed? The displayed speed stays at $2\\ \\mathrm{rad\\,s^{-1}}$ and the energy readout is for the weights alone; neither shows the chair's changing speed under conservation.",
+     "presets": [
+      {
+       "label": "Weights out",
+       "values": {
+        "L": 1
+       }
+      },
+      {
+       "label": "Closer",
+       "values": {
+        "L": 0.8
+       }
+      },
+      {
+       "label": "Closer still",
+       "values": {
+        "L": 0.6
+       }
+      },
+      {
+       "label": "Near axis",
+       "values": {
+        "L": 0.2
+       }
+      }
+     ],
+     "cards": true,
+     "concepts": [
+      "908-law",
+      "908-app"
+     ]
+    },
+    {
+     "id": "co-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Same conserved angular momentum, both directions",
+     "cards": [
+      {
+       "title": "Arms out → in",
+       "tone": "blue",
+       "latex": [
+        "I_{\\mathrm{out}}\\omega_{\\mathrm{out}}=I_{\\mathrm{in}}\\omega_{\\mathrm{in}}",
+        "2(2)=1.5\\omega_{\\mathrm{in}}",
+        "\\omega_{\\mathrm{in}}=4/1.5"
+       ],
+       "result": "$8/3\\ \\mathrm{rad\\,s^{-1}}$"
+      },
+      {
+       "title": "Arms in → out",
+       "tone": "green",
+       "latex": [
+        "1.5(8/3)=2\\omega_{\\mathrm{out}}",
+        "\\omega_{\\mathrm{out}}=4/2"
+       ],
+       "result": "$2\\ \\mathrm{rad\\,s^{-1}}$"
+      }
+     ],
+     "caption": "Angular momentum is unchanged, not angular speed.",
+     "concepts": [
+      "908-law",
+      "908-app"
+     ]
+    },
+    {
+     "id": "co-l1",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "An acrobat or diver uses changes in body configuration to change spin speed.",
-      "Skaters and classical Indian or western dancers use the same principle in a pirouette, spinning about a tip-top on the toes of one foot.",
-      "In the {{phy11-06-fig-6-32-a.chair|chair}} experiment the feet are kept away from the ground."
+      "A circus acrobat changes body shape to control turning.",
+      "A diver tucks to turn faster.",
+      "Skaters and classical Indian or western dancers move their arms during a pirouette, a spin on the toes of one foot.",
+      "For each spin, use the zero-axial-torque approximation during the motion."
+     ],
+     "title": "Where the principle is used",
+     "concepts": [
+      "908-app"
      ]
     },
     {
-     "id": "conservation-check",
+     "id": "co-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "The chair spins at $2\\ \\mathrm{rad\\,s^{-1}}$ with $I=2\\ \\mathrm{kg\\,m^2}$. With zero external axial torque the rider brings the weights to the axis, leaving $I=1.5\\ \\mathrm{kg\\,m^2}$. Find the final speed.",
+     "steps": [
+      "**Which rule?** $I_i\\omega_i=I_f\\omega_f$ because axial angular momentum is conserved.",
+      "Initially $L_z=2(2)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$.",
+      "$\\omega_f=L_z/I_f=4/1.5=8/3\\approx2.67\\ \\mathrm{rad\\,s^{-1}}$.",
+      "Check: $1.5(8/3)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$, and the smaller $I$ gives a higher speed."
+     ],
+     "concepts": [
+      "908-law",
+      "908-app"
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: extend the arms",
+       "data": {
+        "title": "Reverse the movement",
+        "problem": "At $I=1.5\\ \\mathrm{kg\\,m^2}$ the rider spins at $8/3\\ \\mathrm{rad\\,s^{-1}}$. With zero axial external torque, find $\\omega$ when $I$ becomes $2\\ \\mathrm{kg\\,m^2}$.",
+        "steps": [
+         {
+          "show": "$I_i\\omega_i=I_f\\omega_f$",
+          "say": "Axial angular momentum is constant."
+         },
+         {
+          "show": "$L_z=1.5(8/3)=4\\ \\mathrm{kg\\,m^2\\,s^{-1}}$",
+          "say": "Calculate the conserved quantity."
+         },
+         {
+          "show": "$\\omega_f=4/2=2\\ \\mathrm{rad\\,s^{-1}}$",
+          "say": "Larger $I$ gives slower spin.",
+          "ask": {
+           "prompt": "The final angular speed?",
+           "choices": [
+            "$2\\ \\mathrm{rad\\,s^{-1}}$",
+            "$8/3\\ \\mathrm{rad\\,s^{-1}}$",
+            "$4\\ \\mathrm{rad\\,s^{-1}}$",
+            "$3\\ \\mathrm{rad\\,s^{-1}}$"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "This assumes speed remains constant.",
+            "This forgets to divide $L_z$ by the final $I$.",
+            "This multiplies $1.5$ by $2$ rather than conserving $I\\omega$. "
+           ]
+          }
+         }
+        ],
+        "result": "$2\\ \\mathrm{rad\\,s^{-1}}$"
+       }
+      }
+     ]
+    },
+    {
+     "id": "co-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "Zero axial torque does not keep $\\omega$ fixed. It keeps $I\\omega$ fixed, so $I$ and $\\omega$ can change in opposite directions.",
+     "quick": "Zero axial torque conserves $I\\omega$, not necessarily $\\omega$.",
+     "concepts": [
+      "908-law"
+     ]
+    },
+    {
+     "id": "co-tr2",
+     "type": "trap",
+     "level": "core",
+     "text": "Zero axial torque does not guarantee that the full vector $\\mathbf L$ is constant. A perpendicular external torque can change $\\mathbf L_\\perp$. Zero total external torque conserves the full $\\mathbf L$.",
+     "quick": "Zero axial torque conserves $L_z$; zero total torque conserves $\\mathbf L$.",
+     "concepts": [
+      "908-law"
+     ]
+    },
+    {
+     "id": "co-tip1",
+     "type": "tip",
+     "level": "core",
+     "text": "Choose the system and axis. Decide whether external axial torque is negligible. Calculate initial $I\\omega$, equate it to final $I\\omega$, and check the direction of the speed change."
+    },
+    {
+     "id": "co-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "conservation-check-q1",
-       "q": "With zero external axial torque, what remains constant?",
+       "id": "co-chk-q1",
+       "q": "The story rider pulls in her arms. Which pair is correct after the change?",
        "options": [
-        "$I$ alone",
-        "$I\\omega$",
-        "$\\omega$ alone",
-        "$I\\alpha$"
+        "$I=2\\ \\mathrm{kg\\,m^2},\\ \\omega=8/3\\ \\mathrm{rad\\,s^{-1}}$",
+        "$I=1.5\\ \\mathrm{kg\\,m^2},\\ \\omega=2\\ \\mathrm{rad\\,s^{-1}}$",
+        "$I=1.5\\ \\mathrm{kg\\,m^2},\\ \\omega=8/3\\ \\mathrm{rad\\,s^{-1}}$",
+        "$I=1.5\\ \\mathrm{kg\\,m^2},\\ \\omega=3/2\\ \\mathrm{rad\\,s^{-1}}$"
        ],
-       "answer": 1,
-       "why": "The axial angular momentum is conserved."
+       "answer": 2,
+       "why": "$I\\omega=4$; with $I=1.5$, $\\omega=8/3$. The first option keeps the original inertia; the second keeps the original speed; the fourth inverts the result."
       },
       {
-       "id": "conservation-check-q2",
-       "q": "What happens when the rotating chair rider draws her arms inward?",
+       "id": "co-chk-q2",
+       "q": "An external torque has no component along the chair axis, but may have components across it. What must stay constant?",
        "options": [
-        "Her angular speed increases",
-        "Her angular speed decreases",
-        "Her moment of inertia increases",
-        "Her axial angular momentum must vanish"
+        "full $\\mathbf L$",
+        "$L_z$",
+        "$\\omega$",
+        "$I$"
        ],
-       "answer": 0,
-       "why": "The moment of inertia decreases while axial angular momentum remains constant."
+       "answer": 1,
+       "why": "A perpendicular torque can change full $\\mathbf L$; changing $I$ can change $\\omega$; moving the arms can change $I$."
       }
      ],
      "explain": {
-      "prompt": "Explain the change in chair rotation as the rider extends and retracts her arms.",
+      "prompt": "Explain the chair experiment from the initial spin through extending and retracting the arms.",
       "key_points": [
-       "Neglect friction and external axial torque.",
-       "Axial angular momentum $I\\omega$ remains constant.",
-       "Extending the arms increases $I$ and reduces angular speed.",
-       "Retracting the arms reduces $I$ and increases angular speed."
+       "Feet are off the ground and chair friction is neglected after release.",
+       "Zero axial torque keeps $I\\omega$ constant.",
+       "Extending the arms raises $I$ and slows the spin.",
+       "Retracting the arms lowers $I$ and speeds the spin."
       ]
-     }
+     },
+     "concepts": [
+      "908-law",
+      "908-app"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$\\mathbf L=\\sum_i\\mathbf r_i\\times\\mathbf p_i$.",
-  "$\\mathbf L_z=I\\omega\\hat{\\mathbf k}$.",
-  "Symmetry can make $\\mathbf L_\\perp$ vanish.",
-  "$\\tau_z=d(I\\omega)/dt$.",
-  "With constant $I$, $\\tau_z=I\\alpha$.",
-  "Zero external axial torque conserves $I\\omega$."
+  "For one particle, $\\mathbf l=\\mathbf r\\times\\mathbf p$; for a system, $\\mathbf L=\\sum_i\\mathbf r_i\\times\\mathbf p_i$.",
+  "A rotating particle has $\\mathbf l_z=mr_\\perp^2\\omega\\hat{\\mathbf k}$; its full $\\mathbf l$ can have a perpendicular part.",
+  "For a body, $I=\\sum_i m_i r_i^2$, $\\mathbf L_z=I\\omega\\hat{\\mathbf k}$, and $\\mathbf L=\\mathbf L_z+\\mathbf L_\\perp$.",
+  "Symmetry can cancel $\\mathbf L_\\perp$, giving $\\mathbf L=I\\omega\\hat{\\mathbf k}$; this is not true for every body.",
+  "$\\tau_z=d(I\\omega)/dt$; only when $I$ is constant does this become $\\tau_z=I\\alpha$.",
+  "Zero external axial torque conserves $L_z=I\\omega$; zero total torque conserves the full $\\mathbf L$."
  ]
 }

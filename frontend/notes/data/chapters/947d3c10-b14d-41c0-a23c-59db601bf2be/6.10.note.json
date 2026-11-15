@@ -20,44 +20,112 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
-  "kinematic-equations-for-constant-angular-position": {
-   "label": "Fixed-axis position",
-   "block": "rotation-position",
-   "tip": "One angle specifies the position."
+  "angular-displacement-velocity-and-accele-rigid-motion": {
+   "label": "One angle specifies fixed-axis position",
+   "block": "pos-d1",
+   "tip": "A marked point off the axle specifies the wheel’s orientation; all points off the axle turn through the same angle in the same time."
   },
-  "kinematic-equations-for-constant-angular-equations": {
-   "label": "Uniform angular acceleration",
-   "block": "constant-equations",
-   "tip": "Use initial values at $t=0$."
+  "angular-displacement-velocity-and-accele-position": {
+   "label": "Angular position and angle turned",
+   "block": "pos-f1",
+   "tip": "Subtract the initial position: $\\Delta\\theta=\\theta-\\theta_0$."
   },
-  "angular-displacement-velocity-and-accele-analogy": {
-   "label": "Linear analogy",
-   "block": "translation-equations",
-   "tip": "The position change is $x-x_0$."
+  "angular-displacement-velocity-and-accele-rates": {
+   "label": "Angular rates",
+   "block": "pos-f1",
+   "tip": "$\\omega=d\\theta/dt$ and $\\alpha=d\\omega/dt$."
   },
-  "angular-displacement-velocity-and-accele-revolutions": {
-   "label": "Revolutions",
-   "block": "rotation-example-method",
-   "tip": "Divide the angle in radians by $2\\pi$."
+  "kinematic-equations-for-constant-angular-constant-alpha": {
+   "label": "Constant angular acceleration",
+   "block": "eq-f1",
+   "tip": "These equations require angular acceleration to stay constant throughout the interval."
+  },
+  "kinematic-equations-for-constant-angular-angle": {
+   "label": "Angle turned under constant acceleration",
+   "block": "eq-f2",
+   "tip": "$\\Delta\\theta=\\omega_0t+\\frac12\\alpha t^2$; add $\\theta_0$ for final position."
+  },
+  "kinematic-equations-for-constant-angular-linear-analogy": {
+   "label": "Linear and rotational kinematics",
+   "block": "eq-t1",
+   "tip": "Pair position with angle, velocity with angular velocity, and acceleration with angular acceleration."
+  },
+  "kinematic-equations-for-constant-angular-example": {
+   "label": "rpm and revolutions",
+   "block": "eq-ex611",
+   "tip": "Convert rpm to rad/s, then divide angular displacement by $2\\pi$ for revolutions."
   }
  },
  "intro": [],
  "subtopics": [
   {
-   "key": "kinematic-equations-for-constant-angular",
-   "id": "cf006b43-dfd4-43ef-bca5-0700406accab",
-   "name": "Kinematic Equations for Constant Angular Acceleration",
+   "key": "angular-displacement-velocity-and-accele",
+   "id": "b35bdeb5-a9c1-446e-b325-68888ad792be",
+   "name": "Angular Displacement, Velocity and Acceleration about a Fixed Axis",
    "blocks": [
     {
-     "id": "rotation-position",
+     "id": "pos-p1",
      "type": "para",
      "level": "core",
-     "text": "This section treats kinematics; dynamics is discussed later. Rotation about a fixed axis has one degree of freedom: one independent variable specifies the motion. For a {{phy11-06-fig-6-29.body|rigid body}}, the angular displacement of a particle specifies that of the whole body. The particle follows one of the {{phy11-06-fig-6-29.circles|circular paths}} in the $x$–$y$ plane; the fixed {{phy11-06-fig-6-29.axes|axis}} is $z$, and $x^\\prime$ is parallel to $x$. The {{phy11-06-fig-6-29.angles|angle $\\theta$}} is measured from $x^\\prime$; $\\theta_0$ is its value at $t=0$."
+     "text": "A mark P on a motor wheel goes round a fixed axle. At $t=0$, its angular position is $1\\,\\mathrm{rad}$ and it turns at $1\\,\\mathrm{rad\\,s^{-1}}$. Take anticlockwise as positive. Keep counting the angle through complete turns: after one full turn it increases by $2\\pi$ rad even though the mark points in the same direction. **Predict first:** if it keeps that speed, will the whole rigid wheel turn through a different angle from P in the next $4\\,\\mathrm{s}$?",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rigid-motion"
+     ]
+    },
+    {
+     "id": "pos-ct1",
+     "type": "contrast",
+     "level": "core",
+     "title": "One wheel, two instants",
+     "figure": {},
+     "sides": [
+      {
+       "title": "A: start",
+       "tone": "green",
+       "facts": [
+        [
+         "time",
+         "$t=0\\,\\mathrm{s}$"
+        ],
+        [
+         "angular position",
+         "$\\theta_0=1\\,\\mathrm{rad}$"
+        ],
+        [
+         "angular velocity",
+         "$\\omega_0=1\\,\\mathrm{rad\\,s^{-1}}$"
+        ]
+       ]
+      },
+      {
+       "title": "B: four seconds later",
+       "tone": "blue",
+       "facts": [
+        [
+         "time",
+         "$t=4\\,\\mathrm{s}$"
+        ],
+        [
+         "angular position",
+         "$\\theta=1+1(4)=5\\,\\mathrm{rad}$"
+        ],
+        [
+         "angle turned",
+         "$\\Delta\\theta=4\\,\\mathrm{rad}$"
+        ]
+       ]
+      }
+     ],
+     "verdict": "P and the whole rigid wheel turn through the same angle. One angle specifies the wheel's orientation about its fixed axle.",
+     "caption": "A marked point specifies the angular position of a rigid body about its fixed axis.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rigid-motion"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-29",
@@ -70,434 +138,703 @@
       "omega0": 0.6,
       "alpha": 0
      },
-     "caption": "Press Play to follow the angular position from $\\theta_0$ as the body turns."
-    },
-    {
-     "id": "rotation-rates",
-     "type": "para",
-     "level": "core",
-     "text": "Angular velocity is $\\omega=d\\theta/dt$ and angular acceleration is $\\alpha=d\\omega/dt$. For a fixed axis, the motion can be described without treating angular velocity as a vector."
-    },
-    {
-     "id": "kinematics-analogy",
-     "type": "table",
-     "level": "core",
-     "columns": [
-      "Linear motion",
-      "Rotation about fixed axis"
-     ],
-     "rows": [
-      [
-       "Displacement $x$",
-       "Angular displacement $\\theta$"
-      ],
-      [
-       "Velocity $v$",
-       "Angular velocity $\\omega$"
-      ],
-      [
-       "Acceleration $a$",
-       "Angular acceleration $\\alpha$"
-      ]
+     "caption": "A marked point specifies the angular position of a rigid body about its fixed axis.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rigid-motion"
      ]
     },
     {
-     "id": "constant-equations",
+     "id": "pos-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Fixed-axis rotational motion",
+     "text": "This case of motion involves only one degree of freedom, i.e., needs only one independent variable to describe the motion.",
+     "quick": "Fixed-axis rotation needs one independent angle to specify position.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rigid-motion"
+     ]
+    },
+    {
+     "id": "pos-p2",
      "type": "para",
      "level": "core",
-     "text": "For uniform angular acceleration, $\\omega=\\omega_0+\\alpha t$, $\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2$, and $\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$. Initial values refer to $t=0$."
+     "text": "A **rigid {{phy11-06-fig-6-29.body|body}}** keeps the distances between its particles fixed. A **fixed axis** is a turning line that stays in place. A **degree of freedom** is an independent number needed to specify position; here one angle is enough. In translation, one position coordinate describes motion along a line. **Kinematics** describes motion; **dynamics**, which studies its causes, comes later.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rigid-motion"
+     ]
     },
     {
-     "id": "first-principles",
-     "type": "derivation",
+     "id": "pos-p3",
+     "type": "para",
      "level": "core",
-     "title": "Example 6.10: derive the velocity equation",
-     "given": "$\\alpha$ is constant and $\\omega=\\omega_0$ at $t=0$.",
-     "steps": [
-      {
-       "latex": "\\frac{d\\omega}{dt}=\\alpha",
-       "why": "Use the definition of angular acceleration."
-      },
-      {
-       "latex": "\\omega=\\int\\alpha\\,dt+c=\\alpha t+c",
-       "why": "Integrate the constant acceleration."
-      },
-      {
-       "latex": "c=\\omega_0",
-       "why": "Apply the initial condition."
-      }
-     ],
-     "result": "\\omega=\\omega_0+\\alpha t",
-     "quick": "Integrating constant angular acceleration gives $\\omega=\\omega_0+\\alpha t$."
+     "text": "Choose a particle P in the {{phy11-06-fig-6-29.body|rigid body}} away from the axis. It moves on a {{phy11-06-fig-6-29.circles|circle}} in a plane parallel to the $x$–$y$ plane. The fixed {{phy11-06-fig-6-29.axes|$z$-axis}} is the axis of rotation; $x'$ is fixed in P's plane and parallel to $x$. The {{phy11-06-fig-6-29.angles|angle $\\theta$}} from $x'$ to CP specifies the body's angular position; C is the circle's centre on the axis. $\\theta_0$ is its value at $t=0$. The change during an interval is $\\Delta\\theta=\\theta-\\theta_0$.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-position"
+     ]
     },
     {
-     "id": "kinematics-check",
+     "id": "pos-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular velocity",
+     "text": "The angular velocity is the time rate of change of angular displacement.",
+     "latex": "\\omega=\\frac{d\\theta}{dt}",
+     "quick": "$\\omega=d\\theta/dt$: angular velocity is how fast angular position changes.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-d3",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular acceleration",
+     "text": "The angular acceleration, $\\alpha=d\\omega/dt$.",
+     "latex": "\\alpha=\\frac{d\\omega}{dt}",
+     "quick": "$\\alpha=d\\omega/dt$: angular acceleration is how fast angular velocity changes.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-p-rate",
+     "type": "para",
+     "level": "core",
+     "text": "A rate is a change per unit time; an instantaneous rate is the rate at one instant.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Angular position, velocity and acceleration",
+     "latex": "\\Delta\\theta=\\theta-\\theta_0,\\qquad \\omega=\\frac{d\\theta}{dt},\\qquad \\alpha=\\frac{d\\omega}{dt}",
+     "where": [
+      [
+       "\\theta,\\theta_0",
+       "angular positions at time $t$ and at $t=0$, measured from the fixed reference, in rad"
+      ],
+      [
+       "\\Delta\\theta",
+       "signed angle turned during the interval, in rad"
+      ],
+      [
+       "t",
+       "elapsed time, in s"
+      ],
+      [
+       "\\omega",
+       "angular velocity, in rad/s; dimension $[T^{-1}]$"
+      ],
+      [
+       "\\alpha",
+       "angular acceleration, in rad/s$^2$; dimension $[T^{-2}]$"
+      ],
+      [
+       "angle dimension",
+       "$\\theta$ and $\\Delta\\theta$ are dimensionless ratios, dimension $[1]$; keep rad in working"
+      ]
+     ],
+     "note": "For a fixed axis, use a signed angular velocity: positive and negative distinguish the two senses of rotation, so this treatment does not need vector notation.",
+     "quick": "$\\Delta\\theta=\\theta-\\theta_0$, $\\omega=d\\theta/dt$, and $\\alpha=d\\omega/dt$.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-position",
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-p4",
+     "type": "para",
+     "level": "core",
+     "text": "The rate of angle tells how fast the mark turns. The rate of change of that rate tells how quickly the turning speeds up or slows down. In the constant-speed run, $\\Delta\\theta=1(4)=4\\,\\mathrm{rad}$, so $\\theta=1+4=5\\,\\mathrm{rad}$ and $\\alpha=0$. In the accelerating run, $\\alpha=0.5\\,\\mathrm{rad\\,s^{-2}}$ raises $\\omega$ by $0.5\\,\\mathrm{rad\\,s^{-1}}$ each second, from $1$ to $3\\,\\mathrm{rad\\,s^{-1}}$ in $4\\,\\mathrm{s}$. Do not use the final speed for the whole interval.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Quantity",
+      "Linear motion",
+      "Rotation about a fixed axis"
+     ],
+     "rows": [
+      [
+       "Position",
+       "$x$",
+       "$\\theta$"
+      ],
+      [
+       "Change in position",
+       "$x-x_0$",
+       "$\\theta-\\theta_0$"
+      ],
+      [
+       "Velocity",
+       "$v=dx/dt$",
+       "$\\omega=d\\theta/dt$"
+      ],
+      [
+       "Acceleration",
+       "$a=dv/dt$",
+       "$\\alpha=d\\omega/dt$"
+      ]
+     ],
+     "title": "The linear and rotational partners",
+     "caption": "Initial values are measured at $t=0$. Angle, angular velocity and angular acceleration play the roles of position, velocity and acceleration.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "“$\\theta=5\\,\\mathrm{rad}$, so the wheel turned $5\\,\\mathrm{rad}$.” Subtract the starting position: $\\Delta\\theta=5-1=4\\,\\mathrm{rad}$.",
+     "quick": "Final angular position $\\theta$ is not the interval change $\\Delta\\theta=\\theta-\\theta_0$.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-position"
+     ]
+    },
+    {
+     "id": "pos-tr2",
+     "type": "trap",
+     "level": "core",
+     "text": "“Zero angular acceleration means the wheel is stopped.” In the steady-speed run $\\alpha=0$ while $\\omega=1\\,\\mathrm{rad/s}$.",
+     "quick": "Zero $\\alpha$ means angular velocity is constant; it need not be zero.",
+     "concepts": [
+      "angular-displacement-velocity-and-accele-rates"
+     ]
+    },
+    {
+     "id": "pos-tip1",
+     "type": "tip",
+     "level": "core",
+     "text": "Mark the reference direction and positive sense. Write $\\theta_0$ and $\\omega_0$ at $t=0$. Distinguish final angle from angle turned, then include units."
+    },
+    {
+     "id": "pos-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "kinematics-check-q1",
-       "q": "What is constant in these equations?",
+       "id": "pos-chk-q1",
+       "q": "At $t=0$ the wheel is at $1\\,\\mathrm{rad}$; it turns $4\\,\\mathrm{rad}$ in the positive direction. Its final angular position is:",
        "options": [
-        "Angular speed",
-        "Angular acceleration",
-        "Angular displacement",
-        "Linear velocity"
+        "$4\\,\\mathrm{rad}$",
+        "$5\\,\\mathrm{rad}$",
+        "$3\\,\\mathrm{rad}$",
+        "$1\\,\\mathrm{rad}$"
        ],
        "answer": 1,
-       "why": "The equations require uniform angular acceleration."
+       "why": "Add the positive change to the starting position: $\\theta=1+4=5\\,\\mathrm{rad}$. $4$ confuses change with final position; $3$ subtracts the turn; $1$ ignores it."
       },
       {
-       "id": "kinematics-check-q2",
-       "q": "What is the angular displacement during the interval?",
+       "id": "pos-chk-q2",
+       "q": "A fixed-axis wheel has constant nonzero angular velocity. Which is true?",
        "options": [
-        "$\\theta-\\theta_0$",
-        "$\\omega-\\omega_0$",
-        "$\\theta+\\theta_0$",
-        "$\\alpha t$"
+        "Its angular acceleration is zero",
+        "Its angular acceleration equals its angular velocity",
+        "Its angular position is constant",
+        "Its angular velocity must be zero"
        ],
        "answer": 0,
-       "why": "Subtract the initial angular position."
+       "why": "Constant angular velocity means $\\alpha=d\\omega/dt=0$. Constant velocity still changes position; acceleration is the change of velocity, not the velocity itself; and zero acceleration does not mean zero velocity."
       }
      ],
      "explain": {
-      "prompt": "Explain the analogy with linear kinematics.",
+      "prompt": "How does one angle specify a rigid body's fixed-axis motion, and what do its two time rates mean?",
       "key_points": [
-       "A fixed-axis rotation has one degree of freedom.",
-       "Angular displacement, velocity and acceleration correspond to their linear counterparts.",
-       "The equations apply for constant angular acceleration."
+       "One independent angle specifies its position.",
+       "P's angle about the centre of its circle gives the body's angle, measured from fixed $x'$.",
+       "$\\omega=d\\theta/dt$ is the rate of angular position change.",
+       "$\\alpha=d\\omega/dt$ is the rate of angular velocity change."
       ]
-     }
+     },
+     "concepts": [
+      "angular-displacement-velocity-and-accele-position",
+      "angular-displacement-velocity-and-accele-rates"
+     ]
     }
    ]
   },
   {
-   "key": "angular-displacement-velocity-and-accele",
-   "id": "b35bdeb5-a9c1-446e-b325-68888ad792be",
-   "name": "Angular Displacement, Velocity and Acceleration about a Fixed Axis",
+   "key": "kinematic-equations-for-constant-angular",
+   "id": "cf006b43-dfd4-43ef-bca5-0700406accab",
+   "name": "Kinematic Equations for Constant Angular Acceleration",
    "blocks": [
     {
-     "id": "integration-displacement",
+     "id": "eq-p1",
      "type": "para",
      "level": "core",
-     "text": "Integrating $\\omega=d\\theta/dt=\\omega_0+\\alpha t$ gives the displacement equation. The velocity–position equation follows as a further kinematic relation for uniform angular acceleration."
-    },
-    {
-     "id": "translation-equations",
-     "type": "para",
-     "level": "core",
-     "text": "For uniform linear acceleration, $v=v_0+at$ and $x=x_0+v_0t+\\frac12at^2$. The corresponding velocity–position relation is $v^2=v_0^2+2a(x-x_0)$, with $x_0$ and $v_0$ measured at $t=0$."
-    },
-    {
-     "id": "rotation-example-method",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Convert the initial and final speeds to radians per second.",
-      "Use the uniform-acceleration equation to find $\\alpha$.",
-      "Use angular displacement and divide by $2\\pi$ radians per revolution."
+     "text": "Return to the marked motor wheel. At $t=0$, $\\omega_0=1\\,\\mathrm{rad/s}$, and its angular acceleration stays $0.5\\,\\mathrm{rad/s^2}$. **Predict first:** during the fourth second, does it turn through more, less, or the same angle as during the first second?",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-constant-alpha"
      ]
     },
     {
-     "id": "example-611",
-     "type": "example",
+     "id": "eq-d1",
+     "type": "definition",
      "level": "core",
-     "problem": "A motor wheel increases its angular speed uniformly from $1200$ rpm to $3120$ rpm in $16$ s. Find its angular acceleration and the number of revolutions.",
-     "steps": [
-      "Multiply revolutions per minute by $2\\pi$ and divide by $60$ seconds per minute: $\\omega_0=40\\pi\\ \\mathrm{rad\\,s^{-1}}$ and $\\omega=104\\pi\\ \\mathrm{rad\\,s^{-1}}$.",
-      "Write $\\alpha=a\\pi\\ \\mathrm{rad\\,s^{-2}}$.",
-      "$104-40=64$",
-      "$16a=64$, so $a = 4$",
-      "$40\\times16=6.4\\times10^2$",
-      "$16\\times16=2.56\\times10^2$",
-      "The second term is $\\frac12\\times4\\pi\\times16^2=512\\pi$.",
-      "$2\\times256=5.12\\times10^2$",
-      "$\\theta=(40\\pi\\times16+\\frac12\\times4\\pi\\times16^2)\\ \\mathrm{rad}$",
-      "$640+512=1152$",
-      "$2n=1152$, so $n = 576$"
-     ],
-     "solution": {
-      "schema": "qx-solution",
-      "schema_version": "3.2",
-      "question_id": "PHYS_Q011",
-      "source": {
-       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
-       "note_block": "example-611"
-      },
-      "meta": {
-       "title": "Angular acceleration and revolutions in $16$ s.",
-       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
-       "subject": "Physics",
-       "chapter": "Systems Of Particles And Rotational Motion",
-       "class": 11
-      },
-      "question": {
-       "type": "open",
-       "stem": [
-        "A motor wheel increases its angular speed uniformly from $1200$ rpm to $3120$ rpm in $16$ s. Find its angular acceleration and the number of revolutions."
-       ],
-       "answer": null
-      },
-      "ask": "Angular acceleration and revolutions in $16$ s.",
-      "steps": [
-       {
-        "title": "Convert speeds",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "Multiply revolutions per minute by $2\\pi$ and divide by $60$ seconds per minute: $\\omega_0=40\\pi\\ \\mathrm{rad\\,s^{-1}}$ and $\\omega=104\\pi\\ \\mathrm{rad\\,s^{-1}}$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Find acceleration",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "Write $\\alpha=a\\pi\\ \\mathrm{rad\\,s^{-2}}$.",
-            "$104-40=64$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "decimal_column",
-           "params": {
-            "a": "104",
-            "b": "40",
-            "op": "sub"
-           },
-           "in": "104",
-           "out": "$64$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$16a=64$, so $a = 4$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "eq": "16a = 64",
-           "solve": "a",
-           "in": "16",
-           "out": "$a = 4$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "First term",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$40\\times16=6.4\\times10^2$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "40",
-            "b": "16"
-           },
-           "in": "40",
-           "out": "$6.4\\times10^2$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Second term",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$16\\times16=2.56\\times10^2$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "16",
-            "b": "16"
-           },
-           "in": "16",
-           "out": "$2.56\\times10^2$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "The second term is $\\frac12\\times4\\pi\\times16^2=512\\pi$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Multiply",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$2\\times256=5.12\\times10^2$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "2",
-            "b": "256"
-           },
-           "in": "256",
-           "out": "$5.12\\times10^2$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Calculate displacement",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$\\theta=(40\\pi\\times16+\\frac12\\times4\\pi\\times16^2)\\ \\mathrm{rad}$",
-            "$640+512=1152$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "decimal_column",
-           "params": {
-            "a": "640",
-            "b": "512",
-            "op": "add"
-           },
-           "in": "640",
-           "out": "$1152$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Count revolutions",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$2n=1152$, so $n = 576$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "eq": "2n = 1152",
-           "solve": "n",
-           "in": "1152",
-           "out": "$n = 576$"
-          }
-         }
-        ]
-       }
-      ],
-      "answer": {
-       "model": [
-        "$\\alpha=4\\pi\\ \\mathrm{rad\\,s^{-2}}$; the wheel turns $576$ revolutions."
-       ]
-      },
-      "computed": {
-       "built_by": "solspec-3.2",
-       "source_hash": "19c2c35af5f2703dba95adb03b56daa0",
-       "quantities": {},
-       "tools": [
-        "maths",
-        "text"
-       ]
-      }
-     }
+     "term": "Uniform angular acceleration",
+     "text": "Uniform (i.e. constant) angular acceleration means $\\alpha$ stays constant throughout the interval. Initial values are the values at $t=0$.",
+     "quick": "Use these rules only when $\\alpha$ is constant throughout the interval.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-constant-alpha"
+     ]
     },
     {
-     "id": "rates-check",
+     "id": "eq-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Angular velocity after time $t$",
+     "latex": "\\omega=\\omega_0+\\alpha t",
+     "where": [
+      [
+       "\\omega_0",
+       "angular velocity at $t=0$, in rad/s"
+      ],
+      [
+       "\\omega",
+       "angular velocity at time $t$, in rad/s"
+      ],
+      [
+       "\\alpha",
+       "constant angular acceleration, in rad/s$^2$"
+      ],
+      [
+       "t",
+       "elapsed time, in s"
+      ]
+     ],
+     "note": "Dimensions: $[T^{-1}]=[T^{-1}]+[T^{-2}][T]$. Each second adds the same change in angular velocity.",
+     "quick": "$\\omega=\\omega_0+\\alpha t$ (6.36)",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-constant-alpha"
+     ]
+    },
+    {
+     "id": "eq-p2",
+     "type": "para",
+     "level": "core",
+     "text": "For our wheel, $\\omega=1+0.5(4)=3\\,\\mathrm{rad/s}$. Its angular velocity {{phy11-06-extra-omega-t-graph.rise|rises}} steadily, so its average over the run is $2\\,\\mathrm{rad/s}$, not the final $3\\,\\mathrm{rad/s}$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-constant-alpha"
+     ]
+    },
+    {
+     "id": "eq-f2",
+     "type": "formula",
+     "level": "core",
+     "name": "Angular position after time $t$",
+     "latex": "\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2",
+     "where": [
+      [
+       "\\theta_0",
+       "initial angular position at $t=0$, in rad"
+      ],
+      [
+       "\\theta",
+       "angular position at time $t$, in rad"
+      ],
+      [
+       "\\theta-\\theta_0=\\Delta\\theta",
+       "signed angle turned during the interval, in rad"
+      ],
+      [
+       "\\omega_0,\\alpha,t",
+       "initial angular velocity, constant angular acceleration and elapsed time, in rad/s, rad/s$^2$ and s"
+      ]
+     ],
+     "note": "Dimensions: each term is an angle, $[1]$. The initial-speed part gives a rectangle under the $\\omega$–$t$ line; the steady increase adds a triangle.",
+     "quick": "$\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2$ (6.37)",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Over $4\\,\\mathrm{s}$, $\\Delta\\theta=1(4)+\\frac12(0.5)(4)^2=4+4=8\\,\\mathrm{rad}$, and the final position is $\\theta=1+8=9\\,\\mathrm{rad}$. The $8\\,\\mathrm{rad}$ turned is $8/(2\\pi)=4/\\pi\\approx1.273$ revolutions. During the first second it turns $1(1)+\\frac12(0.5)(1)^2=1.25\\,\\mathrm{rad}$. During the first three seconds it turns $1(3)+\\frac12(0.5)(3)^2=5.25\\,\\mathrm{rad}$, so the fourth second adds $8-5.25=2.75\\,\\mathrm{rad}$. It turns farther then because its speed has risen.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-f3",
+     "type": "formula",
+     "level": "core",
+     "name": "Angular velocity without time",
+     "latex": "\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)",
+     "where": [
+      [
+       "\\omega,\\omega_0",
+       "final and initial angular velocities, in rad/s"
+      ],
+      [
+       "\\alpha",
+       "constant angular acceleration, in rad/s$^2$"
+      ],
+      [
+       "\\theta-\\theta_0",
+       "signed angular displacement, in rad"
+      ]
+     ],
+     "note": "Use it when time is absent. It follows by combining (6.36) and (6.37) to remove $t$. Dimensions on each side are $[T^{-2}]$.",
+     "quick": "$\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$ (6.38)",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-p4",
+     "type": "para",
+     "level": "core",
+     "text": "For the same run, $\\omega^2=1^2+2(0.5)(8)=9\\,\\mathrm{rad^2/s^2}$, so $\\omega=+\\sqrt9=3\\,\\mathrm{rad/s}$ in the stated positive direction. Squaring alone cannot choose a direction.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Quantity",
+      "Linear motion, constant $a$",
+      "Rotation, constant $\\alpha$"
+     ],
+     "rows": [
+      [
+       "Velocity",
+       "$v=v_0+at$",
+       "$\\omega=\\omega_0+\\alpha t$"
+      ],
+      [
+       "Position",
+       "$x=x_0+v_0t+\\frac12at^2$",
+       "$\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2$"
+      ],
+      [
+       "Velocity without time",
+       "$v^2=v_0^2+2a(x-x_0)$",
+       "$\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$"
+      ]
+     ],
+     "title": "The three matching rules",
+     "caption": "$x,x_0$ are final and initial linear positions; $v,v_0$ are final and initial linear velocities; $a$ is constant linear acceleration. Initial values are at $t=0$. The form $v^2=v_0^2+2ax$ uses $x$ for displacement from the start, or takes $x_0=0$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-linear-analogy"
+     ]
+    },
+    {
+     "id": "eq-p5",
+     "type": "para",
+     "level": "core",
+     "text": "Tap a preset and compare angle turned and final angular velocity: accelerating, $8\\,\\mathrm{rad}$ and $3\\,\\mathrm{rad/s}$; steady, $4\\,\\mathrm{rad}$ and $1\\,\\mathrm{rad/s}$; accelerating at $2\\,\\mathrm{s}$, $3\\,\\mathrm{rad}$ and $2\\,\\mathrm{rad/s}$; faster increase, $12\\,\\mathrm{rad}$ and $5\\,\\mathrm{rad/s}$. Read the controls $v_0$ and $a$ as $\\omega_0$ in $\\mathrm{rad/s}$ and $\\alpha$ in $\\mathrm{rad/s^2}$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-area-lab",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-extra-omega-t-graph",
+     "tool": "vt_area",
+     "params": {
+      "v0": 125.6637,
+      "a": 12.5664,
+      "t": 16,
+      "rotation": true,
+      "road": true,
+      "values": true
+     },
+     "caption": "Tap a preset first, then use the sliders to compare the angle turned and the final angular velocity.",
+     "presets": [
+      {
+       "label": "Story: accelerating",
+       "values": {
+        "v0": 1,
+        "a": 0.5,
+        "t": 4
+       }
+      },
+      {
+       "label": "Same wheel, steady speed",
+       "values": {
+        "v0": 1,
+        "a": 0,
+        "t": 4
+       }
+      },
+      {
+       "label": "Story at 2 s",
+       "values": {
+        "v0": 1,
+        "a": 0.5,
+        "t": 2
+       }
+      },
+      {
+       "label": "Faster increase",
+       "values": {
+        "v0": 1,
+        "a": 1,
+        "t": 4
+       }
+      }
+     ],
+     "cards": true,
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-p6",
+     "type": "para",
+     "level": "core",
+     "text": "In the accelerating story, the {{phy11-06-extra-omega-t-graph.road|wheel}} turns as the {{phy11-06-extra-omega-t-graph.line|velocity–time line}} rises. The {{phy11-06-extra-omega-t-graph.rise|velocity rise $\\alpha t$}} creates the {{phy11-06-extra-omega-t-graph.triangle|extra angle $\\frac12\\alpha t^2$}}; the {{phy11-06-extra-omega-t-graph.rectangle|initial-speed contribution $\\omega_0t$}} is there even if $\\alpha=0$. Together they give $\\Delta\\theta$, without including $\\theta_0$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Two routes to the story wheel's final speed",
+     "cards": [
+      {
+       "title": "With time",
+       "tone": "blue",
+       "latex": [
+        "\\omega=\\omega_0+\\alpha t",
+        "=1+0.5(4)",
+        "=3\\ \\mathrm{rad\\,s^{-1}}"
+       ],
+       "result": "$3\\,\\mathrm{rad/s}$"
+      },
+      {
+       "title": "With angle turned",
+       "tone": "green",
+       "latex": [
+        "\\omega^2=\\omega_0^2+2\\alpha\\Delta\\theta",
+        "=1^2+2(0.5)(8)=9",
+        "\\omega=+\\sqrt9"
+       ],
+       "result": "$3\\,\\mathrm{rad/s}$"
+      }
+     ],
+     "caption": "Choose the equation whose known quantities match the question; choose the sign from the stated direction.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-ex610",
+     "type": "derivation",
+     "level": "core",
+     "title": "Example 6.10: Obtain Eq. (6.36) from first principles",
+     "given": "**Which rule?** Use $\\alpha=d\\omega/dt$, integrate because $\\alpha$ is constant, and apply the initial condition. First principles means starting from a defining relation.",
+     "steps": [
+      {
+       "latex": "\\frac{d\\omega}{dt}=\\alpha=\\text{constant}",
+       "why": "definition of angular acceleration and the uniform-acceleration condition"
+      },
+      {
+       "latex": "\\omega=\\int\\alpha\\,dt+c=\\alpha t+c",
+       "why": "integrate the constant rate; integration adds up the changes in angular velocity"
+      },
+      {
+       "latex": "t=0,\\quad \\omega=\\omega_0\\quad\\Rightarrow\\quad c=\\omega_0",
+       "why": "use the initial condition"
+      },
+      {
+       "latex": "t=0:\\ \\omega=\\omega_0;\\qquad \\frac{d\\omega}{dt}=\\alpha",
+       "why": "check the initial value and differentiate to recover the constant angular acceleration"
+      }
+     ],
+     "result": "\\omega=\\omega_0+\\alpha t",
+     "quick": "Integrate constant $\\alpha$ and use $\\omega(0)=\\omega_0$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-constant-alpha"
+     ]
+    },
+    {
+     "id": "eq-der2",
+     "type": "derivation",
+     "level": "core",
+     "title": "Derive the angle and velocity relation",
+     "given": "$\\omega=\\omega_0+\\alpha t$ and $\\theta(0)=\\theta_0$",
+     "steps": [
+      {
+       "latex": "\\frac{d\\theta}{dt}=\\omega_0+\\alpha t",
+       "why": "definition of angular velocity and Eq. (6.36)"
+      },
+      {
+       "latex": "\\theta=\\omega_0t+\\frac12\\alpha t^2+C",
+       "why": "integrate with respect to time"
+      },
+      {
+       "latex": "C=\\theta_0",
+       "why": "put $t=0$ and use the initial position"
+      },
+      {
+       "latex": "\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2",
+       "why": "substitute the integration constant; this is Eq. (6.37)"
+      },
+      {
+       "latex": "2\\alpha\\Delta\\theta=2\\alpha\\omega_0t+\\alpha^2t^2",
+       "why": "multiply the displacement form of Eq. (6.37) by $2\\alpha$"
+      },
+      {
+       "latex": "2\\alpha\\Delta\\theta=(\\omega_0+\\alpha t)^2-\\omega_0^2",
+       "why": "expand the square on the right"
+      },
+      {
+       "latex": "\\omega^2=\\omega_0^2+2\\alpha\\Delta\\theta",
+       "why": "substitute Eq. (6.36); this gives Eq. (6.38)"
+      },
+      {
+       "latex": "t=0:\\ \\theta=\\theta_0,\\quad \\omega^2=\\omega_0^2;\\qquad \\alpha=0:\\ \\omega^2=\\omega_0^2",
+       "why": "check both limiting cases; the squared relation gives equality of squares, not a sign"
+      }
+     ],
+     "result": "\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2,\\qquad \\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)",
+     "quick": "At $t=0$, $\\theta=\\theta_0$ and $\\omega^2=\\omega_0^2$; at $\\alpha=0$, $\\omega^2=\\omega_0^2$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-ex611",
+     "type": "example",
+     "level": "core",
+     "problem": "(Example 6.11) rpm means revolutions per minute; one revolution is one complete turn, or $2\\pi$ rad. A motor wheel increases its angular speed uniformly from $1200\\,\\mathrm{rpm}$ to $3120\\,\\mathrm{rpm}$ in $16\\,\\mathrm{s}$. Find its angular acceleration and the revolutions made.",
+     "steps": [
+      "**Which rule?** Uniform angular acceleration: first use $\\omega=\\omega_0+\\alpha t$, then $\\Delta\\theta=\\omega_0t+\\frac12\\alpha t^2$.",
+      "Convert the initial speed: $1200/60=20\\,\\mathrm{rev/s}$, so $\\omega_0=20(2\\pi)=40\\pi\\,\\mathrm{rad/s}$.",
+      "Convert the final speed: $3120/60=52\\,\\mathrm{rev/s}$, so $\\omega=52(2\\pi)=104\\pi\\,\\mathrm{rad/s}$.",
+      "$\\alpha=(104\\pi-40\\pi)/16=64\\pi/16=4\\pi\\,\\mathrm{rad/s^2}$. The positive value agrees with the wheel speeding up.",
+      "$\\Delta\\theta=(40\\pi)(16)+\\frac12(4\\pi)(16)^2=640\\pi+512\\pi=1152\\pi\\,\\mathrm{rad}$.",
+      "Revolutions $=1152\\pi/(2\\pi)=576$. Check independently: mean speed $=(20+52)/2=36\\,\\mathrm{rev/s}$; $36(16)=576$ revolutions."
+     ],
+     "concepts": [
+      "kinematic-equations-for-constant-angular-example"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Spot the mistake: position or turn?",
+       "data": {
+        "title": "One line counts a position as a turn",
+        "problem": "A wheel starts at $\\theta_0=1\\,\\mathrm{rad}$, with $\\omega_0=1\\,\\mathrm{rad/s}$ and constant $\\alpha=0.5\\,\\mathrm{rad/s^2}$ for $4\\,\\mathrm{s}$. Find its angle turned.",
+        "lines": [
+         "$\\theta=1+1(4)+\\frac12(0.5)(4)^2$",
+         "$\\theta=9\\,\\mathrm{rad}$",
+         "Angle turned $=9\\,\\mathrm{rad}$."
+        ],
+        "wrong": 2,
+        "why": "The final position includes the initial $1\\,\\mathrm{rad}$.",
+        "fix": "$\\Delta\\theta=\\theta-\\theta_0=9-1=8\\,\\mathrm{rad}$ is the angle turned."
+       }
+      }
+     ]
+    },
+    {
+     "id": "eq-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "“$\\omega=\\omega_0+\\alpha t$ works for any changing acceleration.” This form assumes constant $\\alpha$ over the interval.",
+     "quick": "Use the constant-angular-acceleration equations only when $\\alpha$ stays constant.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-constant-alpha"
+     ]
+    },
+    {
+     "id": "eq-tr2",
+     "type": "trap",
+     "level": "core",
+     "text": "“$\\theta=\\omega_0t+\\frac12\\alpha t^2$ even when $\\theta_0=1$.” That expression gives the change, $8\\,\\mathrm{rad}$; add $\\theta_0$ to get final position $9\\,\\mathrm{rad}$.",
+     "quick": "The right side without $\\theta_0$ is $\\Delta\\theta$, not final $\\theta$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle"
+     ]
+    },
+    {
+     "id": "eq-tr3",
+     "type": "trap",
+     "level": "core",
+     "text": "“$1152\\pi\\,\\mathrm{rad}$ means $1152\\pi$ revolutions.” One revolution is $2\\pi$ rad, so divide by $2\\pi$: $576$ revolutions.",
+     "quick": "Convert radians to revolutions by dividing by $2\\pi$.",
+     "concepts": [
+      "kinematic-equations-for-constant-angular-example"
+     ]
+    },
+    {
+     "id": "eq-tip1",
+     "type": "tip",
+     "level": "core",
+     "text": "Write the knowns, unknowns and time interval; check that $\\alpha$ is constant. Convert rpm to rad/s by multiplying by $2\\pi/60$. Choose the rule that removes the unwanted quantity. Use $\\theta-\\theta_0$ for angle turned; divide radians by $2\\pi$ for revolutions. Check units and a limiting case."
+    },
+    {
+     "id": "eq-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "rates-check-q1",
-       "q": "For constant acceleration from rest, angular displacement is proportional to:",
+       "id": "eq-chk-q1",
+       "q": "For the story wheel, $\\theta_0=1\\,\\mathrm{rad}$, $\\omega_0=1\\,\\mathrm{rad/s}$, $\\alpha=0.5\\,\\mathrm{rad/s^2}$ and $t=4\\,\\mathrm{s}$. What is its final angular position?",
        "options": [
-        "A constant",
-        "$t$",
-        "$1/t$",
-        "$t^2$"
+        "$8\\,\\mathrm{rad}$",
+        "$12\\,\\mathrm{rad}$",
+        "$5\\,\\mathrm{rad}$",
+        "$9\\,\\mathrm{rad}$"
        ],
        "answer": 3,
-       "why": "The displacement is $\\frac12\\alpha t^2$."
+       "why": "$\\Delta\\theta=1(4)+\\frac12(0.5)(4)^2=8\\,\\mathrm{rad}$, then $\\theta=\\theta_0+\\Delta\\theta=9\\,\\mathrm{rad}$. $8$ omits the initial position; $12$ uses final speed for the whole interval and omits it; $5$ ignores acceleration."
       },
       {
-       "id": "rates-check-q2",
-       "q": "How many radians are in one revolution?",
+       "id": "eq-chk-q2",
+       "q": "The wheel starts at $1\\,\\mathrm{rad/s}$ and accelerates uniformly at $0.5\\,\\mathrm{rad/s^2}$ through $8\\,\\mathrm{rad}$ in the positive direction. Its final angular velocity is:",
        "options": [
-        "$\\pi/2$",
-        "$\\pi$",
-        "$2\\pi$",
-        "$4\\pi$"
+        "$9\\,\\mathrm{rad/s}$",
+        "$2\\,\\mathrm{rad/s}$",
+        "$3\\,\\mathrm{rad/s}$",
+        "$\\sqrt8\\,\\mathrm{rad/s}$"
        ],
        "answer": 2,
-       "why": "One complete revolution is $2\\pi$ radians."
+       "why": "$\\omega^2=1^2+2(0.5)(8)=9$, so the positive-direction answer is $3\\,\\mathrm{rad/s}$. $9$ forgets the square root; $2$ adds acceleration to the initial velocity without using displacement; $\\sqrt8$ drops $\\omega_0^2$."
       }
      ],
      "explain": {
-      "prompt": "How is a number of revolutions found from angular displacement?",
+      "prompt": "Why does the angle-turned equation have both $\\omega_0t$ and $\\frac12\\alpha t^2$, and how do you obtain final angular position?",
       "key_points": [
-       "Find the angular displacement using the initial speed and acceleration.",
-       "Express the angle in radians.",
-       "Divide the angle by $2\\pi$ radians per revolution."
+       "Constant acceleration makes the $\\omega$–$t$ line straight.",
+       "The rectangle contributes $\\omega_0t$; the triangle contributes $\\frac12\\alpha t^2$.",
+       "Their sum is the angle turned, $\\Delta\\theta$.",
+       "Add $\\theta_0$ to obtain final angular position $\\theta$."
       ]
-     }
+     },
+     "concepts": [
+      "kinematic-equations-for-constant-angular-angle",
+      "kinematic-equations-for-constant-angular-constant-alpha"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "One angle describes fixed-axis rotation.",
-  "$\\omega=d\\theta/dt$ and $\\alpha=d\\omega/dt$.",
-  "$\\omega=\\omega_0+\\alpha t$ for constant $\\alpha$.",
-  "$\\theta-\\theta_0=\\omega_0t+\\frac12\\alpha t^2$.",
-  "$\\omega^2-\\omega_0^2=2\\alpha(\\theta-\\theta_0)$.",
-  "One revolution is $2\\pi$ radians."
+  "A fixed-axis rigid body's position needs one angle measured from a fixed reference; all its particles turn through the same angle.",
+  "$\\Delta\\theta=\\theta-\\theta_0$, $\\omega=d\\theta/dt$, and $\\alpha=d\\omega/dt$.",
+  "For constant $\\alpha$: $\\omega=\\omega_0+\\alpha t$; $\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2$.",
+  "Without time: $\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$. Initial values refer to $t=0$.",
+  "One revolution is $2\\pi$ rad. Example 6.11 gives $\\alpha=4\\pi\\,\\mathrm{rad/s^2}$ and $576$ revolutions in $16\\,\\mathrm{s}$."
  ]
 }

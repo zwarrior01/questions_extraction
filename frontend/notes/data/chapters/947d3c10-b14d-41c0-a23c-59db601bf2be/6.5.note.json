@@ -20,25 +20,65 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
-  "definition-properties-and-right-hand-rul-definition": {
+  "cross-definition": {
    "label": "Vector product",
    "block": "cross-definition",
-   "tip": "Its magnitude is $ab\\sin\\theta$ and its direction is perpendicular to the plane."
+   "tip": "$\\mathbf c=\\mathbf a\\times\\mathbf b$ is perpendicular to the plane and follows the right-hand rule."
   },
-  "definition-properties-and-right-hand-rul-order": {
+  "cross-size": {
+   "label": "Magnitude of a cross product",
+   "block": "cross-size",
+   "tip": "$|\\mathbf a\\times\\mathbf b|=ab\\sin\\theta$; only the perpendicular part contributes."
+  },
+  "cross-order": {
    "label": "Order of a cross product",
-   "block": "cross-order",
-   "tip": "Reversing the order reverses its direction."
+   "block": "cross-order-contrast",
+   "tip": "Reversing the inputs keeps the magnitude and reverses the direction."
   },
-  "definition-properties-and-right-hand-rul-components": {
+  "cross-direction": {
+   "label": "Right-hand direction",
+   "block": "cross-screw-picture",
+   "tip": "Curl from the first vector to the second through the smaller angle."
+  },
+  "cross-zero": {
+   "label": "Zero cross product",
+   "block": "cross-door-table",
+   "tip": "Parallel vectors give zero magnitude and no direction."
+  },
+  "cross-commutation": {
+   "label": "Commutative and anti-commutative",
+   "block": "cross-order-contrast",
+   "tip": "The scalar product commutes; the cross product changes sign when inputs swap."
+  },
+  "cross-reflection": {
+   "label": "Reflection of a cross product",
+   "block": "cross-reflection-distribution",
+   "tip": "Reversing all three coordinates sends $(-\\mathbf a)\\times(-\\mathbf b)$ back to $\\mathbf a\\times\\mathbf b$."
+  },
+  "cross-distribution": {
+   "label": "Distributive property",
+   "block": "cross-distribution",
+   "tip": "Apply the product to each term of a sum, keeping the vector order."
+  },
+  "cross-unit-rules": {
+   "label": "Unit-vector products",
+   "block": "cross-unit-table",
+   "tip": "Forward cyclic products are positive; reversing their order makes them negative."
+  },
+  "cross-components": {
    "label": "Component form",
-   "block": "cross-components",
-   "tip": "Use the cyclic unit-vector products and distribution."
+   "block": "cross-components-formula",
+   "tip": "Distribute the components and use the unit-vector cross products."
+  },
+  "cross-example": {
+   "label": "Scalar and vector products",
+   "block": "cross-example-64",
+   "tip": "Use matching components for the dot product and a determinant for the cross product."
   }
  },
  "intro": [],
@@ -49,24 +89,70 @@
    "name": "Definition, Properties, and Right-Hand Rule of Vector Product",
    "blocks": [
     {
-     "id": "cross-intro",
+     "id": "cross-picture",
      "type": "para",
      "level": "core",
-     "text": "Work is the scalar product of force and displacement. A **vector product**, or cross product, is itself a vector; moment of a force and angular momentum are vector products."
+     "text": "A door is hinged at O. The position vector $\\mathbf r$ points from the hinge O to the handle and has magnitude $2\\ \\mathrm m$; the {{phy11-06-fig-6-15-b.hand|hand}} pushes with force of magnitude $|\\mathbf F|=3\\ \\mathrm N$. The turning effect of a force about a point is its **moment of force**, also called **torque**. The arrows $\\mathbf r$ and $\\mathbf F$ describe the door and push; their product gives the turning vector $\\boldsymbol\\tau$. Force and displacement also make work, a **scalar product**: a scalar has magnitude only, so the answer is a number. A **vector product** gives a vector, with magnitude and direction. Moment of force and angular momentum, a vector quantity describing motion about a point, are examples of vector products in rotational motion. First push across the door, then along it. **Predict first:** which push turns the door, and which way does the turning vector point?"
     },
     {
      "id": "cross-definition",
      "type": "definition",
      "level": "core",
      "term": "Vector product",
-     "text": "The vector product $\\mathbf c=\\mathbf a\\times\\mathbf b$ has magnitude $ab\\sin\\theta$ and is perpendicular to the plane containing $\\mathbf a$ and $\\mathbf b$; its direction is given by the {{phy11-06-fig-6-15-a.screw|right-handed screw}} rule.",
-     "quick": "The cross product has magnitude $ab\\sin\\theta$ and direction given by the right-hand rule."
+     "text": "A vector product of two vectors $\\mathbf a$ and $\\mathbf b$ is a vector $\\mathbf c$ such that (i) magnitude of $\\mathbf c=c=ab\\sin\\theta$, where $a$ and $b$ are magnitudes of $\\mathbf a$ and $\\mathbf b$ and $\\theta$ is the angle between the two vectors; (ii) $\\mathbf c$ is perpendicular to the plane containing $\\mathbf a$ and $\\mathbf b$; (iii) if we take a right handed {{phy11-06-fig-6-15-a.screw|screw}} with its head lying in the plane of $\\mathbf a$ and $\\mathbf b$ and the screw perpendicular to this plane, and if we turn the head in the direction from $\\mathbf a$ to $\\mathbf b$, then the tip of the screw advances in the direction of $\\mathbf c$. Here perpendicular means at $90^\\circ$, and the plane is the flat surface containing both vectors. The sign $\\times$ is a cross, so a vector product is also called a cross product.",
+     "latex": "\\mathbf c=\\mathbf a\\times\\mathbf b",
+     "quick": "Cross product: size $ab\\sin\\theta$; direction perpendicular by the right-hand rule.",
+     "concepts": [
+      "cross-definition",
+      "cross-direction"
+     ]
     },
     {
-     "id": "cross-direction",
+     "id": "cross-size",
+     "type": "formula",
+     "level": "core",
+     "name": "Magnitude and units of the vector product",
+     "latex": "|\\mathbf c|=ab\\sin\\theta",
+     "where": [
+      [
+       "\\mathbf c=\\mathbf a\\times\\mathbf b",
+       "resulting vector; for the door, $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$"
+      ],
+      [
+       "\\mathbf a,\\ \\mathbf b",
+       "first and second input vectors"
+      ],
+      [
+       "a,\\ b",
+       "magnitudes (sizes) of the first and second vectors"
+      ],
+      [
+       "\\theta",
+       "smaller included angle between the two vectors, from $0^\\circ$ to $180^\\circ$"
+      ]
+     ],
+     "note": "Units and dimensions are the products of the input units and dimensions. For $\\mathbf r$ in m and $\\mathbf F$ in N, $\\boldsymbol\\tau$ is in N m with dimensions $[\\mathrm{ML^2T^{-2}}]$.",
+     "quick": "$|\\mathbf c|=ab\\sin\\theta$; for the door, $|\\boldsymbol\\tau|=rF\\sin\\theta$.",
+     "concepts": [
+      "cross-size",
+      "cross-zero"
+     ]
+    },
+    {
+     "id": "cross-why",
      "type": "para",
      "level": "core",
-     "text": "For the {{phy11-06-fig-6-15-a.plane|plane}} containing {{phy11-06-fig-6-15-a.a|$\\mathbf a$}} and {{phy11-06-fig-6-15-a.b|$\\mathbf b$}}, turn the head of a {{phy11-06-fig-6-15-a.screw|right-handed screw}} from $\\mathbf a$ to $\\mathbf b$ through the smaller {{phy11-06-fig-6-15-a.angle|angle $\\theta$}}: its tip advances in the {{phy11-06-fig-6-15-a.c|direction of $\\mathbf c$}}. Alternatively curl the fingers of the {{phy11-06-fig-6-15-b.hand|right hand}} from {{phy11-06-fig-6-15-b.a|$\\mathbf a$}} to {{phy11-06-fig-6-15-b.b|$\\mathbf b$}} through the smaller {{phy11-06-fig-6-15-b.angle|angle}} in their {{phy11-06-fig-6-15-b.plane|plane}}; the stretched thumb points along {{phy11-06-fig-6-15-b.c|$\\mathbf c$}}. The other angle is $360^\\circ-\\theta$."
+     "text": "Why the sine? Split $\\mathbf b$ into a part along $\\mathbf a$ and a part at right angles to it. The parallel part contributes nothing to the cross product. Only the perpendicular part, of size $b\\sin\\theta$, counts, so $|\\mathbf c|=a(b\\sin\\theta)$. With fixed nonzero magnitudes, the result is zero at $0^\\circ$ and $180^\\circ$, and largest at $90^\\circ$. For our door, across the door gives $2\\times3\\times\\sin90^\\circ=6\\ \\mathrm{N\\,m}$, a $30^\\circ$ push gives $2\\times3\\times0.5=3\\ \\mathrm{N\\,m}$, and a push along it gives $2\\times3\\times\\sin0^\\circ=0$.",
+     "concepts": [
+      "cross-size",
+      "cross-zero"
+     ]
+    },
+    {
+     "id": "cross-screw-picture",
+     "type": "para",
+     "level": "core",
+     "text": "Place {{phy11-06-fig-6-15-a.a|$\\mathbf a$}} and {{phy11-06-fig-6-15-a.b|$\\mathbf b$}} tail to tail in their {{phy11-06-fig-6-15-a.plane|plane}}. Turn the head of the {{phy11-06-fig-6-15-a.screw|right-handed screw}} from $\\mathbf a$ towards $\\mathbf b$ through the smaller {{phy11-06-fig-6-15-a.angle|angle $\\theta$}}: its tip advances along {{phy11-06-fig-6-15-a.c|$\\mathbf c$}}. Alternatively, in the {{phy11-06-fig-6-15-b.plane|plane}}, curl the fingers of the {{phy11-06-fig-6-15-b.hand|right hand}} from {{phy11-06-fig-6-15-b.a|$\\mathbf a$}} to {{phy11-06-fig-6-15-b.b|$\\mathbf b$}} through {{phy11-06-fig-6-15-b.angle|$\\theta$}}; the stretched thumb gives {{phy11-06-fig-6-15-b.c|$\\mathbf c$}}. The two angles between the vectors are $\\theta$ and $360^\\circ-\\theta$. Use the smaller angle, less than $180^\\circ$, to turn the screw or curl the fingers. At $0^\\circ$ or $180^\\circ$, the result is zero and has no direction."
     },
     {
      "id": "blk-phy11-06-fig-6-15",
@@ -94,263 +180,441 @@
        }
       ]
      },
-     "caption": "Press Play to follow the screw and right-hand rules from the first vector to the second."
+     "caption": "Play: turn from the first vector to the second; the screw tip or thumb gives the product direction."
     },
     {
-     "id": "cross-order",
+     "id": "door-lab-predict",
      "type": "para",
      "level": "core",
-     "text": "The scalar product is commutative: $\\mathbf a\\cdot\\mathbf b=\\mathbf b\\cdot\\mathbf a$. The vector product is not: reversing the order reverses the direction but leaves the magnitude unchanged, so $\\mathbf a\\times\\mathbf b=-\\mathbf b\\times\\mathbf a$."
+     "text": "Back to the door. Keep $r=2\\ \\mathrm m$ and $F=3\\ \\mathrm N$ fixed. The {{door-cross-lab.plane|shaded plane}} contains {{door-cross-lab.a|$\\mathbf r$, the position vector}} and {{door-cross-lab.b|$\\mathbf F$, the push}}; the displayed {{door-cross-lab.angle|angle}} is $\\theta$. This is a vector scene, not a door. **Predict:** at $30^\\circ$, $90^\\circ$ and $180^\\circ$, what happens to the size and direction of $\\mathbf r\\times\\mathbf F$?"
     },
     {
-     "id": "cross-reflection",
+     "id": "blk-door-cross-lab",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "door-cross-lab",
+     "tool": "cross_product",
+     "params": {
+      "mode": "plain",
+      "a": 2,
+      "b": 3,
+      "theta": 90,
+      "names": {
+       "a": "r",
+       "b": "F",
+       "c": "τ"
+      },
+      "values": true
+     },
+     "caption": "The $2\\ \\mathrm m$ position vector and $3\\ \\mathrm N$ push. Slide only $\\theta$; the readouts show $|\\boldsymbol\\tau|$ in N m and its direction.",
+     "presets": [
+      {
+       "label": "Along",
+       "values": {
+        "theta": 0
+       }
+      },
+      {
+       "label": "Slanting",
+       "values": {
+        "theta": 30
+       }
+      },
+      {
+       "label": "Across",
+       "values": {
+        "theta": 90
+       }
+      },
+      {
+       "label": "Opposite along",
+       "values": {
+        "theta": 180
+       }
+      }
+     ],
+     "cards": true,
+     "concepts": [
+      "cross-size",
+      "cross-direction",
+      "cross-zero"
+     ]
+    },
+    {
+     "id": "door-lab-readout",
      "type": "para",
      "level": "core",
-     "text": "Under the reflection described by $x\\to-x$, $y\\to-y$ and $z\\to-z$, both vectors reverse. Their cross product does not change sign: $(-\\mathbf a)\\times(-\\mathbf b)=\\mathbf a\\times\\mathbf b$."
+     "text": "The result points up, perpendicular to the vector plane. For an anticlockwise push on a door drawn on the page, it points out of the page.",
+     "concepts": [
+      "cross-direction",
+      "cross-zero"
+     ]
     },
     {
-     "id": "cross-properties",
+     "id": "cross-door-table",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Push angle",
+      "Perpendicular part of 3 N",
+      "$|\\mathbf r\\times\\mathbf F|$"
+     ],
+     "rows": [
+      [
+       "$0^\\circ$",
+       "$3\\sin0^\\circ=0\\ \\mathrm N$",
+       "$2\\times0=0\\ \\mathrm{N\\,m}$"
+      ],
+      [
+       "$30^\\circ$",
+       "$3\\times0.5=1.5\\ \\mathrm N$",
+       "$2\\times1.5=3\\ \\mathrm{N\\,m}$"
+      ],
+      [
+       "$90^\\circ$",
+       "$3\\times1=3\\ \\mathrm N$",
+       "$2\\times3=6\\ \\mathrm{N\\,m}$"
+      ],
+      [
+       "$180^\\circ$",
+       "$3\\sin180^\\circ=0\\ \\mathrm N$",
+       "$2\\times0=0\\ \\mathrm{N\\,m}$"
+      ]
+     ],
+     "title": "One door, four push directions",
+     "quick": "For fixed magnitudes the cross product is largest at 90° and zero for parallel vectors.",
+     "concepts": [
+      "cross-size",
+      "cross-zero"
+     ]
+    },
+    {
+     "id": "cross-order-predict",
+     "type": "para",
+     "level": "core",
+     "text": "Keep both arrows fixed. **Predict:** if the order changes from $\\mathbf r\\times\\mathbf F$ to $\\mathbf F\\times\\mathbf r$, does the result keep its size and direction? In the first {{phy11-06-extra-cross-product-order-a.plane|plane}}, the {{phy11-06-extra-cross-product-order-a.a|first vector $\\mathbf a$}} is followed by the {{phy11-06-extra-cross-product-order-a.b|second vector $\\mathbf b$}} through the smaller {{phy11-06-extra-cross-product-order-a.angle|angle}} to give {{phy11-06-extra-cross-product-order-a.c|the product}}. In the second {{phy11-06-extra-cross-product-order-b.plane|plane}}, start with {{phy11-06-extra-cross-product-order-b.b|$\\mathbf b$}} and turn through the {{phy11-06-extra-cross-product-order-b.angle|same angle}} to {{phy11-06-extra-cross-product-order-b.a|$\\mathbf a$}}; {{phy11-06-extra-cross-product-order-b.c|the product}} points in the opposite direction. Both products have size $ab\\sin\\theta$ and are perpendicular to the shared plane, but the {{phy11-06-fig-6-15-b.hand|hand}} turns in opposite senses. The scalar product is commutative, meaning its result stays the same when inputs switch: $\\mathbf a\\cdot\\mathbf b=\\mathbf b\\cdot\\mathbf a$. The vector product is anti-commutative: switching inputs changes the sign, $\\mathbf a\\times\\mathbf b=-\\mathbf b\\times\\mathbf a$. For parallel inputs, both products are zero.",
+     "concepts": [
+      "cross-order",
+      "cross-commutation"
+     ]
+    },
+    {
+     "id": "cross-order-contrast",
+     "type": "contrast",
+     "level": "core",
+     "title": "Same vectors, reversed order",
+     "figure": {
+      "tool": "panels",
+      "fig_id": "phy11-06-extra-cross-product-order",
+      "params": {
+       "columns": 2,
+       "sequence": true,
+       "panels": [
+        {
+         "tool": "cross_product",
+         "params": {
+          "mode": "plain"
+         },
+         "caption": "a × b"
+        },
+        {
+         "tool": "cross_product",
+         "params": {
+          "mode": "plain",
+          "reverse": true
+         },
+         "caption": "b × a"
+        }
+       ]
+      }
+     },
+     "sides": [
+      {
+       "title": "$\\mathbf r\\times\\mathbf F$",
+       "tone": "blue",
+       "facts": [
+        [
+         "order",
+         "first $\\mathbf r$, then $\\mathbf F$"
+        ],
+        [
+         "magnitude",
+         "$2\\times3\\times1=6\\ \\mathrm{N\\,m}$"
+        ],
+        [
+         "direction",
+         "out of the page"
+        ]
+       ]
+      },
+      {
+       "title": "$\\mathbf F\\times\\mathbf r$",
+       "tone": "green",
+       "facts": [
+        [
+         "order",
+         "first $\\mathbf F$, then $\\mathbf r$"
+        ],
+        [
+         "magnitude",
+         "$3\\times2\\times1=6\\ \\mathrm{N\\,m}$"
+        ],
+        [
+         "direction",
+         "into the page"
+        ]
+       ]
+      }
+     ],
+     "verdict": "Reversing the order reverses the direction, not the size.",
+     "concepts": [
+      "cross-order"
+     ]
+    },
+    {
+     "id": "cross-order-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Same push, two orders",
+     "cards": [
+      {
+       "title": "$\\mathbf r\\times\\mathbf F$",
+       "tone": "blue",
+       "latex": [
+        "|\\mathbf r\\times\\mathbf F|",
+        "=2\\times3\\times\\sin90^\\circ",
+        "=6\\ \\mathrm{N\\,m}"
+       ],
+       "result": "$6\\ \\mathrm{N\\,m}$ out of page"
+      },
+      {
+       "title": "$\\mathbf F\\times\\mathbf r$",
+       "tone": "green",
+       "latex": [
+        "|\\mathbf F\\times\\mathbf r|",
+        "=3\\times2\\times\\sin90^\\circ",
+        "=6\\ \\mathrm{N\\,m}"
+       ],
+       "result": "$6\\ \\mathrm{N\\,m}$ into page"
+      }
+     ],
+     "concepts": [
+      "cross-order"
+     ]
+    },
+    {
+     "id": "cross-order-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "A common mistake is to say that switching the order gives the same vector because both magnitudes are $6\\ \\mathrm{N\\,m}$. The magnitudes match, but the directions oppose: $\\mathbf F\\times\\mathbf r=-\\mathbf r\\times\\mathbf F$.",
+     "quick": "Swap the inputs: reverse the cross product.",
+     "concepts": [
+      "cross-order"
+     ]
+    },
+    {
+     "id": "cross-reflection-distribution",
+     "type": "para",
+     "level": "core",
+     "text": "Reverse all three coordinate directions together: $x\\to-x$, $y\\to-y$, $z\\to-z$. This complete inversion sends $\\mathbf a\\to-\\mathbf a$ and $\\mathbf b\\to-\\mathbf b$. Two minus signs cancel, so $(-\\mathbf a)\\times(-\\mathbf b)=\\mathbf a\\times\\mathbf b$: the cross product does not change under complete inversion. For our door, $(-\\mathbf r)\\times(-\\mathbf F)$ has magnitude $6\\ \\mathrm{N\\,m}$ in the original result direction.",
+     "concepts": [
+      "cross-reflection"
+     ]
+    },
+    {
+     "id": "cross-distribution",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "Both products distribute over vector addition: $\\mathbf a\\cdot(\\mathbf b+\\mathbf c)=\\mathbf a\\cdot\\mathbf b+\\mathbf a\\cdot\\mathbf c$ and $\\mathbf a\\times(\\mathbf b+\\mathbf c)=\\mathbf a\\times\\mathbf b+\\mathbf a\\times\\mathbf c$.",
-      "The null vector has zero magnitude. For a vector crossed with itself, $|\\mathbf a\\times\\mathbf a|=a^2\\sin0^\\circ=0$, so $\\mathbf a\\times\\mathbf a=0$.",
-      "The unit vectors $\\hat{\\mathbf i}$ and $\\hat{\\mathbf j}$ are perpendicular and each has magnitude one, so $|\\hat{\\mathbf i}\\times\\hat{\\mathbf j}|=1\\times1\\times\\sin90^\\circ=1$. The right-hand rule gives $\\hat{\\mathbf i}\\times\\hat{\\mathbf j}=\\hat{\\mathbf k}$, $\\hat{\\mathbf j}\\times\\hat{\\mathbf k}=\\hat{\\mathbf i}$ and $\\hat{\\mathbf k}\\times\\hat{\\mathbf i}=\\hat{\\mathbf j}$. Reversing any order changes the sign.",
-      "The cross product of a unit vector with itself is zero. Cyclic order $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$ gives a positive result; reverse order gives a negative result."
+      {
+       "text": "**Distributive** means multiply each term of a sum separately, keeping the order:",
+       "sub": [
+        "Scalar product: $\\mathbf a\\cdot(\\mathbf b+\\mathbf c)=\\mathbf a\\cdot\\mathbf b+\\mathbf a\\cdot\\mathbf c$.",
+        "Vector product: $\\mathbf a\\times(\\mathbf b+\\mathbf c)=\\mathbf a\\times\\mathbf b+\\mathbf a\\times\\mathbf c$."
+       ]
+      },
+      {
+       "text": "For a 2 m position vector and two pushes of 1 N and 2 N across the door in the same direction, $r\\times(F_1+F_2)=2\\times3=6\\ \\mathrm{N\\,m}$, while $r\\times F_1+r\\times F_2=2\\times1+2\\times2=6\\ \\mathrm{N\\,m}$, in the same direction."
+      }
+     ],
+     "title": "Both products distribute over addition",
+     "concepts": [
+      "cross-distribution"
      ]
     },
     {
-     "id": "cross-components",
+     "id": "cross-unit-intro",
      "type": "para",
      "level": "core",
-     "text": "For $\\mathbf a=a_x\\hat{\\mathbf i}+a_y\\hat{\\mathbf j}+a_z\\hat{\\mathbf k}$ and $\\mathbf b=b_x\\hat{\\mathbf i}+b_y\\hat{\\mathbf j}+b_z\\hat{\\mathbf k}$, distribution and the unit-vector products give $\\mathbf a\\times\\mathbf b=(a_yb_z-a_zb_y)\\hat{\\mathbf i}+(a_zb_x-a_xb_z)\\hat{\\mathbf j}+(a_xb_y-a_yb_x)\\hat{\\mathbf k}$. This is the determinant with rows $(\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k})$, $(a_x,a_y,a_z)$ and $(b_x,b_y,b_z)$."
+     "text": "A **unit vector** has magnitude one. $\\hat{\\mathbf i}$, $\\hat{\\mathbf j}$ and $\\hat{\\mathbf k}$ point along the mutually perpendicular positive $x$, $y$ and $z$ axes. A **null vector** has magnitude zero and no direction. Any vector crossed with itself is zero: $|\\mathbf a\\times\\mathbf a|=a^2\\sin0^\\circ=0$, so $\\mathbf a\\times\\mathbf a=\\mathbf 0$.",
+     "concepts": [
+      "cross-unit-rules"
+     ]
     },
     {
-     "id": "example-64",
+     "id": "cross-unit-table",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Cross product",
+      "Result"
+     ],
+     "rows": [
+      [
+       "$\\hat{\\mathbf i}\\times\\hat{\\mathbf i}$",
+       "$\\mathbf 0$"
+      ],
+      [
+       "$\\hat{\\mathbf j}\\times\\hat{\\mathbf j}$",
+       "$\\mathbf 0$"
+      ],
+      [
+       "$\\hat{\\mathbf k}\\times\\hat{\\mathbf k}$",
+       "$\\mathbf 0$"
+      ],
+      [
+       "$\\hat{\\mathbf i}\\times\\hat{\\mathbf j}$",
+       "$\\hat{\\mathbf k}$"
+      ],
+      [
+       "$\\hat{\\mathbf j}\\times\\hat{\\mathbf k}$",
+       "$\\hat{\\mathbf i}$"
+      ],
+      [
+       "$\\hat{\\mathbf k}\\times\\hat{\\mathbf i}$",
+       "$\\hat{\\mathbf j}$"
+      ],
+      [
+       "$\\hat{\\mathbf j}\\times\\hat{\\mathbf i}$",
+       "$-\\hat{\\mathbf k}$"
+      ],
+      [
+       "$\\hat{\\mathbf k}\\times\\hat{\\mathbf j}$",
+       "$-\\hat{\\mathbf i}$"
+      ],
+      [
+       "$\\hat{\\mathbf i}\\times\\hat{\\mathbf k}$",
+       "$-\\hat{\\mathbf j}$"
+      ]
+     ],
+     "title": "The unit-vector cross products",
+     "caption": "For example, $|\\hat{\\mathbf i}\\times\\hat{\\mathbf j}|=1\\times1\\times\\sin90^\\circ=1$; the right-hand rule points it along $+\\hat{\\mathbf k}$. Reading $\\hat{\\mathbf i}\\to\\hat{\\mathbf j}\\to\\hat{\\mathbf k}\\to\\hat{\\mathbf i}$ forward gives positive results; reading backwards gives negative results.",
+     "quick": "Same unit vectors give zero; forward cyclic order gives positive, reverse gives negative.",
+     "concepts": [
+      "cross-unit-rules"
+     ]
+    },
+    {
+     "id": "cross-components-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Cross product in components",
+     "latex": "\\mathbf a\\times\\mathbf b=(a_yb_z-a_zb_y)\\hat{\\mathbf i}+(a_zb_x-a_xb_z)\\hat{\\mathbf j}+(a_xb_y-a_yb_x)\\hat{\\mathbf k}=\\begin{vmatrix}\\hat{\\mathbf i}&\\hat{\\mathbf j}&\\hat{\\mathbf k}\\\\a_x&a_y&a_z\\\\b_x&b_y&b_z\\end{vmatrix}",
+     "where": [
+      [
+       "\\mathbf a=a_x\\hat{\\mathbf i}+a_y\\hat{\\mathbf j}+a_z\\hat{\\mathbf k}",
+       "first vector; each subscript is its signed component along that axis"
+      ],
+      [
+       "\\mathbf b=b_x\\hat{\\mathbf i}+b_y\\hat{\\mathbf j}+b_z\\hat{\\mathbf k}",
+       "second vector; each subscript is its signed component along that axis"
+      ],
+      [
+       "\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}",
+       "unit vectors along the positive $x$, $y$, and $z$ axes"
+      ]
+     ],
+     "note": "The determinant is a compact three-row arrangement of the same calculation. Expand it as $\\hat{\\mathbf i}(a_yb_z-a_zb_y)-\\hat{\\mathbf j}(a_xb_z-a_zb_x)+\\hat{\\mathbf k}(a_xb_y-a_yb_x)$: the middle term has a minus sign.",
+     "quick": "Distribute components and use cyclic unit-vector signs.",
+     "concepts": [
+      "cross-components"
+     ]
+    },
+    {
+     "id": "cross-components-derivation",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why the component formula works",
+     "given": "$\\mathbf a=a_x\\hat{\\mathbf i}+a_y\\hat{\\mathbf j}+a_z\\hat{\\mathbf k},\\quad\\mathbf b=b_x\\hat{\\mathbf i}+b_y\\hat{\\mathbf j}+b_z\\hat{\\mathbf k}$",
+     "steps": [
+      {
+       "latex": "(a_x\\hat{\\mathbf i}+a_y\\hat{\\mathbf j}+a_z\\hat{\\mathbf k})\\times(b_x\\hat{\\mathbf i}+b_y\\hat{\\mathbf j}+b_z\\hat{\\mathbf k})",
+       "why": "Substitute the component forms of the first and second vectors."
+      },
+      {
+       "latex": "a_xb_y\\hat{\\mathbf k}-a_xb_z\\hat{\\mathbf j}-a_yb_x\\hat{\\mathbf k}+a_yb_z\\hat{\\mathbf i}+a_zb_x\\hat{\\mathbf j}-a_zb_y\\hat{\\mathbf i}",
+       "why": "Distribute the product, use the unit-vector table, and drop the three same-axis zero products."
+      },
+      {
+       "latex": "(a_yb_z-a_zb_y)\\hat{\\mathbf i}+(a_zb_x-a_xb_z)\\hat{\\mathbf j}+(a_xb_y-a_yb_x)\\hat{\\mathbf k}",
+       "why": "Collect the coefficients of each direction."
+      }
+     ],
+     "result": "\\mathbf a\\times\\mathbf b=(a_yb_z-a_zb_y)\\hat{\\mathbf i}+(a_zb_x-a_xb_z)\\hat{\\mathbf j}+(a_xb_y-a_yb_x)\\hat{\\mathbf k}",
+     "quick": "Distribute components and use cyclic unit-vector signs.",
+     "concepts": [
+      "cross-components"
+     ]
+    },
+    {
+     "id": "cross-solve-tip",
+     "type": "tip",
+     "level": "core",
+     "text": "**Which rule?** For an angle, use $ab\\sin\\theta$ and the right-hand rule. For components, put the first vector in the second determinant row and the second vector in the third; expand with the middle minus sign. Check that the result is perpendicular to both inputs, and check units if given. For the door, $\\mathbf r=2\\hat{\\mathbf i}\\ \\mathrm m$ and $\\mathbf F=3\\hat{\\mathbf j}\\ \\mathrm N$: $\\mathbf r\\times\\mathbf F=2\\times3(\\hat{\\mathbf i}\\times\\hat{\\mathbf j})=6\\hat{\\mathbf k}\\ \\mathrm{N\\,m}$, out of the page. Reversing them gives $\\mathbf F\\times\\mathbf r=3\\times2(\\hat{\\mathbf j}\\times\\hat{\\mathbf i})=-6\\hat{\\mathbf k}\\ \\mathrm{N\\,m}$. Check: $(6\\hat{\\mathbf k})\\cdot(2\\hat{\\mathbf i})=0$ and $(6\\hat{\\mathbf k})\\cdot(3\\hat{\\mathbf j})=0$."
+    },
+    {
+     "id": "cross-middle-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "A common sign error is to write the middle determinant term as $+(a_xb_z-a_zb_x)\\hat{\\mathbf j}$. The middle determinant term carries a minus sign: $-(a_xb_z-a_zb_x)\\hat{\\mathbf j}=(a_zb_x-a_xb_z)\\hat{\\mathbf j}$.",
+     "quick": "The determinant's middle term carries a minus sign.",
+     "concepts": [
+      "cross-components"
+     ]
+    },
+    {
+     "id": "cross-example-64",
      "type": "example",
      "level": "core",
-     "problem": "Find the scalar and vector products of $\\mathbf a=3\\hat{\\mathbf i}-4\\hat{\\mathbf j}+5\\hat{\\mathbf k}$ and $\\mathbf b=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}-3\\hat{\\mathbf k}$.",
+     "problem": "(Example 6.4) Find the scalar and vector products of $\\mathbf a=3\\hat{\\mathbf i}-4\\hat{\\mathbf j}+5\\hat{\\mathbf k}$ and $\\mathbf b=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}+3\\hat{\\mathbf k}$.",
      "steps": [
-      "$3\\times2=6\\times10^{0}$",
-      "The first signed term is $-6$.",
-      "$4\\times1=4\\times10^{0}$",
-      "The second signed term is $-4$.",
-      "$5\\times3=1.5\\times10^{1}$",
-      "$6+4=10$",
-      "$15+10=25$",
-      "All three signed terms are negative, so $\\mathbf a\\cdot\\mathbf b=-25$.",
-      "$\\mathbf a\\times\\mathbf b=7\\hat{\\mathbf i}-\\hat{\\mathbf j}-5\\hat{\\mathbf k}$.",
-      "$\\mathbf b\\times\\mathbf a=-7\\hat{\\mathbf i}+\\hat{\\mathbf j}+5\\hat{\\mathbf k}$."
+      "**Which rule?** Use the sum of products of matching components for the scalar product and the determinant for the vector product.",
+      "Scalar product: $\\mathbf a\\cdot\\mathbf b=3(-2)+(-4)(1)+5(3)=-6-4+15=5$.",
+      "For $\\mathbf a\\times\\mathbf b$, put rows $(\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k})$, $(3,-4,5)$, and $(-2,1,3)$ in the determinant.",
+      "$\\hat{\\mathbf i}$ coefficient: $(-4)(3)-5(1)=-12-5=-17$.",
+      "$\\hat{\\mathbf j}$ coefficient: $-[3(3)-5(-2)]=-[9+10]=-19$.",
+      "$\\hat{\\mathbf k}$ coefficient: $3(1)-(-4)(-2)=3-8=-5$.",
+      "Thus $\\mathbf a\\times\\mathbf b=-17\\hat{\\mathbf i}-19\\hat{\\mathbf j}-5\\hat{\\mathbf k}$ and $\\mathbf b\\times\\mathbf a=17\\hat{\\mathbf i}+19\\hat{\\mathbf j}+5\\hat{\\mathbf k}$.",
+      "Check: $\\mathbf a\\cdot(\\mathbf a\\times\\mathbf b)=3(-17)+(-4)(-19)+5(-5)=-51+76-25=0$. Also $\\mathbf b\\cdot(\\mathbf a\\times\\mathbf b)=(-2)(-17)+1(-19)+3(-5)=34-19-15=0$. The result is perpendicular to both inputs.",
+      "If the last component is $-3$ instead, let $\\mathbf b'=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}-3\\hat{\\mathbf k}$. Then $\\mathbf a\\cdot\\mathbf b'=3(-2)+(-4)(1)+5(-3)=-6-4-15=-25$.",
+      "For this changed input, $\\mathbf a\\times\\mathbf b'=[(-4)(-3)-5(1)]\\hat{\\mathbf i}-[3(-3)-5(-2)]\\hat{\\mathbf j}+[3(1)-(-4)(-2)]\\hat{\\mathbf k}=7\\hat{\\mathbf i}-\\hat{\\mathbf j}-5\\hat{\\mathbf k}$, and $\\mathbf b'\\times\\mathbf a=-7\\hat{\\mathbf i}+\\hat{\\mathbf j}+5\\hat{\\mathbf k}$.",
+      "Check the changed input: $\\mathbf a\\cdot(\\mathbf a\\times\\mathbf b')=21+4-25=0$ and $\\mathbf b'\\cdot(\\mathbf a\\times\\mathbf b')=-14-1+15=0$."
      ],
-     "solution": {
-      "schema": "qx-solution",
-      "schema_version": "3.2",
-      "question_id": "PHYS_Q004",
-      "source": {
-       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
-       "note_block": "example-64"
-      },
-      "meta": {
-       "title": "The scalar and vector products.",
-       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
-       "subject": "Physics",
-       "chapter": "Systems Of Particles And Rotational Motion",
-       "class": 11
-      },
-      "question": {
-       "type": "open",
-       "stem": [
-        "Find the scalar and vector products of $\\mathbf a=3\\hat{\\mathbf i}-4\\hat{\\mathbf j}+5\\hat{\\mathbf k}$ and $\\mathbf b=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}-3\\hat{\\mathbf k}$."
-       ],
-       "answer": null
-      },
-      "ask": "The scalar and vector products.",
-      "steps": [
-       {
-        "title": "First scalar term",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$3\\times2=6\\times10^{0}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "3",
-            "b": "2"
-           },
-           "in": "3",
-           "out": "$6\\times10^{0}$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "The first signed term is $-6$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Second scalar term",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$4\\times1=4\\times10^{0}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "4",
-            "b": "1"
-           },
-           "in": "4",
-           "out": "$4\\times10^{0}$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "The second signed term is $-4$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Third scalar term",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$5\\times3=1.5\\times10^{1}$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "sci_notation",
-           "params": {
-            "op": "mul",
-            "a": "5",
-            "b": "3"
-           },
-           "in": "5",
-           "out": "$1.5\\times10^{1}$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Scalar product",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$6+4=10$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "decimal_column",
-           "params": {
-            "a": "6",
-            "b": "4",
-            "op": "add"
-           },
-           "in": "6",
-           "out": "$10$"
-          }
-         }
-        ]
-       },
-       {
-        "title": "Finish scalar product",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$15+10=25$"
-           ]
-          }
-         },
-         {
-          "tool": "maths",
-          "data": {
-           "tool": "decimal_column",
-           "params": {
-            "a": "15",
-            "b": "10",
-            "op": "add"
-           },
-           "in": "15",
-           "out": "$25$"
-          }
-         },
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "All three signed terms are negative, so $\\mathbf a\\cdot\\mathbf b=-25$."
-           ]
-          }
-         }
-        ]
-       },
-       {
-        "title": "Vector product",
-        "blocks": [
-         {
-          "tool": "text",
-          "data": {
-           "lines": [
-            "$\\mathbf a\\times\\mathbf b=7\\hat{\\mathbf i}-\\hat{\\mathbf j}-5\\hat{\\mathbf k}$.",
-            "$\\mathbf b\\times\\mathbf a=-7\\hat{\\mathbf i}+\\hat{\\mathbf j}+5\\hat{\\mathbf k}$."
-           ]
-          }
-         }
-        ]
+     "concepts": [
+      "cross-example",
+      "cross-components",
+      "cross-order"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Spot the middle sign",
+       "data": {
+        "title": "One line is wrong",
+        "problem": "$\\mathbf a=3\\hat{\\mathbf i}-4\\hat{\\mathbf j}+5\\hat{\\mathbf k}$, $\\mathbf b=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}+3\\hat{\\mathbf k}$. Find $\\mathbf a\\times\\mathbf b$.",
+        "lines": [
+         "$\\hat{\\mathbf i}$ coefficient $=(-4)(3)-5(1)=-17$",
+         "$\\hat{\\mathbf j}$ coefficient $=3(3)-5(-2)=+19$",
+         "$\\hat{\\mathbf k}$ coefficient $=3(1)-(-4)(-2)=-5$",
+         "$\\mathbf a\\times\\mathbf b=-17\\hat{\\mathbf i}+19\\hat{\\mathbf j}-5\\hat{\\mathbf k}$"
+        ],
+        "wrong": 1,
+        "why": "The middle determinant term has a minus sign outside the bracket.",
+        "fix": "$-[9+10]=-19$, so $\\mathbf a\\times\\mathbf b=-17\\hat{\\mathbf i}-19\\hat{\\mathbf j}-5\\hat{\\mathbf k}$."
        }
-      ],
-      "answer": {
-       "model": [
-        "$\\mathbf a\\cdot\\mathbf b=-25$ and $\\mathbf a\\times\\mathbf b=7\\hat{\\mathbf i}-\\hat{\\mathbf j}-5\\hat{\\mathbf k}$."
-       ]
-      },
-      "computed": {
-       "built_by": "solspec-3.2",
-       "source_hash": "1474bb97f070ee616654b530776b5b9b",
-       "quantities": {},
-       "tools": [
-        "maths",
-        "text"
-       ]
       }
-     }
+     ]
     },
     {
      "id": "cross-check",
@@ -359,47 +623,54 @@
      "questions": [
       {
        "id": "cross-check-q1",
-       "q": "What happens when the order of a vector product is reversed?",
+       "q": "A vector of magnitude $2$ points right and one of magnitude $3$ points up in the page. What is the first crossed with the second?",
        "options": [
-        "Its direction reverses",
-        "Its magnitude reverses sign but direction is unchanged",
-        "It becomes a scalar",
-        "It is always zero"
+        "$6$ out of the page",
+        "$6$ into the page",
+        "$5$ out of the page",
+        "$6$ to the right"
        ],
        "answer": 0,
-       "why": "The product is anti-commutative."
+       "why": "$2\\times3\\times\\sin90^\\circ=6$, and curling the right hand from right to up points out of the page. B reverses the order; C adds the magnitudes; D puts the result in the input plane."
       },
       {
        "id": "cross-check-q2",
-       "q": "What is $\\hat{\\mathbf j}\\times\\hat{\\mathbf i}$?",
+       "q": "If $\\mathbf u=\\hat{\\mathbf i}+\\hat{\\mathbf j}$ and $\\mathbf v=\\hat{\\mathbf j}$, what is $\\mathbf v\\times\\mathbf u$?",
        "options": [
-        "Zero",
         "$\\hat{\\mathbf k}$",
-        "$\\hat{\\mathbf i}$",
+        "$\\hat{\\mathbf j}$",
+        "$\\mathbf 0$",
         "$-\\hat{\\mathbf k}$"
        ],
        "answer": 3,
-       "why": "Reversing the cyclic product reverses its direction."
+       "why": "$\\hat{\\mathbf j}\\times(\\hat{\\mathbf i}+\\hat{\\mathbf j})=-\\hat{\\mathbf k}+\\mathbf 0=-\\hat{\\mathbf k}$. A reverses the order; B mistakes the answer for an input; C incorrectly cancels the perpendicular terms."
       }
      ],
      "explain": {
-      "prompt": "Explain how to find the direction of a cross product.",
+      "prompt": "How do you find both the size and direction of a cross product, and what changes if you swap its inputs?",
       "key_points": [
-       "Use the plane of the two vectors.",
-       "Curl the right-hand fingers from the first to the second through the smaller angle.",
-       "The extended thumb points along the vector product."
+       "Use $ab\\sin\\theta$ with the angle between the vectors.",
+       "The result is perpendicular to their plane.",
+       "Curl the right-hand fingers from the first vector to the second through the smaller angle; the thumb points along the result.",
+       "Swapping inputs keeps the size and reverses the direction.",
+       "Parallel vectors give zero, with no direction."
       ]
-     }
+     },
+     "concepts": [
+      "cross-size",
+      "cross-direction",
+      "cross-order"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$|\\mathbf a\\times\\mathbf b|=ab\\sin\\theta$.",
-  "The right-hand rule fixes its perpendicular direction.",
-  "$\\mathbf a\\times\\mathbf b=-\\mathbf b\\times\\mathbf a$.",
-  "$\\mathbf a\\times\\mathbf a=0$.",
-  "Cyclic unit-vector products are positive.",
-  "The cross product distributes over vector addition."
+  "$\\mathbf c=\\mathbf a\\times\\mathbf b$ is perpendicular to the input plane; its direction follows the right-hand rule.",
+  "$|\\mathbf a\\times\\mathbf b|=ab\\sin\\theta$: zero for parallel vectors and largest at $90^\\circ$ for fixed magnitudes.",
+  "$\\mathbf a\\times\\mathbf b=-\\mathbf b\\times\\mathbf a$; scalar products commute, vector products do not.",
+  "$\\mathbf a\\times\\mathbf a=\\mathbf 0$; forward cyclic unit-vector products are positive, reversed products negative.",
+  "Distribute over components to get $(a_yb_z-a_zb_y)\\hat{\\mathbf i}+(a_zb_x-a_xb_z)\\hat{\\mathbf j}+(a_xb_y-a_yb_x)\\hat{\\mathbf k}$.",
+  "For $\\mathbf a=3\\hat{\\mathbf i}-4\\hat{\\mathbf j}+5\\hat{\\mathbf k}$ and $\\mathbf b=-2\\hat{\\mathbf i}+\\hat{\\mathbf j}+3\\hat{\\mathbf k}$: $\\mathbf a\\cdot\\mathbf b=5$, $\\mathbf a\\times\\mathbf b=-17\\hat{\\mathbf i}-19\\hat{\\mathbf j}-5\\hat{\\mathbf k}$."
  ]
 }

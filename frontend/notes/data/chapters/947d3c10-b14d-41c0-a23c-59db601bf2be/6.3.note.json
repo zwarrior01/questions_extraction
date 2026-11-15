@@ -20,30 +20,40 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
-  "velocity-and-acceleration-of-centre-of-m-velocity": {
-   "label": "Centre-of-mass velocity",
-   "block": "cm-differentiate",
-   "tip": "Differentiate the position relation with constant masses."
+  "velocity-and-acceleration-of-centre-of-m-position": {
+   "label": "Centre-of-mass position",
+   "block": "cm-f1",
+   "tip": "Use $M\\mathbf R=\\sum_i m_i\\mathbf r_i$ from one origin."
   },
-  "velocity-and-acceleration-of-centre-of-m-acceleration": {
-   "label": "Centre-of-mass acceleration",
-   "block": "cm-differentiate",
-   "tip": "Differentiate the velocity relation once more."
+  "velocity-and-acceleration-of-centre-of-m-weighted-motion": {
+   "label": "Mass-weighted motion",
+   "block": "cm-f2",
+   "tip": "Multiply each signed vector component by its mass, add, then divide by total mass."
   },
-  "newton-s-second-law-for-system-of-partic-law": {
-   "label": "Centre-of-mass equation",
-   "block": "cm-law",
-   "tip": "The net external force equals total mass times centre-of-mass acceleration."
+  "velocity-and-acceleration-of-centre-of-m-derivatives": {
+   "label": "Centre-of-mass velocity and acceleration",
+   "block": "cm-der",
+   "tip": "Differentiate the position relation twice, keeping constant masses outside."
   },
-  "newton-s-second-law-for-system-of-partic-internal": {
-   "label": "Internal force cancellation",
-   "block": "cm-internal",
-   "tip": "Internal forces cancel in equal and opposite pairs."
+  "newton-s-second-law-for-system-of-partic-force-law": {
+   "label": "External-force law for the centre of mass",
+   "block": "ns-f1",
+   "tip": "$M\\mathbf A$ equals the net external force on the system."
+  },
+  "newton-s-second-law-for-system-of-partic-internal-forces": {
+   "label": "Internal and external forces",
+   "block": "ns-der",
+   "tip": "Internal pairs cancel in the system sum; external forces remain."
+  },
+  "newton-s-second-law-for-system-of-partic-scope": {
+   "label": "Centre-of-mass motion and scope",
+   "block": "ns-d2",
+   "tip": "For CM motion, treat total mass and external forces as acting at the centre; the law also covers systems with internal motion and rotation."
   }
  },
  "intro": [],
@@ -54,83 +64,442 @@
    "name": "Velocity and Acceleration of Centre of Mass",
    "blocks": [
     {
-     "id": "cm-position",
+     "id": "cm-p1",
      "type": "para",
      "level": "core",
-     "text": "For $n$ particles of constant masses $m_i$, total mass $M$, positions $\\mathbf r_i$ and centre-of-mass position $\\mathbf R$, $M\\mathbf R=\\sum_i m_i\\mathbf r_i$. The particle velocities are $\\mathbf v_i=d\\mathbf r_i/dt$ and the centre-of-mass velocity is $\\mathbf V=d\\mathbf R/dt$."
+     "text": "A $5\\ \\mathrm{kg}$ shell flies to the right, then splits into two equal $2.5\\ \\mathrm{kg}$ pieces. The shell leaves level ground at $20\\ \\mathrm{m/s}$, at $55^\\circ$ above the horizontal; take $g=9.8\\ \\mathrm{m/s^2}$ and ignore air resistance. It bursts at $0.55$ of its unbroken flight time, giving the two equal pieces horizontal velocity changes of $+6$ and $-6\\ \\mathrm{m/s}$. Take right and up as positive. **Predict first:** is the centre of mass at the faster piece, or halfway between them? Does it move at that piece's speed?",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-position",
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ]
     },
     {
-     "id": "cm-differentiate",
+     "id": "cm-p2",
+     "type": "para",
+     "level": "core",
+     "text": "At the burst, {{cm-snapshots-a.masses|the two equal masses}} are still at the same position and {{cm-snapshots-a.cm|their centre of mass}} is there too. A short time later {{cm-snapshots-b.masses|their positions differ}}, while {{cm-snapshots-b.cm|the centre of mass}} stays between them. A particle is a body treated as a point with mass. The centre of mass is the position found by multiplying each particle's position by its mass, adding those results, and dividing by the total mass. A mass-weighted average uses that same multiply, add, and divide process for any quantity. A component is a signed part along one chosen axis.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-position"
+     ]
+    },
+    {
+     "id": "cm-ct1",
+     "type": "contrast",
+     "level": "core",
+     "title": "The centre stays between the fragments",
+     "figure": {
+      "tool": "panels",
+      "fig_id": "cm-snapshots",
+      "params": {
+       "columns": 1,
+       "letters": false,
+       "panels": [
+        {
+         "tool": "centre_of_mass",
+         "params": {
+          "masses": [
+           {
+            "at": 21.0951,
+            "m": 2.5,
+            "label": "1"
+           },
+           {
+            "at": 21.0951,
+            "m": 2.5,
+            "label": "2"
+           }
+          ],
+          "line": true,
+          "cm_label": "C"
+         },
+         "caption": "Just at the burst"
+        },
+        {
+         "tool": "centre_of_mass",
+         "params": {
+          "masses": [
+           {
+            "at": 22.8423,
+            "m": 2.5,
+            "label": "1"
+           },
+           {
+            "at": 21.6423,
+            "m": 2.5,
+            "label": "2"
+           }
+          ],
+          "line": true,
+          "cm_label": "C"
+         },
+         "caption": "0.1 s later"
+        }
+       ]
+      }
+     },
+     "sides": [
+      {
+       "title": "At the burst",
+       "tone": "blue",
+       "facts": [
+        [
+         "two masses",
+         "$m_1=m_2=2.5\\ \\mathrm{kg}$"
+        ],
+        [
+         "positions",
+         "$x_1=x_2=21.0951\\ \\mathrm m$"
+        ],
+        [
+         "centre of mass",
+         "$X=21.0951\\ \\mathrm m$"
+        ]
+       ]
+      },
+      {
+       "title": "0.1 s later",
+       "tone": "green",
+       "facts": [
+        [
+         "fragment positions",
+         "$x_1=22.8423\\ \\mathrm m$, $x_2=21.6423\\ \\mathrm m$"
+        ],
+        [
+         "centre of mass",
+         "$X=22.2423\\ \\mathrm m$"
+        ]
+       ]
+      }
+     ],
+     "verdict": "The centre lies between the pieces. Its horizontal displacement is $1.14715\\ \\mathrm m$ in $0.1\\ \\mathrm s$, so its horizontal velocity is $11.4715\\ \\mathrm{m/s}$. The snapshots are a horizontal projection: both pieces have the same changing vertical motion under gravity.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-position",
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ]
+    },
+    {
+     "id": "cm-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Velocity of the centre of mass",
+     "text": "$\\mathbf V=\\mathrm d\\mathbf R/\\mathrm dt$ is the velocity of the centre of mass.",
+     "latex": "\\mathbf V=\\frac{\\mathrm d\\mathbf R}{\\mathrm dt}",
+     "quick": "Centre-of-mass velocity is $\\mathrm d\\mathbf R/\\mathrm dt$.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-derivatives"
+     ]
+    },
+    {
+     "id": "cm-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Acceleration of the centre of mass",
+     "text": "$\\mathbf A=\\mathrm d\\mathbf V/\\mathrm dt$ is the acceleration of the centre of mass of the system of particles.",
+     "latex": "\\mathbf A=\\frac{\\mathrm d\\mathbf V}{\\mathrm dt}",
+     "quick": "Centre-of-mass acceleration is $\\mathrm d\\mathbf V/\\mathrm dt$.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-derivatives"
+     ]
+    },
+    {
+     "id": "cm-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Velocity tells how fast position changes at an instant; acceleration tells how fast velocity changes at an instant. Differentiate means find the rate of change at that instant. The particles need not share one velocity or acceleration: the centre follows their mass-weighted motion.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-derivatives",
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ]
+    },
+    {
+     "id": "cm-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Position of the centre of mass",
+     "latex": "M\\mathbf R=\\sum_{i=1}^{n}m_i\\mathbf r_i=m_1\\mathbf r_1+m_2\\mathbf r_2+\\cdots+m_n\\mathbf r_n",
+     "where": [
+      [
+       "n",
+       "number of particles"
+      ],
+      [
+       "i",
+       "label for one particle"
+      ],
+      [
+       "m_i",
+       "constant mass of particle $i$"
+      ],
+      [
+       "\\mathbf r_i",
+       "position of particle $i$ from a chosen origin"
+      ],
+      [
+       "\\mathbf R",
+       "centre-of-mass position from that origin"
+      ],
+      [
+       "M=\\sum_i m_i",
+       "total mass of the system"
+      ]
+     ],
+     "note": "Mass is in $\\mathrm{kg}$; position is in $\\mathrm m$. Each side has units $\\mathrm{kg\\,m}$ and dimensions $[ML]$.",
+     "quick": "$M\\mathbf R=\\sum_{i=1}^{n}m_i\\mathbf r_i=m_1\\mathbf r_1+\\cdots+m_n\\mathbf r_n$ (6.7)",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-position",
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ]
+    },
+    {
+     "id": "cm-p4",
+     "type": "para",
+     "level": "core",
+     "text": "Each position is multiplied by its mass before the positions are added. This gives a heavier particle more influence on the centre. At the burst, both $2.5\\ \\mathrm{kg}$ pieces coincide at $\\mathbf R=(21.0951,13.5571)\\ \\mathrm m$, so $5\\mathbf R=(105.4757,67.7857)\\ \\mathrm{kg\\,m}$ approximately, using the unrounded position. Equal masses at the same point put the centre there too.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-position"
+     ]
+    },
+    {
+     "id": "cm-der",
      "type": "derivation",
      "level": "core",
-     "title": "Velocity and acceleration",
-     "given": "The particle masses are constant in time.",
+     "title": "From centre-of-mass position to velocity and acceleration",
+     "given": "Particle masses are constant; use one fixed origin.",
      "steps": [
       {
        "latex": "M\\mathbf R=\\sum_i m_i\\mathbf r_i",
-       "why": "Start with the centre-of-mass position."
+       "why": "Definition of the centre of mass."
       },
       {
-       "latex": "M\\mathbf V=\\sum_i m_i\\mathbf v_i",
-       "why": "Differentiate once, holding the masses constant."
+       "latex": "M\\frac{\\mathrm d\\mathbf R}{\\mathrm dt}=\\sum_i m_i\\frac{\\mathrm d\\mathbf r_i}{\\mathrm dt}",
+       "why": "Differentiate; constant masses and total mass stay outside the derivative."
       },
       {
-       "latex": "M\\mathbf A=\\sum_i m_i\\mathbf a_i",
-       "why": "Differentiate again, where $\\mathbf A=d\\mathbf V/dt$ and $\\mathbf a_i=d\\mathbf v_i/dt$."
+       "latex": "M\\mathbf V=\\sum_i m_i\\mathbf v_i=m_1\\mathbf v_1+\\cdots+m_n\\mathbf v_n",
+       "why": "Use $\\mathbf v_i=\\mathrm d\\mathbf r_i/\\mathrm dt$ and $\\mathbf V=\\mathrm d\\mathbf R/\\mathrm dt$; this is (6.8)."
+      },
+      {
+       "latex": "M\\frac{\\mathrm d\\mathbf V}{\\mathrm dt}=\\sum_i m_i\\frac{\\mathrm d\\mathbf v_i}{\\mathrm dt}",
+       "why": "Differentiate again with constant masses."
+      },
+      {
+       "latex": "M\\mathbf A=\\sum_i m_i\\mathbf a_i=m_1\\mathbf a_1+\\cdots+m_n\\mathbf a_n",
+       "why": "Use $\\mathbf a_i=\\mathrm d\\mathbf v_i/\\mathrm dt$ and $\\mathbf A=\\mathrm d\\mathbf V/\\mathrm dt$; this is (6.9)."
       }
      ],
      "result": "M\\mathbf A=\\sum_i m_i\\mathbf a_i",
-     "quick": "Centre-of-mass velocity and acceleration are mass-weighted averages."
+     "quick": "For constant masses, differentiate the position relation twice.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-derivatives"
+     ]
     },
     {
-     "id": "cm-quantities",
+     "id": "cm-f2",
+     "type": "formula",
+     "level": "core",
+     "name": "Mass-weighted velocity and acceleration",
+     "latex": "\\mathbf V=\\frac{\\sum_i m_i\\mathbf v_i}{M},\\qquad \\mathbf A=\\frac{\\sum_i m_i\\mathbf a_i}{M}",
+     "where": [
+      [
+       "m_i",
+       "mass of particle $i$"
+      ],
+      [
+       "M=\\sum_i m_i",
+       "total mass"
+      ],
+      [
+       "\\mathbf v_i",
+       "velocity of particle $i$"
+      ],
+      [
+       "\\mathbf a_i",
+       "acceleration of particle $i$"
+      ],
+      [
+       "\\mathbf V",
+       "centre-of-mass velocity"
+      ],
+      [
+       "\\mathbf A",
+       "centre-of-mass acceleration"
+      ],
+      [
+       "t",
+       "time"
+      ]
+     ],
+     "note": "Velocity is in $\\mathrm{m/s}$, dimensions $[LT^{-1}]$; acceleration is in $\\mathrm{m/s^2}$, dimensions $[LT^{-2}]$. Add vector components with their signs.",
+     "quick": "$\\mathbf V=\\sum_i m_i\\mathbf v_i/M$, $\\mathbf A=\\sum_i m_i\\mathbf a_i/M$",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion",
+      "velocity-and-acceleration-of-centre-of-m-derivatives"
+     ]
+    },
+    {
+     "id": "cm-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Two weighted averages immediately after the burst",
+     "cards": [
+      {
+       "title": "Horizontal velocity",
+       "tone": "blue",
+       "latex": [
+        "V_x=\\frac{m_1v_{1x}+m_2v_{2x}}{M}",
+        "=\\frac{2.5(17.4715)+2.5(5.4715)}{5}",
+        "=\\frac{43.67875+13.67875}{5}"
+       ],
+       "result": "$11.4715\\ \\mathrm{m/s}$"
+      },
+      {
+       "title": "Vertical acceleration",
+       "tone": "red",
+       "latex": [
+        "A_y=\\frac{m_1a_{1y}+m_2a_{2y}}{M}",
+        "=\\frac{2.5(-9.8)+2.5(-9.8)}{5}",
+        "=\\frac{-24.5-24.5}{5}"
+       ],
+       "result": "$-9.8\\ \\mathrm{m/s^2}$"
+      }
+     ],
+     "caption": "Each fragment has mass $2.5\\ \\mathrm{kg}$. Also $V_y=-1.63830\\ \\mathrm{m/s}$ and $A_x=0$; these cards calculate components of the full motion.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ]
+    },
+    {
+     "id": "cm-l1",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "$\\mathbf V$ is the velocity of the centre of mass, not necessarily the velocity of each particle.",
-      "$\\mathbf A$ is its acceleration; $\\mathbf a_i$ is the acceleration of particle $i$.",
-      "Constant particle masses are assumed when differentiating."
+      "The heavier particle gets more weight in a mass-weighted average.",
+      "Add signed components, not speeds.",
+      "Centre-of-mass velocity need not equal either particle's velocity.",
+      "Particle masses are constant in these differentiations."
+     ],
+     "title": "Read the averages",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
      ]
     },
     {
-     "id": "cm-velocity-check",
+     "id": "cm-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "Wrong: add $17.4715$ and $5.4715$ and call $22.9430\\ \\mathrm{m/s}$ the centre-of-mass velocity. Divide the mass-weighted sum by total mass; here the equal-mass average is $11.4715\\ \\mathrm{m/s}$.",
+     "quick": "Divide the mass-weighted sum by total mass.",
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ]
+    },
+    {
+     "id": "cm-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "At the burst, find the centre-of-mass velocity of the two fragments.",
+     "steps": [
+      "**Which rule?** Use $\\mathbf V=\\sum_i m_i\\mathbf v_i/M$ for the signed velocity components.",
+      "Total mass: $M=2.5+2.5=5\\ \\mathrm{kg}$.",
+      "Horizontal: $V_x=[2.5(17.4715)+2.5(5.4715)]/5=11.4715\\ \\mathrm{m/s}$.",
+      "Vertical: $V_y=[2.5(-1.63830)+2.5(-1.63830)]/5=-1.63830\\ \\mathrm{m/s}$.",
+      "**Check:** $V_x$ is halfway between the two equal-mass horizontal velocities, and both vertical components agree."
+     ],
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-weighted-motion"
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: reverse the horizontal kick",
+       "data": {
+        "title": "Swap the two equal-mass fragments",
+        "problem": "At the same burst, particle 1 has $v_{1x}=5.4715\\ \\mathrm{m/s}$ and particle 2 has $v_{2x}=17.4715\\ \\mathrm{m/s}$. Both have mass $2.5\\ \\mathrm{kg}$. Find $V_x$.",
+        "steps": [
+         {
+          "show": "$M=2.5+2.5=5\\ \\mathrm{kg}$",
+          "say": "Add the two fragment masses."
+         },
+         {
+          "show": "$V_x=\\dfrac{m_1v_{1x}+m_2v_{2x}}{M}$",
+          "say": "Use the mass-weighted average.",
+          "ask": {
+           "prompt": "What expression gives $V_x$?",
+           "choices": [
+            "$\\dfrac{2.5(5.4715)+2.5(17.4715)}{5}$",
+            "$5.4715+17.4715$",
+            "$17.4715-5.4715$",
+            "$\\dfrac{5.4715+17.4715}{5}$"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "This adds without dividing by total mass.",
+            "This subtracts the velocities.",
+            "This leaves out the mass factors and divides an unweighted sum by mass."
+           ]
+          }
+         },
+         {
+          "show": "$V_x=\\dfrac{13.67875+43.67875}{5}=\\dfrac{57.3575}{5}=11.4715\\ \\mathrm{m/s}$",
+          "say": "Swapping equal-mass labels changes no weighted sum."
+         }
+        ],
+        "result": "$V_x=11.4715\\ \\mathrm{m/s}$"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cm-tip",
+     "type": "tip",
+     "level": "core",
+     "text": "Choose a common origin and positive directions. List each mass and signed velocity or acceleration component. Multiply by mass, add, divide by total mass, then check units and direction."
+    },
+    {
+     "id": "cm-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "cm-velocity-check-q1",
-       "q": "Which assumption permits the masses to be taken outside the time derivatives?",
+       "id": "cm-chk-q1",
+       "q": "Two equal-mass fragments have horizontal velocities $17.4715$ and $5.4715\\ \\mathrm{m/s}$. What is $V_x$?",
        "options": [
-        "The masses are constant",
-        "All particles have the same velocity",
-        "All forces are zero",
-        "The system is rigid"
+        "$11.4715\\ \\mathrm{m/s}$",
+        "$22.9430\\ \\mathrm{m/s}$",
+        "$6.0000\\ \\mathrm{m/s}$",
+        "$5.4715\\ \\mathrm{m/s}$"
        ],
        "answer": 0,
-       "why": "The derivation treats each mass as constant in time."
+       "why": "A is the equal-mass mean; B adds without averaging; C is half the difference; D follows only the slower piece."
       },
       {
-       "id": "cm-velocity-check-q2",
-       "q": "What is $M\\mathbf V$?",
+       "id": "cm-chk-q2",
+       "q": "What permits $m_i$ to stay outside the time derivative?",
        "options": [
-        "$\\sum_i\\mathbf r_i$",
-        "$\\sum_i\\mathbf v_i$",
-        "$\\sum_i m_i\\mathbf a_i$",
-        "$\\sum_i m_i\\mathbf v_i$"
+        "All particles have equal velocities.",
+        "The body must be rigid.",
+        "No forces act.",
+        "Each particle's mass is constant."
        ],
        "answer": 3,
-       "why": "It is the mass-weighted sum of particle velocities."
+       "why": "A is not required; B is unnecessary because internal motion is allowed; C is not required; D makes $\\mathrm dm_i/\\mathrm dt=0$."
       }
      ],
      "explain": {
-      "prompt": "How are the velocity and acceleration relations obtained?",
+      "prompt": "Starting with the centre-of-mass position, how do you obtain its velocity and acceleration?",
       "key_points": [
-       "Start with the mass-weighted position relation.",
-       "Treat particle masses as constants.",
-       "Differentiate once for velocity and again for acceleration."
+       "Start with $M\\mathbf R=\\sum_i m_i\\mathbf r_i$.",
+       "Particle masses are constant.",
+       "Differentiate once to get $M\\mathbf V=\\sum_i m_i\\mathbf v_i$.",
+       "Differentiate again to get $M\\mathbf A=\\sum_i m_i\\mathbf a_i$.",
+       "Use one origin and add vector components."
       ]
-     }
+     },
+     "concepts": [
+      "velocity-and-acceleration-of-centre-of-m-derivatives"
+     ]
     }
    ]
   },
@@ -140,63 +509,17 @@
    "name": "Newton's Second Law for System of Particles",
    "blocks": [
     {
-     "id": "cm-force",
+     "id": "ns-p1",
      "type": "para",
      "level": "core",
-     "text": "Newton’s second law gives $\\mathbf F_i=m_i\\mathbf a_i$ for each particle. Thus $M\\mathbf A=\\sum_i\\mathbf F_i$, where each $\\mathbf F_i$ is the vector sum of all forces on that particle."
-    },
-    {
-     "id": "cm-internal",
-     "type": "para",
-     "level": "core",
-     "text": "**External forces** are exerted by bodies outside the system; **internal forces** are exerted by its particles on one another. Newton’s third law makes the internal forces equal and opposite in pairs, so their contributions cancel in the total vector sum."
-    },
-    {
-     "id": "cm-law",
-     "type": "formula",
-     "level": "core",
-     "name": "Centre-of-mass equation of motion",
-     "latex": "M\\mathbf A=\\mathbf F_{\\mathrm{ext}}",
-     "where": [
-      [
-       "M",
-       "total mass"
-      ],
-      [
-       "\\mathbf A",
-       "centre-of-mass acceleration"
-      ],
-      [
-       "\\mathbf F_{\\mathrm{ext}}",
-       "vector sum of external forces"
-      ]
-     ],
-     "quick": "Only the net external force determines centre-of-mass acceleration."
-    },
-    {
-     "id": "cm-meaning",
-     "type": "para",
-     "level": "core",
-     "text": "The centre of mass moves as if the total mass were concentrated there and all external forces were applied there. Its motion can therefore be found without knowing the internal forces."
-    },
-    {
-     "id": "cm-applications",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "The result applies to a collection of particles with internal motion and to a rigid body in translation or in combined translation and rotation.",
-      "The centre-of-mass motion is the translational component of an extended body’s motion. Earlier particle treatments assumed rotation or internal motion was absent or negligible; this result also separates translation when they are present."
+     "text": "The shell breaks apart in flight. **Predict first:** does the explosion throw its centre of mass off the path the intact shell would have followed, or does it stay on that path? Before the burst, the shell follows a {{phy11-06-fig-6-12.path|parabolic path}}, the curved flight under gravity. The {{phy11-06-fig-6-12.explosion|explosion}} makes the {{phy11-06-fig-6-12.fragments|fragments}} fly apart, but their {{phy11-06-fig-6-12.cm|centre of mass}} continues along {{phy11-06-fig-6-12.cm-path|the path the unbroken shell would have followed}} while all pieces are airborne.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law",
+      "newton-s-second-law-for-system-of-partic-scope"
      ]
     },
     {
-     "id": "cm-explosion",
-     "type": "para",
-     "level": "core",
-     "text": "A projectile follows a {{phy11-06-fig-6-12.path|parabolic path}} before an {{phy11-06-fig-6-12.explosion|explosion}}. The explosion forces are internal. Gravity is the same total external force before and after the explosion, so the {{phy11-06-fig-6-12.cm|centre of mass}} of the {{phy11-06-fig-6-12.fragments|fragments}} continues on the {{phy11-06-fig-6-12.cm-path|same parabola}} the unexploded projectile would have followed."
-    },
-    {
-     "id": "blk-phy11-06-fig-6-12",
+     "id": "blk-projectile-lab",
      "type": "figure",
      "level": "core",
      "fig_id": "phy11-06-fig-6-12",
@@ -208,57 +531,289 @@
        "at": 0.55
       }
      },
-     "caption": "Press Play and follow the centre of mass calculated from the moving fragments."
+     "caption": "Play: the cross is the centre of mass calculated from the fragments; compare it with the unbroken shell's path.",
+     "cards": true,
+     "presets": [
+      {
+       "label": "Story: 55°",
+       "values": {
+        "v0": 20,
+        "theta": 55
+       }
+      },
+      {
+       "label": "Flatter: 30°",
+       "values": {
+        "v0": 20,
+        "theta": 30
+       }
+      },
+      {
+       "label": "45°",
+       "values": {
+        "v0": 20,
+        "theta": 45
+       }
+      },
+      {
+       "label": "Steeper: 60°",
+       "values": {
+        "v0": 20,
+        "theta": 60
+       }
+      }
+     ],
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-scope",
+      "newton-s-second-law-for-system-of-partic-force-law"
+     ]
     },
     {
-     "id": "cm-force-check",
+     "id": "ns-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Newton's second law for a system",
+     "text": "The total mass of a system of particles times the acceleration of its centre of mass is the vector sum of all the forces acting on the system of particles.",
+     "latex": "M\\mathbf A=\\sum_i\\mathbf F_i",
+     "quick": "$M\\mathbf A$ equals the vector sum of all particle forces.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law"
+     ]
+    },
+    {
+     "id": "ns-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "From particle forces to the system force",
+     "given": "Start from $M\\mathbf A=\\sum_i m_i\\mathbf a_i$.",
+     "steps": [
+      {
+       "latex": "\\mathbf F_i=m_i\\mathbf a_i",
+       "why": "Newton's second law for particle $i$; $\\mathbf F_i$ is its net force."
+      },
+      {
+       "latex": "M\\mathbf A=\\mathbf F_1+\\cdots+\\mathbf F_n=\\sum_i\\mathbf F_i",
+       "why": "Substitute each particle's net force; this is (6.10)."
+      },
+      {
+       "latex": "\\sum_i\\mathbf F_i=\\sum_i\\mathbf F_{i,\\mathrm{ext}}+\\sum_i\\mathbf F_{i,\\mathrm{int}}",
+       "why": "Separate forces from outside the system from forces between its particles."
+      },
+      {
+       "latex": "\\sum_i\\mathbf F_{i,\\mathrm{int}}=0",
+       "why": "Internal forces occur in equal and opposite pairs by Newton's third law."
+      },
+      {
+       "latex": "M\\mathbf A=\\mathbf F_{\\mathrm{ext}}",
+       "why": "Only the vector sum of external forces remains; this is (6.11)."
+      }
+     ],
+     "result": "M\\mathbf A=\\mathbf F_{\\mathrm{ext}}",
+     "quick": "Internal force pairs cancel; $M\\mathbf A=\\mathbf F_{\\rm ext}$.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law",
+      "newton-s-second-law-for-system-of-partic-internal-forces"
+     ]
+    },
+    {
+     "id": "ns-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Centre-of-mass force law",
+     "latex": "M\\mathbf A=\\mathbf F_{\\mathrm{ext}}",
+     "where": [
+      [
+       "M=\\sum_i m_i",
+       "total mass of the system, in kilograms"
+      ],
+      [
+       "\\mathbf A",
+       "acceleration of the centre of mass, in metres per second squared"
+      ],
+      [
+       "\\mathbf F_{\\mathrm{ext}}=\\sum_i\\mathbf F_{i,\\mathrm{ext}}",
+       "vector sum of all external forces, in newtons"
+      ],
+      [
+       "\\mathbf F_i",
+       "net force on particle $i$, including its external and internal forces"
+      ],
+      [
+       "i",
+       "particle index"
+      ]
+     ],
+     "note": "Force dimensions are $[MLT^{-2}]$; acceleration dimensions are $[LT^{-2}]$. Internal forces can accelerate their own particles, but each equal and opposite pair cancels in the system sum.",
+     "quick": "$M\\mathbf A=\\mathbf F_{\\mathrm{ext}}$ (6.11)",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law",
+      "newton-s-second-law-for-system-of-partic-internal-forces"
+     ]
+    },
+    {
+     "id": "ns-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Gravity on the whole $5\\ \\mathrm{kg}$ shell is $(0,-49)\\ \\mathrm N$ both before and after the burst. The internal {{phy11-06-fig-6-12.explosion|explosion}} forces cancel, so the centre of mass keeps its position and velocity at the burst and continues with the same downward acceleration along the original parabola.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law",
+      "newton-s-second-law-for-system-of-partic-internal-forces",
+      "newton-s-second-law-for-system-of-partic-scope"
+     ]
+    },
+    {
+     "id": "ns-d2",
+     "type": "definition",
+     "level": "core",
+     "term": "Centre of mass motion",
+     "text": "The centre of mass of a system of particles moves as if all the mass of the system was concentrated at the centre of mass and all the external forces were applied at that point.",
+     "latex": "M\\mathbf A=\\mathbf F_{\\mathrm{ext}}\\quad\\text{at the centre of mass}",
+     "quick": "The centre of mass moves as if total mass and external forces acted there.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-scope"
+     ]
+    },
+    {
+     "id": "ns-p3",
+     "type": "para",
+     "level": "core",
+     "text": "The ‘as if’ rule gives the motion of the centre of mass. To find that motion, we need the external forces but not the internal forces. Net force means the vector sum of forces. External means exerted by something outside the chosen system; internal means one part of the system acting on another. A vector sum adds signed components with their directions.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-scope",
+      "newton-s-second-law-for-system-of-partic-internal-forces"
+     ]
+    },
+    {
+     "id": "ns-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "A collection of particles may have all kinds of motion relative to one another.",
+      "A rigid body has fixed distances between its parts. It may translate, meaning all its points move together without changing its orientation, or translate and rotate, meaning turn about an axis.",
+      "In each case, $M\\mathbf A=\\mathbf F_{\\mathrm{ext}}$ gives the translational component: the motion of the centre of mass.",
+      "Earlier, extended bodies (bodies with size) were treated as particles, with rotation and/or internal motion assumed absent or negligible. The centre-of-mass law justifies that translation calculation even when those motions occur; a rotating body's full motion also includes rotation."
+     ],
+     "title": "Where the law works",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-scope"
+     ]
+    },
+    {
+     "id": "ns-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "Wrong: “The {{phy11-06-fig-6-12.explosion|explosion}} exerts huge forces, so it must change the centre-of-mass acceleration.” The explosion forces between {{phy11-06-fig-6-12.fragments|fragments}} are internal and cancel in the total. Only net external force enters $M\\mathbf A$.",
+     "quick": "Internal forces change individual motion but cancel from the system force.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-internal-forces"
+     ]
+    },
+    {
+     "id": "ns-tr2",
+     "type": "trap",
+     "level": "core",
+     "text": "Wrong: $\\mathbf F_{\\mathrm{ext}}=0$ means the centre of mass is at rest. It means $\\mathbf A=0$, so its velocity stays constant; it may already be moving.",
+     "quick": "Zero external force means constant centre-of-mass velocity, not necessarily rest.",
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law"
+     ]
+    },
+    {
+     "id": "ns-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "Find the centre-of-mass acceleration immediately after the shell explodes.",
+     "steps": [
+      "**Which rule?** Use $\\mathbf A=\\mathbf F_{\\mathrm{ext}}/M$ for the whole two-fragment system.",
+      "The fragment masses are $m_1=m_2=2.5\\ \\mathrm{kg}$, so $M=5\\ \\mathrm{kg}$.",
+      "Each weight is $(0,-2.5\\times9.8)=(0,-24.5)\\ \\mathrm N$.",
+      "Add external forces: $\\mathbf F_{\\mathrm{ext}}=(0,-24.5)+(0,-24.5)=(0,-49)\\ \\mathrm N$.",
+      "Then $\\mathbf A=(0,-49)/5=(0,-9.8)\\ \\mathrm{m/s^2}$.",
+      "**Check:** acceleration points down and has magnitude $g$; it matches the intact shell just before the burst."
+     ],
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-force-law"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Spot the mistake: a force counted twice",
+       "data": {
+        "title": "Find the first wrong line",
+        "problem": "A $5\\ \\mathrm{kg}$ shell bursts into two pieces in flight. Each piece has weight $24.5\\ \\mathrm N$. An internal force of $100\\ \\mathrm N$ upward acts on piece 1; its partner acts on piece 2. Take up as positive.",
+        "lines": [
+         "$F_{g,\\mathrm{total}}=-24.5-24.5=-49\\ \\mathrm N$",
+         "$F_{\\mathrm{internal,total}}=100-100=0\\ \\mathrm N$",
+         "$F_{\\mathrm{ext}}=-49+100=51\\ \\mathrm N$",
+         "$A_y=51/5=10.2\\ \\mathrm{m/s^2}$"
+        ],
+        "wrong": 2,
+        "why": "The $100\\ \\mathrm N$ force is internal, so it is not part of $F_{\\mathrm{ext}}$.",
+        "fix": "The internal pair sums to zero and is omitted from the system force: $F_{\\mathrm{ext}}=-49\\ \\mathrm N$, so $A_y=-49/5=-9.8\\ \\mathrm{m/s^2}$. The last line inherits the earlier error."
+       }
+      }
+     ]
+    },
+    {
+     "id": "ns-tip",
+     "type": "tip",
+     "level": "core",
+     "text": "Draw the system boundary. List external forces on every piece with directions. Add their vectors; omit internal pairs from the system sum. Divide by total mass, then check acceleration's units and direction."
+    },
+    {
+     "id": "ns-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "cm-force-check-q1",
-       "q": "Which forces determine the acceleration of the centre of mass?",
+       "id": "ns-chk-q1",
+       "q": "A shell explodes in the air, with gravity the only external force. What happens to its centre of mass while the fragments remain airborne?",
        "options": [
-        "Only the largest internal force",
-        "All internal forces added without cancellation",
-        "The net external force",
-        "The force on one chosen particle"
+        "It follows the fastest piece.",
+        "It stops at the burst.",
+        "It continues along the unbroken shell's parabola.",
+        "It travels in a straight line."
        ],
        "answer": 2,
-       "why": "Internal forces cancel in pairs in the total force."
+       "why": "A mistakes one fragment for the centre; B assumes internal forces stop the total motion; C keeps the initial centre motion and external gravity; D forgets downward gravitational acceleration."
       },
       {
-       "id": "cm-force-check-q2",
-       "q": "What happens to the centre-of-mass path when a projectile explodes in flight under gravity?",
+       "id": "ns-chk-q2",
+       "q": "The net external force on a moving system is zero. Which must be true?",
        "options": [
-        "It follows one fragment",
-        "It remains the original parabola",
-        "It stops at the explosion",
-        "It necessarily becomes a straight line"
+        "Its centre of mass is at rest.",
+        "Its centre-of-mass velocity stays constant.",
+        "Its centre of mass accelerates because internal forces act.",
+        "Every particle is at rest."
        ],
        "answer": 1,
-       "why": "The internal explosion does not change the external gravitational force."
+       "why": "A confuses zero acceleration with zero velocity; B follows from $M\\mathbf A=0$; C ignores cancellation of internal force pairs; D ignores possible internal motion."
       }
      ],
      "explain": {
-      "prompt": "Why does the explosion not alter the projectile’s centre-of-mass trajectory?",
+      "prompt": "Why do the fragments' centre of mass and the intact shell follow the same path after the explosion?",
       "key_points": [
-       "Explosion forces are internal.",
-       "Internal forces cancel in the system total.",
-       "The external gravitational force remains the same.",
-       "The centre of mass continues along the original parabola."
+       "Choose all fragments as the system.",
+       "Explosion forces are internal and cancel in pairs.",
+       "Total external gravity is unchanged.",
+       "Position and velocity at the burst match the unbroken shell; the same downward acceleration gives the same airborne path."
       ]
-     }
+     },
+     "concepts": [
+      "newton-s-second-law-for-system-of-partic-scope",
+      "newton-s-second-law-for-system-of-partic-force-law"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$M\\mathbf V=\\sum_i m_i\\mathbf v_i$.",
-  "$M\\mathbf A=\\sum_i m_i\\mathbf a_i$.",
-  "Masses are constant in these differentiations.",
-  "Internal forces cancel in pairs.",
-  "$M\\mathbf A=\\mathbf F_{\\mathrm{ext}}$.",
-  "An exploding projectile’s centre of mass continues on its original trajectory under gravity."
+  "$M\\mathbf R=\\sum_i m_i\\mathbf r_i$; the centre of mass is a mass-weighted position from one origin.",
+  "For constant masses, $M\\mathbf V=\\sum_i m_i\\mathbf v_i$ and $M\\mathbf A=\\sum_i m_i\\mathbf a_i$ by differentiation.",
+  "Add signed vector components and divide by total mass to find centre-of-mass velocity or acceleration.",
+  "Internal force pairs cancel in the system sum, so $M\\mathbf A=\\mathbf F_{\\mathrm{ext}}$.",
+  "The centre moves as if total mass and external forces acted there; internal forces are not needed to find its motion.",
+  "An airborne projectile's exploding fragments keep the same centre-of-mass path because external gravity is unchanged."
  ]
 }

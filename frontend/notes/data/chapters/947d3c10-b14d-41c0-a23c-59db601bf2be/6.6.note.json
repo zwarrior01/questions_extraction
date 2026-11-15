@@ -20,50 +20,50 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
-  "relation-between-linear-and-angular-velo-instantaneous": {
-   "label": "Instantaneous angular velocity",
-   "block": "angular-velocity-def",
-   "tip": "Take the time derivative of angular displacement."
+  "relation-between-linear-and-angular-velo-circle": {
+   "label": "Circular path and tangent",
+   "block": "rv-p1",
+   "tip": "Velocity at an instant points along the circle's tangent."
   },
   "relation-between-linear-and-angular-velo-speed": {
-   "label": "Linear speed",
-   "block": "angular-speed-list",
-   "tip": "Multiply angular speed by perpendicular distance from the axis."
+   "label": "$v=\\omega r_\\perp$",
+   "block": "rv-f1",
+   "tip": "Use the point's perpendicular distance from the axis."
   },
-  "pure-rotation-characterisation-rotation": {
-   "label": "Pure rotation",
-   "block": "angular-pure",
-   "tip": "All particles share angular velocity."
+  "pure-rotation-characterisation-rigid": {
+   "label": "Common angular velocity",
+   "block": "pr-d1",
+   "tip": "Rigid parts in pure rotation share angular velocity."
   },
   "pure-rotation-characterisation-translation": {
-   "label": "Pure translation",
-   "block": "angular-pure-compare",
-   "tip": "All particles share linear velocity."
+   "label": "Translation and rotation",
+   "block": "pr-ct1",
+   "tip": "Translation shares linear velocity; rotation shares angular velocity."
   },
   "angular-velocity-as-a-vector-direction": {
    "label": "Direction of angular velocity",
-   "block": "angular-screw",
+   "block": "av-d1",
    "tip": "Use the right-handed screw rule."
   },
   "angular-velocity-as-a-vector-product": {
-   "label": "Velocity vector",
-   "block": "angular-vector-formula",
+   "label": "$\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$",
+   "block": "av-der",
    "tip": "Use angular velocity cross position, in that order."
   },
   "6-6-1-angular-acceleration-definition": {
    "label": "Angular acceleration",
-   "block": "angular-acceleration-def",
+   "block": "aa-d1",
    "tip": "Differentiate angular velocity with respect to time."
   },
-  "6-6-1-angular-acceleration-fixed": {
-   "label": "Fixed-axis acceleration",
-   "block": "angular-acceleration-list",
-   "tip": "Use the signed scalar derivative for a fixed axis."
+  "6-6-1-angular-acceleration-signed": {
+   "label": "Signed angular acceleration",
+   "block": "aa-f1",
+   "tip": "Subtract initial angular velocity from final, then divide by time."
   }
  },
  "intro": [],
@@ -74,10 +74,13 @@
    "name": "Relation between Linear and Angular Velocity (v = w x r)",
    "blocks": [
     {
-     "id": "angular-particle",
+     "id": "rv-p1",
      "type": "para",
      "level": "core",
-     "text": "In a {{phy11-06-fig-6-16.body|rigid body}} rotating about a fixed {{phy11-06-fig-6-16.axes|$z$-axis}}, a {{phy11-06-fig-6-16.points|particle $P$}} moves in a {{phy11-06-fig-6-16.circles|circle}} in a plane perpendicular to the axis, centred at $C$ on the axis. The radius is its perpendicular distance from the axis, and its {{phy11-06-fig-6-16.velocity|linear velocity}} is tangent to the circle."
+     "text": "A painted dot on a turning table moves around its centre. **Predict first:** at one instant, does its velocity point towards the centre, or along the edge of its circular path? The {{phy11-06-fig-6-16.body|rigid body}} turns about the fixed {{phy11-06-fig-6-16.axes|$z$-axis}}. Rigid means the distances between its points stay fixed. A {{phy11-06-fig-6-16.points|particle $P$}} describes a {{phy11-06-fig-6-16.circles|circle centred at $C$}} in a plane perpendicular to the axis. The radius $CP$ is the shortest distance from the axis. The {{phy11-06-fig-6-16.velocity|linear velocity $\\mathbf v$}} is tangent to the circle: it points along the path at that instant. Instantaneous means at one instant. After time $\\Delta t$, the particle is at $P'$; the angle $\\angle PCP'$ is the angular displacement $\\Delta\\theta$.",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-circle"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-16",
@@ -88,65 +91,250 @@
      "params": {
       "mode": "particle"
      },
-     "caption": "Press Play to follow the particle, its angular displacement, and its tangential velocity."
+     "caption": "Follow $P$ to $P'$ and compare the angle turned with the tangent velocity.",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-circle"
+     ]
     },
     {
-     "id": "angular-velocity-def",
+     "id": "rv-d1",
      "type": "definition",
      "level": "core",
      "term": "Instantaneous angular velocity",
-     "text": "If the particle moves from $P$ to $P^{\\prime}$ through angular displacement $\\Delta\\theta$ in time $\\Delta t$, its average angular {{phy11-06-fig-6-16.velocity|velocity}} is $\\dfrac{\\Delta\\theta}{\\Delta t}$. The instantaneous angular velocity is the limit $\\omega=\\dfrac{d\\theta}{dt}$ as $\\Delta t$ tends to zero.",
-     "quick": "Instantaneous angular velocity is $d\\theta/dt$."
+     "text": "The average angular {{phy11-06-fig-6-16.velocity|velocity}} of the particle over the interval $\\Delta t$ is $\\Delta\\theta/\\Delta t$. As $\\Delta t$ tends to zero, the ratio $\\Delta\\theta/\\Delta t$ approaches a limit which is the instantaneous angular velocity $d\\theta/dt$ of the particle at the position $P$. We denote the instantaneous angular velocity by $\\omega$ (the Greek letter omega).",
+     "latex": "\\omega_{\\rm av}=\\frac{\\Delta\\theta}{\\Delta t},\\qquad \\omega=\\lim_{\\Delta t\\to0}\\frac{\\Delta\\theta}{\\Delta t}=\\frac{d\\theta}{dt}",
+     "quick": "Instantaneous angular velocity is the limit of angle turned divided by time.",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-speed"
+     ]
     },
     {
-     "id": "angular-speed-list",
+     "id": "rv-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Linear speed in fixed-axis rotation",
+     "latex": "v_i=\\omega r_i\\quad(i=1,\\ldots,n)",
+     "where": [
+      [
+       "\\Delta\\theta",
+       "angular displacement in radians"
+      ],
+      [
+       "\\Delta t",
+       "time interval in seconds"
+      ],
+      [
+       "\\omega_{\\rm av}",
+       "average angular velocity over $\\Delta t$"
+      ],
+      [
+       "\\omega",
+       "instantaneous angular speed, in radians per second"
+      ],
+      [
+       "v_i",
+       "instantaneous linear speed of particle $i$, in metres per second"
+      ],
+      [
+       "r_i",
+       "perpendicular distance of particle $i$ from the fixed axis, in metres"
+      ],
+      [
+       "i=1,\\ldots,n",
+       "particle index; $n$ is the total number of particles"
+      ]
+     ],
+     "note": "$\\omega$: rad s$^{-1}$, dimensions $[T^{-1}]$; $v_i$: m s$^{-1}$, dimensions $[LT^{-1}]$; $r_i$: m. Here $r_i$ is a scalar distance. Later $\\mathbf r$ is a position vector.",
+     "quick": "$v_i=\\omega r_i$",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-speed"
+     ]
+    },
+    {
+     "id": "rv-p2",
+     "type": "para",
+     "level": "core",
+     "text": "One radian is the angle that cuts off an arc equal in length to the radius. A longer radius sweeps a longer arc for the same angle: $s=r_\\perp\\theta$. Divide by the same time and take the instantaneous limit; this gives $v=\\omega r_\\perp$. On our turntable at $2\\ \\mathrm{rad\\,s^{-1}}$, dot A at $0.2\\ \\mathrm m$ has $v_A=2(0.2)=0.4\\ \\mathrm{m\\,s^{-1}}$, while dot B at $0.4\\ \\mathrm m$ has $v_B=2(0.4)=0.8\\ \\mathrm{m\\,s^{-1}}$. In $0.5\\ \\mathrm s$, both turn $\\Delta\\theta=2(0.5)=1\\ \\mathrm{rad}$; A sweeps $s_A=0.2(1)=0.2\\ \\mathrm m$ and B sweeps $s_B=0.4(1)=0.4\\ \\mathrm m$. Point C is on the fixed axis, so $r_\\perp=0$ and $v_C=0$.",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-speed"
+     ]
+    },
+    {
+     "id": "rv-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "Same angular speed, different radius",
+     "cards": [
+      {
+       "title": "Dot A: radius $r_A=0.2\\ \\mathrm m$",
+       "tone": "green",
+       "latex": [
+        "v_A=\\omega r_A",
+        "=2\\times0.2"
+       ],
+       "result": "$0.4\\ \\mathrm{m\\,s^{-1}}$"
+      },
+      {
+       "title": "Dot B: radius $r_B=0.4\\ \\mathrm m$",
+       "tone": "blue",
+       "latex": [
+        "v_B=\\omega r_B",
+        "=2\\times0.4"
+       ],
+       "result": "$0.8\\ \\mathrm{m\\,s^{-1}}$"
+      }
+     ],
+     "caption": "Twice the radius gives twice the linear speed at the same instant.",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-speed"
+     ]
+    },
+    {
+     "id": "rv-l1",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "The linear speed of a particle at perpendicular distance $r$ is $v=\\omega r$.",
-      "For particle $i$, $v_i=\\omega r_i$; a particle on the fixed axis has $r_i=0$ and remains stationary."
+      "$C$ is on the axis, and $CP$ is perpendicular to it.",
+      "$P$ traces a circle in a plane perpendicular to the axis.",
+      "The instantaneous {{phy11-06-fig-6-16.velocity|velocity}} is tangent to that circle.",
+      "$r_\\perp=0$ on the fixed axis, so the linear speed there is zero."
+     ],
+     "title": "How to read the motion",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-circle"
      ]
     },
     {
-     "id": "angular-relation-check",
+     "id": "rv-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "**The outer dot does not have greater angular speed.** A and B sweep the same angle in the same time. B covers twice the arc because it is twice as far from the axis, so B has twice the linear speed.",
+     "quick": "Same $\\omega$; linear speed $v$ depends on distance from the axis.",
+     "concepts": [
+      "relation-between-linear-and-angular-velo-speed"
+     ]
+    },
+    {
+     "id": "rv-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "On the turntable, find the linear speed of dot B, $0.4\\ \\mathrm m$ from the axis, when $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$.",
+     "steps": [
+      "**Which rule?** Use $v=\\omega r_\\perp$ and the shortest distance to the axis.",
+      "$r_\\perp=0.4\\ \\mathrm m$, so $v=2\\times0.4=0.8\\ \\mathrm{m\\,s^{-1}}$.",
+      "Check: $\\mathrm{rad\\,s^{-1}}\\times\\mathrm m$ gives $\\mathrm{m\\,s^{-1}}$; at zero radius the speed would be zero."
+     ],
+     "concepts": [
+      "relation-between-linear-and-angular-velo-speed"
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: dot A",
+       "data": {
+        "title": "Find the speed of dot A",
+        "problem": "At $2\\ \\mathrm{rad\\,s^{-1}}$, find the linear speed of dot A, which is $0.2\\ \\mathrm m$ from the axis.",
+        "steps": [
+         {
+          "show": "$\\omega=2\\ \\mathrm{rad\\,s^{-1}}$, $r_\\perp=0.2\\ \\mathrm m$",
+          "say": "The radius is the shortest distance to the axis."
+         },
+         {
+          "show": "$v=\\omega r_\\perp$",
+          "say": "Use angular speed times perpendicular distance.",
+          "ask": {
+           "prompt": "Which distance is $r_\\perp$ for dot A?",
+           "choices": [
+            "$0.2$ m, perpendicular to the axis",
+            "$0.4$ m, dot B's radius",
+            "the distance travelled in one second",
+            "$0$ m"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "That is dot B's radius, not A's.",
+            "Distance travelled is an output, not the radius.",
+            "A is away from the axis."
+           ]
+          }
+         },
+         {
+          "show": "$v_A=2\\times0.2=0.4\\ \\mathrm{m\\,s^{-1}}$",
+          "say": "Multiply angular speed by A's radius.",
+          "ask": {
+           "prompt": "What is $v_A$?",
+           "choices": [
+            "$0.2\\ \\mathrm{m\\,s^{-1}}$",
+            "$0.4\\ \\mathrm{m\\,s^{-1}}$",
+            "$2.2\\ \\mathrm{m\\,s^{-1}}$",
+            "$10\\ \\mathrm{m\\,s^{-1}}$"
+           ],
+           "answer": 1,
+           "why": [
+            "That omits multiplication by $\\omega$.",
+            "",
+            "That adds unlike quantities.",
+            "That divides instead of multiplying."
+           ]
+          }
+         }
+        ],
+        "result": "$v_A=0.4\\ \\mathrm{m\\,s^{-1}}$"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rv-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "For a speed question, measure each point's shortest distance from the axis, then use $v=\\omega r_\\perp$. Check that a point on the axis has zero speed."
+    },
+    {
+     "id": "rv-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "angular-relation-check-q1",
-       "q": "In fixed-axis rotation, the linear velocity of a particle is directed:",
+       "id": "rv-chk-q1",
+       "q": "A and B are $0.2\\ \\mathrm m$ and $0.4\\ \\mathrm m$ from the axis. If B moves at $0.8\\ \\mathrm{m\\,s^{-1}}$, A moves at:",
        "options": [
-        "Along the tangent to its circular path",
-        "Along the axis",
-        "Along the radius toward the axis",
-        "Along the radius away from the axis"
+        "$0.4\\ \\mathrm{m\\,s^{-1}}$",
+        "$0.8\\ \\mathrm{m\\,s^{-1}}$",
+        "$1.6\\ \\mathrm{m\\,s^{-1}}$",
+        "$0$"
        ],
        "answer": 0,
-       "why": "The instantaneous velocity is tangent to the circle."
+       "why": "For the steady $0.5\\,\\mathrm s$ interval, $\\omega_A=\\omega_B=\\omega_{\\rm body}=\\Delta\\theta/\\Delta t=1/0.5=2\\,\\mathrm{rad\\,s^{-1}}$. Their radii affect linear speeds, not angular speeds."
       },
       {
-       "id": "angular-relation-check-q2",
-       "q": "What is the speed of a particle on the fixed axis?",
+       "id": "rv-chk-q2",
+       "q": "A particle on the fixed axis has what linear speed?",
        "options": [
-        "The speed of every other particle",
-        "$\\omega$",
-        "$\\omega^2$",
-        "Zero"
+        "the same as B",
+        "$2\\ \\mathrm{m\\,s^{-1}}$",
+        "cannot be found without its mass",
+        "zero"
        ],
        "answer": 3,
-       "why": "Its perpendicular distance from the axis is zero."
+       "why": "On the axis $r_\\perp=0$, so $v=0$. Equal angular velocity does not mean equal linear speed; $2\\ \\mathrm{rad\\,s^{-1}}$ is an angular speed, and mass is irrelevant."
       }
      ],
      "explain": {
-      "prompt": "Relate a particle’s angular and linear speeds.",
+      "prompt": "Why is a particle's velocity tangent, and why does its speed increase with radius?",
       "key_points": [
        "Its path is a circle centred on the axis.",
-       "The radius is its perpendicular distance from the axis.",
-       "Its speed is angular speed multiplied by this distance.",
-       "The velocity is tangent to the path."
+       "Instantaneous velocity points along the tangent.",
+       "All points of the rigid body share the same angular speed.",
+       "$s=r_\\perp\\theta$ gives $v=\\omega r_\\perp$."
       ]
-     }
+     },
+     "concepts": [
+      "relation-between-linear-and-angular-velo-circle",
+      "relation-between-linear-and-angular-velo-speed"
+     ]
     }
    ]
   },
@@ -156,60 +344,214 @@
    "name": "Pure rotation characterisation",
    "blocks": [
     {
-     "id": "angular-pure",
+     "id": "pr-p1",
      "type": "para",
      "level": "core",
-     "text": "At any instant all particles of a rigid body in pure rotation have the same angular velocity $\\omega$, so it is called the angular velocity of the whole body. Their linear velocities can differ because their distances from the axis differ."
-    },
-    {
-     "id": "angular-pure-compare",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Pure translation is characterised by the same instantaneous linear velocity for all parts of the body.",
-      "Pure rotation is characterised by the same instantaneous angular velocity for all parts.",
-      "For fixed-axis rotation, each particle moves in a circle in a plane perpendicular to the axis, with its centre on that axis."
+     "text": "Paint A and B on one spoke of our rigid turntable. **Predict first:** when the table turns, does the spoke bend because B travels farther? No. A and B turn together through the same angle; B's longer path does not change their separation.",
+     "concepts": [
+      "pure-rotation-characterisation-rigid"
      ]
     },
     {
-     "id": "angular-pure-check",
+     "id": "pr-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Pure rotation",
+     "text": "We have characterised pure translation of a body by all parts of the body having the same velocity at any instant of time. In pure translation the body moves without turning. Similarly, we may characterise pure rotation by all parts of the body having the same angular velocity at any instant of time.",
+     "quick": "Translation shares linear velocity; rotation shares angular velocity.",
+     "concepts": [
+      "pure-rotation-characterisation-rigid"
+     ]
+    },
+    {
+     "id": "pr-ct1",
+     "type": "contrast",
+     "level": "core",
+     "title": "Turning and sliding",
+     "figure": {
+      "tool": "panels",
+      "fig_id": "motion-contrast",
+      "params": {
+       "columns": 2,
+       "panels": [
+        {
+         "tool": "rotating_objects",
+         "params": {
+          "kind": "disc",
+          "sense": "acw"
+         },
+         "caption": "Turning"
+        },
+        {
+         "tool": "rigid_motion",
+         "params": {
+          "mode": "path",
+          "rotate": false
+         },
+         "caption": "Sliding without turning"
+        }
+       ]
+      }
+     },
+     "sides": [
+      {
+       "title": "Turning",
+       "tone": "red",
+       "facts": [
+        [
+         "angular motion",
+         "A and B each turn $1\\ \\mathrm{rad}$ in $0.5\\ \\mathrm s$: $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$"
+        ],
+        [
+         "linear speeds",
+         "$v_A=0.4\\ \\mathrm{m\\,s^{-1}}$; $v_B=0.8\\ \\mathrm{m\\,s^{-1}}$"
+        ]
+       ]
+      },
+      {
+       "title": "Sliding without turning",
+       "tone": "blue",
+       "facts": [
+        [
+         "linear motion",
+         "For a separate $0.8\\ \\mathrm{m\\,s^{-1}}$ slide, A and B each have $\\mathbf v=0.8\\ \\mathrm{m\\,s^{-1}}$ in the same direction"
+        ]
+       ]
+      }
+     ],
+     "verdict": "Equal angular velocity describes the turning; equal linear velocity describes the sliding.",
+     "concepts": [
+      "pure-rotation-characterisation-rigid",
+      "pure-rotation-characterisation-translation"
+     ]
+    },
+    {
+     "id": "pr-p2",
+     "type": "para",
+     "level": "core",
+     "text": "During the turn, {{motion-contrast-a.body|the turning disc}} keeps its shape. In the separate slide, the {{motion-contrast-b.body|body carried without turning}} follows {{motion-contrast-b.path|a path}} while its orientation stays fixed. The fixed-axis circular paths in our turntable are the particle-by-particle description of the same rotation.",
+     "concepts": [
+      "pure-rotation-characterisation-rigid",
+      "pure-rotation-characterisation-translation"
+     ]
+    },
+    {
+     "id": "pr-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Common angular velocity in pure rotation",
+     "latex": "\\text{For the steady }0.5\\,\\mathrm s\\text{ interval, }\\omega_A=\\omega_B=\\omega_{\\rm body}=\\Delta\\theta/\\Delta t=1/0.5=2\\,\\mathrm{rad\\,s^{-1}}",
+     "where": [
+      [
+       "\\omega_A,\\omega_B",
+       "angular velocities of marked points A and B"
+      ],
+      [
+       "\\Delta\\theta",
+       "common angle turned in radians"
+      ],
+      [
+       "\\Delta t",
+       "common time in seconds"
+      ],
+      [
+       "v_A,v_B",
+       "linear speeds of A and B"
+      ]
+     ],
+     "note": "Angular velocity is in rad s$^{-1}$ with dimensions $[T^{-1}]$; linear speed is in m s$^{-1}$ with dimensions $[LT^{-1}]$. A rigid spoke keeps the points at fixed separations, so they turn through equal angles in equal times.",
+     "quick": "$\\omega_A=\\omega_B=\\omega_{\\rm body}$",
+     "concepts": [
+      "pure-rotation-characterisation-rigid"
+     ]
+    },
+    {
+     "id": "pr-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Motion",
+      "What is the same at an instant",
+      "What can differ"
+     ],
+     "rows": [
+      [
+       "Pure translation",
+       "Linear velocity (size and direction)",
+       "Positions"
+      ],
+      [
+       "Fixed-axis pure rotation",
+       "Angular velocity",
+       "Radii and linear velocities"
+      ]
+     ],
+     "title": "What rigid-body motion shares",
+     "caption": "In fixed-axis rotation the point paths are circles in planes perpendicular to the axis, with centres on it.",
+     "concepts": [
+      "pure-rotation-characterisation-rigid",
+      "pure-rotation-characterisation-translation"
+     ]
+    },
+    {
+     "id": "pr-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "**Same angular velocity does not mean same linear velocity.** A and B both have $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$, but their speeds are $0.4$ and $0.8\\ \\mathrm{m\\,s^{-1}}$. Linear-velocity direction also depends on where the point is on the table.",
+     "quick": "Equal angular velocity does not imply equal linear velocity.",
+     "concepts": [
+      "pure-rotation-characterisation-rigid"
+     ]
+    },
+    {
+     "id": "pr-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "First decide whether the body slides without turning or rotates about a fixed axis. For rotation compare angles in the same time, then use each point's own radius for its linear speed."
+    },
+    {
+     "id": "pr-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "angular-pure-check-q1",
-       "q": "Which quantity is common to all particles in pure rigid-body rotation?",
+       "id": "pr-chk-q1",
+       "q": "A rigid turntable turns steadily through $1\\,\\mathrm{rad}$ in $0.5\\,\\mathrm s$. What are the angular speeds of A and B?",
        "options": [
-        "Radius of the circular path",
-        "Linear speed",
-        "Angular velocity",
-        "Position"
+        "$1$ and $2\\ \\mathrm{rad\\,s^{-1}}$",
+        "$2$ and $4\\ \\mathrm{rad\\,s^{-1}}$",
+        "$2$ and $2\\ \\mathrm{rad\\,s^{-1}}$",
+        "$0.4$ and $0.8\\ \\mathrm{rad\\,s^{-1}}$"
        ],
        "answer": 2,
-       "why": "All parts have the same angular velocity."
+       "why": "Both points share $\\omega=\\Delta\\theta/\\Delta t=1/0.5=2\\ \\mathrm{rad\\,s^{-1}}$. Their radii affect linear speeds, not angular speeds."
       },
       {
-       "id": "angular-pure-check-q2",
-       "q": "Which quantity is common to all parts in pure translation?",
+       "id": "pr-chk-q2",
+       "q": "In pure translation of a rigid table, which statement must hold at an instant?",
        "options": [
-        "Distance from a fixed axis",
-        "Instantaneous linear velocity",
-        "Angular acceleration",
-        "Angular displacement about an axis"
+        "Points farther from the centre move twice as fast",
+        "All points have the same position",
+        "All points have the same linear velocity",
+        "The centre is stationary"
        ],
-       "answer": 1,
-       "why": "Pure translation gives all parts the same velocity at an instant."
+       "answer": 2,
+       "why": "In pure translation all points have the same linear velocity. Distinct points need not have the same position; radius-dependent speed belongs to rotation; the centre need not be stationary."
       }
      ],
      "explain": {
-      "prompt": "Distinguish pure translation from pure rotation.",
+      "prompt": "Contrast pure translation and fixed-axis pure rotation using the marked table.",
       "key_points": [
-       "In pure translation all parts share one instantaneous linear velocity.",
-       "In pure rotation all parts share one angular velocity.",
-       "Linear speeds in rotation depend on distance from the axis."
+       "All points share linear velocity in translation.",
+       "All points share angular velocity in rotation.",
+       "In rotation, linear speeds depend on distance from the axis.",
+       "Paths are circles centred on the axis in perpendicular planes."
       ]
-     }
+     },
+     "concepts": [
+      "pure-rotation-characterisation-rigid",
+      "pure-rotation-characterisation-translation"
+     ]
     }
    ]
   },
@@ -219,10 +561,34 @@
    "name": "Angular velocity as a vector",
    "blocks": [
     {
-     "id": "angular-screw",
+     "id": "av-p1",
      "type": "para",
      "level": "core",
-     "text": "Angular {{phy11-06-fig-6-17b.velocity|velocity}} is a vector. For a fixed axis it lies along that axis, in the direction a right-handed screw advances when its head rotates with the body. Reversing the rotation of the {{phy11-06-fig-6-17a-a.body|anticlockwise disc}} to that of the {{phy11-06-fig-6-17a-b.body|clockwise disc}} reverses the direction of {{phy11-06-fig-6-17a-a.omega|angular velocity}} as shown by the {{phy11-06-fig-6-17a-b.omega|opposite vector}}."
+     "text": "Look down at our turntable turning anticlockwise. **Predict first:** if it reverses to clockwise at the same speed, what happens to the direction of angular {{phy11-06-fig-6-17b.velocity|velocity}}? At $2\\ \\mathrm{rad\\,s^{-1}}$, anticlockwise rotation gives angular velocity up towards you; clockwise rotation gives it down away from you.",
+     "concepts": [
+      "angular-velocity-as-a-vector-direction"
+     ]
+    },
+    {
+     "id": "av-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular velocity as a vector",
+     "text": "For rotation about a fixed axis, the angular {{phy11-06-fig-6-17b.velocity|velocity}} vector lies along the axis of rotation, and {{phy11-06-fig-6-17b.points|points}} out in the direction in which a right handed screw would advance, if the head of the screw is rotated with the body. A vector has both magnitude (size) and direction.",
+     "latex": "\\boldsymbol\\omega=\\omega\\hat{\\mathbf z}\\quad\\text{(anticlockwise viewed from }+z\\text{)}",
+     "quick": "$\\boldsymbol\\omega$ lies along the axis in the right-handed screw's advance direction.",
+     "concepts": [
+      "angular-velocity-as-a-vector-direction"
+     ]
+    },
+    {
+     "id": "av-p2",
+     "type": "para",
+     "level": "core",
+     "text": "{{phy11-06-fig-6-17a-a.body|The anticlockwise disc}} has angular {{phy11-06-fig-6-17b.velocity|velocity}} towards you; {{phy11-06-fig-6-17a-b.body|the clockwise disc}} has angular velocity away from you. A right-handed screw advances as its head turns; reverse the turning and its advance reverses. Angular velocity is accepted as a vector here; its magnitude is $\\omega=d\\theta/dt$.",
+     "concepts": [
+      "angular-velocity-as-a-vector-direction"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-17a",
@@ -249,13 +615,19 @@
        }
       ]
      },
-     "caption": "Press Play and compare the angular-velocity directions for the two senses of rotation."
+     "caption": "Compare both directions as viewed from the same side.",
+     "concepts": [
+      "angular-velocity-as-a-vector-direction"
+     ]
     },
     {
-     "id": "angular-vector-product",
+     "id": "av-p3",
      "type": "para",
      "level": "core",
-     "text": "Take origin $O$ on the {{phy11-06-fig-6-17b.axes|fixed axis}} and let $\\mathbf r=\\mathrm{OP}$ locate the {{phy11-06-fig-6-17b.points|particle $P$}} on its {{phy11-06-fig-6-17b.circles|circle}}. The {{phy11-06-fig-6-17b.omega|angular velocity vector}} is along the axis. Since $\\mathrm{OP}=\\mathrm{OC}+\\mathrm{CP}$ and $\\boldsymbol\\omega$ is parallel to $\\mathrm{OC}$, its cross product with $\\mathrm{OC}$ is zero. The product with $\\mathrm{CP}$ has magnitude $\\omega r_\\perp$ and the direction of the tangential {{phy11-06-fig-6-17b.velocity|velocity}}."
+     "text": "Choose origin $O$ on the {{phy11-06-fig-6-17b.axes|fixed axis}}. The {{phy11-06-fig-6-17b.points|position $\\mathbf r=\\overrightarrow{OP}$, centre $C$, and radius $CP$}} locate $P$ on its {{phy11-06-fig-6-17b.circles|circular path}}. {{phy11-06-fig-6-17b.omega|$\\boldsymbol\\omega$}} points along the axis; {{phy11-06-fig-6-17b.velocity|$\\mathbf v$}} is tangent and perpendicular to both $\\boldsymbol\\omega$ and $\\mathbf r$.",
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-17b",
@@ -266,65 +638,198 @@
      "params": {
       "mode": "omega"
      },
-     "caption": "Press Play to follow angular velocity and the particle’s tangential velocity."
+     "caption": "The axial part of $\\mathbf r$ contributes nothing; the radius $CP$ determines the speed.",
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ]
     },
     {
-     "id": "angular-vector-formula",
+     "id": "av-f1",
      "type": "formula",
      "level": "core",
-     "name": "Linear and angular velocity",
+     "name": "Vector relation between angular and linear velocity",
      "latex": "\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r",
-     "note": "$r_\\perp=\\mathrm{CP}$ is the perpendicular distance from the axis.",
-     "quick": "The cross product gives the tangential velocity."
+     "where": [
+      [
+       "\\boldsymbol\\omega",
+       "angular-velocity vector along the fixed axis"
+      ],
+      [
+       "\\omega",
+       "magnitude of angular velocity, in rad s$^{-1}$"
+      ],
+      [
+       "\\hat{\\mathbf z}",
+       "unit vector along the chosen positive axis"
+      ],
+      [
+       "\\mathbf r=\\overrightarrow{OP}",
+       "position vector from origin $O$ on the axis to particle $P$, in metres"
+      ],
+      [
+       "r_\\perp=CP",
+       "perpendicular distance from the axis, in metres"
+      ],
+      [
+       "\\mathbf v",
+       "instantaneous linear-velocity vector, in m s$^{-1}$"
+      ]
+     ],
+     "note": "$\\omega$: rad s$^{-1}$, dimensions $[T^{-1}]$; $\\mathbf r$: m, dimensions $[L]$; $\\mathbf v$: m s$^{-1}$, dimensions $[LT^{-1}]$. Also $v=\\omega r_\\perp$.",
+     "quick": "$\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$",
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ]
     },
     {
-     "id": "angular-vector-more",
+     "id": "av-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why $\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$",
+     "given": "$\\mathbf r=\\overrightarrow{OP}$, with $O,C$ on the axis and $\\overrightarrow{CP}\\perp\\boldsymbol\\omega$",
+     "steps": [
+      {
+       "latex": "\\overrightarrow{OP}=\\overrightarrow{OC}+\\overrightarrow{CP}",
+       "why": "vector addition along the route $O\to C\to P$"
+      },
+      {
+       "latex": "\\boldsymbol\\omega\\times\\mathbf r=\\boldsymbol\\omega\\times\\overrightarrow{OC}+\\boldsymbol\\omega\\times\\overrightarrow{CP}",
+       "why": "distributive rule for the vector product"
+      },
+      {
+       "latex": "\\boldsymbol\\omega\\times\\overrightarrow{OC}=0",
+       "why": "$\\overrightarrow{OC}$ is parallel to the axis and to $\\boldsymbol\\omega$"
+      },
+      {
+       "latex": "|\\boldsymbol\\omega\\times\\overrightarrow{CP}|=\\omega\\,CP=\\omega r_\\perp",
+       "why": "$\\boldsymbol\\omega$ and $\\overrightarrow{CP}$ are perpendicular"
+      },
+      {
+       "latex": "\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r",
+       "why": "the product points along the tangent by the right-hand rule and has the velocity's magnitude"
+      }
+     ],
+     "result": "\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r",
+     "quick": "The axial part of position contributes zero; $\\boldsymbol\\omega\\times\\mathbf r$ is the tangent velocity.",
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ]
+    },
+    {
+     "id": "av-p4",
+     "type": "para",
+     "level": "core",
+     "text": "If $O$ is $0.3\\ \\mathrm m$ below C, $\\mathbf r=0.4\\hat{\\mathbf i}+0.3\\hat{\\mathbf k}$ m; the axial part still gives zero, so $\\mathbf v=0.8\\hat{\\mathbf j}\\ \\mathrm{m\\,s^{-1}}$.",
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ]
+    },
+    {
+     "id": "av-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "For dot B at $+x$, find its velocity when the table turns anticlockwise at $2\\ \\mathrm{rad\\,s^{-1}}$.",
+     "steps": [
+      "**Which rule?** $\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$.",
+      "With $O=C$, $\\boldsymbol\\omega=2\\hat{\\mathbf k}$ and $\\mathbf r=0.4\\hat{\\mathbf i}$, so $\\mathbf v=0.8\\hat{\\mathbf j}\\,\\mathrm{m\\,s^{-1}}$.",
+      "Check: this is tangent in the anticlockwise direction and its magnitude is $2(0.4)=0.8\\,\\mathrm{m\\,s^{-1}}$."
+     ],
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Which order?",
+       "data": {
+        "title": "One cross product is reversed",
+        "problem": "Dot B is at $+x$. The table turns anticlockwise from above at $2\\hat{\\mathbf k}\\ \\mathrm{rad\\,s^{-1}}$.",
+        "lines": [
+         "Use $\\mathbf v=\\mathbf r\\times\\boldsymbol\\omega$.",
+         "$\\mathbf v=(0.4\\hat{\\mathbf i})\\times(2\\hat{\\mathbf k})$.",
+         "$\\mathbf v=-0.8\\hat{\\mathbf j}\\ \\mathrm{m\\,s^{-1}}$."
+        ],
+        "wrong": 0,
+        "why": "The velocity law is $\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$. Reversing the order reverses the direction.",
+        "fix": "$(2\\hat{\\mathbf k})\\times(0.4\\hat{\\mathbf i})=+0.8\\hat{\\mathbf j}\\ \\mathrm{m\\,s^{-1}}$, tangent in the anticlockwise direction."
+       }
+      }
+     ]
+    },
+    {
+     "id": "av-l1",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "The same relation applies to a rigid body rotating with one fixed point, such as a top, when $\\mathbf r$ is measured from that point.",
-      "For a fixed axis the direction of $\\boldsymbol\\omega$ stays on the axis while its magnitude may change. In more general rotation both magnitude and direction may change."
+      "For a fixed axis, its line stays fixed. The magnitude of $\\boldsymbol\\omega$ may change, and reversal of the turning reverses its vector along that line.",
+      "For rotation about one fixed point, such as a top, $\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$ still holds when $\\mathbf r$ is measured from that point; both magnitude and direction of $\\boldsymbol\\omega$ may change with time."
+     ],
+     "title": "Fixed axis and fixed point",
+     "concepts": [
+      "angular-velocity-as-a-vector-product",
+      "angular-velocity-as-a-vector-direction"
      ]
     },
     {
-     "id": "angular-vector-check",
+     "id": "av-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "**Do not use the whole length $OP$ as the radius.** Use $CP=r_\\perp$, the distance perpendicular to the axis. The part $OC$ parallel to the axis gives zero cross product.",
+     "quick": "Use distance perpendicular to the axis, not total distance from $O$.",
+     "concepts": [
+      "angular-velocity-as-a-vector-product"
+     ]
+    },
+    {
+     "id": "av-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Choose the origin on the axis (or at the fixed point), draw $\\boldsymbol\\omega$ by the screw rule, and write $\\boldsymbol\\omega\\times\\mathbf r$ in that order. Check that $\\mathbf v$ is tangent and has size $\\omega r_\\perp$."
+    },
+    {
+     "id": "av-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "angular-vector-check-q1",
-       "q": "What is $\\mathbf v$ for fixed-axis rotation?",
+       "id": "av-chk-q1",
+       "q": "Viewed from above, the table rotates anticlockwise. At its $+x$ edge, the velocity points:",
        "options": [
-        "$\\boldsymbol\\omega\\times\\mathbf r$",
-        "$\\mathbf r\\times\\boldsymbol\\omega$",
-        "$\\boldsymbol\\omega+\\mathbf r$",
-        "$\\omega\\mathbf r$"
+        "$-y$",
+        "$+y$",
+        "$+z$",
+        "towards the centre"
        ],
-       "answer": 0,
-       "why": "The order of the vector product determines the velocity direction."
+       "answer": 1,
+       "why": "$\\hat{\\mathbf k}\\times\\hat{\\mathbf i}=\\hat{\\mathbf j}$, so velocity is $+y$. $-y$ reverses the cross product, $+z$ is the angular-velocity direction, and inward is radial."
       },
       {
-       "id": "angular-vector-check-q2",
-       "q": "What determines the direction of angular velocity?",
+       "id": "av-chk-q2",
+       "q": "If $OP$ has $0.3\\ \\mathrm m$ along the axis and $0.4\\ \\mathrm m$ perpendicular to it, with $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$, the speed is:",
        "options": [
-        "The direction of the force on a particle",
-        "The radial direction to each particle",
-        "The direction of each particle’s tangent",
-        "The advance of a right-handed screw rotating with the body"
+        "$0.8\\ \\mathrm{m\\,s^{-1}}$",
+        "$1.0\\ \\mathrm{m\\,s^{-1}}$",
+        "$0.6\\ \\mathrm{m\\,s^{-1}}$",
+        "$1.4\\ \\mathrm{m\\,s^{-1}}$"
        ],
-       "answer": 3,
-       "why": "The right-handed screw rule gives its axial direction."
+       "answer": 0,
+       "why": "Only the $0.4\\ \\mathrm m$ perpendicular part counts, giving $v=2(0.4)=0.8\\ \\mathrm{m\\,s^{-1}}$. Using $OP=0.5\\ \\mathrm m$, the axial part, or adding distances gives the distractors."
       }
      ],
      "explain": {
-      "prompt": "Why is the cross product tangential?",
+      "prompt": "Why does $\\boldsymbol\\omega\\times\\mathbf r$ give the velocity?",
       "key_points": [
-       "The component of position along the axis has zero cross product with angular velocity.",
-       "The remaining radius is perpendicular to angular velocity.",
-       "Their cross product is perpendicular to both and has magnitude $\\omega r_\\perp$."
+       "Split $\\overrightarrow{OP}$ into axial $\\overrightarrow{OC}$ and radial $\\overrightarrow{CP}$.",
+       "The axial product is zero.",
+       "The product with $\\overrightarrow{CP}$ is tangent by the right-hand rule.",
+       "Its magnitude is $\\omega CP$."
       ]
-     }
+     },
+     "concepts": [
+      "angular-velocity-as-a-vector-product",
+      "angular-velocity-as-a-vector-direction"
+     ]
     }
    ]
   },
@@ -334,71 +839,277 @@
    "name": "6.6.1 Angular acceleration",
    "blocks": [
     {
-     "id": "angular-acceleration-def",
+     "id": "aa-p1",
+     "type": "para",
+     "level": "core",
+     "text": "Our same turntable starts at $2\\ \\mathrm{rad\\,s^{-1}}$ and speeds up steadily for $2\\ \\mathrm s$. **Predict first:** if it gains $1\\ \\mathrm{rad\\,s^{-1}}$ each second, what is its final angular speed? What if it keeps turning at $2\\ \\mathrm{rad\\,s^{-1}}$ instead? The answers are $4\\ \\mathrm{rad\\,s^{-1}}$ and zero angular acceleration.",
+     "concepts": [
+      "6-6-1-angular-acceleration-definition"
+     ]
+    },
+    {
+     "id": "aa-d1",
      "type": "definition",
      "level": "core",
      "term": "Angular acceleration",
-     "text": "Angular acceleration is the time rate of change of angular velocity: $\\boldsymbol\\alpha=\\dfrac{d\\boldsymbol\\omega}{dt}$.",
-     "quick": "Angular acceleration is the time rate of change of angular velocity."
+     "text": "Angular acceleration $\\boldsymbol\\alpha$ is the time rate of change of angular velocity.",
+     "latex": "\\boldsymbol\\alpha=\\frac{d\\boldsymbol\\omega}{dt}",
+     "quick": "Angular acceleration is the time rate of change of angular velocity.",
+     "concepts": [
+      "6-6-1-angular-acceleration-definition"
+     ]
     },
     {
-     "id": "angular-acceleration-list",
+     "id": "aa-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Angular acceleration for a fixed axis",
+     "latex": "\\boldsymbol\\alpha=\\frac{d\\boldsymbol\\omega}{dt};\\qquad \\alpha=\\frac{d\\omega}{dt}",
+     "where": [
+      [
+       "\\boldsymbol\\alpha",
+       "angular-acceleration vector"
+      ],
+      [
+       "\\boldsymbol\\omega",
+       "angular-velocity vector"
+      ],
+      [
+       "t",
+       "time in seconds"
+      ],
+      [
+       "\\alpha,\\omega",
+       "signed components along one chosen direction on the fixed axis"
+      ]
+     ],
+     "note": "SI unit rad s$^{-2}$; dimensions $[T^{-2}]$. With constant angular acceleration, $\\alpha=\\Delta\\omega/\\Delta t$.",
+     "quick": "$\\alpha=d\\omega/dt$ (fixed axis)",
+     "concepts": [
+      "6-6-1-angular-acceleration-definition",
+      "6-6-1-angular-acceleration-signed"
+     ]
+    },
+    {
+     "id": "aa-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Choose up the fixed axis as positive. Our table changes from $\\omega_i=+2$ to $\\omega_f=+4\\ \\mathrm{rad\\,s^{-1}}$ in $2\\ \\mathrm s$, so $\\alpha=(4-2)/2=+1\\ \\mathrm{rad\\,s^{-2}}$. It gains $1\\ \\mathrm{rad\\,s^{-1}}$ each second. If $\\omega$ stays at $+2\\ \\mathrm{rad\\,s^{-1}}$, then $\\alpha=(2-2)/2=0$. If it slows from $+2$ to $0$ in $2\\ \\mathrm s$, then $\\alpha=(0-2)/2=-1\\ \\mathrm{rad\\,s^{-2}}$: acceleration points down although the table was turning anticlockwise.",
+     "concepts": [
+      "6-6-1-angular-acceleration-signed"
+     ]
+    },
+    {
+     "id": "blk-turntable-accel-lab",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "turntable-accel-lab",
+     "tool": "vt_area",
+     "params": {
+      "v0": 2,
+      "a": 1,
+      "t": 2,
+      "rotation": true,
+      "road": true,
+      "values": true
+     },
+     "caption": "Compare $\\omega=\\omega_0+\\alpha t$: speeding up gives $4$, steady spin gives $2$, and slowing to rest gives $0\\ \\mathrm{rad\\,s^{-1}}$ after $2\\ \\mathrm s$.",
+     "presets": [
+      {
+       "label": "Speeding up",
+       "values": {
+        "v0": 2,
+        "a": 1,
+        "t": 2
+       }
+      },
+      {
+       "label": "Steady",
+       "values": {
+        "v0": 2,
+        "a": 0,
+        "t": 2
+       }
+      },
+      {
+       "label": "Slowing to rest",
+       "values": {
+        "v0": 2,
+        "a": -1,
+        "t": 2
+       }
+      }
+     ],
+     "cards": true,
+     "concepts": [
+      "6-6-1-angular-acceleration-definition",
+      "6-6-1-angular-acceleration-signed"
+     ]
+    },
+    {
+     "id": "aa-p3",
+     "type": "para",
+     "level": "core",
+     "text": "Use the {{turntable-accel-lab.road|turning wheel}} and {{turntable-accel-lab.line|angular-velocity line}}. The controls labelled $v_0$ and $a$ mean $\\omega_0$ in $\\mathrm{rad\\,s^{-1}}$ and $\\alpha$ in $\\mathrm{rad\\,s^{-2}}$ here. Subtract the initial angular velocity from the final value and divide by $2\\,\\mathrm s$: the three accelerations are $+1$, $0$ and $-1\\,\\mathrm{rad\\,s^{-2}}$.",
+     "concepts": [
+      "6-6-1-angular-acceleration-signed"
+     ]
+    },
+    {
+     "id": "aa-l1",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "Angular displacement and angular velocity are analogous to linear displacement and linear velocity.",
-      "For a fixed axis the directions of $\\boldsymbol\\omega$ and $\\boldsymbol\\alpha$ are fixed along the axis. The vector equation reduces to the scalar equation $\\alpha=d\\omega/dt$."
+      "Linear displacement $s$ corresponds to angular displacement $\\theta$.",
+      "Linear velocity $\\mathbf v$ corresponds to angular velocity $\\boldsymbol\\omega$.",
+      "Linear acceleration $d\\mathbf v/dt$ corresponds to angular acceleration $d\\boldsymbol\\omega/dt$.",
+      "A changing direction of $\\boldsymbol\\omega$ also contributes to $\\boldsymbol\\alpha$ in general rotation."
+     ],
+     "title": "Linear and angular quantities",
+     "concepts": [
+      "6-6-1-angular-acceleration-definition"
      ]
     },
     {
-     "id": "angular-acceleration-check",
+     "id": "aa-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "**A spinning table need not have angular acceleration.** Steady $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$ gives $\\alpha=0$. Acceleration measures a change in angular velocity, not whether angular velocity is nonzero.",
+     "quick": "Nonzero angular velocity can have zero angular acceleration.",
+     "concepts": [
+      "6-6-1-angular-acceleration-definition"
+     ]
+    },
+    {
+     "id": "aa-ex1",
+     "type": "example",
+     "level": "core",
+     "problem": "The turntable speeds up from $+2$ to $+4\\ \\mathrm{rad\\,s^{-1}}$ in $2\\ \\mathrm s$. Find its signed angular acceleration.",
+     "steps": [
+      "**Which rule?** For a fixed axis and steady change, use $\\alpha=(\\omega_f-\\omega_i)/\\Delta t$.",
+      "$\\alpha=(4-2)/2=+1\\ \\mathrm{rad\\,s^{-2}}$.",
+      "Check: positive acceleration agrees with increasing positive angular velocity; $(\\mathrm{rad\\,s^{-1}})/\\mathrm s=\\mathrm{rad\\,s^{-2}}$."
+     ],
+     "concepts": [
+      "6-6-1-angular-acceleration-signed"
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: slowing down",
+       "data": {
+        "title": "Signed angular acceleration while slowing",
+        "problem": "The turntable slows uniformly from $+2\\ \\mathrm{rad\\,s^{-1}}$ to rest in $2\\ \\mathrm s$. Find its signed angular acceleration.",
+        "steps": [
+         {
+          "show": "$\\omega_i=+2\\ \\mathrm{rad\\,s^{-1}}$, $\\omega_f=0$, $\\Delta t=2\\ \\mathrm s$",
+          "say": "Take up the axis as positive and list the initial and final angular velocities."
+         },
+         {
+          "show": "$\\Delta\\omega=\\omega_f-\\omega_i=0-2=-2\\ \\mathrm{rad\\,s^{-1}}$",
+          "say": "Subtract the initial value from the final value.",
+          "ask": {
+           "prompt": "What is $\\Delta\\omega$?",
+           "choices": [
+            "$-2\\ \\mathrm{rad\\,s^{-1}}$",
+            "$+2\\ \\mathrm{rad\\,s^{-1}}$",
+            "$0\\ \\mathrm{rad\\,s^{-1}}$",
+            "$+4\\ \\mathrm{rad\\,s^{-1}}$"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "This reverses the subtraction.",
+            "The angular velocity changed.",
+            "This adds initial and final values."
+           ]
+          }
+         },
+         {
+          "show": "$\\alpha=\\dfrac{-2}{2}=-1\\ \\mathrm{rad\\,s^{-2}}$",
+          "say": "Divide the change by the elapsed time.",
+          "ask": {
+           "prompt": "What is $\\alpha$?",
+           "choices": [
+            "$+1\\ \\mathrm{rad\\,s^{-2}}$",
+            "$-1\\ \\mathrm{rad\\,s^{-2}}$",
+            "$-4\\ \\mathrm{rad\\,s^{-2}}$",
+            "$0\\ \\mathrm{rad\\,s^{-2}}$"
+           ],
+           "answer": 1,
+           "why": [
+            "This drops the negative sign.",
+            "",
+            "This multiplies by time.",
+            "Slowing means angular velocity changes."
+           ]
+          }
+         }
+        ],
+        "result": "$\\alpha=-1\\ \\mathrm{rad\\,s^{-2}}$"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aa-tip",
+     "type": "tip",
+     "level": "more",
+     "text": "Choose a positive direction along the fixed axis. Subtract initial $\\omega$ from final $\\omega$, divide by elapsed time, and check the sign against speeding up or slowing down."
+    },
+    {
+     "id": "aa-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "angular-acceleration-check-q1",
-       "q": "Angular acceleration is the time rate of change of:",
+       "id": "aa-chk-q1",
+       "q": "A turntable keeps $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$ in a fixed direction. Its angular acceleration is:",
        "options": [
-        "Linear momentum",
-        "Angular displacement alone",
-        "Angular velocity",
-        "Moment of inertia"
+        "$2\\ \\mathrm{rad\\,s^{-2}}$",
+        "$4\\ \\mathrm{rad\\,s^{-2}}$",
+        "zero",
+        "cannot be found without radius"
        ],
        "answer": 2,
-       "why": "It is the derivative of angular velocity."
+       "why": "Angular acceleration measures change in angular velocity, so constant $\\omega$ gives $\\alpha=0$. The $2$ option copies angular velocity, $4$ squares it, and radius does not determine its rate of change."
       },
       {
-       "id": "angular-acceleration-check-q2",
-       "q": "For a fixed axis, which scalar relation applies?",
+       "id": "aa-chk-q2",
+       "q": "With upward positive, angular velocity changes uniformly from $+2$ to $0\\ \\mathrm{rad\\,s^{-1}}$ in $2\\ \\mathrm s$. $\\alpha$ is:",
        "options": [
-        "$\\alpha=d\\theta/dt$",
-        "$\\alpha=d\\omega/dt$",
-        "$\\alpha=\\omega r$",
-        "$\\alpha=I\\omega$"
+        "$+1\\ \\mathrm{rad\\,s^{-2}}$",
+        "$0\\ \\mathrm{rad\\,s^{-2}}$",
+        "$-2\\ \\mathrm{rad\\,s^{-2}}$",
+        "$-1\\ \\mathrm{rad\\,s^{-2}}$"
        ],
-       "answer": 1,
-       "why": "The scalar relation is the time derivative of angular velocity."
+       "answer": 3,
+       "why": "$\\alpha=(0-2)/2=-1\\ \\mathrm{rad\\,s^{-2}}$. The positive option loses the sign, $-2$ omits division by time, and zero overlooks the change."
       }
      ],
      "explain": {
-      "prompt": "How is angular acceleration defined?",
+      "prompt": "What is angular acceleration, and why can it point opposite to angular velocity?",
       "key_points": [
-       "Angular velocity describes the rate of angular displacement.",
-       "Angular acceleration is the time derivative of angular velocity.",
-       "For a fixed axis the corresponding signed scalar equation applies."
+       "It is the rate of change of angular velocity.",
+       "The vector definition is $d\\boldsymbol\\omega/dt$.",
+       "For a fixed axis use the signed component.",
+       "Slowing a positive spin gives negative angular acceleration."
       ]
-     }
+     },
+     "concepts": [
+      "6-6-1-angular-acceleration-definition",
+      "6-6-1-angular-acceleration-signed"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$\\omega=d\\theta/dt$.",
-  "$v=\\omega r$ for perpendicular distance $r$.",
-  "All parts of a rigid body share angular velocity in pure rotation.",
-  "Angular velocity points along the axis by the right-handed screw rule.",
-  "$\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$.",
-  "$\\boldsymbol\\alpha=d\\boldsymbol\\omega/dt$."
+  "For a particle at perpendicular distance $r_\\perp$ from a fixed axis, $v=\\omega r_\\perp$; points on the axis are stationary.",
+  "Angular velocity is $\\omega=d\\theta/dt$; all points of a rigid body in pure rotation share the same angular velocity.",
+  "Pure translation shares linear velocity; fixed-axis pure rotation shares angular velocity, while linear speeds may differ.",
+  "For fixed-axis rotation, $\\boldsymbol\\omega$ points along the axis by the right-handed screw rule and $\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$.",
+  "$\\boldsymbol\\alpha=d\\boldsymbol\\omega/dt$; on a fixed axis, $\\alpha=d\\omega/dt$ for signed components."
  ]
 }

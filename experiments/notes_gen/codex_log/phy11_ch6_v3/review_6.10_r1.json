@@ -1,0 +1,95 @@
+{
+  "topic": "6.10",
+  "problems": [
+    {
+      "where": "pos-d1",
+      "kind": "physics",
+      "what": "The concept tip incorrectly says every point of the wheel has the same angular position, although points at different places have different positions and points on the axis have no angular position.",
+      "fix": "Change the concept tip to: “A marked point off the axle specifies the wheel’s orientation; all points off the axle turn through the same angle in the same time.”"
+    },
+    {
+      "where": "pos-p1",
+      "kind": "coverage",
+      "what": "The story never specifies that anticlockwise is positive or that angular position counts complete turns, so its positions above one revolution are ambiguous.",
+      "fix": "Add: “Take anticlockwise as positive. Keep counting the angle through complete turns: after one full turn it increases by $2\\pi$ rad even though the mark points in the same direction.”"
+    },
+    {
+      "where": "pos-d2",
+      "kind": "language",
+      "what": "The definitions use time rate of change without explaining rate or instantaneous rate.",
+      "fix": "After the definition add: “A rate is a change per unit time; an instantaneous rate is the rate at one instant.”"
+    },
+    {
+      "where": "pos-f1",
+      "kind": "tools",
+      "what": "The formula symbol labels contain dollar delimiters even though the renderer adds them, so the displayed where symbols have doubled delimiters; the same defect affects all three equation formulas.",
+      "fix": "In the where entries of pos-f1, eq-f1, eq-f2 and eq-f3, write each symbol as raw LaTeX without surrounding $ signs; leave the descriptions unchanged."
+    },
+    {
+      "where": "pos-f1",
+      "kind": "language",
+      "what": "The sentence about angular velocity never having a direction is a pedantic caveat.",
+      "fix": "Replace the note with: “For fixed-axis rotation, use signed values: positive and negative distinguish opposite senses.”"
+    },
+    {
+      "where": "pos-chk",
+      "kind": "method",
+      "what": "The explanation for the second MCQ does not identify why its three distractors are wrong.",
+      "fix": "Replace its explanation with: “Constant angular velocity means $\\alpha=d\\omega/dt=0$. Constant velocity still changes position; acceleration is the change of velocity, not the velocity itself; and zero acceleration does not mean zero velocity.”"
+    },
+    {
+      "where": "eq-p3",
+      "kind": "coverage",
+      "what": "The planned story result in revolutions is missing.",
+      "fix": "Add: “The $8\\,\\mathrm{rad}$ turned is $8/(2\\pi)=4/\\pi\\approx1.273$ revolutions.”"
+    },
+    {
+      "where": "eq-f3",
+      "kind": "language",
+      "what": "Eliminating time is used without explaining what it means.",
+      "fix": "Replace the second sentence of the note with: “It follows by combining (6.36) and (6.37) to remove $t$.”"
+    },
+    {
+      "where": "eq-t1",
+      "kind": "language",
+      "what": "The caption refers to the source rather than directly explaining the convention.",
+      "fix": "Replace its last sentence with: “The form $v^2=v_0^2+2ax$ uses $x$ for displacement from the start, or takes $x_0=0$.”"
+    },
+    {
+      "where": "eq-p5",
+      "kind": "language",
+      "what": "The paragraph repeats the graph-area explanation in eq-p6 and refers to the source and implementation details at length.",
+      "fix": "Replace with: “Tap a preset and compare angle turned and final angular velocity: accelerating, $8\\,\\mathrm{rad}$ and $3\\,\\mathrm{rad/s}$; steady, $4\\,\\mathrm{rad}$ and $1\\,\\mathrm{rad/s}$; accelerating at $2\\,\\mathrm{s}$, $3\\,\\mathrm{rad}$ and $2\\,\\mathrm{rad/s}$; faster increase, $12\\,\\mathrm{rad}$ and $5\\,\\mathrm{rad/s}$. Read the controls $v_0$ and $a$ as $\\omega_0$ in rad/s and $\\alpha$ in rad/s².”"
+    },
+    {
+      "where": "eq-area-lab",
+      "kind": "language",
+      "what": "The caption mentions source inputs and duplicates the example instead of describing the lab.",
+      "fix": "Replace the caption with: “Tap a preset first, then use the sliders to compare the angle turned and the final angular velocity.”"
+    },
+    {
+      "where": "eq-ex610",
+      "kind": "language",
+      "what": "First principles, integrate and initial condition are used without the plain explanations requested in the plan.",
+      "fix": "Add before the first step: “First principles means starting from a defining relation. To integrate is to add up tiny changes to find the accumulated quantity; an initial condition gives its value at the start.”"
+    },
+    {
+      "where": "eq-der2",
+      "kind": "language",
+      "what": "A Python escape turns the alpha in the fifth step’s reason into a control character, breaking the displayed formula.",
+      "fix": "Replace the fifth step’s reason with “multiply the displacement form of Eq. (6.37) by $2\\alpha$”, using a raw or properly escaped Python string."
+    },
+    {
+      "where": "eq-der2",
+      "kind": "language",
+      "what": "The quick line is long and adds a pedantic comment about division by zero.",
+      "fix": "Replace the quick line with: “Integrate angular velocity for position; eliminate time for the velocity–displacement relation.” Put the $t=0$ check in the derivation text and delete the $\\alpha=0$ caveat."
+    },
+    {
+      "where": "eq-ex611",
+      "kind": "language",
+      "what": "The example uses rpm and revolution before explaining them, and ends with an unnecessary reference to the source.",
+      "fix": "Add to the problem: “rpm means revolutions per minute; one revolution is one complete turn, or $2\\pi$ rad.” Delete “The source writes $\\theta$ for angle turned, which takes $\\theta_0=0$.”"
+    }
+  ]
+}
