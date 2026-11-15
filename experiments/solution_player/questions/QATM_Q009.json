@@ -1,0 +1,147 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QATM_Q009",
+ "meta": {
+  "title": "Stopping potential graph",
+  "chip": "Chemistry · Structure of Atom · Photoelectric Effect",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Photoelectric Effect"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The graph shows stopping potential $V_{s}$ against incident frequency $\\nu$. If the marked horizontal intercept is $\\nu _{x}$, the metal’s threshold wavelength equals"
+  ],
+  "options": [
+   {
+    "text": "hνₓ",
+    "why_wrong": "hνₓ is the work function, an energy, rather than a wavelength."
+   },
+   {
+    "text": "hνₓ/c",
+    "why_wrong": "This expression does not have dimensions of length."
+   },
+   {
+    "text": "c/$\\nu _{x}$"
+   },
+   {
+    "text": "$\\nu _{x}$/c",
+    "why_wrong": "νₓ/c is the threshold wavenumber, not wavelength."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "ν",
+     "min": 0,
+     "max": 8
+    },
+    "y": {
+     "label": "Vₛ",
+     "min": 0,
+     "max": 6
+    },
+    "items": [
+     {
+      "type": "line",
+      "id": "frequency-axis",
+      "from": [
+       -0.10619469026548672,
+       0
+      ],
+      "to": [
+       8.283185840707965,
+       0
+      ],
+      "color": "ink"
+     },
+     {
+      "type": "line",
+      "id": "potential-axis",
+      "from": [
+       0,
+       -0.15
+      ],
+      "to": [
+       0,
+       6.15
+      ],
+      "color": "ink"
+     },
+     {
+      "type": "line",
+      "id": "metal",
+      "from": [
+       3,
+       0
+      ],
+      "to": [
+       7,
+       5
+      ],
+      "color": "ink"
+     },
+     {
+      "type": "text",
+      "id": "intercept",
+      "at": [
+       3,
+       -0.5
+      ],
+      "text": "νₓ"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Express the threshold wavelength using the marked intercept.",
+ "steps": [
+  {
+   "title": "Read the intercept",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At the horizontal intercept Vₛ = 0, so Einstein’s equation identifies νₓ as the threshold frequency."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Convert frequency to wavelength",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Using c = ν₀λ₀ gives the threshold wavelength c/νₓ."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Identify the zero-kinetic-energy intercept, then use the wave relation.",
+ "mistake": "Confusing slope with threshold.",
+ "remember": "The frequency-axis intercept is ν₀, and λ₀ = c/ν₀.",
+ "source": {
+  "source_key": "csv:intake_qf_chem11_atom:chemistry_1_structure_of_atom-A2.4",
+  "explanation": "At the horizontal intercept Vₛ = 0, so Einstein’s equation identifies νₓ as the threshold frequency.\nUsing c = ν₀λ₀ gives the threshold wavelength c/νₓ.",
+  "factory_id": "chemistry_1_structure_of_atom-A2.4",
+  "variant": "A2.4",
+  "role": "practice"
+ }
+}

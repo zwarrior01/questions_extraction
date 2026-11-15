@@ -1,0 +1,145 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QATM_Q054",
+ "meta": {
+  "title": "Probability density graph",
+  "chip": "Chemistry · Structure of Atom · Shapes of Atomic Orbitals",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Shapes of Atomic Orbitals"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The plots show the same probability density |$\\psi$|² for a hydrogenic s orbital; the lower plot enlarges the vertical scale. Which orbital is represented?"
+  ],
+  "options": [
+   {
+    "text": "The M-shell s orbital",
+    "why_wrong": "The 3s orbital has two finite-radius radial nodes."
+   },
+   {
+    "text": "The N-shell s orbital",
+    "why_wrong": "The 4s orbital has three finite-radius radial nodes."
+   },
+   {
+    "text": "The K-shell s orbital",
+    "why_wrong": "The 1s orbital has no radial node."
+   },
+   {
+    "text": "The L-shell s orbital"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "panels",
+   "params": {
+    "columns": 1,
+    "letters": false,
+    "panels": [
+     {
+      "tool": "graph",
+      "caption": "Full density curve",
+      "params": {
+       "x": {
+        "label": "r/a₀",
+        "min": 0,
+        "max": 10,
+        "ticks": 2
+       },
+       "y": {
+        "label": "|ψ|²",
+        "min": 0,
+        "max": 0.13
+       },
+       "items": [
+        {
+         "id": "density",
+         "type": "curve",
+         "fn": "(1-x/2)^2*exp(-x)/8",
+         "from": 0,
+         "to": 10,
+         "color": "ink"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "graph",
+      "caption": "Vertical scale × 30; upper part clipped",
+      "params": {
+       "x": {
+        "label": "r/a₀",
+        "min": 0,
+        "max": 10,
+        "ticks": 2
+       },
+       "y": {
+        "label": "|ψ|²",
+        "min": 0,
+        "max": 0.004333333333333333
+       },
+       "items": [
+        {
+         "id": "density",
+         "type": "curve",
+         "fn": "(1-x/2)^2*exp(-x)/8",
+         "from": 0,
+         "to": 10,
+         "color": "ink"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Identify the orbital from the probability-density plots.",
+ "steps": [
+  {
+   "title": "Count radial nodes",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The curve reaches zero once at a finite nonzero radius and then has an outer maximum. There is one radial node."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Identify n",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For an s orbital l = 0, and radial nodes = n − 1. Therefore n = 2: the L-shell s orbital."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Count finite-radius zeros, excluding the asymptotic approach to zero.",
+ "mistake": "Counting the origin as a radial node.",
+ "remember": "An ns orbital has n − 1 radial nodes.",
+ "source": {
+  "source_key": "csv:intake_qf_chem11_atom:chemistry_1_structure_of_atom-E2.2",
+  "explanation": "The curve reaches zero once at a finite nonzero radius and then has an outer maximum. There is one radial node.\nFor an s orbital l = 0, and radial nodes = n − 1. Therefore n = 2: the L-shell s orbital.",
+  "factory_id": "chemistry_1_structure_of_atom-E2.2",
+  "variant": "E2.2",
+  "role": "practice"
+ }
+}

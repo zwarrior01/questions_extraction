@@ -1,0 +1,96 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QATM_Q039",
+ "meta": {
+  "title": "Percentage accuracy",
+  "chip": "Chemistry · Structure of Atom · Heisenberg's Uncertainty Principle",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Heisenberg's Uncertainty Principle"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A $25.0\\,\\text{g}$ ball moves at $20.0\\,\\text{m}\\,\\text{s}^{-1}$ with velocity uncertainty $0.50\\,\\%$. Find its minimum position uncertainty. Take h = $6.60 \\times 10^{-34}\\,\\text{J}\\,\\text{s}$."
+  ],
+  "options": [
+   {
+    "text": "$2.1 \\times 10^{-32}\\,\\text{m}$"
+   },
+   {
+    "text": "$4.2 \\times 10^{-32}\\,\\text{m}$",
+    "why_wrong": "This uses h/(2π) in place of h/(4π)."
+   },
+   {
+    "text": "$2.1 \\times 10^{-34}\\,\\text{m}$",
+    "why_wrong": "This treats 0.50% as a fraction 0.50."
+   },
+   {
+    "text": "$2.1 \\times 10^{-35}\\,\\text{m}$",
+    "why_wrong": "This treats the gram value as a kilogram value."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Find the position bound from the percentage velocity uncertainty.",
+ "steps": [
+  {
+   "title": "Use the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The absolute uncertainty is Δv = v × 0.50/100; convert the mass to kilograms.",
+       "The lower bound is Δx = h/(4πmΔv)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Substitute the data",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Δv = 20.0 × (0.50/100) m s⁻¹; insert this and m = 25.0 × 10⁻³ kg into h/(4πmΔv)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate the result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 2.1 × 10⁻³² m."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+ "mistake": "Treating percent as a fractional uncertainty without dividing by 100.",
+ "remember": "Dv = v accuracy/100.",
+ "source": {
+  "source_key": "csv:intake_qf_chem11_atom:chemistry_1_structure_of_atom-D1.2",
+  "explanation": "The absolute uncertainty is Δv = v × 0.50/100; convert the mass to kilograms.\nThe lower bound is Δx = h/(4πmΔv).\nΔv = 20.0 × (0.50/100) m s⁻¹; insert this and m = 25.0 × 10⁻³ kg into h/(4πmΔv).\nThe required value is 2.1 × 10⁻³² m.",
+  "factory_id": "chemistry_1_structure_of_atom-D1.2",
+  "variant": "D1.2",
+  "role": "challenge"
+ }
+}

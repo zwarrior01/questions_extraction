@@ -1,0 +1,107 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QATM_Q130",
+ "meta": {
+  "title": "Probability density graph",
+  "chip": "Chemistry · Structure of Atom · Shapes of Atomic Orbitals",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Shapes of Atomic Orbitals"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The graph shows the probability density |$\\psi$|² against distance from the nucleus for a hydrogen s orbital. Which orbital does it represent?"
+  ],
+  "options": [
+   {
+    "text": "$1\\,\\text{s}$"
+   },
+   {
+    "text": "$2\\,\\text{s}$",
+    "why_wrong": "The 2s orbital has one radial node."
+   },
+   {
+    "text": "$3\\,\\text{s}$",
+    "why_wrong": "The 3s orbital has two radial nodes."
+   },
+   {
+    "text": "$4\\,\\text{s}$",
+    "why_wrong": "The 4s orbital has three radial nodes."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "r/a₀",
+     "min": 0,
+     "max": 5
+    },
+    "y": {
+     "label": "|ψ|²",
+     "min": 0,
+     "max": 1.1
+    },
+    "items": [
+     {
+      "id": "density",
+      "type": "curve",
+      "fn": "exp(-2*x)",
+      "from": 0,
+      "to": 5,
+      "color": "ink"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "The graph shows the probability density |ψ|² against distance from the nucleus for a hydrogen s orbital. Which orbital does it represent?",
+ "steps": [
+  {
+   "title": "Use the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The plotted density has no radial node."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclude",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For an s orbital, radial nodes equal n − 1; therefore the orbital is 1s."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Apply the orbital property or the supplied relation.",
+ "mistake": "The 2s orbital has one radial node.",
+ "remember": "For an s orbital, radial nodes equal n − 1; therefore the orbital is 1s.",
+ "source": {
+  "source_key": "csv:intake_qf_chem11_atom:chemistry_1_structure_of_atom-E2.2-s2",
+  "explanation": "The plotted density has no radial node.\nFor an s orbital, radial nodes equal n − 1; therefore the orbital is 1s.",
+  "factory_id": "chemistry_1_structure_of_atom-E2.2-s2",
+  "variant": "E2.2",
+  "role": "practice"
+ }
+}

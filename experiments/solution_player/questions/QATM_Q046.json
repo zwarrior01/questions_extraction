@@ -1,0 +1,96 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QATM_Q046",
+ "meta": {
+  "title": "Restricted shell count",
+  "chip": "Chemistry · Structure of Atom · Orbitals and Quantum Numbers",
+  "subject": "Chemistry",
+  "chapter": "Structure of Atom",
+  "subtopic": "Orbitals and Quantum Numbers"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "In a completely filled shell with n = 5, how many electrons have $m_{l}$ = +2?"
+  ],
+  "options": [
+   {
+    "text": "6.00"
+   },
+   {
+    "text": "10.0",
+    "why_wrong": "This counts all five subshells although l = 0 and 1 cannot have ml = +2."
+   },
+   {
+    "text": "3.00",
+    "why_wrong": "This counts orbitals but allows only one spin projection."
+   },
+   {
+    "text": "12.0",
+    "why_wrong": "This doubles the two-spin occupancy a second time."
+   }
+  ],
+  "answer": 1
+ },
+ "ask": "Count the electrons with the specified n and mₗ.",
+ "steps": [
+  {
+   "title": "Use the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For ml = +2 the allowed subshells have l = 2, 3 and 4.",
+       "Each supplies one orbital with this ml and two opposite-spin electrons."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Substitute the data",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The allowed l values are 2, 3 and 4, so the electron count is 2 × (5 − 2)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate the result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The required value is 6.00."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Apply the relation shown in the first step, keeping quantities in consistent units.",
+ "mistake": "Counting unavailable l values.",
+ "remember": "one orbital per allowed l at fixed ml; 2 electrons per orbital.",
+ "source": {
+  "source_key": "csv:intake_qf_chem11_atom:chemistry_1_structure_of_atom-E1.3",
+  "explanation": "For ml = +2 the allowed subshells have l = 2, 3 and 4.\nEach supplies one orbital with this ml and two opposite-spin electrons.\nThe allowed l values are 2, 3 and 4, so the electron count is 2 × (5 − 2).\nThe required value is 6.00.",
+  "factory_id": "chemistry_1_structure_of_atom-E1.3",
+  "variant": "E1.3",
+  "role": "challenge"
+ }
+}
