@@ -1,5 +1,10 @@
 # Codex handoff: write chapter notes with the live figure tools (no paid APIs)
 
+> **From 2026-11-15 every new note follows spec v3 (`note_spec_v3.md`) through `codex_log/run_v3.py`:** Terra plans
+> each topic, Luna writes it, Terra reviews, Luna fixes, the checker must report 0, Claude reviews the screenshots.
+> The model note is `claude_notes/phy11_ch6/t67.py`. Before the next chapter: per-topic build/check, ~3 topics in
+> parallel, one review round. The hard rules below still apply; the v2 voice rules do not.
+
 You are writing study notes for NCERT chapters in this repo. **You write every note yourself**, as JSON, in this
 session. No model API is called at any point, by you or by any script you run. This replaces the old pipeline
 (`chapter_notes.py`, `notes_pipeline.py`, `generate_notes.py`), which sends prompts to paid models: **do not run those

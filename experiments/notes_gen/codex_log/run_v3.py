@@ -154,6 +154,9 @@ def topic(num):
         items = "\n".join(f"- [{p.get('kind')}] {p.get('where')}: {p.get('what')} Fix: {p.get('fix')}" for p in pr)
         codex(FIX.format(out=rel(rv), items=items, **a), f"fix-{num}-r{rnd}", LUNA)
     n, out = check(num)
+    if n != 0:   # a last fix only for what the checker still reports
+        codex(FIX.format(out="the checker", items=out, **a), f"fix-{num}-checker", LUNA)
+        n, out = check(num)
     log(f"{num}: DONE, checker {n}" + ("" if n == 0 else "\n" + out))
 
 
