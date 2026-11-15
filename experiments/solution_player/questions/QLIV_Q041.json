@@ -1,0 +1,83 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QLIV_Q041",
+ "meta": {
+  "title": "Count distinct genera",
+  "chip": "Biology · 1. The Living World · 1.2.2 Genus",
+  "subject": "Biology",
+  "chapter": "1. The Living World",
+  "subtopic": "1.2.2 Genus"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "How many genera occur in Solanum nigrum, Panthera pardus, Musca domestica, Solanum melongena, Homo sapiens and Panthera leo?"
+  ],
+  "options": [
+   {
+    "text": "3",
+    "why_wrong": "This omits one of the distinct generic names in the list."
+   },
+   {
+    "text": "4"
+   },
+   {
+    "text": "6",
+    "why_wrong": "This counts binomials rather than distinct generic names."
+   },
+   {
+    "text": "2",
+    "why_wrong": "This counts only genera represented more than once and omits the singly represented genera."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "How many genera occur in Solanum nigrum, Panthera pardus, Musca domestica, Solanum melongena, Homo sapiens and Panthera leo?",
+ "steps": [
+  {
+   "title": "Apply the biological criterion",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The first component of each binomial identifies its genus.",
+       "Solanum and Panthera each recur; Musca and Homo are each counted once."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclusion",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "There are 4 distinct genera."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Apply the distinction: Count distinct generic names, not the number of binomials.",
+ "mistake": "Counting different specific epithets as different genera.",
+ "remember": "Count distinct generic names, not the number of binomials.",
+ "source": {
+  "source_key": "csv:intake_qf_bio11_living:diversity_in_the_living_world_1_the_living_world-D3.1",
+  "explanation": "The first component of each binomial identifies its genus.\nSolanum and Panthera each recur; Musca and Homo are each counted once.\nThere are 4 distinct genera.",
+  "factory_id": "diversity_in_the_living_world_1_the_living_world-D3.1",
+  "variant": "D3.1",
+  "role": "anchor"
+ }
+}
