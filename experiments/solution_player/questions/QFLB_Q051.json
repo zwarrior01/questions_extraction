@@ -1,0 +1,96 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q051",
+ "meta": {
+  "title": "Jet impact on a mesh",
+  "chip": "Physics · Mechanical Properties of Fluids · Speed of Efflux: Torricelli’s Law",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Speed of Efflux: Torricelli’s Law"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A water jet hits a mesh normally at $4\\,\\text{m}\\,\\text{s}^{-1}$. Half passes unchanged, one quarter stops and one quarter reverses at the same speed. Find force per unit jet area. Water density is $1000\\,\\text{kg}\\,\\text{m}^{-3}$."
+  ],
+  "options": [
+   {
+    "text": "$16000\\,\\text{Pa}$",
+    "why_wrong": "This uses the full jet momentum flux as if all water stopped."
+   },
+   {
+    "text": "$12000\\,\\text{Pa}$"
+   },
+   {
+    "text": "$8000\\,\\text{Pa}$",
+    "why_wrong": "This counts reversal as stopping and misses half the reflected momentum change."
+   },
+   {
+    "text": "$4000\\,\\text{Pa}$",
+    "why_wrong": "This includes only the stopped fraction."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find force per unit jet area..",
+ "steps": [
+  {
+   "title": "Set up the physics",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Only the stopped and reversed fractions transfer momentum to the mesh."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
+       "The transmitted half contributes no force; F/A = ρv²(fstop + 2freverse)."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "12000 Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Only the stopped and reversed fractions transfer momentum to the mesh.",
+ "mistake": "This uses the full jet momentum flux as if all water stopped.",
+ "remember": "Stopping transfers v per unit mass, while reversal transfers 2v per unit mass.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-C2.4",
+  "explanation": "Only the stopped and reversed fractions transfer momentum to the mesh.\nStopping transfers v per unit mass, while reversal transfers 2v per unit mass.\nThe transmitted half contributes no force; F/A = ρv²(fstop + 2freverse).\n12000 Pa.",
+  "factory_id": "physics_mechanical_properties_of_fluids-C2.4",
+  "variant": "C2.4",
+  "role": "practice"
+ }
+}

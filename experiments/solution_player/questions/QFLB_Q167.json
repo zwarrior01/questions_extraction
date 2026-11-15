@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q167",
+ "meta": {
+  "title": "Depth from bubble pressure",
+  "chip": "Physics · Mechanical Properties of Fluids · Drops and Bubbles",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Drops and Bubbles"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A hemispherical air bubble of radius $0.010\\,\\text{mm}$ at a submerged tube end has pressure $1.20 \\times 10^{5}\\,\\text{Pa}$. The depth of the tube end in water is (Atmospheric pressure = 10⁵ Pa, T = $0.050\\,\\text{N}\\,\\text{m}^{-1}$, $\\rho$ = $1000\\,\\text{kg}\\,\\text{m}^{-3}$, g = $10\\,\\text{m}\\,\\text{s}^{-2}$.)"
+  ],
+  "options": [
+   {
+    "text": "$0.50\\,\\text{m}$",
+    "why_wrong": "This halves the water head even though no factor two enters hydrostatics."
+   },
+   {
+    "text": "$2.0\\,\\text{m}$",
+    "why_wrong": "This assigns the whole gauge pressure to the water head."
+   },
+   {
+    "text": "$1.0\\,\\text{m}$"
+   },
+   {
+    "text": "$3.0\\,\\text{m}$",
+    "why_wrong": "This adds the bubble excess pressure instead of subtracting it."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the tube-end depth.",
+ "steps": [
+  {
+   "title": "Find capillary pressure",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The single-interface excess pressure is 2T/r = 10000 Pa."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the water head",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ρgh = 120000 − 100000 − 10000 = 10000 Pa."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Calculate depth",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "h = 1.0 m."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Subtract atmospheric and capillary pressures before finding the water head.",
+ "mistake": "This halves the water head even though no factor two enters hydrostatics.",
+ "remember": "Only the remaining pressure after subtracting Pₐ and 2T/r measures the liquid depth.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-F1.3-s2",
+  "explanation": "The single-interface excess pressure is 2T/r = 10000 Pa.\nΡgh = 120000 − 100000 − 10000 = 10000 Pa.\nH = 1.0 m.",
+  "factory_id": "physics_mechanical_properties_of_fluids-F1.3-s2",
+  "variant": "F1.3",
+  "role": "challenge"
+ }
+}

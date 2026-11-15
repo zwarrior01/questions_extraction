@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q172",
+ "meta": {
+  "title": "Capillary rise above compressed air",
+  "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Capillary Rise"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Air above a water reservoir is compressed isothermally from $1001\\,\\text{cm}^{3}$ at atmospheric pressure 10⁵ Pa to $1000\\,\\text{cm}^{3}$. The resulting total equilibrium height of the liquid column in the open capillary above the reservoir surface is (r = $0.20\\,\\text{mm}$, T = $0.040\\,\\text{N}\\,\\text{m}^{-1}$, $\\theta$ = $0^\\circ$, $\\rho$ = $1000\\,\\text{kg}\\,\\text{m}^{-3}$, g = $10\\,\\text{m}\\,\\text{s}^{-2}$)."
+  ],
+  "options": [
+   {
+    "text": "$1.0\\,\\text{cm}$",
+    "why_wrong": "This ignores the pressure difference across the meniscus."
+   },
+   {
+    "text": "$5.0\\,\\text{cm}$"
+   },
+   {
+    "text": "$3.0\\,\\text{cm}$",
+    "why_wrong": "This subtracts the gas overpressure from the capillary contribution."
+   },
+   {
+    "text": "$4.0\\,\\text{cm}$",
+    "why_wrong": "This ignores the trapped-air compression."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the rise above the reservoir surface.",
+ "steps": [
+  {
+   "title": "Find the gas pressure",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the capillary pressure",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For zero contact angle, 2T/r = 400 Pa."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Balance the liquid column",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ρgh = 100 + 400 = 500 Pa; the rise is 5.0 cm."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use Boyle’s law and add the gas overpressure to the capillary pressure.",
+ "mistake": "This ignores the pressure difference across the meniscus.",
+ "remember": "Gas overpressure and wetting capillarity both raise the liquid in the open tube.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-F3.2-s2",
+  "explanation": "Pgas = Pₐ(1001/1000), so the excess gas pressure is 100 Pa.\nFor zero contact angle, 2T/r = 400 Pa.\nΡgh = 100 + 400 = 500 Pa; the rise is 5.0 cm.",
+  "factory_id": "physics_mechanical_properties_of_fluids-F3.2-s2",
+  "variant": "F3.2",
+  "role": "challenge"
+ }
+}

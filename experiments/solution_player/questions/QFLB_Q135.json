@@ -1,0 +1,256 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q135",
+ "meta": {
+  "title": "Jet horizontal range",
+  "chip": "Physics · Mechanical Properties of Fluids · Speed of Efflux: Torricelli’s Law",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Speed of Efflux: Torricelli’s Law"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Water issues horizontally from the small hole in the open tank shown. The surface and hole are $3.6\\,\\text{m}$ and $1.2\\,\\text{m}$ above the tray. The horizontal range of the jet is (g = $9.8\\,\\text{m}\\,\\text{s}^{-2}$)"
+  ],
+  "options": [
+   {
+    "text": "$3.39\\,\\text{m}$"
+   },
+   {
+    "text": "$1.68\\,\\text{m}$",
+    "why_wrong": "The fall time is the square root of 2y/g."
+   },
+   {
+    "text": "$4.16\\,\\text{m}$",
+    "why_wrong": "The exit head is the surface-to-hole depth, not the surface height above the tray."
+   },
+   {
+    "text": "$4.8\\,\\text{m}$",
+    "why_wrong": "Using the driving depth of 2.4 m as both the efflux head and the fall height gives R = 2 × 2.4 m = 4.8 m; interchanging the actual depth and fall height leaves the range unchanged."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "hints": false,
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        4.5
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        4.5
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     }
+    ],
+    "lines": [
+     {
+      "from": [
+       0,
+       3.6
+      ],
+      "to": [
+       2,
+       3.6
+      ],
+      "dashed": false,
+      "color": "v"
+     },
+     {
+      "from": [
+       2,
+       1.2
+      ],
+      "to": [
+       3.1,
+       1.2
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       6,
+       0
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       -0.5,
+       0
+      ],
+      "to": [
+       -0.5,
+       3.6
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       3.7,
+       0
+      ],
+      "to": [
+       3.7,
+       1.2
+      ],
+      "dashed": false,
+      "color": "ink"
+     }
+    ],
+    "points": [
+     {
+      "id": "hole",
+      "at": [
+       2,
+       1.2
+      ],
+      "dot": true
+     }
+    ],
+    "vectors": [
+     {
+      "from": [
+       2.2,
+       1.2
+      ],
+      "to": [
+       3.2,
+       1.2
+      ],
+      "label": "v",
+      "color": "v",
+      "value": false
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       -1.1,
+       1.8
+      ],
+      "text": "3.6 m",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       4.45,
+       0.6
+      ],
+      "text": "1.2 m",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       5,
+       -0.6
+      ],
+      "text": "Tray",
+      "anchor": "middle",
+      "size": 17
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the jet range.",
+ "steps": [
+  {
+   "title": "Choose the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Calculate efflux speed from the depth and flight time from the height above the tray."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the model",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The driving depth is H − y, while the falling jet descends through y.",
+       "Use v = √[2g(H − y)] and t = √(2y/g), then R = vt.",
+       "v = 6.86 m s⁻¹"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evaluate the intermediate quantities",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "t = 0.495 s"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "3.39 m"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Calculate efflux speed from the depth and flight time from the height above the tray.",
+ "mistake": "The exit head is the surface-to-hole depth, not the surface height above the tray.",
+ "remember": "Calculate efflux speed from the depth and flight time from the height above the tray.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-C2.1-s2",
+  "explanation": "The driving depth is H − y, while the falling jet descends through y.\nUse v = √[2g(H − y)] and t = √(2y/g), then R = vt.\nV = 6.86 m s⁻¹\nT = 0.495 s\n3.39 m",
+  "factory_id": "physics_mechanical_properties_of_fluids-C2.1-s2",
+  "variant": "C2.1",
+  "role": "anchor"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q150",
+ "meta": {
+  "title": "Pressure loss in parallel capillaries",
+  "chip": "Physics · Mechanical Properties of Fluids · Viscosity and Shear Rate",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Viscosity and Shear Rate"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Two horizontal capillaries (radii $0.50\\,\\text{mm}$, $1.0\\,\\text{mm}$; lengths $25\\,\\text{cm}$, $50\\,\\text{cm}$) are connected in parallel. Their combined flow enters through a tube of radius $1.5\\,\\text{mm}$ at mean speed $1.0\\,\\text{cm}\\,\\text{s}^{-1}$. For liquid viscosity $0.20\\,\\text{Pa}\\,\\text{s}$, the pressure drop across either capillary is"
+  ],
+  "options": [
+   {
+    "text": "$1.44 \\times 10^{5}\\,\\text{Pa}$",
+    "why_wrong": "This sends the entire inlet flow through the narrower capillary instead of dividing the flow."
+   },
+   {
+    "text": "$16000\\,\\text{Pa}$"
+   },
+   {
+    "text": "$48000\\,\\text{Pa}$",
+    "why_wrong": "This uses the squared radius ratio when splitting the branch flows instead of the fourth power."
+   },
+   {
+    "text": "$72000\\,\\text{Pa}$",
+    "why_wrong": "This divides the total flow equally between the capillaries despite their different resistances."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the common pressure drop across the capillaries.",
+ "steps": [
+  {
+   "title": "Compare the branch flows",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Both capillaries have the same pressure drop.",
+       "Q₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Use the inlet flow",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Q = πR²v, hence Q₁ = πR²v/9.",
+       "Since R = 3r₁, the mean speed in the narrower capillary equals v."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Find the common pressure drop",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔP = 8ηL₁v/r₁² = 16000 Pa."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Add the two Poiseuille volume flows and equate their sum to the inlet flow.",
+ "mistake": "Parallel capillaries have a common pressure drop; their volume flows add.",
+ "remember": "In parallel flow, add Poiseuille conductances rather than pressure drops.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-D3.2-s2",
+  "explanation": "Both capillaries have the same pressure drop.\nQ₂/Q₁ = (r₂/r₁)⁴(L₁/L₂) = 8, so Q = 9Q₁.\nQ = πR²v, hence Q₁ = πR²v/9.\nSince R = 3r₁, the mean speed in the narrower capillary equals v.\nΔP = 8ηL₁v/r₁² = 16000 Pa.",
+  "factory_id": "physics_mechanical_properties_of_fluids-D3.2-s2",
+  "variant": "D3.2",
+  "role": "challenge"
+ }
+}

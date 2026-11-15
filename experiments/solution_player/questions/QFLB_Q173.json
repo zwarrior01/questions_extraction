@@ -1,0 +1,231 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q173",
+ "meta": {
+  "title": "Capillary rise with a sealed gas pocket",
+  "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Capillary Rise"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A wide sealed water reservoir feeds an open capillary. Before the isothermal rise, its gas occupies 0.025π cm³ at atmospheric pressure $101\\,\\text{kPa}$. The equilibrium rise is (r = $0.050\\,\\text{mm}$, S = $0.050\\,\\text{N}\\,\\text{m}^{-1}$, $\\theta$ = $0^\\circ$, g = $10\\,\\text{m}\\,\\text{s}^{-2}$)"
+  ],
+  "options": [
+   {
+    "text": "$0.10\\,\\text{m}$"
+   },
+   {
+    "text": "$0.20\\,\\text{m}$",
+    "why_wrong": "This treats the reservoir gas pressure as unchanged, omitting its expansion."
+   },
+   {
+    "text": "$0.05\\,\\text{m}$",
+    "why_wrong": "This uses S/r instead of 2S/r for the capillary pressure."
+   },
+   {
+    "text": "$0.025\\,\\text{m}$",
+    "why_wrong": "This uses S/(2r) instead of 2S/r for the capillary pressure."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "vector_diagram",
+   "params": {
+    "values": false,
+    "hints": false,
+    "curves": [
+     {
+      "points": [
+       [
+        -3,
+        3
+       ],
+       [
+        -3,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     },
+     {
+      "points": [
+       [
+        -0.25,
+        1
+       ],
+       [
+        -0.25,
+        4.5
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     },
+     {
+      "points": [
+       [
+        0.25,
+        1
+       ],
+       [
+        0.25,
+        4.5
+       ]
+      ],
+      "smooth": false,
+      "color": "ink"
+     }
+    ],
+    "lines": [
+     {
+      "from": [
+       -3,
+       3
+      ],
+      "to": [
+       -0.25,
+       3
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       0.25,
+       3
+      ],
+      "to": [
+       3,
+       3
+      ],
+      "dashed": false,
+      "color": "ink"
+     },
+     {
+      "from": [
+       -3,
+       1.6
+      ],
+      "to": [
+       3,
+       1.6
+      ],
+      "dashed": false,
+      "color": "v"
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       -1.65,
+       2.5
+      ],
+      "text": "Gas: p₀, V₀",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       1.9,
+       4.1
+      ],
+      "text": "Air: p₀",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       1.75,
+       0.7
+      ],
+      "text": "Water",
+      "anchor": "middle",
+      "size": 17
+     },
+     {
+      "at": [
+       0,
+       -0.7
+      ],
+      "text": "Initial state",
+      "anchor": "middle",
+      "size": 17
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the equilibrium capillary rise.",
+ "steps": [
+  {
+   "title": "Pressure balance",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Let the final gas pressure be pg. The capillary pressure is 2S cos θ/r = 2000 Pa.",
+       "Hydrostatic balance gives pg = 101000 − 2000 + 10000h, while Boyle’s law gives pg(V₀ + πr²h) = 101000V₀."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Gas conservation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Here V₀/(πr²) = 10 m; eliminating pg gives h² + 19.9h − 2 = (h − 0.10)(h + 20) = 0."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Physical root",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The positive root is 0.10 m."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Combine Boyle’s law for the gas with the hydrostatic and capillary pressure balance.",
+ "mistake": "This treats the reservoir gas pressure as unchanged, omitting its expansion.",
+ "remember": "The finite gas pocket expands, lowering reservoir pressure and reducing capillary rise.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-F3.3-s2",
+  "explanation": "Let the final gas pressure be pg. The capillary pressure is 2S cos θ/r = 2000 Pa.\nHydrostatic balance gives pg = 101000 − 2000 + 10000h, while Boyle’s law gives pg(V₀ + πr²h) = 101000V₀.\nHere V₀/(πr²) = 10 m; eliminating pg gives h² + 19.9h − 2 = (h − 0.10)(h + 20) = 0.\nThe positive root is 0.10 m.",
+  "factory_id": "physics_mechanical_properties_of_fluids-F3.3-s2",
+  "variant": "F3.3",
+  "role": "challenge"
+ }
+}

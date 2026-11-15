@@ -1,0 +1,128 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q126",
+ "meta": {
+  "title": "Density from a scaled pressure graph",
+  "chip": "Physics · Mechanical Properties of Fluids · Bernoulli’s Equation and Energy Conservation",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Bernoulli’s Equation and Energy Conservation"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The graph shows scaled gauge pressure P/$P_{0}$ against $v^{2}$/$u^{2}$ for horizontal ideal flow. With $P_{0}$ = $45\\,\\text{kPa}$ and $u^{2}$ = $100\\,\\text{m}^{2}\\,\\text{s}^{-2}$, the liquid density is"
+  ],
+  "options": [
+   {
+    "text": "$1800\\,\\text{kg}\\,\\text{m}^{-3}$",
+    "why_wrong": "This uses four times the slope magnitude instead of twice."
+   },
+   {
+    "text": "$450\\,\\text{kg}\\,\\text{m}^{-3}$",
+    "why_wrong": "This omits the factor two relating density to the pressure-versus-squared-speed slope."
+   },
+   {
+    "text": "$225\\,\\text{kg}\\,\\text{m}^{-3}$",
+    "why_wrong": "This takes half the slope magnitude instead of twice."
+   },
+   {
+    "text": "$900\\,\\text{kg}\\,\\text{m}^{-3}$"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "v²/u²",
+     "min": 0,
+     "max": 1.2,
+     "ticks": 0.2
+    },
+    "y": {
+     "label": "P/P₀",
+     "min": 0,
+     "max": 1.2,
+     "ticks": 0.2
+    },
+    "grid": true,
+    "items": [
+     {
+      "id": "pressure",
+      "type": "line",
+      "from": [
+       0,
+       1
+      ],
+      "to": [
+       1,
+       0
+      ],
+      "color": "ink"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Determine the liquid density.",
+ "steps": [
+  {
+   "title": "Read the graph",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The graph has slope −1 in scaled coordinates, so dP/d(v²) = −P₀/u²."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply Bernoulli",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Bernoulli gives dP/d(v²) = −ρ/2, hence ρ = 2P₀/u²."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Density",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "900 kg m⁻³"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Read the dimensionless slope, restore its pressure and speed scales, and use Bernoulli’s equation.",
+ "mistake": "This omits the factor two relating density to the pressure-versus-squared-speed slope.",
+ "remember": "A graph with scaled axes needs its physical scale factors before the slope can give density.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-B3.3-s2",
+  "explanation": "The graph has slope −1 in scaled coordinates, so dP/d(v²) = −P₀/u².\nBernoulli gives dP/d(v²) = −ρ/2, hence ρ = 2P₀/u².\n900 kg m⁻³",
+  "factory_id": "physics_mechanical_properties_of_fluids-B3.3-s2",
+  "variant": "B3.3",
+  "role": "practice"
+ }
+}

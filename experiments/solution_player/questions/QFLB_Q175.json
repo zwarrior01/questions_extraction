@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QFLB_Q175",
+ "meta": {
+  "title": "Meniscus differential equation",
+  "chip": "Physics · Mechanical Properties of Fluids · Capillary Rise",
+  "subject": "Physics",
+  "chapter": "Mechanical Properties of Fluids",
+  "subtopic": "Capillary Rise"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A wetting liquid rises near a vertical wall. Its small-slope meniscus height above the distant flat surface is y(x). With surface tension S and density $\\rho$, which equation admits the equilibrium profile approaching zero far from the wall?"
+  ],
+  "options": [
+   {
+    "text": "d²y/dx² = (S/ρg)y",
+    "why_wrong": "The coefficient S/(ρg) has dimensions of length squared rather than inverse length squared."
+   },
+   {
+    "text": "dy/dx = (ρg/S)y",
+    "why_wrong": "The first derivative has the wrong dimensions for curvature."
+   },
+   {
+    "text": "d²y/dx² = (ρg/S)y"
+   },
+   {
+    "text": "d²y/dx² = −(ρg/S)y",
+    "why_wrong": "The negative sign gives oscillations rather than decay toward the flat surface."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Determine the correct conclusion.",
+ "steps": [
+  {
+   "title": "Physical principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Hydrostatic pressure deficit at height y is ρgy, balanced by the curvature pressure S y″."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apply the principle",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Thus y″ = (ρg/S)y, whose decreasing solution is y ∝ exp(−x√(ρg/S))."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "d²y/dx² = (ρg/S)y"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Hydrostatic pressure deficit at height y is ρgy, balanced by the curvature pressure S y″.",
+ "mistake": "The negative sign gives oscillations rather than decay toward the flat surface.",
+ "remember": "The capillary length √(S/ρg) sets the decay distance of a small-slope meniscus.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_fluids_s2:physics_mechanical_properties_of_fluids-F3.5-s2",
+  "explanation": "Hydrostatic pressure deficit at height y is ρgy, balanced by the curvature pressure S y″.\nThus y″ = (ρg/S)y, whose decreasing solution is y ∝ exp(−x√(ρg/S)).\nD²y/dx² = (ρg/S)y",
+  "factory_id": "physics_mechanical_properties_of_fluids-F3.5-s2",
+  "variant": "F3.5",
+  "role": "read"
+ }
+}
