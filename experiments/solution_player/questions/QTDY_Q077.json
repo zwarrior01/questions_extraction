@@ -1,0 +1,82 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q077",
+ "meta": {
+  "title": "Bulk modulus of a nonideal gas",
+  "chip": "Physics · Thermodynamics · Thermodynamic State Variables And Equation Of State",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Thermodynamic State Variables And Equation Of State"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "One mole of a gas satisfies P = RT/(V − b) − a/$V^{2}$, where a and b are constants. Its isothermal bulk modulus is"
+  ],
+  "options": [
+   {
+    "text": "RTV/(V − b)² + 2a/$V^{2}$",
+    "why_wrong": "The derivative of the attractive term gives a negative contribution to the modulus."
+   },
+   {
+    "text": "RT/(V − b) + a/$V^{2}$",
+    "why_wrong": "This does not differentiate the pressure with respect to volume."
+   },
+   {
+    "text": "RT/(V − b) − 2a/$V^{2}$",
+    "why_wrong": "Differentiation of 1/(V − b) produces a squared denominator and a factor V."
+   },
+   {
+    "text": "RTV/(V − b)² − 2a/$V^{2}$"
+   }
+  ],
+  "answer": 4
+ },
+ "ask": "Find the isothermal bulk modulus.",
+ "steps": [
+  {
+   "title": "Differentiate",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "(∂P/∂V)T = −RT/(V − b)² + 2a/V³."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bulk modulus",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "B = −V(∂P/∂V)T = RTV/(V − b)² − 2a/V²."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Differentiate the equation of state at fixed temperature.",
+ "mistake": "The minus sign in the modulus applies to both derivative terms.",
+ "remember": "The isothermal bulk modulus is −V(∂P/∂V)T.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-A3.3-s2",
+  "explanation": "The isothermal bulk modulus is −V times the derivative of P with respect to V at constant temperature.\nDifferentiating gives B = RTV/(V − b)² − 2a/V².",
+  "factory_id": "physics_thermodynamics-A3.3-s2",
+  "variant": "A3.3",
+  "role": "challenge"
+ }
+}

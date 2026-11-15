@@ -1,0 +1,170 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q112",
+ "meta": {
+  "title": "Compression paths on a P–V graph",
+  "chip": "Physics · Thermodynamics · Quasi-static process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Quasi-static process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Four paths of an ideal gas begin at A, as shown. Which paths represent reversible adiabatic compression and isobaric compression, respectively?"
+  ],
+  "options": [
+   {
+    "text": "p and r",
+    "why_wrong": "The vertical path is isochoric."
+   },
+   {
+    "text": "q and r",
+    "why_wrong": "This selects the isotherm and the isochore."
+   },
+   {
+    "text": "p and s"
+   },
+   {
+    "text": "q and s",
+    "why_wrong": "The less steep curve is the isotherm."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V",
+     "min": 0,
+     "max": 5
+    },
+    "y": {
+     "label": "P",
+     "min": 0,
+     "max": 6
+    },
+    "items": [
+     {
+      "id": "p",
+      "type": "curve",
+      "fn": "(4/x)^(5/3)",
+      "from": 1.4,
+      "to": 4,
+      "color": "ink"
+     },
+     {
+      "id": "q",
+      "type": "curve",
+      "fn": "4/x",
+      "from": 1,
+      "to": 4,
+      "color": "ink"
+     },
+     {
+      "id": "r",
+      "type": "line",
+      "from": [
+       4,
+       1
+      ],
+      "to": [
+       4,
+       5
+      ],
+      "label": "r",
+      "color": "ink"
+     },
+     {
+      "id": "s",
+      "type": "line",
+      "from": [
+       4,
+       1
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "label": "s",
+      "color": "ink"
+     },
+     {
+      "id": "pl",
+      "type": "text",
+      "at": [
+       1.7,
+       4.5
+      ],
+      "text": "p"
+     },
+     {
+      "id": "ql",
+      "type": "text",
+      "at": [
+       1.4,
+       2.5
+      ],
+      "text": "q"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       4,
+       1
+      ],
+      "label": "A"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Identify the adiabatic and isobaric paths.",
+ "steps": [
+  {
+   "title": "Curves",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The steeper rising curve p is the reversible adiabat; q is the isotherm."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Straight paths",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The horizontal path s is isobaric, so the requested paths are p and s."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Compare the slopes of the paths during compression.",
+ "mistake": "The adiabatic curve is steeper than the isotherm at their common state.",
+ "remember": "Horizontal P–V paths have constant pressure.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-E2.1-s2",
+  "explanation": "During compression an adiabat rises more steeply than an isotherm from the same state.\nThe horizontal compression is isobaric; these paths are p and s, respectively.",
+  "factory_id": "physics_thermodynamics-E2.1-s2",
+  "variant": "E2.1",
+  "role": "anchor"
+ }
+}

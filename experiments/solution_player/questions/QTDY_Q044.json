@@ -1,0 +1,167 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q044",
+ "meta": {
+  "title": "Identify P-V curves",
+  "chip": "Physics · Thermodynamics · Quasi-static process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Quasi-static process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The four paths shown start from the same ideal-gas state. Which pair identifies the reversible adiabatic and isothermal expansion paths, respectively?"
+  ],
+  "options": [
+   {
+    "text": "s and r",
+    "why_wrong": "The horizontal path is isobaric and the vertical one is isochoric."
+   },
+   {
+    "text": "p and q"
+   },
+   {
+    "text": "r and s",
+    "why_wrong": "A vertical line cannot describe expansion; the horizontal line is isobaric."
+   },
+   {
+    "text": "q and p",
+    "why_wrong": "The adiabatic pressure falls faster than the isothermal pressure."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V",
+     "min": 0,
+     "max": 5,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "vertical",
+      "type": "line",
+      "from": [
+       1,
+       4
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "label": "r",
+      "color": "ink"
+     },
+     {
+      "id": "horizontal",
+      "type": "line",
+      "from": [
+       1,
+       4
+      ],
+      "to": [
+       4,
+       4
+      ],
+      "label": "s",
+      "color": "ink"
+     },
+     {
+      "id": "iso",
+      "type": "curve",
+      "fn": "4/x",
+      "from": 1,
+      "to": 4,
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "adia",
+      "type": "curve",
+      "fn": "4/(x^(5/3))",
+      "from": 1,
+      "to": 4,
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "q_label",
+      "type": "text",
+      "at": [
+       2.3,
+       2.2
+      ],
+      "text": "q"
+     },
+     {
+      "id": "p_label",
+      "type": "text",
+      "at": [
+       2.7,
+       0.45
+      ],
+      "text": "p"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Identify the adiabatic and isothermal paths.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "An ideal-gas adiabat is steeper than an isotherm at a common state.",
+       "Among the two falling curves, p lies below q during expansion."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "p and q"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "An ideal-gas adiabat is steeper than an isotherm at a common state.",
+ "mistake": "The adiabatic pressure falls faster than the isothermal pressure.",
+ "remember": "An ideal-gas adiabat is steeper than an isotherm at a common state.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-E2.1",
+  "explanation": "An ideal-gas adiabat is steeper than an isotherm at a common state.\nAmong the two falling curves, p lies below q during expansion.\nP and q",
+  "factory_id": "physics_thermodynamics-E2.1",
+  "variant": "E2.1",
+  "role": "anchor"
+ }
+}

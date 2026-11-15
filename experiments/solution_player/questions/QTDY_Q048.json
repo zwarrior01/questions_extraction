@@ -1,0 +1,83 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q048",
+ "meta": {
+  "title": "Mixed-path engine",
+  "chip": "Physics · Thermodynamics · Cyclic process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Cyclic process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A monatomic ideal-gas engine compresses isothermally at $T_{0}$ from $4\\,\\text{V}$₀ to $V_{0}$, heats isochorically, then expands reversibly adiabatically to its initial state. Its efficiency is:"
+  ],
+  "options": [
+   {
+    "text": "$\\frac{2\\ln 4}{3(4^{2/3}-1)}$",
+    "why_wrong": "This is the rejected-heat fraction, not the efficiency."
+   },
+   {
+    "text": "$1-4^{-2/3}$",
+    "why_wrong": "This substitutes the Carnot bound for a cycle whose heat input occurs over changing temperatures."
+   },
+   {
+    "text": "$1-\\frac{2\\ln 4}{3(4^{2/3}-1)}$"
+   },
+   {
+    "text": "$1-\\frac{2\\ln 4}{5(4^{2/3}-1)}$",
+    "why_wrong": "This uses Cₚ instead of Cᵥ for isochoric heat input."
+   }
+  ],
+  "answer": 3
+ },
+ "ask": "Find the efficiency using heat input and heat rejection.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.",
+       "The upper temperature is $4^{2/3}T_0$; $Q_{in}=(3R/2)T_0(4^{2/3}-1)$ and $Q_{out}=RT_0\\ln4$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "$1-\\frac{2\\ln 4}{3(4^{2/3}-1)}$"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.",
+ "mistake": "The Carnot bound is not the efficiency of this cycle because heat is absorbed over a temperature range.",
+ "remember": "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-E3.2",
+  "explanation": "Use the closing adiabat to determine the upper temperature before evaluating heat transfers.\nThe upper temperature is $4^{2/3}T_0$; $Q_{in}=(3R/2)T_0(4^{2/3}-1)$ and $Q_{out}=RT_0\\ln4$.\n$1-\\frac{2\\ln 4}{3(4^{2/3}-1)}$",
+  "factory_id": "physics_thermodynamics-E3.2",
+  "variant": "E3.2",
+  "role": "challenge"
+ }
+}

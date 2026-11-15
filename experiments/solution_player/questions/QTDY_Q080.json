@@ -1,0 +1,183 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q080",
+ "meta": {
+  "title": "Heat transfer along two paths",
+  "chip": "Physics · Thermodynamics · First Law Of Thermodynamics",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "First Law Of Thermodynamics"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A gas is compressed from A to B along either path shown. Along ACB, $300\\,\\text{J}$ of heat escapes and $120\\,\\text{J}$ of work is done on the gas. Along ADB, $50\\,\\text{J}$ of work is done on it. How much heat escapes along ADB?"
+  ],
+  "options": [
+   {
+    "text": "$350\\,\\text{J}$",
+    "why_wrong": "This neglects work on the first path."
+   },
+   {
+    "text": "$130\\,\\text{J}$",
+    "why_wrong": "This subtracts the second-path work instead of adding it."
+   },
+   {
+    "text": "$230\\,\\text{J}$"
+   },
+   {
+    "text": "$70\\,\\text{J}$",
+    "why_wrong": "This uses the difference in work as the heat loss."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V",
+     "min": 0,
+     "max": 4
+    },
+    "y": {
+     "label": "P",
+     "min": 0,
+     "max": 4
+    },
+    "items": [
+     {
+      "id": "ac",
+      "type": "line",
+      "from": [
+       3,
+       1
+      ],
+      "to": [
+       3,
+       3
+      ]
+     },
+     {
+      "id": "cb",
+      "type": "line",
+      "from": [
+       3,
+       3
+      ],
+      "to": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "ad",
+      "type": "line",
+      "from": [
+       3,
+       1
+      ],
+      "to": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": "db",
+      "type": "line",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       3,
+       1
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       1,
+       3
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       3,
+       3
+      ],
+      "label": "C"
+     },
+     {
+      "id": "d",
+      "type": "point",
+      "at": [
+       1,
+       1
+      ],
+      "label": "D"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Find the heat lost along ADB.",
+ "steps": [
+  {
+   "title": "First path",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔU = 120 − 300 = −180 J."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Second path",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "−180 = 50 − heat lost, so the heat lost is 230 J."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Equate the internal-energy changes along the two paths.",
+ "mistake": "Work and heat depend on the path; their difference fixes ΔU.",
+ "remember": "Internal-energy change depends only on the endpoints.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-B1.2-s2",
+  "explanation": "The internal-energy change along ACB is 120 − 300 = −180 J.\nAlong ADB the same change equals 50 J minus the heat lost; the heat lost is 230 J.",
+  "factory_id": "physics_thermodynamics-B1.2-s2",
+  "variant": "B1.2",
+  "role": "practice"
+ }
+}

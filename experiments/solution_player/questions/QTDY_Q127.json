@@ -1,0 +1,82 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q127",
+ "meta": {
+  "title": "Equal work in a cascade",
+  "chip": "Physics · Thermodynamics · Carnot Engine",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Carnot Engine"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A Carnot engine converts a fraction $\\eta$ of the heat it receives into work. Its rejected heat drives a second Carnot engine that produces the same work. The efficiency of the second engine is"
+  ],
+  "options": [
+   {
+    "text": "$\\eta$",
+    "why_wrong": "Equal work does not imply equal efficiency when heat inputs differ."
+   },
+   {
+    "text": "$\\eta$/(1 − $\\eta$)"
+   },
+   {
+    "text": "1 − $\\eta$",
+    "why_wrong": "This is the fraction of the original heat rejected by the first engine."
+   },
+   {
+    "text": "$\\eta$/(1 + $\\eta$)",
+    "why_wrong": "The rejected heat is (1 − η)Q, not (1 + η)Q."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the efficiency of the second engine.",
+ "steps": [
+  {
+   "title": "First engine",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "For heat input Q, its work is ηQ and its rejected heat is (1 − η)Q."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Second engine",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Its efficiency is ηQ/[(1 − η)Q] = η/(1 − η)."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Divide the common work by the heat entering the second engine.",
+ "mistake": "The engines have equal work outputs but unequal heat inputs.",
+ "remember": "Efficiency is work divided by the heat input to that engine.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-F4.2-s2",
+  "explanation": "If the first receives Q, its work is ηQ and its rejected heat is (1 − η)Q.\nThe second receives (1 − η)Q and produces ηQ of work, so its efficiency is η/(1 − η).",
+  "factory_id": "physics_thermodynamics-F4.2-s2",
+  "variant": "F4.2",
+  "role": "challenge"
+ }
+}

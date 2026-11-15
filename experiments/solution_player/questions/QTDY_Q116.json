@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q116",
+ "meta": {
+  "title": "Efficiency of a mixed cycle",
+  "chip": "Physics · Thermodynamics · Cyclic process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Cyclic process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A diatomic ideal-gas engine heats its gas at fixed volume, expands it reversibly and adiabatically until its pressure falls to 1/128 of the peak value, then compresses it isothermally to its initial state. Its efficiency is"
+  ],
+  "options": [
+   {
+    "text": "3/4",
+    "why_wrong": "This is the Carnot bound between the extreme temperatures, not this cycle’s efficiency."
+   },
+   {
+    "text": "1 − 2 ln 32/15"
+   },
+   {
+    "text": "1 − 2 ln 32/21",
+    "why_wrong": "This uses the isobaric heat capacity for the constant-volume heating."
+   },
+   {
+    "text": "2 ln 32/15",
+    "why_wrong": "This is the ratio of rejected heat to input heat."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the engine efficiency.",
+ "steps": [
+  {
+   "title": "Hot temperature",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "PV^(7/5) is constant on the adiabat, so V cold/V hot = 128^(5/7) = 32 and T hot = 4T₀."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Heat transfers",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Q in = n(5R/2)(4T₀ − T₀) = 15nRT₀/2; Q out = nRT₀ ln 32."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Efficiency",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "η = 1 − Q out/Q in = 1 − 2 ln 32/15."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Find the hot temperature from the adiabat, then compare the heat transfers.",
+ "mistake": "Heat input during constant-volume heating depends on Cᵥ, not Cₚ.",
+ "remember": "Engine efficiency is one minus rejected heat divided by total heat input.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-E3.2-s2",
+  "explanation": "The adiabatic pressure ratio 128 gives a volume ratio 128^(5/7) = 32 and a temperature ratio 4.\nAt fixed volume the input is 15nRT₀/2, while isothermal compression rejects nRT₀ ln 32; hence η = 1 − 2 ln 32/15.",
+  "factory_id": "physics_thermodynamics-E3.2-s2",
+  "variant": "E3.2",
+  "role": "challenge"
+ }
+}

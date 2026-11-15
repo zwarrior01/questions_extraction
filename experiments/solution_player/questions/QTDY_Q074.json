@@ -1,0 +1,145 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q074",
+ "meta": {
+  "title": "Maximum temperature along a straight path",
+  "chip": "Physics · Thermodynamics · Thermodynamic State Variables And Equation Of State",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Thermodynamic State Variables And Equation Of State"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An ideal gas goes from A to B along the straight P–V path shown. If its temperature at A is $T_{0}$, what is the greatest temperature attained on the path?"
+  ],
+  "options": [
+   {
+    "text": "81T₀/56"
+   },
+   {
+    "text": "9T₀/7",
+    "why_wrong": "This does not maximize the product of pressure and volume."
+   },
+   {
+    "text": "9T₀/14",
+    "why_wrong": "This underestimates the maximum product of pressure and volume."
+   },
+   {
+    "text": "3T₀/2",
+    "why_wrong": "This uses an incorrect maximum product."
+   }
+  ],
+  "answer": 1,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V/V₀",
+     "min": 0,
+     "max": 7,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P/P₀",
+     "min": 0,
+     "max": 8,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       2,
+       7
+      ],
+      "to": [
+       6,
+       3
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       2,
+       7
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       6,
+       3
+      ],
+      "label": "B"
+     }
+    ]
+   }
+  }
+ },
+ "ask": "Find the greatest temperature in terms of the initial temperature.",
+ "steps": [
+  {
+   "title": "Path",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "With v = V/V₀, P/P₀ = 9 − v."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Maximum",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "v(9 − v) is greatest at v = 9/2, where PV = 81P₀V₀/4."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Temperature ratio",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "At A, PV = 14P₀V₀, so the greatest temperature is 81T₀/56."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 1
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Maximize PV and compare it with its value at A.",
+ "mistake": "Maximum temperature depends on the product PV, not either variable alone.",
+ "remember": "For a fixed amount of ideal gas, T is proportional to PV.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-A2.3-s2",
+  "explanation": "Along AB, P/P₀ = 9 − V/V₀, so PV is greatest at V = 9V₀/2.\nThe maximum PV is 81P₀V₀/4, while at A it is 14P₀V₀; thus the maximum temperature is 81T₀/56.",
+  "factory_id": "physics_thermodynamics-A2.3-s2",
+  "variant": "A2.3",
+  "role": "challenge"
+ }
+}

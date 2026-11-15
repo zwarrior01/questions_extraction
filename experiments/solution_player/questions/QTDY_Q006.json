@@ -1,0 +1,135 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q006",
+ "meta": {
+  "title": "Temperature along a path",
+  "chip": "Physics · Thermodynamics · Thermodynamic State Variables And Equation Of State",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Thermodynamic State Variables And Equation Of State"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "An ideal gas follows the straight path from A ($1\\,\\text{L}$, $6\\,\\text{kPa}$) to B ($6\\,\\text{L}$, $1\\,\\text{kPa}$). At what volume is its temperature maximum?"
+  ],
+  "options": [
+   {
+    "text": "$7\\,\\text{L}$",
+    "why_wrong": "This is the volume-axis intercept where the extrapolated pressure vanishes."
+   },
+   {
+    "text": "$3.5\\,\\text{L}$"
+   },
+   {
+    "text": "$2.5\\,\\text{L}$",
+    "why_wrong": "This does not maximize the product PV."
+   },
+   {
+    "text": "$5\\,\\text{L}$",
+    "why_wrong": "Pressure falls as volume rises, so the maximum is before this volume."
+   }
+  ],
+  "answer": 2,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V (L)",
+     "min": 0,
+     "max": 7,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P (kPa)",
+     "min": 0,
+     "max": 7,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       1,
+       6
+      ],
+      "to": [
+       6,
+       1
+      ],
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       1,
+       6
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       6,
+       1
+      ],
+      "label": "B"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Find the volume at maximum gas temperature.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Temperature is proportional to PV for a fixed ideal-gas sample.",
+       "The line is P=(7−V) in the plotted units; d(PV)/dV=7−2V."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "3.5 L"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Temperature is proportional to PV for a fixed ideal-gas sample.",
+ "mistake": "Maximising P or V separately does not maximise the temperature; maximise their product.",
+ "remember": "Temperature is proportional to PV for a fixed ideal-gas sample.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-A2.3",
+  "explanation": "Temperature is proportional to PV for a fixed ideal-gas sample.\nThe line is P=(7−V) in the plotted units; d(PV)/dV=7−2V.\n3.5 L",
+  "factory_id": "physics_thermodynamics-A2.3",
+  "variant": "A2.3",
+  "role": "challenge"
+ }
+}

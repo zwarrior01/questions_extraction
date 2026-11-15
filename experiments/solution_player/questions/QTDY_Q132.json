@@ -1,0 +1,95 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q132",
+ "meta": {
+  "title": "Entropy changes of two bodies",
+  "chip": "Physics · Thermodynamics · Reversible And Irreversible Processes",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Reversible And Irreversible Processes"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "Two bodies each have constant heat capacity C. One warms from T to 2T while the other cools from 4T to 2T. The sum of their entropy changes is"
+  ],
+  "options": [
+   {
+    "text": "2C ln 2",
+    "why_wrong": "This assigns positive entropy change to both bodies."
+   },
+   {
+    "text": "zero"
+   },
+   {
+    "text": "−2C ln 2",
+    "why_wrong": "This assigns negative entropy change to both bodies."
+   },
+   {
+    "text": "C ln 2",
+    "why_wrong": "This omits the entropy change of the cooling body."
+   }
+  ],
+  "answer": 2
+ },
+ "ask": "Find the sum of the two entropy changes.",
+ "steps": [
+  {
+   "title": "Warming body",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔS₁ = C ln(2T/T) = C ln 2."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Cooling body",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔS₂ = C ln(2T/4T) = −C ln 2."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sum",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "ΔS₁ + ΔS₂ = 0."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 2
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Integrate C dT/T for each body and add.",
+ "mistake": "A temperature decrease gives a negative entropy change.",
+ "remember": "Entropy changes add, with their signs.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-G2.2-s2",
+  "explanation": "The warming body gains C ln 2 of entropy.\nThe cooling body loses C ln 2, so the sum is zero.",
+  "factory_id": "physics_thermodynamics-G2.2-s2",
+  "variant": "G2.2",
+  "role": "challenge"
+ }
+}

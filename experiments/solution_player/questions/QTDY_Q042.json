@@ -1,0 +1,157 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q042",
+ "meta": {
+  "title": "Curved and crossing loops",
+  "chip": "Physics · Thermodynamics · Cyclic process",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Cyclic process"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "The elliptical cycle A→B→C→D→A has pressure semiaxis $2\\,\\text{kPa}$ and volume semiaxis $2\\,\\text{L}$. Find net work by the gas. Take $\\pi$=3.14."
+  ],
+  "options": [
+   {
+    "text": "$6.28\\,\\text{J}$",
+    "why_wrong": "This inserts an unnecessary factor 1/2 as for a triangle."
+   },
+   {
+    "text": "$-12.6\\,\\text{J}$",
+    "why_wrong": "This reverses the clockwise orientation."
+   },
+   {
+    "text": "$12.6\\,\\text{J}$"
+   },
+   {
+    "text": "$25.1\\,\\text{J}$",
+    "why_wrong": "This doubles the elliptical area."
+   }
+  ],
+  "answer": 3,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "V (L)",
+     "min": 0,
+     "max": 7,
+     "ticks": 1
+    },
+    "y": {
+     "label": "P (kPa)",
+     "min": 0,
+     "max": 7,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "upper",
+      "type": "curve",
+      "fn": "3+2*sqrt(1-((x-3)/2)^2)",
+      "from": 1,
+      "to": 5,
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "lower",
+      "type": "curve",
+      "fn": "3-2*sqrt(1-((x-3)/2)^2)",
+      "from": 1,
+      "to": 5,
+      "label": "",
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       1,
+       3
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       3,
+       5
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       5,
+       3
+      ],
+      "label": "C"
+     },
+     {
+      "id": "d",
+      "type": "point",
+      "at": [
+       3,
+       1
+      ],
+      "label": "D"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Find the signed work of the elliptical cycle.",
+ "steps": [
+  {
+   "title": "Physical relation",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "The work of a clockwise P–V cycle is positive and equals enclosed area.",
+       "For an ellipse use π times its pressure and volume semiaxes."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Result",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "12.6 J"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 3
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "The work of a clockwise P–V cycle is positive and equals enclosed area.",
+ "mistake": "The semiaxes multiply to form the elliptical area; there is no triangle factor of one half.",
+ "remember": "The work of a clockwise P–V cycle is positive and equals enclosed area.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-E1.2",
+  "explanation": "The work of a clockwise P–V cycle is positive and equals enclosed area.\nFor an ellipse use π times its pressure and volume semiaxes.\n12.6 J",
+  "factory_id": "physics_thermodynamics-E1.2",
+  "variant": "E1.2",
+  "role": "challenge"
+ }
+}

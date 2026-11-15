@@ -1,0 +1,190 @@
+{
+ "schema": "qx-solution",
+ "schema_version": "3.2",
+ "question_id": "QTDY_Q133",
+ "meta": {
+  "title": "Work on a reversible cycle",
+  "chip": "Physics · Thermodynamics · Reversible And Irreversible Processes",
+  "subject": "Physics",
+  "chapter": "Thermodynamics",
+  "subtopic": "Reversible And Irreversible Processes"
+ },
+ "question": {
+  "type": "mcq",
+  "stem": [
+   "A closed system undergoes the reversible cycle A→B→C→D→A shown on the temperature–entropy diagram, with $T_{0}$ and $S_{0}$ positive constants. What is the net work done on the system over one complete cycle?"
+  ],
+  "options": [
+   {
+    "text": "15T₀S₀",
+    "why_wrong": "This adds the magnitudes of heat absorbed and rejected instead of using their signed sum."
+   },
+   {
+    "text": "−9T₀S₀",
+    "why_wrong": "This is the net work done by the system, not work done on it."
+   },
+   {
+    "text": "6T₀S₀",
+    "why_wrong": "This does not use both the temperature and entropy differences."
+   },
+   {
+    "text": "9T₀S₀"
+   }
+  ],
+  "answer": 4,
+  "figure": {
+   "fig": "graph",
+   "params": {
+    "x": {
+     "label": "S/S₀",
+     "min": 0,
+     "max": 6,
+     "ticks": 1
+    },
+    "y": {
+     "label": "T/T₀",
+     "min": 0,
+     "max": 5,
+     "ticks": 1
+    },
+    "items": [
+     {
+      "id": "ab",
+      "type": "line",
+      "from": [
+       2,
+       1
+      ],
+      "to": [
+       5,
+       1
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "bc",
+      "type": "line",
+      "from": [
+       5,
+       1
+      ],
+      "to": [
+       5,
+       4
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "cd",
+      "type": "line",
+      "from": [
+       5,
+       4
+      ],
+      "to": [
+       2,
+       4
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "da",
+      "type": "line",
+      "from": [
+       2,
+       4
+      ],
+      "to": [
+       2,
+       1
+      ],
+      "color": "ink"
+     },
+     {
+      "id": "a",
+      "type": "point",
+      "at": [
+       2,
+       1
+      ],
+      "label": "A"
+     },
+     {
+      "id": "b",
+      "type": "point",
+      "at": [
+       5,
+       1
+      ],
+      "label": "B"
+     },
+     {
+      "id": "c",
+      "type": "point",
+      "at": [
+       5,
+       4
+      ],
+      "label": "C"
+     },
+     {
+      "id": "d",
+      "type": "point",
+      "at": [
+       2,
+       4
+      ],
+      "label": "D"
+     }
+    ],
+    "grid": false
+   }
+  }
+ },
+ "ask": "Find the work done on the system per cycle.",
+ "steps": [
+  {
+   "title": "Heat transfers",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "AB absorbs 3T₀S₀ and CD releases 12T₀S₀."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Cycle balance",
+   "blocks": [
+    {
+     "tool": "text",
+     "data": {
+      "lines": [
+       "Net heat is −9T₀S₀; ΔU = 0, so work done on the system is 9T₀S₀."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "answer": {
+  "option": 4
+ },
+ "gate": {
+  "seconds": 8,
+  "text": "Think how you would answer first."
+ },
+ "plan": "Calculate the signed heat transfers on the horizontal legs.",
+ "mistake": "The direction of traversal determines the sign of the net work.",
+ "remember": "The signed area on a T–S diagram is the reversible net heat.",
+ "source": {
+  "source_key": "csv:intake_qf_phy11_thermo:physics_thermodynamics-G2.3-s2",
+  "explanation": "The horizontal legs transfer heat; the vertical legs have no heat transfer.\nHeat rejected exceeds heat absorbed by 9T₀S₀, so the work done on the system is 9T₀S₀.",
+  "factory_id": "physics_thermodynamics-G2.3-s2",
+  "variant": "G2.3",
+  "role": "challenge"
+ }
+}
