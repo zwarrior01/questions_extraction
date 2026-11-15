@@ -84,11 +84,19 @@ questions.explanation** (null); their worked solution is in question_solutions. 
 (proposed migration: `experiments/wordless/db/20261111_wordless_solutions.sql`, not applied). DB writes and migrations
 need the owner's OK; nothing loads before the owner accepts.
 
-## State on 2026-11-14 (update when it changes)
+## State on 2026-11-15 (update when it changes)
 
-9 chapters × 2 sets = 1,442 questions, all ready for review (sheets in each chapter's export/). Realism set 1 → set 2:
+9 chapters × 2 sets = 1,442 questions (sheets in each chapter's export/). Realism set 1 → set 2:
 Solids 3.44/3.33, Fluids 3.42/3.47, Thermal 3.38/3.90, Thermodynamics 3.46/3.96, Structure of Atom 3.53/3.97,
 Classification 3.69/3.86, Living World 3.20/3.87, Biological Classification 3.64/3.78, Plant Kingdom 3.82/4.05.
-Loaded: Solids + Fluids set 1 (98, batches qf_phy11_solids / qf_phy11_fluids). Wordless specs built: 419.
-Open: upload review sheets to Drive; load accepted rows; wordless storage + app pages (assignment → worked solution,
+**Loaded 2026-11-15 (owner: "just push them into database"): 1,435 of 1,442**, every one with its worked solution
+(question_solutions) and pattern link, all `is_servable`. Batches: qf_phy11_solids 49 + qf_phy11_solids_s2 112,
+qf_phy11_fluids 49 + qf_phy11_fluids_s2 175, qf_phy11_thermal 160, qf_phy11_thermo 136, qf_chem11_atom 152,
+qf_chem11_periodic 140, qf_bio11_living 110, qf_bio11_bioclass 244, qf_bio11_plants 108.
+Held back (7, figure tool not promoted): Solids A1.3-s2 (inclined_plane_axis); Plant Kingdom B2.2, C1.2 and their -s2
+(plant_body), F2.1 and F2.1-s2 (alternating_generations). Promote the tool, then rerun load: loaded rows are skipped.
+Load all at once: `tools/load_all.sh` (copy in ~/projects/qf_runs/logs/) (from each run worktree, the main .env sourced). **--prefix
+must be 4 capital letters** (a digit makes every row "todo" and the load writes nothing while still printing "Loaded").
+Wordless specs built: 419 (not loaded).
+Open: upload review sheets to Drive; promote the 3 figure tools; wordless storage + app pages (assignment → worked solution,
 practice → wordless) being designed in a separate chat.
