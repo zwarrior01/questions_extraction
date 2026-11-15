@@ -1,0 +1,98 @@
+from build import *
+
+FIGS = {'phy11-06-table-6-2': ('table',
+                        {'columns': ['', 'Linear Motion', 'Rotational Motion about a Fixed Axis'],
+                         'rows': [['1', 'Displacement x', 'Angular displacement θ'],
+                                  ['2', 'Velocity v = dx/dt', 'Angular velocity ω = dθ/dt'],
+                                  ['3', 'Acceleration a = dv/dt', 'Angular acceleration α = dω/dt'],
+                                  ['4', 'Mass M', 'Moment of inertia I'],
+                                  ['5', 'Force F = Ma', 'Torque τ = I α'],
+                                  ['6', 'Work dW = F ds', 'Work W = τ dθ'],
+                                  ['7', 'Kinetic energy K = Mv²/2', 'Kinetic energy K = Iω²/2'],
+                                  ['8', 'Power P = F v', 'Power P = τω'],
+                                  ['9', 'Linear momentum p = Mv', 'Angular momentum L = Iω']]}),
+ 'phy11-06-fig-6-30': ('vector_diagram',
+                       {'axes': {'at': [0, 0], 'x': 4.2, 'y': 3.3, 'xl': 'x′', 'yl': 'y′', 'origin': 'C'},
+                        'points': [{'id': 'P1',
+                                    'at': [2.8191, 1.0261],
+                                    'label': 'P_1',
+                                    'pos': 'se',
+                                    'dot': True},
+                                   {'id': 'P1b',
+                                    'at': [2.4871, 1.6776],
+                                    'label': 'P_1′',
+                                    'pos': 'nw',
+                                    'dot': True}],
+                        'curves': [{'points': [[3, 0],
+                                               [2.9886, 0.2615],
+                                               [2.9544, 0.5209],
+                                               [2.8978, 0.7765],
+                                               [2.8191, 1.0261],
+                                               [2.7189, 1.2679],
+                                               [2.5981, 1.5],
+                                               [2.4575, 1.7207],
+                                               [2.2981, 1.9284],
+                                               [2.1213, 2.1213],
+                                               [1.9284, 2.2981],
+                                               [1.7207, 2.4575],
+                                               [1.5, 2.5981],
+                                               [1.2679, 2.7189],
+                                               [1.0261, 2.8191],
+                                               [0.7765, 2.8978]],
+                                    'color': 'ink',
+                                    'arrows': [1]}],
+                        'lines': [{'from': [0, 0], 'to': 'P1b', 'dashed': False},
+                                  {'from': 'P1', 'to': [3.8527, 1.4023]},
+                                  {'from': 'P1', 'to': [2.4771, 1.9658]}],
+                        'vectors': [{'label': 'r_1', 'from': [0, 0], 'to': 'P1', 'side': 'r', 'at': 0.6},
+                                    {'label': 'F_1', 'mag': 1.5, 'angle': 55, 'from': 'P1', 'color': 'v'}],
+                        'arcs': [{'at': [0, 0], 'from': 0, 'to': 20, 'label': 'θ', 'r': 44},
+                                 {'at': [0, 0], 'from': 20, 'to': 34, 'label': 'dθ', 'r': 92},
+                                 {'at': 'P1', 'from': 20, 'to': 55, 'label': 'α_1', 'r': 26},
+                                 {'at': 'P1', 'from': 55, 'to': 110, 'label': 'φ_1', 'r': 40}],
+                        'texts': [{'at': [2.55, 1.45], 'text': 'ds_1', 'anchor': 'end'}]}),
+ 'phy11-06-fig-6-31': ('flywheel', {'M': 20, 'R': 0.2, 'F': 25, 's': 2})}
+
+def fig(k, caption):
+    return F(k, *FIGS[k], caption)
+
+b1 = [
+ P('analogues',r'The {{phy11-06-table-6-2.head|comparison}} pairs linear and fixed-axis rotational quantities: {{phy11-06-table-6-2.row-1|displacement}} $x$ with $\theta$; {{phy11-06-table-6-2.row-2|velocity}} $v=dx/dt$ with $\omega=d\theta/dt$; {{phy11-06-table-6-2.row-3|acceleration}} $a=dv/dt$ with $\alpha=d\omega/dt$; and {{phy11-06-table-6-2.row-4|mass}} $M$ with moment of inertia $I$. The remaining pairs are {{phy11-06-table-6-2.row-5|force and torque}}, {{phy11-06-table-6-2.row-6|work}}, {{phy11-06-table-6-2.row-7|kinetic energy}}, {{phy11-06-table-6-2.row-8|power}}, and {{phy11-06-table-6-2.row-9|linear and angular momentum}}.'),
+ fig('phy11-06-table-6-2', 'Tap each row to compare the corresponding linear and rotational quantities.'),
+ P('work-geometry',r'A particle at {{phy11-06-fig-6-30.points|$P_1$}} moves on a {{phy11-06-fig-6-30.curve-1|circle}} centred at $C$ on the fixed axis. Its {{phy11-06-fig-6-30.vector-1|radius vector}} has magnitude $r_1$ and the {{phy11-06-fig-6-30.vector-2|force}} $\mathbf F_1$ lies in the plane perpendicular to the axis; the {{phy11-06-fig-6-30.axes|axes}} $x^\prime,y^\prime$ lie in that plane. In angular displacement $d\theta$ it reaches $P_1^\prime$, moving tangentially through $ds_1=r_1d\theta$.'),
+ fig('phy11-06-fig-6-30',r'Trace the radius, force and tangent as the particle moves through $d\theta$.'),
+ P('work-derivation',r'If $\phi_1$ is the angle between force and tangent and $\alpha_1$ is the angle between force and radius, $\phi_1+\alpha_1=90^\circ$. Thus $dW_1=F_1ds_1\cos\phi_1=F_1r_1d\theta\sin\alpha_1=\tau_1d\theta$, where the effective axial torque is $\tau_1=r_1F_1\sin\alpha_1$. All particles share $d\theta$, so the algebraic sum of axial torques gives $dW=\tau d\theta$. Dividing by time gives instantaneous power $P=\tau\omega$.'),
+ L('energy-comparison',[r'Translation: $dW=F\,ds$, $P=Fv$, $K=\frac12Mv^2$, and $p=Mv$.',r'Fixed-axis rotation: $dW=\tau d\theta$, $P=\tau\omega$, $K=\frac12I\omega^2$, and $L=I\omega$.']),
+ CHK('work-check',[(r'What angular displacement enters the work of each force on a rigid body?',[r'The same $d\theta$',r'A different angle for each particle',r'Always zero',r'$r_1d\theta$'],0,'The body is rigid, so all particles turn through the same angle.'),(r'Instantaneous rotational power is:',[r'$\tau\omega$',r'$I\alpha^2$',r'$\tau/\omega$',r'$I\omega$'],0,r'Power is $dW/dt=\tau\omega$.')],explain=('Explain the work–torque relation.',['The displacement is tangential and has magnitude $r_1d\theta$.','The tangential force component does work.',r'Summing signed axial torques gives $dW=\tau d\theta$.']))]
+b2 = [
+ P('constraints',r'Only torque components along the fixed axis cause rotation about that axis. Perpendicular components tend to turn the axis; constraint forces are assumed to cancel their effect and keep the axis fixed.'),
+ L('effective-components',[r'Consider force components in planes perpendicular to the axis. A force parallel to the axis produces torque perpendicular to it.',r'Consider position-vector components perpendicular to the axis. Components along the axis produce torque perpendicular to it.']),
+ P('position-split',r'For the particle, $\mathbf{OP}_1=\mathbf{OC}+\mathbf{CP}_1$. The contribution of $\mathbf{OC}$ to torque is perpendicular to the axis and is excluded; the effective torque is $\mathbf{CP}_1\times\mathbf F_1$.'),
+ CHK('components-check',[(r'Which torque component drives fixed-axis rotation?',['The axial component','Only the perpendicular component','Any component parallel to the plane of motion','No component'],0,'Only the axial component produces rotation about the fixed axis.'),(r'What maintains the fixed direction of the axis?',['Constraint forces','The axial torque alone','Zero angular velocity','A change in mass'],0,'Constraint forces cancel the effects of perpendicular torque components.')],explain=('Why can perpendicular torque components be omitted?',['They tend to turn the axis.','Constraint forces cancel their effect.','The axial torque determines rotation about the fixed axis.']))]
+b3 = [
+ P('second-law',r'A perfectly rigid body has no internal motion, so work by external torque increases its kinetic energy. For constant $I$, $d(\frac12I\omega^2)/dt=I\omega\alpha$. Equating this to $\tau\omega$ gives $\tau=I\alpha$, the rotational counterpart of $F=Ma$.'),
+ L('constant-inertia',[r'Mass remains unchanged.',r'The body remains rigid.',r'The axis maintains its position relative to the body.']),
+ P('alpha-effect',r'Torque produces angular acceleration. For a given $I$, $\alpha$ is proportional to torque; for a given torque it is inversely proportional to $I$.'),
+ P('flywheel',r'A negligible-mass {{phy11-06-fig-6-31.cord|cord}} is wound around a $20\ \mathrm{kg}$ {{phy11-06-fig-6-31.wheel|flywheel}} of radius $20\ \mathrm{cm}$. A steady $25\ \mathrm N$ pull unwinds it; its horizontal axle has frictionless bearings and the wheel starts from rest.'),
+ fig('phy11-06-fig-6-31','Press Play to unwind the cord and compare the work done with the wheel’s kinetic energy.'),
+ EXS('example-612',12,{'problem':r'A cord is pulled with $25\ \mathrm N$ on a flywheel of mass $20\ \mathrm{kg}$ and radius $20\ \mathrm{cm}$. Find angular acceleration, work done as $2\ \mathrm m$ unwinds, and kinetic energy; compare them. The wheel starts from rest and bearings are frictionless.', 'ask':r'Find $\alpha$, work and kinetic energy.', 'steps':[
+ ('Torque',[r'$R=0.20\ \mathrm m$ and $\tau=FR$.',r'$25\times0.2=5\times10^{0}$',{'tool':'sci_notation','params':{'op':'mul','a':'25','b':'0.2'},'in':'25','out':r'$5\times10^{0}$'}]),
+ ('Inertia',[r'$I=MR^2/2$.',r'$0.2\times0.2=4\times10^{-2}$',{'tool':'sci_notation','params':{'op':'mul','a':'0.2','b':'0.2'},'in':'0.2','out':r'$4\times10^{-2}$'}]),
+ ('Inertia value',[r'$20\times0.04=8\times10^{-1}$',{'tool':'sci_notation','params':{'op':'mul','a':'20','b':'0.04'},'in':'20','out':r'$8\times10^{-1}$'},r'$2I=0.8$, so $I = 0.4$',{'eq':'2I = 0.8','solve':'I','in':'0.8','out':'$I = 0.4$'}]),
+ ('Acceleration',[r'$0.4\alpha=5$, so $\alpha=50\div4=12.5$.',{'longdiv':[50,4],'in':'50','out':'$12.5$'},r'Therefore $\alpha=12.5\ \mathrm{rad\,s^{-2}}$.']),
+ ('Work',[r'$25\times2=5\times10^{1}$',{'tool':'sci_notation','params':{'op':'mul','a':'25','b':'2'},'in':'25','out':r'$5\times10^{1}$'},r'The work is $50\ \mathrm J$.']),
+ ('Angular displacement',[r'$0.2\theta=2$, so $\theta=20\div2=10$.',{'longdiv':[20,2],'in':'20','out':'$10$'},r'Hence $\theta=10\ \mathrm{rad}$.']),
+ ('Final speed',[r'$2\times12.5=2.5\times10^{1}$',{'tool':'sci_notation','params':{'op':'mul','a':'2','b':'12.5'},'in':'12.5','out':r'$2.5\times10^{1}$'},r'$25\times10=2.5\times10^{2}$',{'tool':'sci_notation','params':{'op':'mul','a':'25','b':'10'},'in':'25','out':r'$2.5\times10^{2}$'}]),
+ ('Kinetic energy',[r'$\omega^2=2\alpha\theta=250\ (\mathrm{rad\,s^{-1}})^2$ and $K=\frac12I\omega^2=0.2\times250$.',r'$0.2\times250=5\times10^{1}$',{'tool':'sci_notation','params':{'op':'mul','a':'0.2','b':'250'},'in':'250','out':r'$5\times10^{1}$'},r'The $50\ \mathrm J$ gained equals the work done; no energy is lost to friction.'])], 'model':[r'$\alpha=12.5\ \mathrm{rad\,s^{-2}}$; work and kinetic energy are each $50\ \mathrm J$.']}),
+ CHK('dynamics-check',[(r'At fixed torque, doubling $I$ does what to $\alpha$?',['Halves it','Doubles it','Leaves it unchanged','Makes it zero'],0,r'$\alpha=\tau/I$.'),(r'For the frictionless flywheel, work done equals:',['The gain in kinetic energy','The torque alone','The angular speed','The moment of inertia'],0,'The work increases rotational kinetic energy.')],explain=('Derive the fixed-axis equation of rotational dynamics.',[r'The power supplied is $\tau\omega$.',r'For constant $I$, the kinetic-energy rate is $I\omega\alpha$.',r'Equating the rates gives $\tau=I\alpha$.']))]
+concepts={
+ 'work-power-and-energy-in-rotational-moti-work':con('work-derivation','Work by torque',r'$dW=\tau d\theta$.'),
+ 'work-power-and-energy-in-rotational-moti-power':con('work-derivation','Rotational power',r'$P=\tau\omega$.'),
+ 'components-effective-for-fixed-axis-rota-axis':con('constraints','Axial torque','Only the axial component drives rotation.'),
+ 'components-effective-for-fixed-axis-rota-position':con('position-split','Effective position','Use the perpendicular component of position.'),
+ 'torque-and-angular-acceleration-tau-i-al-law':con('second-law','Rotational dynamics',r'$\tau=I\alpha$ for fixed $I$.'),
+ 'torque-and-angular-acceleration-tau-i-al-energy':con('flywheel','Energy transfer','Work becomes kinetic energy when no energy is lost.')}
+NOTE=note('6.11','6b3ccdce-8408-4fe1-b1f8-15a5ec225543','Dynamics of rotational motion about a fixed axis',[
+ sub('work-power-and-energy-in-rotational-moti','3626b8c3-cf0f-4f69-99fc-5e4d0f4c1c06','Work, Power, and Energy in Rotational Motion',b1),
+ sub('components-effective-for-fixed-axis-rota','86db552d-512a-42dd-ac50-843a67bcf7c4','Components Effective for Fixed-Axis Rotation',b2),
+ sub('torque-and-angular-acceleration-tau-i-al','080dc45d-0f08-4090-8ef7-7fa7d1347fa9','Torque and Angular Acceleration (Tau = I alpha)',b3)],concepts,[r'$dW=\tau d\theta$.',r'$P=\tau\omega$.','Only axial torque drives fixed-axis rotation.',r'$\tau=I\alpha$ for constant $I$.',r'Rotational kinetic energy is $\frac12I\omega^2$.'])

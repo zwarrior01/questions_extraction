@@ -1,0 +1,404 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.6",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.6",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "3df37cf4-9665-4acc-b150-a18032b02dbf",
+  "number": "6.6",
+  "name": "Angular velocity and its relation with linear velocity"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "relation-between-linear-and-angular-velo-instantaneous": {
+   "label": "Instantaneous angular velocity",
+   "block": "angular-velocity-def",
+   "tip": "Take the time derivative of angular displacement."
+  },
+  "relation-between-linear-and-angular-velo-speed": {
+   "label": "Linear speed",
+   "block": "angular-speed-list",
+   "tip": "Multiply angular speed by perpendicular distance from the axis."
+  },
+  "pure-rotation-characterisation-rotation": {
+   "label": "Pure rotation",
+   "block": "angular-pure",
+   "tip": "All particles share angular velocity."
+  },
+  "pure-rotation-characterisation-translation": {
+   "label": "Pure translation",
+   "block": "angular-pure-compare",
+   "tip": "All particles share linear velocity."
+  },
+  "angular-velocity-as-a-vector-direction": {
+   "label": "Direction of angular velocity",
+   "block": "angular-screw",
+   "tip": "Use the right-handed screw rule."
+  },
+  "angular-velocity-as-a-vector-product": {
+   "label": "Velocity vector",
+   "block": "angular-vector-formula",
+   "tip": "Use angular velocity cross position, in that order."
+  },
+  "6-6-1-angular-acceleration-definition": {
+   "label": "Angular acceleration",
+   "block": "angular-acceleration-def",
+   "tip": "Differentiate angular velocity with respect to time."
+  },
+  "6-6-1-angular-acceleration-fixed": {
+   "label": "Fixed-axis acceleration",
+   "block": "angular-acceleration-list",
+   "tip": "Use the signed scalar derivative for a fixed axis."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "relation-between-linear-and-angular-velo",
+   "id": "a567c967-eb78-44a4-a91d-6a71d2e37185",
+   "name": "Relation between Linear and Angular Velocity (v = w x r)",
+   "blocks": [
+    {
+     "id": "angular-particle",
+     "type": "para",
+     "level": "core",
+     "text": "In a {{phy11-06-fig-6-16.body|rigid body}} rotating about a fixed {{phy11-06-fig-6-16.axes|$z$-axis}}, a {{phy11-06-fig-6-16.points|particle $P$}} moves in a {{phy11-06-fig-6-16.circles|circle}} in a plane perpendicular to the axis, centred at $C$ on the axis. The radius is its perpendicular distance from the axis, and its {{phy11-06-fig-6-16.velocity|linear velocity}} is tangent to the circle."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-16",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-16",
+     "tool": "axis_rotation",
+     "params": {
+      "mode": "particle"
+     },
+     "caption": "Press Play to follow the particle, its angular displacement, and its tangential velocity."
+    },
+    {
+     "id": "angular-velocity-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Instantaneous angular velocity",
+     "text": "If the particle moves from $P$ to $P^{\\prime}$ through angular displacement $\\Delta\\theta$ in time $\\Delta t$, its average angular {{phy11-06-fig-6-16.velocity|velocity}} is $\\dfrac{\\Delta\\theta}{\\Delta t}$. The instantaneous angular velocity is the limit $\\omega=\\dfrac{d\\theta}{dt}$ as $\\Delta t$ tends to zero.",
+     "quick": "Instantaneous angular velocity is $d\\theta/dt$."
+    },
+    {
+     "id": "angular-speed-list",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "The linear speed of a particle at perpendicular distance $r$ is $v=\\omega r$.",
+      "For particle $i$, $v_i=\\omega r_i$; a particle on the fixed axis has $r_i=0$ and remains stationary."
+     ]
+    },
+    {
+     "id": "angular-relation-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "angular-relation-check-q1",
+       "q": "In fixed-axis rotation, the linear velocity of a particle is directed:",
+       "options": [
+        "Along the tangent to its circular path",
+        "Along the axis",
+        "Along the radius toward the axis",
+        "Along the radius away from the axis"
+       ],
+       "answer": 0,
+       "why": "The instantaneous velocity is tangent to the circle."
+      },
+      {
+       "id": "angular-relation-check-q2",
+       "q": "What is the speed of a particle on the fixed axis?",
+       "options": [
+        "The speed of every other particle",
+        "$\\omega$",
+        "$\\omega^2$",
+        "Zero"
+       ],
+       "answer": 3,
+       "why": "Its perpendicular distance from the axis is zero."
+      }
+     ],
+     "explain": {
+      "prompt": "Relate a particle’s angular and linear speeds.",
+      "key_points": [
+       "Its path is a circle centred on the axis.",
+       "The radius is its perpendicular distance from the axis.",
+       "Its speed is angular speed multiplied by this distance.",
+       "The velocity is tangent to the path."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "pure-rotation-characterisation",
+   "id": "60ddcb47-27f4-404c-b4a2-b69f9d36cd23",
+   "name": "Pure rotation characterisation",
+   "blocks": [
+    {
+     "id": "angular-pure",
+     "type": "para",
+     "level": "core",
+     "text": "At any instant all particles of a rigid body in pure rotation have the same angular velocity $\\omega$, so it is called the angular velocity of the whole body. Their linear velocities can differ because their distances from the axis differ."
+    },
+    {
+     "id": "angular-pure-compare",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Pure translation is characterised by the same instantaneous linear velocity for all parts of the body.",
+      "Pure rotation is characterised by the same instantaneous angular velocity for all parts.",
+      "For fixed-axis rotation, each particle moves in a circle in a plane perpendicular to the axis, with its centre on that axis."
+     ]
+    },
+    {
+     "id": "angular-pure-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "angular-pure-check-q1",
+       "q": "Which quantity is common to all particles in pure rigid-body rotation?",
+       "options": [
+        "Radius of the circular path",
+        "Linear speed",
+        "Angular velocity",
+        "Position"
+       ],
+       "answer": 2,
+       "why": "All parts have the same angular velocity."
+      },
+      {
+       "id": "angular-pure-check-q2",
+       "q": "Which quantity is common to all parts in pure translation?",
+       "options": [
+        "Distance from a fixed axis",
+        "Instantaneous linear velocity",
+        "Angular acceleration",
+        "Angular displacement about an axis"
+       ],
+       "answer": 1,
+       "why": "Pure translation gives all parts the same velocity at an instant."
+      }
+     ],
+     "explain": {
+      "prompt": "Distinguish pure translation from pure rotation.",
+      "key_points": [
+       "In pure translation all parts share one instantaneous linear velocity.",
+       "In pure rotation all parts share one angular velocity.",
+       "Linear speeds in rotation depend on distance from the axis."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "angular-velocity-as-a-vector",
+   "id": "0e4113e8-8d69-4b3c-8b42-1d16c91aa246",
+   "name": "Angular velocity as a vector",
+   "blocks": [
+    {
+     "id": "angular-screw",
+     "type": "para",
+     "level": "core",
+     "text": "Angular {{phy11-06-fig-6-17b.velocity|velocity}} is a vector. For a fixed axis it lies along that axis, in the direction a right-handed screw advances when its head rotates with the body. Reversing the rotation of the {{phy11-06-fig-6-17a-a.body|anticlockwise disc}} to that of the {{phy11-06-fig-6-17a-b.body|clockwise disc}} reverses the direction of {{phy11-06-fig-6-17a-a.omega|angular velocity}} as shown by the {{phy11-06-fig-6-17a-b.omega|opposite vector}}."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-17a",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-17a",
+     "tool": "panels",
+     "params": {
+      "columns": 2,
+      "panels": [
+       {
+        "tool": "rotating_objects",
+        "params": {
+         "kind": "disc",
+         "sense": "acw"
+        }
+       },
+       {
+        "tool": "rotating_objects",
+        "params": {
+         "kind": "disc",
+         "sense": "cw"
+        }
+       }
+      ]
+     },
+     "caption": "Press Play and compare the angular-velocity directions for the two senses of rotation."
+    },
+    {
+     "id": "angular-vector-product",
+     "type": "para",
+     "level": "core",
+     "text": "Take origin $O$ on the {{phy11-06-fig-6-17b.axes|fixed axis}} and let $\\mathbf r=\\mathrm{OP}$ locate the {{phy11-06-fig-6-17b.points|particle $P$}} on its {{phy11-06-fig-6-17b.circles|circle}}. The {{phy11-06-fig-6-17b.omega|angular velocity vector}} is along the axis. Since $\\mathrm{OP}=\\mathrm{OC}+\\mathrm{CP}$ and $\\boldsymbol\\omega$ is parallel to $\\mathrm{OC}$, its cross product with $\\mathrm{OC}$ is zero. The product with $\\mathrm{CP}$ has magnitude $\\omega r_\\perp$ and the direction of the tangential {{phy11-06-fig-6-17b.velocity|velocity}}."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-17b",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-17b",
+     "tool": "axis_rotation",
+     "params": {
+      "mode": "omega"
+     },
+     "caption": "Press Play to follow angular velocity and the particle’s tangential velocity."
+    },
+    {
+     "id": "angular-vector-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Linear and angular velocity",
+     "latex": "\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r",
+     "note": "$r_\\perp=\\mathrm{CP}$ is the perpendicular distance from the axis.",
+     "quick": "The cross product gives the tangential velocity."
+    },
+    {
+     "id": "angular-vector-more",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "The same relation applies to a rigid body rotating with one fixed point, such as a top, when $\\mathbf r$ is measured from that point.",
+      "For a fixed axis the direction of $\\boldsymbol\\omega$ stays on the axis while its magnitude may change. In more general rotation both magnitude and direction may change."
+     ]
+    },
+    {
+     "id": "angular-vector-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "angular-vector-check-q1",
+       "q": "What is $\\mathbf v$ for fixed-axis rotation?",
+       "options": [
+        "$\\boldsymbol\\omega\\times\\mathbf r$",
+        "$\\mathbf r\\times\\boldsymbol\\omega$",
+        "$\\boldsymbol\\omega+\\mathbf r$",
+        "$\\omega\\mathbf r$"
+       ],
+       "answer": 0,
+       "why": "The order of the vector product determines the velocity direction."
+      },
+      {
+       "id": "angular-vector-check-q2",
+       "q": "What determines the direction of angular velocity?",
+       "options": [
+        "The direction of the force on a particle",
+        "The radial direction to each particle",
+        "The direction of each particle’s tangent",
+        "The advance of a right-handed screw rotating with the body"
+       ],
+       "answer": 3,
+       "why": "The right-handed screw rule gives its axial direction."
+      }
+     ],
+     "explain": {
+      "prompt": "Why is the cross product tangential?",
+      "key_points": [
+       "The component of position along the axis has zero cross product with angular velocity.",
+       "The remaining radius is perpendicular to angular velocity.",
+       "Their cross product is perpendicular to both and has magnitude $\\omega r_\\perp$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "6-6-1-angular-acceleration",
+   "id": "9334e9fa-c164-42ce-9821-8e7e94987c4e",
+   "name": "6.6.1 Angular acceleration",
+   "blocks": [
+    {
+     "id": "angular-acceleration-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular acceleration",
+     "text": "Angular acceleration is the time rate of change of angular velocity: $\\boldsymbol\\alpha=\\dfrac{d\\boldsymbol\\omega}{dt}$.",
+     "quick": "Angular acceleration is the time rate of change of angular velocity."
+    },
+    {
+     "id": "angular-acceleration-list",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Angular displacement and angular velocity are analogous to linear displacement and linear velocity.",
+      "For a fixed axis the directions of $\\boldsymbol\\omega$ and $\\boldsymbol\\alpha$ are fixed along the axis. The vector equation reduces to the scalar equation $\\alpha=d\\omega/dt$."
+     ]
+    },
+    {
+     "id": "angular-acceleration-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "angular-acceleration-check-q1",
+       "q": "Angular acceleration is the time rate of change of:",
+       "options": [
+        "Linear momentum",
+        "Angular displacement alone",
+        "Angular velocity",
+        "Moment of inertia"
+       ],
+       "answer": 2,
+       "why": "It is the derivative of angular velocity."
+      },
+      {
+       "id": "angular-acceleration-check-q2",
+       "q": "For a fixed axis, which scalar relation applies?",
+       "options": [
+        "$\\alpha=d\\theta/dt$",
+        "$\\alpha=d\\omega/dt$",
+        "$\\alpha=\\omega r$",
+        "$\\alpha=I\\omega$"
+       ],
+       "answer": 1,
+       "why": "The scalar relation is the time derivative of angular velocity."
+      }
+     ],
+     "explain": {
+      "prompt": "How is angular acceleration defined?",
+      "key_points": [
+       "Angular velocity describes the rate of angular displacement.",
+       "Angular acceleration is the time derivative of angular velocity.",
+       "For a fixed axis the corresponding signed scalar equation applies."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$\\omega=d\\theta/dt$.",
+  "$v=\\omega r$ for perpendicular distance $r$.",
+  "All parts of a rigid body share angular velocity in pure rotation.",
+  "Angular velocity points along the axis by the right-handed screw rule.",
+  "$\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r$.",
+  "$\\boldsymbol\\alpha=d\\boldsymbol\\omega/dt$."
+ ]
+}

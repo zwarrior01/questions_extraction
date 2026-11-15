@@ -1,0 +1,385 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.9",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.9",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "c9832108-dbcb-46fb-9ee8-3165f8ee1f76",
+  "number": "6.9",
+  "name": "Moment of inertia"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "moments-of-inertia-of-regular-bodies-definition": {
+   "label": "Moment of inertia",
+   "block": "inertia-definition",
+   "tip": "Sum each mass times its squared perpendicular distance."
+  },
+  "moments-of-inertia-of-regular-bodies-values": {
+   "label": "Standard moments of inertia",
+   "block": "inertia-table",
+   "tip": "Always identify the axis along with the body."
+  },
+  "definition-physical-significance-and-rot-analogy": {
+   "label": "Analogy with mass",
+   "block": "inertia-analogy",
+   "tip": "Moment of inertia plays the role of mass in fixed-axis rotation."
+  },
+  "definition-physical-significance-and-rot-axis": {
+   "label": "Axis dependence",
+   "block": "inertia-properties",
+   "tip": "Changing the axis can change the mass distribution relative to it."
+  },
+  "radius-of-gyration-definition": {
+   "label": "Radius of gyration",
+   "block": "gyration-definition",
+   "tip": "It is the equivalent point-mass distance for the given axis."
+  },
+  "radius-of-gyration-flywheel": {
+   "label": "Flywheel",
+   "block": "gyration-flywheel",
+   "tip": "Large rotational inertia resists sudden changes in speed."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "moments-of-inertia-of-regular-bodies",
+   "id": "1a7b23f0-ba75-4e73-94dc-46290c4f09b4",
+   "name": "Moments of Inertia of Regular Bodies",
+   "blocks": [
+    {
+     "id": "inertia-energy",
+     "type": "para",
+     "level": "core",
+     "text": "For fixed-axis rotation each particle is at perpendicular distance $r_i$ from the {{phy11-06-fig-6-28.axis|axis}}, moves at $v_i=r_i\\omega$, and has kinetic energy $k_i=\\frac12m_ir_i^2\\omega^2$. All particles of a rigid body have the same angular speed $\\omega$."
+    },
+    {
+     "id": "inertia-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Moment of inertia",
+     "text": "The moment of inertia of a system of particles about an {{phy11-06-fig-6-28.axis|axis}} is $I=\\sum_i m_ir_i^2$, where $r_i$ is the perpendicular distance of particle $i$ from the axis.",
+     "quick": "Moment of inertia is the sum of mass times squared distance from the axis."
+    },
+    {
+     "id": "inertia-energy-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Rotational kinetic energy",
+     "latex": "K=\\frac12 I\\omega^2",
+     "note": "The total is $K=\\sum_{i=1}^{n}k_i=\\frac12\\sum_{i=1}^{n}(m_ir_i^2\\omega^2)$. Taking the common $\\omega^2$ outside the sum gives the result.",
+     "quick": "Fixed-axis rotational kinetic energy is half the moment of inertia times angular speed squared."
+    },
+    {
+     "id": "inertia-ring",
+     "type": "para",
+     "level": "core",
+     "text": "A thin ring of mass $M$ and radius $R$ rotating in its plane about its centre has every element at distance $R$ from the {{phy11-06-fig-6-28.axis|axis}} and moving at speed $R\\omega$. Its kinetic energy is $K=\\frac12 MR^2\\omega^2$, so $I=MR^2$."
+    },
+    {
+     "id": "inertia-pair",
+     "type": "para",
+     "level": "core",
+     "text": "A {{phy11-06-fig-6-28.dims|light rod of length $l$}} carries two {{phy11-06-fig-6-28.masses|small masses $M/2$}} at its ends. The {{phy11-06-fig-6-28.axis|axis}} passes through the centre of mass perpendicular to the rod; each mass lies at distance $l/2$. The sum $I=(M/2)(l/2)^2+(M/2)(l/2)^2$ is $Ml^2/4$."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-28",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-28",
+     "tool": "moment_of_inertia",
+     "params": {
+      "body": "dumbbell",
+      "M": 1,
+      "L": 1
+     },
+     "caption": "Press Play to follow the two masses rotating at equal distances from the axis."
+    },
+    {
+     "id": "inertia-table-intro",
+     "type": "para",
+     "level": "core",
+     "text": "The following moments of inertia apply to the stated axes: {{phy11-06-table-6-1.row-1|ring at its centre}}, {{phy11-06-table-6-1.row-2|ring about a diameter}}, {{phy11-06-table-6-1.row-3|rod at its midpoint}}, {{phy11-06-table-6-1.row-4|disc at its centre}}, {{phy11-06-table-6-1.row-5|disc about a diameter}}, {{phy11-06-table-6-1.row-6|hollow cylinder}}, {{phy11-06-table-6-1.row-7|solid cylinder}}, and {{phy11-06-table-6-1.row-8|solid sphere}}. Their derivations are beyond this section."
+    },
+    {
+     "id": "blk-phy11-06-table-6-1",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-table-6-1",
+     "tool": "moment_of_inertia",
+     "params": {
+      "table": true
+     },
+     "caption": "Press Play to turn the bodies about the indicated axes."
+    },
+    {
+     "id": "inertia-table",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Body",
+      "Axis",
+      "Moment of inertia"
+     ],
+     "rows": [
+      [
+       "Thin ring, radius $R$",
+       "Perpendicular to plane at centre",
+       "$MR^2$"
+      ],
+      [
+       "Thin ring, radius $R$",
+       "Diameter",
+       "$MR^2/2$"
+      ],
+      [
+       "Thin rod, length $L$",
+       "Perpendicular at midpoint",
+       "$ML^2/12$"
+      ],
+      [
+       "Circular disc, radius $R$",
+       "Perpendicular at centre",
+       "$MR^2/2$"
+      ],
+      [
+       "Circular disc, radius $R$",
+       "Diameter",
+       "$MR^2/4$"
+      ],
+      [
+       "Hollow cylinder, radius $R$",
+       "Cylinder {{phy11-06-fig-6-28.axis|axis}}",
+       "$MR^2$"
+      ],
+      [
+       "Solid cylinder, radius $R$",
+       "Cylinder axis",
+       "$MR^2/2$"
+      ],
+      [
+       "Solid sphere, radius $R$",
+       "Diameter",
+       "$2MR^2/5$"
+      ]
+     ]
+    },
+    {
+     "id": "inertia-regular-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "inertia-regular-check-q1",
+       "q": "For a thin ring about its central perpendicular axis, what is its moment of inertia?",
+       "options": [
+        "$MR^2$",
+        "$MR^2/2$",
+        "$MR^2/4$",
+        "$2MR^2/5$"
+       ],
+       "answer": 0,
+       "why": "Every element is at distance $R$ from this axis."
+      },
+      {
+       "id": "inertia-regular-check-q2",
+       "q": "Which quantity is common to all particles of a rigid body rotating about a fixed axis?",
+       "options": [
+        "Mass",
+        "Distance from the axis",
+        "Linear speed",
+        "Angular velocity"
+       ],
+       "answer": 3,
+       "why": "Rigid rotation gives the particles a common angular velocity."
+      }
+     ],
+     "explain": {
+      "prompt": "Why is the ring moment of inertia $MR^2$?",
+      "key_points": [
+       "Each mass element is at distance $R$ from the axis.",
+       "Use the sum of mass times squared perpendicular distance.",
+       "The sum of the masses is $M$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "definition-physical-significance-and-rot",
+   "id": "a638214e-6bb8-4f2a-b6bb-6d2dc6b6bcb3",
+   "name": "Definition, Physical Significance, and Rotational Kinetic Energy",
+   "blocks": [
+    {
+     "id": "inertia-analogy",
+     "type": "para",
+     "level": "core",
+     "text": "For translation $K=\\frac12 mv^2$; for fixed-axis rotation $K=\\frac12 I\\omega^2$. Angular speed corresponds to linear speed, and moment of inertia is the rotational analogue of mass."
+    },
+    {
+     "id": "inertia-properties",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Mass measures resistance to change in linear motion; moment of inertia about a given axis measures resistance to change in rotational motion.",
+      "Moment of inertia is independent of angular speed. It depends on the body’s mass, shape and size, its mass distribution about the axis, and the position and orientation of the axis."
+     ]
+    },
+    {
+     "id": "inertia-physical-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "inertia-physical-check-q1",
+       "q": "What is the rotational analogue of mass?",
+       "options": [
+        "Torque",
+        "Angular speed",
+        "Moment of inertia",
+        "Angular displacement"
+       ],
+       "answer": 2,
+       "why": "Moment of inertia measures rotational inertia."
+      },
+      {
+       "id": "inertia-physical-check-q2",
+       "q": "Which change can change a body’s moment of inertia?",
+       "options": [
+        "Changing only angular speed",
+        "Changing the rotation axis",
+        "Changing only the time origin",
+        "Changing the name of the body"
+       ],
+       "answer": 1,
+       "why": "Mass distances from the axis depend on the axis."
+      }
+     ],
+     "explain": {
+      "prompt": "Compare mass and moment of inertia.",
+      "key_points": [
+       "Mass measures resistance to changing linear motion.",
+       "Moment of inertia measures resistance to changing rotational motion about an axis.",
+       "Unlike mass, moment of inertia depends on the axis and mass distribution."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "radius-of-gyration",
+   "id": "1a7ed004-c76e-4229-81c1-09d565d310b5",
+   "name": "Radius of Gyration",
+   "blocks": [
+    {
+     "id": "gyration-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Radius of gyration",
+     "text": "The radius of gyration of a body about an axis is the distance from the axis of a point mass equal to the whole body’s mass and having the same moment of inertia about the axis. It is a geometric property of the body and its axis of rotation.",
+     "quick": "Radius of gyration is the equivalent point-mass distance from the axis."
+    },
+    {
+     "id": "gyration-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Radius of gyration",
+     "latex": "I=Mk^2",
+     "where": [
+      [
+       "M",
+       "total mass"
+      ],
+      [
+       "k",
+       "radius of gyration"
+      ]
+     ],
+     "quick": "The radius of gyration has dimensions of length."
+    },
+    {
+     "id": "gyration-examples",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "For a rod about the perpendicular axis at its midpoint, $k=L/\\sqrt{12}$.",
+      "For a circular disc about a diameter, $k=R/2$.",
+      "The dimensions of moment of inertia are $ML^2$ and its SI unit is $\\mathrm{kg\\,m^2}$."
+     ]
+    },
+    {
+     "id": "gyration-flywheel",
+     "type": "para",
+     "level": "core",
+     "text": "A flywheel is a disc with a large moment of inertia used in machines such as steam and automobile engines. It resists sudden increases or decreases in rotational speed, allowing gradual changes and reducing jerky motion."
+    },
+    {
+     "id": "gyration-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "gyration-check-q1",
+       "q": "What is the SI unit of moment of inertia?",
+       "options": [
+        "$\\mathrm{kg\\,m^2}$",
+        "$\\mathrm{kg\\,m}$",
+        "$\\mathrm{kg/m^2}$",
+        "$\\mathrm{m^2/s}$"
+       ],
+       "answer": 0,
+       "why": "It is mass times length squared."
+      },
+      {
+       "id": "gyration-check-q2",
+       "q": "What happens when a flywheel resists sudden changes of speed?",
+       "options": [
+        "Its mass changes",
+        "Its moment of inertia becomes zero",
+        "It eliminates the engine",
+        "The change in speed becomes gradual"
+       ],
+       "answer": 3,
+       "why": "A large moment of inertia resists rapid change in rotational motion."
+      }
+     ],
+     "explain": {
+      "prompt": "What does radius of gyration represent?",
+      "key_points": [
+       "It is a distance from the specified axis.",
+       "A point mass there has the mass of the whole body.",
+       "That point mass has the same moment of inertia as the body.",
+       "The relation is $I=Mk^2$."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$I=\\sum_i m_i r_i^2$.",
+  "$K=\\frac12 I\\omega^2$ for fixed-axis rotation.",
+  "Moment of inertia depends on mass distribution and the axis.",
+  "$I=Mk^2$ defines the radius of gyration.",
+  "The SI unit of $I$ is $\\mathrm{kg\\,m^2}$.",
+  "A flywheel resists sudden changes in speed."
+ ]
+}

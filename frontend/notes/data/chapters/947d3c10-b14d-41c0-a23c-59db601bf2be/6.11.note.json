@@ -1,0 +1,910 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.11",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.11",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "6b3ccdce-8408-4fe1-b1f8-15a5ec225543",
+  "number": "6.11",
+  "name": "Dynamics of rotational motion about a fixed axis"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "work-power-and-energy-in-rotational-moti-work": {
+   "label": "Work by torque",
+   "block": "work-derivation",
+   "tip": "$dW=\\tau d\\theta$."
+  },
+  "work-power-and-energy-in-rotational-moti-power": {
+   "label": "Rotational power",
+   "block": "work-derivation",
+   "tip": "$P=\\tau\\omega$."
+  },
+  "components-effective-for-fixed-axis-rota-axis": {
+   "label": "Axial torque",
+   "block": "constraints",
+   "tip": "Only the axial component drives rotation."
+  },
+  "components-effective-for-fixed-axis-rota-position": {
+   "label": "Effective position",
+   "block": "position-split",
+   "tip": "Use the perpendicular component of position."
+  },
+  "torque-and-angular-acceleration-tau-i-al-law": {
+   "label": "Rotational dynamics",
+   "block": "second-law",
+   "tip": "$\\tau=I\\alpha$ for fixed $I$."
+  },
+  "torque-and-angular-acceleration-tau-i-al-energy": {
+   "label": "Energy transfer",
+   "block": "flywheel",
+   "tip": "Work becomes kinetic energy when no energy is lost."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "work-power-and-energy-in-rotational-moti",
+   "id": "3626b8c3-cf0f-4f69-99fc-5e4d0f4c1c06",
+   "name": "Work, Power, and Energy in Rotational Motion",
+   "blocks": [
+    {
+     "id": "analogues",
+     "type": "para",
+     "level": "core",
+     "text": "The {{phy11-06-table-6-2.head|comparison}} pairs linear and fixed-axis rotational quantities: {{phy11-06-table-6-2.row-1|displacement}} $x$ with $\\theta$; {{phy11-06-table-6-2.row-2|velocity}} $v=dx/dt$ with $\\omega=d\\theta/dt$; {{phy11-06-table-6-2.row-3|acceleration}} $a=dv/dt$ with $\\alpha=d\\omega/dt$; and {{phy11-06-table-6-2.row-4|mass}} $M$ with moment of inertia $I$. The remaining pairs are {{phy11-06-table-6-2.row-5|force and torque}}, {{phy11-06-table-6-2.row-6|work}}, {{phy11-06-table-6-2.row-7|kinetic energy}}, {{phy11-06-table-6-2.row-8|power}}, and {{phy11-06-table-6-2.row-9|linear and angular momentum}}."
+    },
+    {
+     "id": "blk-phy11-06-table-6-2",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-table-6-2",
+     "tool": "table",
+     "params": {
+      "columns": [
+       "",
+       "Linear Motion",
+       "Rotational Motion about a Fixed Axis"
+      ],
+      "rows": [
+       [
+        "1",
+        "Displacement x",
+        "Angular displacement θ"
+       ],
+       [
+        "2",
+        "Velocity v = dx/dt",
+        "Angular velocity ω = dθ/dt"
+       ],
+       [
+        "3",
+        "Acceleration a = dv/dt",
+        "Angular acceleration α = dω/dt"
+       ],
+       [
+        "4",
+        "Mass M",
+        "Moment of inertia I"
+       ],
+       [
+        "5",
+        "Force F = Ma",
+        "Torque τ = I α"
+       ],
+       [
+        "6",
+        "Work dW = F ds",
+        "Work W = τ dθ"
+       ],
+       [
+        "7",
+        "Kinetic energy K = Mv²/2",
+        "Kinetic energy K = Iω²/2"
+       ],
+       [
+        "8",
+        "Power P = F v",
+        "Power P = τω"
+       ],
+       [
+        "9",
+        "Linear momentum p = Mv",
+        "Angular momentum L = Iω"
+       ]
+      ]
+     },
+     "caption": "Tap each row to compare the corresponding linear and rotational quantities."
+    },
+    {
+     "id": "work-geometry",
+     "type": "para",
+     "level": "core",
+     "text": "A particle at {{phy11-06-fig-6-30.points|$P_1$}} moves on a {{phy11-06-fig-6-30.curve-1|circle}} centred at $C$ on the fixed axis. Its {{phy11-06-fig-6-30.vector-1|radius vector}} has magnitude $r_1$ and the {{phy11-06-fig-6-30.vector-2|force}} $\\mathbf F_1$ lies in the plane perpendicular to the axis; the {{phy11-06-fig-6-30.axes|axes}} $x^\\prime,y^\\prime$ lie in that plane. In angular displacement $d\\theta$ it reaches $P_1^\\prime$, moving tangentially through $ds_1=r_1d\\theta$."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-30",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-30",
+     "tool": "vector_diagram",
+     "params": {
+      "axes": {
+       "at": [
+        0,
+        0
+       ],
+       "x": 4.2,
+       "y": 3.3,
+       "xl": "x′",
+       "yl": "y′",
+       "origin": "C"
+      },
+      "points": [
+       {
+        "id": "P1",
+        "at": [
+         2.8191,
+         1.0261
+        ],
+        "label": "P_1",
+        "pos": "se",
+        "dot": true
+       },
+       {
+        "id": "P1b",
+        "at": [
+         2.4871,
+         1.6776
+        ],
+        "label": "P_1′",
+        "pos": "nw",
+        "dot": true
+       }
+      ],
+      "curves": [
+       {
+        "points": [
+         [
+          3,
+          0
+         ],
+         [
+          2.9886,
+          0.2615
+         ],
+         [
+          2.9544,
+          0.5209
+         ],
+         [
+          2.8978,
+          0.7765
+         ],
+         [
+          2.8191,
+          1.0261
+         ],
+         [
+          2.7189,
+          1.2679
+         ],
+         [
+          2.5981,
+          1.5
+         ],
+         [
+          2.4575,
+          1.7207
+         ],
+         [
+          2.2981,
+          1.9284
+         ],
+         [
+          2.1213,
+          2.1213
+         ],
+         [
+          1.9284,
+          2.2981
+         ],
+         [
+          1.7207,
+          2.4575
+         ],
+         [
+          1.5,
+          2.5981
+         ],
+         [
+          1.2679,
+          2.7189
+         ],
+         [
+          1.0261,
+          2.8191
+         ],
+         [
+          0.7765,
+          2.8978
+         ]
+        ],
+        "color": "ink",
+        "arrows": [
+         1
+        ]
+       }
+      ],
+      "lines": [
+       {
+        "from": [
+         0,
+         0
+        ],
+        "to": "P1b",
+        "dashed": false
+       },
+       {
+        "from": "P1",
+        "to": [
+         3.8527,
+         1.4023
+        ]
+       },
+       {
+        "from": "P1",
+        "to": [
+         2.4771,
+         1.9658
+        ]
+       }
+      ],
+      "vectors": [
+       {
+        "label": "r_1",
+        "from": [
+         0,
+         0
+        ],
+        "to": "P1",
+        "side": "r",
+        "at": 0.6
+       },
+       {
+        "label": "F_1",
+        "mag": 1.5,
+        "angle": 55,
+        "from": "P1",
+        "color": "v"
+       }
+      ],
+      "arcs": [
+       {
+        "at": [
+         0,
+         0
+        ],
+        "from": 0,
+        "to": 20,
+        "label": "θ",
+        "r": 44
+       },
+       {
+        "at": [
+         0,
+         0
+        ],
+        "from": 20,
+        "to": 34,
+        "label": "dθ",
+        "r": 92
+       },
+       {
+        "at": "P1",
+        "from": 20,
+        "to": 55,
+        "label": "α_1",
+        "r": 26
+       },
+       {
+        "at": "P1",
+        "from": 55,
+        "to": 110,
+        "label": "φ_1",
+        "r": 40
+       }
+      ],
+      "texts": [
+       {
+        "at": [
+         2.55,
+         1.45
+        ],
+        "text": "ds_1",
+        "anchor": "end"
+       }
+      ]
+     },
+     "caption": "Trace the radius, force and tangent as the particle moves through $d\\theta$."
+    },
+    {
+     "id": "work-derivation",
+     "type": "para",
+     "level": "core",
+     "text": "If $\\phi_1$ is the angle between force and tangent and $\\alpha_1$ is the angle between force and radius, $\\phi_1+\\alpha_1=90^\\circ$. Thus $dW_1=F_1ds_1\\cos\\phi_1=F_1r_1d\\theta\\sin\\alpha_1=\\tau_1d\\theta$, where the effective axial torque is $\\tau_1=r_1F_1\\sin\\alpha_1$. All particles share $d\\theta$, so the algebraic sum of axial torques gives $dW=\\tau d\\theta$. Dividing by time gives instantaneous power $P=\\tau\\omega$."
+    },
+    {
+     "id": "energy-comparison",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Translation: $dW=F\\,ds$, $P=Fv$, $K=\\frac12Mv^2$, and $p=Mv$.",
+      "Fixed-axis rotation: $dW=\\tau d\\theta$, $P=\\tau\\omega$, $K=\\frac12I\\omega^2$, and $L=I\\omega$."
+     ]
+    },
+    {
+     "id": "work-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "work-check-q1",
+       "q": "What angular displacement enters the work of each force on a rigid body?",
+       "options": [
+        "A different angle for each particle",
+        "The same $d\\theta$",
+        "Always zero",
+        "$r_1d\\theta$"
+       ],
+       "answer": 1,
+       "why": "The body is rigid, so all particles turn through the same angle."
+      },
+      {
+       "id": "work-check-q2",
+       "q": "Instantaneous rotational power is:",
+       "options": [
+        "$\\tau\\omega$",
+        "$I\\alpha^2$",
+        "$\\tau/\\omega$",
+        "$I\\omega$"
+       ],
+       "answer": 0,
+       "why": "Power is $dW/dt=\\tau\\omega$."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the work–torque relation.",
+      "key_points": [
+       "The displacement is tangential and has magnitude $r_1d\theta$.",
+       "The tangential force component does work.",
+       "Summing signed axial torques gives $dW=\\tau d\\theta$."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "components-effective-for-fixed-axis-rota",
+   "id": "86db552d-512a-42dd-ac50-843a67bcf7c4",
+   "name": "Components Effective for Fixed-Axis Rotation",
+   "blocks": [
+    {
+     "id": "constraints",
+     "type": "para",
+     "level": "core",
+     "text": "Only torque components along the fixed axis cause rotation about that axis. Perpendicular components tend to turn the axis; constraint forces are assumed to cancel their effect and keep the axis fixed."
+    },
+    {
+     "id": "effective-components",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Consider force components in planes perpendicular to the axis. A force parallel to the axis produces torque perpendicular to it.",
+      "Consider position-vector components perpendicular to the axis. Components along the axis produce torque perpendicular to it."
+     ]
+    },
+    {
+     "id": "position-split",
+     "type": "para",
+     "level": "core",
+     "text": "For the particle, $\\mathbf{OP}_1=\\mathbf{OC}+\\mathbf{CP}_1$. The contribution of $\\mathbf{OC}$ to torque is perpendicular to the axis and is excluded; the effective torque is $\\mathbf{CP}_1\\times\\mathbf F_1$."
+    },
+    {
+     "id": "components-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "components-check-q1",
+       "q": "Which torque component drives fixed-axis rotation?",
+       "options": [
+        "No component",
+        "Only the perpendicular component",
+        "Any component parallel to the plane of motion",
+        "The axial component"
+       ],
+       "answer": 3,
+       "why": "Only the axial component produces rotation about the fixed axis."
+      },
+      {
+       "id": "components-check-q2",
+       "q": "What maintains the fixed direction of the axis?",
+       "options": [
+        "Zero angular velocity",
+        "The axial torque alone",
+        "Constraint forces",
+        "A change in mass"
+       ],
+       "answer": 2,
+       "why": "Constraint forces cancel the effects of perpendicular torque components."
+      }
+     ],
+     "explain": {
+      "prompt": "Why can perpendicular torque components be omitted?",
+      "key_points": [
+       "They tend to turn the axis.",
+       "Constraint forces cancel their effect.",
+       "The axial torque determines rotation about the fixed axis."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "torque-and-angular-acceleration-tau-i-al",
+   "id": "080dc45d-0f08-4090-8ef7-7fa7d1347fa9",
+   "name": "Torque and Angular Acceleration (Tau = I alpha)",
+   "blocks": [
+    {
+     "id": "second-law",
+     "type": "para",
+     "level": "core",
+     "text": "A perfectly rigid body has no internal motion, so work by external torque increases its kinetic energy. For constant $I$, $d(\\frac12I\\omega^2)/dt=I\\omega\\alpha$. Equating this to $\\tau\\omega$ gives $\\tau=I\\alpha$, the rotational counterpart of $F=Ma$."
+    },
+    {
+     "id": "constant-inertia",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Mass remains unchanged.",
+      "The body remains rigid.",
+      "The axis maintains its position relative to the body."
+     ]
+    },
+    {
+     "id": "alpha-effect",
+     "type": "para",
+     "level": "core",
+     "text": "Torque produces angular acceleration. For a given $I$, $\\alpha$ is proportional to torque; for a given torque it is inversely proportional to $I$."
+    },
+    {
+     "id": "flywheel",
+     "type": "para",
+     "level": "core",
+     "text": "A negligible-mass {{phy11-06-fig-6-31.cord|cord}} is wound around a $20\\ \\mathrm{kg}$ {{phy11-06-fig-6-31.wheel|flywheel}} of radius $20\\ \\mathrm{cm}$. A steady $25\\ \\mathrm N$ pull unwinds it; its horizontal axle has frictionless bearings and the wheel starts from rest."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-31",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-31",
+     "tool": "flywheel",
+     "params": {
+      "M": 20,
+      "R": 0.2,
+      "F": 25,
+      "s": 2
+     },
+     "caption": "Press Play to unwind the cord and compare the work done with the wheel’s kinetic energy."
+    },
+    {
+     "id": "example-612",
+     "type": "example",
+     "level": "core",
+     "problem": "A cord is pulled with $25\\ \\mathrm N$ on a flywheel of mass $20\\ \\mathrm{kg}$ and radius $20\\ \\mathrm{cm}$. Find angular acceleration, work done as $2\\ \\mathrm m$ unwinds, and kinetic energy; compare them. The wheel starts from rest and bearings are frictionless.",
+     "steps": [
+      "$R=0.20\\ \\mathrm m$ and $\\tau=FR$.",
+      "$25\\times0.2=5\\times10^{0}$",
+      "$I=MR^2/2$.",
+      "$0.2\\times0.2=4\\times10^{-2}$",
+      "$20\\times0.04=8\\times10^{-1}$",
+      "$2I=0.8$, so $I = 0.4$",
+      "$0.4\\alpha=5$, so $\\alpha=50\\div4=12.5$.",
+      "Therefore $\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$.",
+      "$25\\times2=5\\times10^{1}$",
+      "The work is $50\\ \\mathrm J$.",
+      "$0.2\\theta=2$, so $\\theta=20\\div2=10$.",
+      "Hence $\\theta=10\\ \\mathrm{rad}$.",
+      "$2\\times12.5=2.5\\times10^{1}$",
+      "$25\\times10=2.5\\times10^{2}$",
+      "$\\omega^2=2\\alpha\\theta=250\\ (\\mathrm{rad\\,s^{-1}})^2$ and $K=\\frac12I\\omega^2=0.2\\times250$.",
+      "$0.2\\times250=5\\times10^{1}$",
+      "The $50\\ \\mathrm J$ gained equals the work done; no energy is lost to friction."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "PHYS_Q012",
+      "source": {
+       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+       "note_block": "example-612"
+      },
+      "meta": {
+       "title": "Find $\\alpha$, work and kinetic energy.",
+       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
+       "subject": "Physics",
+       "chapter": "Systems Of Particles And Rotational Motion",
+       "class": 11
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "A cord is pulled with $25\\ \\mathrm N$ on a flywheel of mass $20\\ \\mathrm{kg}$ and radius $20\\ \\mathrm{cm}$. Find angular acceleration, work done as $2\\ \\mathrm m$ unwinds, and kinetic energy; compare them. The wheel starts from rest and bearings are frictionless."
+       ],
+       "answer": null
+      },
+      "ask": "Find $\\alpha$, work and kinetic energy.",
+      "steps": [
+       {
+        "title": "Torque",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$R=0.20\\ \\mathrm m$ and $\\tau=FR$.",
+            "$25\\times0.2=5\\times10^{0}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "25",
+            "b": "0.2"
+           },
+           "in": "25",
+           "out": "$5\\times10^{0}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Inertia",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$I=MR^2/2$.",
+            "$0.2\\times0.2=4\\times10^{-2}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "0.2",
+            "b": "0.2"
+           },
+           "in": "0.2",
+           "out": "$4\\times10^{-2}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Inertia value",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$20\\times0.04=8\\times10^{-1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "20",
+            "b": "0.04"
+           },
+           "in": "20",
+           "out": "$8\\times10^{-1}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2I=0.8$, so $I = 0.4$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "2I = 0.8",
+           "solve": "I",
+           "in": "0.8",
+           "out": "$I = 0.4$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Acceleration",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$0.4\\alpha=5$, so $\\alpha=50\\div4=12.5$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            50,
+            4
+           ],
+           "in": "50",
+           "out": "$12.5$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Therefore $\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Work",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$25\\times2=5\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "25",
+            "b": "2"
+           },
+           "in": "25",
+           "out": "$5\\times10^{1}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "The work is $50\\ \\mathrm J$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Angular displacement",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$0.2\\theta=2$, so $\\theta=20\\div2=10$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "longdiv": [
+            20,
+            2
+           ],
+           "in": "20",
+           "out": "$10$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Hence $\\theta=10\\ \\mathrm{rad}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Final speed",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2\\times12.5=2.5\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "2",
+            "b": "12.5"
+           },
+           "in": "12.5",
+           "out": "$2.5\\times10^{1}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$25\\times10=2.5\\times10^{2}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "25",
+            "b": "10"
+           },
+           "in": "25",
+           "out": "$2.5\\times10^{2}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Kinetic energy",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\omega^2=2\\alpha\\theta=250\\ (\\mathrm{rad\\,s^{-1}})^2$ and $K=\\frac12I\\omega^2=0.2\\times250$.",
+            "$0.2\\times250=5\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "0.2",
+            "b": "250"
+           },
+           "in": "250",
+           "out": "$5\\times10^{1}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "The $50\\ \\mathrm J$ gained equals the work done; no energy is lost to friction."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$\\alpha=12.5\\ \\mathrm{rad\\,s^{-2}}$; work and kinetic energy are each $50\\ \\mathrm J$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "02f9c4568f35ad6c90d47a64ad058675",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "dynamics-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "dynamics-check-q1",
+       "q": "At fixed torque, doubling $I$ does what to $\\alpha$?",
+       "options": [
+        "Doubles it",
+        "Halves it",
+        "Leaves it unchanged",
+        "Makes it zero"
+       ],
+       "answer": 1,
+       "why": "$\\alpha=\\tau/I$."
+      },
+      {
+       "id": "dynamics-check-q2",
+       "q": "For the frictionless flywheel, work done equals:",
+       "options": [
+        "The gain in kinetic energy",
+        "The torque alone",
+        "The angular speed",
+        "The moment of inertia"
+       ],
+       "answer": 0,
+       "why": "The work increases rotational kinetic energy."
+      }
+     ],
+     "explain": {
+      "prompt": "Derive the fixed-axis equation of rotational dynamics.",
+      "key_points": [
+       "The power supplied is $\\tau\\omega$.",
+       "For constant $I$, the kinetic-energy rate is $I\\omega\\alpha$.",
+       "Equating the rates gives $\\tau=I\\alpha$."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$dW=\\tau d\\theta$.",
+  "$P=\\tau\\omega$.",
+  "Only axial torque drives fixed-axis rotation.",
+  "$\\tau=I\\alpha$ for constant $I$.",
+  "Rotational kinetic energy is $\\frac12I\\omega^2$."
+ ]
+}

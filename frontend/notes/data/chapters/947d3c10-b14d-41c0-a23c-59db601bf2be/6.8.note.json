@@ -1,0 +1,1285 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.8",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.8",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "2f9bbc73-64ed-4eb3-b1e0-9cd5275a0334",
+  "number": "6.8",
+  "name": "Equilibrium of a rigid body"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "translational-and-rotational-equilibrium-main": {
+   "label": "Translational and Rotational Equilibrium",
+   "block": "equilibrium-definition",
+   "tip": "Use the definition and its conditions."
+  },
+  "translational-and-rotational-equilibrium-application": {
+   "label": "Application",
+   "block": "equilibrium-conditions",
+   "tip": "Apply the conditions about a chosen origin."
+  },
+  "6-8-1-principle-of-moments-main": {
+   "label": "6.8.1 Principle of moments",
+   "block": "lever-def",
+   "tip": "Use the definition and its conditions."
+  },
+  "6-8-1-principle-of-moments-application": {
+   "label": "Application",
+   "block": "lever-forces",
+   "tip": "Apply the conditions about a chosen origin."
+  },
+  "6-8-2-centre-of-gravity-main": {
+   "label": "6.8.2 Centre of gravity",
+   "block": "gravity-definition",
+   "tip": "Use the definition and its conditions."
+  },
+  "6-8-2-centre-of-gravity-application": {
+   "label": "Application",
+   "block": "balance-card",
+   "tip": "Apply the conditions about a chosen origin."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "translational-and-rotational-equilibrium",
+   "id": "a24c2e0e-b248-429a-9d46-17bf53334062",
+   "name": "Translational and Rotational Equilibrium",
+   "blocks": [
+    {
+     "id": "equilibrium-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Mechanical equilibrium",
+     "text": "A rigid body is in mechanical equilibrium when its linear and angular momenta do not change with time: it has neither linear nor angular acceleration.",
+     "quick": "Mechanical equilibrium requires both translational and rotational equilibrium."
+    },
+    {
+     "id": "equilibrium-conditions",
+     "type": "para",
+     "level": "core",
+     "text": "The total external force changes total linear momentum, $\\sum_i\\mathbf F_i=d\\mathbf P/dt$, and total external torque changes total angular momentum, $\\sum_i\\boldsymbol\\tau_i=d\\mathbf L/dt$. Forces and torques are external unless otherwise stated. Translational equilibrium requires $\\sum_i\\mathbf F_i=0$; rotational equilibrium requires $\\sum_i\\boldsymbol\\tau_i=0$. The former keeps total linear momentum constant and the latter keeps total angular momentum constant. When the total force vanishes, shifting the origin does not change the total torque."
+    },
+    {
+     "id": "equilibrium-components",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Each vector condition gives three scalar equations: force components and torque components each sum to zero along $x$, $y$ and $z$.",
+      "For coplanar forces only three conditions are needed: force sums along two perpendicular in-plane directions and the torque sum along an axis perpendicular to the plane.",
+      "A particle requires only zero net force; all forces on it are concurrent."
+     ]
+    },
+    {
+     "id": "partial-a",
+     "type": "para",
+     "level": "core",
+     "text": "Partial equilibrium means that only one of the two equilibrium conditions holds: a body can be in translational equilibrium without rotational equilibrium, or in rotational equilibrium without translational equilibrium. On a light {{phy11-06-fig-6-20a.rod|rod}}, equal {{phy11-06-fig-6-20a.force-f-a|force at $A$}} and {{phy11-06-fig-6-20a.force-f-b|force at $B$}} act in the same direction at equal {{phy11-06-fig-6-20a.dims|distances $a$}} from midpoint $C$. Their moments are equal and opposite, but the net force is nonzero: the rod is in rotational but not translational equilibrium."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-20a",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-20a",
+     "tool": "rod_forces",
+     "params": {
+      "length": 2,
+      "points": [
+       {
+        "name": "C",
+        "at": 1,
+        "side": "below"
+       }
+      ],
+      "pivot": "C",
+      "forces": [
+       {
+        "label": "F",
+        "at": "A",
+        "mag": 10,
+        "dir": "down",
+        "name": "F_A",
+        "arc": true
+       },
+       {
+        "label": "F",
+        "at": "B",
+        "mag": 10,
+        "dir": "down",
+        "name": "F_B",
+        "arc": true
+       }
+      ],
+      "dims": [
+       {
+        "from": "A",
+        "to": "C",
+        "label": "a"
+       },
+       {
+        "from": "C",
+        "to": "B",
+        "label": "a"
+       }
+      ],
+      "move": true
+     },
+     "caption": "Press Play to compare the opposite moments with the forces in the same direction."
+    },
+    {
+     "id": "partial-b",
+     "type": "para",
+     "level": "core",
+     "text": "Reversing the {{phy11-06-fig-6-20b.force-f-b|force at $B$}} while retaining the {{phy11-06-fig-6-20b.force-f-a|force at $A$}} on the {{phy11-06-fig-6-20b.rod|rod}} gives equal opposite forces at equal {{phy11-06-fig-6-20b.dims|arms $a$}}. Their forces cancel but their moments have the same sense, producing pure anticlockwise rotation."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-20b",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-20b",
+     "tool": "rod_forces",
+     "params": {
+      "length": 2,
+      "points": [
+       {
+        "name": "C",
+        "at": 1,
+        "side": "below"
+       }
+      ],
+      "pivot": "C",
+      "forces": [
+       {
+        "label": "F",
+        "at": "A",
+        "mag": 10,
+        "dir": "down",
+        "name": "F_A",
+        "arc": true
+       },
+       {
+        "label": "F",
+        "at": "B",
+        "mag": 10,
+        "dir": "up",
+        "name": "F_B",
+        "arc": true
+       }
+      ],
+      "dims": [
+       {
+        "from": "A",
+        "to": "C",
+        "label": "a"
+       },
+       {
+        "from": "C",
+        "to": "B",
+        "label": "a"
+       }
+      ],
+      "move": true
+     },
+     "caption": "Press Play to watch the equal opposite forces turn the rod."
+    },
+    {
+     "id": "couple-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Couple",
+     "text": "A couple, or torque, is a pair of equal and opposite forces with different lines of action; it produces rotation without translation.",
+     "quick": "A couple has zero net force but a nonzero moment."
+    },
+    {
+     "id": "lid",
+     "type": "para",
+     "level": "core",
+     "text": "Fingers turn a {{phy11-06-fig-6-21a.rod|bottle lid}} with opposing {{phy11-06-fig-6-21a.force-f-1|force at one side}} and {{phy11-06-fig-6-21a.force-f-2|force at the other side}}: these form a couple."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-21a",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-21a",
+     "tool": "rod_forces",
+     "params": {
+      "length": 2,
+      "body": "lid",
+      "ends": [],
+      "pivot": 1,
+      "forces": [
+       {
+        "label": "F",
+        "at": "A",
+        "mag": 10,
+        "dir": "down",
+        "name": "F_1"
+       },
+       {
+        "label": "F",
+        "at": "B",
+        "mag": 10,
+        "dir": "up",
+        "name": "F_2"
+       }
+      ]
+     },
+     "caption": "Press Play to examine the opposing forces that turn the lid."
+    },
+    {
+     "id": "needle",
+     "type": "para",
+     "level": "core",
+     "text": "On a supported {{phy11-06-fig-6-21b.rod|compass needle}}, the earth’s field exerts equal forces on its {{phy11-06-fig-6-21b.force-f-n|north pole toward north}} and {{phy11-06-fig-6-21b.force-f-s|south pole toward south}}. Unless the needle is north–south, the forces have different lines of action and form a couple; the {{phy11-06-fig-6-21b.supports|support}} holds the needle."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-21b",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-21b",
+     "tool": "rod_forces",
+     "params": {
+      "length": 2,
+      "angle": -8,
+      "body": "needle",
+      "ends": [],
+      "pivot": 1,
+      "supports": [
+       {
+        "at": 1,
+        "kind": "stand"
+       }
+      ],
+      "forces": [
+       {
+        "label": "",
+        "at": "A",
+        "mag": 10,
+        "angle": -45,
+        "name": "F_S"
+       },
+       {
+        "label": "",
+        "at": "B",
+        "mag": 10,
+        "angle": 135,
+        "name": "F_N"
+       }
+      ]
+     },
+     "caption": "Press Play to examine the magnetic forces on the needle."
+    },
+    {
+     "id": "couple-proof",
+     "type": "para",
+     "level": "core",
+     "text": "For a couple acting at {{phy11-06-fig-6-22.points|points $A$ and $B$}} relative to $O$, let the position vectors be {{phy11-06-fig-6-22.vector-1|$\\mathbf r_1$}} and {{phy11-06-fig-6-22.vector-2|$\\mathbf r_2$}}. The {{phy11-06-fig-6-22.vector-4|force $-\\mathbf F$}} at $A$ and {{phy11-06-fig-6-22.vector-3|force $\\mathbf F$}} at $B$ produce the moment $\\mathbf r_1\\times(-\\mathbf F)+\\mathbf r_2\\times\\mathbf F=\\mathbf{AB}\\times\\mathbf F$. It is independent of $O$."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-22",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-22",
+     "tool": "vector_diagram",
+     "params": {
+      "points": [
+       {
+        "id": "O",
+        "at": [
+         0,
+         0
+        ],
+        "label": "O",
+        "pos": "s",
+        "dot": true
+       },
+       {
+        "id": "A",
+        "at": [
+         -1.6,
+         1
+        ],
+        "label": "A",
+        "pos": "n",
+        "dot": true
+       },
+       {
+        "id": "B",
+        "at": [
+         1.7,
+         1
+        ],
+        "label": "B",
+        "pos": "n",
+        "dot": true
+       }
+      ],
+      "lines": [
+       {
+        "from": "A",
+        "to": "B",
+        "dashed": false
+       }
+      ],
+      "vectors": [
+       {
+        "label": "r_1",
+        "from": "O",
+        "to": "A",
+        "side": "l"
+       },
+       {
+        "label": "r_2",
+        "from": "O",
+        "to": "B",
+        "side": "r"
+       },
+       {
+        "label": "F",
+        "mag": 0.75,
+        "angle": 38,
+        "from": "B",
+        "dashed": true
+       },
+       {
+        "label": "−F",
+        "name": "mF",
+        "mag": 0.75,
+        "angle": 218,
+        "from": "A",
+        "dashed": true
+       }
+      ]
+     },
+     "caption": "Press Play to follow the vectors and the moment of the couple."
+    },
+    {
+     "id": "equilibrium-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "equilibrium-check-q1",
+       "q": "Which conditions ensure mechanical equilibrium?",
+       "options": [
+        "Zero net force and zero net torque",
+        "Zero net force alone",
+        "Zero net torque alone",
+        "Equal mass and force"
+       ],
+       "answer": 0,
+       "why": "Both translational and rotational conditions are required."
+      },
+      {
+       "id": "equilibrium-check-q2",
+       "q": "What is the resultant force of a couple?",
+       "options": [
+        "Zero",
+        "Twice either force",
+        "One of the forces",
+        "Dependent on origin"
+       ],
+       "answer": 0,
+       "why": "Its forces are equal and opposite."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain why a couple can rotate a body.",
+      "key_points": [
+       "Its forces cancel.",
+       "Their lines of action differ.",
+       "Their moments act in the same sense."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "6-8-1-principle-of-moments",
+   "id": "5927ea83-a4ef-4ead-9f46-7525ef711cc0",
+   "name": "6.8.1 Principle of moments",
+   "blocks": [
+    {
+     "id": "lever-def",
+     "type": "definition",
+     "level": "core",
+     "term": "Ideal lever",
+     "text": "An ideal lever is a light {{phy11-06-fig-6-23.rod|rod}} pivoted at a point along its length called the fulcrum.",
+     "quick": "An ideal lever is a light rod pivoted at its fulcrum."
+    },
+    {
+     "id": "lever-forces",
+     "type": "para",
+     "level": "core",
+     "text": "For the {{phy11-06-fig-6-23.rod|lever}} on its {{phy11-06-fig-6-23.supports|fulcrum}}, the {{phy11-06-fig-6-23.force-f-1|load $F_1$}} and {{phy11-06-fig-6-23.force-f-2|effort $F_2$}} act at {{phy11-06-fig-6-23.dims|arms $d_1$ and $d_2$}}. The load and effort are parallel to each other and usually perpendicular to the lever. The {{phy11-06-fig-6-23.force-r|reaction $R$}} balances their sum and has no moment about the fulcrum."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-23",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-23",
+     "tool": "rod_forces",
+     "params": {
+      "length": 3,
+      "points": [
+       {
+        "name": "O",
+        "at": 1
+       }
+      ],
+      "supports": [
+       {
+        "at": "O",
+        "kind": "pivot"
+       }
+      ],
+      "pivot": "O",
+      "forces": [
+       {
+        "label": "F_1",
+        "at": "A",
+        "mag": 20,
+        "dir": "down",
+        "arc": true
+       },
+       {
+        "label": "F_2",
+        "at": "B",
+        "mag": 10,
+        "dir": "down",
+        "arc": true
+       },
+       {
+        "label": "R",
+        "at": "O",
+        "mag": 30,
+        "dir": "up"
+       }
+      ],
+      "dims": [
+       {
+        "from": "A",
+        "to": "O",
+        "label": "d_1"
+       },
+       {
+        "from": "O",
+        "to": "B",
+        "label": "d_2"
+       }
+      ],
+      "move": true
+     },
+     "caption": "Press Play to compare the load and effort moments about the fulcrum."
+    },
+    {
+     "id": "moments-principle",
+     "type": "para",
+     "level": "core",
+     "text": "Translational equilibrium gives $R-F_1-F_2=0$. Taking anticlockwise moments positive, rotational equilibrium gives $d_1F_1-d_2F_2=0$: load arm times load equals effort arm times effort. The principle also holds for parallel forces inclined to the lever."
+    },
+    {
+     "id": "lever-terms",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "The load is usually the weight to be lifted; the effort is the force applied to lift it.",
+      "The load arm $d_1$ is the distance of the load from the fulcrum.",
+      "The effort arm $d_2$ is the distance of the effort from the fulcrum.",
+      "Mechanical advantage is $\\dfrac{F_1}{F_2}=\\dfrac{d_2}{d_1}$. If the effort arm is longer, a small effort can lift a larger load.",
+      "A see-saw and the beam of a balance are examples of levers."
+     ]
+    },
+    {
+     "id": "lever-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "lever-check-q1",
+       "q": "What is the moment of the support reaction about the fulcrum?",
+       "options": [
+        "Equal to the weight",
+        "Equal to the load",
+        "Equal to the effort",
+        "Zero"
+       ],
+       "answer": 3,
+       "why": "It acts at the fulcrum."
+      },
+      {
+       "id": "lever-check-q2",
+       "q": "When is the mechanical advantage greater than one?",
+       "options": [
+        "When the arms are equal",
+        "When the load arm is longer",
+        "When the effort arm is longer than the load arm",
+        "Whenever the lever is heavy"
+       ],
+       "answer": 2,
+       "why": "Mechanical advantage is effort arm divided by load arm."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the principle of moments.",
+      "key_points": [
+       "Take moments about the fulcrum.",
+       "The reaction has zero moment there.",
+       "The opposing load and effort moments balance."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "6-8-2-centre-of-gravity",
+   "id": "ed5e20a2-70db-4e39-bfe4-c022a8f01c48",
+   "name": "6.8.2 Centre of gravity",
+   "blocks": [
+    {
+     "id": "gravity-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Centre of gravity",
+     "text": "The centre of gravity of a body is the point about which the total gravitational torque on the body is zero.",
+     "quick": "The total gravitational torque about the centre of gravity is zero."
+    },
+    {
+     "id": "balance-card",
+     "type": "para",
+     "level": "core",
+     "text": "An irregular {{phy11-06-fig-6-24.lamina|cardboard}} can balance horizontally on a {{phy11-06-fig-6-24.support|pencil tip}} at its {{phy11-06-fig-6-24.G|centre of gravity $G$}}. The upward support reaction balances the total weight, while the {{phy11-06-fig-6-24.forces|weights of its particles}} have zero total moment about $G$; otherwise it tilts."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-24",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-24",
+     "tool": "centre_of_gravity",
+     "params": {
+      "mode": "balance"
+     },
+     "caption": "Press Play to balance the cardboard and compare weight and support."
+    },
+    {
+     "id": "gravity-com",
+     "type": "para",
+     "level": "core",
+     "text": "With positions $\\mathbf r_i$ measured from $G$, $\\sum_i\\mathbf r_i\\times m_i\\mathbf g=0$. For uniform $\\mathbf g$, this is $(\\sum_i m_i\\mathbf r_i)\\times\\mathbf g=0$. As the body is turned relative to gravity, the centre of gravity remains at $G$, so $\\sum_i m_i\\mathbf r_i=0$; by the centre-of-mass definition, the centre of mass is at $G$. Thus the centre of gravity coincides with the centre of mass; the latter depends only on mass distribution. When gravity varies appreciably across a body, the two need not coincide. For small homogeneous regular bodies, their centre of mass also gives their centre of gravity."
+    },
+    {
+     "id": "suspend-card",
+     "type": "para",
+     "level": "core",
+     "text": "Suspend an irregular {{phy11-06-fig-6-25.lamina|cardboard}} from a {{phy11-06-fig-6-25.support|support}} at each of several points. The {{phy11-06-fig-6-25.lines|verticals through the suspension points}} intersect at {{phy11-06-fig-6-25.G|the centre of gravity $G$}}; otherwise gravity would produce a turning moment. For a small body this also locates its centre of mass."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-25",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-25",
+     "tool": "centre_of_gravity",
+     "params": {
+      "mode": "suspend"
+     },
+     "caption": "Press Play to suspend the body from each point and locate the intersection of the verticals."
+    },
+    {
+     "id": "bar-setup",
+     "type": "para",
+     "level": "core",
+     "text": "A homogeneous {{phy11-06-fig-6-26.rod|bar}} rests on two {{phy11-06-fig-6-26.supports|knife edges}}. Their upward reactions are {{phy11-06-fig-6-26.force-r-1|$R_1$}} and {{phy11-06-fig-6-26.force-r-2|$R_2$}}; the downward {{phy11-06-fig-6-26.force-w|bar weight $W$}} acts at its midpoint and the {{phy11-06-fig-6-26.force-w-1|load weight $W_1$}} at $P$."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-26",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-26",
+     "tool": "rod_forces",
+     "params": {
+      "length": 0.7,
+      "body": "bar",
+      "pivot": "G",
+      "points": [
+       {
+        "name": "K_1",
+        "at": 0.1,
+        "side": "below"
+       },
+       {
+        "name": "P",
+        "at": 0.3
+       },
+       {
+        "name": "G",
+        "at": 0.35
+       },
+       {
+        "name": "K_2",
+        "at": 0.6,
+        "side": "below"
+       }
+      ],
+      "supports": [
+       {
+        "at": "K_1"
+       },
+       {
+        "at": "K_2"
+       }
+      ],
+      "forces": [
+       {
+        "label": "R_1",
+        "at": "K_1",
+        "dir": "up",
+        "arc": true
+       },
+       {
+        "label": "R_2",
+        "at": "K_2",
+        "dir": "up",
+        "arc": true
+       },
+       {
+        "label": "W_1",
+        "at": "P",
+        "mag": 58.8,
+        "dir": "down"
+       },
+       {
+        "label": "W",
+        "at": "G",
+        "mag": 39.2,
+        "dir": "down"
+       }
+      ],
+      "solve": [
+       "R_1",
+       "R_2"
+      ]
+     },
+     "caption": "Press Play to inspect the forces and support reactions on the bar."
+    },
+    {
+     "id": "example-68",
+     "type": "example",
+     "level": "core",
+     "problem": "A uniform $70\\ \\mathrm{cm}$ bar of mass $4.00\\ \\mathrm{kg}$ rests on knife edges $10\\ \\mathrm{cm}$ from each end. A $6.00\\ \\mathrm{kg}$ load is suspended $30\\ \\mathrm{cm}$ from one end. Find the reactions for $g=9.8\\ \\mathrm{m\\,s^{-2}}$.",
+     "steps": [
+      "$R_1+R_2=(4+6)g=98\\ \\mathrm N$.",
+      "$10\\times9.8=9.8\\times10^{1}$",
+      "$6\\times9.8=5.88\\times10^{1}$",
+      "Take moments about the bar centre: $-0.25R_1+0.05(58.8)+0.25R_2=0$.",
+      "$58.8\\times0.05=2.94\\times10^{0}$",
+      "Put $d=R_1-R_2$: $0.25d=2.94$, so $d = 11.76$",
+      "$98+11.76=109.76$",
+      "$2r=109.76$, so $r = 54.88$",
+      "$98-54.88=43.12$",
+      "Hence $R_1=54.88\\ \\mathrm N$ and $R_2=43.12\\ \\mathrm N$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "PHYS_Q008",
+      "source": {
+       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+       "note_block": "example-68"
+      },
+      "meta": {
+       "title": "The two support reactions.",
+       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
+       "subject": "Physics",
+       "chapter": "Systems Of Particles And Rotational Motion",
+       "class": 11
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "A uniform $70\\ \\mathrm{cm}$ bar of mass $4.00\\ \\mathrm{kg}$ rests on knife edges $10\\ \\mathrm{cm}$ from each end. A $6.00\\ \\mathrm{kg}$ load is suspended $30\\ \\mathrm{cm}$ from one end. Find the reactions for $g=9.8\\ \\mathrm{m\\,s^{-2}}$."
+       ],
+       "answer": null
+      },
+      "ask": "The two support reactions.",
+      "steps": [
+       {
+        "title": "Force balance",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$R_1+R_2=(4+6)g=98\\ \\mathrm N$.",
+            "$10\\times9.8=9.8\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "10",
+            "b": "9.8"
+           },
+           "in": "10",
+           "out": "$9.8\\times10^{1}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Load weight",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$6\\times9.8=5.88\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "6",
+            "b": "9.8"
+           },
+           "in": "6",
+           "out": "$5.88\\times10^{1}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Moment balance",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Take moments about the bar centre: $-0.25R_1+0.05(58.8)+0.25R_2=0$.",
+            "$58.8\\times0.05=2.94\\times10^{0}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "58.8",
+            "b": "0.05"
+           },
+           "in": "58.8",
+           "out": "$2.94\\times10^{0}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Put $d=R_1-R_2$: $0.25d=2.94$, so $d = 11.76$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "0.25d = 2.94",
+           "solve": "d",
+           "in": "2.94",
+           "out": "$d = 11.76$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Reactions",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$98+11.76=109.76$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "98",
+            "b": "11.76",
+            "op": "add"
+           },
+           "in": "98",
+           "out": "$109.76$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2r=109.76$, so $r = 54.88$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "2r = 109.76",
+           "solve": "r",
+           "in": "109.76",
+           "out": "$r = 54.88$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Second reaction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$98-54.88=43.12$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "98",
+            "b": "54.88",
+            "op": "sub"
+           },
+           "in": "98",
+           "out": "$43.12$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Hence $R_1=54.88\\ \\mathrm N$ and $R_2=43.12\\ \\mathrm N$."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "The reactions are $54.88\\ \\mathrm N$ and $43.12\\ \\mathrm N$, approximately $55\\ \\mathrm N$ and $43\\ \\mathrm N$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "c495b7a681f4a0ec3cd3b480330fd35b",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "ladder-setup",
+     "type": "para",
+     "level": "core",
+     "text": "A {{phy11-06-fig-6-27.rod|ladder}} rests against a frictionless wall on a rough floor, shown by the {{phy11-06-fig-6-27.walls|wall and floor}}. The {{phy11-06-fig-6-27.force-w|weight $W$}} acts at its centre, the {{phy11-06-fig-6-27.force-f-1|wall reaction $F_1$}} is normal to the wall, and the {{phy11-06-fig-6-27.force-f-2|floor reaction $F_2$}} has {{phy11-06-fig-6-27.force-n|normal component $N$}} and {{phy11-06-fig-6-27.force-f|friction $F$}} towards the wall."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-27",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-27",
+     "tool": "rod_forces",
+     "params": {
+      "length": 3,
+      "angle": 70.529,
+      "body": "ladder",
+      "walls": {
+       "floor": true,
+       "wall_x": 1
+      },
+      "points": [
+       {
+        "name": "D",
+        "at": 1.5
+       }
+      ],
+      "pivot": "A",
+      "forces": [
+       {
+        "label": "F_1",
+        "at": "B",
+        "dir": "left"
+       },
+       {
+        "label": "W",
+        "at": "D",
+        "mag": 196,
+        "dir": "down"
+       },
+       {
+        "label": "N",
+        "at": "A",
+        "dir": "up"
+       },
+       {
+        "label": "F",
+        "at": "A",
+        "dir": "right"
+       },
+       {
+        "label": "F_2",
+        "sum": [
+         "N",
+         "F"
+        ],
+        "at": "A"
+       }
+      ],
+      "solve": [
+       "F_1",
+       "N",
+       "F"
+      ]
+     },
+     "caption": "Press Play to inspect the ladder forces and reactions."
+    },
+    {
+     "id": "example-69",
+     "type": "example",
+     "level": "core",
+     "problem": "A $3\\ \\mathrm m$ ladder of mass $20\\ \\mathrm{kg}$ leans on a frictionless wall, with its foot $1\\ \\mathrm m$ from it. Find the wall and floor reactions.",
+     "steps": [
+      "Pythagoras gives height $\\sqrt8=2\\sqrt2\\ \\mathrm m$; $\\sqrt8\\approx2.83$.",
+      "$20\\times9.8=1.96\\times10^{2}$",
+      "The weight is $196\\ \\mathrm N$.",
+      "Force balance gives $N=W$ and $F=F_1$. Moments about the foot give $2\\sqrt2F_1-\\dfrac12W=0$.",
+      "Hence $F_1=F=34.6\\ \\mathrm N$ and $N=196\\ \\mathrm N$.",
+      "$34.6\\times34.6=1.19716\\times10^{3}$",
+      "$196\\times196=3.8416\\times10^{4}$",
+      "$38416+1197.16=39613.16$",
+      "$\\sqrt{39613.16}\\approx199.03$",
+      "Using the rounded friction gives $F_2\\approx199.0\\ \\mathrm N$.",
+      "$\\tan\\alpha=4\\sqrt2$, giving $\\alpha\\approx80^\\circ$ to the horizontal."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "PHYS_Q009",
+      "source": {
+       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+       "note_block": "example-69"
+      },
+      "meta": {
+       "title": "The wall reaction and the magnitude and direction of the floor reaction.",
+       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
+       "subject": "Physics",
+       "chapter": "Systems Of Particles And Rotational Motion",
+       "class": 11
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "A $3\\ \\mathrm m$ ladder of mass $20\\ \\mathrm{kg}$ leans on a frictionless wall, with its foot $1\\ \\mathrm m$ from it. Find the wall and floor reactions."
+       ],
+       "answer": null
+      },
+      "ask": "The wall reaction and the magnitude and direction of the floor reaction.",
+      "steps": [
+       {
+        "title": "Height",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Pythagoras gives height $\\sqrt8=2\\sqrt2\\ \\mathrm m$; $\\sqrt8\\approx2.83$."
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "square_root",
+           "params": {
+            "n": "8",
+            "places": 2
+           },
+           "in": "8",
+           "out": "$2.83$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Weight",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$20\\times9.8=1.96\\times10^{2}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "20",
+            "b": "9.8"
+           },
+           "in": "20",
+           "out": "$1.96\\times10^{2}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "The weight is $196\\ \\mathrm N$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Balance",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Force balance gives $N=W$ and $F=F_1$. Moments about the foot give $2\\sqrt2F_1-\\dfrac12W=0$.",
+            "Hence $F_1=F=34.6\\ \\mathrm N$ and $N=196\\ \\mathrm N$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Square the friction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$34.6\\times34.6=1.19716\\times10^{3}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "34.6",
+            "b": "34.6"
+           },
+           "in": "34.6",
+           "out": "$1.19716\\times10^{3}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Square the normal reaction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$196\\times196=3.8416\\times10^{4}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "196",
+            "b": "196"
+           },
+           "in": "196",
+           "out": "$3.8416\\times10^{4}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Sum the squares",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$38416+1197.16=39613.16$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "38416",
+            "b": "1197.16",
+            "op": "add"
+           },
+           "in": "38416",
+           "out": "$39613.16$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Floor reaction",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\sqrt{39613.16}\\approx199.03$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "square_root",
+           "params": {
+            "n": "39613.16",
+            "places": 2
+           },
+           "in": "39613.16",
+           "out": "$199.03$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Using the rounded friction gives $F_2\\approx199.0\\ \\mathrm N$.",
+            "$\\tan\\alpha=4\\sqrt2$, giving $\\alpha\\approx80^\\circ$ to the horizontal."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "The wall reaction is $34.6\\ \\mathrm N$; the floor reaction is $199.0\\ \\mathrm N$ at approximately $80^\\circ$ to the horizontal."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "6048f266fe489f6b6dd29036cccbf1ff",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "gravity-summary",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Balancing on a tip locates the centre of gravity by trial.",
+      "Suspending from different points locates it by intersecting verticals.",
+      "The force and torque conditions together determine reactions in equilibrium."
+     ]
+    },
+    {
+     "id": "gravity-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "gravity-check-q1",
+       "q": "When do centre of gravity and centre of mass coincide?",
+       "options": [
+        "Only for a sphere",
+        "In uniform gravity",
+        "Only when mass is zero",
+        "Never"
+       ],
+       "answer": 1,
+       "why": "Uniform gravity weights each mass by the same field."
+      },
+      {
+       "id": "gravity-check-q2",
+       "q": "Where does the centre of gravity lie for a suspended body in equilibrium?",
+       "options": [
+        "On the vertical through the suspension point",
+        "Always at the suspension point",
+        "On any horizontal through the point",
+        "Outside the vertical plane"
+       ],
+       "answer": 0,
+       "why": "Otherwise gravity would exert a moment."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how suspension locates the centre of gravity.",
+      "key_points": [
+       "Suspend the body from one point and mark its vertical.",
+       "Repeat with a different suspension point.",
+       "The centre is at the intersection of the verticals."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "Equilibrium requires $\\sum\\mathbf F=0$ and $\\sum\\boldsymbol\\tau=0$.",
+  "A couple has zero resultant force and a nonzero moment.",
+  "A couple moment is independent of the origin.",
+  "For a lever $d_1F_1=d_2F_2$.",
+  "In uniform gravity centre of gravity and centre of mass coincide."
+ ]
+}

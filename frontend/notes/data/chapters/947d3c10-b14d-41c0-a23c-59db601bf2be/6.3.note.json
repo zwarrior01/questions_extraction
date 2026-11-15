@@ -1,0 +1,264 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.3",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.3",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "266519c3-1533-4f50-9222-ee293e260c49",
+  "number": "6.3",
+  "name": "Motion of centre of mass"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "velocity-and-acceleration-of-centre-of-m-velocity": {
+   "label": "Centre-of-mass velocity",
+   "block": "cm-differentiate",
+   "tip": "Differentiate the position relation with constant masses."
+  },
+  "velocity-and-acceleration-of-centre-of-m-acceleration": {
+   "label": "Centre-of-mass acceleration",
+   "block": "cm-differentiate",
+   "tip": "Differentiate the velocity relation once more."
+  },
+  "newton-s-second-law-for-system-of-partic-law": {
+   "label": "Centre-of-mass equation",
+   "block": "cm-law",
+   "tip": "The net external force equals total mass times centre-of-mass acceleration."
+  },
+  "newton-s-second-law-for-system-of-partic-internal": {
+   "label": "Internal force cancellation",
+   "block": "cm-internal",
+   "tip": "Internal forces cancel in equal and opposite pairs."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "velocity-and-acceleration-of-centre-of-m",
+   "id": "efa86130-f0a0-4c48-9991-c91d5d87d41b",
+   "name": "Velocity and Acceleration of Centre of Mass",
+   "blocks": [
+    {
+     "id": "cm-position",
+     "type": "para",
+     "level": "core",
+     "text": "For $n$ particles of constant masses $m_i$, total mass $M$, positions $\\mathbf r_i$ and centre-of-mass position $\\mathbf R$, $M\\mathbf R=\\sum_i m_i\\mathbf r_i$. The particle velocities are $\\mathbf v_i=d\\mathbf r_i/dt$ and the centre-of-mass velocity is $\\mathbf V=d\\mathbf R/dt$."
+    },
+    {
+     "id": "cm-differentiate",
+     "type": "derivation",
+     "level": "core",
+     "title": "Velocity and acceleration",
+     "given": "The particle masses are constant in time.",
+     "steps": [
+      {
+       "latex": "M\\mathbf R=\\sum_i m_i\\mathbf r_i",
+       "why": "Start with the centre-of-mass position."
+      },
+      {
+       "latex": "M\\mathbf V=\\sum_i m_i\\mathbf v_i",
+       "why": "Differentiate once, holding the masses constant."
+      },
+      {
+       "latex": "M\\mathbf A=\\sum_i m_i\\mathbf a_i",
+       "why": "Differentiate again, where $\\mathbf A=d\\mathbf V/dt$ and $\\mathbf a_i=d\\mathbf v_i/dt$."
+      }
+     ],
+     "result": "M\\mathbf A=\\sum_i m_i\\mathbf a_i",
+     "quick": "Centre-of-mass velocity and acceleration are mass-weighted averages."
+    },
+    {
+     "id": "cm-quantities",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "$\\mathbf V$ is the velocity of the centre of mass, not necessarily the velocity of each particle.",
+      "$\\mathbf A$ is its acceleration; $\\mathbf a_i$ is the acceleration of particle $i$.",
+      "Constant particle masses are assumed when differentiating."
+     ]
+    },
+    {
+     "id": "cm-velocity-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cm-velocity-check-q1",
+       "q": "Which assumption permits the masses to be taken outside the time derivatives?",
+       "options": [
+        "The masses are constant",
+        "All particles have the same velocity",
+        "All forces are zero",
+        "The system is rigid"
+       ],
+       "answer": 0,
+       "why": "The derivation treats each mass as constant in time."
+      },
+      {
+       "id": "cm-velocity-check-q2",
+       "q": "What is $M\\mathbf V$?",
+       "options": [
+        "$\\sum_i\\mathbf r_i$",
+        "$\\sum_i\\mathbf v_i$",
+        "$\\sum_i m_i\\mathbf a_i$",
+        "$\\sum_i m_i\\mathbf v_i$"
+       ],
+       "answer": 3,
+       "why": "It is the mass-weighted sum of particle velocities."
+      }
+     ],
+     "explain": {
+      "prompt": "How are the velocity and acceleration relations obtained?",
+      "key_points": [
+       "Start with the mass-weighted position relation.",
+       "Treat particle masses as constants.",
+       "Differentiate once for velocity and again for acceleration."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "newton-s-second-law-for-system-of-partic",
+   "id": "ef14e87c-1675-42c2-b741-c8232d824ca0",
+   "name": "Newton's Second Law for System of Particles",
+   "blocks": [
+    {
+     "id": "cm-force",
+     "type": "para",
+     "level": "core",
+     "text": "Newton’s second law gives $\\mathbf F_i=m_i\\mathbf a_i$ for each particle. Thus $M\\mathbf A=\\sum_i\\mathbf F_i$, where each $\\mathbf F_i$ is the vector sum of all forces on that particle."
+    },
+    {
+     "id": "cm-internal",
+     "type": "para",
+     "level": "core",
+     "text": "**External forces** are exerted by bodies outside the system; **internal forces** are exerted by its particles on one another. Newton’s third law makes the internal forces equal and opposite in pairs, so their contributions cancel in the total vector sum."
+    },
+    {
+     "id": "cm-law",
+     "type": "formula",
+     "level": "core",
+     "name": "Centre-of-mass equation of motion",
+     "latex": "M\\mathbf A=\\mathbf F_{\\mathrm{ext}}",
+     "where": [
+      [
+       "M",
+       "total mass"
+      ],
+      [
+       "\\mathbf A",
+       "centre-of-mass acceleration"
+      ],
+      [
+       "\\mathbf F_{\\mathrm{ext}}",
+       "vector sum of external forces"
+      ]
+     ],
+     "quick": "Only the net external force determines centre-of-mass acceleration."
+    },
+    {
+     "id": "cm-meaning",
+     "type": "para",
+     "level": "core",
+     "text": "The centre of mass moves as if the total mass were concentrated there and all external forces were applied there. Its motion can therefore be found without knowing the internal forces."
+    },
+    {
+     "id": "cm-applications",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "The result applies to a collection of particles with internal motion and to a rigid body in translation or in combined translation and rotation.",
+      "The centre-of-mass motion is the translational component of an extended body’s motion. Earlier particle treatments assumed rotation or internal motion was absent or negligible; this result also separates translation when they are present."
+     ]
+    },
+    {
+     "id": "cm-explosion",
+     "type": "para",
+     "level": "core",
+     "text": "A projectile follows a {{phy11-06-fig-6-12.path|parabolic path}} before an {{phy11-06-fig-6-12.explosion|explosion}}. The explosion forces are internal. Gravity is the same total external force before and after the explosion, so the {{phy11-06-fig-6-12.cm|centre of mass}} of the {{phy11-06-fig-6-12.fragments|fragments}} continues on the {{phy11-06-fig-6-12.cm-path|same parabola}} the unexploded projectile would have followed."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-12",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-12",
+     "tool": "projectile",
+     "params": {
+      "v0": 20,
+      "theta": 55,
+      "explode": {
+       "at": 0.55
+      }
+     },
+     "caption": "Press Play and follow the centre of mass calculated from the moving fragments."
+    },
+    {
+     "id": "cm-force-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cm-force-check-q1",
+       "q": "Which forces determine the acceleration of the centre of mass?",
+       "options": [
+        "Only the largest internal force",
+        "All internal forces added without cancellation",
+        "The net external force",
+        "The force on one chosen particle"
+       ],
+       "answer": 2,
+       "why": "Internal forces cancel in pairs in the total force."
+      },
+      {
+       "id": "cm-force-check-q2",
+       "q": "What happens to the centre-of-mass path when a projectile explodes in flight under gravity?",
+       "options": [
+        "It follows one fragment",
+        "It remains the original parabola",
+        "It stops at the explosion",
+        "It necessarily becomes a straight line"
+       ],
+       "answer": 1,
+       "why": "The internal explosion does not change the external gravitational force."
+      }
+     ],
+     "explain": {
+      "prompt": "Why does the explosion not alter the projectile’s centre-of-mass trajectory?",
+      "key_points": [
+       "Explosion forces are internal.",
+       "Internal forces cancel in the system total.",
+       "The external gravitational force remains the same.",
+       "The centre of mass continues along the original parabola."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$M\\mathbf V=\\sum_i m_i\\mathbf v_i$.",
+  "$M\\mathbf A=\\sum_i m_i\\mathbf a_i$.",
+  "Masses are constant in these differentiations.",
+  "Internal forces cancel in pairs.",
+  "$M\\mathbf A=\\mathbf F_{\\mathrm{ext}}$.",
+  "An exploding projectile’s centre of mass continues on its original trajectory under gravity."
+ ]
+}

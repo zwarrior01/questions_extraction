@@ -1,0 +1,776 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.2",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.2",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "ea360f7f-b43d-4f13-9b5d-bcff843ab69f",
+  "number": "6.2",
+  "name": "Centre of mass"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "centre-of-mass-of-two-particle-and-n-par-mean": {
+   "label": "Mass-weighted mean",
+   "block": "cm-definition",
+   "tip": "Weight each coordinate by its particle mass."
+  },
+  "centre-of-mass-of-two-particle-and-n-par-vector": {
+   "label": "Vector centre of mass",
+   "block": "vector-coordinates",
+   "tip": "Sum mass times position as vectors."
+  },
+  "centre-of-mass-of-continuous-mass-distri-integral": {
+   "label": "Continuous distribution",
+   "block": "continuous",
+   "tip": "Take the limit of small mass elements."
+  },
+  "centre-of-mass-of-continuous-mass-distri-symmetry": {
+   "label": "Reflection symmetry",
+   "block": "rod-symmetry",
+   "tip": "Opposite equal elements cancel."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "centre-of-mass-of-two-particle-and-n-par",
+   "id": "dbc792fd-b3ec-4a20-a281-e4ac4806b946",
+   "name": "Centre of Mass of Two-Particle and N-Particle Systems",
+   "blocks": [
+    {
+     "id": "cm-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Centre of mass",
+     "text": "For two particles on the $x$-axis, the {{phy11-06-fig-6-7.cm|centre of mass}} is the point $C$ whose coordinate is $X=\\dfrac{m_1x_1+m_2x_2}{m_1+m_2}$.",
+     "quick": "The centre of mass coordinate is the mass-weighted mean of particle coordinates."
+    },
+    {
+     "id": "two-particles",
+     "type": "para",
+     "level": "core",
+     "text": "Take the line joining the {{phy11-06-fig-6-7.masses|masses}} $m_1,m_2$ as the {{phy11-06-fig-6-7.axes|$x$-axis}}. Their {{phy11-06-fig-6-7.dims|positions}} $x_1,x_2$ and the {{phy11-06-fig-6-7.cm|centre of mass}} $X$ are measured from the same origin $O$. The expression is the mass-weighted mean; equal masses place $C$ at the midpoint."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-7",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-7",
+     "tool": "centre_of_mass",
+     "params": {
+      "masses": [
+       {
+        "at": 2,
+        "m": 2,
+        "label": "m_1"
+       },
+       {
+        "at": 5,
+        "m": 3,
+        "label": "m_2"
+       }
+      ],
+      "line": true,
+      "build": true
+     },
+     "caption": "Press Play to add the second mass and watch the centre of mass move."
+    },
+    {
+     "id": "n-particles",
+     "type": "para",
+     "level": "core",
+     "text": "For $n$ particles on a line, $X=\\dfrac{\\sum_{i=1}^n m_ix_i}{\\sum_{i=1}^n m_i}=\\dfrac{\\sum m_ix_i}{M}$, where $M=\\sum m_i$ is total mass and the sigma denotes summation over the particles. The positions and $X$ use the same origin."
+    },
+    {
+     "id": "space-particles",
+     "type": "para",
+     "level": "core",
+     "text": "For three particles in a plane, $X=\\dfrac{m_1x_1+m_2x_2+m_3x_3}{M}$ and $Y=\\dfrac{m_1y_1+m_2y_2+m_3y_3}{M}$. For equal {{phy11-06-fig-6-7.masses|masses}} these are the means of the coordinates, so the {{phy11-06-fig-6-7.cm|centre of mass}} is the centroid of the triangle formed by the particles."
+    },
+    {
+     "id": "vector-coordinates",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "For $n$ particles in space, $X=\\dfrac{\\sum m_ix_i}{M}$, $Y=\\dfrac{\\sum m_iy_i}{M}$ and $Z=\\dfrac{\\sum m_iz_i}{M}$.",
+      "With $\\mathbf r_i=x_i\\hat{\\mathbf i}+y_i\\hat{\\mathbf j}+z_i\\hat{\\mathbf k}$ and $\\mathbf R=X\\hat{\\mathbf i}+Y\\hat{\\mathbf j}+Z\\hat{\\mathbf k}$, the vector sum is $\\mathbf R=\\dfrac{\\sum m_i\\mathbf r_i}{M}$.",
+      "If the origin is at the {{phy11-06-fig-6-7.cm|centre of mass}}, $\\sum m_i\\mathbf r_i=0$."
+     ]
+    },
+    {
+     "id": "particles-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "particles-check-q1",
+       "q": "The centre of mass of two equal masses is:",
+       "options": [
+        "At their midpoint",
+        "At either mass",
+        "Always at the origin",
+        "Outside the line joining them"
+       ],
+       "answer": 0,
+       "why": "Equal weights give the mean position."
+      },
+      {
+       "id": "particles-check-q2",
+       "q": "Three equal masses at triangle vertices have their centre of mass at:",
+       "options": [
+        "The midpoint of any side",
+        "Any vertex",
+        "The origin in every coordinate system",
+        "The centroid"
+       ],
+       "answer": 3,
+       "why": "Each coordinate is the mean of the three vertex coordinates."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the centre of mass of a particle system.",
+      "key_points": [
+       "Each coordinate is a mass-weighted mean.",
+       "All positions use the same origin.",
+       "The vector expression combines all three coordinates."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "centre-of-mass-of-continuous-mass-distri",
+   "id": "d5f0b30b-c317-440e-b43b-fd6d093209d4",
+   "name": "Centre of Mass of Continuous Mass Distributions",
+   "blocks": [
+    {
+     "id": "continuous",
+     "type": "para",
+     "level": "core",
+     "text": "A rigid body such as a metre stick or flywheel has so many closely packed particles that it can be treated as a continuous mass distribution. Divide it into small {{phy11-06-fig-6-8.elements|elements}} $\\Delta m_i$ at $(x_i,y_i,z_i)$. The weighted sums approximate its {{phy11-06-fig-6-9.cm|centre of mass}}; making the elements smaller turns the sums into integrals."
+    },
+    {
+     "id": "integral-form",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "$M=\\int dm$; $X=\\dfrac1M\\int x\\,dm$, $Y=\\dfrac1M\\int y\\,dm$ and $Z=\\dfrac1M\\int z\\,dm$.",
+      "The equivalent vector form is $\\mathbf R=\\dfrac1M\\int\\mathbf r\\,dm$.",
+      "With the origin at the {{phy11-06-fig-6-9.cm|centre of mass}}, $\\int\\mathbf r\\,dm=0$ and each coordinate integral is zero."
+     ]
+    },
+    {
+     "id": "homogeneous",
+     "type": "definition",
+     "level": "core",
+     "term": "Homogeneous body",
+     "text": "A homogeneous body has uniformly distributed mass.",
+     "quick": "A homogeneous body has uniformly distributed mass."
+    },
+    {
+     "id": "rod-symmetry",
+     "type": "para",
+     "level": "core",
+     "text": "For a thin uniform {{phy11-06-fig-6-8.rod|rod}}, put the origin at its geometric centre and the {{phy11-06-fig-6-8.axes|$x$-axis}} along its length. Each {{phy11-06-fig-6-8.elements|element}} $dm$ at $x$ has an equal element at $-x$; their contributions to $\\int x\\,dm$ cancel. Its {{phy11-06-fig-6-9.cm|centre of mass}} is at the geometric centre."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-8",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-8",
+     "tool": "centre_of_mass",
+     "params": {
+      "mode": "rod"
+     },
+     "caption": "Press Play to pair equal mass elements on opposite sides of the rod centre."
+    },
+    {
+     "id": "other-symmetry",
+     "type": "para",
+     "level": "core",
+     "text": "The {{phy11-06-fig-6-8.rod|thin rod}} has width and breadth, or radius, much smaller than its length. The same reflection symmetry places the {{phy11-06-fig-6-9.cm|centre of mass}} at the geometric centre of homogeneous rings, discs, spheres and thick rods of circular or rectangular cross section: each element at $(x,y,z)$ has an equal element at $(-x,-y,-z)$."
+    },
+    {
+     "id": "triangle-example",
+     "type": "para",
+     "level": "core",
+     "text": "For an equilateral triangle of side $0.5\\ \\mathrm m$, choose the {{phy11-06-fig-6-9.axes|axes}} with vertices $O=(0,0)$, $A=(0.5,0)$ and $B=(0.25,0.25\\sqrt3)$. Its {{phy11-06-fig-6-9.edges|sides}} join {{phy11-06-fig-6-9.masses|masses}} $100$, $150$ and $200\\ \\mathrm g$ at $O,A,B$. Their {{phy11-06-fig-6-9.cm|centre of mass}} is not the geometric centre because the masses differ."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-9",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-9",
+     "tool": "centre_of_mass",
+     "params": {
+      "masses": [
+       {
+        "at": [
+         0,
+         0
+        ],
+        "m": 100,
+        "label": "100 g",
+        "name": "O"
+       },
+       {
+        "at": [
+         0.5,
+         0
+        ],
+        "m": 150,
+        "label": "150 g",
+        "name": "A",
+        "coord": "(0.5, 0)"
+       },
+       {
+        "at": [
+         0.25,
+         0.433
+        ],
+        "m": 200,
+        "label": "200 g",
+        "name": "B",
+        "coord": "(0.25, 0.25√3)"
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "cm_coord": "(5/18, 1/(3√3))",
+      "build": true
+     },
+     "caption": "Press Play to add the three masses and locate their centre of mass."
+    },
+    {
+     "id": "example-61",
+     "type": "example",
+     "level": "core",
+     "problem": "Find the centre of mass of particles $100$, $150$ and $200\\ \\mathrm g$ at $O$, $A$ and $B$ of an equilateral triangle of side $0.5\\ \\mathrm m$.",
+     "steps": [
+      "$100+150=250$",
+      "$250+200=450$",
+      "$150\\times0.5=7.5\\times10^{1}$",
+      "$200\\times0.25=5\\times10^{1}$",
+      "$75+50=125$",
+      "$X=\\dfrac{125}{450}\\ \\mathrm m$.",
+      "$X=\\dfrac{5}{18}\\ \\mathrm m$.",
+      "$Y=\\dfrac{50\\sqrt3}{450}\\ \\mathrm m=\\dfrac{1}{3\\sqrt3}\\ \\mathrm m$."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "PHYS_Q001",
+      "source": {
+       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+       "note_block": "example-61"
+      },
+      "meta": {
+       "title": "Find $X$ and $Y$ from $O$.",
+       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
+       "subject": "Physics",
+       "chapter": "Systems Of Particles And Rotational Motion",
+       "class": 11
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Find the centre of mass of particles $100$, $150$ and $200\\ \\mathrm g$ at $O$, $A$ and $B$ of an equilateral triangle of side $0.5\\ \\mathrm m$."
+       ],
+       "answer": null
+      },
+      "ask": "Find $X$ and $Y$ from $O$.",
+      "steps": [
+       {
+        "title": "Total mass",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$100+150=250$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "100",
+            "b": "150",
+            "op": "add"
+           },
+           "in": "100",
+           "out": "$250$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$250+200=450$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "250",
+            "b": "200",
+            "op": "add"
+           },
+           "in": "250",
+           "out": "$450$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "First moment",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$150\\times0.5=7.5\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "150",
+            "b": "0.5"
+           },
+           "in": "150",
+           "out": "$7.5\\times10^{1}$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$200\\times0.25=5\\times10^{1}$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "200",
+            "b": "0.25"
+           },
+           "in": "200",
+           "out": "$5\\times10^{1}$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Sum the moments",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$75+50=125$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "75",
+            "b": "50",
+            "op": "add"
+           },
+           "in": "75",
+           "out": "$125$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$X=\\dfrac{125}{450}\\ \\mathrm m$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Coordinates",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$X=\\dfrac{5}{18}\\ \\mathrm m$.",
+            "$Y=\\dfrac{50\\sqrt3}{450}\\ \\mathrm m=\\dfrac{1}{3\\sqrt3}\\ \\mathrm m$."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$(X,Y)=(\\dfrac5{18},\\dfrac1{3\\sqrt3})\\ \\mathrm m$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "2d83d033fac2bb0357e369401bec7786",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "triangle-lamina",
+     "type": "para",
+     "level": "core",
+     "text": "Example 6.2: divide a triangular {{phy11-06-fig-6-10.lamina|lamina}} $LMN$ into narrow {{phy11-06-fig-6-10.strips|strips}} parallel to $MN$. Each strip has its {{phy11-06-fig-6-9.cm|centre of mass}} at its midpoint by symmetry. These midpoints lie on median $LP$; similarly the centre of mass lies on the other {{phy11-06-fig-6-10.medians|medians}} and therefore at their common {{phy11-06-fig-6-10.points|point}} $G$, the centroid."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-10",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-10",
+     "tool": "centre_of_mass",
+     "params": {
+      "mode": "triangle"
+     },
+     "caption": "Press Play to follow the strips and locate the intersection of the medians."
+    },
+    {
+     "id": "l-lamina",
+     "type": "para",
+     "level": "core",
+     "text": "A uniform L-shaped {{phy11-06-fig-6-10.lamina|lamina}} of mass $3\\ \\mathrm{kg}$ consists of three {{phy11-06-fig-6-11.squares|squares}}, each of side $1\\ \\mathrm m$ and mass $1\\ \\mathrm{kg}$. With the {{phy11-06-fig-6-11.axes|axes}} shown, the {{phy11-06-fig-6-11.parts|square centres}} are $(\\frac12,\\frac12)$, $(\\frac32,\\frac12)$ and $(\\frac12,\\frac32)$. Treat {{phy11-06-fig-6-9.masses|the masses}} as concentrated there to find the whole {{phy11-06-fig-6-11.cm|centre of mass}}."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-11",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-11",
+     "tool": "centre_of_mass",
+     "params": {
+      "mode": "lamina",
+      "letters": [
+       {
+        "at": [
+         0,
+         2
+        ],
+        "name": "F",
+        "coord": "(0,2)"
+       },
+       {
+        "at": [
+         1,
+         2
+        ],
+        "name": "E",
+        "coord": "(1,2)"
+       },
+       {
+        "at": [
+         1,
+         1
+        ],
+        "name": "D",
+        "coord": "(1,1)"
+       },
+       {
+        "at": [
+         2,
+         1
+        ],
+        "name": "B",
+        "coord": "(2,1)"
+       },
+       {
+        "at": [
+         2,
+         0
+        ],
+        "name": "A",
+        "coord": "(2,0)"
+       },
+       {
+        "at": [
+         0,
+         0
+        ],
+        "name": "O",
+        "coord": "(0,0)"
+       }
+      ],
+      "build": true
+     },
+     "caption": "Press Play to replace each square by its centre and locate the combined centre of mass."
+    },
+    {
+     "id": "example-63",
+     "type": "example",
+     "level": "core",
+     "problem": "Find the centre of mass of a uniform $3\\ \\mathrm{kg}$ L-shaped lamina made of three $1\\ \\mathrm m$ squares, with centres $(\\frac12,\\frac12)$, $(\\frac32,\\frac12)$ and $(\\frac12,\\frac32)$.",
+     "steps": [
+      "Each square has mass $1\\ \\mathrm{kg}$.",
+      "$1+1=2$",
+      "$2+1=3$",
+      "$0.5+1.5=2$",
+      "$2+0.5=2.5$",
+      "$X=Y=\\dfrac{\\frac12+\\frac32+\\frac12}{3}=\\dfrac56\\ \\mathrm m$.",
+      "The point lies on $OD$ by reflection symmetry."
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "PHYS_Q003",
+      "source": {
+       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+       "note_block": "example-63"
+      },
+      "meta": {
+       "title": "Find $X,Y$.",
+       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
+       "subject": "Physics",
+       "chapter": "Systems Of Particles And Rotational Motion",
+       "class": 11
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "Find the centre of mass of a uniform $3\\ \\mathrm{kg}$ L-shaped lamina made of three $1\\ \\mathrm m$ squares, with centres $(\\frac12,\\frac12)$, $(\\frac32,\\frac12)$ and $(\\frac12,\\frac32)$."
+       ],
+       "answer": null
+      },
+      "ask": "Find $X,Y$.",
+      "steps": [
+       {
+        "title": "Equal masses",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Each square has mass $1\\ \\mathrm{kg}$.",
+            "$1+1=2$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "1",
+            "b": "1",
+            "op": "add"
+           },
+           "in": "1",
+           "out": "$2$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2+1=3$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "2",
+            "b": "1",
+            "op": "add"
+           },
+           "in": "2",
+           "out": "$3$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "First coordinates",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$0.5+1.5=2$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "0.5",
+            "b": "1.5",
+            "op": "add"
+           },
+           "in": "0.5",
+           "out": "$2$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Coordinate sum",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2+0.5=2.5$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "2",
+            "b": "0.5",
+            "op": "add"
+           },
+           "in": "2",
+           "out": "$2.5$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$X=Y=\\dfrac{\\frac12+\\frac32+\\frac12}{3}=\\dfrac56\\ \\mathrm m$.",
+            "The point lies on $OD$ by reflection symmetry."
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$X=Y=\\dfrac56\\ \\mathrm m$."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "69def83f6e0b156676a80a297be3bae3",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "unequal-squares",
+     "type": "para",
+     "level": "core",
+     "text": "If the three {{phy11-06-fig-6-11.squares|squares}} had different {{phy11-06-fig-6-9.masses|masses}}, use those masses as weights at their respective centres in the centre-of-mass formula."
+    },
+    {
+     "id": "continuous-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "continuous-check-q1",
+       "q": "Where is the centre of mass of a homogeneous sphere?",
+       "options": [
+        "Outside it",
+        "At its surface",
+        "At its geometric centre",
+        "At an arbitrary origin"
+       ],
+       "answer": 2,
+       "why": "Opposite equal elements cancel about the centre."
+      },
+      {
+       "id": "continuous-check-q2",
+       "q": "Where is the centre of mass of a uniform triangular lamina?",
+       "options": [
+        "At a vertex",
+        "At the intersection of its medians",
+        "At the midpoint of any side",
+        "At its base"
+       ],
+       "answer": 1,
+       "why": "The midpoint of each parallel strip lies on a median."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain how symmetry locates a uniform rod’s centre of mass.",
+      "key_points": [
+       "Place the origin at its geometric centre.",
+       "Pair equal elements at opposite positions.",
+       "Their first moments cancel."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "$\\mathbf R=\\dfrac{\\sum m_i\\mathbf r_i}{M}$.",
+  "For a continuous body $\\mathbf R=\\dfrac1M\\int\\mathbf r\\,dm$.",
+  "Equal masses at triangle vertices have their centre of mass at the centroid.",
+  "A homogeneous rod has its centre of mass at its geometric centre.",
+  "A uniform triangular lamina has its centre of mass at its centroid."
+ ]
+}

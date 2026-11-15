@@ -1,0 +1,503 @@
+{
+ "schema": "qx-notes/v1",
+ "id": "947d3c10-6.10",
+ "status": "draft",
+ "generated_on": "2026-11-14",
+ "reading_level": "class11-neet",
+ "language": "en",
+ "source": "NCERT Physics Class 11, Chapter 6 (Systems Of Particles And Rotational Motion), Section 6.10",
+ "chapter": {
+  "id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+  "number": 6,
+  "name": "Systems Of Particles And Rotational Motion",
+  "subject": "Physics",
+  "class": 11
+ },
+ "topic": {
+  "id": "eff24fb5-5b86-455e-8ac4-53b42108bf9a",
+  "number": "6.10",
+  "name": "Kinematics of rotational motion about a fixed axis"
+ },
+ "author": {
+  "kind": "llm",
+  "model": "gpt-6.1-terra",
+  "mode": "written in session",
+  "spec": "v2 (professional)"
+ },
+ "concepts": {
+  "kinematic-equations-for-constant-angular-position": {
+   "label": "Fixed-axis position",
+   "block": "rotation-position",
+   "tip": "One angle specifies the position."
+  },
+  "kinematic-equations-for-constant-angular-equations": {
+   "label": "Uniform angular acceleration",
+   "block": "constant-equations",
+   "tip": "Use initial values at $t=0$."
+  },
+  "angular-displacement-velocity-and-accele-analogy": {
+   "label": "Linear analogy",
+   "block": "translation-equations",
+   "tip": "The position change is $x-x_0$."
+  },
+  "angular-displacement-velocity-and-accele-revolutions": {
+   "label": "Revolutions",
+   "block": "rotation-example-method",
+   "tip": "Divide the angle in radians by $2\\pi$."
+  }
+ },
+ "intro": [],
+ "subtopics": [
+  {
+   "key": "kinematic-equations-for-constant-angular",
+   "id": "cf006b43-dfd4-43ef-bca5-0700406accab",
+   "name": "Kinematic Equations for Constant Angular Acceleration",
+   "blocks": [
+    {
+     "id": "rotation-position",
+     "type": "para",
+     "level": "core",
+     "text": "This section treats kinematics; dynamics is discussed later. Rotation about a fixed axis has one degree of freedom: one independent variable specifies the motion. For a {{phy11-06-fig-6-29.body|rigid body}}, the angular displacement of a particle specifies that of the whole body. The particle follows one of the {{phy11-06-fig-6-29.circles|circular paths}} in the $x$–$y$ plane; the fixed {{phy11-06-fig-6-29.axes|axis}} is $z$, and $x^\\prime$ is parallel to $x$. The {{phy11-06-fig-6-29.angles|angle $\\theta$}} is measured from $x^\\prime$; $\\theta_0$ is its value at $t=0$."
+    },
+    {
+     "id": "blk-phy11-06-fig-6-29",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-fig-6-29",
+     "tool": "axis_rotation",
+     "params": {
+      "mode": "angle",
+      "omega0": 0.6,
+      "alpha": 0
+     },
+     "caption": "Press Play to follow the angular position from $\\theta_0$ as the body turns."
+    },
+    {
+     "id": "rotation-rates",
+     "type": "para",
+     "level": "core",
+     "text": "Angular velocity is $\\omega=d\\theta/dt$ and angular acceleration is $\\alpha=d\\omega/dt$. For a fixed axis, the motion can be described without treating angular velocity as a vector."
+    },
+    {
+     "id": "kinematics-analogy",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Linear motion",
+      "Rotation about fixed axis"
+     ],
+     "rows": [
+      [
+       "Displacement $x$",
+       "Angular displacement $\\theta$"
+      ],
+      [
+       "Velocity $v$",
+       "Angular velocity $\\omega$"
+      ],
+      [
+       "Acceleration $a$",
+       "Angular acceleration $\\alpha$"
+      ]
+     ]
+    },
+    {
+     "id": "constant-equations",
+     "type": "para",
+     "level": "core",
+     "text": "For uniform angular acceleration, $\\omega=\\omega_0+\\alpha t$, $\\theta=\\theta_0+\\omega_0t+\\frac12\\alpha t^2$, and $\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$. Initial values refer to $t=0$."
+    },
+    {
+     "id": "first-principles",
+     "type": "derivation",
+     "level": "core",
+     "title": "Example 6.10: derive the velocity equation",
+     "given": "$\\alpha$ is constant and $\\omega=\\omega_0$ at $t=0$.",
+     "steps": [
+      {
+       "latex": "\\frac{d\\omega}{dt}=\\alpha",
+       "why": "Use the definition of angular acceleration."
+      },
+      {
+       "latex": "\\omega=\\int\\alpha\\,dt+c=\\alpha t+c",
+       "why": "Integrate the constant acceleration."
+      },
+      {
+       "latex": "c=\\omega_0",
+       "why": "Apply the initial condition."
+      }
+     ],
+     "result": "\\omega=\\omega_0+\\alpha t",
+     "quick": "Integrating constant angular acceleration gives $\\omega=\\omega_0+\\alpha t$."
+    },
+    {
+     "id": "kinematics-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "kinematics-check-q1",
+       "q": "What is constant in these equations?",
+       "options": [
+        "Angular speed",
+        "Angular acceleration",
+        "Angular displacement",
+        "Linear velocity"
+       ],
+       "answer": 1,
+       "why": "The equations require uniform angular acceleration."
+      },
+      {
+       "id": "kinematics-check-q2",
+       "q": "What is the angular displacement during the interval?",
+       "options": [
+        "$\\theta-\\theta_0$",
+        "$\\omega-\\omega_0$",
+        "$\\theta+\\theta_0$",
+        "$\\alpha t$"
+       ],
+       "answer": 0,
+       "why": "Subtract the initial angular position."
+      }
+     ],
+     "explain": {
+      "prompt": "Explain the analogy with linear kinematics.",
+      "key_points": [
+       "A fixed-axis rotation has one degree of freedom.",
+       "Angular displacement, velocity and acceleration correspond to their linear counterparts.",
+       "The equations apply for constant angular acceleration."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "key": "angular-displacement-velocity-and-accele",
+   "id": "b35bdeb5-a9c1-446e-b325-68888ad792be",
+   "name": "Angular Displacement, Velocity and Acceleration about a Fixed Axis",
+   "blocks": [
+    {
+     "id": "integration-displacement",
+     "type": "para",
+     "level": "core",
+     "text": "Integrating $\\omega=d\\theta/dt=\\omega_0+\\alpha t$ gives the displacement equation. The velocity–position equation follows as a further kinematic relation for uniform angular acceleration."
+    },
+    {
+     "id": "translation-equations",
+     "type": "para",
+     "level": "core",
+     "text": "For uniform linear acceleration, $v=v_0+at$ and $x=x_0+v_0t+\\frac12at^2$. The corresponding velocity–position relation is $v^2=v_0^2+2a(x-x_0)$, with $x_0$ and $v_0$ measured at $t=0$."
+    },
+    {
+     "id": "rotation-example-method",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Convert the initial and final speeds to radians per second.",
+      "Use the uniform-acceleration equation to find $\\alpha$.",
+      "Use angular displacement and divide by $2\\pi$ radians per revolution."
+     ]
+    },
+    {
+     "id": "example-611",
+     "type": "example",
+     "level": "core",
+     "problem": "A motor wheel increases its angular speed uniformly from $1200$ rpm to $3120$ rpm in $16$ s. Find its angular acceleration and the number of revolutions.",
+     "steps": [
+      "Multiply revolutions per minute by $2\\pi$ and divide by $60$ seconds per minute: $\\omega_0=40\\pi\\ \\mathrm{rad\\,s^{-1}}$ and $\\omega=104\\pi\\ \\mathrm{rad\\,s^{-1}}$.",
+      "Write $\\alpha=a\\pi\\ \\mathrm{rad\\,s^{-2}}$.",
+      "$104-40=64$",
+      "$16a=64$, so $a = 4$",
+      "$40\\times16=6.4\\times10^2$",
+      "$16\\times16=2.56\\times10^2$",
+      "The second term is $\\frac12\\times4\\pi\\times16^2=512\\pi$.",
+      "$2\\times256=5.12\\times10^2$",
+      "$\\theta=(40\\pi\\times16+\\frac12\\times4\\pi\\times16^2)\\ \\mathrm{rad}$",
+      "$640+512=1152$",
+      "$2n=1152$, so $n = 576$"
+     ],
+     "solution": {
+      "schema": "qx-solution",
+      "schema_version": "3.2",
+      "question_id": "PHYS_Q011",
+      "source": {
+       "chapter_id": "947d3c10-b14d-41c0-a23c-59db601bf2be",
+       "note_block": "example-611"
+      },
+      "meta": {
+       "title": "Angular acceleration and revolutions in $16$ s.",
+       "chip": "Physics · Class 11 · Systems Of Particles And Rotational Motion",
+       "subject": "Physics",
+       "chapter": "Systems Of Particles And Rotational Motion",
+       "class": 11
+      },
+      "question": {
+       "type": "open",
+       "stem": [
+        "A motor wheel increases its angular speed uniformly from $1200$ rpm to $3120$ rpm in $16$ s. Find its angular acceleration and the number of revolutions."
+       ],
+       "answer": null
+      },
+      "ask": "Angular acceleration and revolutions in $16$ s.",
+      "steps": [
+       {
+        "title": "Convert speeds",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Multiply revolutions per minute by $2\\pi$ and divide by $60$ seconds per minute: $\\omega_0=40\\pi\\ \\mathrm{rad\\,s^{-1}}$ and $\\omega=104\\pi\\ \\mathrm{rad\\,s^{-1}}$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Find acceleration",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "Write $\\alpha=a\\pi\\ \\mathrm{rad\\,s^{-2}}$.",
+            "$104-40=64$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "104",
+            "b": "40",
+            "op": "sub"
+           },
+           "in": "104",
+           "out": "$64$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$16a=64$, so $a = 4$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "16a = 64",
+           "solve": "a",
+           "in": "16",
+           "out": "$a = 4$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "First term",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$40\\times16=6.4\\times10^2$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "40",
+            "b": "16"
+           },
+           "in": "40",
+           "out": "$6.4\\times10^2$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Second term",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$16\\times16=2.56\\times10^2$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "16",
+            "b": "16"
+           },
+           "in": "16",
+           "out": "$2.56\\times10^2$"
+          }
+         },
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "The second term is $\\frac12\\times4\\pi\\times16^2=512\\pi$."
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "title": "Multiply",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2\\times256=5.12\\times10^2$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "sci_notation",
+           "params": {
+            "op": "mul",
+            "a": "2",
+            "b": "256"
+           },
+           "in": "256",
+           "out": "$5.12\\times10^2$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Calculate displacement",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$\\theta=(40\\pi\\times16+\\frac12\\times4\\pi\\times16^2)\\ \\mathrm{rad}$",
+            "$640+512=1152$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "tool": "decimal_column",
+           "params": {
+            "a": "640",
+            "b": "512",
+            "op": "add"
+           },
+           "in": "640",
+           "out": "$1152$"
+          }
+         }
+        ]
+       },
+       {
+        "title": "Count revolutions",
+        "blocks": [
+         {
+          "tool": "text",
+          "data": {
+           "lines": [
+            "$2n=1152$, so $n = 576$"
+           ]
+          }
+         },
+         {
+          "tool": "maths",
+          "data": {
+           "eq": "2n = 1152",
+           "solve": "n",
+           "in": "1152",
+           "out": "$n = 576$"
+          }
+         }
+        ]
+       }
+      ],
+      "answer": {
+       "model": [
+        "$\\alpha=4\\pi\\ \\mathrm{rad\\,s^{-2}}$; the wheel turns $576$ revolutions."
+       ]
+      },
+      "computed": {
+       "built_by": "solspec-3.2",
+       "source_hash": "19c2c35af5f2703dba95adb03b56daa0",
+       "quantities": {},
+       "tools": [
+        "maths",
+        "text"
+       ]
+      }
+     }
+    },
+    {
+     "id": "rates-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "rates-check-q1",
+       "q": "For constant acceleration from rest, angular displacement is proportional to:",
+       "options": [
+        "A constant",
+        "$t$",
+        "$1/t$",
+        "$t^2$"
+       ],
+       "answer": 3,
+       "why": "The displacement is $\\frac12\\alpha t^2$."
+      },
+      {
+       "id": "rates-check-q2",
+       "q": "How many radians are in one revolution?",
+       "options": [
+        "$\\pi/2$",
+        "$\\pi$",
+        "$2\\pi$",
+        "$4\\pi$"
+       ],
+       "answer": 2,
+       "why": "One complete revolution is $2\\pi$ radians."
+      }
+     ],
+     "explain": {
+      "prompt": "How is a number of revolutions found from angular displacement?",
+      "key_points": [
+       "Find the angular displacement using the initial speed and acceleration.",
+       "Express the angle in radians.",
+       "Divide the angle by $2\\pi$ radians per revolution."
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "recap": [
+  "One angle describes fixed-axis rotation.",
+  "$\\omega=d\\theta/dt$ and $\\alpha=d\\omega/dt$.",
+  "$\\omega=\\omega_0+\\alpha t$ for constant $\\alpha$.",
+  "$\\theta-\\theta_0=\\omega_0t+\\frac12\\alpha t^2$.",
+  "$\\omega^2-\\omega_0^2=2\\alpha(\\theta-\\theta_0)$.",
+  "One revolution is $2\\pi$ radians."
+ ]
+}
