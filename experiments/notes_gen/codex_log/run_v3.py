@@ -112,6 +112,8 @@ List every real problem (not taste):
 - method: a subtopic without picture-first, the why, numbers in, a trap, or a check that tests understanding; a worked
   example without "Which rule?" or a check; no story; a contrast/cards/lab that the plan asked for missing or wrong;
 - language: a hard word not explained, a sentence an average Class 11 student would not follow, filler;
+  also pedantic caveats no student would ask about (ask to DELETE them, never to add caveats), anything said twice,
+  a duplicated table;
 - tools: a figure/lab whose params or presets do not show what the text says.
 Write `{out}` as JSON {{"topic": "{num}", "problems": [{{"where": "<block id>", "kind": "physics|number|coverage|method|language|tools",
 "what": "<one sentence>", "fix": "<exactly what to write instead>"}}]}} (empty list if the note is right). Write only that file."""
@@ -155,7 +157,19 @@ def topic(num):
     log(f"{num}: DONE, checker {n}" + ("" if n == 0 else "\n" + out))
 
 
+def claude_review(num, items_file):
+    """Claude's own review of a finished topic: Luna fixes the listed items, then the checker."""
+    mod, plan = "t" + num.replace(".", ""), os.path.join(V3, f"plan_{num}.md")
+    a = dict(num=num, mod=mod, plan=rel(plan), out=rel(items_file), items=open(items_file).read())
+    codex(FIX.format(**a), f"fix-{num}-claude", LUNA)
+    n, out = check(num)
+    log(f"{num}: after Claude's review, checker {n}" + ("" if n == 0 else "\n" + out))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--claude-review":
+        claude_review(sys.argv[2], sys.argv[3])
+        sys.exit()
     for num in sys.argv[1:]:
         topic(num)
     log("queue finished")

@@ -20,83 +20,442 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "gpt-6-luna",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), Terra plan"
  },
  "concepts": {
-  "moments-of-inertia-of-regular-bodies-definition": {
+  "definition-physical-significance-and-rot": {
    "label": "Moment of inertia",
-   "block": "inertia-definition",
-   "tip": "Sum each mass times its squared perpendicular distance."
+   "block": "mi-definition",
+   "tip": "$I=\\sum_i m_i r_i^2$ about a specified axis; it stays fixed when only speed changes."
+  },
+  "definition-physical-significance-and-rot-k-formula": {
+   "label": "Rotational kinetic energy",
+   "block": "mi-k-formula",
+   "tip": "For fixed-axis rotation, $K=\\tfrac12I\\omega^2$; doubling $\\omega$ quadruples $K$."
+  },
+  "definition-physical-significance-and-rot-axis-dependence": {
+   "label": "Moment of inertia depends on the axis",
+   "block": "mi-properties-list",
+   "tip": "$I$ depends on the body's mass distribution and the chosen axis, but not on speed alone."
+  },
+  "moments-of-inertia-of-regular-bodies-definition": {
+   "label": "Moment of inertia of a pair",
+   "block": "rb-pair-formula",
+   "tip": "Sum each mass times its squared perpendicular distance from the axis."
   },
   "moments-of-inertia-of-regular-bodies-values": {
    "label": "Standard moments of inertia",
-   "block": "inertia-table",
-   "tip": "Always identify the axis along with the body."
-  },
-  "definition-physical-significance-and-rot-analogy": {
-   "label": "Analogy with mass",
-   "block": "inertia-analogy",
-   "tip": "Moment of inertia plays the role of mass in fixed-axis rotation."
-  },
-  "definition-physical-significance-and-rot-axis": {
-   "label": "Axis dependence",
-   "block": "inertia-properties",
-   "tip": "Changing the axis can change the mass distribution relative to it."
+   "block": "rb-table-picture",
+   "tip": "Choose the formula for both the body and its stated axis."
   },
   "radius-of-gyration-definition": {
    "label": "Radius of gyration",
-   "block": "gyration-definition",
-   "tip": "It is the equivalent point-mass distance for the given axis."
+   "block": "rg-definition",
+   "tip": "It is the equivalent whole-mass distance for the body's I about the chosen axis."
   },
   "radius-of-gyration-flywheel": {
    "label": "Flywheel",
-   "block": "gyration-flywheel",
-   "tip": "Large rotational inertia resists sudden changes in speed."
+   "block": "rg-flywheel",
+   "tip": "Large I resists sudden changes in rotational speed and allows gradual change."
   }
  },
  "intro": [],
  "subtopics": [
+  {
+   "key": "definition-physical-significance-and-rot",
+   "id": "a638214e-6bb8-4f2a-b6bb-6d2dc6b6bcb3",
+   "name": "Definition, Physical Significance, and Rotational Kinetic Energy",
+   "blocks": [
+    {
+     "id": "mi-predict",
+     "type": "para",
+     "level": "core",
+     "text": "Spin a negligible-mass rod $1\\ \\mathrm m$ long, with a $0.5\\ \\mathrm{kg}$ mass at each end, about a fixed axis through its midpoint and perpendicular to the rod. Its ends move in circles. A rigid body keeps the distances between its parts fixed. The axis is the stationary line about which it turns. Angular speed is the angle turned per second, measured in radians per second. **Predict first:** move the same two masses twice as far from the axis. Does the body become twice as hard to turn, or four times?",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-speed-contrast",
+     "type": "contrast",
+     "level": "core",
+     "title": "Same mass, farther out",
+     "figure": {
+      "tool": "panels",
+      "fig_id": "rod-two",
+      "params": {
+       "columns": 1,
+       "letters": false,
+       "panels": [
+        {
+         "tool": "moment_of_inertia",
+         "params": {
+          "body": "dumbbell",
+          "M": 1,
+          "L": 1,
+          "scale": true,
+          "values": true
+         },
+         "caption": "Rod A: masses 0.5 m from the axis"
+        },
+        {
+         "tool": "moment_of_inertia",
+         "params": {
+          "body": "dumbbell",
+          "M": 1,
+          "L": 2,
+          "scale": true,
+          "values": true
+         },
+         "caption": "Rod B: the same masses 1 m from the axis"
+        }
+       ]
+      }
+     },
+     "sides": [
+      {
+       "title": "Rod A",
+       "tone": "blue",
+       "facts": [
+        [
+         "total mass",
+         "$M=1\\ \\mathrm{kg}$"
+        ],
+        [
+         "each mass from axis",
+         "$0.5\\ \\mathrm m$"
+        ],
+        [
+         "moment of inertia",
+         "$I=0.25\\ \\mathrm{kg\\,m^2}$"
+        ],
+        [
+         "energy at $2\\ \\mathrm{rad\\,s^{-1}}$",
+         "$K=0.5\\ \\mathrm J$"
+        ]
+       ]
+      },
+      {
+       "title": "Rod B",
+       "tone": "green",
+       "facts": [
+        [
+         "total mass",
+         "$M=1\\ \\mathrm{kg}$"
+        ],
+        [
+         "each mass from axis",
+         "$1\\ \\mathrm m$"
+        ],
+        [
+         "moment of inertia",
+         "$I=1\\ \\mathrm{kg\\,m^2}$"
+        ],
+        [
+         "energy at $2\\ \\mathrm{rad\\,s^{-1}}$",
+         "$K=2\\ \\mathrm J$"
+        ]
+       ]
+      }
+     ],
+     "verdict": "Same mass, same spin: twice as far out gives four times the moment of inertia. Where the mass sits matters, not only how much.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-definition",
+     "type": "definition",
+     "level": "core",
+     "term": "Moment of inertia",
+     "text": "We define a new parameter characterising the rigid body, called the moment of inertia $I$, given by $I=\\sum_{i=1}^{n}m_i r_i^2$.",
+     "latex": "I=\\sum_{i=1}^{n}m_i r_i^2",
+     "quick": "$I=\\sum_i m_i r_i^2$ about a specified axis.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-axis-distance",
+     "type": "para",
+     "level": "core",
+     "text": "Here $r_i$ is the shortest distance from particle $i$ to the specified axis, measured at a right angle. Particle $i$ is one small part of the body treated as a point mass. $n$ is the number of particles. Mass distribution means where the masses lie.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-i-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Moment of inertia",
+     "latex": "I=\\sum_{i=1}^{n}m_i r_i^2",
+     "where": [
+      [
+       "I",
+       "moment of inertia about the chosen axis"
+      ],
+      [
+       "i",
+       "label for one particle"
+      ],
+      [
+       "n",
+       "number of particles"
+      ],
+      [
+       "m_i",
+       "mass of particle i"
+      ],
+      [
+       "r_i",
+       "perpendicular distance of particle i from the axis"
+      ]
+     ],
+     "note": "SI unit $\\mathrm{kg\\,m^2}$; dimensions $[\\mathrm{ML^2}]$. $I=0$ if all mass lies on the axis. Each particle's contribution grows with the square of its distance. At the same $\\omega$, a particle farther from the axis moves faster and has more kinetic energy.",
+     "quick": "$I=\\sum_{i=1}^{n}m_i r_i^2$",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-energy-derivation",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why the square of distance appears",
+     "given": "A rigid body turns about a fixed axis. Rotational kinetic energy is the energy of its turning motion. Each particle has the same angular speed $\\omega$, its own distance $r_i$ and speed $v_i$; $k_i$ is its kinetic energy and $K$ is the body's total kinetic energy.",
+     "steps": [
+      {
+       "latex": "v_i=r_i\\omega",
+       "why": "Particles off the axis travel in circles; a particle on the axis has $r_i=v_i=0$, so $v_i=r_i\\omega$ holds for it too. In time $t$, an off-axis particle travels arc length $s=r_i\\theta$; dividing by $t$ gives $v_i=r_i\\omega$."
+      },
+      {
+       "latex": "k_i=\\frac12m_iv_i^2=\\frac12m_ir_i^2\\omega^2",
+       "why": "Substitute the circular speed into the kinetic energy of one particle."
+      },
+      {
+       "latex": "K=\\sum_{i=1}^{n}k_i=\\frac12\\sum_{i=1}^{n}(m_ir_i^2\\omega^2)",
+       "why": "Add the kinetic energies of all n particles."
+      },
+      {
+       "latex": "K=\\frac12\\omega^2\\sum_{i=1}^{n}m_ir_i^2=\\frac12I\\omega^2",
+       "why": "The common $\\omega$ comes outside the sum; the remaining sum is the definition of $I$."
+      }
+     ],
+     "result": "K=\\frac12I\\omega^2",
+     "quick": "For fixed-axis rotation, $K=\\tfrac12I\\omega^2$.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-k-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Rotational kinetic energy",
+     "latex": "K=\\frac12I\\omega^2",
+     "where": [
+      [
+       "K",
+       "total rotational kinetic energy, in joules"
+      ],
+      [
+       "I",
+       "moment of inertia about the fixed axis, in $\\mathrm{kg\\,m^2}$"
+      ],
+      [
+       "\\omega",
+       "common angular speed of all particles, in $\\mathrm{rad\\,s^{-1}}$"
+      ]
+     ],
+     "note": "Dimensions of $K$: $[\\mathrm{ML^2T^{-2}}]$. For a fixed body and axis, $K=0$ when $\\omega=0$.",
+     "quick": "$K=\\tfrac12I\\omega^2$",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-speed-numbers",
+     "type": "para",
+     "level": "core",
+     "text": "For the story, doubling $\\omega$ from $2$ to $4\\ \\mathrm{rad\\,s^{-1}}$ raises $K$ from $0.5$ to $2\\ \\mathrm J$ while $I$ stays $0.25\\ \\mathrm{kg\\,m^2}$.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-story-numbers",
+     "type": "para",
+     "level": "core",
+     "text": "Each story mass is $0.5\\ \\mathrm{kg}$ and lies $0.5\\ \\mathrm m$ from the axis. At $\\omega=2\\ \\mathrm{rad\\,s^{-1}}$, each speed is $v=r\\omega=0.5\\times2=1\\ \\mathrm{m\\,s^{-1}}$. Each mass has $k=\\tfrac12(0.5)(1)^2=0.25\\ \\mathrm J$ of kinetic energy. Together they have $K=0.5\\ \\mathrm J$. Their moment of inertia is $I=0.5(0.5)^2+0.5(0.5)^2=0.25\\ \\mathrm{kg\\,m^2}$. Then $K=\\tfrac12(0.25)(2)^2=0.5\\ \\mathrm J$.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-trans-rot-cards",
+     "type": "cards",
+     "level": "core",
+     "title": "The same mass: moving along and turning",
+     "cards": [
+      {
+       "title": "Moving along: $K=\\tfrac12Mv^2$",
+       "tone": "blue",
+       "latex": [
+        "M=1\\ \\mathrm{kg},\\quad v=1\\ \\mathrm{m\\,s^{-1}}",
+        "K=\\tfrac12Mv^2=\\tfrac12(1)(1)^2"
+       ],
+       "result": "$0.5\\ \\mathrm J$"
+      },
+      {
+       "title": "Turning: $K=\\tfrac12I\\omega^2$",
+       "tone": "red",
+       "latex": [
+        "I=0.25\\ \\mathrm{kg\\,m^2},\\quad \\omega=2\\ \\mathrm{rad\\,s^{-1}}",
+        "K=\\tfrac12I\\omega^2=\\tfrac12(0.25)(2)^2"
+       ],
+       "result": "$0.5\\ \\mathrm J$"
+      }
+     ],
+     "caption": "$I$ plays the part of mass, and $\\omega$ the part of speed.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-analogy",
+     "type": "para",
+     "level": "core",
+     "text": "Translational motion means all points move together without turning. Here $M$ is total mass and $v$ is translation speed. Compare $K_{\\rm trans}=\\tfrac12Mv^2$ with $K_{\\rm rot}=\\tfrac12I\\omega^2$: angular speed $\\omega$ corresponds to linear speed $v$, and $I$ plays the role of mass $M$. Mass resists changes in linear motion. $I$ measures resistance to changes in rotation about the stated axis.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-properties-list",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Mass, shape and size of the body.",
+      "How mass is distributed at different distances from the axis; mass farther out contributes more because its distance is squared.",
+      "Position and orientation (direction) of the axis relative to the body.",
+      "$I$ is a property of both the body and the chosen axis. Changing only $\\omega$ does not change $I$; the body's total mass stays the same when the axis changes."
+     ],
+     "title": "What fixes $I$?",
+     "concepts": [
+      "definition-physical-significance-and-rot",
+      "definition-physical-significance-and-rot-axis-dependence"
+     ]
+    },
+    {
+     "id": "mi-speed-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "**Twice $\\omega$ means twice $I$.** No: $I$ uses masses and their distances, while $K$ becomes four times as large when $\\omega$ doubles at fixed $I$.",
+     "quick": "Changing speed alone changes $K$, not $I$.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-distance-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "**Use the distance to any point on the axis.** Use the shortest, perpendicular distance from each particle to the specified axis.",
+     "quick": "Use perpendicular distance to the specified axis.",
+     "concepts": [
+      "definition-physical-significance-and-rot"
+     ]
+    },
+    {
+     "id": "mi-solving-tip",
+     "type": "tip",
+     "level": "core",
+     "text": "Choose the axis; mark each perpendicular distance; calculate and add $m_i r_i^2$; only then use $K=\\tfrac12I\\omega^2$. Check $I$ in $\\mathrm{kg\\,m^2}$ and $K$ in J."
+    },
+    {
+     "id": "mi-check",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "mi-check-q1",
+       "q": "The story rod's angular speed doubles while its mass and axis stay fixed. What happens to $I$ and $K$?",
+       "options": [
+        "$I$ stays $0.25\\ \\mathrm{kg\\,m^2}$, $K$ becomes $2\\ \\mathrm J$",
+        "$I$ doubles, $K$ doubles",
+        "$I$ stays $0.25\\ \\mathrm{kg\\,m^2}$, $K$ becomes $1\\ \\mathrm J$",
+        "$I$ quadruples, $K$ stays $0.5\\ \\mathrm J$"
+       ],
+       "answer": 0,
+       "why": "$I$ stays $0.25\\ \\mathrm{kg\\,m^2}$ and $K$ becomes $2\\ \\mathrm J$. B treats $I$ as speed-dependent; C omits the square of speed; D assigns the speed square to $I$ instead of $K$."
+      },
+      {
+       "id": "mi-check-q2",
+       "q": "One $0.5\\ \\mathrm{kg}$ mass is on the axis and the other is $0.5\\ \\mathrm m$ away. What is their $I$ about that axis?",
+       "options": [
+        "$0.25\\ \\mathrm{kg\\,m^2}$",
+        "$0$",
+        "$0.125\\ \\mathrm{kg\\,m^2}$",
+        "$0.5\\ \\mathrm{kg\\,m^2}$"
+       ],
+       "answer": 2,
+       "why": "$0.5(0)^2+0.5(0.5)^2=0.125\\ \\mathrm{kg\\,m^2}$. A counts both masses at $0.5\\ \\mathrm m$; B ignores the off-axis mass; D drops the distance square and uses total mass."
+      }
+     ],
+     "explain": {
+      "prompt": "Why does $I$ play the role of mass in fixed-axis rotation?",
+      "key_points": [
+       "$K_{\\rm trans}=\\tfrac12Mv^2$",
+       "$K_{\\rm rot}=\\tfrac12I\\omega^2$",
+       "$\\omega$ corresponds to $v$ and $I$ to $M$",
+       "$I$ measures resistance to change of rotational motion and depends on axis and distribution."
+      ]
+     },
+     "concepts": [
+      "definition-physical-significance-and-rot",
+      "definition-physical-significance-and-rot-k-formula",
+      "definition-physical-significance-and-rot-axis-dependence"
+     ]
+    }
+   ]
+  },
   {
    "key": "moments-of-inertia-of-regular-bodies",
    "id": "1a7b23f0-ba75-4e73-94dc-46290c4f09b4",
    "name": "Moments of Inertia of Regular Bodies",
    "blocks": [
     {
-     "id": "inertia-energy",
+     "id": "rb-predict",
      "type": "para",
      "level": "core",
-     "text": "For fixed-axis rotation each particle is at perpendicular distance $r_i$ from the {{phy11-06-fig-6-28.axis|axis}}, moves at $v_i=r_i\\omega$, and has kinetic energy $k_i=\\frac12m_ir_i^2\\omega^2$. All particles of a rigid body have the same angular speed $\\omega$."
+     "text": "The two $0.5\\ \\mathrm{kg}$ {{phy11-06-fig-6-28.masses|masses}} sit at the ends of the story rod. **Predict first:** with total mass unchanged, if the distance of both masses from the midpoint {{phy11-06-fig-6-28.axis|axis}} doubles, is $I$ twice or four times as large?",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-definition"
+     ]
     },
     {
-     "id": "inertia-definition",
+     "id": "rb-definition",
      "type": "definition",
      "level": "core",
-     "term": "Moment of inertia",
-     "text": "The moment of inertia of a system of particles about an {{phy11-06-fig-6-28.axis|axis}} is $I=\\sum_i m_ir_i^2$, where $r_i$ is the perpendicular distance of particle $i$ from the axis.",
-     "quick": "Moment of inertia is the sum of mass times squared distance from the axis."
+     "term": "Moment of inertia as mass distribution",
+     "text": "The moment of inertia is a measure of the way in which different parts of the body are distributed at different distances from the {{phy11-06-fig-6-28.axis|axis}}.",
+     "quick": "Mass farther from the axis has a larger $mr^2$ contribution.",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-definition"
+     ]
     },
     {
-     "id": "inertia-energy-formula",
-     "type": "formula",
-     "level": "core",
-     "name": "Rotational kinetic energy",
-     "latex": "K=\\frac12 I\\omega^2",
-     "note": "The total is $K=\\sum_{i=1}^{n}k_i=\\frac12\\sum_{i=1}^{n}(m_ir_i^2\\omega^2)$. Taking the common $\\omega^2$ outside the sum gives the result.",
-     "quick": "Fixed-axis rotational kinetic energy is half the moment of inertia times angular speed squared."
-    },
-    {
-     "id": "inertia-ring",
+     "id": "rb-fig-explain",
      "type": "para",
      "level": "core",
-     "text": "A thin ring of mass $M$ and radius $R$ rotating in its plane about its centre has every element at distance $R$ from the {{phy11-06-fig-6-28.axis|axis}} and moving at speed $R\\omega$. Its kinetic energy is $K=\\frac12 MR^2\\omega^2$, so $I=MR^2$."
-    },
-    {
-     "id": "inertia-pair",
-     "type": "para",
-     "level": "core",
-     "text": "A {{phy11-06-fig-6-28.dims|light rod of length $l$}} carries two {{phy11-06-fig-6-28.masses|small masses $M/2$}} at its ends. The {{phy11-06-fig-6-28.axis|axis}} passes through the centre of mass perpendicular to the rod; each mass lies at distance $l/2$. The sum $I=(M/2)(l/2)^2+(M/2)(l/2)^2$ is $Ml^2/4$."
+     "text": "Our story model has {{phy11-06-fig-6-28.masses|two masses $M/2$ on a negligible-mass rod}} rotating about {{phy11-06-fig-6-28.axis|an axis through their centre of mass $C$, perpendicular to the rod}}; {{phy11-06-fig-6-28.dims|each mass is at distance $l/2$}}. The centre of mass is the balance point for these equal masses. In our story, $M=1\\ \\mathrm{kg}$ and $l=1\\ \\mathrm m$.",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-definition"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-28",
@@ -109,13 +468,189 @@
       "M": 1,
       "L": 1
      },
-     "caption": "Press Play to follow the two masses rotating at equal distances from the axis."
+     "caption": "Fig. 6.28: two equal masses on a light rod. Tap each case and compare the $I$ readout; $k$ is an equivalent distance explained in the next subtopic. The sliders change $M$ and $L$; the presets also set angular speed.",
+     "presets": [
+      {
+       "label": "Story",
+       "values": {
+        "M": 1,
+        "L": 1,
+        "omega": 2
+       }
+      },
+      {
+       "label": "Twice the distance",
+       "values": {
+        "M": 1,
+        "L": 2,
+        "omega": 2
+       }
+      },
+      {
+       "label": "Twice the mass",
+       "values": {
+        "M": 2,
+        "L": 1,
+        "omega": 2
+       }
+      },
+      {
+       "label": "Twice the speed",
+       "values": {
+        "M": 1,
+        "L": 1,
+        "omega": 4
+       }
+      }
+     ],
+     "cards": true,
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-definition",
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
     },
     {
-     "id": "inertia-table-intro",
+     "id": "rb-pair-formula",
+     "type": "formula",
+     "level": "core",
+     "name": "Pair of end masses",
+     "latex": "I=2(M/2)(l/2)^2=Ml^2/4",
+     "where": [
+      [
+       "M",
+       "total mass of the pair"
+      ],
+      [
+       "l",
+       "rod length"
+      ],
+      [
+       "M/2",
+       "mass of each point mass"
+      ],
+      [
+       "l/2",
+       "perpendicular distance of each mass from the axis"
+      ]
+     ],
+     "note": "SI unit $\\mathrm{kg\\,m^2}$; dimensions $[\\mathrm{ML^2}]$. The rod's mass is negligible, so add the two equal $mr^2$ contributions.",
+     "quick": "$I=2(M/2)(l/2)^2=Ml^2/4$",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-definition"
+     ]
+    },
+    {
+     "id": "rb-pair-example",
+     "type": "example",
+     "level": "core",
+     "problem": "Find the moment of inertia of two equal masses at the ends of a light rod of length $l$, total mass $M$, about the perpendicular axis through the centre of mass (Fig. 6.28). Then use the story values.",
+     "steps": [
+      "**Which rule?** Sum $m_i r_i^2$ about the midpoint axis. Each mass is $M/2$ at distance $l/2$.",
+      "$I=(M/2)(l/2)^2+(M/2)(l/2)^2=Ml^2/8+Ml^2/8=Ml^2/4$.",
+      "For the story, $I=2(0.5)(0.5)^2=0.25\\ \\mathrm{kg\\,m^2}$.",
+      "Check: both terms are positive and have units $\\mathrm{kg\\,m^2}$."
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: extend the rod",
+       "data": {
+        "title": "Two 0.5 kg masses, 2 m apart",
+        "problem": "The two $0.5\\ \\mathrm{kg}$ masses are at the ends of a light rod of length $2\\ \\mathrm m$. Find $I$ about the same middle axis.",
+        "steps": [
+         {
+          "show": "$r=l/2=1\\ \\mathrm m$",
+          "say": "Each mass is half the rod length from the axis."
+         },
+         {
+          "show": "$I=\\sum_i m_i r_i^2$",
+          "say": "Use the perpendicular distance in each mass’s contribution, then add both contributions.",
+          "ask": {
+           "prompt": "Which distance enters $mr^2$?",
+           "choices": [
+            "1 m",
+            "2 m",
+            "0.5 m"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "2 m is the full rod length.",
+            "0.5 m is the old half-length."
+           ]
+          }
+         },
+         {
+          "show": "$I=2(0.5)(1)^2=1\\ \\mathrm{kg\\,m^2}$",
+          "say": "Add the two equal contributions.",
+          "ask": {
+           "prompt": "Compared with $0.25\\ \\mathrm{kg\\,m^2}$, this is:",
+           "choices": [
+            "four times",
+            "twice",
+            "unchanged"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "Doubling distance at fixed mass multiplies each squared-distance term by four.",
+            "The distance changed, so I changed."
+           ]
+          }
+         }
+        ],
+        "result": "$1\\ \\mathrm{kg\\,m^2}$"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rb-ring-picture",
      "type": "para",
      "level": "core",
-     "text": "The following moments of inertia apply to the stated axes: {{phy11-06-table-6-1.row-1|ring at its centre}}, {{phy11-06-table-6-1.row-2|ring about a diameter}}, {{phy11-06-table-6-1.row-3|rod at its midpoint}}, {{phy11-06-table-6-1.row-4|disc at its centre}}, {{phy11-06-table-6-1.row-5|disc about a diameter}}, {{phy11-06-table-6-1.row-6|hollow cylinder}}, {{phy11-06-table-6-1.row-7|solid cylinder}}, and {{phy11-06-table-6-1.row-8|solid sphere}}. Their derivations are beyond this section."
+     "text": "For a thin ring, every small mass element is a perpendicular distance $R$ from the {{phy11-06-table-6-1.row-1|axis through its centre and perpendicular to its plane}}, and each moves at $v=R\\omega$. Since all mass is at the same distance, the sum of the squared-distance contributions is simple.",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
+    },
+    {
+     "id": "rb-ring-example",
+     "type": "example",
+     "level": "core",
+     "problem": "A thin ring of total mass $M$ and radius $R$ rotates in its own plane about the axis through its centre. Find its moment of inertia, then calculate $I$, $v$ and $K$ for $M=1\\,\\mathrm{kg}$, $R=0.5\\,\\mathrm m$ and $\\omega=2\\,\\mathrm{rad\\,s^{-1}}$.",
+     "steps": [
+      "**Which rule?** Every mass element is at distance $R$, so $I=\\sum_i m_iR^2=MR^2$.",
+      "Every element moves at $v=R\\omega$, so $K=\\tfrac12Mv^2=\\tfrac12MR^2\\omega^2$. Comparing with $K=\\tfrac12I\\omega^2$ gives $I=MR^2$.",
+      "With the story values, $v=R\\omega=0.5\\times2=1\\ \\mathrm{m\\,s^{-1}}$, $I=1(0.5)^2=0.25\\ \\mathrm{kg\\,m^2}$, and $K=\\tfrac12(1)(1)^2=0.5\\ \\mathrm J$.",
+      "Check directly: $\\sum_i m_iR^2=R^2\\sum_i m_i=MR^2$, in $\\mathrm{kg\\,m^2}$. The ring is a new body with the same story values."
+     ],
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
+    },
+    {
+     "id": "rb-table-picture",
+     "type": "para",
+     "level": "core",
+     "text": "Read each row by matching body and {{phy11-06-fig-6-28.axis|axis}}: for a thin ring, {{phy11-06-table-6-1.row-1|the central perpendicular axis}} gives $I=MR^2$, while {{phy11-06-table-6-1.row-2|a diameter}} gives $I=MR^2/2$. More ring mass lies far from the first axis, which explains its larger value; the same match applies to {{phy11-06-table-6-1.row-3|a thin rod at its midpoint}}, {{phy11-06-table-6-1.row-4|a disc's perpendicular axis}}, and {{phy11-06-table-6-1.row-5|a disc's diameter}}. Use the listed axes for {{phy11-06-table-6-1.row-6|a hollow cylinder}}, {{phy11-06-table-6-1.row-7|a solid cylinder}}, and {{phy11-06-table-6-1.row-8|a solid sphere}}.",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
+    },
+    {
+     "id": "rb-table-reading-steps",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Name the body.",
+      "Match the {{phy11-06-fig-6-28.axis|axis}} in the question to the axis in its row.",
+      "Use the moment of inertia listed for that body-axis pair."
+     ],
+     "title": "How to use Table 6.1",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
     },
     {
      "id": "blk-phy11-06-table-6-1",
@@ -126,160 +661,69 @@
      "params": {
       "table": true
      },
-     "caption": "Press Play to turn the bodies about the indicated axes."
-    },
-    {
-     "id": "inertia-table",
-     "type": "table",
-     "level": "core",
-     "columns": [
-      "Body",
-      "Axis",
-      "Moment of inertia"
-     ],
-     "rows": [
-      [
-       "Thin ring, radius $R$",
-       "Perpendicular to plane at centre",
-       "$MR^2$"
-      ],
-      [
-       "Thin ring, radius $R$",
-       "Diameter",
-       "$MR^2/2$"
-      ],
-      [
-       "Thin rod, length $L$",
-       "Perpendicular at midpoint",
-       "$ML^2/12$"
-      ],
-      [
-       "Circular disc, radius $R$",
-       "Perpendicular at centre",
-       "$MR^2/2$"
-      ],
-      [
-       "Circular disc, radius $R$",
-       "Diameter",
-       "$MR^2/4$"
-      ],
-      [
-       "Hollow cylinder, radius $R$",
-       "Cylinder {{phy11-06-fig-6-28.axis|axis}}",
-       "$MR^2$"
-      ],
-      [
-       "Solid cylinder, radius $R$",
-       "Cylinder axis",
-       "$MR^2/2$"
-      ],
-      [
-       "Solid sphere, radius $R$",
-       "Diameter",
-       "$2MR^2/5$"
-      ]
+     "caption": "Table 6.1: press Play to see the specified rotation axes.",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
      ]
     },
     {
-     "id": "inertia-regular-check",
+     "id": "rb-endmass-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "**A light rod with two end {{phy11-06-fig-6-28.masses|masses}} has $I=ML^2/12$.** That formula is for a uniformly distributed thin rod. For the negligible-mass rod with two point masses, $I=Ml^2/4$. A disc also has different values for its {{phy11-06-table-6-1.row-4|central perpendicular}} and {{phy11-06-table-6-1.row-5|diameter}} axes: $MR^2/2$ and $MR^2/4$.",
+     "quick": "End masses: $Ml^2/4$; uniform rod: $ML^2/12$. Specify the axis.",
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
+    },
+    {
+     "id": "rb-tip",
+     "type": "tip",
+     "level": "core",
+     "text": "Name the body, mark the {{phy11-06-fig-6-28.axis|axis}}, then select the formula. For a pair, sum each $mr^2$. Check the answer has units $\\mathrm{kg\\,m^2}$ and grows fourfold when every distance doubles at fixed mass."
+    },
+    {
+     "id": "rb-check",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "inertia-regular-check-q1",
-       "q": "For a thin ring about its central perpendicular axis, what is its moment of inertia?",
+       "id": "rb-check-q1",
+       "q": "The story's equal masses move from $0.5\\ \\mathrm m$ to $1\\ \\mathrm m$ from the middle axis; mass is unchanged. $I$ becomes:",
        "options": [
-        "$MR^2$",
-        "$MR^2/2$",
-        "$MR^2/4$",
-        "$2MR^2/5$"
-       ],
-       "answer": 0,
-       "why": "Every element is at distance $R$ from this axis."
-      },
-      {
-       "id": "inertia-regular-check-q2",
-       "q": "Which quantity is common to all particles of a rigid body rotating about a fixed axis?",
-       "options": [
-        "Mass",
-        "Distance from the axis",
-        "Linear speed",
-        "Angular velocity"
+        "$0.5\\ \\mathrm{kg\\,m^2}$",
+        "$0.25\\ \\mathrm{kg\\,m^2}$",
+        "$2\\ \\mathrm{kg\\,m^2}$",
+        "$1\\ \\mathrm{kg\\,m^2}$"
        ],
        "answer": 3,
-       "why": "Rigid rotation gives the particles a common angular velocity."
-      }
-     ],
-     "explain": {
-      "prompt": "Why is the ring moment of inertia $MR^2$?",
-      "key_points": [
-       "Each mass element is at distance $R$ from the axis.",
-       "Use the sum of mass times squared perpendicular distance.",
-       "The sum of the masses is $M$."
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "key": "definition-physical-significance-and-rot",
-   "id": "a638214e-6bb8-4f2a-b6bb-6d2dc6b6bcb3",
-   "name": "Definition, Physical Significance, and Rotational Kinetic Energy",
-   "blocks": [
-    {
-     "id": "inertia-analogy",
-     "type": "para",
-     "level": "core",
-     "text": "For translation $K=\\frac12 mv^2$; for fixed-axis rotation $K=\\frac12 I\\omega^2$. Angular speed corresponds to linear speed, and moment of inertia is the rotational analogue of mass."
-    },
-    {
-     "id": "inertia-properties",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Mass measures resistance to change in linear motion; moment of inertia about a given axis measures resistance to change in rotational motion.",
-      "Moment of inertia is independent of angular speed. It depends on the body’s mass, shape and size, its mass distribution about the axis, and the position and orientation of the axis."
-     ]
-    },
-    {
-     "id": "inertia-physical-check",
-     "type": "check",
-     "level": "more",
-     "questions": [
-      {
-       "id": "inertia-physical-check-q1",
-       "q": "What is the rotational analogue of mass?",
-       "options": [
-        "Torque",
-        "Angular speed",
-        "Moment of inertia",
-        "Angular displacement"
-       ],
-       "answer": 2,
-       "why": "Moment of inertia measures rotational inertia."
+       "why": "Each distance doubles, so each $mr^2$ term becomes four times as large: $I=2(0.5)(1)^2=1$. A uses a linear distance factor; B ignores the redistribution; C also doubles the mass."
       },
       {
-       "id": "inertia-physical-check-q2",
-       "q": "Which change can change a body’s moment of inertia?",
+       "id": "rb-check-q2",
+       "q": "A disc of mass $1\\ \\mathrm{kg}$ and radius $0.5\\ \\mathrm m$ turns about a diameter. Its $I$ is:",
        "options": [
-        "Changing only angular speed",
-        "Changing the rotation axis",
-        "Changing only the time origin",
-        "Changing the name of the body"
+        "$0.25\\ \\mathrm{kg\\,m^2}$",
+        "$0.125\\ \\mathrm{kg\\,m^2}$",
+        "$0.0625\\ \\mathrm{kg\\,m^2}$",
+        "$0.0833\\ \\mathrm{kg\\,m^2}$"
        ],
-       "answer": 1,
-       "why": "Mass distances from the axis depend on the axis."
+       "answer": 2,
+       "why": "$MR^2/4=1(0.5)^2/4=0.0625\\ \\mathrm{kg\\,m^2}$. A uses the ring's central perpendicular axis; B uses the disc's central perpendicular axis; D uses the rod expression with $L=1\\ \\mathrm m$."
       }
      ],
      "explain": {
-      "prompt": "Compare mass and moment of inertia.",
+      "prompt": "Why do a ring and a disc of the same mass and radius have different $I$ about their central perpendicular axes?",
       "key_points": [
-       "Mass measures resistance to changing linear motion.",
-       "Moment of inertia measures resistance to changing rotational motion about an axis.",
-       "Unlike mass, moment of inertia depends on the axis and mass distribution."
+       "The axis is specified.",
+       "Ring mass is all at distance $R$; a disc has mass at a range of smaller distances.",
+       "The sum $mr^2$ weights distant mass more.",
+       "Their values are $MR^2$ and $MR^2/2$."
       ]
-     }
+     },
+     "concepts": [
+      "moments-of-inertia-of-regular-bodies-values"
+     ]
     }
    ]
   },
@@ -289,97 +733,163 @@
    "name": "Radius of Gyration",
    "blocks": [
     {
-     "id": "gyration-definition",
+     "id": "rg-predict",
+     "type": "para",
+     "level": "core",
+     "text": "The story has two $0.5\\ \\mathrm{kg}$ masses, both $0.5\\ \\mathrm m$ from the axis. For calculating $I$, replace them with one point mass of $1\\ \\mathrm{kg}$. **Predict first:** how far from the same axis must that point mass be to give the same $I$?",
+     "concepts": [
+      "radius-of-gyration-definition"
+     ]
+    },
+    {
+     "id": "rg-definition",
      "type": "definition",
      "level": "core",
      "term": "Radius of gyration",
-     "text": "The radius of gyration of a body about an axis is the distance from the axis of a point mass equal to the whole body’s mass and having the same moment of inertia about the axis. It is a geometric property of the body and its axis of rotation.",
-     "quick": "Radius of gyration is the equivalent point-mass distance from the axis."
+     "text": "The radius of gyration of a body about an axis is the distance from the axis of a mass point. This point's mass equals the mass of the whole body. Its moment of inertia equals the body's moment of inertia about that axis.",
+     "latex": "I=Mk^2",
+     "quick": "$k$ is the equivalent whole-mass distance for the same axis and $I$.",
+     "concepts": [
+      "radius-of-gyration-definition"
+     ]
     },
     {
-     "id": "gyration-formula",
+     "id": "rg-formula",
      "type": "formula",
      "level": "core",
      "name": "Radius of gyration",
-     "latex": "I=Mk^2",
+     "latex": "I=Mk^2,\\qquad k=\\sqrt{I/M}\\quad(M>0)",
      "where": [
       [
+       "I",
+       "moment of inertia about the chosen axis"
+      ],
+      [
        "M",
-       "total mass"
+       "total mass of the body"
       ],
       [
        "k",
-       "radius of gyration"
+       "equivalent distance from that axis"
       ]
      ],
-     "quick": "The radius of gyration has dimensions of length."
+     "note": "$k$ is a geometric property of the body and axis. Unit m; dimension $[L]$. $I$ has unit $\\mathrm{kg\\,m^2}$ and dimension $[\\mathrm{ML^2}]$. $k=0$ if all mass lies on the axis. A point mass $M$ at distance $k$ has $I=Mk^2$.",
+     "quick": "$I=Mk^2$, so $k=\\sqrt{I/M}$ for $M>0$.",
+     "concepts": [
+      "radius-of-gyration-definition"
+     ]
     },
     {
-     "id": "gyration-examples",
+     "id": "rg-story-values",
+     "type": "para",
+     "level": "core",
+     "text": "For the story pair, $k=\\sqrt{0.25/1}=0.5\\ \\mathrm m$, and $1(0.5)^2=0.25\\ \\mathrm{kg\\,m^2}$. If the rod length doubles while the two masses stay the same, $I=1\\ \\mathrm{kg\\,m^2}$ and $k=\\sqrt{1/1}=1\\ \\mathrm m$.",
+     "concepts": [
+      "radius-of-gyration-definition"
+     ]
+    },
+    {
+     "id": "rg-cases",
      "type": "list",
      "level": "core",
      "style": "bullet",
      "items": [
-      "For a rod about the perpendicular axis at its midpoint, $k=L/\\sqrt{12}$.",
-      "For a circular disc about a diameter, $k=R/2$.",
-      "The dimensions of moment of inertia are $ML^2$ and its SI unit is $\\mathrm{kg\\,m^2}$."
+      "Uniform thin rod, length $L$, about the perpendicular midpoint axis: $I=ML^2/12=Mk^2$, so $k^2=L^2/12$ and $k=L/\\sqrt{12}$. At $L=1\\ \\mathrm m$, $k=1/\\sqrt{12}\\approx0.2887\\ \\mathrm m$.",
+      "Circular disc, radius $R$, about a diameter: $I=MR^2/4=Mk^2$, so $k=R/2$. At $R=0.5\\ \\mathrm m$, $k=0.25\\ \\mathrm m$."
+     ],
+     "title": "Two standard cases",
+     "concepts": [
+      "radius-of-gyration-definition"
      ]
     },
     {
-     "id": "gyration-flywheel",
+     "id": "rg-flywheel",
      "type": "para",
      "level": "core",
-     "text": "A flywheel is a disc with a large moment of inertia used in machines such as steam and automobile engines. It resists sudden increases or decreases in rotational speed, allowing gradual changes and reducing jerky motion."
+     "text": "A **flywheel** is a disc with a large moment of inertia used in machines that produce rotation, such as steam and automobile engines. It resists a sudden increase or decrease in rotational speed. The speed can still change, but more gradually; this reduces jerks and makes the vehicle ride smoother. The longer story rod has $I=1\\ \\mathrm{kg\\,m^2}$, so about its midpoint axis it resists a change in rotational motion more than the original, with $I=0.25\\ \\mathrm{kg\\,m^2}$.",
+     "concepts": [
+      "radius-of-gyration-flywheel"
+     ]
     },
     {
-     "id": "gyration-check",
+     "id": "rg-distance-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "**$k$ is the body's physical radius or the farthest particle distance.** It is an equivalent distance and may differ from either. For a disc about a diameter, $k=R/2$, not $R$.",
+     "quick": "$k$ is an equivalent distance, not necessarily the body's radius.",
+     "concepts": [
+      "radius-of-gyration-definition"
+     ]
+    },
+    {
+     "id": "rg-flywheel-trap",
+     "type": "trap",
+     "level": "core",
+     "text": "**A flywheel makes speed impossible to change.** It resists sudden changes; the speed can change gradually.",
+     "quick": "A flywheel resists sudden change; it does not prevent all change.",
+     "concepts": [
+      "radius-of-gyration-flywheel"
+     ]
+    },
+    {
+     "id": "rg-tip",
+     "type": "tip",
+     "level": "core",
+     "text": "Use the correct axis to find $I$; divide by total $M$; take the square root; check the answer is a length. For $I=Mk^2$, square $k$ before multiplying."
+    },
+    {
+     "id": "rg-check",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "gyration-check-q1",
-       "q": "What is the SI unit of moment of inertia?",
+       "id": "rg-check-q1",
+       "q": "For the story pair, $M=1\\ \\mathrm{kg}$ and $I=0.25\\ \\mathrm{kg\\,m^2}$. What is $k$?",
        "options": [
-        "$\\mathrm{kg\\,m^2}$",
-        "$\\mathrm{kg\\,m}$",
-        "$\\mathrm{kg/m^2}$",
-        "$\\mathrm{m^2/s}$"
+        "$0.25\\ \\mathrm m$",
+        "$0.5\\ \\mathrm m$",
+        "$1\\ \\mathrm m$",
+        "$0.0625\\ \\mathrm m$"
        ],
-       "answer": 0,
-       "why": "It is mass times length squared."
+       "answer": 1,
+       "why": "$k=\\sqrt{I/M}=\\sqrt{0.25}=0.5\\ \\mathrm m$. A omits the square root; C uses the full rod length; D squares 0.25 instead of taking its root."
       },
       {
-       "id": "gyration-check-q2",
-       "q": "What happens when a flywheel resists sudden changes of speed?",
+       "id": "rg-check-q2",
+       "q": "Two otherwise comparable flywheels are acted on by the same turning influence. Which has more resistance to a sudden change in rotational speed?",
        "options": [
-        "Its mass changes",
-        "Its moment of inertia becomes zero",
-        "It eliminates the engine",
-        "The change in speed becomes gradual"
+        "the one with smaller I",
+        "both equally, regardless of I",
+        "neither can change speed",
+        "the one with larger I"
        ],
        "answer": 3,
-       "why": "A large moment of inertia resists rapid change in rotational motion."
+       "why": "A reverses rotational inertia's role; B ignores how resistance depends on I; C mistakes resistance for impossibility."
       }
      ],
      "explain": {
-      "prompt": "What does radius of gyration represent?",
+      "prompt": "What does radius of gyration mean, and how would you find it?",
       "key_points": [
-       "It is a distance from the specified axis.",
-       "A point mass there has the mass of the whole body.",
-       "That point mass has the same moment of inertia as the body.",
-       "The relation is $I=Mk^2$."
+       "Specify the axis.",
+       "Use a point mass equal to the total body mass.",
+       "Give it the same $I$ as the body: $I=Mk^2$.",
+       "$k=\\sqrt{I/M}$, and $k$ is a length."
       ]
-     }
+     },
+     "concepts": [
+      "radius-of-gyration-definition"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$I=\\sum_i m_i r_i^2$.",
-  "$K=\\frac12 I\\omega^2$ for fixed-axis rotation.",
-  "Moment of inertia depends on mass distribution and the axis.",
-  "$I=Mk^2$ defines the radius of gyration.",
-  "The SI unit of $I$ is $\\mathrm{kg\\,m^2}$.",
-  "A flywheel resists sudden changes in speed."
+  "For fixed-axis rotation, each particle has $v_i=r_i\\omega$; all particles share $\\omega$.",
+  "$I=\\sum_i m_i r_i^2$ uses each particle's perpendicular distance to the specified axis; unit $\\mathrm{kg\\,m^2}$, dimensions $[\\mathrm{ML^2}]$.",
+  "$K=\\tfrac12I\\omega^2$; doubling $\\omega$ at fixed $I$ makes $K$ four times as large, while $I$ is unchanged.",
+  "A ring about its central perpendicular axis has $I=MR^2$; two end masses on a light rod about its midpoint have $I=Ml^2/4$.",
+  "Standard body formulas depend on the axis; Table 6.1 gives eight body-axis pairs.",
+  "Radius of gyration: $I=Mk^2$, $k=\\sqrt{I/M}$; k is an equivalent length for the chosen axis.",
+  "A flywheel has large I, resists sudden speed changes, and lets rotational speed change gradually."
  ]
 }

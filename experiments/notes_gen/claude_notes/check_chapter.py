@@ -64,6 +64,8 @@ for f in files:
         probs.append(f"no sources/{num}.json: run dump_sources.py first (completeness and depth not checked)")
     blocks = n.get("intro", []) + [b for s in n["subtopics"] for b in s["blocks"]]
     placed = {b["fig_id"] for b in blocks if b["type"] == "figure"}
+    # a contrast block draws its own shared scene (spec v3): its fig_id can be linked too
+    placed |= {(b.get("figure") or {}).get("fig_id") for b in blocks if b["type"] == "contrast"} - {None}
     for fg in figs:   # every textbook figure of the section must be on the page
         if fg.get("book_ref") and fg["fig_id"] not in placed:
             probs.append(f"textbook figure not placed: {fg['fig_id']} ({fg['book_ref']})")

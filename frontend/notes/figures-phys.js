@@ -5538,6 +5538,7 @@
             M: { type: 'number', min: 0, desc: 'mass, kg (default 1)' }, R: { type: 'number', min: 0, desc: 'radius, m (default 0.5)' }, L: { type: 'number', min: 0, desc: 'length l or L, m (default 1)' },
             omega: { type: 'number', min: 0, desc: 'angular speed, rad/s, for the kinetic energy (default 2)' },
             values: VALUES,
+            scale: { type: 'boolean', desc: 'dumbbell: draw the rod to scale (60 px per m), so two figures side by side show different lengths' },
             at: { type: 'number', min: 0, desc: 'time when played: the body turns' }
         },
         parts: 'body, axis, masses, dims, table',
@@ -5572,7 +5573,7 @@
             const kind = p.body || 'dumbbell';
             if (kind !== 'dumbbell') return figure(id, 300, 230, part(id, 'body', moiDraw(id, kind, 150, 120, 160, phi)) + tx(150, 222, `I = ${MOI[kind].I}`, { anchor: 'middle', size: 18, weight: 700 }), label, key([['body', MOI[kind].body]]));
             // Fig 6.28: two masses M/2 on a light rod of length l, turning about the vertical through C
-            const c = [280, 120], half = 160, H = 230, x = half * Math.cos(phi - 0.6), z = half * Math.sin(phi - 0.6) * 0.22;
+            const c = [280, 120], half = p.scale ? Math.max(24, Math.min(250, (p.L != null ? p.L : 1) * 60)) : 160, H = 230, x = half * Math.cos(phi - 0.6), z = half * Math.sin(phi - 0.6) * 0.22;
             let body = part(id, 'axis', ln(c[0], 22, c[0], c[1] + 40, 'ink', 1.4, '6 5') + turnArrow(id, c[0], 52, 12, 5, 200, -60, 'ink', 1.6) + arr(id, c[0], 30, c[0], 14, 'ink', 1.4));
             const m1 = [c[0] - x, c[1] - z], m2 = [c[0] + x, c[1] + z];
             body += part(id, 'masses', ln(m1[0], m1[1], m2[0], m2[1], 'ink', 2) + `<circle cx="${num(m1[0], 1)}" cy="${num(m1[1], 1)}" r="8" style="fill:var(--ink)"/><circle cx="${num(m2[0], 1)}" cy="${num(m2[1], 1)}" r="8" style="fill:var(--ink)"/>`

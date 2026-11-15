@@ -19,8 +19,8 @@ contradicts it), but it **teaches**: it adds the pictures, reasons, numbers, tra
 1. **Picture first.** Open with an everyday situation or a contrast the student can see (a door, a spanner, two
    balls). Ask the student to **predict** before a figure plays or a case is shown.
 2. **Then the exam definition**, in the book's wording (`definition` block).
-3. **The formula with every symbol** (`formula` block with `where`), its unit and dimensions, and **when it is zero
-   or largest**.
+3. **The formula with every symbol** (`formula` block with `where`), its unit and dimensions, and when it is zero
+   or largest **only where exams ask it** (torque: yes; moment of inertia: no).
 4. **The why.** Every formula and rule gets its reason in plain words ("only the part of the force across r turns").
    A derivation is a `derivation` block with a reason on every line.
 5. **Numbers inside the explanation.** Right after a formula, put the topic's story numbers in: what doubles, what
@@ -64,6 +64,12 @@ Tones: `blue`, `green`, `red`, `amber`. Scene tools available for ch6 include `d
 - **Hard words**: every technical word the book does not define is explained in plain words the first time, or
   avoided. Never "inertial frame", "to first order", "central force" without a plain explanation.
 - Exam definitions keep the book's wording; everything else is your own plain wording.
+- **No pedantic caveats.** Never write what no student would ask: "no maximum without a bound on distance", "for
+  nonnegative masses", "this does not claim that…", "these are two separately prepared rotations". A caveat belongs
+  in the note only if it prevents a real exam mistake.
+- **Say each thing once.** One table per set of values (never a figure of a table and the same table again); no
+  paragraph that only lists names already in a table.
+- **The opening picture shows the thing itself** (the rod spinning, the door turning), not a chart of numbers about it.
 - Never mention "the textbook" or "the book" except in a worked example title ("(Example 6.5)").
 
 ## Order
