@@ -20,88 +20,272 @@
  },
  "author": {
   "kind": "llm",
-  "model": "gpt-6.1-terra",
+  "model": "claude-opus-5-5",
   "mode": "written in session",
-  "spec": "v2 (professional)"
+  "spec": "v3 (teacher), gold standard"
  },
  "concepts": {
-  "relation-between-torque-and-angular-mome-main": {
-   "label": "Relation between torque and angular momentum",
-   "block": "relation-intro",
-   "tip": "Use the stated definition and its conditions."
+  "torque-idea": {
+   "label": "Turning needs where and how",
+   "block": "tq-p2",
+   "tip": "Same force, different turning: it depends on where the force acts and in which direction."
   },
-  "relation-between-torque-and-angular-mome-application": {
-   "label": "Application",
-   "block": "torque-def",
-   "tip": "Apply the relation about the same origin."
+  "torque-def": {
+   "label": "Torque = r × F",
+   "block": "tq-d1",
+   "tip": "Torque about O is $\\mathbf r\\times\\mathbf F$, with $\\mathbf r$ from O to the point of the force."
   },
-  "conservation-of-angular-momentum-main": {
-   "label": "Conservation of angular momentum",
-   "block": "conservation-def",
-   "tip": "Use the stated definition and its conditions."
+  "torque-size": {
+   "label": "τ = rF sin θ = r⊥F",
+   "block": "tq-f1",
+   "tip": "Only the part of the force across $\\mathbf r$ turns; $r_\\perp$ is the distance from O to the line of the force."
   },
-  "conservation-of-angular-momentum-application": {
-   "label": "Application",
-   "block": "conservation-components",
-   "tip": "Apply the relation about the same origin."
+  "torque-zero": {
+   "label": "When torque is zero",
+   "block": "tq-t1",
+   "tip": "r = 0, F = 0, or the force's line passes through O."
   },
-  "6-7-1-moment-of-force-torque-main": {
-   "label": "6.7.1 Moment of force (Torque)",
-   "block": "torque-size",
-   "tip": "Use the stated definition and its conditions."
+  "torque-direction": {
+   "label": "Direction of torque",
+   "block": "tq-p6",
+   "tip": "Right-handed screw rule; anticlockwise = out of the page, clockwise = into it."
   },
-  "6-7-1-moment-of-force-torque-application": {
-   "label": "Application",
-   "block": "torque-cases",
-   "tip": "Apply the relation about the same origin."
+  "am-def": {
+   "label": "Angular momentum l = r × p",
+   "block": "am-d1",
+   "tip": "The moment of momentum, about a chosen origin."
   },
-  "6-7-2-angular-momentum-of-a-particle-and-main": {
-   "label": "6.7.2 Angular momentum of a particle and system of particles",
-   "block": "system-l",
-   "tip": "Use the stated definition and its conditions."
+  "am-size": {
+   "label": "l = rp sin θ = r⊥p",
+   "block": "am-f1",
+   "tip": "Zero when the particle moves along a line through O; $l=mvr$ for circular motion about the centre."
   },
-  "6-7-2-angular-momentum-of-a-particle-and-application": {
-   "label": "Application",
-   "block": "system-torque",
-   "tip": "Apply the relation about the same origin."
+  "am-line": {
+   "label": "Straight-line motion has l",
+   "block": "am-p3",
+   "tip": "About a point off the line, l = m v × (perpendicular distance), constant."
   },
-  "angular-momentum-of-a-particle-main": {
-   "label": "Angular momentum of a particle",
-   "block": "particle-size",
-   "tip": "Use the stated definition and its conditions."
+  "dl-dt": {
+   "label": "τ = dl/dt",
+   "block": "rl-der",
+   "tip": "Torque is the rate of change of angular momentum, about the same origin."
   },
-  "angular-momentum-of-a-particle-application": {
-   "label": "Application",
-   "block": "straight-line",
-   "tip": "Apply the relation about the same origin."
+  "sys-L": {
+   "label": "Total L = Σ rᵢ × pᵢ",
+   "block": "sy-f1",
+   "tip": "Add the particles' angular momenta about one origin."
+  },
+  "sys-int": {
+   "label": "Internal torques cancel",
+   "block": "sy-p3",
+   "tip": "Equal, opposite forces along the joining line have zero total torque."
+  },
+  "sys-law": {
+   "label": "dL/dt = τ_ext",
+   "block": "sy-f2",
+   "tip": "Only external torques change the total angular momentum, for any system."
+  },
+  "cons": {
+   "label": "Conservation of L",
+   "block": "cn-d1",
+   "tip": "Zero external torque keeps the total angular momentum constant."
+  },
+  "cons-components": {
+   "label": "Each component conserved",
+   "block": "cn-p2",
+   "tip": "L constant means Lx, Ly, Lz each constant; a zero torque component keeps that L component."
   }
  },
- "intro": [],
+ "intro": [
+  {
+   "id": "in-p1",
+   "type": "para",
+   "level": "core",
+   "text": "Up to now a force did one job: it changed how fast a body **moves along**. But a door, a wheel or a spanner does not move along; it **turns**. This topic builds the two quantities that describe turning, and both are made the same way, as a **vector product** with the position vector $\\mathbf r$:"
+  },
+  {
+   "id": "in-t1",
+   "type": "table",
+   "level": "core",
+   "columns": [
+    "Moving along (linear)",
+    "Turning (rotational)",
+    "Made as"
+   ],
+   "rows": [
+    [
+     "Force $\\mathbf F$",
+     "Torque $\\boldsymbol\\tau$",
+     "$\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$"
+    ],
+    [
+     "Linear momentum $\\mathbf p$",
+     "Angular momentum $\\boldsymbol{l}$",
+     "$\\boldsymbol{l}=\\mathbf r\\times\\mathbf p$"
+    ],
+    [
+     "$\\mathbf F=\\dfrac{d\\mathbf p}{dt}$",
+     "$\\boldsymbol\\tau=\\dfrac{d\\boldsymbol{l}}{dt}$",
+     "the same law, for turning"
+    ]
+   ],
+   "title": "The map of this topic",
+   "quick": "Torque $=\\mathbf r\\times\\mathbf F$, angular momentum $=\\mathbf r\\times\\mathbf p$, and $\\boldsymbol\\tau=d\\boldsymbol{l}/dt$ (like $\\mathbf F=d\\mathbf p/dt$)."
+  },
+  {
+   "id": "in-p2",
+   "type": "para",
+   "level": "core",
+   "text": "Keep this table in mind: every rule of linear motion you already know has a turning twin. This is especially important for systems of particles and **rigid bodies**, the subject of the rest of the chapter."
+  }
+ ],
  "subtopics": [
   {
-   "key": "relation-between-torque-and-angular-mome",
-   "id": "d2687620-2427-4df5-bfe1-ef9c9aac81cc",
-   "name": "Relation between torque and angular momentum",
+   "key": "6-7-1-moment-of-force-torque",
+   "id": "4e4bc517-2fe0-4f97-a567-2cd3875e8491",
+   "name": "6.7.1 Moment of force (Torque)",
    "blocks": [
     {
-     "id": "relation-intro",
+     "id": "tq-p1",
      "type": "para",
      "level": "core",
-     "text": "A rigid body fixed at a point or along a line rotates without translation. Force changes translational motion; its rotational analogue, torque, depends on where and how the force is applied. A door turns most effectively when pushed at its outer edge with a force at right {{phy11-06-fig-6-18.angle|angles}} to the plane of the door; a force at its hinge line produces no rotation."
+     "text": "**Start with a door.** It is a rigid body that can only turn about the vertical line through its hinges. Try three pushes of the **same** size: at the outer edge at right {{phy11-06-fig-6-18.angle|angles}} to the door, at the middle, and at the edge but pointing towards the hinge. Play the figure."
     },
     {
-     "id": "torque-def",
+     "id": "blk-phy11-06-extra-door-torque",
+     "type": "figure",
+     "level": "core",
+     "fig_id": "phy11-06-extra-door-torque",
+     "tool": "panels",
+     "params": {
+      "columns": 1,
+      "sequence": true,
+      "panels": [
+       {
+        "tool": "rod_forces",
+        "params": {
+         "length": 1,
+         "body": "bar",
+         "ends": [
+          "hinge",
+          ""
+         ],
+         "pivot": "A",
+         "supports": [
+          {
+           "at": "A",
+           "kind": "pivot"
+          }
+         ],
+         "forces": [
+          {
+           "label": "F",
+           "at": "B",
+           "mag": 10,
+           "dir": "normal",
+           "arc": true
+          }
+         ],
+         "move": true,
+         "net": true
+        },
+        "caption": "at the edge"
+       },
+       {
+        "tool": "rod_forces",
+        "params": {
+         "length": 1,
+         "body": "bar",
+         "ends": [
+          "hinge",
+          ""
+         ],
+         "pivot": "A",
+         "supports": [
+          {
+           "at": "A",
+           "kind": "pivot"
+          }
+         ],
+         "forces": [
+          {
+           "label": "F",
+           "at": 0.5,
+           "mag": 10,
+           "dir": "normal",
+           "arc": true
+          }
+         ],
+         "move": true,
+         "net": true
+        },
+        "caption": "at the middle"
+       },
+       {
+        "tool": "rod_forces",
+        "params": {
+         "length": 1,
+         "body": "bar",
+         "ends": [
+          "hinge",
+          ""
+         ],
+         "pivot": "A",
+         "supports": [
+          {
+           "at": "A",
+           "kind": "pivot"
+          }
+         ],
+         "forces": [
+          {
+           "label": "F",
+           "at": "B",
+           "mag": 10,
+           "dir": "left"
+          }
+         ],
+         "move": true,
+         "net": true
+        },
+        "caption": "towards the hinge"
+       }
+      ]
+     },
+     "caption": "A door seen from above, hinged at its left end. Play: the same push turns it fastest at the edge, half as well at the middle, and not at all when it points towards the hinge.",
+     "concepts": [
+      "torque-idea"
+     ]
+    },
+    {
+     "id": "tq-p2",
+     "type": "para",
+     "level": "core",
+     "text": "{{phy11-06-extra-door-torque-a.force-f|The push at the edge}} swings the door round fastest; {{phy11-06-extra-door-torque-b.force-f|the same push at the middle}} turns it only half as well; {{phy11-06-extra-door-torque-c.force-f|the push towards the hinge}} does not turn it at all. The same force gave three different results. So for turning, **the force alone is not enough**: what also matters is **where** it acts (how far from the hinge) and **how** it acts (its direction). A force applied on the hinge line itself cannot turn the door at all. This is why a door handle is fixed at the edge far from the hinges, and why a long spanner loosens a tight nut that a short one cannot.",
+     "concepts": [
+      "torque-idea"
+     ]
+    },
+    {
+     "id": "tq-d1",
      "type": "definition",
      "level": "core",
-     "term": "Moment of force",
-     "text": "The moment of force, also called torque or couple, on a particle about an origin is the vector product $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$, where $\\mathbf r$ is the position vector from the origin to the particle.",
-     "quick": "Torque about an origin is $\\mathbf r\\times\\mathbf F$."
+     "term": "Moment of force (torque)",
+     "text": "The rotational analogue of force. If a force $\\mathbf F$ acts on a particle at a point P whose position vector from the origin O is $\\mathbf r$, the moment of the force about O is the vector product $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$. It is also called **torque** or **couple**.",
+     "latex": "\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F",
+     "quick": "Torque about O: $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$ ($\\mathbf r$ from O to where $\\mathbf F$ acts).",
+     "concepts": [
+      "torque-def"
+     ]
     },
     {
-     "id": "torque-figure",
+     "id": "tq-p3",
      "type": "para",
      "level": "core",
-     "text": "The {{phy11-06-fig-6-18.a|position vector $\\mathbf r$}} and {{phy11-06-fig-6-18.b|force $\\mathbf F$}} enclose {{phy11-06-fig-6-18.angle|angle $\\theta$}}. The {{phy11-06-fig-6-18.c|torque $\\boldsymbol\\tau$}} is perpendicular to their plane, in the direction given by the right-handed screw rule; the {{phy11-06-fig-6-18.perpendicular|perpendicular distance}} is measured from the origin to the line of action of the force, and the {{phy11-06-fig-6-18.axes|axes}} locate the vectors."
+     "text": "{{phy11-06-fig-6-18.a|The position vector $\\mathbf r$}} runs from O to the point P where {{phy11-06-fig-6-18.b|the force $\\mathbf F$}} acts, and the two make {{phy11-06-fig-6-18.angle|an angle $\\theta$}}. {{phy11-06-fig-6-18.c|The torque $\\boldsymbol\\tau$}} comes out **{{phy11-06-fig-6-18.perpendicular|perpendicular}} to the plane** that holds $\\mathbf r$ and $\\mathbf F$ (the plane of the {{phy11-06-fig-6-18.axes|$x$- and $y$-axes}}). Its direction is given by the **right-handed screw rule**: turn a screw from $\\mathbf r$ towards $\\mathbf F$; the way it moves is the way $\\boldsymbol\\tau$ points.",
+     "concepts": [
+      "torque-def"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-18",
@@ -112,274 +296,238 @@
      "params": {
       "mode": "torque"
      },
-     "caption": "Press Play to build the torque and its perpendicular moment arm."
-    },
-    {
-     "id": "angular-def",
-     "type": "para",
-     "level": "core",
-     "text": "The angular momentum of a particle about the origin is $\\mathbf l=\\mathbf r\\times\\mathbf p$, the moment of linear momentum. Differentiating gives $\\dfrac{d\\mathbf l}{dt}=\\mathbf v\\times m\\mathbf v+\\mathbf r\\times\\dfrac{d\\mathbf p}{dt}=\\boldsymbol\\tau$, because the first cross product is zero and $\\dfrac{d\\mathbf p}{dt}=\\mathbf F$."
-    },
-    {
-     "id": "relation-list",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "The torque is the rate of change of angular momentum about the same origin.",
-      "This parallels $\\mathbf F=\\dfrac{d\\mathbf p}{dt}$ for linear motion."
+     "caption": "Fig. 6.18: the torque of a force. Press Play to build it: $\\mathbf r$, then $\\mathbf F$, the angle $\\theta$, the dashed perpendicular from O to the line of $\\mathbf F$, and finally $\\boldsymbol\\tau$ standing up out of their plane.",
+     "concepts": [
+      "torque-def",
+      "torque-size"
      ]
     },
     {
-     "id": "relation-check",
-     "type": "check",
-     "level": "more",
-     "questions": [
-      {
-       "id": "relation-check-q1",
-       "q": "What is the rate of change of angular momentum?",
-       "options": [
-        "Torque",
-        "Position",
-        "Velocity",
-        "Mass"
-       ],
-       "answer": 0,
-       "why": "Torque is the time derivative of angular momentum."
-      },
-      {
-       "id": "relation-check-q2",
-       "q": "Why is $\\mathbf v\\times m\\mathbf v$ zero?",
-       "options": [
-        "The speed must be constant",
-        "The vectors are perpendicular",
-        "The mass is zero",
-        "The vectors are parallel"
-       ],
-       "answer": 3,
-       "why": "Parallel vectors have zero cross product."
-      }
-     ],
-     "explain": {
-      "prompt": "Explain the torque relation.",
-      "key_points": [
-       "Differentiate the cross product.",
-       "The velocity and momentum are parallel.",
-       "The remaining term is position crossed with force."
+     "id": "tq-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Size of the torque",
+     "latex": "\\tau=rF\\sin\\theta=r_\\perp F=rF_\\perp",
+     "where": [
+      [
+       "r",
+       "distance OP, from the origin to the point where the force acts"
+      ],
+      [
+       "F",
+       "size of the force"
+      ],
+      [
+       "\\theta",
+       "angle between $\\mathbf r$ and $\\mathbf F$ (tail to tail)"
+      ],
+      [
+       "r_\\perp=r\\sin\\theta",
+       "perpendicular distance from O to the line of action of the force (the moment arm)"
+      ],
+      [
+       "F_\\perp=F\\sin\\theta",
+       "part of the force at right angles to $\\mathbf r$"
       ]
-     }
-    }
-   ]
-  },
-  {
-   "key": "conservation-of-angular-momentum",
-   "id": "a7959865-ed22-484f-805f-0e7183ed615a",
-   "name": "Conservation of angular momentum",
-   "blocks": [
-    {
-     "id": "conservation-def",
-     "type": "definition",
-     "level": "core",
-     "term": "Conservation of angular momentum",
-     "text": "If the total external torque on a system of particles is zero, its total angular momentum remains constant.",
-     "quick": "Zero external torque conserves total angular momentum."
-    },
-    {
-     "id": "conservation-components",
-     "type": "para",
-     "level": "core",
-     "text": "The vector equation $\\mathbf L=\\text{constant}$ means that $L_x=K_1$, $L_y=K_2$ and $L_z=K_3$ are separately constant. This is the rotational analogue of conservation of total linear momentum."
-    },
-    {
-     "id": "rim-experiment",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Extend both ends of a bicycle rim axle and suspend it vertically by strings at both ends. Releasing one string when the rim is stationary lets it tilt.",
-      "Spin the rim rapidly with both strings held, then release one. The rim keeps rotating in a vertical plane while its rotation axis and angular momentum precess about the remaining string.",
-      "The torque changes the angular momentum direction; its precession axis is perpendicular to both angular momentum and torque."
-     ]
-    },
-    {
-     "id": "conservation-check",
-     "type": "check",
-     "level": "more",
-     "questions": [
-      {
-       "id": "conservation-check-q1",
-       "q": "When is total angular momentum conserved?",
-       "options": [
-        "Only when the body is at rest",
-        "Whenever external force is zero",
-        "When total external torque is zero",
-        "Only when internal forces vanish"
-       ],
-       "answer": 2,
-       "why": "The net external torque controls the change."
-      },
-      {
-       "id": "conservation-check-q2",
-       "q": "If $\\mathbf L$ is constant, which components are constant?",
-       "options": [
-        "Only its vertical component",
-        "All three",
-        "Only its horizontal components",
-        "None"
-       ],
-       "answer": 1,
-       "why": "Each component of a constant vector is constant."
-      }
      ],
-     "explain": {
-      "prompt": "Explain the rotating rim observation.",
-      "key_points": [
-       "Spin the rim before releasing one string.",
-       "The axis precesses around the remaining string.",
-       "The torque changes the angular momentum direction."
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "key": "6-7-1-moment-of-force-torque",
-   "id": "4e4bc517-2fe0-4f97-a567-2cd3875e8491",
-   "name": "6.7.1 Moment of force (Torque)",
-   "blocks": [
-    {
-     "id": "torque-size",
-     "type": "para",
-     "level": "core",
-     "text": "Torque has magnitude $\\tau=rF\\sin\\theta=r_\\perp F=rF_\\perp$, where $r_\\perp=r\\sin\\theta$ is the perpendicular distance from the origin to the force line and $F_\\perp=F\\sin\\theta$ is the component perpendicular to $\\mathbf r$. Its dimensions are $\\mathrm{M L^2 T^{-2}}$ and its SI unit is newton metre. Work has the same dimensions but is a scalar, whereas torque is a vector."
-    },
-    {
-     "id": "torque-cases",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "Torque vanishes if $r=0$, $F=0$, or the line of action passes through the origin ($\\theta=0^\\circ$ or $180^\\circ$).",
-      "Reversing $\\mathbf F$ reverses torque; reversing both $\\mathbf r$ and $\\mathbf F$ leaves it unchanged."
+     "note": "SI unit newton metre (N m); dimensions $[\\mathrm{ML^2T^{-2}}]$.",
+     "quick": "$\\tau=rF\\sin\\theta=r_\\perp F=rF_\\perp$",
+     "concepts": [
+      "torque-size"
      ]
     },
     {
-     "id": "example-65",
+     "id": "tq-p4",
+     "type": "para",
+     "level": "core",
+     "text": "**Why $\\sin\\theta$?** Split the force into two parts. The part **along** $\\mathbf r$ only pushes or pulls on O (on the hinge); it cannot turn anything. Only the part **across** $\\mathbf r$, $F_\\perp=F\\sin\\theta$, turns the body, so $\\tau=rF_\\perp$. Or keep the whole force and use its {{phy11-06-fig-6-18.perpendicular|perpendicular distance}} from O: $\\tau=r_\\perp F$. Both give the same number; use whichever is easier in the question.",
+     "concepts": [
+      "torque-size"
+     ]
+    },
+    {
+     "id": "tq-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "The door push",
+      "In the formula",
+      "Torque"
+     ],
+     "rows": [
+      [
+       "At the hinge",
+       "$r=0$",
+       "zero"
+      ],
+      [
+       "No push at all",
+       "$F=0$",
+       "zero"
+      ],
+      [
+       "At the edge, towards the hinge",
+       "$\\theta=180^\\circ$, line of action through O",
+       "zero"
+      ],
+      [
+       "At the middle, at right angles",
+       "$r=\\tfrac{1}{2}$ width, $\\theta=90^\\circ$",
+       "half of the best"
+      ],
+      [
+       "At the edge, at right angles",
+       "$r$ largest, $\\sin\\theta=1$",
+       "largest"
+      ]
+     ],
+     "title": "When is the torque zero?",
+     "quick": "$\\tau=0$ when $r=0$, $F=0$, or the line of the force passes through O ($\\theta=0^\\circ$ or $180^\\circ$).",
+     "concepts": [
+      "torque-zero"
+     ]
+    },
+    {
+     "id": "tq-p5",
+     "type": "para",
+     "level": "core",
+     "text": "So a force can be large and still give **no torque**: it only has to point along a line that passes through the origin. Two more rules come straight from the vector product: if $\\mathbf F$ is reversed, $\\boldsymbol\\tau$ is reversed; if both $\\mathbf r$ and $\\mathbf F$ are reversed, $\\boldsymbol\\tau$ stays the same.",
+     "concepts": [
+      "torque-zero",
+      "torque-direction"
+     ]
+    },
+    {
+     "id": "tq-p6",
+     "type": "para",
+     "level": "core",
+     "text": "**Direction in a flat (2D) problem.** When $\\mathbf r$ and $\\mathbf F$ lie in the page, $\\boldsymbol\\tau$ is {{phy11-06-fig-6-18.perpendicular|perpendicular}} to the page. A force that turns the body **anticlockwise** gives a torque **out of** the page; **clockwise** gives a torque **into** the page. That is all the right-hand rule says in such problems.",
+     "concepts": [
+      "torque-direction"
+     ]
+    },
+    {
+     "id": "tq-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "**$r_\\perp$ is not the distance to the point where the force acts.** It is the {{phy11-06-fig-6-18.perpendicular|perpendicular}} distance from O to the **line** of the force. A 10 N force acts at P, 2 m from O, at $30^\\circ$ to OP: $\\tau=2\\times10\\times\\sin30^\\circ=10\\ \\mathrm{N\\,m}$, not $20\\ \\mathrm{N\\,m}$.",
+     "quick": "$r_\\perp$ = perpendicular distance from O to the line of the force, not OP.",
+     "concepts": [
+      "torque-size"
+     ]
+    },
+    {
+     "id": "tq-tr2",
+     "type": "trap",
+     "level": "core",
+     "text": "**Torque is always about a point.** The same force has different torques about different points (zero about any point on its own line). Never write a torque without saying **about which point**, and keep the same point throughout one problem.",
+     "quick": "A torque has no meaning without its origin; change O and τ changes.",
+     "concepts": [
+      "torque-def"
+     ]
+    },
+    {
+     "id": "tq-tr3",
+     "type": "trap",
+     "level": "more",
+     "text": "**Order matters:** $\\mathbf F\\times\\mathbf r=-\\,\\mathbf r\\times\\mathbf F$. Writing the force first flips the sign of every component of your answer.",
+     "quick": "$\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$, never $\\mathbf F\\times\\mathbf r$.",
+     "concepts": [
+      "torque-direction"
+     ]
+    },
+    {
+     "id": "tq-tr4",
+     "type": "trap",
+     "level": "more",
+     "text": "Torque and work have the **same dimensions** $[\\mathrm{ML^2T^{-2}}]$, but they are different quantities: torque is a **vector**, work a **scalar**. Write torque in N m, never in joules.",
+     "quick": "Torque: vector, N m. Work: scalar, J. Same dimensions.",
+     "concepts": [
+      "torque-size"
+     ]
+    },
+    {
+     "id": "tq-ex1",
      "type": "example",
      "level": "core",
-     "problem": "Find the torque of $\\mathbf F=7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$ at $\\mathbf r=\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$.",
+     "problem": "A spanner 0.25 m long is pushed at its end with a force of 40 N. Find the torque about the nut when the push is (a) at right angles to the spanner, (b) at $30^\\circ$ to the spanner.",
      "steps": [
-      "The determinant for $\\mathbf r\\times\\mathbf F$ gives $(5-3)\\hat{\\mathbf i}-(-5-7)\\hat{\\mathbf j}+(3-(-7))\\hat{\\mathbf k}$.",
-      "Thus $\\boldsymbol\\tau=2\\hat{\\mathbf i}+12\\hat{\\mathbf j}+10\\hat{\\mathbf k}$."
+      "Origin: the centre of the nut. $r=0.25\\ \\mathrm m$ (nut to the point of push), $F=40\\ \\mathrm N$.",
+      "(a) $\\theta=90^\\circ$: $\\tau=rF\\sin90^\\circ=0.25\\times40\\times1=10\\ \\mathrm{N\\,m}$.",
+      "(b) $\\theta=30^\\circ$: $\\tau=0.25\\times40\\times\\sin30^\\circ=0.25\\times40\\times0.5=5\\ \\mathrm{N\\,m}$.",
+      "Same force, half the torque: a slanting push wastes the part of the force that lies along the spanner."
+     ],
+     "concepts": [
+      "torque-size"
      ]
     },
     {
-     "id": "torque-check",
+     "id": "tq-ex2",
+     "type": "example",
+     "level": "core",
+     "problem": "(Example 6.5) Find the torque of a force $7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$ about the origin. The force acts on a particle whose position vector is $\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$.",
+     "steps": [
+      "Write the two vectors: $\\mathbf r=\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$ and $\\mathbf F=7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$.",
+      "Use the determinant rule for $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$: row 1 $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$; row 2 the components of $\\mathbf r$ $(1,-1,1)$; row 3 the components of $\\mathbf F$ $(7,3,-5)$. $\\mathbf r$ goes **before** $\\mathbf F$.",
+      "$\\hat{\\mathbf i}$: $(-1)(-5)-(1)(3)=5-3=2$.",
+      "$\\hat{\\mathbf j}$ (remember the minus sign): $-[(1)(-5)-(1)(7)]=-(-5-7)=12$.",
+      "$\\hat{\\mathbf k}$: $(1)(3)-(-1)(7)=3+7=10$.",
+      "So $\\boldsymbol\\tau=2\\hat{\\mathbf i}+12\\hat{\\mathbf j}+10\\hat{\\mathbf k}$ (in N m when $\\mathbf r$ is in m and $\\mathbf F$ in N).",
+      "Check: $\\boldsymbol\\tau$ must be perpendicular to both. $\\boldsymbol\\tau\\cdot\\mathbf r=2-12+10=0$ and $\\boldsymbol\\tau\\cdot\\mathbf F=14+36-50=0$. Both zero, so the answer is right."
+     ],
+     "concepts": [
+      "torque-def",
+      "torque-direction"
+     ]
+    },
+    {
+     "id": "tq-tip1",
+     "type": "tip",
+     "level": "core",
+     "text": "**How to solve a torque question.** (1) Fix the origin (the point or axis asked about). (2) Two numbers and an {{phy11-06-fig-6-18.angle|angle}} given: $\\tau=rF\\sin\\theta$, or draw the line of the force and use $r_\\perp F$. (3) Vectors in $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$ given: determinant with $\\mathbf r$ in row 2, $\\mathbf F$ in row 3. (4) Check: the line of the force through O means zero; a vector answer must be {{phy11-06-fig-6-18.perpendicular|perpendicular}} to both $\\mathbf r$ and $\\mathbf F$."
+    },
+    {
+     "id": "tq-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "torque-check-q1",
-       "q": "When is a nonzero force unable to produce torque about an origin?",
+       "id": "tq-chk-q1",
+       "q": "A force $\\mathbf F=5\\hat{\\mathbf j}$ N acts at the point $(3\\ \\mathrm m,0,0)$. Its torque about the origin, and about the point $(3\\ \\mathrm m,4\\ \\mathrm m,0)$, are:",
        "options": [
-        "Its line of action passes through the origin",
-        "It is perpendicular to the position vector",
-        "Its moment arm is nonzero",
-        "Its direction is reversed"
+        "$15\\hat{\\mathbf k}$ N m and zero",
+        "$15\\hat{\\mathbf k}$ N m both times",
+        "zero and $15\\hat{\\mathbf k}$ N m",
+        "$-15\\hat{\\mathbf k}$ N m and zero"
        ],
        "answer": 0,
-       "why": "The perpendicular distance is zero."
+       "why": "About O: $\\mathbf r=3\\hat{\\mathbf i}$, $3\\hat{\\mathbf i}\\times5\\hat{\\mathbf j}=15\\hat{\\mathbf k}$. The point $(3,4,0)$ lies on the line of the force (the line $x=3$), so there the torque is zero."
       },
       {
-       "id": "torque-check-q2",
-       "q": "What kind of quantity is torque?",
+       "id": "tq-chk-q2",
+       "q": "You cannot loosen a nut with a spanner. Without pushing harder, which change helps most?",
        "options": [
-        "Mass",
-        "Scalar",
-        "Dimensionless number",
-        "Vector"
+        "push at the end of the handle, at right angles to it",
+        "push nearer the nut",
+        "push along the handle towards the nut",
+        "push at the end, at a small angle to the handle"
        ],
-       "answer": 3,
-       "why": "It is a vector product."
+       "answer": 0,
+       "why": "Torque $=r_\\perp F$: the largest $r$ with $\\sin\\theta=1$ gives the most torque for the same force."
       }
      ],
      "explain": {
-      "prompt": "Explain two equivalent ways to find torque magnitude.",
+      "prompt": "A strong force on a door produces no rotation at all. Give two different reasons this can happen.",
       "key_points": [
-       "Use $r_\\perp F$.",
-       "Or use $rF_\\perp$.",
-       "Both use the perpendicular component."
+       "it acts at the hinge line (r = 0)",
+       "its line of action passes through the hinge ($\\theta=0^\\circ$ or $180^\\circ$)",
+       "only the part of the force across r turns the door"
       ]
-     }
-    }
-   ]
-  },
-  {
-   "key": "6-7-2-angular-momentum-of-a-particle-and",
-   "id": "9f31272f-9d4c-4b59-a06b-d36457ac2a7d",
-   "name": "6.7.2 Angular momentum of a particle and system of particles",
-   "blocks": [
-    {
-     "id": "system-l",
-     "type": "para",
-     "level": "core",
-     "text": "For particles with positions $\\mathbf r_i$ and momenta $\\mathbf p_i=m_i\\mathbf v_i$, total angular momentum about an origin is $\\mathbf L=\\sum_i\\mathbf r_i\\times\\mathbf p_i$. The total torque is $\\sum_i\\mathbf r_i\\times\\mathbf F_i$."
-    },
-    {
-     "id": "system-torque",
-     "type": "para",
-     "level": "core",
-     "text": "The total torque is $\\boldsymbol\\tau=\\boldsymbol\\tau_{\\mathrm{ext}}+\\boldsymbol\\tau_{\\mathrm{int}}$, where each term is the sum of particle torques due to external or internal forces respectively. The total angular momentum obeys $d\\mathbf L/dt=\\sum_i\\boldsymbol\\tau_i=\\boldsymbol\\tau$. If each internal action and reaction are equal, opposite and along the line joining the particles, their torques cancel in pairs. Therefore $\\dfrac{d\\mathbf L}{dt}=\\boldsymbol\\tau_{\\mathrm{ext}}$, with both quantities taken about the same origin."
-    },
-    {
-     "id": "system-applicability",
-     "type": "list",
-     "level": "core",
-     "style": "bullet",
-     "items": [
-      "The result applies to rigid bodies and to systems with internal motion.",
-      "For a single particle there are no internal forces or torques.",
-      "It parallels $\\dfrac{d\\mathbf P}{dt}=\\mathbf F_{\\mathrm{ext}}$."
+     },
+     "concepts": [
+      "torque-size",
+      "torque-zero"
      ]
-    },
-    {
-     "id": "system-check",
-     "type": "check",
-     "level": "more",
-     "questions": [
-      {
-       "id": "system-check-q1",
-       "q": "What must be true for the internal torques to cancel pairwise?",
-       "options": [
-        "The external force must vanish",
-        "The particles must be stationary",
-        "The action and reaction lie along the line joining particles",
-        "The masses must be equal"
-       ],
-       "answer": 2,
-       "why": "Equal opposite central forces have zero net pair torque."
-      },
-      {
-       "id": "system-check-q2",
-       "q": "The rate of change of total angular momentum equals:",
-       "options": [
-        "Total internal torque",
-        "Total external torque",
-        "Total mass",
-        "Total kinetic energy"
-       ],
-       "answer": 1,
-       "why": "Internal pair torques cancel under the stated assumption."
-      }
-     ],
-     "explain": {
-      "prompt": "Explain the system torque relation.",
-      "key_points": [
-       "Sum particle angular momenta.",
-       "Separate internal and external torques.",
-       "Central internal force pairs have cancelling torques."
-      ]
-     }
     }
    ]
   },
@@ -389,16 +537,85 @@
    "name": "Angular momentum of a particle",
    "blocks": [
     {
-     "id": "particle-size",
+     "id": "am-p1",
      "type": "para",
      "level": "core",
-     "text": "For $\\mathbf l=\\mathbf r\\times\\mathbf p$, the magnitude is $l=rp\\sin\\theta=rp_\\perp=r_\\perp p$. It vanishes if $p=0$, $r=0$, or the momentum line passes through the origin."
+     "text": "Torque is the turning twin of force. The turning twin of **momentum** is **angular momentum**: a measure of how much **turning motion** a particle has about a point. It is made exactly like torque, with $\\mathbf p$ in place of $\\mathbf F$, so it is also called the **moment of (linear) momentum**.",
+     "concepts": [
+      "am-def"
+     ]
     },
     {
-     "id": "straight-line",
+     "id": "am-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Angular momentum of a particle",
+     "text": "For a particle of mass $m$ and linear momentum $\\mathbf p=m\\mathbf v$ at position $\\mathbf r$ from the origin O, the angular momentum about O is $\\boldsymbol{l}=\\mathbf r\\times\\mathbf p$.",
+     "latex": "\\boldsymbol{l}=\\mathbf r\\times\\mathbf p",
+     "quick": "$\\boldsymbol{l}=\\mathbf r\\times\\mathbf p$, about a chosen origin O.",
+     "concepts": [
+      "am-def"
+     ]
+    },
+    {
+     "id": "am-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Size of the angular momentum",
+     "latex": "l=rp\\sin\\theta=r_\\perp p=rp_\\perp",
+     "where": [
+      [
+       "\\theta",
+       "angle between $\\mathbf r$ and $\\mathbf p$"
+      ],
+      [
+       "r_\\perp=r\\sin\\theta",
+       "perpendicular distance from O to the line along which $\\mathbf p$ points"
+      ],
+      [
+       "p_\\perp=p\\sin\\theta",
+       "part of the momentum at right angles to $\\mathbf r$"
+      ]
+     ],
+     "note": "Direction: perpendicular to the plane of $\\mathbf r$ and $\\mathbf p$, by the right-handed screw rule. Unit $\\mathrm{kg\\,m^2\\,s^{-1}}$.",
+     "quick": "$l=rp\\sin\\theta=r_\\perp p=rp_\\perp$",
+     "concepts": [
+      "am-size"
+     ]
+    },
+    {
+     "id": "am-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "the particle is at rest: $p=0$;",
+      "it is at the origin: $r=0$;",
+      "it moves along a line through the origin: $\\theta=0^\\circ$ or $180^\\circ$."
+     ],
+     "title": "Read it like torque: $l=0$ when",
+     "quick": "$l=0$ if $p=0$, $r=0$, or the particle moves along a line through O.",
+     "concepts": [
+      "am-size"
+     ]
+    },
+    {
+     "id": "am-p2",
      "type": "para",
      "level": "core",
-     "text": "A particle moves with constant {{phy11-06-fig-6-19.v|velocity $\\mathbf v$}} along a straight {{phy11-06-fig-6-19.line|line}}. Relative to {{phy11-06-fig-6-19.O|origin $O$}}, its {{phy11-06-fig-6-19.r|position vector $\\mathbf r$}} and {{phy11-06-fig-6-19.angle|angle $\\theta$}} change, but the {{phy11-06-fig-6-19.perpendicular|perpendicular distance $OM=r\\sin\\theta$}} stays fixed."
+     "text": "A particle heading straight at O, or straight away from it, is not going **round** O at all, so it has no angular momentum about O. The most common exam case is the opposite one: a particle going round a circle of radius $r$ with speed $v$, about the centre. There $\\mathbf r\\perp\\mathbf v$, so $l=mvr$.",
+     "concepts": [
+      "am-size"
+     ]
+    },
+    {
+     "id": "am-p3",
+     "type": "para",
+     "level": "core",
+     "text": "**Surprise: a particle moving in a straight line can have angular momentum.** Let it move with constant {{phy11-06-fig-6-19.v|velocity $\\mathbf v$}} along {{phy11-06-fig-6-19.line|a straight line}}, and watch it from a point {{phy11-06-fig-6-19.O|O}} that is **not** on that line. Play the figure: {{phy11-06-fig-6-19.r|the position vector $\\mathbf r$}} and {{phy11-06-fig-6-19.angle|the angle $\\theta$}} keep changing, but {{phy11-06-fig-6-19.perpendicular|the perpendicular distance OM $=r\\sin\\theta$}} from O to the line never changes.",
+     "concepts": [
+      "am-line"
+     ]
     },
     {
      "id": "blk-phy11-06-fig-6-19",
@@ -412,75 +629,501 @@
       "m": 1,
       "hints": false
      },
-     "caption": "Press Play to move the particle and compare the changing position vector with the fixed perpendicular distance."
+     "caption": "Fig. 6.19: Play to move the particle along its line. Watch $\\mathbf r$ and $\\theta$ change while OM stays fixed.",
+     "concepts": [
+      "am-line"
+     ]
     },
     {
-     "id": "example-66",
+     "id": "am-ex1",
      "type": "example",
      "level": "core",
-     "problem": "Show that the angular momentum of a particle moving with constant velocity is constant about any point.",
+     "problem": "(Example 6.6) Show that the angular momentum about any point of a single particle moving with constant velocity remains constant throughout the motion.",
      "steps": [
-      "The magnitude $l=mv(OM)$ is constant because speed and perpendicular distance are constant.",
-      "The direction, perpendicular to the plane of $\\mathbf r$ and $\\mathbf v$, is fixed. The angular momentum is therefore constant; the net force and torque vanish."
+      "Take the particle at P, with velocity $\\mathbf v$, and any point O. Then $\\boldsymbol{l}=\\mathbf r\\times m\\mathbf v$ and $l=mvr\\sin\\theta$.",
+      "$m$ and $v$ are constant. $r\\sin\\theta$ is OM, the perpendicular distance from O to the line of motion, and the line does not change. So $l=mv\\cdot\\mathrm{OM}$ is constant in size.",
+      "$\\boldsymbol{l}$ is perpendicular to the plane of $\\mathbf r$ and $\\mathbf v$ (into the page in Fig. 6.19), and that plane does not change. So the direction is constant too.",
+      "Same size and same direction: $\\boldsymbol{l}$ is conserved. The book asks: is there any external torque? No. The velocity is constant, so the force is zero and $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F=0$. No torque, no change in $\\boldsymbol{l}$; the next part shows why that is a law."
+     ],
+     "concepts": [
+      "am-line"
      ]
     },
     {
-     "id": "particle-points",
-     "type": "list",
+     "id": "am-tr1",
+     "type": "trap",
      "level": "core",
-     "style": "bullet",
-     "items": [
-      "$\\mathbf l$ is {{phy11-06-fig-6-19.perpendicular|perpendicular}} to the plane of $\\mathbf r$ and $\\mathbf p$.",
-      "The magnitude and direction both remain constant in the straight-line example."
+     "text": "Do not say \\\"it moves in a straight line, so its angular momentum is zero\\\". It is zero only about points **on** the line. About a point a distance $d$ from the line, $l=mvd$.",
+     "quick": "Straight-line motion: $l=mvd$ about a point at distance $d$ from the line; zero only on the line.",
+     "concepts": [
+      "am-line"
      ]
     },
     {
-     "id": "particle-check",
+     "id": "am-chk",
      "type": "check",
      "level": "more",
      "questions": [
       {
-       "id": "particle-check-q1",
-       "q": "What remains fixed for uniform straight-line motion about an arbitrary point?",
+       "id": "am-chk-q1",
+       "q": "A 2 kg ball moves at 3 m/s along the line $y=4$ m (parallel to the $x$-axis). The size of its angular momentum about the origin:",
        "options": [
-        "The perpendicular distance to the path",
-        "The position vector",
-        "The angle to the path",
-        "The distance to the particle"
-       ],
-       "answer": 0,
-       "why": "The straight path has a fixed distance from the point."
-      },
-      {
-       "id": "particle-check-q2",
-       "q": "When is particle angular momentum zero?",
-       "options": [
-        "Whenever speed is constant",
-        "Whenever the particle moves",
-        "Whenever the force is zero",
-        "When momentum is directed through the origin"
+        "is $6\\ \\mathrm{kg\\,m^2\\,s^{-1}}$",
+        "is zero, since it moves in a straight line",
+        "grows as the ball moves away",
+        "is $24\\ \\mathrm{kg\\,m^2\\,s^{-1}}$ at every instant"
        ],
        "answer": 3,
-       "why": "The position and momentum vectors are parallel."
+       "why": "$l=r_\\perp p=4\\times(2\\times3)=24$, and $r_\\perp$, the distance from O to the line, never changes."
+      },
+      {
+       "id": "am-chk-q2",
+       "q": "About which point is the angular momentum of a particle moving with constant velocity zero?",
+       "options": [
+        "only the point where it started",
+        "no point",
+        "any point on its line of motion",
+        "every point"
+       ],
+       "answer": 2,
+       "why": "On its line, $\\mathbf r$ is parallel to $\\mathbf p$, so $\\mathbf r\\times\\mathbf p=0$."
       }
      ],
      "explain": {
-      "prompt": "Explain conservation for uniform straight-line motion.",
+      "prompt": "A particle moves at constant velocity along a straight line. Why is its angular momentum about a point off the line constant?",
       "key_points": [
-       "The perpendicular distance to the path is fixed.",
-       "Momentum magnitude is fixed.",
-       "The perpendicular direction is fixed."
+       "l = m v × (perpendicular distance OM)",
+       "m, v and OM do not change",
+       "the direction, perpendicular to the plane, does not change"
       ]
-     }
+     },
+     "concepts": [
+      "am-size",
+      "am-line"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "relation-between-torque-and-angular-mome",
+   "id": "d2687620-2427-4df5-bfe1-ef9c9aac81cc",
+   "name": "Relation between torque and angular momentum",
+   "blocks": [
+    {
+     "id": "rl-p1",
+     "type": "para",
+     "level": "core",
+     "text": "In linear motion a force changes momentum: $\\mathbf F=d\\mathbf p/dt$. We now expect the twin rule: a **torque changes angular momentum**. Differentiate $\\boldsymbol{l}=\\mathbf r\\times\\mathbf p$ and it falls out in three lines.",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
+     "id": "rl-der",
+     "type": "derivation",
+     "level": "core",
+     "title": "Why $d\\boldsymbol{l}/dt=\\boldsymbol\\tau$",
+     "given": "$\\boldsymbol{l}=\\mathbf r\\times\\mathbf p$, $\\mathbf v=d\\mathbf r/dt$, $\\mathbf p=m\\mathbf v$, $\\mathbf F=d\\mathbf p/dt$",
+     "steps": [
+      {
+       "latex": "\\frac{d\\boldsymbol{l}}{dt}=\\frac{d}{dt}(\\mathbf r\\times\\mathbf p)=\\frac{d\\mathbf r}{dt}\\times\\mathbf p+\\mathbf r\\times\\frac{d\\mathbf p}{dt}",
+       "why": "product rule (keep the order: r before p)"
+      },
+      {
+       "latex": "\\frac{d\\mathbf r}{dt}\\times\\mathbf p=\\mathbf v\\times m\\mathbf v=0",
+       "why": "two parallel vectors: their vector product is zero"
+      },
+      {
+       "latex": "\\mathbf r\\times\\frac{d\\mathbf p}{dt}=\\mathbf r\\times\\mathbf F=\\boldsymbol\\tau",
+       "why": "Newton's second law, then the definition of torque"
+      }
+     ],
+     "result": "\\frac{d\\boldsymbol{l}}{dt}=\\boldsymbol\\tau",
+     "quick": "$\\dfrac{d\\boldsymbol{l}}{dt}=\\boldsymbol\\tau$: torque = rate of change of angular momentum.",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
+     "id": "rl-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Torque and angular momentum",
+     "latex": "\\boldsymbol\\tau=\\frac{d\\boldsymbol{l}}{dt}",
+     "note": "Both taken about the same origin O.",
+     "quick": "$\\boldsymbol\\tau=\\dfrac{d\\boldsymbol{l}}{dt}$ (twin of $\\mathbf F=\\dfrac{d\\mathbf p}{dt}$)",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
+     "id": "rl-p2",
+     "type": "para",
+     "level": "core",
+     "text": "**What it means.** The time rate of change of the angular momentum of a particle equals the torque on it. A torque is what speeds up, slows down or re-points turning motion, just as a force does for motion in a line. And the reverse: if the angular momentum of a particle changes, some torque must be acting.",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
+     "id": "rl-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "Torque zero $\\Rightarrow$ $\\boldsymbol{l}$ constant, in size and direction.",
+      "$\\boldsymbol{l}$ changing $\\Rightarrow$ a torque is acting.",
+      "$\\Delta\\boldsymbol{l}=\\boldsymbol\\tau\\,\\Delta t$ for a steady torque (twin of $\\Delta\\mathbf p=\\mathbf F\\,\\Delta t$)."
+     ],
+     "title": "What $d\\boldsymbol{l}/dt=\\boldsymbol\\tau$ tells you",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
+     "id": "rl-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "$\\boldsymbol\\tau$ and $\\boldsymbol{l}$ in this law must be about the **same** point. Torque about one point does not change angular momentum about another.",
+     "quick": "$d\\boldsymbol{l}/dt=\\boldsymbol\\tau$ only with both about the same origin.",
+     "concepts": [
+      "dl-dt"
+     ]
+    },
+    {
+     "id": "rl-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "rl-chk-q1",
+       "q": "In deriving $d\\boldsymbol{l}/dt=\\boldsymbol\\tau$, the term $\\dfrac{d\\mathbf r}{dt}\\times\\mathbf p$ drops out because:",
+       "options": [
+        "$\\mathbf v$ is perpendicular to $\\mathbf p$",
+        "$\\mathbf v$ and $\\mathbf p$ point the same way",
+        "the particle is at the origin",
+        "the speed is constant"
+       ],
+       "answer": 1,
+       "why": "$\\mathbf v\\times m\\mathbf v$: a vector crossed with a parallel vector is zero."
+      },
+      {
+       "id": "rl-chk-q2",
+       "q": "The angular momentum of a particle about O changes from $4\\hat{\\mathbf k}$ to $10\\hat{\\mathbf k}$ $\\mathrm{kg\\,m^2\\,s^{-1}}$ in 2 s, at a steady rate. The torque on it about O is:",
+       "options": [
+        "$3\\hat{\\mathbf k}$ N m",
+        "$6\\hat{\\mathbf k}$ N m",
+        "$7\\hat{\\mathbf k}$ N m",
+        "$12\\hat{\\mathbf k}$ N m"
+       ],
+       "answer": 0,
+       "why": "$\\boldsymbol\\tau=\\Delta\\boldsymbol{l}/\\Delta t=6\\hat{\\mathbf k}/2=3\\hat{\\mathbf k}$ N m."
+      }
+     ],
+     "explain": {
+      "prompt": "State the rotational twin of $\\mathbf F=d\\mathbf p/dt$ and say in words what it tells you.",
+      "key_points": [
+       "τ = dl/dt",
+       "torque is the rate of change of angular momentum",
+       "both about the same origin"
+      ]
+     },
+     "concepts": [
+      "dl-dt"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6-7-2-angular-momentum-of-a-particle-and",
+   "id": "9f31272f-9d4c-4b59-a06b-d36457ac2a7d",
+   "name": "6.7.2 Angular momentum of a particle and system of particles",
+   "blocks": [
+    {
+     "id": "sy-p1",
+     "type": "para",
+     "level": "core",
+     "text": "A rigid body is many particles. Its **total** angular momentum about a point is simply the vector sum of the angular momenta of all its particles, each about the **same** point.",
+     "concepts": [
+      "sys-L"
+     ]
+    },
+    {
+     "id": "sy-f1",
+     "type": "formula",
+     "level": "core",
+     "name": "Total angular momentum",
+     "latex": "\\mathbf L=\\sum_{i=1}^{n}\\boldsymbol{l}_i=\\sum_i\\mathbf r_i\\times\\mathbf p_i",
+     "where": [
+      [
+       "\\mathbf r_i",
+       "position vector of the $i^{\\text{th}}$ particle from the chosen origin"
+      ],
+      [
+       "\\mathbf p_i=m_i\\mathbf v_i",
+       "linear momentum of the $i^{\\text{th}}$ particle"
+      ]
+     ],
+     "quick": "$\\mathbf L=\\sum_i\\mathbf r_i\\times\\mathbf p_i$",
+     "concepts": [
+      "sys-L"
+     ]
+    },
+    {
+     "id": "sy-p2",
+     "type": "para",
+     "level": "core",
+     "text": "Each particle obeys $d\\boldsymbol{l}_i/dt=\\boldsymbol\\tau_i$, so adding them all, $d\\mathbf L/dt=\\sum_i\\boldsymbol\\tau_i$. The force on each particle has two kinds of part: **external** forces (from outside the system) and **internal** forces (from the other particles). So the total torque splits as $\\boldsymbol\\tau=\\boldsymbol\\tau_{\\mathrm{ext}}+\\boldsymbol\\tau_{\\mathrm{int}}$, with $\\boldsymbol\\tau_{\\mathrm{ext}}=\\sum_i\\mathbf r_i\\times\\mathbf F_i^{\\mathrm{ext}}$ and $\\boldsymbol\\tau_{\\mathrm{int}}=\\sum_i\\mathbf r_i\\times\\mathbf F_i^{\\mathrm{int}}$.",
+     "concepts": [
+      "sys-L",
+      "sys-int"
+     ]
+    },
+    {
+     "id": "sy-p3",
+     "type": "para",
+     "level": "core",
+     "text": "**Why the internal torques cancel.** Take two particles pulling on each other with $\\mathbf F$ and $-\\mathbf F$ (Newton's third law), and assume, as the book does, that the forces act **along the line joining them**. Their torques add to $\\mathbf r_1\\times\\mathbf F+\\mathbf r_2\\times(-\\mathbf F)=(\\mathbf r_1-\\mathbf r_2)\\times\\mathbf F$. But $\\mathbf r_1-\\mathbf r_2$ points along the line joining the particles, which is the line of $\\mathbf F$: parallel vectors, so the product is zero. Every pair cancels, so $\\boldsymbol\\tau_{\\mathrm{int}}=0$. A body cannot set itself turning by its own internal pulls, just as it cannot push itself along.",
+     "concepts": [
+      "sys-int"
+     ]
+    },
+    {
+     "id": "sy-l1",
+     "type": "list",
+     "level": "core",
+     "style": "number",
+     "items": [
+      "Add the particles' angular momenta about one point: $\\mathbf L=\\sum_i\\mathbf r_i\\times\\mathbf p_i$.",
+      "Add their laws: $d\\mathbf L/dt=\\sum_i\\boldsymbol\\tau_i=\\boldsymbol\\tau_{\\mathrm{ext}}+\\boldsymbol\\tau_{\\mathrm{int}}$.",
+      "Internal forces cancel in pairs: $\\boldsymbol\\tau_{\\mathrm{int}}=0$.",
+      "So $d\\mathbf L/dt=\\boldsymbol\\tau_{\\mathrm{ext}}$."
+     ],
+     "title": "The law for a system in four steps",
+     "concepts": [
+      "sys-law"
+     ]
+    },
+    {
+     "id": "sy-f2",
+     "type": "formula",
+     "level": "core",
+     "name": "Torque law for a system",
+     "latex": "\\frac{d\\mathbf L}{dt}=\\boldsymbol\\tau_{\\mathrm{ext}}",
+     "note": "The time rate of change of the total angular momentum of a system about a point equals the sum of the **external** torques about the same point. It holds for any system: a rigid body, or particles with all kinds of internal motion. For one particle there are no internal forces and it reduces to $d\\boldsymbol{l}/dt=\\boldsymbol\\tau$.",
+     "quick": "$\\dfrac{d\\mathbf L}{dt}=\\boldsymbol\\tau_{\\mathrm{ext}}$ (twin of $\\dfrac{d\\mathbf P}{dt}=\\mathbf F_{\\mathrm{ext}}$)",
+     "concepts": [
+      "sys-law"
+     ]
+    },
+    {
+     "id": "sy-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "Only **external** torques change $\\mathbf L$. In a question about a system, do not add the torques of the forces the parts exert on each other; they cancel in pairs.",
+     "quick": "$d\\mathbf L/dt$ needs only $\\boldsymbol\\tau_{\\rm ext}$; internal torques cancel.",
+     "concepts": [
+      "sys-int"
+     ]
+    },
+    {
+     "id": "sy-p4",
+     "type": "para",
+     "level": "more",
+     "text": "**Try this: the bicycle rim.** Extend the axle of a bicycle rim on both sides and tie a string to each end, A and B. Hold both strings in one hand with the rim vertical; let go of B and the rim simply tilts. Now spin the rim fast first, then let go of B. The rim keeps rotating in a vertical plane, and its plane of rotation **turns around string A**: the axis of rotation, and with it the angular momentum, **precesses** about A. Holding the spinning rim by string A produces a torque, and that torque does not tip the rim over; it keeps turning the **direction** of $\\mathbf L$, about an axis perpendicular to both $\\mathbf L$ and the torque. (The book leaves you to work out how the torque arises and its direction: try it with the right-hand rule.)",
+     "concepts": [
+      "sys-law"
+     ]
+    },
+    {
+     "id": "sy-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "sy-chk-q1",
+       "q": "Two particles of a system attract each other with equal and opposite forces along the line joining them. Their total torque about any point is:",
+       "options": [
+        "zero only if they are at rest",
+        "twice the torque of one force",
+        "zero only about their centre of mass",
+        "zero"
+       ],
+       "answer": 3,
+       "why": "$(\\mathbf r_1-\\mathbf r_2)\\times\\mathbf F=0$ because $\\mathbf r_1-\\mathbf r_2$ is parallel to $\\mathbf F$; this holds about every point."
+      },
+      {
+       "id": "sy-chk-q2",
+       "q": "The total angular momentum of a system changes only because of:",
+       "options": [
+        "internal forces",
+        "internal torques",
+        "external torques",
+        "the motion of its parts relative to each other"
+       ],
+       "answer": 2,
+       "why": "$d\\mathbf L/dt=\\boldsymbol\\tau_{\\mathrm{ext}}$."
+      }
+     ],
+     "explain": {
+      "prompt": "Why can the internal forces of a body not change its total angular momentum?",
+      "key_points": [
+       "internal forces come in equal and opposite pairs",
+       "each pair acts along the line joining the particles",
+       "so each pair has zero total torque",
+       "only external torques change L"
+      ]
+     },
+     "concepts": [
+      "sys-int",
+      "sys-law"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "conservation-of-angular-momentum",
+   "id": "a7959865-ed22-484f-805f-0e7183ed615a",
+   "name": "Conservation of angular momentum",
+   "blocks": [
+    {
+     "id": "cn-p1",
+     "type": "para",
+     "level": "core",
+     "text": "If no external force acts, linear momentum stays the same. The twin: if no **external torque** acts, angular momentum stays the same. Put $\\boldsymbol\\tau_{\\mathrm{ext}}=0$ in $d\\mathbf L/dt=\\boldsymbol\\tau_{\\mathrm{ext}}$:",
+     "concepts": [
+      "cons"
+     ]
+    },
+    {
+     "id": "cn-d1",
+     "type": "definition",
+     "level": "core",
+     "term": "Conservation of angular momentum",
+     "text": "If the total external torque on a system of particles is zero, the total angular momentum of the system is conserved, i.e. remains constant: $d\\mathbf L/dt=0$, so $\\mathbf L=$ constant.",
+     "latex": "\\boldsymbol\\tau_{\\mathrm{ext}}=0\\ \\Rightarrow\\ \\mathbf L=\\text{constant}",
+     "quick": "$\\boldsymbol\\tau_{\\rm ext}=0\\Rightarrow\\mathbf L$ constant (twin of momentum conservation).",
+     "concepts": [
+      "cons"
+     ]
+    },
+    {
+     "id": "cn-p2",
+     "type": "para",
+     "level": "core",
+     "text": "$\\mathbf L$ constant is three statements at once: $L_x=K_1$, $L_y=K_2$, $L_z=K_3$, where $K_1,K_2,K_3$ are constants. Each component is conserved. In fact each component has its own law, $dL_z/dt=\\tau_z$, so if the external torque has **no** $z$-component, $L_z$ stays constant even while $L_x$ and $L_y$ change.",
+     "concepts": [
+      "cons-components"
+     ]
+    },
+    {
+     "id": "cn-p3",
+     "type": "para",
+     "level": "core",
+     "text": "You have already met one case: the particle in a straight line (Example 6.6) had no torque on it, and its $\\boldsymbol{l}$ stayed constant. Later in this chapter the same law explains why a spinning skater or a diver turns faster by pulling the arms in.",
+     "concepts": [
+      "cons"
+     ]
+    },
+    {
+     "id": "cn-t1",
+     "type": "table",
+     "level": "core",
+     "columns": [
+      "Situation",
+      "External torque about O",
+      "Is $\\mathbf L$ about O conserved?"
+     ],
+     "rows": [
+      [
+       "No external force at all",
+       "zero",
+       "yes"
+      ],
+      [
+       "Force always along a line through O",
+       "zero",
+       "yes"
+      ],
+      [
+       "Two equal, opposite forces on different lines (a couple)",
+       "not zero",
+       "no, even though the net force is zero"
+      ],
+      [
+       "Torque with only an $x$-component",
+       "only $\\tau_x$",
+       "$L_y$ and $L_z$ yes; $L_x$ no"
+      ]
+     ],
+     "title": "Is $\\mathbf L$ conserved?",
+     "concepts": [
+      "cons",
+      "cons-components"
+     ]
+    },
+    {
+     "id": "cn-tr1",
+     "type": "trap",
+     "level": "core",
+     "text": "The condition is **zero external torque**, not zero external force. A force whose line passes through the origin has zero torque about it, so $\\mathbf L$ about that point is still conserved. And two equal and opposite forces on different lines (a couple) add to zero force but do give a torque, so $\\mathbf L$ changes.",
+     "quick": "Conservation needs $\\boldsymbol\\tau_{\\rm ext}=0$; zero force is neither needed nor enough.",
+     "concepts": [
+      "cons"
+     ]
+    },
+    {
+     "id": "cn-chk",
+     "type": "check",
+     "level": "more",
+     "questions": [
+      {
+       "id": "cn-chk-q1",
+       "q": "A particle moves under a force that always points towards a fixed point O. About O, its angular momentum:",
+       "options": [
+        "keeps increasing",
+        "stays constant",
+        "is always zero",
+        "changes direction but not size"
+       ],
+       "answer": 1,
+       "why": "The line of the force passes through O, so $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F=0$ about O, and $\\boldsymbol{l}$ is conserved."
+      },
+      {
+       "id": "cn-chk-q2",
+       "q": "The external torque on a system has only an $x$-component. Which part of $\\mathbf L$ is certainly conserved?",
+       "options": [
+        "$L_y$ and $L_z$",
+        "only $L_x$",
+        "all of $\\mathbf L$",
+        "none of it"
+       ],
+       "answer": 0,
+       "why": "$dL_y/dt=\\tau_y=0$ and $dL_z/dt=\\tau_z=0$; only $L_x$ can change."
+      }
+     ],
+     "explain": {
+      "prompt": "State the law of conservation of angular momentum and compare it with conservation of linear momentum.",
+      "key_points": [
+       "zero external torque",
+       "total L constant: Lx, Ly, Lz each constant",
+       "linear: zero external force keeps P constant"
+      ]
+     },
+     "concepts": [
+      "cons",
+      "cons-components"
+     ]
     }
    ]
   }
  ],
  "recap": [
-  "$\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$.",
-  "$\\mathbf l=\\mathbf r\\times\\mathbf p$.",
-  "$\\dfrac{d\\mathbf L}{dt}=\\boldsymbol\\tau_{\\rm ext}$.",
-  "Zero external torque conserves angular momentum.",
-  "A torque depends on the origin."
- ]
+  "Turning depends on the force, **where** it acts and **how**: $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$, $\\tau=rF\\sin\\theta=r_\\perp F=rF_\\perp$, in N m.",
+  "$\\tau=0$ when $r=0$, $F=0$, or the line of the force passes through the origin. Torque is always **about a point**.",
+  "$\\boldsymbol{l}=\\mathbf r\\times\\mathbf p$, $l=rp\\sin\\theta=r_\\perp p$. A particle moving in a line has $l=mvd$ about a point at distance $d$ from the line.",
+  "$d\\boldsymbol{l}/dt=\\boldsymbol\\tau$ (twin of $\\mathbf F=d\\mathbf p/dt$); for a system, $d\\mathbf L/dt=\\boldsymbol\\tau_{\\rm ext}$, since internal torques cancel in pairs.",
+  "$\\boldsymbol\\tau_{\\rm ext}=0\\Rightarrow\\mathbf L$ constant: $L_x$, $L_y$, $L_z$ each constant."
+ ],
+ "intro_title": "Turning: the twin of moving along"
 }
