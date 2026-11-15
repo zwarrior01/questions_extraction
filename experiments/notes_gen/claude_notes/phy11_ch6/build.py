@@ -121,6 +121,35 @@ def con(block, label, tip):
     return {"label": label, "block": block, "tip": tip}
 
 
+# ---------------------------------------------------------------- spec v3 presentation helpers (see note_spec_v3.md)
+def CORE(b):
+    """Traps and tips the average student must not miss are shown open, not behind a chip."""
+    b["level"] = "core"
+    return b
+
+
+def SEE(b, *items):
+    """Attach the notes' existing explainer tools (explainer-catalog.js) under a block as "See it" chips."""
+    b["see"] = list(items)
+    return b
+
+
+def CONTRAST(i, title, figure, sides, verdict, c=None, caption=None):
+    """Presentation: one shared scene, two cases side by side under it (coloured title + facts), the verdict."""
+    b = {"id": i, "type": "contrast", "level": "core", "title": title, "figure": figure, "sides": sides, "verdict": verdict}
+    if caption:
+        b["caption"] = caption
+    return _opt(b, None, c)
+
+
+def CARDS(i, title, cards, caption=None, c=None):
+    """Presentation: twin formula cards, each with the story's numbers put in and the answer large in its colour."""
+    b = {"id": i, "type": "cards", "level": "core", "title": title, "cards": cards}
+    if caption:
+        b["caption"] = caption
+    return _opt(b, None, c)
+
+
 NOTES = []
 
 

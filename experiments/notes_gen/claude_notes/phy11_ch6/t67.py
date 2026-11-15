@@ -6,7 +6,6 @@ Each idea: everyday picture first, then the exam definition, the formula with ev
 why it is so, the trap, how to solve, and a check that tests understanding (not recall).
 """
 from build import *
-from build import _opt
 
 TOPIC = {"id": "60ed1531-3390-4ce2-a3e3-84834bfe2d7a", "number": "6.7", "name": "Torque and angular momentum"}
 SUB = {
@@ -19,16 +18,8 @@ SUB = {
 }
 
 
-def CORE(b):
-    """Traps and tips the average student must not miss are shown open, not behind a chip."""
-    b["level"] = "core"
-    return b
 
 
-def SEE(b, *items):
-    """Attach the notes' existing explainer tools (explainer-catalog.js) under a block as "See it" chips."""
-    b["see"] = list(items)
-    return b
 
 
 FADED_SPANNER = {"type": "faded", "label": "Your turn: a slanting push", "data": {
@@ -80,20 +71,8 @@ LAB_PRESETS = [{"label": "Edge, at 90°", "values": {"r": 0.8, "theta": 90}}, {"
                {"label": "At the hinge", "values": {"r": 0, "theta": 90}}]
 
 
-def CONTRAST(i, title, figure, sides, verdict, c=None, caption=None):
-    """Presentation: one shared scene, two cases side by side under it (coloured title + facts), the verdict."""
-    b = {"id": i, "type": "contrast", "level": "core", "title": title, "figure": figure, "sides": sides, "verdict": verdict}
-    if caption:
-        b["caption"] = caption
-    return _opt(b, None, c)
 
 
-def CARDS(i, title, cards, caption=None, c=None):
-    """Presentation: twin formula cards, each with the story's numbers put in and the answer large in its colour."""
-    b = {"id": i, "type": "cards", "level": "core", "title": title, "cards": cards}
-    if caption:
-        b["caption"] = caption
-    return _opt(b, None, c)
 
 
 INTRO = [
