@@ -149,7 +149,7 @@
      "id": "tq-p1",
      "type": "para",
      "level": "core",
-     "text": "**Start with a door.** It is a rigid body that can only turn about the vertical line through its hinges. Try three pushes of the **same** size: at the outer edge at right {{phy11-06-fig-6-18.angle|angles}} to the door, at the middle, and at the edge but pointing towards the hinge. Play the figure."
+     "text": "**Start with a door.** It is a rigid body that can only turn about the vertical line through its hinges. Try three pushes of the **same** size: at the outer edge at right {{phy11-06-fig-6-18.angle|angles}} to the door, at the middle, and at the edge but pointing towards the hinge. **Predict before you press Play:** which push turns the door fastest, and which does nothing at all? Then play the figure and check."
     },
     {
      "id": "blk-phy11-06-extra-door-torque",
@@ -346,6 +346,23 @@
      ]
     },
     {
+     "id": "tq-l1",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "$r=0.5\\ \\mathrm m$, $F=20\\ \\mathrm N$, $\\theta=90^\\circ$: $\\tau=0.5\\times20\\times1=10\\ \\mathrm{N\\,m}$ (the most this force can do here).",
+      "Same, $\\theta=30^\\circ$: $\\tau=0.5\\times20\\times0.5=5\\ \\mathrm{N\\,m}$ (half).",
+      "Same, $\\theta=0^\\circ$ (pulling straight out along $\\mathbf r$): $\\tau=0$.",
+      "Double the distance, $r=1\\ \\mathrm m$, $\\theta=90^\\circ$: $\\tau=20\\ \\mathrm{N\\,m}$ (double). Torque grows in step with $r$ and with $F$."
+     ],
+     "title": "Put numbers in: what changes the torque?",
+     "quick": "$\\tau$ doubles with $r$ or $F$; it is largest at $90^\\circ$ and zero at $0^\\circ$.",
+     "concepts": [
+      "torque-size"
+     ]
+    },
+    {
      "id": "tq-t1",
      "type": "table",
      "level": "core",
@@ -452,6 +469,7 @@
      "level": "core",
      "problem": "A spanner 0.25 m long is pushed at its end with a force of 40 N. Find the torque about the nut when the push is (a) at right angles to the spanner, (b) at $30^\\circ$ to the spanner.",
      "steps": [
+      "**Which rule?** Torque about the nut, $\\tau=rF\\sin\\theta$; $\\theta$ is the angle between the spanner (along $\\mathbf r$) and the push.",
       "Origin: the centre of the nut. $r=0.25\\ \\mathrm m$ (nut to the point of push), $F=40\\ \\mathrm N$.",
       "(a) $\\theta=90^\\circ$: $\\tau=rF\\sin90^\\circ=0.25\\times40\\times1=10\\ \\mathrm{N\\,m}$.",
       "(b) $\\theta=30^\\circ$: $\\tau=0.25\\times40\\times\\sin30^\\circ=0.25\\times40\\times0.5=5\\ \\mathrm{N\\,m}$.",
@@ -459,6 +477,63 @@
      ],
      "concepts": [
       "torque-size"
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: a slanting push",
+       "data": {
+        "title": "A 0.4 m spanner, a 50 N push at 60° to the handle",
+        "problem": "A force of 50 N is applied at the end of a spanner 0.4 m long, at $60^\\circ$ to the handle. Find the torque about the nut.",
+        "steps": [
+         {
+          "show": "$r=0.4\\ \\mathrm m$, $F=50\\ \\mathrm N$, $\\theta=60^\\circ$",
+          "say": "Origin at the nut; the angle is between the handle (along r) and the force."
+         },
+         {
+          "show": "$\\tau=rF\\sin\\theta$",
+          "say": "Only the part of the force across the handle turns the nut.",
+          "ask": {
+           "prompt": "Which expression gives the torque?",
+           "choices": [
+            "$rF\\sin\\theta$",
+            "$rF\\cos\\theta$",
+            "$rF$",
+            "$F/r$"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "$\\cos\\theta$ would be the part along the handle, which does not turn the nut.",
+            "That is only right at 90°.",
+            "Torque grows with r; it is not F divided by r."
+           ]
+          }
+         },
+         {
+          "show": "$\\tau=0.4\\times50\\times\\sin60^\\circ=20\\times0.866\\approx17.3\\ \\mathrm{N\\,m}$",
+          "say": "Put the numbers in.",
+          "ask": {
+           "prompt": "The torque is about:",
+           "choices": [
+            "$17.3\\ \\mathrm{N\\,m}$",
+            "$10\\ \\mathrm{N\\,m}$",
+            "$20\\ \\mathrm{N\\,m}$",
+            "$125\\ \\mathrm{N\\,m}$"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "That uses $\\cos60^\\circ=0.5$.",
+            "That forgets $\\sin\\theta$.",
+            "That divides F by r."
+           ]
+          }
+         }
+        ],
+        "result": "$\\tau\\approx17.3\\ \\mathrm{N\\,m}$"
+       }
+      }
      ]
     },
     {
@@ -467,6 +542,7 @@
      "level": "core",
      "problem": "(Example 6.5) Find the torque of a force $7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$ about the origin. The force acts on a particle whose position vector is $\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$.",
      "steps": [
+      "**Which rule?** Both vectors are given in components, so use $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$ by the determinant.",
       "Write the two vectors: $\\mathbf r=\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$ and $\\mathbf F=7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$.",
       "Use the determinant rule for $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$: row 1 $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$; row 2 the components of $\\mathbf r$ $(1,-1,1)$; row 3 the components of $\\mathbf F$ $(7,3,-5)$. $\\mathbf r$ goes **before** $\\mathbf F$.",
       "$\\hat{\\mathbf i}$: $(-1)(-5)-(1)(3)=5-3=2$.",
@@ -478,6 +554,26 @@
      "concepts": [
       "torque-def",
       "torque-direction"
+     ],
+     "see": [
+      {
+       "type": "spot_mistake",
+       "label": "Spot the mistake: the j sign",
+       "data": {
+        "title": "One line is wrong",
+        "problem": "Find $\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F$ for $\\mathbf r=\\hat{\\mathbf i}-\\hat{\\mathbf j}+\\hat{\\mathbf k}$, $\\mathbf F=7\\hat{\\mathbf i}+3\\hat{\\mathbf j}-5\\hat{\\mathbf k}$.",
+        "lines": [
+         "Rows: $(1,-1,1)$ for $\\mathbf r$, then $(7,3,-5)$ for $\\mathbf F$.",
+         "$\\hat{\\mathbf i}$: $(-1)(-5)-(1)(3)=2$",
+         "$\\hat{\\mathbf j}$: $(1)(-5)-(1)(7)=-12$",
+         "$\\hat{\\mathbf k}$: $(1)(3)-(-1)(7)=10$",
+         "$\\boldsymbol\\tau=2\\hat{\\mathbf i}-12\\hat{\\mathbf j}+10\\hat{\\mathbf k}$"
+        ],
+        "wrong": 2,
+        "why": "The $\\hat{\\mathbf j}$ term of a determinant carries a minus sign in front: $-[(1)(-5)-(1)(7)]$.",
+        "fix": "$\\hat{\\mathbf j}$: $-(-5-7)=+12$, so $\\boldsymbol\\tau=2\\hat{\\mathbf i}+12\\hat{\\mathbf j}+10\\hat{\\mathbf k}$. Check: $\\boldsymbol\\tau\\cdot\\mathbf r=0$ only with $+12$."
+       }
+      }
      ]
     },
     {
@@ -485,6 +581,12 @@
      "type": "tip",
      "level": "core",
      "text": "**How to solve a torque question.** (1) Fix the origin (the point or axis asked about). (2) Two numbers and an {{phy11-06-fig-6-18.angle|angle}} given: $\\tau=rF\\sin\\theta$, or draw the line of the force and use $r_\\perp F$. (3) Vectors in $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$ given: determinant with $\\mathbf r$ in row 2, $\\mathbf F$ in row 3. (4) Check: the line of the force through O means zero; a vector answer must be {{phy11-06-fig-6-18.perpendicular|perpendicular}} to both $\\mathbf r$ and $\\mathbf F$."
+    },
+    {
+     "id": "tq-tip2",
+     "type": "tip",
+     "level": "core",
+     "text": "**How it is asked.** (a) $\\boldsymbol\\tau$ of a force given in $\\hat{\\mathbf i},\\hat{\\mathbf j},\\hat{\\mathbf k}$ about the origin or about another point (then use $\\mathbf r-\\mathbf r_0$); (b) a force on a rod or door at an {{phy11-06-fig-6-18.angle|angle}}: find $\\tau$; (c) statements: when is $\\tau=0$, is torque a vector, its unit and dimensions."
     },
     {
      "id": "tq-chk",
@@ -609,6 +711,21 @@
      ]
     },
     {
+     "id": "am-l2",
+     "type": "list",
+     "level": "core",
+     "style": "bullet",
+     "items": [
+      "A 2 kg ball at 3 m/s ($p=6\\ \\mathrm{kg\\,m\\,s^{-1}}$) moving along a line 4 m from O: $l=r_\\perp p=4\\times6=24\\ \\mathrm{kg\\,m^2\\,s^{-1}}$.",
+      "The same ball moving along a line **through** O: $r_\\perp=0$, so $l=0$.",
+      "The same ball going round a circle of radius 0.5 m about O: $l=mvr=2\\times3\\times0.5=3\\ \\mathrm{kg\\,m^2\\,s^{-1}}$."
+     ],
+     "title": "Put numbers in",
+     "concepts": [
+      "am-size"
+     ]
+    },
+    {
      "id": "am-p3",
      "type": "para",
      "level": "core",
@@ -640,6 +757,7 @@
      "level": "core",
      "problem": "(Example 6.6) Show that the angular momentum about any point of a single particle moving with constant velocity remains constant throughout the motion.",
      "steps": [
+      "**Which rule?** $l=r_\\perp p$: angular momentum depends only on the momentum and the perpendicular distance of its line from O.",
       "Take the particle at P, with velocity $\\mathbf v$, and any point O. Then $\\boldsymbol{l}=\\mathbf r\\times m\\mathbf v$ and $l=mvr\\sin\\theta$.",
       "$m$ and $v$ are constant. $r\\sin\\theta$ is OM, the perpendicular distance from O to the line of motion, and the line does not change. So $l=mv\\cdot\\mathrm{OM}$ is constant in size.",
       "$\\boldsymbol{l}$ is perpendicular to the plane of $\\mathbf r$ and $\\mathbf v$ (into the page in Fig. 6.19), and that plane does not change. So the direction is constant too.",
@@ -647,6 +765,59 @@
      ],
      "concepts": [
       "am-line"
+     ],
+     "see": [
+      {
+       "type": "faded",
+       "label": "Your turn: angular momentum of a moving ball",
+       "data": {
+        "title": "A 0.5 kg ball at 4 m/s along the line y = 3 m",
+        "problem": "A 0.5 kg ball moves at 4 m/s parallel to the $x$-axis along the line $y=3\\ \\mathrm m$. Find its angular momentum about the origin, and about the point $(0, 3\\ \\mathrm m)$.",
+        "steps": [
+         {
+          "show": "$p=mv=0.5\\times4=2\\ \\mathrm{kg\\,m\\,s^{-1}}$",
+          "say": "First the momentum."
+         },
+         {
+          "show": "$r_\\perp=3\\ \\mathrm m$",
+          "say": "The perpendicular distance from the origin to the line y = 3 m.",
+          "ask": {
+           "prompt": "Which distance goes into $l=r_\\perp p$?",
+           "choices": [
+            "3 m, from O to the line",
+            "the distance from O to the ball",
+            "zero, it moves in a straight line"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "That distance changes as the ball moves; the perpendicular distance does not.",
+            "Only points on the line give zero."
+           ]
+          }
+         },
+         {
+          "show": "$l=3\\times2=6\\ \\mathrm{kg\\,m^2\\,s^{-1}}$ about O; $0$ about $(0,3)$",
+          "say": "The point (0, 3) lies on the line of motion.",
+          "ask": {
+           "prompt": "About the point (0, 3 m) the angular momentum is:",
+           "choices": [
+            "zero",
+            "$6\\ \\mathrm{kg\\,m^2\\,s^{-1}}$",
+            "$12\\ \\mathrm{kg\\,m^2\\,s^{-1}}$"
+           ],
+           "answer": 0,
+           "why": [
+            "",
+            "That is about the origin, 3 m from the line.",
+            "The distance to the line is not 6 m."
+           ]
+          }
+         }
+        ],
+        "result": "$6\\ \\mathrm{kg\\,m^2\\,s^{-1}}$ about O, zero about $(0,3\\ \\mathrm m)$"
+       }
+      }
      ]
     },
     {
