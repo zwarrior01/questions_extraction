@@ -371,6 +371,20 @@ def text_fields(x, path=()):
         yield path, x
 
 
+_BANK_FIG = re.compile(r"^[a-z]+\d+-\d+-(fig|table)-")
+
+
+def _bank_figure(body: dict, path) -> bool:
+    """True when `path` lies inside the params of a textbook-bank figure block"""
+    x = body
+    for k in path[:list(path).index("params")]:
+        try:
+            x = x[k]
+        except (KeyError, IndexError, TypeError):
+            return False
+    return isinstance(x, dict) and bool(_BANK_FIG.match(str(x.get("fig_id", ""))))
+
+
 def plain_math_fields(note: dict) -> list:
     body = {k: note.get(k) for k in ("concepts", "intro", "subtopics", "recap")}
     # figure-link ids ({{mom-vec.p1|words}}) are not maths
@@ -387,6 +401,10 @@ def plain_math_fields(note: dict) -> list:
         if "see" in p and p[-1] == "unit":   # an explainer's unit ("cm^3") is data the tool typesets itself
             continue
         if "see" in p and any(k in p for k in CHEM_SEE_KEYS):   # formulas and equations a chemistry explainer typesets
+            continue
+        # a textbook-bank figure's params (fig_id like "phy11-06-fig-6-9" / "-table-6-2") are copied unchanged from the
+        # bank (rule 5) and drawn by the figure code: point ids ("P1"), coordinates and labels there are data, not text
+        if "params" in p and _bank_figure(body, p):
             continue
         t = re.sub(r"\{\{[\w-]+\.[\w-]+\|", " ", _MATH_SPAN.sub(" ", s))
         if "params" in p:   # figure labels may use the library's "O_2" subscript shorthand
