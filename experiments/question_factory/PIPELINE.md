@@ -100,3 +100,16 @@ must be 4 capital letters** (a digit makes every row "todo" and the load writes 
 Wordless specs built: 419 (not loaded).
 Open: upload review sheets to Drive; promote the 3 figure tools; wordless storage + app pages (assignment → worked solution,
 practice → wordless) being designed in a separate chat.
+
+## On demand: one question for one student (teacher agent, 2026-11-16)
+
+`tools/student_question.py --chapter-dir <run>/chapters/<slug> --variant A1.2 [--mistakes "a;b"] [--avoid-file seen.json]`
+writes ONE fresh MCQ of a variant for one student. main_server's live teacher calls it when its plan would repeat a
+question the student has already answered: every variant has two questions, so the next-day / weekly / monthly checks
+run out of fresh forms. Same writer prompt (generate.SYSTEM), same checks (check_item: a numerical's plan is solved by
+code), the blind solver must reach the key, and the worked-solution spec must pass the page's checks. It is told the
+variant's existing questions (new situation, numbers and a different answer) and the student's mistakes on the skill
+(wrong options built from them). API model QF_MODEL (gpt-5.6-luna), about 2-3 calls / 6-12k tokens / 20 s a question.
+Variants that need a figure are refused. It writes nothing: the caller inserts the question for that student only
+(questions.generated_for_student_id, no subtopic so no planner gives it to anyone else) and publishes the solution.
+Needs `openai` + `python-dotenv` in the factory .venv (installed 2026-11-16).
