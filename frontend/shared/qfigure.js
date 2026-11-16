@@ -33,7 +33,39 @@
         padding:10px 12px;margin:0}
         .qxf svg{display:block;width:100%;height:auto;max-height:70vh;margin:0 auto}
         .qxf figcaption{font:13px/1.4 system-ui,sans-serif;color:#555b66;text-align:center;margin-top:6px}
-        .qxf .fig-missing{font:14px/1.4 system-ui,sans-serif;color:#C0392B;margin:0}`;
+        .qxf .fig-missing{font:14px/1.4 system-ui,sans-serif;color:#C0392B;margin:0}
+        .qxf .fig-live{font:15px/1.45 system-ui,sans-serif;color:#1f2430;--rule-strong:rgba(66,120,190,.28)}
+        .qxf .fig-live input[type=range]{width:100%;accent-color:#2B59C3}
+        /* the live panel (sliders, play, readout): the notes' rules, copied so a page without notes.css draws it */
+.fig-live { max-width: 640px; }
+.fig-live .fl-panel { margin-top: 6px; padding: 10px 12px 8px; border: 1px solid var(--rule-strong, rgba(66, 120, 190, .28)); border-radius: 10px;
+    background: var(--paper-tint, rgba(66, 120, 190, .04)); font-family: var(--f-clean, Inter, system-ui, sans-serif); font-size: 13.5px; color: var(--ink); }
+.fig-live .fl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--pencil); font-size: 12.5px; margin-bottom: 4px; }
+.fig-live .fl-reset { border: 1px solid var(--rule-strong, rgba(66, 120, 190, .28)); background: transparent; color: var(--ink-soft, var(--ink)); border-radius: 999px;
+    padding: 2px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.fig-live .fl-reset:hover { background: var(--marker-lit, rgba(255, 220, 90, .35)); }
+.fig-live .fl-ctls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 16px; }
+.fig-live .fl-ctl { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 32px; }
+.fig-live .fl-name { font-weight: 600; white-space: nowrap; }
+.fig-live input[type=range] { width: 100%; min-width: 0; accent-color: var(--fig-v); height: 24px; }
+.fig-live output { font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; color: var(--fig-v); font-weight: 600; }
+.fig-live .fl-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2px 18px; margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule-strong, rgba(66, 120, 190, .28)); }
+.fig-live .fl-out:empty { display: none; }
+.fig-live .fl-row { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.fig-live .fl-row dt { color: var(--pencil); }
+.fig-live .fl-row dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.fig-live .fl-good dd { color: var(--green); }
+.fig-live .fl-bad dd { color: var(--red); }
+.fig-live .fl-note dd { color: var(--amber); }
+.fig-live .fl-play { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; margin: 2px 0 8px; }
+.fig-live .fl-go { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+    background: var(--fig-v); color: #fff; font: inherit; font-weight: 600; font-size: 13px; min-width: 92px; justify-content: center; }
+.fig-live .fl-go:hover { filter: brightness(1.08); }
+.fig-live .fl-go:focus-visible { outline: 2px solid var(--fig-v); outline-offset: 2px; }
+.fig-live .fl-tout { min-width: 76px; }
+.fig-live .fl-speed { border: 1px solid var(--rule-strong, rgba(66, 120, 190, .28)); border-radius: 8px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 12.5px; padding: 3px 4px; }
+@media (max-width: 420px) { .fig-live .fl-play { grid-template-columns: auto 1fr auto; } .fig-live .fl-speed { grid-column: 1 / -1; justify-self: end; } }`;
 
     let ready = null;
     function load() {
@@ -53,17 +85,22 @@
         return ready;
     }
 
-    // the figure as HTML (the library must be loaded: await QXQuestionFigure.load() first)
+    // the figure as HTML (the library must be loaded: await QXQuestionFigure.load() first).
+    // opts.live: with its sliders and readout (an exploration shown AFTER the question is settled, never before:
+    // the readout may work out the answer); spec.controls may narrow the sliders.
     function html(spec, opts = {}) {
         if (!spec || !spec.fig) return '';
-        const art = QXFigures.renderSafe(spec.fig, spec.params || {}, { id: opts.id || 'qf' });
+        const art = opts.live
+            ? QXFigures.renderLive(spec.fig, spec.params || {}, { id: opts.id || 'qf', controls: spec.controls })
+            : QXFigures.renderSafe(spec.fig, spec.params || {}, { id: opts.id || 'qf' });
         const cap = spec.caption ? `<figcaption>${esc(spec.caption)}</figcaption>` : '';
         return `<figure class="qxf" data-qfig="${esc(spec.fig)}">${art}${cap}</figure>`;
     }
 
-    async function mount(host, spec, opts) {
+    async function mount(host, spec, opts = {}) {
         await load();
         host.innerHTML = html(spec, opts);
+        if (opts.live) QXFigures.wireLive(host);
         return host.firstElementChild;
     }
 

@@ -9,6 +9,8 @@
       /solution/figure.html?q=<question id>   the question, then its figure (questions.figure_spec), from /api/solutions/figures
       /solution/figure.html?q=LABL_Q001      the same from a built solution in data/ (local preview)
       /solution/figure.html?spec=<url-encoded JSON>  just this figure: {"fig": ..., "params": {...}} (preview; intake.py renders the PNG with it)
+      &live=1                           with the figure's sliders and readout (the app's "See it move", shown only after
+                                        the question is settled)
       &embed=1                          only the figure, nothing around it (for a web view in the app); the page sends
                                         {"type": "qx-figure:ready", "height", "figure": true|false} to the app's
                                         QXNotesHost channel (or postMessage to a parent frame) so the view can fit it;
@@ -17,7 +19,7 @@
     -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-    <script defer src="../shared/qfigure.js?v=1"></script>
+    <script defer src="../shared/qfigure.js?v=2"></script>
     <style>
         :root { color-scheme: light; }
         html, body { background: #fff; color: #1f2430; margin: 0; }
@@ -38,7 +40,7 @@
 <script>
 (async function () {
     const qp = new URLSearchParams(location.search), app = document.getElementById('app');
-    const embed = qp.get('embed') === '1';
+    const embed = qp.get('embed') === '1', live = qp.get('live') === '1';
     if (embed) document.body.classList.add('embed');
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const tex = s => esc(s).replace(/\$([^$]+)\$/g, (m, t) => {
@@ -83,7 +85,11 @@
         parts.push(`<ol class="opts">${q.options.map((o, i) => `<li><b>(${i + 1})</b>${tex(o)}</li>`).join('')}</ol>`);
     app.innerHTML = parts.join('');
     const host = document.getElementById('fig');
-    if (q.figure && q.figure.fig) await QXQuestionFigure.mount(host, q.figure);
+    if (q.figure && q.figure.fig) {
+        await QXQuestionFigure.mount(host, q.figure, { live });
+        // the page height changes as sliders move only if the figure resizes; tell the app again after a change
+        if (live) host.addEventListener('input', () => setTimeout(done, 50));
+    }
     else if (q.image) {
         host.innerHTML = `<img class="pic" src="${esc(q.image)}" alt="Figure for the question">`;
         const img = host.firstElementChild;   // its height is known only once it has loaded
