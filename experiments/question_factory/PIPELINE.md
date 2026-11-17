@@ -80,11 +80,13 @@ Per chapter `export/`: questions.csv (all columns), questions.verified.csv (Gemi
 numericals), review_sheet.csv (owner's Accept column).
 Loading (`tools/load_intake.py`, through `experiments/solution_player/tools/intake.py`): questions (LaTeX `$...$`) +
 figures + published worked solutions in `question_solutions` + pattern links. **Factory questions get no
-questions.explanation** (null); their worked solution is in question_solutions. Wordless specs are **not loaded** yet
-(proposed migration: `experiments/wordless/db/20261111_wordless_solutions.sql`, not applied). DB writes and migrations
+questions.explanation** (null); their worked solution is in question_solutions. Wordless specs load into the same table as `kind='wordless'` rows
+(plan + spec) with questions_extraction `experiments/solution_player/tools/load_wordless.py <chapter dirs> [--apply]`
+(fixed version on branch fix/wordless-loader-matching). It links a spec to its question only when options, key and
+numbers still match the loaded question, and skips specs already published. DB writes and migrations
 need the owner's OK; nothing loads before the owner accepts.
 
-## State on 2026-11-15 (update when it changes)
+## State on 2026-11-17 (update when it changes)
 
 9 chapters × 2 sets = 1,442 questions (sheets in each chapter's export/). Realism set 1 → set 2:
 Solids 3.44/3.33, Fluids 3.42/3.47, Thermal 3.38/3.90, Thermodynamics 3.46/3.96, Structure of Atom 3.53/3.97,
@@ -97,7 +99,12 @@ Held back (7, figure tool not promoted): Solids A1.3-s2 (inclined_plane_axis); P
 (plant_body), F2.1 and F2.1-s2 (alternating_generations). Promote the tool, then rerun load: loaded rows are skipped.
 Load all at once: `tools/load_all.sh` (copy in ~/projects/qf_runs/logs/) (from each run worktree, the main .env sourced). **--prefix
 must be 4 capital letters** (a digit makes every row "todo" and the load writes nothing while still printing "Loaded").
-Wordless specs built: 419 (not loaded).
+Wordless solutions (numericals only): 419 built, **396 loaded** (2026-11-17, owner OK): Solids 31+54, Fluids 27+94,
+Thermal 78, Thermodynamics 44, Structure of Atom 50, Periodicity 7, Living World 5, Biological Classification 4,
+Plant Kingdom 2. Not loaded (23): 19 real mismatches (question rewritten after its spec was built; one with options in a
+different order; π/surd answers the spec shows as long decimals, e.g. Fluids A6.4, A9.1, A11.1, E2.4, F1.4), Solids
+A1.3-s2 (held back), and 3 Thermodynamics specs whose id lacks the chapter slug (A2.2-s2, E2.3-s2, F4.1-s2).
+Theory questions have no wordless solution (by design; owner is deciding what they get).
 Open: upload review sheets to Drive; promote the 3 figure tools; wordless storage + app pages (assignment → worked solution,
 practice → wordless) being designed in a separate chat.
 
