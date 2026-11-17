@@ -29,9 +29,22 @@ SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻−", "0123456789--")
 
 
 def numbers(text):
-    """The numbers in a question or option, from plain text, unicode powers or LaTeX alike."""
-    t = str(text or "").translate(SUP).replace("\\times", " ")
-    return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", t)]
+    """The numeric values in a question or option, whatever the notation: plain text, unicode powers or LaTeX.
+    4.5×10³ = 4500, \tfrac{3}{2} = 3/2 = 1.5, and unit powers (cm⁻¹, m s^{-2}) are not numbers. Rounded to 4
+    significant figures so formatting never matters."""
+    t = str(text or "").replace("−", "-")
+    t = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+", lambda m: "^{" + m.group().translate(SUP) + "}", t)
+    t = re.sub(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"(\1)/(\2)", t)
+    t = re.sub(r"\\(times|cdot)", "×", t)
+    t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)                                           # 1,000 -> 1000
+    num = r"\d+(?:\.\d+)?"
+    t = re.sub(rf"({num})\s*[×x]\s*10\s*\^\s*\{{?\s*(-?\d+)\s*\}}?",
+               lambda m: f" {float(m.group(1)) * 10 ** int(m.group(2)):.6e} ", t)        # a × 10^b
+    t = re.sub(r"(?<![\d.])10\s*\^\s*\{?\s*(-?\d+)\s*\}?", lambda m: f" {10.0 ** int(m.group(1)):.6e} ", t)
+    t = re.sub(r"\^\s*\{?\s*-?\d+\s*\}?", " ", t)                                       # unit powers
+    t = re.sub(rf"\(?({num})\)?\s*/\s*\(?({num})\)?",
+               lambda m: f" {float(m.group(1)) / float(m.group(2)):.6e} " if float(m.group(2)) else m.group(0), t)
+    return [float(f"{float(x):.4g}") for x in re.findall(rf"{num}(?:e[+-]\d+)?", t)]
 
 
 def read_specs(chapter):
@@ -57,7 +70,7 @@ def mismatch(spec, q):
     if not chosen or "abcdefgh".index(chosen[0]) != db_opts.index(key):
         return f"chooses {chosen[0] if chosen else 'nothing'}, the key is {'abcdefgh'[db_opts.index(key)]}"
     a, b = set(numbers(spec["question"])), set(numbers(q.get("question_text")))
-    if len(a & b) < 0.6 * max(1, len(a | b)):
+    if (a or b) and len(a & b) < 0.6 * len(a | b):
         return "question numbers differ"
     return None
 
@@ -77,11 +90,19 @@ def main(argv):
     except Exception as e:
         sys.exit(f"question_solutions has no kind column yet: apply backend/migrations/20261111_wordless_solutions.sql "
                  f"in the Supabase SQL editor first ({e})")
-    worked =sb.table("question_solutions").select("source_key,question_id").eq("status", "published") \
-        .eq("kind", "worked").like("source_key", "csv:%").execute().data
+    def all_rows(query, page=1000):   # PostgREST returns at most 1,000 rows per request
+        rows = []
+        while True:
+            got = query.range(len(rows), len(rows) + page - 1).execute().data
+            rows += got
+            if len(got) < page:
+                return rows
+
+    worked = all_rows(sb.table("question_solutions").select("source_key,question_id").eq("status", "published")
+                      .eq("kind", "worked").like("source_key", "csv:%").order("id"))
     by_factory_id = {r["source_key"].rsplit(":", 1)[1]: r for r in worked if r.get("question_id")}
-    have = {r["source_key"]: r["source_hash"] for r in sb.table("question_solutions").select("source_key,source_hash")
-            .eq("status", "published").eq("kind", "wordless").execute().data}
+    have = {r["source_key"]: r["source_hash"] for r in all_rows(sb.table("question_solutions")
+            .select("source_key,source_hash").eq("status", "published").eq("kind", "wordless").order("id"))}
     engine = "wsp-engine-" + hashlib.md5(open(ENGINE, "rb").read()).hexdigest()[:8]
 
     todo, skipped = [], []
