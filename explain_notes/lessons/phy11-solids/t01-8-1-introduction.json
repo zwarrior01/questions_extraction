@@ -1,0 +1,282 @@
+{
+  "chapter": "phy11-solids",
+  "topic": "t01-8-1-introduction",
+  "lessons": [
+    {
+      "id": "elastic-plastic-and-hooke-law",
+      "title": "Why elastic does not mean 'stress must be proportional to strain'",
+      "doubt": "If a material does not obey Hooke's law exactly, doesn't that mean the deformation is plastic?",
+      "questions": [
+        "QSOB_Q034",
+        "QSOL_Q002"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That is an easy mix-up because Hooke's law is taught right beside elasticity. The key distinction is **elasticity is about recovery after unloading, while Hooke's law is only the special linear relation between stress and strain**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Observation after unloading",
+            "Classification"
+          ],
+          "rows": [
+            [
+              "Returns completely to original size and shape",
+              "Elastic deformation"
+            ],
+            [
+              "Retains a permanent change",
+              "Plastic deformation"
+            ],
+            [
+              "Stress and strain were proportional while loaded",
+              "Hookean behaviour"
+            ],
+            [
+              "Stress and strain were not proportional, but full recovery occurs",
+              "Still elastic, just non-Hookean"
+            ]
+          ],
+          "summary": "Recovery decides elastic versus plastic; proportionality decides whether Hooke's law applies."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Show two strips before loading, while loaded, and after unloading. Strip A returns exactly to its starting shape; strip B keeps a bend. Add a separate small stress–strain sketch showing a curved loading path that still returns to zero strain, labelled elastic but non-Hookean."
+        },
+        {
+          "type": "text",
+          "text": "So a strip that regains its original dimensions is **elastic**, even if the stress–strain graph was curved. A second strip that keeps a bend after the load is removed is **plastic** because a residual deformation remains."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Elastic = original dimensions are recovered after unloading.",
+            "Plastic = permanent deformation remains after unloading.",
+            "Hooke's law requires stress ∝ strain.",
+            "Nonlinear deformation can still be fully elastic.",
+            "A nonzero strain while the load is present does not imply plasticity."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A polymer stretches under load along a curved stress–strain path and then returns exactly to its original length when unloaded. Which description is best?",
+          "options": [
+            "Plastic because the graph was curved",
+            "Elastic but non-Hookean",
+            "Hookean and plastic",
+            "Rigid because no permanent strain remains"
+          ],
+          "answer": 1,
+          "why": "Full recovery makes the deformation elastic; the curved relation means stress was not proportional to strain, so it was non-Hookean."
+        },
+        {
+          "type": "takeaway",
+          "text": "Ask what happens **after the force is removed**. Recovery tells you elastic or plastic; linearity tells you Hookean or non-Hookean."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Can an elastic material have a nonlinear stress–strain curve?",
+          "a": "Yes. Elasticity requires reversibility, not proportionality."
+        },
+        {
+          "q": "Does every deformation under load mean plasticity?",
+          "a": "No. Elastic materials deform while loaded and then recover after unloading."
+        }
+      ],
+      "simpler": "Elasticity and Hooke's law are not the same idea. A deformation is elastic if the body returns to its original dimensions after the force is removed. It is plastic if a permanent change remains. Hooke's law is narrower: it says stress is proportional to strain over a certain range. Therefore a material can have a nonlinear stress–strain relation and still be elastic if it recovers completely. A strip that returns to its starting shape is elastic; a strip that keeps a bend is plastic. Judge elasticity by recovery after unloading, not by whether the graph is a straight line."
+    },
+    {
+      "id": "shape-deformation-versus-volume-compression",
+      "title": "Why permanent shape change tells you nothing by itself about bulk modulus",
+      "doubt": "If putty can permanently change shape, doesn't that mean it has almost no resistance to compression and therefore nearly zero bulk modulus?",
+      "questions": [
+        "QSOB_Q007",
+        "QSOB_Q063"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "It makes sense to connect 'soft' with 'easy to compress,' but those are different deformation modes. The missing idea is **shape change and volume change are independent tests, so plastic shear behaviour does not determine bulk modulus**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Test",
+            "What it probes"
+          ],
+          "rows": [
+            [
+              "Shear / squeezing that changes shape",
+              "Resistance to change of shape; may reveal elastic or plastic behaviour"
+            ],
+            [
+              "Uniform pressure that changes volume",
+              "Bulk response"
+            ],
+            [
+              "Bulk modulus K",
+              "Pressure change divided by fractional volume decrease"
+            ],
+            [
+              "Permanent shape after unloading",
+              "Evidence of plastic deformation in that mode"
+            ]
+          ],
+          "summary": "A material can be easy to reshape yet still resist volume compression strongly."
+        },
+        {
+          "type": "derive",
+          "intro": "Bulk modulus needs pressure and volume data; a retained bend or shear strain is not enough.",
+          "steps": [
+            {
+              "title": "Definition",
+              "text": "Bulk modulus compares applied pressure change with fractional decrease in volume.",
+              "math": "K=-\\frac{\\Delta P}{\\Delta V/V}"
+            },
+            {
+              "title": "What a permanent shear tells us",
+              "text": "It tells us the shape deformation was plastic.",
+              "math": "\\text{plastic shape change}"
+            },
+            {
+              "title": "What it does not tell us",
+              "text": "Without a pressure–volume measurement, K cannot be inferred.",
+              "math": "\\text{shape data}\\not\\Rightarrow K",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Putty can therefore keep a squeezed shape **and** show only a small decrease in volume under pressure. That means **plasticity and finite resistance to volume compression can coexist**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Permanent shape change indicates plasticity in that deformation mode.",
+            "Bulk modulus concerns volume change under pressure.",
+            "Plasticity does not imply K=0.",
+            "A finite bulk modulus does not imply perfectly elastic shape recovery.",
+            "Never infer bulk modulus from a shear-only observation."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A soft material keeps a twisted shape after unloading but its volume changes only slightly under hydrostatic pressure. What follows?",
+          "options": [
+            "Its bulk modulus must be zero",
+            "It can be plastic in shear yet resistant to volume compression",
+            "It must be perfectly elastic",
+            "Its shear and bulk responses must be identical"
+          ],
+          "answer": 1,
+          "why": "Permanent twist shows plastic shape deformation, while small volume change under pressure indicates finite resistance to compression; the two responses can coexist."
+        },
+        {
+          "type": "takeaway",
+          "text": "Separate the questions: **shape response is not volume response**. Bulk modulus needs a pressure–volume test."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Does zero bulk modulus mean a material is plastic?",
+          "a": "No. Bulk modulus concerns resistance to volume compression; plasticity concerns irreversible deformation."
+        },
+        {
+          "q": "Can putty have a finite bulk modulus?",
+          "a": "Yes. It may reshape permanently while still resisting uniform compression of its volume."
+        }
+      ],
+      "simpler": "A material's response to shape change is different from its response to volume compression. If a material keeps a new shape after unloading, that demonstrates plastic deformation in that mode. It does not determine the bulk modulus. Bulk modulus is found from how much the volume changes under an applied pressure, using pressure change divided by fractional volume decrease. Putty can therefore be plastic when squeezed or sheared and still resist volume compression, giving a finite bulk modulus. Never conclude that permanent shape change means zero bulk modulus or that a finite bulk modulus guarantees elastic shape recovery."
+    },
+    {
+      "id": "elastic-fatigue-under-repeated-loading",
+      "title": "Why staying below the elastic limit once does not guarantee a bridge will last",
+      "doubt": "If every traffic load keeps the bridge stress below the elastic limit, why can cracks still appear years later?",
+      "questions": [
+        "QSOB_Q008",
+        "QSOB_Q065"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’ve got the static-test idea right: one sub-limit load should not leave ordinary permanent strain. What changes in service is **repetition—many stress cycles can accumulate fatigue damage even when every individual peak is below the static elastic limit**."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Show a bridge member experiencing repeated up-down traffic stress cycles, each below a horizontal elastic-limit line. Over many cycles, show a tiny crack initiating at a stress concentration and slowly propagating."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Question",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "Is peak stress below static elastic limit?",
+              "Whether one loading event should remain in the elastic range"
+            ],
+            [
+              "How many cycles occur?",
+              "Fatigue exposure"
+            ],
+            [
+              "Are there cracks/notches/stress concentrations?",
+              "Where fatigue can initiate"
+            ],
+            [
+              "Will it survive indefinitely?",
+              "Requires fatigue-life information, not just a static elastic-limit check"
+            ]
+          ],
+          "summary": "Static safety and cyclic durability are different engineering questions."
+        },
+        {
+          "type": "text",
+          "text": "Repeated traffic loads can nucleate microscopic cracks and extend them a little each cycle. The member can therefore fail after many cycles even though no single cycle exceeded the static elastic limit. This is **elastic fatigue** in the wording used by these questions."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "A sub-elastic-limit load need not leave permanent strain in one cycle.",
+            "Repeated cyclic loading can still cause fatigue damage.",
+            "Fatigue can occur below the static elastic limit.",
+            "Crack initiation and propagation depend on loading history.",
+            "Engineering design must consider fatigue life as well as maximum stress."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A machine shaft experiences millions of stress cycles, each safely below the stress that causes permanent deformation in a single test. Tiny cracks nevertheless grow near a notch. What is the best explanation?",
+          "options": [
+            "Thermal expansion only",
+            "Fatigue from repeated cyclic loading",
+            "The elastic limit must equal zero",
+            "Young's modulus depends only on shaft length"
+          ],
+          "answer": 1,
+          "why": "Repeated cycles can initiate and propagate cracks even when each individual cycle remains below the static elastic limit."
+        },
+        {
+          "type": "takeaway",
+          "text": "A static elastic-limit check answers **'safe once?'**; fatigue analysis asks **'safe after millions of cycles?'**"
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Does fatigue require the material to become plastic on the first cycle?",
+          "a": "No. Fatigue damage can accumulate under repeated stresses below the static elastic limit."
+        },
+        {
+          "q": "Why is bridge design not based only on breaking stress?",
+          "a": "Real structures face repeated loads, stress concentrations and long service lives, so cyclic durability matters."
+        }
+      ],
+      "simpler": "A stress below the static elastic limit can be safe for one loading event but still cause damage when repeated many times. Traffic, rotating machinery and aircraft parts experience cyclic stresses. Small cracks can begin at imperfections or stress concentrations and grow a little during many cycles. This process is fatigue. Therefore a bridge member can develop cracks even though every traffic-induced peak stress is below the static elastic limit. Engineers must check fatigue life, not just maximum stress, elastic limit or breaking stress. Repeated loading history is a separate design issue from the result of a single static test."
+    }
+  ]
+}
