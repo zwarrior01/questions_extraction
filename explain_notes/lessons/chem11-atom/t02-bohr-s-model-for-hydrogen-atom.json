@@ -1,0 +1,739 @@
+{
+  "chapter": "chem11-atom",
+  "topic": "t02-bohr-s-model-for-hydrogen-atom",
+  "lessons": [
+    {
+      "id": "orbit-scaling",
+      "title": "How Bohr orbit radius, period and angular momentum scale",
+      "doubt": "I know radius grows as n squared, but when Z changes too I mix up the ratios.",
+      "questions": [
+        "QATM_Q014",
+        "QATM_Q016",
+        "QATM_Q017",
+        "QATM_Q028",
+        "QATM_Q090",
+        "QATM_Q092",
+        "QATM_Q093",
+        "QATM_Q104"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're remembering the key part already. The missing idea is **every Bohr quantity has its own n–Z scaling**. Write the scaling first, then take a ratio."
+        },
+        {
+          "type": "visual",
+          "template": "bohr_orbit_comparison",
+          "params": {
+            "Z": [
+              1,
+              2,
+              3
+            ],
+            "orbit_n": [
+              2,
+              3,
+              4
+            ],
+            "comparison": "radius and period"
+          },
+          "labels": {
+            "nucleus": "Nuclear charge +Ze",
+            "orbits": "Allowed stationary orbits",
+            "electron": "Electron",
+            "radius_arrow": "r proportional to n^2/Z",
+            "period_arrow": "T proportional to n^3/Z^2"
+          },
+          "caption": "For one-electron species, use nuclear atomic number Z, not the net ionic charge."
+        },
+        {
+          "type": "derive",
+          "intro": "For a one-electron atom or ion:",
+          "steps": [
+            {
+              "title": "Angular momentum",
+              "text": "Allowed values are quantised.",
+              "math": "L=n\\hbar=\\frac{nh}{2\\pi}"
+            },
+            {
+              "title": "Radius",
+              "text": "The orbit radius scales as:",
+              "math": "r_n=a_0\\frac{n^2}{Z}"
+            },
+            {
+              "title": "Speed",
+              "text": "Orbital speed scales as:",
+              "math": "v_n\\propto\\frac{Z}{n}"
+            },
+            {
+              "title": "Period",
+              "text": "Since $T=2pi r/v$:",
+              "math": "T_n\\propto\\frac{n^3}{Z^2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Second orbit of H versus fourth orbit of Li²⁺:",
+          "math": [
+            "\\frac{r_{\\rm Li}}{r_{\\rm H}}=\\frac{4^2/3}{2^2}=\\frac43"
+          ],
+          "result": "$r_{Li}=4r_H/3$."
+        },
+        {
+          "type": "apply",
+          "text": "If the third H orbit has radius $r$, the second He⁺ orbit has:",
+          "math": [
+            "\\frac{r_{\\mathrm{He^+},2}}{r_{\\mathrm H,3}}=\\frac{2^2/2}{3^2}=\\frac29"
+          ],
+          "result": "$2r/9$."
+        },
+        {
+          "type": "apply",
+          "text": "For periods:",
+          "math": [
+            "\\frac{T_{\\mathrm{He^+},4}}{T_{\\mathrm H,2}}=\\frac{4^3/2^2}{2^3}=2",
+            "\\frac{T_{\\mathrm H,3}}{T_{\\mathrm{He^+},2}}=\\frac{3^3}{2^3/2^2}=\\frac{27}{2}"
+          ],
+          "result": "Period scales strongly as $n^3$."
+        },
+        {
+          "type": "text",
+          "text": "In hydrogen, $r_n/r_1=n^2$. So $9r_1$ means $n=3$ and $L=3h/(2π)$; $16r_1$ means $n=4$ and $L=2h/π$."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Hydrogen-like means one electron.",
+            "Use nuclear $Z$, not ionic charge.",
+            "$r\\propto n^2/Z$; $T\\propto n^3/Z^2$; $L=n\\hbar$.",
+            "A stationary Bohr orbit has nonzero acceleration but constant total energy and, by postulate, does not radiate."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A hydrogen-like ion has $Z=4$. Compare the radius of its $n=6$ orbit with the $n=3$ orbit of hydrogen.",
+          "options": [
+            "1/2",
+            "1",
+            "2",
+            "4"
+          ],
+          "answer": 1,
+          "why": "Both scale to 9 in common units: $36/4=9$ and $9/1=9$."
+        },
+        {
+          "type": "takeaway",
+          "text": "Write the scaling beside the quantity first: **$r:n^2/Z$, $T:n^3/Z^2$, $L:n$**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can an orbiting electron accelerate without radiating in Bohr's model?",
+          "a": "It is a postulate of the model, not a classical result."
+        },
+        {
+          "q": "Why is $Z=3$ for Li²⁺?",
+          "a": "Lithium has three protons; ionisation changes electrons, not nuclear charge."
+        }
+      ],
+      "simpler": "For Bohr comparisons, do not treat every question as a new formula. Write the scaling law first. In any one-electron species, orbit radius is proportional to n squared divided by Z, while orbital period is proportional to n cubed divided by Z squared. Angular momentum is simply n times h-bar. Then form a ratio and cancel constants. Remember that Z means nuclear atomic number, not the ion's net charge. Bohr also postulates that an electron in an allowed stationary orbit can have centripetal acceleration while its total energy remains constant and it does not radiate."
+    },
+    {
+      "id": "binding-and-ionisation",
+      "title": "Why higher Bohr levels are less tightly bound even though their energy is larger",
+      "doubt": "The energies are negative. If n increases and the value becomes less negative, is the atom gaining or losing energy?",
+      "questions": [
+        "QATM_Q015",
+        "QATM_Q018",
+        "QATM_Q091",
+        "QATM_Q094"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The negative sign is the trap. The missing idea is **zero energy is assigned to a free electron at infinity**. A bound electron has negative energy; moving upward toward zero means the atom gains energy and the electron is less tightly bound."
+        },
+        {
+          "type": "visual",
+          "template": "atomic_energy_levels",
+          "params": {
+            "species_Z": 3,
+            "initial_n": 1,
+            "final_n": 4,
+            "energy_wavelength": "hydrogen-like levels"
+          },
+          "labels": {
+            "energy_axis": "Energy increases upward",
+            "levels": "En=-13.6 Z^2/n^2 eV",
+            "continuum": "E=0: free electron",
+            "absorption_arrow": "Absorb energy upward",
+            "emission_arrow": "Emit energy downward"
+          },
+          "caption": "Ionisation from a level means lifting the electron from negative energy to zero."
+        },
+        {
+          "type": "derive",
+          "intro": "For any hydrogen-like species:",
+          "steps": [
+            {
+              "title": "Level energy",
+              "text": "Allowed total energy:",
+              "math": "E_n=-13.6\\frac{Z^2}{n^2}\\ \\mathrm{eV}"
+            },
+            {
+              "title": "Binding energy",
+              "text": "Energy needed to remove the electron:",
+              "math": "E_{\\rm bind}=|E_n|"
+            },
+            {
+              "title": "Ionisation energy",
+              "text": "Raise the electron from $E_n$ to zero.",
+              "math": "E_{\\rm ion}=13.6\\frac{Z^2}{n^2}\\ \\mathrm{eV}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "C⁵⁺ has $Z=6$. Its second excited state is $n=3$.",
+          "math": [
+            "E_{\\rm ion}=13.6\\frac{6^2}{3^2}=54.4\\ \\mathrm{eV}"
+          ],
+          "result": "54.4 eV."
+        },
+        {
+          "type": "apply",
+          "text": "Li²⁺ in its first excited state has $Z=3$, $n=2$.",
+          "math": [
+            "E_{\\rm ion}=13.6\\frac{3^2}{2^2}=30.6\\ \\mathrm{eV}"
+          ],
+          "result": "30.6 eV."
+        },
+        {
+          "type": "apply",
+          "text": "If He⁺ has $E=-3.40$ eV, $n=4$. If Li²⁺ has $E=-13.6$ eV, $n=3$.",
+          "math": [
+            "n=\\sqrt{\\frac{54.4}{3.40}}=4",
+            "n=\\sqrt{\\frac{122.4}{13.6}}=3"
+          ],
+          "result": "Use the energy magnitude to infer $n$."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Ground state $n=1$; first excited $n=2$; second excited $n=3$.",
+            "More negative energy means more tightly bound.",
+            "Higher $n$ means energy closer to zero and weaker binding.",
+            "Ionisation energy from a state is the magnitude of that state's negative energy."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A hydrogen-like ion with $Z=2$ is in $n=3$. How much energy is required to ionise it from that state?",
+          "options": [
+            "1.51 eV",
+            "6.04 eV",
+            "13.6 eV",
+            "54.4 eV"
+          ],
+          "answer": 1,
+          "why": "$13.6×4/9≈6.04$ eV."
+        },
+        {
+          "type": "takeaway",
+          "text": "On the Bohr energy ladder, **upward means more energy but less binding**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is free-electron energy set to zero?",
+          "a": "It is the chosen reference at infinite separation."
+        },
+        {
+          "q": "Can a bound Bohr state have positive total energy?",
+          "a": "No. Positive total energy corresponds to an unbound electron."
+        }
+      ],
+      "simpler": "Picture zero energy as the top edge of a well. A bound electron sits below that edge, so its total energy is negative. The deeper the level, the more energy you must supply to get the electron out. As n increases, Bohr energies become less negative and approach zero, so the electron is less tightly bound even though the atom's energy has increased. For a hydrogen-like ion, use En = -13.6 Z²/n² eV. Ionisation from a particular level needs exactly the magnitude of that negative energy. Also remember: first excited means n=2 and second excited means n=3."
+    },
+    {
+      "id": "kinetic-potential-total",
+      "title": "Why a bound Bohr electron can have positive kinetic energy but negative total energy",
+      "doubt": "If the electron is moving, its kinetic energy is positive. How can total energy still be negative?",
+      "questions": [
+        "QATM_Q025",
+        "QATM_Q101"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that kinetic energy is positive. The missing idea is **the attractive Coulomb potential energy is negative and has twice the magnitude of the kinetic energy**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a circular Bohr orbit, Coulomb attraction supplies centripetal force.",
+          "steps": [
+            {
+              "title": "Force balance",
+              "text": "Equate Coulomb and centripetal forces.",
+              "math": "\\frac{mv^2}{r}=\\frac{kZe^2}{r^2}"
+            },
+            {
+              "title": "Kinetic energy",
+              "text": "Multiply by $r/2$.",
+              "math": "K=\\frac12mv^2=\\frac{kZe^2}{2r}"
+            },
+            {
+              "title": "Potential energy",
+              "text": "For attraction:",
+              "math": "U=-\\frac{kZe^2}{r}=-2K"
+            },
+            {
+              "title": "Total energy",
+              "text": "Add them.",
+              "math": "E=K+U=-K=\\frac{U}{2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Given total energy",
+            "Kinetic energy",
+            "Potential energy"
+          ],
+          "rows": [
+            [
+              "$E=-ε$",
+              "$K=ε$",
+              "$U=-2ε$"
+            ],
+            [
+              "General negative $E$",
+              "$K=-E$",
+              "$U=2E$"
+            ]
+          ],
+          "summary": "Kinetic energy stays positive even though total energy is negative."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "For a Coulomb Bohr orbit: $U=-2K$.",
+            "Therefore $E=-K$ and $U=2E$.",
+            "If $E=-ε$, then $K=+ε$ and $U=-2ε$.",
+            "Negative total energy means the electron is bound."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "For a circular Coulombic Bohr orbit, which ordered pair $(U/K,\\ E/K)$ is correct?",
+          "options": [
+            "$(-2,-1)$",
+            "$(-1,-2)$",
+            "$(2,-1)$",
+            "$(-2,1)$"
+          ],
+          "answer": 0,
+          "why": "The Coulomb orbit gives $U=-2K$ and therefore $E=K+U=-K$."
+        },
+        {
+          "type": "takeaway",
+          "text": "The shortcut is **$K=-E$ and $U=2E$**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is Coulomb potential energy negative?",
+          "a": "Zero is chosen at infinite separation; attraction lowers the energy below that reference."
+        },
+        {
+          "q": "Does $U=-2K$ hold for every force law?",
+          "a": "No. It is tied to the inverse-distance Coulomb potential."
+        }
+      ],
+      "simpler": "A moving electron always has positive kinetic energy. The negative total energy comes from the attractive electric potential energy between the electron and nucleus. In a circular Bohr orbit, the Coulomb force provides the centripetal force. That relation gives a simple result: potential energy is minus twice the kinetic energy. Adding one positive K to a larger negative U gives a negative total E. The exam shortcut is very useful: K = -E and U = 2E. Thus if total energy is minus 8 eV, kinetic energy is plus 8 eV and potential energy is minus 16 eV."
+    },
+    {
+      "id": "absorption-emission",
+      "title": "Why going to a higher orbit means absorbing energy",
+      "doubt": "If the electron moves farther from the nucleus, isn't it escaping attraction and therefore losing energy?",
+      "questions": [
+        "QATM_Q026",
+        "QATM_Q030",
+        "QATM_Q031",
+        "QATM_Q102",
+        "QATM_Q106",
+        "QATM_Q107"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Moving farther away weakens attraction, but the missing idea is **higher Bohr levels have higher total energy because they are less negative**. Climbing to higher $n$ requires absorption; falling to lower $n$ emits a photon."
+        },
+        {
+          "type": "visual",
+          "template": "atomic_energy_levels",
+          "params": {
+            "species_Z": 1,
+            "initial_n": 1,
+            "final_n": 5,
+            "energy_wavelength": "absorption and emission"
+          },
+          "labels": {
+            "energy_axis": "Higher energy upward",
+            "levels": "Levels crowd near zero",
+            "continuum": "Ionisation limit",
+            "absorption_arrow": "Absorption: n increases",
+            "emission_arrow": "Emission: n decreases"
+          },
+          "caption": "Photon energy is the gap between allowed levels, not merely the change in orbit number."
+        },
+        {
+          "type": "derive",
+          "intro": "For any transition:",
+          "steps": [
+            {
+              "title": "Atomic energy change",
+              "text": "Use final minus initial.",
+              "math": "\\Delta E_{\\rm atom}=E_f-E_i"
+            },
+            {
+              "title": "Absorption",
+              "text": "If final energy is higher:",
+              "math": "h\\nu=\\Delta E_{\\rm atom}>0"
+            },
+            {
+              "title": "Emission",
+              "text": "If final energy is lower:",
+              "math": "h\\nu=E_i-E_f=|\\Delta E_{\\rm atom}|",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Because $E_n=-13.6/n^2$ eV for hydrogen, gaps are not equally spaced. Levels crowd together at high $n$, so a larger change in $n$ does not automatically mean a larger photon energy."
+        },
+        {
+          "type": "apply",
+          "text": "From $n=2$ to $n=5$, hydrogen absorbs energy and becomes less tightly bound. From $n=3$ to $n=4$ it also absorbs. The ground state $n=1$ can absorb a suitable photon but cannot emit by dropping to a lower bound state.",
+          "math": [
+            "E_n=-13.6/n^2\\ \\mathrm{eV}"
+          ],
+          "result": "Upward transition = absorption; downward transition = emission."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Hydrogen upward transition",
+            "Energy required"
+          ],
+          "rows": [
+            [
+              "$1→2$",
+              "10.2 eV"
+            ],
+            [
+              "$1→4$",
+              "12.75 eV"
+            ],
+            [
+              "High-$n$ adjacent jumps",
+              "Much smaller"
+            ]
+          ],
+          "summary": "Compare actual energy gaps, not just $Δn$."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Higher $n$ means higher total energy and weaker binding.",
+            "Upward transition absorbs; downward transition emits.",
+            "Ground state has no lower bound state for emission.",
+            "Photon energy is the level gap, not number of levels crossed."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A hydrogen atom in $n=2$ absorbs exactly enough energy to reach $n=3$. Which statement is correct immediately afterward?",
+          "options": [
+            "Its total energy is more negative",
+            "It is more tightly bound",
+            "Its total energy is less negative and it is less tightly bound",
+            "It must emit another photon simultaneously"
+          ],
+          "answer": 2,
+          "why": "Going upward raises atomic energy toward zero and weakens binding."
+        },
+        {
+          "type": "takeaway",
+          "text": "On a negative-energy ladder, **higher means less negative**: climbing requires absorption; falling produces emission."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Can a ground-state atom emit without first being excited?",
+          "a": "Not by an internal transition, because no lower bound level exists."
+        },
+        {
+          "q": "Why can smaller $Δn$ give larger photon energy?",
+          "a": "Energy spacing is wider near the ground state than at high $n$."
+        }
+      ],
+      "simpler": "Bohr energies are negative, which makes the direction feel backward at first. The ground state is very negative, and higher levels lie closer to zero. So when an electron moves to a larger n, the atom's energy increases even though the electron is farther from the nucleus. The atom must absorb a photon to make that upward jump. When the electron falls to a lower n, the atom loses energy and emits a photon. The exact photon energy is the difference between the two levels. Since levels crowd together at high n, a large change in n does not automatically mean a large energy change."
+    },
+    {
+      "id": "rydberg-and-matching-photons",
+      "title": "How to solve hydrogen-like wavelength questions and match the same photon across ions",
+      "doubt": "I can use the Rydberg formula, but I get lost when Z changes or the question asks for the same photon energy in another ion.",
+      "questions": [
+        "QATM_Q020",
+        "QATM_Q021",
+        "QATM_Q023",
+        "QATM_Q096",
+        "QATM_Q097",
+        "QATM_Q099"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The formula becomes easier if you focus on one object: **$Z^2(1/n_f^2-1/n_i^2)$**. Same emitted photon means that whole factor is equal."
+        },
+        {
+          "type": "visual",
+          "template": "atomic_energy_levels",
+          "params": {
+            "species_Z": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "initial_n": [
+              2,
+              4,
+              6,
+              8
+            ],
+            "final_n": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "energy_wavelength": "matched transition energies"
+          },
+          "labels": {
+            "energy_axis": "Energy",
+            "levels": "Hydrogen-like levels",
+            "emission_arrow": "Equal-energy examples",
+            "continuum": "E=0"
+          },
+          "caption": "Different ions can emit the same photon when their Z²-scaled gaps match."
+        },
+        {
+          "type": "derive",
+          "intro": "For emission in a hydrogen-like species:",
+          "steps": [
+            {
+              "title": "Rydberg equation",
+              "text": "With $n_i>n_f$:",
+              "math": "\\frac1\\lambda=RZ^2\\left(\\frac1{n_f^2}-\\frac1{n_i^2}\\right)"
+            },
+            {
+              "title": "Frequency",
+              "text": "Since photon energy is $hc/λ$:",
+              "math": "\\nu\\propto Z^2\\left(\\frac1{n_f^2}-\\frac1{n_i^2}\\right)"
+            },
+            {
+              "title": "Same photon",
+              "text": "Set the whole factors equal.",
+              "math": "Z_1^2\\Delta(1/n^2)=Z_2^2\\Delta(1/n^2)",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For Li²⁺, $Z=3$, $6→3$:",
+          "math": [
+            "\\frac1\\lambda=(1.10\\times10^7)(9)\\left(\\frac19-\\frac1{36}\\right)",
+            "\\lambda\\approx1.212\\times10^{-7}\\ \\mathrm m=121\\ \\mathrm{nm}"
+          ],
+          "result": "About 121 nm."
+        },
+        {
+          "type": "apply",
+          "text": "For He⁺, $Z=2$, $5→2$:",
+          "math": [
+            "\\lambda=\\left[(1.10\\times10^7)(4)\\left(\\frac14-\\frac1{25}\\right)\\right]^{-1}\\approx108\\ \\mathrm{nm}"
+          ],
+          "result": "About 108 nm."
+        },
+        {
+          "type": "apply",
+          "text": "Equal-energy examples:",
+          "math": [
+            "4\\left(\\frac14-\\frac1{16}\\right)=16\\left(\\frac1{16}-\\frac1{64}\\right)=\\frac34",
+            "\\left(1-\\frac14\\right)=9\\left(\\frac19-\\frac1{36}\\right)=\\frac34"
+          ],
+          "result": "He⁺ 4→2 matches Be³⁺ 8→4; H 2→1 matches Li²⁺ 6→3."
+        },
+        {
+          "type": "derive",
+          "intro": "If wavelength is given and upper $n$ is unknown, rearrange first.",
+          "steps": [
+            {
+              "title": "To $n_f=2$ in H",
+              "text": "From Rydberg:",
+              "math": "\\frac1{n^2}=\\frac14-\\frac1{R\\lambda}"
+            },
+            {
+              "title": "Solve n",
+              "text": "Therefore:",
+              "math": "n=\\left(\\frac14-\\frac1{R\\lambda}\\right)^{-1/2}"
+            },
+            {
+              "title": "To $n_f=3$ in H",
+              "text": "Similarly:",
+              "math": "n=3\\sqrt{\\frac{R\\lambda}{R\\lambda-9}}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Always include $Z^2$ for hydrogen-like ions.",
+            "For emission use $1/n_f^2-1/n_i^2$.",
+            "Same frequency means equal $Z^2$-scaled transition factors.",
+            "$1$ nm $=10^{-9}$ m."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two hydrogen-like ions make transitions with the same value of $(1/n_f^2-1/n_i^2)$. Ion B has twice the nuclear charge of ion A. What is $\\lambda_B/\\lambda_A$?",
+          "options": [
+            "1/4",
+            "1/2",
+            "2",
+            "4"
+          ],
+          "answer": 0,
+          "why": "Wavenumber scales as $Z^2$ for the same level-gap factor, so doubling $Z$ makes wavelength four times smaller."
+        },
+        {
+          "type": "takeaway",
+          "text": "For spectra, compare **$Z^2(1/n_f^2-1/n_i^2)$**. It controls frequency, energy and inverse wavelength."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can scaling both orbit numbers with Z preserve photon energy?",
+          "a": "The $1/n^2$ difference gains a $1/Z^2$ factor that cancels the explicit $Z^2$."
+        },
+        {
+          "q": "Can different ions emit the same wavelength?",
+          "a": "Yes, if their $Z^2$-scaled energy gaps are equal."
+        }
+      ],
+      "simpler": "For hydrogen-like spectra, the most useful object is the factor $Z^2(1/n_f^2-1/n_i^2)$. It determines the photon's frequency and energy. Always include nuclear atomic number Z. If two different ions emit the same photon energy, set those factors equal. For a direct wavelength question, calculate the factor and use the Rydberg constant. If wavelength is given and n is unknown, rearrange the equation for 1/n squared first and only then take the square root. This avoids sign and algebra mistakes and makes matching-transition questions much faster."
+    },
+    {
+      "id": "bohr-limitations",
+      "title": "What Bohr's model explains—and what it cannot",
+      "doubt": "Bohr gives hydrogen energy levels, so why can't it explain every detail of the hydrogen spectrum?",
+      "questions": [
+        "QATM_Q029",
+        "QATM_Q032",
+        "QATM_Q105",
+        "QATM_Q108"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Bohr's model was a major success, but the missing idea is **getting the main hydrogen energy levels right is not the same as explaining every spectral detail**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Feature",
+            "Bohr model"
+          ],
+          "rows": [
+            [
+              "Main hydrogen-like spectral frequencies",
+              "Explains reasonably well"
+            ],
+            [
+              "Stable stationary states",
+              "Postulated"
+            ],
+            [
+              "Magnetic-field splitting",
+              "Not explained by original model"
+            ],
+            [
+              "Electric-field splitting",
+              "Not explained by original model"
+            ],
+            [
+              "Multielectron spectra",
+              "Not adequately explained"
+            ],
+            [
+              "Fixed electron trajectory",
+              "Replaced by quantum-mechanical orbitals"
+            ]
+          ],
+          "summary": "Bohr is a powerful first approximation, not the full quantum description."
+        },
+        {
+          "type": "text",
+          "text": "Historically, **Sommerfeld** extended Bohr's circular-orbit picture by allowing elliptical orbits and additional quantisation. That improved some details, but modern quantum mechanics ultimately replaced definite electron trajectories."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Magnetic-field splitting is the Zeeman effect.",
+            "Electric-field splitting is the Stark effect.",
+            "Bohr's original model does not explain these splittings satisfactorily.",
+            "Sommerfeld introduced elliptical-orbit extensions.",
+            "Modern quantum mechanics uses orbitals, not definite classical paths."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A hydrogen spectral line splits when a weak external electric field is applied. Which conclusion is correct?",
+          "options": [
+            "This is the Stark effect and lies beyond the original Bohr model",
+            "This is the Zeeman effect and Bohr predicts it exactly",
+            "The atom must have become multielectron",
+            "The splitting proves a fixed elliptical path"
+          ],
+          "answer": 0,
+          "why": "Electric-field splitting is the Stark effect, one of the phenomena not explained by the original Bohr model."
+        },
+        {
+          "type": "takeaway",
+          "text": "Use Bohr for the **main hydrogen-like levels and transitions**; remember its limits for field splittings, fine details and many-electron atoms."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "What is the difference between Zeeman and Stark effects?",
+          "a": "Zeeman splitting is caused by a magnetic field; Stark splitting by an electric field."
+        },
+        {
+          "q": "Did Sommerfeld make Bohr fully correct?",
+          "a": "No. It was an important historical extension, but quantum mechanics replaced fixed trajectories."
+        }
+      ],
+      "simpler": "Bohr's model successfully explains the main energy levels and line spectrum of hydrogen-like one-electron species. But it is not a complete theory of atoms. It does not properly explain the splitting of spectral lines in magnetic fields, called the Zeeman effect, or in electric fields, called the Stark effect. It also struggles with multielectron atoms and finer spectral details. Sommerfeld later modified the model by allowing elliptical orbits, but that still treated electrons as following definite paths. Modern quantum mechanics replaces those fixed trajectories with orbitals and probability distributions."
+    }
+  ]
+}
