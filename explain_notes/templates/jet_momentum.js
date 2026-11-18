@@ -6,6 +6,7 @@ function jet_momentum(p, labels, x) {
   const dirs=fs.map((_,i)=>String(rawDir[i] ?? rawDir[0] ?? 'reverse').toLowerCase());
   const rr0=num(p.reverse_speed_ratio ?? 1,x), reverseRatio=Number.isFinite(rr0)?Math.max(0,rr0):1;
   const explore=String(p.reverse_speed_ratio ?? '').trim()==='x' && fs.filter(f=>f>0).length===1;
+  const DELTA='Δ', RHO='ρ';
   const clean=s=>esc(String(s??'').replace(/\$+/g,'').replace(/\\rho/g,'ρ').replace(/\\Delta/g,'Δ').replace(/\^2/g,'²').replace(/_([0-9])/g,'$1'));
   const arrow=(x0,y0,x1,y1,col,w=2.4)=>{
     const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
@@ -61,8 +62,8 @@ function jet_momentum(p, labels, x) {
     o += arrow(rStart,205,rEnd,205,'var(--accent)',3.2);
     o += `<text x="${rStart}" y="194" style="fill:var(--accent);font-size:11px">reaction on device</text>`;
     o += `<text x="328" y="220" text-anchor="end" style="fill:var(--ink);font-size:11px">net momentum-change weight = ${f2(totalWeight)}</text>`;
-    legend.push(`<span>Only the x-momentum change matters: unchanged Δvx = 0; stopped Δvx = -v; reversed Δvx = -2v.</span>`);
-    legend.push(`<span>With fractions 0.50, 0.25, 0.25, the force weights are 0 + 0.25 + 0.50 = 0.75 of ρAv².</span>`);
+    legend.push(`<span>Only the x-momentum change matters: unchanged ${DELTA}vx = 0; stopped ${DELTA}vx = -v; reversed ${DELTA}vx = -2v.</span>`);
+    legend.push(`<span>With fractions 0.50, 0.25, 0.25, the force weights are 0 + 0.25 + 0.50 = 0.75 of ${RHO}Av².</span>`);
   } else {
     // All flow is stopped/reversed. x is rebound-speed ratio.
     const rho=1000;
@@ -83,7 +84,7 @@ function jet_momentum(p, labels, x) {
     o += arrow(rStart,213,rStart+rLen,213,'var(--green)',3.4);
     o += `<text x="${rStart}" y="199" style="fill:var(--green);font-size:11px">force on plate</text>`;
     o += `<text x="330" y="213" text-anchor="end" dominant-baseline="middle" style="fill:var(--ink);font-size:12px">F/A = ${f2(forcePerArea/1000)} kPa</text>`;
-    legend.push(`<span>Momentum change per kg: Δvx = -(1 + x)v, so F/A = ρv²(1+x).</span>`);
+    legend.push(`<span>Momentum change per kg: ${DELTA}vx = -(1 + x)v, so F/A = ${RHO}v²(1+x).</span>`);
     legend.push(`<span>x = 0: water stops → 16 kPa. x = 1: equal-speed reversal → 32 kPa.</span>`);
   }
   if(labels?.incoming_jet) legend.push(`<span><i style="background:var(--blue)"></i>${clean(labels.incoming_jet)}</span>`);
