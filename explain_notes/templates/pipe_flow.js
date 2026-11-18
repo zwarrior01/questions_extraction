@@ -89,6 +89,19 @@ function pipe_flow(p, labels, x) {
   const poiseuille = /x\s*\^\s*2|x\s*\*\s*x/.test(expr2) && n===2;
   const reynolds = n===2 && String(rawSpeeds[0] ?? "").trim()==="x" &&
     String(rawSpeeds[1] ?? "").trim()==="x" && Math.abs(areas[0]-areas[1])<1e-9;
+  const bernoulliExplore = n===2 && rawAreas[0]===1 && String(rawAreas[1] ?? "").trim()==="x" &&
+    rawSpeeds[0]===2 && String(rawSpeeds[1] ?? "").replace(/\s+/g,"")==="2/x" &&
+    Number(p.density)===1000 && Math.abs(elev[0]-elev[1])<1e-9;
+
+  if(bernoulliExplore){
+    const rho=Number(p.density);
+    const dpKPa=0.5*rho*(speeds[1]*speeds[1]-speeds[0]*speeds[0])/1000;
+    const yP=Math.max(...C.map((c,i)=>c+H[i]))+32;
+    const p2Text=Math.abs(dpKPa)<0.005 ? "P2 = P0" : `P2 = P0 - ${f2(dpKPa)} kPa`;
+    o+=`<text x="${X[0]}" y="${yP}" text-anchor="middle" style="fill:var(--accent);font-size:11px">P1 = P0</text>`;
+    o+=`<text x="${X[1]}" y="${yP}" text-anchor="middle" style="fill:var(--accent);font-size:11px">${p2Text}</text>`;
+    o+=`<text x="175" y="${yP+18}" text-anchor="middle" style="fill:var(--accent);font-size:12px">ΔP = P1 - P2 = ${f2(dpKPa)} kPa</text>`;
+  }
 
   if(reynolds){
     const factor=Number.isFinite(x) ? x : (Number.isFinite(speeds[0]) ? speeds[0] : 1);
@@ -149,7 +162,7 @@ function pipe_flow(p, labels, x) {
   if(poiseuille) legend.push(`<span><i style="background:var(--accent)"></i>Velocity is zero at the wall and largest at the centre.</span>`);
 
   const minY=Math.min(...C.map((c,i)=>c-H[i]))-35;
-  const extra=reynolds ? 112 : (poiseuille ? 76 : 0);
+  const extra=reynolds ? 112 : (poiseuille ? 76 : (bernoulliExplore ? 62 : 0));
   const maxY=Math.max(...C.map((c,i)=>c+H[i]))+(labels?.wide_section||labels?.narrow_section?58:38)+extra;
   return `<svg class="fig" viewBox="0 ${Math.floor(minY)} 350 ${Math.ceil(maxY-minY)}" role="img" aria-label="flow through a pipe of changing area">${o}</svg>${legend.length?`<div class="legend">${legend.join("")}</div>`:""}`;
 }
