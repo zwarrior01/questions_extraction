@@ -14,9 +14,10 @@ function hydrostatic_column(p, labels, x) {
   const left=108,right=242, top=52;
   const fullH=168;
   const displayMax = exploreDepth ? 20 : Math.max(total,depth,0.001);
-  const shownH = exploreDepth ? fullH*Math.min(1,depth/displayMax) : fullH;
-  const bottom = top + shownH;
-  const YfromTop = d => top + (exploreDepth ? fullH*(d/displayMax) : fullH*(d/displayMax));
+  const vesselBottom = top + fullH;
+  const liquidHeight = exploreDepth ? fullH*Math.min(1,depth/displayMax) : fullH;
+  const exploreSurfaceY = vesselBottom - liquidHeight;
+  const YfromTop = d => top + fullH*(d/displayMax);
   const pressureAt = d => {
     let rem=Math.max(0,d), pg=0;
     for(let i=0;i<hs.length && rem>0;i++) { const take=Math.min(rem,hs[i]); pg += ds[i]*g*take; rem-=take; }
@@ -26,38 +27,44 @@ function hydrostatic_column(p, labels, x) {
   const totalGauge=pressureAt(depth)-sp;
   let o='';
 
-  // A faint full-depth guide makes the explore geometry visibly scale with x.
-  if(exploreDepth){
-    o += `<rect x="${left}" y="${top}" width="${right-left}" height="${fullH}" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4;opacity:.55"/>`;
-  }
-
-  // Draw current liquid layers from the free surface downward.
-  let cum=0;
+  // Static uses measure depth downward from a fixed free surface.
+  // The explore use instead shows a real amount of liquid settled at the bottom: x metres deep.
   const opac=[.34,.58,.72];
-  hs.forEach((h,i)=>{
-    if(h<=0) return;
-    const y0=YfromTop(cum), y1=YfromTop(cum+h), hh=Math.max(0,y1-y0);
-    o += `<rect x="${left+2}" y="${y0}" width="${right-left-4}" height="${hh}" style="fill:var(--water);opacity:${opac[Math.min(i,opac.length-1)]}"/>`;
-    if(i>0) o += `<line x1="${left}" y1="${y0}" x2="${right}" y2="${y0}" style="stroke:var(--accent);stroke-width:2"/>`;
-    if(hh>30) o += `<text x="${(left+right)/2}" y="${y0+hh/2+4}" text-anchor="middle" style="fill:var(--ink);font-size:11px">ρ${i+1} = ${f2(ds[i])} kg/m³</text>`;
-    cum+=h;
-  });
-  o += `<line x1="${left}" y1="${top}" x2="${right}" y2="${top}" style="stroke:var(--blue);stroke-width:2"/>`;
-  const vesselBottom = top+fullH;
+  if (exploreDepth) {
+    if (liquidHeight > 0) {
+      o += `<rect x="${left+2}" y="${exploreSurfaceY}" width="${right-left-4}" height="${liquidHeight}" style="fill:var(--water);opacity:.52"/>`;
+      o += `<line x1="${left}" y1="${exploreSurfaceY}" x2="${right}" y2="${exploreSurfaceY}" style="stroke:var(--blue);stroke-width:2"/>`;
+      if (liquidHeight>30) o += `<text x="${(left+right)/2}" y="${exploreSurfaceY+liquidHeight/2+4}" text-anchor="middle" style="fill:var(--ink);font-size:11px">ρ = ${f2(ds[0])} kg/m³</text>`;
+    }
+  } else {
+    let cum=0;
+    hs.forEach((h,i)=>{
+      if(h<=0) return;
+      const y0=YfromTop(cum), y1=YfromTop(cum+h), hh=Math.max(0,y1-y0);
+      o += `<rect x="${left+2}" y="${y0}" width="${right-left-4}" height="${hh}" style="fill:var(--water);opacity:${opac[Math.min(i,opac.length-1)]}"/>`;
+      if(i>0) o += `<line x1="${left}" y1="${y0}" x2="${right}" y2="${y0}" style="stroke:var(--accent);stroke-width:2"/>`;
+      if(hh>30) o += `<text x="${(left+right)/2}" y="${y0+hh/2+4}" text-anchor="middle" style="fill:var(--ink);font-size:11px">ρ${i+1} = ${f2(ds[i])} kg/m³</text>`;
+      cum+=h;
+    });
+    o += `<line x1="${left}" y1="${top}" x2="${right}" y2="${top}" style="stroke:var(--blue);stroke-width:2"/>`;
+  }
   o += `<path d="M ${left} ${top-12} V ${vesselBottom} H ${right} V ${top-12}" style="fill:none;stroke:var(--ink);stroke-width:3"/>`;
 
-  // Depth bracket ends at the actual sampled depth.
-  const yDepth=YfromTop(depth);
-  o += `<line x1="${left-24}" y1="${top}" x2="${left-24}" y2="${yDepth}" style="stroke:var(--muted);stroke-width:1.4"/>`;
-  o += `<line x1="${left-30}" y1="${top}" x2="${left-18}" y2="${top}" style="stroke:var(--muted);stroke-width:1.2"/>`;
+  // Depth bracket spans from the actual free surface to the sampled bottom point.
+  const ySurface = exploreDepth ? exploreSurfaceY : top;
+  const yDepth = exploreDepth ? vesselBottom : YfromTop(depth);
+  o += `<line x1="${left-24}" y1="${ySurface}" x2="${left-24}" y2="${yDepth}" style="stroke:var(--muted);stroke-width:1.4"/>`;
+  o += `<line x1="${left-30}" y1="${ySurface}" x2="${left-18}" y2="${ySurface}" style="stroke:var(--muted);stroke-width:1.2"/>`;
   o += `<line x1="${left-30}" y1="${yDepth}" x2="${left-18}" y2="${yDepth}" style="stroke:var(--muted);stroke-width:1.2"/>`;
-  o += `<text x="${left-34}" y="${(top+yDepth)/2+4}" text-anchor="end" style="fill:var(--muted);font-size:11px">${f2(depth)} m</text>`;
+  o += `<text x="${left-34}" y="${(ySurface+yDepth)/2+4}" text-anchor="end" style="fill:var(--muted);font-size:11px">${f2(depth)} m</text>`;
 
-  // Pressure labels at surface and selected depth.
-  o += `<text x="340" y="${top+4}" text-anchor="end" style="fill:var(--muted);font-size:11px">P₀ = ${f2(sp/1000)} kPa</text>`;
+  // Surface pressure belongs at the free surface; P and Pg belong at the bottom of the liquid.
+  o += `<text x="340" y="${ySurface+4}" text-anchor="end" style="fill:var(--muted);font-size:11px">P₀ = ${f2(sp/1000)} kPa</text>`;
   if (exploreDepth) {
-    o += `<text x="340" y="${top+24}" text-anchor="end" style="fill:var(--accent);font-size:11px">P = ${f2(pressureAt(depth)/1000)} kPa abs</text>`;
-    o += `<text x="340" y="${top+39}" text-anchor="end" style="fill:var(--green);font-size:11px">Pg = ${f2(totalGauge/1000)} kPa</text>`;
+    const py=vesselBottom-18;
+    o += `<line x1="${right}" y1="${vesselBottom}" x2="${right+14}" y2="${vesselBottom}" style="stroke:var(--accent);stroke-width:1.2"/>`;
+    o += `<text x="340" y="${py}" text-anchor="end" style="fill:var(--accent);font-size:11px">P = ${f2(pressureAt(depth)/1000)} kPa abs</text>`;
+    o += `<text x="340" y="${py+15}" text-anchor="end" style="fill:var(--green);font-size:11px">Pg = ${f2(totalGauge/1000)} kPa</text>`;
   } else {
     const depthLabelY=Math.min(top+fullH+10,Math.max(top+25,yDepth-4));
     o += `<line x1="${right}" y1="${yDepth}" x2="${right+14}" y2="${yDepth}" style="stroke:var(--accent);stroke-width:1.2"/>`;
@@ -66,7 +73,6 @@ function hydrostatic_column(p, labels, x) {
   }
 
   const legend=[];
-  if(exploreDepth) legend.push(`<span>Dashed outline = 20 m slider maximum.</span>`);
   if(labels?.free_surface) legend.push(`<span><i style="background:var(--blue)"></i>${clean(labels.free_surface)}</span>`);
   if(labels?.interfaces && hs.length>1) {
     const yi=YfromTop(hs[0]);
@@ -76,18 +82,18 @@ function hydrostatic_column(p, labels, x) {
   }
   if(labels?.depth_marker) legend.push(`<span>${clean(labels.depth_marker)}</span>`);
 
-  // Bubble-rise teaching use: surrounding pressure falls upward, so bubble size increases upward.
+  // Bubble-rise teaching use: Boyle's law gives V ∝ 1/P, hence r ∝ P^(-1/3).
   if(bubbleMode){
-    const bx=172;
-    const dsamp=[.90,.65,.40,.17];
-    dsamp.forEach((frac,i)=>{
+    const bx=170, pBottom=pressureAt(depth), baseR=7;
+    const dsamp=[.95,.65,.35,.05];
+    dsamp.forEach(frac=>{
       const d=depth*frac, yy=YfromTop(d), pr=pressureAt(d);
-      const r=4.2*Math.sqrt(pressureAt(depth)/pr);
-      o += `<circle cx="${bx+(i%2?18:-12)}" cy="${yy}" r="${r.toFixed(1)}" style="fill:var(--card);stroke:var(--blue);stroke-width:1.7"/>`;
+      const r=baseR*Math.pow(pBottom/pr,1/3);
+      o += `<circle cx="${bx}" cy="${yy}" r="${r.toFixed(1)}" style="fill:var(--card);stroke:var(--blue);stroke-width:1.7"/>`;
     });
-    o += `<path d="M 205 ${YfromTop(depth*.78)} C 224 ${YfromTop(depth*.65)}, 224 ${YfromTop(depth*.38)}, 208 ${YfromTop(depth*.20)}" style="fill:none;stroke:var(--green);stroke-width:1.6;stroke-dasharray:4 3"/>`;
-    o += `<path d="M 203 ${YfromTop(depth*.20)+7} L 208 ${YfromTop(depth*.20)} L 213 ${YfromTop(depth*.20)+7} Z" style="fill:var(--green)"/>`;
-    legend.push(`<span><i style="background:var(--green)"></i>As a bubble rises, surrounding pressure falls and the bubble expands.</span>`);
+    o += `<path d="M 208 ${YfromTop(depth*.82)} C 224 ${YfromTop(depth*.65)}, 224 ${YfromTop(depth*.38)}, 208 ${YfromTop(depth*.18)}" style="fill:none;stroke:var(--green);stroke-width:1.6;stroke-dasharray:4 3"/>`;
+    o += `<path d="M 203 ${YfromTop(depth*.18)+7} L 208 ${YfromTop(depth*.18)} L 213 ${YfromTop(depth*.18)+7} Z" style="fill:var(--green)"/>`;
+    legend.push(`<span><i style="background:var(--green)"></i>Boyle's law: V ∝ 1/P, so bubble radius grows as r ∝ P^(-1/3) while rising.</span>`);
   }
 
   if(hs.length>1){
