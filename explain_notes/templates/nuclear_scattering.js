@@ -29,20 +29,20 @@ function nuclear_scattering(p, labels, x) {
   if (wants("straight")) {
     o += `<path d="M28 72 H326" style="fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round"/>`;
     o += arrowHead(326, 72, "right", "var(--blue)");
-    o += `<text x="174" y="60" text-anchor="middle" style="fill:var(--blue);font-size:11.5px">${label('straight_path', 'Most pass nearly straight')}</text>`;
+    o += `<text x="168" y="52" text-anchor="middle" style="fill:var(--blue);font-size:11.5px">${label('straight_path', 'Most pass nearly straight')}</text>`;
   }
 
   // Above-centre alpha is repelled upward, away from the positive nucleus.
   if (wants("small-angle")) {
-    o += `<path d="M28 118 C110 118 151 118 176 108 C203 97 246 88 326 84" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
+    o += `<path d="M28 105 C108 105 149 105 176 99 C205 92 247 86 326 84" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
     o += arrowHead(326, 84, "right", "var(--green)");
-    o += `<text x="91" y="106" style="fill:var(--green);font-size:11.5px">small deflection</text>`;
+    o += `<text x="32" y="130" style="fill:var(--green);font-size:11.5px">small deflection</text>`;
   }
 
   // Close pass below the nucleus: stronger repulsion bends the alpha farther downward.
-  o += `<path d="M28 201 C108 201 151 201 175 211 C204 224 249 244 326 252" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
+  o += `<path d="M28 184 C106 184 147 184 171 197 C201 214 249 244 326 252" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
   o += arrowHead(326, 252, "right", "var(--green)");
-  o += `<text x="206" y="267" text-anchor="middle" style="fill:var(--green);font-size:11.5px">${label('deflected_path', 'Few bend strongly')}</text>`;
+  o += `<text x="254" y="276" text-anchor="middle" style="fill:var(--green);font-size:11.5px">${label('deflected_path', 'Few bend strongly')}</text>`;
 
   // Head-on alpha stops at closest approach and reverses along the same line.
   if (wants("backscatter")) {
@@ -50,7 +50,7 @@ function nuclear_scattering(p, labels, x) {
     o += arrowHead(164, 154, "right", "var(--accent)");
     o += arrowHead(88, 154, "left", "var(--accent)");
     o += `<circle cx="184" cy="154" r="3.6" style="fill:var(--accent)"/>`;
-    o += `<text x="92" y="174" text-anchor="middle" style="fill:var(--accent);font-size:11.5px">${label('backscatter', 'Very rare reversal')}</text>`;
+    o += `<text x="92" y="171" text-anchor="middle" style="fill:var(--accent);font-size:11.5px">${label('backscatter', 'Very rare reversal')}</text>`;
   }
 
   o += `<text x="31" y="42" style="fill:var(--ink);font-size:12px;font-weight:600">${label('incident_alpha', 'Incoming &#945;')}</text>`;
@@ -62,7 +62,7 @@ function nuclear_scattering(p, labels, x) {
   o += `<text x="${cx}" y="${cy - 24}" text-anchor="middle" style="fill:var(--accent);font-size:11.5px;font-weight:600">${label('nucleus', 'Tiny, massive, positive nucleus')}</text>`;
   o += `<line x1="${cx}" y1="${cy - 20}" x2="${cx}" y2="${cy - 12}" style="stroke:var(--accent);stroke-width:1.3"/>`;
 
-  o += `<text x="175" y="296" text-anchor="middle" style="fill:var(--muted);font-size:11px">Closer pass &#8594; stronger repulsion &#8594; larger deflection</text>`;
+  o += `<text x="175" y="310" text-anchor="middle" style="fill:var(--muted);font-size:11px">Closer pass &#8594; stronger repulsion &#8594; larger deflection</text>`;
 
-  return `<svg class="fig" viewBox="0 0 350 308" role="img" aria-label="Rutherford alpha-particle scattering from a small positive nucleus">${o}</svg>`;
+  return `<svg class="fig" viewBox="0 0 350 324" role="img" aria-label="Rutherford alpha-particle scattering from a small positive nucleus">${o}</svg>`;
 }
