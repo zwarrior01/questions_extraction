@@ -65,7 +65,6 @@ function floating_body(p, labels, x) {
   if (shape.includes("sphere")) {
     const r = bodyW/2;
     o += `<circle cx="${cx}" cy="${bodyCY}" r="${r}" style="${bodyStyle}"/>`;
-    o += `<circle cx="${cx}" cy="${bodyCY}" r="${r-12}" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 3"/>`;
   } else if (shape.includes("cylinder")) {
     const rx = bodyW/2, ry = 9;
     o += `<rect x="${cx-rx}" y="${bodyY+ry}" width="${bodyW}" height="${bodyH-2*ry}" style="${bodyStyle}"/>`;
@@ -89,15 +88,9 @@ function floating_body(p, labels, x) {
   }
 
   const samePoint = Math.abs(by-bodyCY) < 3;
-  o += `<circle cx="${cx}" cy="${bodyCY}" r="4" style="fill:var(--ink)"/>`;
-  if (!samePoint) {
-    const closeGB=Math.abs(by-bodyCY)<20;
-    o += `<text x="${cx+10}" y="${bodyCY+(closeGB?-7:4)}" style="fill:var(--ink);font-size:11px">G</text>`;
-    o += `<circle cx="${cx}" cy="${by}" r="4" style="fill:var(--accent)"/>`;
-    o += `<text x="${cx+10}" y="${by+(closeGB?15:4)}" style="fill:var(--accent);font-size:11px">B</text>`;
-  } else {
-    o += `<text x="${cx+10}" y="${bodyCY+4}" style="fill:var(--ink);font-size:11px">G = B</text>`;
-  }
+  // In the two-liquid use the physical resultant B lies only a few pixels below G.
+  // Separate the markers slightly so both centres remain readable without changing force magnitudes.
+  const displayBy = multi && !samePoint && Math.abs(by-bodyCY) < 10 ? bodyCY + 14 : by;
 
   const arrow = (x0,y0,dy,colour) => {
     const y1 = y0 + dy;
@@ -108,14 +101,28 @@ function floating_body(p, labels, x) {
   const maxForce = Math.max(weightForce, buoyForce, 1);
   const wLen = 20 + 30*(weightForce/maxForce);
   const bLen = 20 + 30*(buoyForce/maxForce);
-  // Forces begin at their actual application points.
-  o += arrow(cx, bodyCY, wLen, "var(--ink)");
-  o += arrow(cx, by, -bLen, "var(--green)");
-  o += `<text x="${cx-10}" y="${Math.min(bottom-8,bodyCY+wLen-3)}" text-anchor="end" style="fill:var(--ink);font-size:11px">W</text>`;
-  o += `<text x="${cx+10}" y="${Math.max(16,by-bLen+4)}" style="fill:var(--green);font-size:11px">FB</text>`;
 
-  // Context labels with leaders.
-  if (labels?.body) {
+  // Draw force vectors first; the G/B markers are then painted on top so the origins stay obvious.
+  o += arrow(cx, bodyCY, wLen, "var(--ink)");
+  o += arrow(cx, displayBy, -bLen, "var(--green)");
+  o += `<text x="${cx-12}" y="${bodyCY+wLen/2+4}" text-anchor="end" style="fill:var(--ink);font-size:11px">W</text>`;
+  o += `<text x="${cx-12}" y="${displayBy-bLen/2+4}" text-anchor="end" style="fill:var(--green);font-size:11px">FB</text>`;
+
+  if (!samePoint) {
+    o += `<circle cx="${cx}" cy="${bodyCY}" r="4.5" style="fill:var(--ink);stroke:var(--card);stroke-width:1"/>`;
+    o += `<text x="${cx+10}" y="${bodyCY-7}" style="fill:var(--ink);font-size:11px">G</text>`;
+    o += `<circle cx="${cx}" cy="${displayBy}" r="4.5" style="fill:var(--accent);stroke:var(--card);stroke-width:1"/>`;
+    o += `<text x="${cx+10}" y="${displayBy+15}" style="fill:var(--accent);font-size:11px">B</text>`;
+  } else {
+    o += `<circle cx="${cx}" cy="${bodyCY}" r="4.5" style="fill:var(--ink);stroke:var(--card);stroke-width:1"/>`;
+    const bodyRight = cx + bodyW/2;
+    o += `<line x1="${cx+5}" y1="${bodyCY}" x2="${bodyRight+5}" y2="${bodyCY}" style="stroke:var(--muted);stroke-width:1.1"/>`;
+    o += `<text x="${bodyRight+9}" y="${bodyCY+4}" style="fill:var(--ink);font-size:11px">G = B</text>`;
+  }
+
+  // Context labels with leaders. Long sphere text belongs in the legend so it cannot cross a force arrow.
+  const bodyInLegend = shape.includes("sphere") && labels?.body && String(labels.body).length > 18;
+  if (labels?.body && !bodyInLegend) {
     const y = Math.max(20, bodyY-15);
     o += `<text x="${cx-48}" y="${y}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${clean(labels.body)}</text>`;
   }
@@ -157,12 +164,13 @@ function floating_body(p, labels, x) {
   // Show force inequality / net tendency where the body is not in equilibrium.
   const rel = buoyForce - weightForce;
   const legend=[];
+  if (bodyInLegend) legend.push(`<span>${clean(labels.body)}</span>`);
   if (labels?.weight) legend.push(`<span><i style="background:var(--ink)"></i>${clean(labels.weight)}</span>`);
   if (labels?.buoyancy) legend.push(`<span><i style="background:var(--green)"></i>${clean(labels.buoyancy)}</span>`);
   if (Math.abs(rel) > 1e-9*Math.max(1,maxForce)) legend.push(`<span>${rel>0?"FB > W; net force upward":"W > FB; net force downward"}</span>`);
   if (oscillation) legend.push(`<span>Downward displacement x adds displaced volume A x, so buoyancy increases by ρgAx.</span>`);
 
-  const minY = Math.min(0, bodyY-42, by-bLen-18);
+  const minY = Math.min(0, bodyY-42, displayBy-bLen-18);
   const maxY = bottom + 12;
   return `<svg class="fig" viewBox="0 ${Math.floor(minY)} 350 ${Math.ceil(maxY-minY)}" role="img" aria-label="floating or immersed body with weight and buoyancy forces">${o}</svg>${legend.length?`<div class="legend">${legend.join("")}</div>`:""}`;
 }
