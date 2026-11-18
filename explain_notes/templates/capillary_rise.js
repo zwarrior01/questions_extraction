@@ -37,7 +37,6 @@ function capillary_rise(p, labels, x) {
   // Concave wetting meniscus; smaller contact angle gives stronger curvature.
   const sag=5+10*Math.max(0,Math.cos(theta));
   o += `<path d="M ${tubeL+4} ${menY+7} Q ${tubeCx} ${menY+7+sag} ${tubeR-4} ${menY+7}" style="fill:none;stroke:var(--blue);stroke-width:3"/>`;
-  o += `<line x1="${tubeL+4}" y1="${menY+7}" x2="${tubeL+18}" y2="${menY+7}" style="stroke:var(--muted);stroke-width:1.2"/>`;
   o += `<line x1="132" y1="${menY-6}" x2="${tubeL+4}" y2="${menY+7}" style="stroke:var(--muted);stroke-width:1.1"/>`;
   o += `<text x="126" y="${menY-8}" text-anchor="end" style="fill:var(--muted);font-size:11px">θ = ${f2(thetaDeg)}°</text>`;
 
@@ -60,8 +59,8 @@ function capillary_rise(p, labels, x) {
     // A sealed gas space presses on the reservoir; capillary top remains open to atmosphere.
     o += `<line x1="${resLeft+2}" y1="112" x2="${tubeL}" y2="112" style="stroke:var(--ink);stroke-width:3"/>`;
     o += `<line x1="${tubeR}" y1="112" x2="${resRight-2}" y2="112" style="stroke:var(--ink);stroke-width:3"/>`;
-    o += `<line x1="144" y1="146" x2="122" y2="158" style="stroke:var(--accent);stroke-width:1.1"/>`;
-    o += `<text x="136" y="140" text-anchor="end" style="fill:var(--accent);font-size:11px">sealed gas ${f2(pGas/1000)} kPa</text>`;
+    o += `<line x1="144" y1="136" x2="122" y2="148" style="stroke:var(--accent);stroke-width:1.1"/>`;
+    o += `<text x="140" y="130" text-anchor="end" style="fill:var(--accent);font-size:11px">sealed gas ${f2(pGas/1000)} kPa</text>`;
     o += `<text x="245" y="30" style="fill:var(--muted);font-size:11px">open: ${f2(pAtm/1000)} kPa</text>`;
     if(hGas>0){
       o += `<line x1="266" y1="${resSurface}" x2="266" y2="${gasLevelY}" style="stroke:var(--accent);stroke-width:2"/>`;
@@ -73,14 +72,14 @@ function capillary_rise(p, labels, x) {
       o += `<text x="276" y="${(gasLevelY+menY+8)/2+4}" style="fill:var(--green);font-size:11px">capillary</text>`;
     }
   } else {
-    o += `<line x1="126" y1="154" x2="108" y2="168" style="stroke:var(--muted);stroke-width:1.1"/>`;
-    o += `<text x="104" y="148" text-anchor="end" style="fill:var(--muted);font-size:11px">open reservoir</text>`;
+    o += `<line x1="116" y1="156" x2="130" y2="${resSurface}" style="stroke:var(--muted);stroke-width:1.1"/>`;
+    o += `<text x="108" y="151" text-anchor="end" style="fill:var(--muted);font-size:11px">open reservoir</text>`;
   }
 
   o += `<text x="${resLeft+8}" y="${resBase+20}" style="fill:var(--ink);font-size:11px">${clean(labels?.reservoir || 'Reservoir')}</text>`;
   o += `<text x="${tubeCx}" y="${resBase+20}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${clean(labels?.capillary || 'Capillary')}</text>`;
-  o += `<line x1="112" y1="${menY+34}" x2="${tubeL+7}" y2="${menY+13}" style="stroke:var(--blue);stroke-width:1.1"/>`;
-  o += `<text x="104" y="${menY+38}" text-anchor="end" style="fill:var(--blue);font-size:11px">meniscus</text>`;
+  o += `<line x1="232" y1="${menY+30}" x2="${tubeR-5}" y2="${menY+11}" style="stroke:var(--blue);stroke-width:1.1"/>`;
+  o += `<text x="238" y="${menY+34}" style="fill:var(--blue);font-size:11px">meniscus</text>`;
 
   legend.push(`<span>r = ${f2(r*1000)} mm; S = ${f2(S)} N/m; ρ = ${f2(rho)} kg/m³; θ = ${f2(thetaDeg)}°.</span>`);
   legend.push(`<span>Capillary head hcap = 2S cosθ/(ρgr) = ${f2(hCap*1000)} mm.</span>`);
