@@ -1,0 +1,471 @@
+{
+  "chapter": "phy11-thermo",
+  "topic": "t03-heat-internal-energy-and-work",
+  "lessons": [
+    {
+      "id": "state-variables-versus-heat-and-work",
+      "title": "A state stores properties; heat and work describe energy crossing the boundary",
+      "doubt": "Why are pressure, volume and internal energy state variables, but heat and work are not?",
+      "questions": [
+        "QTDY_Q002",
+        "QTDY_Q070"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’re right that all five quantities appear in thermodynamics equations, so they can look equally fundamental. The missing distinction is **a state variable has a value assigned to the equilibrium state itself, while heat and work only describe energy transferred during a process**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Quantity",
+            "State or process?",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Pressure p",
+              "State",
+              "An equilibrium state has a definite pressure"
+            ],
+            [
+              "Volume V",
+              "State",
+              "An equilibrium state has a definite volume"
+            ],
+            [
+              "Internal energy U",
+              "State",
+              "Its change depends only on endpoints"
+            ],
+            [
+              "Heat Q",
+              "Process transfer",
+              "Defined only for energy crossing because of temperature difference"
+            ],
+            [
+              "Work W",
+              "Process transfer",
+              "Defined only for energy crossing through macroscopic force/displacement"
+            ]
+          ],
+          "summary": "A system contains internal energy; it does not contain a stored amount of heat or work."
+        },
+        {
+          "type": "text",
+          "text": "So in Q002, statements **I and III only** are correct: internal energy is a state function and pressure describes an equilibrium state, but work is not stored in the state. In Q070, **I, III and IV only** are state variables: pressure, volume and internal energy."
+        },
+        {
+          "type": "derive",
+          "intro": "A useful endpoint test separates state functions from path quantities.",
+          "steps": [
+            {
+              "title": "State function test",
+              "text": "For the same initial and final states, the change is fixed.",
+              "math": "\\Delta U=U_f-U_i"
+            },
+            {
+              "title": "Path quantities",
+              "text": "Heat and work can differ between two routes connecting the same endpoints.",
+              "math": "Q_1\\ne Q_2,\\qquad W_1\\ne W_2\\ \\text{in general}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "p, V, T and U are state variables.",
+            "Q and W are process quantities.",
+            "Heat is not 'contained' in a body.",
+            "Work is not stored in a thermodynamic state.",
+            "A state variable is determined by the state, not by how the state was reached.",
+            "ΔU can be compared between endpoints even when Q and W differ."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A gas is taken from state X to state Y by two different routes. Which quantity must have the same change on both routes?",
+          "options": [
+            "Heat supplied",
+            "Work done",
+            "Internal energy",
+            "Heat and work separately"
+          ],
+          "answer": 2,
+          "why": "Internal energy is a state function, so ΔU depends only on X and Y. Heat and work can vary with the route."
+        },
+        {
+          "type": "takeaway",
+          "text": "Ask one question: **does this quantity belong to the state, or does it describe energy crossing the boundary while the state changes?**"
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can pressure be a state variable even though it may change during a process?",
+          "a": "A state variable can change from state to state; what matters is that each equilibrium state has a definite value independent of the path taken to reach it."
+        },
+        {
+          "q": "Why is heat not another form of internal energy?",
+          "a": "Heat is the name for energy in transit due to temperature difference; after transfer, that energy contributes to the system's internal energy."
+        }
+      ],
+      "simpler": "Thermodynamics separates properties of a state from energy transfers during a process. Pressure, volume, temperature and internal energy belong to the equilibrium state, so they are state variables. Heat and work do not belong to the state; they describe energy crossing the system boundary during a process. That is why a system can have a definite U but not a stored amount of Q or W. For the same initial and final states, ΔU is fixed, while Q and W may differ along different paths. Hence Q002 gives I and III only, and Q070 gives pressure, volume and internal energy as the state variables."
+    },
+    {
+      "id": "ideal-versus-attractive-gas-internal-energy",
+      "title": "Why constant temperature fixes ideal-gas internal energy but not the internal energy of an interacting gas",
+      "doubt": "If temperature stays constant, shouldn't internal energy stay constant for every gas?",
+      "questions": [
+        "QTDY_Q008",
+        "QTDY_Q076"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That shortcut works perfectly for an ideal gas. What changes for a real interacting gas is **internal energy can include intermolecular potential energy, so changing volume can change $U$ even when $T$ is fixed**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Gas model",
+            "Internal energy"
+          ],
+          "rows": [
+            [
+              "Ideal gas",
+              "Depends only on temperature at fixed composition"
+            ],
+            [
+              "Attractive gas model",
+              "Can depend on both temperature and volume"
+            ],
+            [
+              "Isothermal ideal-gas process",
+              "ΔU=0"
+            ],
+            [
+              "Isothermal interacting-gas process",
+              "ΔU may be nonzero"
+            ]
+          ],
+          "summary": "Constant temperature guarantees constant internal energy only for an ideal gas."
+        },
+        {
+          "type": "derive",
+          "intro": "Use the model given in the bank,",
+          "steps": [
+            {
+              "title": "Internal-energy model",
+              "text": "The attraction term is negative.",
+              "math": "U=nC_vT-\\frac{an^2}{V}"
+            },
+            {
+              "title": "Isothermal expansion",
+              "text": "T is fixed while V increases, so $1/V$ decreases.",
+              "math": "-\\frac{an^2}{V}\\ \\text{becomes less negative}"
+            },
+            {
+              "title": "Result",
+              "text": "Therefore",
+              "math": "\\Delta U>0\\ \\text{for expansion at fixed }T",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Reverse the process for isothermal compression.",
+          "steps": [
+            {
+              "title": "Compression",
+              "text": "V decreases, so 1/V increases.",
+              "math": "-\\frac{an^2}{V}\\ \\text{becomes more negative}"
+            },
+            {
+              "title": "Result",
+              "text": "The attractive gas can lose internal energy.",
+              "math": "\\Delta U<0"
+            },
+            {
+              "title": "Ideal-gas comparison",
+              "text": "For the ideal gas at the same constant T,",
+              "math": "\\Delta U=0",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Physically, when attractive particles move farther apart, their potential energy increases; when they are pushed closer, the attractive potential energy decreases. That is why Q008 says **U increases on isothermal expansion**, while Q076 says the attractive gas **can lose internal energy on isothermal compression** even though the ideal gas does not."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Ideal-gas U depends only on T.",
+            "Intermolecular interactions can add volume dependence to U.",
+            "For U=nCvT−an²/V, isothermal expansion raises U.",
+            "For the same model, isothermal compression lowers U.",
+            "Work done on an interacting gas need not all remain as internal energy; heat may leave.",
+            "Do not generalize the ideal-gas rule ΔU=0 at constant T to every real gas."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "For the model $U=C-\\alpha/V$ with positive constants $C$ and $\\alpha$, the gas volume doubles at fixed temperature. What happens to U?",
+          "options": [
+            "It decreases",
+            "It stays fixed",
+            "It increases",
+            "Its sign must reverse"
+          ],
+          "answer": 2,
+          "why": "The negative term −α/V becomes less negative when V increases, so U rises."
+        },
+        {
+          "type": "takeaway",
+          "text": "The safe rule is **ideal gas: $U(T)$ only; interacting gas: check whether the given model also depends on volume**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can compression lower internal energy even though work is done on the gas?",
+          "a": "The gas can simultaneously release heat, and its attractive potential energy can become more negative as particles move closer."
+        },
+        {
+          "q": "Does every real gas have exactly the term −an²/V?",
+          "a": "No. That is the simplified model specified in these questions; the general lesson is that interactions can make U depend on more than temperature."
+        }
+      ],
+      "simpler": "For an ideal gas, internal energy depends only on temperature, so any isothermal process has ΔU=0. An interacting gas can behave differently because intermolecular potential energy may depend on volume. In the bank model U=nC_vT−an²/V. During isothermal expansion, V increases, so −an²/V becomes less negative and U increases. During isothermal compression, the term becomes more negative, so the attractive gas can lose internal energy. This does not violate the first law because work input can be accompanied by heat transfer out of the gas. The ideal-gas shortcut therefore cannot be applied automatically to a real interacting gas."
+    },
+    {
+      "id": "pv-work-straight-lines-and-variable-pressure",
+      "title": "Gas work is the signed area under the p–V path, so integrate when pressure changes",
+      "doubt": "When can I use average pressure times volume change, and when do I have to integrate $p(V)$?",
+      "questions": [
+        "QTDY_Q014",
+        "QTDY_Q015",
+        "QTDY_Q082",
+        "QTDY_Q083"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’ve got the basic work idea: pressure acting through a volume change transfers energy. The part to add is **quasistatic gas work is $\\int p\\,dV$—a straight-line path gives a trapezoid, while a curved algebraic path must be integrated**."
+        },
+        {
+          "type": "derive",
+          "intro": "For quasistatic motion,",
+          "steps": [
+            {
+              "title": "Differential work",
+              "text": "A piston displacement changes volume by dV.",
+              "math": "dW_{by}=p\\,dV"
+            },
+            {
+              "title": "Total work",
+              "text": "Therefore",
+              "math": "W_{by}=\\int_{V_i}^{V_f}p(V)\\,dV"
+            },
+            {
+              "title": "Sign",
+              "text": "Expansion has dV>0; compression has dV<0.",
+              "math": "W_{on}=-W_{by}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For the straight expansion from (1 m³, 2 kPa) to (4 m³, 6 kPa), pressure varies linearly, so use the trapezoid area.",
+          "math": [
+            "W=\\frac{2+6}{2}(4-1)=12\\ \\text{kPa m}^3=12\\ \\text{kJ}"
+          ],
+          "result": "Work by the gas = 12 kJ."
+        },
+        {
+          "type": "apply",
+          "text": "For the straight compression in Q082, the checked graph has endpoint pressures 2P₀ and 6P₀ and a volume decrease of 4V₀.",
+          "math": [
+            "W_{on}=\\frac{2P_0+6P_0}{2}(4V_0)=16P_0V_0"
+          ],
+          "result": "Work done on the gas = 16P₀V₀."
+        },
+        {
+          "type": "derive",
+          "intro": "For a nonlinear path, integrate the stated pressure law.",
+          "steps": [
+            {
+              "title": "P=bV from V₀ to 3V₀",
+              "text": "Use",
+              "math": "W=\\int_{V_0}^{3V_0}bV\\,dV=4bV_0^2",
+              "boxed": true
+            },
+            {
+              "title": "P=a/V² from V₀ to 2V₀",
+              "text": "Use",
+              "math": "W=\\int_{V_0}^{2V_0}aV^{-2}\\,dV=\\frac{a}{2V_0}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Quasistatic work by gas is ∫p dV.",
+            "Straight-line p–V path → trapezoid area = mean pressure × ΔV.",
+            "Expansion gives positive work by the gas.",
+            "Compression gives negative work by the gas but positive work on the gas.",
+            "For P=bV or P=a/V², integrate the function; do not freeze pressure at an endpoint.",
+            "1 kPa·m³ = 1 kJ."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A gas expands quasistatically while pressure falls linearly from 8 kPa to 4 kPa as volume rises by 2 m³. What work does the gas do?",
+          "options": [
+            "8 kJ",
+            "12 kJ",
+            "16 kJ",
+            "24 kJ"
+          ],
+          "answer": 1,
+          "why": "For a straight p–V path, work is mean pressure times ΔV: [(8+4)/2]×2=12 kJ."
+        },
+        {
+          "type": "takeaway",
+          "text": "Before calculating work, look at the path shape: **straight line → trapezoid; formula $p(V)$ → integrate; compression flips the sign of work by the gas**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is average pressure valid for a straight line?",
+          "a": "Because the area under a linear p–V segment is exactly the trapezoid area, equal to mean endpoint pressure times the volume change."
+        },
+        {
+          "q": "Why can I not use final pressure for the whole path?",
+          "a": "The pressure changes continuously, so using one endpoint assumes a rectangular area instead of the actual area under the curve."
+        }
+      ],
+      "simpler": "For quasistatic gas motion, work done by the gas is W=∫p dV, the signed area under the p–V path. Expansion gives positive work; compression gives negative work by the gas and positive work on it. A straight-line path has trapezoid area, so the 2-to-6 kPa expansion over 3 m³ gives 12 kJ, and the checked compression graph gives 16P₀V₀ of work on the gas. Curved paths require integration: P=bV from V₀ to 3V₀ gives 4bV₀², while P=a/V² from V₀ to 2V₀ gives a/(2V₀)."
+    },
+    {
+      "id": "ideal-gas-internal-energy-from-pv",
+      "title": "For an ideal gas, $PV=nRT$ lets you read internal-energy changes directly from endpoint $PV$ values",
+      "doubt": "Why can these ideal-gas internal-energy questions be solved just from $PV$ without knowing the path?",
+      "questions": [
+        "QTDY_Q017",
+        "QTDY_Q085"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The path is irrelevant here because internal energy is a state function. The useful shortcut is **for an ideal gas, $PV=nRT$, so $U=(f/2)PV$ when the active molecular degrees of freedom $f$ are known**."
+        },
+        {
+          "type": "derive",
+          "intro": "Equipartition gives ideal-gas internal energy,",
+          "steps": [
+            {
+              "title": "General form",
+              "text": "For f active quadratic degrees of freedom,",
+              "math": "U=\\frac{f}{2}nRT=\\frac{f}{2}PV"
+            },
+            {
+              "title": "Monatomic gas",
+              "text": "f=3, so",
+              "math": "U=\\frac32PV"
+            },
+            {
+              "title": "Rigid diatomic gas",
+              "text": "f=5 when vibrations are inactive.",
+              "math": "U=\\frac52PV",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For the rigid-diatomic gas, PV changes from 800 J to 560 J.",
+          "math": [
+            "\\Delta U=\\frac52(560-800)=-600\\ \\text{J}"
+          ],
+          "result": "Internal energy decreases by 600 J."
+        },
+        {
+          "type": "apply",
+          "text": "For the monatomic gas, use 1 kPa·L=1 J: $P_1V_1=100\\times4=400$ J and $P_2V_2=250\\times3=750$ J.",
+          "math": [
+            "\\Delta U=\\frac32(750-400)=525\\ \\text{J}"
+          ],
+          "result": "Internal energy increases by 525 J."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Common error",
+            "Why wrong"
+          ],
+          "rows": [
+            [
+              "Use Δ(PV) directly",
+              "Misses the factor f/2"
+            ],
+            [
+              "Use 3/2 for a rigid diatomic gas",
+              "Uses monatomic degrees of freedom"
+            ],
+            [
+              "Use 5/2 for a monatomic gas",
+              "Overcounts degrees of freedom"
+            ],
+            [
+              "Reverse initial and final",
+              "Flips the sign of ΔU"
+            ]
+          ],
+          "summary": "Pick the correct molecular factor, then take final minus initial."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Ideal gas: PV=nRT.",
+            "Monatomic ideal gas: U=3PV/2.",
+            "Rigid diatomic ideal gas: U=5PV/2 when vibrations are inactive.",
+            "ΔU depends only on endpoint PV values.",
+            "1 kPa·L = 1 J.",
+            "Always use final minus initial."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "For a monatomic ideal gas, the product $PV$ increases by 120 J between two equilibrium states. What is the corresponding change in internal energy?",
+          "options": [
+            "80 J",
+            "120 J",
+            "180 J",
+            "240 J"
+          ],
+          "answer": 2,
+          "why": "For a monatomic ideal gas, ΔU=(3/2)Δ(PV)=(3/2)(120)=180 J."
+        },
+        {
+          "type": "takeaway",
+          "text": "When the gas is ideal and the molecular type is given, **convert endpoint $PV$ values to $U$ with the correct factor and ignore the path**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does the path not matter for ΔU?",
+          "a": "Internal energy is a state function; for an ideal gas it is fixed by temperature, and PV fixes temperature for a given amount of gas."
+        },
+        {
+          "q": "Why is 1 kPa·L equal to 1 J?",
+          "a": "1000 Pa multiplied by 10⁻³ m³ equals 1 Pa·m³, which is 1 joule."
+        }
+      ],
+      "simpler": "For an ideal gas, PV=nRT, and equipartition gives U=(f/2)nRT=(f/2)PV. A monatomic gas has f=3, so U=3PV/2; a rigid diatomic gas with inactive vibrations has f=5, so U=5PV/2. Because U is a state function, only the endpoint PV values matter, not the path between them. Thus the rigid-diatomic change from 800 J to 560 J gives ΔU=(5/2)(−240)=−600 J. For the monatomic case, 100 kPa×4 L=400 J and 250 kPa×3 L=750 J, giving ΔU=(3/2)(350)=525 J. Always use final minus initial and the correct molecular factor."
+    }
+  ]
+}
