@@ -1,0 +1,148 @@
+{
+  "chapter": "phy11-thermo",
+  "topic": "t08-thermal-equilibrium",
+  "lessons": [
+    {
+      "id": "equilibrium-temperature-and-entropy-production",
+      "title": "Why isolated thermal contact conserves energy but increases total entropy",
+      "doubt": "If two bodies are isolated from the surroundings, shouldn't both total energy and total entropy stay constant while they reach the same temperature?",
+      "questions": [
+        "QTDY_Q067",
+        "QTDY_Q135"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’ve got the energy part right: no energy leaves the insulated pair. What changes is **entropy is not conserved in spontaneous heat flow across a finite temperature difference; first find the energy-conserving final temperature, then add the two signed entropy changes**."
+        },
+        {
+          "type": "derive",
+          "intro": "For two bodies with constant heat capacities $C_1$ and $C_2$ in an insulated enclosure,",
+          "steps": [
+            {
+              "title": "Energy balance",
+              "text": "Heat lost by one equals heat gained by the other.",
+              "math": "C_1(T_f-T_1)+C_2(T_f-T_2)=0"
+            },
+            {
+              "title": "Final temperature",
+              "text": "Therefore",
+              "math": "T_f=\\frac{C_1T_1+C_2T_2}{C_1+C_2}",
+              "boxed": true
+            },
+            {
+              "title": "Interpretation",
+              "text": "The equilibrium temperature is weighted toward the body with the larger heat capacity.",
+              "math": "T_f\\ \\text{lies between }T_1\\text{ and }T_2"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Entropy is a state function, so calculate each body's change along a convenient reversible reference path.",
+          "steps": [
+            {
+              "title": "One body",
+              "text": "For constant heat capacity,",
+              "math": "\\Delta S_i=C_i\\ln\\frac{T_f}{T_i}"
+            },
+            {
+              "title": "Total",
+              "text": "Add the signed changes.",
+              "math": "\\Delta S_{tot}=\\sum_i C_i\\ln\\frac{T_f}{T_i}",
+              "boxed": true
+            },
+            {
+              "title": "Second law",
+              "text": "For spontaneous equilibration in an isolated system,",
+              "math": "\\Delta S_{tot}>0"
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Q067 has equal heat capacities $C$ at $T$ and $4T$, so the common temperature is the arithmetic mean.",
+          "math": [
+            "T_f=\\frac{T+4T}{2}=\\frac52T",
+            "\\Delta S=C\\ln\\frac52+C\\ln\\frac58=C\\ln\\frac{25}{16}"
+          ],
+          "result": "Total entropy change = $C\\ln(25/16)>0$."
+        },
+        {
+          "type": "apply",
+          "text": "Q135 has heat capacities $2C$ at $T$ and $C$ at $4T$.",
+          "math": [
+            "T_f=\\frac{2C(T)+C(4T)}{3C}=2T",
+            "\\Delta S=2C\\ln2+C\\ln\\frac12=C\\ln2"
+          ],
+          "result": "Total entropy change = $C\\ln2>0$."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Quantity",
+            "What happens in the isolated pair"
+          ],
+          "rows": [
+            [
+              "Total energy",
+              "Conserved"
+            ],
+            [
+              "Cold body's entropy",
+              "Increases"
+            ],
+            [
+              "Hot body's entropy",
+              "Decreases"
+            ],
+            [
+              "Total entropy",
+              "Increases for spontaneous finite-temperature-difference heat flow"
+            ]
+          ],
+          "summary": "The cold body's entropy gain is larger in magnitude than the hot body's entropy loss."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Find $T_f$ from energy conservation before doing entropy.",
+            "Equal heat capacities give the arithmetic mean temperature.",
+            "Unequal heat capacities require a weighted mean.",
+            "For constant $C$, use $\\Delta S=C\\ln(T_f/T_i)$ with absolute temperatures.",
+            "The hotter body's entropy change is negative; the colder body's is positive.",
+            "For isolated spontaneous equilibration, total entropy increases, not stays zero.",
+            "Do not replace the energy-weighted final temperature by a geometric mean."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two bodies are isolated together and spontaneously reach one common temperature. One body's entropy falls during the process. What must be true of the other body's entropy gain?",
+          "options": [
+            "It must be smaller in magnitude",
+            "It must be exactly equal in magnitude",
+            "It must be larger in magnitude",
+            "Its sign cannot be inferred"
+          ],
+          "answer": 2,
+          "why": "For an isolated spontaneous process, total entropy increases, so the positive entropy gain must exceed the magnitude of the other body's entropy loss."
+        },
+        {
+          "type": "takeaway",
+          "text": "In thermal equilibration, use the sequence **energy conservation for $T_f$ first, entropy bookkeeping second**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can we use a reversible formula for entropy when the real heat flow is irreversible?",
+          "a": "Entropy is a state function, so its change depends only on the initial and final states; any convenient reversible reference path may be used to calculate it."
+        },
+        {
+          "q": "Why is the total entropy not zero if the enclosure is insulated?",
+          "a": "Insulation stops entropy transfer with the surroundings, but irreversibility inside the enclosure generates entropy."
+        }
+      ],
+      "simpler": "For two bodies reaching thermal equilibrium inside an insulated enclosure, total energy is conserved but total entropy generally increases. First use the energy balance $C_1(T_f-T_1)+C_2(T_f-T_2)=0$ to find the common final temperature. Then calculate each body's entropy change from $\\Delta S=C\\ln(T_f/T_i)$ and add the signed values. Equal heat capacities at $T$ and $4T$ give $T_f=5T/2$ and total entropy change $C\\ln(25/16)$. Heat capacities $2C$ and $C$ at the same initial temperatures give $T_f=2T$ and total entropy change $C\\ln2$. The cold body's entropy gain exceeds the hot body's loss."
+    }
+  ]
+}
