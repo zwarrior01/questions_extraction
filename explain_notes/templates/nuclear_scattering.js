@@ -34,15 +34,15 @@ function nuclear_scattering(p, labels, x) {
 
   // Above-centre alpha is repelled upward, away from the positive nucleus.
   if (wants("small-angle")) {
-    o += `<path d="M28 105 C108 105 149 105 176 99 C205 92 247 86 326 84" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
-    o += arrowHead(326, 84, "right", "var(--green)");
+    o += `<path d="M28 105 C110 105 151 105 177 98 C196 93 211 88 226 86 L326 76" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"/>`;
+    o += arrowHead(326, 76, "right", "var(--green)");
     o += `<text x="32" y="130" style="fill:var(--green);font-size:11.5px">small deflection</text>`;
   }
 
   // Close pass below the nucleus: stronger repulsion bends the alpha farther downward.
-  o += `<path d="M28 184 C106 184 147 184 171 197 C201 214 249 244 326 252" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
-  o += arrowHead(326, 252, "right", "var(--green)");
-  o += `<text x="254" y="276" text-anchor="middle" style="fill:var(--green);font-size:11.5px">${label('deflected_path', 'Few bend strongly')}</text>`;
+  o += `<path d="M28 184 C106 184 147 184 171 196 C191 206 208 220 225 233 L326 286" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round"/>`;
+  o += arrowHead(326, 286, "right", "var(--green)");
+  o += `<text x="250" y="304" text-anchor="middle" style="fill:var(--green);font-size:11.5px">${label('deflected_path', 'Few bend strongly')}</text>`;
 
   // Head-on alpha stops at closest approach and reverses along the same line.
   if (wants("backscatter")) {
@@ -62,7 +62,7 @@ function nuclear_scattering(p, labels, x) {
   o += `<text x="${cx}" y="${cy - 24}" text-anchor="middle" style="fill:var(--accent);font-size:11.5px;font-weight:600">${label('nucleus', 'Tiny, massive, positive nucleus')}</text>`;
   o += `<line x1="${cx}" y1="${cy - 20}" x2="${cx}" y2="${cy - 12}" style="stroke:var(--accent);stroke-width:1.3"/>`;
 
-  o += `<text x="175" y="310" text-anchor="middle" style="fill:var(--muted);font-size:11px">Closer pass &#8594; stronger repulsion &#8594; larger deflection</text>`;
+  o += `<text x="175" y="328" text-anchor="middle" style="fill:var(--muted);font-size:11px">Closer pass &#8594; stronger repulsion &#8594; larger deflection</text>`;
 
-  return `<svg class="fig" viewBox="0 0 350 324" role="img" aria-label="Rutherford alpha-particle scattering from a small positive nucleus">${o}</svg>`;
+  return `<svg class="fig" viewBox="0 0 350 342" role="img" aria-label="Rutherford alpha-particle scattering from a small positive nucleus">${o}</svg>`;
 }
