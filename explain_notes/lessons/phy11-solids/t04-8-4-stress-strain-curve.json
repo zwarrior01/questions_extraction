@@ -1,0 +1,390 @@
+{
+  "chapter": "phy11-solids",
+  "topic": "t04-8-4-stress-strain-curve",
+  "lessons": [
+    {
+      "id": "young-modulus-from-initial-slope",
+      "title": "How to read Young's modulus from a stress–strain graph without confusing it with strength",
+      "doubt": "If one curve is steeper and another reaches a higher stress, which one actually has the larger Young's modulus?",
+      "questions": [
+        "QSOB_Q057",
+        "QSOB_Q058",
+        "QSOL_Q020",
+        "QSOL_Q021"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’re noticing two different graph features, and both matter—but they answer different questions. The clean distinction is **Young’s modulus comes from the initial slope, while ultimate tensile strength comes from the highest stress reached**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Graph feature",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "Initial straight-line slope",
+              "Young's modulus Y"
+            ],
+            [
+              "Higher initial slope",
+              "Larger Y; stiffer in tension"
+            ],
+            [
+              "Highest stress on the curve",
+              "Ultimate tensile stress σu"
+            ],
+            [
+              "Large strain at fracture",
+              "More ductile behaviour, not necessarily larger Y"
+            ]
+          ],
+          "summary": "Slope, peak height and fracture strain are three independent pieces of information."
+        },
+        {
+          "type": "derive",
+          "intro": "In the linear elastic range, use the slope of stress versus strain.",
+          "steps": [
+            {
+              "title": "Definition",
+              "text": "Young's modulus is stress divided by strain in the initial linear region.",
+              "math": "Y=\\frac{\\sigma}{\\epsilon}"
+            },
+            {
+              "title": "Graph point 1",
+              "text": "At stress 80 MPa and strain 0.10%=0.001, the slope is",
+              "math": "Y=\\frac{8.0\\times10^7}{1.0\\times10^{-3}}=8.0\\times10^{10}\\ \\text{Pa}",
+              "boxed": true
+            },
+            {
+              "title": "Graph point 2",
+              "text": "At stress 3.0×10^8 Pa and strain 2.0×10⁻³, the slope is",
+              "math": "Y=\\frac{3.0\\times10^8}{2.0\\times10^{-3}}=1.5\\times10^{11}\\ \\text{Pa}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "When comparing two curves on the same axes, read the **initial slope** and the **peak stress independently**. One material can be steeper but have a lower peak; another can be less stiff yet stronger. In the bank, one comparison has K larger in both, while another has P larger in Y but Q larger in ultimate stress."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Young's modulus = initial stress–strain slope.",
+            "Steeper initial line means larger Y.",
+            "Ultimate tensile stress = maximum stress reached.",
+            "A higher fracture strain does not prove a larger modulus.",
+            "Do not use the curve endpoint to calculate Y unless that point lies in the initial linear region."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two materials are plotted on the same stress–strain axes. Material A starts with the steeper slope, but material B reaches the higher peak stress. Which statement is correct?",
+          "options": [
+            "A has larger Y; B has larger ultimate tensile stress",
+            "B has larger Y and larger ultimate tensile stress",
+            "A must have larger Y and larger ultimate tensile stress",
+            "Peak stress alone determines Y"
+          ],
+          "answer": 0,
+          "why": "Young's modulus depends on initial slope, while ultimate tensile stress depends on the peak height; the rankings can differ."
+        },
+        {
+          "type": "takeaway",
+          "text": "Read a stress–strain graph in layers: **slope = stiffness; peak = strength; fracture strain = ductility**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Can a material with lower Young's modulus have higher ultimate tensile strength?",
+          "a": "Yes. Modulus and ultimate strength come from different parts of the graph and need not rank materials the same way."
+        },
+        {
+          "q": "Why must strain be converted from percent before calculating Y?",
+          "a": "Because strain in Y=σ/ε is a dimensionless fraction, so 0.10% means 0.001."
+        }
+      ],
+      "simpler": "Young's modulus is read from the initial straight-line slope of a stress–strain graph, not from the highest point or the fracture point. In the linear region, Y=σ/ε. Thus 80 MPa at 0.10% strain gives 8×10¹⁰ Pa, while 3×10⁸ Pa at 2×10⁻³ strain gives 1.5×10¹¹ Pa. When comparing two materials, initial slope and peak stress must be read separately. A material may be stiffer but not stronger, or stronger but less stiff. Remember: slope tells modulus, peak stress tells ultimate tensile strength, and large fracture strain indicates ductility."
+    },
+    {
+      "id": "proportional-yield-ultimate-and-fracture-points",
+      "title": "How to read A, B, D and E on a typical metal stress–strain curve",
+      "doubt": "I keep mixing up the proportional limit, yield point, ultimate strength and fracture point. Why isn't fracture necessarily the highest stress?",
+      "questions": [
+        "QSOB_Q059",
+        "QSOL_Q022"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That confusion is common because the curve keeps moving right even after its highest point. The key map is **A ends proportionality, B ends the recoverable elastic region, D is the maximum engineering stress, and E is fracture after the peak**."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Draw a standard tensile stress–strain curve labelled O, A, B, C, D, E. O–A is straight; A–B curves gently; beyond B is plastic; D is the highest stress point; E is farther right at lower stress. Show unloading from a plastic-region point returning to zero stress at nonzero residual strain."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Landmark",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "A",
+              "Proportional limit: end of Hooke-law straight-line region"
+            ],
+            [
+              "B",
+              "Elastic limit / yield landmark in the schematic"
+            ],
+            [
+              "C",
+              "A representative point in the plastic region"
+            ],
+            [
+              "D",
+              "Ultimate tensile strength: maximum engineering stress"
+            ],
+            [
+              "E",
+              "Fracture point"
+            ]
+          ],
+          "summary": "The correct sequence is A → B → D → E."
+        },
+        {
+          "type": "text",
+          "text": "Up to **A**, stress is proportional to strain. From **A to B**, the curve can be nonlinear yet still recoverable in the NCERT schematic. Loading beyond **B** can leave a permanent set."
+        },
+        {
+          "type": "text",
+          "text": "At **D**, engineering stress is maximum. After necking begins, the specimen can continue extending while engineering stress falls, so the stress at fracture **E can be lower than at D**. That is why 'fracture stress exceeds the stress at D' is incorrect."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "A = proportional limit.",
+            "B = elastic-limit/yield landmark.",
+            "D = ultimate tensile-strength point.",
+            "E = fracture point.",
+            "D is the peak stress, not E.",
+            "Plastic deformation can continue after the ultimate point while engineering stress decreases."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A tensile curve rises to a maximum stress and then drops while strain continues increasing until the specimen breaks. Which point corresponds to ultimate tensile strength?",
+          "options": [
+            "The first point where the curve leaves linearity",
+            "The maximum-stress point before the drop",
+            "The fracture endpoint only",
+            "Any point in the elastic region"
+          ],
+          "answer": 1,
+          "why": "Ultimate tensile strength is defined by the maximum engineering stress, which occurs before fracture if the curve drops during necking."
+        },
+        {
+          "type": "takeaway",
+          "text": "Memorise the story, not just letters: **linear → elastic limit/yield → peak stress → fracture**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can stress fall before fracture?",
+          "a": "After necking begins, the load-carrying ability of the specimen decreases. Engineering stress based on original area can therefore fall while extension continues."
+        },
+        {
+          "q": "Is the whole elastic region Hookean?",
+          "a": "No. In the schematic, O–A is Hookean and A–B can be nonlinear but still elastic."
+        }
+      ],
+      "simpler": "On the standard metal stress–strain curve, A marks the proportional limit, where the straight Hooke-law region ends. B marks the elastic-limit or yield landmark in the schematic; loading beyond it can leave permanent strain. D is the ultimate tensile-strength point because it is the highest engineering stress reached. E is the fracture point and can occur at a lower stress than D after necking. Therefore the important order is A → B → D → E. Do not confuse 'where the specimen breaks' with 'where the stress is maximum.'"
+    },
+    {
+      "id": "elastic-limit-and-maximum-recoverable-extension",
+      "title": "How elastic-limit stress turns into the greatest extension without permanent set",
+      "doubt": "If a question gives elastic-limit stress and Young's modulus, how do I turn those into the maximum extension a wire can recover from?",
+      "questions": [
+        "QSOB_Q060",
+        "QSOL_Q023"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You already have the right ingredients: elastic-limit stress tells the largest allowable stress, and Young's modulus converts that stress into strain. The missing link is **maximum recoverable extension = original length × elastic-limit strain**."
+        },
+        {
+          "type": "derive",
+          "intro": "Assuming the stress–strain relation stays linear up to the elastic limit, use Hooke's law first.",
+          "steps": [
+            {
+              "title": "Elastic-limit strain",
+              "text": "At the elastic limit,",
+              "math": "\\epsilon_e=\\frac{\\sigma_e}{Y}"
+            },
+            {
+              "title": "Extension",
+              "text": "Since strain = extension/original length,",
+              "math": "\\Delta L_{max}=L\\epsilon_e=L\\frac{\\sigma_e}{Y}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Alloy wire: L=0.65 m, σe=1.8×10⁸ Pa, Y=9.0×10¹⁰ Pa.",
+          "math": [
+            "\\epsilon_e=\\frac{1.8\\times10^8}{9.0\\times10^{10}}=2.0\\times10^{-3}",
+            "\\Delta L=0.65\\times2.0\\times10^{-3}=1.3\\times10^{-3}\\ \\text{m}=1.3\\ \\text{mm}"
+          ],
+          "result": "Greatest extension without permanent deformation = 1.3 mm."
+        },
+        {
+          "type": "apply",
+          "text": "Steel wire: L=2.4 m, σe=6.0×10⁸ Pa, Y=2.0×10¹¹ Pa.",
+          "math": [
+            "\\epsilon_e=3.0\\times10^{-3}",
+            "\\Delta L=2.4\\times3.0\\times10^{-3}=7.2\\times10^{-3}\\ \\text{m}=7.2\\ \\text{mm}"
+          ],
+          "result": "Greatest extension without permanent deformation = 7.2 mm."
+        },
+        {
+          "type": "text",
+          "text": "The calculation only works this directly because the question states or assumes the material remains linear up to the elastic limit. If the curve is nonlinear near the limit, the actual strain at that limit must be read from the graph instead."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Elastic-limit stress sets the maximum reversible stress.",
+            "If linear to that limit, εe=σe/Y.",
+            "Maximum reversible extension = Lσe/Y.",
+            "Convert the original length to metres before multiplying if you want extension in metres.",
+            "Convert metres to millimetres only at the end.",
+            "Do not confuse elastic-limit stress with Young's modulus."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A wire's elastic-limit stress stays the same, but its length is doubled while the material and area are unchanged. Assuming linear behaviour to the limit, what happens to the greatest recoverable extension?",
+          "options": [
+            "It halves",
+            "It stays the same",
+            "It doubles",
+            "It becomes four times larger"
+          ],
+          "answer": 2,
+          "why": "ΔLmax=Lσe/Y. With σe and Y unchanged, maximum recoverable extension is directly proportional to length."
+        },
+        {
+          "type": "takeaway",
+          "text": "The shortcut is **ΔLmax = Lσe/Y**, but only when linearity to the elastic limit is justified."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does a longer wire have a larger allowable extension at the same elastic strain?",
+          "a": "Strain is fractional extension, ΔL/L. The same allowable fraction of a larger original length gives a larger absolute extension."
+        },
+        {
+          "q": "What if the material is elastic but nonlinear near the limit?",
+          "a": "Then σ/Y is not the correct strain there; use the actual stress–strain curve."
+        }
+      ],
+      "simpler": "To find the greatest extension without permanent deformation, first convert elastic-limit stress into elastic-limit strain using εe=σe/Y, provided the stress–strain relation is linear up to that point. Then multiply by the original length: ΔLmax=Lσe/Y. For the 0.65 m alloy wire, the strain is 0.002 and the maximum extension is 1.3 mm. For the 2.4 m steel wire, the strain is 0.003 and the maximum extension is 7.2 mm. If the material becomes nonlinear before the elastic limit, the strain must be read from the actual curve instead."
+    },
+    {
+      "id": "ductility-brittleness-and-nonlinear-elasticity",
+      "title": "Why large plastic strain means ductile, while a curved recoverable rubber graph is still elastic",
+      "doubt": "Does a material that stretches a lot before breaking have to be soft, and does a curved stress–strain graph mean the deformation is plastic?",
+      "questions": [
+        "QSOB_Q061",
+        "QSOB_Q062",
+        "QSOL_Q024",
+        "QSOL_Q025"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Those are two different ideas that are easy to combine accidentally. The important split is **ductility is about how much permanent deformation occurs before fracture, while elasticity is about whether the shape is recovered after unloading**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Observation",
+            "What it means"
+          ],
+          "rows": [
+            [
+              "Large plastic elongation before fracture",
+              "Ductile"
+            ],
+            [
+              "Very little plastic elongation before fracture",
+              "Brittle"
+            ],
+            [
+              "Returns to original shape after unloading",
+              "Elastic"
+            ],
+            [
+              "Curved loading graph but full recovery",
+              "Nonlinear elastic; typical of elastomers"
+            ]
+          ],
+          "summary": "Fracture strain, initial slope and recovery answer different questions."
+        },
+        {
+          "type": "text",
+          "text": "A ductile metal is suitable for **drawing into wire** because it can undergo substantial permanent elongation without fracturing. A brittle material fractures after very little plastic deformation. This observation alone does not tell you which one has the larger Young's modulus or ultimate tensile strength."
+        },
+        {
+          "type": "text",
+          "text": "Rubber and other elastomers can show a strongly curved stress–strain relation and still return to their original shape. That means the deformation is **elastic but non-Hookean**. One constant Young's modulus cannot describe the whole curved graph because its slope changes with strain."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Ductility = large plastic deformation before fracture.",
+            "Brittleness = little plastic deformation before fracture.",
+            "Wire drawing requires ductility.",
+            "Ductility does not determine Young's modulus.",
+            "Ductility does not by itself determine ultimate tensile strength.",
+            "Elastomers can be nonlinear yet fully elastic.",
+            "A nonlinear curve alone does not prove permanent deformation.",
+            "One constant Y does not describe an entire curved elastomer graph."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A material returns completely to its original length after a large stretch, but the slope of its stress–strain curve changes continuously. Which description fits best?",
+          "options": [
+            "Brittle and Hookean",
+            "Plastic because the slope changes",
+            "Elastic and non-Hookean",
+            "Perfectly rigid"
+          ],
+          "answer": 2,
+          "why": "Complete recovery makes the deformation elastic; changing slope means stress is not proportional to strain throughout, so the response is non-Hookean."
+        },
+        {
+          "type": "takeaway",
+          "text": "Ask separate questions: **how much plastic strain before fracture?** gives ductility; **does it recover?** gives elasticity."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Can a brittle material have a large Young's modulus?",
+          "a": "Yes. Brittleness describes small plastic deformation before fracture, while Young's modulus describes initial elastic slope."
+        },
+        {
+          "q": "Why can't one constant Y describe a rubber band over its whole stretch?",
+          "a": "Because the stress–strain curve is curved, so the slope changes with strain."
+        }
+      ],
+      "simpler": "Ductility and elasticity describe different things. A ductile material undergoes large permanent elongation before fracture, which is why ductile metals can be drawn into wires. A brittle material fractures after very little plastic deformation. Neither observation alone determines Young's modulus or ultimate tensile strength. Elastomers such as rubber are different again: they can have strongly curved stress–strain graphs yet recover completely after unloading. Such behaviour is elastic but non-Hookean. Because the slope changes along a curved graph, one constant Young's modulus cannot describe the entire response. Nonlinearity by itself does not prove permanent deformation."
+    }
+  ]
+}
