@@ -25,7 +25,7 @@ function shear_flow(p, labels, x) {
   o += arrow(185,top-3,244,top-3,'var(--green)',3);
   o += `<text x="246" y="${top-12}" style="fill:var(--green);font-size:11px">drive F = ${f2(F)} N</text>`;
   o += arrow(155,top+7,100,top+7,'var(--accent)',3);
-  o += `<text x="96" y="${top+25}" style="fill:var(--accent);font-size:11px">viscous drag</text>`;
+  o += `<text x="190" y="${top+25}" style="fill:var(--accent);font-size:11px">viscous drag</text>`;
 
   const levels=6;
   for(let i=0;i<levels;i++){
@@ -45,7 +45,7 @@ function shear_flow(p, labels, x) {
   o += `<line x1="${bx}" y1="${fluidTop}" x2="${bx}" y2="${fluidBottom}" style="stroke:var(--muted);stroke-width:1.4"/>`;
   o += `<line x1="${bx-6}" y1="${fluidTop}" x2="${bx+6}" y2="${fluidTop}" style="stroke:var(--muted);stroke-width:1.2"/>`;
   o += `<line x1="${bx-6}" y1="${fluidBottom}" x2="${bx+6}" y2="${fluidBottom}" style="stroke:var(--muted);stroke-width:1.2"/>`;
-  o += `<text x="340" y="139" text-anchor="end" style="fill:var(--muted);font-size:11px">h = ${gapText}</text>`;
+  o += `<text x="${bx-12}" y="139" text-anchor="end" style="fill:var(--muted);font-size:11px">h = ${gapText}</text>`;
 
   o += `<text x="${left}" y="${top-9}" style="fill:var(--ink);font-size:11px">${clean(labels?.moving_plate || 'Moving plate')}</text>`;
   o += `<text x="${left}" y="${bottom+22}" style="fill:var(--ink);font-size:11px">${clean(labels?.fixed_plate || 'Fixed plate')}: u = 0</text>`;
