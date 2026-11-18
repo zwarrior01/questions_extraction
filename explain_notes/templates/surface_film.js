@@ -46,8 +46,8 @@ function surface_film(p, labels, x) {
 
   o += lineArrow(wireX - 3, midY - 13, wireX - 57, midY - 13, 'var(--green)', 2.7, 7);
   o += lineArrow(wireX - 3, midY + 13, wireX - 57, midY + 13, 'var(--green)', 2.7, 7);
-  o += `<text x="${wireX - 64}" y="${midY - 20}" text-anchor="end" style="fill:var(--green);font-size:11.5px">S l</text>`;
-  o += `<text x="${wireX - 64}" y="${midY + 18}" text-anchor="end" style="fill:var(--green);font-size:11.5px">S l</text>`;
+  o += `<text x="${wireX - 30}" y="${midY - 21}" text-anchor="middle" style="fill:var(--green);font-size:11.5px">S l</text>`;
+  o += `<text x="${wireX - 30}" y="${midY + 35}" text-anchor="middle" style="fill:var(--green);font-size:11.5px">S l</text>`;
   o += `<text x="${left + 12}" y="${bottom + 54}" style="fill:var(--ink);font-size:12px">${label('tension_force', 'Each face contributes S l')}</text>`;
   o += `<text x="${left + 12}" y="${bottom + 72}" style="fill:var(--green);font-size:12px;font-weight:600">Total pull = 2Sl = ${fmt(force)} N</text>`;
 
@@ -57,28 +57,28 @@ function surface_film(p, labels, x) {
   o += `<line x1="${wireX}" y1="${dimY - 5}" x2="${wireX}" y2="${dimY + 5}" style="stroke:var(--muted);stroke-width:1.3"/>`;
   o += `<text x="${(oldX + wireX) / 2}" y="${dimY + 16}" text-anchor="middle" style="fill:var(--muted);font-size:11px">d = ${fmt(d)} m</text>`;
 
-  const dimX = 315;
+  const dimX = 280;
   o += `<line x1="${dimX}" y1="${top}" x2="${dimX}" y2="${bottom}" style="stroke:var(--muted);stroke-width:1.3"/>`;
   o += `<line x1="${dimX - 5}" y1="${top}" x2="${dimX + 5}" y2="${top}" style="stroke:var(--muted);stroke-width:1.3"/>`;
   o += `<line x1="${dimX - 5}" y1="${bottom}" x2="${dimX + 5}" y2="${bottom}" style="stroke:var(--muted);stroke-width:1.3"/>`;
-  o += `<text x="${dimX - 8}" y="${midY + 4}" text-anchor="end" style="fill:var(--muted);font-size:11px">l = ${fmt(l)} m</text>`;
+  o += `<text x="${dimX + 9}" y="${midY + 4}" style="fill:var(--muted);font-size:11px">l = ${fmt(l)} m</text>`;
 
-  // Local contact-angle inset: angle is between the solid surface and the film tangent on the liquid side.
-  const cx = 286, cy = 270, R = 38;
+  const cx = 270, cy = 292, R = 48;
   const rad = theta * Math.PI / 180;
-  const tx = cx - R * Math.sin(rad), ty = cy + R * Math.cos(rad);
-  o += `<text x="18" y="238" style="fill:var(--ink);font-size:12px;font-weight:600">Contact geometry</text>`;
-  o += `<line x1="${cx}" y1="242" x2="${cx}" y2="319" style="stroke:var(--accent);stroke-width:5;stroke-linecap:round"/>`;
+  const tx = cx - R * Math.sin(rad), ty = cy - R * Math.cos(rad);
+  o += `<text x="18" y="238" style="fill:var(--ink);font-size:12px;font-weight:600">Contact angle at the wire</text>`;
+  o += `<line x1="${cx}" y1="248" x2="${cx}" y2="326" style="stroke:var(--accent);stroke-width:5;stroke-linecap:round"/>`;
   o += `<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:var(--accent)"/>`;
   o += `<line x1="${cx}" y1="${cy}" x2="${tx}" y2="${ty}" style="stroke:var(--blue);stroke-width:2.6;stroke-linecap:round"/>`;
   const rr = 20;
-  const ax0 = cx, ay0 = cy + rr;
-  const ax1 = cx - rr * Math.sin(rad), ay1 = cy + rr * Math.cos(rad);
-  o += `<path d="M${ax0} ${ay0} A${rr} ${rr} 0 0 1 ${ax1} ${ay1}" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>`;
-  o += `<text x="${cx - 46}" y="${cy + 38}" style="fill:var(--muted);font-size:11px">&#952; = ${fmt(theta)}&#176;</text>`;
-  o += `<text x="74" y="292" style="fill:var(--blue);font-size:12px">${label('contact_line', 'Local tangent')}</text>`;
-  o += `<polyline points="164,288 205,288 ${tx + 7},${ty - 1}" style="fill:none;stroke:var(--blue);stroke-width:1.2"/>`;
-  o += `<text x="18" y="334" style="fill:var(--muted);font-size:11px">Moving the wire by d adds area 2ld; work = 2Sld = ${fmt(work)} J.</text>`;
+  const ax0 = cx, ay0 = cy - rr;
+  const ax1 = cx - rr * Math.sin(rad), ay1 = cy - rr * Math.cos(rad);
+  o += `<path d="M${ax0} ${ay0} A${rr} ${rr} 0 0 0 ${ax1} ${ay1}" style="fill:none;stroke:var(--muted);stroke-width:1.5"/>`;
+  o += `<text x="218" y="289" style="fill:var(--muted);font-size:11px">&#952; = ${fmt(theta)}&#176;</text>`;
+  o += `<text x="${cx + 10}" y="${cy + 29}" style="fill:var(--accent);font-size:11px">wire</text>`;
+  o += `<text x="88" y="264" style="fill:var(--blue);font-size:12px">Film: ${label('contact_line', 'local tangent')}</text>`;
+  o += `<line x1="184" y1="260" x2="${tx - 5}" y2="${ty - 2}" style="stroke:var(--blue);stroke-width:1.2"/>`;
+  o += `<text x="18" y="350" style="fill:var(--muted);font-size:11px">Moving the wire by d adds area 2ld; work = 2Sld = ${fmt(work)} J.</text>`;
 
-  return `<svg class="fig" viewBox="0 0 350 344" role="img" aria-label="soap film pulling a movable wire">${o}</svg>`;
+  return `<svg class="fig" viewBox="0 0 350 360" role="img" aria-label="soap film pulling a movable wire">${o}</svg>`;
 }
