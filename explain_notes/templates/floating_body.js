@@ -92,20 +92,29 @@ function floating_body(p, labels, x) {
   // Separate the markers slightly so both centres remain readable without changing force magnitudes.
   const displayBy = multi && !samePoint && Math.abs(by-bodyCY) < 10 ? bodyCY + 14 : by;
 
-  const arrow = (x0,y0,dy,colour) => {
+  const arrow = (x0,y0,dy,colour,gapY=null) => {
     const y1 = y0 + dy;
     const sign = dy >= 0 ? 1 : -1;
-    return `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1-sign*6}" style="stroke:${colour};stroke-width:2.7;stroke-linecap:round"/>`+
-      `<path d="M ${x0-4} ${y1-sign*7} L ${x0} ${y1} L ${x0+4} ${y1-sign*7} Z" style="fill:${colour}"/>`;
+    const shaftEnd = y1-sign*6;
+    let line = "";
+    const lo=Math.min(y0,shaftEnd), hi=Math.max(y0,shaftEnd);
+    if (Number.isFinite(gapY) && gapY>lo+5 && gapY<hi-5) {
+      line += `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${gapY-sign*6}" style="stroke:${colour};stroke-width:2.7;stroke-linecap:round"/>`;
+      line += `<line x1="${x0}" y1="${gapY+sign*6}" x2="${x0}" y2="${shaftEnd}" style="stroke:${colour};stroke-width:2.7;stroke-linecap:round"/>`;
+    } else {
+      line += `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${shaftEnd}" style="stroke:${colour};stroke-width:2.7;stroke-linecap:round"/>`;
+    }
+    return line + `<path d="M ${x0-4} ${y1-sign*7} L ${x0} ${y1} L ${x0+4} ${y1-sign*7} Z" style="fill:${colour}"/>`;
   };
   const maxForce = Math.max(weightForce, buoyForce, 1);
   const wLen = 20 + 30*(weightForce/maxForce);
   const bLen = 20 + 30*(buoyForce/maxForce);
 
   // Draw force vectors first; the G/B markers are then painted on top so the origins stay obvious.
-  o += arrow(cx, bodyCY, wLen, "var(--ink)");
-  o += arrow(cx, displayBy, -bLen, "var(--green)");
-  o += `<text x="${cx-12}" y="${bodyCY+wLen/2+4}" text-anchor="end" style="fill:var(--ink);font-size:11px">W</text>`;
+  o += arrow(cx, bodyCY, wLen, "var(--ink)", samePoint ? null : displayBy);
+  o += arrow(cx, displayBy, -bLen, "var(--green)", samePoint ? null : bodyCY);
+  const wLabelX = shape.includes("cylinder") ? cx-bodyW/2-10 : cx-12;
+  o += `<text x="${wLabelX}" y="${bodyCY+wLen/2+4}" text-anchor="end" style="fill:var(--ink);font-size:11px">W</text>`;
   o += `<text x="${cx-12}" y="${displayBy-bLen/2+4}" text-anchor="end" style="fill:var(--green);font-size:11px">FB</text>`;
 
   if (!samePoint) {
