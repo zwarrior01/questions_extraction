@@ -1,0 +1,237 @@
+{
+  "chapter": "phy11-fluids",
+  "topic": "t02-introduction",
+  "lessons": [
+    {
+      "id": "shear-versus-flow",
+      "title": "Why rubber stops deforming but oil keeps flowing",
+      "doubt": "Rubber and oil both change shape when pushed. Why is only oil called a fluid?",
+      "questions": [
+        "QFLB_Q064"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right: both rubber and oil can change shape. But the missing idea is **what happens while the sideways force continues to act**. Rubber can settle into a new shape; ordinary oil and air keep deforming. The ability to sustain a nonzero shear stress at rest is the key distinction."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Show two side-by-side time sequences under the same sustained tangential force: an elastic rubber block fixed at its base, with top displaced sideways by a finite amount and then stationary; a layer of ordinary oil between plates, bottom fixed and upper plate moving continuously, with initially vertical material markers becoming progressively tilted. Use identical observation times, and distinguish force arrows from velocity arrows."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Under sustained shear",
+            "Elastic solid",
+            "Ordinary liquid or gas"
+          ],
+          "rows": [
+            [
+              "Initially",
+              "Changes shape",
+              "Changes shape"
+            ],
+            [
+              "After a long time",
+              "Can settle at finite strain",
+              "Continues deforming"
+            ],
+            [
+              "At rest",
+              "Can sustain shear stress",
+              "Cannot sustain nonzero shear stress"
+            ]
+          ],
+          "summary": "Watch the deformation over time, not just the initial change in shape."
+        },
+        {
+          "type": "visual",
+          "template": "shear_flow",
+          "params": {
+            "plate_area": 1,
+            "speed": 0.1,
+            "gap": 0.1,
+            "viscosity": 1
+          },
+          "labels": {
+            "moving_plate": "Continues moving",
+            "fixed_plate": "At rest",
+            "velocity_profile": "Different layers move at different speeds",
+            "shear_force": "Tangential force"
+          },
+          "caption": "Viscosity resists relative motion between layers, but does not give the fluid static shear rigidity."
+        },
+        {
+          "type": "derive",
+          "intro": "Here is a preview of the physics behind this distinction, for a linearly elastic solid and a Newtonian fluid.",
+          "steps": [
+            {
+              "title": "Elastic solid",
+              "text": "Shear stress $\\tau$ is proportional to shear strain $\\gamma$; $G$ is shear modulus.",
+              "math": "\\tau=G\\gamma"
+            },
+            {
+              "title": "Newtonian fluid",
+              "text": "Shear stress is proportional to the rate of shear strain; $\\eta$ is viscosity.",
+              "math": "\\tau=\\eta\\,\\frac{d\\gamma}{dt}"
+            },
+            {
+              "title": "Keep stress constant",
+              "text": "The solid has finite strain; the fluid accumulates strain as time passes in ideal simple shear.",
+              "math": "\\gamma_{\\rm solid}=\\frac{\\tau}{G},\\qquad \\gamma_{\\rm fluid}(t)-\\gamma_{\\rm fluid}(0)=\\frac{\\tau t}{\\eta}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Time (s)",
+            "min": 0,
+            "max": 5
+          },
+          "y": {
+            "label": "Accumulated fluid shear strain"
+          },
+          "expr": "0.2*x",
+          "note": "For a constant shear stress of 0.2 Pa and viscosity 1 Pa·s, strain grows with time. An elastic solid can instead settle at a fixed strain."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Shear means a tangential force per unit area.",
+            "An ordinary fluid at rest exerts normal pressure but cannot sustain nonzero static shear.",
+            "High viscosity means stronger resistance to flow, not necessarily solid-like static rigidity."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A layer of syrup and an elastic block experience a constant small tangential stress. After initial transients, which observation identifies the syrup as a fluid?",
+          "options": [
+            "Its volume instantly doubles",
+            "Its shear deformation continues to increase",
+            "Its shear strain remains fixed indefinitely",
+            "It cannot exert normal pressure"
+          ],
+          "answer": 1,
+          "why": "The syrup keeps deforming under sustained shear. A solid can balance the stress with finite elastic deformation."
+        },
+        {
+          "type": "takeaway",
+          "text": "A fluid is not defined by how easily it changes shape once; it is defined by continuing to deform under sustained shear."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Does a thick liquid like honey count as a fluid?",
+          "a": "Yes. Its high viscosity slows deformation but it still flows under sustained shear."
+        },
+        {
+          "q": "Can water at rest exert force?",
+          "a": "Yes. It exerts normal pressure on the container walls even though it cannot sustain static tangential stress."
+        }
+      ],
+      "simpler": "Imagine placing your palm on a rubber eraser and pushing its top sideways while holding its bottom fixed. The eraser bends a little and can stay in that bent shape while you keep pushing. Now imagine pushing a plate over a layer of oil. If you maintain the sideways force, the plate can keep moving as the oil layers slide past one another. Both materials change shape, but only the oil continues flowing under the sustained stress. Even very thick oil behaves this way; it simply moves more slowly. That continuing deformation is what makes it a fluid."
+    },
+    {
+      "id": "shape-versus-volume",
+      "title": "Why water takes the container's shape but air fills it",
+      "doubt": "If water and air are both fluids, why doesn't water fill the whole bottle like air?",
+      "questions": [
+        "QFLU_Q001"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that both water and air can flow and take the shape of a container. The missing idea is **shape and volume are different properties**. Water can change its shape without changing its volume much. Air can change both quite easily."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Show a fixed amount of water transferred from a tall narrow vessel into a broad shallow vessel, with equal liquid volumes and different free-surface heights. Beside it show a fixed amount of gas in two sealed cylinders of different piston positions, occupying the entire available volume in each. Add a solid block retaining its shape as a contrast. Emphasize liquid free surface and gas filling the whole available region."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Property",
+            "Solid",
+            "Liquid",
+            "Gas"
+          ],
+          "rows": [
+            [
+              "Own definite shape",
+              "Generally yes",
+              "No",
+              "No"
+            ],
+            [
+              "Volume at ordinary pressure",
+              "Nearly fixed",
+              "Nearly fixed",
+              "Depends strongly on pressure and temperature"
+            ],
+            [
+              "Fills available container volume",
+              "No",
+              "Only if enough liquid",
+              "Yes"
+            ],
+            [
+              "Compressibility",
+              "Usually small",
+              "Usually small",
+              "Much greater"
+            ],
+            [
+              "Flows under sustained shear",
+              "Generally no",
+              "Yes",
+              "Yes"
+            ]
+          ],
+          "summary": "Liquids and gases share the ability to flow, not the same compressibility."
+        },
+        {
+          "type": "text",
+          "text": "Try imagining two sealed syringes, one filled completely with water and one containing air. Push both plungers gently. The air compresses much more easily. Water molecules are already close together, whereas gas molecules have much more space between them. This is why the same pressure increase typically produces a much larger fractional volume decrease in a gas."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Fixed volume is an approximation at a specified pressure and temperature; liquids and solids are not perfectly incompressible.",
+            "A liquid takes the container shape in the region it occupies; it need not fill the entire container.",
+            "A gas expands to occupy the accessible volume of its container.",
+            "Both liquids and gases are fluids because they flow."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A sealed syringe contains either liquid water or air, with no leakage. At the same initial temperature, a modest pressure increase is applied slowly. Which observation is expected?",
+          "options": [
+            "Water loses much more fractional volume than air",
+            "Both lose exactly the same fractional volume",
+            "Air loses much more fractional volume than water",
+            "Neither can change volume at all"
+          ],
+          "answer": 2,
+          "why": "Gases are generally much more compressible than liquids; neither is perfectly incompressible."
+        },
+        {
+          "type": "takeaway",
+          "text": "Flow tells you how shape changes; compressibility tells you how volume changes. Don't confuse the two."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Is a liquid's volume absolutely fixed?",
+          "a": "No. Pressure and temperature can change it, but under ordinary modest pressure changes the compression is small."
+        },
+        {
+          "q": "Why do gases fill a container?",
+          "a": "Their molecules move randomly and spread through the available space; a gas has no fixed volume of its own."
+        }
+      ],
+      "simpler": "Pour a glass of water into a wide bowl. The water spreads and becomes shallower, but you still have almost exactly the same amount and volume of water. Now trap some air in a syringe and push the plunger. The same amount of air can occupy a much smaller volume. Water and air are both fluids because they can change shape and flow. Their difference is how easily their volumes change. Water particles are already packed fairly close together, so squeezing water is difficult. Gas particles have much more space between them, so squeezing air is comparatively easy."
+    }
+  ]
+}
