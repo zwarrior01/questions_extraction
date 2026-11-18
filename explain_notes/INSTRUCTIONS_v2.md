@@ -23,5 +23,7 @@ The notes are written. Now the diagrams get the care of a great teacher drawing 
 7. In `queue_v2.csv` set the row to `done` with `done_at` and a one-line `comment`; commit only this topic as
    `v2 <chapter>/<topic>: N diagrams`. Then stop and report: diagrams made, ids kept/added, any doubts.
 
+**Size rules (added after V01):** each SVG has at most 3 panels and is at most ~1400 units tall. Draw each idea ONCE: never repeat a panel that already exists in another svg_v2 file (no "overview/map" file that copies the others). Put every label in clear space, never on top of a curve or line.
+
 Never touch main or other branches, never open a pull request, never edit notes_part*.html or questions.json in
 this pass. When I say "next", do the next pending row.
