@@ -1,0 +1,682 @@
+{
+  "chapter": "phy11-thermal",
+  "topic": "t07-thermal-expansion",
+  "lessons": [
+    {
+      "id": "first-order-expansion-hole-density-and-crystals",
+      "title": "Why holes expand too, and why volume changes three times as fast as one length",
+      "doubt": "I can use ΔL=αLΔT for a rod, but I get confused for holes, spheres, crystals and density.",
+      "questions": [
+        "QTHP_Q005",
+        "QTHP_Q007",
+        "QTHP_Q008",
+        "QTHP_Q085",
+        "QTHP_Q087",
+        "QTHP_Q088"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That instinct is useful because every problem starts from linear strain. The part to add is **first-order expansion acts on every independent dimension: a hole expands like an imaginary piece of the same material, isotropic volume strain is about $3\\alpha\\Delta T$, and anisotropic volume expansivity is the sum of the three principal coefficients**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a freely expanding isotropic solid and small temperature change,",
+          "steps": [
+            {
+              "title": "Linear strain",
+              "text": "Each length changes by",
+              "math": "\\frac{\\Delta L}{L}=\\alpha\\Delta T"
+            },
+            {
+              "title": "Area and volume",
+              "text": "Keeping only first-order terms,",
+              "math": "\\frac{\\Delta A}{A}\\approx2\\alpha\\Delta T,\\qquad\\frac{\\Delta V}{V}\\approx3\\alpha\\Delta T"
+            },
+            {
+              "title": "Density",
+              "text": "Mass stays fixed, so",
+              "math": "\\frac{\\Delta\\rho}{\\rho}\\approx-\\frac{\\Delta V}{V}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A circular hole of diameter 0.080 m in the same freely heated plate changes like any other in-plane length:",
+          "math": [
+            "\\Delta d=(0.080)(1.6\\times10^{-5})(75)=9.6\\times10^{-5}\\ \\text{m}"
+          ],
+          "result": "The hole gets larger, not smaller."
+        },
+        {
+          "type": "apply",
+          "text": "A 2 m rod heated by 100 K with α=1.5×10⁻⁵ K⁻¹ lengthens by",
+          "math": [
+            "\\Delta L=2(1.5\\times10^{-5})(100)=3.0\\times10^{-3}\\ \\text{m}=3\\ \\text{mm}"
+          ],
+          "result": "Use the original length in ΔL=αLΔT."
+        },
+        {
+          "type": "text",
+          "text": "For a crystal, do not blindly use $3\\alpha$ unless it is isotropic. To first order, **$\\beta=\\alpha_x+\\alpha_y+\\alpha_z$**. Thus 1.2, 2.0 and 2.8 in units of $10^{-5}$ add to **$6.0\\times10^{-5}$ K⁻¹**, while 1, 3 and 5 add to **$9.0\\times10^{-5}$ K⁻¹**."
+        },
+        {
+          "type": "text",
+          "text": "If an isotropic solid’s length rises by 0.030%, its linear strain is $3\\times10^{-4}$, so volume rises by about $9\\times10^{-4}$ and the density falls by the same fraction. Likewise a sphere whose diameter rises by 0.02% has a first-order volume increase of **0.06%**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "A hole in a freely heated plate expands.",
+            "Diameter is a length, so use α, not 2α or 3α.",
+            "Isotropic volume expansivity β≈3α.",
+            "Anisotropic β≈αx+αy+αz.",
+            "For fixed mass, fractional density change is the negative of fractional volume change.",
+            "First-order formulas neglect products such as (αΔT)²."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A freely heated isotropic cube has each edge increase by 0.04%. What is its approximate percentage volume increase?",
+          "options": [
+            "0.04%",
+            "0.08%",
+            "0.12%",
+            "0.16%"
+          ],
+          "answer": 2,
+          "why": "To first order, volume strain is three times the linear strain: 3×0.04%=0.12%."
+        },
+        {
+          "type": "takeaway",
+          "text": "For small free expansion, think **one dimension → $\\alpha$, area → $2\\alpha$, volume → $3\\alpha$; for crystals, add the actual principal coefficients**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does a hole expand if there is no material inside it?",
+          "a": "Imagine filling the hole with the same material; the imaginary plug would expand with the plate, so removing it leaves a larger hole."
+        },
+        {
+          "q": "Why does density decrease on heating?",
+          "a": "The mass is unchanged while the volume increases, so ρ=m/V falls."
+        }
+      ],
+      "simpler": "For small free thermal expansion, each isotropic length changes by αΔT. Area therefore changes by about 2αΔT and volume by about 3αΔT. A hole in a plate expands exactly like an imaginary disk of the same material, so its diameter also uses the linear coefficient α. For anisotropic crystals, the first-order volume coefficient is αx+αy+αz, not three times any one direction. Because mass stays fixed, density changes oppositely to volume. These rules give 9.6×10⁻⁵ m for the hole, 3 mm for the rod, volume coefficients 6×10⁻⁵ and 9×10⁻⁵ K⁻¹, and 0.06% sphere-volume increase."
+    },
+    {
+      "id": "equal-expansion-bimetals-pendulum-clocks-and-tapes",
+      "title": "How thermal expansion changes length differences, bends bimetals, shifts clocks and biases measuring tapes",
+      "doubt": "These problems all use α, but why do some need equal expansions, some bend, and some change a measured reading?",
+      "questions": [
+        "QTHP_Q009",
+        "QTHP_Q010",
+        "QTHP_Q011",
+        "QTHP_Q012",
+        "QTHP_Q089",
+        "QTHP_Q090",
+        "QTHP_Q091",
+        "QTHP_Q092"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’ve got the common starting point: every free length wants to change by $\\alpha L\\Delta T$. What changes from problem to problem is **what must stay compatible—rod separation, bonded-layer arc lengths, pendulum period, or the physical size of a tape division**."
+        },
+        {
+          "type": "derive",
+          "intro": "If two rods must keep the same length difference while temperature changes, their absolute expansions must match.",
+          "steps": [
+            {
+              "title": "Equal-expansion condition",
+              "text": "Require",
+              "math": "\\alpha_1L_1=\\alpha_2L_2"
+            },
+            {
+              "title": "0.80 m example",
+              "text": "With α₁=1.5×10⁻⁵ and α₂=2.4×10⁻⁵,",
+              "math": "L_2=0.50\\ \\text{m}"
+            },
+            {
+              "title": "10 cm difference example",
+              "text": "Let iron be L and brass L−10 cm.",
+              "math": "1.2L=1.8(L-10)\\Rightarrow L=30\\ \\text{cm}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Bimetal change",
+            "Higher-α layer"
+          ],
+          "rows": [
+            [
+              "Heating from straight state",
+              "Wants to become longer → outside/convex arc"
+            ],
+            [
+              "Cooling from straight state",
+              "Contracts more → inside/concave arc"
+            ]
+          ],
+          "summary": "The higher-α layer is outside on heating and inside on cooling in the standard bonded-strip model."
+        },
+        {
+          "type": "derive",
+          "intro": "For a pendulum, period depends on the square root of length.",
+          "steps": [
+            {
+              "title": "Period relation",
+              "text": "Use",
+              "math": "\\tau=2\\pi\\sqrt{L/g}"
+            },
+            {
+              "title": "First-order fractional change",
+              "text": "Therefore",
+              "math": "\\frac{\\Delta\\tau}{\\tau}\\approx\\frac12\\alpha\\Delta T"
+            },
+            {
+              "title": "Heating case",
+              "text": "α=1.8×10⁻⁵, ΔT=15 K over 8.0×10⁴ s gives",
+              "math": "\\text{loss}=10.8\\ \\text{s}"
+            },
+            {
+              "title": "Cooling case",
+              "text": "Cooling 20 K with α=1.0×10⁻⁵ over one week gives",
+              "math": "\\text{gain}=60.5\\ \\text{s}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "A tape reading must be corrected for the actual physical size of each marked division.",
+          "steps": [
+            {
+              "title": "General correction",
+              "text": "For a tape calibrated at Tcal and used at Tuse,",
+              "math": "L_{true}\\approx L_{read}[1+\\alpha(T_{use}-T_{cal})]"
+            },
+            {
+              "title": "Cold tape",
+              "text": "At 10°C instead of 30°C, divisions shrink; a 2.00 m reading overestimates by",
+              "math": "0.0008\\ \\text{m}"
+            },
+            {
+              "title": "Hot tape",
+              "text": "At 40°C instead of 15°C, divisions expand; a 4.00 m reading underestimates by",
+              "math": "1.2\\ \\text{mm}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Constant length difference requires equal absolute expansions αL.",
+            "On heating, higher-α bimetal layer lies on the outer arc.",
+            "On cooling, higher-α layer lies on the inner arc.",
+            "Pendulum fractional period change is about αΔT/2.",
+            "Heating a positive-α pendulum rod makes the clock lose time; cooling makes it gain.",
+            "A cold tape overreads; a hot tape underreads.",
+            "Tape correction uses the full recorded length."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A bimetal strip is straight at a reference temperature. Its upper layer has the larger expansion coefficient. After cooling, which side does that upper layer occupy?",
+          "options": [
+            "The outer convex side",
+            "The inner concave side",
+            "It stays straight",
+            "Either side, depending only on length"
+          ],
+          "answer": 1,
+          "why": "The higher-α layer contracts more on cooling, becomes the shorter layer, and therefore lies on the inner concave arc."
+        },
+        {
+          "type": "takeaway",
+          "text": "The shortcut is to ask **what quantity must remain compatible after each material tries to undergo its own free expansion $\\alpha L\\Delta T$?**"
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does the factor 1/2 appear for a pendulum clock?",
+          "a": "Because period is proportional to √L, so a small fractional length change produces half as large a fractional period change."
+        },
+        {
+          "q": "Why does a hot tape underread?",
+          "a": "Its physical divisions become longer, so fewer marked metres fit along a fixed object."
+        }
+      ],
+      "simpler": "Many thermal-expansion applications begin with the same free change αLΔT but impose different compatibility conditions. To keep two rods' length difference constant, require equal absolute expansions, giving 0.50 m and 30 cm in the bank examples. In a bimetal, the higher-α layer lies outside on heating and inside on cooling. A pendulum period varies as √L, so its fractional timing error is about αΔT/2; this gives 10.8 s lost on heating and 60.5 s gained on cooling. Measuring tapes also change physically: a cold tape overreads, while a hot tape underreads, giving corrections of 0.8 mm and 1.2 mm."
+    },
+    {
+      "id": "constrained-thermal-stress-series-rods-and-energy",
+      "title": "Free expansion causes no stress; prevented expansion creates stress and elastic energy",
+      "doubt": "Why does a heated rod sometimes develop $Y\\alpha\\Delta T$ stress and sometimes no stress at all?",
+      "questions": [
+        "QTHP_Q013",
+        "QTHP_Q014",
+        "QTHP_Q015",
+        "QTHP_Q016",
+        "QTHP_Q093",
+        "QTHP_Q094",
+        "QTHP_Q095",
+        "QTHP_Q096"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Yes—heating changes the rod's preferred length. What decides whether stress appears is **constraint: thermal strain is stress-free if the rod can realize it, but restraint forces an equal-and-opposite mechanical strain**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Boundary condition",
+            "Axial thermal stress"
+          ],
+          "rows": [
+            [
+              "Both ends effectively fixed",
+              "Yes; expansion/contraction is prevented"
+            ],
+            [
+              "One end fixed, other end free",
+              "No; free end can move"
+            ],
+            [
+              "Rod free on frictionless surface",
+              "No"
+            ],
+            [
+              "Series rods between rigid walls",
+              "Yes; common force enforces total compatibility"
+            ]
+          ],
+          "summary": "Temperature change alone does not create axial stress; incompatible restraint does."
+        },
+        {
+          "type": "derive",
+          "intro": "For one fully restrained rod,",
+          "steps": [
+            {
+              "title": "Free thermal strain",
+              "text": "It would like to undergo",
+              "math": "\\epsilon_{th}=\\alpha\\Delta T"
+            },
+            {
+              "title": "Mechanical cancellation",
+              "text": "Fixed length requires",
+              "math": "\\epsilon_{mech}=-\\alpha\\Delta T"
+            },
+            {
+              "title": "Stress magnitude",
+              "text": "Hooke's law gives",
+              "math": "|\\sigma|=Y\\alpha|\\Delta T|"
+            },
+            {
+              "title": "Force",
+              "text": "Multiply by area.",
+              "math": "F=AY\\alpha|\\Delta T|",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For the steel rod with A=2.5×10⁻⁵ m², Y=2.0×10¹¹ Pa, α=1.2×10⁻⁵ K⁻¹ and ΔT=30 K,",
+          "math": [
+            "F=1800\\ \\text{N}"
+          ],
+          "result": "Heating under fixed length produces compression."
+        },
+        {
+          "type": "apply",
+          "text": "For the cooling copper wire, a tensile strain $\\alpha(50)=8\\times10^{-4}$ restores its original length. With A=0.5 mm² and Y=1.2×10¹¹ Pa,",
+          "math": [
+            "F=48\\ \\text{N}"
+          ],
+          "result": "Cooling under prevented contraction requires tension."
+        },
+        {
+          "type": "derive",
+          "intro": "For equal-area rods in series between rigid walls, the same stress acts in both and mechanical changes must cancel the total free thermal change.",
+          "steps": [
+            {
+              "title": "Compatibility",
+              "text": "Use",
+              "math": "\\sigma\\sum_i\\frac{L_i}{Y_i}=\\Delta T\\sum_i\\alpha_iL_i"
+            },
+            {
+              "title": "Heating bank case",
+              "text": "Equal 0.60 m lengths give",
+              "math": "\\sigma=9.07\\times10^7\\ \\text{Pa}\\ \\text{(compression)}"
+            },
+            {
+              "title": "Cooling bank case",
+              "text": "Lengths 1 m and 2 m give",
+              "math": "\\sigma=8.4\\times10^7\\ \\text{Pa}\\ \\text{(tension)}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "The elastic energy follows from the mechanical strain that restraint creates.",
+          "steps": [
+            {
+              "title": "Energy density",
+              "text": "For one fully restrained rod,",
+              "math": "u=\\frac12Y(\\alpha\\Delta T)^2"
+            },
+            {
+              "title": "Doubling temperature rise",
+              "text": "Strain doubles, so energy becomes",
+              "math": "4U"
+            },
+            {
+              "title": "Equal-volume comparison",
+              "text": "For rods with (Y,α) and (2Y,α/2),",
+              "math": "\\frac{U_1}{U_2}=\\frac{Y\\alpha^2}{2Y(\\alpha/2)^2}=2",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Free uniform expansion produces no axial thermal stress.",
+            "One fixed end is not the same as both ends fixed.",
+            "Fully restrained stress magnitude is Yα|ΔT|.",
+            "Heating under restraint produces compression; cooling under restraint produces tension.",
+            "Series rods between rigid walls share force; sum their compliances.",
+            "Elastic thermal energy is quadratic in ΔT.",
+            "For equal volume, U=½YV(αΔT)²."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A fully restrained rod is cooled by a small temperature interval. If the magnitude of that interval is tripled while Y and α stay constant, by what factor does its stored elastic energy change?",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "27"
+          ],
+          "answer": 2,
+          "why": "The restrained strain is proportional to ΔT, while elastic energy is proportional to strain squared, so tripling |ΔT| multiplies energy by 9."
+        },
+        {
+          "type": "takeaway",
+          "text": "Always separate **free thermal strain** from **mechanical strain imposed by the supports**; only the latter generates stress."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can a rod fixed at only one end still be stress-free?",
+          "a": "The other end can move, so the rod can realize its full free thermal expansion."
+        },
+        {
+          "q": "Why do two different series rods have the same stress when their areas are equal?",
+          "a": "They carry the same axial force in series; equal areas then give the same stress."
+        }
+      ],
+      "simpler": "Thermal strain αΔT is stress-free if a rod can expand or contract freely. Stress appears only when supports prevent that free change. A fully restrained rod therefore develops stress magnitude Yα|ΔT| and force AYα|ΔT|, giving 1800 N in the heated steel rod and 48 N tension for the cooled copper wire. For equal-area rods in series between rigid walls, the same stress acts through both and their mechanical length changes must cancel the total free thermal change; this gives 9.07×10⁷ Pa and 8.4×10⁷ Pa. Elastic energy is quadratic in restrained strain, so doubling ΔT gives four times the energy."
+    },
+    {
+      "id": "liquid-apparent-expansion-overflow-and-empty-space",
+      "title": "Why a liquid's apparent expansion depends on the vessel that contains it",
+      "doubt": "If the liquid itself has one expansion coefficient, why can the measured expansion change when I use a different flask?",
+      "questions": [
+        "QTHP_Q017",
+        "QTHP_Q018",
+        "QTHP_Q020",
+        "QTHP_Q097",
+        "QTHP_Q098",
+        "QTHP_Q100"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The liquid's true expansion has not changed. What changes the measurement is **the vessel capacity expands too, so apparent expansion is the liquid's expansion relative to the expanding container**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a brimful liquid and vessel with the same initial volume,",
+          "steps": [
+            {
+              "title": "True liquid expansion",
+              "text": "The liquid gains",
+              "math": "\\Delta V_l=V_0\\beta_l\\Delta T"
+            },
+            {
+              "title": "Vessel capacity expansion",
+              "text": "The container gains",
+              "math": "\\Delta V_v=V_0\\beta_v\\Delta T"
+            },
+            {
+              "title": "Apparent expansion",
+              "text": "Their difference is what spills or appears.",
+              "math": "\\beta_{app}=\\beta_l-\\beta_v",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For V₀=6.0×10⁻⁴ m³, β_l=9.0×10⁻⁴, β_v=3.0×10⁻⁵ and ΔT=25 K,",
+          "math": [
+            "V_{overflow}=1.305\\times10^{-5}\\ \\text{m}^3\\approx1.31\\times10^{-5}\\ \\text{m}^3"
+          ],
+          "result": "Subtract the flask's capacity increase from the liquid's increase."
+        },
+        {
+          "type": "apply",
+          "text": "For the 250 cm³ glass flask, 4 cm³ overflow in 40 K gives apparent β=4.0×10⁻⁴ K⁻¹. Since glass has volume coefficient 3α=3×10⁻⁵ K⁻¹,",
+          "math": [
+            "\\beta_{oil}=4.3\\times10^{-4}\\ \\text{K}^{-1}"
+          ],
+          "result": "The true liquid coefficient is apparent plus vessel volume expansivity."
+        },
+        {
+          "type": "derive",
+          "intro": "For a partly filled vessel, track the empty volume $V_e=V_v-V_l$.",
+          "steps": [
+            {
+              "title": "Constant empty space",
+              "text": "Require equal absolute volume gains.",
+              "math": "\\beta_vV_v=\\beta_lV_l"
+            },
+            {
+              "title": "Required filled fraction",
+              "text": "Therefore",
+              "math": "\\frac{V_l}{V_v}=\\frac{\\beta_v}{\\beta_l}",
+              "boxed": true
+            },
+            {
+              "title": "Half-filled vessel",
+              "text": "Here $V_l=V_v/2$. Empty space decreases when liquid gain exceeds vessel gain.",
+              "math": "\\beta_l>2\\beta_v"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Different vessels let you solve for unknown expansivities because the liquid's true β is common.",
+          "steps": [
+            {
+              "title": "Two apparent coefficients",
+              "text": "Use",
+              "math": "\\beta_l=\\beta_{app}+3\\alpha_{vessel}"
+            },
+            {
+              "title": "4.6 and 4.9 ×10⁻⁴ case",
+              "text": "With α_P=2×10⁻⁵,",
+              "math": "\\alpha_Q=1.0\\times10^{-5}\\ \\text{K}^{-1}"
+            },
+            {
+              "title": "3:4 apparent-expansion case",
+              "text": "Assuming equal initial liquid volumes as in the checked solution, β_app,1=1.8×10⁻⁴ and β_app,2=2.4×10⁻⁴.",
+              "math": "\\alpha_2=2.0\\times10^{-5}\\ \\text{K}^{-1}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Apparent β=βliquid−βvessel.",
+            "For an isotropic vessel, βvessel≈3αvessel.",
+            "Overflow is based on absolute liquid expansion minus capacity expansion.",
+            "Constant empty space requires equal absolute volume gains, not equal coefficients.",
+            "For a half-filled vessel, empty space shrinks only if βl>2βv.",
+            "When comparing apparent expansions in different vessels, the same true liquid coefficient must be recovered from both.",
+            "Q100 uses equal initial liquid volumes as implied by the checked solution."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A vessel's capacity grows by 0.3% while the liquid inside grows by 0.5% from the same initial filled volume. What fraction of that initial volume overflows?",
+          "options": [
+            "0.2%",
+            "0.3%",
+            "0.5%",
+            "0.8%"
+          ],
+          "answer": 0,
+          "why": "Overflow is the difference between liquid expansion and vessel-capacity expansion: 0.5%−0.3%=0.2%."
+        },
+        {
+          "type": "takeaway",
+          "text": "For liquids in containers, think **true liquid expansion minus container-capacity expansion**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is vessel volume expansivity about 3α?",
+          "a": "An isotropic container has three independent dimensions, each expanding by αΔT to first order."
+        },
+        {
+          "q": "Why do we compare absolute volume gains for a partly filled vessel?",
+          "a": "The empty space depends on the difference between the vessel capacity and liquid volume, so their actual changes must be subtracted."
+        }
+      ],
+      "simpler": "A liquid's measured or apparent expansion depends on the container because the vessel capacity expands too. For a brimful vessel, β_app=β_liquid−β_vessel, with β_vessel≈3α for an isotropic solid. This gives 1.31×10⁻⁵ m³ overflow in the flask problem and β_oil=4.3×10⁻⁴ K⁻¹ in the glass-flask problem. For a partly filled vessel, empty space is V_v−V_l, so constant empty space requires β_vV_v=β_lV_l and therefore filled fraction β_v/β_l. A half-filled vessel's empty space decreases only if β_l>2β_v. Different vessels can reveal unknown expansion coefficients by recovering the same true liquid β."
+    },
+    {
+      "id": "floating-bodies-density-ratios-and-water-anomaly",
+      "title": "Why floating depth follows relative density, and why water behaves oppositely below 4°C",
+      "doubt": "If both a floating block and the liquid expand, how can I know whether the block sinks deeper? And why does water contract when warmed below 4°C?",
+      "questions": [
+        "QTHP_Q006",
+        "QTHP_Q019",
+        "QTHP_Q086",
+        "QTHP_Q099"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The confusing part is that both densities can change at once. The clean separator is **the submerged fraction is a density ratio, so compare the two volume expansivities; water below 4°C is special because its volume expansion coefficient is negative**."
+        },
+        {
+          "type": "derive",
+          "intro": "A floating body's displaced-liquid weight equals its own weight.",
+          "steps": [
+            {
+              "title": "Submerged fraction",
+              "text": "For body volume V and submerged volume V_s,",
+              "math": "\\frac{V_s}{V}=\\frac{\\rho_b}{\\rho_l}"
+            },
+            {
+              "title": "Small heating",
+              "text": "With fixed masses, density changes approximately as",
+              "math": "\\rho'\\approx\\rho(1-\\beta\\Delta T)"
+            },
+            {
+              "title": "Direction",
+              "text": "So to first order the immersed fraction changes according to",
+              "math": "\\frac{\\Delta f}{f}\\approx(\\beta_l-\\beta_b)\\Delta T",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Therefore if the **liquid expands more** than the solid, its density falls more and the submerged fraction **increases**. Conversely, if observation shows the immersed fraction decreases on heating, then the **block must have the larger volume expansivity**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Water below 4°C",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "Warm from 1°C to 3°C",
+              "Density increases; volume decreases"
+            ],
+            [
+              "Cool from 4°C to 2°C",
+              "Density decreases; volume increases"
+            ],
+            [
+              "Sign of local β between 0°C and 4°C",
+              "Negative"
+            ],
+            [
+              "At about 4°C",
+              "Density is maximum"
+            ]
+          ],
+          "summary": "Below 4°C, water's thermal expansion is anomalous: warming makes it contract."
+        },
+        {
+          "type": "text",
+          "text": "So Q019 has both assertion and reason true, with the reason correctly explaining the contraction: as water warms toward 4°C, density rises. In Q099 the assertion is true but the reason is false: water **does** expand on cooling from 4°C to 2°C, but that means its local volume expansion coefficient below 4°C is **negative**, not positive."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Floating fraction f=ρbody/ρliquid.",
+            "The displaced liquid mass remains equal to the floating body's mass.",
+            "If βliquid>βbody on heating, immersion increases.",
+            "If immersion decreases on heating, βbody>βliquid.",
+            "Water density is maximum near 4°C.",
+            "Between 0°C and 4°C, warming contracts water, so its local volume expansivity is negative."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A floating object and its liquid are warmed equally. The observed immersed fraction stays unchanged to first order. What does that imply about their volume expansion coefficients?",
+          "options": [
+            "The object's is larger",
+            "The liquid's is larger",
+            "They are equal",
+            "Nothing can be inferred"
+          ],
+          "answer": 2,
+          "why": "For fixed masses, fractional change of immersed fraction is approximately (β_l−β_b)ΔT. No first-order change means β_l=β_b."
+        },
+        {
+          "type": "takeaway",
+          "text": "For floating bodies, compare **relative density changes**; for water below 4°C, remember that the usual sign of expansion reverses."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't the mass of displaced liquid change while the body floats?",
+          "a": "Buoyant force must equal the unchanged body weight, so the displaced liquid mass remains equal to the body mass."
+        },
+        {
+          "q": "Why is water's β negative below 4°C?",
+          "a": "Because in that range warming decreases volume at fixed mass, so dV/dT is negative."
+        }
+      ],
+      "simpler": "A floating body's immersed fraction is ρ_body/ρ_liquid. With unchanged masses, heating changes each density according to its volume expansivity. If the liquid expands more than the block, the liquid becomes relatively less dense and the immersed fraction increases. If immersion decreases, the block must have the larger expansion coefficient. Water is anomalous below 4°C: warming from 1°C toward 3°C increases density and decreases volume, while cooling from 4°C to 2°C decreases density and increases volume. Therefore its local volume expansion coefficient between 0°C and 4°C is negative, and water reaches maximum density near 4°C."
+    }
+  ]
+}
