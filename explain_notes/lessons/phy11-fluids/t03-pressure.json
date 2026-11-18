@@ -1,0 +1,850 @@
+{
+  "chapter": "phy11-fluids",
+  "topic": "t03-pressure",
+  "lessons": [
+    {
+      "id": "scalar-pressure",
+      "title": "Why pressure has no direction but pressure force does",
+      "doubt": "If water pushes sideways on the wall and upward on the bottom of a block, isn't pressure a vector?",
+      "questions": [
+        "QFLB_Q001",
+        "QFLB_Q065",
+        "QFLB_Q066",
+        "QFLB_Q067",
+        "QFLU_Q002",
+        "QFLU_Q003"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that the forces point in different directions. The missing idea is **pressure is the magnitude of normal force per unit area, not the force vector itself**. Rotate a tiny surface at a fixed point in still water: the force turns with the surface, but pressure does not change."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Draw a tiny cube and an inclined triangular prism in stationary water at one depth. Equal pressure labels on every face; force arrows perpendicular inward on each face. Beside it show three equal circular contact pads sharing a load, with total contact area highlighted."
+        },
+        {
+          "type": "derive",
+          "intro": "For a tiny fluid element in equilibrium, neglect its weight compared with the face forces in the infinitesimal limit.",
+          "steps": [
+            {
+              "title": "Resolve the forces",
+              "text": "For an inclined face b, its projected areas are Aₐ=Aᵦ cosθ and A꜀=Aᵦ sinθ.",
+              "math": "P_b A_b\\cos\\theta=P_a A_a,\\quad P_b A_b\\sin\\theta=P_c A_c"
+            },
+            {
+              "title": "Cancel the projected areas",
+              "text": "The force components balance; the pressure magnitudes are equal.",
+              "math": "P_a=P_b=P_c"
+            },
+            {
+              "title": "Uniform pressure on a flat area",
+              "text": "Use the normal force magnitude, not its direction.",
+              "math": "P=F_\\perp/A,\\quad [P]=ML^{-1}T^{-2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A 540 N load shared by three pistons of area 6 cm² each gives total area 0.0018 m². For three circular pads of radius 1.5 cm sharing 180 N, use the sum of their areas.",
+          "math": [
+            "P=\\frac{540}{3(6\\times10^{-4})}=300000\\ \\mathrm{Pa}",
+            "P=\\frac{180}{3\\pi(0.015)^2}\\approx84900\\ \\mathrm{Pa}"
+          ],
+          "result": "300 kPa and 84.9 kPa."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Total contact area (cm²)",
+            "min": 1,
+            "max": 30
+          },
+          "y": {
+            "label": "Pressure (kPa)"
+          },
+          "expr": "1000/x",
+          "note": "For a fixed 100 N normal force, smaller area gives larger pressure."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Pressure, density, relative density and ordinary isotropic dynamic viscosity are scalars; force and buoyancy are vectors.",
+            "Pressure at a point in a static fluid is orientation-independent.",
+            "For a curved surface sum the individual normal force vectors; do not blindly multiply pressure by curved area.",
+            "1 cm² = 10⁻⁴ m²."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A force of 120 N is shared equally by four flat pads of area 3 cm² each. What pressure does each pad exert?",
+          "options": [
+            "10 kPa",
+            "100 kPa",
+            "400 kPa",
+            "40 kPa"
+          ],
+          "answer": 1,
+          "why": "Total area is 12×10⁻⁴ m², so 120/0.0012=100000 Pa."
+        },
+        {
+          "type": "takeaway",
+          "text": "Pressure tells how strongly a fluid pushes per unit area; the surface normal tells which way it pushes."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Is pressure equal at every point?",
+          "a": "No. Isotropy means equal in all directions at one point, not equal everywhere."
+        },
+        {
+          "q": "Can a curved surface have zero net pressure force?",
+          "a": "Yes, for example a closed body in spatially uniform pressure; the individual forces cancel."
+        }
+      ],
+      "simpler": "Imagine pressing a finger against a wall and then pressing downward on a table with the same force over the same area. The pushes point in different directions, but the pressure magnitude is the same. Water at rest behaves similarly around a tiny object. Every tiny surface experiences a push perpendicular to itself. Pressure describes how strong that push is per unit area. The direction belongs to the force, not to pressure. When several contact pads share a load equally, add their areas before dividing the total force. A smaller total area concentrates the same force into a greater pressure."
+    },
+    {
+      "id": "hydrostatic-head",
+      "title": "Why depth matters more than the shape of a vessel",
+      "doubt": "A wide tank holds more water. Shouldn't it have more pressure at the bottom?",
+      "questions": [
+        "QFLB_Q004",
+        "QFLB_Q005",
+        "QFLB_Q070",
+        "QFLB_Q071",
+        "QFLB_Q072",
+        "QFLB_Q073",
+        "QFLB_Q074",
+        "QFLU_Q004",
+        "QFLU_Q005",
+        "QFLU_Q006"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that a wider tank may contain more water and therefore more total weight. But the missing idea is **pressure at a point depends on the vertical head above it, not total liquid weight**. The sloping walls can support or transmit vertical force too."
+        },
+        {
+          "type": "visual",
+          "template": "hydrostatic_column",
+          "params": {
+            "layer_heights": [
+              0.4,
+              0.6
+            ],
+            "densities": [
+              800,
+              1000
+            ],
+            "surface_pressure": 100000,
+            "depth": 1
+          },
+          "labels": {
+            "free_surface": "Atmospheric pressure",
+            "interfaces": "Oil above water",
+            "depth_marker": "Add each vertical layer head"
+          },
+          "caption": "Pressure increases continuously through the layers; denser layers have a steeper pressure gradient."
+        },
+        {
+          "type": "derive",
+          "intro": "Balance an imaginary stationary column of area A and height h, constant density and uniform g.",
+          "steps": [
+            {
+              "title": "Vertical force balance",
+              "text": "The bottom pushes upward and the top pushes downward; their difference supports the column weight.",
+              "math": "P_2A-P_1A=\\rho Ahg"
+            },
+            {
+              "title": "Cancel area",
+              "text": "The cross-section disappears from the pressure difference.",
+              "math": "P_2-P_1=\\rho gh"
+            },
+            {
+              "title": "Layered liquid",
+              "text": "Walk downward through each layer and add its head.",
+              "math": "P_{\\rm bottom}=P_s+g\\sum_i\\rho_i h_i",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Open oil-water layers of 0.40 m and 0.60 m, densities 800 and 1000, g=10: gauge pressure is 9200 Pa. A sealed oil tank with 120 kPa surface pressure and 6 m depth at density 850 gives 171 kPa. A window at 8 m depth in water faces 180 kPa outside and 110 kPa inside.",
+          "math": [
+            "P_g=10(800\\times0.4+1000\\times0.6)=9200",
+            "P=120000+850(10)(6)=171000",
+            "F=(180000-110000)(25\\times10^{-4})=175\\ \\mathrm N"
+          ],
+          "result": "Use pressure difference across the window. For a vacuum above mercury, the 25 cm column at 2 cm² gives 6.8 N; with 4 kPa gas above 10 cm mercury and 5 cm², force is 8.8 N."
+        },
+        {
+          "type": "explore",
+          "template": "hydrostatic_column",
+          "params": {
+            "layer_heights": [
+              "x"
+            ],
+            "densities": [
+              1000
+            ],
+            "surface_pressure": 100000,
+            "depth": "x"
+          },
+          "slider": {
+            "name": "x",
+            "label": "Depth below open water surface (m)",
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "start": 5
+          },
+          "readouts": [
+            {
+              "label": "Gauge pressure",
+              "expr": "10*x",
+              "unit": "kPa"
+            },
+            {
+              "label": "Absolute pressure",
+              "expr": "100+10*x",
+              "unit": "kPa"
+            }
+          ],
+          "note": "At 10 m the gauge pressure is 100 kPa, but absolute pressure is 200 kPa in this model."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Depth (m)",
+            "min": 0,
+            "max": 20
+          },
+          "y": {
+            "label": "Absolute pressure (kPa)"
+          },
+          "expr": "100+10*x",
+          "note": "The intercept is surface pressure; the slope is ρg in matching units."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Same depth, same connected homogeneous liquid at rest, same pressure.",
+            "Hydrostatic paradox: equal base area and head give equal base force even when vessel weights differ.",
+            "A small flat window feels net force |Poutside−Pinside|A; direction is from higher pressure to lower.",
+            "For a vertical planar wall, integrate the varying pressure or use its centroid pressure for a linear distribution."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two open water containers have different shapes but equal 2 m depths and equal 0.03 m² base areas. With g=10, what is the gauge contribution to each base force?",
+          "options": [
+            "60 N",
+            "600 N",
+            "20000 N",
+            "Depends on container shape"
+          ],
+          "answer": 1,
+          "why": "ρghA=1000×10×2×0.03=600 N."
+        },
+        {
+          "type": "takeaway",
+          "text": "Compare vertical depth, density and surface pressure before comparing container volume."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why do differently shaped vessels have the same bottom pressure?",
+          "a": "The vertical pressure difference follows from local fluid equilibrium. Wall forces account for the difference between liquid weight and base force."
+        },
+        {
+          "q": "Do atmospheric forces always cancel?",
+          "a": "Only if the opposite face experiences the same atmospheric pressure reference; a sealed chamber may have a different pressure."
+        }
+      ],
+      "simpler": "Imagine a tiny pressure sensor at the bottom of two tanks. One tank is narrow and one is wide, but the water surfaces are equally high. The sensor measures the same pressure in both tanks because the water pressure increases by the same amount for every metre of depth. The wide tank may weigh more, but pressure measures force per unit area, not total weight. Sloping walls can also carry part of the liquid's weight. If different liquids lie above the sensor, add the contribution of each layer. If air pressure acts on the opposite side of a window, subtract that pressure before calculating the net force."
+    },
+    {
+      "id": "density-mixtures",
+      "title": "Why averaging two densities can give the wrong answer",
+      "doubt": "If I mix equal masses of two liquids, can't I just average their densities?",
+      "questions": [
+        "QFLB_Q007",
+        "QFLB_Q008",
+        "QFLB_Q080",
+        "QFLB_Q081"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Your instinct to combine the two densities is sensible. The missing idea is **density is total mass divided by total volume**. Equal masses of different-density liquids occupy different volumes, so an ordinary arithmetic mean is not generally correct."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Mixing condition",
+            "What stays equal",
+            "Mixture density (additive volumes)"
+          ],
+          "rows": [
+            [
+              "Equal masses",
+              "m₁=m₂",
+              "2/(1/ρ₁+1/ρ₂)"
+            ],
+            [
+              "Equal volumes",
+              "V₁=V₂",
+              "(ρ₁+ρ₂)/2"
+            ],
+            [
+              "General mixture",
+              "Neither necessarily equal",
+              "(m₁+m₂)/(m₁/ρ₁+m₂/ρ₂)"
+            ]
+          ],
+          "summary": "Average densities by volume, or calculate total volume from the given masses."
+        },
+        {
+          "type": "derive",
+          "intro": "Assume no volume contraction or expansion on mixing.",
+          "steps": [
+            {
+              "title": "Volumes of components",
+              "text": "Find each volume independently.",
+              "math": "V_i=m_i/\\rho_i"
+            },
+            {
+              "title": "Combine",
+              "text": "Mass and volume add under the stated assumption.",
+              "math": "\\rho_m=\\frac{m_1+m_2}{m_1/\\rho_1+m_2/\\rho_2}"
+            },
+            {
+              "title": "Equal masses",
+              "text": "Cancel the common mass.",
+              "math": "\\rho_m=\\frac{2\\rho_1\\rho_2}{\\rho_1+\\rho_2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Equal masses at 800 and 1200 kg/m³ give 960 kg/m³. Equal masses at 900 and 1800 give 1200 kg/m³. For 6 kg mixture at 900 from densities 600 and 1200, let m be lighter mass.",
+          "math": [
+            "\\frac{m}{600}+\\frac{6-m}{1200}=\\frac{6}{900}",
+            "2m+6-m=8\\Rightarrow m=2\\ \\mathrm{kg}"
+          ],
+          "result": "For 10 kg at 1000 from 800 and 1600, the same volume equation gives 4 kg of denser liquid."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Mass fraction of denser liquid",
+            "min": 0,
+            "max": 1
+          },
+          "y": {
+            "label": "Mixture density (kg/m³)"
+          },
+          "expr": "1/((1-x)/800+x/1600)",
+          "note": "For additive volumes and densities 800 and 1600, half the mass gives 1066.7 kg/m³, not 1200."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Equal masses → harmonic mean; equal volumes → arithmetic mean.",
+            "1 g/cm³ = 1000 kg/m³.",
+            "Relative density = density/reference water density; it has no units.",
+            "If volume changes on mixing, use actual final volume instead."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Equal masses of two liquids of densities 500 and 1500 kg/m³ mix with additive volumes. What is the mixture density?",
+          "options": [
+            "1000",
+            "750",
+            "1500",
+            "500"
+          ],
+          "answer": 1,
+          "why": "2×500×1500/2000=750 kg/m³."
+        },
+        {
+          "type": "takeaway",
+          "text": "Do not average ratios blindly. Add the numerator and denominator separately."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is the harmonic mean smaller?",
+          "a": "For equal masses, the lighter liquid takes more space, so the volume-weighted density lies closer to the lighter density."
+        },
+        {
+          "q": "Can the result lie outside both densities?",
+          "a": "Not with positive masses and additive volumes; nonadditive mixing may behave differently."
+        }
+      ],
+      "simpler": "Take one kilogram of a light liquid and one kilogram of a heavy liquid. The light liquid needs more space to hold its kilogram. If you pour both into the same container, the mixture contains two kilograms, but the total volume depends on how much space each kilogram originally occupied. You cannot simply average the two densities because their volumes are unequal. First work out the volume of each portion, then add the masses and the volumes separately. Divide total mass by total volume. If you had instead taken equal volumes of both liquids, the ordinary arithmetic average would work."
+    },
+    {
+      "id": "manometer-path",
+      "title": "How to walk through a U-tube without guessing signs",
+      "doubt": "Why can the two mercury levels be different if pressure is equal at the same height?",
+      "questions": [
+        "QFLB_Q075",
+        "QFLB_Q076",
+        "QFLB_Q077",
+        "QFLU_Q007",
+        "QFLU_Q008",
+        "QFLU_Q009"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that connected mercury at rest has equal pressure at the same horizontal level. The missing idea is **the two interfaces may not be at that same level**. Compare pressures at a common height within the same connected liquid, or walk through the columns adding pressure downward and subtracting upward."
+        },
+        {
+          "type": "visual",
+          "template": "u_tube",
+          "params": {
+            "column_heights": [
+              0.2,
+              0.2
+            ],
+            "fluid_densities": [
+              1000,
+              13600,
+              750
+            ],
+            "level_difference": 0.003676
+          },
+          "labels": {
+            "left_arm": "Water",
+            "right_arm": "Oil",
+            "interfaces": "Mercury interfaces",
+            "level_difference": "Water side lower"
+          },
+          "caption": "Equal upper-liquid heights do not mean equal heads if densities differ."
+        },
+        {
+          "type": "derive",
+          "intro": "Both open arms have the same atmospheric pressure. Let hL and hR be upper-liquid heights measured from their own mercury interfaces.",
+          "steps": [
+            {
+              "title": "Interface pressures",
+              "text": "The upper columns create their own heads.",
+              "math": "P_L=P_a+\\rho_Lgh_L,\\quad P_R=P_a+\\rho_Rgh_R"
+            },
+            {
+              "title": "Compare in mercury",
+              "text": "If left interface is lower by d, its pressure is higher by ρHg gd. Use signed d.",
+              "math": "P_L-P_R=\\rho_{\\rm Hg}gd"
+            },
+            {
+              "title": "Solve",
+              "text": "Gravity and the common atmosphere cancel.",
+              "math": "d=\\frac{\\rho_Lh_L-\\rho_Rh_R}{\\rho_{\\rm Hg}}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Equal interfaces: oil density 820 and 30 cm column balances unknown liquid 20 cm high, giving 1230 kg/m³. Water 18 cm balances 24 cm test liquid, giving 750 kg/m³. Added volumes in uniform limbs increase heights by ΔV/A.",
+          "math": [
+            "d=(1000(0.20)-750(0.20))/13600=0.003676\\ \\mathrm m",
+            "d=(1(34)-0.8(25.5))/13.6=1\\ \\mathrm{cm}"
+          ],
+          "result": "For a barometer with negligible vapour pressure, Pₐ=ρgh; equal atmospheric pressure means ρ₁h₁=ρ₂h₂. Thus 1600×6/12000=0.8 m and 13600×0.72/900=10.88 m."
+        },
+        {
+          "type": "explore",
+          "template": "u_tube",
+          "params": {
+            "column_heights": [
+              "x",
+              0.2
+            ],
+            "fluid_densities": [
+              1000,
+              13600,
+              750
+            ]
+          },
+          "slider": {
+            "name": "x",
+            "label": "Water column height (m)",
+            "min": 0.05,
+            "max": 0.4,
+            "step": 0.01,
+            "start": 0.2
+          },
+          "readouts": [
+            {
+              "label": "Signed interface separation",
+              "expr": "1000*(1000*x-150)/13600",
+              "unit": "mm"
+            }
+          ],
+          "note": "Positive means the water-side interface is lower. At 0.15 m both mercury interfaces are level."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Down a column: +ρgh. Up: −ρgh.",
+            "Equal pressure at equal height only within the same connected static liquid under ordinary gravity.",
+            "Uniform limb: added column height = added volume/area.",
+            "1 atm≈760 mm Hg≈1.013×10⁵ Pa; 1 bar=10⁵ Pa; 1 torr≈133 Pa."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Open U-tube: 12 cm water balances 15 cm unknown liquid with mercury interfaces level. Find the unknown density.",
+          "options": [
+            "1250 kg/m³",
+            "800 kg/m³",
+            "1000 kg/m³",
+            "1500 kg/m³"
+          ],
+          "answer": 1,
+          "why": "Equal heads give 1000×12=ρ×15."
+        },
+        {
+          "type": "takeaway",
+          "text": "Choose a common pressure level and follow a continuous path through the liquids."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is mercury used for high pressure differences?",
+          "a": "Its high density gives a manageable column height for a large pressure difference."
+        },
+        {
+          "q": "Why does the height of a barometer not depend on tube area?",
+          "a": "The balance is between pressure and weight per area of the column; area cancels, ignoring capillary effects."
+        }
+      ],
+      "simpler": "Imagine walking down one side of a U-shaped tube and then up the other. Every time you go downward in a liquid, pressure increases. Every time you go upward, pressure decreases. You must use the density of whichever liquid you are travelling through. At the same height in connected mercury, the pressure must match on both sides. If the two liquids above mercury produce different pressures, the mercury moves until its height difference balances them. Draw the actual interface levels first. Do not assume that the two interfaces have equal pressure simply because both are mercury. Their vertical positions matter."
+    },
+    {
+      "id": "gas-pressure",
+      "title": "Why an underwater bubble expands as it rises",
+      "doubt": "If the bubble's radius doubles, does its pressure become half?",
+      "questions": [
+        "QFLB_Q006",
+        "QFLB_Q078",
+        "QFLB_Q079",
+        "QFLU_Q010"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that the bubble expands as the surrounding water pressure decreases. But the missing idea is **Boyle's law uses absolute pressure and volume, not radius**. A spherical bubble with twice the radius has eight times the volume."
+        },
+        {
+          "type": "visual",
+          "template": "hydrostatic_column",
+          "params": {
+            "layer_heights": [
+              9
+            ],
+            "densities": [
+              1000
+            ],
+            "surface_pressure": 90000,
+            "depth": 9
+          },
+          "labels": {
+            "free_surface": "Lower absolute pressure",
+            "depth_marker": "Pressure increases downward"
+          },
+          "caption": "A bubble experiences greater surrounding pressure at greater depth."
+        },
+        {
+          "type": "derive",
+          "intro": "Assume fixed gas amount and temperature; neglect surface tension and dissolution.",
+          "steps": [
+            {
+              "title": "Bottom and surface pressures",
+              "text": "Absolute external pressure sets bubble pressure.",
+              "math": "P_b=P_a+\\rho gh,\\quad P_s=P_a"
+            },
+            {
+              "title": "Boyle's law",
+              "text": "The product of absolute pressure and volume is constant.",
+              "math": "(P_a+\\rho gh)V_b=P_aV_s"
+            },
+            {
+              "title": "Solve depth",
+              "text": "For spherical bubbles use the cube of radius ratio.",
+              "math": "h=\\frac{P_a}{\\rho g}\\left[(r_s/r_b)^3-1\\right]",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "If surface volume is three times bottom volume, with Pₐ=100 kPa and g=10 in water, h=20 m. If radius doubles at Pₐ=90 kPa:",
+          "math": [
+            "h=\\frac{90000}{1000(10)}(2^3-1)=63\\ \\mathrm m"
+          ],
+          "result": "63 m, not 9 m."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Surface-to-bottom radius ratio",
+            "min": 1,
+            "max": 2
+          },
+          "y": {
+            "label": "Depth (m)"
+          },
+          "expr": "9*(x^3-1)",
+          "note": "For water with g=10 and atmospheric pressure 90 kPa, depth grows with the cube of the radius ratio."
+        },
+        {
+          "type": "text",
+          "text": "Now apply the hydrostatic equation to the atmosphere. Air density is not constant. In an isothermal ideal-gas atmosphere, density is proportional to absolute pressure, so $dP/dz=-\\rho g$ becomes less steep at higher altitude. Equal vertical intervals therefore have a larger pressure drop near sea level than high above it."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Use absolute pressure in gas laws.",
+            "Volume ratio = radius ratio cubed for spherical bubbles.",
+            "Real air density decreases with altitude; a constant-density atmosphere gives an unrealistic finite zero-pressure height."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "At constant temperature a bubble's volume doubles between a lake bed and the surface. With surface pressure 100 kPa, water and g=10, find the depth.",
+          "options": [
+            "5 m",
+            "10 m",
+            "20 m",
+            "80 m"
+          ],
+          "answer": 1,
+          "why": "Bottom absolute pressure is twice atmospheric pressure, so gauge pressure is 100 kPa and depth is 10 m."
+        },
+        {
+          "type": "takeaway",
+          "text": "First convert radius into volume, then use absolute pressure."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "What if surface tension matters?",
+          "a": "A single gas-liquid spherical interface adds a pressure difference 2σ/r, so include the different curvature pressures at bottom and surface."
+        },
+        {
+          "q": "Why doesn't atmospheric pressure decrease linearly to zero?",
+          "a": "Air becomes less dense as pressure decreases, so each additional metre of altitude contributes less pressure drop."
+        }
+      ],
+      "simpler": "Think of a sealed balloon that becomes larger when the pressure around it decreases. The gas molecules are inside the same balloon, but they have more room to move. At constant temperature, doubling the volume halves the absolute pressure. A bubble in deep water works the same way as it rises, provided its gas amount stays constant. But doubling the radius does much more than doubling the space: a sphere grows in three dimensions, so its volume becomes eight times larger. This is why you must cube the radius ratio before using Boyle's law. Atmospheric pressure must also be included because gas pressure is absolute."
+    },
+    {
+      "id": "hydraulic-tradeoff",
+      "title": "How a hydraulic lift multiplies force without creating energy",
+      "doubt": "If a small force lifts a car, isn't a hydraulic lift creating energy?",
+      "questions": [
+        "QFLB_Q043",
+        "QFLB_Q116",
+        "QFLB_Q117",
+        "QFLB_Q118",
+        "QFLB_Q119",
+        "QFLU_Q011",
+        "QFLU_Q012",
+        "QFLU_Q013"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that the output force can be much greater than the input force. But the missing idea is **the greater force travels a smaller distance**. Pascal's law transmits an added pressure, not the original force. The bigger piston gets more force because it has more area."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Draw a connected hydraulic lift with small input piston moving down a long distance and large output piston moving up a short distance. Show equal displaced liquid volumes, equal added pressure labels, and force arrows proportional to piston areas. Second panel show the input piston lower than the output, with height difference marked."
+        },
+        {
+          "type": "derive",
+          "intro": "For ideal incompressible hydraulics, piston weights and friction negligible and outer pressures equal.",
+          "steps": [
+            {
+              "title": "At equal heights",
+              "text": "The static gauge pressures immediately beneath the two pistons are equal.",
+              "math": "F_1/A_1=F_2/A_2"
+            },
+            {
+              "title": "Equal displaced volumes",
+              "text": "Liquid lost from one cylinder enters the other.",
+              "math": "A_1s_1=A_2s_2"
+            },
+            {
+              "title": "Work",
+              "text": "Force gain exactly matches distance loss at equal effective heights.",
+              "math": "F_1s_1=F_2s_2",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Radii 1.5 and 6 cm give gain 16, so 75 N gives 1200 N. Radii 2 and 10 give gain 25, so 240 N gives 6000 N. A 120 N input moved 0.15 m does 18 J of work; an 80 N input moving 0.25 m does 20 J.",
+          "math": [
+            "F_2=F_1(r_2/r_1)^2",
+            "F_1=A_1\\left(F_2/A_2+\\rho g(z_2-z_1)\\right)"
+          ],
+          "result": "If the load piston is higher, the input pressure must also pay the hydrostatic head. For 4200 N on 0.03 m², input 0.0008 m², rise 2 m, oil 850 and g=9.8: 125.328 N. For 3600 N on 0.02 m², rise 1.5 m, oil 900, g=10 and input 0.0005 m²: 96.75 N."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Output/input radius ratio",
+            "min": 1,
+            "max": 6
+          },
+          "y": {
+            "label": "Force gain"
+          },
+          "expr": "x^2",
+          "note": "At equal height, tripling radius gives nine times force and one-ninth the stroke."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Pascal transmits added pressure undiminished in a confined static fluid under unchanged hydrostatic conditions; pressure being scalar alone is not its proof.",
+            "Force gain is area ratio, or squared radius ratio.",
+            "For different piston elevations include ρgΔz.",
+            "Ideal work equality at equal effective heights is not free energy; unequal heights may change fluid gravitational energy."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two equal-height hydraulic pistons have area ratio 20. The input is pushed 40 cm with a constant 50 N force. What are output force and stroke?",
+          "options": [
+            "1000 N, 2 cm",
+            "1000 N, 40 cm",
+            "50 N, 2 cm",
+            "250 N, 8 cm"
+          ],
+          "answer": 0,
+          "why": "Force rises by 20 and displacement falls by 20; both do 20 J."
+        },
+        {
+          "type": "takeaway",
+          "text": "Hydraulics trade distance for force, not work for more work."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does a hydraulic brake work?",
+          "a": "A pressure increment transmitted through brake fluid acts on piston areas, creating forces that press the brake pads."
+        },
+        {
+          "q": "What if one piston is higher?",
+          "a": "The lower piston must have higher static pressure by ρgΔz in a connected liquid at rest."
+        }
+      ],
+      "simpler": "Imagine two syringes connected by a water-filled tube. Push the small syringe a long distance and the large syringe moves only a little. The water carries the same added pressure through the connection. Because the larger piston has more area, that pressure produces a much bigger force there. But the water displaced by the small piston must exactly fit under the large piston, so the larger piston cannot move as far. The work is force multiplied by distance, and the ideal device at equal heights does not multiply that work. If the larger piston is higher, include the extra pressure needed to support the liquid's vertical head."
+    },
+    {
+      "id": "monolayer-volume",
+      "title": "How a tiny drop reveals molecular size",
+      "doubt": "How can we find the size of a molecule without seeing it?",
+      "questions": [
+        "QFLB_Q058",
+        "QFLB_Q158"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that we cannot simply measure one molecule with a ruler. The missing idea is **a one-molecule-thick film turns the unknown length into volume divided by area**. We know the amount of pure acid and can measure how far it spreads."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Show a small drop of diluted oleic acid before solvent evaporation and a wide circular monolayer afterwards. Magnify an edge to show a single upright molecule layer, with film thickness t, total area A, and acid-only volume labeled. Avoid suggesting the original solvent remains."
+        },
+        {
+          "type": "derive",
+          "intro": "Assume all oleic acid remains in a compact one-molecule-thick film after solvent evaporates.",
+          "steps": [
+            {
+              "title": "Acid volume",
+              "text": "Use the volume fraction f, not the entire solution volume.",
+              "math": "V_{\\rm acid}=fV_{\\rm solution}"
+            },
+            {
+              "title": "Film geometry",
+              "text": "Volume equals area times approximate thickness.",
+              "math": "t=\\frac{fV_{\\rm solution}}{A}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "0.020 cm³ at fraction 1/1000 spreads over 200 cm². A second drop is 0.050 cm³ at 0.2% over 500 cm².",
+          "math": [
+            "t_1=\\frac{0.020/1000}{200}=10^{-7}\\ \\mathrm{cm}=1\\ \\mathrm{nm}",
+            "t_2=\\frac{0.050(0.002)}{500}=2\\times10^{-7}\\ \\mathrm{cm}=2\\ \\mathrm{nm}"
+          ],
+          "result": "Estimated lengths 1 nm and 2 nm."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Film area (cm²)",
+            "min": 100,
+            "max": 500
+          },
+          "y": {
+            "label": "Estimated thickness (nm)"
+          },
+          "expr": "200/x",
+          "note": "For fixed pure acid volume 2×10⁻⁵ cm³, spreading over more area reduces inferred thickness."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Convert percent to fraction by dividing by 100.",
+            "Use only the nonvolatile acid volume.",
+            "1 cm=10⁷ nm.",
+            "This estimates molecular length under the monolayer and packing assumptions."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A pure acid volume of 3×10⁻⁵ cm³ forms a monolayer of area 300 cm². Estimate thickness.",
+          "options": [
+            "0.1 nm",
+            "1 nm",
+            "10 nm",
+            "100 nm"
+          ],
+          "answer": 1,
+          "why": "V/A=10⁻⁷ cm=1 nm."
+        },
+        {
+          "type": "takeaway",
+          "text": "A microscopic thickness can be inferred from macroscopic volume and area."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why dilute the acid first?",
+          "a": "It helps deliver a very small known acid volume that can spread into a monolayer."
+        },
+        {
+          "q": "Is the answer an exact molecular diameter?",
+          "a": "No. It is an order-of-magnitude film thickness related to molecular length and orientation."
+        }
+      ],
+      "simpler": "Imagine rolling a small lump of dough into a very thin sheet. If you know the original dough volume and measure the area of the sheet, dividing volume by area tells you its average thickness. Oleic acid can form an extremely thin layer on water. If that layer is only one molecule thick, its thickness estimates the length of a molecule. The drop originally contains solvent as well, but the solvent evaporates. Only the acid volume counts in the calculation. Convert the resulting tiny thickness into nanometres, and remember that the experiment gives an estimate based on how the molecules arrange themselves."
+    }
+  ]
+}
