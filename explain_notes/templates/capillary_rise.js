@@ -38,13 +38,16 @@ function capillary_rise(p, labels, x) {
   const sag=5+10*Math.max(0,Math.cos(theta));
   o += `<path d="M ${tubeL+4} ${menY+7} Q ${tubeCx} ${menY+7+sag} ${tubeR-4} ${menY+7}" style="fill:none;stroke:var(--blue);stroke-width:3"/>`;
   o += `<line x1="${tubeL+4}" y1="${menY+7}" x2="${tubeL+18}" y2="${menY+7}" style="stroke:var(--muted);stroke-width:1.2"/>`;
-  o += `<text x="${tubeL-12}" y="${menY+3}" text-anchor="end" style="fill:var(--muted);font-size:11px">θ = ${f2(thetaDeg)}°</text>`;
+  o += `<line x1="132" y1="${menY-6}" x2="${tubeL+4}" y2="${menY+7}" style="stroke:var(--muted);stroke-width:1.1"/>`;
+  o += `<text x="126" y="${menY-8}" text-anchor="end" style="fill:var(--muted);font-size:11px">θ = ${f2(thetaDeg)}°</text>`;
 
   // Surface tension is tangent to the meniscus. Its vertical component is S cosθ.
   const tLen=14, tDx=tLen*Math.sin(theta), tDy=tLen*Math.cos(theta);
-  o += arrow(tubeL+6,menY+8,tubeL+6+tDx,menY+8-tDy,'var(--green)',2);
-  o += arrow(tubeR-6,menY+8,tubeR-6-tDx,menY+8-tDy,'var(--green)',2);
-  o += `<text x="${tubeCx}" y="${Math.max(20,menY-24)}" text-anchor="middle" style="fill:var(--green);font-size:11px">surface tension</text>`;
+  const ltx=tubeL+6+tDx,lty=menY+8-tDy,rtx=tubeR-6-tDx,rty=menY+8-tDy;
+  o += arrow(tubeL+6,menY+8,ltx,lty,'var(--green)',2);
+  o += arrow(tubeR-6,menY+8,rtx,rty,'var(--green)',2);
+  o += `<line x1="150" y1="${menY-26}" x2="${ltx-2}" y2="${lty-1}" style="stroke:var(--green);stroke-width:1.1"/>`;
+  o += `<text x="146" y="${menY-30}" text-anchor="end" style="fill:var(--green);font-size:11px">surface tension</text>`;
 
   // Total rise bracket.
   const bX=218;
@@ -57,7 +60,8 @@ function capillary_rise(p, labels, x) {
     // A sealed gas space presses on the reservoir; capillary top remains open to atmosphere.
     o += `<line x1="${resLeft+2}" y1="112" x2="${tubeL}" y2="112" style="stroke:var(--ink);stroke-width:3"/>`;
     o += `<line x1="${tubeR}" y1="112" x2="${resRight-2}" y2="112" style="stroke:var(--ink);stroke-width:3"/>`;
-    o += `<text x="54" y="132" style="fill:var(--accent);font-size:11px">sealed gas ${f2(pGas/1000)} kPa</text>`;
+    o += `<line x1="142" y1="132" x2="118" y2="142" style="stroke:var(--accent);stroke-width:1.1"/>`;
+    o += `<text x="138" y="128" text-anchor="end" style="fill:var(--accent);font-size:11px">sealed gas ${f2(pGas/1000)} kPa</text>`;
     o += `<text x="245" y="30" style="fill:var(--muted);font-size:11px">open: ${f2(pAtm/1000)} kPa</text>`;
     if(hGas>0){
       o += `<line x1="266" y1="${resSurface}" x2="266" y2="${gasLevelY}" style="stroke:var(--accent);stroke-width:2"/>`;
@@ -69,12 +73,14 @@ function capillary_rise(p, labels, x) {
       o += `<text x="276" y="${(gasLevelY+menY+8)/2+4}" style="fill:var(--green);font-size:11px">capillary</text>`;
     }
   } else {
-    o += `<text x="${resLeft+8}" y="132" style="fill:var(--muted);font-size:11px">open reservoir</text>`;
+    o += `<line x1="112" y1="154" x2="92" y2="170" style="stroke:var(--muted);stroke-width:1.1"/>`;
+    o += `<text x="106" y="150" text-anchor="end" style="fill:var(--muted);font-size:11px">open reservoir</text>`;
   }
 
   o += `<text x="${resLeft+8}" y="${resBase+20}" style="fill:var(--ink);font-size:11px">${clean(labels?.reservoir || 'Reservoir')}</text>`;
   o += `<text x="${tubeCx}" y="${resBase+20}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${clean(labels?.capillary || 'Capillary')}</text>`;
-  o += `<text x="${tubeL-10}" y="${menY+24}" text-anchor="end" style="fill:var(--blue);font-size:11px">meniscus</text>`;
+  o += `<line x1="132" y1="${menY+20}" x2="${tubeL+8}" y2="${menY+12}" style="stroke:var(--blue);stroke-width:1.1"/>`;
+  o += `<text x="126" y="${menY+24}" text-anchor="end" style="fill:var(--blue);font-size:11px">meniscus</text>`;
 
   legend.push(`<span>r = ${f2(r*1000)} mm; S = ${f2(S)} N/m; ρ = ${f2(rho)} kg/m³; θ = ${f2(thetaDeg)}°.</span>`);
   legend.push(`<span>Capillary head hcap = 2S cosθ/(ρgr) = ${f2(hCap*1000)} mm.</span>`);
