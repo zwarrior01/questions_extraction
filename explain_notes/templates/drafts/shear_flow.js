@@ -1,0 +1,9 @@
+function shear_flow(p, labels, x) {
+ const A=Math.max(.0001,num(p.plate_area??1,x)),u=Math.max(.001,num(p.speed??.1,x)),h=Math.max(.001,num(p.gap??.1,x)),eta=Math.max(0,num(p.viscosity??1,x)),F=eta*A*u/h,x0=72,x1=278,y1=70,y2=190;
+ let s=`<rect x="${x0}" y="74" width="206" height="116" style="fill:var(--water);opacity:.45"/><line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" style="stroke:var(--ink);stroke-width:7"/><line x1="${x0}" y1="${y2}" x2="${x1}" y2="${y2}" style="stroke:var(--ink);stroke-width:7"/><line x1="${x0+10}" y1="${y2-5}" x2="${x1-10}" y2="${y1+5}" style="stroke:var(--blue);stroke-width:2.5"/>`;
+ s+=`<line x1="${x0+8}" y1="${y1-11}" x2="${x1-5}" y2="${y1-11}" style="stroke:var(--accent);stroke-width:3;marker-end:url(#sf)"/><text x="${x0}" y="${y1-19}" style="fill:var(--ink);font-size:12px">${esc(labels?.moving_plate||'Moving plate')} → u = ${f2(u)} m/s</text><text x="${x0}" y="${y2+20}" style="fill:var(--ink);font-size:12px">${esc(labels?.fixed_plate||'Fixed plate')} · u = 0</text>`;
+ // Local fluid velocity arrows increase toward the moving plate.
+ [0,1,2,3].forEach(i=>{const yy=y2-16-i*28, len=15+i*13;s+=`<line x1="${x0+18}" y1="${yy}" x2="${x0+18+len}" y2="${yy}" style="stroke:var(--green);stroke-width:2;marker-end:url(#sf)"/>`;});
+ s+=`<text x="${x0+12}" y="${y1+26}" style="fill:var(--muted);font-size:11px">linear profile</text><text x="${x0+12}" y="${y1+43}" style="fill:var(--ink);font-size:11px">gap ${f2(h)} m</text><line x1="${x1+28}" y1="${y1}" x2="${x1-18}" y2="${y1}" style="stroke:var(--green);stroke-width:3;marker-end:url(#sf)"/><text x="${x1-8}" y="${y1-9}" style="fill:var(--ink);font-size:12px">F = ${f2(F)} N</text><defs><marker id="sf" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L0 6L7 3z" style="fill:var(--muted)"/></marker></defs>`;
+ return `<svg class="fig" viewBox="0 28 370 220" role="img" aria-label="viscous shear between plates">${s}</svg>`;
+}

@@ -1,0 +1,912 @@
+{
+ "pipe_flow": [
+  {
+   "type": "visual",
+   "params": {
+    "section_areas": [
+     8,
+     4
+    ],
+    "speeds": [
+     2,
+     4
+    ],
+    "pressures": [
+     180,
+     144
+    ],
+    "elevation": [
+     0,
+     3
+    ],
+    "density": 1000
+   },
+   "labels": {
+    "wide_section": "8 cm², 2 m/s",
+    "narrow_section": "4 cm², 4 m/s",
+    "pressure_labels": "180 kPa → 144 kPa"
+   },
+   "caption": "The rising, narrowing pipe spends pressure energy on both speed and height.",
+   "lesson": "phy11-fluids/energy-budget",
+   "lesson_title": "Where does pressure go when water speeds up?"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "section_areas": [
+     1,
+     "x"
+    ],
+    "speeds": [
+     2,
+     "2/x"
+    ],
+    "elevation": [
+     0,
+     0
+    ],
+    "density": 1000
+   },
+   "slider": {
+    "name": "x",
+    "label": "Throat area / inlet area",
+    "min": 0.25,
+    "max": 1,
+    "step": 0.05,
+    "start": 0.5
+   },
+   "readouts": [
+    {
+     "label": "Throat speed",
+     "expr": "2/x",
+     "unit": "m/s"
+    },
+    {
+     "label": "Pressure drop",
+     "expr": "2*(1/x^2-1)",
+     "unit": "kPa"
+    }
+   ],
+   "note": "Keep inlet speed fixed at 2 m/s. At half area, speed doubles and pressure drops 6 kPa.",
+   "lesson": "phy11-fluids/energy-budget",
+   "lesson_title": "Where does pressure go when water speeds up?"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "section_areas": [
+     4,
+     2,
+     1
+    ],
+    "speeds": [
+     1,
+     2,
+     4
+    ],
+    "elevation": [
+     0,
+     1,
+     0.5
+    ],
+    "density": 1000
+   },
+   "labels": {
+    "wide_section": "Large area, lower speed",
+    "narrow_section": "Small area, higher speed",
+    "flow_arrows": "Same mass flow each second"
+   },
+   "caption": "For incompressible steady flow with no leaks, the same volume passes every section each second even if the pipe changes height.",
+   "lesson": "phy11-fluids/continuity-mass",
+   "lesson_title": "Why a narrow pipe makes an incompressible liquid move faster"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "section_areas": [
+     1,
+     "x"
+    ],
+    "speeds": [
+     1,
+     "1/x"
+    ],
+    "density": 1000
+   },
+   "slider": {
+    "name": "x",
+    "label": "Outlet area / inlet area",
+    "min": 0.25,
+    "max": 2,
+    "step": 0.25,
+    "start": 0.5
+   },
+   "readouts": [
+    {
+     "label": "Outlet speed / inlet speed",
+     "expr": "1/x",
+     "unit": "×"
+    }
+   ],
+   "note": "For incompressible flow, halving area doubles average speed.",
+   "lesson": "phy11-fluids/continuity-mass",
+   "lesson_title": "Why a narrow pipe makes an incompressible liquid move faster"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "section_areas": [
+     1,
+     1
+    ],
+    "speeds": [
+     "x",
+     "x"
+    ],
+    "density": 1000
+   },
+   "slider": {
+    "name": "x",
+    "label": "Speed factor",
+    "min": 0.25,
+    "max": 4,
+    "step": 0.25,
+    "start": 1
+   },
+   "readouts": [
+    {
+     "label": "Reynolds-number factor",
+     "expr": "x",
+     "unit": "×"
+    }
+   ],
+   "note": "With density, diameter and viscosity fixed, Reynolds number scales directly with speed.",
+   "lesson": "phy11-fluids/reynolds-critical",
+   "lesson_title": "How Reynolds number predicts when smooth flow becomes unstable"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "section_areas": [
+     1,
+     "x^2"
+    ],
+    "speeds": [
+     1,
+     1
+    ],
+    "density": 900
+   },
+   "slider": {
+    "name": "x",
+    "label": "Radius factor",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.25,
+    "start": 1
+   },
+   "readouts": [
+    {
+     "label": "Flow-rate factor at fixed pressure drop",
+     "expr": "x^4",
+     "unit": "×"
+    }
+   ],
+   "note": "Doubling radius increases Poiseuille flow by 16.",
+   "lesson": "phy11-fluids/poiseuille-flow",
+   "lesson_title": "Why capillary flow depends on radius to the fourth power"
+  }
+ ],
+ "jet_momentum": [
+  {
+   "type": "visual",
+   "params": {
+    "jet_speed": 4,
+    "turning_fractions": [
+     0.5,
+     0.25,
+     0.25
+    ],
+    "outlet_direction": [
+     "unchanged",
+     "stopped",
+     "reversed"
+    ]
+   },
+   "labels": {
+    "incoming_jet": "4 m/s",
+    "outgoing_jet": "Half unchanged; quarter stopped; quarter reversed",
+    "reaction": "Force in incident direction"
+   },
+   "caption": "Only water whose forward momentum changes contributes to the force.",
+   "lesson": "phy11-fluids/jet-momentum",
+   "lesson_title": "Why reversing a water jet pushes twice as hard"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "jet_speed": 4,
+    "turning_fractions": [
+     0,
+     0,
+     1
+    ],
+    "outlet_direction": "reverse",
+    "reverse_speed_ratio": "x"
+   },
+   "slider": {
+    "name": "x",
+    "label": "Rebound speed / initial speed",
+    "min": 0,
+    "max": 1,
+    "step": 0.1,
+    "start": 0
+   },
+   "readouts": [
+    {
+     "label": "Force per area",
+     "expr": "16000*(1+x)",
+     "unit": "Pa"
+    }
+   ],
+   "note": "All water starts at 4 m/s; x=0 stops it, x=1 reverses it at equal speed.",
+   "lesson": "phy11-fluids/jet-momentum",
+   "lesson_title": "Why reversing a water jet pushes twice as hard"
+  }
+ ],
+ "shear_flow": [
+  {
+   "type": "visual",
+   "params": {
+    "plate_area": 1,
+    "speed": 0.1,
+    "gap": 0.1,
+    "viscosity": 1
+   },
+   "labels": {
+    "moving_plate": "Continues moving",
+    "fixed_plate": "At rest",
+    "velocity_profile": "Different layers move at different speeds",
+    "shear_force": "Tangential force"
+   },
+   "caption": "Viscosity resists relative motion between layers, but does not give the fluid static shear rigidity.",
+   "lesson": "phy11-fluids/shear-versus-flow",
+   "lesson_title": "Why rubber stops deforming but oil keeps flowing"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "plate_area": 0.025,
+    "speed": 0.12,
+    "gap": 0.0005,
+    "viscosity": 0.8
+   },
+   "labels": {
+    "moving_plate": "Moving plate",
+    "fixed_plate": "Fixed plate",
+    "fluid_layer": "Viscous liquid",
+    "velocity_profile": "Linear profile",
+    "shear_force": "Driving force"
+   },
+   "caption": "No slip makes velocity change across the liquid layer.",
+   "lesson": "phy11-fluids/shear-rate-viscosity",
+   "lesson_title": "Why a viscous liquid keeps deforming instead of settling like a solid"
+  }
+ ],
+ "hydrostatic_column": [
+  {
+   "type": "visual",
+   "params": {
+    "layer_heights": [
+     0.4,
+     0.6
+    ],
+    "densities": [
+     800,
+     1000
+    ],
+    "surface_pressure": 100000,
+    "depth": 1
+   },
+   "labels": {
+    "free_surface": "Atmospheric pressure",
+    "interfaces": "Oil above water",
+    "depth_marker": "Add each vertical layer head"
+   },
+   "caption": "Pressure increases continuously through the layers; denser layers have a steeper pressure gradient.",
+   "lesson": "phy11-fluids/hydrostatic-head",
+   "lesson_title": "Why depth matters more than the shape of a vessel"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "layer_heights": [
+     "x"
+    ],
+    "densities": [
+     1000
+    ],
+    "surface_pressure": 100000,
+    "depth": "x"
+   },
+   "slider": {
+    "name": "x",
+    "label": "Depth below open water surface (m)",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "start": 5
+   },
+   "readouts": [
+    {
+     "label": "Gauge pressure",
+     "expr": "10*x",
+     "unit": "kPa"
+    },
+    {
+     "label": "Absolute pressure",
+     "expr": "100+10*x",
+     "unit": "kPa"
+    }
+   ],
+   "note": "At 10 m the gauge pressure is 100 kPa, but absolute pressure is 200 kPa in this model.",
+   "lesson": "phy11-fluids/hydrostatic-head",
+   "lesson_title": "Why depth matters more than the shape of a vessel"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "layer_heights": [
+     9
+    ],
+    "densities": [
+     1000
+    ],
+    "surface_pressure": 90000,
+    "depth": 9
+   },
+   "labels": {
+    "free_surface": "Lower absolute pressure",
+    "depth_marker": "Pressure increases downward"
+   },
+   "caption": "A bubble experiences greater surrounding pressure at greater depth.",
+   "lesson": "phy11-fluids/gas-pressure",
+   "lesson_title": "Why an underwater bubble expands as it rises"
+  }
+ ],
+ "u_tube": [
+  {
+   "type": "visual",
+   "params": {
+    "column_heights": [
+     0.2,
+     0.2
+    ],
+    "fluid_densities": [
+     1000,
+     13600,
+     750
+    ],
+    "level_difference": 0.003676
+   },
+   "labels": {
+    "left_arm": "Water",
+    "right_arm": "Oil",
+    "interfaces": "Mercury interfaces",
+    "level_difference": "Water side lower"
+   },
+   "caption": "Equal upper-liquid heights do not mean equal heads if densities differ.",
+   "lesson": "phy11-fluids/manometer-path",
+   "lesson_title": "How to walk through a U-tube without guessing signs"
+  },
+  {
+   "type": "explore",
+   "params": {
+    "column_heights": [
+     "x",
+     0.2
+    ],
+    "fluid_densities": [
+     1000,
+     13600,
+     750
+    ]
+   },
+   "slider": {
+    "name": "x",
+    "label": "Water column height (m)",
+    "min": 0.05,
+    "max": 0.4,
+    "step": 0.01,
+    "start": 0.2
+   },
+   "readouts": [
+    {
+     "label": "Signed interface separation",
+     "expr": "1000*(1000*x-150)/13600",
+     "unit": "mm"
+    }
+   ],
+   "note": "Positive means the water-side interface is lower. At 0.15 m both mercury interfaces are level.",
+   "lesson": "phy11-fluids/manometer-path",
+   "lesson_title": "How to walk through a U-tube without guessing signs"
+  }
+ ],
+ "floating_body": [
+  {
+   "type": "visual",
+   "params": {
+    "body_shape": "solid",
+    "body_density": 3000,
+    "liquid_densities": [
+     1000
+    ],
+    "submerged_fractions": [
+     1
+    ],
+    "g": 10
+   },
+   "labels": {
+    "weight": "Weight downward",
+    "buoyancy": "Buoyancy upward",
+    "body": "Fully immersed body"
+   },
+   "caption": "Buoyancy comes from the pressure difference over the body's surface, not from a loss of gravity.",
+   "lesson": "phy11-fluids/archimedes-apparent-weight",
+   "lesson_title": "Why an immersed object seems lighter"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "body_shape": "block",
+    "body_density": 750,
+    "liquid_densities": [
+     1250
+    ],
+    "submerged_fractions": [
+     0.6
+    ],
+    "load": 0,
+    "g": 10
+   },
+   "labels": {
+    "body": "Floating block",
+    "free_surface": "40% above surface",
+    "weight": "Weight",
+    "buoyancy": "Equal buoyancy"
+   },
+   "caption": "A free floater adjusts its submerged volume until the upward and downward forces balance.",
+   "lesson": "phy11-fluids/floating-balance",
+   "lesson_title": "Why a floating object displaces exactly its own weight"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "body_shape": "block",
+    "body_density": 900,
+    "liquid_densities": [
+     750,
+     1000
+    ],
+    "submerged_fractions": [
+     0.4,
+     0.6
+    ],
+    "g": 10
+   },
+   "labels": {
+    "interfaces": "Oil-water interface",
+    "body": "One body crossing both liquids",
+    "buoyancy": "Sum of two buoyancies"
+   },
+   "caption": "Each immersed portion displaces a different liquid and therefore contributes a different buoyant force.",
+   "lesson": "phy11-fluids/floating-between-liquids",
+   "lesson_title": "How one object can be supported by two liquids at once"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "body_shape": "vertical cylinder",
+    "liquid_densities": [
+     1000
+    ],
+    "submerged_fractions": [
+     0.5
+    ],
+    "g": 10
+   },
+   "labels": {
+    "body": "Vertical cylinder",
+    "free_surface": "Equilibrium waterline",
+    "weight": "Constant weight",
+    "buoyancy": "Changes when immersion changes"
+   },
+   "caption": "A small downward displacement adds an immersed slice of volume $Ax$.",
+   "lesson": "phy11-fluids/floating-oscillation",
+   "lesson_title": "Why a floating cylinder bobs like a spring"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "body_shape": "hollow sphere",
+    "body_density": 400,
+    "liquid_densities": [
+     1000
+    ],
+    "submerged_fractions": [
+     1
+    ],
+    "g": 9.8
+   },
+   "labels": {
+    "body": "Fully submerged light body",
+    "weight": "Weight downward",
+    "buoyancy": "Larger buoyancy upward"
+   },
+   "caption": "With drag neglected, buoyancy minus weight gives a constant upward force while fully submerged.",
+   "lesson": "phy11-fluids/buoyant-rise-no-drag",
+   "lesson_title": "Why a light body can accelerate upward when drag is explicitly neglected"
+  }
+ ],
+ "surface_film": [
+  {
+   "type": "visual",
+   "params": {
+    "surface_tension": 0.03,
+    "wire_length": 0.075,
+    "displacement": 0.045,
+    "contact_angle": 30
+   },
+   "labels": {
+    "film": "Two faces",
+    "movable_wire": "Movable wire",
+    "tension_force": "Each face contributes $Sl$",
+    "contact_line": "Local tangent"
+   },
+   "caption": "For a soap film, both faces pull the wire.",
+   "lesson": "phy11-fluids/surface-force",
+   "lesson_title": "How surface tension can support a needle and pull a soap-film wire"
+  }
+ ],
+ "bubble_or_drop": [
+  {
+   "type": "visual",
+   "params": {
+    "radius": 0.001,
+    "surface_tension": 0.072,
+    "number_of_drops": 1,
+    "ambient_pressure": 100000,
+    "depth": 2
+   },
+   "labels": {
+    "sphere": "Curved interface",
+    "pressure_inside": "Higher on concave side",
+    "tension": "Surface tension"
+   },
+   "caption": "One interface gives $2S/r$; a thin soap bubble has two interfaces and gives $4S/r$.",
+   "lesson": "phy11-fluids/laplace-pressure",
+   "lesson_title": "Why a tiny drop has a much larger pressure inside"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "radius": [
+     0.005,
+     0.012
+    ],
+    "surface_tension": 0.03,
+    "number_of_drops": 2,
+    "ambient_pressure": 0
+   },
+   "labels": {
+    "sphere": "Merging bubbles",
+    "pressure_inside": "Smaller bubble has higher pressure",
+    "interface": "Two surfaces"
+   },
+   "caption": "At fixed temperature in vacuum, gas amount is proportional to $r^2$.",
+   "lesson": "phy11-fluids/bubble-merging",
+   "lesson_title": "Why soap-bubble radii add in squares in vacuum"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "radius": 0.0002,
+    "surface_tension": 0.05,
+    "number_of_drops": 27,
+    "ambient_pressure": 100000
+   },
+   "labels": {
+    "sphere": "Many droplets",
+    "interface": "Large total area",
+    "tension": "Surface energy"
+   },
+   "caption": "Coalescence reduces total area while conserving liquid volume.",
+   "lesson": "phy11-fluids/drop-energy",
+   "lesson_title": "Why merging liquid drops releases energy but splitting costs work"
+  }
+ ],
+ "capillary_rise": [
+  {
+   "type": "visual",
+   "params": {
+    "tube_radius": 0.0004,
+    "contact_angle": 60,
+    "surface_tension": 0.032,
+    "density": 900,
+    "gas_pressure": 100000
+   },
+   "labels": {
+    "reservoir": "Reservoir",
+    "capillary": "Narrow tube",
+    "meniscus": "Contact angle",
+    "rise_height": "$h$"
+   },
+   "caption": "The vertical surface-tension component supports the raised column.",
+   "lesson": "phy11-fluids/capillary-rise",
+   "lesson_title": "Why a thinner capillary pulls a wetting liquid higher"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "tube_radius": 0.0005,
+    "contact_angle": 0,
+    "surface_tension": 0.072,
+    "density": 1000,
+    "gas_pressure": 101010
+   },
+   "labels": {
+    "reservoir": "Sealed gas",
+    "capillary": "Open to atmosphere",
+    "meniscus": "Concave meniscus",
+    "rise_height": "Gas head + capillary head"
+   },
+   "caption": "Gas pressure and capillary pressure both contribute to height.",
+   "lesson": "phy11-fluids/sealed-capillary",
+   "lesson_title": "Why trapped gas changes capillary rise"
+  }
+ ],
+ "viscous_sphere": [
+  {
+   "type": "visual",
+   "params": {
+    "sphere_radius": 0.0002,
+    "sphere_density": 2500,
+    "fluid_density": 1000,
+    "viscosity": 0.5,
+    "speed": 0.03,
+    "fall_distance": 0.1
+   },
+   "labels": {
+    "sphere": "Small sphere",
+    "fluid": "Viscous fluid",
+    "drag": "Drag opposite motion",
+    "weight": "Weight",
+    "buoyancy": "Buoyancy"
+   },
+   "caption": "In creeping flow, sphere drag is $6\\pi\\eta rv$.",
+   "lesson": "phy11-fluids/stokes-drag",
+   "lesson_title": "Why Stokes drag is linear in speed"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "sphere_radius": 0.00012,
+    "sphere_density": 2500,
+    "fluid_density": 900,
+    "viscosity": 0.24,
+    "speed": 0.000209,
+    "fall_distance": 0.1
+   },
+   "labels": {
+    "sphere": "Falling sphere",
+    "drag": "Drag upward",
+    "weight": "Weight downward",
+    "buoyancy": "Buoyancy upward"
+   },
+   "caption": "Terminal speed means zero acceleration, not zero velocity.",
+   "lesson": "phy11-fluids/terminal-speed",
+   "lesson_title": "Why terminal speed depends on radius squared"
+  }
+ ],
+ "nuclear_scattering": [
+  {
+   "type": "visual",
+   "params": {
+    "nucleus": "small positive nucleus",
+    "trajectory": "alpha particles from left",
+    "deflection": [
+     "straight",
+     "small-angle",
+     "backscatter"
+    ]
+   },
+   "labels": {
+    "nucleus": "Tiny, massive, positive nucleus",
+    "electron_cloud": "Mostly empty atomic volume",
+    "incident_alpha": "Incoming α",
+    "straight_path": "Most pass nearly straight",
+    "deflected_path": "Few bend strongly",
+    "backscatter": "Very rare reversal"
+   },
+   "caption": "The frequency of each path tells us how atomic charge and mass are distributed.",
+   "lesson": "chem11-atom/rutherford-scattering",
+   "lesson_title": "How one scattering experiment showed that atoms are mostly empty space"
+  }
+ ],
+ "bohr_orbit_comparison": [
+  {
+   "type": "visual",
+   "params": {
+    "Z": [
+     1,
+     2,
+     3
+    ],
+    "orbit_n": [
+     2,
+     3,
+     4
+    ],
+    "comparison": "radius and period"
+   },
+   "labels": {
+    "nucleus": "Nuclear charge +Ze",
+    "orbits": "Allowed stationary orbits",
+    "electron": "Electron",
+    "radius_arrow": "r proportional to n^2/Z",
+    "period_arrow": "T proportional to n^3/Z^2"
+   },
+   "caption": "For one-electron species, use nuclear atomic number Z, not the net ionic charge.",
+   "lesson": "chem11-atom/orbit-scaling",
+   "lesson_title": "How Bohr orbit radius, period and angular momentum scale"
+  }
+ ],
+ "atomic_energy_levels": [
+  {
+   "type": "visual",
+   "params": {
+    "species_Z": 3,
+    "initial_n": 1,
+    "final_n": 4,
+    "energy_wavelength": "hydrogen-like levels"
+   },
+   "labels": {
+    "energy_axis": "Energy increases upward",
+    "levels": "En=-13.6 Z^2/n^2 eV",
+    "continuum": "E=0: free electron",
+    "absorption_arrow": "Absorb energy upward",
+    "emission_arrow": "Emit energy downward"
+   },
+   "caption": "Ionisation from a level means lifting the electron from negative energy to zero.",
+   "lesson": "chem11-atom/binding-and-ionisation",
+   "lesson_title": "Why higher Bohr levels are less tightly bound even though their energy is larger"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "species_Z": 1,
+    "initial_n": 1,
+    "final_n": 5,
+    "energy_wavelength": "absorption and emission"
+   },
+   "labels": {
+    "energy_axis": "Higher energy upward",
+    "levels": "Levels crowd near zero",
+    "continuum": "Ionisation limit",
+    "absorption_arrow": "Absorption: n increases",
+    "emission_arrow": "Emission: n decreases"
+   },
+   "caption": "Photon energy is the gap between allowed levels, not merely the change in orbit number.",
+   "lesson": "chem11-atom/absorption-emission",
+   "lesson_title": "Why going to a higher orbit means absorbing energy"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "species_Z": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "initial_n": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "final_n": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "energy_wavelength": "matched transition energies"
+   },
+   "labels": {
+    "energy_axis": "Energy",
+    "levels": "Hydrogen-like levels",
+    "emission_arrow": "Equal-energy examples",
+    "continuum": "E=0"
+   },
+   "caption": "Different ions can emit the same photon when their Z²-scaled gaps match.",
+   "lesson": "chem11-atom/rydberg-and-matching-photons",
+   "lesson_title": "How to solve hydrogen-like wavelength questions and match the same photon across ions"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "species_Z": 1,
+    "initial_n": 9,
+    "final_n": 2,
+    "energy_wavelength": "Lyman Balmer Paschen series"
+   },
+   "labels": {
+    "energy_axis": "Hydrogen energy",
+    "levels": "Allowed n levels",
+    "emission_arrow": "Downward emission",
+    "series_limit": "Series converges as initial n grows"
+   },
+   "caption": "Lyman ends at 1, Balmer at 2, Paschen at 3.",
+   "lesson": "chem11-atom/hydrogen-series-and-counting",
+   "lesson_title": "How to name hydrogen spectral lines and count only the lines a question asks for"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "species_Z": 1,
+    "initial_n": 2,
+    "final_n": 6,
+    "energy_wavelength": "successive level gaps"
+   },
+   "labels": {
+    "energy_axis": "Energy approaches 0",
+    "levels": "Higher levels crowd together",
+    "continuum": "Ionisation limit",
+    "absorption_arrow": "Successive upward gaps shrink"
+   },
+   "caption": "Equal steps in n do not correspond to equal steps in energy.",
+   "lesson": "chem11-atom/level-spacing",
+   "lesson_title": "Why hydrogen energy levels crowd together as n increases"
+  }
+ ],
+ "photoelectric_setup": [
+  {
+   "type": "visual",
+   "params": {
+    "frequency": "variable",
+    "work_function": "Phi",
+    "intensity": "variable",
+    "field": "stopping voltage optional"
+   },
+   "labels": {
+    "photons": "Incident photons",
+    "metal": "Photosensitive metal",
+    "electrons": "Emitted electrons",
+    "collector": "Collector",
+    "voltage": "Stopping potential"
+   },
+   "caption": "Changing intensity changes photon number; changing frequency changes energy per photon.",
+   "lesson": "chem11-atom/photoelectric-threshold",
+   "lesson_title": "Why no amount of below-threshold intensity can eject photoelectrons"
+  },
+  {
+   "type": "visual",
+   "params": {
+    "wavelength": "lambda",
+    "work_function": "Phi",
+    "intensity": "single-photon bookkeeping",
+    "field": "perpendicular magnetic field optional"
+   },
+   "labels": {
+    "photons": "Photon energy $hc/\\lambda$",
+    "metal": "Escape cost $\\Phi$",
+    "electrons": "Leftover becomes $K_{max}$",
+    "magnetic_field": "Magnetic field bends fastest electron"
+   },
+   "caption": "Photon energy first pays the work function; the remainder becomes electron kinetic energy.",
+   "lesson": "chem11-atom/photoelectric-energy-budget",
+   "lesson_title": "How one photon energy gets divided between escape work and motion"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+function capillary_rise(p, labels, x) {
+ const r=Math.max(1e-8,num(p.tube_radius??.0004,x)),th=num(p.contact_angle??0,x)*Math.PI/180,S=Math.max(0,num(p.surface_tension??.072,x)),rho=Math.max(1,num(p.density??1000,x)),g=9.8,hcap=2*S*Math.cos(th)/(rho*g*r),dP=num(p.gas_pressure??100000,x)-100000,hgas=dP/(rho*g),rise=hcap+hgas;
+ const base=196, H=Math.max(4,Math.min(105,Math.abs(rise)*2200)),top=base-(rise>=0?H:0),conc=th<Math.PI/2,sealed=Math.abs(hgas)>1e-8, liquidTop=rise>=0?top:base;
+ let s=`<rect x="20" y="${base}" width="310" height="40" style="fill:var(--water);opacity:.5"/><line x1="20" y1="${base}" x2="330" y2="${base}" style="stroke:var(--blue);stroke-width:2"/><rect x="155" y="32" width="40" height="${base-32}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>`;
+ if(sealed)s+='<line x1="157" y1="34" x2="193" y2="34" style="stroke:var(--ink);stroke-width:2"/><rect x="159" y="36" width="32" height="32" style="fill:var(--card);opacity:.8"/><text x="201" y="50" style="fill:var(--ink);font-size:11px">trapped gas</text>';
+ s+=`<rect x="159" y="${Math.max(70,Math.min(base,liquidTop+9))}" width="32" height="${Math.max(0,base-Math.max(70,Math.min(base,liquidTop+9)))}" style="fill:var(--water);opacity:.7"/>`;
+ s+=conc?`<path d="M159 ${liquidTop+9} Q175 ${liquidTop+24} 191 ${liquidTop+9}" style="fill:none;stroke:var(--blue);stroke-width:3"/>`:`<path d="M159 ${liquidTop+18} Q175 ${liquidTop+2} 191 ${liquidTop+18}" style="fill:none;stroke:var(--blue);stroke-width:3"/>`;
+ const htxt=labels?.rise_height||'rise height';
+ s+=`<line x1="211" y1="${base}" x2="211" y2="${Math.max(76,liquidTop+12)}" style="stroke:var(--muted);stroke-width:1.5"/><line x1="205" y1="${base}" x2="217" y2="${base}" style="stroke:var(--muted)"/><line x1="205" y1="${Math.max(76,liquidTop+12)}" x2="217" y2="${Math.max(76,liquidTop+12)}" style="stroke:var(--muted)"/><text x="220" y="${(base+Math.max(76,liquidTop+12))/2}" style="fill:var(--ink);font-size:12px">${esc(htxt)} = ${f2(rise)} m</text><text x="202" y="88" style="fill:var(--muted);font-size:12px">r = ${f2(r*1000)} mm</text>`;
+ // Mark the contact angle at the solid wall and meniscus tangent.
+ s+=`<line x1="159" y1="${liquidTop+9}" x2="174" y2="${liquidTop+9}" style="stroke:var(--muted);stroke-width:1.5"/><text x="122" y="${liquidTop+5}" style="fill:var(--ink);font-size:11px">θ = ${f2(num(p.contact_angle??0,x))}°</text><text x="20" y="${base+31}" style="fill:var(--ink);font-size:12px">${esc(labels?.reservoir||'Reservoir')}</text><text x="199" y="${base+31}" style="fill:var(--ink);font-size:11px">${esc(labels?.capillary||'Capillary')}</text>`;
+ return `<svg class="fig" viewBox="0 0 350 240" role="img" aria-label="capillary rise with curved meniscus">${s}</svg>`;
+}
