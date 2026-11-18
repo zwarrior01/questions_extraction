@@ -68,3 +68,4 @@ Use the blocks that teach this idea; a recall lesson may be just `hook`, `compar
   and only when the picture teaches something words can't. Otherwise skip it or write a `visual_request`.
 - `check` is a NEW question, never one from `questions.json`; never copy wording from textbooks or coaching material.
 - Write as you speak in chat: warm, direct, short paragraphs, the student's own doubt answered first.
+- Every hook first acknowledges what the student already gets right in their doubt ("You're right that ..."), then names the missing idea in bold. Vary the wording; never open every hook with the same formula (e.g. "The missing idea is"). This applies to biology and recall topics too.
