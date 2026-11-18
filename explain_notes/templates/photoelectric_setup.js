@@ -67,15 +67,15 @@ function photoelectric_setup(p, labels, x) {
     o += `<text x="28" y="89" style="fill:var(--accent);font-size:11px">hc/λ</text>`;
     o += `<rect x="${plateX}" y="${plateY}" width="18" height="${plateH}" rx="2" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4"/>`;
     o += `<text x="${plateX+9}" y="190" text-anchor="middle" style="fill:var(--ink);font-size:11px">${metalLabel}</text>`;
-    o += `<path d="M ${plateX+18} 112 C 202 112, 236 126, 278 156" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
-    o += arrow(263,146,278,156,'var(--green)',2.4);
+    o += `<path d="M ${plateX+18} 112 C 202 112, 236 98, 278 68" style="fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round"/>`;
+    o += arrow(263,78,278,68,'var(--green)',2.4);
     o += `<circle cx="${plateX+22}" cy="112" r="4" style="fill:var(--green)"/>`;
-    o += `<text x="202" y="102" style="fill:var(--green);font-size:11px">fastest e⁻</text>`;
-    [[225,145],[257,116],[292,132]].forEach(([cx,cy])=>{
+    o += `<text x="202" y="128" style="fill:var(--green);font-size:11px">fastest e⁻</text>`;
+    [[225,78],[257,112],[292,92]].forEach(([cx,cy])=>{
       o += `<circle cx="${cx}" cy="${cy}" r="8" style="fill:none;stroke:var(--blue);stroke-width:1.4"/>`;
       o += `<circle cx="${cx}" cy="${cy}" r="2.2" style="fill:var(--blue)"/>`;
     });
-    o += `<text x="215" y="176" style="fill:var(--blue);font-size:11px">B perpendicular to page</text>`;
+    o += `<text x="215" y="154" style="fill:var(--blue);font-size:11px">B out of page (⊙)</text>`;
     const bx=34,by=218,bw=282,bh=20,phiW=150;
     o += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" style="fill:var(--card);stroke:var(--muted);stroke-width:1.2"/>`;
     o += `<rect x="${bx+1}" y="${by+1}" width="${phiW-1}" height="${bh-2}" rx="3" style="fill:var(--accent);opacity:.6"/>`;
