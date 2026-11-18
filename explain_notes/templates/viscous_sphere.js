@@ -25,23 +25,33 @@ function viscous_sphere(p, labels, x) {
   o += `<text x="44" y="45" style="fill:var(--muted);font-size:11px">${clean(labels?.fluid||'viscous fluid')}</text>`;
   o += `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/>`;
   o += `<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:var(--ink)"/>`;
-  o += `<text x="${cx+8}" y="${cy-7}" style="fill:var(--muted);font-size:11px">G = B</text>`;
-  o += `<text x="${cx}" y="${cy+48}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${clean(labels?.sphere||'sphere')}</text>`;
+  o += `<line x1="${cx-R}" y1="${cy+12}" x2="116" y2="${cy+34}" style="stroke:var(--muted);stroke-width:1.1"/>`;
+  o += `<text x="108" y="${cy+39}" text-anchor="end" style="fill:var(--ink);font-size:11px">${clean(labels?.sphere||'sphere')}</text>`;
 
-  // Weight, buoyancy and drag all originate at the sphere centre.
-  const norm=Math.max(W,B+D,D,1e-15);
-  const Lw=42+30*(W/norm), Lb=36+28*(B/norm), Ld=36+28*(D/norm);
+  // Motion is vertical, so buoyancy and Stokes drag point straight up; weight points straight down.
+  let Lw,Lb,Ld;
+  if(terminal){
+    Lw=72;
+    const up=B+D;
+    Lb=Lw*(B/up);
+    Ld=Lw*(D/up); // visual upward lengths add exactly to the weight length
+  } else {
+    Lw=48;
+    Lb=Math.max(24,Lw*(B/Math.max(W,1e-15)));
+    Ld=Math.min(72,Lw*(D/Math.max(W,1e-15))); // cap huge drag in use 1
+  }
+  const bX=cx-10,dX=cx+10;
   o += arrow(cx,cy,cx,cy+Lw,'var(--accent)',3);
-  o += `<text x="${cx+10}" y="${cy+Lw-3}" style="fill:var(--accent);font-size:11px">W ${micro(W)}</text>`;
-  o += arrow(cx,cy,cx-42,cy-Lb,'var(--green)',3);
-  o += `<text x="58" y="${cy-Lb+3}" style="fill:var(--green);font-size:11px">B ${micro(B)}</text>`;
-  o += arrow(cx,cy,cx+42,cy-Ld,'var(--blue)',3);
-  o += `<text x="231" y="${cy-Ld+3}" style="fill:var(--blue);font-size:11px">D ${micro(D)}</text>`;
+  o += `<text x="${cx+14}" y="${cy+Lw*0.62}" style="fill:var(--accent);font-size:11px">W ${micro(W)}</text>`;
+  o += arrow(bX,cy,bX,cy-Lb,'var(--green)',3);
+  o += `<text x="72" y="84" style="fill:var(--green);font-size:11px">B ${micro(B)}</text>`;
+  o += arrow(dX,cy,dX,cy-Ld,'var(--blue)',3);
+  o += `<text x="206" y="84" style="fill:var(--blue);font-size:11px">D ${micro(D)}</text>`;
 
   // Keep downward motion visible even at terminal speed.
   const vLen=terminal?48:66;
-  o += arrow(282,75,282,75+vLen,'var(--muted)',2.5);
-  o += `<text x="330" y="${92+vLen/2}" text-anchor="end" style="fill:var(--muted);font-size:11px">v = ${mmps(v)}</text>`;
+  o += `<text x="330" y="56" text-anchor="end" style="fill:var(--muted);font-size:11px">v = ${mmps(v)}</text>`;
+  o += arrow(300,70,300,70+vLen,'var(--muted)',2.5);
   if(fall>0){
     o += `<line x1="48" y1="72" x2="48" y2="172" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/>`;
     o += `<line x1="43" y1="72" x2="53" y2="72" style="stroke:var(--muted);stroke-width:1.1"/>`;
@@ -54,8 +64,10 @@ function viscous_sphere(p, labels, x) {
     legend.push(`<span><i style="background:var(--green)"></i>Terminal speed vt = 2r²g(ρs-ρf)/(9η) = ${mmps(vt)}.</span>`);
     legend.push(`<span>Force balance: W = ${micro(W)}; B + D = ${micro(B+D)}.</span>`);
   } else {
-    o += `<text x="175" y="198" text-anchor="middle" style="fill:var(--ink);font-size:12px">Stokes drag D = 6πηrv</text>`;
+    o += `<text x="175" y="188" text-anchor="middle" style="fill:var(--muted);font-size:11px">force arrows not to scale</text>`;
+    o += `<text x="175" y="204" text-anchor="middle" style="fill:var(--ink);font-size:12px">Stokes drag D = 6πηrv</text>`;
     legend.push(`<span><i style="background:var(--blue)"></i>Stokes drag D = 6πηrv = ${micro(D)} at v = ${mmps(v)}.</span>`);
+    legend.push(`<span>Drag is ${f2(D/W)}× the weight here, so its arrow is capped; numeric force labels are authoritative.</span>`);
     legend.push(`<span>For comparison, terminal speed for this sphere-fluid pair is ${mmps(vt)}.</span>`);
   }
   legend.push(`<span>r = ${f2(r*1000)} mm; ρs = ${f2(rhoS)} kg/m³; ρf = ${f2(rhoF)} kg/m³; η = ${f2(eta)} Pa·s.</span>`);

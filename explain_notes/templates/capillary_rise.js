@@ -60,8 +60,8 @@ function capillary_rise(p, labels, x) {
     // A sealed gas space presses on the reservoir; capillary top remains open to atmosphere.
     o += `<line x1="${resLeft+2}" y1="112" x2="${tubeL}" y2="112" style="stroke:var(--ink);stroke-width:3"/>`;
     o += `<line x1="${tubeR}" y1="112" x2="${resRight-2}" y2="112" style="stroke:var(--ink);stroke-width:3"/>`;
-    o += `<line x1="142" y1="132" x2="118" y2="142" style="stroke:var(--accent);stroke-width:1.1"/>`;
-    o += `<text x="138" y="128" text-anchor="end" style="fill:var(--accent);font-size:11px">sealed gas ${f2(pGas/1000)} kPa</text>`;
+    o += `<line x1="144" y1="146" x2="122" y2="158" style="stroke:var(--accent);stroke-width:1.1"/>`;
+    o += `<text x="136" y="140" text-anchor="end" style="fill:var(--accent);font-size:11px">sealed gas ${f2(pGas/1000)} kPa</text>`;
     o += `<text x="245" y="30" style="fill:var(--muted);font-size:11px">open: ${f2(pAtm/1000)} kPa</text>`;
     if(hGas>0){
       o += `<line x1="266" y1="${resSurface}" x2="266" y2="${gasLevelY}" style="stroke:var(--accent);stroke-width:2"/>`;
@@ -73,21 +73,19 @@ function capillary_rise(p, labels, x) {
       o += `<text x="276" y="${(gasLevelY+menY+8)/2+4}" style="fill:var(--green);font-size:11px">capillary</text>`;
     }
   } else {
-    o += `<line x1="112" y1="154" x2="92" y2="170" style="stroke:var(--muted);stroke-width:1.1"/>`;
-    o += `<text x="106" y="150" text-anchor="end" style="fill:var(--muted);font-size:11px">open reservoir</text>`;
+    o += `<line x1="126" y1="154" x2="108" y2="168" style="stroke:var(--muted);stroke-width:1.1"/>`;
+    o += `<text x="104" y="148" text-anchor="end" style="fill:var(--muted);font-size:11px">open reservoir</text>`;
   }
 
   o += `<text x="${resLeft+8}" y="${resBase+20}" style="fill:var(--ink);font-size:11px">${clean(labels?.reservoir || 'Reservoir')}</text>`;
   o += `<text x="${tubeCx}" y="${resBase+20}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${clean(labels?.capillary || 'Capillary')}</text>`;
-  o += `<line x1="132" y1="${menY+20}" x2="${tubeL+8}" y2="${menY+12}" style="stroke:var(--blue);stroke-width:1.1"/>`;
-  o += `<text x="126" y="${menY+24}" text-anchor="end" style="fill:var(--blue);font-size:11px">meniscus</text>`;
+  o += `<line x1="112" y1="${menY+34}" x2="${tubeL+7}" y2="${menY+13}" style="stroke:var(--blue);stroke-width:1.1"/>`;
+  o += `<text x="104" y="${menY+38}" text-anchor="end" style="fill:var(--blue);font-size:11px">meniscus</text>`;
 
   legend.push(`<span>r = ${f2(r*1000)} mm; S = ${f2(S)} N/m; ρ = ${f2(rho)} kg/m³; θ = ${f2(thetaDeg)}°.</span>`);
   legend.push(`<span>Capillary head hcap = 2S cosθ/(ρgr) = ${f2(hCap*1000)} mm.</span>`);
   legend.push(`<span>Vertical height is schematic; numeric head values are exact.</span>`);
   if(sealed) legend.push(`<span>Gas head = (Pgas - Patm)/(ρg) = ${f2(hGas*1000)} mm; total rise = ${f2(hTotal*1000)} mm.</span>`);
-  if(labels?.meniscus) legend.push(`<span>${clean(labels.meniscus)}</span>`);
-  if(labels?.rise_height) legend.push(`<span>${clean(labels.rise_height)}</span>`);
 
   return `<svg class="fig" viewBox="0 0 350 250" role="img" aria-label="capillary rise with concave meniscus and pressure head">${o}</svg>${legend.length?`<div class="legend">${legend.join('')}</div>`:''}`;
 }
