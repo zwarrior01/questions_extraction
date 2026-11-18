@@ -1,0 +1,118 @@
+function pipe_flow(p, labels, x) {
+  const rawAreas = Array.isArray(p.section_areas) && p.section_areas.length ? p.section_areas : [1, 0.5];
+  const n = Math.max(2, Math.min(3, rawAreas.length));
+  const areas = rawAreas.slice(0, n).map(v => {
+    const z = num(v, x);
+    return Number.isFinite(z) ? Math.max(0.03, z) : 1;
+  });
+  while (areas.length < n) areas.push(areas[areas.length - 1] || 1);
+
+  const rawSpeeds = Array.isArray(p.speeds) ? p.speeds : [];
+  const speeds = Array.from({length:n}, (_,i) => {
+    const z = num(rawSpeeds[i] ?? NaN, x);
+    return Number.isFinite(z) ? Math.max(0, z) : NaN;
+  });
+  const rawElev = Array.isArray(p.elevation) ? p.elevation : [];
+  const elev = Array.from({length:n}, (_,i) => {
+    const z = num(rawElev[i] ?? 0, x);
+    return Number.isFinite(z) ? z : 0;
+  });
+  const rawPress = Array.isArray(p.pressures) ? p.pressures : [];
+  const pressures = Array.from({length:n}, (_,i) => {
+    const z = num(rawPress[i] ?? NaN, x);
+    return Number.isFinite(z) ? z : NaN;
+  });
+
+  const X = n === 2 ? [56, 294] : [48, 175, 302];
+  const maxArea = Math.max(...areas, 0.03);
+  const maxElev = Math.max(...elev), minElev = Math.min(...elev);
+  const elevSpan = maxElev - minElev;
+  const elevScale = elevSpan > 0 ? Math.min(13, 44 / elevSpan) : 0;
+  const baseC = 116 + ((maxElev + minElev) * elevScale) / 2;
+  const C = elev.map(z => baseC - z * elevScale);
+  const H = areas.map(a => Math.max(15, 42 * Math.sqrt(a / maxArea)));
+
+  const clean = (s) => esc(String(s ?? "")
+    .replace(/\$+/g, "")
+    .replace(/\\rho/g, "ρ").replace(/\\lambda/g, "λ").replace(/\\Delta/g, "Δ")
+    .replace(/\^2/g, "²").replace(/_([0-9])/g, "$1"));
+
+  const interp = (arr, t) => {
+    if (n === 2) return arr[0] + (arr[1] - arr[0]) * t;
+    if (t <= 0.5) { const u=t/0.5; return arr[0] + (arr[1]-arr[0])*u; }
+    const u=(t-0.5)/0.5; return arr[1] + (arr[2]-arr[1])*u;
+  };
+  const xAt = t => n === 2 ? X[0] + (X[1]-X[0])*t : (t<=.5 ? X[0]+(X[1]-X[0])*(t/.5) : X[1]+(X[2]-X[1])*((t-.5)/.5));
+
+  const topPts=[], botPts=[];
+  for(let k=0;k<=80;k++){
+    const t=k/80, xx=xAt(t), cc=interp(C,t), hh=interp(H,t);
+    topPts.push(`${xx.toFixed(1)},${(cc-hh).toFixed(1)}`);
+    botPts.push(`${xx.toFixed(1)},${(cc+hh).toFixed(1)}`);
+  }
+  const waterPoly = [...topPts, ...botPts.slice().reverse()].join(" ");
+  let o=`<polygon points="${waterPoly}" style="fill:var(--water)"/>`;
+  o+=`<polyline points="${topPts.join(" ")}" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>`;
+  o+=`<polyline points="${botPts.join(" ")}" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>`;
+
+  const streamQ=[-0.72,-0.36,0,0.36,0.72];
+  for(const q of streamQ){
+    const pts=[];
+    for(let k=0;k<=80;k++){
+      const t=k/80, xx=xAt(t), cc=interp(C,t), hh=interp(H,t);
+      pts.push(`${xx.toFixed(1)},${(cc+q*hh*0.80).toFixed(1)}`);
+    }
+    o+=`<polyline points="${pts.join(" ")}" style="fill:none;stroke:var(--blue);stroke-width:${q===0?1.8:1.25};opacity:.88;stroke-linecap:round"/>`;
+  }
+
+  const arrow = (cx,cy,len,colour="var(--green)") => {
+    const x0=cx-len/2, x1=cx+len/2;
+    return `<line x1="${x0}" y1="${cy}" x2="${x1-5}" y2="${cy}" style="stroke:${colour};stroke-width:2.2;stroke-linecap:round"/>`+
+      `<path d="M ${x1-7} ${cy-4} L ${x1} ${cy} L ${x1-7} ${cy+4} Z" style="fill:${colour}"/>`;
+  };
+
+  X.forEach((xx,i)=>{
+    if(Number.isFinite(speeds[i])){
+      const len=Math.max(15,Math.min(58,15+9*speeds[i]));
+      o+=arrow(xx,C[i],len);
+      o+=`<text x="${xx}" y="${C[i]+H[i]+16}" text-anchor="middle" style="fill:var(--green);font-size:11px">v${i+1} = ${f2(speeds[i])}</text>`;
+    }
+    o+=`<line x1="${xx}" y1="${C[i]-H[i]-10}" x2="${xx}" y2="${C[i]-H[i]-3}" style="stroke:var(--muted);stroke-width:1.2"/>`;
+    o+=`<text x="${xx}" y="${C[i]-H[i]-14}" text-anchor="middle" style="fill:var(--muted);font-size:11px">A${i+1} = ${f2(areas[i])}</text>`;
+    if(Number.isFinite(pressures[i])){
+      o+=`<text x="${xx}" y="${C[i]+H[i]+31}" text-anchor="middle" style="fill:var(--accent);font-size:11px">P${i+1} = ${f2(pressures[i])} kPa</text>`;
+    }
+  });
+
+  // For the radius-factor Poiseuille use, show a true parabolic velocity profile at the outlet.
+  const expr2=String(rawAreas[1] ?? "");
+  const poiseuille = /x\s*\^\s*2|x\s*\*\s*x/.test(expr2) && n===2;
+  if(poiseuille){
+    const px=238, cc=interp(C,0.76), hh=interp(H,0.76)*0.76;
+    o+=`<line x1="${px}" y1="${cc-hh}" x2="${px}" y2="${cc+hh}" style="stroke:var(--accent);stroke-width:1.2;opacity:.75"/>`;
+    for(let j=-3;j<=3;j++){
+      const r=j/3, yy=cc+r*hh, frac=Math.max(0,1-r*r);
+      if(frac < 1e-9) o+=`<circle cx="${px}" cy="${yy}" r="2" style="fill:var(--accent)"/>`;
+      else { const len=34*frac; o+=arrow(px+len/2,yy,len,"var(--accent)"); }
+    }
+  }
+
+  // Short labels stay next to their named sections; long explanatory labels go below as a legend.
+  if(labels?.wide_section){
+    const txt=String(labels.wide_section), long=txt.length>18;
+    o+=`<text x="${long?8:X[0]}" y="${C[0]+H[0]+(Number.isFinite(pressures[0])?47:31)}" text-anchor="${long?'start':'middle'}" style="fill:var(--ink);font-size:11px">${clean(txt)}</text>`;
+  }
+  if(labels?.narrow_section){
+    const i=n-1, txt=String(labels.narrow_section), long=txt.length>18;
+    o+=`<text x="${long?342:X[i]}" y="${C[i]+H[i]+(Number.isFinite(pressures[i])?47:31)}" text-anchor="${long?'end':'middle'}" style="fill:var(--ink);font-size:11px">${clean(txt)}</text>`;
+  }
+
+  const legend=[];
+  if(labels?.pressure_labels) legend.push(`<span><i style="background:var(--accent)"></i>${clean(labels.pressure_labels)}</span>`);
+  if(labels?.flow_arrows) legend.push(`<span><i style="background:var(--green)"></i>${clean(labels.flow_arrows)}</span>`);
+  if(poiseuille) legend.push(`<span><i style="background:var(--accent)"></i>Velocity is zero at the wall and largest at the centre.</span>`);
+
+  const minY=Math.min(...C.map((c,i)=>c-H[i]))-35;
+  const maxY=Math.max(...C.map((c,i)=>c+H[i]))+(labels?.wide_section||labels?.narrow_section?58:38);
+  return `<svg class="fig" viewBox="0 ${Math.floor(minY)} 350 ${Math.ceil(maxY-minY)}" role="img" aria-label="flow through a pipe of changing area">${o}</svg>${legend.length?`<div class="legend">${legend.join("")}</div>`:""}`;
+}
