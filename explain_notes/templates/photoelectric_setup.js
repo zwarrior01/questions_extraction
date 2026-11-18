@@ -47,7 +47,7 @@ function photoelectric_setup(p, labels, x) {
     o += `<rect x="${collectorX}" y="154" width="12" height="68" rx="2" style="fill:var(--blue);opacity:.35;stroke:var(--ink);stroke-width:2"/>`;
     o += arrow(plateX+16,176,collectorX-8,176,'var(--green)',2.8);
     o += `<circle cx="${plateX+20}" cy="176" r="4" style="fill:var(--green)"/>`;
-    o += `<text x="210" y="164" style="fill:var(--green);font-size:11px">${electronLabel}</text>`;
+    o += `<text x="222" y="164" text-anchor="middle" style="fill:var(--green);font-size:11px">${electronLabel}</text>`;
     o += `<text x="${plateX-8}" y="232" text-anchor="end" style="fill:var(--ink);font-size:11px">${metalLabel}</text>`;
     o += `<text x="${collectorX-6}" y="232" text-anchor="end" style="fill:var(--ink);font-size:11px">${clean(labels?.collector || 'Collector')}</text>`;
     o += `<line x1="${plateX+8}" y1="222" x2="${plateX+8}" y2="252" style="stroke:var(--muted);stroke-width:1.4"/>`;
