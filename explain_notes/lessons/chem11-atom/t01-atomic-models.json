@@ -1,0 +1,477 @@
+{
+  "chapter": "chem11-atom",
+  "topic": "t01-atomic-models",
+  "lessons": [
+    {
+      "id": "nuclide-identities",
+      "title": "How to tell isotopes, isobars and isotones without mixing them up",
+      "doubt": "I remember isotope, isobar and isotone definitions, but in questions I still compare the wrong numbers. What should I look at first?",
+      "questions": [
+        "QATM_Q072",
+        "QATM_Q076",
+        "QATM_Q148",
+        "QATM_Q152"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You already know the words; the missing idea is **do not compare element names first—extract $Z$, $A$, and $N=A-Z$ first**. Once those three numbers are on the page, the classification becomes mechanical."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Relation",
+            "What is same?",
+            "What must differ?"
+          ],
+          "rows": [
+            [
+              "Isotopes",
+              "Atomic number $Z$",
+              "Mass number $A$"
+            ],
+            [
+              "Isobars",
+              "Mass number $A$",
+              "Atomic number $Z$"
+            ],
+            [
+              "Isotones",
+              "Neutron number $N=A-Z$",
+              "Usually $Z$ and $A$"
+            ],
+            [
+              "Isoelectronic",
+              "Electron count",
+              "Nuclear identity may differ"
+            ]
+          ],
+          "summary": "The fastest exam method is: write $Z$, $A$, $N$ and electron count in four small columns."
+        },
+        {
+          "type": "derive",
+          "intro": "For a nuclide written $^A_ZX$:",
+          "steps": [
+            {
+              "title": "Protons",
+              "text": "Atomic number is the proton count.",
+              "math": "p=Z"
+            },
+            {
+              "title": "Neutrons",
+              "text": "Mass number counts protons plus neutrons.",
+              "math": "n=A-Z"
+            },
+            {
+              "title": "Electrons in a cation",
+              "text": "Positive charge means electrons were removed.",
+              "math": "e=Z-q\\quad\\text{for }X^{q+}"
+            },
+            {
+              "title": "Electrons in an anion",
+              "text": "Negative charge means electrons were added.",
+              "math": "e=Z+q\\quad\\text{for }X^{q-}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For $^{61}_{28}X^{2+}$: protons $=28$, neutrons $=33$, electrons $=26$. For $^{56}_{26}M^{2+}$: protons $=26$, neutrons $=30$, electrons $=24$.",
+          "math": [
+            "^{61}_{28}X^{2+}:\\ (e,p,n)=(26,28,33)",
+            "^{56}_{26}M^{2+}:\\ (p,n,e)=(26,30,24)"
+          ],
+          "result": "Ion formation changes electrons only; it does not change $Z$ or $A$."
+        },
+        {
+          "type": "apply",
+          "text": "$^{40}_{18}\\mathrm{Ar}$ and $^{42}_{20}\\mathrm{Ca}$ each have 22 neutrons, so they are isotones. $^{14}_{6}\\mathrm C$ and $^{14}_{7}\\mathrm N$ share mass number 14, so they are isobars.",
+          "math": [
+            "40-18=22,\\qquad42-20=22",
+            "A_{\\mathrm C}=A_{\\mathrm N}=14"
+          ],
+          "result": "Compare the defining number, not just the symbols."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Ion charge changes electrons, not protons or neutrons.",
+            "Same $Z$ → isotopes; same $A$ → isobars; same $A-Z$ → isotones.",
+            "Write neutron number explicitly whenever 'isotone' appears.",
+            "The order requested in the question matters."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Nuclide P has $Z=12$, $A=25$ and nuclide Q has $Z=13$, $A=26$. What relation do they have?",
+          "options": [
+            "Isotopes",
+            "Isobars",
+            "Isotones",
+            "Isoelectronic neutral atoms"
+          ],
+          "answer": 2,
+          "why": "Both have 13 neutrons: $25-12=13$ and $26-13=13$. Their $Z$ and $A$ values differ, so they are isotones."
+        },
+        {
+          "type": "takeaway",
+          "text": "Reduce every species to **$Z$, $A$, $N=A-Z$, electrons**. The label then chooses itself."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Can two ions be isotopes?",
+          "a": "Yes. Isotope identity depends on the nucleus, not ionic charge."
+        },
+        {
+          "q": "Can isobars be the same element?",
+          "a": "No. Isobars require equal $A$ but different $Z$."
+        }
+      ],
+      "simpler": "Treat every nuclide like a small data table. Atomic number Z tells you protons. Mass number A tells you protons plus neutrons, so neutrons are A minus Z. Only after finding those numbers should you decide the relationship. Same Z means isotopes, same A means isobars, and same neutron count means isotones. If the species is an ion, change only the electron count: a positive ion has lost electrons and a negative ion has gained them. The nucleus does not change just because the atom becomes charged. Writing these four numbers first prevents most classification mistakes."
+    },
+    {
+      "id": "isoelectronic-counting",
+      "title": "Why isoelectronic questions are really just electron bookkeeping",
+      "doubt": "I keep looking at atomic numbers and getting isoelectronic questions wrong. Shouldn't species with similar atomic numbers have similar electrons?",
+      "questions": [
+        "QATM_Q073",
+        "QATM_Q149"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Atomic number is your starting point, but the missing idea is **isoelectronic means same actual number of electrons after charge is applied**. Two nuclei can have different $Z$ values and still end up with exactly the same electron count."
+        },
+        {
+          "type": "derive",
+          "intro": "Start from the neutral atom, which has $Z$ electrons.",
+          "steps": [
+            {
+              "title": "Positive ion",
+              "text": "A $+q$ charge means $q$ electrons were removed.",
+              "math": "e=Z-q"
+            },
+            {
+              "title": "Negative ion",
+              "text": "A $-q$ charge means $q$ electrons were added.",
+              "math": "e=Z+q"
+            },
+            {
+              "title": "Isoelectronic test",
+              "text": "Compare final electron counts only.",
+              "math": "e_1=e_2",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Neutral krypton has 36 electrons. $\\mathrm{Rb^+}$ has $37-1=36$. Sulfide $\\mathrm{S^{2-}}$ has $16+2=18$ electrons, and $\\mathrm{Ca^{2+}}$ has $20-2=18$.",
+          "math": [
+            "\\mathrm{Kr}:36,\\qquad \\mathrm{Rb^+}:37-1=36",
+            "\\mathrm{S^{2-}}:16+2=18,\\qquad \\mathrm{Ca^{2+}}:20-2=18"
+          ],
+          "result": "Charge can make different elements land on the same electron count."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Species",
+            "Start with $Z$",
+            "Apply charge",
+            "Electrons"
+          ],
+          "rows": [
+            [
+              "Kr",
+              "36",
+              "neutral",
+              "36"
+            ],
+            [
+              "Rb⁺",
+              "37",
+              "−1 electron",
+              "36"
+            ],
+            [
+              "S²⁻",
+              "16",
+              "+2 electrons",
+              "18"
+            ],
+            [
+              "Ca²⁺",
+              "20",
+              "−2 electrons",
+              "18"
+            ]
+          ],
+          "summary": "Positive charge lowers electron count; negative charge raises it."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Never compare ionic charge alone.",
+            "For cations subtract the positive charge from $Z$.",
+            "For anions add the magnitude of the negative charge to $Z$.",
+            "Isoelectronic does not mean same number of protons."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Which species has the same number of electrons as neutral neon ($Z=10$)?",
+          "options": [
+            "Al³⁺ ($Z=13$)",
+            "Na ($Z=11$)",
+            "F ($Z=9$)",
+            "O⁻ ($Z=8$)"
+          ],
+          "answer": 0,
+          "why": "Al³⁺ has $13-3=10$ electrons. The others have 11, 9 and 9 electrons respectively."
+        },
+        {
+          "type": "takeaway",
+          "text": "For isoelectronic questions, do one thing: **count electrons after charge**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Are isoelectronic species chemically identical?",
+          "a": "No. They can have different nuclear charges, sizes and energies."
+        },
+        {
+          "q": "Can a neutral atom and an ion be isoelectronic?",
+          "a": "Yes. Kr and Rb⁺ are an example."
+        }
+      ],
+      "simpler": "Isoelectronic simply means having the same number of electrons. Start with atomic number Z because a neutral atom has Z electrons. Then apply the charge. A positive charge means electrons were removed, so subtract it. A negative charge means electrons were added, so add its magnitude. After that, compare only the final electron counts. Krypton has 36 electrons, and rubidium has 37 protons but Rb⁺ has lost one electron, so it also has 36. The nuclei are different, but the electron counts match. This bookkeeping method is faster and safer than guessing from nearby atomic numbers."
+    },
+    {
+      "id": "rutherford-scattering",
+      "title": "How one scattering experiment showed that atoms are mostly empty space",
+      "doubt": "Most alpha particles went straight through the foil. How can a few particles turning back prove there is a tiny nucleus?",
+      "questions": [
+        "QATM_Q074",
+        "QATM_Q150"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Your first observation is exactly the key starting point: most particles hardly deflect. The missing idea is **you must explain both the common event and the rare extreme event with one structure**. Mostly straight paths imply mostly empty space; rare violent deflections require positive charge and mass concentrated in a tiny region."
+        },
+        {
+          "type": "visual",
+          "template": "nuclear_scattering",
+          "params": {
+            "nucleus": "small positive nucleus",
+            "trajectory": "alpha particles from left",
+            "deflection": [
+              "straight",
+              "small-angle",
+              "backscatter"
+            ]
+          },
+          "labels": {
+            "nucleus": "Tiny, massive, positive nucleus",
+            "electron_cloud": "Mostly empty atomic volume",
+            "incident_alpha": "Incoming α",
+            "straight_path": "Most pass nearly straight",
+            "deflected_path": "Few bend strongly",
+            "backscatter": "Very rare reversal"
+          },
+          "caption": "The frequency of each path tells us how atomic charge and mass are distributed."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Observation",
+            "Inference"
+          ],
+          "rows": [
+            [
+              "Most α particles pass with little deflection",
+              "Most of the atom's volume is empty space"
+            ],
+            [
+              "Some are deflected",
+              "Positive charge exists in a concentrated region"
+            ],
+            [
+              "Very few undergo large-angle deflection or reverse",
+              "That region is extremely small, strongly repulsive and contains most atomic mass"
+            ]
+          ],
+          "summary": "The common event gives empty space; the rare tail gives the compact nucleus."
+        },
+        {
+          "type": "derive",
+          "intro": "Why couldn't Thomson's diffuse positive charge easily explain backscattering?",
+          "steps": [
+            {
+              "title": "Alpha particle",
+              "text": "It is positively charged, so positive atomic charge repels it.",
+              "math": "\\alpha:\\ +2e"
+            },
+            {
+              "title": "Diffuse charge",
+              "text": "Spread-out charge would normally give only weak distributed deflection.",
+              "math": "F\\ \\text{would not be concentrated into a close encounter}"
+            },
+            {
+              "title": "Compact charge",
+              "text": "A close approach to a tiny positive nucleus can give a very large Coulomb force.",
+              "math": "F\\propto\\frac{1}{r^2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Most straight-through particles → atom is mostly empty space.",
+            "Rare large-angle events → positive charge is concentrated.",
+            "Near-backscattering requires a very small, massive positive nucleus.",
+            "Scattering diagrams exaggerate nuclear size."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Imagine an atomic model in which positive charge is smeared smoothly through the whole atomic volume. Which experimental feature would be hardest for that model to reproduce?",
+          "options": [
+            "A large number of nearly straight paths",
+            "Occasional near-180° alpha-particle reversals",
+            "Detection of alpha particles after the foil",
+            "Use of a thin metal foil"
+          ],
+          "answer": 1,
+          "why": "A diffuse positive charge gives weak distributed repulsion. A near-reversal needs a very strong localized repulsive encounter, pointing to a compact positive nucleus."
+        },
+        {
+          "type": "takeaway",
+          "text": "The majority tells you the atom is mostly empty; **the rare exceptions reveal the compact nucleus**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Do electrons cause the large alpha deflections?",
+          "a": "No. The large-angle repulsion points to the compact positive nucleus."
+        },
+        {
+          "q": "Why use a thin foil?",
+          "a": "It reduces multiple scattering so single encounters are easier to interpret."
+        }
+      ],
+      "simpler": "Think of throwing many fast balls through a huge nearly empty hall that contains one tiny heavy pillar. Most balls miss the pillar and travel almost straight. A few pass near it and turn, and a very rare ball hits almost head-on and comes back. Rutherford saw the atomic version of this pattern with alpha particles. Most passing straight meant that most atomic volume contains little matter or positive charge. The rare large deflections and reversals could happen only if most positive charge and mass were concentrated in a tiny region. That tiny central region is the nucleus."
+    },
+    {
+      "id": "thomson-rutherford-stability",
+      "title": "Why Rutherford improved the atom but still could not make it stable",
+      "doubt": "Rutherford found the nucleus, so why wasn't his atomic model already complete?",
+      "questions": [
+        "QATM_Q075",
+        "QATM_Q151"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Rutherford solved the **where is the positive charge?** problem, but the missing idea is **a successful model must also explain why electrons do not collapse into the nucleus**. Classical electrodynamics makes an orbiting electron unstable."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Model",
+            "Positive charge",
+            "Electrons",
+            "Main success/problem"
+          ],
+          "rows": [
+            [
+              "Thomson",
+              "Spread through the atom",
+              "Embedded in positive matter",
+              "Neutral atom, but no compact nucleus to explain strong scattering"
+            ],
+            [
+              "Rutherford",
+              "Concentrated in tiny nucleus",
+              "Orbiting outside nucleus",
+              "Explains scattering, but classical orbit is unstable"
+            ]
+          ],
+          "summary": "Rutherford replaced diffuse positive charge with a nucleus, but inherited a stability problem."
+        },
+        {
+          "type": "derive",
+          "intro": "Why does a classical orbiting electron radiate even at constant speed?",
+          "steps": [
+            {
+              "title": "Circular motion changes velocity",
+              "text": "Velocity is a vector; its direction changes continuously.",
+              "math": "a_c=\\frac{v^2}{r}"
+            },
+            {
+              "title": "Accelerated charge",
+              "text": "Classical electromagnetic theory predicts radiation.",
+              "math": "\\text{accelerated charge}\\Rightarrow\\text{radiation}"
+            },
+            {
+              "title": "Orbit loses energy",
+              "text": "The orbit cannot remain unchanged.",
+              "math": "E\\downarrow\\Rightarrow r\\downarrow"
+            },
+            {
+              "title": "Classical prediction",
+              "text": "The electron spirals inward instead of forming a stable atom.",
+              "math": "\\text{classical Rutherford atom}\\Rightarrow\\text{collapse}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Constant **speed** is not enough to save the model. In circular motion the electron is accelerating because its direction changes. Rutherford's nuclear picture was a major structural advance, but quantized atomic models were needed to address stability and discrete spectra."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Thomson spread positive charge throughout the atom.",
+            "Rutherford concentrated positive charge and most mass in the nucleus.",
+            "Circular motion has acceleration even at constant speed.",
+            "Classically, an accelerating electron radiates, loses energy and spirals inward.",
+            "A model can explain scattering yet still fail to explain atomic stability."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "In a hypothetical classical atom, an electron moves with perfectly constant speed around a circular path. Why would that still create a stability problem?",
+          "options": [
+            "Its mass continuously increases",
+            "Its velocity direction changes, so it is accelerated and should radiate",
+            "Constant speed means zero kinetic energy",
+            "The nucleus immediately loses positive charge"
+          ],
+          "answer": 1,
+          "why": "Circular motion has centripetal acceleration because the velocity vector changes direction. Classical theory therefore predicts radiation and energy loss."
+        },
+        {
+          "type": "takeaway",
+          "text": "Rutherford found the nuclear structure, but **classical circular motion makes the orbiting electron radiate and collapse**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Would a stationary classical electron outside the nucleus solve the problem?",
+          "a": "No. Electrostatic attraction would accelerate it toward the nucleus."
+        },
+        {
+          "q": "What later idea addresses this?",
+          "a": "Bohr introduced stationary states; quantum mechanics gives the deeper modern description."
+        }
+      ],
+      "simpler": "Rutherford's model was a huge improvement because it put almost all positive charge and mass into a tiny nucleus. But it pictured electrons moving around that nucleus. In classical physics, an electron travelling in a circle is accelerating even if its speed stays constant, because its direction keeps changing. An accelerated electric charge should radiate energy. As the electron loses energy, its orbit should shrink and it should spiral into the nucleus. Real atoms do not collapse like this. So Rutherford explained the scattering experiment beautifully but could not explain atomic stability. Later quantum ideas were needed to solve that problem."
+    }
+  ]
+}
