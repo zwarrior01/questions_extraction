@@ -1,0 +1,390 @@
+{
+  "chapter": "phy11-thermo",
+  "topic": "t06-second-law-of-thermodynamics",
+  "lessons": [
+    {
+      "id": "second-law-statements-and-system-boundaries",
+      "title": "Why energy conservation can be satisfied by a device that is still impossible",
+      "doubt": "If a machine's energy input equals its output, why can thermodynamics still say the machine cannot operate?",
+      "questions": [
+        "QTDY_Q050",
+        "QTDY_Q062",
+        "QTDY_Q118"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’ve got the first-law check right: energy must balance. The missing restriction is **the second law also controls which cyclic conversions and transfer directions are possible, while a correct system boundary tells you whether heat or work is actually crossing from outside**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Statement",
+            "What it forbids"
+          ],
+          "rows": [
+            [
+              "Kelvin–Planck",
+              "A cyclic device whose sole effect is taking heat from one reservoir and converting all of it into work"
+            ],
+            [
+              "Clausius",
+              "A cyclic device whose sole effect is moving heat from cold to hot without work or another compensating effect"
+            ]
+          ],
+          "summary": "Both statements are second-law restrictions that go beyond energy conservation."
+        },
+        {
+          "type": "text",
+          "text": "So Q050 is ruled out by the **Kelvin–Planck statement**: a one-reservoir cyclic engine cannot turn every joule of absorbed heat into work as its sole effect. Q118 is ruled out by the **Clausius statement**: a refrigerator cannot move heat from 0°C ice to a 27°C room while consuming no work."
+        },
+        {
+          "type": "derive",
+          "intro": "For the open-door refrigerator, choose the entire insulated room plus refrigerator as the system.",
+          "steps": [
+            {
+              "title": "Internal transfers",
+              "text": "Heat removed from air and heat rejected by the refrigerator both stay inside the chosen room system.",
+              "math": "Q_{through\\ walls}=0"
+            },
+            {
+              "title": "External electrical input",
+              "text": "The power cord brings energy across the boundary as work.",
+              "math": "W_{in}>0"
+            },
+            {
+              "title": "Room energy",
+              "text": "Therefore the room's total internal energy rises.",
+              "math": "\\Delta U_{room}>0",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "This is why insulation does **not** mean the room's energy must stay fixed. It blocks heat transfer through the walls, but the electrical work entering from outside still adds energy. The refrigerator merely redistributes heat internally and ultimately turns the electrical work into additional thermal energy."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "First law: energy must balance.",
+            "Second law: not every energy-balanced cyclic conversion is possible.",
+            "Kelvin–Planck forbids complete single-reservoir heat-to-work conversion as the sole cyclic effect.",
+            "Clausius forbids cold-to-hot heat transfer as the sole cyclic effect without work.",
+            "Thermal insulation blocks heat, not electrical work.",
+            "Always choose the system boundary before labeling transfers as internal or external."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A thermally insulated box contains an electric resistor powered through wires by a source outside the box. What happens to the box's total internal energy while current flows?",
+          "options": [
+            "It decreases because no heat enters",
+            "It remains fixed because the box is insulated",
+            "It increases because electrical work crosses the boundary",
+            "It depends on the resistor's resistance only"
+          ],
+          "answer": 2,
+          "why": "Insulation blocks heat transfer, not work transfer. Electrical energy crosses the boundary and becomes internal energy inside the box."
+        },
+        {
+          "type": "takeaway",
+          "text": "Use two checks in order: **first balance the energy, then ask whether the second law permits that direction or conversion and whether work crosses your chosen boundary**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't the first law alone forbid 100% conversion of one reservoir's heat into work?",
+          "a": "The energy balance can still close; the prohibition comes from the second law's Kelvin–Planck statement."
+        },
+        {
+          "q": "Why doesn't an open refrigerator cool an insulated room?",
+          "a": "Its cold-side and hot-side heat transfers are internal to the room, while external electrical work adds net energy."
+        }
+      ],
+      "simpler": "The first law checks energy conservation, but the second law tells which cyclic energy transfers are possible. Kelvin–Planck forbids a cyclic machine whose sole effect is converting heat from one reservoir completely into work. Clausius forbids moving heat from cold to hot with no work or compensating effect. This explains Q050 and Q118. In the open-door refrigerator problem, choose the whole insulated room plus refrigerator as the system. Heat transfers inside the refrigerator are internal, but electrical work enters from outside through the power connection. Therefore the room's total internal energy increases even though no heat crosses its insulated walls."
+    },
+    {
+      "id": "refrigerator-heat-pump-cop-and-carnot-relations",
+      "title": "Keep cooling COP, heating COP and engine efficiency separate",
+      "doubt": "Why can refrigerator COP be greater than one, and how are refrigerator, heat-pump and engine formulas related between the same reservoirs?",
+      "questions": [
+        "QTDY_Q060",
+        "QTDY_Q061",
+        "QTDY_Q128",
+        "QTDY_Q129",
+        "QTDY_Q130"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "It makes sense to compare all three devices because they use the same hot and cold reservoirs. The key distinction is **an engine measures work obtained from heat, a refrigerator measures cold-side heat moved per work, and a heat pump measures hot-side heat delivered per work**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Device",
+            "Performance measure"
+          ],
+          "rows": [
+            [
+              "Heat engine",
+              "$\\eta=W/Q_h$"
+            ],
+            [
+              "Refrigerator",
+              "$\\beta=Q_c/W$"
+            ],
+            [
+              "Heat pump",
+              "$COP_H=Q_h/W$"
+            ]
+          ],
+          "summary": "COP can exceed one because it measures heat moved, not the fraction of heat converted into work."
+        },
+        {
+          "type": "derive",
+          "intro": "Every refrigerator cycle obeys the energy balance",
+          "steps": [
+            {
+              "title": "Heat balance",
+              "text": "Hot-side rejection includes both extracted cold heat and work input.",
+              "math": "Q_h=Q_c+W"
+            },
+            {
+              "title": "COP relation",
+              "text": "If $\\beta=Q_c/W$, then",
+              "math": "\\frac{Q_h}{W}=\\beta+1",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For Q128, $\\beta=3.5$ and $W=200$ J.",
+          "math": [
+            "Q_c=3.5(200)=700\\ \\text{J}",
+            "Q_h=700+200=900\\ \\text{J}"
+          ],
+          "result": "Heat rejected = 900 J."
+        },
+        {
+          "type": "derive",
+          "intro": "For a Carnot refrigerator between $T_c$ and $T_h$,",
+          "steps": [
+            {
+              "title": "Cooling COP",
+              "text": "Use absolute temperatures.",
+              "math": "\\beta=\\frac{T_c}{T_h-T_c}"
+            },
+            {
+              "title": "Q060",
+              "text": "For 240 K and 300 K,",
+              "math": "\\beta=4\\Rightarrow W=480/4=120\\ \\text{J}",
+              "boxed": true
+            },
+            {
+              "title": "Temperature-lift effect",
+              "text": "At fixed $T_c$, increasing $T_h$ enlarges the denominator.",
+              "math": "\\beta\\ \\text{decreases as }T_h\\text{ rises}"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Reverse a Carnot engine operating between the same reservoirs.",
+          "steps": [
+            {
+              "title": "Engine efficiency",
+              "text": "It is",
+              "math": "\\eta=\\frac{T_h-T_c}{T_h}"
+            },
+            {
+              "title": "Heating COP",
+              "text": "Therefore",
+              "math": "COP_H=\\frac{T_h}{T_h-T_c}=\\frac1\\eta",
+              "boxed": true
+            },
+            {
+              "title": "Cooling COP relation",
+              "text": "Since $COP_H=\\beta+1$,",
+              "math": "\\eta=\\frac1{\\beta+1}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Refrigerator COP: β=Q_c/W.",
+            "Heat-pump COP: Q_h/W=β+1.",
+            "Carnot refrigerator: β=T_c/(T_h−T_c).",
+            "For the reversed Carnot engine, heating COP=1/η.",
+            "For the same reservoirs, engine efficiency η=1/(β+1).",
+            "At fixed cold temperature, a hotter surrounding lowers refrigerator COP.",
+            "All Carnot temperatures must be in kelvin."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A refrigerator rejects 8 J to the hot side for every 2 J of work supplied. What is its cooling COP?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 2,
+          "why": "The cold-side heat is Q_c=Q_h-W=8-2=6 J, so β=Q_c/W=6/2=3."
+        },
+        {
+          "type": "takeaway",
+          "text": "Draw three arrows and label them $Q_c$, $W$, and $Q_h$: **$Q_h=Q_c+W$ prevents most COP mistakes, and the Carnot temperature formulas connect the reversed devices**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can COP be 4 or 5 without violating energy conservation?",
+          "a": "The device is not creating heat from work alone; it uses work to move additional heat from the cold region."
+        },
+        {
+          "q": "Why does increasing the temperature gap reduce COP?",
+          "a": "A larger lift from cold to hot requires more work per unit heat removed."
+        }
+      ],
+      "simpler": "For an engine, efficiency is W/Q_h. For a refrigerator, cooling COP is β=Q_c/W. For a heat pump, heating COP is Q_h/W. Since Q_h=Q_c+W, heating COP equals β+1. This gives 900 J rejected when β=3.5 and W=200 J. A Carnot refrigerator has β=T_c/(T_h−T_c), so at 240 K and 300 K its COP is 4 and removing 480 J needs 120 J of work. Reversing a Carnot engine gives heating COP=1/η, and therefore η=1/(β+1). At fixed chamber temperature, raising the surrounding temperature decreases β."
+    },
+    {
+      "id": "irreversibility-cyclic-inequality-and-work-limit",
+      "title": "Why irreversibility demands more heat for the same work, and how the cyclic inequality sets the maximum work",
+      "doubt": "If two engines deliver the same work, why must the irreversible one absorb and reject more heat? And how does $\\oint\\delta Q/T\\le0$ give a work limit?",
+      "questions": [
+        "QTDY_Q068",
+        "QTDY_Q136"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "A lot of students focus only on $W=Q_h-Q_c$ and miss the efficiency constraint. The missing link is **between fixed reservoirs, irreversibility lowers $W/Q_h$, while the cyclic inequality sets the minimum heat that must be rejected and therefore the maximum possible work**."
+        },
+        {
+          "type": "derive",
+          "intro": "Compare a reversible and irreversible engine between the same reservoirs, both delivering the same work W.",
+          "steps": [
+            {
+              "title": "Efficiency ordering",
+              "text": "The irreversible engine has lower efficiency.",
+              "math": "\\eta_{irr}<\\eta_{rev}"
+            },
+            {
+              "title": "Required input",
+              "text": "Since $Q_h=W/\\eta$,",
+              "math": "Q_{h,irr}>Q_{h,rev}"
+            },
+            {
+              "title": "Rejected heat",
+              "text": "Because $Q_c=Q_h-W$ and W is the same,",
+              "math": "Q_{c,irr}>Q_{c,rev}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "So Q068 is **more heat absorbed and more heat rejected** for the irreversible engine. Equal work does not mean equal heat flows; the less efficient engine must process more heat to deliver the same useful work."
+        },
+        {
+          "type": "derive",
+          "intro": "For a cyclic engine, count heat into the working substance as positive and rejected heat as negative.",
+          "steps": [
+            {
+              "title": "Cyclic inequality",
+              "text": "For Q136,",
+              "math": "\\frac{6Q}{3T}-\\frac{Q_c}{2T}\\le0"
+            },
+            {
+              "title": "Minimum rejection",
+              "text": "Rearranging gives",
+              "math": "Q_c\\ge4Q"
+            },
+            {
+              "title": "Work output",
+              "text": "Over a cycle,",
+              "math": "W=6Q-Q_c\\le2Q",
+              "boxed": true
+            },
+            {
+              "title": "Maximum condition",
+              "text": "Equality occurs for a reversible cycle.",
+              "math": "W_{max}=2Q"
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Irreversible engine",
+            "Reversible limit"
+          ],
+          "rows": [
+            [
+              "Produces entropy",
+              "No entropy production"
+            ],
+            [
+              "Needs more $Q_h$ for the same W",
+              "Needs the minimum $Q_h$ for that W"
+            ],
+            [
+              "Rejects more $Q_c$ for the same W",
+              "Rejects the minimum allowed $Q_c$"
+            ],
+            [
+              "Strict inequality possible",
+              "Cyclic inequality becomes equality"
+            ]
+          ],
+          "summary": "Irreversibility wastes work potential by forcing larger heat throughput for the same useful output."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Between fixed reservoirs, η_irrev<η_rev.",
+            "At fixed W, lower η means larger Q_h.",
+            "If W is fixed, every increase in Q_h also increases Q_c by the same amount.",
+            "Use heat into the cyclic system as positive in ∮δQ/T≤0.",
+            "The inequality sets a lower bound on rejected heat and an upper bound on work.",
+            "Equality corresponds to reversible operation."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two engines use the same reservoirs and absorb the same heat per cycle. One is reversible and the other has internal friction. Which engine gives the larger work output?",
+          "options": [
+            "The frictional engine",
+            "The reversible engine",
+            "They give equal work",
+            "The result depends only on cycle duration"
+          ],
+          "answer": 1,
+          "why": "For the same reservoirs, irreversibility lowers efficiency. With the same Q_h, the reversible engine therefore gives the larger W=ηQ_h."
+        },
+        {
+          "type": "takeaway",
+          "text": "For second-law engine comparisons, combine **$W=\\eta Q_h$** with the reversible efficiency ceiling, or use **$\\oint\\delta Q/T\\le0$** to bound the rejected heat directly."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does the irreversible engine reject more heat if it absorbs more but gives the same work?",
+          "a": "Because $Q_c=Q_h-W$; with W fixed, any extra input heat must leave as extra rejected heat."
+        },
+        {
+          "q": "Why does equality in the cyclic inequality identify the reversible limit?",
+          "a": "A reversible cycle produces no entropy, so the total reservoir entropy change is exactly zero rather than positive."
+        }
+      ],
+      "simpler": "Between the same reservoirs, an irreversible engine has lower efficiency than a reversible one. If both deliver the same work, $Q_h=W/η$ shows that the irreversible engine must absorb more heat; because $Q_c=Q_h−W$, it must also reject more heat. The cyclic inequality gives the same second-law limit directly. For the engine absorbing 6Q at 3T and rejecting $Q_c$ at 2T, $6Q/(3T)−Q_c/(2T)≤0$ gives $Q_c≥4Q$. Hence $W=6Q−Q_c≤2Q$. The greatest work is therefore 2Q, reached only in the reversible limit. This is the maximum-work condition imposed by the second law."
+    }
+  ]
+}
