@@ -1,0 +1,493 @@
+{
+  "chapter": "phy11-thermal",
+  "topic": "t04-newton-s-law-of-cooling",
+  "lessons": [
+    {
+      "id": "newton-excess-exponential-and-half-life",
+      "title": "Why Newton cooling follows the temperature excess, not the thermometer reading itself",
+      "doubt": "Why do equal temperature drops take different times, while equal fractions of the excess seem to repeat in equal times?",
+      "questions": [
+        "QTHP_Q073",
+        "QTHP_Q074",
+        "QTHP_Q153",
+        "QTHP_Q154"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’re right that the thermometer reading keeps falling, but Newton’s law does not make that reading fall at a constant rate. The key quantity is **the excess temperature $\\theta=T-T_0$, which decays exponentially**."
+        },
+        {
+          "type": "derive",
+          "intro": "Let the surroundings stay at fixed temperature $T_0$ and let the body have heat capacity $C=mc$.",
+          "steps": [
+            {
+              "title": "Energy balance",
+              "text": "Newton's law says the heat-loss rate is proportional to the excess temperature.",
+              "math": "C\\frac{dT}{dt}=-h(T-T_0)"
+            },
+            {
+              "title": "Use excess temperature",
+              "text": "With θ=T−T₀,",
+              "math": "\\frac{d\\theta}{dt}=-K\\theta,\\qquad K=\\frac{h}{mc}"
+            },
+            {
+              "title": "Integrate",
+              "text": "The excess decays exponentially.",
+              "math": "\\theta=\\theta_i e^{-Kt}",
+              "boxed": true
+            },
+            {
+              "title": "Elapsed time",
+              "text": "Between two excesses,",
+              "math": "t=\\frac1K\\ln\\frac{\\theta_i}{\\theta_f}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "That means **equal time intervals multiply the excess by the same factor**. In a 30°C room, 46→38°C changes excess 16→8 K in 4 min, so another 4 min gives **4 K excess**. Likewise, in 290 K surroundings, 310→300 K and 300→295 K are both halvings of excess, so both take **180 s**."
+        },
+        {
+          "type": "derive",
+          "intro": "Equal-time data can also reveal an unknown room temperature.",
+          "steps": [
+            {
+              "title": "Equal-ratio condition",
+              "text": "For equal intervals, successive excess ratios are equal.",
+              "math": "\\frac{42-T_0}{50-T_0}=\\frac{38-T_0}{42-T_0}"
+            },
+            {
+              "title": "Solve in Celsius",
+              "text": "This gives",
+              "math": "T_0=34^\\circ\\text{C}"
+            },
+            {
+              "title": "Convert to kelvin",
+              "text": "The room temperature is therefore about",
+              "math": "307\\ \\text{K}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "If the room is 310 K and 350→330 K takes 6 min, excess falls 40→20 K: one half-life is 6 min. Reaching 315 K means excess 5 K, i.e. 40→20→10→5, so the total time is **18 min**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Track θ=T−T₀, not T alone.",
+            "Equal times give equal ratios of θ.",
+            "One half-life is the time for θ to halve.",
+            "Equal absolute temperature drops generally do not take equal times.",
+            "Unknown ambient temperature can be found from equal-time excess ratios.",
+            "Celsius differences and kelvin differences are numerically equal, but convert absolute room temperature to kelvin when asked."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A body obeys Newton cooling and its excess temperature becomes 0.8 times its previous value every 3 minutes. If the initial excess is 25 K, what is it after 6 minutes?",
+          "options": [
+            "10 K",
+            "16 K",
+            "20 K",
+            "25 K"
+          ],
+          "answer": 1,
+          "why": "Two equal 3-minute intervals multiply the excess by 0.8 twice: 25×0.8²=16 K."
+        },
+        {
+          "type": "takeaway",
+          "text": "Newton cooling is easiest when you think in **multiplicative decay of excess temperature** rather than equal drops of the thermometer reading."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't a 10 K drop always take the same time?",
+          "a": "As the body approaches ambient temperature, the excess shrinks and so does the cooling rate."
+        },
+        {
+          "q": "Can the body pass below room temperature under this simple law?",
+          "a": "No. The exponential excess approaches zero asymptotically without changing sign."
+        }
+      ],
+      "simpler": "Newton's law applies to the temperature excess θ=T−T₀ above the surroundings, not to the absolute thermometer reading by itself. The differential equation is dθ/dt=−Kθ, so θ=θi e^(−Kt). Therefore equal time intervals multiply the excess by the same factor, and equal fractional reductions take equal times. This explains 16→8→4 K in successive 4-minute intervals and why two successive halvings each take 180 s. Equal-time data can determine the room temperature through equal excess ratios; the bank example gives 34°C≈307 K. A 6-minute half-life makes an eightfold excess reduction take 18 minutes."
+    },
+    {
+      "id": "semilog-slopes-and-mean-temperature-method",
+      "title": "How graph slopes and short-interval cooling times reveal heat capacity or room temperature",
+      "doubt": "When a question gives a straight-line plot of ln excess versus time, or two short cooling intervals, what exactly should I compare?",
+      "questions": [
+        "QTHP_Q075",
+        "QTHP_Q076",
+        "QTHP_Q155",
+        "QTHP_Q156"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Those two question styles look different, but both are measuring the same constant $K$. The useful connection is **$K=h/(mc)$: a steeper semilog line means smaller heat capacity, while a short-interval fall rate is proportional to the mean excess**."
+        },
+        {
+          "type": "derive",
+          "intro": "Take the logarithm of the exponential cooling law.",
+          "steps": [
+            {
+              "title": "Linear form",
+              "text": "From θ=θ₀e^(−Kt),",
+              "math": "\\ln\\theta=\\ln\\theta_0-Kt"
+            },
+            {
+              "title": "Slope",
+              "text": "A graph of lnθ versus t has slope",
+              "math": "-K=-\\frac{h}{mc}",
+              "boxed": true
+            },
+            {
+              "title": "Interpretation",
+              "text": "At common h, larger mc gives a shallower line.",
+              "math": "|\\text{slope}|\\propto\\frac1{mc}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "For equal masses P and Q with the same h, the checked graph has Q twice as steep as P, so **$c_Q=c_P/2$**. In the second graph, slopes are 0.2 min⁻¹ for P and 0.3 min⁻¹ for Q, while masses are m and 2m. From $h=mcK$, **$c_P=3c_Q$**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a small temperature interval, replace the changing excess by its mean value.",
+          "steps": [
+            {
+              "title": "Mean-temperature approximation",
+              "text": "For a fall ΔT over time Δt,",
+              "math": "\\frac{\\Delta T}{\\Delta t}\\approx K(T_{mean}-T_0)"
+            },
+            {
+              "title": "329→327 K in 60 s",
+              "text": "Mean excess above 300 K is 28 K.",
+              "math": "\\text{rate}=2/60"
+            },
+            {
+              "title": "315→313 K",
+              "text": "Mean excess is 14 K, half as large, so the same 2 K drop takes twice as long.",
+              "math": "\\Delta t=120\\ \\text{s}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Two short intervals can also determine ambient temperature.",
+          "steps": [
+            {
+              "title": "First interval",
+              "text": "52→50°C in 2 min has mean temperature 51°C.",
+              "math": "1=K(51-T_0)"
+            },
+            {
+              "title": "Second interval",
+              "text": "42→40°C in 3 min has mean temperature 41°C.",
+              "math": "\\frac23=K(41-T_0)"
+            },
+            {
+              "title": "Eliminate K",
+              "text": "Solving gives",
+              "math": "T_0=21^\\circ\\text{C}\\approx294\\ \\text{K}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Semilog slope magnitude is K=h/(mc).",
+            "Steeper lnθ line means smaller total heat capacity mc if h is common.",
+            "Do not infer specific heat from slope without accounting for mass.",
+            "For short intervals, use the mean temperature in the excess.",
+            "Equal temperature drops take times inversely proportional to mean excess.",
+            "Convert the final ambient Celsius value to kelvin if the question asks kelvin."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two equal-mass samples have the same heat-loss coefficient. On a ln(excess) versus time plot, sample X has slope magnitude 0.10 min⁻¹ and sample Y has 0.25 min⁻¹. What is $c_X/c_Y$?",
+          "options": [
+            "0.40",
+            "1.0",
+            "2.5",
+            "6.25"
+          ],
+          "answer": 2,
+          "why": "For equal m and h, slope magnitude is proportional to 1/c. Hence c_X/c_Y=0.25/0.10=2.5."
+        },
+        {
+          "type": "takeaway",
+          "text": "Whether the data come from a graph or a short interval, you are really estimating **the same decay constant $K=h/(mc)$**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why can a heavier body have a steeper line?",
+          "a": "It can if its specific heat is sufficiently smaller; the slope depends on the product mc, not mass alone."
+        },
+        {
+          "q": "Why use the mean temperature for a short interval?",
+          "a": "The excess changes slightly during the interval, so its mean approximates the average driving difference."
+        }
+      ],
+      "simpler": "Taking logs of Newton's law gives lnθ=lnθ₀−Kt, so the slope of lnθ versus time is −K=−h/(mc). At common heat-loss coefficient, a steeper line means a smaller total heat capacity. This yields cQ=cP/2 for equal masses in one bank graph and cP=3cQ when the masses differ in the second graph. For short cooling intervals, use ΔT/Δt≈K(Tmean−T₀). Halving the mean excess doubles the time for the same temperature drop, giving 120 s. Comparing two short intervals can also reveal ambient temperature; the bank data give 21°C≈294 K."
+    },
+    {
+      "id": "radiation-linear-limit-and-size-effects",
+      "title": "Why Newton cooling can emerge from radiation, and why shape controls cooling rate",
+      "doubt": "If radiation follows a fourth-power law, how can it ever look like Newton cooling? And why do smaller spheres or thin shells cool faster?",
+      "questions": [
+        "QTHP_Q077",
+        "QTHP_Q078",
+        "QTHP_Q080",
+        "QTHP_Q157",
+        "QTHP_Q158",
+        "QTHP_Q160"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "It seems contradictory only if the fourth-power law is used without approximation. The missing bridge is **for a small excess, $T^4-T_0^4\\approx4T_0^3(T-T_0)$, so radiation becomes locally linear, while the temperature-fall rate still depends on emitting area divided by heat capacity**."
+        },
+        {
+          "type": "derive",
+          "intro": "Write the body temperature as $T=T_0+\\theta$ with $|\\theta|\\ll T_0$.",
+          "steps": [
+            {
+              "title": "Expand the net-radiation term",
+              "text": "Keep only the leading term in θ.",
+              "math": "T^4-T_0^4\\approx4T_0^3\\theta"
+            },
+            {
+              "title": "Net power",
+              "text": "For emissivity e and area A,",
+              "math": "P_{net}\\approx4e\\sigma AT_0^3\\theta"
+            },
+            {
+              "title": "Newton coefficient",
+              "text": "Dividing by heat capacity C gives",
+              "math": "\\frac{d\\theta}{dt}\\approx-\\frac{4e\\sigma AT_0^3}{C}\\theta",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Therefore the linear Newton approximation requires **$|T-T_0|\\ll T_0$**. With the same small excess and unchanged body properties, doubling the enclosure temperature from $T_0$ to $2T_0$ multiplies the approximate cooling rate by **$2^3=8$**."
+        },
+        {
+          "type": "derive",
+          "intro": "At the same temperature and surface finish, compare cooling rates through $P_{net}/C$.",
+          "steps": [
+            {
+              "title": "Solid sphere",
+              "text": "Area ∝r² while mass and heat capacity ∝r³.",
+              "math": "|dT/dt|\\propto1/r"
+            },
+            {
+              "title": "Bank comparison",
+              "text": "Radii r and 3r therefore give",
+              "math": "\\text{small sphere cools }3\\text{ times as fast}",
+              "boxed": true
+            },
+            {
+              "title": "Thin shell of fixed thickness",
+              "text": "Both area and mass scale as r².",
+              "math": "|dT/dt|\\ \\text{is independent of radius}"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Recasting changes the area-to-capacity ratio dramatically.",
+          "steps": [
+            {
+              "title": "One sphere → eight equal spheres",
+              "text": "Each new sphere has radius R/2.",
+              "math": "A_{total}=8(A/4)=2A"
+            },
+            {
+              "title": "Total radiation",
+              "text": "At the same temperature, total emitted power doubles.",
+              "math": "P_{total,new}=2P"
+            },
+            {
+              "title": "Each small sphere",
+              "text": "Each has power P/4 and heat capacity C/8.",
+              "math": "\\frac{(P/4)}{(C/8)}=2\\frac{P}{C}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "For a thin shell and solid sphere of the same outer radius, their radiating areas are approximately equal. With shell thickness R/60, shell volume is about $4\\pi R^2(R/60)$ while solid volume is $4\\pi R^3/3$, so the solid has **20 times** the heat capacity and the shell cools about **20 times faster**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Radiation becomes Newton-like only when excess temperature is small compared with absolute ambient temperature.",
+            "The linearised radiation coefficient is proportional to T₀³.",
+            "Cooling rate equals net power divided by heat capacity.",
+            "Solid sphere rate scales as 1/r.",
+            "Thin shells of equal thickness have radius-independent cooling rate at the same temperature.",
+            "Recasting a solid into smaller spheres increases total area and speeds each sphere's temperature fall.",
+            "Equal radiating area does not mean equal cooling rate if heat capacities differ."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two bodies emit the same net power at an instant. One has only one-third the heat capacity of the other. How does its instantaneous cooling rate compare?",
+          "options": [
+            "It is one-third as large",
+            "It is the same",
+            "It is three times as large",
+            "It is nine times as large"
+          ],
+          "answer": 2,
+          "why": "Temperature-fall rate is net power divided by heat capacity. With the same power and one-third the heat capacity, the rate is three times larger."
+        },
+        {
+          "type": "takeaway",
+          "text": "For radiation near equilibrium, remember **linearisation gives Newton’s law; geometry then enters through emitting area divided by thermal capacity**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does a smaller solid sphere cool faster?",
+          "a": "Its surface-area-to-volume ratio is larger, so it can radiate more power per unit heat capacity."
+        },
+        {
+          "q": "Why do equal-thickness thin shells of different radii cool equally fast?",
+          "a": "Both radiating area and shell mass scale as r², so their ratio cancels the radius."
+        }
+      ],
+      "simpler": "Radiative cooling is normally proportional to T⁴−T₀⁴, but for a small excess θ=T−T₀ the expression becomes approximately 4T₀³θ. That is why radiation can obey Newton's linear cooling law when |θ|≪T₀. The linearised rate coefficient scales as T₀³, so doubling ambient absolute temperature makes the same small-excess cooling eight times faster. Geometry matters through net power divided by heat capacity. Solid spheres cool at a rate proportional to 1/r, while equal-thickness thin shells have radius-independent rates. Recasting one sphere into eight equal spheres doubles both total radiated power and each small sphere's cooling rate."
+    },
+    {
+      "id": "exact-radiative-cooling-into-zero-kelvin-space",
+      "title": "When Newton's exponential law fails: integrate the full $T^4$ radiation law",
+      "doubt": "If a black body cools into empty space at 0 K, why can't I keep using a cooling half-life like an exponential?",
+      "questions": [
+        "QTHP_Q079",
+        "QTHP_Q159"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The half-temperature language is tempting, but this is not Newton’s linear regime. The key distinction is **with surroundings at 0 K, radiative power is proportional to $T^4$, so the cooling law must be integrated and the time scales with inverse temperature cubed**."
+        },
+        {
+          "type": "derive",
+          "intro": "Let the body have constant heat capacity C, area A and emissivity e while radiating into 0 K space.",
+          "steps": [
+            {
+              "title": "Energy equation",
+              "text": "There is no incoming enclosure radiation.",
+              "math": "C\\frac{dT}{dt}=-e\\sigma AT^4"
+            },
+            {
+              "title": "Separate variables",
+              "text": "Move T⁴ to the left and integrate.",
+              "math": "dt=-\\frac{C}{e\\sigma A}T^{-4}dT"
+            },
+            {
+              "title": "Elapsed time",
+              "text": "From T_i to T_f,",
+              "math": "t=\\frac{C}{3e\\sigma A}\\left(T_f^{-3}-T_i^{-3}\\right)",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "For cooling from an initial temperature $T_i$ to half of it,",
+          "steps": [
+            {
+              "title": "Insert T_f=T_i/2",
+              "text": "The inverse-cube factor becomes 8−1.",
+              "math": "t_{1/2}=\\frac{7C}{3e\\sigma A T_i^3}"
+            },
+            {
+              "title": "Double the starting temperature",
+              "text": "The same fractional cooling time scales as T_i⁻³.",
+              "math": "t'_{1/2}=\\frac18t_{1/2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Compare cooling from T to T/2 with cooling from T to T/3.",
+          "steps": [
+            {
+              "title": "First interval",
+              "text": "The dimensionless inverse-cube factor is",
+              "math": "2^3-1=7"
+            },
+            {
+              "title": "Larger interval",
+              "text": "For T→T/3 it is",
+              "math": "3^3-1=26"
+            },
+            {
+              "title": "Ratio",
+              "text": "Therefore",
+              "math": "t_{T\\to T/3}=\\frac{26}{7}t",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "This is why the bank answer is **one-eighth** when the initial temperature is doubled, and **$26t/7$** for cooling from T to T/3. The instantaneous power has a fourth-power dependence, but the integrated fractional-cooling time has an inverse-cube dependence."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Do not use the exponential Newton law for large-excess radiation into 0 K.",
+            "Exact radiation equation: C dT/dt=−eσAT⁴.",
+            "Integrated time is proportional to Tf⁻³−Ti⁻³.",
+            "For the same fractional endpoints, cooling time scales as Ti⁻³.",
+            "Doubling Ti makes the same fractional cooling eight times faster in time.",
+            "T→T/2 gives factor 7; T→T/3 gives factor 26."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "For pure radiation into 0 K, the elapsed time for a fixed fractional temperature drop scales as the inverse cube of the starting temperature. If the starting temperature is tripled, what happens to that time?",
+          "options": [
+            "It becomes one-third",
+            "It becomes one-ninth",
+            "It becomes one-twenty-seventh",
+            "It becomes twenty-seven times larger"
+          ],
+          "answer": 2,
+          "why": "For fixed fractional endpoints, time is proportional to T_i⁻³. Tripling T_i multiplies the time by 1/3³=1/27."
+        },
+        {
+          "type": "takeaway",
+          "text": "For full radiative cooling, forget exponential half-life and use **$t\\propto T_f^{-3}-T_i^{-3}$**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why isn't the half-cooling time proportional to 1/T⁴?",
+          "a": "T changes throughout the interval, so the fourth-power rate must be integrated; integration changes the scaling to 1/T³ for a fixed fractional drop."
+        },
+        {
+          "q": "What would restore Newton-like exponential cooling?",
+          "a": "A nonzero ambient temperature with only a small excess, allowing T⁴−T₀⁴ to be linearised in T−T₀."
+        }
+      ],
+      "simpler": "Cooling by radiation into 0 K space is not exponential because the net power is eσAT⁴, not proportional to temperature excess. With constant heat capacity C, integration gives t=C[ Tf⁻³−Ti⁻³ ]/(3eσA). For a fixed fractional cooling interval, time therefore scales as Ti⁻³. Doubling the initial temperature makes the time to reach half of that initial temperature one-eighth as large. From T to T/2 the inverse-cube factor is 7; from T to T/3 it is 26, so the latter takes 26t/7. The fourth-power instantaneous law becomes an inverse-cube time law after integration."
+    }
+  ]
+}
