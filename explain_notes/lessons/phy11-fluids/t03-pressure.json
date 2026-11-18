@@ -845,6 +845,997 @@
         }
       ],
       "simpler": "Imagine rolling a small lump of dough into a very thin sheet. If you know the original dough volume and measure the area of the sheet, dividing volume by area tells you its average thickness. Oleic acid can form an extremely thin layer on water. If that layer is only one molecule thick, its thickness estimates the length of a molecule. The drop originally contains solvent as well, but the solvent evaporates. Only the acid volume counts in the calculation. Convert the resulting tiny thickness into nanometres, and remember that the experiment gives an estimate based on how the molecules arrange themselves."
+    },
+    {
+      "id": "archimedes-apparent-weight",
+      "title": "Why an immersed object seems lighter",
+      "doubt": "The object still has the same mass underwater, so where did part of its weight go?",
+      "questions": [
+        "QFLB_Q009",
+        "QFLB_Q010",
+        "QFLB_Q011",
+        "QFLB_Q012",
+        "QFLB_Q013",
+        "QFLB_Q014",
+        "QFLB_Q015",
+        "QFLB_Q016",
+        "QFLB_Q017",
+        "QFLB_Q024",
+        "QFLB_Q082",
+        "QFLB_Q083",
+        "QFLB_Q084",
+        "QFLB_Q085",
+        "QFLB_Q086",
+        "QFLB_Q087",
+        "QFLB_Q088",
+        "QFLB_Q089",
+        "QFLB_Q090",
+        "QFLB_Q097"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right: immersion does **not** remove the object's gravitational weight. The missing idea is **pressure is larger on the lower parts than on the upper parts**, so the fluid produces a net upward force. A spring balance therefore supports only what buoyancy does not support."
+        },
+        {
+          "type": "visual",
+          "template": "floating_body",
+          "params": {
+            "body_shape": "solid",
+            "body_density": 3000,
+            "liquid_densities": [
+              1000
+            ],
+            "submerged_fractions": [
+              1
+            ],
+            "g": 10
+          },
+          "labels": {
+            "weight": "Weight downward",
+            "buoyancy": "Buoyancy upward",
+            "body": "Fully immersed body"
+          },
+          "caption": "Buoyancy comes from the pressure difference over the body's surface, not from a loss of gravity."
+        },
+        {
+          "type": "derive",
+          "intro": "For a body displacing liquid volume $V_d$ in a stationary fluid of density $\\rho_f$.",
+          "steps": [
+            {
+              "title": "Archimedes' principle",
+              "text": "Integrating hydrostatic pressure over the surface gives the weight of displaced fluid.",
+              "math": "B=\\rho_f gV_d"
+            },
+            {
+              "title": "Supported body",
+              "text": "If a balance or wire holds the body in vertical equilibrium, its reading is the supporting force.",
+              "math": "T=W-B"
+            },
+            {
+              "title": "Full immersion in water",
+              "text": "Ignoring air buoyancy, weight loss equals displaced-water weight.",
+              "math": "\\mathrm{RD}=\\frac{\\rho_b}{\\rho_w}=\\frac{W}{W-W_{\\rm water}}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A 3 kg body with 60% of 500 cm³ immersed in water has $B=3$ N and balance reading 27 N. A stone weighing 18 N in air and 15 N in water has relative density 6. A 22 N stopper reads 12 N in water and 14 N in oil, so oil buoyancy is 8/10 of water buoyancy.",
+          "math": [
+            "T=30-1000(10)(0.60)(500\\times10^{-6})=27\\ \\mathrm N",
+            "\\mathrm{RD}=18/(18-15)=6",
+            "\\rho_{\\rm oil}/\\rho_w=(22-14)/(22-12)=0.8"
+          ],
+          "result": "The same displaced volume lets buoyancy compare fluid densities directly."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Situation",
+            "Fast route",
+            "What to watch"
+          ],
+          "rows": [
+            [
+              "Partial immersion",
+              "$B=\\rho_f gV_{sub}$",
+              "Use immersed volume only"
+            ],
+            [
+              "Unknown liquid",
+              "Density ratio = buoyancy ratio",
+              "Same body and same immersed volume"
+            ],
+            [
+              "Hookean wire",
+              "Tension ratio = extension ratio",
+              "Buoyancy = drop in tension"
+            ],
+            [
+              "Hollow sealed body",
+              "Weight loss gives external volume",
+              "Mass/material density gives material volume"
+            ],
+            [
+              "Sinker + light sample",
+              "Write force balance for combination",
+              "Do not count sinker buoyancy twice"
+            ],
+            [
+              "Externally supported body over scale",
+              "Scale rises by $B$",
+              "Newton's third law"
+            ]
+          ],
+          "summary": "Every version is the same force balance wearing different clothing."
+        },
+        {
+          "type": "apply",
+          "text": "Two useful checks: 200 cm³ fully immersed in water increases the beaker scale by 2 N. A 0.50 kg stone of density 2500 kg/m³ displaces 2×10⁻⁴ m³ of water, so initial net downward force is 5−2=3 N.",
+          "math": [
+            "\\Delta N=\\rho_w gV=2\\ \\mathrm N",
+            "F_{\\downarrow}=mg-\\rho_wg(m/\\rho_b)=3\\ \\mathrm N"
+          ],
+          "result": "The reaction on the fluid is equal and opposite to the buoyant force on the body."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Buoyancy is a vector force; pressure itself is scalar.",
+            "Apparent weight $W-B$ can be zero while gravity is still acting.",
+            "For a sealed hollow object, buoyancy sees the outside volume, not just the material volume.",
+            "At release, velocity-dependent drag is initially zero in the textbook model."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A body weighs 30 N in air and 24 N when fully immersed in water. What is its relative density?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "1.25"
+          ],
+          "answer": 1,
+          "why": "The buoyancy is 6 N, so relative density is 30/6=5."
+        },
+        {
+          "type": "takeaway",
+          "text": "Never say 'water reduces gravity.' Gravity stays; buoyancy shares the load."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is buoyancy upward for an irregular body?",
+          "a": "Hydrostatic pressure increases downward. The vector sum of all normal pressure forces equals the weight of the displaced liquid and points opposite gravity in ordinary hydrostatics."
+        },
+        {
+          "q": "Why does an immersed body increase the beaker's scale reading if it hangs from an external stand?",
+          "a": "The fluid pushes the body upward by $B$, so the body pushes the fluid downward by $B$. That extra downward force reaches the scale."
+        }
+      ],
+      "simpler": "Imagine holding a heavy stone underwater with a spring balance. The stone has not lost mass, and gravity has not become weaker. Water simply helps support it. Pressure on the lower parts of the stone is greater than pressure on the upper parts, producing an upward buoyant force. The spring therefore needs to supply only the remaining force. If the body is fully immersed, its loss of apparent weight equals the weight of the water it displaces. That one idea lets you find relative density, compare liquid densities, determine hidden cavity volume, and predict how much an immersed object changes a beaker's scale reading."
+    },
+    {
+      "id": "floating-balance",
+      "title": "Why a floating object displaces exactly its own weight",
+      "doubt": "A big wooden block can float while a tiny metal piece sinks. Is floating decided by size?",
+      "questions": [
+        "QFLB_Q018",
+        "QFLB_Q019",
+        "QFLB_Q020",
+        "QFLB_Q021",
+        "QFLB_Q022",
+        "QFLB_Q023",
+        "QFLB_Q025",
+        "QFLB_Q026",
+        "QFLB_Q027",
+        "QFLB_Q028",
+        "QFLB_Q091",
+        "QFLB_Q092",
+        "QFLB_Q093",
+        "QFLB_Q094",
+        "QFLB_Q095",
+        "QFLB_Q096",
+        "QFLB_Q098",
+        "QFLB_Q099",
+        "QFLB_Q100",
+        "QFLB_Q101"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that size changes the amount of fluid an object *could* displace. But the missing idea is **a freely floating object chooses its submerged volume until buoyancy equals its effective weight**. Density, not size alone, decides what fraction must be submerged."
+        },
+        {
+          "type": "visual",
+          "template": "floating_body",
+          "params": {
+            "body_shape": "block",
+            "body_density": 750,
+            "liquid_densities": [
+              1250
+            ],
+            "submerged_fractions": [
+              0.6
+            ],
+            "load": 0,
+            "g": 10
+          },
+          "labels": {
+            "body": "Floating block",
+            "free_surface": "40% above surface",
+            "weight": "Weight",
+            "buoyancy": "Equal buoyancy"
+          },
+          "caption": "A free floater adjusts its submerged volume until the upward and downward forces balance."
+        },
+        {
+          "type": "derive",
+          "intro": "For a body of volume $V$ floating freely in one liquid.",
+          "steps": [
+            {
+              "title": "Force balance",
+              "text": "At rest, buoyancy equals weight.",
+              "math": "\\rho_f gV_{sub}=\\rho_b gV"
+            },
+            {
+              "title": "Submerged fraction",
+              "text": "Cancel $g$ and $V$.",
+              "math": "\\frac{V_{sub}}V=\\frac{\\rho_b}{\\rho_f}"
+            },
+            {
+              "title": "With a dry load",
+              "text": "The fluid supports the body plus load, but the dry load itself displaces no liquid.",
+              "math": "\\rho_f gV_{sub}=(m_b+m_L)g",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A 750 kg/m³ block in 1250 kg/m³ liquid is 60% submerged, so 40% remains above. A 0.60 kg block initially 3/5 submerged has full-immersion support equivalent to 1.0 kg, so 0.40 kg extra makes it just fully immersed.",
+          "math": [
+            "V_{sub}/V=750/1250=0.60",
+            "m_L=0.60/(3/5)-0.60=0.40\\ \\mathrm{kg}"
+          ],
+          "result": "Added load is supported by the additional displaced liquid."
+        },
+        {
+          "type": "apply",
+          "text": "Hydrometer shortcut: for a uniform stem of area A, fixed weight gives $\\rho Ah=$ constant. Thus 12 cm in water versus 15 cm in oil gives specific gravity 0.8; 18 cm in water versus 12 cm in another liquid gives 1.5.",
+          "math": [
+            "\\rho_1h_1=\\rho_2h_2"
+          ],
+          "result": "A denser liquid needs less immersed length to provide the same buoyancy."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Change",
+            "Buoyant force on free floater",
+            "Immersed volume"
+          ],
+          "rows": [
+            [
+              "Liquid becomes less dense",
+              "Still equals weight",
+              "Increases"
+            ],
+            [
+              "Liquid becomes more dense",
+              "Still equals weight",
+              "Decreases"
+            ],
+            [
+              "Rotate same floating body",
+              "Still equals weight",
+              "Same total displaced volume"
+            ],
+            [
+              "Lift accelerates but body is at rest relative to it",
+              "Changes with effective gravity",
+              "Fraction can remain unchanged"
+            ]
+          ],
+          "summary": "For a freely floating body, first ask what force balance must still hold."
+        },
+        {
+          "type": "derive",
+          "intro": "In a lift accelerating vertically with acceleration $a$, describe hydrostatics in the lift frame using effective gravity.",
+          "steps": [
+            {
+              "title": "Effective gravity",
+              "text": "Upward lift acceleration increases it; downward lift acceleration decreases it.",
+              "math": "g_{\\rm eff}=g+a\\ \\text{(upward)},\\qquad g-a\\ \\text{(downward)}"
+            },
+            {
+              "title": "Floating fraction",
+              "text": "Both effective weight and buoyancy contain the same $g_{eff}$.",
+              "math": "\\rho_fV_{sub}=\\rho_bV"
+            },
+            {
+              "title": "Buoyant-force magnitude",
+              "text": "At the same equilibrium submerged volume it scales with $g_{eff}$.",
+              "math": "B=\\rho_f g_{\\rm eff}V_{sub}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A cube whose submerged fraction changes from 1/2 to 3/4 after adding 0.25 kg has volume 0.001 m³ and side 10 cm. A cube changing from 1/4 to 1/2 after adding 2 kg has side 20 cm.",
+          "math": [
+            "0.25=1000(3/4-1/2)a^3\\Rightarrow a=0.10\\ \\mathrm m",
+            "2=1000(1/2-1/4)a^3\\Rightarrow a=0.20\\ \\mathrm m"
+          ],
+          "result": "Only the *extra* displaced volume supports the added dry mass."
+        },
+        {
+          "type": "apply",
+          "text": "For a balloon at unchanged volume and ambient density, buoyancy is approximately unchanged while mass is discarded. If 120 kg descends at 2 m/s², $B=120(10-2)=960$ N; to rise at 2 m/s², $960=m(10+2)$, so 40 kg is discarded. Similarly, 150 kg descending at 1 m/s² then rising at 5 m/s² requires discarding 60 kg.",
+          "math": [
+            "B=M(g-a_d)=m(g+a_u)"
+          ],
+          "result": "Write the initial and final net-force equations with signs; do not assume $B=mg$ while the balloon accelerates."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Floating equilibrium gives zero apparent weight $W-B$, not zero gravitational force.",
+            "Orientation can change immersion depth but not displaced volume for the same freely floating mass.",
+            "Changing liquid density changes submerged volume, while buoyancy remains equal to weight in ordinary static equilibrium.",
+            "In a vertically accelerating lift, the floating fraction can stay unchanged even though the buoyant-force magnitude changes."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A block of density 720 kg/m³ floats in a liquid of density 900 kg/m³. What fraction is above the surface?",
+          "options": [
+            "0.2",
+            "0.8",
+            "0.1",
+            "0.5"
+          ],
+          "answer": 0,
+          "why": "Submerged fraction is 720/900=0.8, so 0.2 is above."
+        },
+        {
+          "type": "takeaway",
+          "text": "For a free floater, start with 'displaced-fluid weight = supported weight.' Everything else follows."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't turning a floating block change the water level?",
+          "a": "Its mass is unchanged, so it must displace the same weight and therefore the same volume of the same liquid."
+        },
+        {
+          "q": "If water density falls on heating, why doesn't buoyant force fall?",
+          "a": "The block sinks a little deeper until the larger displaced volume restores $B=mg$."
+        }
+      ],
+      "simpler": "Picture a wooden block floating in water. It sinks only far enough to displace water whose weight equals the block's weight. If the water becomes denser, less volume is needed, so the block rises. If the water becomes less dense, more volume is needed, so it sinks deeper. Turning the block changes its shape at the waterline, but not the amount of water that must be displaced. Adding a dry load makes it sink farther because the water must now support more mass. A hydrometer uses this same rule: it sinks deeper in a less dense liquid and less deeply in a denser one."
+    },
+    {
+      "id": "floating-between-liquids",
+      "title": "How one object can be supported by two liquids at once",
+      "doubt": "If part of a block is in oil and part is in water, which density should I use for buoyancy?",
+      "questions": [
+        "QFLB_Q029",
+        "QFLB_Q030",
+        "QFLB_Q031",
+        "QFLB_Q102",
+        "QFLB_Q103",
+        "QFLB_Q104"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that the body is one object with one weight. The missing idea is **each liquid supports the part of the volume inside that liquid**. Add the buoyant contributions; do not invent an average liquid density unless the volume fractions justify it."
+        },
+        {
+          "type": "visual",
+          "template": "floating_body",
+          "params": {
+            "body_shape": "block",
+            "body_density": 900,
+            "liquid_densities": [
+              750,
+              1000
+            ],
+            "submerged_fractions": [
+              0.4,
+              0.6
+            ],
+            "g": 10
+          },
+          "labels": {
+            "interfaces": "Oil-water interface",
+            "body": "One body crossing both liquids",
+            "buoyancy": "Sum of two buoyancies"
+          },
+          "caption": "Each immersed portion displaces a different liquid and therefore contributes a different buoyant force."
+        },
+        {
+          "type": "derive",
+          "intro": "Let fractions $f_1$ and $f_2$ of total body volume be in liquids 1 and 2.",
+          "steps": [
+            {
+              "title": "Add displaced-liquid weights",
+              "text": "Each liquid contributes independently.",
+              "math": "B=gV(\\rho_1f_1+\\rho_2f_2)"
+            },
+            {
+              "title": "Floating balance",
+              "text": "Set total buoyancy equal to body weight.",
+              "math": "\\rho_b=\\rho_1f_1+\\rho_2f_2\\quad(f_1+f_2=1)"
+            },
+            {
+              "title": "For a vertical prism",
+              "text": "Replace fractions by immersed lengths over total length, or use volumes $Ah_i$ directly.",
+              "math": "m=A(\\rho_1h_1+\\rho_2h_2)",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A 900 kg/m³ block in oil 750 and water 1000 has water fraction $f$: $900=750(1-f)+1000f$, giving 0.6. Equal hemispheres in liquids 600 and 1000 give body density 800.",
+          "math": [
+            "f=(900-750)/(1000-750)=0.60",
+            "\\rho_b=(600+1000)/2=800"
+          ],
+          "result": "The body density is the volume-weighted density of the displaced liquids."
+        },
+        {
+          "type": "apply",
+          "text": "For a vertical cylinder of area 20 cm² with 3 cm in 800-density oil and 2 cm in water, the displaced mass is 88 g. For area 10 cm² with 4 cm in 750 oil and 6 cm in 1250 brine, it is 105 g.",
+          "math": [
+            "m=0.002(800(0.03)+1000(0.02))=0.088\\ \\mathrm{kg}",
+            "m=0.001(750(0.04)+1250(0.06))=0.105\\ \\mathrm{kg}"
+          ],
+          "result": "No extra factor of total immersed height is needed after using $Ah$ for each volume."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Add buoyancies, not densities.",
+            "For equal volume halves, the effective support density is the arithmetic mean of the two liquid densities.",
+            "A body can sit fully below the top free surface and still float at an interface because the density changes across it."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A block has 30% of its volume in a liquid of density 700 and 70% in a liquid of density 1100 kg/m³. What body density can float this way?",
+          "options": [
+            "820",
+            "980",
+            "1100",
+            "900"
+          ],
+          "answer": 1,
+          "why": "0.3×700+0.7×1100=980 kg/m³."
+        },
+        {
+          "type": "takeaway",
+          "text": "Break the submerged body into pieces by liquid, calculate each displaced-fluid weight, then add."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "What if part of the object is above both liquids?",
+          "a": "That part contributes essentially no liquid buoyancy; include only the immersed fractions."
+        },
+        {
+          "q": "Can I average the two liquid densities?",
+          "a": "Only with the correct displaced-volume fractions. Equal-volume portions permit a simple arithmetic mean."
+        }
+      ],
+      "simpler": "Imagine a block resting across the boundary between oil and water. The oil supports the part of the block inside oil, while the water supports the part inside water. Because water is denser, one cubic centimetre of displaced water gives more buoyancy than one cubic centimetre of displaced oil. Add those two support forces and set their sum equal to the block's weight. If exactly half the volume lies in each liquid, a simple average of the two densities works. If the fractions are different, use those fractions explicitly. For cylinders, area times immersed length gives the displaced volume in each liquid."
+    },
+    {
+      "id": "melting-and-water-level",
+      "title": "Why a sinking stone can lower the water level",
+      "doubt": "When a stone falls from a boat into the lake, it goes into the water. Shouldn't the water level rise?",
+      "questions": [
+        "QFLB_Q032",
+        "QFLB_Q033",
+        "QFLB_Q034",
+        "QFLB_Q035",
+        "QFLB_Q036",
+        "QFLB_Q105",
+        "QFLB_Q106",
+        "QFLB_Q107",
+        "QFLB_Q108",
+        "QFLB_Q109"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That sounds completely reasonable because the stone itself now occupies water volume. The missing idea is **while it was floating with the boat, it displaced water according to its weight; after it sinks, it displaces only its own volume**. For a dense stone, its weight-equivalent displacement is larger."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Draw two before/after pairs. Pair 1: dense metal carried by a floating boat, then resting submerged on the bottom; label displaced water m/rho_water before and metal volume m/rho_metal after. Pair 2: pure ice floating in fresh water, then melted into water; show equal volumes relevant to level. Use identical vessel cross-sections so level changes are obvious."
+        },
+        {
+          "type": "derive",
+          "intro": "Compare the volume responsible for the liquid level before and after the change.",
+          "steps": [
+            {
+              "title": "Dense object supported by a floater",
+              "text": "The floating system displaces water whose mass equals the object's added mass.",
+              "math": "V_{\\rm before}=m/\\rho_w"
+            },
+            {
+              "title": "Dense object submerged independently",
+              "text": "Once resting on the bottom or sinking freely, its geometric volume displaces water.",
+              "math": "V_{\\rm after}=m/\\rho_{\\rm object}"
+            },
+            {
+              "title": "Pure ice melting",
+              "text": "Floating ice already displaces water equal in mass to the ice; melted ice becomes the same mass of water.",
+              "math": "V_{\\rm displaced}=m/\\rho_{\\rm liquid},\\qquad V_{\\rm melt}=m/\\rho_w",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Case",
+            "After change",
+            "Level trend"
+          ],
+          "rows": [
+            [
+              "Pure ice in fresh water",
+              "Meltwater volume equals initial displacement",
+              "Unchanged"
+            ],
+            [
+              "Pure ice in lighter oil",
+              "Meltwater volume is smaller than initial oil displacement",
+              "Falls"
+            ],
+            [
+              "Pure ice in denser brine",
+              "Meltwater volume is larger than initial brine displacement",
+              "Rises"
+            ],
+            [
+              "Dense bead/stone leaves floating support and sinks",
+              "Own volume < weight-equivalent water displacement",
+              "Falls"
+            ],
+            [
+              "Air bubble trapped in ice, air mass negligible",
+              "Ice mass unchanged; air escapes",
+              "Unchanged"
+            ]
+          ],
+          "summary": "Always compare initial displaced volume with final liquid/solid volume in the vessel."
+        },
+        {
+          "type": "apply",
+          "text": "For a dense metal of mass m, the change in occupied/displaced volume when it goes from supported afloat to independently submerged is",
+          "math": [
+            "\\Delta V=\\frac{m}{\\rho_{\\rm metal}}-\\frac{m}{\\rho_w}<0"
+          ],
+          "result": "So the vessel level falls. At the same time the unloaded boat or cork rises because it now supports less weight."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Pure ice melting in fresh water leaves the ideal level unchanged.",
+            "Air cavities with negligible air mass do not change the meltwater contributed by equal ice masses.",
+            "Dense inclusions, anchors, stones or coins lower the level when they stop being supported by a floating object and instead sink independently.",
+            "For salt solution questions, the stated additive-volume assumptions matter."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A dense metal block is moved from a floating raft into the water and it sinks to the bottom. What happens to the lake level?",
+          "options": [
+            "Rises",
+            "Falls",
+            "Unchanged",
+            "Cannot be predicted without the block shape"
+          ],
+          "answer": 1,
+          "why": "Before, its mass required displacement m/ρwater. After, it displaces m/ρmetal, which is smaller for a dense metal."
+        },
+        {
+          "type": "takeaway",
+          "text": "Ask: before the change, what volume was displaced because of this mass? After the change, what volume does it actually occupy or create?"
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does pure ice not change the water level when it melts?",
+          "a": "While floating, it displaces exactly its own mass of water. After melting, that same mass becomes exactly that volume of water."
+        },
+        {
+          "q": "Why does a cork rise when a coin falls off it?",
+          "a": "The cork no longer has to support the coin, so it needs less displaced water and becomes less submerged."
+        }
+      ],
+      "simpler": "Imagine a heavy stone sitting in a floating boat. The boat must push aside enough water to support the stone's whole weight. If the stone is dropped into the lake and sinks, it no longer asks the boat to support it. Now it displaces only the volume of the stone itself. Because stone is denser than water, that geometric volume is smaller than the water volume that had to be displaced to support its weight. So the lake level falls. Pure ice is different: its floating displacement already equals the volume of water produced when it melts, so fresh-water level stays unchanged."
+    },
+    {
+      "id": "accelerating-rotating-fluids",
+      "title": "Why a liquid surface tilts in a car and curves in a spinner",
+      "doubt": "If the liquid is at rest relative to the tank, why isn't its surface horizontal?",
+      "questions": [
+        "QFLB_Q037",
+        "QFLB_Q038",
+        "QFLB_Q039",
+        "QFLB_Q110",
+        "QFLB_Q111",
+        "QFLB_Q112"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right that the liquid can be perfectly still **relative to the container**. The missing idea is **'level' means perpendicular to effective gravity in that frame**, not necessarily perpendicular to Earth's gravity alone. Horizontal acceleration tilts the effective gravity; rotation makes it position-dependent."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Two panels. Left: tank accelerating right, effective gravity vector down-left, free surface perpendicular to it and higher on the left/rear; mark angle theta with horizontal and tan theta=a/g. Right: rotating cylindrical liquid with parabolic free surface z-z0=omega^2 r^2/(2g), lowest at axis and higher at rim."
+        },
+        {
+          "type": "derive",
+          "intro": "For a tank accelerating horizontally with magnitude $a$, work in the tank frame.",
+          "steps": [
+            {
+              "title": "Effective gravity",
+              "text": "Add the pseudo-acceleration opposite the tank acceleration.",
+              "math": "\\vec g_{\\rm eff}=\\vec g-\\vec a"
+            },
+            {
+              "title": "Free surface",
+              "text": "Pressure is constant along the free surface, so it is perpendicular to effective gravity.",
+              "math": "\\tan\\theta=a/g"
+            },
+            {
+              "title": "Angle conversion",
+              "text": "If the question asks angle with the vertical, use the complement.",
+              "math": "\\phi=\\pi/2-\\theta",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For a=10 and g=10, θ=45°=π/4 from horizontal. For a=10√3 and g=10, θ=60° from horizontal, so the acute angle with vertical is 30°=π/6.",
+          "math": [
+            "\\theta=\\tan^{-1}(a/g)"
+          ],
+          "result": "The surface rises on the side opposite the container's acceleration."
+        },
+        {
+          "type": "derive",
+          "intro": "For rigid-body rotation at angular speed $\\omega$, use radial equilibrium.",
+          "steps": [
+            {
+              "title": "Radial pressure gradient",
+              "text": "Centrifugal tendency requires pressure to rise outward.",
+              "math": "\\partial P/\\partial r=\\rho\\omega^2r"
+            },
+            {
+              "title": "Vertical gradient",
+              "text": "Pressure falls upward.",
+              "math": "\\partial P/\\partial z=-\\rho g"
+            },
+            {
+              "title": "Constant pressure free surface",
+              "text": "Combine and integrate.",
+              "math": "z(r)-z(0)=\\frac{\\omega^2r^2}{2g}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "A rotating U-tube samples the same paraboloid at its two limb radii.",
+          "math": [
+            "\\Delta h=\\frac{\\omega^2(r_2^2-r_1^2)}{2g}",
+            "\\omega=10,\\ r_1=0,\\ r_2=0.20\\Rightarrow\\Delta h=0.20\\ \\mathrm m",
+            "\\omega=5,\\ r_1=0.10,\\ r_2=0.30\\Rightarrow\\Delta h=0.10\\ \\mathrm m"
+          ],
+          "result": "Doubling angular speed makes the height difference at fixed radius four times larger."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Angular speed ratio",
+            "min": 0,
+            "max": 3
+          },
+          "y": {
+            "label": "Relative surface height factor"
+          },
+          "expr": "x^2",
+          "note": "Rotational surface curvature scales with ω², not ω."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Accelerating tank: free surface is perpendicular to effective gravity.",
+            "Rotating liquid: free surface is a paraboloid of revolution, lowest at the axis.",
+            "Use squared radii for rotating U-tubes.",
+            "Doubling ω quadruples the rotational height differences."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A tank accelerates horizontally at $g/\\sqrt3$. What angle does its free surface make with the horizontal?",
+          "options": [
+            "30°",
+            "60°",
+            "45°",
+            "0°"
+          ],
+          "answer": 0,
+          "why": "tanθ=(g/√3)/g=1/√3, so θ=30°."
+        },
+        {
+          "type": "takeaway",
+          "text": "Find the effective acceleration field first; the free surface follows an equipotential of that field."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Which side rises in a horizontally accelerating tank?",
+          "a": "The side opposite the tank's acceleration rises."
+        },
+        {
+          "q": "Why is a rotating surface parabolic rather than conical?",
+          "a": "Centrifugal acceleration grows linearly with radius, so integrating the slope gives a height proportional to $r^2$."
+        }
+      ],
+      "simpler": "Think of carrying a cup of water in a car. When the car accelerates forward, the water seems to be pushed backward, so its surface rises at the rear. In the car's frame, ordinary gravity downward combines with a backward pseudo-acceleration. The liquid surface becomes perpendicular to this combined effective gravity. Rotation is similar but the outward effective acceleration becomes larger as you move farther from the axis. That changing outward effect makes the surface curve upward toward the rim. The formula contains angular speed squared, so doubling the rotation rate makes the height difference four times as large."
+    },
+    {
+      "id": "hydrostatic-energy-and-self-gravity",
+      "title": "Why hydrostatic pressure can be quadratic inside a planet",
+      "doubt": "Hydrostatic pressure usually grows linearly with depth. Why does it become quadratic inside a uniform fluid sphere?",
+      "questions": [
+        "QFLB_Q040",
+        "QFLB_Q041",
+        "QFLB_Q113",
+        "QFLB_Q114"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You're right: with nearly constant $g$, pressure changes linearly with vertical depth. The missing idea is **inside a self-gravitating uniform sphere, gravity itself changes with radius**. Also, when connected liquid columns equalize, the released energy is found from their changing centres of mass, not from pressure alone."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Panel 1: cross-section of a uniform self-gravitating fluid sphere, radius R, inner radius r, enclosed mass only inside r contributing net gravity, arrows showing g proportional to r. Panel 2: two open vertical vessels of unequal initial heights connected at the bottom, final common height, with centres of mass before and after marked."
+        },
+        {
+          "type": "derive",
+          "intro": "Inside a uniform sphere of density $\\rho$, spherical symmetry makes only the enclosed mass determine gravitational field at radius r.",
+          "steps": [
+            {
+              "title": "Enclosed mass",
+              "text": "Mass inside radius r grows as $r^3$.",
+              "math": "M(r)=\\frac43\\pi\\rho r^3"
+            },
+            {
+              "title": "Gravity inside",
+              "text": "Divide GM(r) by r².",
+              "math": "g(r)=\\frac43\\pi G\\rho r"
+            },
+            {
+              "title": "Hydrostatic balance",
+              "text": "Integrate $dp/dr=-\\rho g(r)$ from r to surface R where p=0.",
+              "math": "p(r)=\\frac{2\\pi G\\rho^2}{3}(R^2-r^2)",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "If central pressure is $p_0$, put r=0 to get $p_0=2\\pi G\\rho^2R^2/3$, so",
+          "math": [
+            "p(r)=p_0\\left[1-(r/R)^2\\right]"
+          ],
+          "result": "The quadratic form comes directly from $g\\propto r$."
+        },
+        {
+          "type": "derive",
+          "intro": "For a vertical liquid column of area A and height h, its centre of mass is h/2 above the base.",
+          "steps": [
+            {
+              "title": "Potential energy",
+              "text": "Mass is ρAh.",
+              "math": "U=(\\rho Ah)g(h/2)=\\tfrac12\\rho gAh^2"
+            },
+            {
+              "title": "Final common height",
+              "text": "Conserve volume for connected vessels.",
+              "math": "H=\\frac{A_1h_1+A_2h_2}{A_1+A_2}"
+            },
+            {
+              "title": "Energy released",
+              "text": "Subtract final gravitational potential energy from initial.",
+              "math": "E=\\tfrac12\\rho g[A_1h_1^2+A_2h_2^2-(A_1+A_2)H^2]",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Equal 100 cm² vessels at 60 and 20 cm finish at 40 cm and release 4 J. Areas 40 and 120 cm² at 80 and 40 cm finish at 50 cm and release 2.4 J.",
+          "math": [
+            "E_1=4\\ \\mathrm J,\\qquad E_2=2.4\\ \\mathrm J"
+          ],
+          "result": "Use SI areas and heights before inserting values."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Linear pressure-with-depth assumes approximately constant g.",
+            "Inside a uniform self-gravitating sphere, $g\\propto r$ and pressure is quadratic in r.",
+            "For column equalization, conserve volume first, then compare gravitational potential energies.",
+            "The lost gravitational potential energy becomes kinetic energy, internal energy, sound and eventually heat."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two equal-area vessels contain the same liquid at heights 0.9 m and 0.3 m. After connection, what is the final height?",
+          "options": [
+            "0.3 m",
+            "0.6 m",
+            "0.9 m",
+            "1.2 m"
+          ],
+          "answer": 1,
+          "why": "Equal areas mean the final height is the average: (0.9+0.3)/2=0.6 m."
+        },
+        {
+          "type": "takeaway",
+          "text": "Hydrostatics tells the force balance; energy questions still require tracking centres of mass."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't the outer part of a uniform sphere contribute to gravity at radius r?",
+          "a": "By the shell theorem, concentric spherical shells outside r give zero net gravitational field at interior points."
+        },
+        {
+          "q": "Where does the energy go when connected columns settle?",
+          "a": "Ideal inviscid motion can oscillate, but real viscosity and turbulence dissipate the released gravitational energy into heat and sound."
+        }
+      ],
+      "simpler": "Near Earth's surface we often treat gravity as constant, so pressure rises almost linearly as we go deeper. Inside an ideal uniform fluid planet, that shortcut fails. The amount of mass inside your radius gets smaller as you move toward the centre, and the resulting gravity is proportional to radius. Integrating that changing gravity gives a pressure that depends on radius squared. Connected-vessel energy problems use another familiar idea: each vertical column has its centre of mass halfway up. Find the final common height from volume conservation, calculate the gravitational energy before and after, and the difference is the energy released while the liquid equalizes."
+    },
+    {
+      "id": "floating-oscillation",
+      "title": "Why a floating cylinder bobs like a spring",
+      "doubt": "There is no spring attached to a floating cylinder, so why does it oscillate like SHM?",
+      "questions": [
+        "QFLB_Q042",
+        "QFLB_Q115"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Exactly: there is no physical spring. The missing idea is **buoyancy itself becomes the restoring force**. Push a vertical cylinder down by a small distance and it displaces extra water. That extra displaced water creates extra upward buoyancy proportional to the displacement."
+        },
+        {
+          "type": "visual",
+          "template": "floating_body",
+          "params": {
+            "body_shape": "vertical cylinder",
+            "liquid_densities": [
+              1000
+            ],
+            "submerged_fractions": [
+              0.5
+            ],
+            "g": 10
+          },
+          "labels": {
+            "body": "Vertical cylinder",
+            "free_surface": "Equilibrium waterline",
+            "weight": "Constant weight",
+            "buoyancy": "Changes when immersion changes"
+          },
+          "caption": "A small downward displacement adds an immersed slice of volume $Ax$."
+        },
+        {
+          "type": "derive",
+          "intro": "Take a vertical cylinder of cross-sectional area A whose equilibrium immersed depth is h.",
+          "steps": [
+            {
+              "title": "Small displacement",
+              "text": "Push down by x; extra displaced volume is Ax.",
+              "math": "\\Delta V=Ax"
+            },
+            {
+              "title": "Restoring force",
+              "text": "Extra buoyancy is upward.",
+              "math": "F_{\\rm restore}=-\\rho gAx"
+            },
+            {
+              "title": "Use equilibrium mass",
+              "text": "At equilibrium $mg=\\rho gAh$, so $m=\\rho Ah$.",
+              "math": "m\\ddot x=-\\rho gAx\\Rightarrow\\omega^2=g/h"
+            },
+            {
+              "title": "Period",
+              "text": "Only the equilibrium immersed depth appears.",
+              "math": "T=2\\pi\\sqrt{h/g}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For h=0.40 m and g=10, $T=2\\pi/5$ s. A 50 cm cylinder of relative density 0.5 has equilibrium immersed depth 0.25 m, so $T=2\\pi\\sqrt{0.25/10}=\\pi/\\sqrt{10}$ s.",
+          "math": [
+            "T_{0.40}=2\\pi\\sqrt{0.40/10}=2\\pi/5",
+            "T_{0.25}=2\\pi\\sqrt{0.25/10}=\\pi/\\sqrt{10}"
+          ],
+          "result": "The body's cross-sectional area and liquid density cancel because they set both mass support and stiffness."
+        },
+        {
+          "type": "graph",
+          "x": {
+            "label": "Equilibrium immersed depth h (m)",
+            "min": 0.05,
+            "max": 1
+          },
+          "y": {
+            "label": "Period (s)"
+          },
+          "expr": "2*pi*sqrt(x/10)",
+          "note": "With g=10 m/s², deeper equilibrium immersion gives a longer period."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Small vertical displacement must keep the cylinder upright and the cross-sectional area effectively constant at the waterline.",
+            "Restoring stiffness is $\\rho gA$.",
+            "Using equilibrium $m=\\rho Ah$ makes $T=2\\pi\\sqrt{h/g}$.",
+            "Real damping and moving-fluid inertia can change the observed period."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A vertical cylinder floats with 0.90 m immersed. With g=10 m/s², what is its ideal small-bobbing period?",
+          "options": [
+            "0.6π s",
+            "3π s",
+            "0.3π s",
+            "1.8π s"
+          ],
+          "answer": 0,
+          "why": "$2π√(0.9/10)=2π(0.3)=0.6π$ s."
+        },
+        {
+          "type": "takeaway",
+          "text": "No spring is needed: extra displacement creates extra buoyancy, and that is the spring-like restoring force."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does liquid density cancel?",
+          "a": "A denser liquid gives more restoring force per displacement, but the same equilibrium condition also relates the supported mass to that density."
+        },
+        {
+          "q": "Would a sphere have the same formula?",
+          "a": "Not generally. Its waterline area changes with displacement, so the restoring stiffness depends on the local geometry."
+        }
+      ],
+      "simpler": "Picture a floating cylinder and push it slightly downward. It now displaces one extra thin slice of water. The weight of that extra displaced water gives an extra upward buoyant force. The farther you push, the thicker the extra slice, so the restoring force is proportional to displacement, just like an ideal spring. At the normal floating position, the cylinder's mass is already related to how deep it sits. Combining that equilibrium condition with the extra buoyancy makes the period depend only on the equilibrium immersed depth and gravity in this ideal model. Real water resistance would gradually damp the bobbing."
     }
   ]
 }
