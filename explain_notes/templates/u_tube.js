@@ -52,6 +52,7 @@ function u_tube(p, labels, x) {
   }
   const signedDh=Math.abs(dh)<5e-10?'0':`${dh>0?'+':''}${f2(dh*1000)}`;
   o += `<text x="178" y="${yHi-10}" text-anchor="middle" style="fill:var(--green);font-size:11px">Δh = ${signedDh} mm</text>`;
+  o += `<text x="175" y="193" text-anchor="middle" style="fill:var(--muted);font-size:11px">(Δh exaggerated)</text>`;
 
   // Upper-column height brackets.
   const bL=48,bR=302;
@@ -65,9 +66,9 @@ function u_tube(p, labels, x) {
   o += `<text x="${bR+8}" y="${(topR+iR)/2+4}" style="fill:var(--muted);font-size:11px">${f2(hR)} m</text>`;
 
   // Material labels outside the tube.
-  o += `<text x="${L}" y="${Math.max(18,topL-10)}" text-anchor="middle" style="fill:var(--blue);font-size:11px">${clean(labels?.left_arm || 'Water')}</text>`;
-  o += `<text x="${R}" y="${Math.max(18,topR-10)}" text-anchor="middle" style="fill:var(--accent);font-size:11px">${clean(labels?.right_arm || 'Oil')}</text>`;
-  o += `<text x="175" y="216" text-anchor="middle" style="fill:var(--card);font-size:11px">Hg ρ = ${f2(rhoHg)} kg/m³</text>`;
+  o += `<text x="${L}" y="${Math.max(18,topL-20)}" text-anchor="middle" style="fill:var(--blue);font-size:11px">${clean(labels?.left_arm || 'Water')}</text>`;
+  o += `<text x="${R}" y="${Math.max(18,topR-20)}" text-anchor="middle" style="fill:var(--accent);font-size:11px">${clean(labels?.right_arm || 'Oil')}</text>`;
+  o += `<text x="175" y="268" text-anchor="middle" style="fill:var(--muted);font-size:11px">Hg ρ = ${f2(rhoHg)} kg/m³</text>`;
 
   const side = dh>1e-9 ? 'water-side interface lower' : dh<-1e-9 ? 'oil-side interface lower' : 'mercury interfaces level';
   legend.push(`<span><i style="background:var(--blue)"></i>Water: ρ = ${f2(rhoL)} kg/m³, h = ${f2(hL)} m.</span>`);
@@ -76,5 +77,5 @@ function u_tube(p, labels, x) {
   if(labels?.interfaces) legend.push(`<span>${clean(labels.interfaces)}</span>`);
   if(labels?.level_difference) legend.push(`<span>${clean(labels.level_difference)}</span>`);
 
-  return `<svg class="fig" viewBox="0 0 350 258" role="img" aria-label="U-tube manometer with water, oil, mercury, and signed interface separation">${o}</svg>${legend.length?`<div class="legend">${legend.join('')}</div>`:''}`;
+  return `<svg class="fig" viewBox="0 0 350 286" role="img" aria-label="U-tube manometer with water, oil, mercury, and signed interface separation">${o}</svg>${legend.length?`<div class="legend">${legend.join('')}</div>`:''}`;
 }
