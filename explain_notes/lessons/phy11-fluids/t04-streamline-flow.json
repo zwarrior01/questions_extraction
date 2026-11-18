@@ -1,0 +1,542 @@
+{
+  "chapter": "phy11-fluids",
+  "topic": "t04-streamline-flow",
+  "lessons": [
+    {
+      "id": "streamline-direction",
+      "title": "Why a curved streamline can mean acceleration even in steady flow",
+      "doubt": "If the flow is steady, shouldn't every fluid particle have constant velocity and zero acceleration?",
+      "questions": [
+        "QFLB_Q120",
+        "QFLU_Q014"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You are right that **steady flow means the velocity at a fixed point does not change with time**. The missing idea is **a moving particle can visit different points where the velocity is different**. So the flow field can be steady while an individual particle accelerates."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Draw several smooth non-crossing streamlines through a bend. At one marked point show velocity tangent to the streamline and normal acceleration pointing toward the local centre of curvature. In a small crossed-out inset, show two streamlines crossing and two incompatible velocity tangents at their intersection."
+        },
+        {
+          "type": "derive",
+          "intro": "At any instant, the particle moves along its local streamline.",
+          "steps": [
+            {
+              "title": "Velocity direction",
+              "text": "A streamline is defined so that its tangent gives the local fluid velocity direction.",
+              "math": "\\vec v\\parallel\\text{tangent to streamline}"
+            },
+            {
+              "title": "Curved motion",
+              "text": "Even if speed is unchanged, changing direction requires inward normal acceleration.",
+              "math": "a_n=\\frac{v^2}{R}"
+            },
+            {
+              "title": "Steady does not mean unaccelerated",
+              "text": "Steady only means the velocity at each fixed location is time-independent.",
+              "math": "\\frac{\\partial\\vec v}{\\partial t}=0\\quad\\text{can coexist with}\\quad \\frac{D\\vec v}{Dt}\\ne0",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Statement",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Steady flow",
+              "At a fixed point, velocity does not change with time"
+            ],
+            [
+              "Uniform flow",
+              "Velocity is the same at different points"
+            ],
+            [
+              "Curved streamline",
+              "Velocity direction changes from point to point"
+            ],
+            [
+              "Crossing streamlines",
+              "Would assign two velocity directions to one point"
+            ]
+          ],
+          "summary": "Steady and uniform are not synonyms."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Velocity is tangent to a streamline.",
+            "Normal acceleration points toward the centre of curvature.",
+            "Distinct streamlines cannot cross at a point where velocity is nonzero.",
+            "A steady velocity field may still produce particle acceleration because velocity varies with position."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Oil moves steadily through a smoothly bending channel. At one location its speed is constant in time, but particles curve left as they pass. Which statement is correct?",
+          "options": [
+            "Their acceleration can point left even though the flow is steady",
+            "Their acceleration must be zero because speed is steady",
+            "Their velocity points toward the centre of curvature",
+            "Two streamlines may cross if their speeds are equal"
+          ],
+          "answer": 0,
+          "why": "Steady means the velocity field at that location is time-independent. A particle following a curved path still needs inward normal acceleration even if its speed magnitude is unchanged."
+        },
+        {
+          "type": "takeaway",
+          "text": "Steady flow freezes the **map** of velocity in time; it does not freeze each moving particle's velocity vector."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Can a steady flow have changing speed along one streamline?",
+          "a": "Yes. A particle can speed up or slow down as it moves into regions where the steady velocity field has different magnitudes."
+        },
+        {
+          "q": "Why are streamlines especially useful in steady flow?",
+          "a": "Because the streamline map is time-independent and particle paths coincide with those streamlines."
+        }
+      ],
+      "simpler": "Imagine cars moving through a fixed curved road. At one bend, every car that arrives there may always have the same speed and direction, so the traffic pattern is steady. But each individual car still changes direction while travelling through the bend, so it accelerates. A streamline works like that road: the fluid velocity is tangent to it. If the streamline curves, the particle has inward acceleration toward the centre of curvature. Two streamlines cannot cross at a normal flowing point, because the crossing would demand two different velocity directions at exactly the same place."
+    },
+    {
+      "id": "continuity-mass",
+      "title": "Why a narrow pipe makes an incompressible liquid move faster",
+      "doubt": "If the pipe rises or falls, doesn't that break the rule $Av=\\text{constant}$?",
+      "questions": [
+        "QFLB_Q122",
+        "QFLU_Q016"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "It is sensible to connect pipe height with fluid motion because height matters in Bernoulli's equation. But the missing idea is **continuity is about mass conservation, not mechanical energy**. Pipe elevation does not switch mass conservation on or off."
+        },
+        {
+          "type": "visual",
+          "template": "pipe_flow",
+          "params": {
+            "section_areas": [
+              4,
+              2,
+              1
+            ],
+            "speeds": [
+              1,
+              2,
+              4
+            ],
+            "elevation": [
+              0,
+              1,
+              0.5
+            ],
+            "density": 1000
+          },
+          "labels": {
+            "wide_section": "Large area, lower speed",
+            "narrow_section": "Small area, higher speed",
+            "flow_arrows": "Same mass flow each second"
+          },
+          "caption": "For incompressible steady flow with no leaks, the same volume passes every section each second even if the pipe changes height."
+        },
+        {
+          "type": "derive",
+          "intro": "Take a section of area $A$ with average speed $v$.",
+          "steps": [
+            {
+              "title": "Volume crossing in time Δt",
+              "text": "The fluid travels approximately $v\\Delta t$ through the section.",
+              "math": "\\Delta V=Av\\Delta t"
+            },
+            {
+              "title": "Mass crossing",
+              "text": "Multiply by density.",
+              "math": "\\Delta m=\\rho Av\\Delta t"
+            },
+            {
+              "title": "Steady mass conservation",
+              "text": "With no storage or leakage, the same mass rate crosses every section.",
+              "math": "\\rho Av=\\text{constant}"
+            },
+            {
+              "title": "Incompressible liquid",
+              "text": "Constant density cancels.",
+              "math": "Av=\\text{constant}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Relation",
+            "What it conserves",
+            "Key assumption"
+          ],
+          "rows": [
+            [
+              "$\\rho Av=\\text{constant}$",
+              "Mass flow rate",
+              "Steady flow, no accumulation/leakage"
+            ],
+            [
+              "$Av=\\text{constant}$",
+              "Volume flow rate",
+              "Additionally constant density"
+            ],
+            [
+              "Bernoulli equation",
+              "Mechanical energy along a streamline",
+              "Ideal-flow conditions; negligible viscous loss"
+            ]
+          ],
+          "summary": "Continuity and Bernoulli answer different questions."
+        },
+        {
+          "type": "explore",
+          "template": "pipe_flow",
+          "params": {
+            "section_areas": [
+              1,
+              "x"
+            ],
+            "speeds": [
+              1,
+              "1/x"
+            ],
+            "density": 1000
+          },
+          "slider": {
+            "name": "x",
+            "label": "Outlet area / inlet area",
+            "min": 0.25,
+            "max": 2,
+            "step": 0.25,
+            "start": 0.5
+          },
+          "readouts": [
+            {
+              "label": "Outlet speed / inlet speed",
+              "expr": "1/x",
+              "unit": "×"
+            }
+          ],
+          "note": "For incompressible flow, halving area doubles average speed."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "For steady flow, mass flow rate is $\\rho Av$.",
+            "For incompressible flow, volume flow rate $Av$ is constant.",
+            "A narrower section means greater speed only when density stays the same.",
+            "Bernoulli is an energy relation, not the mass-conservation equation.",
+            "Continuity does not require a horizontal pipe."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A compressible gas flows steadily through a duct with no leaks. At section 2 its density is twice that at section 1, while its area is half as large. What must happen to its average speed?",
+          "options": [
+            "It stays the same",
+            "It doubles",
+            "It halves",
+            "It becomes four times larger"
+          ],
+          "answer": 0,
+          "why": "Mass conservation gives $\\rho_1A_1v_1=\\rho_2A_2v_2$. Here $\\rho_2A_2=(2\\rho_1)(A_1/2)=\\rho_1A_1$, so $v_2=v_1$."
+        },
+        {
+          "type": "takeaway",
+          "text": "When flow narrows, ask first what is conserved: **mass always**, and volume only when density is effectively constant."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Does a vertical pipe still obey continuity?",
+          "a": "Yes. Height affects pressure-energy balance, but not conservation of mass."
+        },
+        {
+          "q": "Why can $Av$ change for a gas?",
+          "a": "If density changes, the same mass flow can pass with a different volume flow rate."
+        }
+      ],
+      "simpler": "Think of people moving through a hallway with no side doors. If nobody is allowed to disappear or pile up, the same number of people per second must pass every checkpoint. Fluid continuity is the same idea. For a liquid whose density stays essentially constant, the same volume per second must pass each cross-section, so area times speed stays constant. A narrow section therefore requires faster motion. The pipe may slope up or down and continuity still holds. Height belongs in the energy equation, while continuity simply keeps track of how much mass passes each second."
+    },
+    {
+      "id": "many-outlets",
+      "title": "Why many tiny holes can still give a fast jet",
+      "doubt": "If there are many outlet holes, should I divide the inlet speed by the number of holes?",
+      "questions": [
+        "QFLB_Q121",
+        "QFLU_Q015"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Dividing by the number of holes is a tempting first step because the total flow is shared. But the missing idea is **each hole is also much smaller than the feed tube**. You must compare the feed area with the **combined area of all the holes**."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Show one circular feed tube splitting into many identical circular outlet holes. Label feed diameter D and speed u, each hole diameter d and speed v, number of holes n. Visually group the holes with a bracket labelled total outlet area = n(pi d^2/4)."
+        },
+        {
+          "type": "derive",
+          "intro": "For steady incompressible flow, inlet volume flow equals the sum of all outlet volume flows.",
+          "steps": [
+            {
+              "title": "Feed flow",
+              "text": "For feed diameter D and speed u:",
+              "math": "Q_{\\rm in}=\\frac{\\pi D^2}{4}u"
+            },
+            {
+              "title": "All holes together",
+              "text": "For n identical holes of diameter d and common speed v:",
+              "math": "Q_{\\rm out}=n\\frac{\\pi d^2}{4}v"
+            },
+            {
+              "title": "Solve for each jet speed",
+              "text": "Cancel the common factor $\\pi/4$.",
+              "math": "v=u\\frac{D^2}{nd^2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "For $D=0.80$ cm, $u=150$ cm/s, $n=16$, $d=0.50$ mm, convert consistently and use the squared diameter ratio.",
+          "math": [
+            "v=1.5\\frac{(8)^2}{16(0.50)^2}=24\\ \\mathrm{m\\,s^{-1}}"
+          ],
+          "result": "Each opening gives 24 m/s."
+        },
+        {
+          "type": "apply",
+          "text": "For a 1.2 cm feed at 0.80 m/s feeding 36 holes of diameter 1.0 mm:",
+          "math": [
+            "v=0.80\\frac{(12)^2}{36(1)^2}=3.2\\ \\mathrm{m\\,s^{-1}}"
+          ],
+          "result": "Each opening gives 3.2 m/s."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Common mistake",
+            "Why it fails"
+          ],
+          "rows": [
+            [
+              "$v=u/n$",
+              "Ignores the much smaller area of each hole"
+            ],
+            [
+              "Use diameter ratio $D/d$",
+              "Area scales as diameter squared"
+            ],
+            [
+              "Use one-hole area only",
+              "Assigns the entire feed flow to a single outlet"
+            ],
+            [
+              "Mix cm and mm",
+              "Corrupts the area ratio by powers of ten"
+            ]
+          ],
+          "summary": "Build the total outlet area first; only then compare areas."
+        },
+        {
+          "type": "check",
+          "q": "A 10 mm diameter feed tube carries water at 1.2 m/s into 25 identical 1 mm outlet holes. What is the speed from each hole?",
+          "options": [
+            "0.048 m/s",
+            "1.2 m/s",
+            "4.8 m/s",
+            "12 m/s"
+          ],
+          "answer": 2,
+          "why": "Continuity gives $v=1.2(10^2)/(25\\times1^2)=4.8$ m/s."
+        },
+        {
+          "type": "takeaway",
+          "text": "For many outlets, the shortcut is $D^2u=nd^2v$: **number of holes multiplies area, while diameter gets squared**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "What if the holes are not identical?",
+          "a": "Sum their individual volume flows: $Q_{in}=\\sum A_iv_i$. You cannot replace them by $nA$ unless the areas and speeds are common."
+        },
+        {
+          "q": "Why can outlet speed exceed inlet speed even with many holes?",
+          "a": "Because the combined outlet area can still be smaller than the feed-tube area."
+        }
+      ],
+      "simpler": "Imagine one wide road feeding many narrow lanes. You cannot decide the speed in each narrow lane just by dividing by the number of lanes, because each lane is also much narrower than the original road. For water, compare areas. The inlet flow is feed area times feed speed. The total outlet flow is the number of holes times one-hole area times one-hole speed. Since circular area depends on diameter squared, even a small diameter change matters a lot. Convert all lengths to the same unit, square the diameters, include every hole, and then solve for the outlet speed."
+    },
+    {
+      "id": "reynolds-critical",
+      "title": "How Reynolds number predicts when smooth flow becomes unstable",
+      "doubt": "Why does a more viscous liquid stay laminar more easily, while a bigger pipe can become turbulent sooner?",
+      "questions": [
+        "QFLB_Q054",
+        "QFLB_Q151",
+        "QFLB_Q152",
+        "QFLU_Q035"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Your intuition about viscosity is on the right track: viscosity smooths velocity differences. The missing idea is **Reynolds number compares inertial effects with viscous effects**. Large inertia or large size pushes toward turbulence; strong viscosity pushes toward laminar flow."
+        },
+        {
+          "type": "visual_request",
+          "describe": "Draw two pipe-flow panels using the same pipe: low Reynolds number with orderly parallel streamlines, high Reynolds number with irregular eddies. Beside them show the ratio Re = rho v D / eta as a balance: rho, v, D on inertia side; eta on viscous side."
+        },
+        {
+          "type": "derive",
+          "intro": "For a circular pipe, the usual characteristic length is the diameter $D$.",
+          "steps": [
+            {
+              "title": "Reynolds number",
+              "text": "It is dimensionless and compares inertial and viscous tendencies.",
+              "math": "\\mathrm{Re}=\\frac{\\rho vD}{\\eta}"
+            },
+            {
+              "title": "Laminar tendency",
+              "text": "For ordinary pipe-flow rules of thumb, sufficiently low Re is laminar; values below about 2000 are commonly treated as laminar.",
+              "math": "\\mathrm{Re}\\lesssim2000\\Rightarrow\\text{generally laminar}"
+            },
+            {
+              "title": "Critical speed scaling",
+              "text": "At a fixed critical Reynolds number:",
+              "math": "v_c=\\frac{\\mathrm{Re}_c\\eta}{\\rho D}\\propto\\frac{\\eta}{\\rho D}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Change, others fixed",
+            "Effect on Re",
+            "Laminar tendency"
+          ],
+          "rows": [
+            [
+              "Density increases",
+              "Increases",
+              "Decreases"
+            ],
+            [
+              "Speed increases",
+              "Increases",
+              "Decreases"
+            ],
+            [
+              "Pipe diameter increases",
+              "Increases",
+              "Decreases"
+            ],
+            [
+              "Viscosity increases",
+              "Decreases",
+              "Increases"
+            ]
+          ],
+          "summary": "Anything that raises Re strengthens inertia relative to viscosity."
+        },
+        {
+          "type": "apply",
+          "text": "If $\\rho' =2\\rho$, $\\eta'=3\\eta$, and $D'=3D$, keeping the same critical Re gives",
+          "math": [
+            "\\frac{v_c'}{v_c}=\\frac{3}{2\\times3}=\\frac12"
+          ],
+          "result": "The new critical speed is $v/2$."
+        },
+        {
+          "type": "apply",
+          "text": "For a geometrically similar model in the same gas, with length one-fifth the full-size value, equal critical Reynolds number requires",
+          "math": [
+            "\\rho v_m(L/5)/\\eta=\\rho v_fL/\\eta",
+            "v_m=5v_f"
+          ],
+          "result": "The model needs five times the critical speed."
+        },
+        {
+          "type": "explore",
+          "template": "pipe_flow",
+          "params": {
+            "section_areas": [
+              1,
+              1
+            ],
+            "speeds": [
+              "x",
+              "x"
+            ],
+            "density": 1000
+          },
+          "slider": {
+            "name": "x",
+            "label": "Speed factor",
+            "min": 0.25,
+            "max": 4,
+            "step": 0.25,
+            "start": 1
+          },
+          "readouts": [
+            {
+              "label": "Reynolds-number factor",
+              "expr": "x",
+              "unit": "×"
+            }
+          ],
+          "note": "With density, diameter and viscosity fixed, Reynolds number scales directly with speed."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Use pipe diameter, not radius, as the characteristic length in the standard pipe Reynolds number.",
+            "Doubling viscosity halves Re if other quantities stay fixed.",
+            "Doubling radius doubles diameter and therefore doubles Re at fixed speed.",
+            "At matched Re and fixed fluid properties, speed is inversely proportional to characteristic length.",
+            "The exact transition range depends on disturbances and geometry; about 2000 is a common laminar pipe-flow benchmark."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two pipes carry the same liquid at the same average speed. Pipe B has twice the diameter of pipe A. To make their Reynolds numbers equal, how should the viscosity in pipe B compare with that in pipe A?",
+          "options": [
+            "Half as large",
+            "The same",
+            "Twice as large",
+            "Four times as large"
+          ],
+          "answer": 2,
+          "why": "Since $Re=\\rho vD/\\eta$, doubling D must be balanced by doubling $\\eta$ to keep Re unchanged."
+        },
+        {
+          "type": "takeaway",
+          "text": "Think of Reynolds number as a competition: **inertia promotes disorder; viscosity suppresses it**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Does Re below 2000 guarantee laminar flow in every geometry?",
+          "a": "No. The number is a conventional pipe-flow guide; transition depends on geometry and disturbances."
+        },
+        {
+          "q": "Why is Reynolds number useful for scale models?",
+          "a": "Matching Re helps make the balance of inertial and viscous effects dynamically similar between model and full-size flow."
+        }
+      ],
+      "simpler": "Picture two effects fighting inside a moving fluid. Inertia wants the motion to keep going and can amplify disturbances, while viscosity smooths differences between neighbouring layers. Reynolds number compares those effects. A faster flow, denser fluid, or wider pipe raises Reynolds number, while greater viscosity lowers it. Low Reynolds number usually means smooth laminar pipe flow; high Reynolds number makes turbulence more likely. At the same critical Reynolds number, a more viscous liquid can move faster before transition, but a larger or denser system reaches the same Reynolds number at a lower speed. Scale-model tests use this same balancing idea."
+    }
+  ]
+}
