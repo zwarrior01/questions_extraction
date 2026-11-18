@@ -1,0 +1,539 @@
+{
+  "chapter": "phy11-thermo",
+  "topic": "t07-specific-heat-capacity",
+  "lessons": [
+    {
+      "id": "mayer-equipartition-and-constant-pressure-volume",
+      "title": "Why $C_p$ exceeds $C_v$, and how degrees of freedom control $\\gamma$ and the work fraction",
+      "doubt": "I know $C_p>C_v$, but I keep mixing molar and mass-specific formulas and I don't see why activating vibration changes both $\\gamma$ and $W/Q$.",
+      "questions": [
+        "QTDY_Q020",
+        "QTDY_Q021",
+        "QTDY_Q022",
+        "QTDY_Q088",
+        "QTDY_Q089",
+        "QTDY_Q090"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’ve got the first half: at constant pressure some supplied heat must also support expansion work. The part to lock in is **Mayer’s relation is molar $C_p-C_v=R$, mass-specific $c_p-c_v=R/M$, and adding active modes raises $C_v$ so both $\\gamma$ and the isobaric work fraction fall**."
+        },
+        {
+          "type": "derive",
+          "intro": "For an ideal gas heated through $dT$, internal energy depends only on temperature.",
+          "steps": [
+            {
+              "title": "Constant volume",
+              "text": "No boundary work occurs.",
+              "math": "\\delta Q_V=nC_v\\,dT"
+            },
+            {
+              "title": "Constant pressure",
+              "text": "The gas also does $p,dV=nR,dT$ of work.",
+              "math": "\\delta Q_P=n(C_v+R)dT"
+            },
+            {
+              "title": "Mayer relation",
+              "text": "Therefore",
+              "math": "C_p-C_v=R",
+              "boxed": true
+            },
+            {
+              "title": "Mass-specific form",
+              "text": "Divide molar capacities by molar mass $M$.",
+              "math": "c_p-c_v=\\frac{R}{M}"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "That makes the incorrect options in the two relation questions explicit: Q020's **$c_p-c_v=R$** is wrong, and Q088's **$c_p-c_v=MR$** is wrong. The correct mass-specific relation is $R/M$; meanwhile $C_v=R/(\\gamma-1)$ and $c_v=R/[M(\\gamma-1)]$."
+        },
+        {
+          "type": "derive",
+          "intro": "Equal heat given to equal amounts lets the temperature rises reveal the heat-capacity ratio.",
+          "steps": [
+            {
+              "title": "Equal heat",
+              "text": "For the same number of moles,",
+              "math": "C_p(24)=C_v(36)"
+            },
+            {
+              "title": "Ratio",
+              "text": "Hence",
+              "math": "\\gamma=\\frac{C_p}{C_v}=\\frac{36}{24}=1.5",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Equipartition gives a quick way to compare gases.",
+          "steps": [
+            {
+              "title": "General",
+              "text": "With $f$ active quadratic degrees of freedom,",
+              "math": "C_v=\\frac f2R,\\qquad C_p=\\frac{f+2}{2}R"
+            },
+            {
+              "title": "Gamma",
+              "text": "So",
+              "math": "\\gamma=1+\\frac2f"
+            },
+            {
+              "title": "Isobaric work fraction",
+              "text": "At constant pressure,",
+              "math": "\\frac{W}{Q}=\\frac{R}{C_p}=\\frac{2}{f+2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "When vibrational modes become active, $f$ increases. Therefore both **$\\gamma$ decreases** and **$W/Q$ decreases**, exactly as Q022 asks. For rigid diatomic gas, $C_v=5R/2$ and $C_p=7R/2$, so Q089 gives $Q_V=700(5/7)=500$ J. For equal-mole constant-pressure heating, monatomic gas has $W/Q=2/5$ while rigid diatomic has $2/7$, so Q090 is **greater for the monatomic gas**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Molar Mayer relation: $C_p-C_v=R$.",
+            "Mass-specific Mayer relation: $c_p-c_v=R/M$.",
+            "For equal heat and equal moles, the larger temperature rise corresponds to the smaller heat capacity.",
+            "More active degrees of freedom increase $C_v$ and $C_p$.",
+            "Increasing $f$ lowers both $\\gamma$ and constant-pressure $W/Q$.",
+            "Rigid diatomic approximation uses $C_v=5R/2$, $C_p=7R/2$ when vibrations are inactive."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A gas acquires extra active internal modes while it is heated at constant pressure. Which change is expected if the gas remains ideal?",
+          "options": [
+            "Both $\\gamma$ and $W/Q$ rise",
+            "$\\gamma$ rises but $W/Q$ falls",
+            "Both $\\gamma$ and $W/Q$ fall",
+            "Neither quantity changes"
+          ],
+          "answer": 2,
+          "why": "Extra modes increase $C_v$ and $C_p$. Since $\\gamma=1+R/C_v$ and $W/Q=R/C_p$, both ratios decrease."
+        },
+        {
+          "type": "takeaway",
+          "text": "Keep three layers separate: **molar vs mass-specific units, $C_p-C_v=R$, and degrees of freedom controlling how much heat goes into microscopic energy instead of expansion work**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is $C_p$ larger than $C_v$ for an ideal gas?",
+          "a": "At constant pressure the gas expands while being heated, so supplied heat must cover both the internal-energy rise and boundary work."
+        },
+        {
+          "q": "Why does activating vibration lower $\\gamma$?",
+          "a": "It increases $C_v$ while the difference $C_p-C_v=R$ stays fixed, so the ratio $C_p/C_v$ moves closer to 1."
+        }
+      ],
+      "simpler": "For an ideal gas, $C_p-C_v=R$ for molar heat capacities, while mass-specific heats obey $c_p-c_v=R/M$. That distinction resolves the incorrect relations in Q020 and Q088. Equal heat to equal amounts gives $C_p(24)=C_v(36)$, so $\\gamma=1.5$. Equipartition gives $C_v=fR/2$ and $C_p=(f+2)R/2$, so activating more modes lowers both $\\gamma$ and the constant-pressure work fraction $W/Q=R/C_p$. A rigid diatomic gas therefore needs 500 J at constant volume when it needed 700 J at constant pressure for the same $\\Delta T$, and monatomic gas has the larger $W/Q$."
+    },
+    {
+      "id": "process-heat-capacity-general-paths",
+      "title": "Why path heat capacity can be zero, negative or undefined",
+      "doubt": "I thought heat capacity was a fixed property of the gas. How can a process have zero or negative heat capacity, and why is isothermal heat capacity not zero?",
+      "questions": [
+        "QTDY_Q023",
+        "QTDY_Q024",
+        "QTDY_Q025",
+        "QTDY_Q091",
+        "QTDY_Q092",
+        "QTDY_Q093"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That fixed-property idea is correct for $C_v$ and $C_p$. The missing distinction is **the process heat capacity $C=\\delta Q/(n,dT)$ belongs to the path, so it can be zero, negative, or not finite depending on how heat, work and temperature change are linked**."
+        },
+        {
+          "type": "derive",
+          "intro": "Start from the first law for an ideal gas.",
+          "steps": [
+            {
+              "title": "Internal-energy part",
+              "text": "For any path,",
+              "math": "dU=nC_v\\,dT"
+            },
+            {
+              "title": "Heat balance",
+              "text": "Therefore",
+              "math": "\\delta Q=nC_v\\,dT+p\\,dV"
+            },
+            {
+              "title": "Path capacity",
+              "text": "Divide by $n,dT$ when $dT\\ne0$.",
+              "math": "C=C_v+\\frac{p,dV}{n,dT}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "If the work is a known fraction of the absorbed heat, use the remaining fraction for $dU$.",
+          "steps": [
+            {
+              "title": "Monatomic, $W=Q/3$",
+              "text": "Then $dU=2Q/3=n(3R/2)dT$.",
+              "math": "C=\\frac{Q}{n,dT}=\\frac94R",
+              "boxed": true
+            },
+            {
+              "title": "Rigid diatomic, $W=2Q/5$",
+              "text": "Then $dU=3Q/5=n(5R/2)dT$.",
+              "math": "C=\\frac{25}{6}R",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "For a polytropic path $pV^k=\\text{constant}$, differentiate together with $pV=nRT$.",
+          "steps": [
+            {
+              "title": "Relation",
+              "text": "One obtains",
+              "math": "p,dV=\\frac{nR}{1-k}dT"
+            },
+            {
+              "title": "General capacity",
+              "text": "Hence",
+              "math": "C=C_v+\\frac{R}{1-k}",
+              "boxed": true
+            },
+            {
+              "title": "Adiabatic special case",
+              "text": "For a nontrivial adiabatic path $\\delta Q=0$ while $dT\\ne0$.",
+              "math": "C=0"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Q024 has $p=aV^3$, which is equivalent to $pV^{-3}=\\text{constant}$, so $k=-3$.",
+          "steps": [
+            {
+              "title": "Work term",
+              "text": "Then",
+              "math": "\\frac{R}{1-k}=\\frac R4"
+            },
+            {
+              "title": "Rigid diatomic gas",
+              "text": "With $C_v=5R/2$,",
+              "math": "C=\\frac52R+\\frac14R=\\frac{11}{4}R",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Q092 has $pV^2=\\text{constant}$, so $k=2$.",
+          "steps": [
+            {
+              "title": "Capacity",
+              "text": "For monatomic gas,",
+              "math": "C=\\frac32R-R=\\frac12R"
+            },
+            {
+              "title": "Heat direction",
+              "text": "Along expansion, $TV\\!=\\!\\text{constant}$, so $dT<0$. Since $C>0$,",
+              "math": "\\delta Q=nC,dT<0",
+              "boxed": true
+            },
+            {
+              "title": "Conclusion",
+              "text": "The gas releases heat while expanding.",
+              "math": "C=R/2\\ \\text{and heat is released"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Q025 and Q093 expose the definitions. On a nontrivial adiabatic path, $C=0$. During isothermal compression or expansion, $dT=0$ while heat transfer can be nonzero, so $\\delta Q/(n,dT)$ is **not a finite zero**. For monatomic $pV^{4/3}=\\text{constant}$, $C=3R/2+R/(1-4/3)=-3R/2$, so Q093 has **II and III only**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "$C_v$ and $C_p$ are standard material/process properties; general path heat capacity is process-dependent.",
+            "Adiabatic with $dT\\ne0$: path $C=0$.",
+            "Isothermal with nonzero heat transfer: path $C$ is not finite, not zero.",
+            "Negative path heat capacity means heat and temperature change have opposite signs.",
+            "For $pV^k=\\text{constant}$, $C=C_v+R/(1-k)$.",
+            "A positive $C$ does not guarantee heat absorption; the sign also depends on $dT$."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Along a certain ideal-gas path, the gas cools while absorbing heat. What is the sign of the path heat capacity $\\delta Q/(n,dT)$?",
+          "options": [
+            "Positive",
+            "Negative",
+            "Zero",
+            "Undefined because all cooling is adiabatic"
+          ],
+          "answer": 1,
+          "why": "Here $\\delta Q>0$ but $dT<0$, so their ratio is negative."
+        },
+        {
+          "type": "takeaway",
+          "text": "For a general path, stop asking 'what gas is it?' first and ask **how are $Q$, $W$, $V$, and $T$ changing along this specific process?**"
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is isothermal process heat capacity not zero?",
+          "a": "Because $dT=0$ while a finite amount of heat may enter or leave, so the ratio $\\delta Q/(n,dT)$ is not finite."
+        },
+        {
+          "q": "Can a gas absorb heat and still cool?",
+          "a": "Yes on a suitable expansion path, where the work done can exceed the heat absorbed; then $dU<0$ and the path heat capacity is negative."
+        }
+      ],
+      "simpler": "The general process heat capacity $C=\\delta Q/(n,dT)$ is not fixed like $C_v$ or $C_p$. From the first law, $C=C_v+p,dV/(n,dT)$. If work is $Q/3$ for a monatomic gas, $C=9R/4$; if work is $2Q/5$ for a rigid diatomic gas, $C=25R/6$. For $pV^k=\\text{constant}$, $C=C_v+R/(1-k)$. This gives $11R/4$ for $p\\propto V^3$, $R/2$ with heat released for monatomic $pV^2=\\text{constant}$, and $-3R/2$ for $pV^{4/3}=\\text{constant}$. Adiabatic path capacity is zero, while isothermal heat capacity with finite heat transfer is not finite. So the sign and even finiteness of path heat capacity come from the process, not the gas label alone."
+    },
+    {
+      "id": "mixture-heat-capacities-and-gamma",
+      "title": "For gas mixtures, add extensive heat capacities first—never average the individual $\\gamma$ values",
+      "doubt": "If a mixture contains monatomic and diatomic gases, why can't I just average their individual $\\gamma$ values?",
+      "questions": [
+        "QTDY_Q026",
+        "QTDY_Q094"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Averaging the component $\\gamma$ values feels natural because both gases share the same final temperature change. The catch is **$\\gamma$ is a ratio of total heat capacities, so you must first add each component's extensive $nC_v$ and $nC_p$, then take the ratio**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a fixed-composition ideal-gas mixture,",
+          "steps": [
+            {
+              "title": "Total constant-volume capacity",
+              "text": "Add the components.",
+              "math": "C_{V,tot}=\\sum_i n_iC_{v,i}"
+            },
+            {
+              "title": "Total constant-pressure capacity",
+              "text": "Either add component $C_p$ values or use Mayer for all moles.",
+              "math": "C_{P,tot}=C_{V,tot}+n_{tot}R"
+            },
+            {
+              "title": "Mixture ratio",
+              "text": "Then",
+              "math": "\\gamma_{mix}=\\frac{C_{P,tot}}{C_{V,tot}}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Q026: 1 mol monatomic plus 2 mol rigid diatomic.",
+          "math": [
+            "C_{V,tot}=\\frac32R+2\\left(\\frac52R\\right)=\\frac{13}{2}R",
+            "C_{P,tot}=\\frac{19}{2}R",
+            "\\gamma=\\frac{19}{13}\\approx1.46"
+          ],
+          "result": "Mixture $\\gamma\\approx1.46$."
+        },
+        {
+          "type": "apply",
+          "text": "Q094: 3 mol helium plus 1 mol nitrogen, with nitrogen treated as rigid diatomic.",
+          "math": [
+            "C_{V,tot}=3\\left(\\frac32R\\right)+\\frac52R=7R",
+            "C_{P,tot}=7R+4R=11R",
+            "\\gamma=\\frac{11}{7}\\approx1.57"
+          ],
+          "result": "Mixture $\\gamma\\approx1.57$."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Wrong shortcut",
+            "Correct method"
+          ],
+          "rows": [
+            [
+              "Average $5/3$ and $7/5$",
+              "Weight and add the actual heat capacities"
+            ],
+            [
+              "Weight $\\gamma$ by mole fraction",
+              "Still wrong because a ratio cannot be averaged this way"
+            ],
+            [
+              "Treat mixture as pure monatomic or pure diatomic",
+              "Use every constituent's $n_iC_{v,i}$"
+            ]
+          ],
+          "summary": "Ratios must be formed after summing the extensive numerator and denominator quantities."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "For mixtures, sum $n_iC_{v,i}$ first.",
+            "Then add $n_{tot}R$ to get total $C_P$.",
+            "Only after those sums should you form $\\gamma_{mix}$.",
+            "Do not average component $\\gamma$ values directly.",
+            "Rigid diatomic approximation uses $5R/2$ for molar $C_v$."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A mixture contains gases A and B. If A contributes twice as much total $C_v$ as B, what should be combined before finding the mixture's $\\gamma$?",
+          "options": [
+            "The two $\\gamma$ values only",
+            "The total $C_v$ and total $C_p$ contributions",
+            "Only the mole fractions",
+            "Only the molar masses"
+          ],
+          "answer": 1,
+          "why": "Mixture $\\gamma$ is the ratio of summed extensive heat capacities, not an average of component ratios."
+        },
+        {
+          "type": "takeaway",
+          "text": "For mixtures, **add capacities first, divide second**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't mole-fraction averaging of $\\gamma$ work?",
+          "a": "Because $\\gamma$ itself is a ratio; the physically additive quantities are heat capacities, not their ratio."
+        },
+        {
+          "q": "Why can I use $C_{P,tot}=C_{V,tot}+n_{tot}R$?",
+          "a": "Each ideal-gas component obeys Mayer's relation, so summing them gives one $R$ per mole of total gas."
+        }
+      ],
+      "simpler": "For an ideal-gas mixture, do not average the individual $\\gamma$ values. Heat capacities are extensive, so first compute $C_{V,tot}=\\sum n_iC_{v,i}$ and then $C_{P,tot}=C_{V,tot}+n_{tot}R$. Only then form $\\gamma_{mix}=C_{P,tot}/C_{V,tot}$. For 1 mol monatomic plus 2 mol rigid diatomic gas, $C_V=13R/2$ and $C_P=19R/2$, giving $\\gamma=19/13\\approx1.46$. For 3 mol helium plus 1 mol nitrogen, $C_V=7R$ and $C_P=11R$, giving $\\gamma=11/7\\approx1.57$. The safe rule is simple: add capacities first, divide second. This works because heat capacities add as extensive quantities, whereas $\\gamma$ is only a ratio formed after those totals are known."
+    },
+    {
+      "id": "dissociation-degrees-of-freedom-and-thermal-energy",
+      "title": "Why dissociation changes thermal internal energy even at fixed temperature",
+      "doubt": "If temperature stays fixed during dissociation, why can the thermal internal energy change at all?",
+      "questions": [
+        "QTDY_Q027",
+        "QTDY_Q095"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "Constant temperature fixes the average energy per active quadratic degree of freedom, but dissociation changes how many particles and modes exist. The key idea is **when one diatomic molecule becomes two atoms, the total number of translational degrees of freedom changes, so the thermal internal energy can change even at the same $T$**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Species",
+            "Thermal molar internal energy"
+          ],
+          "rows": [
+            [
+              "Monatomic ideal gas",
+              "$3RT/2$"
+            ],
+            [
+              "Rigid diatomic ideal gas",
+              "$5RT/2$"
+            ]
+          ],
+          "summary": "These bank questions explicitly neglect bond energy, so only the thermal mode counting is used."
+        },
+        {
+          "type": "derive",
+          "intro": "For complete dissociation of $x$ mol rigid diatomic gas in a rigid vessel at fixed T,",
+          "steps": [
+            {
+              "title": "Before",
+              "text": "There are $x$ mol of rigid diatomic molecules.",
+              "math": "U_i=\\frac52xRT"
+            },
+            {
+              "title": "After",
+              "text": "Each mole of molecules gives 2 mol of atoms.",
+              "math": "U_f=2x\\left(\\frac32RT\\right)=3xRT"
+            },
+            {
+              "title": "Increase",
+              "text": "Therefore",
+              "math": "\\Delta U=\\frac12xRT",
+              "boxed": true
+            },
+            {
+              "title": "Rigid vessel",
+              "text": "Boundary work is zero, so with bond energy neglected,",
+              "math": "Q=\\Delta U=\\frac12xRT"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "For Q095, only half the original molecules dissociate.",
+          "steps": [
+            {
+              "title": "Undissociated part",
+              "text": "Half a mole remains diatomic.",
+              "math": "U_d=\\frac12\\left(\\frac52RT\\right)=\\frac54RT"
+            },
+            {
+              "title": "Atomic part",
+              "text": "Half a mole of molecules produces one mole of atoms.",
+              "math": "U_a=\\frac32RT"
+            },
+            {
+              "title": "Total",
+              "text": "Add both contributions.",
+              "math": "U_f=\\frac54RT+\\frac32RT=\\frac{11}{4}RT",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The phrase **'neglect bond energy'** is essential. Real molecular dissociation requires chemical energy to break bonds; these questions intentionally remove that complication so only the change in thermal mode count remains."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "One diatomic molecule dissociates into two atoms.",
+            "At fixed T, particle number and active modes can change total thermal internal energy.",
+            "Rigid vessel means no boundary work.",
+            "Complete dissociation of $x$ mol gives thermal-energy increase $xRT/2$ in this simplified model.",
+            "Half dissociation of 1 mol leaves 0.5 mol molecules plus 1 mol atoms.",
+            "Neglecting bond energy is an explicit idealization, not a general statement about real dissociation."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A sample contains 0.6 mol of diatomic molecules, and one third dissociate. What amount of atomic gas is formed?",
+          "options": [
+            "0.10 mol",
+            "0.20 mol",
+            "0.40 mol",
+            "0.60 mol"
+          ],
+          "answer": 2,
+          "why": "One third of 0.6 mol is 0.2 mol of molecules; each mole of molecules produces 2 mol of atoms, so 0.4 mol of atoms forms."
+        },
+        {
+          "type": "takeaway",
+          "text": "For dissociation questions, **recount the moles and active degrees of freedom after the reaction before comparing thermal energies**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't constant temperature guarantee constant internal energy here?",
+          "a": "Because the composition and particle count change; the ideal-gas result $U=U(T)$ assumes fixed composition."
+        },
+        {
+          "q": "Why is there no $p\\Delta V$ work in Q027?",
+          "a": "The vessel is rigid, so its boundary does not move."
+        }
+      ],
+      "simpler": "Dissociation changes composition, so constant temperature does not guarantee constant thermal internal energy. A rigid diatomic ideal gas has molar thermal energy $5RT/2$, while a monatomic gas has $3RT/2$. If $x$ mol of diatomic molecules fully dissociate, they become $2x$ mol of atoms: the thermal energy rises from $5xRT/2$ to $3xRT$, an increase of $xRT/2$. In a rigid vessel, boundary work is zero, so Q equals this increase when bond energy is neglected. If only half of one mole dissociates, the final mixture is 0.5 mol diatomic plus 1 mol atomic, giving $11RT/4$."
+    }
+  ]
+}
