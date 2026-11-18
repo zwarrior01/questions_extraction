@@ -15,10 +15,12 @@ function atomic_energy_levels(p, labels, x) {
   const clean = s => esc(String(s ?? '')
     .replace(/\$+/g,'').replace(/\\Delta/g,'Δ').replace(/\\lambda/g,'λ')
     .replace(/\^2/g,'²').replace(/_([0-9])/g,'$1'));
-  const arrow = (xx,y0,y1,col,up) => {
-    const s=up?-1:1;
-    return `<line x1="${xx}" y1="${y0}" x2="${xx}" y2="${y1+s*7}" style="stroke:${col};stroke-width:2.5;stroke-linecap:round"/>`+
-      `<path d="M ${xx-5} ${y1+s*8} L ${xx} ${y1} L ${xx+5} ${y1+s*8} Z" style="fill:${col}"/>`;
+  const arrow = (xx,y0,y1,col) => {
+    const up = y1 < y0;
+    const back = up ? 8 : -8;
+    const shaftStop = y1 + (up ? 7 : -7);
+    return `<line x1="${xx}" y1="${y0}" x2="${xx}" y2="${shaftStop}" style="stroke:${col};stroke-width:2.5;stroke-linecap:round"/>`+
+      `<path d="M ${xx-5} ${y1+back} L ${xx} ${y1} L ${xx+5} ${y1+back} Z" style="fill:${col}"/>`;
   };
 
   let minE;
@@ -50,7 +52,7 @@ function atomic_energy_levels(p, labels, x) {
         if(!seen.has(key)) { seen.add(key); o += `<line x1="82" y1="${Y(en)}" x2="318" y2="${Y(en)}" style="stroke:var(--blue);stroke-width:1.5"/>`; }
       }
       const emission=ei>ef;
-      o += arrow(xs[i],yi,yf,emission?'var(--accent)':'var(--green)',!emission);
+      o += arrow(xs[i],yi,yf,emission?'var(--accent)':'var(--green)');
       o += `<text x="${xs[i]}" y="${yBot+22}" text-anchor="middle" style="fill:var(--ink);font-size:11px">Z=${f2(Z)} ${ni}→${nf}</text>`;
     }
     const de=Math.abs(E(Zs[0],finals[0])-E(Zs[0],initials[0]));
@@ -65,47 +67,41 @@ function atomic_energy_levels(p, labels, x) {
       o += `<line x1="82" y1="${yy}" x2="318" y2="${yy}" style="stroke:var(--blue);stroke-width:${strong?1.7:1.05};opacity:${strong?1:.68}"/>`;
     }
     // Keep only low-state labels on the crowded left margin.
-    [1,2,3].filter(n=>n<=nmax).forEach(n=>o += `<text x="76" y="${Y(E(Z,n))+4}" text-anchor="end" style="fill:var(--muted);font-size:11px">n=${n}</text>`);
+    [1,2,3].filter(n=>n<=nmax).forEach(n=>o += `<text x="48" y="${Y(E(Z,n))+4}" text-anchor="end" style="fill:var(--muted);font-size:11px">n=${n}</text>`);
 
     if(successive) {
       const a=Math.min(ni,nf), b=Math.max(ni,nf);
       const pairs=[]; for(let n=a;n<b;n++) pairs.push([n,n+1]);
       const xs=[155,200,245,290,315];
-      pairs.forEach((pair,i)=>o += arrow(xs[i]||315,Y(E(Z,pair[0])),Y(E(Z,pair[1])),'var(--green)',true));
-      // Selected high level label, away from E=0 text.
-      if(b>3) o += `<text x="104" y="${Y(E(Z,b))+4}" style="fill:var(--muted);font-size:11px">n=${b}</text>`;
+      pairs.forEach((pair,i)=>o += arrow(xs[i]||315,Y(E(Z,pair[0])),Y(E(Z,pair[1])),'var(--green)'));
       legend.push(`<span><i style="background:var(--green)"></i>${clean(labels?.absorption_arrow || 'Successive upward gaps shrink')}</span>`);
-      legend.push(`<span>gap size: 2→3 &gt; 3→4 &gt; 4→5 &gt; 5→6</span>`);
+      legend.push(`<span>shown transitions: 2→3→4→5→6; gap size decreases each step</span>`);
     } else if(seriesMode) {
       const yi=Y(E(Z,ni)), yf=Y(E(Z,nf));
-      o += arrow(212,yi,yf,'var(--accent)',false);
+      o += arrow(212,yi,yf,'var(--accent)');
       o += `<text x="224" y="${(yi+yf)/2+4}" style="fill:var(--accent);font-size:11px">${ni}→${nf}</text>`;
-      o += `<text x="314" y="${Y(E(Z,1))-7}" text-anchor="end" style="fill:var(--ink);font-size:11px">Lyman</text>`;
-      o += `<text x="314" y="${Y(E(Z,2))+17}" text-anchor="end" style="fill:var(--ink);font-size:11px">Balmer</text>`;
-      o += `<text x="314" y="${Y(E(Z,3))-8}" text-anchor="end" style="fill:var(--ink);font-size:11px">Paschen</text>`;
+      legend.push(`<span>Series destinations: Lyman → n=1; Balmer → n=2; Paschen → n=3.</span>`);
       if(labels?.series_limit) legend.push(`<span>${clean(labels.series_limit)}</span>`);
       if(labels?.emission_arrow) legend.push(`<span><i style="background:var(--accent)"></i>${clean(labels.emission_arrow)}</span>`);
     } else {
       const yi=Y(E(Z,ni)), yf=Y(E(Z,nf));
       if(absorbEmit) {
-        o += arrow(190,yi,yf,'var(--green)',true);
-        o += arrow(238,yf,yi,'var(--accent)',false);
+        o += arrow(190,yi,yf,'var(--green)');
+        o += arrow(238,yf,yi,'var(--accent)');
         if(labels?.absorption_arrow) legend.push(`<span><i style="background:var(--green)"></i>${clean(labels.absorption_arrow)}</span>`);
         if(labels?.emission_arrow) legend.push(`<span><i style="background:var(--accent)"></i>${clean(labels.emission_arrow)}</span>`);
       } else {
         const up=nf>ni;
-        o += arrow(205,yi,yf,up?'var(--green)':'var(--accent)',up);
+        o += arrow(205,yi,yf,up?'var(--green)':'var(--accent)');
         if(up && labels?.absorption_arrow) legend.push(`<span><i style="background:var(--green)"></i>${clean(labels.absorption_arrow)}</span>`);
         if(!up && labels?.emission_arrow) legend.push(`<span><i style="background:var(--accent)"></i>${clean(labels.emission_arrow)}</span>`);
       }
-      if(ni>3) o += `<text x="104" y="${yi+4}" style="fill:var(--muted);font-size:11px">n=${ni}</text>`;
-      if(nf>3) o += `<text x="104" y="${yf+4}" style="fill:var(--muted);font-size:11px">n=${nf}</text>`;
       legend.push(`<span>E${ni} = ${f2(E(Z,ni))} eV; E${nf} = ${f2(E(Z,nf))} eV</span>`);
       if(bindingMode) {
         const yLev=yf;
-        o += `<line x1="282" y1="${yLev}" x2="282" y2="${yTop+8}" style="stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3"/>`;
-        o += `<path d="M 278 ${yTop+15} L 282 ${yTop+8} L 286 ${yTop+15} Z" style="fill:var(--accent)"/>`;
-        o += `<text x="274" y="${Math.max(yTop+30,(yLev+yTop)/2+4)}" text-anchor="end" style="fill:var(--accent);font-size:11px">ionise +${f2(Math.abs(E(Z,nf)))} eV</text>`;
+        o += `<circle cx="282" cy="${yLev}" r="3" style="fill:var(--accent);stroke:var(--card);stroke-width:1"/>`;
+        o += arrow(282,yLev,yTop,'var(--accent)');
+        legend.push(`<span><i style="background:var(--accent)"></i>Ionise from n=${nf}: +${f2(Math.abs(E(Z,nf)))} eV to E = 0.</span>`);
       }
     }
     legend.push(`<span>Higher n levels crowd toward E = 0.</span>`);

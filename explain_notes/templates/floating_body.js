@@ -151,7 +151,7 @@ function floating_body(p, labels, x) {
   }
   if (multi && labels?.interfaces) {
     o += `<line x1="${right-58}" y1="${interfaceY}" x2="${right-8}" y2="${interfaceY}" style="stroke:var(--muted);stroke-width:1.1"/>`;
-    o += `<text x="${right-8}" y="${interfaceY-7}" text-anchor="end" style="fill:var(--muted);font-size:11px">${clean(labels.interfaces)}</text>`;
+    o += `<text x="${right-8}" y="${interfaceY-14}" text-anchor="end" style="fill:var(--muted);font-size:11px">${clean(labels.interfaces)}</text>`;
     o += `<text x="${cx}" y="${bottom-14}" text-anchor="middle" style="fill:var(--green);font-size:11px">FB = F1 + F2</text>`;
   }
 
