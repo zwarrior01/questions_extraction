@@ -1,0 +1,589 @@
+{
+  "chapter": "phy11-thermo",
+  "topic": "t10-thermodynamic-state-variables-and-equati",
+  "lessons": [
+    {
+      "id": "intensive-versus-extensive-state-variables",
+      "title": "Dividing a uniform equilibrium sample changes totals, not local state variables",
+      "doubt": "If I split a gas sample in half, shouldn't every thermodynamic quantity also become half?",
+      "questions": [
+        "QTDY_Q003",
+        "QTDY_Q071"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "You’re right that the amount of gas is halved, so several total quantities must halve too. The missing distinction is **extensive quantities scale with sample size, while intensive quantities describe the local state and remain unchanged when a homogeneous equilibrium sample is divided**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Intensive",
+            "Extensive"
+          ],
+          "rows": [
+            [
+              "Temperature T",
+              "Mass"
+            ],
+            [
+              "Pressure P",
+              "Volume V"
+            ],
+            [
+              "Density ρ",
+              "Internal energy U"
+            ],
+            [
+              "Specific or molar properties",
+              "Total heat capacity"
+            ]
+          ],
+          "summary": "Splitting a homogeneous sample halves extensive totals but preserves intensive local properties."
+        },
+        {
+          "type": "derive",
+          "intro": "For an equal division of a homogeneous equilibrium sample,",
+          "steps": [
+            {
+              "title": "Mass and volume",
+              "text": "Each half contains half the amount and half the volume.",
+              "math": "m'=\\frac m2,\\qquad V'=\\frac V2"
+            },
+            {
+              "title": "Density",
+              "text": "The ratio is unchanged.",
+              "math": "\\rho'=\\frac{m/2}{V/2}=\\rho"
+            },
+            {
+              "title": "Internal energy",
+              "text": "At the same local thermodynamic state and half the amount,",
+              "math": "U'=\\frac U2",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Therefore Q003 asks for the pair that stays unchanged: **temperature and density**. Q071 asks for one unchanged and one halved quantity: each portion has **the same temperature and half the internal energy**. Pressure also stays unchanged, but any option containing mass, volume, total internal energy or total heat capacity as unchanged is wrong."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Temperature, pressure and density are intensive.",
+            "Mass, volume and total internal energy are extensive.",
+            "Density does not halve when both mass and volume halve.",
+            "Total internal energy scales with amount for the same equilibrium state.",
+            "Do not confuse total heat capacity with specific or molar heat capacity."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A laboratory removes half the gas from a large uniform equilibrium container without disturbing the remaining gas locally. Which type of property must scale with the amount removed?",
+          "options": [
+            "An intensive property",
+            "An extensive property",
+            "A dimensionless property",
+            "Any equilibrium property"
+          ],
+          "answer": 1,
+          "why": "Extensive properties scale with amount; intensive local-state properties need not change when the amount changes."
+        },
+        {
+          "type": "takeaway",
+          "text": "When a homogeneous sample is subdivided, ask **does this quantity describe the local state, or the total amount of stuff in the sample?**"
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why doesn't density change when the sample is divided?",
+          "a": "Both mass and volume are reduced by the same factor, so their ratio remains the same."
+        },
+        {
+          "q": "Does pressure stay unchanged too?",
+          "a": "Yes, if the division is made without disturbing the local equilibrium state."
+        }
+      ],
+      "simpler": "When a homogeneous equilibrium gas is divided, extensive quantities scale with sample size but intensive quantities do not. Mass, volume, total internal energy and total heat capacity are extensive, so an equal split halves them. Temperature, pressure and density are intensive, so each portion keeps the original values. Density stays unchanged because both mass and volume halve together. That is why Q003 gives temperature and density as the unchanged pair. In Q071, each half keeps the same temperature but has half the original internal energy. The key question is whether a quantity describes the local state or the total amount of material."
+    },
+    {
+      "id": "ideal-gas-state-constraints-and-thermodynamic-graphs",
+      "title": "On P–T and V–T graphs, read the equation of state before reading the shape",
+      "doubt": "I can use $PV=nRT$, but I get confused when the same relation is drawn on P–T or V–T axes instead of P–V axes.",
+      "questions": [
+        "QTDY_Q004",
+        "QTDY_Q005",
+        "QTDY_Q045",
+        "QTDY_Q072",
+        "QTDY_Q073",
+        "QTDY_Q113"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That confusion makes sense because the same ideal-gas law looks very different on different axes. The clean separator is **rewrite $PV=nRT$ in the variables actually plotted: at fixed V, $P/T=nR/V$; at fixed P, $V/T=nR/P$**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a sealed rigid vessel, n and V are fixed.",
+          "steps": [
+            {
+              "title": "Pressure-temperature relation",
+              "text": "Therefore",
+              "math": "\\frac{P}{T}=\\frac{nR}{V}=\\text{constant}"
+            },
+            {
+              "title": "Q004",
+              "text": "Use the pressure ratio.",
+              "math": "T_f=320\\left(\\frac{135}{90}\\right)=480\\ \\text{K}",
+              "boxed": true
+            },
+            {
+              "title": "Q072",
+              "text": "Convert Celsius to kelvin first: 27°C≈300 K and 127°C≈400 K.",
+              "math": "P_f=120\\left(\\frac{400}{300}\\right)=160\\ \\text{kPa}"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "For equal mole samples on constant-pressure lines,",
+          "steps": [
+            {
+              "title": "Isobar relation",
+              "text": "At fixed P,",
+              "math": "\\frac VT=\\frac{nR}{P}"
+            },
+            {
+              "title": "Q005",
+              "text": "At the same T, pressure is inversely proportional to volume.",
+              "math": "\\frac{P_p}{P_q}=\\frac{V_q}{V_p}=\\frac{2V_0}{4V_0}=\\frac12",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "On a P–T graph, an isochore through the origin has slope $nR/V$.",
+          "steps": [
+            {
+              "title": "Slope meaning",
+              "text": "For equal n, steeper means smaller V.",
+              "math": "\\text{slope}=\\frac{P}{T}=\\frac{nR}{V}"
+            },
+            {
+              "title": "Q073",
+              "text": "Pressure ratio 2 at the same T means slope ratio 2.",
+              "math": "\\frac{V_1}{V_2}=\\frac12",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "For Q045, the checked P–T figure says AB is constant P with increasing T, so **V increases**; BC raises P at constant T, so **V decreases**; CA keeps $P/T$ constant, so **V remains constant**. For Q113, the checked V–T figure says AB heats at fixed V, so **P increases**; BC expands at fixed T, so **P decreases**; CA keeps $V/T$ constant, so **P remains constant**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Use kelvin in temperature ratios.",
+            "Rigid vessel: P/T is constant.",
+            "Isobar: V/T is constant.",
+            "On a P–T isochore, slope is nR/V.",
+            "On a V–T isobar, slope is nR/P.",
+            "A straight line through the origin on P–T means constant V; on V–T it means constant P.",
+            "Always translate graph geometry back into the equation of state."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Two equal-mole ideal-gas isochores are straight lines through the origin on a P–T graph. Line X has three times the slope of line Y. How do their volumes compare?",
+          "options": [
+            "$V_X=3V_Y$",
+            "$V_X=V_Y/3$",
+            "$V_X=V_Y$",
+            "The volumes cannot be compared"
+          ],
+          "answer": 1,
+          "why": "Isochore slope is nR/V, so slope is inversely proportional to volume for equal mole numbers."
+        },
+        {
+          "type": "takeaway",
+          "text": "For graph questions, **rewrite the state equation in the plotted coordinates before interpreting slopes or directions**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why must Celsius be converted to kelvin in Q072?",
+          "a": "The ideal-gas law is proportional to absolute thermodynamic temperature, not an arbitrarily shifted Celsius scale."
+        },
+        {
+          "q": "Why does a steeper P–T isochore mean smaller volume?",
+          "a": "Its slope is nR/V, so increasing slope requires decreasing V when n is fixed."
+        }
+      ],
+      "simpler": "The ideal-gas equation becomes especially useful when rewritten for the graph being used. In a sealed rigid vessel, $P/T$ is constant, giving 480 K in Q004 and 160 kPa in Q072 after converting Celsius to kelvin. At constant pressure, $V/T=nR/P$, so equal samples at the same temperature have pressure inversely proportional to volume; Q005 therefore gives 1/2. On a P–T isochore, slope is $nR/V$, so Q073 gives $V_1/V_2=1/2$. The checked Q045 and Q113 graph paths are handled by computing how $V=nRT/P$ or $P=nRT/V$ changes on each leg."
+    },
+    {
+      "id": "maximum-temperature-along-straight-pv-path",
+      "title": "Maximum temperature on a P–V path means maximum $PV$, not maximum pressure or maximum volume",
+      "doubt": "On a straight P–V path, how can the temperature peak somewhere in the middle instead of at one endpoint?",
+      "questions": [
+        "QTDY_Q006",
+        "QTDY_Q074"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "It’s natural to look for the largest pressure or largest volume separately. What changes the picture is **for a fixed amount of ideal gas, temperature is proportional to the product $PV$, and along a descending straight line that product is a concave quadratic with an interior maximum**."
+        },
+        {
+          "type": "derive",
+          "intro": "Write a descending straight P–V line as",
+          "steps": [
+            {
+              "title": "Path equation",
+              "text": "Let",
+              "math": "P=a-bV,\\qquad b>0"
+            },
+            {
+              "title": "Temperature proxy",
+              "text": "Since $T=PV/(nR)$,",
+              "math": "T\\propto PV=aV-bV^2"
+            },
+            {
+              "title": "Maximum",
+              "text": "Differentiate with respect to V.",
+              "math": "\\frac{d(PV)}{dV}=a-2bV=0\\Rightarrow V_*=\\frac{a}{2b}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Q006 joins (1 L, 6 kPa) to (6 L, 1 kPa), so the line is $P=7-V$ in the given numerical units.",
+          "math": [
+            "PV=7V-V^2",
+            "\\frac{d(PV)}{dV}=7-2V=0"
+          ],
+          "result": "Maximum temperature occurs at $V=3.5$ L."
+        },
+        {
+          "type": "derive",
+          "intro": "Q074 uses the checked graph relation $p/P_0=9-v$ with $v=V/V_0$.",
+          "steps": [
+            {
+              "title": "Product",
+              "text": "Then",
+              "math": "\\frac{PV}{P_0V_0}=v(9-v)"
+            },
+            {
+              "title": "Maximum product",
+              "text": "The stationary point is $v=9/2$ and",
+              "math": "(PV)_{max}/(P_0V_0)=81/4"
+            },
+            {
+              "title": "Compare with state A",
+              "text": "The checked graph gives $(PV)_A/(P_0V_0)=14$.",
+              "math": "\\frac{T_{max}}{T_0}=\\frac{81/4}{14}=\\frac{81}{56}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "For any such question, also verify that the stationary volume lies **inside the actual plotted segment**. If it does not, the maximum is at an endpoint. Q074 relies on the checked source description that $9V_0/2$ is inside the shown path."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "For fixed n, $T\\propto PV$.",
+            "A descending straight P–V line gives a quadratic PV product.",
+            "Differentiate the product, not P or V separately.",
+            "Check that the stationary point lies on the actual path segment.",
+            "If not, compare endpoint temperatures."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "For a fixed amount of ideal gas moving along a P–V path, which single combination should be maximized to locate the highest temperature?",
+          "options": [
+            "$P$",
+            "$V$",
+            "$PV$",
+            "$P/V$"
+          ],
+          "answer": 2,
+          "why": "For fixed n, the ideal-gas law gives $T=PV/(nR)$, so the hottest state has the largest product PV."
+        },
+        {
+          "type": "takeaway",
+          "text": "On a P–V graph, **temperature follows the area of the rectangle $PV$, not either coordinate by itself**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is the stationary point a maximum?",
+          "a": "The coefficient of $V^2$ in $aV-bV^2$ is negative, so the quadratic opens downward."
+        },
+        {
+          "q": "What if the line slopes upward?",
+          "a": "Then write the actual P(V) relation and maximize PV directly; the extremum structure may be different."
+        }
+      ],
+      "simpler": "For a fixed amount of ideal gas, temperature is proportional to $PV$. So on a P–V path, do not maximize P or V separately—maximize their product. If the straight path is $P=a-bV$, then $PV=aV-bV^2$, a downward-opening quadratic. Its maximum occurs at $V=a/(2b)$ if that point lies within the actual path. Q006 has $P=7-V$, so the maximum occurs at 3.5 L. In Q074 the checked graph gives $p/P_0=9-v$, so the product peaks at $v=9/2$ and yields $T_{max}/T_0=81/56$. Always check the segment endpoints too."
+    },
+    {
+      "id": "microscopic-pressure-and-mean-free-path-scaling",
+      "title": "Pressure depends on momentum transfer; mean free path depends mainly on collision geometry and number density",
+      "doubt": "If molecular mass or speed changes, why can pressure change while mean free path stays the same?",
+      "questions": [
+        "QTDY_Q007",
+        "QTDY_Q075"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That feels surprising because both quantities come from molecular motion. The key distinction is **kinetic pressure depends on number density, molecular mass and mean-square speed, while dilute-gas mean free path depends on number density and molecular collision diameter—not directly on molecular mass or speed**."
+        },
+        {
+          "type": "derive",
+          "intro": "For a dilute ideal gas in kinetic theory,",
+          "steps": [
+            {
+              "title": "Pressure",
+              "text": "With number density N,",
+              "math": "P=\\frac13Nm v_{rms}^2"
+            },
+            {
+              "title": "Mean free path",
+              "text": "For hard-sphere diameter d,",
+              "math": "\\lambda=\\frac{1}{\\sqrt2\\pi d^2N}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "apply",
+          "text": "Q007 fixes N and d, doubles molecular mass and halves rms speed.",
+          "math": [
+            "\\frac{P'}P=2\\left(\\frac12\\right)^2=\\frac12",
+            "\\frac{\\lambda'}{\\lambda}=1"
+          ],
+          "result": "Pressure halves; mean free path is unchanged."
+        },
+        {
+          "type": "apply",
+          "text": "Q075 adds more of the same gas to a rigid vessel at fixed T until density doubles. For the same species, number density doubles too.",
+          "math": [
+            "P\\propto N\\Rightarrow P'=2P",
+            "\\lambda\\propto1/N\\Rightarrow\\lambda'=\\lambda/2"
+          ],
+          "result": "Pressure doubles and mean free path halves."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Change",
+            "Pressure effect",
+            "Mean-free-path effect"
+          ],
+          "rows": [
+            [
+              "Increase N",
+              "Increases P",
+              "Decreases λ"
+            ],
+            [
+              "Increase molecular mass at fixed N and speed",
+              "Increases P",
+              "No direct change"
+            ],
+            [
+              "Change rms speed at fixed N and d",
+              "Changes P through $v^2$",
+              "No direct change in hard-sphere formula"
+            ],
+            [
+              "Increase collision diameter d",
+              "No direct kinetic-pressure factor",
+              "Decreases λ"
+            ]
+          ],
+          "summary": "Different microscopic formulas answer different physical questions."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Pressure contains the squared speed.",
+            "Mean free path scales as $1/(d^2N)$.",
+            "At fixed N and d, changing mass or rms speed does not change λ in the dilute hard-sphere model.",
+            "For the same gas at fixed T, doubling density doubles N and pressure.",
+            "Doubling N halves λ."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "In the hard-sphere model, what quantity most directly controls the average distance a molecule travels between collisions when molecular size is fixed?",
+          "options": [
+            "Molecular mass",
+            "Rms speed",
+            "Number density",
+            "Pressure alone"
+          ],
+          "answer": 2,
+          "why": "With collision diameter fixed, $\\lambda=1/(\\sqrt2\\pi d^2N)$, so number density directly controls the mean free path."
+        },
+        {
+          "type": "takeaway",
+          "text": "Use the microscopic formula that matches the quantity: **momentum transfer for pressure, collision spacing for mean free path**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "At fixed temperature, why does pressure scale with number density?",
+          "a": "For an ideal gas $P=Nk_BT$, so each extra molecule per unit volume contributes proportionally to pressure."
+        },
+        {
+          "q": "Does mean free path really never depend on speed?",
+          "a": "In the simple dilute hard-sphere model used here, the average distance between collisions depends on geometry and number density; collision frequency does depend on speed."
+        }
+      ],
+      "simpler": "Kinetic-theory pressure and mean free path depend on different microscopic factors. Pressure is $P=Nm v_{rms}^2/3$, while the dilute hard-sphere mean free path is $\\lambda=1/(\\sqrt2\\pi d^2N)$. In Q007, number density and molecular diameter stay fixed, mass doubles and rms speed halves. The pressure factor is $2(1/2)^2=1/2$, so pressure halves, while mean free path stays unchanged. In Q075, adding the same gas at fixed temperature doubles number density; ideal-gas pressure therefore doubles and mean free path halves. Always note that pressure contains speed squared, whereas λ depends primarily on collision spacing."
+    },
+    {
+      "id": "bulk-modulus-from-equation-of-state",
+      "title": "For any stated isothermal equation of state, bulk modulus comes from differentiation—not memorization",
+      "doubt": "I know the ideal-gas result $B=P$, so why do these questions give $3P$ or a more complicated van der Waals expression?",
+      "questions": [
+        "QTDY_Q009",
+        "QTDY_Q077"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "The ideal-gas shortcut is correct only for the ideal-gas isotherm $PV=$ constant. The general rule is **isothermal bulk modulus is $B=-V(\\partial P/\\partial V)_T$, so a different equation of state produces a different modulus**."
+        },
+        {
+          "type": "derive",
+          "intro": "Start from the definition.",
+          "steps": [
+            {
+              "title": "Bulk modulus",
+              "text": "At fixed temperature,",
+              "math": "B_T=-V\\left(\\frac{\\partial P}{\\partial V}\\right)_T"
+            },
+            {
+              "title": "Sign",
+              "text": "Ordinary stable matter has pressure decreasing with volume, so the derivative is negative and B is positive.",
+              "math": "\\left(\\frac{\\partial P}{\\partial V}\\right)_T<0"
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Q009 gives $PV^3=A$ at fixed temperature.",
+          "steps": [
+            {
+              "title": "Rewrite",
+              "text": "Use",
+              "math": "P=AV^{-3}"
+            },
+            {
+              "title": "Differentiate",
+              "text": "Then",
+              "math": "\\frac{dP}{dV}=-3AV^{-4}=-\\frac{3P}{V}"
+            },
+            {
+              "title": "Modulus",
+              "text": "Therefore",
+              "math": "B=-V\\frac{dP}{dV}=3P",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Q077 gives one mole of a van der Waals-type gas,",
+          "steps": [
+            {
+              "title": "Equation",
+              "text": "Use",
+              "math": "P=\\frac{RT}{V-b}-\\frac{a}{V^2}"
+            },
+            {
+              "title": "Differentiate at fixed T",
+              "text": "Carefully keep both signs.",
+              "math": "\\frac{\\partial P}{\\partial V}=-\\frac{RT}{(V-b)^2}+\\frac{2a}{V^3}"
+            },
+            {
+              "title": "Multiply by −V",
+              "text": "Hence",
+              "math": "B=\\frac{RTV}{(V-b)^2}-\\frac{2a}{V^2}",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Equation of state",
+            "Isothermal bulk modulus"
+          ],
+          "rows": [
+            [
+              "Ideal gas, $P\\propto V^{-1}$",
+              "$B=P$"
+            ],
+            [
+              "Q009, $P\\propto V^{-3}$",
+              "$B=3P$"
+            ],
+            [
+              "Van der Waals form",
+              "Differentiate both finite-size and attraction terms"
+            ]
+          ],
+          "summary": "The exponent and interaction terms determine how strongly pressure responds to compression."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Always begin with $B=-V(\\partial P/\\partial V)_T$.",
+            "$B=P$ is not universal.",
+            "For $P\\propto V^{-m}$, $B=mP$.",
+            "In the van der Waals derivative, the attraction term contributes with the opposite sign after multiplying by −V.",
+            "Differentiate at constant temperature."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "A hypothetical gas obeys $P=C/V^4$ on an isotherm. What is its isothermal bulk modulus?",
+          "options": [
+            "$P/4$",
+            "$P$",
+            "$4P$",
+            "$-4P$"
+          ],
+          "answer": 2,
+          "why": "$dP/dV=-4P/V$, so $B=-V(dP/dV)=4P$."
+        },
+        {
+          "type": "takeaway",
+          "text": "Bulk modulus is a response derivative: **differentiate the actual equation of state before using any shortcut**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is the minus sign included in the bulk modulus definition?",
+          "a": "Compression decreases volume but usually increases pressure, so the minus sign makes the modulus positive for stable matter."
+        },
+        {
+          "q": "Why does the attractive van der Waals term reduce the modulus here?",
+          "a": "Its derivative contributes positively to dP/dV, which becomes a negative contribution after multiplying by −V."
+        }
+      ],
+      "simpler": "Isothermal bulk modulus is defined by $B=-V(\\partial P/\\partial V)_T$. The familiar ideal-gas result $B=P$ comes specifically from $P\\propto V^{-1}$ and should not be used blindly. In Q009, $PV^3=A$ means $P=AV^{-3}$, so $dP/dV=-3P/V$ and $B=3P$. In Q077, differentiate $P=RT/(V-b)-a/V^2$ at constant temperature to get $dP/dV=-RT/(V-b)^2+2a/V^3$. Multiplying by $-V$ gives $B=RTV/(V-b)^2-2a/V^2$. The safe method is always: write P as a function of V, differentiate at fixed temperature, and only then apply the bulk-modulus definition. This also keeps the sign of every interaction term correct."
+    }
+  ]
+}
