@@ -1,0 +1,311 @@
+{
+  "chapter": "chem11-periodic",
+  "topic": "t04-nomenclature-of-elements-with-atomic-num",
+  "lessons": [
+    {
+      "id": "encode-atomic-number-to-temporary-name",
+      "title": "How to turn an atomic number into a temporary IUPAC name and symbol",
+      "doubt": "I can memorise a few examples like 123, but I don't want to learn a separate name for every possible atomic number. Is there a systematic method?",
+      "questions": [
+        "QPER_Q013",
+        "QPER_Q083"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "That instinct is exactly right: this is not a list to memorise. The useful idea is **each digit has its own fixed root, so the name and three-letter symbol are built by reading the atomic-number digits in order**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Digit",
+            "Root",
+            "Symbol letter"
+          ],
+          "rows": [
+            [
+              "0",
+              "nil",
+              "n"
+            ],
+            [
+              "1",
+              "un",
+              "u"
+            ],
+            [
+              "2",
+              "bi",
+              "b"
+            ],
+            [
+              "3",
+              "tri",
+              "t"
+            ],
+            [
+              "4",
+              "quad",
+              "q"
+            ],
+            [
+              "5",
+              "pent",
+              "p"
+            ],
+            [
+              "6",
+              "hex",
+              "h"
+            ],
+            [
+              "7",
+              "sept",
+              "s"
+            ],
+            [
+              "8",
+              "oct",
+              "o"
+            ],
+            [
+              "9",
+              "enn",
+              "e"
+            ]
+          ],
+          "summary": "One digit gives one root and one symbol letter."
+        },
+        {
+          "type": "derive",
+          "intro": "Encode Z = 123 one digit at a time.",
+          "steps": [
+            {
+              "title": "Read the digits",
+              "text": "Treat 123 as 1, 2, 3—not as a single number word.",
+              "math": "1\\to un,\\ 2\\to bi,\\ 3\\to tri"
+            },
+            {
+              "title": "Join the roots",
+              "text": "Combine them in the same order.",
+              "math": "un+bi+tri"
+            },
+            {
+              "title": "Add the suffix",
+              "text": "Before -ium, the final i of tri is dropped, giving unbitrium.",
+              "math": "unbitrium"
+            },
+            {
+              "title": "Build the symbol",
+              "text": "Take the first letter of each root; capitalise only the first.",
+              "math": "Ubt",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Now encode Z = 125.",
+          "steps": [
+            {
+              "title": "Roots",
+              "text": "The digits 1, 2, 5 give un, bi, pent.",
+              "math": "un+bi+pent"
+            },
+            {
+              "title": "Name",
+              "text": "Appending -ium gives unbipentium.",
+              "math": "unbipentium"
+            },
+            {
+              "title": "Symbol",
+              "text": "The initials give Ubp.",
+              "math": "Ubp",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Read the atomic number digit by digit.",
+            "Use exactly one root per digit.",
+            "Temporary symbol = first letter of each digit root, in order.",
+            "123 → unbitrium, Ubt.",
+            "125 → unbipentium, Ubp.",
+            "If the final root is bi or tri, avoid writing biium/triium; the final i is dropped before -ium."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "Using the temporary digit-root system, what would be the correct symbol for an element with atomic number 154?",
+          "options": [
+            "Upq",
+            "Uqp",
+            "Utq",
+            "Uph"
+          ],
+          "answer": 0,
+          "why": "1→un (u), 5→pent (p), 4→quad (q), so the symbol is Upq."
+        },
+        {
+          "type": "takeaway",
+          "text": "Encoding shortcut: **digits → roots → join → add -ium; symbol = root initials in the same order**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why is 123 not written unbitriium?",
+          "a": "When the final root is tri, its final i is dropped before adding -ium, giving trium rather than triium."
+        },
+        {
+          "q": "Why must I keep the digit order?",
+          "a": "Because each root and symbol letter directly encodes the corresponding digit position; reversing roots changes the atomic number."
+        }
+      ],
+      "simpler": "The temporary IUPAC naming system is a digit code. Each digit has a fixed root: 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct and 9 enn. Read the atomic number one digit at a time, join the roots in the same order and add -ium. The symbol uses the first letter of each root. Thus 123 gives un + bi + tri → unbitrium and Ubt; 125 gives unbipentium and Ubp. The final i of bi or tri is dropped before -ium."
+    },
+    {
+      "id": "decode-temporary-symbol-to-number-and-name",
+      "title": "How to decode Ubh or Uqs without guessing",
+      "doubt": "The three-letter symbols all look similar. How do I reliably turn something like Ubh or Uqs back into the correct atomic number and name?",
+      "questions": [
+        "QPER_Q014",
+        "QPER_Q084"
+      ],
+      "blocks": [
+        {
+          "type": "hook",
+          "text": "It makes sense that the symbols blur together because they are deliberately mechanical. The clean separator is **every letter is just the first letter of one digit-root, so decode left to right and never reorder the letters**."
+        },
+        {
+          "type": "compare",
+          "columns": [
+            "Letter",
+            "Digit root",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "u",
+              "un",
+              "1"
+            ],
+            [
+              "b",
+              "bi",
+              "2"
+            ],
+            [
+              "q",
+              "quad",
+              "4"
+            ],
+            [
+              "p",
+              "pent",
+              "5"
+            ],
+            [
+              "h",
+              "hex",
+              "6"
+            ],
+            [
+              "s",
+              "sept",
+              "7"
+            ]
+          ],
+          "summary": "The two high-yield traps are h = hex = 6 and s = sept = 7."
+        },
+        {
+          "type": "derive",
+          "intro": "Decode Ubh.",
+          "steps": [
+            {
+              "title": "Letters to digits",
+              "text": "u, b, h correspond to un, bi, hex.",
+              "math": "u\\to1,\\ b\\to2,\\ h\\to6"
+            },
+            {
+              "title": "Atomic number",
+              "text": "Keep the order exactly as written.",
+              "math": "126"
+            },
+            {
+              "title": "Full name",
+              "text": "Join un + bi + hex + ium.",
+              "math": "unbihexium",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "derive",
+          "intro": "Decode Uqs.",
+          "steps": [
+            {
+              "title": "Letters to digits",
+              "text": "u, q, s correspond to un, quad, sept.",
+              "math": "u\\to1,\\ q\\to4,\\ s\\to7"
+            },
+            {
+              "title": "Atomic number",
+              "text": "Reading left to right gives 147.",
+              "math": "147"
+            },
+            {
+              "title": "Full name",
+              "text": "Join un + quad + sept + ium.",
+              "math": "unquadseptium",
+              "boxed": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "This is why `Ubh` is **126, unbihexium**, not 162 or 136. Likewise `Uqs` is **147, unquadseptium**; `s` means **sept (7)**, while six is encoded by `h` from **hex**."
+        },
+        {
+          "type": "remember",
+          "points": [
+            "Decode one symbol letter at a time.",
+            "Keep the symbol order unchanged.",
+            "Ubh → 1-2-6 → unbihexium.",
+            "Uqs → 1-4-7 → unquadseptium.",
+            "h = hex = 6.",
+            "s = sept = 7."
+          ]
+        },
+        {
+          "type": "check",
+          "q": "If the digit roots un, oct and enn are represented only by their initials, which three-letter symbol should be written?",
+          "options": [
+            "Uoe",
+            "Ueo",
+            "Oue",
+            "Uon"
+          ],
+          "answer": 0,
+          "why": "un gives u, oct gives o and enn gives e; keeping the order gives Uoe."
+        },
+        {
+          "type": "takeaway",
+          "text": "Decoding shortcut: **symbol letters → roots → digits, left to right**."
+        }
+      ],
+      "also_ask": [
+        {
+          "q": "Why does Ubh not mean 162?",
+          "a": "Because the letters are ordered u-b-h, which map to 1-2-6. The number 162 would require u-h-b."
+        },
+        {
+          "q": "What does the e in a temporary symbol mean?",
+          "a": "It comes from enn, the root for digit 9."
+        }
+      ],
+      "simpler": "A temporary three-letter symbol is simply the digit code written as root initials. Decode it from left to right. For example, Ubh gives u = un = 1, b = bi = 2 and h = hex = 6, so the atomic number is 126 and the full name is unbihexium. Uqs gives u = 1, q = quad = 4 and s = sept = 7, so it represents 147, unquadseptium. The common trap is confusing h and s: h means hex, 6; s means sept, 7. Never reorder the letters."
+    }
+  ]
+}
