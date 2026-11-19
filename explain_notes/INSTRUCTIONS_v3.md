@@ -63,6 +63,8 @@ Block types: `hook`, `visual`, `compare`, `derive`, `apply`, `explore`, `graph`,
 plus `text` (a plain paragraph) and `visual_request` (`{"type":"visual_request","describe":"what to draw and why"}`).
 Use the blocks that teach this idea; a recall lesson may be just `hook`, `compare`/`remember`, `check`, `takeaway`.
 - Text fields: Markdown with `**bold**` and `$latex$`. `math` fields: LaTeX without `$`.
+  Inside math, words must be in `\text{...}` (`x_{\text{max}}`, `\text{zygote}\rightarrow\text{embryo}`); write arrows as `\rightarrow`, never `->`;
+  a sentence with no formula is a `text` field, not `math`. In JSON, every LaTeX backslash is doubled (`\\nu`, not `\nu`).
 - `expr`: plain math in `x` with `+ - * / ^ sqrt sin cos tan log exp pi` only.
 - Pictures: only template names and params from `explain_notes/templates.md`, at most 1 `visual` + 1 `explore` per lesson,
   and only when the picture teaches something words can't. Otherwise skip it or write a `visual_request`.
