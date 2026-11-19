@@ -1,4 +1,5 @@
 /* Lesson pages ("Understand it"): teacher-style lessons written by ChatGPT, one per idea, drawn from JSON.
+   Host: tells the app qx-solution:ready | :missing | :done, like the solution pages.
    URL:  lessons/?q=<question uuid or short id>   the lessons that explain this question (first one open)
          lessons/?t=<chapter>/<topic>[&l=<lesson id>]   one topic
          lessons/                                   all chapters
@@ -10,6 +11,20 @@
     if (qp.get('embed') === '1') document.body.classList.add('embed');
     const app = document.getElementById('app');
     const ok = (s) => typeof s === 'string' && /^[A-Za-z0-9_\-/]{2,120}$/.test(s);
+
+    // ---- the app around the page (WebView channel QXNotesHost, or the parent window on web) ----
+    function tellHost(msg) {
+        try { if (window.parent && window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) { /* ignore */ }
+        try { if (window.QXNotesHost && window.QXNotesHost.postMessage) window.QXNotesHost.postMessage(JSON.stringify(msg)); } catch (e) { /* ignore */ }
+    }
+    let told = false;
+    function watchEnd() {   // 'done' once the student has scrolled to the end of a lesson
+        const check = () => {
+            if (told) return;
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) { told = true; tellHost({ type: 'qx-solution:done' }); }
+        };
+        window.addEventListener('scroll', check, { passive: true }); setTimeout(check, 400);
+    }
 
     // ---- text + formulas ----
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -138,12 +153,15 @@
             const q = qp.get('q'), t = qp.get('t'), l = qp.get('l') || location.hash.slice(1);
             if (q && ok(q)) {
                 const m = (await get(`data/q/${bucket(q)}.json`).catch(() => ({})))[q];
-                if (!m) { app.innerHTML = '<p class="msg">There is no lesson for this question yet.</p>'; return; }
+                if (!m) { app.innerHTML = '<p class="msg">There is no lesson for this question yet.</p>'; tellHost({ type: 'qx-solution:missing', id: q }); return; }
                 await showTopic(m[0], m[1], m[1][0]);
             } else if (t && ok(t) && t.includes('/')) await showTopic(t, [], l);
             else await showIndex();
+            tellHost({ type: 'qx-solution:ready', id: qp.get('q') || qp.get('t') || '' });
+            watchEnd();
         } catch (e) {
             app.innerHTML = '<p class="msg">Could not load the lesson. Check your connection and try again.</p>';
+            tellHost({ type: 'qx-solution:ready', id: '' });
         }
     }
     // KaTeX loads with `defer` before this file, so it is ready here
