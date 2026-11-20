@@ -16,6 +16,11 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 .flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
 .step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
 </style>
 </head>
 <body><main>
@@ -34,7 +39,9 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <li><a href="#dynamics">Core route: torque, work and power</a></li>
 <li><a href="#jee-pulley">JEE method: falling mass + rotating drum</a></li>
 <li><a href="#jee-rolling">JEE method: rotation + translation at contact</a></li>
-<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+<li><a href="#exemplar">Practice (Exemplar style)</a></li>
+<li><a href="#jee-two-tensions">JEE method: two tensions</a></li>
+<li><a href="#checks">Quick check / exit</a></li>
 </ul>
 </section>
 
@@ -42,20 +49,33 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <p>A fan can have ω=0 at one instant and still have nonzero α. Likewise, a slowing fan does not automatically have constant α.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 610" role="img" aria-label="Angular velocity versus time graph showing uniform braking through rest and signed areas">
-<text x="20" y="30">ω–t graph: ω₀ = +8 rad/s, α = −2 rad/s²</text>
-<line class="stroke" x1="70" y1="280" x2="475" y2="280"/><line class="stroke" x1="70" y1="65" x2="70" y2="520"/>
-<text x="455" y="312">t (s)</text><text x="25" y="80">ω</text>
-<path class="accent" d="M70 80 L350 280 L455 355"/>
-<path d="M70 280 L70 80 L350 280 Z" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="2"/>
-<path d="M350 280 L455 355 L455 280 Z" fill="var(--dangerSoft)" stroke="var(--danger)" stroke-width="2"/>
-<line class="dash" x1="350" y1="80" x2="350" y2="465"/><line class="dash" x1="455" y1="280" x2="455" y2="465"/>
-<text x="338" y="305">4</text><text x="443" y="305">6</text>
-<text x="82" y="105">+8</text><text x="405" y="380">−4</text>
-<text x="175" y="205">positive area = +16 rad</text>
-<text x="337" y="420">negative area</text>
-<text x="337" y="444">= −4 rad</text>
-<text x="260" y="565" text-anchor="middle">net Δθ = +12 rad; total angle travelled = 20 rad</text>
+<svg viewBox="0 0 520 530" role="img" aria-label="omega(t)=8-2t, with zero at 4 seconds and endpoint (6,-4)" data-figure="p7-omega">
+<defs>
+<marker id="p7-omega-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p7-omega-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p7-omega-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p7-omega-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<line class="stroke" x1="70" y1="280" x2="490" y2="280"/>
+<line class="stroke" x1="70" y1="50" x2="70" y2="425"/>
+<text x="20" y="30" text-anchor="start">ω = 8−2t (rad/s)</text>
+<path class="fill" d="M70 280 L70 80 L326.666667 280 Z" id="p7-omega-positive-area" />
+<path class="warnfill" d="M326.666667 280 L455 380 L455 280 Z" id="p7-omega-negative-area" />
+<path class="accent" d="M70 80 L455 380" id="p7-omega-line" />
+<circle class="thin" cx="70" cy="80" r="3" id="p7-omega-point-0" style="fill:var(--text)"/>
+<text x="55" y="86" text-anchor="end">8</text>
+<circle class="thin" cx="326.666667" cy="280" r="3" id="p7-omega-point-4" style="fill:var(--text)"/>
+<line class="dash" x1="326.666667" y1="280" x2="326.666667" y2="280"/>
+<text x="326.666667" y="310" text-anchor="middle">4</text>
+<text x="55" y="286" text-anchor="end">0</text>
+<circle class="thin" cx="455" cy="380" r="3" id="p7-omega-point-6" style="fill:var(--text)"/>
+<line class="dash" x1="455" y1="380" x2="455" y2="280"/>
+<text x="455" y="310" text-anchor="middle">6</text>
+<text x="55" y="386" text-anchor="end">-4</text>
+<text x="480" y="345" text-anchor="end">t (s)</text>
+<text x="160" y="240" text-anchor="start">+16 rad</text>
+<text x="385" y="420" text-anchor="start">−4 rad</text>
+<text x="260" y="480" text-anchor="middle">net +12 rad; distance 20 rad</text>
 </svg>
 <figcaption>The graph is drawn from ω(t)=8−2t. Area above the axis is positive angular displacement; area below is negative. Total angle travelled adds magnitudes instead.</figcaption>
 </figure></div>
@@ -121,15 +141,26 @@ total angle travelled = 16+4 = <b>20 rad</b>
 <div class="eq"><b>P = τ<sub>z</sub>ω</b></div>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 430" role="img" aria-label="Torque versus angle graph rising linearly from one to five newton metres over six radians">
-<text x="20" y="30">τ–θ graph: area gives rotational work</text>
-<line class="stroke" x1="80" y1="340" x2="470" y2="340"/><line class="stroke" x1="80" y1="340" x2="80" y2="70"/>
-<text x="446" y="370">θ (rad)</text><text x="25" y="82">τ</text>
-<path class="accent" d="M80 285 L410 105"/>
-<path d="M80 340 L80 285 L410 105 L410 340 Z" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="2"/>
+<svg viewBox="0 0 520 430" role="img" aria-label="Net torque tau(theta)=1+2theta/3, from (0,1) to (6,5); work 18 J" data-figure="p7-work">
+<defs>
+<marker id="p7-work-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p7-work-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p7-work-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p7-work-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="30" text-anchor="start">net torque τ (N m)</text>
+<line class="stroke" x1="80" y1="340" x2="480" y2="340"/>
+<line class="stroke" x1="80" y1="340" x2="80" y2="70"/>
+<path class="fill" d="M80 340 L80 293 L410 105 L410 340 Z" id="p7-work-area" />
+<path class="accent" d="M80 293 L410 105" id="p7-work-line" />
+<circle class="thin" cx="80" cy="293" r="3" id="p7-work-point-0" style="fill:var(--text)"/>
+<text x="65" y="299" text-anchor="end">1</text>
+<circle class="thin" cx="410" cy="105" r="3" id="p7-work-point-6" style="fill:var(--text)"/>
+<text x="65" y="111" text-anchor="end">5</text>
 <line class="dash" x1="410" y1="105" x2="410" y2="340"/>
-<text x="397" y="370">6</text><text x="52" y="290">1</text><text x="52" y="111">5</text>
-<text x="260" y="245" text-anchor="middle">work = trapezium area = 18 J</text>
+<text x="410" y="370" text-anchor="middle">6</text>
+<text x="475" y="403" text-anchor="end">θ (rad)</text>
+<text x="260" y="265" text-anchor="middle">work = 18 J</text>
 </svg>
 <figcaption>The curve is the real linear torque law joining (θ,τ)=(0,1) and (6,5). Its area is 18 J.</figcaption>
 </figure></div>
@@ -156,20 +187,34 @@ P = τω = 5(√12) = <b>10√3 ≈ 17.3 W</b>
 <p>A 2 kg block falls from rest on a light inextensible cord wound around a uniform 6 kg disc of radius 0.25 m. The axle is fixed and frictionless; take g=10 m/s² and no slip.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 650" role="img" aria-label="Uniform disc on fixed axle with cord and falling block, plus separate free-body diagram of the block">
-<text x="20" y="30">drum + block geometry</text>
-<circle class="fill" cx="220" cy="190" r="105"/>
-<circle cx="220" cy="190" r="8" fill="var(--text)"/><text x="235" y="196">fixed axle</text>
-<line class="accent" x1="325" y1="190" x2="325" y2="440"/>
-<rect class="goodfill" x="290" y="440" width="70" height="70" rx="8"/>
-<text x="307" y="482">2 kg</text>
-<path class="danger" d="M325 520 V585 m-11 -14 11 14 11 -14"/><text x="340" y="568">+a down</text>
-<path class="good" d="M325 430 V360 m-11 14 11 -14 11 14"/><text x="340" y="390">T on rim</text>
-<line class="thin" x1="220" y1="190" x2="325" y2="190"/><text x="252" y="174">R = 0.25 m</text>
-<path class="danger" d="M155 115 A90 90 0 0 1 125 205"/><text x="68" y="104">positive α</text>
-
-<line class="thin" x1="20" y1="610" x2="500" y2="610"/>
-<text x="20" y="635">no slip: a = Rα</text>
+<svg viewBox="0 0 520 700" role="img" aria-label="Separate disc and block FBDs: downward rim tension, disc weight and axle reaction; upward block tension and downward weight" data-figure="p7-drum">
+<defs>
+<marker id="p7-drum-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p7-drum-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p7-drum-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p7-drum-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="30" text-anchor="start">Disc FBD: fixed axle</text>
+<circle class="fill" cx="205" cy="185" r="105" id="p7-drum-disc"/>
+<line class="thin" x1="205" y1="185" x2="310" y2="185" id="p7-drum-radius"/>
+<text x="225" y="165" text-anchor="start">R = 0.25 m</text>
+<line class="good" x1="310" y1="185" x2="310" y2="203" id="p7-drum-rim-T" marker-end="url(#p7-drum-g)"/>
+<text x="330" y="220" text-anchor="start">T = 12 N ↓</text>
+<line class="danger" x1="205" y1="185" x2="205" y2="275" id="p7-drum-disc-weight" marker-end="url(#p7-drum-d)"/>
+<text x="45" y="285" text-anchor="start">60 N ↓</text>
+<line class="accent" x1="205" y1="185" x2="205" y2="77" id="p7-drum-axle-reaction" marker-end="url(#p7-drum-a)"/>
+<text x="330" y="80" text-anchor="start">72 N ↑</text>
+<path class="danger" d="M82.648449 127.946535 A135 135 0 0 1 262.053465 62.648449" id="p7-drum-alpha" data-center="205 185" data-radius="135" data-start="155" data-end="65" data-sense="cw" marker-end="url(#p7-drum-d)"/>
+<text x="50" y="355" text-anchor="start">α = 16 rad/s² clockwise</text>
+<line class="thin" x1="20" y1="385" x2="500" y2="385"/>
+<text x="20" y="420" text-anchor="start">Block FBD: 2 kg</text>
+<rect class="goodfill" x="225" y="495" width="70" height="70" rx="8"/>
+<line class="good" x1="260" y1="530" x2="260" y2="512" id="p7-drum-block-T" marker-end="url(#p7-drum-g)"/>
+<line class="danger" x1="260" y1="530" x2="260" y2="560" id="p7-drum-block-weight" marker-end="url(#p7-drum-d)"/>
+<text x="305" y="510" text-anchor="start">T = 12 N ↑</text>
+<text x="305" y="565" text-anchor="start">mg = 20 N ↓</text>
+<text x="260" y="635" text-anchor="middle">a = 4 m/s² down; a = Rα</text>
+<text x="260" y="670" text-anchor="middle">+z out; ωz and αz negative</text>
 </svg>
 <figcaption>The cord tension, not mg, supplies the torque on the disc. The same no-slip constraint links the block's linear acceleration and the disc's angular acceleration.</figcaption>
 </figure></div>
@@ -201,19 +246,22 @@ K<sub>disc</sub>=½(I/R²)(6.4)=½(3)(6.4)=<b>9.6 J</b>
 <p>Rolling problems are not fixed-axis motion of the whole body, but they reuse the same torque law about the CM plus a kinematic contact condition.</p>
 <p class="decision"><b>Decision:</b> is the contact slipping, or is rolling without slipping guaranteed?</p>
 <div class="eq">
-rolling without slipping: <b>v<sub>CM</sub>=Rω</b>, &nbsp; <b>a<sub>CM</sub>=Rα</b><br>
+On a stationary straight horizontal surface, choose +x right, +z out:<br>no slip: v<sub>CM,x</sub> = −Rω<sub>z</sub>, &nbsp; a<sub>CM,x</sub> = −Rα<sub>z</sub><br>
 while slipping: do <b>not</b> impose these equalities yet
 </div>
-<p>This distinction is exactly what the Exemplar rolling problems below test.</p>
+<p>These are signed tangential components. The total CM acceleration on a curved track need not have magnitude R|α|. For any rigid-body point, <b class="vec">a</b><sub>P</sub> = <b class="vec">a</b><sub>CM</sub> + <b class="vec">α</b>×<b class="vec">r</b> + <b class="vec">ω</b>×(<b class="vec">ω</b>×<b class="vec">r</b>), with <b class="vec">r</b> measured from CM. The contact material point can accelerate even when its instantaneous velocity is zero.</p>
 </div>
 </details>
 
-<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<details class="jee-method" id="jee-two-tensions"><summary>JEE method: massive pulley needs two tensions</summary><div class="jee-body"><p>Masses 3 kg and 1 kg hang from a light inextensible cord over a fixed pulley with I = 0.08 kg m² and radius 0.20 m. The cord does not slip; the bearing is frictionless. Use g = 10 m/s² and take the 3 kg mass downward as positive.</p><div class="eq">30−T₁ = 3a; T₂−10 = a<br>(T₁−T₂)R = I(a/R)<br>a = (3−1)10/[3+1+I/R²] = <b>10/3 m/s²</b><br>T₁ = <b>20 N</b>; T₂ = <b>40/3 N</b>; α = <b>50/3 rad/s²</b></div><p>The tensions differ because their net moment accelerates the pulley. Equal tensions would incorrectly predict zero angular acceleration.</p></div></details>
+
+<h2 id="exemplar">3. Practice (Exemplar style)</h2>
 <p class="note">These are the chapter's remaining rotational-dynamics applications. They extend the fixed-axis torque ideas to impulsive spin, frictional spin-up/spin-down and rolling contact.</p>
 
-<section class="exemplar">
-<h3>Exemplar 7.18</h3>
-<p><b>Restated:</b> A uniform solid sphere rests on a rough floor and receives a horizontal impulse at height h. Match h=R/2, R, 3R/2 and 7R/5 with: immediate pure rolling without energy loss, clockwise spin with frictional loss, anticlockwise spin with frictional loss, or pure translation followed by frictional loss.</p>
+<section class="exemplar" id="practice-7-18" data-previous-label="7.18">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> A uniform solid sphere of mass m and radius R is initially at rest on a stationary horizontal rough floor. A rightward applied impulse J acts at height h above the floor; neglect the tangential floor impulse during this very short strike. View from the side with rightward +x and clockwise spin positive. Match h=R/2, R, 3R/2 and 7R/5 with: immediate pure rolling with no subsequent sliding-friction loss, clockwise spin with frictional loss, anticlockwise spin with frictional loss, or pure translation followed by frictional loss.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> the impulse gives CM speed J/m and angular impulse J(h−R) about the CM. Immediate rolling requires the resulting v and ω to satisfy v=R|ω| with the correct sense.</p>
 <p>For a solid sphere I=2mR²/5. Immediate rolling requires</p>
 <div class="eq">
@@ -222,13 +270,15 @@ h−R = I/(mR) = 2R/5<br>
 <b>h=7R/5</b>
 </div>
 <p>At h=R the impulse passes through the CM, so initially there is translation but no spin. For h below the CM the spin sense is opposite to the h above CM case; unless h=7R/5, sliding friction acts and dissipates energy.</p>
-<p class="answer">Answer: R/2 → anticlockwise spin with loss; R → pure translation with loss; 3R/2 → clockwise spin with loss; 7R/5 → pure rolling with no loss.</p>
+<p class="answer">Answer: R/2 → anticlockwise spin with loss; R → pure translation with loss; 3R/2 → clockwise spin with loss; 7R/5 → immediate pure rolling with no subsequent sliding-friction loss. The impact itself need not conserve kinetic energy. These spin senses describe the instant after the strike; see <a href="08-angular-momentum-conservation.html#practice-7-18">the angular-impulse revisit</a>.</p>
 <p class="key">Key idea: an off-centre impulse controls both translation and rotation.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.25</h3>
-<p><b>Restated:</b> A disc of radius R spins with angular speed ω₀ about its central symmetry axis perpendicular to its plane and is gently placed on a rough horizontal table. The coefficient of kinetic friction is μ<sub>k</sub>. Describe what happens to the CM and contact-point speeds, identify the force responsible, state the rolling condition, and find the time to reach rolling.</p>
+<section class="exemplar" id="practice-7-25" data-previous-label="7.25">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> A uniform disc of mass m and radius R stands vertically on its rim on a stationary rough horizontal table; its axle is horizontal. It is initially spinning clockwise at angular speed ω₀ &gt; 0 with zero CM velocity. Take +x right and clockwise ω positive in the following scalar equations; assume the disc remains upright. The coefficient of kinetic friction is μ<sub>k</sub>. Describe what happens to the CM and contact-point speeds, identify the force responsible, state the rolling condition, and find the time to reach rolling.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> initially v<sub>CM</sub>=0 while the bottom point is moving relative to the table, so kinetic friction acts. Do not impose v<sub>CM</sub>=Rω until slipping ends.</p>
 <div class="eq">
 a<sub>CM</sub>=μ<sub>k</sub>g<br>
@@ -243,28 +293,32 @@ v<sub>CM</sub>=μ<sub>k</sub>gt<br>
 <div class="eq">
 <b>t = Rω₀ / [μ<sub>k</sub>g(1+mR²/I)]</b>
 </div>
-<p>For a uniform disc I=½mR², this becomes t=Rω₀/(3μ<sub>k</sub>g).</p>
+<p>For a uniform disc I=½mR², this becomes t<sub>roll</sub>=Rω₀/(3μ<sub>k</sub>g). The signed ground-frame bottom-point velocity during slipping is<br><b>v<sub>bottom,x</sub> = μ<sub>k</sub>gt − R[ω₀−(μ<sub>k</sub>mgR/I)t]</b>.<br>It starts at −Rω₀ and increases to zero; its speed is the absolute value. At rolling, v<sub>f</sub>=Rω₀/3 and ω<sub>f</sub>=ω₀/3. Friction acts rightward because the bottom initially slides left.</p>
 <p class="answer">Answer: CM speed rises from zero, spin decreases, kinetic friction causes both changes, and rolling starts when v<sub>CM</sub>=Rω.</p>
 <p class="key">Key idea: during slipping, friction couples translation and rotation.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.26</h3>
-<p><b>Restated:</b> Two hollow cylindrical drums of radii R and 2R rotate on fixed parallel axes, initially with equal angular-speed magnitude ω in opposite senses. They are brought into contact. Find the friction directions, identify the external action on the two-drum system, and find the ratio of final angular speeds after slipping ceases.</p>
+<section class="exemplar" id="practice-7-26" data-previous-label="7.26">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> Two hollow cylindrical drums of radii R and 2R rotate on fixed parallel axes, initially with equal angular-speed magnitude ω in opposite senses. They are brought into external side-by-side tangential contact, with their parallel axles held fixed and no driving torque. Find the friction directions, identify the external action on the two-drum system, and find the ratio of final angular speeds after slipping ceases.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> compare the two surface speeds at contact: Rω and 2Rω. Friction opposes their relative sliding.</p>
-<p>Both contact surfaces initially move in the same tangential direction, but the 2R drum's surface is faster. Therefore friction acts to speed the R drum's contact surface and slow the 2R drum's contact surface: upward on the smaller drum and downward on the larger drum in the standard figure.</p>
+<p>Both contact surfaces initially move in the same tangential direction, but the 2R drum's surface is faster. Therefore friction acts to speed the R drum's contact surface and slow the 2R drum's contact surface: in the common initial contact-surface direction on the smaller drum and opposite that direction on the larger. Absolute up/down cannot be assigned without a specified left/right placement and rotation sense.</p>
 <p>The contact friction forces are internal to the two-drum system. The fixed supports provide external reaction forces; together they can provide a nonzero external torque, so one should not blindly conserve total angular momentum for the pair.</p>
-<p>When friction finally vanishes, the contact points have equal speeds:</p>
+<p>When slipping ceases (and there is no remaining tangential drive), the contact points have equal speeds. Use angular-speed magnitudes here; the drums rotate in opposite senses:</p>
 <div class="eq">
 Rω₁ = 2Rω₂ → <b>ω₁/ω₂ = 2</b>
 </div>
 <p class="answer">Answer: final angular-speed ratio (small drum : large drum) = 2:1.</p>
 <p class="key">Key idea: no relative slip at contact fixes the final speed ratio.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.28</h3>
-<p><b>Restated:</b> A uniform disc standing on its rim is pulled horizontally by a force F through its centre. The floor has coefficient of static friction μ. Find the largest F for which the disc can roll without slipping.</p>
+<section class="exemplar" id="practice-7-28" data-previous-label="7.28">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> A uniform disc standing on its rim is pulled horizontally by a force F through its centre. The stationary horizontal floor has coefficient of static friction μ; the disc remains upright. Use rightward acceleration a and clockwise angular acceleration α as positive. Find the largest F for which the disc can roll without slipping.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> if rolling holds, impose a=Rα; then solve for the friction required and compare it with μMg.</p>
 <p>Let friction f oppose the tendency to slip. Translational and rotational equations are</p>
 <div class="eq">
@@ -282,9 +336,10 @@ F/3 ≤ μMg → <b>F<sub>max</sub>=3μMg</b>
 </div>
 <p class="answer">Answer: 3μMg.</p>
 <p class="key">Key idea: solve the friction required by rolling first; only then apply the static-friction limit.</p>
+</details>
 </section>
 
-<h2>4. Quick check</h2>
+<h2 id="checks">4. Quick check</h2>
 <div class="quiz">
 <details><summary>1. I=0.50 kg m² and net torque is +3 N m about the fixed axis. α?</summary><div><b>+6 rad/s².</b> α=τ/I.</div></details>
 <details><summary>2. A brake torque is −2 N m while ω=+5 rad/s. Brake power?</summary><div><b>−10 W.</b> P=τω; negative power removes rotational energy.</div></details>

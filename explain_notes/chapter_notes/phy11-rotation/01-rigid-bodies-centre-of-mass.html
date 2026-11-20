@@ -18,6 +18,11 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:57
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}svg text{font-size:15px}}
 
 .vec{font-weight:700;font-style:normal}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
 </style>
 </head>
 <body><main>
@@ -36,7 +41,9 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:57
 <li><a href="#core-cm">Core route: locate CM of particles</a></li>
 <li><a href="#jee-continuous">JEE method: continuous mass distribution</a></li>
 <li><a href="#jee-cutout">JEE method: missing-piece / cutout CM</a></li>
-<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+<li><a href="#exemplar">Practice (Exemplar style)</a></li>
+<li><a href="#jee-shapes">JEE method: transfer examples</a></li>
+<li><a href="#checks">Quick check / exit</a></li>
 </ul>
 </section>
 
@@ -44,32 +51,33 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:57
 <p>A <b>rigid body</b> is an idealisation in which the distance between every pair of material points stays constant. Real bodies deform slightly, but the rigid-body model is excellent when those changes are negligible.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 650" role="img" aria-label="Three book motion snapshots comparing translation, fixed-axis rotation and translation plus spin">
-<text x="18" y="28">A. translation only</text>
-<rect class="fill" x="65" y="55" width="170" height="90" rx="10"/>
-<circle cx="105" cy="92" r="7" fill="var(--accent)"/><circle cx="190" cy="112" r="7" fill="var(--good)"/>
-<line class="stroke" x1="105" y1="92" x2="190" y2="112"/>
-<rect class="fill" x="285" y="75" width="170" height="90" rx="10"/>
-<circle cx="325" cy="112" r="7" fill="var(--accent)"/><circle cx="410" cy="132" r="7" fill="var(--good)"/>
-<line class="stroke" x1="325" y1="112" x2="410" y2="132"/>
-<path class="accent" d="M245 101 H275 m-12 -10 12 10 -12 10"/>
-<text x="96" y="178">joining segment keeps same direction</text>
-
-<line class="thin" x1="20" y1="205" x2="500" y2="205"/>
-<text x="18" y="238">B. rotation about a fixed pin</text>
-<circle cx="258" cy="340" r="7" fill="var(--text)"/><text x="270" y="345">pin / axis</text>
-<rect class="goodfill" x="170" y="275" width="176" height="86" rx="10" transform="rotate(-18 258 340)"/>
-<circle cx="208" cy="307" r="7" fill="var(--accent)"/><circle cx="307" cy="353" r="7" fill="var(--good)"/>
-<path class="dash" d="M196 401 A118 118 0 0 1 354 297"/>
-<text x="142" y="428">off-axis points trace circles around the axis</text>
-
-<line class="thin" x1="20" y1="455" x2="500" y2="455"/>
-<text x="18" y="488">C. tossed while spinning</text>
-<path class="dash" d="M75 565 Q250 470 445 535"/>
-<circle cx="75" cy="565" r="6" fill="var(--danger)"/><circle cx="250" cy="510" r="6" fill="var(--danger)"/><circle cx="445" cy="535" r="6" fill="var(--danger)"/>
-<rect class="fill" x="198" y="482" width="105" height="55" rx="8" transform="rotate(28 250 510)"/>
-<text x="260" y="610" text-anchor="middle">CM translates</text>
-<text x="260" y="632" text-anchor="middle">while orientation changes</text>
+<svg viewBox="0 0 520 700" role="img" aria-label="Translation, fixed-pin rotation with a true circular sticker path, and translation plus spin" data-figure="p1-motion">
+<defs>
+<marker id="p1-motion-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p1-motion-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p1-motion-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p1-motion-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="30" text-anchor="start">A. translation only</text>
+<g transform="translate(0 0)"><rect class="fill" x="65" y="55" width="170" height="90" rx="10"/><line class="stroke" x1="105" y1="92" x2="190" y2="112"/><circle cx="105" cy="92" r="7" fill="var(--accent)"/><circle cx="190" cy="112" r="7" fill="var(--good)"/></g>
+<g transform="translate(220 20)"><rect class="fill" x="65" y="55" width="170" height="90" rx="10"/><line class="stroke" x1="105" y1="92" x2="190" y2="112"/><circle cx="105" cy="92" r="7" fill="var(--accent)"/><circle cx="190" cy="112" r="7" fill="var(--good)"/></g>
+<line class="accent" x1="242" y1="102" x2="276" y2="102" marker-end="url(#p1-motion-a)"/>
+<text x="260" y="190" text-anchor="middle">unchanged orientation</text>
+<line class="thin" x1="20" y1="210" x2="500" y2="210"/>
+<text x="20" y="240" text-anchor="start">B. rotation about a fixed pin</text>
+<g id="p1-motion-body" transform="rotate(-18 258 340)"><rect class="goodfill" x="170" y="275" width="176" height="86" rx="10"/><circle id="p1-motion-sticker" cx="208" cy="307" r="7" fill="var(--accent)"/><circle cx="307" cy="337" r="7" fill="var(--good)"/></g>
+<path class="dash" d="M237.510167 283.704647 A59.908263 59.908263 0 0 0 223.638032 389.073976" id="p1-motion-sticker-path" data-center="258 340" data-radius="59.908263" data-start="110" data-end="235" data-sense="ccw" marker-end="url(#p1-motion-s)"/>
+<circle class="thin" cx="258" cy="340" r="7" id="p1-motion-pin" style="fill:var(--text)"/>
+<text x="275" y="385" text-anchor="start">fixed pin</text>
+<text x="260" y="435" text-anchor="middle">sticker follows a circle about the pin</text>
+<line class="thin" x1="20" y1="460" x2="500" y2="460"/>
+<text x="20" y="490" text-anchor="start">C. tossed while spinning</text>
+<path class="dash" d="M75 610 Q250 495 445 580" />
+<g transform="rotate(28 255 545)"><rect class="fill" x="202.5" y="517.5" width="105" height="55" rx="8"/><circle cx="255" cy="545" r="6" fill="var(--danger)"/></g>
+<circle class="thin" cx="75" cy="610" r="6" style="fill:var(--danger)"/>
+<circle class="thin" cx="445" cy="580" r="6" style="fill:var(--danger)"/>
+<path class="danger" d="M328.860581 558.023613 A75 75 0 0 1 280.651511 615.476947" id="p1-motion-toss-spin" data-center="255 545" data-radius="75" data-start="-10" data-end="-70" data-sense="cw" marker-end="url(#p1-motion-d)"/>
+<text x="260" y="675" text-anchor="middle">CM moves; orientation changes</text>
 </svg>
 <figcaption>Translation is identified by unchanged orientation, not by whether the path is straight or curved. Fixed-axis rotation makes off-axis points move in circles. General rigid-body motion combines translation of the CM with rotation.</figcaption>
 </figure></div>
@@ -89,14 +97,29 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:57
 <p>Imagine balancing an uneven ruler on one finger. The balance point shifts toward the heavier side. That is the intuition behind centre of mass.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 285" role="img" aria-label="Three kilogram mass at zero metres and five kilogram mass at eight metres, with centre of mass at five metres">
+<svg viewBox="0 0 520 285" role="img" aria-label="3 kg at x=0 m and 5 kg at x=8 m; centre of mass at x=5 m" data-figure="p1-cm">
+<defs>
+<marker id="p1-cm-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p1-cm-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p1-cm-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p1-cm-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
 <line class="stroke" x1="45" y1="140" x2="480" y2="140"/>
-<circle cx="80" cy="140" r="26" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="3"/><text x="61" y="146">3 kg</text>
-<circle cx="440" cy="140" r="34" fill="var(--goodSoft)" stroke="var(--good)" stroke-width="3"/><text x="421" y="146">5 kg</text>
-<circle cx="305" cy="140" r="7" fill="var(--danger)"/><text x="284" y="111">CM</text>
-<line class="thin" x1="80" y1="198" x2="305" y2="198"/><path class="thin" d="M88 192 l-8 6 8 6 M297 192 l8 6 -8 6"/><text x="171" y="221">5 m</text>
-<line class="thin" x1="305" y1="238" x2="440" y2="238"/><path class="thin" d="M313 232 l-8 6 8 6 M432 232 l8 6 -8 6"/><text x="361" y="261">3 m</text>
-<text x="58" y="42">x = 0 m</text><text x="282" y="42">xCM = 5 m</text><text x="411" y="42">x = 8 m</text>
+<circle class="fill" cx="80" cy="140" r="26"/>
+<text x="80" y="146" text-anchor="middle">3 kg</text>
+<circle class="goodfill" cx="440" cy="140" r="34"/>
+<text x="440" y="146" text-anchor="middle">5 kg</text>
+<circle class="thin" cx="305" cy="140" r="7" style="fill:var(--danger)"/>
+<text x="305" y="111" text-anchor="middle">CM</text>
+<line class="thin" x1="80" y1="198" x2="305" y2="198"/>
+<path class="thin" d="M88 192 l-8 6 8 6 M297 192 l8 6 -8 6" />
+<text x="192.5" y="222" text-anchor="middle">5 m</text>
+<line class="thin" x1="305" y1="238" x2="440" y2="238"/>
+<path class="thin" d="M313 232 l-8 6 8 6 M432 232 l8 6 -8 6" />
+<text x="372.5" y="262" text-anchor="middle">3 m</text>
+<text x="80" y="42" text-anchor="middle">x = 0 m</text>
+<text x="305" y="42" text-anchor="middle">xCM = 5 m</text>
+<text x="440" y="42" text-anchor="middle">x = 8 m</text>
 </svg>
 <figcaption>About the CM, the moments of the two masses balance: m₁d₁ = m₂d₂. The heavier mass lies closer to the CM.</figcaption>
 </figure></div>
@@ -166,13 +189,14 @@ y<sub>CM</sub> = [2(0)+1(0)+3(4)]/6 = <b>2 m</b>
 <div class="tablebox"><table>
 <thead><tr><th>Body model</th><th>Density supplied</th><th>Mass element</th><th>Use when</th></tr></thead>
 <tbody>
-<tr><td>Thin rod / wire</td><td>linear density λ</td><td>dm = λ dx</td><td>mass varies along length</td></tr>
+<tr><td>Thin rod / wire</td><td>linear density λ</td><td>dm = λ ds; for a straight x-directed rod, ds = dx</td><td>curved wire: arc element ds; circular arc: ds = R dφ</td></tr>
 <tr><td>Thin lamina</td><td>surface density σ</td><td>dm = σ dA</td><td>flat plates, discs, cutouts</td></tr>
 <tr><td>3D body</td><td>volume density ρ</td><td>dm = ρ dV</td><td>mass fills a volume</td></tr>
 </tbody>
 </table></div>
 
 <div class="worked">
+<p>The <b>first moment</b> about a coordinate origin is ∫x dm (or Σmx): mass weighted by its signed coordinate. Its unit is kg m; dividing by total mass gives the CM coordinate.</p>
 <h3><span class="step">JEE example ·</span> Non-uniform rod</h3>
 <p>A 2.4 m rod has linear density λ = kx measured from its light end.</p>
 <p class="decision"><b>Decision:</b> density is per unit length, so use dm = kx dx before forming the weighted average.</p>
@@ -192,16 +216,28 @@ x<sub>CM</sub> = [∫₀ᴸ x(kx) dx]/M = 2L/3 = <b>1.6 m</b>
 <p class="decision"><b>Deciding question:</b> What fraction of the original mass was removed, and where was that removed mass centred?</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 540 330" role="img" aria-label="Uniform radius six centimetre disc with radius three centimetre hole centred three centimetres to the right">
-<line class="stroke" x1="35" y1="265" x2="505" y2="265"/><text x="485" y="294">+x</text>
-<circle class="fill" cx="250" cy="155" r="105"/><circle cx="303" cy="155" r="52.5" fill="var(--bg)" stroke="var(--danger)" stroke-width="3"/>
-<circle cx="250" cy="155" r="6" fill="var(--accent)"/>
-<circle cx="303" cy="155" r="6" fill="var(--danger)"/>
-<circle cx="215" cy="155" r="6" fill="var(--good)"/>
-<text x="36" y="58">disc centre: x = 0</text><path class="thin" d="M158 62 L242 145"/>
-<text x="356" y="92">hole centre</text><text x="356" y="113">x = +3 cm</text><path class="thin" d="M350 116 L310 147"/>
-<text x="36" y="190">remaining CM shifts left</text><path class="thin" d="M188 186 L211 161"/>
-<line class="thin" x1="250" y1="286" x2="303" y2="286"/><path class="thin" d="M258 280 l-8 6 8 6 M295 280 l8 6 -8 6"/><text x="257" y="314">3 cm</text>
+<svg viewBox="0 0 540 340" role="img" aria-label="Radius 6 cm disc, radius 3 cm hole at x=3 cm, remaining CM at x=-1 cm" data-figure="p1-cutout">
+<defs>
+<marker id="p1-cutout-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p1-cutout-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p1-cutout-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p1-cutout-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<circle class="fill" cx="250" cy="155" r="105" id="p1-cutout-disc"/>
+<circle class="danger" cx="302.5" cy="155" r="52.5" id="p1-cutout-hole" style="fill:var(--bg)"/>
+<circle class="thin" cx="250" cy="155" r="5" id="p1-cutout-O" style="fill:var(--accent)"/>
+<circle class="thin" cx="302.5" cy="155" r="5" id="p1-cutout-H" style="fill:var(--danger)"/>
+<circle class="thin" cx="232.5" cy="155" r="5" id="p1-cutout-CM" style="fill:var(--good)"/>
+<text x="180" y="35" text-anchor="start">O: x = 0</text>
+<line class="thin" x1="235" y1="40" x2="250" y2="145"/>
+<text x="365" y="125" text-anchor="start">H: +3 cm</text>
+<line class="thin" x1="362" y1="130" x2="309.5" y2="151"/>
+<text x="45" y="205" text-anchor="start">CM: −1 cm</text>
+<line class="thin" x1="165" y1="200" x2="227.5" y2="163"/>
+<line class="thin" x1="40" y1="280" x2="500" y2="280" marker-end="url(#p1-cutout-s)"/>
+<text x="475" y="310" text-anchor="start">+x</text>
+<line class="thin" x1="250" y1="300" x2="302.5" y2="300"/>
+<text x="275" y="327" text-anchor="middle">3 cm</text>
 </svg>
 <figcaption>The geometry is drawn to the example scale: hole radius is half the disc radius, and the hole centre is one hole-radius to the right of the disc centre.</figcaption>
 </figure></div>
@@ -220,75 +256,81 @@ By symmetry of the cutout about the x-axis: <b>y<sub>CM</sub> = 0</b>
 </div>
 </details>
 
-<h2 id="exemplar">4. NCERT Exemplar problems for this page</h2>
-<p class="note">The current textbook calls this Chapter 6; the Exemplar book retains the older 7.x problem numbering.</p>
+<details class="jee-method" id="jee-shapes"><summary>JEE method: curved wire, triangle and 3D CM</summary><div class="jee-body">
+<h3>Wire is not lamina</h3><p>A uniform thin upper semicircular wire of radius R = 0.30 m lies in the xy-plane, centred at O. Put x = R cosφ, y = R sinφ, 0 ≤ φ ≤ π. With dm = λR dφ and M = λπR, symmetry gives x<sub>CM</sub> = 0; y<sub>CM</sub> = (λR²/M)∫₀<sup>π</sup>sinφ dφ = <b>2R/π = 0.191 m</b>. This differs from a half-disc lamina's 4R/(3π).</p>
+<p><b>Bent wire:</b> two uniform 1 m straight rods of equal mass join at O along +x and +y. Average their midpoint positions (0.5,0) and (0,0.5): CM = <b>(0.25,0.25) m</b>.</p>
+<p><b>Triangle:</b> a uniform lamina with vertices (0,0), (6,0), (0,3) m has strip width 6(1−y/3), area 9 m². Thus y<sub>CM</sub> = [∫₀³ y·6(1−y/3)dy]/9 = 1 m; similarly x<sub>CM</sub> = 2 m. This is the average of the three vertex coordinates for a <em>uniform triangular lamina</em>.</p>
+<p><b>3D composite:</b> two uniform nonoverlapping spheres of masses 2 and 3 kg have centres (0,0,0) and (4,2,6) m. Their combined CM is [2(0,0,0)+3(4,2,6)]/5 = <b>(2.4,1.2,3.6) m</b>; their radii do not enter this average.</p></div></details>
 
-<section class="exemplar">
-<h3>Exemplar 7.1</h3>
-<p><b>Restated:</b> Which object can have its CM at a point where there is no material?</p>
+<h2 id="exemplar">4. Practice (Exemplar style)</h2>
+<p class="note">These self-contained practice questions use Exemplar-style ideas. Their original book numbers and exact wording have not been authenticated.</p>
+
+<section class="exemplar" id="practice-7-1" data-previous-label="7.1">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> Which ideal uniform object can have its CM at a point where there is no material? Model the pencil as a solid rod, shot put as a solid sphere, dice as a solid cube and bangle as a thin ring.</p>
 <ol class="options" type="a"><li>pencil</li><li>shot put</li><li>dice</li><li>bangle</li></ol>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p><b>Solution.</b> A uniform pencil, shot put and dice have their CM inside the material. A uniform bangle is ring-shaped: symmetry puts its CM at the geometric centre, which is empty space.</p>
 <p class="answer">Answer: (d) bangle.</p>
 <p class="key">Key idea: symmetry can place CM outside the material.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.2</h3>
-<p><b>Restated:</b> A hollow sphere is half filled with sand; the upper half contains air. Four candidate points lie on the vertical diameter: A above the mid-plane, B at the mid-plane, C just below it and D much lower. Where is the CM most likely?</p>
-<ol class="options" type="a"><li>A</li><li>B</li><li>C</li><li>D</li></ol>
-<div class="figure-card"><figure>
-<svg viewBox="0 0 360 300" role="img" aria-label="Half sand half air hollow sphere with candidate centre of mass points A B C D">
-<circle class="stroke" cx="180" cy="145" r="105"/>
-<path class="warnfill" d="M75 145 A105 105 0 0 0 285 145 Z"/>
+<section class="exemplar" id="practice-7-2" data-previous-label="7.2">
+<h3>Practice (Exemplar style) · half-filled spherical shell</h3>
+<p><b>Restated:</b> A thin uniform spherical shell of radius R has mass M. Its lower hemisphere is filled with uniform sand of mass M; neglect air mass and shell thickness. With the sphere centre as origin and +y upward, choose the combined CM: (a) +3R/16, (b) 0, (c) −3R/16, (d) −3R/4.</p>
+<div class="figure-card"><figure><svg viewBox="0 0 360 300" role="img" aria-label="Shell mass M and sand mass M; C is at y=-3R/16" data-figure="p1-sand">
+<defs>
+<marker id="p1-sand-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p1-sand-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p1-sand-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p1-sand-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<circle class="stroke" cx="180" cy="145" r="105" id="p1-sand-shell"/>
+<path class="warnfill" d="M75 145 A105 105 0 0 0 285 145 Z" />
 <line class="thin" x1="75" y1="145" x2="285" y2="145"/>
-<text x="157" y="65">air</text><text x="150" y="235">sand</text>
-<circle cx="180" cy="105" r="4" fill="var(--text)"/><text x="190" y="110">A</text>
-<circle cx="180" cy="145" r="4" fill="var(--text)"/><text x="190" y="150">B</text>
-<circle cx="180" cy="168" r="4" fill="var(--accent)"/><text x="190" y="173">C</text>
-<circle cx="180" cy="223" r="4" fill="var(--text)"/><text x="190" y="228">D</text>
-</svg>
-<figcaption>The denser sand shifts the CM below the geometric centre, but the shell and air keep it from falling near the bottom.</figcaption>
-</figure></div>
-<p><b>Solution.</b> Left-right symmetry keeps the CM on the vertical diameter. More mass is concentrated in the lower half, so the CM must be below B. D is unrealistically close to the bottom for a half-filled sphere; C is the plausible location.</p>
-<p class="answer">Answer: (c) C.</p>
-<p class="key">Key idea: use symmetry first, then shift toward the heavier region.</p>
+<text x="65" y="30" text-anchor="start">shell: M</text>
+<text x="215" y="245" text-anchor="start">sand: M</text>
+<text x="105" y="80" text-anchor="start">air: negligible</text>
+<circle class="thin" cx="180" cy="125.3125" r="3" id="p1-sand-A" style="fill:var(--text)"/>
+<text x="195" y="131.3125" text-anchor="start">A</text>
+<circle class="thin" cx="180" cy="145" r="3" id="p1-sand-B" style="fill:var(--text)"/>
+<text x="165" y="151" text-anchor="end">B</text>
+<circle class="thin" cx="180" cy="164.6875" r="3" id="p1-sand-C" style="fill:var(--accent)"/>
+<text x="195" y="170.6875" text-anchor="start">C</text>
+<circle class="thin" cx="180" cy="223.75" r="3" id="p1-sand-D" style="fill:var(--text)"/>
+<text x="195" y="229.75" text-anchor="start">D</text>
+</svg><figcaption>The shell's CM is at 0. The uniform solid sand hemisphere has CM at −3R/8; their equal-mass average is C at −3R/16.</figcaption></figure></div>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> average the shell CM and sand CM, using their stated equal masses.</p><div class="eq">y<sub>sand</sub> = [∫<sub>−R</sub><sup>0</sup> yπ(R²−y²)dy]/(2πR³/3) = −3R/8<br>y<sub>CM</sub> = [M(0)+M(−3R/8)]/(2M) = <b>−3R/16</b></div><p class="answer">Answer: (c). Symmetry gives x = z = 0.</p><p class="key">With different shell/sand masses the CM changes; “just below the centre” alone is not enough data.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.6</h3>
-<p><b>Restated:</b> In a uniform square plate, a small piece originally in quadrant I is removed from its location and glued at the plate's centre. In which quadrant does the new CM lie?</p>
+<section class="exemplar" id="practice-7-6" data-previous-label="7.6">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> In a uniform square plate centred at the origin of xy axes parallel to its edges, a small piece whose centroid is originally in quadrant I is removed from its location and glued with its centroid at the plate's centre, without changing its shape. In which quadrant does the new CM lie?</p>
 <ol class="options" type="a"><li>I</li><li>II</li><li>III</li><li>IV</li></ol>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p><b>Solution.</b> Before moving the piece, the plate's CM is at the origin. Let the piece mass be q at position <b class="vec">r</b><sub>Q</sub>, with both x and y positive.</p>
 <p class="decision"><b>Decision:</b> total mass is unchanged, so track only how the first moment changes when the piece moves.</p>
 <div class="eq">Δ(Σm<b class="vec">r</b>) = q(0) − q <b class="vec">r</b><sub>Q</sub> = −q <b class="vec">r</b><sub>Q</sub>.</div>
 <p>Total mass is unchanged, so both CM coordinates become negative. The new CM lies opposite the original piece.</p>
 <p class="answer">Answer: (c) quadrant III.</p>
 <p class="key">Key idea: moving mass toward the centre shifts the CM away from its old location.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.7</h3>
-<p><b>Restated:</b> A 1 m rod has linear density ρ(x) = a(1 + bx²), 0 ≤ x ≤ 1. Which expression gives x<sub>CM</sub>?</p>
-<ol class="options" type="a">
-<li>3(2+b)/[4(3+b)]</li>
-<li>4(2+b)/[3(3+b)]</li>
-<li>3(3+b)/[4(2+b)]</li>
-<li>4(3+b)/[3(2+b)]</li>
-</ol>
-<p><b>Solution.</b></p>
-<p class="decision"><b>Decision:</b> density varies with x, so form dm = ρ(x)dx and divide the first moment by total mass.</p>
-<div class="eq">
-M = ∫₀¹ a(1+bx²)dx = a(1+b/3) = a(3+b)/3<br>
-∫x dm = ∫₀¹ ax(1+bx²)dx = a(1/2+b/4) = a(2+b)/4<br>
-x<sub>CM</sub> = [a(2+b)/4]/[a(3+b)/3] = <b>3(2+b)/[4(3+b)]</b>
-</div>
-<p class="answer">Answer: (a).</p>
-<p class="key">Key idea: x<sub>CM</sub> = ∫x dm / ∫dm; the constant a cancels.</p>
+<section class="exemplar" id="practice-7-7" data-previous-label="7.7">
+<h3>Practice (Exemplar style) · rod with variable linear density</h3>
+<p><b>Restated:</b> A straight rod along x has length L = 1 m and linear density λ(x) = a(1+bx²), 0 ≤ x ≤ L. Here a &gt; 0 has units kg/m and b has units m⁻²; assume bL² ≥ −1 so density is nonnegative. Find x<sub>CM</sub> from x = 0.</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> use dm = λ dx and divide the first moment by the nonzero total mass.</p><div class="eq">M = aL(1+bL²/3)<br>∫x dm = aL²(1/2+bL²/4)<br><b>x<sub>CM</sub> = 3L(2+bL²)/[4(3+bL²)]</b></div><p class="answer">For L = 1 m, write β = b(1 m)², a dimensionless number: x<sub>CM</sub> = {3(2+β)/[4(3+β)]} m.</p><p class="key">The density scale a cancels; keep bL² dimensionless.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.22</h3>
+<section class="exemplar" id="practice-7-22" data-previous-label="7.22">
+<h3>Practice (Exemplar style)</h3>
 <p><b>Restated:</b> Equal point masses m occupy every vertex of a regular n-gon except one. The missing vertex has position vector <b class="vec">a</b> from the polygon centre. Find the CM vector of the remaining n−1 masses.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p><b>Solution.</b> If all n vertices carried equal masses, symmetry would give zero vector sum.</p>
 <p class="decision"><b>Decision:</b> use the complete symmetric polygon as the reference, then subtract the missing vertex.</p>
 <div class="eq">Σ(all n position vectors) = 0.</div>
@@ -297,11 +339,13 @@ x<sub>CM</sub> = [a(2+b)/4]/[a(3+b)/3] = <b>3(2+b)/[4(3+b)]</b>
 <p>The minus sign means the CM shifts to the side opposite the vacant vertex.</p>
 <p class="answer">Answer: −<b class="vec">a</b>/(n−1).</p>
 <p class="key">Key idea: symmetry of the complete polygon turns a missing-mass problem into one line.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.23</h3>
-<p><b>Restated:</b> Locate the CM of a uniform lamina of radius R for (a) an upper half-disc and (b) a first-quadrant quarter-disc.</p>
+<section class="exemplar" id="practice-7-23" data-previous-label="7.23">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> Locate the CM of a uniform circular lamina of radius R for (a) the upper half-disc (y ≥ 0) and (b) the first-quadrant quarter-disc (x,y ≥ 0). The original circle centre is O = (0,0); +x is right and +y is up.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p><b>(a) Half-disc.</b> Symmetry gives x<sub>CM</sub> = 0. Its area is A = πR²/2. At height y, a horizontal strip has width 2√(R²−y²), so dA = 2√(R²−y²)dy.</p>
 <p class="decision"><b>Decision:</b> symmetry already fixes x; integrate only the vertical first moment.</p>
 <div class="eq">
@@ -318,9 +362,10 @@ so <b>x<sub>CM</sub> = y<sub>CM</sub> = 4R/(3π)</b>
 </div>
 <p class="answer">Answer: half-disc (0, 4R/3π); quarter-disc (4R/3π, 4R/3π), measured from the circle centre along the straight-edge axes.</p>
 <p class="key">Key idea: symmetry removes one coordinate; one strip integral fixes the other.</p>
+</details>
 </section>
 
-<h2>5. Quick check</h2>
+<h2 id="checks">5. Quick check</h2>
 <div class="quiz">
 <details><summary>1. Two particles have CM distances in the ratio 1:3. Their masses in the same order?</summary><div><b>3:1.</b> From m₁d₁ = m₂d₂, mass ratio is inverse to distance ratio.</div></details>
 <details><summary>2. Equal beads are at (0,0), (6,0), (0,3) cm. Where is the CM?</summary><div><b>(2,1) cm.</b> Average each coordinate because the masses are equal.</div></details>

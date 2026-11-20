@@ -18,6 +18,11 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
 
 .vec{font-weight:700;font-style:normal}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
 </style>
 </head>
 <body><main>
@@ -36,33 +41,48 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <li><a href="#catch">Core route: mass caught at a rim</a></li>
 <li><a href="#jee-rolling">JEE method: rolling-point velocities</a></li>
 <li><a href="#jee-incline">JEE method: rolling down an incline</a></li>
-<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+<li><a href="#exemplar">Practice (Exemplar style)</a></li>
+<li><a href="#jee-rolling-transfer">JEE method: transfer examples</a></li>
+<li><a href="#checks">Quick check / exit</a></li>
 </ul>
 </section>
 
 <h2 id="axial">1. Pull mass inward: I changes, so ω must respond</h2>
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 620" role="img" aria-label="Top views of a rotating stool rider with weights far out and pulled inward">
-<text x="20" y="30">top view: same rider + stool, negligible external axial torque</text>
-<text x="20" y="72">A. weights far out: I = 5.4 kg m², ω = +2.5 rad/s</text>
-<circle class="fill" cx="260" cy="190" r="72"/>
-<circle cx="260" cy="190" r="8" fill="var(--text)"/><text x="274" y="196">axle</text>
-<line class="accent" x1="260" y1="190" x2="110" y2="190"/><line class="accent" x1="260" y1="190" x2="410" y2="190"/>
-<circle class="goodfill" cx="110" cy="190" r="24"/><circle class="goodfill" cx="410" cy="190" r="24"/>
-<text x="95" y="196">m</text><text x="395" y="196">m</text>
-<path class="danger" d="M204 104 A110 110 0 0 1 317 103"/><text x="221" y="90">positive spin</text>
-
-<line class="thin" x1="20" y1="310" x2="500" y2="310"/>
-<text x="20" y="350">B. weights pulled in: I = 1.8 kg m², ω = +7.5 rad/s</text>
-<circle class="fill" cx="260" cy="470" r="72"/>
-<circle cx="260" cy="470" r="8" fill="var(--text)"/><text x="274" y="476">axle</text>
-<line class="accent" x1="260" y1="470" x2="190" y2="470"/><line class="accent" x1="260" y1="470" x2="330" y2="470"/>
-<circle class="goodfill" cx="190" cy="470" r="24"/><circle class="goodfill" cx="330" cy="470" r="24"/>
-<text x="175" y="476">m</text><text x="315" y="476">m</text>
-<path class="accent" d="M125 425 H174 m-13 -10 13 10 -13 10"/><path class="accent" d="M395 425 H346 m13 -10 -13 10 13 10"/>
-<text x="260" y="585" text-anchor="middle">I becomes 1/3 as large, so ω becomes 3 times as large</text>
+<svg viewBox="0 0 520 630" role="img" aria-label="Rider model I0=0.6 kg m2 plus two 2.4kg masses at 1m then 0.5m; inertia 5.4 then 1.8" data-figure="p8-rider">
+<defs>
+<marker id="p8-rider-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p8-rider-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p8-rider-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p8-rider-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="60" text-anchor="start">I = 5.4 kg m²; ω = +2.5 rad/s</text>
+<circle class="fill" cx="260" cy="190" r="55"/>
+<circle class="thin" cx="260" cy="190" r="14"/>
+<circle class="thin" cx="260" cy="190" r="3" style="fill:var(--text)"/>
+<line class="accent" x1="260" y1="190" x2="110" y2="190"/>
+<circle class="goodfill" cx="110" cy="190" r="22" id="p8-rider-mass-0--1"/>
+<text x="110" y="196" text-anchor="middle">m</text>
+<line class="accent" x1="260" y1="190" x2="410" y2="190"/>
+<circle class="goodfill" cx="410" cy="190" r="22" id="p8-rider-mass-0-1"/>
+<text x="410" y="196" text-anchor="middle">m</text>
+<text x="260" y="265" text-anchor="middle">r = 1 m</text>
+<path class="danger" d="M336.604444 125.721239 A100 100 0 0 0 195.721239 113.395556" id="p8-rider-spin-0" data-center="260 190" data-radius="100" data-start="40" data-end="130" data-sense="ccw" marker-end="url(#p8-rider-d)"/>
+<text x="20" y="340" text-anchor="start">I = 1.8 kg m²; ω = +7.5 rad/s</text>
+<circle class="fill" cx="260" cy="470" r="55"/>
+<circle class="thin" cx="260" cy="470" r="14"/>
+<circle class="thin" cx="260" cy="470" r="3" style="fill:var(--text)"/>
+<line class="accent" x1="260" y1="470" x2="185" y2="470"/>
+<circle class="goodfill" cx="185" cy="470" r="22" id="p8-rider-mass-1--1"/>
+<text x="185" y="476" text-anchor="middle">m</text>
+<line class="accent" x1="260" y1="470" x2="335" y2="470"/>
+<circle class="goodfill" cx="335" cy="470" r="22" id="p8-rider-mass-1-1"/>
+<text x="335" y="476" text-anchor="middle">m</text>
+<text x="260" y="545" text-anchor="middle">r = 0.5 m</text>
+<path class="danger" d="M336.604444 405.721239 A100 100 0 0 0 195.721239 393.395556" id="p8-rider-spin-1" data-center="260 470" data-radius="100" data-start="40" data-end="130" data-sense="ccw" marker-end="url(#p8-rider-d)"/>
+<text x="260" y="605" text-anchor="middle">+z out, CCW; Lz = 13.5 kg m²/s</text>
 </svg>
-<figcaption>The numbers are internally matched: L<sub>z</sub>=Iω=13.5 kg m²/s in both states.</figcaption>
+<figcaption>The pictured model has a stool/rider core inertia I₀ = 0.60 kg m² and two point weights of 2.4 kg each, moved from r = 1.0 m to r = 0.50 m. Thus I = I₀+2mr² gives 5.4 then 1.8 kg m², and L<sub>z</sub> = 13.5 kg m²/s in both states. The model treats the core inertia as constant.</figcaption>
 </figure></div>
 
 <p class="decision"><b>Deciding question:</b> about the chosen z-axis, is the external torque zero throughout—or at least is the external angular impulse negligible over the interval?</p>
@@ -106,7 +126,7 @@ K<sub>f</sub> = ½(1.8)(7.5²) = <b>50.625 J</b>
 <div class="flow-box">3. Find external torque about that axis</div>
 </div>
 <div class="flow-row" style="margin-top:10px">
-<div class="flow-box">4. Zero angular impulse?</div><div class="arrow">→</div>
+<div class="flow-box">4. External angular impulse zero? Yes → conserve signed L<sub>axis</sub>. No → use ΔL<sub>axis</sub> = ∫τ<sub>ext,axis</sub>dt.</div><div class="arrow">→</div>
 <div class="flow-box">5. Conserve signed L<sub>axis</sub></div><div class="arrow">→</div>
 <div class="flow-box">6. Check energy separately</div>
 </div>
@@ -116,27 +136,36 @@ K<sub>f</sub> = ½(1.8)(7.5²) = <b>50.625 J</b>
 
 <h2 id="catch">2. A mass sticks at the rim: angular momentum can survive while energy falls</h2>
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 570" role="img" aria-label="Top view of spinning disc and tangential incoming lump striking in the opposite rotational sense">
-<text x="20" y="30">top view: smooth fixed axle at O</text>
-<circle class="fill" cx="270" cy="285" r="150"/>
-<circle cx="270" cy="285" r="8" fill="var(--text)"/><text x="285" y="291">O</text>
-<path class="accent" d="M190 150 A165 165 0 0 1 356 151"/><text x="190" y="118">disc: +ω = +3 rad/s</text>
-
-<line class="dash" x1="40" y1="435" x2="420" y2="435"/>
-<circle class="goodfill" cx="85" cy="435" r="22"/>
-<path class="good" d="M105 435 H220 m-14 -11 14 11 -14 11"/>
-<text x="40" y="475">0.8 kg lump</text><text x="122" y="414">v = 2.5 m/s</text>
-<line class="thin" x1="270" y1="285" x2="270" y2="435"/>
-<path class="thin" d="M260 425 H270 V415"/>
-<text x="285" y="375">b = R = 0.50 m</text>
-<text x="260" y="525" text-anchor="middle">incoming L_z is negative: it opposes the disc spin</text>
+<svg viewBox="0 0 520 570" role="img" aria-label="Disc spins CCW with +z out; lump above O moves right, supplying negative incoming angular momentum" data-figure="p8-impact">
+<defs>
+<marker id="p8-impact-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p8-impact-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p8-impact-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p8-impact-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="260" y="30" text-anchor="middle">+z out; positive spin CCW</text>
+<circle class="fill" cx="270" cy="300" r="150" id="p8-impact-disc"/>
+<circle class="thin" cx="270" cy="300" r="6" id="p8-impact-O" style="fill:var(--text)"/>
+<text x="285" y="315" text-anchor="start">O</text>
+<path class="accent" d="M355 447.224319 A170 170 0 0 0 417.224319 215" id="p8-impact-spin" data-center="270 300" data-radius="170" data-start="-60" data-end="30" data-sense="ccw" marker-end="url(#p8-impact-a)"/>
+<text x="305" y="80" text-anchor="start">ω = +3 rad/s</text>
+<line class="dash" x1="40" y1="150" x2="465" y2="150" id="p8-impact-incoming-line"/>
+<circle class="goodfill" cx="80" cy="150" r="18" id="p8-impact-lump"/>
+<line class="good" x1="80" y1="150" x2="200" y2="150" id="p8-impact-velocity" marker-end="url(#p8-impact-g)"/>
+<text x="90" y="115" text-anchor="start">v = +2.5 m/s</text>
+<text x="40" y="190" text-anchor="start">0.80 kg</text>
+<line class="thin" x1="270" y1="300" x2="270" y2="150" id="p8-impact-lever"/>
+<path class="thin" d="M282 150 L282 162 L270 162" id="p8-impact-right" />
+<text x="285" y="240" text-anchor="start">R = 0.50 m</text>
+<text x="260" y="510" text-anchor="middle">incoming Lz = −1.0 kg m²/s</text>
+<text x="260" y="545" text-anchor="middle">disc Lz = +1.8 kg m²/s</text>
 </svg>
 <figcaption>The incoming momentum line misses O by 0.50 m, so the lump contributes signed angular momentum −mvR.</figcaption>
 </figure></div>
 
 <div class="worked">
 <h3><span class="step">Worked 2 · transfer ·</span> Tangential impact and sticking</h3>
-<p>A horizontal disc has I=0.60 kg m² and spins at +3 rad/s. A 0.80 kg lump moving at 2.5 m/s strikes tangentially at R=0.50 m in the opposite sense and sticks. The axle is smooth.</p>
+<p>A horizontal disc has I=0.60 kg m² and spins at +3 rad/s, counterclockwise viewed from +z out of its plane. The lump approaches along the top tangent y = +R moving right (+x). A point-like 0.80 kg lump moving at 2.5 m/s strikes tangentially at R=0.50 m in the opposite sense and sticks. The axle is smooth.</p>
 <p class="decision"><b>Decision:</b> during the short collision, use angular momentum about the axle. The axle may supply a linear impulse, but its moment about itself is zero.</p>
 <div class="eq">
 L<sub>disc</sub> = 0.60(3) = <b>+1.8</b><br>
@@ -163,23 +192,30 @@ K<sub>after</sub> = ½(0.80)(1²)=<b>0.4 J</b>
 <details class="jee-method" id="jee-rolling">
 <summary>JEE method: velocity of points on a rolling wheel</summary>
 <div class="jee-body">
-<p>A wheel rolls right without slipping with V<sub>CM</sub>=2.5 m/s.</p>
+<p>A wheel rolls right without slipping on a stationary straight horizontal surface with V<sub>CM</sub>=2.5 m/s. Take +x right, +y up and +z out of the side-view plane, so ω<sub>z</sub> = −V<sub>CM</sub>/R.</p>
 <p class="decision"><b>Decision:</b> add the CM translation velocity to the point's rotational velocity about the CM.</p>
 <div class="eq"><b><b class="vec">v</b><sub>point</sub> = <b class="vec">V</b><sub>CM</sub> + <b class="vec">ω</b>×<b class="vec">r</b><sub>from CM</sub></b></div>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 520" role="img" aria-label="Wheel rolling right with velocity vectors at top centre and contact point">
+<svg viewBox="0 0 520 540" role="img" aria-label="Wheel rolling right; top and CM velocities have ratio 2:1; clockwise rotation, bottom velocity zero" data-figure="p8-rolling">
+<defs>
+<marker id="p8-rolling-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p8-rolling-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p8-rolling-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p8-rolling-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
 <line class="stroke" x1="40" y1="420" x2="480" y2="420"/>
-<circle class="fill" cx="260" cy="260" r="160"/>
-<circle cx="260" cy="260" r="8" fill="var(--text)"/><text x="275" y="266">CM</text>
-<path class="accent" d="M260 260 H390 m-14 -11 14 11 -14 11"/><text x="300" y="235">V_CM = 2.5 right</text>
-<path class="danger" d="M168 123 A165 165 0 0 1 345 121"/><text x="95" y="70" text-anchor="middle">clockwise spin</text>
-
-<circle cx="260" cy="100" r="7" fill="var(--good)"/><text x="275" y="106">top</text>
-<path class="good" d="M260 100 H450 m-14 -11 14 11 -14 11"/><text x="308" y="74">v_top = 5.0 m/s</text>
-
-<circle cx="260" cy="420" r="7" fill="var(--danger)"/>
-<text x="275" y="447">contact: v = 0</text>
+<circle class="fill" cx="260" cy="270" r="150" id="p8-rolling-wheel"/>
+<circle class="thin" cx="260" cy="270" r="6" id="p8-rolling-CM" style="fill:var(--text)"/>
+<circle class="thin" cx="260" cy="120" r="6" id="p8-rolling-top" style="fill:var(--good)"/>
+<line class="accent" x1="260" y1="270" x2="355" y2="270" id="p8-rolling-CM-v" marker-end="url(#p8-rolling-a)"/>
+<text x="290" y="305" text-anchor="start">2.5 m/s</text>
+<line class="good" x1="260" y1="120" x2="450" y2="120" id="p8-rolling-top-v" marker-end="url(#p8-rolling-g)"/>
+<text x="350" y="80" text-anchor="start">5.0 m/s</text>
+<path class="danger" d="M108.445554 182.5 A175 175 0 0 1 305.293333 100.96298" id="p8-rolling-spin" data-center="260 270" data-radius="175" data-start="150" data-end="75" data-sense="cw" marker-end="url(#p8-rolling-d)"/>
+<text x="75" y="65" text-anchor="start">CW, −z</text>
+<circle class="thin" cx="260" cy="420" r="6" id="p8-rolling-contact" style="fill:var(--danger)"/>
+<text x="260" y="475" text-anchor="middle">contact: v = 0</text>
 </svg>
 <figcaption>At the top, translational and rotational velocities add. At the contact, they cancel instantaneously.</figcaption>
 </figure></div>
@@ -223,22 +259,28 @@ f=½Ma=<b>(1/6)Mg</b>
 </div>
 </details>
 
-<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<details class="jee-method" id="jee-rolling-transfer"><summary>JEE method: arbitrary rolling point and a failed no-slip test</summary><div class="jee-body"><p>A wheel of radius 0.50 m rolls right steadily at 3 m/s on a stationary straight floor. With +x right, +y up, +z out, ω<sub>z</sub> = −6 rad/s. At the rightmost point, <b class="vec">r</b> = 0.50<b class="vec">i</b> m, so <b class="vec">v</b> = 3<b class="vec">i</b>−3<b class="vec">j</b> m/s, speed <b>3√2 ≈ 4.24 m/s</b>.</p><div class="eq"><b class="vec">a</b><sub>P</sub> = <b class="vec">a</b><sub>CM</sub> + <b class="vec">α</b>×<b class="vec">r</b> + <b class="vec">ω</b>×(<b class="vec">ω</b>×<b class="vec">r</b>)</div><p>At the instantaneous material contact point, <b class="vec">r</b> = −0.50<b class="vec">j</b> m; with steady speed α = 0 and a<sub>CM</sub> = 0, <b class="vec">a</b><sub>contact</sub> = <b>+18<b class="vec">j</b> m/s²</b>. Its velocity is zero at that instant, its acceleration is upward.</p>
+<p><b>General straight incline:</b> for I<sub>CM</sub> = βMR², a = g sinθ/(1+β) and required uphill f = βMg sinθ/(1+β). Pure rolling from rest is feasible only if μ<sub>s</sub> ≥ β tanθ/(1+β).</p><p>For the uniform disc on the earlier 30° incline, β = 1/2 requires μ<sub>s</sub> ≥ 1/(3√3) ≈ 0.192. If μ<sub>s</sub> = 0.10, the requirement fails: <b>it slips</b>. Do not use the no-slip acceleration or V = R|ω|; kinetic friction data are needed for its subsequent motion.</p></div></details>
+
+<h2 id="exemplar">3. Practice (Exemplar style)</h2>
 <p class="note">These are chosen for a clean conservation-law test: zero external torque condition, angular momentum through a short impulse, and two rotating bodies settling to a common speed.</p>
 
-<section class="exemplar">
-<h3>Exemplar 7.11</h3>
+<section class="exemplar" id="practice-7-11" data-previous-label="7.11">
+<h3>Practice (Exemplar style)</h3>
 <p><b>Restated:</b> The net external torque about a chosen axis is zero. Which are compatible with that: forces directed radially from a point on the axis; forces acting on the axis; forces parallel to the axis; or several nonzero torque components cancelling?</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> zero <em>net</em> torque is about one specified axis; individual forces do not need to vanish.</p>
 <p>Radial forces give no moment about the axis; forces applied on the axis have zero lever arm; forces parallel to the axis have zero torque component along it; and nonzero positive/negative torque components can cancel.</p>
 <p class="answer">Answer: all four are compatible.</p>
-<p class="key">Key idea: this is exactly the condition needed for conserving L about that axis.</p>
+<p class="key">Key idea: this is the condition needed for conserving the axial component L<sub>axis</sub>. This deliberately revisits <a href="04-torque-angular-momentum.html#practice-7-11">the zero-axial-torque practice</a>.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.18</h3>
-<p><b>Restated:</b> A uniform solid sphere on a rough floor is struck horizontally at height h. For which h does the immediate post-impact motion already satisfy pure rolling, so no later frictional energy loss is needed?</p>
-<p class="decision"><b>Decision:</b> during the very short strike, conserve angular momentum about the sphere's CM for the impulsive calculation and impose v=Rω for immediate rolling.</p>
+<section class="exemplar" id="practice-7-18" data-previous-label="7.18">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> A uniform solid sphere of mass m and radius R, initially at rest on a stationary horizontal rough floor, receives a rightward applied impulse J at height h above the floor. Neglect the tangential floor impulse during the strike. Take rightward v and clockwise ω as positive. For which h does the immediate post-impact motion already satisfy pure rolling, so no later frictional energy loss is needed?</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> during the very short strike, use the applied angular impulse about CM: ΔL<sub>CM</sub> = J(h−R), with clockwise positive. Initial spin is zero. Impose v = Rω only for immediate rolling; CM angular momentum is not conserved during this off-centre strike.</p>
 <p>Let impulse J produce CM speed v, so J=mv. Its angular impulse about CM is J(h−R). For a solid sphere I=2mR²/5:</p>
 <div class="eq">
 J(h−R)=Iω<br>
@@ -247,13 +289,15 @@ mv(h−R)= (2/5)mR²(v/R)
 <div class="eq">
 h−R = 2R/5 → <b>h=7R/5</b>
 </div>
-<p class="answer">Answer: h=7R/5 gives immediate rolling without slipping.</p>
+<p class="answer">Answer: h=7R/5 gives immediate rolling with no subsequent sliding-friction loss. This does not guarantee energy conservation during the impact. This revisits the <a href="07-fixed-axis-rotation.html#practice-7-18">four-height impulse problem</a>.</p>
 <p class="key">Key idea: an impulse can change both linear and angular momentum; the impact height fixes their ratio.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.24</h3>
+<section class="exemplar" id="practice-7-24" data-previous-label="7.24">
+<h3>Practice (Exemplar style)</h3>
 <p><b>Restated:</b> Two discs with moments of inertia I₁ and I₂ rotate about coincident central normal axes with signed angular speeds ω₁ and ω₂. They are pressed face-to-face until friction makes them rotate together. Find the common angular speed and the kinetic-energy loss.</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> friction between the discs is internal to the two-disc system. If external torque about the common axis is zero, conserve signed angular momentum—not kinetic energy.</p>
 <div class="eq">
 I₁ω₁ + I₂ω₂ = (I₁+I₂)ω<sub>f</sub>
@@ -270,11 +314,12 @@ K<sub>f</sub>=½(I₁+I₂)ω<sub>f</sub>²
 <div class="eq">
 <b>K<sub>i</sub>−K<sub>f</sub> = ½[I₁I₂/(I₁+I₂)](ω₁−ω₂)²</b>
 </div>
-<p class="answer">Answer: angular momentum is conserved; both discs end at the weighted-average signed angular speed above; the positive energy loss is converted mainly to heat by friction.</p>
+<p class="answer">Answer: angular momentum is conserved; both discs end at the weighted-average signed angular speed above; the nonnegative energy loss is converted mainly to heat by friction (zero if ω₁ = ω₂ initially).</p>
 <p class="key">Key idea: rotational “sticking” is the angular analogue of an inelastic collision.</p>
+</details>
 </section>
 
-<h2>4. Quick check</h2>
+<h2 id="checks">4. Quick check</h2>
 <div class="quiz">
 <details><summary>1. At fixed L<sub>z</sub>, I doubles between two rigidly rotating states. What happens to ω and K?</summary><div><b>Both halve.</b> ω=L/I and K=L²/(2I).</div></details>
 <details><summary>2. A lump approaches along a line passing exactly through the axle. Its incoming L<sub>z</sub> about that axle?</summary><div><b>Zero.</b> The perpendicular miss distance is zero.</div></details>

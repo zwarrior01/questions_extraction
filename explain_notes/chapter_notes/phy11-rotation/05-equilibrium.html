@@ -18,6 +18,11 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
 
 .vec{font-weight:700;font-style:normal}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
 </style>
 </head>
 <body><main>
@@ -36,7 +41,9 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <li><a href="#beam">Core route: loaded beam reactions</a></li>
 <li><a href="#jee-ladder">JEE method: ladder with limiting friction</a></li>
 <li><a href="#jee-tipping">JEE method: contact reaction and tipping</a></li>
-<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+<li><a href="#exemplar">Practice (Exemplar style)</a></li>
+<li><a href="#jee-slip-tip">JEE method: transfer examples</a></li>
+<li><a href="#checks">Quick check / exit</a></li>
 </ul>
 </section>
 
@@ -44,30 +51,39 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <p>Imagine a tray with one hand pushing up and one load pulling down. Equal upward and downward forces can give zero resultant force, yet if their lines of action are separated they form a turning effect.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 520" role="img" aria-label="Tray with separated equal forces forming a couple and steering wheel with opposite tangential forces">
-<text x="20" y="30">A. zero net force can still turn a body</text>
+<svg viewBox="0 0 520 560" role="img" aria-label="Equal opposite forces give zero force and a nonzero couple; same forces on a steering wheel" data-figure="p5-couple">
+<defs>
+<marker id="p5-couple-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p5-couple-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p5-couple-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p5-couple-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="30" text-anchor="start">A. zero net force can still turn a body</text>
 <rect class="fill" x="80" y="105" width="360" height="38" rx="8"/>
-<path class="accent" d="M145 170 V90 m-11 14 11 -14 11 14"/><text x="92" y="191">+F upward</text>
-<path class="danger" d="M375 78 V158 m-11 -14 11 14 11 -14"/><text x="335" y="191">−F downward</text>
-<line class="dash" x1="145" y1="215" x2="375" y2="215"/><text x="222" y="243">separation d</text>
-<text x="135" y="275">ΣF = 0, but couple moment = Fd</text>
-
+<line class="accent" x1="145" y1="170" x2="145" y2="90" id="p5-couple-up" marker-end="url(#p5-couple-a)"/>
+<line class="danger" x1="375" y1="78" x2="375" y2="158" id="p5-couple-down" marker-end="url(#p5-couple-d)"/>
+<text x="92" y="191" text-anchor="start">+F upward</text>
+<text x="335" y="191" text-anchor="start">−F downward</text>
+<line class="dash" x1="145" y1="215" x2="375" y2="215"/>
+<text x="260" y="243" text-anchor="middle">separation d</text>
+<text x="260" y="275" text-anchor="middle">ΣF = 0; couple moment = Fd</text>
 <line class="thin" x1="20" y1="310" x2="500" y2="310"/>
-<text x="20" y="342">B. a pure couple on a steering wheel</text>
+<text x="20" y="330" text-anchor="start">B. steering-wheel couple</text>
 <circle class="stroke" cx="260" cy="425" r="82"/>
-<path class="accent" d="M178 425 V360 m-11 14 11 -14 11 14"/>
-<path class="accent" d="M342 425 V490 m-11 -14 11 14 11 -14"/>
-<text x="82" y="365">F</text><text x="360" y="490">F</text>
-<text x="198" y="510">net force 0; torque ≠ 0</text>
+<line class="accent" x1="178" y1="425" x2="178" y2="360" id="p5-couple-wheel-left" marker-end="url(#p5-couple-a)"/>
+<line class="accent" x1="342" y1="425" x2="342" y2="490" id="p5-couple-wheel-right" marker-end="url(#p5-couple-a)"/>
+<text x="82" y="365" text-anchor="start">F</text>
+<text x="360" y="490" text-anchor="start">F</text>
+<text x="260" y="545" text-anchor="middle">net force 0; torque ≠ 0</text>
 </svg>
 <figcaption>A couple consists of equal, opposite, parallel forces on different lines. Its net force is zero but its moment is F times the perpendicular separation of the lines.</figcaption>
 </figure></div>
 
-<p class="decision"><b>Deciding question:</b> Is the rigid body to remain at rest (or keep constant linear and angular velocities) in an inertial frame?</p>
+<p class="decision"><b>Deciding question:</b> Is the rigid body to remain at rest in an inertial frame, or in planar motion with constant CM velocity and constant angular velocity about a principal axis?</p>
 <div class="eq">
 <b>Σ<b class="vec">F</b><sub>ext</sub> = 0</b> &nbsp; and &nbsp; <b>Σ<b class="vec">τ</b><sub>ext</sub> = 0</b>
 </div>
-<p>For coplanar forces, this usually becomes three scalar equations:</p>
+<p>In general 3D motion, zero torque preserves <b class="vec">L</b>, not necessarily <b class="vec">ω</b>. For the planar static problems here, the balances become three scalar equations:</p>
 <div class="eq">
 <b>ΣF<sub>x</sub> = 0, &nbsp; ΣF<sub>y</sub> = 0, &nbsp; Στ<sub>z</sub> = 0</b>
 </div>
@@ -113,26 +129,39 @@ R − 150 − 100 = 0 → <b>R = 250 N upward</b>
 
 <h2 id="beam">2. Loaded beam: predict the larger reaction before calculating</h2>
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 650" role="img" aria-label="Five metre uniform beam on end supports with its free body diagram and reaction forces">
-<text x="20" y="30">physical beam</text>
-<rect class="fill" x="60" y="92" width="400" height="34" rx="6"/>
-<path class="thin" d="M75 126 l-24 38 h48 z"/><path class="thin" d="M445 126 l-24 38 h48 z"/>
-<text x="60" y="188">A</text><text x="443" y="188">B</text>
-<path class="danger" d="M180 55 V92 m-10 -12 10 12 10 -12"/><text x="137" y="48">180 N load</text>
-<path class="danger" d="M260 55 V92 m-10 -12 10 12 10 -12"/><text x="225" y="48">120 N weight</text>
-<text x="130" y="220">1.5 m</text><text x="242" y="220">midpoint 2.5 m</text><text x="390" y="220">span 5.0 m</text>
-
-<line class="thin" x1="20" y1="270" x2="500" y2="270"/>
-<text x="20" y="305">isolated free-body diagram</text>
-<line class="stroke" x1="60" y1="420" x2="460" y2="420"/>
-<path class="accent" d="M75 470 V420 m-10 14 10 -14 10 14"/><text x="53" y="495">R_A</text>
-<path class="accent" d="M445 470 V420 m-10 14 10 -14 10 14"/><text x="423" y="495">R_B</text>
-<path class="danger" d="M180 360 V420 m-10 -14 10 14 10 -14"/><text x="139" y="345">180 N</text>
-<path class="danger" d="M260 360 V420 m-10 -14 10 14 10 -14"/><text x="225" y="345">120 N</text>
-<circle cx="75" cy="420" r="6" fill="var(--text)"/><text x="88" y="402">pivot for moments</text>
-<text x="105" y="555">Since the extra 180 N load is nearer A, expect R_A &gt; R_B.</text>
+<svg viewBox="0 0 520 620" role="img" aria-label="Beam with supports at x=0 and 5m, weight at 2.5m and load at 1.5m" data-figure="p5-beam">
+<defs>
+<marker id="p5-beam-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p5-beam-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p5-beam-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p5-beam-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="40" text-anchor="start">physical beam</text>
+<rect class="fill" x="60" y="115" width="400" height="30" rx="6"/>
+<path class="thin" d="M60 145 l-18 30 h36 Z" />
+<path class="thin" d="M460 145 l-18 30 h36 Z" />
+<line class="danger" x1="180" y1="31" x2="180" y2="130" id="p5-beam-load-130-180" marker-end="url(#p5-beam-d)"/>
+<text x="180" y="19" text-anchor="middle">180 N</text>
+<line class="danger" x1="260" y1="64" x2="260" y2="130" id="p5-beam-load-130-120" marker-end="url(#p5-beam-d)"/>
+<text x="260" y="52" text-anchor="middle">120 N</text>
+<text x="500" y="330" text-anchor="end">free-body diagram</text>
+<line class="stroke" x1="60" y1="420" x2="460" y2="420" id="p5-beam-beam"/>
+<line class="danger" x1="180" y1="321" x2="180" y2="420" id="p5-beam-load-420-180" marker-end="url(#p5-beam-d)"/>
+<text x="180" y="309" text-anchor="middle">180 N</text>
+<line class="danger" x1="260" y1="354" x2="260" y2="420" id="p5-beam-load-420-120" marker-end="url(#p5-beam-d)"/>
+<text x="260" y="342" text-anchor="middle">120 N</text>
+<line class="accent" x1="60" y1="522.3" x2="60" y2="420" id="p5-beam-reaction-0" marker-end="url(#p5-beam-a)"/>
+<text x="60" y="548.3" text-anchor="middle">186 N</text>
+<line class="accent" x1="460" y1="482.7" x2="460" y2="420" id="p5-beam-reaction-5" marker-end="url(#p5-beam-a)"/>
+<text x="460" y="508.7" text-anchor="middle">114 N</text>
+<text x="60" y="225" text-anchor="middle">0 m</text>
+<text x="180" y="225" text-anchor="middle">1.5 m</text>
+<text x="260" y="225" text-anchor="middle">2.5 m</text>
+<text x="460" y="225" text-anchor="middle">5 m</text>
+<text x="60" y="585" text-anchor="start">A</text>
+<text x="460" y="585" text-anchor="start">B</text>
 </svg>
-<figcaption>The drawn positions are the actual worked values: span 5.0 m, beam weight at 2.5 m, and the added load at 1.5 m from A.</figcaption>
+<figcaption>The supports are exactly 5.0 m apart. Beam weight acts at 2.5 m and the added load at 1.5 m from A. Because the extra load is nearer A, expect R<sub>A</sub> &gt; R<sub>B</sub>. Force arrows share one scale.</figcaption>
 </figure></div>
 
 <div class="worked">
@@ -169,18 +198,30 @@ outside the base → the body tips under gravity/contact forces alone
 <p class="decision"><b>Decision:</b> smooth wall → horizontal wall normal only. Rough floor → upward normal plus horizontal static friction. Take moments about the foot to remove both floor forces at once.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 620" role="img" aria-label="Ladder of length four metres against smooth wall with 2.4 metre base, 3.2 metre height, weight and contact forces">
-<line class="stroke" x1="80" y1="520" x2="480" y2="520"/><line class="stroke" x1="430" y1="80" x2="430" y2="520"/>
-<text x="330" y="65">smooth wall</text><text x="20" y="550">rough floor</text>
-<line class="accent" x1="110" y1="520" x2="430" y2="120"/>
-<text x="250" y="300">ladder 4.0 m</text>
-<circle cx="270" cy="320" r="7" fill="var(--danger)"/><text x="282" y="326">CG</text>
-<path class="danger" d="M270 330 V420 m-11 -14 11 14 11 -14"/><text x="282" y="395">240 N</text>
-<path class="good" d="M430 120 H345 m14 -11 -14 11 14 11"/><text x="350" y="100">N_wall</text>
-<path class="accent" d="M110 520 V430 m-11 14 11 -14 11 14"/><text x="121" y="455">N_floor</text>
-<path class="accent" d="M110 520 H205 m-14 -11 14 11 -14 11"/><text x="125" y="498">friction</text>
-<text x="92" y="585">pivot: foot</text>
-<text x="185" y="565">base = 2.4 m</text><text x="415" y="370" text-anchor="end">height = 3.2 m</text>
+<svg viewBox="0 0 520 620" role="img" aria-label="Ladder foot at (0,0), top (2.4,3.2) metres; forces at actual contacts and CM" data-figure="p5-ladder">
+<defs>
+<marker id="p5-ladder-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p5-ladder-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p5-ladder-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p5-ladder-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<line class="stroke" x1="80" y1="520" x2="480" y2="520"/>
+<line class="stroke" x1="430" y1="80" x2="430" y2="520"/>
+<line class="accent" x1="130" y1="520" x2="430" y2="120" id="p5-ladder-ladder"/>
+<circle class="thin" cx="280" cy="320" r="5" id="p5-ladder-CM" style="fill:var(--danger)"/>
+<line class="danger" x1="280" y1="320" x2="280" y2="416" id="p5-ladder-weight" marker-end="url(#p5-ladder-d)"/>
+<line class="good" x1="430" y1="120" x2="394" y2="120" id="p5-ladder-wall" marker-end="url(#p5-ladder-g)"/>
+<line class="accent" x1="130" y1="520" x2="130" y2="424" id="p5-ladder-floor" marker-end="url(#p5-ladder-a)"/>
+<line class="accent" x1="130" y1="520" x2="166" y2="520" id="p5-ladder-friction" marker-end="url(#p5-ladder-a)"/>
+<text x="300" y="400" text-anchor="start">240 N</text>
+<text x="335" y="95" text-anchor="start">90 N ←</text>
+<text x="75" y="405" text-anchor="start">240 N ↑</text>
+<text x="150" y="492" text-anchor="start">f = 90 N</text>
+<text x="270" y="565" text-anchor="middle">base 2.4 m</text>
+<text x="405" y="305" text-anchor="end">3.2 m</text>
+<text x="225" y="290" text-anchor="end">4.0 m</text>
+<text x="435" y="65" text-anchor="end">smooth wall</text>
+<text x="95" y="600" text-anchor="start">rough floor; foot is pivot</text>
 </svg>
 <figcaption>The geometry is a 2.4–3.2–4.0 triangle. The CG lies halfway along the uniform ladder, so its horizontal moment arm about the foot is 1.2 m.</figcaption>
 </figure></div>
@@ -205,7 +246,7 @@ outside the base → the body tips under gravity/contact forces alone
 <p>A rigid block on a floor is supported by a distributed normal reaction. Replace that distribution by one resultant N acting somewhere inside the contact base.</p>
 <p class="decision"><b>Decision:</b> after solving force and moment balance, does the required line of action of N lie inside the physical base?</p>
 <div class="eq">
-required reaction inside base → equilibrium feasible<br>
+required reaction inside base → passes the tipping/contact-location test; also check N ≥ 0, |f| ≤ μ<sub>s</sub>N, and all force balances<br>
 required reaction exactly at edge → impending tip<br>
 required reaction outside base → <b>impossible</b>; contact shifts to the edge and rotation begins
 </div>
@@ -213,28 +254,24 @@ required reaction outside base → <b>impossible</b>; contact shifts to the edge
 </div>
 </details>
 
-<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
-<p class="note">The current textbook chapter is numbered 6; the Exemplar book retains the older Chapter 7 numbering.</p>
+<details class="jee-method" id="jee-slip-tip"><summary>JEE method: compare slipping, tipping and support loss</summary><div class="jee-body">
+<p>A uniform block weighs 100 N, has base width 0.40 m and a centred CG, and rests on a horizontal floor with μ<sub>s</sub> = 0.50. A slowly increased rightward horizontal push acts at height 1.0 m. Force balance gives N = 100 N and f = F. The normal shifts right by x = F(1.0)/100 from the base midpoint.</p><p><b>Tip:</b> x reaches 0.20 m at F = 100(0.20)/1.0 = <b>20 N</b>. <b>Slip:</b> F reaches μ<sub>s</sub>N = <b>50 N</b>. Thus tipping occurs first; at 20 N the needed friction is still feasible.</p>
+<p><b>Support loss:</b> a 4 m beam of weight 100 N has supports at x = 0 and 3 m, with its own CM at x = 2 m. A downward load Q acts at x = 4 m. Moment balance gives R<sub>B</sub> = (200+4Q)/3 and R<sub>A</sub> = (100−Q)/3 (forces in N). At <b>Q = 100 N</b>, A unloads and B carries 200 N; above that, a support that cannot pull down cannot sustain the algebraic negative R<sub>A</sub>.</p></div></details>
 
-<section class="exemplar">
-<h3>Exemplar 7.17</h3>
-<p><b>Restated:</b> A uniform cube of side a and mass m rests on a frictionless floor. An upward vertical force F is applied at the far vertical edge, a horizontal distance a from the opposite floor edge A. Match these cases with the outcome: (a) mg/4 &lt; F &lt; mg/2, (b) F &gt; mg/2, (c) F &gt; mg, (d) F = mg/4; outcomes include no motion, tipping about A, lifting upward, and an equilibrium whose resultant normal acts a/3 from A.</p>
-<p class="decision"><b>Decision:</b> first ask whether floor contact can provide a nonnegative normal reaction at a point inside the base.</p>
-<p>For a non-lifting equilibrium, vertical force balance gives</p>
-<div class="eq">N + F = mg → N = mg − F.</div>
-<p>Take moments about A. If the resultant normal acts at distance x from A,</p>
-<div class="eq">
-Fa + Nx = mg(a/2)<br>
-x = a[(mg/2)−F]/(mg−F).
-</div>
-<p>At F = mg/4, x = a/3, so case (d) matches the stated a/3 reaction with no motion. For mg/4 &lt; F &lt; mg/2, x remains inside the base and the cube can stay at rest. At F = mg/2, x reaches A; above this, the algebra would require the floor reaction outside the base, so the cube tips about A. If F &gt; mg, N would be negative, impossible for a floor contact, so the cube lifts.</p>
-<p class="answer">Answer: (a)→(ii), (b)→(iii), (c)→(i), (d)→(iv).</p>
-<p class="key">Key idea: equilibrium must satisfy both equations <em>and</em> contact feasibility.</p>
+<h2 id="exemplar">3. Practice (Exemplar style)</h2>
+<p class="note">These self-contained practice questions use Exemplar-style ideas. Their original book numbers and exact wording have not been authenticated.</p>
+
+<section class="exemplar" id="practice-7-17" data-previous-label="7.17">
+<h3>Practice (Exemplar style) · cube: static contact versus initial tipping</h3>
+<p><b>Restated:</b> A uniform cube of side a and mass m is initially at rest on a frictionless horizontal floor in uniform gravity g. In side view, the left bottom edge is A, the right bottom edge is a distance a away, and an upward force F is suddenly applied along the right vertical edge. Find the static range and the initial motion above that range. Match the <em>disjoint</em> cases (a) F = mg/4, (b) mg/4 &lt; F &lt; mg/2, (c) F = mg/2, (d) F &gt; mg/2 to: (i) static reaction at x = a/3 from A, (ii) static reaction at 0 &lt; x &lt; a/3, (iii) limiting static contact at A, (iv) initial tipping with contact at A.</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> use equilibrium equations only while the required normal lies inside the base; then switch to dynamics.</p><div class="eq">Static: N + F = mg; Fa + Nx = mg(a/2)<br>x = a[(mg/2)−F]/(mg−F)</div><p>Thus (a)→(i), (b)→(ii), (c)→(iii), (d)→(iv). For all 0 ≤ F ≤ mg/2, static contact is possible. At F = mg/2 the normal reaches A; above it, the cube begins tipping, with A allowed to slide horizontally on the frictionless floor.</p><p>At the initial instant of tipping, take counterclockwise α positive. Since ω = 0 and A retains vertical contact, a<sub>CM,y</sub> = αa/2. For a cube I<sub>CM</sub> = ma²/6 about the horizontal axis parallel to the contacting edge:</p><div class="eq">F + N − mg = ma<sub>CM,y</sub><br>I<sub>CM</sub>α = (F−N)a/2<br><b>N = (F+2mg)/5; α = 6(2F−mg)/(5ma)</b></div><p class="answer">For F = 2mg, initially N = 0.8mg &gt; 0 and α = 3.6g/a. The CM rises while edge contact persists. F &gt; mg is part of the tipping range; it is not an established immediate whole-body lift-off condition.</p><p class="key">These dynamic formulas describe the initial instant, not every later angle. N = mg−F cannot be continued beyond static equilibrium.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.19</h3>
+<section class="exemplar" id="practice-7-19" data-previous-label="7.19">
+<h3>Practice (Exemplar style)</h3>
 <p><b>Restated:</b> A rigid body experiences non-collinear forces whose resultant force is nonzero. Their net torque about point A happens to be zero. Must the net torque also be zero about every other point B?</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> changing the reference point changes each moment arm. Ask whether the resultant force is zero.</p>
 <p>Let <b class="vec">a</b> be the vector from A to B. If <b class="vec">r</b>ᵢ are position vectors from A, then from B they are <b class="vec">r</b>ᵢ−<b class="vec">a</b>:</p>
 <div class="eq">
@@ -244,18 +281,21 @@ x = a[(mg/2)−F]/(mg−F).
 <p>Given <b class="vec">τ</b><sub>A</sub> = 0 but Σ<b class="vec">F</b> ≠ 0, the second term need not vanish. Therefore the torque about B need not be zero.</p>
 <p class="answer">Answer: No.</p>
 <p class="key">Key idea: only when the resultant force is zero is net torque independent of the chosen origin.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.21</h3>
+<section class="exemplar" id="practice-7-21" data-previous-label="7.21">
+<h3>Practice (Exemplar style)</h3>
 <p><b>Restated:</b> A door rotates about a vertical hinge axis. Does the door's weight produce torque about that vertical axis?</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> torque “about the hinge axis” means the component of <b class="vec">r</b>×m<b class="vec">g</b> along that vertical axis.</p>
 <p><b>Solution.</b> The weight is vertical, parallel to the hinge axis. The vector <b class="vec">r</b> from the axis to the door's CG is horizontal, so <b class="vec">r</b>×m<b class="vec">g</b> is horizontal. Its component along the vertical hinge axis is therefore zero.</p>
 <p class="answer">Answer: the weight produces zero torque component about the vertical hinge axis.</p>
 <p class="key">Key idea: a force may have a torque vector yet have zero torque <em>about a specified axis</em>.</p>
+</details>
 </section>
 
-<h2>4. Quick check</h2>
+<h2 id="checks">4. Quick check</h2>
 <div class="quiz">
 <details><summary>1. Opposite 10 N forces have parallel lines 0.20 m apart. Couple magnitude?</summary><div><b>2 N m.</b> Couple moment = Fd = 10×0.20.</div></details>
 <details><summary>2. A point support lies directly below a tray's CG. What moment does that eliminate about the support?</summary><div><b>The moment of the tray's weight.</b> Its line of action passes through the pivot.</div></details>

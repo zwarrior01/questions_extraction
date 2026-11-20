@@ -18,6 +18,11 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
 
 .vec{font-weight:700;font-style:normal}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
 </style>
 </head>
 <body><main>
@@ -36,7 +41,9 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <li><a href="#momentum">Core route: momentum, impulse and collisions</a></li>
 <li><a href="#jee-boat">JEE method: person walking on a free boat</a></li>
 <li><a href="#jee-explosion">JEE method: explosion / recoil</a></li>
-<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+<li><a href="#exemplar">Practice (Exemplar style)</a></li>
+<li><a href="#jee-transfer">JEE method: transfer examples</a></li>
+<li><a href="#checks">Quick check / exit</a></li>
 </ul>
 </section>
 
@@ -44,29 +51,41 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <p>Suppose two skaters on smooth ice push each other apart. Each skater feels a strong force, but if the system is “both skaters together,” the push forces are internal and appear as an equal-and-opposite pair.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 650" role="img" aria-label="Two skaters before and after pushing apart with a system boundary, internal forces, support and weight arrows, and fixed centre of mass">
-<text x="20" y="30">before push: system at rest</text>
-<rect class="dash" x="36" y="52" width="448" height="220" rx="20"/>
-<circle class="fill" cx="180" cy="150" r="42"/><circle class="goodfill" cx="340" cy="150" r="34"/>
-<text x="151" y="156">50 kg</text><text x="313" y="156">30 kg</text>
-<path class="accent" d="M218 150 H258 m-12 -11 12 11 -12 11"/>
-<path class="good" d="M302 150 H262 m12 -11 -12 11 12 11"/>
-<text x="193" y="111">internal force pair</text>
-<circle cx="240" cy="220" r="7" fill="var(--danger)"/><text x="252" y="226">CM</text>
-<path class="stroke" d="M180 192 V232 m-10 -12 10 12 10 -12"/><text x="145" y="253">weight</text>
-<path class="stroke" d="M340 192 V232 m-10 -12 10 12 10 -12"/><text x="350" y="253">weight</text>
-<path class="stroke" d="M180 108 V72 m-10 12 10 -12 10 12"/><text x="111" y="76">support</text>
-<path class="stroke" d="M340 116 V80 m-10 12 10 -12 10 12"/><text x="350" y="84">support</text>
-
-<line class="thin" x1="20" y1="305" x2="500" y2="305"/>
-<text x="20" y="338">after push: equal and opposite momenta</text>
-<rect class="dash" x="36" y="360" width="448" height="220" rx="20"/>
-<circle class="fill" cx="145" cy="465" r="42"/><circle class="goodfill" cx="390" cy="465" r="34"/>
-<text x="116" y="471">50 kg</text><text x="363" y="471">30 kg</text>
-<path class="accent" d="M100 465 H48 m14 -11 -14 11 14 11"/><text x="51" y="439">1.2 m/s</text>
-<path class="good" d="M427 465 H493 m-14 -11 14 11 -14 11"/><text x="405" y="439">2.0 m/s</text>
-<circle cx="240" cy="535" r="7" fill="var(--danger)"/><text x="252" y="541">CM unchanged</text>
-<text x="74" y="610">p₁ = −60 kg m/s</text><text x="298" y="610">p₂ = +60 kg m/s</text>
+<svg viewBox="0 0 520 650" role="img" aria-label="Skaters push outward; computed CM stays at 240; velocities are scaled 1.2 to 2.0" data-figure="p2-skaters">
+<defs>
+<marker id="p2-skaters-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p2-skaters-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p2-skaters-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p2-skaters-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="35" text-anchor="start">during push</text>
+<rect class="dash" x="25" y="60" width="470" height="220" rx="20"/>
+<circle class="fill" cx="180" cy="150" r="30" id="p2-skaters-mass-0-0"/>
+<text x="180" y="156" text-anchor="middle">50 kg</text>
+<line class="accent" x1="148" y1="150" x2="106" y2="150" id="p2-skaters-push-0" marker-end="url(#p2-skaters-a)"/>
+<line class="thin" x1="180" y1="117" x2="180" y2="67" id="p2-skaters-support-0" marker-end="url(#p2-skaters-s)"/>
+<line class="thin" x1="180" y1="183" x2="180" y2="233" id="p2-skaters-weight-0" marker-end="url(#p2-skaters-s)"/>
+<circle class="goodfill" cx="340" cy="150" r="30" id="p2-skaters-mass-0-1"/>
+<text x="340" y="156" text-anchor="middle">30 kg</text>
+<line class="good" x1="372" y1="150" x2="414" y2="150" id="p2-skaters-push-1" marker-end="url(#p2-skaters-g)"/>
+<line class="thin" x1="340" y1="117" x2="340" y2="87" id="p2-skaters-support-1" marker-end="url(#p2-skaters-s)"/>
+<line class="thin" x1="340" y1="183" x2="340" y2="213" id="p2-skaters-weight-1" marker-end="url(#p2-skaters-s)"/>
+<circle class="thin" cx="240" cy="250" r="6" id="p2-skaters-CM-0" style="fill:var(--danger)"/>
+<text x="255" y="256" text-anchor="start">CM</text>
+<text x="20" y="355" text-anchor="start">after push: CM unchanged</text>
+<rect class="dash" x="25" y="380" width="470" height="220" rx="20"/>
+<circle class="fill" cx="145" cy="470" r="30" id="p2-skaters-mass-1-0"/>
+<text x="145" y="476" text-anchor="middle">50 kg</text>
+<line class="accent" x1="113" y1="470" x2="77" y2="470" id="p2-skaters-velocity-0" marker-end="url(#p2-skaters-a)"/>
+<text x="145" y="421" text-anchor="middle">−1.2 m/s</text>
+<circle class="goodfill" cx="398.333333" cy="470" r="30" id="p2-skaters-mass-1-1"/>
+<text x="398.333333" y="476" text-anchor="middle">30 kg</text>
+<line class="good" x1="430.333333" y1="470" x2="490.333333" y2="470" id="p2-skaters-velocity-1" marker-end="url(#p2-skaters-g)"/>
+<text x="398.333333" y="421" text-anchor="middle">+2.0 m/s</text>
+<circle class="thin" cx="240" cy="570" r="6" id="p2-skaters-CM-1" style="fill:var(--danger)"/>
+<text x="255" y="576" text-anchor="start">CM</text>
+<text x="260" y="292" text-anchor="middle">support ↑    weight ↓</text>
+<text x="260" y="625" text-anchor="middle">momenta: −60 and +60 kg m/s</text>
 </svg>
 <figcaption>The arrows use real values: 50(−1.2) = −60 kg m/s and 30(+2.0) = +60 kg m/s. Horizontally, internal forces cancel; vertically, support balances weight. Therefore the system CM remains at rest.</figcaption>
 </figure></div>
@@ -158,25 +177,27 @@ a<sub>CM</sub> = F/M = −10/5 = <b>−2.0 m/s²</b>
 <p class="decision"><b>Decision:</b> no external horizontal force → horizontal CM position stays fixed. But “4.0 m” is a relative displacement, not the passenger's shore displacement.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 470" role="img" aria-label="Boat and passenger before and after walking, on the same shore grid, with centre of mass guide">
-<text x="20" y="30">shore grid: 50 SVG units = 1 m</text>
-<line class="thin" x1="40" y1="420" x2="480" y2="420"/>
-<g>
-<line class="dash" x1="80" y1="405" x2="80" y2="435"/><line class="dash" x1="130" y1="405" x2="130" y2="435"/><line class="dash" x1="180" y1="405" x2="180" y2="435"/><line class="dash" x1="230" y1="405" x2="230" y2="435"/><line class="dash" x1="280" y1="405" x2="280" y2="435"/><line class="dash" x1="330" y1="405" x2="330" y2="435"/><line class="dash" x1="380" y1="405" x2="380" y2="435"/><line class="dash" x1="430" y1="405" x2="430" y2="435"/>
-</g>
-<text x="20" y="72">before</text>
-<path class="fill" d="M150 135 H370 L342 185 H178 Z"/>
-<circle cx="260" cy="112" r="18" fill="var(--goodSoft)" stroke="var(--good)" stroke-width="2"/>
-<text x="238" y="91">passenger</text>
-<line class="danger" x1="235" y1="72" x2="235" y2="375"/><text x="246" y="384">system CM guide</text>
-
-<line class="thin" x1="20" y1="225" x2="500" y2="225"/>
-<text x="20" y="258">after</text>
-<path class="fill" d="M75 315 H295 L267 365 H103 Z"/>
-<circle cx="385" cy="292" r="18" fill="var(--goodSoft)" stroke="var(--good)" stroke-width="2"/>
-<text x="412" y="298">passenger</text>
-<path class="accent" d="M150 390 H75 m13 -10 -13 10 13 10"/><text x="87" y="401">boat −1.5 m</text>
-<path class="good" d="M260 275 H385 m-13 -10 13 10 -13 10"/><text x="287" y="253">passenger +2.5 m</text>
+<svg viewBox="0 0 520 470" role="img" aria-label="Passenger stays on deck, boat moves -1.5 m and passenger +2.5 m; fixed system CM" data-figure="p2-boat">
+<defs>
+<marker id="p2-boat-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p2-boat-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p2-boat-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p2-boat-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="70" text-anchor="start">before</text>
+<path class="fill" d="M150 135 H370 l-28 50 H178 Z" id="p2-boat-boat-0" />
+<circle class="goodfill" cx="160" cy="112" r="18" id="p2-boat-person-0"/>
+<text x="160" y="85" text-anchor="middle">person</text>
+<text x="20" y="250" text-anchor="start">after</text>
+<path class="fill" d="M75 315 H295 l-28 50 H103 Z" id="p2-boat-boat-1" />
+<circle class="goodfill" cx="285" cy="292" r="18" id="p2-boat-person-1"/>
+<text x="285" y="265" text-anchor="middle">person</text>
+<line class="danger" x1="222.5" y1="55" x2="222.5" y2="375" id="p2-boat-CM"/>
+<text x="234.5" y="390" text-anchor="start">system CM</text>
+<line class="accent" x1="260" y1="210" x2="185" y2="210" id="p2-boat-boat-shift" marker-end="url(#p2-boat-a)"/>
+<text x="315" y="220" text-anchor="start">boat −1.5 m</text>
+<line class="good" x1="160" y1="415" x2="285" y2="415" id="p2-boat-person-shift" marker-end="url(#p2-boat-g)"/>
+<text x="220" y="450" text-anchor="middle">person +2.5 m</text>
 </svg>
 <figcaption>The drawing uses the solved shore displacements: boat −1.5 m and passenger +2.5 m, so the passenger moves 4.0 m relative to the boat while the system CM guide remains fixed.</figcaption>
 </figure></div>
@@ -206,45 +227,51 @@ v₂ = <b>−3 m/s</b>
 </div>
 </details>
 
-<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
-<p class="note">The current textbook chapter is numbered 6; the Exemplar book retains the older Chapter 7 numbering.</p>
+<details class="jee-method" id="jee-transfer"><summary>JEE method: vector momentum and a force–time area</summary><div class="jee-body">
+<p><b>2D CM velocity:</b> masses 2 kg and 3 kg have velocities (3,1) and (−2,4) m/s in one inertial frame. Total momentum is (6,2)+(−6,12) = (0,14) kg m/s, so <b>V<sub>CM</sub> = (0,2.8) m/s</b>.</p><p><b>Moving-projectile explosion:</b> at its apex a 3 kg projectile has horizontal velocity +6 m/s. It splits instantaneously, with negligible external impulse during the split; a 1 kg fragment stops. Then 3(6) = 1(0)+2v, so the other fragment has <b>v = +9 m/s</b> horizontally. Afterward, ignoring drag, the CM still accelerates downward at g.</p>
+<p><b>Force–time area:</b> an external x-force on a 2 kg cart initially at rest rises linearly from 0 to 6 N over 2 s, then falls linearly to 0 in the next 2 s. Its triangular area is J<sub>x</sub> = ½(4)(6) = <b>12 N s</b>. Hence final momentum is +12 kg m/s and final velocity is <b>+6 m/s</b>; momentum is not conserved during this push.</p></div></details>
 
-<section class="exemplar">
-<h3>Exemplar 7.9</h3>
+<h2 id="exemplar">3. Practice (Exemplar style)</h2>
+<p class="note">These self-contained practice questions use Exemplar-style ideas. Their original book numbers and exact wording have not been authenticated.</p>
+
+<section class="exemplar" id="practice-7-9" data-previous-label="7.9">
+<h3>Practice (Exemplar style) · preview after torque</h3>
+<p class="key">Optional rotation preview: revisit after <a href="08-angular-momentum-conservation.html#axial">axial angular momentum</a>. The linear-momentum conclusions can be used now.</p>
 <p><b>Restated:</b> Choose every correct statement:</p>
 <ol class="options" type="a">
 <li>In general rotational motion, angular momentum and angular velocity need not be parallel.</li>
 <li>For any fixed-axis rotation, angular momentum and angular velocity must be parallel.</li>
-<li>For translational motion of a fixed-mass particle/body, linear momentum is parallel to velocity.</li>
+<li>For a positive fixed-mass particle, or a body in pure translation, moving with nonzero velocity, linear momentum is parallel to that velocity.</li>
 <li>In general translation, acceleration must be parallel to velocity.</li>
 </ol>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> separate translational identities from rotational ones; do not infer the direction of acceleration from the direction of velocity.</p>
-<p><b>Solution.</b> Statement (c) follows directly from <b class="vec">p</b> = m <b class="vec">v</b> for positive scalar mass. Statement (d) is false: in projectile motion, acceleration is downward while velocity generally is not. Statement (a) is true for general 3D rotation; statement (b) is not guaranteed for an arbitrary body rotating about a fixed axis.</p>
+<p><b>Solution.</b> For nonzero velocity, statement (c) follows directly from <b class="vec">p</b> = m <b class="vec">v</b> for positive scalar mass. Statement (d) is false: in projectile motion, acceleration is downward while velocity generally is not. Statement (a) is true for general 3D rotation; statement (b) is not guaranteed for an arbitrary body rotating about a fixed axis.</p>
 <p class="answer">Answer: (a) and (c).</p>
 <p class="key">Key idea for this page: linear momentum of a fixed-mass particle is parallel to its velocity, and system momentum is parallel to <b class="vec">V</b><sub>CM</sub> because <b class="vec">P</b> = M <b class="vec">V</b><sub>CM</sub>.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.14</h3>
-<p><b>Restated:</b> The centre of gravity (CG) and centre of mass (CM) nearly coincide for a body that is “small” compared with Earth, but can differ for an extended body. What does “small” mean here? Among a building, a shallow pond, a deep lake and a mountain, for which cases can CG and CM be treated as coincident?</p>
-<p class="decision"><b>Decision:</b> ask whether the gravitational field is effectively uniform over the whole object. If both the magnitude and direction of g are nearly the same throughout it, the weight distribution is proportional to the mass distribution and CG ≈ CM.</p>
-<p><b>Solution.</b> “Small” means the object's vertical extent is tiny compared with Earth's radius, so the variation of g across it is negligible. “Extended” means the size is large enough that this variation can matter.</p>
-<p>A normal building and a shallow pond are small on Earth's scale, so taking <b>CG ≈ CM</b> is a good approximation. A deep lake and a mountain extend over a much larger vertical range, so the equality need not be exact.</p>
-<p class="answer">Answer: CG and CM coincide approximately for the building and shallow pond; they may differ for the deep lake and mountain.</p>
-<p class="key">Key idea for this page: gravity is an external force. Treating the whole weight as Mg acting at the CM assumes the gravitational field is effectively uniform over the system.</p>
+<section class="exemplar" id="practice-7-14" data-previous-label="7.14">
+<h3>Practice (Exemplar style) · when may CG be replaced by CM?</h3>
+<p><b>Restated:</b> May the CG and CM of a building, shallow pond, deep lake or mountain be treated as coincident from the object name alone? State the field-uniformity criterion, including an accuracy scale. For estimates use Earth's radius R<sub>E</sub> = 6371 km and g(r) ∝ 1/r² above a spherical Earth.</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> check both magnitude and direction of gravity throughout the body against the required accuracy.</p><p>For a small radial height H, |Δg|/g ≈ 2H/R<sub>E</sub>; a horizontal span D changes the local vertical direction by about D/R<sub>E</sub> radians. A 1 km height gives about <b>0.0314%</b> magnitude variation; 9 km gives about <b>0.283%</b> by this first-order estimate. These estimates do not model gravity inside a lake or mountain.</p><p class="answer">No categorical choice follows from the names. All four can allow CG ≈ CM at a suitable tolerance; exact coincidence is guaranteed by a uniform field, not by a name or vertical size alone.</p><p class="key">In a nonuniform field even a unique body-fixed CG for every orientation need not exist. See <a href="05-equilibrium.html">equilibrium and CG</a>.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.20</h3>
-<p><b>Restated:</b> A complete wheel rotates uniformly about its central perpendicular axis. Its particles have centripetal acceleration, yet no net external force is needed for translational equilibrium. Explain the apparent contradiction. Then ask whether an asymmetric half-wheel can maintain uniform rotation about an axis through its CM without external action.</p>
+<section class="exemplar" id="practice-7-20" data-previous-label="7.20">
+<h3>Practice (Exemplar style)</h3>
+<p><b>Restated:</b> A complete wheel rotates uniformly about its central perpendicular axis. Its particles have centripetal acceleration, yet no net external force is needed for translational equilibrium. Explain the apparent contradiction. Then consider an isolated planar semicircular lamina rotating uniformly about the normal to its plane through its CM. Does its lack of circular symmetry require a resultant external torque?</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> distinguish acceleration of individual particles from acceleration of the system CM, and distinguish internal-force cancellation from the separate torque question.</p>
 <p><b>Solution, CM part.</b> Each particle of the full wheel needs a centripetal force. Those forces are supplied by internal elastic forces within the wheel. When summed over the complete symmetric system, internal force pairs cancel, so the resultant external force can be zero and a<sub>CM</sub> = 0 even though individual particles accelerate.</p>
-<p><b>Rotation preview.</b> For the half-wheel, mass is not symmetrically distributed about the rotation axis. Maintaining the specified uniform rotation generally requires an external torque; the torque details belong to later pages.</p>
+<p><b>Rotation preview.</b> For this planar semicircular lamina, every position and velocity relative to CM lies in its plane. Each <b class="vec">r</b>×<b class="vec">p</b> is normal to that plane, so <b class="vec">L</b> = I<sub>CM,normal</sub><b class="vec">ω</b> is constant in uniform rotation. This normal is a principal axis; zero resultant external torque is sufficient. Circular symmetry is not required. See <a href="08-angular-momentum-conservation.html#axial">axial angular momentum</a> after studying torque.</p>
 <p class="answer">Answer: particle acceleration does not imply CM acceleration; internal forces can provide centripetal accelerations while summing to zero for the system.</p>
 <p class="key">Key idea: Newton's second law for the CM uses the resultant external force, not the sum of magnitudes of all forces on all particles.</p>
+</details>
 </section>
 
-<h2>4. Quick check</h2>
+<h2 id="checks">4. Quick check</h2>
 <div class="quiz">
 <details><summary>1. A system starts at rest and splits. A 2 kg piece moves right at 8 m/s; a 6 kg piece is the only other fragment. Its velocity?</summary><div><b>8/3 m/s left.</b> Set 2(8)+6v=0.</div></details>
 <details><summary>2. A freely falling object explodes in mid-air. Ignore air drag. What is the subsequent CM acceleration?</summary><div><b>g downward.</b> Gravity remains the external force on the complete system.</div></details>

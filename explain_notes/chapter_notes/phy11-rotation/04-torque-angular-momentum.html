@@ -18,6 +18,11 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
 
 .vec{font-weight:700;font-style:normal}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
 </style>
 </head>
 <body><main>
@@ -36,7 +41,8 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <li><a href="#angular-momentum">Core route: particle angular momentum</a></li>
 <li><a href="#jee-system">JEE method: system torque and angular impulse</a></li>
 <li><a href="#jee-central">JEE method: central force and apsis speed</a></li>
-<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+<li><a href="#exemplar">Practice (Exemplar style)</a></li>
+<li><a href="#checks">Quick check / exit</a></li>
 </ul>
 </section>
 
@@ -44,24 +50,35 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <p>Push a door with the same force near the hinge, at the handle, or directly toward the hinge. The force magnitude alone does not decide the turning effect.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 650" role="img" aria-label="Two top-view door torque diagrams showing an oblique force with perpendicular distance and a force line through the hinge giving zero torque">
-<text x="20" y="30">A. same 12 N force, useful turning effect</text>
-<circle cx="90" cy="155" r="8" fill="var(--text)"/><text x="55" y="135">hinge O</text>
-<line class="stroke" x1="90" y1="155" x2="390" y2="155"/><text x="210" y="138">r = 0.45 m</text>
-<path class="accent" d="M390 155 L475 84 m-18 3 18 -3 -6 17"/><text x="392" y="74">F = 12 N</text>
-<line class="dash" x1="90" y1="155" x2="312" y2="341"/>
-<line class="dash" x1="312" y1="341" x2="475" y2="84"/>
-<path class="thin" d="M302 326 l17 -10 10 17"/>
-<text x="164" y="294">d⊥ = 0.45 sin40°</text>
-<path class="danger" d="M125 105 A62 62 0 0 1 153 155"/><text x="126" y="93">+ torque</text>
-
-<line class="thin" x1="20" y1="375" x2="500" y2="375"/>
-<text x="20" y="410">B. rotate the push until its line passes through O</text>
-<circle cx="90" cy="520" r="8" fill="var(--text)"/><text x="55" y="501">O</text>
-<line class="stroke" x1="90" y1="520" x2="390" y2="520"/>
-<path class="good" d="M390 520 H250 m14 -11 -14 11 14 11"/><text x="307" y="493">same 12 N</text>
+<svg viewBox="0 0 520 650" role="img" aria-label="Force at 40 degrees, exact perpendicular lever arm and CCW torque; second line passes through O" data-figure="p4-torque">
+<defs>
+<marker id="p4-torque-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p4-torque-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p4-torque-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p4-torque-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="30" text-anchor="start">A. oblique push: positive CCW torque</text>
+<line class="stroke" x1="90" y1="155" x2="390" y2="155" id="p4-torque-radius"/>
+<line class="dash" x1="183.168" y1="328.552655" x2="474.264889" y2="84.293363" id="p4-torque-force-line"/>
+<line class="accent" x1="390" y1="155" x2="474.264889" y2="84.293363" id="p4-torque-force" marker-end="url(#p4-torque-a)"/>
+<line class="dash" x1="90" y1="155" x2="213.952773" y2="302.721163" id="p4-torque-lever"/>
+<path class="thin" d="M223.145307 295.007712 L215.431855 285.815178 L206.239322 293.52863" id="p4-torque-right" />
+<circle class="thin" cx="90" cy="155" r="7" style="fill:var(--text)"/>
+<text x="55" y="135" text-anchor="start">O</text>
+<text x="210" y="130" text-anchor="start">r = 0.45 m</text>
+<text x="390" y="65" text-anchor="start">12 N</text>
+<text x="115" y="345" text-anchor="start">d⊥ = 0.45 sin40°</text>
+<text x="340" y="195" text-anchor="start">40°</text>
+<path class="danger" d="M143.12592 140.764953 A55 55 0 0 0 99.55065 100.835574" id="p4-torque-torque-sense" data-center="90 155" data-radius="55" data-start="15" data-end="80" data-sense="ccw" marker-end="url(#p4-torque-d)"/>
+<text x="20" y="390" text-anchor="start">B. line of action through O: zero torque</text>
+<line class="thin" x1="20" y1="365" x2="500" y2="365"/>
 <line class="dash" x1="90" y1="520" x2="470" y2="520"/>
-<text x="175" y="566">line of action passes through O → d⊥ = 0</text>
+<line class="stroke" x1="90" y1="520" x2="390" y2="520"/>
+<line class="good" x1="390" y1="520" x2="250" y2="520" id="p4-torque-radial-force" marker-end="url(#p4-torque-g)"/>
+<circle class="thin" cx="90" cy="520" r="7" style="fill:var(--text)"/>
+<text x="65" y="500" text-anchor="start">O</text>
+<text x="290" y="490" text-anchor="start">12 N</text>
+<text x="260" y="590" text-anchor="middle">d⊥ = 0; τ = 0</text>
 </svg>
 <figcaption>The first picture uses the worked values: r = 0.45 m and a 40° angle between r and F. In the second, the same force has zero torque because its line of action passes through the hinge.</figcaption>
 </figure></div>
@@ -111,21 +128,30 @@ d⊥ = 0.45 sin40° = <b>0.289 m</b><br>
 <p>A puck need not orbit O. If its straight momentum line misses O, it has angular momentum about O.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 500" role="img" aria-label="Two positions of a puck moving right on a horizontal line 2.5 metres above origin, with position vectors and constant miss distance">
-<text x="20" y="30">same physical motion, two puck positions</text>
-<line class="dash" x1="55" y1="155" x2="470" y2="155"/><text x="260" y="92" text-anchor="middle">momentum line y = 2.5 m</text>
-<circle cx="140" cy="155" r="10" fill="var(--accent)"/><circle cx="365" cy="155" r="10" fill="var(--accent)"/>
-<path class="accent" d="M140 155 H220 m-14 -11 14 11 -14 11"/><path class="accent" d="M365 155 H445 m-14 -11 14 11 -14 11"/>
-<text x="158" y="126">p = 4.2 kg m/s</text>
-
-<circle cx="250" cy="390" r="8" fill="var(--text)"/><text x="262" y="396">O</text>
-<line class="good" x1="250" y1="390" x2="140" y2="155"/><line class="good" x1="250" y1="390" x2="365" y2="155"/>
-<text x="155" y="300">r₁</text><text x="344" y="300">r₂</text>
-<line class="thin" x1="250" y1="390" x2="250" y2="155"/>
-<path class="thin" d="M240 165 H250 V175"/>
-<text x="266" y="285">b = 2.5 m</text>
-
-<circle cx="455" cy="400" r="17" fill="none" stroke="var(--text)" stroke-width="2"/><path class="stroke" d="M445 390 L465 410 M465 390 L445 410"/><text x="260" y="465" text-anchor="middle">L points into page (−z)</text>
+<svg viewBox="0 0 520 500" role="img" aria-label="Puck moving +x along y=2.5 m; true right angle at momentum line, L into page" data-figure="p4-puck">
+<defs>
+<marker id="p4-puck-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p4-puck-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p4-puck-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p4-puck-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="260" y="30" text-anchor="middle">puck: p = 4.2 kg m/s right</text>
+<line class="dash" x1="55" y1="155" x2="470" y2="155" id="p4-puck-momentum-line"/>
+<circle class="thin" cx="140" cy="155" r="8" id="p4-puck-puck-0" style="fill:var(--accent)"/>
+<line class="accent" x1="140" y1="155" x2="220" y2="155" id="p4-puck-p-0" marker-end="url(#p4-puck-a)"/>
+<line class="good" x1="250" y1="390" x2="140" y2="155" id="p4-puck-r-0"/>
+<circle class="thin" cx="365" cy="155" r="8" id="p4-puck-puck-1" style="fill:var(--accent)"/>
+<line class="accent" x1="365" y1="155" x2="445" y2="155" id="p4-puck-p-1" marker-end="url(#p4-puck-a)"/>
+<line class="good" x1="250" y1="390" x2="365" y2="155" id="p4-puck-r-1"/>
+<circle class="thin" cx="250" cy="390" r="7" style="fill:var(--text)"/>
+<text x="265" y="400" text-anchor="start">O</text>
+<line class="thin" x1="250" y1="390" x2="250" y2="155" id="p4-puck-lever"/>
+<path class="thin" d="M262 155 L262 167 L250 167" id="p4-puck-right" />
+<text x="270" y="285" text-anchor="start">b = 2.5 m</text>
+<circle class="thin" cx="440" cy="390" r="14"/>
+<line class="thin" x1="433" y1="383" x2="447" y2="397"/>
+<line class="thin" x1="433" y1="397" x2="447" y2="383"/>
+<text x="260" y="465" text-anchor="middle">L: −10.5 kg m²/s, into page</text>
 </svg>
 <figcaption>Although r₁ and r₂ differ, the momentum line stays 2.5 m above O. Therefore |L| = pb stays constant while the puck moves uniformly to the right.</figcaption>
 </figure></div>
@@ -168,15 +194,25 @@ d<b class="vec">L</b>/dt = <b class="vec">v</b>×<b class="vec">p</b> + <b class
 <p class="decision"><b>Decision:</b> torque is not constant, so use the <em>area</em> under τ<sub>z</sub> versus t, not the peak torque.</p>
 
 <div class="figure-card"><figure>
-<svg viewBox="0 0 520 400" role="img" aria-label="Torque-time graph rising linearly from zero to eight newton metres over one point five seconds">
-<text x="20" y="30">external torque about fixed z-axis</text>
-<line class="stroke" x1="85" y1="320" x2="470" y2="320"/><line class="stroke" x1="85" y1="320" x2="85" y2="65"/>
-<text x="440" y="350">t (s)</text><text x="18" y="80">τz (N m)</text>
-<path class="accent" d="M85 320 L410 95"/>
-<path d="M85 320 L410 95 L410 320 Z" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="2"/>
-<line class="dash" x1="410" y1="95" x2="410" y2="320"/><line class="dash" x1="85" y1="95" x2="410" y2="95"/>
-<text x="393" y="350">1.5</text><text x="60" y="101">8</text>
-<text x="205" y="245">area = ½(1.5)(8) = 6</text>
+<svg viewBox="0 0 520 400" role="img" aria-label="Net torque rises from 0 to 8 N m over 1.5 s, angular impulse +6 kg m2/s" data-figure="p4-impulse">
+<defs>
+<marker id="p4-impulse-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p4-impulse-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p4-impulse-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p4-impulse-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="20" y="30" text-anchor="start">external torque about fixed z-axis</text>
+<line class="stroke" x1="85" y1="320" x2="470" y2="320"/>
+<line class="stroke" x1="85" y1="320" x2="85" y2="65"/>
+<text x="480" y="380" text-anchor="end">t (s)</text>
+<text x="18" y="60" text-anchor="start">τz (N m)</text>
+<path class="fill" d="M85 320 L410 95 L410 320 Z" />
+<path class="accent" d="M85 320 L410 95" />
+<line class="dash" x1="410" y1="95" x2="410" y2="320"/>
+<line class="dash" x1="85" y1="95" x2="410" y2="95"/>
+<text x="410" y="350" text-anchor="middle">1.5</text>
+<text x="60" y="101" text-anchor="start">8</text>
+<text x="220" y="245" text-anchor="start">ΔLz = +6</text>
 </svg>
 <figcaption>The plotted triangle uses the actual data. Its area is the angular impulse ΔL<sub>z</sub>.</figcaption>
 </figure></div>
@@ -207,37 +243,57 @@ v<sub>a</sub> = (r<sub>p</sub>/r<sub>a</sub>)v<sub>p</sub> = 10/4 = <b>2.5 km/s<
 </div>
 </details>
 
-<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
-<p class="note">The current textbook chapter is numbered 6; the Exemplar book retains the older Chapter 7 numbering.</p>
+<div class="worked"><h3>Transfer: Cartesian torque and a trapezium impulse</h3><p>With <b class="vec">r</b> = (0.30,0.40,0) m and <b class="vec">F</b> = (10,−5,0) N about the same O, τ<sub>z</sub> = 0.30(−5)−0.40(10) = <b>−5.5 N m</b>.</p><p>If instead the <em>net</em> torque about a fixed z-axis rises linearly from 2 to 6 N m over 3 s and L<sub>z,i</sub> = −4 kg m²/s, use angular impulse: ΔL<sub>z</sub> = (2+6)(3)/2 = 12 kg m²/s; <b>L<sub>z,f</sub> = +8 kg m²/s</b>.</p></div>
 
-<section class="exemplar">
-<h3>Exemplar 7.10</h3>
-<p><b>Restated:</b> Two equal masses m move with equal speeds v in opposite directions on two parallel straight lines. From a point A in their plane, the perpendicular distances to the two paths are d₁ and d₂. Which statements are correct: (a) the first particle has angular-momentum magnitude mvd₁; (b) the second has magnitude mvr₂, where r₂ is its instantaneous position-vector length; (c) total angular momentum is mv(r₁+r₂); (d) the system's total angular momentum is set by the difference of the two signed miss-distance contributions?</p>
-<p class="decision"><b>Decision:</b> for each particle, angular momentum about A depends on the perpendicular distance from A to its momentum line—not on the full position-vector length.</p>
-<p><b>Solution.</b> For particle 1, |L₁| = mvd₁, so (a) is correct. For particle 2, the magnitude is mvd₂, not mvr₂, so (b) is false. The two angular momenta point in opposite ±z directions, so their signed sum depends on d₂−d₁, not r₁+r₂.</p>
-<p class="answer">Answer: (a) and (d).</p>
-<p class="key">Key idea: L = pb uses the perpendicular miss distance b.</p>
+<h2 id="exemplar">3. Practice (Exemplar style)</h2>
+<p class="note">These self-contained practice questions use Exemplar-style ideas. Their original book numbers and exact wording have not been authenticated.</p>
+
+<section class="exemplar" id="practice-7-10" data-previous-label="7.10">
+<h3>Practice (Exemplar style) · opposite paths, signed angular momentum</h3>
+<p><b>Restated:</b> In right-handed x,y,z axes with +z out of the plane, two equal masses m have momenta +mv<b class="vec">i</b> on y = y₁ and −mv<b class="vec">i</b> on y = y₂. The origin O is fixed. Find total L<sub>z</sub>. Compare O between the paths (y₁ = +d₁, y₂ = −d₂) with O below both paths (y₁ = d₁, y₂ = d₂), where d₁,d₂ &gt; 0 are perpendicular distances.</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> use signed y coordinates; do not subtract unsigned distances by habit.</p><div class="eq">L₁z = −mvy₁; L₂z = +mvy₂<br><b>L<sub>total,z</sub> = mv(y₂−y₁)</b><br>O between: L<sub>total,z</sub> = −mv(d₁+d₂), both contributions into the plane.<br>O below both: L<sub>total,z</sub> = mv(d₂−d₁), the contributions oppose.</div><p class="answer">Example: +4<b class="vec">i</b> kg m/s at y = +1 m and −4<b class="vec">i</b> at y = −2 m give −4−8 = −12 kg m²/s.</p><p class="key">Each magnitude is mvd; instantaneous position-vector length is not the lever arm.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.11</h3>
+<section class="exemplar" id="practice-7-11" data-previous-label="7.11">
+<h3>Practice (Exemplar style) · zero axial torque</h3>
 <p><b>Restated:</b> The net external torque component about a specified axis is zero. Which situations are compatible with that: forces radial from a point on the axis, forces applied on the axis, forces parallel to the axis, or nonzero torques that cancel one another?</p>
+<details class="practice-solution"><summary>Show solution and law choice</summary>
 <p class="decision"><b>Decision:</b> “zero net torque about an axis” means the sum of torque components along that axis is zero; individual forces need not vanish.</p>
 <p><b>Solution.</b> A radial force has zero moment about the axis; a force whose line passes through the axis has zero lever arm; a force parallel to the axis has no torque component about that axis; and several nonzero torque components can sum to zero.</p>
 <p class="answer">Answer: all four situations (a), (b), (c) and (d) are compatible.</p>
 <p class="key">Key idea: zero resultant torque is a statement about the signed sum, not about every force separately.</p>
+</details>
 </section>
 
-<section class="exemplar">
-<h3>Exemplar 7.12</h3>
-<p><b>Restated:</b> A force F acts at point P of a lamina. Two different parallel z-axes pass perpendicular to the lamina; P is closer to z′ than to z. Which statements are correct: torque about z is along −k̂; torque about z′ is along −k̂; torque magnitude about z is larger; or the two torques should be added as though they were about one common axis?</p>
-<p class="decision"><b>Decision:</b> torque must be computed separately about each axis. Compare each perpendicular distance and use the right-hand rule independently.</p>
-<p><b>Solution.</b> In the Exemplar geometry, the torque about z points +k̂, so the first statement is false. About z′ it points −k̂, so the second is true. The force line is farther from z than from z′, so |τ<sub>z</sub>| is larger, making the third statement true. Torques about different axes are not components of one common torque sum, so the fourth is false.</p>
-<p class="answer">Answer: (b) and (c).</p>
-<p class="key">Key idea: always attach “about which point/axis?” to a torque.</p>
+<section class="exemplar" id="practice-7-12" data-previous-label="7.12">
+<h3>Practice (Exemplar style) · two origins and one force line</h3>
+<p><b>Restated:</b> In the xy-plane a force <b class="vec">F</b> = 5<b class="vec">i</b> N acts at P = (2,0) m. Compare torques about normal axes through A = (0,0) m and B = (1,1) m. Both positive axes point +z out of the plane. B is closer to P: does it necessarily have smaller torque?</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> compare perpendicular distances to the force line y = 0, then use τ<sub>z</sub> = xF<sub>y</sub>−yF<sub>x</sub> relative to each origin.</p><div class="figure-card"><figure><svg viewBox="0 0 520 360" role="img" aria-label="A=(0,0), B=(1,1), P=(2,0); F=5i; force line passes through A" data-figure="p4-two-axis">
+<defs>
+<marker id="p4-two-axis-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p4-two-axis-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p4-two-axis-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p4-two-axis-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<text x="260" y="30" text-anchor="middle">+z out; F = +5i N</text>
+<line class="dash" x1="50" y1="270" x2="475" y2="270" id="p4-two-axis-force-line"/>
+<line class="accent" x1="350" y1="270" x2="465" y2="270" id="p4-two-axis-force" marker-end="url(#p4-two-axis-a)"/>
+<circle class="thin" cx="90" cy="270" r="5" style="fill:var(--text)"/>
+<text x="90" y="250" text-anchor="middle">A (0,0)</text>
+<circle class="thin" cx="220" cy="140" r="5" style="fill:var(--text)"/>
+<text x="220" y="120" text-anchor="middle">B (1,1)</text>
+<circle class="thin" cx="350" cy="270" r="5" style="fill:var(--text)"/>
+<text x="350" y="250" text-anchor="middle">P (2,0)</text>
+<line class="thin" x1="220" y1="140" x2="220" y2="270" id="p4-two-axis-lever"/>
+<path class="thin" d="M220 258 L232 258 L232 270" id="p4-two-axis-right" />
+<text x="235" y="215" text-anchor="start">1 m</text>
+<text x="260" y="330" text-anchor="middle">τA = 0; τB = +5 N m</text>
+</svg><figcaption>AP = 2 m and BP = √2 m, but A lies on the force line while B is 1 m from it.</figcaption></figure></div><div class="eq">τ<sub>A,z</sub> = 2(0)−0(5) = 0<br>τ<sub>B,z</sub> = 1(0)−(−1)(5) = <b>+5 N m</b></div><p class="answer">The nearer axis B has the larger torque. Distance to P alone does not decide the lever arm; torques about different origins are separate comparisons.</p>
+</details>
 </section>
 
-<h2>4. Quick check</h2>
+<h2 id="checks">4. Quick check</h2>
 <div class="quiz">
 <details><summary>1. A force acts along a line that passes through O. Torque about O?</summary><div><b>Zero.</b> The perpendicular lever arm is zero.</div></details>
 <details><summary>2. A satellite is 3 times farther from the force centre at apogee than at perigee. If perigee speed is 9 km/s, apogee speed?</summary><div><b>3 km/s.</b> At both apses, mr<sub>p</sub>v<sub>p</sub> = mr<sub>a</sub>v<sub>a</sub>.</div></details>

@@ -16,6 +16,15 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 @media(max-width:650px){main{width:min(100% - 20px,860px)}.formula-grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.bridge{grid-template-columns:1fr}.bridge-arrow{justify-content:center;transform:rotate(90deg)}}
 
 .vec{font-weight:700;font-style:normal}
+
+/* Keep nested figure labels legible on a 360 px viewport. */
+svg text{font-size:19px}
+.practice-solution{margin-top:12px}.practice-solution>summary{cursor:pointer;font-weight:800;color:var(--accent);padding:8px 0}
+@media(max-width:620px){.jee-body{padding:4px 10px 14px}.jee-body .figure-card,.exemplar .figure-card{padding:6px;margin-left:-4px;margin-right:-4px}.flow-box{min-width:0;overflow-wrap:anywhere}nav a{min-width:0;overflow-wrap:anywhere}}
+
+svg{display:block;width:100%;height:auto;max-width:560px;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 19px ui-sans-serif,system-ui,sans-serif}
+.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}
+.exemplar{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:19px;padding:18px;margin:18px 0}.exemplar h3{margin-top:0}.doubt{padding:14px 15px;border-left:4px solid var(--warn);border-radius:0 13px 13px 0;margin:16px 0;background:var(--warnSoft)}
 </style>
 </head>
 <body><main>
@@ -34,6 +43,9 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <li><a href="#bridge">Translation ↔ rotation bridge</a></li>
 <li><a href="#formulas">Condition-safe formula sheet</a></li>
 <li><a href="#standards">Standard inertias + JEE axis theorems</a></li>
+<li><a href="#jee-axis">JEE method: axis theorems</a></li>
+<li><a href="#jee-impact">JEE method: impact / sticking / rolling</a></li>
+<li><a href="#mixed">Timed mixed-law practice</a></li>
 <li><a href="#mistakes">Top mistakes</a></li>
 <li><a href="#checks">Final quick checks</a></li>
 </ul>
@@ -48,7 +60,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 </div>
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">Short interaction / collision?</div><div class="arrow">→</div>
-<div class="flow-box">External impulse negligible in a component?</div><div class="arrow">→</div>
+<div class="flow-box">External impulse negligible in a component? If no, use ΔP = J<sub>ext</sub>.</div><div class="arrow">→</div>
 <div class="flow-box">Conserve that momentum component</div>
 </div>
 <div class="flow-row" style="margin-top:10px">
@@ -58,7 +70,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 </div>
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">Rigid body at rest?</div><div class="arrow">→</div>
-<div class="flow-box">Need both translation + rotation balance</div><div class="arrow">→</div>
+<div class="flow-box">Need both translation + rotation balance; also N ≥ 0 and feasible friction</div><div class="arrow">→</div>
 <div class="flow-box">Σ<b class="vec">F</b>=0 and Στ=0</div>
 </div>
 <div class="flow-row" style="margin-top:10px">
@@ -68,7 +80,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 </div>
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">I changes while spinning?</div><div class="arrow">→</div>
-<div class="flow-box">External angular impulse negligible?</div><div class="arrow">→</div>
+<div class="flow-box">External angular impulse negligible? If no, use ΔL<sub>axis</sub>=∫τ<sub>ext,axis</sub>dt.</div><div class="arrow">→</div>
 <div class="flow-box">Conserve signed L about that axis</div>
 </div>
 </div>
@@ -76,23 +88,40 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <div class="note"><b>One habit that prevents many errors:</b> before writing “conserved,” say what is conserved, in which component/about which axis, and why the external impulse or angular impulse is negligible.</div>
 
 <h2 id="bridge">2. Translation ↔ rotation bridge</h2>
-<figure class="concept-map" style="margin:12px 0"><svg viewBox="0 0 320 300" width="100%" style="height:auto;max-width:100%" role="img" aria-label="Concept map: each linear quantity and its rotational partner">
-<style>.cm-b{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.cm-t{fill:var(--text);font:600 14px system-ui,sans-serif}.cm-s{fill:var(--muted);font:12px system-ui,sans-serif}.cm-a{stroke:var(--accent);stroke-width:2;marker-end:url(#cmh)}</style>
-<defs><marker id="cmh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
-<text x="70" y="18" text-anchor="middle" class="cm-s">Linear</text><text x="250" y="18" text-anchor="middle" class="cm-s">Rotation (fixed axis)</text>
-<rect x="10" y="28" width="120" height="40" rx="8" class="cm-b"/><text x="70" y="53" text-anchor="middle" class="cm-t">x, v, a</text>
-<rect x="190" y="28" width="120" height="40" rx="8" class="cm-b"/><text x="250" y="53" text-anchor="middle" class="cm-t">θ, ω, α</text>
-<line x1="132" y1="48" x2="186" y2="48" class="cm-a"/><text x="160" y="80" text-anchor="middle" class="cm-s">v = ωr</text>
-<rect x="10" y="92" width="120" height="40" rx="8" class="cm-b"/><text x="70" y="117" text-anchor="middle" class="cm-t">mass m</text>
-<rect x="190" y="92" width="120" height="40" rx="8" class="cm-b"/><text x="250" y="117" text-anchor="middle" class="cm-t">I = Σ m r²</text>
-<line x1="132" y1="112" x2="186" y2="112" class="cm-a"/>
-<rect x="10" y="156" width="120" height="40" rx="8" class="cm-b"/><text x="70" y="181" text-anchor="middle" class="cm-t">F = ma</text>
-<rect x="190" y="156" width="120" height="40" rx="8" class="cm-b"/><text x="250" y="181" text-anchor="middle" class="cm-t">τ = Iα</text>
-<line x1="132" y1="176" x2="186" y2="176" class="cm-a"/><text x="160" y="208" text-anchor="middle" class="cm-s">τ = r × F</text>
-<rect x="10" y="220" width="120" height="40" rx="8" class="cm-b"/><text x="70" y="245" text-anchor="middle" class="cm-t">p = mv</text>
-<rect x="190" y="220" width="120" height="40" rx="8" class="cm-b"/><text x="250" y="245" text-anchor="middle" class="cm-t">L = Iω</text>
-<line x1="132" y1="240" x2="186" y2="240" class="cm-a"/>
-<text x="160" y="284" text-anchor="middle" class="cm-s">No external torque → L conserved</text>
+<figure class="concept-map" style="margin:12px 0"><svg viewBox="0 0 320 355" role="img" aria-label="Linear and fixed-axis scalar rotational quantities; net axial torque and axial angular momentum" data-figure="p9-map">
+<defs>
+<marker id="p9-map-a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--accent)"/></marker>
+<marker id="p9-map-g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--good)"/></marker>
+<marker id="p9-map-d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--danger)"/></marker>
+<marker id="p9-map-s" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="var(--text)"/></marker>
+</defs>
+<style>#p9-map-labels text{font-size:14px}</style><g id="p9-map-labels">
+<text x="70" y="20" text-anchor="middle">Linear</text>
+<text x="250" y="20" text-anchor="middle">Fixed-axis scalar</text>
+<rect class="fill" x="10" y="40" width="120" height="40" rx="8"/>
+<text x="70" y="65" text-anchor="middle">x, v, a</text>
+<rect class="fill" x="190" y="40" width="120" height="40" rx="8"/>
+<text x="250" y="65" text-anchor="middle">θ, ω, α</text>
+<line class="accent" x1="135" y1="60" x2="182" y2="60" marker-end="url(#p9-map-a)"/>
+<rect class="fill" x="10" y="110" width="120" height="40" rx="8"/>
+<text x="70" y="135" text-anchor="middle">mass m</text>
+<rect class="fill" x="190" y="110" width="120" height="40" rx="8"/>
+<text x="250" y="135" text-anchor="middle">I = Σmr⊥²</text>
+<line class="accent" x1="135" y1="130" x2="182" y2="130" marker-end="url(#p9-map-a)"/>
+<rect class="fill" x="10" y="180" width="120" height="40" rx="8"/>
+<text x="70" y="205" text-anchor="middle">Fnet = ma</text>
+<rect class="fill" x="190" y="180" width="120" height="40" rx="8"/>
+<text x="250" y="205" text-anchor="middle">τnet,axis = Iα</text>
+<line class="accent" x1="135" y1="200" x2="182" y2="200" marker-end="url(#p9-map-a)"/>
+<rect class="fill" x="10" y="250" width="120" height="40" rx="8"/>
+<text x="70" y="275" text-anchor="middle">p = mv</text>
+<rect class="fill" x="190" y="250" width="120" height="40" rx="8"/>
+<text x="250" y="275" text-anchor="middle">Laxis = Iaxisω</text>
+<line class="accent" x1="135" y1="270" x2="182" y2="270" marker-end="url(#p9-map-a)"/>
+<text x="160" y="97" text-anchor="middle">speed = |ω|r⊥</text>
+<text x="160" y="327" text-anchor="middle">zero external axial torque</text>
+<text x="160" y="348" text-anchor="middle">⇒ Laxis constant</text>
+</g>
 </svg><figcaption class="muted" style="font-size:13px">Concept map: every linear idea has a rotational partner about a fixed axis.</figcaption></figure>
 
 <div class="bridge">
@@ -109,17 +138,17 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <section class="formula-card"><h3>Impulse / momentum</h3><div class="eq">Δ<b class="vec">P</b> = ∫<b class="vec">F</b><sub>ext</sub>dt</div><p class="small">If one external impulse component is zero, that momentum component has equal initial and final values.</p></section>
 <section class="formula-card"><h3>Cross product</h3><div class="eq">|<b class="vec">A</b>×<b class="vec">B</b>|=AB sinθ</div><p class="small">Direction by right-hand rule. Reverse order → reverse sign. Parallel/antiparallel → zero.</p></section>
 <section class="formula-card"><h3>Angular motion</h3><div class="eq">ω=dθ/dt<br>α=dω/dt<br><b class="vec">v</b>=<b class="vec">ω</b>×<b class="vec">r</b></div><p class="small">Use radians. Point speed is |v|=|ω|r⊥ about a fixed axis.</p></section>
-<section class="formula-card"><h3>Point acceleration</h3><div class="eq">a<sub>t</sub>=αr⊥<br>a<sub>c</sub>=ω²r⊥ inward</div><p class="small">Tangential part changes speed; inward part changes direction.</p></section>
+<section class="formula-card"><h3>Point acceleration</h3><div class="eq">a<sub>t</sub>=αr⊥<br>a<sub>c</sub>=ω²r⊥ inward</div><p class="small">Here a<sub>t</sub> is the signed tangential component; its magnitude is |α|r<sub>⊥</sub>. The inward part changes direction.</p></section>
 <section class="formula-card"><h3>Torque</h3><div class="eq"><b class="vec">τ</b><sub>O</sub>=<b class="vec">r</b>×<b class="vec">F</b><br>|τ|=Fd⊥</div><p class="small">Name O. The lever arm is the perpendicular distance from O to the full line of action.</p></section>
 <section class="formula-card"><h3>Particle angular momentum</h3><div class="eq"><b class="vec">L</b><sub>O</sub>=<b class="vec">r</b>×<b class="vec">p</b><br>|L|=pb</div><p class="small">b is the perpendicular miss distance from O to the momentum line.</p></section>
 <section class="formula-card"><h3>Torque–angular momentum law</h3><div class="eq"><b class="vec">τ</b><sub>ext,O</sub>=d<b class="vec">L</b><sub>O</sub>/dt</div><p class="small">Use the same fixed origin O in an inertial frame; for systems, standard internal-force assumptions give cancellation of internal torques.</p></section>
-<section class="formula-card"><h3>Rigid-body equilibrium</h3><div class="eq">Σ<b class="vec">F</b>=0<br>Στ=0</div><p class="small">Both are required. Then check contact feasibility: |f|required≤μ<sub>s</sub>N and reaction must lie within the support region.</p></section>
+<section class="formula-card"><h3>Rigid-body equilibrium</h3><div class="eq">Σ<b class="vec">F</b>=0<br>Στ=0</div><p class="small">For static or steady planar principal-axis motion, both are required. Then check contact feasibility: N ≥ 0, |f|required≤μ<sub>s</sub>N and reaction must lie within the support region.</p></section>
 <section class="formula-card"><h3>Moment of inertia</h3><div class="eq">I=Σmᵢr⊥ᵢ²<br>I=∫r⊥²dm<br>k=√(I/M)</div><p class="small">Axis must be specified. Farther mass counts quadratically.</p></section>
 <section class="formula-card"><h3>Fixed-axis dynamics</h3><div class="eq">Στ<sub>axis</sub>=I<sub>axis</sub>α</div><p class="small">Rigid body, fixed axis, constant I about that axis.</p></section>
 <section class="formula-card"><h3>Constant-α kinematics</h3><div class="eq">ω=ω₀+αt<br>Δθ=ω₀t+½αt²<br>ω²=ω₀²+2αΔθ</div><p class="small">Use only when α is constant. Signed area under an ω–t graph gives Δθ.</p></section>
-<section class="formula-card"><h3>Rotational work / power</h3><div class="eq">dW=τ dθ<br>W<sub>net</sub>=Δ(½Iω²)<br>P=τω</div><p class="small">For τ–θ, area gives work. For τ–t, area gives angular impulse—not work.</p></section>
+<section class="formula-card"><h3>Rotational work / power</h3><div class="eq">dW=τ dθ<br>W<sub>net</sub>=Δ(½Iω²)<br>P=τω</div><p class="small">For rigid rotation about the stated fixed axis, use W<sub>net</sub>=Δ(½I<sub>axis</sub>ω²). The torque in W<sub>net</sub> is the net axial torque; a particular applied torque gives only its own work/power. For τ–θ, area gives work. For τ–t, area gives angular impulse—not work.</p></section>
 <section class="formula-card"><h3>Angular momentum conservation</h3><div class="eq">L<sub>axis,i</sub>=L<sub>axis,f</sub></div><p class="small">Only when external angular impulse about that chosen axis is negligible. For rigid rotation, L<sub>axis</sub>=Iω.</p></section>
-<section class="formula-card"><h3>Pure rolling · JEE extra</h3><div class="eq">V<sub>CM</sub>=R|ω|<br>a<sub>CM</sub>=R|α|<br>K=½MV²+½I<sub>CM</sub>ω²</div><p class="small">Use only when there is no slipping; check whether static friction can support the required value.</p></section>
+<section class="formula-card"><h3>Pure rolling · JEE extra</h3><div class="eq">V<sub>CM</sub>=R|ω|<br>a<sub>CM,x</sub>=−Rα<sub>z</sub><br>K=½MV²+½I<sub>CM</sub>ω²</div><p class="small">For a stationary straight horizontal surface and +x right, +z out: v<sub>CM,x</sub>=−Rω<sub>z</sub> and a<sub>CM,x</sub>=−Rα<sub>z</sub> require no slip. They constrain tangential components, not the total CM acceleration on a curved track. <b>The CM kinetic-energy decomposition holds for planar rigid-body motion even during slipping.</b> Only substituting V=R|ω| needs no slip; check |f|≤μ<sub>s</sub>N.</p></section>
 </div>
 
 <h2 id="standards">4. Standard inertias + axis theorems</h2>
@@ -137,12 +166,12 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 </tbody>
 </table></div>
 
-<details class="jee-method"><summary>JEE checkpoint: axis theorems in 20 seconds</summary><div class="jee-body">
+<details class="jee-method" id="jee-axis"><summary>JEE method: axis theorems in 20 seconds</summary><div class="jee-body">
 <p class="decision"><b>Question 1:</b> are the old and new axes parallel?</p><p>If yes and one goes through that body's CM, use <b>I=I<sub>CM</sub>+Md²</b>, where d is the shortest axis separation.</p>
 <p class="decision"><b>Question 2:</b> are you dealing with a plane lamina and three concurrent perpendicular axes?</p><p>If yes, use <b>I<sub>z</sub>=I<sub>x</sub>+I<sub>y</sub></b>. Example: disc symmetry gives I<sub>diameter</sub>=MR²/4.</p>
 </div></details>
 
-<details class="jee-method"><summary>JEE checkpoint: impact / sticking / rolling</summary><div class="jee-body">
+<details class="jee-method" id="jee-impact"><summary>JEE method: impact / sticking / rolling</summary><div class="jee-body">
 <p><b>Impact at a fixed axle:</b> conserve angular momentum about the axle only if external angular impulse about it is negligible. Include incoming particle angular momentum with its sign: L=±mvb.</p>
 <p><b>Sticking:</b> angular momentum may be conserved while kinetic energy decreases.</p>
 <p><b>Rolling:</b> do not write V=Rω while slipping. First decide whether the contact is no-slip; then use translation + rotation equations and test |f|required≤μ<sub>s</sub>N.</p>
@@ -164,6 +193,19 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <p>If I=0.40 kg m² and net torque is 2.0 N m:</p><div class="eq">α=τ/I=<b>5 rad/s²</b></div>
 <p>If I changes from 0.80 to 0.50 kg m² while L is conserved and ω<sub>i</sub>=5 rad/s:</p><div class="eq">0.80(5)=0.50ω<sub>f</sub> → <b>ω<sub>f</sub>=8 rad/s</b></div>
 </div>
+
+<div class="doubt"><b>Student doubt: “Which law do I use when both translation and rotation happen?”</b><br>Draw one body and its forces. Use Σ<b class="vec">F</b> = M<b class="vec">a</b><sub>CM</sub> for translation and τ<sub>CM,z</sub> = I<sub>CM,z</sub>α<sub>z</sub> for planar rotation. Add a no-slip constraint only after checking the contact. During a strike use impulse laws; conserve a momentum component only when its external impulse is negligible.</div>
+<div class="card"><h3>Cutout recipe and dimensions</h3><p>Find the removed mass from density/area. Subtract its mass and first moment for CM. For inertia, shift the removed piece to the <em>same target axis</em> before subtraction. If a new remaining-CM axis is wanted, shift the complete remaining body afterward.</p><div class="tablebox"><table><thead><tr><th>Quantity</th><th>SI unit</th><th>Dimensions</th></tr></thead><tbody><tr><td>Momentum / impulse</td><td>kg m/s / N s</td><td>MLT⁻¹</td></tr><tr><td>Angular momentum / angular impulse</td><td>kg m²/s / N m s</td><td>ML²T⁻¹</td></tr><tr><td>Torque / work</td><td>N m / J</td><td>ML²T⁻²</td></tr><tr><td>Inertia</td><td>kg m²</td><td>ML²</td></tr><tr><td>Angular velocity / acceleration</td><td>rad/s / rad/s²</td><td>T⁻¹ / T⁻²</td></tr><tr><td>Power</td><td>W</td><td>ML²T⁻³</td></tr></tbody></table></div><p>Torque and energy share dimensions but describe different quantities. For straight-incline rolling with I = βMR², a = g sinθ/(1+β); require μ<sub>s</sub> ≥ β tanθ/(1+β).</p></div>
+<h2 id="mixed">Timed mixed-law practice · 8 minutes</h2><p>Choose the system, origin/axis and law before opening each solution. These original exercises are Exemplar-style practice, with no verified book numbers.</p>
+<section class="exemplar"><h3>Practice (Exemplar style) · cutout and cross products</h3><p><b>Restated:</b> (a) A uniform disc of mass 4 kg and radius 2 m loses a radius-1 m hole centred at x = +1 m. Find remaining CM and inertia about the original central normal. (b) Separately, at <b class="vec">r</b> = (2,1,0) m, a force is (3,−4,0) N and a 2 kg particle has velocity 3<b class="vec">i</b> m/s. Find torque and particle angular momentum about O.</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> subtract the hole on one axis; distinguish <b class="vec">r</b>×<b class="vec">F</b> from <b class="vec">r</b>×<b class="vec">p</b>.</p><div class="eq">m<sub>hole</sub> = 1 kg; x<sub>CM</sub> = −1/3 m<br>I<sub>O</sub> = ½(4)(2²)−[½(1)(1²)+1(1²)] = <b>6.5 kg m²</b><br>τ<sub>z</sub> = 2(−4)−1(3) = <b>−11 N m</b><br>L<sub>z</sub> = 2(0)−1(6) = <b>−6 kg m²/s</b></div></details>
+</section>
+<section class="exemplar"><h3>Practice (Exemplar style) · balance then braking</h3><p><b>Restated:</b> (a) A uniform 6 m beam weighs 120 N and rests on end supports A and B, with a 60 N downward load 4 m from A. Find reactions. (b) Separately, a rotor has I = 2 kg m² and ω₀ = +10 rad/s. A constant net brake torque −5 N m acts until rest. Find stopping time and signed angle.</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> beam: use both static balances; rotor: dynamics then constant-α kinematics.</p><div class="eq">6R<sub>B</sub> = 120(3)+60(4) → <b>R<sub>B</sub> = 100 N; R<sub>A</sub> = 80 N</b><br>α = −5/2 = −2.5 rad/s² → <b>t = 4 s; Δθ = 20 rad</b></div></details>
+</section>
+<section class="exemplar"><h3>Practice (Exemplar style) · rolling versus angular impulse</h3><p><b>Restated:</b> (a) A uniform 2 kg disc of radius 0.50 m rolls right at 4 m/s without slipping on a stationary horizontal floor. Find total kinetic energy and top/contact speeds. (b) A uniform solid sphere of mass m and radius R starts at rest on a horizontal floor. A rightward impulse J is applied at height h = 7R/5, with negligible tangential floor impulse. Is angular momentum about CM conserved during the strike? Does it roll immediately?</p><details class="practice-solution"><summary>Show solution and law choice</summary>
+<p class="decision"><b>Decision:</b> use CM energy decomposition for the disc and angular impulse for the sphere.</p><div class="eq">I<sub>disc,CM</sub> = 0.25 kg m²; |ω| = 8 rad/s<br>K = ½(2)(4²)+½(0.25)(8²) = <b>24 J</b><br>top = <b>8 m/s</b>; contact = <b>0</b><br>Sphere: ΔL<sub>CM</sub> = J(2R/5) ≠ 0 (clockwise positive)<br>ω = J/(mR), v = J/m = Rω → <b>immediate rolling</b></div><p class="answer">CM angular momentum is not conserved during the off-centre strike. No subsequent sliding-friction loss is needed; impact energy need not be conserved.</p></details>
+</section>
 
 <h2 id="mistakes">6. Top mistakes — and the correction</h2>
 <div class="mistake"><b>Mistake 1: averaging positions to get CM.</b><br><b>Fix:</b> use a mass-weighted average. Ordinary average works only for equal masses.</div>
