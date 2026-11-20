@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion of the Centre of Mass and Linear Momentum · Class 11 Physics</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}main{width:min(820px,calc(100% - 24px));margin:auto;padding:22px 0 54px}a{color:var(--accent)}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(1.4rem,5vw,1.95rem);line-height:1.2;margin:40px 0 14px}h3{font-size:1.12rem;margin:24px 0 8px}p{margin:10px 0}.lede{font-size:1.08rem;color:var(--muted)}
+.hero,.card,.figure-card,.worked,.quiz,.exemplar,.flow,.jee-method{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.hero,.card,.worked,.exemplar{padding:18px;margin:18px 0}.figure-card{padding:10px;margin:17px 0;overflow:hidden}.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:13px 0;overflow-wrap:anywhere}.note,.doubt,.mistake,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}.note{background:var(--accentSoft);border-color:var(--accent)}.doubt,.mistake{background:var(--warnSoft);border-color:var(--warn)}.memory{background:var(--goodSoft);border-color:var(--good)}
+figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:560px;height:auto;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 15px ui-sans-serif,system-ui,sans-serif}.stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}.goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}.warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
+.flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
+@media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Class 11 Physics · Chapter 6 · Page 2/9</div>
+<h1>Motion of the centre of mass and linear momentum</h1>
+<p class="lede">The main exam skill is not “write conservation of momentum.” It is: <b>draw the system boundary, choose a direction, and decide whether external impulse in that direction is negligible.</b></p>
+
+<section class="hero">
+<b>Core picture:</b> internal forces can rearrange a system violently, but only the resultant <em>external</em> force changes the motion of its centre of mass.
+</section>
+
+<section class="card contents">
+<b>On this page</b>
+<ul>
+<li><a href="#boundary">Core route: system boundary and CM motion</a></li>
+<li><a href="#momentum">Core route: momentum, impulse and collisions</a></li>
+<li><a href="#jee-boat">JEE method: person walking on a free boat</a></li>
+<li><a href="#jee-explosion">JEE method: explosion / recoil</a></li>
+<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+</ul>
+</section>
+
+<h2 id="boundary">1. Start with the system boundary</h2>
+<p>Suppose two skaters on smooth ice push each other apart. Each skater feels a strong force, but if the system is “both skaters together,” the push forces are internal and appear as an equal-and-opposite pair.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 650" role="img" aria-label="Two skaters before and after pushing apart with a system boundary, internal forces, support and weight arrows, and fixed centre of mass">
+<text x="20" y="30">before push: system at rest</text>
+<rect class="dash" x="36" y="52" width="448" height="220" rx="20"/>
+<circle class="fill" cx="180" cy="150" r="42"/><circle class="goodfill" cx="340" cy="150" r="34"/>
+<text x="151" y="156">50 kg</text><text x="313" y="156">30 kg</text>
+<path class="accent" d="M218 150 H258 m-12 -11 12 11 -12 11"/>
+<path class="good" d="M302 150 H262 m12 -11 -12 11 12 11"/>
+<text x="193" y="111">internal force pair</text>
+<circle cx="240" cy="220" r="7" fill="var(--danger)"/><text x="252" y="226">CM</text>
+<path class="stroke" d="M180 192 V232 m-10 -12 10 12 10 -12"/><text x="145" y="253">weight</text>
+<path class="stroke" d="M340 192 V232 m-10 -12 10 12 10 -12"/><text x="350" y="253">weight</text>
+<path class="stroke" d="M180 108 V72 m-10 12 10 -12 10 12"/><text x="111" y="76">support</text>
+<path class="stroke" d="M340 116 V80 m-10 12 10 -12 10 12"/><text x="350" y="84">support</text>
+
+<line class="thin" x1="20" y1="305" x2="500" y2="305"/>
+<text x="20" y="338">after push: equal and opposite momenta</text>
+<rect class="dash" x="36" y="360" width="448" height="220" rx="20"/>
+<circle class="fill" cx="145" cy="465" r="42"/><circle class="goodfill" cx="390" cy="465" r="34"/>
+<text x="116" y="471">50 kg</text><text x="363" y="471">30 kg</text>
+<path class="accent" d="M100 465 H48 m14 -11 -14 11 14 11"/><text x="51" y="439">1.2 m/s</text>
+<path class="good" d="M427 465 H493 m-14 -11 14 11 -14 11"/><text x="405" y="439">2.0 m/s</text>
+<circle cx="240" cy="535" r="7" fill="var(--danger)"/><text x="252" y="541">CM unchanged</text>
+<text x="74" y="610">p₁ = −60 kg m/s</text><text x="298" y="610">p₂ = +60 kg m/s</text>
+</svg>
+<figcaption>The arrows use real values: 50(−1.2) = −60 kg m/s and 30(+2.0) = +60 kg m/s. Horizontally, internal forces cancel; vertically, support balances weight. Therefore the system CM remains at rest.</figcaption>
+</figure></div>
+
+<div class="doubt"><b>Student doubt: “They push really hard. Why doesn’t the CM speed up?”</b><br>The strength of an internal force is irrelevant to the net system force: the two push forces cancel when both skaters are inside the boundary. Only forces crossing the boundary can accelerate the CM.</div>
+
+<h3>Differentiate the CM position</h3>
+<p class="decision"><b>Deciding question:</b> Is this a fixed set of particles with constant masses?</p>
+<div class="eq">
+R⃗<sub>CM</sub> = Σmᵢr⃗ᵢ/M<br>
+<b>V⃗<sub>CM</sub> = Σmᵢv⃗ᵢ/M</b>
+</div>
+<p>Multiply by total mass M:</p>
+<div class="eq">
+<b>P⃗ = Σmᵢv⃗ᵢ = M V⃗<sub>CM</sub></b>
+</div>
+
+<p class="decision"><b>Deciding question:</b> What is the resultant external force on the chosen system, in the inertial frame being used?</p>
+<div class="eq">
+<b>F⃗<sub>ext</sub> = M a⃗<sub>CM</sub> = dP⃗/dt</b>
+</div>
+
+<div class="tablebox"><table>
+<thead><tr><th>Statement</th><th>Condition</th><th>What you may conclude</th><th>What you may NOT conclude</th></tr></thead>
+<tbody>
+<tr><td>F<sub>ext,x</sub> = 0 throughout</td><td>No resultant external force in x during the whole interval</td><td>P<sub>x</sub> and V<sub>CM,x</sub> stay constant at every instant</td><td>Individual particles need not keep constant velocities</td></tr>
+<tr><td>J<sub>ext,x</sub> = 0 over an interval</td><td>Net external impulse in x is zero</td><td>P<sub>x,final</sub> = P<sub>x,initial</sub></td><td>F<sub>ext,x</sub> need not have been zero at every instant</td></tr>
+<tr><td>Internal forces are large</td><td>Both interacting bodies are inside the system boundary</td><td>They cancel in the total-force sum</td><td>They do not imply zero motion of each body</td></tr>
+</tbody>
+</table></div>
+
+<div class="flow">
+<h3>Flowchart: may I conserve momentum?</h3>
+<div class="flow-row">
+<div class="flow-box">1. Circle the bodies in the system</div><div class="arrow">→</div>
+<div class="flow-box">2. Choose one component, e.g. horizontal</div><div class="arrow">→</div>
+<div class="flow-box">3. Ask: what external impulse acts in that component?</div>
+</div>
+<div class="flow-row" style="margin-top:10px">
+<div class="flow-box">Negligible / zero impulse</div><div class="arrow">→</div>
+<div class="flow-box">Conserve that momentum component</div><div class="arrow">→</div>
+<div class="flow-box">Otherwise use ΔP = J<sub>ext</sub></div>
+</div>
+</div>
+
+<h2 id="momentum">2. Momentum conservation does not mean energy conservation</h2>
+<div class="worked">
+<h3><span class="step">Worked 1 ·</span> Sticking collision on a smooth track</h3>
+<p>A 3 kg cart moves right at 5 m/s and a 2 kg cart moves left at 1 m/s. They stick.</p>
+<p class="decision"><b>Decision:</b> over the short collision, horizontal external impulse is negligible → conserve horizontal momentum. Because they stick, both share one final velocity.</p>
+<div class="eq">
+P<sub>before</sub> = 3(5) + 2(−1) = <b>+13 kg m/s</b><br>
+V<sub>CM</sub> = P/M = 13/5 = <b>+2.6 m/s</b><br>
+v<sub>final</sub> = <b>+2.6 m/s</b>
+</div>
+<p>Now check kinetic energy rather than assuming it is conserved:</p>
+<div class="eq">
+K<sub>before</sub> = ½(3)(5²) + ½(2)(1²) = <b>38.5 J</b><br>
+K<sub>after</sub> = ½(5)(2.6²) = <b>16.9 J</b><br>
+loss = <b>21.6 J</b>
+</div>
+</div>
+
+<div class="doubt"><b>Student doubt: “They stuck together. Can I conserve kinetic energy too?”</b><br>No. Sticking tells you the collision is perfectly inelastic. Momentum is conserved when the relevant external impulse is negligible; kinetic energy is not.</div>
+
+<h3>Impulse changes system momentum</h3>
+<p class="decision"><b>Deciding question:</b> Is the external force known over a finite time interval rather than zero?</p>
+<div class="eq"><b>ΔP⃗ = J⃗<sub>ext</sub> = ∫F⃗<sub>ext</sub>dt</b></div>
+
+<div class="worked">
+<h3><span class="step">Worked 2 · transfer ·</span> Push the combined carts</h3>
+<p>The joined 5 kg carts from Worked 1 have momentum +13 kg m/s. A constant external force of −10 N acts for 0.40 s.</p>
+<div class="eq">
+J = FΔt = (−10)(0.40) = <b>−4 N s</b><br>
+P<sub>final</sub> = 13 − 4 = <b>+9 kg m/s</b><br>
+V<sub>CM,final</sub> = 9/5 = <b>+1.8 m/s</b><br>
+a<sub>CM</sub> = F/M = −10/5 = <b>−2.0 m/s²</b>
+</div>
+</div>
+
+<div class="note"><b>Zero impulse is weaker than zero force.</b> A force can act first one way and then the other, giving zero net impulse. Then the initial and final momenta match even though the momentum changed in between.</div>
+
+<div class="memory"><b>Core-route recap:</b> for a fixed-mass system in an inertial frame, P⃗ = M V⃗<sub>CM</sub>; zero resultant external force in a component keeps that momentum component constant throughout, while zero net external impulse only guarantees equal endpoint values.</div>
+
+<details class="jee-method" id="jee-boat">
+<summary>JEE method: person walking on a freely moving boat</summary>
+<div class="jee-body">
+<p>A 45 kg passenger walks 4.0 m to the right <em>relative to the deck</em> of a 75 kg boat. The boat starts at rest on calm water; neglect external horizontal force.</p>
+<p class="decision"><b>Decision:</b> no external horizontal force → horizontal CM position stays fixed. But “4.0 m” is a relative displacement, not the passenger's shore displacement.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 470" role="img" aria-label="Boat and passenger before and after walking, on the same shore grid, with centre of mass guide">
+<text x="20" y="30">shore grid: 50 SVG units = 1 m</text>
+<line class="thin" x1="40" y1="420" x2="480" y2="420"/>
+<g>
+<line class="dash" x1="80" y1="405" x2="80" y2="435"/><line class="dash" x1="130" y1="405" x2="130" y2="435"/><line class="dash" x1="180" y1="405" x2="180" y2="435"/><line class="dash" x1="230" y1="405" x2="230" y2="435"/><line class="dash" x1="280" y1="405" x2="280" y2="435"/><line class="dash" x1="330" y1="405" x2="330" y2="435"/><line class="dash" x1="380" y1="405" x2="380" y2="435"/><line class="dash" x1="430" y1="405" x2="430" y2="435"/>
+</g>
+<text x="20" y="72">before</text>
+<path class="fill" d="M150 135 H370 L342 185 H178 Z"/>
+<circle cx="260" cy="112" r="18" fill="var(--goodSoft)" stroke="var(--good)" stroke-width="2"/>
+<text x="238" y="91">passenger</text>
+<line class="danger" x1="235" y1="72" x2="235" y2="375"/><text x="246" y="384">system CM guide</text>
+
+<line class="thin" x1="20" y1="225" x2="500" y2="225"/>
+<text x="20" y="258">after</text>
+<path class="fill" d="M75 315 H295 L267 365 H103 Z"/>
+<circle cx="385" cy="292" r="18" fill="var(--goodSoft)" stroke="var(--good)" stroke-width="2"/>
+<text x="345" y="268">passenger</text>
+<path class="accent" d="M150 390 H75 m13 -10 -13 10 13 10"/><text x="87" y="401">boat −1.5 m</text>
+<path class="good" d="M260 275 H385 m-13 -10 13 10 -13 10"/><text x="287" y="253">passenger +2.5 m</text>
+</svg>
+<figcaption>The drawing uses the solved shore displacements: boat −1.5 m and passenger +2.5 m, so the passenger moves 4.0 m relative to the boat while the system CM guide remains fixed.</figcaption>
+</figure></div>
+
+<p>Let the boat's shore displacement be b. Then the passenger's shore displacement is b + 4.</p>
+<div class="eq">
+75b + 45(b + 4) = 0<br>
+120b = −180<br>
+<b>b = −1.5 m</b><br>
+passenger displacement = −1.5 + 4 = <b>+2.5 m</b>
+</div>
+<p>Check: the final separation change is 2.5 − (−1.5) = 4.0 m, exactly the stated relative walk.</p>
+</div>
+</details>
+
+<details class="jee-method" id="jee-explosion">
+<summary>JEE method: explosion and recoil</summary>
+<div class="jee-body">
+<p>A body initially at rest breaks into a 2 kg fragment moving right at 6 m/s and a 4 kg fragment.</p>
+<p class="decision"><b>Decision:</b> during the brief explosion, external impulse is negligible. Internal explosion forces can be huge, but total momentum remains the initial zero.</p>
+<div class="eq">
+0 = 2(+6) + 4v₂<br>
+v₂ = <b>−3 m/s</b>
+</div>
+<p>The fragments do <em>not</em> stop at the old CM. The CM stays at rest because their mass-weighted velocities cancel.</p>
+<div class="doubt"><b>Student doubt: “Momentum is conserved, so the pieces must stop at the CM?”</b><br>No. Conservation constrains the mass-weighted sum of velocities, not each velocity separately. A moving CM would continue moving through the explosion if external impulse were negligible.</div>
+</div>
+</details>
+
+<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<p class="note">The current textbook chapter is numbered 6; the Exemplar book retains the older Chapter 7 numbering.</p>
+
+<section class="exemplar">
+<h3>Exemplar 7.9</h3>
+<p><b>Restated:</b> Choose every correct statement:</p>
+<ol class="options" type="a">
+<li>In general rotational motion, angular momentum and angular velocity need not be parallel.</li>
+<li>For any fixed-axis rotation, angular momentum and angular velocity must be parallel.</li>
+<li>For translational motion of a fixed-mass particle/body, linear momentum is parallel to velocity.</li>
+<li>In general translation, acceleration must be parallel to velocity.</li>
+</ol>
+<p class="decision"><b>Decision:</b> separate translational identities from rotational ones; do not infer the direction of acceleration from the direction of velocity.</p>
+<p><b>Solution.</b> Statement (c) follows directly from p⃗ = m v⃗ for positive scalar mass. Statement (d) is false: in projectile motion, acceleration is downward while velocity generally is not. Statement (a) is true for general 3D rotation; statement (b) is not guaranteed for an arbitrary body rotating about a fixed axis.</p>
+<p class="answer">Answer: (a) and (c).</p>
+<p class="key">Key idea for this page: linear momentum of a fixed-mass particle is parallel to its velocity, and system momentum is parallel to V⃗<sub>CM</sub> because P⃗ = M V⃗<sub>CM</sub>.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.20</h3>
+<p><b>Restated:</b> A complete wheel rotates uniformly about its central perpendicular axis. Its particles have centripetal acceleration, yet no net external force is needed for translational equilibrium. Explain the apparent contradiction. Then ask whether an asymmetric half-wheel can maintain uniform rotation about an axis through its CM without external action.</p>
+<p class="decision"><b>Decision:</b> distinguish acceleration of individual particles from acceleration of the system CM, and distinguish internal-force cancellation from the separate torque question.</p>
+<p><b>Solution, CM part.</b> Each particle of the full wheel needs a centripetal force. Those forces are supplied by internal elastic forces within the wheel. When summed over the complete symmetric system, internal force pairs cancel, so the resultant external force can be zero and a<sub>CM</sub> = 0 even though individual particles accelerate.</p>
+<p><b>Rotation preview.</b> For the half-wheel, mass is not symmetrically distributed about the rotation axis. Maintaining the specified uniform rotation generally requires an external torque; the torque details belong to later pages.</p>
+<p class="answer">Answer: particle acceleration does not imply CM acceleration; internal forces can provide centripetal accelerations while summing to zero for the system.</p>
+<p class="key">Key idea: Newton's second law for the CM uses the resultant external force, not the sum of magnitudes of all forces on all particles.</p>
+</section>
+
+<h2>4. Quick check</h2>
+<div class="quiz">
+<details><summary>1. A system starts at rest and splits. A 2 kg piece moves right at 8 m/s; a 6 kg piece is the only other fragment. Its velocity?</summary><div><b>8/3 m/s left.</b> Set 2(8)+6v=0.</div></details>
+<details><summary>2. A freely falling object explodes in mid-air. Ignore air drag. What is the subsequent CM acceleration?</summary><div><b>g downward.</b> Gravity remains the external force on the complete system.</div></details>
+<details><summary>3. Initial and final momentum are equal. Must the resultant external force have been zero throughout?</summary><div><b>No.</b> Only the net external impulse over the interval must be zero; the force could change sign.</div></details>
+<details><summary>4. In a short collision, vertical external impulse is large but horizontal external impulse is negligible. Which momentum component may be conserved?</summary><div><b>Horizontal momentum only.</b> Conservation is component-wise.</div></details>
+</div>
+
+<div class="memory"><b>Page memory:</b> after choosing a fixed-mass system and an inertial frame, use P⃗ = M V⃗<sub>CM</sub>; conserve only those momentum components whose net external impulse is negligible over the stated interval.</div>
+
+<nav aria-label="Page navigation"><a href="01-rigid-bodies-centre-of-mass.html">← Rigid bodies &amp; CM</a><a class="next" href="03-vector-product-angular-velocity.html">Next: Vector product &amp; angular velocity →</a></nav>
+</main></body></html>
