@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8.1 Introduction · Mechanical Properties of Solids</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --text: #172033;
+      --muted: #5e6878;
+      --line: #d9e0ea;
+      --accent: #2457c5;
+      --accent-soft: #eaf0ff;
+      --good: #17633a;
+      --good-soft: #e9f8ef;
+      --warn: #8a4b00;
+      --warn-soft: #fff4df;
+      --danger: #9b2c2c;
+      --shadow: 0 10px 30px rgba(20, 34, 62, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0e1219;
+        --surface: #171d27;
+        --surface-2: #202836;
+        --text: #edf2fa;
+        --muted: #aab4c3;
+        --line: #303b4e;
+        --accent: #8fb0ff;
+        --accent-soft: #1d2c50;
+        --good: #85d3a4;
+        --good-soft: #173425;
+        --warn: #ffc56f;
+        --warn-soft: #3c2a12;
+        --danger: #ff9a9a;
+        --shadow: none;
+      }
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fb; --surface: #ffffff; --surface-2: #eef2f7; --text: #172033;
+      --muted: #5e6878; --line: #d9e0ea; --accent: #2457c5; --accent-soft: #eaf0ff;
+      --good: #17633a; --good-soft: #e9f8ef; --warn: #8a4b00; --warn-soft: #fff4df;
+      --danger: #9b2c2c; --shadow: 0 10px 30px rgba(20, 34, 62, .08);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1219; --surface: #171d27; --surface-2: #202836; --text: #edf2fa;
+      --muted: #aab4c3; --line: #303b4e; --accent: #8fb0ff; --accent-soft: #1d2c50;
+      --good: #85d3a4; --good-soft: #173425; --warn: #ffc56f; --warn-soft: #3c2a12;
+      --danger: #ff9a9a; --shadow: none;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.62 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    main { width: min(820px, calc(100% - 28px)); margin: 0 auto; padding: 24px 0 52px; }
+    .eyebrow {
+      font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(2rem, 8vw, 3.15rem); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 14px; }
+    h2 { font-size: clamp(1.45rem, 5vw, 2rem); line-height: 1.18; letter-spacing: -.025em; margin: 38px 0 14px; }
+    h3 { font-size: 1.12rem; margin: 24px 0 8px; }
+    p { margin: 10px 0; }
+    .lede { font-size: 1.08rem; color: var(--muted); max-width: 68ch; }
+    .hero, .card, .figure-card, .quiz, .exam-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+    }
+    .hero { padding: 22px; margin: 22px 0 28px; }
+    .hero strong { color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .card { padding: 18px; }
+    .card p:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block; padding: 4px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 800; margin-bottom: 8px;
+    }
+    .contrast {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch;
+      margin: 20px 0;
+    }
+    .contrast .side { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+    .contrast .vs { align-self: center; font-weight: 900; color: var(--muted); }
+    .figure-card { padding: 10px; overflow-x: auto; margin: 18px 0; }
+    figure { margin: 0; min-width: 520px; }
+    figcaption { color: var(--muted); font-size: .9rem; padding: 8px 10px 4px; }
+    svg { width: 100%; height: auto; display: block; color: var(--text); }
+    svg .stroke { stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    svg .thin { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    svg .accent { stroke: var(--accent); fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    svg .accent-fill { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+    svg .good-fill { fill: var(--good-soft); stroke: var(--good); stroke-width: 2; }
+    svg .warn-fill { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2; }
+    svg text { fill: currentColor; font: 600 14px ui-sans-serif, system-ui, sans-serif; }
+    .note, .trap, .memory {
+      padding: 15px 16px; border-left: 4px solid; border-radius: 0 14px 14px 0; margin: 16px 0;
+    }
+    .note { background: var(--accent-soft); border-color: var(--accent); }
+    .memory { background: var(--good-soft); border-color: var(--good); }
+    .trap { background: var(--warn-soft); border-color: var(--warn); }
+    .small { font-size: .93rem; color: var(--muted); }
+    .exam-card { padding: 18px; margin: 14px 0; }
+    .exam-card b:first-child { color: var(--accent); }
+    .sequence {
+      display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 18px 0;
+    }
+    .step { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--surface); }
+    .step .n { font-weight: 900; color: var(--accent); font-size: .8rem; }
+    .quiz { overflow: hidden; margin: 14px 0; }
+    details { border-top: 1px solid var(--line); }
+    details:first-child { border-top: 0; }
+    summary { cursor: pointer; padding: 16px 18px; font-weight: 750; }
+    details div { padding: 0 18px 17px; color: var(--muted); }
+    nav {
+      margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    nav a, nav span { min-width: 0; }
+    nav .next { text-align: right; font-weight: 800; }
+    .disabled { color: var(--muted); }
+    @media (max-width: 620px) {
+      main { width: min(100% - 22px, 820px); padding-top: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .contrast { grid-template-columns: 1fr; }
+      .contrast .vs { text-align: center; }
+      .sequence { grid-template-columns: 1fr; }
+      .hero, .card, .exam-card { border-radius: 17px; }
+      figure { min-width: 500px; }
+      nav { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<main id="top">
+  <div class="eyebrow">Mechanical Properties of Solids · 8.1</div>
+  <h1>Solids are not really rigid</h1>
+  <p class="lede">A steel beam may look perfectly rigid, but every real solid changes shape or size when forces act on it. The key question is what happens <em>after the force is removed</em>.</p>
+
+  <section class="hero" aria-label="Core idea">
+    <strong>One idea unlocks this section:</strong>
+    <p>If the body recovers its original size and shape after unloading, the deformation is <b>elastic</b>. If a change remains, the deformation is <b>plastic</b>.</p>
+  </section>
+
+  <h2>1. Start with the “rigid body” myth</h2>
+  <p>In earlier mechanics, calling an object a rigid body is a useful approximation: we pretend distances between its particles do not change. Real solids are different. Pull, push, bend or twist them strongly enough and their particles shift slightly, so the body deforms.</p>
+  <div class="note"><b>Deformation</b> simply means a change in shape, size, or both due to an applied force.</div>
+
+  <div class="figure-card">
+    <figure aria-labelledby="elastic-plastic-caption">
+      <svg viewBox="0 0 760 350" role="img" aria-label="Spring recovers after stretching while putty retains deformation">
+        <text x="20" y="34">ELASTIC: spring</text>
+        <text x="405" y="34">PLASTIC: putty</text>
+
+        <text x="22" y="78">before</text>
+        <path class="accent" d="M95 72 H130 q10 -22 20 0 t20 0 t20 0 t20 0 t20 0 H265"/>
+        <line class="thin" x1="78" y1="52" x2="78" y2="92"/>
+        <line class="thin" x1="280" y1="52" x2="280" y2="92"/>
+
+        <text x="22" y="164">loaded</text>
+        <path class="accent" d="M95 158 H118 q12 -22 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 H300"/>
+        <line class="thin" x1="78" y1="138" x2="78" y2="178"/>
+        <path class="thin" d="M306 158 h36 m-12 -12 12 12 -12 12"/>
+        <path class="thin" d="M91 158 H55 m12 -12 -12 12 12 12"/>
+
+        <text x="22" y="252">after</text>
+        <path class="good-fill" d="M95 246 H130 q10 -22 20 0 t20 0 t20 0 t20 0 t20 0 H265"/>
+        <text x="110" y="302">original length returns</text>
+
+        <text x="407" y="78">before</text>
+        <rect class="accent-fill" x="490" y="52" rx="22" ry="22" width="150" height="52"/>
+        <text x="407" y="164">loaded</text>
+        <path class="accent-fill" d="M490 139 Q565 119 640 139 L640 184 Q565 201 490 184 Z"/>
+        <path class="thin" d="M565 120 v-30 m-12 12 12 -12 12 12"/>
+        <path class="thin" d="M565 202 v30 m-12 -12 12 12 12 -12"/>
+        <text x="407" y="252">after</text>
+        <path class="warn-fill" d="M490 227 Q565 207 640 227 L640 272 Q565 289 490 272 Z"/>
+        <text x="472" y="320">new shape remains</text>
+      </svg>
+      <figcaption id="elastic-plastic-caption">The force can deform both objects. Recovery after unloading — not the mere presence of deformation — decides whether the response is elastic.</figcaption>
+    </figure>
+  </div>
+
+  <h2>2. Elasticity is about recovery</h2>
+  <div class="contrast">
+    <div class="side">
+      <span class="tag">Elastic deformation</span>
+      <p>The body changes while loaded, then returns to its original dimensions after the force is removed.</p>
+      <p class="small">Typical mental model: a gently stretched spring.</p>
+    </div>
+    <div class="vs">vs</div>
+    <div class="side">
+      <span class="tag">Plastic deformation</span>
+      <p>The body does not fully recover after unloading. A permanent change remains.</p>
+      <p class="small">Typical mental model: squeezed putty or mud.</p>
+    </div>
+  </div>
+
+  <div class="trap"><b>Exam trap:</b> “Elastic” does not mean “hard,” “stiff,” or “difficult to bend.” A body can deform noticeably and still be elastic if it comes back. A stiff body can also be pushed beyond its recoverable range and acquire permanent deformation.</div>
+
+  <h3>Elasticity is not the same thing as Hooke’s law</h3>
+  <p>A material can recover completely even when its response during loading is not perfectly proportional. So:</p>
+  <div class="memory"><b>Elasticity asks:</b> “Does it recover after unloading?”<br><b>Hooke’s law asks:</b> “In a certain range, is deformation proportional to the applied loading?”</div>
+  <p>That distinction matters. A nonlinear-but-recoverable response is still elastic. You will formalise proportionality in section 8.3.</p>
+
+  <h2>3. One kind of deformation does not tell you every property</h2>
+  <p>Mechanical properties describe different ways a material responds. Suppose a lump keeps a new <em>shape</em> after shearing. That tells you it showed plastic deformation in that situation. It does <b>not</b> by itself tell you how strongly the material resists a change of <em>volume</em> under pressure.</p>
+
+  <div class="figure-card">
+    <figure aria-labelledby="independent-properties-caption">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Shape change under shear is separate from volume compression under pressure">
+        <text x="30" y="34">Observation A: shape response</text>
+        <rect class="accent-fill" x="80" y="72" width="150" height="92" rx="12"/>
+        <path class="thin" d="M250 118 h65 m-14 -13 14 13 -14 13"/>
+        <path class="warn-fill" d="M375 72 l55 0 36 92 -146 0 z"/>
+        <text x="72" y="205">permanent shear-shape change</text>
+
+        <line class="thin" x1="520" y1="48" x2="520" y2="236"/>
+        <text x="550" y="34">Observation B: volume response</text>
+        <circle class="accent-fill" cx="650" cy="116" r="55"/>
+        <path class="thin" d="M650 46 v38 m-10 -12 10 12 10 -12"/>
+        <path class="thin" d="M650 186 v-38 m-10 12 10 -12 10 12"/>
+        <path class="thin" d="M580 116 h38 m-12 -10 12 10 -12 10"/>
+        <path class="thin" d="M720 116 h-38 m12 -10 -12 10 12 10"/>
+        <text x="562" y="205">pressure tests volume resistance</text>
+
+        <text x="110" y="264">These are different questions about the same material.</text>
+      </svg>
+      <figcaption id="independent-properties-caption">A permanent shape change does not force the material’s resistance to volume compression to be zero, infinite, or any particular value.</figcaption>
+    </figure>
+  </div>
+
+  <p>The quantity that later measures resistance to uniform volume compression is the <b>bulk modulus</b>. For now, remember only the logic: evidence about permanent shape change does not determine bulk modulus.</p>
+
+  <h2>4. Why engineers care about elastic behaviour</h2>
+  <p>Buildings, bridges, vehicles, ropeways, aircraft and artificial limbs must carry loads without unacceptable deformation or failure. Engineers therefore need to know how materials deform, recover, weaken and eventually fail before choosing dimensions and shapes.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Strength + shape</span>
+      <p>A bridge member must be strong enough for traffic and wind, but it must also avoid excessive bending and permanent change.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Mass + performance</span>
+      <p>An aircraft or artificial limb should be light, yet still sufficiently stiff and strong for its job.</p>
+    </div>
+  </div>
+
+  <h3>The repeated-load idea: fatigue</h3>
+  <p>A very important engineering lesson is that “below the elastic limit on every single cycle” does not automatically mean “safe forever.” Repeated loading and unloading can initiate and grow tiny cracks. Over many cycles, this can cause <b>fatigue failure</b> even when the peak stress in each cycle is below the value that would cause permanent deformation in one static test.</p>
+
+  <div class="figure-card">
+    <figure aria-labelledby="fatigue-caption">
+      <svg viewBox="0 0 760 310" role="img" aria-label="Repeated vehicle loads over a bridge can grow a small fatigue crack">
+        <path class="stroke" d="M55 178 H700"/>
+        <path class="stroke" d="M95 178 L125 230 H65 Z M660 178 L690 230 H630 Z"/>
+        <rect class="accent-fill" x="170" y="112" width="115" height="50" rx="8"/>
+        <circle class="stroke" cx="195" cy="166" r="13"/>
+        <circle class="stroke" cx="260" cy="166" r="13"/>
+        <path class="thin" d="M350 84 v58 m-10 -12 10 12 10 -12"/>
+        <path class="thin" d="M410 84 v58 m-10 -12 10 12 10 -12"/>
+        <path class="thin" d="M470 84 v58 m-10 -12 10 12 10 -12"/>
+        <text x="327" y="62">many load cycles</text>
+        <path d="M520 178 l10 18 -8 10 14 13 -10 18" fill="none" stroke="var(--danger)" stroke-width="4" stroke-linecap="round"/>
+        <text x="545" y="228">crack grows</text>
+        <text x="70" y="276">One safe-looking load is not the same as a safe lifetime of repeated loads.</text>
+      </svg>
+      <figcaption id="fatigue-caption">Fatigue is a cumulative damage problem. Static elastic behaviour and long-term cyclic durability are related, but not identical.</figcaption>
+    </figure>
+  </div>
+
+  <h2>5. A fast decision method for questions</h2>
+  <div class="sequence">
+    <div class="step"><div class="n">STEP 1</div><b>Look at unloading.</b><br>If the original dimensions return, call it elastic.</div>
+    <div class="step"><div class="n">STEP 2</div><b>If a change remains,</b><br>the deformation has a plastic component.</div>
+    <div class="step"><div class="n">STEP 3</div><b>Do not over-infer.</b><br>A shape observation does not determine every modulus or failure mode.</div>
+  </div>
+
+  <div class="exam-card"><b>Key distinction 1:</b> A nonzero deformation while a force acts does not make the response plastic. Plasticity is diagnosed by what remains <em>after unloading</em>.</div>
+  <div class="exam-card"><b>Key distinction 2:</b> Full recovery does not require stress and strain to have been proportional throughout the loading process.</div>
+  <div class="exam-card"><b>Key distinction 3:</b> Repeated stresses can cause fatigue damage even if each individual cycle stays below a static elastic limit.</div>
+  <div class="exam-card"><b>Key distinction 4:</b> A permanent shear-shape change alone cannot tell you the material’s bulk modulus.</div>
+
+  <h2>6. Check yourself</h2>
+  <div class="quiz">
+    <details>
+      <summary>Q1. A strip bends under a load and becomes perfectly straight again after unloading. Elastic or plastic?</summary>
+      <div><b>Elastic.</b> Recovery of the original shape is the defining observation.</div>
+    </details>
+    <details>
+      <summary>Q2. The strip recovers fully, but its deformation was not proportional to load. Does that make it plastic?</summary>
+      <div><b>No.</b> It can still be elastic. Proportionality is the extra condition associated with Hooke’s law in its valid range.</div>
+    </details>
+    <details>
+      <summary>Q3. Putty keeps a sheared shape. Can you conclude that its resistance to uniform volume compression is zero?</summary>
+      <div><b>No.</b> The shape observation and the volume-compression response are different mechanical properties.</div>
+    </details>
+    <details>
+      <summary>Q4. Every vehicle pass keeps a bridge member below its static elastic limit. Is unlimited service life guaranteed?</summary>
+      <div><b>No.</b> Repeated cycles can grow fatigue cracks even when individual peak stresses remain below the static elastic limit.</div>
+    </details>
+  </div>
+
+  <div class="memory"><b>Remember the section in one sentence:</b> real solids deform; recovery after unloading distinguishes elastic from plastic response, while safe engineering design must also consider how materials behave under the actual kinds and repetitions of load they will face.</div>
+
+  <nav aria-label="Section navigation">
+    <span class="disabled">← Previous: chapter start</span>
+    <a class="next" href="02-stress-and-strain.html">Next: Stress &amp; strain →</a>
+  </nav>
+</main>
+</body>
+</html>
