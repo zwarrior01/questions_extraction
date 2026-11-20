@@ -93,10 +93,10 @@
     }
     .contrast .side { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
     .contrast .vs { align-self: center; font-weight: 900; color: var(--muted); }
-    .figure-card { padding: 10px; overflow-x: auto; margin: 18px 0; }
-    figure { margin: 0; min-width: 520px; }
-    figcaption { color: var(--muted); font-size: .9rem; padding: 8px 10px 4px; }
-    svg { width: 100%; height: auto; display: block; color: var(--text); }
+    .figure-card { padding: 10px; overflow: hidden; margin: 18px 0; }
+    figure { margin: 0; width: 100%; min-width: 0; }
+    figcaption { color: var(--muted); font-size: .9rem; padding: 8px 10px 4px; overflow-wrap: anywhere; }
+    svg { width: 100%; max-width: 100%; height: auto; display: block; color: var(--text); }
     svg .stroke { stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     svg .thin { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     svg .accent { stroke: var(--accent); fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
@@ -137,7 +137,6 @@
       .contrast .vs { text-align: center; }
       .sequence { grid-template-columns: 1fr; }
       .hero, .card, .exam-card { border-radius: 17px; }
-      figure { min-width: 500px; }
       nav { align-items: flex-start; }
     }
   </style>
