@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.4 Stress–Strain Curve · Mechanical Properties of Solids</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f8fb;--surface:#fff;--surface2:#eef2f7;--text:#172033;--muted:#5e6878;
+  --line:#d9e0ea;--accent:#2457c5;--accentSoft:#eaf0ff;--good:#17633a;--goodSoft:#e9f8ef;
+  --warn:#8a4b00;--warnSoft:#fff4df;--danger:#9b2c2c;--dangerSoft:#fff0f0;
+  --shadow:0 10px 30px rgba(20,34,62,.08)
+}
+@media(prefers-color-scheme:dark){:root{
+  color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202836;--text:#edf2fa;--muted:#aab4c3;
+  --line:#303b4e;--accent:#8fb0ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;
+  --warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9a9a;--dangerSoft:#3b2020;--shadow:none
+}}
+html[data-theme="light"]{
+  color-scheme:light;--bg:#f7f8fb;--surface:#fff;--surface2:#eef2f7;--text:#172033;--muted:#5e6878;
+  --line:#d9e0ea;--accent:#2457c5;--accentSoft:#eaf0ff;--good:#17633a;--goodSoft:#e9f8ef;
+  --warn:#8a4b00;--warnSoft:#fff4df;--danger:#9b2c2c;--dangerSoft:#fff0f0;
+  --shadow:0 10px 30px rgba(20,34,62,.08)
+}
+html[data-theme="dark"]{
+  color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202836;--text:#edf2fa;--muted:#aab4c3;
+  --line:#303b4e;--accent:#8fb0ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;
+  --warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9a9a;--dangerSoft:#3b2020;--shadow:none
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(820px,calc(100% - 28px));margin:0 auto;padding:24px 0 52px}
+a{color:var(--accent)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,8vw,3.15rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 14px}
+h2{font-size:clamp(1.45rem,5vw,2rem);line-height:1.18;letter-spacing:-.025em;margin:38px 0 14px}
+h3{font-size:1.12rem;margin:24px 0 8px}
+p{margin:10px 0}
+.lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+.hero,.card,.figure-card,.quiz,.exam,.tablebox{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.hero{padding:22px;margin:22px 0 28px}.hero strong{color:var(--accent)}
+.note,.trap,.memory,.danger-note{padding:15px 16px;border-left:4px solid;border-radius:0 14px 14px 0;margin:16px 0}
+.note{background:var(--accentSoft);border-color:var(--accent)}
+.trap{background:var(--warnSoft);border-color:var(--warn)}
+.memory{background:var(--goodSoft);border-color:var(--good)}
+.danger-note{background:var(--dangerSoft);border-color:var(--danger)}
+.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:1.03rem;overflow-wrap:anywhere}
+.eq b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{padding:18px}
+.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--accentSoft);color:var(--accent);font-size:.78rem;font-weight:800;margin-bottom:8px}
+.figure-card{padding:12px;margin:18px 0;overflow:hidden}
+figure{margin:0;width:100%;min-width:0}
+svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;color:var(--text)}
+svg text{fill:currentColor;font:600 14px ui-sans-serif,system-ui,sans-serif}
+svg .axis{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+svg .thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .curve{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+svg .curve2{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+svg .dash{stroke:var(--muted);fill:none;stroke-width:1.8;stroke-dasharray:6 6}
+svg .danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round}
+svg .pt{fill:var(--surface);stroke:var(--accent);stroke-width:3}
+svg .pt2{fill:var(--surface);stroke:var(--good);stroke-width:3}
+figcaption{font-size:.9rem;color:var(--muted);padding:10px 8px 4px;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;min-width:610px;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}
+th{background:var(--surface2)}
+.example{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.exam{padding:18px;margin:14px 0}
+.quiz{overflow:hidden;margin:14px 0}
+details{border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+summary{cursor:pointer;padding:16px 18px;font-weight:750}
+details div{padding:0 18px 17px;color:var(--muted)}
+nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+nav a{min-width:0;font-weight:800}.next{text-align:right}
+@media(max-width:620px){
+  main{width:min(100% - 22px,820px);padding-top:18px}
+  .grid{grid-template-columns:1fr}
+  .hero,.card,.exam{border-radius:17px}
+  svg text{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Mechanical Properties of Solids · 8.4</div>
+<h1>A stress–strain curve is a story of how a material changes as load rises</h1>
+<p class="lede">Do not treat the graph as one shape to memorise. Read it in order: first slope, then the end of proportionality, then the elastic limit, then plastic flow, maximum stress, and finally fracture.</p>
+
+<section class="hero">
+<strong>Four different questions live on the same graph</strong>
+<p><b>How stiff?</b> Read the initial slope. <b>How far can it recover?</b> Find the elastic/yield limit. <b>How strong in tension?</b> Find the maximum stress. <b>How much plastic deformation before breaking?</b> Look at the strain interval before fracture.</p>
+</section>
+
+<h2>1. The standard tensile test</h2>
+<p>A specimen is pulled gradually. For every load, we calculate tensile stress and longitudinal strain, then plot stress vertically against strain horizontally. Using stress and strain instead of raw force and extension lets us compare materials without confusing the result with specimen size.</p>
+
+<div class="figure-card">
+<figure>
+<svg viewBox="0 0 560 390" role="img" aria-label="Typical ductile metal stress strain curve labelled O A B C D E with proportional limit, yield point, ultimate stress and fracture">
+  <line class="axis" x1="72" y1="326" x2="520" y2="326"/>
+  <line class="axis" x1="72" y1="326" x2="72" y2="42"/>
+  <text x="455" y="360">strain</text>
+  <text x="18" y="62">stress</text>
+
+  <path class="curve" d="M72 326 L166 190 C188 158 206 146 226 143 C258 140 285 153 316 132 C349 109 374 79 403 73 C438 67 465 92 486 126 C500 150 510 174 516 200"/>
+  <text x="58" y="345">O</text>
+
+  <circle class="pt" cx="166" cy="190" r="5"/><text x="148" y="177">A</text>
+  <circle class="pt" cx="226" cy="143" r="5"/><text x="216" y="126">B</text>
+  <circle class="pt" cx="316" cy="132" r="5"/><text x="302" y="116">C</text>
+  <circle class="pt" cx="403" cy="73" r="5"/><text x="396" y="54">D</text>
+  <circle class="pt" cx="516" cy="200" r="5"/><text x="520" y="205">E</text>
+
+  <line class="dash" x1="166" y1="190" x2="166" y2="326"/>
+  <line class="dash" x1="226" y1="143" x2="226" y2="326"/>
+  <line class="dash" x1="403" y1="73" x2="403" y2="326"/>
+  <line class="dash" x1="516" y1="200" x2="516" y2="326"/>
+
+  <text x="112" y="374">A proportional</text>
+  <text x="216" y="374">B yield</text>
+  <text x="337" y="374">D ultimate</text>
+  <text x="458" y="374">E fracture</text>
+</svg>
+<figcaption>Typical schematic for a ductile metal. O–A is linear and Hookean. A–B is still elastic but no longer proportional. Beyond B, permanent deformation can remain. D is the maximum stress; E is fracture after the stress has fallen.</figcaption>
+</figure>
+</div>
+
+<div class="tablebox">
+<table>
+<thead><tr><th>Landmark</th><th>Meaning</th><th>If unloaded here…</th></tr></thead>
+<tbody>
+<tr><td>O → A</td><td>Linear proportional region; Hooke’s law holds</td><td>Returns to original length</td></tr>
+<tr><td>A → B</td><td>Nonlinear elastic region</td><td>Still returns to original length</td></tr>
+<tr><td>B</td><td>Yield point / elastic limit in this schematic</td><td>Last point before permanent set begins</td></tr>
+<tr><td>B → D</td><td>Plastic region</td><td>Permanent strain remains</td></tr>
+<tr><td>D</td><td>Ultimate tensile strength</td><td>Maximum engineering stress on the curve</td></tr>
+<tr><td>E</td><td>Fracture</td><td>Specimen breaks; stress can be below D</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2. Young’s modulus is the physical slope of the initial straight part</h2>
+<p>In the linear region, stress = Y × strain. Therefore the initial stress–strain slope is Young’s modulus:</p>
+<div class="eq"><b>Y = Δ(stress) / Δ(strain)</b></div>
+<p>Because the vertical axis is stress and the horizontal axis is dimensionless strain, the slope has units of pascal.</p>
+
+<div class="trap"><b>Axis-scale trap:</b> a visually steep line is not enough if two graphs use different axis scales. Restore the numerical scale first. Percent strain must also be divided by 100 before using it as a fraction.</div>
+
+<div class="example">
+<h3>Example: convert the axis before taking the slope</h3>
+<p>A straight elastic segment passes through stress 96 MPa at strain 0.12%.</p>
+<div class="eq">
+0.12% = 0.0012<br>
+Y = 96 × 10<sup>6</sup> / 0.0012 = <b>8.0 × 10<sup>10</sup> Pa</b>
+</div>
+</div>
+
+<h2>3. Stiffness, strength and ductility are different properties</h2>
+<div class="grid">
+<div class="card"><span class="tag">Stiffness</span><p>Read from the <b>initial slope</b>. A steeper initial slope means larger Young’s modulus on common axes.</p></div>
+<div class="card"><span class="tag">Ultimate strength</span><p>Read from the <b>highest stress</b> reached by the curve, regardless of the fracture strain.</p></div>
+<div class="card"><span class="tag">Ductility</span><p>Large plastic strain before fracture. Useful for processes such as drawing a metal into wire.</p></div>
+<div class="card"><span class="tag">Brittleness</span><p>Fracture with little plastic deformation. It does not automatically mean low modulus or low ultimate stress.</p></div>
+</div>
+
+<div class="figure-card">
+<figure>
+<svg viewBox="0 0 560 330" role="img" aria-label="Two stress strain curves showing that initial slope and maximum stress are independent comparisons">
+  <line class="axis" x1="70" y1="275" x2="520" y2="275"/>
+  <line class="axis" x1="70" y1="275" x2="70" y2="42"/>
+  <text x="458" y="309">strain</text>
+  <text x="18" y="62">stress</text>
+
+  <path class="curve" d="M70 275 L158 105 C178 75 204 70 232 92 C257 112 275 143 289 168"/>
+  <path class="curve2" d="M70 275 L168 190 C224 142 294 88 366 74 C405 67 447 88 486 145"/>
+
+  <text x="170" y="87">P</text>
+  <text x="373" y="62">Q</text>
+  <text x="104" y="300">P starts steeper</text>
+  <text x="342" y="300">Q peaks higher</text>
+</svg>
+<figcaption>On the same axes, P has the larger initial slope (larger Young’s modulus) while Q reaches the larger peak stress (larger ultimate tensile stress). One property does not determine the other.</figcaption>
+</figure>
+</div>
+
+<div class="memory"><b>Fast graph read:</b> slope → modulus; highest y-value → ultimate strength; x-position at fracture → fracture strain. Never use one of these as a substitute for another.</div>
+
+<h2>4. Yielding and permanent set</h2>
+<p>Up to B in the standard schematic, removing the load lets the specimen return to its original dimensions. Load it beyond B and the response becomes plastic: unloading can leave nonzero strain even when stress has returned to zero.</p>
+
+<div class="figure-card">
+<figure>
+<svg viewBox="0 0 540 350" role="img" aria-label="Plastic unloading from point C leaves a permanent strain at zero stress">
+  <line class="axis" x1="74" y1="285" x2="500" y2="285"/>
+  <line class="axis" x1="74" y1="285" x2="74" y2="42"/>
+  <text x="438" y="318">strain</text>
+  <text x="20" y="60">stress</text>
+
+  <path class="curve" d="M74 285 L160 165 C190 132 225 120 265 126 C305 132 344 116 382 91"/>
+  <circle class="pt" cx="344" cy="116" r="5"/>
+  <text x="350" y="105">C</text>
+
+  <path class="danger" d="M344 116 L215 285"/>
+  <circle cx="215" cy="285" r="5" fill="var(--danger)"/>
+  <text x="174" y="307">permanent set</text>
+</svg>
+<figcaption>Unloading from a point C in the plastic region does not return to O. The intercept on the strain axis is the permanent strain left after the stress is removed.</figcaption>
+</figure>
+</div>
+
+<h3>Maximum extension without permanent deformation</h3>
+<p>If the stress–strain relation is linear up to a known elastic limit σ<sub>e</sub>, first convert that limiting stress to limiting strain and then to extension:</p>
+<div class="eq">
+ε<sub>max</sub> = σ<sub>e</sub>/Y<br>
+<b>x<sub>max</sub> = L σ<sub>e</sub>/Y</b>
+</div>
+
+<div class="example">
+<h3>Example: elastic limit to extension</h3>
+<p>A wire is 0.80 m long, with elastic limit 2.4 × 10<sup>8</sup> Pa and Y = 1.2 × 10<sup>11</sup> Pa.</p>
+<div class="eq">
+ε<sub>max</sub> = 2.4 × 10<sup>8</sup> /(1.2 × 10<sup>11</sup>) = 2.0 × 10<sup>−3</sup><br>
+x<sub>max</sub> = 0.80(2.0 × 10<sup>−3</sup>) = 0.0016 m = <b>1.6 mm</b>
+</div>
+</div>
+
+<h2>5. Ultimate point is not the fracture point</h2>
+<p>D is the maximum stress on the typical engineering stress–strain curve. After D, the specimen can continue to elongate while the plotted engineering stress falls; fracture occurs later at E.</p>
+<div class="danger-note"><b>Therefore:</b> on this typical ductile-metal curve, the stress at fracture E is <b>less</b> than the ultimate tensile stress at D, even though the strain at E is greater.</div>
+
+<h2>6. Ductile vs brittle</h2>
+<p>A ductile material undergoes substantial plastic elongation before fracture. A brittle material fractures after little plastic deformation. That distinction is about <b>plastic strain before breaking</b>, not automatically about modulus or peak stress.</p>
+
+<div class="figure-card">
+<figure>
+<svg viewBox="0 0 560 330" role="img" aria-label="Schematic ductile and brittle stress strain curves">
+  <line class="axis" x1="70" y1="275" x2="520" y2="275"/>
+  <line class="axis" x1="70" y1="275" x2="70" y2="42"/>
+  <text x="458" y="309">strain</text>
+  <text x="18" y="62">stress</text>
+
+  <path class="curve" d="M70 275 L145 120 C170 87 205 91 242 113 C294 145 354 132 415 98 C450 80 482 101 500 145"/>
+  <circle class="pt" cx="500" cy="145" r="5"/>
+  <text x="410" y="74">ductile</text>
+
+  <path class="curve2" d="M70 275 L154 88 L183 75"/>
+  <circle class="pt2" cx="183" cy="75" r="5"/>
+  <text x="190" y="80">brittle</text>
+</svg>
+<figcaption>The ductile specimen reaches much larger strain before fracture; the brittle specimen ends with little plastic elongation. Wire drawing requires ductility.</figcaption>
+</figure>
+</div>
+
+<h2>7. Elastomers: a large elastic region can be nonlinear</h2>
+<p>Rubber and elastic tissue can undergo large strains and still recover. Their stress–strain relation is strongly curved, so one constant Young’s modulus does not describe the whole loading curve.</p>
+<div class="note"><b>Key distinction:</b> nonlinearity does not prove plastic deformation. If the material returns to its initial dimensions after unloading, the observed deformation is elastic even though Hooke’s law did not hold throughout.</div>
+
+<div class="figure-card">
+<figure>
+<svg viewBox="0 0 540 320" role="img" aria-label="Nonlinear elastic stress strain curve for an elastomer">
+  <line class="axis" x1="72" y1="270" x2="500" y2="270"/>
+  <line class="axis" x1="72" y1="270" x2="72" y2="42"/>
+  <text x="440" y="305">strain</text>
+  <text x="18" y="62">stress</text>
+  <path class="curve" d="M72 270 C170 264 275 244 350 205 C410 173 454 116 485 62"/>
+  <text x="326" y="185">nonlinear</text>
+</svg>
+<figcaption>An elastomer may recover after a very large strain even though its curve is not a straight line. Elastic recovery and Hooke’s-law proportionality are separate ideas.</figcaption>
+</figure>
+</div>
+
+<h2>8. Check yourself</h2>
+<div class="quiz">
+<details>
+<summary>Q1. A linear segment reaches 120 MPa at strain 1.5 × 10⁻³. What is Young’s modulus?</summary>
+<div>Y = 120 × 10<sup>6</sup> /(1.5 × 10<sup>−3</sup>) = <b>8.0 × 10<sup>10</sup> Pa</b>.</div>
+</details>
+<details>
+<summary>Q2. On common axes, material K has a steeper initial line but material M reaches a higher peak. Which has larger Y and which has larger ultimate stress?</summary>
+<div><b>K has larger Y; M has larger ultimate stress.</b> Initial slope and peak height answer different questions.</div>
+</details>
+<details>
+<summary>Q3. What is the landmark order on the standard metal curve: proportional limit, yield point, ultimate point, fracture?</summary>
+<div><b>A → B → D → E.</b></div>
+</details>
+<details>
+<summary>Q4. If a specimen is unloaded from beyond the yield point and retains strain at zero stress, what is that residual strain called?</summary>
+<div>A <b>permanent set</b>; the deformation has a plastic component.</div>
+</details>
+<details>
+<summary>Q5. A material fractures after a large interval of plastic elongation. Ductile or brittle, and is it suitable for wire drawing?</summary>
+<div><b>Ductile</b>, and that plastic deformability makes it suitable for drawing into wire.</div>
+</details>
+<details>
+<summary>Q6. A rubber sample returns to its original length although the loading curve is curved. Is the response elastic, and does one constant Y describe the whole curve?</summary>
+<div>The response is <b>elastic</b> because it recovers. <b>No</b> single constant Y describes the whole nonlinear loading curve.</div>
+</details>
+</div>
+
+<div class="memory"><b>One-line memory:</b> A = proportional limit, B = elastic/yield limit, D = maximum stress, E = fracture; slope tells stiffness, peak tells strength, and plastic strain before E tells ductility.</div>
+
+<nav aria-label="Section navigation">
+<a href="03-hookes-law.html">← Hooke’s law</a>
+<a class="next" href="05-elastic-moduli.html">Next: Elastic moduli →</a>
+</nav>
+</main>
+</body>
+</html>
