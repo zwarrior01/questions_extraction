@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular Momentum Conservation · Class 11 Physics</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}main{width:min(820px,calc(100% - 24px));margin:auto;padding:22px 0 54px}a{color:var(--accent)}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(1.4rem,5vw,1.95rem);line-height:1.2;margin:40px 0 14px}h3{font-size:1.12rem;margin:24px 0 8px}p{margin:10px 0}.lede{font-size:1.08rem;color:var(--muted)}
+.hero,.card,.figure-card,.worked,.quiz,.exemplar,.flow,.jee-method{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.hero,.card,.worked,.exemplar{padding:18px;margin:18px 0}.figure-card{padding:10px;margin:17px 0;overflow:hidden}.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:13px 0;overflow-wrap:anywhere}.note,.doubt,.mistake,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}.note{background:var(--accentSoft);border-color:var(--accent)}.doubt,.mistake{background:var(--warnSoft);border-color:var(--warn)}.memory{background:var(--goodSoft);border-color:var(--good)}
+figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:560px;height:auto;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 15px ui-sans-serif,system-ui,sans-serif}.stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}.goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}.warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:680px;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
+.flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
+.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
+@media(max-width:620px){main{width:min(100% - 20px,820px)}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Class 11 Physics · Chapter 6 · Page 8/9</div>
+<h1>Angular momentum conservation</h1>
+<p class="lede">Conservation is not a formula you apply because something is “spinning.” First choose the system and axis, then ask whether the <b>external angular impulse about that axis</b> is negligible.</p>
+
+<section class="hero">
+<b>Core route:</b> mark system + axis → decide whether external torque/impulse about that axis is zero → write signed angular momentum before and after → only then solve for the changed angular speed.
+</section>
+
+<section class="card contents">
+<b>On this page</b>
+<ul>
+<li><a href="#axial">Core route: axial angular momentum and changing I</a></li>
+<li><a href="#catch">Core route: mass caught at a rim</a></li>
+<li><a href="#jee-rolling">JEE method: rolling-point velocities</a></li>
+<li><a href="#jee-incline">JEE method: rolling down an incline</a></li>
+<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+</ul>
+</section>
+
+<h2 id="axial">1. Pull mass inward: I changes, so ω must respond</h2>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 620" role="img" aria-label="Top views of a rotating stool rider with weights far out and pulled inward">
+<text x="20" y="30">top view: same rider + stool, negligible external axial torque</text>
+<text x="20" y="72">A. weights far out: I = 5.4 kg m², ω = +2.5 rad/s</text>
+<circle class="fill" cx="260" cy="190" r="72"/>
+<circle cx="260" cy="190" r="8" fill="var(--text)"/><text x="274" y="196">axle</text>
+<line class="accent" x1="260" y1="190" x2="110" y2="190"/><line class="accent" x1="260" y1="190" x2="410" y2="190"/>
+<circle class="goodfill" cx="110" cy="190" r="24"/><circle class="goodfill" cx="410" cy="190" r="24"/>
+<text x="95" y="196">m</text><text x="395" y="196">m</text>
+<path class="danger" d="M204 104 A110 110 0 0 1 317 103"/><text x="221" y="90">positive spin</text>
+
+<line class="thin" x1="20" y1="310" x2="500" y2="310"/>
+<text x="20" y="350">B. weights pulled in: I = 1.8 kg m², ω = +7.5 rad/s</text>
+<circle class="fill" cx="260" cy="470" r="72"/>
+<circle cx="260" cy="470" r="8" fill="var(--text)"/><text x="274" y="476">axle</text>
+<line class="accent" x1="260" y1="470" x2="190" y2="470"/><line class="accent" x1="260" y1="470" x2="330" y2="470"/>
+<circle class="goodfill" cx="190" cy="470" r="24"/><circle class="goodfill" cx="330" cy="470" r="24"/>
+<text x="175" y="476">m</text><text x="315" y="476">m</text>
+<path class="accent" d="M125 425 H174 m-13 -10 13 10 -13 10"/><path class="accent" d="M395 425 H346 m13 -10 -13 10 13 10"/>
+<text x="260" y="585" text-anchor="middle">I becomes 1/3 as large, so ω becomes 3 times as large</text>
+</svg>
+<figcaption>The numbers are internally matched: L<sub>z</sub>=Iω=13.5 kg m²/s in both states.</figcaption>
+</figure></div>
+
+<p class="decision"><b>Deciding question:</b> about the chosen z-axis, is the external torque zero throughout—or at least is the external angular impulse negligible over the interval?</p>
+<div class="eq">
+<b>τ<sub>ext,z</sub> = dL<sub>z</sub>/dt</b><br>
+if τ<sub>ext,z</sub>=0 → <b>L<sub>z</sub>=constant</b>
+</div>
+<p>For rigid rotation about that axis, the axial component is</p>
+<div class="eq"><b>L<sub>z</sub>=I<sub>z</sub>ω</b></div>
+
+<div class="worked">
+<h3><span class="step">Worked 1 ·</span> Rider pulls weights inward</h3>
+<p>A rider plus stool changes moment of inertia from 5.4 to 1.8 kg m² while initially spinning at +2.5 rad/s. External axial torque is negligible.</p>
+<div class="eq">
+L<sub>z</sub> = 5.4(2.5) = <b>+13.5 kg m²/s</b><br>
+1.8ω<sub>f</sub> = 13.5 → <b>ω<sub>f</sub>=+7.5 rad/s</b>
+</div>
+<p class="decision"><b>Decision:</b> angular momentum conservation does <em>not</em> imply kinetic-energy conservation.</p>
+<div class="eq">
+K<sub>i</sub> = ½(5.4)(2.5²) = <b>16.875 J</b><br>
+K<sub>f</sub> = ½(1.8)(7.5²) = <b>50.625 J</b>
+</div>
+<p>The rider does positive internal muscular work while pulling the weights inward, increasing rotational kinetic energy by <b>33.75 J</b>.</p>
+</div>
+
+<div class="tablebox"><table>
+<thead><tr><th>Situation</th><th>Can L<sub>z</sub> be conserved?</th><th>Can K change?</th><th>Why?</th></tr></thead>
+<tbody>
+<tr><td>Rider pulls weights inward</td><td>Yes, if external axial torque is negligible</td><td>Yes, increases</td><td>muscles do internal work</td></tr>
+<tr><td>Lump sticks to spinning disc</td><td>Yes, if external axial impulse is negligible</td><td>Yes, decreases</td><td>deformation / heating</td></tr>
+<tr><td>Bearing applies braking couple</td><td>No</td><td>Usually decreases</td><td>external torque changes L<sub>z</sub></td></tr>
+<tr><td>Force acts through the axis</td><td>Often yes for that axis</td><td>depends</td><td>zero torque component about axis</td></tr>
+</tbody>
+</table></div>
+
+<div class="flow">
+<h3>Flowchart: before writing Iω = constant</h3>
+<div class="flow-row">
+<div class="flow-box">1. Define the system</div><div class="arrow">→</div>
+<div class="flow-box">2. Mark the axis</div><div class="arrow">→</div>
+<div class="flow-box">3. Find external torque about that axis</div>
+</div>
+<div class="flow-row" style="margin-top:10px">
+<div class="flow-box">4. Zero angular impulse?</div><div class="arrow">→</div>
+<div class="flow-box">5. Conserve signed L<sub>axis</sub></div><div class="arrow">→</div>
+<div class="flow-box">6. Check energy separately</div>
+</div>
+</div>
+
+<div class="doubt"><b>Student doubt: “There is a force at the axle. How can angular momentum be conserved?”</b><br>A bearing can exert a large force yet have zero torque component about its own axis. What matters is the <em>external torque about the chosen axis</em>, not whether external force exists.</div>
+
+<h2 id="catch">2. A mass sticks at the rim: angular momentum can survive while energy falls</h2>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 570" role="img" aria-label="Top view of spinning disc and tangential incoming lump striking in the opposite rotational sense">
+<text x="20" y="30">top view: smooth fixed axle at O</text>
+<circle class="fill" cx="270" cy="285" r="150"/>
+<circle cx="270" cy="285" r="8" fill="var(--text)"/><text x="285" y="291">O</text>
+<path class="accent" d="M190 150 A165 165 0 0 1 356 151"/><text x="190" y="118">disc: +ω = +3 rad/s</text>
+
+<line class="dash" x1="40" y1="435" x2="420" y2="435"/>
+<circle class="goodfill" cx="85" cy="435" r="22"/>
+<path class="good" d="M105 435 H220 m-14 -11 14 11 -14 11"/>
+<text x="40" y="475">0.8 kg lump</text><text x="122" y="414">v = 2.5 m/s</text>
+<line class="thin" x1="270" y1="285" x2="270" y2="435"/>
+<path class="thin" d="M260 425 H270 V415"/>
+<text x="285" y="375">b = R = 0.50 m</text>
+<text x="260" y="525" text-anchor="middle">incoming L_z is negative: it opposes the disc spin</text>
+</svg>
+<figcaption>The incoming momentum line misses O by 0.50 m, so the lump contributes signed angular momentum −mvR.</figcaption>
+</figure></div>
+
+<div class="worked">
+<h3><span class="step">Worked 2 · transfer ·</span> Tangential impact and sticking</h3>
+<p>A horizontal disc has I=0.60 kg m² and spins at +3 rad/s. A 0.80 kg lump moving at 2.5 m/s strikes tangentially at R=0.50 m in the opposite sense and sticks. The axle is smooth.</p>
+<p class="decision"><b>Decision:</b> during the short collision, use angular momentum about the axle. The axle may supply a linear impulse, but its moment about itself is zero.</p>
+<div class="eq">
+L<sub>disc</sub> = 0.60(3) = <b>+1.8</b><br>
+L<sub>lump</sub> = −mvR = −0.80(2.5)(0.50) = <b>−1.0</b><br>
+L<sub>before</sub> = <b>+0.8 kg m²/s</b>
+</div>
+<p>After sticking:</p>
+<div class="eq">
+I<sub>after</sub> = 0.60 + 0.80(0.50²) = <b>0.80 kg m²</b><br>
+ω<sub>after</sub> = 0.8/0.8 = <b>+1.0 rad/s</b>
+</div>
+<p>Energy check:</p>
+<div class="eq">
+K<sub>before</sub> = ½(0.60)(3²)+½(0.80)(2.5²)=<b>5.2 J</b><br>
+K<sub>after</sub> = ½(0.80)(1²)=<b>0.4 J</b>
+</div>
+<p><b>4.8 J</b> is transformed into deformation, heat, sound, etc.</p>
+</div>
+
+<div class="doubt"><b>Student doubt: “If angular momentum is conserved, why isn't kinetic energy?”</b><br>Angular momentum conservation follows from negligible external angular impulse. Sticking is inelastic, so mechanical energy can be transformed internally even while L<sub>z</sub> is conserved.</div>
+
+<div class="memory"><b>Core-route recap:</b> conserve signed angular momentum only for a defined system and chosen axis with negligible external angular impulse about that axis; then check kinetic energy independently because internal work or inelasticity can change it.</div>
+
+<details class="jee-method" id="jee-rolling">
+<summary>JEE method: velocity of points on a rolling wheel</summary>
+<div class="jee-body">
+<p>A wheel rolls right without slipping with V<sub>CM</sub>=2.5 m/s.</p>
+<p class="decision"><b>Decision:</b> add the CM translation velocity to the point's rotational velocity about the CM.</p>
+<div class="eq"><b>v⃗<sub>point</sub> = V⃗<sub>CM</sub> + ω⃗×r⃗<sub>from CM</sub></b></div>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 520" role="img" aria-label="Wheel rolling right with velocity vectors at top centre and contact point">
+<line class="stroke" x1="40" y1="420" x2="480" y2="420"/>
+<circle class="fill" cx="260" cy="260" r="160"/>
+<circle cx="260" cy="260" r="8" fill="var(--text)"/><text x="275" y="266">CM</text>
+<path class="accent" d="M260 260 H390 m-14 -11 14 11 -14 11"/><text x="300" y="235">V_CM = 2.5 right</text>
+<path class="danger" d="M168 123 A165 165 0 0 1 345 121"/><text x="205" y="92">clockwise spin</text>
+
+<circle cx="260" cy="100" r="7" fill="var(--good)"/><text x="275" y="106">top</text>
+<path class="good" d="M260 100 H450 m-14 -11 14 11 -14 11"/><text x="308" y="74">v_top = 5.0 m/s</text>
+
+<circle cx="260" cy="420" r="7" fill="var(--danger)"/>
+<text x="275" y="447">contact: v = 0</text>
+</svg>
+<figcaption>At the top, translational and rotational velocities add. At the contact, they cancel instantaneously.</figcaption>
+</figure></div>
+
+<div class="eq">
+top speed = V+Rω = <b>5.0 m/s</b><br>
+CM speed = <b>2.5 m/s</b><br>
+bottom/contact speed = V−Rω = <b>0</b>
+</div>
+<p>The contact point's velocity is zero at that instant, but its acceleration is not generally zero; even at constant rolling speed it has centripetal acceleration toward the wheel centre.</p>
+</div>
+</details>
+
+<details class="jee-method" id="jee-incline">
+<summary>JEE method: rolling disc down a rough incline</summary>
+<div class="jee-body">
+<p>A uniform solid disc starts from rest and rolls without slipping down a fixed 30° incline. Take g=10 m/s² and vertical drop h=1.35 m.</p>
+<p class="decision"><b>Decision:</b> first use energy with I<sub>CM</sub>; then separately check that static friction can supply the torque needed for pure rolling.</p>
+<div class="eq">
+Mgh = ½MV² + ½I<sub>CM</sub>ω²<br>
+I<sub>CM</sub>=½MR², &nbsp; ω=V/R
+</div>
+<div class="eq">
+13.5M = ½MV² + ¼MV² = ¾MV²<br>
+V²=18 → <b>V=3√2 ≈ 4.24 m/s</b>
+</div>
+<p>For acceleration:</p>
+<div class="eq">
+Mg sin30°−f=Ma<br>
+fR=Iα=½MR²(a/R) → f=½Ma
+</div>
+<div class="eq">
+5M−½Ma=Ma → <b>a=10/3 m/s²</b><br>
+f=½Ma=<b>(5/3)M N = (1/6)Mg</b>
+</div>
+<p>Normal reaction N=Mg cos30°=(√3/2)Mg, so</p>
+<div class="eq">
+μ<sub>s</sub> ≥ f/N = (1/6)/(√3/2) = <b>1/(3√3) ≈ 0.192</b>
+</div>
+<p>Static friction points uphill, supplies the spin-up torque, and does zero work because the instantaneous contact point is at rest.</p>
+</div>
+</details>
+
+<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<p class="note">These are chosen for a clean conservation-law test: zero external torque condition, angular momentum through a short impulse, and two rotating bodies settling to a common speed.</p>
+
+<section class="exemplar">
+<h3>Exemplar 7.11</h3>
+<p><b>Restated:</b> The net external torque about a chosen axis is zero. Which are compatible with that: forces directed radially from a point on the axis; forces acting on the axis; forces parallel to the axis; or several nonzero torque components cancelling?</p>
+<p class="decision"><b>Decision:</b> zero <em>net</em> torque is about one specified axis; individual forces do not need to vanish.</p>
+<p>Radial forces give no moment about the axis; forces applied on the axis have zero lever arm; forces parallel to the axis have zero torque component along it; and nonzero positive/negative torque components can cancel.</p>
+<p class="answer">Answer: all four are compatible.</p>
+<p class="key">Key idea: this is exactly the condition needed for conserving L about that axis.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.18</h3>
+<p><b>Restated:</b> A uniform solid sphere on a rough floor is struck horizontally at height h. For which h does the immediate post-impact motion already satisfy pure rolling, so no later frictional energy loss is needed?</p>
+<p class="decision"><b>Decision:</b> during the very short strike, conserve angular momentum about the sphere's CM for the impulsive calculation and impose v=Rω for immediate rolling.</p>
+<p>Let impulse J produce CM speed v, so J=mv. Its angular impulse about CM is J(h−R). For a solid sphere I=2mR²/5:</p>
+<div class="eq">
+J(h−R)=Iω<br>
+mv(h−R)= (2/5)mR²(v/R)
+</div>
+<div class="eq">
+h−R = 2R/5 → <b>h=7R/5</b>
+</div>
+<p class="answer">Answer: h=7R/5 gives immediate rolling without slipping.</p>
+<p class="key">Key idea: an impulse can change both linear and angular momentum; the impact height fixes their ratio.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.24</h3>
+<p><b>Restated:</b> Two discs with moments of inertia I₁ and I₂ rotate about coincident central normal axes with signed angular speeds ω₁ and ω₂. They are pressed face-to-face until friction makes them rotate together. Find the common angular speed and the kinetic-energy loss.</p>
+<p class="decision"><b>Decision:</b> friction between the discs is internal to the two-disc system. If external torque about the common axis is zero, conserve signed angular momentum—not kinetic energy.</p>
+<div class="eq">
+I₁ω₁ + I₂ω₂ = (I₁+I₂)ω<sub>f</sub>
+</div>
+<div class="eq">
+<b>ω<sub>f</sub> = (I₁ω₁ + I₂ω₂)/(I₁+I₂)</b>
+</div>
+<p>Initial and final kinetic energies are</p>
+<div class="eq">
+K<sub>i</sub>=½I₁ω₁²+½I₂ω₂²<br>
+K<sub>f</sub>=½(I₁+I₂)ω<sub>f</sub>²
+</div>
+<p>Simplifying the loss:</p>
+<div class="eq">
+<b>K<sub>i</sub>−K<sub>f</sub> = ½[I₁I₂/(I₁+I₂)](ω₁−ω₂)²</b>
+</div>
+<p class="answer">Answer: angular momentum is conserved; both discs end at the weighted-average signed angular speed above; the positive energy loss is converted mainly to heat by friction.</p>
+<p class="key">Key idea: rotational “sticking” is the angular analogue of an inelastic collision.</p>
+</section>
+
+<h2>4. Quick check</h2>
+<div class="quiz">
+<details><summary>1. At fixed L<sub>z</sub>, I doubles between two rigidly rotating states. What happens to ω and K?</summary><div><b>Both halve.</b> ω=L/I and K=L²/(2I).</div></details>
+<details><summary>2. A lump approaches along a line passing exactly through the axle. Its incoming L<sub>z</sub> about that axle?</summary><div><b>Zero.</b> The perpendicular miss distance is zero.</div></details>
+<details><summary>3. A wheel rolls right at 3 m/s without slipping. Ground-frame speeds at top and bottom?</summary><div><b>6 m/s and 0.</b></div></details>
+<details><summary>4. A hoop and solid disc roll from rest down the same incline without slipping. Which arrives first?</summary><div><b>The solid disc.</b> Its smaller I/(MR²) gives larger acceleration.</div></details>
+</div>
+
+<div class="memory"><b>Page memory:</b> conservation of angular momentum is always a system-and-axis statement; conserve the signed component only when external angular impulse about that axis is negligible, and never assume kinetic energy is conserved just because angular momentum is.</div>
+
+<nav aria-label="Page navigation"><a href="07-fixed-axis-rotation.html">← Fixed-axis rotation</a><a class="next" href="09-revision-sheet.html">Next: Revision sheet →</a></nav>
+</main></body></html>
