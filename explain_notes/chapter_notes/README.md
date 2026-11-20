@@ -4,7 +4,17 @@
 | Chapter | Pages | Status | How made |
 |---|---|---|---|
 | Mechanical Properties of Solids | `phy11-solids/` 01–06 | **Final, passes all checks** | Codex Sol built the best of 4 makers from the judge's per-section spec. It fixed all 24 errors the judge found and added tables, flowcharts and Exemplar boxes. |
-| System of Particles and Rotational Motion | `phy11-rotation/` 01–09 | **On hold: fixes pending** | Astra teaching guide → ChatGPT pages. Codex review: "not ready" (21 text and 17 picture problems). A Codex fix run is scheduled at 23:35 after the 5-hour usage reset. |
+| System of Particles and Rotational Motion | `phy11-rotation/` 01–09 | **Fixed, passes all checks and the Codex release check** | Astra teaching guide → ChatGPT pages → Codex review (21 text and 17 picture problems) → Codex fixes; pictures are now generated from shared coordinates (`tools/`). The last blocker ("uniform body" condition) was fixed by Claude. Exemplar boxes are titled "Practice (Exemplar style)": the book numbers could not be verified. |
+
+## Question bank issues found by the release check (need the owner's OK to change the database)
+The release check (`judging/release_check_2026-11-21.md`) found these in the Solids questions, not in the notes:
+- **Graph missing from the question:** QSOB_Q057, QSOB_Q058, QSOB_Q059, QSOL_Q021, QSOL_Q022 (8.4); QSOB_Q064, QSOL_Q026 (8.5).
+- **Missing condition:**
+  - QSOB_Q060: add "assume linear up to the elastic limit".
+  - QSOB_Q097: add "obeys Hooke's law throughout".
+- **Minor:**
+  - QSOB_Q107: ask for the magnitude.
+  - QSOB_Q078: say "for a positive-ν material".
 
 ## The pilot (Solids, 4 makers, the same brief)
 - Scores out of 5, from Codex's student-side judging:
