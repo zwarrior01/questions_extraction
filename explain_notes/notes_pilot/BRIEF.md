@@ -56,6 +56,13 @@ own examples.
   `explain_notes/notes_pilot/guided/`. Do these rows only when told to; they stay `blocked` until the guide exists.
 - **way `sol`:** written by another maker. Do not touch.
 
+## After your own pages: way `guided` (same chat)
+When no `chatgpt` row is `pending` or `fix`, continue with the `guided` rows (N07–N12), one per turn, the same way.
+For each one, first read the teaching guide for that section, `explain_notes/notes_pilot/guide/<same number and name>.md`
+(for example `guide/01-introduction.md`), and follow it closely: its order, the doubts it names, its pictures, its worked
+examples and its exit check. **Write each page fresh from the guide. Do not open, copy or adapt your `chatgpt/` pages**:
+this is a separate maker in the comparison. The rest of this brief (format, phone, checks, commit) applies unchanged.
+
 ## Each turn (for the ChatGPT maker)
 1. Take the FIRST row of your way whose status is `pending` or `fix`. Do only that section.
 2. Write the page, then use your code tool to check:
