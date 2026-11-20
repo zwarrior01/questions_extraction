@@ -36,7 +36,8 @@ own examples.
     - Small inline `<script>` for anything interactive: sliders, show/hide, quizzes.
   - Nothing else external except one Google Fonts stylesheet if you want one.
 - **Phone first.**
-  - Readable at 360 px wide with **no sideways scrolling** of the page (wide tables or diagrams scroll inside their own box).
+  - Readable at 360 px wide with **no sideways scrolling** of the page.
+  - **Pictures shrink to fit the phone width** (SVG `viewBox` with `width:100%; height:auto`, no fixed or minimum width). If labels get too small, redraw the picture taller or stack its parts. Only wide tables may scroll sideways inside their own box.
   - Viewport meta tag. Body text at least 16 px.
 - **Clean font** (system sans-serif, Inter or similar): **no handwriting fonts**, in the text or inside the pictures.
 - **Light and dark mode.** Follow `prefers-color-scheme`, and let `<html data-theme="light|dark">` override it.
