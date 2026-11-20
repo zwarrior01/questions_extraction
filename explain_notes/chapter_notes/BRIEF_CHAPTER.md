@@ -26,6 +26,17 @@ enough to solve NEET and JEE Main questions.
    - Check every answer with your code tool.
 4. **Quick check at the end:** 3–5 questions with hidden answers (`<details>`).
 
+## Lessons from the Solids pilot (apply these)
+- **Core route first, full methods nearby.** Keep each page's main path short for a first reading: intuition,
+  definition, one easy example, one transfer example, recap. Put the longer JEE multi-step methods on the same
+  page in clearly named collapsible boxes ("JEE method: …"), linked from a contents list at the top.
+- **A decision before substitution.** Before each formula, ask the deciding question (e.g. "about which axis?",
+  "is any external torque acting?"). Teach what is held equal or conserved, and why.
+- **Pictures drawn from the real numbers.** Plot curves from their equations. Keep perpendiculars perpendicular
+  after scaling, and keep landmarks on the curve. A tall single-column picture with large labels beats a wide collage.
+- **Recaps as careful as the text.** A short recap line must keep its condition (e.g. "about a fixed axis").
+- **New numbers.** Use your own numbers in examples, not the question bank's or another maker's.
+
 ## Format (same rules as before)
 - **Self-contained HTML.**
   - Inline CSS. Inline SVG pictures you draw yourself.
