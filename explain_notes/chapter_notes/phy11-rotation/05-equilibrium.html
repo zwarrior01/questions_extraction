@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rigid-Body Equilibrium · Class 11 Physics</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}main{width:min(820px,calc(100% - 24px));margin:auto;padding:22px 0 54px}a{color:var(--accent)}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(1.4rem,5vw,1.95rem);line-height:1.2;margin:40px 0 14px}h3{font-size:1.12rem;margin:24px 0 8px}p{margin:10px 0}.lede{font-size:1.08rem;color:var(--muted)}
+.hero,.card,.figure-card,.worked,.quiz,.exemplar,.flow,.jee-method{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.hero,.card,.worked,.exemplar{padding:18px;margin:18px 0}.figure-card{padding:10px;margin:17px 0;overflow:hidden}.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:13px 0;overflow-wrap:anywhere}.note,.doubt,.mistake,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}.note{background:var(--accentSoft);border-color:var(--accent)}.doubt,.mistake{background:var(--warnSoft);border-color:var(--warn)}.memory{background:var(--goodSoft);border-color:var(--good)}
+figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:560px;height:auto;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 15px ui-sans-serif,system-ui,sans-serif}.stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}.goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}.warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
+.flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
+@media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Class 11 Physics · Chapter 6 · Page 5/9</div>
+<h1>Rigid-body equilibrium</h1>
+<p class="lede">A rigid body can satisfy force balance and still turn. Mechanical equilibrium requires <b>both</b> translational balance and rotational balance.</p>
+
+<section class="hero">
+<b>Core route:</b> isolate one body → draw every external force → resolve forces → choose a smart pivot → balance moments → finally check whether each contact can actually supply the force you demanded.
+</section>
+
+<section class="card contents">
+<b>On this page</b>
+<ul>
+<li><a href="#conditions">Core route: force + torque balance</a></li>
+<li><a href="#beam">Core route: loaded beam reactions</a></li>
+<li><a href="#jee-ladder">JEE method: ladder with limiting friction</a></li>
+<li><a href="#jee-tipping">JEE method: contact reaction and tipping</a></li>
+<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+</ul>
+</section>
+
+<h2 id="conditions">1. Equilibrium needs two independent balances</h2>
+<p>Imagine a tray with one hand pushing up and one load pulling down. Equal upward and downward forces can give zero resultant force, yet if their lines of action are separated they form a turning effect.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 520" role="img" aria-label="Tray with separated equal forces forming a couple and steering wheel with opposite tangential forces">
+<text x="20" y="30">A. zero net force can still turn a body</text>
+<rect class="fill" x="80" y="105" width="360" height="38" rx="8"/>
+<path class="accent" d="M145 170 V90 m-11 14 11 -14 11 14"/><text x="92" y="191">+F upward</text>
+<path class="danger" d="M375 78 V158 m-11 -14 11 14 11 -14"/><text x="335" y="191">−F downward</text>
+<line class="dash" x1="145" y1="215" x2="375" y2="215"/><text x="222" y="243">separation d</text>
+<text x="135" y="275">ΣF = 0, but couple moment = Fd</text>
+
+<line class="thin" x1="20" y1="310" x2="500" y2="310"/>
+<text x="20" y="342">B. a pure couple on a steering wheel</text>
+<circle class="stroke" cx="260" cy="425" r="82"/>
+<path class="accent" d="M178 425 V360 m-11 14 11 -14 11 14"/>
+<path class="accent" d="M342 425 V490 m-11 -14 11 14 11 -14"/>
+<text x="82" y="365">F</text><text x="360" y="490">F</text>
+<text x="198" y="510">net force 0; torque ≠ 0</text>
+</svg>
+<figcaption>A couple consists of equal, opposite, parallel forces on different lines. Its net force is zero but its moment is F times the perpendicular separation of the lines.</figcaption>
+</figure></div>
+
+<p class="decision"><b>Deciding question:</b> Is the rigid body to remain at rest (or keep constant linear and angular velocities) in an inertial frame?</p>
+<div class="eq">
+<b>ΣF⃗<sub>ext</sub> = 0</b> &nbsp; and &nbsp; <b>Στ⃗<sub>ext</sub> = 0</b>
+</div>
+<p>For coplanar forces, this usually becomes three scalar equations:</p>
+<div class="eq">
+<b>ΣF<sub>x</sub> = 0, &nbsp; ΣF<sub>y</sub> = 0, &nbsp; Στ<sub>z</sub> = 0</b>
+</div>
+
+<div class="tablebox"><table>
+<thead><tr><th>Check</th><th>Equation</th><th>What it prevents</th><th>Common trap</th></tr></thead>
+<tbody>
+<tr><td>Translational equilibrium</td><td>ΣF⃗ = 0</td><td>linear acceleration of CM</td><td>thinking this alone prevents rotation</td></tr>
+<tr><td>Rotational equilibrium</td><td>Στ⃗ = 0</td><td>change of angular momentum</td><td>forgetting the chosen pivot/axis</td></tr>
+<tr><td>Static contact feasibility</td><td>|f|required ≤ μ<sub>s</sub>N</td><td>slipping</td><td>setting f = μ<sub>s</sub>N automatically</td></tr>
+<tr><td>Tipping check</td><td>resultant contact must remain inside support base</td><td>loss of contact at an edge</td><td>using an impossible reaction location</td></tr>
+</tbody>
+</table></div>
+
+<div class="flow">
+<h3>Flowchart: any planar equilibrium problem</h3>
+<div class="flow-row">
+<div class="flow-box">1. Isolate one rigid body</div><div class="arrow">→</div>
+<div class="flow-box">2. Draw every external force</div><div class="arrow">→</div>
+<div class="flow-box">3. Write ΣF<sub>x</sub>=0 and ΣF<sub>y</sub>=0</div>
+</div>
+<div class="flow-row" style="margin-top:10px">
+<div class="flow-box">4. Choose pivot through most unknown forces</div><div class="arrow">→</div>
+<div class="flow-box">5. Write Στ=0</div><div class="arrow">→</div>
+<div class="flow-box">6. Check friction/contact limits</div>
+</div>
+</div>
+
+<div class="worked">
+<h3><span class="step">Worked 1 ·</span> Light seesaw</h3>
+<p>A 150 N child sits 0.40 m left of a pivot. Where should a 100 N child sit on the right?</p>
+<p class="decision"><b>Decision:</b> choose the pivot itself; its unknown reaction has zero moment about that point.</p>
+<div class="eq">
+150(0.40) = 100d<br>
+<b>d = 0.60 m</b>
+</div>
+<p>Then use vertical force balance:</p>
+<div class="eq">
+R − 150 − 100 = 0 → <b>R = 250 N upward</b>
+</div>
+<div class="doubt"><b>Student doubt: “If I take moments at the hinge/pivot, did its force disappear?”</b><br>Only its <em>torque about that pivot</em> is zero. The force still exists and must appear in ΣF = 0.</div>
+</div>
+
+<h2 id="beam">2. Loaded beam: predict the larger reaction before calculating</h2>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 650" role="img" aria-label="Five metre uniform beam on end supports with its free body diagram and reaction forces">
+<text x="20" y="30">physical beam</text>
+<rect class="fill" x="60" y="92" width="400" height="34" rx="6"/>
+<path class="thin" d="M75 126 l-24 38 h48 z"/><path class="thin" d="M445 126 l-24 38 h48 z"/>
+<text x="60" y="188">A</text><text x="443" y="188">B</text>
+<path class="danger" d="M180 55 V92 m-10 -12 10 12 10 -12"/><text x="137" y="48">180 N load</text>
+<path class="danger" d="M260 55 V92 m-10 -12 10 12 10 -12"/><text x="225" y="48">120 N weight</text>
+<text x="130" y="220">1.5 m</text><text x="242" y="220">midpoint 2.5 m</text><text x="390" y="220">span 5.0 m</text>
+
+<line class="thin" x1="20" y1="270" x2="500" y2="270"/>
+<text x="20" y="305">isolated free-body diagram</text>
+<line class="stroke" x1="60" y1="420" x2="460" y2="420"/>
+<path class="accent" d="M75 470 V420 m-10 14 10 -14 10 14"/><text x="53" y="495">R_A</text>
+<path class="accent" d="M445 470 V420 m-10 14 10 -14 10 14"/><text x="423" y="495">R_B</text>
+<path class="danger" d="M180 360 V420 m-10 -14 10 14 10 -14"/><text x="139" y="345">180 N</text>
+<path class="danger" d="M260 360 V420 m-10 -14 10 14 10 -14"/><text x="225" y="345">120 N</text>
+<circle cx="75" cy="420" r="6" fill="var(--text)"/><text x="88" y="402">pivot for moments</text>
+<text x="105" y="555">Since the extra 180 N load is nearer A, expect R_A &gt; R_B.</text>
+</svg>
+<figcaption>The drawn positions are the actual worked values: span 5.0 m, beam weight at 2.5 m, and the added load at 1.5 m from A.</figcaption>
+</figure></div>
+
+<div class="worked">
+<h3><span class="step">Worked 2 · transfer ·</span> Reactions on a uniform beam</h3>
+<p>A 5.0 m uniform beam weighs 120 N and rests on end supports A and B. An additional 180 N load is placed 1.5 m from A.</p>
+<p class="decision"><b>Decision:</b> take moments about A so R<sub>A</sub> drops out of the torque equation.</p>
+<div class="eq">
+5R<sub>B</sub> = 120(2.5) + 180(1.5)<br>
+R<sub>B</sub> = 570/5 = <b>114 N</b>
+</div>
+<p>Now use vertical force balance:</p>
+<div class="eq">
+R<sub>A</sub> + 114 = 120 + 180<br>
+<b>R<sub>A</sub> = 186 N</b>
+</div>
+<p>The prediction was correct: A carries more because the added load is closer to A.</p>
+</div>
+
+<h3>Centre of gravity and tipping</h3>
+<p>In a nearly uniform gravitational field, the resultant weight acts through the centre of gravity (CG), which then coincides with the centre of mass.</p>
+<p class="decision"><b>Deciding question:</b> Does the vertical line through the CG fall inside the support base?</p>
+<div class="eq">
+inside the base → static support can be possible<br>
+through the edge → <b>limiting tipping condition</b><br>
+outside the base → the body tips under gravity/contact forces alone
+</div>
+
+<div class="memory"><b>Core-route recap:</b> for a rigid body in planar mechanical equilibrium, require both ΣF⃗ = 0 and Στ = 0; the pivot may simplify the torque equation but does not remove forces from force balance; in uniform gravity treat weight as acting through the CG = CM.</div>
+
+<details class="jee-method" id="jee-ladder">
+<summary>JEE method: ladder at limiting friction</summary>
+<div class="jee-body">
+<p>A uniform 4.0 m ladder weighs 240 N. It rests with its foot 2.4 m from a smooth wall and its top 3.2 m high. The floor is rough.</p>
+<p class="decision"><b>Decision:</b> smooth wall → horizontal wall normal only. Rough floor → upward normal plus horizontal static friction. Take moments about the foot to remove both floor forces at once.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 620" role="img" aria-label="Ladder of length four metres against smooth wall with 2.4 metre base, 3.2 metre height, weight and contact forces">
+<line class="stroke" x1="80" y1="520" x2="480" y2="520"/><line class="stroke" x1="430" y1="80" x2="430" y2="520"/>
+<text x="330" y="65">smooth wall</text><text x="20" y="550">rough floor</text>
+<line class="accent" x1="110" y1="520" x2="430" y2="120"/>
+<text x="250" y="300">ladder 4.0 m</text>
+<circle cx="270" cy="320" r="7" fill="var(--danger)"/><text x="282" y="326">CG</text>
+<path class="danger" d="M270 330 V420 m-11 -14 11 14 11 -14"/><text x="282" y="395">240 N</text>
+<path class="good" d="M430 120 H345 m14 -11 -14 11 14 11"/><text x="350" y="100">N_wall</text>
+<path class="accent" d="M110 520 V430 m-11 14 11 -14 11 14"/><text x="121" y="455">N_floor</text>
+<path class="accent" d="M110 520 H205 m-14 -11 14 11 -14 11"/><text x="125" y="498">friction</text>
+<text x="92" y="585">pivot: foot</text>
+<text x="185" y="565">base = 2.4 m</text><text x="438" y="335">height = 3.2 m</text>
+</svg>
+<figcaption>The geometry is a 2.4–3.2–4.0 triangle. The CG lies halfway along the uniform ladder, so its horizontal moment arm about the foot is 1.2 m.</figcaption>
+</figure></div>
+
+<div class="eq">
+3.2N<sub>wall</sub> = 240(1.2)<br>
+<b>N<sub>wall</sub> = 90 N</b>
+</div>
+<p>Horizontal balance requires f = 90 N, and vertical balance gives N<sub>floor</sub> = 240 N.</p>
+<p class="decision"><b>Decision:</b> static friction adjusts to the required value; only at impending slip do we set f = μ<sub>s</sub>N.</p>
+<div class="eq">
+μ<sub>s,min</sub> = 90/240 = <b>0.375</b>
+</div>
+<p>If μ<sub>s</sub> is smaller than 0.375, this equilibrium is impossible.</p>
+<div class="doubt"><b>Student doubt: “Is friction always μN?”</b><br>No. Static friction is whatever is needed up to its maximum. Equality f = μ<sub>s</sub>N is the limiting-slip condition.</div>
+</div>
+</details>
+
+<details class="jee-method" id="jee-tipping">
+<summary>JEE method: support reaction location and tipping</summary>
+<div class="jee-body">
+<p>A rigid block on a floor is supported by a distributed normal reaction. Replace that distribution by one resultant N acting somewhere inside the contact base.</p>
+<p class="decision"><b>Decision:</b> after solving force and moment balance, does the required line of action of N lie inside the physical base?</p>
+<div class="eq">
+required reaction inside base → equilibrium feasible<br>
+required reaction exactly at edge → impending tip<br>
+required reaction outside base → <b>impossible</b>; contact shifts to the edge and rotation begins
+</div>
+<p>This is why a torque equation can fail physically even when its algebra has a solution: a contact cannot pull on the floor or act outside the actual contact region.</p>
+</div>
+</details>
+
+<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<p class="note">The current textbook chapter is numbered 6; the Exemplar book retains the older Chapter 7 numbering.</p>
+
+<section class="exemplar">
+<h3>Exemplar 7.17</h3>
+<p><b>Restated:</b> A uniform cube of side a and mass m rests on a frictionless floor. An upward vertical force F is applied at the far vertical edge, a horizontal distance a from the opposite floor edge A. Match these cases with the outcome: (a) mg/4 &lt; F &lt; mg/2, (b) F &gt; mg/2, (c) F &gt; mg, (d) F = mg/4; outcomes include no motion, tipping about A, lifting upward, and an equilibrium whose resultant normal acts a/3 from A.</p>
+<p class="decision"><b>Decision:</b> first ask whether floor contact can provide a nonnegative normal reaction at a point inside the base.</p>
+<p>For a non-lifting equilibrium, vertical force balance gives</p>
+<div class="eq">N + F = mg → N = mg − F.</div>
+<p>Take moments about A. If the resultant normal acts at distance x from A,</p>
+<div class="eq">
+Fa + Nx = mg(a/2)<br>
+x = a[(mg/2)−F]/(mg−F).
+</div>
+<p>At F = mg/4, x = a/3, so case (d) matches the stated a/3 reaction with no motion. For mg/4 &lt; F &lt; mg/2, x remains inside the base and the cube can stay at rest. At F = mg/2, x reaches A; above this, the algebra would require the floor reaction outside the base, so the cube tips about A. If F &gt; mg, N would be negative, impossible for a floor contact, so the cube lifts.</p>
+<p class="answer">Answer: (a)→(ii), (b)→(iii), (c)→(i), (d)→(iv).</p>
+<p class="key">Key idea: equilibrium must satisfy both equations <em>and</em> contact feasibility.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.19</h3>
+<p><b>Restated:</b> A rigid body experiences non-collinear forces whose resultant force is nonzero. Their net torque about point A happens to be zero. Must the net torque also be zero about every other point B?</p>
+<p class="decision"><b>Decision:</b> changing the reference point changes each moment arm. Ask whether the resultant force is zero.</p>
+<p>Let a⃗ be the vector from A to B. If r⃗ᵢ are position vectors from A, then from B they are r⃗ᵢ−a⃗:</p>
+<div class="eq">
+τ⃗<sub>B</sub> = Σ(r⃗ᵢ−a⃗)×F⃗ᵢ<br>
+= τ⃗<sub>A</sub> − a⃗×ΣF⃗ᵢ.
+</div>
+<p>Given τ⃗<sub>A</sub> = 0 but ΣF⃗ ≠ 0, the second term need not vanish. Therefore the torque about B need not be zero.</p>
+<p class="answer">Answer: No.</p>
+<p class="key">Key idea: only when the resultant force is zero is net torque independent of the chosen origin.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.21</h3>
+<p><b>Restated:</b> A door rotates about a vertical hinge axis. Does the door's weight produce torque about that vertical axis?</p>
+<p class="decision"><b>Decision:</b> torque “about the hinge axis” means the component of r⃗×mg⃗ along that vertical axis.</p>
+<p><b>Solution.</b> The weight is vertical, parallel to the hinge axis. The vector r⃗ from the axis to the door's CG is horizontal, so r⃗×mg⃗ is horizontal. Its component along the vertical hinge axis is therefore zero.</p>
+<p class="answer">Answer: the weight produces zero torque component about the vertical hinge axis.</p>
+<p class="key">Key idea: a force may have a torque vector yet have zero torque <em>about a specified axis</em>.</p>
+</section>
+
+<h2>4. Quick check</h2>
+<div class="quiz">
+<details><summary>1. Opposite 10 N forces have parallel lines 0.20 m apart. Couple magnitude?</summary><div><b>2 N m.</b> Couple moment = Fd = 10×0.20.</div></details>
+<details><summary>2. A point support lies directly below a tray's CG. What moment does that eliminate about the support?</summary><div><b>The moment of the tray's weight.</b> Its line of action passes through the pivot.</div></details>
+<details><summary>3. Two equal point masses at different heights feel slightly different parallel gravitational accelerations. Where is the CG relative to their midpoint?</summary><div><b>Toward the mass with larger g.</b> CG is weighted by the actual gravitational forces; CM would remain at the midpoint.</div></details>
+<details><summary>4. A ladder needs 80 N of static friction, while μ<sub>s</sub>N = 100 N. Is it necessarily about to slip?</summary><div><b>No.</b> Static friction can take the required 80 N; impending slip occurs only when required friction reaches 100 N.</div></details>
+</div>
+
+<div class="memory"><b>Page memory:</b> in an inertial frame, rigid-body mechanical equilibrium requires both zero resultant external force and zero resultant external torque; friction/contact reactions must also lie within their physical limits, and CG = CM only when the gravitational field is effectively uniform.</div>
+
+<nav aria-label="Page navigation"><a href="04-torque-angular-momentum.html">← Torque &amp; angular momentum</a><a class="next" href="06-moment-of-inertia.html">Next: Moment of inertia →</a></nav>
+</main></body></html>
