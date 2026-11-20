@@ -14,6 +14,8 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 .tablebox{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
 .flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:800;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formula-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px}.formula-card h3{margin:0 0 7px}.small{font-size:.9rem;color:var(--muted)}.bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:16px 0}.bridge-col{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px}.bridge-arrow{display:flex;align-items:center;color:var(--accent);font-size:1.5rem;font-weight:900}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}.step{font-weight:900;color:var(--accent)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
 @media(max-width:650px){main{width:min(100% - 20px,860px)}.formula-grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.bridge{grid-template-columns:1fr}.bridge-arrow{justify-content:center;transform:rotate(90deg)}}
+
+.vec{font-weight:700;font-style:normal}
 </style>
 </head>
 <body><main>
@@ -42,7 +44,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <div class="flow-row">
 <div class="flow-box">Several particles / body pieces?</div><div class="arrow">→</div>
 <div class="flow-box">Need position or velocity of the whole system?</div><div class="arrow">→</div>
-<div class="flow-box">Use CM: R⃗ = Σmᵢr⃗ᵢ/M, V⃗<sub>CM</sub> = P⃗/M</div>
+<div class="flow-box">Use CM: <b class="vec">R</b> = Σmᵢ<b class="vec">r</b>ᵢ/M, <b class="vec">V</b><sub>CM</sub> = <b class="vec">P</b>/M</div>
 </div>
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">Short interaction / collision?</div><div class="arrow">→</div>
@@ -52,12 +54,12 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">Force produces turning?</div><div class="arrow">→</div>
 <div class="flow-box">Mark point/axis and line of action</div><div class="arrow">→</div>
-<div class="flow-box">Use τ⃗=r⃗×F⃗ or Fd⊥</div>
+<div class="flow-box">Use <b class="vec">τ</b>=<b class="vec">r</b>×<b class="vec">F</b> or Fd⊥</div>
 </div>
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">Rigid body at rest?</div><div class="arrow">→</div>
 <div class="flow-box">Need both translation + rotation balance</div><div class="arrow">→</div>
-<div class="flow-box">ΣF⃗=0 and Στ=0</div>
+<div class="flow-box">Σ<b class="vec">F</b>=0 and Στ=0</div>
 </div>
 <div class="flow-row" style="margin-top:10px">
 <div class="flow-box">Fixed-axis rotation?</div><div class="arrow">→</div>
@@ -102,16 +104,16 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 
 <h2 id="formulas">3. Condition-safe formula sheet</h2>
 <div class="formula-grid">
-<section class="formula-card"><h3>Centre of mass</h3><div class="eq">R⃗<sub>CM</sub> = Σmᵢr⃗ᵢ / M</div><p class="small">Fixed set of particles. For a continuum use R⃗=(1/M)∫r⃗ dm. Symmetry can locate components before calculation.</p></section>
-<section class="formula-card"><h3>Motion of CM</h3><div class="eq">P⃗ = M V⃗<sub>CM</sub><br>F⃗<sub>ext</sub> = dP⃗/dt = M a⃗<sub>CM</sub></div><p class="small">In an inertial frame, with constant total mass of the chosen system.</p></section>
-<section class="formula-card"><h3>Impulse / momentum</h3><div class="eq">ΔP⃗ = ∫F⃗<sub>ext</sub>dt</div><p class="small">If one external impulse component is zero, that momentum component has equal initial and final values.</p></section>
-<section class="formula-card"><h3>Cross product</h3><div class="eq">|A⃗×B⃗|=AB sinθ</div><p class="small">Direction by right-hand rule. Reverse order → reverse sign. Parallel/antiparallel → zero.</p></section>
-<section class="formula-card"><h3>Angular motion</h3><div class="eq">ω=dθ/dt<br>α=dω/dt<br>v⃗=ω⃗×r⃗</div><p class="small">Use radians. Point speed is |v|=|ω|r⊥ about a fixed axis.</p></section>
+<section class="formula-card"><h3>Centre of mass</h3><div class="eq"><b class="vec">R</b><sub>CM</sub> = Σmᵢ<b class="vec">r</b>ᵢ / M</div><p class="small">Fixed set of particles. For a continuum use <b class="vec">R</b>=(1/M)∫<b class="vec">r</b> dm. Symmetry can locate components before calculation.</p></section>
+<section class="formula-card"><h3>Motion of CM</h3><div class="eq"><b class="vec">P</b> = M <b class="vec">V</b><sub>CM</sub><br><b class="vec">F</b><sub>ext</sub> = d<b class="vec">P</b>/dt = M <b class="vec">a</b><sub>CM</sub></div><p class="small">In an inertial frame, with constant total mass of the chosen system.</p></section>
+<section class="formula-card"><h3>Impulse / momentum</h3><div class="eq">Δ<b class="vec">P</b> = ∫<b class="vec">F</b><sub>ext</sub>dt</div><p class="small">If one external impulse component is zero, that momentum component has equal initial and final values.</p></section>
+<section class="formula-card"><h3>Cross product</h3><div class="eq">|<b class="vec">A</b>×<b class="vec">B</b>|=AB sinθ</div><p class="small">Direction by right-hand rule. Reverse order → reverse sign. Parallel/antiparallel → zero.</p></section>
+<section class="formula-card"><h3>Angular motion</h3><div class="eq">ω=dθ/dt<br>α=dω/dt<br><b class="vec">v</b>=<b class="vec">ω</b>×<b class="vec">r</b></div><p class="small">Use radians. Point speed is |v|=|ω|r⊥ about a fixed axis.</p></section>
 <section class="formula-card"><h3>Point acceleration</h3><div class="eq">a<sub>t</sub>=αr⊥<br>a<sub>c</sub>=ω²r⊥ inward</div><p class="small">Tangential part changes speed; inward part changes direction.</p></section>
-<section class="formula-card"><h3>Torque</h3><div class="eq">τ⃗<sub>O</sub>=r⃗×F⃗<br>|τ|=Fd⊥</div><p class="small">Name O. The lever arm is the perpendicular distance from O to the full line of action.</p></section>
-<section class="formula-card"><h3>Particle angular momentum</h3><div class="eq">L⃗<sub>O</sub>=r⃗×p⃗<br>|L|=pb</div><p class="small">b is the perpendicular miss distance from O to the momentum line.</p></section>
-<section class="formula-card"><h3>Torque–angular momentum law</h3><div class="eq">τ⃗<sub>ext,O</sub>=dL⃗<sub>O</sub>/dt</div><p class="small">Use the same fixed origin O in an inertial frame; for systems, standard internal-force assumptions give cancellation of internal torques.</p></section>
-<section class="formula-card"><h3>Rigid-body equilibrium</h3><div class="eq">ΣF⃗=0<br>Στ=0</div><p class="small">Both are required. Then check contact feasibility: |f|required≤μ<sub>s</sub>N and reaction must lie within the support region.</p></section>
+<section class="formula-card"><h3>Torque</h3><div class="eq"><b class="vec">τ</b><sub>O</sub>=<b class="vec">r</b>×<b class="vec">F</b><br>|τ|=Fd⊥</div><p class="small">Name O. The lever arm is the perpendicular distance from O to the full line of action.</p></section>
+<section class="formula-card"><h3>Particle angular momentum</h3><div class="eq"><b class="vec">L</b><sub>O</sub>=<b class="vec">r</b>×<b class="vec">p</b><br>|L|=pb</div><p class="small">b is the perpendicular miss distance from O to the momentum line.</p></section>
+<section class="formula-card"><h3>Torque–angular momentum law</h3><div class="eq"><b class="vec">τ</b><sub>ext,O</sub>=d<b class="vec">L</b><sub>O</sub>/dt</div><p class="small">Use the same fixed origin O in an inertial frame; for systems, standard internal-force assumptions give cancellation of internal torques.</p></section>
+<section class="formula-card"><h3>Rigid-body equilibrium</h3><div class="eq">Σ<b class="vec">F</b>=0<br>Στ=0</div><p class="small">Both are required. Then check contact feasibility: |f|required≤μ<sub>s</sub>N and reaction must lie within the support region.</p></section>
 <section class="formula-card"><h3>Moment of inertia</h3><div class="eq">I=Σmᵢr⊥ᵢ²<br>I=∫r⊥²dm<br>k=√(I/M)</div><p class="small">Axis must be specified. Farther mass counts quadratically.</p></section>
 <section class="formula-card"><h3>Fixed-axis dynamics</h3><div class="eq">Στ<sub>axis</sub>=I<sub>axis</sub>α</div><p class="small">Rigid body, fixed axis, constant I about that axis.</p></section>
 <section class="formula-card"><h3>Constant-α kinematics</h3><div class="eq">ω=ω₀+αt<br>Δθ=ω₀t+½αt²<br>ω²=ω₀²+2αΔθ</div><p class="small">Use only when α is constant. Signed area under an ω–t graph gives Δθ.</p></section>
@@ -166,7 +168,7 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surfa
 <h2 id="mistakes">6. Top mistakes — and the correction</h2>
 <div class="mistake"><b>Mistake 1: averaging positions to get CM.</b><br><b>Fix:</b> use a mass-weighted average. Ordinary average works only for equal masses.</div>
 <div class="mistake"><b>Mistake 2: “internal forces are large, so momentum is not conserved.”</b><br><b>Fix:</b> conservation depends on external impulse on the chosen system, not how violent the internal interaction is.</div>
-<div class="mistake"><b>Mistake 3: right thumb = direction of point velocity.</b><br><b>Fix:</b> thumb gives the axial direction of ω or A×B. Point velocity is tangent: v⃗=ω⃗×r⃗.</div>
+<div class="mistake"><b>Mistake 3: right thumb = direction of point velocity.</b><br><b>Fix:</b> thumb gives the axial direction of ω or A×B. Point velocity is tangent: <b class="vec">v</b>=<b class="vec">ω</b>×<b class="vec">r</b>.</div>
 <div class="mistake"><b>Mistake 4: using rF instead of Fd⊥ for torque.</b><br><b>Fix:</b> extend the force line and measure the perpendicular lever arm.</div>
 <div class="mistake"><b>Mistake 5: zero net force means equilibrium.</b><br><b>Fix:</b> rigid-body equilibrium also needs zero net torque.</div>
 <div class="mistake"><b>Mistake 6: friction is always μN.</b><br><b>Fix:</b> static friction adjusts. Set |f|=μ<sub>s</sub>N only at impending slip.</div>

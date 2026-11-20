@@ -16,6 +16,8 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:57
 .flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}svg text{font-size:15px}}
+
+.vec{font-weight:700;font-style:normal}
 </style>
 </head>
 <body><main>
@@ -102,7 +104,7 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:57
 <p class="decision"><b>Deciding question:</b> Are the masses discrete particles whose positions are known from one common origin?</p>
 <div class="eq">
 Two particles on x-axis: <b>x<sub>CM</sub> = (m₁x₁ + m₂x₂)/(m₁ + m₂)</b><br>
-Many particles: <b>R⃗<sub>CM</sub> = Σmᵢr⃗ᵢ / M</b>, where M = Σmᵢ
+Many particles: <b><b class="vec">R</b><sub>CM</sub> = Σmᵢ<b class="vec">r</b>ᵢ / M</b>, where M = Σmᵢ
 </div>
 
 <p>In 2D or 3D, compute each coordinate independently.</p>
@@ -160,7 +162,7 @@ y<sub>CM</sub> = [2(0)+1(0)+3(4)]/6 = <b>2 m</b>
 <div class="jee-body">
 <p>When mass is spread continuously, choose a small element whose mass you can write from the supplied density.</p>
 <p class="decision"><b>Deciding question:</b> Is the density given per unit length, area or volume?</p>
-<div class="eq"><b>R⃗<sub>CM</sub> = (1/M) ∫ r⃗ dm</b></div>
+<div class="eq"><b><b class="vec">R</b><sub>CM</sub> = (1/M) ∫ <b class="vec">r</b> dm</b></div>
 <div class="tablebox"><table>
 <thead><tr><th>Body model</th><th>Density supplied</th><th>Mass element</th><th>Use when</th></tr></thead>
 <tbody>
@@ -256,9 +258,9 @@ By symmetry of the cutout about the x-axis: <b>y<sub>CM</sub> = 0</b>
 <h3>Exemplar 7.6</h3>
 <p><b>Restated:</b> In a uniform square plate, a small piece originally in quadrant I is removed from its location and glued at the plate's centre. In which quadrant does the new CM lie?</p>
 <ol class="options" type="a"><li>I</li><li>II</li><li>III</li><li>IV</li></ol>
-<p><b>Solution.</b> Before moving the piece, the plate's CM is at the origin. Let the piece mass be q at position r⃗<sub>Q</sub>, with both x and y positive.</p>
+<p><b>Solution.</b> Before moving the piece, the plate's CM is at the origin. Let the piece mass be q at position <b class="vec">r</b><sub>Q</sub>, with both x and y positive.</p>
 <p class="decision"><b>Decision:</b> total mass is unchanged, so track only how the first moment changes when the piece moves.</p>
-<div class="eq">Δ(Σmr⃗) = q(0) − q r⃗<sub>Q</sub> = −q r⃗<sub>Q</sub>.</div>
+<div class="eq">Δ(Σm<b class="vec">r</b>) = q(0) − q <b class="vec">r</b><sub>Q</sub> = −q <b class="vec">r</b><sub>Q</sub>.</div>
 <p>Total mass is unchanged, so both CM coordinates become negative. The new CM lies opposite the original piece.</p>
 <p class="answer">Answer: (c) quadrant III.</p>
 <p class="key">Key idea: moving mass toward the centre shifts the CM away from its old location.</p>
@@ -286,14 +288,14 @@ x<sub>CM</sub> = [a(2+b)/4]/[a(3+b)/3] = <b>3(2+b)/[4(3+b)]</b>
 
 <section class="exemplar">
 <h3>Exemplar 7.22</h3>
-<p><b>Restated:</b> Equal point masses m occupy every vertex of a regular n-gon except one. The missing vertex has position vector a⃗ from the polygon centre. Find the CM vector of the remaining n−1 masses.</p>
+<p><b>Restated:</b> Equal point masses m occupy every vertex of a regular n-gon except one. The missing vertex has position vector <b class="vec">a</b> from the polygon centre. Find the CM vector of the remaining n−1 masses.</p>
 <p><b>Solution.</b> If all n vertices carried equal masses, symmetry would give zero vector sum.</p>
 <p class="decision"><b>Decision:</b> use the complete symmetric polygon as the reference, then subtract the missing vertex.</p>
 <div class="eq">Σ(all n position vectors) = 0.</div>
-<p>Therefore the vector sum of the occupied n−1 vertices is −a⃗. Dividing by n−1 equal masses:</p>
-<div class="eq"><b>R⃗<sub>CM</sub> = −a⃗/(n−1)</b></div>
+<p>Therefore the vector sum of the occupied n−1 vertices is −<b class="vec">a</b>. Dividing by n−1 equal masses:</p>
+<div class="eq"><b><b class="vec">R</b><sub>CM</sub> = −<b class="vec">a</b>/(n−1)</b></div>
 <p>The minus sign means the CM shifts to the side opposite the vacant vertex.</p>
-<p class="answer">Answer: −a⃗/(n−1).</p>
+<p class="answer">Answer: −<b class="vec">a</b>/(n−1).</p>
 <p class="key">Key idea: symmetry of the complete polygon turns a missing-mass problem into one line.</p>
 </section>
 

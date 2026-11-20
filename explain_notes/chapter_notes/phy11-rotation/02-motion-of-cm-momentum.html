@@ -16,6 +16,8 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 .flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+
+.vec{font-weight:700;font-style:normal}
 </style>
 </head>
 <body><main>
@@ -74,17 +76,17 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 <h3>Differentiate the CM position</h3>
 <p class="decision"><b>Deciding question:</b> Is this a fixed set of particles with constant masses?</p>
 <div class="eq">
-R⃗<sub>CM</sub> = Σmᵢr⃗ᵢ/M<br>
-<b>V⃗<sub>CM</sub> = Σmᵢv⃗ᵢ/M</b>
+<b class="vec">R</b><sub>CM</sub> = Σmᵢ<b class="vec">r</b>ᵢ/M<br>
+<b><b class="vec">V</b><sub>CM</sub> = Σmᵢ<b class="vec">v</b>ᵢ/M</b>
 </div>
 <p>Multiply by total mass M:</p>
 <div class="eq">
-<b>P⃗ = Σmᵢv⃗ᵢ = M V⃗<sub>CM</sub></b>
+<b><b class="vec">P</b> = Σmᵢ<b class="vec">v</b>ᵢ = M <b class="vec">V</b><sub>CM</sub></b>
 </div>
 
 <p class="decision"><b>Deciding question:</b> What is the resultant external force on the chosen system, in the inertial frame being used?</p>
 <div class="eq">
-<b>F⃗<sub>ext</sub> = M a⃗<sub>CM</sub> = dP⃗/dt</b>
+<b><b class="vec">F</b><sub>ext</sub> = M <b class="vec">a</b><sub>CM</sub> = d<b class="vec">P</b>/dt</b>
 </div>
 
 <div class="tablebox"><table>
@@ -132,7 +134,7 @@ loss = <b>21.6 J</b>
 
 <h3>Impulse changes system momentum</h3>
 <p class="decision"><b>Deciding question:</b> Is the external force known over a finite time interval rather than zero?</p>
-<div class="eq"><b>ΔP⃗ = J⃗<sub>ext</sub> = ∫F⃗<sub>ext</sub>dt</b></div>
+<div class="eq"><b>Δ<b class="vec">P</b> = <b class="vec">J</b><sub>ext</sub> = ∫<b class="vec">F</b><sub>ext</sub>dt</b></div>
 
 <div class="worked">
 <h3><span class="step">Worked 2 · transfer ·</span> Push the combined carts</h3>
@@ -147,7 +149,7 @@ a<sub>CM</sub> = F/M = −10/5 = <b>−2.0 m/s²</b>
 
 <div class="note"><b>Zero impulse is weaker than zero force.</b> A force can act first one way and then the other, giving zero net impulse. Then the initial and final momenta match even though the momentum changed in between.</div>
 
-<div class="memory"><b>Core-route recap:</b> for a fixed-mass system in an inertial frame, P⃗ = M V⃗<sub>CM</sub>; zero resultant external force in a component keeps that momentum component constant throughout, while zero net external impulse only guarantees equal endpoint values.</div>
+<div class="memory"><b>Core-route recap:</b> for a fixed-mass system in an inertial frame, <b class="vec">P</b> = M <b class="vec">V</b><sub>CM</sub>; zero resultant external force in a component keeps that momentum component constant throughout, while zero net external impulse only guarantees equal endpoint values.</div>
 
 <details class="jee-method" id="jee-boat">
 <summary>JEE method: person walking on a freely moving boat</summary>
@@ -217,9 +219,9 @@ v₂ = <b>−3 m/s</b>
 <li>In general translation, acceleration must be parallel to velocity.</li>
 </ol>
 <p class="decision"><b>Decision:</b> separate translational identities from rotational ones; do not infer the direction of acceleration from the direction of velocity.</p>
-<p><b>Solution.</b> Statement (c) follows directly from p⃗ = m v⃗ for positive scalar mass. Statement (d) is false: in projectile motion, acceleration is downward while velocity generally is not. Statement (a) is true for general 3D rotation; statement (b) is not guaranteed for an arbitrary body rotating about a fixed axis.</p>
+<p><b>Solution.</b> Statement (c) follows directly from <b class="vec">p</b> = m <b class="vec">v</b> for positive scalar mass. Statement (d) is false: in projectile motion, acceleration is downward while velocity generally is not. Statement (a) is true for general 3D rotation; statement (b) is not guaranteed for an arbitrary body rotating about a fixed axis.</p>
 <p class="answer">Answer: (a) and (c).</p>
-<p class="key">Key idea for this page: linear momentum of a fixed-mass particle is parallel to its velocity, and system momentum is parallel to V⃗<sub>CM</sub> because P⃗ = M V⃗<sub>CM</sub>.</p>
+<p class="key">Key idea for this page: linear momentum of a fixed-mass particle is parallel to its velocity, and system momentum is parallel to <b class="vec">V</b><sub>CM</sub> because <b class="vec">P</b> = M <b class="vec">V</b><sub>CM</sub>.</p>
 </section>
 
 <section class="exemplar">
@@ -250,7 +252,7 @@ v₂ = <b>−3 m/s</b>
 <details><summary>4. In a short collision, vertical external impulse is large but horizontal external impulse is negligible. Which momentum component may be conserved?</summary><div><b>Horizontal momentum only.</b> Conservation is component-wise.</div></details>
 </div>
 
-<div class="memory"><b>Page memory:</b> after choosing a fixed-mass system and an inertial frame, use P⃗ = M V⃗<sub>CM</sub>; conserve only those momentum components whose net external impulse is negligible over the stated interval.</div>
+<div class="memory"><b>Page memory:</b> after choosing a fixed-mass system and an inertial frame, use <b class="vec">P</b> = M <b class="vec">V</b><sub>CM</sub>; conserve only those momentum components whose net external impulse is negligible over the stated interval.</div>
 
 <nav aria-label="Page navigation"><a href="01-rigid-bodies-centre-of-mass.html">← Rigid bodies &amp; CM</a><a class="next" href="03-vector-product-angular-velocity.html">Next: Vector product &amp; angular velocity →</a></nav>
 </main></body></html>

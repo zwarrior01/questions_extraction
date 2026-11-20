@@ -16,6 +16,8 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 .flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+
+.vec{font-weight:700;font-style:normal}
 </style>
 </head>
 <body><main>
@@ -66,7 +68,7 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 
 <p class="decision"><b>Deciding question:</b> About which point O are you taking moments, and what is the perpendicular distance from O to the force's line of action?</p>
 <div class="eq">
-<b>τ⃗<sub>O</sub> = r⃗ × F⃗</b><br>
+<b><b class="vec">τ</b><sub>O</sub> = <b class="vec">r</b> × <b class="vec">F</b></b><br>
 <b>|τ| = rF sinθ = Fd⊥</b>
 </div>
 
@@ -85,8 +87,8 @@ d⊥ = 0.45 sin40° = <b>0.289 m</b><br>
 <div class="tablebox"><table>
 <thead><tr><th>Quantity</th><th>Definition about O</th><th>Magnitude shortcut</th><th>What line matters?</th></tr></thead>
 <tbody>
-<tr><td>Torque</td><td>τ⃗ = r⃗×F⃗</td><td>Fd⊥</td><td>force line of action</td></tr>
-<tr><td>Angular momentum of a particle</td><td>L⃗ = r⃗×p⃗</td><td>pb</td><td>momentum / velocity line</td></tr>
+<tr><td>Torque</td><td><b class="vec">τ</b> = <b class="vec">r</b>×<b class="vec">F</b></td><td>Fd⊥</td><td>force line of action</td></tr>
+<tr><td>Angular momentum of a particle</td><td><b class="vec">L</b> = <b class="vec">r</b>×<b class="vec">p</b></td><td>pb</td><td>momentum / velocity line</td></tr>
 <tr><td>Planar z-component</td><td>τ<sub>z</sub> = xF<sub>y</sub> − yF<sub>x</sub></td><td>signed scalar</td><td>same chosen origin O</td></tr>
 </tbody>
 </table></div>
@@ -130,7 +132,7 @@ d⊥ = 0.45 sin40° = <b>0.289 m</b><br>
 
 <p class="decision"><b>Deciding question:</b> About which origin O is angular momentum required, and what is the perpendicular miss distance b from O to the momentum line?</p>
 <div class="eq">
-<b>L⃗<sub>O</sub> = r⃗ × p⃗</b><br>
+<b><b class="vec">L</b><sub>O</sub> = <b class="vec">r</b> × <b class="vec">p</b></b><br>
 <b>|L| = rp sinθ = pb</b>
 </div>
 
@@ -145,19 +147,19 @@ L<sub>z</sub> = xp<sub>y</sub> − yp<sub>x</sub> = 0 − 2.5(4.2)<br>
 <p>If the reference point is moved onto the path, for example to (0,2.5 m), the miss distance becomes zero and so does the angular momentum about that new point.</p>
 </div>
 
-<div class="doubt"><b>Student doubt: “The puck goes straight. Where is its angular momentum?”</b><br>Angular momentum is always stated <em>about a point</em>. A straight path can miss that point, giving a nonzero r⃗×p⃗.</div>
+<div class="doubt"><b>Student doubt: “The puck goes straight. Where is its angular momentum?”</b><br>Angular momentum is always stated <em>about a point</em>. A straight path can miss that point, giving a nonzero <b class="vec">r</b>×<b class="vec">p</b>.</div>
 
 <h3>Torque changes angular momentum about the same origin</h3>
 <p class="decision"><b>Deciding question:</b> Are torque and angular momentum both being evaluated about the same fixed point O in an inertial frame?</p>
 <div class="eq">
-L⃗ = r⃗×p⃗<br>
-dL⃗/dt = v⃗×p⃗ + r⃗×dp⃗/dt = 0 + r⃗×F⃗<br>
-<b>τ⃗<sub>O</sub> = dL⃗<sub>O</sub>/dt</b>
+<b class="vec">L</b> = <b class="vec">r</b>×<b class="vec">p</b><br>
+d<b class="vec">L</b>/dt = <b class="vec">v</b>×<b class="vec">p</b> + <b class="vec">r</b>×d<b class="vec">p</b>/dt = 0 + <b class="vec">r</b>×<b class="vec">F</b><br>
+<b><b class="vec">τ</b><sub>O</sub> = d<b class="vec">L</b><sub>O</sub>/dt</b>
 </div>
 <p>For a system of particles, internal torques cancel when internal force pairs are equal, opposite and collinear, leaving</p>
-<div class="eq"><b>τ⃗<sub>ext,O</sub> = dL⃗<sub>O</sub>/dt</b></div>
+<div class="eq"><b><b class="vec">τ</b><sub>ext,O</sub> = d<b class="vec">L</b><sub>O</sub>/dt</b></div>
 
-<div class="memory"><b>Core-route recap:</b> torque and angular momentum must name the same reference point; τ⃗<sub>O</sub> = dL⃗<sub>O</sub>/dt is valid about that fixed O in an inertial frame, and zero torque means L⃗ about that same O stays unchanged—it does not mean L⃗ is zero.</div>
+<div class="memory"><b>Core-route recap:</b> torque and angular momentum must name the same reference point; <b class="vec">τ</b><sub>O</sub> = d<b class="vec">L</b><sub>O</sub>/dt is valid about that fixed O in an inertial frame, and zero torque means <b class="vec">L</b> about that same O stays unchanged—it does not mean <b class="vec">L</b> is zero.</div>
 
 <details class="jee-method" id="jee-system">
 <summary>JEE method: angular impulse from a torque–time graph</summary>
@@ -190,11 +192,11 @@ L<sub>z,f</sub> = −3 + 6 = <b>+3 kg m²/s</b>
 <details class="jee-method" id="jee-central">
 <summary>JEE method: central force — use the tangential speed at apses</summary>
 <div class="jee-body">
-<p>For a force directed exactly toward a fixed centre O, r⃗ is parallel or antiparallel to F⃗.</p>
+<p>For a force directed exactly toward a fixed centre O, <b class="vec">r</b> is parallel or antiparallel to <b class="vec">F</b>.</p>
 <p class="decision"><b>Decision:</b> is the force radial about the same centre used to define angular momentum?</p>
 <div class="eq">
-τ⃗<sub>O</sub> = r⃗×F⃗ = 0<br>
-therefore <b>L⃗<sub>O</sub> stays constant</b>
+<b class="vec">τ</b><sub>O</sub> = <b class="vec">r</b>×<b class="vec">F</b> = 0<br>
+therefore <b><b class="vec">L</b><sub>O</sub> stays constant</b>
 </div>
 <p>At perigee and apogee the orbital velocity is tangential, so L = mrv.</p>
 <p>If apogee distance is 4 times perigee distance and v<sub>p</sub> = 10 km/s:</p>

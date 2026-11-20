@@ -16,6 +16,8 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 .flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
 @media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+
+.vec{font-weight:700;font-style:normal}
 </style>
 </head>
 <body><main>
@@ -39,19 +41,21 @@ figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:56
 </section>
 
 <h2 id="cross">1. Vector product: direction is part of the answer</h2>
+<p class="note" style="font-size:14px;opacity:.85"><b>Notation:</b> a <b class="vec">bold</b> letter is a vector (<b class="vec">r</b>, <b class="vec">F</b>, <b class="vec">ω</b>); the same letter in plain type is its magnitude.</p>
+
 <p class="decision"><b>Deciding question:</b> What is the smaller angle from the <em>first</em> vector to the <em>second</em> vector, and which way does the right thumb point?</p>
 <div class="eq">
-<b>|A⃗ × B⃗| = AB sinθ</b><br>
-direction: perpendicular to the plane of A⃗ and B⃗, from the right-hand rule
+<b>|<b class="vec">A</b> × <b class="vec">B</b>| = AB sinθ</b><br>
+direction: perpendicular to the plane of <b class="vec">A</b> and <b class="vec">B</b>, from the right-hand rule
 </div>
 
 <div class="tablebox"><table>
 <thead><tr><th>Property</th><th>Vector product</th><th>Exam consequence</th></tr></thead>
 <tbody>
-<tr><td>Order</td><td>A⃗×B⃗ = −(B⃗×A⃗)</td><td>Reversing order reverses direction.</td></tr>
+<tr><td>Order</td><td><b class="vec">A</b>×<b class="vec">B</b> = −(<b class="vec">B</b>×<b class="vec">A</b>)</td><td>Reversing order reverses direction.</td></tr>
 <tr><td>Parallel / antiparallel</td><td>sin0° = sin180° = 0</td><td>Cross product is zero.</td></tr>
 <tr><td>Perpendicular</td><td>sin90° = 1</td><td>Magnitude is simply AB.</td></tr>
-<tr><td>Distributive</td><td>A⃗×(B⃗+C⃗)=A⃗×B⃗+A⃗×C⃗</td><td>Expand component expressions safely.</td></tr>
+<tr><td>Distributive</td><td><b class="vec">A</b>×(<b class="vec">B</b>+<b class="vec">C</b>)=<b class="vec">A</b>×<b class="vec">B</b>+<b class="vec">A</b>×<b class="vec">C</b></td><td>Expand component expressions safely.</td></tr>
 <tr><td>Unit vectors</td><td>î×ĵ=k̂, ĵ×k̂=î, k̂×î=ĵ</td><td>Cyclic order is positive; reverse order is negative.</td></tr>
 </tbody>
 </table></div>
@@ -72,15 +76,15 @@ direction: perpendicular to the plane of A⃗ and B⃗, from the right-hand rule
 
 <div class="worked">
 <h3><span class="step">Worked 1 ·</span> Perpendicular vectors</h3>
-<p>Let A⃗ = 5î and B⃗ = 2ĵ.</p>
+<p>Let <b class="vec">A</b> = 5î and <b class="vec">B</b> = 2ĵ.</p>
 <p class="decision"><b>Decision:</b> +x to +y is a 90° counterclockwise turn viewed from +z, so the right thumb points +z.</p>
 <div class="eq">
-A⃗×B⃗ = (5)(2)sin90° k̂ = <b>10k̂</b><br>
-B⃗×A⃗ = <b>−10k̂</b>
+<b class="vec">A</b>×<b class="vec">B</b> = (5)(2)sin90° k̂ = <b>10k̂</b><br>
+<b class="vec">B</b>×<b class="vec">A</b> = <b>−10k̂</b>
 </div>
 </div>
 
-<div class="doubt"><b>Student doubt: “Does the right thumb point along the way the dot moves?”</b><br>No. For rotation, the thumb points along the <b>axis vector</b> ω⃗. The dot's instantaneous velocity is tangent to its circle and comes from ω⃗×r⃗.</div>
+<div class="doubt"><b>Student doubt: “Does the right thumb point along the way the dot moves?”</b><br>No. For rotation, the thumb points along the <b>axis vector</b> <b class="vec">ω</b>. The dot's instantaneous velocity is tangent to its circle and comes from <b class="vec">ω</b>×<b class="vec">r</b>.</div>
 
 <h2 id="omega">2. Same angular motion, different linear speeds</h2>
 <p>Two dots rigidly attached to one turntable sweep the <b>same angle in the same time</b>. The outer dot travels a longer arc, so it has greater linear speed.</p>
@@ -128,7 +132,7 @@ B⃗×A⃗ = <b>−10k̂</b>
 <div class="eq">
 v = ωr = (3π)(0.25) = <b>0.75π m/s ≈ 2.36 m/s</b>
 </div>
-<p>At the rightmost point (+x), ω⃗ is +z, so k̂×î = ĵ: velocity points up the page (+y).</p>
+<p>At the rightmost point (+x), <b class="vec">ω</b> is +z, so k̂×î = ĵ: velocity points up the page (+y).</p>
 </div>
 
 <div class="doubt"><b>Student doubt: “Negative angular acceleration means clockwise motion?”</b><br>Not necessarily. If counterclockwise is chosen positive, a counterclockwise rotor that is <em>slowing</em> has ω &gt; 0 but α &lt; 0. The sign of α tells how ω is changing, not the current direction by itself.</div>
@@ -136,10 +140,10 @@ v = ωr = (3π)(0.25) = <b>0.75π m/s ≈ 2.36 m/s</b>
 <div class="memory"><b>Core-route recap:</b> about a chosen fixed axis, ω and α carry signs set by the chosen positive rotational sense; for a point on the rigid body, its linear speed is ω times its perpendicular distance from that axis.</div>
 
 <details class="jee-method" id="jee-offaxis">
-<summary>JEE method: off-axis position vector in v⃗ = ω⃗×r⃗</summary>
+<summary>JEE method: off-axis position vector in <b class="vec">v</b> = <b class="vec">ω</b>×<b class="vec">r</b></summary>
 <div class="jee-body">
-<p>Choose the origin anywhere on the fixed axis. Let ω⃗ = 4k̂ rad/s and point P have r⃗ = 2î + 5k̂ m.</p>
-<p class="decision"><b>Decision:</b> split r⃗ into the perpendicular part 2î and axial part 5k̂. The axial part cannot contribute because k̂×k̂ = 0.</p>
+<p>Choose the origin anywhere on the fixed axis. Let <b class="vec">ω</b> = 4k̂ rad/s and point P have <b class="vec">r</b> = 2î + 5k̂ m.</p>
+<p class="decision"><b>Decision:</b> split <b class="vec">r</b> into the perpendicular part 2î and axial part 5k̂. The axial part cannot contribute because k̂×k̂ = 0.</p>
 
 <div class="figure-card"><figure>
 <svg viewBox="0 0 520 520" role="img" aria-label="Side view of a fixed z axis with point P at perpendicular distance two metres and axial offset five metres">
@@ -159,31 +163,31 @@ v = ωr = (3π)(0.25) = <b>0.75π m/s ≈ 2.36 m/s</b>
 
 <path class="good" d="M300 150 H405 m-14 -11 14 11 -14 11"/><text x="315" y="123">v = +8j m/s</text>
 </svg>
-<figcaption>The drawing uses the same 2:5 perpendicular-to-axial ratio as the vector components. Moving the origin farther along the axis changes the axial part of r⃗ but not r⊥ or the speed.</figcaption>
+<figcaption>The drawing uses the same 2:5 perpendicular-to-axial ratio as the vector components. Moving the origin farther along the axis changes the axial part of <b class="vec">r</b> but not r⊥ or the speed.</figcaption>
 </figure></div>
 
 <div class="eq">
-v⃗ = 4k̂ × (2î + 5k̂)<br>
+<b class="vec">v</b> = 4k̂ × (2î + 5k̂)<br>
 = 8(k̂×î) + 20(k̂×k̂)<br>
 = <b>8ĵ m/s</b>
 </div>
 
-<div class="doubt"><b>Student doubt: “If I choose an origin lower down the axle, r gets longer. Why doesn't speed change?”</b><br>The extra length is parallel to ω⃗. Its cross product with ω⃗ is zero, so only r⊥ matters.</div>
+<div class="doubt"><b>Student doubt: “If I choose an origin lower down the axle, r gets longer. Why doesn't speed change?”</b><br>The extra length is parallel to <b class="vec">ω</b>. Its cross product with <b class="vec">ω</b> is zero, so only r⊥ matters.</div>
 </div>
 </details>
 
 <details class="jee-method" id="jee-accel">
 <summary>JEE method: slowing rotor — tangential and inward acceleration</summary>
 <div class="jee-body">
-<p>At one instant, ω⃗ = 4k̂ rad/s, α⃗ = −3k̂ rad/s² and r⃗ = 2î + 5k̂ m.</p>
+<p>At one instant, <b class="vec">ω</b> = 4k̂ rad/s, <b class="vec">α</b> = −3k̂ rad/s² and <b class="vec">r</b> = 2î + 5k̂ m.</p>
 <p class="decision"><b>Decision:</b> use the same perpendicular component r⊥ = 2î for both pieces of acceleration.</p>
 <div class="eq">
-a⃗<sub>t</sub> = α⃗×r⃗ = (−3k̂)×(2î+5k̂) = <b>−6ĵ m/s²</b>
+<b class="vec">a</b><sub>t</sub> = <b class="vec">α</b>×<b class="vec">r</b> = (−3k̂)×(2î+5k̂) = <b>−6ĵ m/s²</b>
 </div>
 <p>The inward acceleration points from P toward the axis. Here that is −î:</p>
 <div class="eq">
 |a<sub>c</sub>| = ω²r⊥ = 4²(2) = <b>32 m/s²</b><br>
-a⃗<sub>c</sub> = <b>−32î m/s²</b>
+<b class="vec">a</b><sub>c</sub> = <b>−32î m/s²</b>
 </div>
 <p>If a motor holds ω constant, α = 0, so the tangential part vanishes but the inward part remains.</p>
 </div>
@@ -195,13 +199,13 @@ a⃗<sub>c</sub> = <b>−32î m/s²</b>
 <section class="exemplar">
 <h3>Exemplar 7.3</h3>
 <p><b>Restated:</b> A particle of mass m moves parallel to +y in the yz-plane along the line z = a. It strikes a wall y = constant elastically and reverses its y-velocity. Find the change in angular momentum about the origin.</p>
-<p class="decision"><b>Decision:</b> this is a cross-product sign problem. At impact, r⃗ = yĵ + ak̂. Compare r⃗×p⃗ before and after the y-momentum reverses.</p>
+<p class="decision"><b>Decision:</b> this is a cross-product sign problem. At impact, <b class="vec">r</b> = yĵ + ak̂. Compare <b class="vec">r</b>×<b class="vec">p</b> before and after the y-momentum reverses.</p>
 <div class="eq">
-p⃗<sub>i</sub> = mv ĵ<br>
-L⃗<sub>i</sub> = (yĵ+ak̂)×(mvĵ) = amv(k̂×ĵ) = <b>−amv î</b><br><br>
-p⃗<sub>f</sub> = −mv ĵ<br>
-L⃗<sub>f</sub> = (yĵ+ak̂)×(−mvĵ) = <b>+amv î</b><br><br>
-ΔL⃗ = L⃗<sub>f</sub>−L⃗<sub>i</sub> = <b>2amv î</b>
+<b class="vec">p</b><sub>i</sub> = mv ĵ<br>
+<b class="vec">L</b><sub>i</sub> = (yĵ+ak̂)×(mvĵ) = amv(k̂×ĵ) = <b>−amv î</b><br><br>
+<b class="vec">p</b><sub>f</sub> = −mv ĵ<br>
+<b class="vec">L</b><sub>f</sub> = (yĵ+ak̂)×(−mvĵ) = <b>+amv î</b><br><br>
+Δ<b class="vec">L</b> = <b class="vec">L</b><sub>f</sub>−<b class="vec">L</b><sub>i</sub> = <b>2amv î</b>
 </div>
 <p class="answer">Answer: change in angular momentum is 2amv along +x.</p>
 <p class="key">Key idea: k̂×ĵ = −î, and reversing momentum reverses the cross product.</p>
@@ -217,7 +221,7 @@ L⃗<sub>f</sub> = (yĵ+ak̂)×(−mvĵ) = <b>+amv î</b><br><br>
 <li>angular acceleration is nonzero and constant</li>
 </ol>
 <p class="decision"><b>Decision:</b> “uniform angular velocity” means the angular-velocity vector itself is constant.</p>
-<p><b>Solution.</b> Constant ω⃗ means constant magnitude and direction, so the first three descriptions are compatible. Since α⃗ = dω⃗/dt, a constant ω⃗ gives α⃗ = 0.</p>
+<p><b>Solution.</b> Constant <b class="vec">ω</b> means constant magnitude and direction, so the first three descriptions are compatible. Since <b class="vec">α</b> = d<b class="vec">ω</b>/dt, a constant <b class="vec">ω</b> gives <b class="vec">α</b> = 0.</p>
 <p class="answer">Answer: (d) is false.</p>
 <p class="key">Key idea: uniform angular velocity implies zero angular acceleration.</p>
 </section>
@@ -236,13 +240,13 @@ L⃗<sub>f</sub> = (yĵ+ak̂)×(−mvĵ) = <b>+amv î</b><br><br>
 
 <h2>4. Quick check</h2>
 <div class="quiz">
-<details><summary>1. Two nonzero vectors are antiparallel. What is |A⃗×B⃗|?</summary><div><b>Zero.</b> The angle is 180°, and sin180° = 0.</div></details>
+<details><summary>1. Two nonzero vectors are antiparallel. What is |<b class="vec">A</b>×<b class="vec">B</b>|?</summary><div><b>Zero.</b> The angle is 180°, and sin180° = 0.</div></details>
 <details><summary>2. A wheel rotates at 30 rpm. Time for one revolution?</summary><div><b>2 s.</b> 30 rev/min = 0.5 rev/s.</div></details>
 <details><summary>3. Double r⊥ at the same ω. What happens to speed and inward acceleration magnitude?</summary><div><b>Both double.</b> v = ωr⊥ and a<sub>c</sub> = ω²r⊥.</div></details>
-<details><summary>4. With ω⃗ along +z, a point on the +y axis moves which way?</summary><div><b>−x.</b> k̂×ĵ = −î.</div></details>
+<details><summary>4. With <b class="vec">ω</b> along +z, a point on the +y axis moves which way?</summary><div><b>−x.</b> k̂×ĵ = −î.</div></details>
 </div>
 
-<div class="memory"><b>Page memory:</b> for a chosen fixed axis, cross-product order sets direction; use radians for angular rates; and v⃗ = ω⃗×r⃗ depends only on the component of r⃗ perpendicular to that fixed axis.</div>
+<div class="memory"><b>Page memory:</b> for a chosen fixed axis, cross-product order sets direction; use radians for angular rates; and <b class="vec">v</b> = <b class="vec">ω</b>×<b class="vec">r</b> depends only on the component of <b class="vec">r</b> perpendicular to that fixed axis.</div>
 
 <nav aria-label="Page navigation"><a href="02-motion-of-cm-momentum.html">← Motion of CM &amp; momentum</a><a class="next" href="04-torque-angular-momentum.html">Next: Torque &amp; angular momentum →</a></nav>
 </main></body></html>
