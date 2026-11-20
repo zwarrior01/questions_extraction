@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque and Angular Momentum · Class 11 Physics</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}main{width:min(820px,calc(100% - 24px));margin:auto;padding:22px 0 54px}a{color:var(--accent)}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(1.4rem,5vw,1.95rem);line-height:1.2;margin:40px 0 14px}h3{font-size:1.12rem;margin:24px 0 8px}p{margin:10px 0}.lede{font-size:1.08rem;color:var(--muted)}
+.hero,.card,.figure-card,.worked,.quiz,.exemplar,.flow,.jee-method{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.hero,.card,.worked,.exemplar{padding:18px;margin:18px 0}.figure-card{padding:10px;margin:17px 0;overflow:hidden}.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:13px 0;overflow-wrap:anywhere}.note,.doubt,.mistake,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}.note{background:var(--accentSoft);border-color:var(--accent)}.doubt,.mistake{background:var(--warnSoft);border-color:var(--warn)}.memory{background:var(--goodSoft);border-color:var(--good)}
+figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:560px;height:auto;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 15px ui-sans-serif,system-ui,sans-serif}.stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}.goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}.warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
+.flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.options{margin:8px 0 12px;padding-left:22px}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
+@media(max-width:620px){main{width:min(100% - 20px,820px)}.grid{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Class 11 Physics · Chapter 6 · Page 4/9</div>
+<h1>Torque and angular momentum</h1>
+<p class="lede">Both quantities answer the same geometric question about a chosen reference point: <b>how far does a line of action miss that point?</b> Torque uses the force line; angular momentum uses the momentum line.</p>
+
+<section class="hero">
+<b>Core route:</b> name the origin or axis first → draw the full line of action → find the perpendicular miss distance → then decide the sign with the right-hand rule.
+</section>
+
+<section class="card contents">
+<b>On this page</b>
+<ul>
+<li><a href="#torque">Core route: torque about a point</a></li>
+<li><a href="#angular-momentum">Core route: particle angular momentum</a></li>
+<li><a href="#jee-system">JEE method: system torque and angular impulse</a></li>
+<li><a href="#jee-central">JEE method: central force and apsis speed</a></li>
+<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+</ul>
+</section>
+
+<h2 id="torque">1. Torque: the turning effect depends on the line of action</h2>
+<p>Push a door with the same force near the hinge, at the handle, or directly toward the hinge. The force magnitude alone does not decide the turning effect.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 650" role="img" aria-label="Two top-view door torque diagrams showing an oblique force with perpendicular distance and a force line through the hinge giving zero torque">
+<text x="20" y="30">A. same 12 N force, useful turning effect</text>
+<circle cx="90" cy="155" r="8" fill="var(--text)"/><text x="55" y="135">hinge O</text>
+<line class="stroke" x1="90" y1="155" x2="390" y2="155"/><text x="210" y="138">r = 0.45 m</text>
+<path class="accent" d="M390 155 L475 84 m-18 3 18 -3 -6 17"/><text x="392" y="74">F = 12 N</text>
+<line class="dash" x1="90" y1="155" x2="312" y2="341"/>
+<line class="dash" x1="312" y1="341" x2="475" y2="84"/>
+<path class="thin" d="M302 326 l17 -10 10 17"/>
+<text x="164" y="294">d⊥ = 0.45 sin40°</text>
+<path class="danger" d="M125 105 A62 62 0 0 1 153 155"/><text x="126" y="93">+ torque</text>
+
+<line class="thin" x1="20" y1="375" x2="500" y2="375"/>
+<text x="20" y="410">B. rotate the push until its line passes through O</text>
+<circle cx="90" cy="520" r="8" fill="var(--text)"/><text x="55" y="501">O</text>
+<line class="stroke" x1="90" y1="520" x2="390" y2="520"/>
+<path class="good" d="M390 520 H250 m14 -11 -14 11 14 11"/><text x="307" y="493">same 12 N</text>
+<line class="dash" x1="90" y1="520" x2="470" y2="520"/>
+<text x="175" y="566">line of action passes through O → d⊥ = 0</text>
+</svg>
+<figcaption>The first picture uses the worked values: r = 0.45 m and a 40° angle between r and F. In the second, the same force has zero torque because its line of action passes through the hinge.</figcaption>
+</figure></div>
+
+<p class="decision"><b>Deciding question:</b> About which point O are you taking moments, and what is the perpendicular distance from O to the force's line of action?</p>
+<div class="eq">
+<b>τ⃗<sub>O</sub> = r⃗ × F⃗</b><br>
+<b>|τ| = rF sinθ = Fd⊥</b>
+</div>
+
+<div class="worked">
+<h3><span class="step">Worked 1 ·</span> Oblique push on a handle</h3>
+<p>A 12 N force is applied 0.45 m from the hinge, 40° counterclockwise from the outward radius. Take counterclockwise as positive.</p>
+<div class="eq">
+d⊥ = 0.45 sin40° = <b>0.289 m</b><br>
+τ = 12(0.289) = <b>+3.47 N m</b>
+</div>
+<p>Decide the sign before multiplying: the force tends to rotate the door counterclockwise, so the torque component is positive.</p>
+</div>
+
+<div class="doubt"><b>Student doubt: “I pushed farther from the hinge. Must the torque be larger?”</b><br>No. Distance along the door is not enough. Rotate the force until its line of action passes through the hinge and d⊥ becomes zero, even at the handle.</div>
+
+<div class="tablebox"><table>
+<thead><tr><th>Quantity</th><th>Definition about O</th><th>Magnitude shortcut</th><th>What line matters?</th></tr></thead>
+<tbody>
+<tr><td>Torque</td><td>τ⃗ = r⃗×F⃗</td><td>Fd⊥</td><td>force line of action</td></tr>
+<tr><td>Angular momentum of a particle</td><td>L⃗ = r⃗×p⃗</td><td>pb</td><td>momentum / velocity line</td></tr>
+<tr><td>Planar z-component</td><td>τ<sub>z</sub> = xF<sub>y</sub> − yF<sub>x</sub></td><td>signed scalar</td><td>same chosen origin O</td></tr>
+</tbody>
+</table></div>
+
+<div class="flow">
+<h3>Flowchart: torque about a chosen point</h3>
+<div class="flow-row">
+<div class="flow-box">1. Mark O or the axis</div><div class="arrow">→</div>
+<div class="flow-box">2. Extend the force line fully</div><div class="arrow">→</div>
+<div class="flow-box">3. Drop a perpendicular from O</div>
+</div>
+<div class="flow-row" style="margin-top:10px">
+<div class="flow-box">4. Magnitude = Fd⊥</div><div class="arrow">→</div>
+<div class="flow-box">5. Use right-hand rule for sign</div><div class="arrow">→</div>
+<div class="flow-box">6. Keep the same O when comparing torques</div>
+</div>
+</div>
+
+<h2 id="angular-momentum">2. A straight-moving particle can still have angular momentum</h2>
+<p>A puck need not orbit O. If its straight momentum line misses O, it has angular momentum about O.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 500" role="img" aria-label="Two positions of a puck moving right on a horizontal line 2.5 metres above origin, with position vectors and constant miss distance">
+<text x="20" y="30">same physical motion, two puck positions</text>
+<line class="dash" x1="55" y1="155" x2="470" y2="155"/><text x="352" y="136">momentum line y = 2.5 m</text>
+<circle cx="140" cy="155" r="10" fill="var(--accent)"/><circle cx="365" cy="155" r="10" fill="var(--accent)"/>
+<path class="accent" d="M140 155 H220 m-14 -11 14 11 -14 11"/><path class="accent" d="M365 155 H445 m-14 -11 14 11 -14 11"/>
+<text x="158" y="126">p = 4.2 kg m/s</text>
+
+<circle cx="250" cy="390" r="8" fill="var(--text)"/><text x="262" y="396">O</text>
+<line class="good" x1="250" y1="390" x2="140" y2="155"/><line class="good" x1="250" y1="390" x2="365" y2="155"/>
+<text x="155" y="300">r₁</text><text x="344" y="300">r₂</text>
+<line class="thin" x1="250" y1="390" x2="250" y2="155"/>
+<path class="thin" d="M240 165 H250 V175"/>
+<text x="266" y="285">b = 2.5 m</text>
+
+<circle cx="455" cy="400" r="17" fill="none" stroke="var(--text)" stroke-width="2"/><path class="stroke" d="M445 390 L465 410 M465 390 L445 410"/><text x="365" y="445">L points into page (−z)</text>
+</svg>
+<figcaption>Although r₁ and r₂ differ, the momentum line stays 2.5 m above O. Therefore |L| = pb stays constant while the puck moves uniformly to the right.</figcaption>
+</figure></div>
+
+<p class="decision"><b>Deciding question:</b> About which origin O is angular momentum required, and what is the perpendicular miss distance b from O to the momentum line?</p>
+<div class="eq">
+<b>L⃗<sub>O</sub> = r⃗ × p⃗</b><br>
+<b>|L| = rp sinθ = pb</b>
+</div>
+
+<div class="worked">
+<h3><span class="step">Worked 2 · transfer ·</span> Passing puck</h3>
+<p>A 0.60 kg puck travels at 7.0 m/s along +x on the line y = 2.5 m.</p>
+<div class="eq">
+p<sub>x</sub> = 0.60(7.0) = <b>4.2 kg m/s</b><br>
+L<sub>z</sub> = xp<sub>y</sub> − yp<sub>x</sub> = 0 − 2.5(4.2)<br>
+= <b>−10.5 kg m²/s</b>
+</div>
+<p>If the reference point is moved onto the path, for example to (0,2.5 m), the miss distance becomes zero and so does the angular momentum about that new point.</p>
+</div>
+
+<div class="doubt"><b>Student doubt: “The puck goes straight. Where is its angular momentum?”</b><br>Angular momentum is always stated <em>about a point</em>. A straight path can miss that point, giving a nonzero r⃗×p⃗.</div>
+
+<h3>Torque changes angular momentum about the same origin</h3>
+<p class="decision"><b>Deciding question:</b> Are torque and angular momentum both being evaluated about the same fixed point O in an inertial frame?</p>
+<div class="eq">
+L⃗ = r⃗×p⃗<br>
+dL⃗/dt = v⃗×p⃗ + r⃗×dp⃗/dt = 0 + r⃗×F⃗<br>
+<b>τ⃗<sub>O</sub> = dL⃗<sub>O</sub>/dt</b>
+</div>
+<p>For a system of particles, internal torques cancel when internal force pairs are equal, opposite and collinear, leaving</p>
+<div class="eq"><b>τ⃗<sub>ext,O</sub> = dL⃗<sub>O</sub>/dt</b></div>
+
+<div class="memory"><b>Core-route recap:</b> torque and angular momentum must name the same reference point; τ⃗<sub>O</sub> = dL⃗<sub>O</sub>/dt is valid about that fixed O in an inertial frame, and zero torque means L⃗ about that same O stays unchanged—it does not mean L⃗ is zero.</div>
+
+<details class="jee-method" id="jee-system">
+<summary>JEE method: angular impulse from a torque–time graph</summary>
+<div class="jee-body">
+<p>A system has L<sub>z</sub> = −3 kg m²/s. External torque about the same fixed z-axis rises linearly from 0 to +8 N m during 1.5 s.</p>
+<p class="decision"><b>Decision:</b> torque is not constant, so use the <em>area</em> under τ<sub>z</sub> versus t, not the peak torque.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 400" role="img" aria-label="Torque-time graph rising linearly from zero to eight newton metres over one point five seconds">
+<text x="20" y="30">external torque about fixed z-axis</text>
+<line class="stroke" x1="85" y1="320" x2="470" y2="320"/><line class="stroke" x1="85" y1="320" x2="85" y2="65"/>
+<text x="440" y="350">t (s)</text><text x="18" y="80">τz (N m)</text>
+<path class="accent" d="M85 320 L410 95"/>
+<path d="M85 320 L410 95 L410 320 Z" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="2"/>
+<line class="dash" x1="410" y1="95" x2="410" y2="320"/><line class="dash" x1="85" y1="95" x2="410" y2="95"/>
+<text x="393" y="350">1.5</text><text x="60" y="101">8</text>
+<text x="205" y="245">area = ½(1.5)(8) = 6</text>
+</svg>
+<figcaption>The plotted triangle uses the actual data. Its area is the angular impulse ΔL<sub>z</sub>.</figcaption>
+</figure></div>
+
+<div class="eq">
+ΔL<sub>z</sub> = ∫τ<sub>z</sub>dt = ½(1.5)(8) = <b>+6 kg m²/s</b><br>
+L<sub>z,f</sub> = −3 + 6 = <b>+3 kg m²/s</b>
+</div>
+<p>The z-component of angular momentum reverses sign because the positive angular impulse exceeds the initial negative L<sub>z</sub>.</p>
+</div>
+</details>
+
+<details class="jee-method" id="jee-central">
+<summary>JEE method: central force — use the tangential speed at apses</summary>
+<div class="jee-body">
+<p>For a force directed exactly toward a fixed centre O, r⃗ is parallel or antiparallel to F⃗.</p>
+<p class="decision"><b>Decision:</b> is the force radial about the same centre used to define angular momentum?</p>
+<div class="eq">
+τ⃗<sub>O</sub> = r⃗×F⃗ = 0<br>
+therefore <b>L⃗<sub>O</sub> stays constant</b>
+</div>
+<p>At perigee and apogee the orbital velocity is tangential, so L = mrv.</p>
+<p>If apogee distance is 4 times perigee distance and v<sub>p</sub> = 10 km/s:</p>
+<div class="eq">
+mr<sub>p</sub>v<sub>p</sub> = mr<sub>a</sub>v<sub>a</sub><br>
+v<sub>a</sub> = (r<sub>p</sub>/r<sub>a</sub>)v<sub>p</sub> = 10/4 = <b>2.5 km/s</b>
+</div>
+</div>
+</details>
+
+<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<p class="note">The current textbook chapter is numbered 6; the Exemplar book retains the older Chapter 7 numbering.</p>
+
+<section class="exemplar">
+<h3>Exemplar 7.10</h3>
+<p><b>Restated:</b> Two equal masses m move with equal speeds v in opposite directions on two parallel straight lines. From a point A in their plane, the perpendicular distances to the two paths are d₁ and d₂. Which statements are correct: (a) the first particle has angular-momentum magnitude mvd₁; (b) the second has magnitude mvr₂, where r₂ is its instantaneous position-vector length; (c) total angular momentum is mv(r₁+r₂); (d) the system's total angular momentum is set by the difference of the two signed miss-distance contributions?</p>
+<p class="decision"><b>Decision:</b> for each particle, angular momentum about A depends on the perpendicular distance from A to its momentum line—not on the full position-vector length.</p>
+<p><b>Solution.</b> For particle 1, |L₁| = mvd₁, so (a) is correct. For particle 2, the magnitude is mvd₂, not mvr₂, so (b) is false. The two angular momenta point in opposite ±z directions, so their signed sum depends on d₂−d₁, not r₁+r₂.</p>
+<p class="answer">Answer: (a) and (d).</p>
+<p class="key">Key idea: L = pb uses the perpendicular miss distance b.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.11</h3>
+<p><b>Restated:</b> The net external torque component about a specified axis is zero. Which situations are compatible with that: forces radial from a point on the axis, forces applied on the axis, forces parallel to the axis, or nonzero torques that cancel one another?</p>
+<p class="decision"><b>Decision:</b> “zero net torque about an axis” means the sum of torque components along that axis is zero; individual forces need not vanish.</p>
+<p><b>Solution.</b> A radial force has zero moment about the axis; a force whose line passes through the axis has zero lever arm; a force parallel to the axis has no torque component about that axis; and several nonzero torque components can sum to zero.</p>
+<p class="answer">Answer: all four situations (a), (b), (c) and (d) are compatible.</p>
+<p class="key">Key idea: zero resultant torque is a statement about the signed sum, not about every force separately.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.12</h3>
+<p><b>Restated:</b> A force F acts at point P of a lamina. Two different parallel z-axes pass perpendicular to the lamina; P is closer to z′ than to z. Which statements are correct: torque about z is along −k̂; torque about z′ is along −k̂; torque magnitude about z is larger; or the two torques should be added as though they were about one common axis?</p>
+<p class="decision"><b>Decision:</b> torque must be computed separately about each axis. Compare each perpendicular distance and use the right-hand rule independently.</p>
+<p><b>Solution.</b> In the Exemplar geometry, the torque about z points +k̂, so the first statement is false. About z′ it points −k̂, so the second is true. The force line is farther from z than from z′, so |τ<sub>z</sub>| is larger, making the third statement true. Torques about different axes are not components of one common torque sum, so the fourth is false.</p>
+<p class="answer">Answer: (b) and (c).</p>
+<p class="key">Key idea: always attach “about which point/axis?” to a torque.</p>
+</section>
+
+<h2>4. Quick check</h2>
+<div class="quiz">
+<details><summary>1. A force acts along a line that passes through O. Torque about O?</summary><div><b>Zero.</b> The perpendicular lever arm is zero.</div></details>
+<details><summary>2. A satellite is 3 times farther from the force centre at apogee than at perigee. If perigee speed is 9 km/s, apogee speed?</summary><div><b>3 km/s.</b> At both apses, mr<sub>p</sub>v<sub>p</sub> = mr<sub>a</sub>v<sub>a</sub>.</div></details>
+<details><summary>3. Two particles have L<sub>z</sub> = +5 and −5 kg m²/s about the same O. System L<sub>z</sub>?</summary><div><b>Zero.</b> Angular momentum is a signed/vector sum.</div></details>
+<details><summary>4. Net torque about O is zero. Must angular momentum about O be zero?</summary><div><b>No.</b> It remains constant; that constant may be nonzero.</div></details>
+</div>
+
+<div class="memory"><b>Page memory:</b> torque and angular momentum are always defined about a stated point or axis; use perpendicular miss distance for magnitude, right-hand rule for sign, and compare or conserve L only about the same fixed reference used for the torque statement.</div>
+
+<nav aria-label="Page navigation"><a href="03-vector-product-angular-velocity.html">← Vector product &amp; angular velocity</a><a class="next" href="05-equilibrium.html">Next: Equilibrium →</a></nav>
+</main></body></html>
