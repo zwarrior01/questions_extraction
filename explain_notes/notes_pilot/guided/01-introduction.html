@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.1 Introduction · Mechanical Properties of Solids</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fb;--surface:#fff;--surface2:#eef2f7;--text:#182133;--muted:#5d6879;--line:#d8e0ea;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#982f2f;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202836;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f7f8fb;--surface:#fff;--surface2:#eef2f7;--text:#182133;--muted:#5d6879;--line:#d8e0ea;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#982f2f;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202836;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(780px,calc(100% - 24px));margin:0 auto;padding:22px 0 52px}a{color:var(--accent)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:0 0 14px}
+h2{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.2;letter-spacing:-.025em;margin:38px 0 14px}
+h3{font-size:1.1rem;margin:23px 0 8px}p{margin:10px 0}.lede{font-size:1.08rem;color:var(--muted);max-width:66ch}
+.hero,.card,.figure-card,.quiz,.worked{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.hero{padding:20px;margin:22px 0 28px}.hero strong{color:var(--accent)}
+.note,.trap,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}
+.note{background:var(--accentSoft);border-color:var(--accent)}.trap{background:var(--warnSoft);border-color:var(--warn)}.memory{background:var(--goodSoft);border-color:var(--good)}
+.figure-card{padding:10px;margin:17px 0;overflow:hidden}figure{margin:0;width:100%;min-width:0}
+svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;color:var(--text)}
+svg text{fill:currentColor;font:600 13px ui-sans-serif,system-ui,sans-serif}
+svg .stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg .thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}
+svg .accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+svg .good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+svg .danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+svg .fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}
+svg .goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}
+svg .warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}
+figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}
+.prompt{font-weight:800;font-size:1.03rem;margin:18px 0 10px}
+details.reveal{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0}
+details.reveal summary{cursor:pointer;padding:14px 16px;font-weight:800;color:var(--accent)}
+details.reveal[open] summary{border-bottom:1px solid var(--line)}details.reveal .inside{padding:0 10px 10px}
+.worked{padding:18px;margin:18px 0}.step{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accentSoft);color:var(--accent);font-weight:900;margin-right:7px}
+.mini-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}.mini-table th,.mini-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}.mini-table th{background:var(--surface2)}
+.quiz{overflow:hidden;margin:14px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}
+nav{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800;text-align:right}
+@media(max-width:620px){main{width:min(100% - 20px,780px);padding-top:18px}.hero,.worked{border-radius:16px}svg text{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Mechanical Properties of Solids · 8.1</div>
+<h1>Do not classify a deformation until you see what happens after the load is removed</h1>
+<p class="lede">A bent or stretched object can look dramatic while the force is acting and still recover completely. The deciding evidence is the <b>unloaded state</b>.</p>
+
+<section class="hero">
+<strong>Engineering decision:</strong>
+<p>After a member is unloaded, does it return to its original geometry, or is some deformation left behind? That one observation separates elastic recovery from permanent deformation.</p>
+</section>
+
+<h2>1. The loaded shape is missing the evidence you need</h2>
+<p class="prompt">Two strips are bent under load. Which one is elastic?</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 360 230" role="img" aria-label="Two strips shown only while bent under load">
+  <text x="18" y="25">Only the loaded shapes are shown</text>
+  <rect class="fill" x="28" y="65" width="36" height="50" rx="6"/>
+  <path class="accent" d="M64 90 C120 90 137 126 160 155"/><path class="stroke" d="M154 142 l6 13 -14 -2"/><text x="29" y="137">strip A</text>
+  <rect class="fill" x="200" y="65" width="36" height="50" rx="6"/>
+  <path class="accent" d="M236 90 C292 90 309 126 332 155"/><path class="stroke" d="M326 142 l6 13 -14 -2"/><text x="201" y="137">strip B</text>
+  <text x="78" y="202">Can you decide from this picture alone?</text>
+</svg>
+<figcaption>No. The bending while loaded does not tell you whether either strip will recover after release.</figcaption>
+</figure></div>
+
+<details class="reveal">
+<summary>Reveal what happens after release</summary>
+<div class="inside"><div class="figure-card"><figure>
+<svg viewBox="0 0 360 500" role="img" aria-label="Before, under load and after release comparison for an elastic strip and a strip with permanent set">
+  <text x="18" y="27">A</text><text x="198" y="27">B</text>
+  <text x="18" y="58">before</text>
+  <rect class="fill" x="55" y="42" width="26" height="42" rx="5"/><line class="dash" x1="81" y1="63" x2="160" y2="63"/><path class="stroke" d="M81 63 H160"/>
+  <rect class="fill" x="235" y="42" width="26" height="42" rx="5"/><line class="dash" x1="261" y1="63" x2="340" y2="63"/><path class="stroke" d="M261 63 H340"/>
+
+  <text x="18" y="188">under load</text>
+  <rect class="fill" x="55" y="143" width="26" height="42" rx="5"/><line class="dash" x1="81" y1="164" x2="160" y2="164"/><path class="accent" d="M81 164 C116 164 136 189 158 218"/>
+  <rect class="fill" x="235" y="143" width="26" height="42" rx="5"/><line class="dash" x1="261" y1="164" x2="340" y2="164"/><path class="accent" d="M261 164 C296 164 316 189 338 218"/>
+
+  <text x="18" y="324">after release</text>
+  <rect class="fill" x="55" y="281" width="26" height="42" rx="5"/><line class="dash" x1="81" y1="302" x2="160" y2="302"/><path class="good" d="M81 302 H160"/><text x="80" y="345">recovers</text>
+  <rect class="fill" x="235" y="281" width="26" height="42" rx="5"/><line class="dash" x1="261" y1="302" x2="340" y2="302"/><path class="danger" d="M261 302 C295 302 313 318 337 342"/>
+  <line class="thin" x1="340" y1="302" x2="340" y2="342"/><path class="thin" d="M334 307 l6 -5 6 5 M334 337 l6 5 6 -5"/><text x="250" y="371">residual tip offset</text>
+  <text x="58" y="430">elastic recovery</text><text x="218" y="430">plastic part remains</text>
+  <text x="72" y="466">Same dashed initial centreline in every frame</text>
+</svg>
+<figcaption>Strip A returns to its original shape: the observed deformation is elastic. Strip B springs back partly but retains a bend: the remaining deformation is a permanent set, so the response included plastic deformation.</figcaption>
+</figure></div></div>
+</details>
+
+<div class="trap"><b>Doubt: “It bent, so it must be plastic.”</b> Bending under load is not enough. You need the after-release geometry. Partial spring-back and a lasting bend can occur together.</div>
+
+<div class="worked">
+<h3><span class="step">1</span>Read spring-back from two distances</h3>
+<p>A pointer starts at zero, reaches 11 mm while loaded, then settles at 3 mm after release.</p>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 360 170" role="img" aria-label="Pointer positions at zero, eleven millimetres under load and three millimetres after release">
+  <line class="stroke" x1="30" y1="105" x2="330" y2="105"/>
+  <line class="thin" x1="45" y1="90" x2="45" y2="120"/><line class="thin" x1="120" y1="90" x2="120" y2="120"/><line class="thin" x1="315" y1="90" x2="315" y2="120"/>
+  <text x="39" y="143">0</text><text x="112" y="143">3 mm</text><text x="301" y="143">11 mm</text>
+  <circle cx="315" cy="74" r="6" fill="var(--accent)"/><text x="246" y="62">under load</text>
+  <circle cx="120" cy="74" r="6" fill="var(--danger)"/><text x="86" y="62">after</text>
+</svg>
+<figcaption>The final unloaded position is the permanent set.</figcaption>
+</figure></div>
+<p><b>Recovered displacement = 11 − 3 = 8 mm.</b> The <b>permanent set = 3 mm</b>.</p>
+</div>
+
+<h2>2. Recovery and proportionality are separate tests</h2>
+<p>A material can recover fully even if load and displacement are not proportional. To decide “elastic or not,” you need the final unloaded reading. To decide “proportional or not,” you compare intermediate load–response pairs.</p>
+
+<div class="worked">
+<h3><span class="step">2</span>Test the two claims independently</h3>
+<table class="mini-table">
+<thead><tr><th>Load (N)</th><th>Tip displacement (mm)</th></tr></thead>
+<tbody><tr><td>0</td><td>0</td></tr><tr><td>4</td><td>3</td></tr><tr><td>8</td><td>9</td></tr><tr><td>after unloading</td><td>0</td></tr></tbody>
+</table>
+<p>Doubling the load from 4 N to 8 N makes the displacement triple from 3 mm to 9 mm, so the response is <b>not proportional</b>. But the pointer returns to zero, so the observed deformation is <b>elastic</b>.</p>
+<div class="note"><b>Which conclusion required the final reading?</b> Elastic recovery. Without the final unloaded reading, you could judge non-proportionality but not recovery.</div>
+</div>
+
+<h2>3. A shape test does not answer a volume question</h2>
+<p>Changing shape and changing volume are different experiments. A material may keep a sheared shape and still strongly resist uniform compression.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 360 430" role="img" aria-label="A sheared sample compared with a sealed sample compressed uniformly from all sides">
+  <text x="18" y="28">shape test</text>
+  <rect class="dash" x="34" y="62" width="120" height="105"/><path class="fill" d="M34 167 L70 62 H190 L154 167 Z"/>
+  <path class="accent" d="M70 50 H180 m-14 -10 14 10 -14 10"/><circle cx="154" cy="167" r="6" fill="var(--danger)"/><text x="48" y="198">corner after release</text>
+  <line class="thin" x1="20" y1="225" x2="340" y2="225"/>
+  <text x="18" y="258">uniform-pressure test</text>
+  <rect class="dash" x="94" y="285" width="170" height="102" rx="18"/><rect class="goodfill" x="112" y="298" width="134" height="76" rx="16"/>
+  <path class="stroke" d="M180 270 V296 m-9 -11 9 11 9 -11"/><path class="stroke" d="M180 402 V376 m-9 11 9 -11 9 11"/>
+  <path class="stroke" d="M75 336 H111 m-11 -9 11 9 -11 9"/><path class="stroke" d="M285 336 H247 m11 -9 -11 9 11 9"/>
+</svg>
+<figcaption>The shear test supplies evidence about shape recovery. The pressure test supplies a volume change under known pressure. One result cannot replace the other.</figcaption>
+</figure></div>
+
+<div class="trap"><b>Doubt: “If I can reshape it, could I squeeze its volume away?”</b> Not enough information. To quantify resistance to uniform compression, measure the <b>fractional volume change for a known pressure increase</b>.</div>
+
+<h2>4. A load can be safe once and damaging when repeated</h2>
+<p>A single static test can show that one load cycle stays below a chosen static limit. It cannot, by itself, guarantee unlimited life under thousands of repetitions.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 360 420" role="img" aria-label="Repeated stress pulses below a static elastic limit paired with a growing crack sketch">
+  <text x="18" y="27">stress</text>
+  <line class="stroke" x1="42" y1="205" x2="330" y2="205"/><line class="stroke" x1="42" y1="205" x2="42" y2="50"/>
+  <line class="dash" x1="42" y1="78" x2="330" y2="78"/><text x="164" y="67">static elastic-limit line</text>
+  <path class="accent" d="M42 205 L62 205 L68 112 L78 112 L84 205 L110 205 L116 112 L126 112 L132 205 L158 205 L164 112 L174 112 L180 205 L206 205 L212 112 L222 112 L228 205 L254 205 L260 112 L270 112 L276 205 L330 205"/>
+  <text x="261" y="228">time</text>
+  <text x="18" y="270">same peak, many cycles</text>
+  <rect class="fill" x="45" y="294" width="105" height="80" rx="8"/><path class="danger" d="M97 306 l-6 18 10 12 -8 17 12 12"/>
+  <rect class="fill" x="210" y="294" width="105" height="80" rx="8"/><path class="danger" d="M260 303 l-9 20 12 12 -13 18 18 16"/>
+  <text x="50" y="397">small crack</text><text x="218" y="397">larger crack</text>
+</svg>
+<figcaption>Repeated stress cycles can progressively grow a small crack even though each peak remains below a static elastic limit. This is fatigue.</figcaption>
+</figure></div>
+
+<div class="worked">
+<h3><span class="step">3</span>Count the exposure, not the fatigue life</h3>
+<p>A lifting bracket sees 12 load cycles each hour, 6 hours per day, for 80 days.</p>
+<p><b>Number of cycles = 12 × 6 × 80 = 5,760.</b></p>
+<p>Even if every peak was below static yield, the remaining fatigue life is still <b>undetermined</b> from that fact alone. You would need more information about the stress range, number of cycles, material condition, flaws and service history.</p>
+</div>
+
+<div class="memory"><b>Engineering takeaway:</b> “No permanent deformation in one load test” and “safe for years of repeated service” are different claims.</div>
+
+<h2>5. Exit check</h2>
+<div class="quiz">
+<details><summary>(i) Only the loaded shape is shown. Can recovery be classified?</summary><div><b>Insufficient evidence.</b> You need the unloaded state.</div></details>
+<details><summary>(ii) A dent becomes shallower after release and remains visible. What happened?</summary><div><b>Partial recovery with permanent deformation.</b> Some elastic recovery occurred, but a permanent set remains.</div></details>
+<details><summary>(iii) What measurement would quantify resistance to uniform compression?</summary><div><b>Fractional volume change for a known pressure increase.</b></div></details>
+<details><summary>(iv) What loading history should a bridge inspector ask about?</summary><div><b>Repeated stress cycles, including their range and number.</b></div></details>
+</div>
+
+<nav aria-label="Section navigation">
+<span>Start of chapter</span>
+<a href="02-stress-and-strain.html">Next: Stress &amp; strain →</a>
+</nav>
+</main>
+</body>
+</html>
