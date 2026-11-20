@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.6 Applications of Elastic Behaviour · Mechanical Properties of Solids</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fb;--surface:#fff;--surface2:#eef2f7;--text:#182133;--muted:#5d6879;--line:#d8e0ea;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#982f2f;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202836;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f7f8fb;--surface:#fff;--surface2:#eef2f7;--text:#182133;--muted:#5d6879;--line:#d8e0ea;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#982f2f;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202836;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(810px,calc(100% - 24px));margin:0 auto;padding:22px 0 52px}a{color:var(--accent)}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(1.4rem,5vw,1.9rem);line-height:1.2;margin:38px 0 14px}h3{font-size:1.1rem;margin:22px 0 8px}p{margin:10px 0}.lede{color:var(--muted);font-size:1.08rem}
+.hero,.figure-card,.worked,.quiz,.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.hero,.worked,.card{padding:18px;margin:18px 0}.figure-card{padding:10px;margin:17px 0;overflow:hidden}
+.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:13px 0;overflow-wrap:anywhere}.trap,.note,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}.trap{background:var(--warnSoft);border-color:var(--warn)}.note{background:var(--accentSoft);border-color:var(--accent)}.memory{background:var(--goodSoft);border-color:var(--good)}
+figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:560px;height:auto;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 13px ui-sans-serif,system-ui,sans-serif}.stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}.goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}.warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}
+figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{font-weight:900;color:var(--accent)}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--accentSoft);color:var(--accent);font-size:.78rem;font-weight:850;margin-bottom:7px}
+.quiz{overflow:hidden}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}
+nav{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800;min-width:0}
+@media(max-width:620px){main{width:min(100% - 20px,810px)}.grid{grid-template-columns:1fr}svg text{font-size:13px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Mechanical Properties of Solids · 8.6</div>
+<h1>Before calculating, ask: what is the design limit?</h1>
+<p class="lede">A cable is limited by allowed working stress, a short support by axial stress and strain, a slender member can be limited by buckling, a beam by bending as well as stability, and a mountain by the shear strength of rock near its base.</p>
+
+<section class="hero">
+<b>Design sequence:</b>
+<p>Trace the load → identify the load-bearing area → identify the failure or deformation limit → only then choose the formula.</p>
+</section>
+
+<h2>1. Follow the load through a cable</h2>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 500 430" role="img" aria-label="Stationary load hanging from a stranded cable with a safety-factor stress scale">
+<text x="18" y="28">stationary load</text>
+<path class="accent" d="M128 52 V205"/><path class="accent" d="M148 52 V205"/>
+<rect class="goodfill" x="82" y="205" width="112" height="68" rx="10"/>
+<text x="110" y="244">load M</text>
+<path class="stroke" d="M138 204 V168 m-10 14 10 -14 10 14"/>
+<text x="150" y="181">T</text>
+<path class="stroke" d="M138 274 V322 m-10 -14 10 14 10 -14"/>
+<text x="150" y="318">W = mg</text>
+
+<text x="270" y="28">rope cross-section</text>
+<circle class="stroke" cx="360" cy="130" r="72"/>
+<circle class="fill" cx="333" cy="103" r="20"/><circle class="fill" cx="387" cy="103" r="20"/>
+<circle class="fill" cx="333" cy="157" r="20"/><circle class="fill" cx="387" cy="157" r="20"/>
+<circle class="fill" cx="360" cy="130" r="20"/>
+<text x="291" y="225">count metal area only</text>
+
+<line class="thin" x1="250" y1="310" x2="455" y2="310"/>
+<line class="danger" x1="265" y1="280" x2="440" y2="280"/>
+<line class="good" x1="265" y1="350" x2="372" y2="350"/>
+<text x="276" y="267">yield threshold σᵧ</text>
+<text x="276" y="376">working stress ≤ σᵧ/n</text>
+</svg>
+<figcaption>For a stationary load, T = W = mg. A safety factor n on yield lowers the permitted working stress to σᵧ/n, so a larger safety factor requires more load-bearing metal area.</figcaption>
+</figure></div>
+
+<div class="eq">
+allowed working stress: <b>σ<sub>allow</sub> = σ<sub>y</sub>/n</b><br>
+minimum metal area: <b>A<sub>min</sub> = nW/σ<sub>y</sub></b>
+</div>
+
+<div class="worked">
+<h3><span class="step">Worked 1 ·</span> Size a stranded cable</h3>
+<p>Lift 720 kg at rest. Take g = 10 m s<sup>−2</sup>, yield strength 180 MPa, safety factor 3.</p>
+<div class="eq">
+W = 7200 N<br>
+σ<sub>allow</sub> = 180/3 = <b>60 MPa</b><br>
+A<sub>min</sub> = 7200/(60 × 10<sup>6</sup>) = <b>120 mm²</b>
+</div>
+<p>If each strand provides 25 mm² of metal, 120/25 = 4.8, so round up to <b>5 strands</b>.</p>
+</div>
+
+<div class="trap"><b>Doubt: “A bigger safety factor gives a bigger permitted stress?”</b> The opposite. A bigger margin means a smaller allowed working stress and therefore a larger required area.</div>
+
+<h3>Yield limit and breaking limit are different questions</h3>
+<div class="eq">
+first permanent deformation → compare with <b>yield strength</b><br>
+actual fracture, if breaking stress is supplied → <b>F<sub>b</sub> = σ<sub>b</sub>A</b>
+</div>
+<p>Cutting an undamaged uniform wire changes its length, but not its material breaking stress or cross-sectional area. Therefore the ideal breaking force is unchanged.</p>
+
+<h2>2. Reverse the load: short supports carry compression</h2>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 540 560" role="img" aria-label="Platform on hollow posts, annular section, slender column buckling, and rounded versus distributed ends">
+<text x="18" y="28">equal load sharing</text>
+<rect class="fill" x="55" y="62" width="280" height="56" rx="9"/>
+<path class="stroke" d="M195 35 V60 m-10 -12 10 12 10 -12"/>
+<text x="208" y="44">centred load</text>
+<rect class="goodfill" x="82" y="118" width="36" height="155" rx="7"/>
+<rect class="goodfill" x="177" y="118" width="36" height="155" rx="7"/>
+<rect class="goodfill" x="272" y="118" width="36" height="155" rx="7"/>
+<text x="82" y="298">each post carries W/3</text>
+
+<text x="372" y="28">one hollow section</text>
+<circle class="stroke" cx="430" cy="122" r="65"/><circle class="stroke" cx="430" cy="122" r="39"/>
+<line class="thin" x1="430" y1="122" x2="490" y2="122"/><line class="thin" x1="430" y1="122" x2="465" y2="122"/>
+<text x="480" y="109">D/2</text><text x="445" y="151">d/2</text>
+<text x="363" y="217">A = π(D² − d²)/4</text>
+
+<line class="thin" x1="20" y1="345" x2="520" y2="345"/>
+
+<text x="18" y="380">slender member: separate buckling check</text>
+<path class="warnfill" d="M95 410 C55 446 135 482 92 530 L126 530 C170 482 88 446 129 410 Z"/>
+<path class="stroke" d="M112 391 V410 m-10 -10 10 10 10 -10"/>
+<text x="55" y="550">sideways instability</text>
+
+<text x="286" y="380">end-load distribution</text>
+<path class="stroke" d="M330 520 V425"/>
+<path class="stroke" d="M305 425 Q330 398 355 425"/>
+<line class="stroke" x1="292" y1="520" x2="368" y2="520"/>
+<text x="289" y="548">rounded end</text>
+
+<path class="stroke" d="M447 520 V425"/>
+<rect class="fill" x="408" y="404" width="78" height="22" rx="5"/>
+<line class="stroke" x1="402" y1="520" x2="492" y2="520"/>
+<text x="396" y="548">distributed end</text>
+</svg>
+<figcaption>For short posts, share the load first and use only the annular metal area. For slender columns, a separate buckling mode can pre-empt simple crushing. The textbook also contrasts rounded and distributed pillar ends.</figcaption>
+</figure></div>
+
+<div class="worked">
+<h3><span class="step">Worked 2 ·</span> Share a load before using Y</h3>
+<p>Three identical short hollow posts support 12 kN equally. Each has D = 40 mm, d = 24 mm, Y = 100 GPa.</p>
+<div class="eq">
+F per post = 12000/3 = 4000 N<br>
+A = π(40² − 24²)/4 = <b>256π mm²</b><br>
+|σ| = 4000/(256π) = <b>4.97 MPa</b><br>
+signed axial strain = −σ/Y = <b>−4.97 × 10<sup>−5</sup></b>
+</div>
+</div>
+
+<div class="trap"><b>Diameter trap:</b> if D and d are diameters, do not use π(D² − d²). The factor 1/4 is essential.</div>
+
+<h2>3. Turn a rectangular beam on edge</h2>
+<p>For the following formula, assume a rectangular beam simply supported near its ends, a central point load W, small elastic bending, and neglect self-weight and buckling:</p>
+<div class="eq"><b>δ = Wℓ³/(4bd³Y)</b></div>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 560 680" role="img" aria-label="Simply supported beam with centre sag, beam fibres, rotated section, I section, and inverse cube sag curve">
+<text x="18" y="28">central-load bending</text>
+<line class="dash" x1="50" y1="95" x2="500" y2="95"/>
+<path class="accent" d="M50 95 C170 96 205 145 280 145 C355 145 390 96 500 95"/>
+<path class="thin" d="M85 95 L58 137 H112 Z"/><path class="thin" d="M465 95 L438 137 H492 Z"/>
+<path class="stroke" d="M280 38 V88 m-12 -14 12 14 12 -14"/><text x="294" y="58">W</text>
+<line class="thin" x1="280" y1="96" x2="280" y2="145"/><text x="292" y="124">δ</text>
+<text x="238" y="175">span ℓ</text>
+
+<text x="18" y="225">cross-section orientation</text>
+<rect class="fill" x="55" y="255" width="120" height="175" rx="5"/>
+<text x="92" y="451">b = 40</text><text x="18" y="347">d = 60</text>
+<path class="accent" d="M220 342 H278 m-15 -12 15 12 -15 12"/>
+<rect class="goodfill" x="315" y="282" width="175" height="120" rx="5"/>
+<text x="355" y="425">after 90° rotation</text>
+
+<line class="thin" x1="55" y1="305" x2="175" y2="305"/><text x="70" y="292">compressed upper fibres</text>
+<line class="dash" x1="55" y1="342" x2="175" y2="342"/><text x="74" y="361">neutral axis</text>
+<text x="69" y="415">stretched lower fibres</text>
+
+<line class="thin" x1="20" y1="485" x2="540" y2="485"/>
+
+<text x="18" y="520">I-section</text>
+<path class="fill" d="M55 545 H180 V570 H140 V635 H180 V660 H55 V635 H95 V570 H55 Z"/>
+<text x="190" y="564">flanges: material far from neutral axis</text>
+<text x="190" y="615">web: connects flanges and carries shear</text>
+
+<text x="350" y="520">δ versus depth d</text>
+<line class="stroke" x1="385" y1="650" x2="525" y2="650"/><line class="stroke" x1="385" y1="650" x2="385" y2="545"/>
+<path class="accent" d="M398 558 C424 590 452 620 520 642"/>
+<text x="506" y="672">d</text><text x="365" y="558">δ</text>
+</svg>
+<figcaption>Increasing vertical depth d is powerful because sag varies as d⁻³, but a deep thin member can still buckle sideways. An I-section puts much of its material in flanges far from the neutral axis while retaining a web for shear transfer.</figcaption>
+</figure></div>
+
+<div class="worked">
+<h3><span class="step">Worked 3 ·</span> Predict, then rotate</h3>
+<p>A 1.2 m span carries 400 N centrally. Y = 100 GPa, breadth b = 40 mm, vertical depth d = 60 mm.</p>
+<div class="eq">
+δ = 400(1.2)³/[4(0.040)(0.060)³(100 × 10<sup>9</sup>)]<br>
+= <b>0.20 mm</b>
+</div>
+<p>Rotate the same rectangle 90°. Now b = 60 mm and d = 40 mm.</p>
+<div class="eq">
+δ<sub>rot</sub>/δ = [40(60³)]/[60(40³)] = <b>2.25</b><br>
+δ<sub>rot</sub> = <b>0.45 mm</b>
+</div>
+</div>
+
+<div class="note"><b>Ratio first:</b> for the same material and central load, δ ∝ ℓ³/(bd³). Cancel common factors before converting every dimension to SI.</div>
+
+<div class="grid">
+<div class="card"><span class="tag">Span</span><p>double ℓ → sag × <b>8</b></p></div>
+<div class="card"><span class="tag">Breadth</span><p>double b → sag × <b>1/2</b></p></div>
+<div class="card"><span class="tag">Depth</span><p>double d → sag × <b>1/8</b></p></div>
+<div class="card"><span class="tag">Material</span><p>double Y → sag × <b>1/2</b></p></div>
+</div>
+
+<div class="trap"><b>Doubt: “Can I keep making the beam deeper and thinner?”</b> The sag formula predicts less vertical deflection, but it does not settle stability. A thin deep member can buckle; bending and buckling are separate design checks.</div>
+
+<h2>4. A mountain supplies its own load</h2>
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 430" role="img" aria-label="Mountain with height, overburden load, free sides and shear component on an internal sloping plane">
+<text x="18" y="28">free sides + vertical self-weight</text>
+<path class="fill" d="M55 345 L260 70 L465 345 Z"/>
+<line class="stroke" x1="35" y1="345" x2="485" y2="345"/>
+<line class="thin" x1="480" y1="345" x2="480" y2="70"/><path class="thin" d="M473 78 l7 -8 7 8 M473 337 l7 8 7 -8"/><text x="490" y="214">h</text>
+
+<path class="stroke" d="M260 105 V250 m-12 -14 12 14 12 -14"/><text x="274" y="181">overburden</text>
+<text x="72" y="250">free side</text><text x="393" y="250">free side</text>
+
+<line class="danger" x1="180" y1="315" x2="335" y2="250"/>
+<text x="173" y="305">internal plane</text>
+<path class="accent" d="M265 282 L310 263"/><text x="313" y="263">tangential</text>
+<path class="good" d="M260 280 L240 232"/><text x="177" y="224">normal</text>
+</svg>
+<figcaption>The mountain is loaded strongly downward by its own weight, while its sides are free. This is not uniform hydraulic compression; an internal plane can experience a shear component that drives rock flow.</figcaption>
+</figure></div>
+
+<div class="eq">
+stress scale near base ≈ <b>ρgh</b><br>
+height estimate: <b>h<sub>max</sub> ≈ τ<sub>crit</sub>/(ρg)</b>
+</div>
+
+<div class="worked">
+<h3><span class="step">Worked 4 ·</span> Scale a mountain</h3>
+<p>Take critical shearing stress τ<sub>crit</sub> = 108 MPa, density 3000 kg m<sup>−3</sup>, g = 6 m s<sup>−2</sup>.</p>
+<div class="eq">
+h ≈ 108 × 10<sup>6</sup>/(3000 × 6)<br>
+= <b>6000 m = 6 km</b>
+</div>
+<p>For the same rock at twice the local gravity, h is halved to <b>3 km</b>. These are order-of-magnitude strength estimates, not detailed geology.</p>
+</div>
+
+<div class="trap"><b>Doubt: “Is mountain pressure just like pressure in a liquid?”</b> No. A liquid under hydraulic pressure is compressed normally from all sides. A mountain has free lateral surfaces and strong vertical loading, producing compression with a shear component near the base.</div>
+
+<div class="memory"><b>Design memory:</b> cable → allowed stress and area; short post → shared load and actual metal area; slender member → check buckling separately; beam → ℓ³/(bd³Y); mountain → critical rock shear strength.</div>
+
+<h2>5. Exit check</h2>
+<div class="quiz">
+<details><summary>(i) Double the safety factor for the same load and material. What happens to minimum metal area?</summary><div><b>It doubles.</b> A<sub>min</sub> = nW/σ<sub>y</sub>.</div></details>
+<details><summary>(ii) Cut an undamaged uniform wire into unequal lengths. Which has the larger ideal breaking force?</summary><div><b>They are equal.</b> F<sub>b</sub> = σ<sub>b</sub>A, and neither factor changes.</div></details>
+<details><summary>(iii) Double only the span at unchanged central load. What is the sag factor?</summary><div><b>8.</b> Sag varies as ℓ³.</div></details>
+<details><summary>(iv) Which failure mode can pre-empt crushing in a slender column?</summary><div><b>Buckling.</b></div></details>
+<details><summary>(v) Which rock property sets the mountain-height scale here?</summary><div><b>Critical shearing stress.</b></div></details>
+</div>
+
+<nav aria-label="Section navigation"><a href="05-elastic-moduli.html">← Elastic moduli</a><span>End of chapter</span></nav>
+</main></body></html>
