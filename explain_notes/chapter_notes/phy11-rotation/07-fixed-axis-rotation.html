@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-Axis Rotation · Class 11 Physics</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}}
+html[data-theme="light"]{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--surface2:#eef3f9;--text:#182133;--muted:#5d6878;--line:#d8e1ec;--accent:#2858c7;--accentSoft:#eaf0ff;--good:#17643b;--goodSoft:#e9f8ef;--warn:#8a4b00;--warnSoft:#fff4df;--danger:#9a3232;--dangerSoft:#fff0f0;--shadow:0 10px 28px rgba(20,34,62,.08)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1219;--surface:#171d27;--surface2:#202837;--text:#edf2fa;--muted:#aab4c3;--line:#303b4e;--accent:#91b1ff;--accentSoft:#1d2c50;--good:#85d3a4;--goodSoft:#173425;--warn:#ffc56f;--warnSoft:#3c2a12;--danger:#ff9d9d;--dangerSoft:#3b2020;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}main{width:min(820px,calc(100% - 24px));margin:auto;padding:22px 0 54px}a{color:var(--accent)}.eyebrow{font-size:.78rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2rem,8vw,3.05rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(1.4rem,5vw,1.95rem);line-height:1.2;margin:40px 0 14px}h3{font-size:1.12rem;margin:24px 0 8px}p{margin:10px 0}.lede{font-size:1.08rem;color:var(--muted)}
+.hero,.card,.figure-card,.worked,.quiz,.exemplar,.flow,.jee-method{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.hero,.card,.worked,.exemplar{padding:18px;margin:18px 0}.figure-card{padding:10px;margin:17px 0;overflow:hidden}.eq{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:13px 0;overflow-wrap:anywhere}.note,.doubt,.mistake,.memory{padding:14px 15px;border-left:4px solid;border-radius:0 13px 13px 0;margin:16px 0}.note{background:var(--accentSoft);border-color:var(--accent)}.doubt,.mistake{background:var(--warnSoft);border-color:var(--warn)}.memory{background:var(--goodSoft);border-color:var(--good)}
+figure{margin:0;width:100%;min-width:0}svg{display:block;width:100%;max-width:560px;height:auto;margin:auto;color:var(--text)}svg text{fill:currentColor;font:600 15px ui-sans-serif,system-ui,sans-serif}.stroke{stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:var(--muted);fill:none;stroke-width:2;stroke-dasharray:6 5}.accent{stroke:var(--accent);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.good{stroke:var(--good);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.danger{stroke:var(--danger);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fill{fill:var(--accentSoft);stroke:var(--accent);stroke-width:2}.goodfill{fill:var(--goodSoft);stroke:var(--good);stroke-width:2}.warnfill{fill:var(--warnSoft);stroke:var(--warn);stroke-width:2}figcaption{font-size:.9rem;color:var(--muted);padding:9px 6px 3px;overflow-wrap:anywhere}
+.tablebox{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}table{border-collapse:collapse;width:100%;min-width:680px;font-size:.94rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:var(--surface2)}
+.flow{padding:16px;margin:18px 0}.flow-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.flow-box{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--surface2);text-align:center;font-weight:750}.arrow{color:var(--accent);font-size:1.35rem;font-weight:900}.contents{padding:15px 18px;margin:16px 0}.contents ul{margin:8px 0 0;padding-left:20px}.decision{font-weight:780;color:var(--accent);margin:14px 0 7px}.jee-method{margin:18px 0;overflow:hidden}.jee-method>summary{cursor:pointer;padding:16px 18px;font-weight:850;background:var(--surface2)}.jee-body{padding:4px 18px 18px}
+.step{font-weight:900;color:var(--accent)}.exemplar{border-left:5px solid var(--accent)}.exemplar h3{margin-top:0}.answer{font-weight:850;color:var(--good)}.key{font-size:.9rem;color:var(--muted)}.quiz{overflow:hidden;margin:15px 0}.quiz details{border-top:1px solid var(--line)}.quiz details:first-child{border-top:0}.quiz summary{cursor:pointer;padding:15px 17px;font-weight:760}.quiz details div{padding:0 17px 16px;color:var(--muted)}nav{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}nav a{font-weight:800}.next{text-align:right}
+@media(max-width:620px){main{width:min(100% - 20px,820px)}.flow-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Class 11 Physics · Chapter 6 · Page 7/9</div>
+<h1>Fixed-axis kinematics and dynamics</h1>
+<p class="lede">The exam skill is choosing the right tool. A known constant angular acceleration calls for kinematics; a known torque calls for dynamics; a torque–angle graph calls for work–energy.</p>
+
+<section class="hero">
+<b>Core route:</b> fix a positive rotation sense and one fixed axis → decide what is known → use signed angular kinematics, Στ<sub>axis</sub>=I<sub>axis</sub>α, or rotational work–energy. Angles in these equations are in radians.
+</section>
+
+<section class="card contents">
+<b>On this page</b>
+<ul>
+<li><a href="#kinematics">Core route: ω–t graphs and constant α</a></li>
+<li><a href="#dynamics">Core route: torque, work and power</a></li>
+<li><a href="#jee-pulley">JEE method: falling mass + rotating drum</a></li>
+<li><a href="#jee-rolling">JEE method: rotation + translation at contact</a></li>
+<li><a href="#exemplar">NCERT Exemplar practice</a></li>
+</ul>
+</section>
+
+<h2 id="kinematics">1. Read the graph before choosing an equation</h2>
+<p>A fan can have ω=0 at one instant and still have nonzero α. Likewise, a slowing fan does not automatically have constant α.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 610" role="img" aria-label="Angular velocity versus time graph showing uniform braking through rest and signed areas">
+<text x="20" y="30">ω–t graph: ω₀ = +8 rad/s, α = −2 rad/s²</text>
+<line class="stroke" x1="70" y1="280" x2="475" y2="280"/><line class="stroke" x1="70" y1="65" x2="70" y2="520"/>
+<text x="455" y="312">t (s)</text><text x="25" y="80">ω</text>
+<path class="accent" d="M70 80 L350 280 L455 355"/>
+<path d="M70 280 L70 80 L350 280 Z" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="2"/>
+<path d="M350 280 L455 355 L455 280 Z" fill="var(--dangerSoft)" stroke="var(--danger)" stroke-width="2"/>
+<line class="dash" x1="350" y1="80" x2="350" y2="465"/><line class="dash" x1="455" y1="280" x2="455" y2="465"/>
+<text x="338" y="305">4</text><text x="443" y="305">6</text>
+<text x="82" y="105">+8</text><text x="405" y="380">−4</text>
+<text x="175" y="205">positive area = +16 rad</text>
+<text x="337" y="420">negative area</text>
+<text x="337" y="444">= −4 rad</text>
+<text x="260" y="565" text-anchor="middle">net Δθ = +12 rad; total angle travelled = 20 rad</text>
+</svg>
+<figcaption>The graph is drawn from ω(t)=8−2t. Area above the axis is positive angular displacement; area below is negative. Total angle travelled adds magnitudes instead.</figcaption>
+</figure></div>
+
+<p class="decision"><b>Deciding question:</b> Is angular acceleration explicitly constant, or is the ω–t graph a straight line?</p>
+<div class="eq">
+<b>ω = ω₀ + αt</b><br>
+<b>Δθ = ω₀t + ½αt²</b><br>
+<b>ω² = ω₀² + 2αΔθ</b>
+</div>
+
+<div class="worked">
+<h3><span class="step">Worked 1 ·</span> Uniform braking through rest</h3>
+<p>A wheel starts at +8 rad/s with constant α = −2 rad/s².</p>
+<div class="eq">
+0 = 8 − 2t → <b>t<sub>stop</sub>=4 s</b><br>
+Δθ<sub>0→4</sub> = ½(4)(8) = <b>16 rad = 8/π ≈ 2.55 turns</b>
+</div>
+<p>If the same signed torque continues for 2 more seconds, ω reaches −4 rad/s. The extra signed area is −½(2)(4)=−4 rad.</p>
+<div class="eq">
+net Δθ = 16−4 = <b>12 rad</b><br>
+total angle travelled = 16+4 = <b>20 rad</b>
+</div>
+</div>
+
+<div class="doubt"><b>Student doubt: “If ω is zero, α must also be zero?”</b><br>No. At the instant the wheel reverses direction, ω=0 but the braking/driving torque can still be present, so α can be nonzero.</div>
+
+<div class="tablebox"><table>
+<thead><tr><th>Graph</th><th>Slope means</th><th>Area means</th><th>Condition / warning</th></tr></thead>
+<tbody>
+<tr><td>θ vs t</td><td>ω</td><td>not a standard shortcut</td><td>sign follows chosen positive rotation</td></tr>
+<tr><td>ω vs t</td><td>α</td><td>signed Δθ</td><td>area below axis is negative displacement</td></tr>
+<tr><td>τ vs t</td><td>—</td><td>angular impulse ΔL</td><td>about the same fixed axis</td></tr>
+<tr><td>τ vs θ</td><td>—</td><td>rotational work</td><td>θ must be in radians</td></tr>
+</tbody>
+</table></div>
+
+<div class="flow">
+<h3>Flowchart: which fixed-axis tool?</h3>
+<div class="flow-row">
+<div class="flow-box">Constant α / straight ω–t?</div><div class="arrow">→</div>
+<div class="flow-box">Use angular kinematics</div><div class="arrow">→</div>
+<div class="flow-box">Need signed displacement? use ω–t area</div>
+</div>
+<div class="flow-row" style="margin-top:10px">
+<div class="flow-box">Given forces / torque?</div><div class="arrow">→</div>
+<div class="flow-box">Use Στ = Iα</div><div class="arrow">→</div>
+<div class="flow-box">Given τ vs θ? use area = work</div>
+</div>
+</div>
+
+<h2 id="dynamics">2. Torque is the rotational cause of angular acceleration</h2>
+<p class="decision"><b>Deciding question:</b> Is the body rigid, is I constant, and are you summing torque components about the same fixed axis?</p>
+<div class="eq"><b>Στ<sub>z</sub> = I<sub>z</sub> α</b></div>
+
+<p class="decision"><b>Deciding question:</b> Is the torque given as a function of angular position?</p>
+<div class="eq">
+<b>dW = τ<sub>z</sub>dθ</b><br>
+<b>W<sub>net</sub> = Δ(½Iω²)</b>
+</div>
+
+<p class="decision"><b>Deciding question:</b> Which torque's instantaneous power is being asked?</p>
+<div class="eq"><b>P = τ<sub>z</sub>ω</b></div>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 430" role="img" aria-label="Torque versus angle graph rising linearly from one to five newton metres over six radians">
+<text x="20" y="30">τ–θ graph: area gives rotational work</text>
+<line class="stroke" x1="80" y1="340" x2="470" y2="340"/><line class="stroke" x1="80" y1="340" x2="80" y2="70"/>
+<text x="446" y="370">θ (rad)</text><text x="25" y="82">τ</text>
+<path class="accent" d="M80 285 L410 105"/>
+<path d="M80 340 L80 285 L410 105 L410 340 Z" fill="var(--accentSoft)" stroke="var(--accent)" stroke-width="2"/>
+<line class="dash" x1="410" y1="105" x2="410" y2="340"/>
+<text x="397" y="370">6</text><text x="52" y="290">1</text><text x="52" y="111">5</text>
+<text x="260" y="245" text-anchor="middle">work = trapezium area = 18 J</text>
+</svg>
+<figcaption>The curve is the real linear torque law joining (θ,τ)=(0,1) and (6,5). Its area is 18 J.</figcaption>
+</figure></div>
+
+<div class="worked">
+<h3><span class="step">Worked 2 · transfer ·</span> Variable torque over angle</h3>
+<p>A rotor with I=3 kg m² starts from rest. Its net torque rises linearly from 1 N m to 5 N m over the first 6 rad.</p>
+<p class="decision"><b>Decision:</b> torque is not constant, so a single constant α is inappropriate. Use the τ–θ area as work.</p>
+<div class="eq">
+W = (1+5)(6)/2 = <b>18 J</b><br>
+18 = ½(3)ω² → ω = <b>√12 ≈ 3.46 rad/s</b>
+</div>
+<p>At θ=6 rad, the instantaneous <em>net</em> power is</p>
+<div class="eq">
+P = τω = 5(√12) = <b>10√3 ≈ 17.3 W</b>
+</div>
+</div>
+
+<div class="memory"><b>Core-route recap:</b> constant-α kinematics requires constant angular acceleration; for a rigid body with constant I about a fixed axis use Στ<sub>axis</sub>=I<sub>axis</sub>α; area under τ–θ is work, while area under τ–t is angular impulse.</div>
+
+<details class="jee-method" id="jee-pulley">
+<summary>JEE method: falling mass + fixed-axis drum</summary>
+<div class="jee-body">
+<p>A 2 kg block falls from rest on a light inextensible cord wound around a uniform 6 kg disc of radius 0.25 m. The axle is fixed and frictionless; take g=10 m/s² and no slip.</p>
+
+<div class="figure-card"><figure>
+<svg viewBox="0 0 520 650" role="img" aria-label="Uniform disc on fixed axle with cord and falling block, plus separate free-body diagram of the block">
+<text x="20" y="30">drum + block geometry</text>
+<circle class="fill" cx="220" cy="190" r="105"/>
+<circle cx="220" cy="190" r="8" fill="var(--text)"/><text x="235" y="196">fixed axle</text>
+<line class="accent" x1="325" y1="190" x2="325" y2="440"/>
+<rect class="goodfill" x="290" y="440" width="70" height="70" rx="8"/>
+<text x="307" y="482">2 kg</text>
+<path class="danger" d="M325 520 V585 m-11 -14 11 14 11 -14"/><text x="340" y="568">+a down</text>
+<path class="good" d="M325 430 V360 m-11 14 11 -14 11 14"/><text x="340" y="390">T on rim</text>
+<line class="thin" x1="220" y1="190" x2="325" y2="190"/><text x="252" y="174">R = 0.25 m</text>
+<path class="danger" d="M155 115 A90 90 0 0 1 125 205"/><text x="68" y="104">positive α</text>
+
+<line class="thin" x1="20" y1="610" x2="500" y2="610"/>
+<text x="20" y="635">no slip: a = Rα</text>
+</svg>
+<figcaption>The cord tension, not mg, supplies the torque on the disc. The same no-slip constraint links the block's linear acceleration and the disc's angular acceleration.</figcaption>
+</figure></div>
+
+<p class="decision"><b>Decision:</b> isolate the block and disc separately, then link them with a=Rα.</p>
+<div class="eq">
+block: 20−T = 2a<br>
+disc: TR = Iα, &nbsp; I=½(6)R²<br>
+with α=a/R → T = (I/R²)a = 3a
+</div>
+<div class="eq">
+20−3a=2a → <b>a=4 m/s²</b><br>
+<b>T=12 N</b>, &nbsp; <b>α=16 rad/s²</b>
+</div>
+<p>After a 0.80 m fall, v²=2as=6.4. The lost gravitational energy is 16 J:</p>
+<div class="eq">
+K<sub>block</sub>=½(2)(6.4)=<b>6.4 J</b><br>
+K<sub>disc</sub>=½(I/R²)(6.4)=½(3)(6.4)=<b>9.6 J</b>
+</div>
+<p>6.4+9.6=16 J, so the energy check closes.</p>
+
+<div class="doubt"><b>Student doubt: “Does the hanging weight pull the drum with mg?”</b><br>No. The block feels mg downward and tension upward. The drum feels the cord's tension T at its rim; that tension supplies the torque TR.</div>
+</div>
+</details>
+
+<details class="jee-method" id="jee-rolling">
+<summary>JEE method: when rotation and translation meet at a contact</summary>
+<div class="jee-body">
+<p>Rolling problems are not fixed-axis motion of the whole body, but they reuse the same torque law about the CM plus a kinematic contact condition.</p>
+<p class="decision"><b>Decision:</b> is the contact slipping, or is rolling without slipping guaranteed?</p>
+<div class="eq">
+rolling without slipping: <b>v<sub>CM</sub>=Rω</b>, &nbsp; <b>a<sub>CM</sub>=Rα</b><br>
+while slipping: do <b>not</b> impose these equalities yet
+</div>
+<p>This distinction is exactly what the Exemplar rolling problems below test.</p>
+</div>
+</details>
+
+<h2 id="exemplar">3. NCERT Exemplar problems for this page</h2>
+<p class="note">These are the chapter's remaining rotational-dynamics applications. They extend the fixed-axis torque ideas to impulsive spin, frictional spin-up/spin-down and rolling contact.</p>
+
+<section class="exemplar">
+<h3>Exemplar 7.18</h3>
+<p><b>Restated:</b> A uniform solid sphere rests on a rough floor and receives a horizontal impulse at height h. Match h=R/2, R, 3R/2 and 7R/5 with: immediate pure rolling without energy loss, clockwise spin with frictional loss, anticlockwise spin with frictional loss, or pure translation followed by frictional loss.</p>
+<p class="decision"><b>Decision:</b> the impulse gives CM speed J/m and angular impulse J(h−R) about the CM. Immediate rolling requires the resulting v and ω to satisfy v=R|ω| with the correct sense.</p>
+<p>For a solid sphere I=2mR²/5. Immediate rolling requires</p>
+<div class="eq">
+J(h−R)=Iω, &nbsp; J=mv, &nbsp; v=Rω<br>
+h−R = I/(mR) = 2R/5<br>
+<b>h=7R/5</b>
+</div>
+<p>At h=R the impulse passes through the CM, so initially there is translation but no spin. For h below the CM the spin sense is opposite to the h above CM case; unless h=7R/5, sliding friction acts and dissipates energy.</p>
+<p class="answer">Answer: R/2 → anticlockwise spin with loss; R → pure translation with loss; 3R/2 → clockwise spin with loss; 7R/5 → pure rolling with no loss.</p>
+<p class="key">Key idea: an off-centre impulse controls both translation and rotation.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.25</h3>
+<p><b>Restated:</b> A disc of radius R spins with angular speed ω₀ about a horizontal diameter and is gently placed on a rough horizontal table. The coefficient of kinetic friction is μ<sub>k</sub>. Describe what happens to the CM and contact-point speeds, identify the force responsible, state the rolling condition, and find the time to reach rolling.</p>
+<p class="decision"><b>Decision:</b> initially v<sub>CM</sub>=0 while the bottom point is moving relative to the table, so kinetic friction acts. Do not impose v<sub>CM</sub>=Rω until slipping ends.</p>
+<div class="eq">
+a<sub>CM</sub>=μ<sub>k</sub>g<br>
+α = −μ<sub>k</sub>mgR/I
+</div>
+<p>Hence</p>
+<div class="eq">
+v<sub>CM</sub>=μ<sub>k</sub>gt<br>
+ω=ω₀−(μ<sub>k</sub>mgR/I)t
+</div>
+<p>Rolling begins when v<sub>CM</sub>=Rω:</p>
+<div class="eq">
+<b>t = Rω₀ / [μ<sub>k</sub>g(1+mR²/I)]</b>
+</div>
+<p>For a uniform disc I=½mR², this becomes t=Rω₀/(3μ<sub>k</sub>g).</p>
+<p class="answer">Answer: CM speed rises from zero, spin decreases, kinetic friction causes both changes, and rolling starts when v<sub>CM</sub>=Rω.</p>
+<p class="key">Key idea: during slipping, friction couples translation and rotation.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.26</h3>
+<p><b>Restated:</b> Two hollow cylindrical drums of radii R and 2R rotate on fixed parallel axes, initially with equal angular-speed magnitude ω in opposite senses. They are brought into contact. Find the friction directions, identify the external action on the two-drum system, and find the ratio of final angular speeds after slipping ceases.</p>
+<p class="decision"><b>Decision:</b> compare the two surface speeds at contact: Rω and 2Rω. Friction opposes their relative sliding.</p>
+<p>Both contact surfaces initially move in the same tangential direction, but the 2R drum's surface is faster. Therefore friction acts to speed the R drum's contact surface and slow the 2R drum's contact surface: upward on the smaller drum and downward on the larger drum in the standard figure.</p>
+<p>The contact friction forces are internal to the two-drum system. The fixed supports provide external reaction forces; together they can provide a nonzero external torque, so one should not blindly conserve total angular momentum for the pair.</p>
+<p>When friction finally vanishes, the contact points have equal speeds:</p>
+<div class="eq">
+Rω₁ = 2Rω₂ → <b>ω₁/ω₂ = 2</b>
+</div>
+<p class="answer">Answer: final angular-speed ratio (small drum : large drum) = 2:1.</p>
+<p class="key">Key idea: no relative slip at contact fixes the final speed ratio.</p>
+</section>
+
+<section class="exemplar">
+<h3>Exemplar 7.28</h3>
+<p><b>Restated:</b> A uniform disc standing on its rim is pulled horizontally by a force F through its centre. The floor has coefficient of static friction μ. Find the largest F for which the disc can roll without slipping.</p>
+<p class="decision"><b>Decision:</b> if rolling holds, impose a=Rα; then solve for the friction required and compare it with μMg.</p>
+<p>Let friction f oppose the tendency to slip. Translational and rotational equations are</p>
+<div class="eq">
+Ma = F−f<br>
+Iα = fR, &nbsp; I=½MR², &nbsp; α=a/R
+</div>
+<p>Therefore</p>
+<div class="eq">
+½MR²(a/R)=fR → Ma=2f<br>
+F−f=2f → <b>f=F/3</b>
+</div>
+<p>Static friction can supply at most μMg, so</p>
+<div class="eq">
+F/3 ≤ μMg → <b>F<sub>max</sub>=3μMg</b>
+</div>
+<p class="answer">Answer: 3μMg.</p>
+<p class="key">Key idea: solve the friction required by rolling first; only then apply the static-friction limit.</p>
+</section>
+
+<h2>4. Quick check</h2>
+<div class="quiz">
+<details><summary>1. I=0.50 kg m² and net torque is +3 N m about the fixed axis. α?</summary><div><b>+6 rad/s².</b> α=τ/I.</div></details>
+<details><summary>2. A brake torque is −2 N m while ω=+5 rad/s. Brake power?</summary><div><b>−10 W.</b> P=τω; negative power removes rotational energy.</div></details>
+<details><summary>3. A motor keeps a shaft at constant ω against bearing friction. Net power and motor power?</summary><div><b>Net power is zero.</b> Motor power is positive and equals the frictional loss rate.</div></details>
+<details><summary>4. The area under a torque–time graph gives what? Under a torque–angle graph?</summary><div><b>Angular impulse ΔL</b> and <b>work W</b>, respectively.</div></details>
+</div>
+
+<div class="memory"><b>Page memory:</b> about a fixed axis with constant I, use Στ=Iα; constant-α equations only when α is truly constant; signed area under ω–t gives angular displacement, τ–t gives angular impulse, and τ–θ gives work.</div>
+
+<nav aria-label="Page navigation"><a href="06-moment-of-inertia.html">← Moment of inertia</a><a class="next" href="08-angular-momentum-conservation.html">Next: Angular momentum conservation →</a></nav>
+</main></body></html>
