@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.1 Introduction | Systems of Particles and Rotational Motion — Illustrated Study Notes</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Horizontal scrollable pill tabs for mobile */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage svg, .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    min-height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+  }
+  .btn.green {
+    background: var(--green);
+    color: #062118;
+    border-color: var(--green);
+  }
+
+  .slider-group {
+    margin-top: 12px;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 32px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  /* Metrics / Readouts */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 14px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  /* Concept Callout */
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber {
+    background: rgba(251, 191, 36, 0.08);
+    border-left-color: var(--amber);
+  }
+  .callout.green {
+    background: rgba(52, 211, 153, 0.08);
+    border-left-color: var(--green);
+  }
+
+  /* Quiz styles */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 38px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 13px; color: var(--muted); }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .quiz-opt {
+    min-height: 46px;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .quiz-opt.wrong {
+    background: rgba(251, 113, 133, 0.18);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  /* Footer nav */
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+/* V4 textbook notes design layer; the original Gemini labs remain native and interactive. */
+:root{--ink-hi:#f8fafc;--ink-soft:#cbd5e1}
+html{scroll-behavior:smooth}
+body{line-height:1.61}
+header{position:relative;top:auto;padding:20px clamp(16px,4vw,32px) 19px}
+header h1{font-size:clamp(21px,4vw,30px);line-height:1.2;max-width:800px}
+header p{font-size:13.5px;line-height:1.5;max-width:760px}
+.nav-wrap{top:0}
+main{max-width:920px;padding:20px clamp(13px,3.2vw,27px) 70px}
+.panel{animation:fadeIn .22s ease}
+.card{padding:clamp(15px,3.2vw,25px);margin-bottom:20px}
+.card-title{font-size:clamp(17px,2.2vw,20px);line-height:1.3}
+.card-sub{font-size:13.5px;line-height:1.55}
+.lesson-kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:800;margin-bottom:7px}
+.lesson-title{font-size:clamp(21px,4.5vw,32px);line-height:1.22;font-weight:850;letter-spacing:-.035em;margin:4px 0 13px;color:#f8fafc}
+.lesson-subtitle{font-size:15.5px;color:#d6e1f0;max-width:780px;line-height:1.67}
+.lesson-card{background:linear-gradient(155deg,#172742,#121d32);border:1px solid #314462;border-radius:17px;padding:clamp(17px,3.5vw,27px);margin:0 0 18px}
+.lesson-card.flat{background:#121e32}
+.lesson-card h2{font-size:clamp(18px,2.8vw,24px);color:#f8fafc;line-height:1.32;margin:0 0 11px}
+.lesson-card h3{font-size:16px;color:#e5f0fc;margin:17px 0 7px}
+.lesson-card p,.lesson-card li{font-size:14.4px;line-height:1.72;color:#d0dceb}
+.lesson-card p+p{margin-top:10px}
+.lesson-card strong{color:white}
+.lesson-card ol,.lesson-card ul{margin:10px 0 10px 20px;padding:0}
+.lesson-card li{padding-left:3px;margin:4px 0}
+.lesson-card code{font-family:ui-monospace,Consolas,monospace;color:#6ee7f9;background:#0a1729;padding:2px 5px;border-radius:5px;white-space:normal}
+.lesson-pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.lesson-pill{font-size:12px;font-weight:700;padding:6px 9px;border-radius:8px;background:#233653;border:1px solid #365273;color:#bce8fa}
+.lesson-highlight{background:#0d2940;border-left:3px solid #38bdf8;padding:12px 14px;border-radius:4px 10px 10px 4px;margin:13px 0;color:#e0f5ff;line-height:1.62;font-size:14px}
+.lesson-warn{background:#342617;border-left:3px solid #fbbf24;padding:12px 14px;border-radius:4px 10px 10px 4px;margin:13px 0;color:#ffe7b1;line-height:1.6;font-size:14px}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.lesson-tile{background:#0c1627;border:1px solid #2c405f;border-radius:12px;padding:14px}
+.lesson-tile b{color:#f1f5f9;font-size:14px}
+.lesson-tile p{margin-top:6px;font-size:13.3px}
+.lesson-tablewrap{overflow-x:auto;max-width:100%;border:1px solid #31415c;border-radius:10px;margin:13px 0}
+.lesson-table{border-collapse:collapse;width:100%;min-width:550px;font-size:13.4px;color:#d9e5f3}
+.lesson-table th,.lesson-table td{border-bottom:1px solid #31415c;padding:12px 13px;text-align:left;vertical-align:top;line-height:1.55}
+.lesson-table th{background:#20314b;color:white;white-space:normal}
+.lesson-table tr:last-child td{border:0}
+.lesson-table td:first-child{color:#fff;font-weight:750}
+.lesson-formula{display:block;margin:14px auto;max-width:100%;width:fit-content;overflow-x:auto;font-size:clamp(15px,3vw,20px);font-weight:800;color:#bceeff;background:#0c192c;border:1px solid #294662;padding:12px 17px;border-radius:11px;text-align:center}
+.lesson-figref{display:inline-block;background:#25375a;color:#cbdfff;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin-left:4px}
+.lesson-steps{counter-reset:solution;list-style:none!important;margin:12px 0 6px!important;padding:0!important}
+.lesson-steps li{position:relative;counter-increment:solution;margin:10px 0!important;padding:0 0 0 33px!important}
+.lesson-steps li:before{content:counter(solution);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:7px;background:#123b52;color:#67e8f9;text-align:center;line-height:23px;font-size:12px;font-weight:800}
+.lesson-solution{margin:12px 0 0;background:#0d1929;border:1px solid #334761;border-radius:10px;padding:12px 15px}
+.lesson-solution summary{cursor:pointer;font-size:13.8px;font-weight:800;color:#8de6ff;min-height:30px;list-style:revert}
+.lesson-solution[open] summary{margin-bottom:10px}
+.lesson-solution p{margin:8px 0}
+.lesson-small{font-size:12.7px!important;color:#a6bacf!important}
+.lesson-links a{color:#8fdcff;text-underline-offset:3px;overflow-wrap:anywhere}
+.lesson-compare-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lesson-compare-meta .metric{flex:1 1 120px;min-width:0}
+.lesson-compare-meta .metric .v{font-size:13px}
+.lesson-choicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lesson-choicegrid button{padding:10px 12px;min-height:42px;border-radius:8px;background:#182a42;border:1px solid #3b5373;color:#d9eaf7;font-size:13px;font-weight:700;cursor:pointer}
+.lesson-choicegrid button.active{background:#2a6d86;border-color:#6cd9e9;color:white}
+.lesson-footer{margin-top:17px;color:#9db0c5;font-size:12px;line-height:1.7}
+.lesson-coverage{display:flex;gap:7px;flex-wrap:wrap}
+.lesson-coverage span{background:#133449;padding:5px 8px;border-radius:6px;color:#8ce6ec;font-size:11px;font-weight:750}
+.stage-hint{max-width:calc(100% - 18px);white-space:normal;text-align:center}
+@media(max-width:440px){
+ .lesson-grid,.lesson-choicegrid{grid-template-columns:1fr}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metrics:not(.two) .metric:last-child{grid-column:1/-1}
+ .metric .k{font-size:10px}
+ .metric .v{font-size:12.5px}
+ .lesson-card p,.lesson-card li{font-size:14px}
+ .tabs{gap:6px;padding:9px 11px}
+ .tab{font-size:12px;padding:7px 11px}
+ .stage-hint{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{
+ body,html{background:white;color:#14233a}
+ header,.nav-wrap,.bottom-nav{display:none}
+ .panel{display:block!important;break-inside:auto}
+ main{max-width:none}
+ .lesson-card,.card{background:white;color:#182f45;border-color:#bbc5d1;break-inside:avoid}
+ .lesson-card p,.lesson-card li{color:#172a42}
+ .lesson-card h2,.lesson-card h3,.lesson-card strong,.lesson-tile b{color:#16243a}
+ .lesson-solution{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">NCERT Class 11 • Chapter 6 • Section 6.1</div>
+  <h1>6.1 Introduction — Systems of Particles &amp; Rotational Motion</h1>
+  <p>NCERT-grounded conceptual notes · five preserved interactive Gemini experiences · exam traps · stepwise worked examples</p>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs" role="navigation" aria-label="Lesson sections">
+    <button class="tab active" data-target="sec-overview">Start here</button>
+    <button class="tab" data-target="sec-rigid">1. Rigid body</button>
+    <button class="tab" data-target="sec-incline">2. Slide vs Roll</button>
+    <button class="tab" data-target="sec-fixed">3. Fixed Axis</button>
+    <button class="tab" data-target="sec-moving">4. Moving Axis</button>
+    <button class="tab" data-target="sec-compare">5. Orientation</button>
+    <button class="tab" data-target="sec-practice">6. Worked examples</button>
+    <button class="tab" data-target="sec-quiz">7. Quiz</button>
+    <button class="tab" data-target="sec-revision">8. Revise</button>
+  </div>
+</div>
+
+<main>
+
+  <section id="sec-overview" class="panel active">
+    <article class="lesson-card">
+      <div class="lesson-kicker">The big idea · NCERT Figures 6.1–6.6</div>
+      <h2 class="lesson-title">A moving body can travel, turn, or do both. How do we tell?</h2>
+      <p class="lesson-subtitle">Imagine a book sliding over a table, a ceiling fan spinning in place, and a wheel rolling down a ramp. All three move, but their particles do not move in the same way. That difference is the foundation of this chapter.</p>
+      <div class="lesson-pill-row"><span class="lesson-pill">Class XI · NCERT 6.1</span><span class="lesson-pill">NEET/JEE foundations</span><span class="lesson-pill">All diagrams interactive</span><span class="lesson-pill">Self-contained &amp; offline</span></div>
+      <div class="lesson-grid">
+        <div class="lesson-tile"><b>🧱 A sliding book</b><p>The whole body changes position; its orientation stays the same. Every point has the same instantaneous velocity.</p></div>
+        <div class="lesson-tile"><b>🌀 A ceiling fan</b><p>The centre does not travel; material points off the fixed axle trace circles.</p></div>
+        <div class="lesson-tile"><b>🛞 A rolling wheel</b><p>The centre travels while the wheel turns. Points around its rim have different velocities.</p></div>
+        <div class="lesson-tile"><b>🪀 A spinning top</b><p>One tip can stay fixed while the spin axis itself changes direction (precession).</p></div>
+      </div>
+      <div class="lesson-highlight"><strong>One question unlocks the lesson:</strong> Are the velocity vectors of all particles identical <em>at the same instant</em>? If yes, it is pure translation. Otherwise, look for rotation, a pivot, or both.</div>
+      <h3>Why a single point is not enough</h3>
+      <p>Earlier, when size and orientation did not matter, we represented an object as a <strong>particle</strong>—an ideal point carrying mass but no dimensions. That model predicts the motion of a body's location, but a point has no orientation: it cannot reveal whether a book turns or a cylinder rolls. Real objects have finite size and consist of many particles. We therefore study a <strong>system of particles</strong> and, very often, its rigid-body approximation.</p>
+      <p>The <strong>centre of mass</strong> will represent overall translation in the next section. Here we only use it as a convenient tracked point; we do not yet derive its formula.</p>
+      <h3>What you will be able to do</h3>
+      <div class="lesson-coverage"><span>Recognise a rigid body</span><span>Identify pure translation</span><span>Explain rolling</span><span>Trace fixed-axis circles</span><span>Recognise precession</span><span>Compare body orientations</span></div>
+      <details class="lesson-solution"><summary>Predict first: a book follows a curved path but never turns. Translation or rotation?</summary><p><strong>Pure translation.</strong> A curved trajectory does not itself mean rotation. At each instant all marked points on the book have the same velocity vector, and the book keeps the same orientation. Its velocity may change direction over time.</p></details>
+    </article>
+    <div class="lesson-card flat">
+      <h2>How to study this page</h2>
+      <p>Read each short explanation, <strong>predict</strong> what the diagram will do, move its controls, then check the outcome against the rule. The next four tabs preserve Gemini's working rigidity, rolling, fixed-axis and moving-axis labs; the remaining tabs compare orientations, solve problems and test retention.</p>
+      <div class="lesson-warn"><strong>Scope rule:</strong> The formal relation <code>v = ωr</code> and numerical rolling speed results are labelled <em>Beyond NCERT 6.1</em>. They preview Section 6.6 and are not needed to understand the classification here.</div>
+    </div>
+  </section>
+  <!-- ================= 1. RIGID BODY ================= -->
+  <section id="sec-rigid" class="panel">
+
+  <div class="lesson-card"><div class="lesson-kicker">The modelling assumption · Fig. 6.1 context</div>
+  <h2>1. A rigid body: distance stays invariant</h2>
+  <p>A real body is an assembly of particles. It is <strong>idealised as rigid</strong> if every pair of its particles keeps a constant separation, even while the whole object moves or changes orientation.</p>
+  <div class="lesson-formula">For any particles A and B: &nbsp; AB(t) = constant</div>
+  <p>Watch the three-sided figure below. In <strong>Rigid Body</strong> mode, drag a particle: the entire shape follows without changing any edge length. Switch to <strong>Soft / Deformable</strong>: moving a vertex now changes at least one distance.</p>
+  <div class="lesson-highlight"><strong>Memory rule:</strong> Rigidity describes the <em>shape</em>, not the absence of motion. A rigid wheel can rotate and travel; it just does not stretch or deform in this ideal model.</div></div>
+    <div class="card">
+      <div class="card-title">What is an Ideal Rigid Body?</div>
+      <div class="card-sub">Drag any glowing particle (A, B, or C) with your finger. Watch the distances between every pair of particles!</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="mode-rigid">Rigid Body</button>
+        <button class="seg-btn" id="mode-soft">Soft / Deformable</button>
+      </div>
+
+      <div class="stage">
+        <svg id="svg-rigid" viewBox="0 0 360 270">
+          <defs>
+            <pattern id="g-rigid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#152038" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="270" fill="url(#g-rigid)"/>
+          <!-- Body polygon -->
+          <polygon id="rb-poly" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Pair distance lines -->
+          <line id="rb-l12" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+          <line id="rb-l23" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+          <line id="rb-l31" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Distance labels -->
+          <text id="rb-t12" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle"></text>
+          <text id="rb-t23" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle"></text>
+          <text id="rb-t31" fill="#a78bfa" font-size="11.5" font-weight="700" text-anchor="middle"></text>
+          <!-- Particles (large invisible hit target for easy touch) -->
+          <g id="rb-p0" style="cursor:grab">
+            <circle r="24" fill="transparent"/>
+            <circle r="13" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+            <text y="4" text-anchor="middle" fill="#08101f" font-size="12" font-weight="800">A</text>
+          </g>
+          <g id="rb-p1" style="cursor:grab">
+            <circle r="24" fill="transparent"/>
+            <circle r="13" fill="#34d399" stroke="#fff" stroke-width="2.5"/>
+            <text y="4" text-anchor="middle" fill="#08101f" font-size="12" font-weight="800">B</text>
+          </g>
+          <g id="rb-p2" style="cursor:grab">
+            <circle r="24" fill="transparent"/>
+            <circle r="13" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>
+            <text y="4" text-anchor="middle" fill="#08101f" font-size="12" font-weight="800">C</text>
+          </g>
+        </svg>
+        <div class="stage-hint" id="rb-hint">Drag A, B, or C — whole body moves &amp; rotates together</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Dist AB</div><div class="v green" id="m-ab">12.0 cm</div></div>
+        <div class="metric"><div class="k">Dist BC</div><div class="v amber" id="m-bc">12.0 cm</div></div>
+        <div class="metric"><div class="k">Dist CA</div><div class="v cyan" id="m-ca">12.0 cm</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-rb-reset">Reset Shape</button>
+      </div>
+
+      <div class="callout" id="rb-callout">
+        <strong>NCERT Definition:</strong> A <strong>rigid body</strong> has a perfectly definite and unchanging shape. The distance between <em>any</em> two particles of the body stays constant, no matter how it moves. (Real bodies deform slightly, so this is a useful idealisation.)
+      </div>
+    </div>
+  
+<div class="lesson-card flat"><h2>What about real wheels, beams and molecules?</h2><p>No object is perfectly rigid: steel flexes, wheels compress at the road, and molecules vibrate. We use the model only when those deformations are too small to matter to the question. It works well for many wheels, tops, steel beams, molecules and even approximate planetary motion.</p>
+<div class="lesson-warn"><strong>Exam trap:</strong> A body with constant shape is <em>not necessarily stationary</em>, and a body that keeps its overall length constant is <em>not necessarily rigid</em>: all pairwise particle separations must stay unchanged.</div>
+<details class="lesson-solution"><summary>Quick check: a rubber band keeps the same perimeter but changes from a circle into an oval. Rigid?</summary><p><strong>No.</strong> Some pairs of material points have changed their separation even if its perimeter happens to remain the same.</p></details></div>
+</section>
+
+  <!-- ================= 2. TRANSLATION VS ROLLING ================= -->
+  <section id="sec-incline" class="panel">
+
+ <div class="lesson-card"><div class="lesson-kicker">Compare two motions · Figs. 6.1 and 6.2</div>
+ <h2>2. Translation: same velocity everywhere, at one instant</h2>
+ <p>When a rigid block slides down an inclined plane <strong>without turning or moving sideways</strong>, all its particles move together. No particle gets ahead of another relative to the block; every particle has the <strong>same velocity vector</strong> at any chosen instant.</p>
+ <div class="lesson-formula">v<sub>A</sub>(t) = v<sub>B</sub>(t) = v<sub>C</sub>(t) &nbsp; (pure translation)</div>
+ <p>This does <em>not</em> mean its speed is constant. All three velocities may increase together as the block accelerates. Nor must its path be straight: a body can translate along a curved trajectory without turning.</p>
+ <h3>Now predict the rolling cylinder</h3>
+ <p>The cylinder moves down the ramp and also spins. If the same velocity applied to every particle, could its bottom momentarily stay at rest while its centre moved? <strong>No.</strong> That is why rolling is <strong>not</strong> pure translation. In the lab, switch between <strong>Sliding Block</strong> and <strong>Rolling Cylinder</strong>, then scrub or press Play.</p>
+ </div>
+    <div class="card">
+      <div class="card-title">Pure Translation vs. Rolling</div>
+      <div class="card-sub">Compare a sliding block (NCERT Fig. 6.1) and a rolling cylinder (Fig. 6.2). Watch the velocity arrows of particles P₁, P₂, and P₃!</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="inc-mode-block">Sliding Block</button>
+        <button class="seg-btn" id="inc-mode-cyl">Rolling Cylinder</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv-incline" width="720" height="500"></canvas>
+        <div class="stage-hint">Scrub the slider below or press Play</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-inc-play">Play</button>
+        <button class="btn" id="btn-inc-reset">Reset</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Scrub Position Along Incline</span><span id="val-inc-t">0%</span></div>
+        <input type="range" id="sl-inc-t" min="0" max="1" step="0.005" value="0">
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Top P₁ Speed</div><div class="v green" id="ro-p1">v = 4.0</div></div>
+        <div class="metric"><div class="k">Centre P₂</div><div class="v amber" id="ro-p2">v = 4.0</div></div>
+        <div class="metric"><div class="k">Bottom P₃</div><div class="v rose" id="ro-p3">v = 4.0</div></div>
+      </div>
+
+      <div class="callout" id="inc-callout">
+        <strong>Pure Translational Motion:</strong> At any instant, <strong>every particle</strong> of the sliding block has the exact same velocity (v₁ = v₂ = v₃).
+      </div>
+    </div>
+  
+<div class="lesson-card flat"><h2>Read the rolling motion correctly</h2>
+ <p>A rolling cylinder combines the translation of its centre with rotation about that moving centre. Measured relative to the ground, the top, centre and bottom generally have different instantaneous velocities. If it rolls <em>without slipping</em>, the point currently touching the surface has zero instantaneous velocity relative to that surface.</p>
+ <div class="lesson-grid"><div class="lesson-tile"><b>Translation contributes</b><p>The same forward velocity to every point.</p></div><div class="lesson-tile"><b>Rotation contributes</b><p>A tangential velocity that reinforces the top's forward motion and opposes it at the bottom.</p></div></div>
+ <div class="lesson-warn"><strong>Careful:</strong> A zero-velocity contact point is not the same material point forever. A new part of the rim touches the road as the wheel rolls. It is not a permanently fixed axis.</div>
+ <details class="lesson-solution"><summary>Beyond NCERT 6.1: why do the displayed top, centre, contact speeds read 2V, V, 0?</summary><ol class="lesson-steps"><li>The centre translates along the ramp at speed <code>V</code>.</li><li>No slip gives the rotational rim speed <code>ωR = V</code> (developed formally later).</li><li>At the top, both contributions point downhill: <code>V + V = 2V</code>.</li><li>At the bottom, they oppose: <code>V − V = 0</code>. This is the instantaneous speed of the contact point relative to the ramp.</li></ol></details>
+ </div>
+</section>
+
+  <!-- ================= 3. PURE ROTATION ABOUT FIXED AXIS ================= -->
+  <section id="sec-fixed" class="panel">
+
+ <div class="lesson-card"><div class="lesson-kicker">The special case · Figs. 6.3 and 6.4</div>
+ <h2>3. Rotation about a fixed axis</h2>
+ <p>Imagine a ceiling fan or potter's wheel mounted on an axle. The axle is stationary, so the body cannot translate freely. It rotates around a <strong>fixed straight line</strong>, the <strong>axis of rotation</strong>.</p>
+ <p>Each material point not on the axis traces its <strong>own circle</strong>. That circle lies in a plane perpendicular to the axis, its centre lies on the axis, and its radius is the point's <em>perpendicular distance</em> from the axis. Distinct points can trace circles in different parallel planes.</p>
+ <div class="lesson-formula">r = 0 &nbsp; (particle on fixed axis) ⇒ stationary</div>
+ <p>In the 3D scene below, drag to change your viewpoint and use the angular-speed slider. Look for P₁ and P₂ on separate circular paths, and P₃ sitting on the central axis.</p></div>
+    <div class="card">
+      <div class="card-title">Pure Rotation About a Fixed Axis</div>
+      <div class="card-sub">Drag horizontally/vertically on the 3D scene to tilt your view. Observe particles P₁, P₂, and P₃ (on the axis).</div>
+
+      <div class="stage">
+        <canvas id="cv-fixed" width="720" height="540"></canvas>
+        <div class="stage-hint">Drag to rotate 3D view • Tap Play/Pause</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Angular Speed ω</span><span id="val-fix-w">1.8 rad/s</span></div>
+        <input type="range" id="sl-fix-w" min="0" max="4" step="0.1" value="1.8">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-fix-toggle">Pause</button>
+        <button class="btn" id="btn-fix-view">Reset 3D Angle</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">P₁ (r = 1.55)</div><div class="v cyan" id="ro-f1">v = 2.8</div></div>
+        <div class="metric"><div class="k">P₂ (r = 0.90)</div><div class="v green" id="ro-f2">v = 1.6</div></div>
+        <div class="metric"><div class="k">P₃ (On Axis)</div><div class="v amber" id="ro-f3">v = 0.0</div></div>
+      </div>
+
+      <div class="callout green">
+        <strong>Fixed-Axis Rule (NCERT Fig. 6.3–6.4):</strong> Every particle moves in a <strong>circle</strong> lying in a plane perpendicular to the axis, with its centre on the axis. Any particle <strong>on the axis</strong> (like P₃) stays stationary!
+      </div>
+    </div>
+  
+<div class="lesson-card flat"><h2>Which features remain the same?</h2>
+ <div class="lesson-tablewrap"><table class="lesson-table"><thead><tr><th>Feature</th><th>Particle away from axis</th><th>Particle on fixed axis</th></tr></thead><tbody>
+ <tr><td>Trajectory</td><td>Circle in a plane perpendicular to axis</td><td>Stationary point (zero-radius circle)</td></tr>
+ <tr><td>Centre of path</td><td>A point on the axis</td><td>Itself</td></tr>
+ <tr><td>Instantaneous velocity</td><td>Tangent to its circular path</td><td>Zero</td></tr>
+ </tbody></table></div>
+ <p>All particles share the body's change in orientation over a given interval, but their <em>linear velocities</em> are generally different. <strong>Beyond NCERT 6.1:</strong> their speeds obey <code>v = ωr</code>, developed in Section 6.6; the lab's readouts illustrate this relation using arbitrary distance units.</p>
+ <details class="lesson-solution"><summary>Predict: set ω = 0. What moves?</summary><p>Nothing rotates. The fixed axis remains stationary in every case; with <code>ω = 0</code>, every other particle is stationary too.</p></details></div>
+</section>
+
+  <!-- ================= 4. MOVING AXIS: TOP & TABLE FAN ================= -->
+  <section id="sec-moving" class="panel">
+
+ <div class="lesson-card"><div class="lesson-kicker">The more general case · Fig. 6.5</div><h2>4. A fixed point is not necessarily a fixed axis</h2>
+ <p>Some motions have a <strong>single fixed point O</strong>, while the axis passing through that point changes direction. A spinning top, whose tip does not slip across the floor, may rotate rapidly about its symmetry axis <em>and</em> sweep that axis around the vertical. This conical change in axis direction is called <strong>precession</strong>.</p>
+ <p>An oscillating table fan offers a related visual: the blades spin about their shaft while the whole head turns left and right around its pivot. The blade-rotation axis itself changes its direction. Try both modes below.</p>
+ <div class="lesson-highlight"><strong>Contrast:</strong> A fixed axis keeps <em>every point on one entire line</em> at rest. A motion with one fixed point does not require the full line to remain fixed.</div>
+ </div>
+    <div class="card">
+      <div class="card-title">When the Axis Isn't Fixed</div>
+      <div class="card-sub">Sometimes one point is fixed (a spinning top), or the rotation axis itself swings back and forth (an oscillating table fan).</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="mov-mode-top">Spinning Top</button>
+        <button class="seg-btn" id="mov-mode-fan">Oscillating Fan</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv-moving" width="720" height="520"></canvas>
+        <div class="stage-hint" id="mov-hint">Notice the axis tracing a cone around the vertical!</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span id="lbl-mov-1">Precession Speed</span><span id="val-mov-1">1.0×</span></div>
+        <input type="range" id="sl-mov-1" min="0" max="2.5" step="0.1" value="1.0">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span id="lbl-mov-2">Tilt Angle</span><span id="val-mov-2">24°</span></div>
+        <input type="range" id="sl-mov-2" min="5" max="42" step="1" value="24">
+      </div>
+
+      <div class="callout amber" id="mov-callout">
+        <strong>Spinning Top (NCERT Fig. 6.5a):</strong> The contact point <strong>O</strong> on the ground stays fixed, while the symmetry axis sweeps out a cone around the vertical — this slow conical sweep is called <strong>precession</strong>.
+      </div>
+    </div>
+  
+<div class="lesson-card flat"><h2>Do not mix these two mechanisms</h2>
+ <p>The precessing top can be modelled as one rigid body with one fixed contact point. In the oscillating fan, the rotating blades and the swivelling head are distinct moving assemblies: it is a familiar illustration of an axis whose <em>direction</em> changes, not an invitation to treat every fan component as one perfectly rigid object.</p>
+ <div class="lesson-warn"><strong>Scope:</strong> In the rest of the textbook chapter, unless stated otherwise, “rotation” usually means the simpler fixed-axis case.</div>
+ <details class="lesson-solution"><summary>Which is fixed in a wobbling top that does not slip: point O or the entire tilted axis?</summary><p><strong>Only the tip O is fixed.</strong> The tilted symmetry axis passes through O but sweeps around, describing a cone. If the entire axis were fixed, there would be no precession.</p></details></div>
+</section>
+
+
+ <section id="sec-compare" class="panel">
+  <div class="lesson-card"><div class="lesson-kicker">NCERT Fig. 6.6 — the decisive visual test</div>
+   <h2 class="lesson-title">5. Same path, different orientation</h2>
+   <p>NCERT follows a reference point <strong>O</strong> on a rigid body (the centre of mass, to be defined in Section 6.2) and a second marked point <strong>P</strong>. The line OP tells us the body's orientation. It makes an angle <strong>α</strong> with a fixed horizontal direction.</p>
+   <p>A body can follow the <em>same path</em> of O in two different ways. If it <strong>translates without turning</strong>, OP retains the same direction. If it <strong>translates while rotating</strong>, OP changes direction.</p>
+   <div class="lesson-formula">Pure translation: α₁ = α₂ = α₃</div>
+   <div class="lesson-formula">Translation + rotation: α₁, α₂, α₃ may differ</div>
+   <div class="lesson-choicegrid"><button id="cmp-trans" class="active" aria-pressed="true">Keep orientation (translation)</button><button id="cmp-rot" aria-pressed="false">Change orientation (translation + rotation)</button></div>
+   <div class="stage" style="margin-top:13px"><canvas id="cv-compare" width="720" height="365" aria-label="Interactive NCERT Figure 6.6 comparison: point O follows a path while OP angle is fixed or changing"></canvas></div>
+   <div class="slider-group"><div class="slider-label"><span>Move body through its path</span><span id="cmp-t-value">50%</span></div><input type="range" min="0" max="100" step="1" value="50" id="cmp-t" aria-label="Position of rigid body along its path"></div>
+   <div class="lesson-compare-meta"><div class="metric"><div class="k">Selected motion</div><div class="v cyan" id="cmp-type">Pure translation</div></div><div class="metric"><div class="k">Orientation α</div><div class="v green" id="cmp-alpha">30°</div></div><div class="metric"><div class="k">O path</div><div class="v amber">unchanged</div></div></div>
+   <div class="lesson-highlight"><strong>Look at the faint snapshots:</strong> O is always placed on the same curved trajectory. The only difference between the modes is whether the body's angle changes. The current body is highlighted in blue.</div>
+   <details class="lesson-solution"><summary>Predict: in translation mode, can O accelerate along a curved path while α stays constant?</summary><p><strong>Yes.</strong> All particles share O's instantaneous velocity, but the velocity direction can vary with time. An unchanged body orientation—not a straight path—is the essential test.</p></details>
+  </div>
+  <div class="lesson-card flat"><h2>6. Motion classification: one decision tree</h2>
+    <div class="lesson-steps">
+     <li><strong>Is the whole body at rest?</strong> Then no motion is taking place.</li>
+     <li><strong>Does its orientation stay fixed?</strong> Yes → pure translation (provided it is moving), even if the trajectory curves.</li>
+     <li><strong>Does the orientation change while its tracked point O also travels?</strong> Yes → combined translation and rotation (e.g., rolling).</li>
+     <li><strong>Does a fixed line remain stationary?</strong> Yes → rotation about a fixed axis (e.g., a ceiling fan).</li>
+     <li><strong>Only one point fixed, axis changes direction?</strong> → rotation with a moving axis (e.g., precessing top).</li>
+    </div>
+    <div class="lesson-warn"><strong>Qualification:</strong> A single frozen image or just the path of one particle cannot always tell you the full motion. Observe the body's orientation or compare multiple particles over time.</div>
+  </div>
+ </section>
+
+ <section id="sec-practice" class="panel">
+  <div class="lesson-card"><div class="lesson-kicker">Guided applications · original problems</div>
+   <h2 class="lesson-title">6. Work the rule, then calculate</h2>
+   <p>Try to decide the motion first. Open each solution <em>after</em> you have predicted the answer.</p>
+   <h3>Problem 1 · At the same instant, not for all time</h3>
+   <p>A rigid block slides without turning. At 1 s, point A has velocity 2 m/s down the incline. At 3 s its velocity is 5 m/s down the incline. What are the velocities of B and C at 1 s and 3 s?</p>
+   <details class="lesson-solution"><summary>Reveal step-by-step answer</summary><ol class="lesson-steps"><li><strong>Identify:</strong> The block slides without rotation, so this is pure translation.</li><li><strong>Use the rule:</strong> All particles have the same vector velocity <em>at each given instant</em>.</li><li><strong>At 1 s:</strong> v<sub>B</sub> = v<sub>C</sub> = 2 m/s down the incline.</li><li><strong>At 3 s:</strong> v<sub>B</sub> = v<sub>C</sub> = 5 m/s down the incline.</li><li><strong>Trap:</strong> The velocities at different times do not have to match; pure translation can accelerate.</li></ol></details>
+   <h3>Problem 2 · The orientation evidence</h3>
+   <p>Two painted dots O and P are on a book. Between two frames, O moves 20 cm right while the direction of OP rotates by 40°. Is the book in pure translation?</p>
+   <details class="lesson-solution"><summary>Reveal step-by-step answer</summary><ol class="lesson-steps"><li>Pure translation requires the OP direction to remain unchanged.</li><li>Here the direction has changed by 40°, so the body has rotated.</li><li>O has also moved, so the body's motion is <strong>translation + rotation</strong>.</li><li>We cannot deduce each dot's velocity from the 20 cm displacement alone: the elapsed time and the rotation's time dependence are missing.</li></ol></details>
+   <h3>Problem 3 · The no-slip contact point <span class="lesson-figref">Beyond 6.1</span></h3>
+   <p>A wheel rolls without slipping to the right. Its centre's speed is 3 m/s. Find the instantaneous ground-frame speeds of its top, centre, and bottom contact points.</p>
+   <details class="lesson-solution"><summary>Reveal step-by-step answer</summary><ol class="lesson-steps"><li>Write the translation contribution: 3 m/s rightward for every particle.</li><li>No slip means the rim's tangential rotational speed is <code>ωR = 3 m/s</code>.</li><li>Top: rightward + rightward = <strong>6 m/s right</strong>.</li><li>Centre: rotational part is zero at centre, so <strong>3 m/s right</strong>.</li><li>Contact: 3 right − 3 left = <strong>0 m/s</strong>. A new material point takes over at contact as the wheel rolls.</li></ol></details>
+   <h3>Problem 4 · Radius and fixed axis <span class="lesson-figref">Beyond 6.1</span></h3>
+   <p>A disc spins about a stationary axis at 2 rad/s. Three marked particles are at perpendicular distances 0 m, 0.5 m, and 1.0 m. Which remains stationary, and what are their speeds?</p>
+   <details class="lesson-solution"><summary>Reveal step-by-step answer</summary><ol class="lesson-steps"><li>On the fixed axis, r = 0: its particle remains stationary.</li><li>For points off the axis, each has a circular trajectory perpendicular to that axis.</li><li>Using the later-section relation <code>v = ωr</code>, the three speeds are <strong>0, 1.0, 2.0 m/s</strong>.</li><li>The body is rigid even though different particles have different speeds.</li></ol></details>
+  </div>
+  <div class="lesson-card flat"><div class="lesson-kicker">NCERT Exemplar cross-reference · official Chapter 7</div>
+   <h2>What from the Exemplar genuinely belongs here?</h2>
+   <p>The <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener" style="color:#82dcf7">official NCERT Exemplar, System of Particles and Rotational Motion</a> numbers this chapter <strong>7</strong>, even though the referenced textbook calls it <strong>Chapter 6</strong>. Its complete numbered problems mostly depend on later concepts such as centre of mass, angular momentum, torque or moment of inertia. <strong>No complete Exemplar problem is exclusively assigned to the scope of introductory Section 6.1.</strong> Rather than attach unrelated exercises here, we solve the part of 7.9 directly useful for this section.</p>
+   <h3>Exemplar 7.9(c) · Momentum and velocity in translation</h3>
+   <p>Statement: in general translational motion, linear momentum and velocity are parallel. Decide true or false.</p>
+   <details class="lesson-solution"><summary>Official statement — worked answer</summary><ol class="lesson-steps"><li>The momentum of a moving body is <code>p = Mv</code>, where total mass M is a positive scalar.</li><li>Multiplying a nonzero velocity vector by a positive scalar does not reverse its direction.</li><li>Therefore <strong>True (c)</strong> for a moving body. When both are zero, “parallel” is conventionally not assigned a meaningful direction.</li></ol></details>
+   <h3>Exemplar 7.9(d) · Must acceleration align with velocity?</h3>
+   <p>Statement: in general translational motion, acceleration and velocity are always parallel. Decide true or false.</p>
+   <details class="lesson-solution"><summary>Official statement — worked answer</summary><ol class="lesson-steps"><li>Acceleration is the rate of <em>change of velocity</em>, which can mean changing speed, direction, or both.</li><li>Imagine a book carried around a curved bend while it remains facing the same compass direction. It translates, but its velocity turns.</li><li>The acceleration then has a component perpendicular to velocity; in uniform circular motion of O it is fully perpendicular.</li><li>Therefore <strong>False (d)</strong>. Parts (a) and (b) of question 7.9 require angular momentum and are best handled in the later section.</li></ol></details>
+   <div class="lesson-warn"><strong>Assignment integrity:</strong> These are two conceptual <em>subparts</em>, not a claim that all of Exemplar 7.9 is a Section 6.1 exercise. Questions 7.1–7.2 belong with centre of mass; 7.3 and the angular-momentum parts of 7.9 belong later.</div>
+  </div>
+ </section>
+  <!-- ================= 5. INTERACTIVE MOTION CHECK ================= -->
+  <section id="sec-quiz" class="panel">
+    <div class="card">
+      <div class="card-title">Quick Motion Classifier</div>
+      <div class="card-sub">Test your intuition on 6 classic NCERT &amp; everyday examples.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">🧱</div>
+        <div class="quiz-q" id="q-title">A wooden block sliding straight down a smooth ramp</div>
+        <div class="quiz-desc" id="q-desc">Every corner of the block moves parallel to the ramp at the same speed.</div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Big Takeaway of Section 6.1:</strong> The motion of any rigid body that is not pivoted or fixed is either <strong>pure translation</strong> or a <strong>combination of translation and rotation</strong>. If pivoted/fixed along a line, it undergoes <strong>pure rotation</strong>.
+      </div>
+    </div>
+  </section>
+
+
+ <section id="sec-revision" class="panel">
+  <div class="lesson-card"><div class="lesson-kicker">Fast revision · high-yield table</div><h2 class="lesson-title">8. The one-page recap</h2>
+  <div class="lesson-tablewrap"><table class="lesson-table">
+   <thead><tr><th>Case</th><th>Key signature</th><th>Representative example</th><th>Frequent mistake</th></tr></thead>
+   <tbody>
+    <tr><td>Rigid-body model</td><td>Every pairwise material-particle distance stays constant</td><td>Ideal wheel or steel beam</td><td>Assuming a rigid body cannot move or deform slightly in reality</td></tr>
+    <tr><td>Pure translation</td><td>Same instantaneous velocity vector for all particles; orientation unchanged</td><td>Block sliding without turning</td><td>Thinking a curved path necessarily means rotation</td></tr>
+    <tr><td>Fixed-axis rotation</td><td>Off-axis particles move in circles perpendicular to a stationary axis; on-axis particles at rest</td><td>Ceiling fan, potter's wheel</td><td>Thinking all particles have equal linear speeds</td></tr>
+    <tr><td>Translation + rotation</td><td>Body position travels <em>and</em> orientation changes</td><td>Rolling cylinder, tumbling book</td><td>Thinking a rolling wheel is pure translation</td></tr>
+    <tr><td>Fixed-point, moving-axis rotation</td><td>One fixed point, while spin axis changes direction</td><td>Top with precessing axis</td><td>Confusing one fixed point with an entire fixed line</td></tr>
+   </tbody>
+  </table></div>
+  <h3>Formulas and logical tests actually needed for Section 6.1</h3>
+  <div class="lesson-formula">Rigidity: AB(t) = AB(0), for any material A, B</div>
+  <div class="lesson-formula">Pure translation: v<sub>A</sub>(t) = v<sub>B</sub>(t)</div>
+  <div class="lesson-formula">No change in orientation: α₁ = α₂ = α₃</div>
+  <div class="lesson-formula">On a fixed axis: r = 0 ⇒ point remains fixed</div>
+  <div class="lesson-warn"><strong>Beyond this section:</strong> <code>v = ωr</code>, <code>ωR = V</code> for no-slip rolling, torque and angular momentum are not derived here. Their diagrams and optional numerical examples above preview later sections only.</div>
+  <h3>Five traps worth checking before the exam</h3>
+  <ol><li>“Same velocity” means same <em>vector at one instant</em>—not necessarily constant over time.</li><li>Even a curving overall path can be pure translation, provided the orientation does not change.</li><li>The no-slip contact point of a rolling wheel is instantaneously at rest, but is not the same fixed material point.</li><li>A fixed-axis particle travels in a circle in a plane <em>perpendicular</em> to the axis; points on the axis do not travel.</li><li>A precessing top has one fixed point, not an entire fixed tilted axis.</li></ol>
+  <div class="lesson-highlight"><strong>Master statement:</strong> An unpivoted rigid body can undergo pure translation or translation combined with rotation; when constrained at a fixed axis, it rotates about that axis. Rotation with one fixed point and a moving axis is the more general situation. The chapter will mostly analyse fixed-axis rotation.</div>
+  <h3>What comes next?</h3>
+  <p>Section 6.2 introduces the <strong>centre of mass</strong> mathematically. Subsequent sections explain its motion and the formulas for angular velocity, torque, angular momentum and rotational dynamics.</p>
+  <div class="lesson-footer lesson-links"><strong>Primary grounding:</strong> <a href="https://github.com/zwarrior01/questions_extraction/blob/chatgpt/explain-notes/explain_notes/chapter_notes_v2/phy11-rotation/source/6.01.md" target="_blank" rel="noopener">NCERT 6.1 source transcription</a> (figures 6.1–6.6); <a href="https://drive.google.com/file/d/1kMAyVQasD5pdDdCKzTkbm4DQ-KyMh4TO/view?usp=drivesdk" target="_blank" rel="noopener">Gemini interactive visuals from Google Drive</a>, embedded as native canvas/SVG with the original controls; <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">official NCERT Exemplar PDF</a>. Original explanation text and additional orientation explorer in this page. All CSS, JS and assets are inline—no network access is required for the lessons or the original labs.</div>
+  </div>
+ </section>
+  <div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous section</button>
+    <button class="btn primary" id="btn-next">Next section →</button>
+  </div>
+</main>
+
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ['sec-overview', 'sec-rigid', 'sec-incline', 'sec-fixed', 'sec-moving', 'sec-compare', 'sec-practice', 'sec-quiz', 'sec-revision'];
+let currentTabIdx = 0;
+
+function showTab(idx) {
+  currentTabIdx = Math.max(0, Math.min(tabOrder.length - 1, idx));
+  const id = tabOrder[currentTabIdx];
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', i === currentTabIdx);
+    if (i === currentTabIdx) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = currentTabIdx === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = currentTabIdx === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+
+document.querySelectorAll('.tab').forEach((btn, i) => btn.addEventListener('click', () => showTab(i)));
+document.getElementById('btn-prev').addEventListener('click', () => showTab(currentTabIdx - 1));
+document.getElementById('btn-next').addEventListener('click', () => showTab(currentTabIdx + 1));
+showTab(0);
+
+// ================= 1. RIGID VS SOFT BODY =================
+const svgRigid = document.getElementById('svg-rigid');
+const initPts = [
+  { x: 180, y: 72 },
+  { x: 118, y: 180 },
+  { x: 242, y: 180 }
+];
+let rbPts = initPts.map(p => ({ ...p }));
+let isRigid = true;
+let dragIdx = -1;
+let dragStart = null;
+
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+function renderRigid() {
+  const [A, B, C] = rbPts;
+  document.getElementById('rb-poly').setAttribute('points', `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`);
+  const setLine = (id, tId, p, q) => {
+    const l = document.getElementById(id);
+    l.setAttribute('x1', p.x); l.setAttribute('y1', p.y);
+    l.setAttribute('x2', q.x); l.setAttribute('y2', q.y);
+    const t = document.getElementById(tId);
+    t.setAttribute('x', (p.x + q.x) / 2);
+    t.setAttribute('y', (p.y + q.y) / 2 - 6);
+    t.textContent = (dist(p, q) / 10.35).toFixed(1) + ' cm';
+  };
+  setLine('rb-l12', 'rb-t12', A, B);
+  setLine('rb-l23', 'rb-t23', B, C);
+  setLine('rb-l31', 'rb-t31', C, A);
+
+  rbPts.forEach((p, i) => {
+    document.getElementById('rb-p' + i).setAttribute('transform', `translate(${p.x},${p.y})`);
+  });
+
+  const dAB = (dist(A, B) / 10.35).toFixed(1);
+  const dBC = (dist(B, C) / 10.35).toFixed(1);
+  const dCA = (dist(C, A) / 10.35).toFixed(1);
+  document.getElementById('m-ab').textContent = dAB + ' cm';
+  document.getElementById('m-bc').textContent = dBC + ' cm';
+  document.getElementById('m-ca').textContent = dCA + ' cm';
+}
+
+function svgCoords(e) {
+  const r = svgRigid.getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left) * (360 / r.width),
+    y: (e.clientY - r.top) * (270 / r.height)
+  };
+}
+
+[0, 1, 2].forEach(i => {
+  const el = document.getElementById('rb-p' + i);
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    dragIdx = i;
+    el.setPointerCapture(e.pointerId);
+    const c = svgCoords(e);
+    dragStart = { x: c.x, y: c.y, pts: rbPts.map(p => ({ ...p })) };
+  });
+});
+
+svgRigid.addEventListener('pointermove', e => {
+  if (dragIdx < 0) return;
+  const c = svgCoords(e);
+  const nx = Math.max(24, Math.min(336, c.x));
+  const ny = Math.max(24, Math.min(246, c.y));
+
+  if (!isRigid) {
+    rbPts[dragIdx].x = nx;
+    rbPts[dragIdx].y = ny;
+  } else {
+    // Rigid motion: translate + rotate about centroid so all pairwise distances remain strictly constant!
+    const oldP = rbPts[dragIdx];
+    const cx = (rbPts[0].x + rbPts[1].x + rbPts[2].x) / 3;
+    const cy = (rbPts[0].y + rbPts[1].y + rbPts[2].y) / 3;
+    const oldAng = Math.atan2(oldP.y - cy, oldP.x - cx);
+    const newAng = Math.atan2(ny - cy, nx - cx);
+    const dAng = newAng - oldAng;
+    const cos = Math.cos(dAng), sin = Math.sin(dAng);
+    // First rotate around centroid
+    const rotPts = rbPts.map(p => {
+      const dx = p.x - cx, dy = p.y - cy;
+      return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos };
+    });
+    // Then translate so dragged particle reaches (nx, ny)
+    const tx = nx - rotPts[dragIdx].x;
+    const ty = ny - rotPts[dragIdx].y;
+    const cand = rotPts.map(p => ({ x: p.x + tx, y: p.y + ty }));
+    // Keep inside bounds softly
+    if (cand.every(p => p.x >= 16 && p.x <= 344 && p.y >= 16 && p.y <= 254)) {
+      rbPts = cand;
+    }
+  }
+  renderRigid();
+});
+
+window.addEventListener('pointerup', () => { dragIdx = -1; });
+
+document.getElementById('mode-rigid').onclick = () => {
+  isRigid = true;
+  rbPts = initPts.map(p => ({ ...p }));
+  document.getElementById('mode-rigid').classList.add('active');
+  document.getElementById('mode-soft').classList.remove('active');
+  document.getElementById('rb-hint').textContent = 'Drag A, B, or C — whole body moves & rotates together';
+  document.getElementById('rb-callout').innerHTML = '<strong>NCERT Definition:</strong> A <strong>rigid body</strong> has a perfectly definite and unchanging shape. The distance between <em>any</em> two particles stays strictly constant (12.0 cm here).';
+  renderRigid();
+};
+document.getElementById('mode-soft').onclick = () => {
+  isRigid = false;
+  document.getElementById('mode-soft').classList.add('active');
+  document.getElementById('mode-rigid').classList.remove('active');
+  document.getElementById('rb-hint').textContent = 'Drag A, B, or C — shape stretches & distances change!';
+  document.getElementById('rb-callout').innerHTML = '<strong>Non-Rigid (Deformable) Body:</strong> Notice how dragging one particle changes AB, BC, and CA. Soft rubber, fluids, or clay deform under force — unlike an ideal rigid body.';
+  renderRigid();
+};
+document.getElementById('btn-rb-reset').onclick = () => {
+  rbPts = initPts.map(p => ({ ...p }));
+  renderRigid();
+};
+renderRigid();
+
+// ================= 2. SLIDING BLOCK VS ROLLING CYLINDER =================
+const cvInc = document.getElementById('cv-incline');
+const ctxInc = cvInc.getContext('2d');
+let incMode = 'block'; // 'block' | 'cyl'
+let incT = 0;
+let incPlaying = false;
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 3) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * 10, y2 - Math.sin(ang) * 10);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 15, y2 - Math.sin(ang - 0.42) * 15);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 15, y2 - Math.sin(ang + 0.42) * 15);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawIncline() {
+  const W = cvInc.width, H = cvInc.height;
+  ctxInc.clearRect(0, 0, W, H);
+  ctxInc.fillStyle = '#080e1c';
+  ctxInc.fillRect(0, 0, W, H);
+
+  // Incline geometry
+  const x0 = 70, y0 = 120, x1 = 650, y1 = 420;
+  const dx = x1 - x0, dy = y1 - y0;
+  const L = Math.hypot(dx, dy);
+  const ux = dx / L, uy = dy / L;
+  const nx = uy, ny = -ux; // outward normal from ramp
+  const slopeAng = Math.atan2(dy, dx);
+
+  // Ramp triangle
+  ctxInc.fillStyle = '#16223b';
+  ctxInc.beginPath();
+  ctxInc.moveTo(x0, y0);
+  ctxInc.lineTo(x1, y1);
+  ctxInc.lineTo(x0, y1);
+  ctxInc.closePath();
+  ctxInc.fill();
+
+  ctxInc.strokeStyle = '#475569';
+  ctxInc.lineWidth = 4;
+  ctxInc.beginPath();
+  ctxInc.moveTo(x0, y0);
+  ctxInc.lineTo(x1, y1);
+  ctxInc.stroke();
+
+  // Position along ramp
+  const s = 60 + incT * (L - 150);
+  const bx = x0 + ux * s;
+  const by = y0 + uy * s;
+  const vMag = 4.0; // arbitrary reference speed
+
+  if (incMode === 'block') {
+    const bw = 110, bh = 68;
+    const cx = bx + nx * (bh / 2);
+    const cy = by + ny * (bh / 2);
+
+    // Parallel trajectory lines for P1, P2, P3
+    const pLocals = [
+      { lx: -28, ly: -bh/2 + 12, name: 'P₁', col: '#34d399' },
+      { lx: 0,   ly: 0,          name: 'P₂', col: '#fbbf24' },
+      { lx: 28,  ly: bh/2 - 12,  name: 'P₃', col: '#fb7185' }
+    ];
+    pLocals.forEach(p => {
+      const startX = x0 + ux * 60 + nx * (bh/2 - p.ly) + ux * p.lx;
+      const startY = y0 + uy * 60 + ny * (bh/2 - p.ly) + uy * p.lx;
+      const curX = cx + ux * p.lx - nx * p.ly;
+      const curY = cy + uy * p.lx - ny * p.ly;
+      ctxInc.strokeStyle = p.col;
+      ctxInc.globalAlpha = 0.3;
+      ctxInc.setLineDash([6, 6]);
+      ctxInc.lineWidth = 2;
+      ctxInc.beginPath();
+      ctxInc.moveTo(startX, startY);
+      ctxInc.lineTo(curX, curY);
+      ctxInc.stroke();
+      ctxInc.setLineDash([]);
+      ctxInc.globalAlpha = 1;
+    });
+
+    // Draw block
+    ctxInc.save();
+    ctxInc.translate(cx, cy);
+    ctxInc.rotate(slopeAng);
+    ctxInc.fillStyle = 'rgba(56, 189, 248, 0.22)';
+    ctxInc.strokeStyle = '#38bdf8';
+    ctxInc.lineWidth = 3.5;
+    ctxInc.beginPath();
+    ctxInc.roundRect(-bw/2, -bh/2, bw, bh, 8);
+    ctxInc.fill();
+    ctxInc.stroke();
+    ctxInc.restore();
+
+    // Draw particles & identical velocity arrows
+    pLocals.forEach(p => {
+      const px = cx + ux * p.lx - nx * p.ly;
+      const py = cy + uy * p.lx - ny * p.ly;
+      drawArrow(ctxInc, px, py, px + ux * 82, py + uy * 82, p.col, 4);
+      ctxInc.fillStyle = p.col;
+      ctxInc.beginPath(); ctxInc.arc(px, py, 8, 0, Math.PI * 2); ctxInc.fill();
+      ctxInc.strokeStyle = '#080e1c'; ctxInc.lineWidth = 2; ctxInc.stroke();
+      ctxInc.fillStyle = '#fff';
+      ctxInc.font = 'bold 18px sans-serif';
+      ctxInc.fillText(p.name, px - 10, py - 14);
+    });
+
+    // Label
+    ctxInc.fillStyle = '#34d399';
+    ctxInc.font = 'bold 20px sans-serif';
+    ctxInc.fillText('All velocity vectors are EQUAL & PARALLEL', 36, 46);
+    document.getElementById('ro-p1').textContent = 'v = 4.0';
+    document.getElementById('ro-p2').textContent = 'v = 4.0';
+    document.getElementById('ro-p3').textContent = 'v = 4.0';
+  } else {
+    // Rolling cylinder
+    const R = 56;
+    const cx = bx + nx * R;
+    const cy = by + ny * R;
+    const theta = (s - 60) / R;
+
+    // Cycloid trace of a rim point
+    ctxInc.strokeStyle = 'rgba(167,139,250,0.45)';
+    ctxInc.lineWidth = 2.5;
+    ctxInc.beginPath();
+    for (let st = 60; st <= s; st += 4) {
+      const th = (st - 60) / R;
+      const ccx = x0 + ux * st + nx * R;
+      const ccy = y0 + uy * st + ny * R;
+      // Rim point starting at bottom (-nx, -ny)
+      const rx = ccx - nx * R * Math.cos(th) - ux * R * Math.sin(th);
+      const ry = ccy - ny * R * Math.cos(th) - uy * R * Math.sin(th);
+      if (st === 60) ctxInc.moveTo(rx, ry); else ctxInc.lineTo(rx, ry);
+    }
+    ctxInc.stroke();
+
+    // Draw cylinder
+    ctxInc.save();
+    ctxInc.translate(cx, cy);
+    ctxInc.rotate(slopeAng + theta);
+    ctxInc.fillStyle = 'rgba(56, 189, 248, 0.2)';
+    ctxInc.strokeStyle = '#38bdf8';
+    ctxInc.lineWidth = 4;
+    ctxInc.beginPath(); ctxInc.arc(0, 0, R, 0, Math.PI * 2); ctxInc.fill(); ctxInc.stroke();
+    // Spokes so rotation is unmistakable
+    ctxInc.strokeStyle = 'rgba(148,163,184,0.45)';
+    ctxInc.lineWidth = 2.5;
+    for (let k = 0; k < 4; k++) {
+      const a = k * Math.PI / 2;
+      ctxInc.beginPath(); ctxInc.moveTo(0, 0); ctxInc.lineTo(Math.cos(a)*R, Math.sin(a)*R); ctxInc.stroke();
+    }
+    ctxInc.restore();
+
+    // Instantaneous Top P1, Centre P2, Contact P3
+    const topX = cx + nx * R, topY = cy + ny * R;
+    const botX = cx - nx * R, botY = cy - ny * R;
+
+    drawArrow(ctxInc, topX, topY, topX + ux * 136, topY + uy * 136, '#34d399', 4.5);
+    drawArrow(ctxInc, cx, cy, cx + ux * 68, cy + uy * 68, '#fbbf24', 4.5);
+
+    // Dots
+    [[topX, topY, '#34d399', 'P₁ (2v)'], [cx, cy, '#fbbf24', 'P₂ (v)'], [botX, botY, '#fb7185', 'P₃ (v = 0)']].forEach(([px, py, col, lbl]) => {
+      ctxInc.fillStyle = col;
+      ctxInc.beginPath(); ctxInc.arc(px, py, 8.5, 0, Math.PI * 2); ctxInc.fill();
+      ctxInc.strokeStyle = '#080e1c'; ctxInc.lineWidth = 2; ctxInc.stroke();
+      ctxInc.fillStyle = col;
+      ctxInc.font = 'bold 18px sans-serif';
+      ctxInc.fillText(lbl, px + 12, py - 12);
+    });
+
+    ctxInc.fillStyle = '#fbbf24';
+    ctxInc.font = 'bold 20px sans-serif';
+    ctxInc.fillText('Velocities DIFFER! Rolling = Translation + Rotation', 36, 46);
+    document.getElementById('ro-p1').textContent = '2v = 8.0';
+    document.getElementById('ro-p2').textContent = 'v = 4.0';
+    document.getElementById('ro-p3').textContent = 'v = 0.0';
+  }
+}
+
+document.getElementById('inc-mode-block').onclick = () => {
+  incMode = 'block';
+  document.getElementById('inc-mode-block').classList.add('active');
+  document.getElementById('inc-mode-cyl').classList.remove('active');
+  document.getElementById('inc-callout').innerHTML = '<strong>Pure Translational Motion:</strong> At any instant, <strong>every particle</strong> of the sliding block has the exact same velocity (v₁ = v₂ = v₃).';
+  drawIncline();
+};
+document.getElementById('inc-mode-cyl').onclick = () => {
+  incMode = 'cyl';
+  document.getElementById('inc-mode-cyl').classList.add('active');
+  document.getElementById('inc-mode-block').classList.remove('active');
+  document.getElementById('inc-callout').innerHTML = '<strong>Rolling (Translation + Rotation):</strong> Particles at different heights have <strong>different velocities</strong>! The top moves at 2v while the contact point P₃ is momentarily at rest (v = 0).';
+  drawIncline();
+};
+document.getElementById('btn-inc-play').onclick = e => {
+  incPlaying = !incPlaying;
+  if (incPlaying && incT >= 0.99) incT = 0;
+  e.target.textContent = incPlaying ? 'Pause' : 'Play';
+};
+document.getElementById('btn-inc-reset').onclick = () => {
+  incPlaying = false; incT = 0;
+  document.getElementById('btn-inc-play').textContent = 'Play';
+  document.getElementById('sl-inc-t').value = 0;
+  document.getElementById('val-inc-t').textContent = '0%';
+  drawIncline();
+};
+document.getElementById('sl-inc-t').oninput = e => {
+  incPlaying = false;
+  document.getElementById('btn-inc-play').textContent = 'Play';
+  incT = parseFloat(e.target.value);
+  document.getElementById('val-inc-t').textContent = Math.round(incT * 100) + '%';
+  drawIncline();
+};
+
+// ================= 3. FIXED AXIS 3D PROJECTION =================
+const cvFix = document.getElementById('cv-fixed');
+const ctxFix = cvFix.getContext('2d');
+let fixAngle = 0, fixW = 1.8, fixPaused = false;
+let camPitch = 0.42, camYaw = 0.35;
+let fixDrag = null;
+
+function proj3D(x, y, z, cx, cy, scale = 125) {
+  // Rotate around Y (yaw) then X (pitch); note z is UP axis in physics!
+  // Map physics (x, y, z) -> screen (X = x, Y = -z, Z = y)
+  const X0 = x, Y0 = -z, Z0 = y;
+  const cyaw = Math.cos(camYaw), syaw = Math.sin(camYaw);
+  const x1 = X0 * cyaw + Z0 * syaw;
+  const z1 = -X0 * syaw + Z0 * cyaw;
+  const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+  const y2 = Y0 * cp - z1 * sp;
+  const z2 = Y0 * sp + z1 * cp;
+  const persp = 5.5 / (5.5 + z2 * 0.45);
+  return { x: cx + x1 * scale * persp, y: cy + y2 * scale * persp, z: z2 };
+}
+
+function drawFixedAxis() {
+  const W = cvFix.width, H = cvFix.height;
+  ctxFix.clearRect(0, 0, W, H);
+  ctxFix.fillStyle = '#080e1c';
+  ctxFix.fillRect(0, 0, W, H);
+
+  const cx = W / 2, cy = H / 2 + 12;
+
+  // Draw Z-axis (fixed axis of rotation)
+  const zBot = proj3D(0, 0, -1.75, cx, cy);
+  const zTop = proj3D(0, 0, 1.85, cx, cy);
+  ctxFix.strokeStyle = '#fbbf24';
+  ctxFix.lineWidth = 3.5;
+  ctxFix.beginPath(); ctxFix.moveTo(zBot.x, zBot.y); ctxFix.lineTo(zTop.x, zTop.y); ctxFix.stroke();
+  ctxFix.fillStyle = '#fbbf24';
+  ctxFix.font = 'bold 20px sans-serif';
+  ctxFix.fillText('Fixed Axis (z)', zTop.x + 12, zTop.y + 8);
+
+  // Rigid body particles: P1 (r=1.55, z=0.65), P2 (r=0.9, z=-0.55), P3 (r=0, z=0.05)
+  const particles = [
+    { r: 1.55, z: 0.65, ph: 0,    col: '#38bdf8', name: 'P₁', cName: 'C₁' },
+    { r: 0.90, z: -0.55, ph: 2.1, col: '#34d399', name: 'P₂', cName: 'C₂' },
+    { r: 0.0,  z: 0.05, ph: 0,    col: '#fbbf24', name: 'P₃ (on axis)', cName: '' }
+  ];
+
+  // Draw circular orbits in planes perpendicular to z-axis
+  particles.forEach(p => {
+    if (p.r <= 0.01) return;
+    ctxFix.strokeStyle = p.col;
+    ctxFix.globalAlpha = 0.42;
+    ctxFix.lineWidth = 2.5;
+    ctxFix.setLineDash([7, 5]);
+    ctxFix.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const a = (i / 60) * Math.PI * 2;
+      const pt = proj3D(p.r * Math.cos(a), p.r * Math.sin(a), p.z, cx, cy);
+      if (i === 0) ctxFix.moveTo(pt.x, pt.y); else ctxFix.lineTo(pt.x, pt.y);
+    }
+    ctxFix.closePath();
+    ctxFix.stroke();
+    ctxFix.setLineDash([]);
+    ctxFix.globalAlpha = 1;
+  });
+
+  // Draw translucent rigid body outline connecting the 3 particles + a 4th anchor
+  const bodyPts3D = [
+    { x: 1.55 * Math.cos(fixAngle), y: 1.55 * Math.sin(fixAngle), z: 0.65 },
+    { x: 0.90 * Math.cos(fixAngle + 2.1), y: 0.90 * Math.sin(fixAngle + 2.1), z: -0.55 },
+    { x: 0.75 * Math.cos(fixAngle - 1.5), y: 0.75 * Math.sin(fixAngle - 1.5), z: -0.95 },
+    { x: 0, y: 0, z: 1.15 }
+  ].map(q => proj3D(q.x, q.y, q.z, cx, cy));
+
+  ctxFix.fillStyle = 'rgba(56, 189, 248, 0.12)';
+  ctxFix.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+  ctxFix.lineWidth = 2;
+  ctxFix.beginPath();
+  bodyPts3D.forEach((p, i) => i === 0 ? ctxFix.moveTo(p.x, p.y) : ctxFix.lineTo(p.x, p.y));
+  ctxFix.closePath();
+  ctxFix.fill();
+  ctxFix.stroke();
+
+  // Draw radial lines, centres, particles, and tangential velocity vectors
+  particles.forEach(p => {
+    const a = fixAngle + p.ph;
+    const px = p.r * Math.cos(a), py = p.r * Math.sin(a);
+    const pt = proj3D(px, py, p.z, cx, cy);
+    const ct = proj3D(0, 0, p.z, cx, cy);
+
+    if (p.r > 0.01) {
+      // Radius line
+      ctxFix.strokeStyle = p.col;
+      ctxFix.lineWidth = 2.5;
+      ctxFix.beginPath(); ctxFix.moveTo(ct.x, ct.y); ctxFix.lineTo(pt.x, pt.y); ctxFix.stroke();
+      // Center dot on axis
+      ctxFix.fillStyle = '#fff';
+      ctxFix.beginPath(); ctxFix.arc(ct.x, ct.y, 5, 0, Math.PI * 2); ctxFix.fill();
+      ctxFix.fillStyle = '#cbd5e1';
+      ctxFix.font = 'bold 16px sans-serif';
+      ctxFix.fillText(p.cName, ct.x - 28, ct.y + 5);
+
+      // Tangential velocity vector
+      if (fixW > 0.05) {
+        const vScale = 0.28 * fixW;
+        const vx = -p.r * Math.sin(a) * vScale;
+        const vy = p.r * Math.cos(a) * vScale;
+        const vTip = proj3D(px + vx, py + vy, p.z, cx, cy);
+        drawArrow(ctxFix, pt.x, pt.y, vTip.x, vTip.y, '#fb7185', 3.5);
+      }
+    }
+
+    ctxFix.fillStyle = p.col;
+    ctxFix.beginPath(); ctxFix.arc(pt.x, pt.y, 10, 0, Math.PI * 2); ctxFix.fill();
+    ctxFix.strokeStyle = '#fff'; ctxFix.lineWidth = 2; ctxFix.stroke();
+    ctxFix.fillStyle = p.col;
+    ctxFix.font = 'bold 18px sans-serif';
+    ctxFix.fillText(p.name, pt.x + 14, pt.y - 8);
+  });
+
+  document.getElementById('ro-f1').textContent = 'v = ' + (1.55 * fixW).toFixed(1);
+  document.getElementById('ro-f2').textContent = 'v = ' + (0.90 * fixW).toFixed(1);
+  document.getElementById('ro-f3').textContent = 'v = 0.0';
+}
+
+cvFix.addEventListener('pointerdown', e => {
+  fixDrag = { x: e.clientX, y: e.clientY, yaw: camYaw, pitch: camPitch };
+  cvFix.setPointerCapture(e.pointerId);
+});
+cvFix.addEventListener('pointermove', e => {
+  if (!fixDrag) return;
+  camYaw = fixDrag.yaw + (e.clientX - fixDrag.x) * 0.01;
+  camPitch = Math.max(-1.1, Math.min(1.1, fixDrag.pitch + (e.clientY - fixDrag.y) * 0.01));
+});
+window.addEventListener('pointerup', () => fixDrag = null);
+
+document.getElementById('sl-fix-w').oninput = e => {
+  fixW = parseFloat(e.target.value);
+  document.getElementById('val-fix-w').textContent = fixW.toFixed(1) + ' rad/s';
+};
+document.getElementById('btn-fix-toggle').onclick = e => {
+  fixPaused = !fixPaused;
+  e.target.textContent = fixPaused ? 'Resume' : 'Pause';
+};
+document.getElementById('btn-fix-view').onclick = () => { camPitch = 0.42; camYaw = 0.35; };
+
+// ================= 4. MOVING AXIS: TOP & TABLE FAN =================
+const cvMov = document.getElementById('cv-moving');
+const ctxMov = cvMov.getContext('2d');
+let movMode = 'top'; // 'top' | 'fan'
+let movSpeed = 1.0, movTiltDeg = 24;
+let movPhase = 0, spinPhase = 0;
+
+function drawMovingAxis() {
+  const W = cvMov.width, H = cvMov.height;
+  ctxMov.clearRect(0, 0, W, H);
+  ctxMov.fillStyle = '#080e1c';
+  ctxMov.fillRect(0, 0, W, H);
+
+  if (movMode === 'top') {
+    const ox = W / 2, oy = 425; // fixed contact point O
+    const tilt = movTiltDeg * Math.PI / 180;
+    const axisLen = 230;
+
+    // Ground ellipse
+    ctxMov.fillStyle = '#141e33';
+    ctxMov.beginPath(); ctxMov.ellipse(ox, oy + 6, 175, 36, 0, 0, Math.PI * 2); ctxMov.fill();
+
+    // Vertical z-axis
+    ctxMov.strokeStyle = '#475569';
+    ctxMov.setLineDash([8, 6]);
+    ctxMov.lineWidth = 2.5;
+    ctxMov.beginPath(); ctxMov.moveTo(ox, oy); ctxMov.lineTo(ox, 70); ctxMov.stroke();
+    ctxMov.setLineDash([]);
+    ctxMov.fillStyle = '#94a3b8';
+    ctxMov.font = 'bold 17px sans-serif';
+    ctxMov.fillText('Vertical (z)', ox + 12, 92);
+
+    // Precession cone circle at top
+    const coneR = axisLen * Math.sin(tilt);
+    const coneY = oy - axisLen * Math.cos(tilt);
+    ctxMov.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+    ctxMov.lineWidth = 2.5;
+    ctxMov.setLineDash([6, 5]);
+    ctxMov.beginPath();
+    ctxMov.ellipse(ox, coneY, coneR, coneR * 0.34, 0, 0, Math.PI * 2);
+    ctxMov.stroke();
+    ctxMov.setLineDash([]);
+
+    // Current axis tip
+    const tipX = ox + coneR * Math.cos(movPhase);
+    const tipY = coneY + coneR * 0.34 * Math.sin(movPhase);
+
+    // Axis vector
+    const axDx = tipX - ox, axDy = tipY - oy;
+    const axAng = Math.atan2(axDy, axDx);
+
+    // Draw spinning top body along axis
+    const bodyMidX = ox + axDx * 0.62;
+    const bodyMidY = oy + axDy * 0.62;
+    const bodyTopX = ox + axDx * 0.78;
+    const bodyTopY = oy + axDy * 0.78;
+
+    // Top cone silhouette
+    const perpX = -Math.sin(axAng), perpY = Math.cos(axAng);
+    const discR = 78;
+    ctxMov.fillStyle = 'rgba(56, 189, 248, 0.25)';
+    ctxMov.strokeStyle = '#38bdf8';
+    ctxMov.lineWidth = 3;
+    ctxMov.beginPath();
+    ctxMov.moveTo(ox, oy);
+    ctxMov.lineTo(bodyMidX + perpX * discR, bodyMidY + perpY * discR);
+    ctxMov.lineTo(bodyTopX, bodyTopY);
+    ctxMov.lineTo(bodyMidX - perpX * discR, bodyMidY - perpY * discR);
+    ctxMov.closePath();
+    ctxMov.fill();
+    ctxMov.stroke();
+
+    // Spinning stripe on top rim
+    const sx = bodyMidX + perpX * discR * Math.cos(spinPhase);
+    const sy = bodyMidY + perpY * discR * Math.cos(spinPhase) + Math.sin(spinPhase) * 14;
+    ctxMov.fillStyle = '#34d399';
+    ctxMov.beginPath(); ctxMov.arc(sx, sy, 9, 0, Math.PI * 2); ctxMov.fill();
+
+    // Symmetry axis line
+    ctxMov.strokeStyle = '#fbbf24';
+    ctxMov.lineWidth = 3.5;
+    ctxMov.beginPath(); ctxMov.moveTo(ox, oy); ctxMov.lineTo(tipX, tipY); ctxMov.stroke();
+    ctxMov.fillStyle = '#fbbf24';
+    ctxMov.beginPath(); ctxMov.arc(tipX, tipY, 7, 0, Math.PI * 2); ctxMov.fill();
+
+    // Fixed contact point O
+    ctxMov.fillStyle = '#fb7185';
+    ctxMov.beginPath(); ctxMov.arc(ox, oy, 9, 0, Math.PI * 2); ctxMov.fill();
+    ctxMov.strokeStyle = '#fff'; ctxMov.lineWidth = 2; ctxMov.stroke();
+    ctxMov.fillStyle = '#fb7185';
+    ctxMov.font = 'bold 18px sans-serif';
+    ctxMov.fillText('Fixed Point O', ox + 16, oy + 6);
+  } else {
+    // Oscillating table fan (top-down / front-angled view)
+    const cx = W / 2, cy = 270;
+    const maxSweep = (movTiltDeg * 1.4) * Math.PI / 180;
+    const sweep = Math.sin(movPhase * 1.3) * maxSweep;
+
+    // Base & vertical pivot
+    ctxMov.fillStyle = '#1e293b';
+    ctxMov.strokeStyle = '#475569';
+    ctxMov.lineWidth = 3;
+    ctxMov.beginPath(); ctxMov.arc(cx, cy + 120, 72, 0, Math.PI * 2); ctxMov.fill(); ctxMov.stroke();
+
+    // Sweep arc indicator
+    ctxMov.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+    ctxMov.setLineDash([6, 5]);
+    ctxMov.lineWidth = 2.5;
+    ctxMov.beginPath();
+    ctxMov.arc(cx, cy + 120, 210, -Math.PI/2 - maxSweep, -Math.PI/2 + maxSweep);
+    ctxMov.stroke();
+    ctxMov.setLineDash([]);
+
+    // Fan shaft pointing at angle -PI/2 + sweep
+    const shaftAng = -Math.PI / 2 + sweep;
+    const headX = cx + Math.cos(shaftAng) * 160;
+    const headY = (cy + 120) + Math.sin(shaftAng) * 160;
+
+    // Shaft axis
+    ctxMov.strokeStyle = '#fbbf24';
+    ctxMov.lineWidth = 4;
+    ctxMov.beginPath(); ctxMov.moveTo(cx, cy + 120); ctxMov.lineTo(headX + Math.cos(shaftAng)*55, headY + Math.sin(shaftAng)*55); ctxMov.stroke();
+
+    // Motor housing
+    ctxMov.save();
+    ctxMov.translate(headX, headY);
+    ctxMov.rotate(shaftAng + Math.PI / 2);
+    ctxMov.fillStyle = '#334155';
+    ctxMov.strokeStyle = '#94a3b8';
+    ctxMov.lineWidth = 3;
+    ctxMov.beginPath(); ctxMov.roundRect(-24, -10, 48, 56, 12); ctxMov.fill(); ctxMov.stroke();
+
+    // Spinning blades (foreshortened perspective)
+    const bladeSpan = 105;
+    for (let b = 0; b < 3; b++) {
+      const ba = spinPhase * 1.6 + b * (Math.PI * 2 / 3);
+      const bx = Math.cos(ba) * bladeSpan;
+      ctxMov.strokeStyle = b === 0 ? '#34d399' : '#38bdf8';
+      ctxMov.lineWidth = 14;
+      ctxMov.lineCap = 'round';
+      ctxMov.beginPath(); ctxMov.moveTo(0, -16); ctxMov.lineTo(bx, -16); ctxMov.stroke();
+    }
+    // Hub
+    ctxMov.fillStyle = '#fff';
+    ctxMov.beginPath(); ctxMov.arc(0, -16, 10, 0, Math.PI * 2); ctxMov.fill();
+    ctxMov.restore();
+
+    // Vertical pivot dot
+    ctxMov.fillStyle = '#fb7185';
+    ctxMov.beginPath(); ctxMov.arc(cx, cy + 120, 9, 0, Math.PI * 2); ctxMov.fill();
+    ctxMov.fillStyle = '#fb7185';
+    ctxMov.font = 'bold 17px sans-serif';
+    ctxMov.fillText('Vertical Oscillation Pivot', cx - 95, cy + 162);
+
+    ctxMov.fillStyle = '#fbbf24';
+    ctxMov.font = 'bold 18px sans-serif';
+    ctxMov.fillText('Spin Axis Swings Side-to-Side', 34, 44);
+  }
+}
+
+document.getElementById('mov-mode-top').onclick = () => {
+  movMode = 'top';
+  document.getElementById('mov-mode-top').classList.add('active');
+  document.getElementById('mov-mode-fan').classList.remove('active');
+  document.getElementById('lbl-mov-1').textContent = 'Precession Speed';
+  document.getElementById('lbl-mov-2').textContent = 'Tilt Angle';
+  document.getElementById('mov-hint').textContent = 'Notice the axis tracing a cone around the vertical!';
+  document.getElementById('mov-callout').innerHTML = '<strong>Spinning Top (NCERT Fig. 6.5a):</strong> The contact point <strong>O</strong> on the ground stays fixed, while the symmetry axis sweeps out a cone around the vertical — called <strong>precession</strong>.';
+};
+document.getElementById('mov-mode-fan').onclick = () => {
+  movMode = 'fan';
+  document.getElementById('mov-mode-fan').classList.add('active');
+  document.getElementById('mov-mode-top').classList.remove('active');
+  document.getElementById('lbl-mov-1').textContent = 'Oscillation Speed';
+  document.getElementById('lbl-mov-2').textContent = 'Sweep Angle';
+  document.getElementById('mov-hint').textContent = 'Top-down view: blades spin while shaft swings!';
+  document.getElementById('mov-callout').innerHTML = '<strong>Oscillating Table Fan (NCERT Fig. 6.5b):</strong> The blades spin about the horizontal shaft, while the shaft itself oscillates back and forth about a vertical pivot — the axis is <em>not</em> fixed.';
+};
+document.getElementById('sl-mov-1').oninput = e => {
+  movSpeed = parseFloat(e.target.value);
+  document.getElementById('val-mov-1').textContent = movSpeed.toFixed(1) + '×';
+};
+document.getElementById('sl-mov-2').oninput = e => {
+  movTiltDeg = parseFloat(e.target.value);
+  document.getElementById('val-mov-2').textContent = movTiltDeg + '°';
+};
+
+// ================= 5. QUICK MOTION CLASSIFIER QUIZ =================
+const quizData = [
+  {
+    emoji: '🧱',
+    title: 'A wooden block sliding straight down a smooth inclined plane',
+    desc: 'Every particle of the block moves along parallel straight lines with identical velocity at any instant.',
+    ans: 0,
+    exp: 'Correct! In pure translation, every particle has the exact same velocity at any instant (NCERT Fig. 6.1).'
+  },
+  {
+    emoji: '🌀',
+    title: 'Blades of a ceiling fan running at steady speed',
+    desc: 'Every point on the blades traces a horizontal circle centred on the vertical suspension rod.',
+    ans: 1,
+    exp: 'Correct! The suspension rod forms a fixed axis of rotation — pure rotation about a fixed axis.'
+  },
+  {
+    emoji: '🛞',
+    title: 'A solid cylinder rolling down an inclined plane',
+    desc: 'The cylinder moves down the slope while spinning; its top moves faster than its centre.',
+    ans: 2,
+    exp: 'Correct! Rolling is a combination of translational motion and rotational motion (NCERT Fig. 6.2).'
+  },
+  {
+    emoji: '🪀',
+    title: 'A spinning top wobbling on a floor with its tip fixed at point O',
+    desc: 'The tip stays at O while the symmetry axis sweeps out a cone around the vertical.',
+    ans: 3,
+    exp: 'Correct! Only one point O is fixed; the axis itself moves in a cone (precession, NCERT Fig. 6.5a).'
+  },
+  {
+    emoji: '🏺',
+    title: 'A potter’s wheel spinning about its central vertical spindle',
+    desc: 'Points on the spindle stay stationary while clay near the rim moves in circles.',
+    ans: 1,
+    exp: 'Correct! The spindle is a fixed axis of rotation, so this is pure rotation about a fixed axis.'
+  },
+  {
+    emoji: '🏏',
+    title: 'A cricket bat tossed high into the air while spinning',
+    desc: 'The bat is free in space (no fixed axis or pivot) — it travels along a curve while tumbling.',
+    ans: 2,
+    exp: 'Correct! An unpivoted rigid body moving freely executes a combination of translation and rotation.'
+  }
+];
+const quizChoices = [
+  'Pure Translational Motion',
+  'Pure Rotation (Fixed Axis)',
+  'Combination: Translation + Rotation',
+  'Rotation with One Fixed Point (Moving Axis)'
+];
+let qIdx = 0, qScore = 0, qAnswered = false;
+
+function loadQuestion() {
+  const q = quizData[qIdx];
+  qAnswered = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quizData.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  quizChoices.forEach((choice, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = choice;
+    btn.onclick = () => {
+      if (qAnswered) return;
+      qAnswered = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        btn.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — it's "${quizChoices[q.ans]}". ` + q.exp.replace('Correct! ', '');
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quizData.length}`;
+      if (qIdx < quizData.length - 1) {
+        document.getElementById('btn-q-next').style.display = '';
+      } else {
+        document.getElementById('btn-q-restart').style.display = '';
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQuestion(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQuestion(); };
+loadQuestion();
+
+// ================= MASTER ANIMATION LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+
+  // Incline
+  if (incPlaying) {
+    incT += dt * 0.34;
+    if (incT >= 1) { incT = 1; incPlaying = false; document.getElementById('btn-inc-play').textContent = 'Replay'; }
+    document.getElementById('sl-inc-t').value = incT;
+    document.getElementById('val-inc-t').textContent = Math.round(incT * 100) + '%';
+    drawIncline();
+  }
+
+  // Fixed axis
+  if (!fixPaused) {
+    fixAngle += fixW * dt;
+  }
+  if (tabOrder[currentTabIdx] === 'sec-fixed') drawFixedAxis();
+
+  // Moving axis
+  movPhase += dt * 1.4 * movSpeed;
+  spinPhase += dt * 9.5;
+  if (tabOrder[currentTabIdx] === 'sec-moving') drawMovingAxis();
+
+  requestAnimationFrame(loop);
+}
+drawIncline();
+drawFixedAxis();
+drawMovingAxis();
+requestAnimationFrame(loop);
+
+/* NCERT Fig. 6.6 orientation comparison: self-contained, independent from Gemini labs. */
+(function(){
+  const canvas=document.getElementById('cv-compare');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const slider=document.getElementById('cmp-t');
+  const tText=document.getElementById('cmp-t-value');
+  const aText=document.getElementById('cmp-alpha');
+  const typeText=document.getElementById('cmp-type');
+  const transBtn=document.getElementById('cmp-trans');
+  const rotBtn=document.getElementById('cmp-rot');
+  let turns=false;
+  const PI=Math.PI;
+  function point(t,mode){
+    const x=94+532*t, y=227-49*Math.sin(PI*t);
+    const a=mode?(-34+125*t)*PI/180:30*PI/180;
+    return {x,y,a};
+  }
+  function polygon(x,y,a,color,alpha){
+    ctx.save();ctx.translate(x,y);ctx.rotate(-a);ctx.globalAlpha=alpha;
+    ctx.fillStyle=color;ctx.strokeStyle='#b9e7f7';ctx.lineWidth=2.3;
+    ctx.beginPath();ctx.roundRect(-38,-23,76,46,7);ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+  function draw(){
+    const t=Number(slider.value)/100;
+    const W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#080e1c';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#1f304a';ctx.lineWidth=1;
+    for(let x=40;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,38);ctx.lineTo(x,H-27);ctx.stroke();}
+    for(let y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(W-25,y);ctx.stroke();}
+    ctx.font='700 18px sans-serif';ctx.fillStyle='#e2e8f0';ctx.fillText('Same translational path of O',26,28);
+    ctx.save();ctx.setLineDash([7,7]);ctx.strokeStyle='#7d93af';ctx.lineWidth=2.8;
+    ctx.beginPath();
+    for(let i=0;i<=100;i++){const p=point(i/100,false);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
+    ctx.stroke();ctx.restore();
+    [0.16,0.5,0.84].forEach((sample,i)=>{
+      const q=point(sample,turns);
+      polygon(q.x,q.y,q.a,'#294563',0.34);
+      ctx.strokeStyle='#7c97b3';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x+57*Math.cos(q.a),q.y-57*Math.sin(q.a));ctx.stroke();
+      ctx.fillStyle='#9fb4ca';ctx.beginPath();ctx.arc(q.x,q.y,4,0,2*PI);ctx.fill();
+      ctx.font='13px sans-serif';ctx.fillText('O'+(i+1),q.x-13,q.y+33);
+    });
+    const q=point(t,turns);
+    polygon(q.x,q.y,q.a,'#1670aa',1);
+    ctx.strokeStyle='#38bdf8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(q.x,q.y);
+    const px=q.x+57*Math.cos(q.a),py=q.y-57*Math.sin(q.a);
+    ctx.lineTo(px,py);ctx.stroke();
+    ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(q.x,q.y,7,0,PI*2);ctx.fill();
+    ctx.fillStyle='#34d399';ctx.beginPath();ctx.arc(px,py,7,0,PI*2);ctx.fill();
+    ctx.font='700 17px sans-serif';ctx.fillStyle='#fef3c7';
+    ctx.fillText('O',q.x-21,q.y+6);
+    ctx.fillStyle='#bbf7d0';ctx.fillText('P',px+11,py-7);
+    ctx.fillStyle='#d7edff';ctx.font='700 15px sans-serif';
+    ctx.fillText('OP orientation α',28,H-16);
+    const deg=q.a*180/PI;
+    tText.textContent=Math.round(100*t)+'%';aText.textContent=deg.toFixed(0)+'°';
+    typeText.textContent=turns?'Translation + rotation':'Pure translation';
+  }
+  function setMode(value){
+    turns=value;
+    transBtn.classList.toggle('active',!turns);rotBtn.classList.toggle('active',turns);
+    transBtn.setAttribute('aria-pressed',String(!turns));
+    rotBtn.setAttribute('aria-pressed',String(turns));
+    draw();
+  }
+  transBtn.addEventListener('click',()=>setMode(false));
+  rotBtn.addEventListener('click',()=>setMode(true));
+  slider.addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
