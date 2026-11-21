@@ -1,0 +1,53 @@
+{
+  "decision": "improve",
+  "followup_prompts": [
+    "Continue section 6.2 in this same chat. I cannot read the end of some equations on my phone: (6.2) collides with its number in phone screenshot 03 and (6.5a) collides in screenshot 08. Please split the expanded and sigma forms of (6.2) across aligned lines and stack X, Y and Z in (6.5a), with clear reserved space for the equation numbers. Inspect ALL long KaTeX displays at 360 and 390 px, including the component-vector expansion, finite-element coordinate sums and (6.6). Preserve every term and source equation number; split expressions rather than reducing them to tiny type. Use KaTeX bold or arrow vectors, never combining arrows. Keep the rest of the teaching and all working labs.",
+    "I also want to know how to check the qualitative answers myself. Add an explicit, meaningful Check to Exemplar 7.1 and 7.2 and a Common mistake to 7.2. For 7.1 use rotational symmetry of the uniform bangle; for 7.2 use the common symmetry axis and the positive-mass weighted mean between the shell centre and the lower sand CM, without inventing masses or an exact coordinate from the sketch. Audit every worked example and exercise against Given, To find, real SVG Picture where useful, Idea, numbered Steps, boxed Answer, Check and Common mistake. In particular complete Exercise 6.1 and add missing independent Checks to source Example 6.2, Exemplar 7.6, Exercise 6.15 and half-disc 7.23(a). Use short conceptual or limiting-case checks where appropriate, not invented arithmetic. Preserve correct answers, option explanations and the distinction between point masses and filled laminas. Any added picture must be real SVG, never ASCII/text art.",
+    "Apply only these repairs to the existing section 6.2 page, keeping its narrated lesson, complete source coverage, all worked solutions, tables, flowchart and working Line/Triangle, refinement and strip-reveal labs. Before committing, check every long equation and its tag at 360 and 390 px and every SVG for label overlap, including axis letters against captions. Verify the labs still play, pause, reset and update consistently from their displayed inputs; report honestly which checks you actually performed. Use KaTeX vectors or bold, never Unicode combining arrows. update explain_notes/chapter_notes_v3/phy11-rotation/6.02-centre-of-mass.html with these changes (keep everything else), and commit to chatgpt/explain-notes."
+  ],
+  "lessons": [
+    {
+      "playbook": "prompts",
+      "rule": "Lay out long KaTeX displays for 360 and 390 px, including equation-number clearance. Stack coordinate lists and split equality chains; reserve space for tags instead of shrinking mathematics or allowing tags to overlap expressions.",
+      "example": "6.2 phone screenshot 03 shows Eq. (6.2) colliding with its tag; screenshot 08 shows the same fault at Eq. (6.5a).",
+      "from_section": "6.02"
+    },
+    {
+      "playbook": "critic",
+      "rule": "Audit the solution contract for qualitative examples and exercises as well as numerical Exemplar problems. Look for an explicit independent Check and Common mistake in each solution; correct answers alone do not establish format completeness.",
+      "example": "6.2 Exemplar 7.1 and 7.2 omit Checks, and 7.2 omits Common mistake. Page inspection also finds missing explicit Checks in source Example 6.2, Exemplar 7.6, Exercise 6.15 and half-disc 7.23(a), while Exercise 6.1 has an incomplete solution structure.",
+      "from_section": "6.02"
+    },
+    {
+      "playbook": "creative",
+      "rule": "Make a weighted-system lab explain its result through a signed contribution ledger calculated from the same inputs as its marker. Separate the ledger from physical arrows and distinguish geometric reference points from mass-dependent points.",
+      "example": "6.2 Line/Triangle explorer links masses and positions to first moments and CM; its geometric centroid remains a separate reference. In 6.3 reuse the pattern for signed forces and mass-weighted accelerations.",
+      "from_section": "6.02"
+    },
+    {
+      "playbook": "designer",
+      "rule": "When two mass distributions share an outline or a final answer, compare them explicitly and prove each result from its own distribution. Use staged geometry to reveal the constraint before calculating.",
+      "example": "6.2 distinguishes unequal vertex particles, equal vertex particles and a uniform filled triangle; the scalene strip-midpoint reveal explains why the lamina CM lies on each median without assuming equal strip masses.",
+      "from_section": "6.02"
+    }
+  ],
+  "toolkit": [
+    {
+      "pattern": "Long tagged KaTeX displays with unreserved equation-number space",
+      "result": "failed",
+      "why": "6.2 supplied phone screenshots 03 and 08 show collisions at (6.2) and (6.5a). Stack coordinate lists and equality chains and inspect every tag at 360/390 px."
+    },
+    {
+      "pattern": "Weighted-average SVG with signed first-moment ledger and separate geometric centroid",
+      "result": "worked",
+      "why": "6.2 code computes displayed CM and ledger from the same masses and coordinates; screenshot 02 shows readable line controls and CM. The Critic confirms its teaching value; fresh browser playback was not run by the Lead."
+    },
+    {
+      "pattern": "Scalene triangular-lamina strip-midpoint reveal followed by mass-model comparison",
+      "result": "worked",
+      "why": "6.2 staged SVG and narration constrain CM to all three medians and explain unequal strip masses; the Critic praises the proof. Preserve its distinction from vertex point masses."
+    }
+  ],
+  "next_section_amendments": "Amended 6.3 prompts 4 and 6 to retain a signed force/mass-weighted-acceleration ledger tied to the trajectory state and to compare identical outlines with different internal mass distributions. Amended prompt 5 to require meaningful explicit Checks and Common mistake notes for qualitative applications too. Amended the save prompt to audit every worked solution and every long KaTeX display/tag at both 360 and 390 px, stacking equations with reserved tag space.",
+  "summary_for_owner": "Improve in the existing section chat: supplied phone screenshots show equation-number collisions at both (6.2) and (6.5a), and several qualitative solutions need explicit sanity checks. The source coverage, physics reasoning, signed ledger and strip-to-median teaching are strong and should be preserved. I inspected the HTML and all nine supplied phone screenshots; I did not run fresh browser playback, and I applied the lessons to the playbooks, toolkit and 6.3 prompts."
+}
