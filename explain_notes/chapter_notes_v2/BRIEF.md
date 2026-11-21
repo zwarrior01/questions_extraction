@@ -8,7 +8,7 @@ is happening here" narration, the worked examples, the exam angle.
 always understandable. Use interactive widgets, sliders, live graphs, diagrams, analogies and questions to the
 reader: whatever you would do in chat.
 
-**One rule: stay grounded.** Each section's NCERT text is in `phy11-rotation/source/6.NN.md`.
+**One rule: stay grounded.** Each section's NCERT text is in `phy11-rotation/source/6.NN.md`. The same text is also in Supabase, table `textbook_chunks`, with chapter_id `947d3c10-b14d-41c0-a23c-59db601bf2be` and `section_number` like `6.7`, plus `formulas`, `key_terms` and `figures`. Use whichever you prefer.
 - Everything you teach must agree with that source.
 - Cover every idea in it.
 - You may go beyond it (deeper intuition, JEE extensions, extra examples). Mark anything outside the NCERT text as "Beyond NCERT".
