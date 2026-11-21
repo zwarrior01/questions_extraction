@@ -1,0 +1,49 @@
+{
+  "decision": "accept",
+  "followup_prompts": [],
+  "lessons": [
+    {
+      "playbook": "prompts",
+      "rule": "Make every horizontally scrolling teaching table discoverable at 360 and 390 px: provide a visible swipe cue naming hidden content or reflow rows into labelled cards. For live contribution ledgers, prefer one card per particle and separate coordinate panels, with totals and results outside the cards; preserve shared calculations and verify every tab with actual values, units and signs.",
+      "example": "6.2 r2 phone screenshots 03–04 show both Line particle cards and the complete summary without horizontal scrolling. Triangle x/y ledgers use the same card structure in HTML, but are absent from the supplied screenshots; ordinary comparison tables still use wide scroll wrappers without explicit cues.",
+      "from_section": "6.02"
+    },
+    {
+      "playbook": "prompts",
+      "rule": "Derive plotted positions and claimed magnitude encodings from physical quantities in static SVGs as well as labs. Check dimensionless distance ratios against the labelled scale; if marker area represents mass, use radius proportional to sqrt(mass) without an additive radius offset, or explicitly describe size as qualitative. Keep touch targets separate from data marks.",
+      "example": "6.2 r2 Exercise 6.15 draws a radius-95 disc centred at x=180 but places the dot at x=148.3, approximately −R/3 rather than the labelled −R/6 (x≈164.17). The explorer claims marker area represents mass, yet massR=8+2.4 sqrt(m) and triRadius=7+0.28 sqrt(m) break proportional area encoding. These are code-derived residuals, not newly rendered observations.",
+      "from_section": "6.02"
+    },
+    {
+      "playbook": "critic",
+      "rule": "Match visual evidence to each repaired feature and the full page: include every tab, revised worked example, lower-page flowchart and long equation at 360 and 390 px, plus relevant parameter extremes. Opening screenshots alone cannot verify an unseen repair; distinguish screenshot observation, code inspection, review testimony and actual playback.",
+      "example": "All nine supplied 6.2 r2 screenshots cover the opening through the refinement lab. They confirm the Line cards and Eq. (6.2), but do not show Triangle cards, the revised 7.2 bound, Eqs. (6.5a)/(6.6), curved-lamina figures or the final flowchart.",
+      "from_section": "6.02"
+    },
+    {
+      "playbook": "designer",
+      "rule": "For qualitative multiple-choice questions, plan a reason that distinguishes every surviving candidate. A symmetry axis or weighted-mean interval is only enough when candidate locations are compared with that constraint; state distribution assumptions and distinguish a likely schematic choice from an exact coordinate. Show the bound visually when it resolves the ambiguity.",
+      "example": "6.2 r2 repairs 7.2 by deriving the uniform lower-hemisphere sand CM at 3a/8 and the combined bound 0<z_CM<3a/8 for positive shell mass. Its separate depth diagram compares the allowed interval with the near-bottom D, while C remains a likely schematic choice rather than an exact coordinate.",
+      "from_section": "6.02"
+    }
+  ],
+  "toolkit": [
+    {
+      "pattern": "Labelled particle cards with separate coordinate ledgers and a persistent total/result summary",
+      "result": "worked",
+      "why": "6.2 r2 screenshots 03–04 show the complete Line mass, signed coordinate, first moment and summary without horizontal scrolling. Triangle implements x/y cards in HTML; its rendered states were not supplied. Preserve shared state when reflowing."
+    },
+    {
+      "pattern": "Explicit distribution model → derived CM bound → separate candidate-depth diagram",
+      "result": "worked",
+      "why": "6.2 r2 7.2 derives the uniform-hemisphere depth 3a/8 and bounds the shell-plus-sand CM nearer B, distinguishing C from near-bottom D without inventing a shell/sand mass ratio. Confirmed by reasoning and HTML inspection; this lower-page diagram has no supplied phone screenshot."
+    },
+    {
+      "pattern": "Hand-positioned quantitative SVG marks and radius offsets in claimed mass-area encodings",
+      "result": "failed",
+      "why": "6.2 r2 code places the Exercise 6.15 dot at about −R/3 while labelling −R/6; additive offsets in both explorer radius functions prevent area from being proportional to mass. Derive marks from the stated scale and use r=k sqrt(m) for proportional area, separating touch targets. These are code-derived findings."
+    }
+  ],
+  "next_section_amendments": "Amended 6.3 prompt 4 to preserve labelled particle cards and separate totals in both tabs and make comparison-table scrolling discoverable; prompt 6 to derive quantitative SVG positions, mass-area encodings and force/impulse arrow scales from stated quantities; and the save prompt to retain assumption-based constraints, audit static and animated geometry, and require evidence covering both lab tabs, worked applications, all equation tags and the lower-page flowchart at 360/390 px, distinguishing code, rendering and playback checks. Preserved the eight-prompt sequence and all prior lessons.",
+  "summary_for_owner": "Accepted at the final allowed round with no further repair prompts: the revised 7.2 uniform-fill bound supports C over D, the Line ledger cards are readable in the supplied phone screenshots, and source coverage and checked solution results are sound. Residual code-derived faults remain: the Exercise 6.15 CM dot is plotted at about −R/3 while labelled −R/6, explorer marker areas are not proportional to mass as claimed, and ordinary wide comparison tables lack explicit swipe cues. I inspected the HTML and all nine supplied r2 phone screenshots, but ran no fresh browser rendering or playback; those screenshots stop at the refinement lab and do not verify Triangle cards or the lower-page repairs, and the lessons are now applied to the playbooks, toolkit and 6.3 prompts."
+}
