@@ -100,7 +100,7 @@ h3{font-size:18px;color:var(--navy);line-height:1.35;margin:22px 0 9px}p{margin:
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, &quot;&gt;
 &lt;title&gt;NCERT Class 11 Physics — 6.7 Torque and Angular Momentum&lt;/title&gt;
 &lt;style&gt;
   :root {
@@ -1025,7 +1025,7 @@ function stepDlDt(dt) {
     const r = 2.0, m = 1.5;
     const tau = r * dl.ft; // N·m
     const I = m * r * r; // 6 kg·m^2
-    dl.w = Math.max(-5.5, Math.min(5.5, dl.w + (tau / I) * dt));
+    dl.w += (tau / I) * dt;
     dl.th += dl.w * dt;
     if (dl.radPulse &gt; 0) dl.radPulse = Math.max(0, dl.radPulse - dt);
     const L = I * dl.w;
@@ -1068,11 +1068,12 @@ function stepDlDt(dt) {
     ctxDl.fillText('l(t) — slope = dl/dt = τ', gx + 10, gyMid - gh - 12);
 
     if (dl.histL.length &gt; 1) {
+      const graphScale = Math.max(36, ...dl.histL.map(v =&gt; Math.abs(v)));
       ctxDl.strokeStyle = '#fbbf24'; ctxDl.lineWidth = 3.5;
       ctxDl.beginPath();
       dl.histL.forEach((v, i) =&gt; {
         const x = gx + (i / 149) * gw;
-        const y = gyMid - (v / 36) * gh;
+        const y = gyMid - (v / graphScale) * gh;
         if (i === 0) ctxDl.moveTo(x, y); else ctxDl.lineTo(x, y);
       });
       ctxDl.stroke();
