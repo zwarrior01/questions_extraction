@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCERT Class 11 Physics — 6.5 Vector Product of Two Vectors</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage svg, .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Segmented controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-control.three { grid-template-columns: repeat(3, 1fr); }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+  .btn.active-toggle {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Unit vector picker grid */
+  .uvec-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .uvec-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .uvec-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .uvec-btn.active-a { background: rgba(56,189,248,0.22); color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+  .uvec-btn.active-b { background: rgba(251,113,133,0.22); color: var(--rose); box-shadow: inset 0 0 0 1px var(--rose); }
+  .cross-sym { font-size: 18px; font-weight: 800; color: var(--amber); }
+
+  /* Determinant styling */
+  .det-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px 10px;
+    margin-bottom: 10px;
+  }
+  .det-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 56px);
+    gap: 6px;
+    border-left: 2.5px solid #94a3b8;
+    border-right: 2.5px solid #94a3b8;
+    padding: 6px 10px;
+    border-radius: 4px;
+  }
+  .det-cell {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--card);
+    color: #e2e8f0;
+    transition: all 0.15s;
+  }
+  .det-head {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--amber);
+    font-size: 15px;
+  }
+  .det-head.selected {
+    background: var(--amber);
+    color: #08101f;
+    border-color: var(--amber);
+  }
+  .det-cell.crossed { opacity: 0.22; text-decoration: line-through; }
+  .det-cell.diag-main { background: rgba(52, 211, 153, 0.22); color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
+  .det-cell.diag-off  { background: rgba(251, 113, 133, 0.22); color: var(--rose); box-shadow: inset 0 0 0 1.5px var(--rose); }
+
+  .comp-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .stepper {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 5px;
+    text-align: center;
+  }
+  .stepper-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .stepper-row { display: flex; align-items: center; justify-content: space-between; }
+  .st-btn {
+    width: 30px; height: 30px;
+    border: none; border-radius: 6px;
+    background: var(--card); color: #fff;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .st-btn:active { background: var(--cyan); color: #08101f; }
+  .st-val { font-family: monospace; font-size: 14px; font-weight: 800; }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+</style>
+
+<style>
+.lesson{background:#131c31;border:1px solid #2a3a5c;border-radius:14px;padding:17px;margin-bottom:15px;color:#dce8f6;overflow-wrap:anywhere}
+.lesson h2{font-size:19px;line-height:1.35;color:#fff;margin:0 0 12px}.lesson h3{font-size:15px;color:#7dd3fc;margin:13px 0 8px}
+.lesson p{font-size:14px;line-height:1.68;margin-bottom:12px;color:#dae5f4}.lesson b{color:#fff}.lesson em{color:#c4b5fd}
+.lesson ol{padding-left:22px;margin:11px 0}.lesson li{line-height:1.7;margin-bottom:11px;font-size:14px}.lesson li::marker{color:#38bdf8;font-weight:800}
+.lessongrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.lessongrid>div{background:#0d192d;border:1px solid #334967;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.lessongrid strong{font-size:18px;color:#fff}.lessongrid small{font-size:12px;color:#acbdd4;line-height:1.5}
+.eqn{background:#0d192d;border:1px solid #354969;border-left:3px solid #38bdf8;border-radius:9px;padding:12px;margin:12px 0;color:#e5f2ff;line-height:1.85;overflow-x:auto;font-size:14px}
+.scrolltable{overflow-x:auto;width:100%;margin:13px 0}.scrolltable table{border-collapse:collapse;width:100%;min-width:330px;font-size:13px}
+.scrolltable th,.scrolltable td{padding:9px 11px;text-align:left;border-bottom:1px solid #34435a;vertical-align:top}.scrolltable thead th{background:#1a2a42;color:#7dd3fc}.scrolltable tbody th{background:#19283f;color:#fff}
+.scrolltable .center th,.scrolltable .center td{text-align:center}
+.warning{display:block;background:#291f14;border-left:3px solid #fbbf24;border-radius:8px;padding:11px;margin:12px 0;color:#f6e3bf;line-height:1.65;font-size:13px}
+.reveal{background:#0d192d;border:1px solid #354969;border-radius:10px;margin:10px 0;padding:0 11px}
+.reveal summary{padding:12px 3px;cursor:pointer;font-size:14px;font-weight:700;color:#e6f4ff;line-height:1.5}
+.reveal[open] summary{border-bottom:1px solid #344861}.reveal p{padding:11px 3px!important;margin:0!important}
+.lessonfig{background:#0b1529;border:1px solid #344967;border-radius:12px;padding:9px;margin:14px 0}.lessonfig svg{display:block;width:100%;height:auto}.lessonfig figcaption{font-size:12px;color:#a9bad2;text-align:center;line-height:1.55;padding:5px}
+.lessonlink{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:460px){.lesson{padding:14px 11px}.lesson h2{font-size:17px}.lesson p,.lesson li{font-size:13.5px}.eqn{font-size:12px}.lessongrid>div{padding:9px}.lessongrid strong{font-size:15px}.lessongrid small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">NCERT Class 11 • Chapter 6 • Section 6.5</div>
+  <h1>Vector Product of Two Vectors</h1>
+  <p>Interactive lesson • 5 Gemini labs • worked NCERT and Exemplar problems • rapid revision</p>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-target="sec-3d">1. 3D &amp; Area</button>
+    <button class="tab" data-target="sec-rhr">2. Screw &amp; Mirror</button>
+    <button class="tab" data-target="sec-ijk">3. î, ĵ, k̂ Cycle</button>
+    <button class="tab" data-target="sec-det">4. Determinant</button>
+    <button class="tab" data-target="sec-exemplar">5. Exemplar</button><button class="tab" data-target="sec-review">6. Revision</button><button class="tab" data-target="sec-quiz">5. Concept Check</button>
+  </div>
+</div>
+
+<main>
+  <!-- ================= 1. 3D CROSS PRODUCT & PARALLELOGRAM AREA ================= -->
+  <section id="sec-3d" class="panel active">
+<article class="lesson">
+<h2>Understand the idea before manipulating the vectors</h2>
+<p>When two vectors are multiplied, we can ask two different physical questions. The <b>dot product</b> a · b = ab cos θ is a scalar measuring their alignment (for example, work = force · displacement). The <b>cross product</b> a × b is a new vector with magnitude ab sin θ, measuring their perpendicular interaction. Torque and angular momentum, studied later, are vector products.</p>
+<div class="lessongrid"><div><b>Dot</b><strong>ab cos θ</strong><small>Scalar · maximum when parallel</small></div><div><b>Cross</b><strong>ab sin θ n̂</strong><small>Vector · maximum at 90°</small></div></div>
+<p><b>Learn to:</b> derive the formula from a parallelogram, establish the normal direction using the right hand, understand full inversion, compute all î–ĵ–k̂ products, expand the determinant, and solve direction-sensitive NCERT Exemplar questions.</p>
+<details class="reveal"><summary>Predict first: when is the cross product zero or greatest?</summary><p>Zero at 0° and 180°; greatest at 90°. Explore these cases with the interactive 3D slider below.</p></details>
+</article>
+<article class="lesson">
+<h2>Magnitude comes from area</h2>
+<p>Put vectors a and b at the same starting point. The parallelogram they span has <b>base a</b> and <b>perpendicular height b sin θ</b>. So its area is ab sin θ.</p>
+<div class="eqn"><b>|a × b| = ab sin θ = parallelogram area</b></div>
+<p>Its direction is <b>perpendicular to the plane containing a and b</b>. The right-hand rule distinguishes the two possible perpendicular directions. If θ is 0° or 180°, the product is the zero vector; a zero vector has no definite direction.</p>
+<div class="scrolltable"><table><thead><tr><th>θ</th><th>sin θ</th><th>|a × b|</th></tr></thead><tbody><tr><td>0°</td><td>0</td><td>0</td></tr><tr><td>30°</td><td>1/2</td><td>ab/2</td></tr><tr><td>90°</td><td>1</td><td>ab (maximum)</td></tr><tr><td>150°</td><td>1/2</td><td>ab/2</td></tr><tr><td>180°</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p><b>Common trap:</b> 30° and 150° give the same magnitude. Parallel <em>and antiparallel</em> vectors both produce zero.</p>
+</article>
+    <div class="card">
+      <div class="card-title">1. 3D Vector Product &amp; Parallelogram Area</div>
+      <div class="card-sub">Drag on the 3D stage to orbit. Flip between <strong>a × b</strong> and <strong>b × a</strong> to watch the gold vector reverse direction!</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="ord-ab">a × b (Points +z)</button>
+        <button class="seg-btn" id="ord-ba">b × a (Points −z)</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv-3d" width="720" height="500"></canvas>
+        <div class="stage-hint">Drag anywhere to rotate 3D view • Shaded area = |a × b|</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Angle θ between a and b</span><span id="val-3d-th">60°</span></div>
+        <input type="range" id="sl-3d-th" min="0" max="180" step="1" value="60">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Magnitude |a| (cyan)</span><span id="val-3d-a">2.0</span></div>
+        <input type="range" id="sl-3d-a" min="0.5" max="3.0" step="0.1" value="2.0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Magnitude |b| (rose)</span><span id="val-3d-b">1.8</span></div>
+        <input type="range" id="sl-3d-b" min="0.5" max="3.0" step="0.1" value="1.8">
+      </div>
+
+      <div class="formula-box" id="f-3d">|a × b| = a · b · sin(θ) = 2.0 × 1.8 × sin(60°) = 3.12</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">|a × b|</div><div class="v amber" id="ro-3d-mag">3.12</div></div>
+        <div class="metric"><div class="k">Parallelogram Area</div><div class="v green" id="ro-3d-area">3.12</div></div>
+        <div class="metric"><div class="k">Direction</div><div class="v cyan" id="ro-3d-dir">+z (Up)</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-3d-90">Set θ = 90° (Max)</button>
+        <button class="btn" id="btn-3d-0">Set θ = 0° (Zero)</button>
+        <button class="btn" id="btn-3d-view">Reset View</button>
+      </div>
+
+      <div class="callout">
+        <strong>NCERT Definition &amp; Anti-Commutativity:</strong> <strong>c = a × b</strong> is strictly perpendicular to both <strong>a</strong> and <strong>b</strong>, with magnitude <strong>ab sin θ</strong> (equal to the parallelogram area). Reversing the order flips the sign: <strong>b × a = −(a × b)</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. RIGHT-HAND SCREW & REFLECTION ================= -->
+  <section id="sec-rhr" class="panel">
+<article class="lesson">
+<h2>Right-hand rule and the ordered pair</h2>
+<ol><li>Draw a and b with their tails together.</li><li>Curl the fingers of your <b>right</b> hand from the first vector a toward the second vector b through the smaller angle (0°–180°).</li><li>Extend your thumb: its direction is a × b. A right-handed screw advances the same way.</li></ol>
+<div class="eqn">a × b = −(b × a)</div>
+<p>Reversing the order flips direction but not magnitude. <b>⊙</b> denotes out of the page (+z), and <b>⊗</b> denotes into the page (−z).</p>
+<h3>What does reflection mean here?</h3><p>NCERT specifically considers <b>full spatial inversion</b>, (x,y,z) → (−x,−y,−z). Ordinary vectors become −a and −b. By bilinearity:</p>
+<div class="eqn">(−a) × (−b) = a × b</div>
+<p>This is the signature of an <b>axial vector (pseudovector)</b>. A mirror reflection in only <em>one</em> plane is a different transformation; do not confuse it with inversion of all three coordinates.</p>
+</article>
+    <div class="card">
+      <div class="card-title">2. Right-Hand Screw Rule &amp; Reflection</div>
+      <div class="card-sub">Watch how sweeping from the first vector to the second drives a right-handed screw out (⊙) or in (⊗). Then test a mirror inversion!</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="rhr-ab">Sweep a → b (CCW)</button>
+        <button class="seg-btn" id="rhr-ba">Sweep b → a (CW)</button>
+      </div>
+
+      <div class="stage">
+        <svg id="svg-rhr" viewBox="0 0 360 270"></svg>
+        <div class="stage-hint" id="rhr-hint">CCW curl ⇒ thumb/screw points OUT of screen (⊙)</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn amber" id="btn-rhr-reflect">🪞 Invert Both: a→−a, b→−b</button>
+      </div>
+
+      <div class="metrics two">
+        <div class="metric"><div class="k">Curl Sense</div><div class="v cyan" id="ro-rhr-curl">Counter-Clockwise</div></div>
+        <div class="metric"><div class="k">Result Direction</div><div class="v amber" id="ro-rhr-dir">⊙ Out of Screen (+k̂)</div></div>
+      </div>
+
+      <div class="callout amber" id="rhr-callout">
+        <strong>Reflection Property (NCERT Section 6.5):</strong> Tap <em>Invert Both</em>! When <strong>a → −a</strong> and <strong>b → −b</strong>, the sweep from −a to −b has the <strong>exact same curl sense</strong>, so (−a) × (−b) = +(a × b). Unlike ordinary vectors, a cross product does <em>not</em> change sign under reflection!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. UNIT VECTORS (i, j, k) CYCLIC RULE ================= -->
+  <section id="sec-ijk" class="panel">
+<article class="lesson"><h2>Build the full unit-vector table from three facts</h2>
+<p>î, ĵ and k̂ point along +x,+y,+z. Since the angle between different basis directions is 90°, their cross-product magnitude is 1; same-axis products have zero magnitude.</p>
+<div class="eqn">î × ĵ = +k̂; &nbsp; ĵ × k̂ = +î; &nbsp; k̂ × î = +ĵ</div>
+<p>Moving along <b>i → j → k → i</b> is positive; going backward is negative. Interactively choose any two below.</p>
+<div class="scrolltable"><table class="center"><thead><tr><th>×</th><th>î</th><th>ĵ</th><th>k̂</th></tr></thead><tbody><tr><th>î</th><td>0</td><td>+k̂</td><td>−ĵ</td></tr><tr><th>ĵ</th><td>−k̂</td><td>0</td><td>+î</td></tr><tr><th>k̂</th><td>+ĵ</td><td>−î</td><td>0</td></tr></tbody></table></div>
+<div class="eqn">a × (b+c) = a×b + a×c</div>
+<div class="eqn">(a+b) × c = a×c + b×c</div>
+<p><b>Derivation:</b> the cross product distributes over a sum just as multiplication does. The nine terms from expanding two three-component vectors reduce to six nonzero terms, which collect into x,y,z components. Note that the cross product is generally <b>not associative</b>: do not remove brackets in vector triple products.</p>
+</article>
+    <div class="card">
+      <div class="card-title">3. Unit Vectors (î, ĵ, k̂) Cyclic Rule</div>
+      <div class="card-sub">Tap the first and second unit vectors below. Going clockwise around the circle gives (+); going backward gives (−); same vector gives 0!</div>
+
+      <div class="uvec-row">
+        <div class="uvec-group" id="uvec-a">
+          <button class="uvec-btn active-a" data-u="0">î</button>
+          <button class="uvec-btn" data-u="1">ĵ</button>
+          <button class="uvec-btn" data-u="2">k̂</button>
+        </div>
+        <div class="cross-sym">×</div>
+        <div class="uvec-group" id="uvec-b">
+          <button class="uvec-btn" data-u="0">î</button>
+          <button class="uvec-btn active-b" data-u="1">ĵ</button>
+          <button class="uvec-btn" data-u="2">k̂</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <svg id="svg-ijk" viewBox="0 0 360 250"></svg>
+        <div class="stage-hint" id="ijk-hint">Clockwise cycle î → ĵ → k̂ → î is POSITIVE</div>
+      </div>
+
+      <div class="formula-box" id="f-ijk" style="text-align:center;font-size:15px;font-weight:800">î × ĵ = +k̂</div>
+
+      <div class="callout green">
+        <strong>Memory Shortcut:</strong> Write <strong>î → ĵ → k̂ → î</strong> in a circle. Moving with the arrows gives <strong>+</strong> (e.g. ĵ × k̂ = +î); moving against the arrows gives <strong>−</strong> (e.g. k̂ × ĵ = −î); crossing any unit vector with itself gives <strong>0</strong> (sin 0° = 0).
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. DETERMINANT & NCERT EX. 6.4 ================= -->
+  <section id="sec-det" class="panel">
+<article class="lesson"><h2>Component expansion and determinant signs</h2>
+<p>For a = a<sub>x</sub>î + a<sub>y</sub>ĵ + a<sub>z</sub>k̂ and similarly b:</p>
+<div class="eqn">a × b = (a<sub>y</sub>b<sub>z</sub> − a<sub>z</sub>b<sub>y</sub>)î + (a<sub>z</sub>b<sub>x</sub> − a<sub>x</sub>b<sub>z</sub>)ĵ + (a<sub>x</sub>b<sub>y</sub> − a<sub>y</sub>b<sub>x</sub>)k̂</div>
+<p>The determinant has first row <b>î, ĵ, k̂</b>, then the a components and b components. The cofactor-sign pattern is <b>+ − +</b>; forgetting the sign of the ĵ cofactor is the classic exam error.</p>
+<p>Every correct result is perpendicular to a and b: check <b>a · (a×b) = 0</b> and <b>b · (a×b) = 0</b>.</p>
+<h3>NCERT Example 6.4, solved step by step</h3>
+<p><b>Given:</b> a = (3, −4, 5), b = (−2, 1, −3).</p>
+<ol><li><b>Dot:</b> a · b = 3(−2) + (−4)(1) + 5(−3) = −6 − 4 − 15 = <b>−25</b>.</li>
+<li><b>î:</b> (−4)(−3) − 5(1) = 12 − 5 = <b>7</b>.</li>
+<li><b>ĵ:</b> 5(−2) − 3(−3) = −10 + 9 = <b>−1</b>.</li>
+<li><b>k̂:</b> 3(1) − (−4)(−2) = 3 − 8 = <b>−5</b>.</li>
+<li><b>Check:</b> a · (7,−1,−5) = 21 + 4 − 25 = 0, and b · (7,−1,−5) = −14 − 1 + 15 = 0.</li></ol>
+<div class="eqn"><b>a × b = 7î − ĵ − 5k̂</b>; &nbsp; b × a = −7î + ĵ + 5k̂</div>
+<p><b>Magnitude:</b> √(7²+1²+5²) = 5√3. Independent check: |a×b|² = |a|²|b|² − (a·b)² = (50)(14) − (625) = 75.</p>
+<aside class="warning"><b>Source-transcription correction:</b> the supplied Markdown first states b = (−2,1,+3), but its worked arithmetic and the Gemini lab consistently use <b>b = (−2,1,−3)</b>. With +3 the dot and cross results would be <b>5</b> and <b>(−17,−19,−5)</b>, not −25 and (7,−1,−5). These notes use −3.</aside>
+</article>
+    <div class="card">
+      <div class="card-title">4. Component Form &amp; Determinant (Ex. 6.4)</div>
+      <div class="card-sub">Tap <strong>î</strong>, <strong>ĵ</strong>, or <strong>k̂</strong> in the determinant to highlight its 2×2 minor cross-multiplication! Adjust any component with − / +.</div>
+
+      <div class="det-wrap">
+        <div class="det-grid" id="det-grid"></div>
+      </div>
+
+      <div class="formula-box" id="f-det-step">î-component: (+1) × [ (−4)(−3) − (5)(1) ] = 12 − 5 = +7</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">a × b</div><div class="v amber" id="ro-det-res">7î − ĵ − 5k̂</div></div>
+        <div class="metric"><div class="k">a · b (Dot)</div><div class="v cyan" id="ro-det-dot">−25</div></div>
+        <div class="metric"><div class="k">a · (a×b)</div><div class="v green">0 (⊥ Check!)</div></div>
+      </div>
+
+      <div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--cyan)">Vector a = (aₓ, aᵧ, a_z)</div>
+      <div class="comp-inputs" id="inputs-a"></div>
+
+      <div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--rose)">Vector b = (bₓ, bᵧ, b_z)</div>
+      <div class="comp-inputs" id="inputs-b"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-det-ex64">NCERT Ex. 6.4</button>
+        <button class="btn" id="btn-det-swap">Swap a ↔ b</button>
+      </div>
+
+      <div class="callout">
+        <strong>NCERT Example 6.4:</strong> For <strong>a = 3î − 4ĵ + 5k̂</strong> and <strong>b = −2î + ĵ − 3k̂</strong>, the determinant gives <strong>a × b = 7î − ĵ − 5k̂</strong> (and swapping gives <strong>b × a = −7î + ĵ + 5k̂</strong>). Remember the minus sign in front of the <strong>ĵ</strong> cofactor!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CONCEPT CHECK QUIZ ================= -->
+  <section id="sec-quiz" class="panel">
+    <div class="card">
+      <div class="card-title">7. Section 6.5 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.5 &amp; Example 6.4.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">🧭</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.5 Summary:</strong> <strong>a × b = (ab sin θ) n̂</strong>, where n̂ is given by the right-hand rule. It is anti-commutative (<strong>b × a = −a × b</strong>), distributive over addition, unchanged under reflection, and equals the determinant of (î, ĵ, k̂; a; b).
+      </div>
+    </div>
+  </section>
+
+  
+<section id="sec-exemplar" class="panel">
+<article class="lesson"><h2>NCERT Exemplar · Cross-product applications</h2>
+<p>The official Exemplar labels this chapter <b>7</b>, although the textbook section is <b>6.5</b>. Problems <b>7.3</b> and <b>7.10</b> directly exercise the signs and perpendicular-distance geometry of vector products. Both use angular momentum, <b>ℓ = r × p</b> with p = mv, formally developed in the next part of the chapter.</p>
+<p><b>Key idea:</b> |ℓ| = rp sin θ = p r<sub>⊥</sub>. Always use the perpendicular distance, not the whole slant position vector.</p></article>
+<article class="lesson"><h2>Exemplar 7.3 · Particle bounces off a wall (official Fig. 7.2)</h2>
+<p><b>Question:</b> A particle travels in the yz-plane along +y at fixed height z = a and rebounds elastically from a wall at y = constant. Find the change in angular momentum about O. One option is <b>(b) 2mva î</b>.</p>
+<figure class="lessonfig"><svg viewBox="0 0 540 175" role="img" aria-label="Particle approaching a wall in positive y direction at constant height a, then reflecting in negative y direction.">
+<defs><marker id="arrow73a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#38bdf8" stroke-width="1.5"/></marker><marker id="arrow73b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#fb7185" stroke-width="1.5"/></marker></defs>
+<path d="M60 146 V24 M60 146 H490" stroke="#9caec7" stroke-width="2"/><path d="M485 13 V156" stroke="#fbbf24" stroke-width="5"/><path d="M494 18 l13 12 M494 51 l13 12 M494 84 l13 12 M494 117 l13 12" stroke="#fbbf24"/>
+<path d="M140 57 H428" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow73a)"/><path d="M424 85 H140" stroke="#fb7185" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow73b)"/>
+<path d="M60 57 H137" stroke="#64748b" stroke-dasharray="4 4"/>
+<text x="38" y="61" font-size="15" fill="#fff">a</text><text x="42" y="20" font-size="16" fill="#fff">z</text><text x="495" y="170" font-size="16" fill="#fff">y</text><text x="227" y="45" font-size="15" fill="#38bdf8">before: +v ĵ</text><text x="227" y="112" font-size="15" fill="#fb7185">after: −v ĵ</text></svg>
+<figcaption>Reconstruction of the direction and height in NCERT Exemplar Fig. 7.2.</figcaption></figure>
+<ol><li>Position vector: <b>r = y ĵ + a k̂</b>.</li>
+<li>Initially p<sub>i</sub> = mv ĵ, so ℓ<sub>i</sub> = (y ĵ + a k̂) × mv ĵ = amv(k̂ × ĵ) = <b>−mva î</b>.</li>
+<li>Finally p<sub>f</sub> = −mv ĵ, so ℓ<sub>f</sub> = <b>+mva î</b>.</li>
+<li>Change: Δℓ = ℓ<sub>f</sub> − ℓ<sub>i</sub> = (+mva) − (−mva) = <b>+2mva î</b>.</li></ol>
+<div class="eqn"><b>Answer: (b) &nbsp; 2mva î</b></div>
+<p><b>Trap:</b> the y term vanishes because ĵ×ĵ=0. The extra factor 2 comes from subtracting the negative initial value.</p>
+</article>
+<article class="lesson"><h2>Exemplar 7.10 · Opposite motion on parallel tracks (official Fig. 7.4)</h2>
+<p><b>Question:</b> Two equal masses m travel at the same speed v in opposite directions along parallel lines. Point A lies above both. The perpendicular distances from A are d<sub>1</sub> (upper track) and d<sub>2</sub> (lower track), with d<sub>2</sub> &gt; d<sub>1</sub>. Select all correct statements.</p>
+<figure class="lessonfig"><svg viewBox="0 0 540 205" role="img" aria-label="Top mass goes right on upper line and bottom mass goes left on lower line, at perpendicular distances d1 and d2 from point A.">
+<defs><marker id="arrow710a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#38bdf8" stroke-width="1.5"/></marker><marker id="arrow710b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#fb7185" stroke-width="1.5"/></marker></defs>
+<circle cx="86" cy="22" r="5" fill="#fff"/><text x="99" y="22" fill="#fff" font-size="16">A</text><path d="M86 22 V165" stroke="#64748b" stroke-dasharray="5 4"/><path d="M85 72 H466 M85 160 H466" stroke="#75859c" stroke-width="2"/>
+<path d="M86 22 L293 72 M86 22 L293 160" stroke="#fbbf24" stroke-width="1.6"/>
+<circle cx="293" cy="72" r="7" fill="#38bdf8"/><circle cx="293" cy="160" r="7" fill="#fb7185"/>
+<path d="M308 72 H413" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow710a)"/><path d="M278 160 H167" stroke="#fb7185" stroke-width="3" marker-end="url(#arrow710b)"/>
+<text x="52" y="62" fill="#fff" font-size="14">d₁</text><text x="52" y="130" fill="#fff" font-size="14">d₂</text>
+<text x="422" y="62" fill="#38bdf8" font-size="14">+v ⊙</text><text x="100" y="185" fill="#fb7185" font-size="14">−v ⊗</text><text x="304" y="61" fill="#fff" font-size="14">1</text><text x="304" y="180" fill="#fff" font-size="14">2</text></svg>
+<figcaption>Redrawn geometry of NCERT Exemplar Fig. 7.4, with directions of r×p indicated.</figcaption></figure>
+<ol><li>For particle 1, p<sub>1</sub> = +mv î, and the perpendicular component of r<sub>1</sub> = −d<sub>1</sub>ĵ. Thus (−ĵ)×(+î) = +k̂, yielding <b>ℓ<sub>1</sub> = mvd<sub>1</sub> k̂</b> (out). Statement <b>(a) is true</b>.</li>
+<li>For particle 2, p<sub>2</sub> = −mv î and the perpendicular component of r<sub>2</sub> = −d<sub>2</sub>ĵ. Thus <b>ℓ<sub>2</sub> = −mvd<sub>2</sub>k̂</b> (into).</li>
+<li>Add: ℓ<sub>total</sub> = mv(d<sub>1</sub>−d<sub>2</sub>)k̂ = <b>mv(d<sub>2</sub>−d<sub>1</sub>) into the page</b>. Statement <b>(d) is true</b>.</li>
+<li>Statement (b) wrongly uses the slant |r<sub>2</sub>| in place of the perpendicular d<sub>2</sub>. Statement (c) ignores signed vector directions. Both are false.</li></ol>
+<div class="eqn"><b>Correct choices: (a) and (d)</b></div>
+<p><b>Why this works:</b> translating either particle along its straight path changes |r| but not its perpendicular distance to the line, so the corresponding angular momentum remains constant during free uniform motion.</p>
+</article>
+<article class="lesson"><h2>Scope and source</h2>
+<p>Questions 7.11–7.12, 7.19 and 7.21 in the same Exemplar focus primarily on later torque concepts, rather than the vector-product algebra introduced here. The two questions above were checked against the official figures, not guessed from extracted text.</p>
+<p><a class="lessonlink" target="_blank" rel="noopener noreferrer" href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf">Official NCERT Exemplar: Chapter 7 (figures 7.2 and 7.4, printed pages 51–52)</a>.</p>
+</article>
+</section>
+<section id="sec-review" class="panel">
+<article class="lesson"><h2>Rapid revision · Section 6.5</h2>
+<div class="scrolltable"><table><thead><tr><th>Idea</th><th>Keep this</th></tr></thead><tbody>
+<tr><td>Magnitude</td><td>|a×b|=ab sin θ</td></tr><tr><td>Direction</td><td>right-hand thumb from first to second</td></tr>
+<tr><td>Geometry</td><td>area of parallelogram</td></tr><tr><td>Swap order</td><td>b×a=−a×b</td></tr>
+<tr><td>Zero</td><td>parallel, antiparallel, or zero vector</td></tr><tr><td>Maximum</td><td>θ=90°</td></tr>
+<tr><td>Cyclic basis</td><td>i→j→k→i gives +</td></tr><tr><td>Inversion</td><td>(−a)×(−b)=a×b</td></tr>
+<tr><td>Distribution</td><td>a×(b+c)=a×b+a×c</td></tr><tr><td>Components</td><td>(a<sub>y</sub>b<sub>z</sub>−a<sub>z</sub>b<sub>y</sub>,a<sub>z</sub>b<sub>x</sub>−a<sub>x</sub>b<sub>z</sub>,a<sub>x</sub>b<sub>y</sub>−a<sub>y</sub>b<sub>x</sub>)</td></tr>
+</tbody></table></div>
+<p><b>Exam recipe:</b> order → right-hand direction → magnitude/determinant → dot with each input to check perpendicularity.</p></article>
+<article class="lesson"><h2>Practice · Try before opening each answer</h2>
+<details class="reveal"><summary>1. |a|=5, |b|=4, θ=30°. Find |a×b|.</summary><p><b>10</b>; 5×4×sin30° = 20×1/2.</p></details>
+<details class="reveal"><summary>2. Does θ=150° make a larger magnitude than θ=30°?</summary><p><b>No</b>; both have sinθ=1/2.</p></details>
+<details class="reveal"><summary>3. Find ĵ×î + k̂×î.</summary><p><b>−k̂+ĵ</b>.</p></details>
+<details class="reveal"><summary>4. a=(2,1,0), b=(1,3,0): find a×b.</summary><p><b>5k̂</b> from (2×3−1×1)k̂.</p></details>
+<details class="reveal"><summary>5. a×b=3k̂. Find b×a and (−a)×b.</summary><p><b>−3k̂</b> in both cases.</p></details>
+<details class="reveal"><summary>6. a×b=0: must a or b be zero?</summary><p><b>No.</b> Nonzero parallel or antiparallel vectors also produce zero.</p></details>
+<details class="reveal"><summary>7. a=(1,2,3), b=(2,4,6): find a×b.</summary><p><b>0</b> since b=2a.</p></details>
+<details class="reveal"><summary>8. Can two nonzero vectors have both zero dot and zero cross products?</summary><p><b>No.</b> The dot is zero at 90°, while the cross is zero at 0° or 180°.</p></details>
+</article>
+<article class="lesson"><h2>Six errors to eliminate</h2><ol>
+<li>Using cos θ for a cross product.</li><li>Pointing the result in the plane of a and b.</li><li>Forgetting the multiplication order matters.</li><li>Using |r| instead of r<sub>⊥</sub> in r×p.</li><li>Forgetting the determinant cofactor pattern + − +.</li><li>Confusing full spatial inversion with a single-plane reflection.</li>
+</ol><p>Revision route: theory → live labs → Example 6.4 → Exemplar 7.3 &amp; 7.10 → no-hint questions.</p></article>
+</section><div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous</button>
+    <button class="btn primary" id="btn-next">Next Topic →</button>
+  </div>
+</main>
+
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ['sec-3d', 'sec-rhr', 'sec-ijk', 'sec-det', 'sec-exemplar', 'sec-review', 'sec-quiz'];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) => t.addEventListener('click', () => showTab(i)));
+document.getElementById('btn-prev').onclick = () => showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () => showTab(curTab + 1);
+showTab(0);
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4.5) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * 10, y2 - Math.sin(ang) * 10);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 16, y2 - Math.sin(ang - 0.42) * 16);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 16, y2 - Math.sin(ang + 0.42) * 16);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. 3D CROSS PRODUCT & PARALLELOGRAM AREA =================
+const cv3d = document.getElementById('cv-3d');
+const ctx3d = cv3d.getContext('2d');
+let st3d = {
+  a: 2.0, b: 1.8, thDeg: 60, order: 1, // +1 = a x b, -1 = b x a
+  yaw: 0.52, pitch: 0.48, drag: null
+};
+
+function proj3(x, y, z) {
+  // Physics (x, y horizontal plane, z UP) -> screen
+  const X0 = x, Y0 = -z, Z0 = y;
+  const cy = Math.cos(st3d.yaw), sy = Math.sin(st3d.yaw);
+  const x1 = X0 * cy + Z0 * sy;
+  const z1 = -X0 * sy + Z0 * cy;
+  const cp = Math.cos(st3d.pitch), sp = Math.sin(st3d.pitch);
+  const y2 = Y0 * cp - z1 * sp;
+  const z2 = Y0 * sp + z1 * cp;
+  const p = 6.2 / (6.2 + z2 * 0.42);
+  return { x: 360 + x1 * 92 * p, y: 262 + y2 * 92 * p, z: z2 };
+}
+
+function render3D() {
+  const W = cv3d.width, H = cv3d.height;
+  ctx3d.clearRect(0, 0, W, H);
+  ctx3d.fillStyle = '#080e1c';
+  ctx3d.fillRect(0, 0, W, H);
+
+  // Draw reference x-y plane grid
+  ctx3d.strokeStyle = '#15223b';
+  ctx3d.lineWidth = 1.5;
+  for (let g = -2.5; g <= 2.5; g += 0.5) {
+    const p1 = proj3(g, -2.5, 0), p2 = proj3(g, 2.5, 0);
+    ctx3d.beginPath(); ctx3d.moveTo(p1.x, p1.y); ctx3d.lineTo(p2.x, p2.y); ctx3d.stroke();
+    const q1 = proj3(-2.5, g, 0), q2 = proj3(2.5, g, 0);
+    ctx3d.beginPath(); ctx3d.moveTo(q1.x, q1.y); ctx3d.lineTo(q2.x, q2.y); ctx3d.stroke();
+  }
+
+  // Faint z-axis line
+  const zb = proj3(0, 0, -2.6), zt = proj3(0, 0, 2.6);
+  ctx3d.strokeStyle = 'rgba(148,163,184,0.28)';
+  ctx3d.setLineDash([6, 5]); ctx3d.lineWidth = 2;
+  ctx3d.beginPath(); ctx3d.moveTo(zb.x, zb.y); ctx3d.lineTo(zt.x, zt.y); ctx3d.stroke();
+  ctx3d.setLineDash([]);
+
+  const th = st3d.thDeg * Math.PI / 180;
+  const ax = st3d.a, ay = 0;
+  const bx = st3d.b * Math.cos(th), by = st3d.b * Math.sin(th);
+  const mag = st3d.a * st3d.b * Math.sin(th);
+  const cz = st3d.order * mag * 0.42; // scaled height so large areas fit nicely
+
+  const O = proj3(0, 0, 0);
+  const A = proj3(ax, ay, 0);
+  const B = proj3(bx, by, 0);
+  const AB = proj3(ax + bx, ay + by, 0);
+  const C = proj3(0, 0, cz);
+
+  // Shaded Parallelogram spanned by a and b
+  ctx3d.fillStyle = st3d.order > 0 ? 'rgba(52, 211, 153, 0.22)' : 'rgba(251, 113, 133, 0.20)';
+  ctx3d.strokeStyle = st3d.order > 0 ? 'rgba(52, 211, 153, 0.7)' : 'rgba(251, 113, 133, 0.7)';
+  ctx3d.lineWidth = 2;
+  ctx3d.beginPath();
+  ctx3d.moveTo(O.x, O.y); ctx3d.lineTo(A.x, A.y); ctx3d.lineTo(AB.x, AB.y); ctx3d.lineTo(B.x, B.y);
+  ctx3d.closePath();
+  ctx3d.fill(); ctx3d.stroke();
+
+  // Angle arc & sweep direction
+  if (st3d.thDeg > 4 && st3d.thDeg < 176) {
+    const rArc = 0.72;
+    ctx3d.strokeStyle = '#fbbf24';
+    ctx3d.lineWidth = 2.8;
+    ctx3d.beginPath();
+    const steps = 24;
+    for (let i = 0; i <= steps; i++) {
+      const ang = (i / steps) * th;
+      const pt = proj3(rArc * Math.cos(ang), rArc * Math.sin(ang), 0);
+      if (i === 0) ctx3d.moveTo(pt.x, pt.y); else ctx3d.lineTo(pt.x, pt.y);
+    }
+    ctx3d.stroke();
+    const midP = proj3(1.0 * Math.cos(th / 2), 1.0 * Math.sin(th / 2), 0);
+    ctx3d.fillStyle = '#fbbf24'; ctx3d.font = 'bold 18px sans-serif';
+    ctx3d.fillText(`${st3d.thDeg}°`, midP.x - 12, midP.y + 6);
+  }
+
+  // Right-angle square between a and c
+  if (mag > 0.15) {
+    const sq = 0.24;
+    const s1 = proj3(sq, 0, 0), s2 = proj3(sq, 0, st3d.order * sq), s3 = proj3(0, 0, st3d.order * sq);
+    ctx3d.strokeStyle = 'rgba(251,191,36,0.75)'; ctx3d.lineWidth = 2;
+    ctx3d.beginPath(); ctx3d.moveTo(s1.x, s1.y); ctx3d.lineTo(s2.x, s2.y); ctx3d.lineTo(s3.x, s3.y); ctx3d.stroke();
+  }
+
+  // Vectors a and b
+  drawArrow(ctx3d, O.x, O.y, A.x, A.y, '#38bdf8', 5);
+  drawArrow(ctx3d, O.x, O.y, B.x, B.y, '#fb7185', 5);
+
+  ctx3d.fillStyle = '#38bdf8'; ctx3d.font = 'bold 22px sans-serif';
+  ctx3d.fillText('a', A.x + 10, A.y + 8);
+  ctx3d.fillStyle = '#fb7185';
+  ctx3d.fillText('b', B.x + 10, B.y + 8);
+
+  // Resultant vector c = a x b (or b x a)
+  if (mag > 0.05) {
+    drawArrow(ctx3d, O.x, O.y, C.x, C.y, '#fbbf24', 6);
+    ctx3d.fillStyle = '#fbbf24'; ctx3d.font = 'bold 21px sans-serif';
+    ctx3d.fillText(st3d.order > 0 ? 'a × b' : 'b × a', C.x + 12, C.y + 6);
+  } else {
+    ctx3d.fillStyle = '#fbbf24'; ctx3d.font = 'bold 19px sans-serif';
+    ctx3d.fillText('a × b = 0 (Parallel / Anti-parallel)', 30, 42);
+  }
+
+  // Origin dot
+  ctx3d.fillStyle = '#fff';
+  ctx3d.beginPath(); ctx3d.arc(O.x, O.y, 6, 0, Math.PI * 2); ctx3d.fill();
+
+  // Readouts
+  const label = st3d.order > 0 ? 'a × b' : 'b × a';
+  document.getElementById('f-3d').textContent =
+    `|${label}| = ${st3d.a.toFixed(1)} × ${st3d.b.toFixed(1)} × sin(${st3d.thDeg}°) = ${mag.toFixed(2)}`;
+  document.getElementById('ro-3d-mag').textContent = mag.toFixed(2);
+  document.getElementById('ro-3d-area').textContent = mag.toFixed(2);
+  document.getElementById('ro-3d-dir').textContent =
+    mag < 0.02 ? 'Zero Vector' : (st3d.order > 0 ? '+z (Up)' : '−z (Down)');
+}
+
+cv3d.addEventListener('pointerdown', e => {
+  st3d.drag = { x: e.clientX, y: e.clientY, yaw: st3d.yaw, pitch: st3d.pitch };
+  cv3d.setPointerCapture(e.pointerId);
+});
+cv3d.addEventListener('pointermove', e => {
+  if (!st3d.drag) return;
+  st3d.yaw = st3d.drag.yaw + (e.clientX - st3d.drag.x) * 0.01;
+  st3d.pitch = Math.max(-1.25, Math.min(1.25, st3d.drag.pitch + (e.clientY - st3d.drag.y) * 0.01));
+  render3D();
+});
+window.addEventListener('pointerup', () => st3d.drag = null);
+
+document.getElementById('ord-ab').onclick = () => {
+  st3d.order = 1;
+  document.getElementById('ord-ab').classList.add('active');
+  document.getElementById('ord-ba').classList.remove('active');
+  render3D();
+};
+document.getElementById('ord-ba').onclick = () => {
+  st3d.order = -1;
+  document.getElementById('ord-ba').classList.add('active');
+  document.getElementById('ord-ab').classList.remove('active');
+  render3D();
+};
+document.getElementById('sl-3d-th').oninput = e => {
+  st3d.thDeg = parseInt(e.target.value);
+  document.getElementById('val-3d-th').textContent = st3d.thDeg + '°';
+  render3D();
+};
+document.getElementById('sl-3d-a').oninput = e => {
+  st3d.a = parseFloat(e.target.value);
+  document.getElementById('val-3d-a').textContent = st3d.a.toFixed(1);
+  render3D();
+};
+document.getElementById('sl-3d-b').oninput = e => {
+  st3d.b = parseFloat(e.target.value);
+  document.getElementById('val-3d-b').textContent = st3d.b.toFixed(1);
+  render3D();
+};
+document.getElementById('btn-3d-90').onclick = () => {
+  st3d.thDeg = 90; document.getElementById('sl-3d-th').value = 90;
+  document.getElementById('val-3d-th').textContent = '90°'; render3D();
+};
+document.getElementById('btn-3d-0').onclick = () => {
+  st3d.thDeg = 0; document.getElementById('sl-3d-th').value = 0;
+  document.getElementById('val-3d-th').textContent = '0°'; render3D();
+};
+document.getElementById('btn-3d-view').onclick = () => { st3d.yaw = 0.52; st3d.pitch = 0.48; render3D(); };
+render3D();
+
+// ================= 2. RIGHT-HAND SCREW & REFLECTION =================
+const svgRhr = document.getElementById('svg-rhr');
+let rhr = { order: 1, inverted: false };
+
+function renderRHR() {
+  const cx = 180, cy = 135;
+  const s = rhr.inverted ? -1 : 1;
+  // Base vectors: a at -25 deg (right-ish), b at +45 deg (up-right-ish) in math coords (y up)
+  const angA = -20 * Math.PI / 180 + (rhr.inverted ? Math.PI : 0);
+  const angB =  50 * Math.PI / 180 + (rhr.inverted ? Math.PI : 0);
+  const L = 105;
+  const ax = cx + L * Math.cos(angA), ay = cy - L * Math.sin(angA);
+  const bx = cx + L * Math.cos(angB), by = cy - L * Math.sin(angB);
+
+  const isCCW = rhr.order > 0; // a -> b is ALWAYS CCW even when both are inverted!
+  const rArc = 58;
+  const s1x = cx + rArc * Math.cos(angA), s1y = cy - rArc * Math.sin(angA);
+  const s2x = cx + rArc * Math.cos(angB), s2y = cy - rArc * Math.sin(angB);
+  const arcD = isCCW
+    ? `M ${s1x} ${s1y} A ${rArc} ${rArc} 0 0 0 ${s2x} ${s2y}`
+    : `M ${s2x} ${s2y} A ${rArc} ${rArc} 0 0 1 ${s1x} ${s1y}`;
+
+  const lblA = rhr.inverted ? '−a' : 'a';
+  const lblB = rhr.inverted ? '−b' : 'b';
+
+  // Center symbol: dot-in-circle (OUT, +k) vs cross-in-circle (IN, -k)
+  const sym = isCCW
+    ? `<circle cx="${cx}" cy="${cy}" r="18" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="#fbbf24"/>`
+    : `<circle cx="${cx}" cy="${cy}" r="18" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="3"/><line x1="${cx-9}" y1="${cy-9}" x2="${cx+9}" y2="${cy+9}" stroke="#fb7185" stroke-width="3"/><line x1="${cx+9}" y1="${cy-9}" x2="${cx-9}" y2="${cy+9}" stroke="#fb7185" stroke-width="3"/>`;
+
+  svgRhr.innerHTML = `
+    <defs>
+      <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+      <marker id="rb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+      <marker id="rc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${isCCW ? '#fbbf24' : '#fb7185'}"/></marker>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#182540" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <path d="${arcD}" fill="none" stroke="${isCCW ? '#fbbf24' : '#fb7185'}" stroke-width="3.2" marker-end="url(#rc)"/>
+    <line x1="${cx}" y1="${cy}" x2="${ax}" y2="${ay}" stroke="#38bdf8" stroke-width="4" marker-end="url(#ra)"/>
+    <line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#fb7185" stroke-width="4" marker-end="url(#rb)"/>
+    <text x="${cx + (L+18)*Math.cos(angA)}" y="${cy - (L+18)*Math.sin(angA) + 4}" fill="#38bdf8" font-size="14" font-weight="800" text-anchor="middle">${lblA}</text>
+    <text x="${cx + (L+18)*Math.cos(angB)}" y="${cy - (L+18)*Math.sin(angB) + 4}" fill="#fb7185" font-size="14" font-weight="800" text-anchor="middle">${lblB}</text>
+    ${sym}
+    <text x="${cx}" y="26" fill="${isCCW ? '#fbbf24' : '#fb7185'}" font-size="13.5" font-weight="800" text-anchor="middle">
+      ${rhr.inverted ? `(${lblA}) × (${lblB}) = +(${rhr.order > 0 ? 'a × b' : 'b × a'}) — UNCHANGED!` : (isCCW ? 'a × b : Screw advances OUT (⊙)' : 'b × a : Screw advances IN (⊗)')}
+    </text>
+  `;
+
+  document.getElementById('ro-rhr-curl').textContent = isCCW ? 'Counter-Clockwise' : 'Clockwise';
+  document.getElementById('ro-rhr-dir').textContent = isCCW ? '⊙ Out of Screen (+k̂)' : '⊗ Into Screen (−k̂)';
+  document.getElementById('ro-rhr-dir').className = isCCW ? 'v amber' : 'v rose';
+  document.getElementById('rhr-hint').textContent = isCCW
+    ? 'CCW curl ⇒ thumb/screw points OUT of screen (⊙)'
+    : 'CW curl ⇒ thumb/screw points INTO screen (⊗)';
+}
+
+document.getElementById('rhr-ab').onclick = () => {
+  rhr.order = 1;
+  document.getElementById('rhr-ab').classList.add('active');
+  document.getElementById('rhr-ba').classList.remove('active');
+  renderRHR();
+};
+document.getElementById('rhr-ba').onclick = () => {
+  rhr.order = -1;
+  document.getElementById('rhr-ba').classList.add('active');
+  document.getElementById('rhr-ab').classList.remove('active');
+  renderRHR();
+};
+document.getElementById('btn-rhr-reflect').onclick = e => {
+  rhr.inverted = !rhr.inverted;
+  e.target.classList.toggle('active-toggle', rhr.inverted);
+  e.target.textContent = rhr.inverted ? '🪞 Restore: a, b' : '🪞 Invert Both: a→−a, b→−b';
+  renderRHR();
+};
+renderRHR();
+
+// ================= 3. UNIT VECTORS (i, j, k) CYCLIC RULE =================
+const svgIjk = document.getElementById('svg-ijk');
+const uNames = ['î', 'ĵ', 'k̂'];
+let uA = 0, uB = 1;
+
+function renderIJK() {
+  // Calculate uA x uB
+  let resTxt = '', sign = 0, resIdx = -1;
+  if (uA === uB) {
+    resTxt = `${uNames[uA]} × ${uNames[uB]} = 0`;
+    sign = 0;
+  } else if ((uA + 1) % 3 === uB) {
+    resIdx = (uA + 2) % 3;
+    resTxt = `${uNames[uA]} × ${uNames[uB]} = +${uNames[resIdx]}`;
+    sign = 1;
+  } else {
+    resIdx = (uB + 2) % 3;
+    resTxt = `${uNames[uA]} × ${uNames[uB]} = −${uNames[resIdx]}`;
+    sign = -1;
+  }
+
+  document.getElementById('f-ijk').textContent = resTxt;
+  document.getElementById('f-ijk').style.color = sign > 0 ? '#34d399' : (sign < 0 ? '#fb7185' : '#94a3b8');
+
+  // Draw Cyclic Wheel on left (cx=115, cy=125) & Mini 3D Triad on right (cx=272, cy=140)
+  const cx = 115, cy = 128, R = 68;
+  // Positions of i (top), j (bottom-right), k (bottom-left) -> clockwise i -> j -> k
+  const pos = [
+    { x: cx, y: cy - R },
+    { x: cx + R * 0.866, y: cy + R * 0.5 },
+    { x: cx - R * 0.866, y: cy + R * 0.5 }
+  ];
+
+  let html = `
+    <defs>
+      <marker id="mk-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+      <marker id="mk-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#243554" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="${cx}" y="${cy + 5}" fill="${sign > 0 ? '#34d399' : (sign < 0 ? '#fb7185' : '#94a3b8')}" font-size="13" font-weight="800" text-anchor="middle">${sign > 0 ? 'CW (+)' : (sign < 0 ? 'CCW (−)' : 'SAME (0)')}</text>
+  `;
+
+  // Highlight active step arc
+  if (sign !== 0) {
+    const p1 = pos[uA], p2 = pos[uB];
+    const sweep = sign > 0 ? 1 : 0;
+    const col = sign > 0 ? '#34d399' : '#fb7185';
+    const mk = sign > 0 ? 'url(#mk-g)' : 'url(#mk-r)';
+    // Shorten slightly from node centers
+    html += `<path d="M ${p1.x} ${p1.y} A ${R} ${R} 0 0 ${sweep} ${p2.x} ${p2.y}" fill="none" stroke="${col}" stroke-width="4" marker-end="${mk}"/>`;
+  }
+
+  // Draw i, j, k nodes on wheel
+  pos.forEach((p, idx) => {
+    let fill = '#1a2540', stroke = '#475569', tcol = '#cbd5e1';
+    if (idx === uA && idx === uB) { fill = '#fbbf24'; stroke = '#fff'; tcol = '#08101f'; }
+    else if (idx === uA) { fill = '#38bdf8'; stroke = '#fff'; tcol = '#08101f'; }
+    else if (idx === uB) { fill = '#fb7185'; stroke = '#fff'; tcol = '#08101f'; }
+    else if (idx === resIdx) { fill = '#fbbf24'; stroke = '#fff'; tcol = '#08101f'; }
+    html += `<circle cx="${p.x}" cy="${p.y}" r="20" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+    html += `<text x="${p.x}" y="${p.y + 6}" fill="${tcol}" font-size="16" font-weight="800" text-anchor="middle">${uNames[idx]}</text>`;
+  });
+
+  // Right side: 3D Right-Handed Triad (i = down-left, j = right, k = up)
+  const tx = 272, ty = 148;
+  const axes = [
+    { dx: -48, dy: 34,  lbl: 'î (x)' },
+    { dx:  66, dy: 8,   lbl: 'ĵ (y)' },
+    { dx:   0, dy: -76, lbl: 'k̂ (z)' }
+  ];
+  html += `<text x="${tx}" y="30" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Right-Handed Triad</text>`;
+  axes.forEach((ax, idx) => {
+    let col = '#475569', lw = 2.5;
+    if (idx === uA) { col = '#38bdf8'; lw = 4; }
+    else if (idx === uB) { col = '#fb7185'; lw = 4; }
+    else if (idx === resIdx) { col = '#fbbf24'; lw = 4.5; }
+    const ex = tx + ax.dx, ey = ty + ax.dy;
+    html += `<line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="${lw}" stroke-linecap="round"/>`;
+    // If negative result, also draw dashed opposite arrow!
+    if (idx === resIdx && sign < 0) {
+      html += `<line x1="${tx}" y1="${ty}" x2="${tx - ax.dx*0.85}" y2="${ty - ax.dy*0.85}" stroke="#fbbf24" stroke-width="4" stroke-dasharray="5 3"/>`;
+      html += `<text x="${tx - ax.dx*0.95}" y="${ty - ax.dy*0.95 + 5}" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">−${uNames[idx]}</text>`;
+    }
+    html += `<text x="${ex + (ax.dx === 0 ? 0 : Math.sign(ax.dx)*14)}" y="${ey + (ax.dy < 0 ? -10 : 14)}" fill="${col}" font-size="12" font-weight="800" text-anchor="middle">${ax.lbl}</text>`;
+  });
+  html += `<circle cx="${tx}" cy="${ty}" r="4.5" fill="#fff"/>`;
+
+  svgIjk.innerHTML = html;
+}
+
+document.querySelectorAll('#uvec-a .uvec-btn').forEach(b => {
+  b.onclick = () => {
+    uA = parseInt(b.dataset.u);
+    document.querySelectorAll('#uvec-a .uvec-btn').forEach(x => x.classList.remove('active-a'));
+    b.classList.add('active-a');
+    renderIJK();
+  };
+});
+document.querySelectorAll('#uvec-b .uvec-btn').forEach(b => {
+  b.onclick = () => {
+    uB = parseInt(b.dataset.u);
+    document.querySelectorAll('#uvec-b .uvec-btn').forEach(x => x.classList.remove('active-b'));
+    b.classList.add('active-b');
+    renderIJK();
+  };
+});
+renderIJK();
+
+// ================= 4. DETERMINANT & NCERT EXAMPLE 6.4 =================
+let vecA = [3, -4, 5];
+let vecB = [-2, 1, -3];
+let selCol = 0; // 0 = i, 1 = j, 2 = k
+
+function fmtVec(v) {
+  const [x, y, z] = v;
+  const part = (val, u, first) => {
+    if (val === 0) return '';
+    const sign = val > 0 ? (first ? '' : ' + ') : (first ? '−' : ' − ');
+    const abs = Math.abs(val);
+    return `${sign}${abs === 1 ? '' : abs}${u}`;
+  };
+  let s = part(x, 'î', true);
+  s += part(y, 'ĵ', s === '');
+  s += part(z, 'k̂', s === '');
+  return s || '0';
+}
+
+function renderDet() {
+  const grid = document.getElementById('det-grid');
+  const heads = ['î', 'ĵ', 'k̂'];
+  // Determine minor columns for selCol
+  const remCols = [0, 1, 2].filter(c => c !== selCol);
+  const [c1, c2] = remCols;
+
+  let html = '';
+  // Row 0: i, j, k headers
+  for (let c = 0; c < 3; c++) {
+    html += `<div class="det-cell det-head ${c === selCol ? 'selected' : ''}" data-col="${c}">${heads[c]}</div>`;
+  }
+  // Row 1: vecA
+  for (let c = 0; c < 3; c++) {
+    let cls = '';
+    if (c === selCol) cls = 'crossed';
+    else if (c === c1) cls = 'diag-main';
+    else if (c === c2) cls = 'diag-off';
+    html += `<div class="det-cell ${cls}">${vecA[c]}</div>`;
+  }
+  // Row 2: vecB
+  for (let c = 0; c < 3; c++) {
+    let cls = '';
+    if (c === selCol) cls = 'crossed';
+    else if (c === c2) cls = 'diag-main';
+    else if (c === c1) cls = 'diag-off';
+    html += `<div class="det-cell ${cls}">${vecB[c]}</div>`;
+  }
+  grid.innerHTML = html;
+
+  grid.querySelectorAll('.det-head').forEach(el => {
+    el.onclick = () => { selCol = parseInt(el.dataset.col); renderDet(); };
+  });
+
+  // Compute cross & dot
+  const cx = vecA[1] * vecB[2] - vecA[2] * vecB[1];
+  const cy = -(vecA[0] * vecB[2] - vecA[2] * vecB[0]);
+  const cz = vecA[0] * vecB[1] - vecA[1] * vecB[0];
+  const dot = vecA[0] * vecB[0] + vecA[1] * vecB[1] + vecA[2] * vecB[2];
+
+  // Step formula for selected column
+  const cofSign = selCol === 1 ? '−1' : '+1';
+  const mainProd = vecA[c1] * vecB[c2];
+  const offProd = vecA[c2] * vecB[c1];
+  const resComp = selCol === 0 ? cx : (selCol === 1 ? cy : cz);
+  document.getElementById('f-det-step').textContent =
+    `${heads[selCol]}: (${cofSign}) × [ (${vecA[c1]})(${vecB[c2]}) − (${vecA[c2]})(${vecB[c1]}) ] = (${cofSign}) × [${mainProd} − (${offProd})] = ${resComp >= 0 ? '+' + resComp : resComp}`;
+
+  document.getElementById('ro-det-res').textContent = fmtVec([cx, cy, cz]);
+  document.getElementById('ro-det-dot').textContent = dot;
+
+  // Render compact mobile steppers
+  const renderSteppers = (containerId, arr, prefix, colVar) => {
+    const box = document.getElementById(containerId);
+    const subs = ['x', 'y', 'z'];
+    box.innerHTML = '';
+    arr.forEach((val, idx) => {
+      const d = document.createElement('div');
+      d.className = 'stepper';
+      d.innerHTML = `<div class="stepper-lbl">${prefix}${subs[idx]}</div>` +
+        `<div class="stepper-row">` +
+        `<button class="st-btn" data-d="-1">−</button>` +
+        `<span class="st-val" style="color:var(${colVar})">${val}</span>` +
+        `<button class="st-btn" data-d="1">+</button></div>`;
+      d.querySelectorAll('.st-btn').forEach(btn => {
+        btn.onclick = () => {
+          arr[idx] = Math.max(-9, Math.min(9, arr[idx] + parseInt(btn.dataset.d)));
+          renderDet();
+        };
+      });
+      box.appendChild(d);
+    });
+  };
+  renderSteppers('inputs-a', vecA, 'a_', '--cyan');
+  renderSteppers('inputs-b', vecB, 'b_', '--rose');
+}
+
+document.getElementById('btn-det-ex64').onclick = () => {
+  vecA = [3, -4, 5]; vecB = [-2, 1, -3]; selCol = 0; renderDet();
+};
+document.getElementById('btn-det-swap').onclick = () => {
+  const tmp = [...vecA]; vecA = [...vecB]; vecB = tmp; renderDet();
+};
+renderDet();
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz65 = [
+  {
+    emoji: '📐',
+    title: 'What is the geometric meaning of the magnitude |a × b|?',
+    desc: 'Consider two vectors a and b drawn tail-to-tail at angle θ.',
+    opts: [
+      'The perimeter of the parallelogram formed by a and b',
+      'The area of the parallelogram formed by a and b',
+      'The length of the diagonal a + b',
+      'The projection of a onto b'
+    ],
+    ans: 1,
+    exp: 'Correct! Base a times height (b sin θ) gives the exact area of the parallelogram spanned by a and b.'
+  },
+  {
+    emoji: '🔄',
+    title: 'How does b × a compare to a × b?',
+    desc: 'Think about reversing the sweep direction in the right-hand rule.',
+    opts: [
+      'b × a = a × b (commutative)',
+      'b × a = −(a × b) (anti-commutative)',
+      'b × a is perpendicular to a × b',
+      'b × a = 0'
+    ],
+    ans: 1,
+    exp: 'Correct! Reversing the order reverses the curl sense, flipping the direction of the vector: b × a = −(a × b).'
+  },
+  {
+    emoji: '🎯',
+    title: 'If two non-zero vectors a and b are parallel (θ = 0°) or anti-parallel (θ = 180°), what is a × b?',
+    desc: 'Recall |a × b| = ab sin θ.',
+    opts: [
+      'ab (maximum value)',
+      '−ab',
+      '0 (zero vector)',
+      'a + b'
+    ],
+    ans: 2,
+    exp: 'Correct! Since sin 0° = sin 180° = 0, the cross product of any two parallel or anti-parallel vectors (including a × a) is zero.'
+  },
+  {
+    emoji: '🔁',
+    title: 'Using the cyclic rule for right-handed unit vectors (î, ĵ, k̂), what is (k̂ × ĵ)?',
+    desc: 'Remember clockwise order: î → ĵ → k̂ → î.',
+    opts: [
+      '+î',
+      '−î',
+      '+k̂',
+      '0'
+    ],
+    ans: 1,
+    exp: 'Correct! Moving from k̂ to ĵ goes AGAINST the cyclic order î → ĵ → k̂, so k̂ × ĵ = −î.'
+  },
+  {
+    emoji: '🪞',
+    title: 'Under reflection (a → −a and b → −b), what happens to c = a × b?',
+    desc: 'A key property highlighted in NCERT Section 6.5.',
+    opts: [
+      'c flips to −c',
+      'c remains unchanged: (−a) × (−b) = +(a × b)',
+      'c becomes zero',
+      'c rotates by 90°'
+    ],
+    ans: 1,
+    exp: 'Correct! (−a) × (−b) = (−1)(−1)(a × b) = +(a × b). Cross products do not change sign under reflection.'
+  },
+  {
+    emoji: '🧮',
+    title: 'What is the dot product of a with (a × b), i.e., a · (a × b)?',
+    desc: 'Think about the angle between a and (a × b).',
+    opts: [
+      'a² b',
+      'a b sin θ',
+      'Always 0',
+      '1'
+    ],
+    ans: 2,
+    exp: 'Correct! Since (a × b) is strictly perpendicular (90°) to both a and b, a · (a × b) = |a||a×b| cos 90° = 0!'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz65[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz65.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz65.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz65.length}`;
+      if (qIdx < quiz65.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+</script>
+</body>
+</html>
