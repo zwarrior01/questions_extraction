@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>6.6 Angular velocity and its relation with linear velocity | Class XI Physics</title>
+<meta name="description" content="Self-contained NCERT Class 11 Physics notes for 6.6 and 6.6.1 with interactive labs, worked problems, Exemplar 7.4 and 7.16, and exam traps.">
+<style>
+:root{--navy:#12233c;--ink:#1d2e46;--soft:#58708b;--bg:#f5f7fb;--paper:#fff;--line:#dae3ee;--blue:#1769b1;--teal:#137d7b;--gold:#9c6500;--purple:#6b49a6;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.72;font-size:15.8px}
+a{color:var(--blue)}button,a,input,summary{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f4bd55;outline-offset:3px}
+.skip{position:absolute;top:-100px;left:10px;background:#fff;z-index:200;padding:8px}.skip:focus{top:10px}
+.hero{color:#fff;background:linear-gradient(125deg,#12233c,#1c4b6b 70%,#146b74);padding:45px 20px 36px}.hero-inner{max-width:1120px;margin:auto}.crumb{font-weight:700;letter-spacing:.11em;text-transform:uppercase;font-size:11px;color:#ade7ec}.hero h1{font-size:clamp(29px,4.5vw,48px);letter-spacing:-.04em;line-height:1.14;max-width:850px;margin:13px 0 17px}.hero p{font-size:17px;max-width:800px;color:#e5f1f7;margin:0}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pill{border:1px solid #ffffff52;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:#edfbff}
+.shell{max-width:1160px;margin:0 auto;padding:27px 20px 70px;display:grid;grid-template-columns:224px minmax(0,1fr);gap:26px;align-items:start}.toc{position:sticky;top:18px;padding:17px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}.toc strong{font-size:12px;color:#63758c;letter-spacing:.1em;text-transform:uppercase}.toc a{display:block;padding:7px 9px;border-radius:8px;color:#2e4f69;text-decoration:none;font-size:13px;line-height:1.4}.toc a:hover{background:#e9f4fa}.content{min-width:0}.sect{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,32px);margin-bottom:20px;box-shadow:0 3px 20px #16325409;scroll-margin-top:16px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:800;margin:0 0 8px}.sect h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.03em;line-height:1.2;margin:0 0 17px;color:var(--navy)}.sect h3{font-size:18px;line-height:1.4;color:var(--navy);margin:22px 0 9px}.sect p{margin:10px 0}.intro{font-size:17px;color:#344963}.lead{color:#415770;font-size:16.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.mini{border:1px solid var(--line);border-radius:11px;padding:15px;background:#fbfdff}.mini b{display:block;color:var(--navy)}.mini small{color:var(--soft);font-size:12px}
+.eq{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;border:1px solid #d6e5f0;border-left:4px solid var(--blue);border-radius:11px;padding:13px 11px;margin:17px 0;background:#f3f9ff;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.eq .formula{font-family:"Cambria Math","STIX Two Math","DejaVu Serif",Georgia,serif;color:#163b62;font-size:clamp(18px,3.3vw,25px);font-weight:500;white-space:nowrap;line-height:1.7}.eq .tag{font-size:11px;font-weight:800;white-space:nowrap;color:#486d8d;background:#e6f2fc;padding:4px 7px;border-radius:6px}.eq.compact .formula{font-size:19px}.vct{font-weight:800;font-style:italic}.steps{counter-reset:steps;list-style:none;margin:15px 0;padding:0}.steps li{counter-increment:steps;position:relative;padding:0 0 14px 44px;min-height:36px}.steps li:before{content:counter(steps);position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#e5f1fc;color:#135589;font-weight:800;font-size:12px}.steps li:last-child{padding-bottom:0}
+.note,.warning,.success{padding:13px 16px;border-radius:10px;background:#eef8fb;border-left:4px solid #258c98;font-size:14px;margin:14px 0}.warning{background:#fff8eb;border-left-color:#d69b2c}.success{background:#ecf8f2;border-left-color:#229166}
+.figure{background:#fcfeff;border:1px solid var(--line);border-radius:13px;padding:10px;margin:16px 0}.figure svg{display:block;width:100%;height:auto}.figure figcaption{font-size:12px;color:var(--soft);margin-top:7px;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:13.7px;text-align:left}th,td{padding:11px 12px;vertical-align:top;border-bottom:1px solid #e4eaf1}th{background:#ecf2f7;color:#21445e}tr:last-child td{border-bottom:0}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.tablewrap table{min-width:550px}
+mark{background:#fff0c5;color:#6f4900;padding:0 3px;border-radius:3px}code{font-family:ui-monospace,monospace;font-size:.89em;background:#eef3f8;border-radius:4px;padding:2px 5px}.worked{border:1px solid #d5e5ed;border-radius:13px;overflow:hidden;margin:14px 0;background:#fff}.worked h3{background:#f0f7fc;margin:0;padding:13px 16px;font-size:16px}.worked .inside{padding:14px 17px}.worked .inside p:first-child{margin-top:0}
+.lab-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0}.micro{color:#526a83;font-size:12px}.lab-frame{width:100%;height:880px;border:1px solid #233955;border-radius:14px;background:#0b1120;display:block}.lab-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}.lab-steps div{background:#f1f6fa;border:1px solid #dce7f1;border-radius:11px;padding:12px;font-size:13px}.lab-steps b{display:block;color:#123b5b}
+.practice details{border:1px solid var(--line);border-radius:10px;margin:11px 0;padding:13px 16px;background:#fbfdff}.practice summary{font-weight:750;color:var(--navy);cursor:pointer;line-height:1.5}.practice details[open]{background:#fff}.answer{border-top:1px solid #e0e8ef;margin-top:12px;padding-top:9px;font-size:14px}
+.test{background:#f2f7ff;border-left:4px solid #567cc2;padding:12px 15px;margin:13px 0;border-radius:8px}.kicker{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-radius:5px;background:#e8f2fa;color:#2b6283;padding:4px 7px;font-weight:800}
+.graphline{stroke:#247dbd;stroke-width:5;stroke-linecap:round}.meta{font-size:12px;color:#5b7184}.footer{color:#61758a;font-size:12px;text-align:center;padding:18px}
+@media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr);gap:11px}.toc{position:static;display:flex;gap:5px;align-items:center;overflow:auto;white-space:nowrap;padding:9px}.toc strong{flex:none;padding:0 7px}.toc a{display:inline-block;flex:none}.hero{padding:34px 17px 29px}.lab-frame{height:900px}}
+@media(max-width:520px){body{font-size:14.5px}.shell{padding:12px 10px 45px}.sect{padding:17px;margin-bottom:13px;border-radius:13px}.hero h1{font-size:29px}.hero p{font-size:14px}.grid2,.grid3,.lab-steps{grid-template-columns:1fr}.eq{justify-content:flex-start}.lab-frame{height:930px}.lab-intro{display:block}.tablewrap{margin-left:0}}
+@media print{.hero{background:white;color:black;padding:14px 0}.hero p,.crumb{color:#444}.shell{display:block}.toc,.lab-frame{display:none}.sect{break-inside:avoid;box-shadow:none}.worked{break-inside:avoid}details .answer{display:block}a{color:#333}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="hero">
+<div class="hero-inner">
+<div class="crumb">NCERT Class XI Physics · Chapter 6 · Section 6.6 + 6.6.1</div>
+<h1>Angular velocity &amp; its relation with linear velocity</h1>
+<p>One wheel. One angular velocity. Many different linear speeds. Understand the geometry, derive the vector relation, then test it with real, interactive simulations.</p>
+<div class="pills"><span class="pill">NCERT grounded</span><span class="pill">NEET/JEE ready</span><span class="pill">4 live labs + quiz</span><span class="pill">Exemplar 7.4 &amp; 7.16 solved</span><span class="pill">Fully offline</span></div>
+</div>
+</header>
+<div class="shell">
+<nav class="toc" aria-label="Lesson contents">
+<strong>Jump to</strong>
+<a href="#goals">Learning map</a>
+<a href="#idea">01 · Same ω, different v</a>
+<a href="#measure">02 · Angular velocity</a>
+<a href="#direction">03 · Direction of ω</a>
+<a href="#vector">04 · Why v = ω × r</a>
+<a href="#accel">05 · Angular acceleration</a>
+<a href="#laboratory">06 · Interactive labs</a>
+<a href="#worked">07 · Worked examples</a>
+<a href="#exemplar">08 · NCERT Exemplar</a>
+<a href="#traps">09 · Exam traps</a>
+<a href="#practice">10 · Practice</a>
+<a href="#recap">11 · One-page recap</a>
+</nav>
+<main class="content" id="main">
+<section class="sect" id="goals">
+<p class="eyebrow">The route through this lesson</p><h2>What you will be able to explain</h2>
+<div class="grid2">
+<div class="mini"><b>Same ω, different v</b><small>Why the rim moves faster than points near the axis.</small></div>
+<div class="mini"><b>Direction from geometry</b><small>How to orient ω and the tangent velocity with the right hand.</small></div>
+<div class="mini"><b>Origin-independent cross product</b><small>Why only the distance perpendicular to the axis matters.</small></div>
+<div class="mini"><b>Speeding up vs changing direction</b><small>Why zero angular acceleration does not mean zero linear acceleration.</small></div>
+</div>
+<p class="intro">A small question to carry through the chapter: <strong>Two dots are painted on the same spinning disc. Which one has greater speed—the dot near the hub or the dot near the rim?</strong> The surprising part is that both have exactly the same angular velocity.</p>
+</section>
+
+<section class="sect" id="idea">
+<p class="eyebrow">01 · Build the picture</p><h2>The same turn can be two different journeys</h2>
+<p>Imagine a rigid disc spinning about its fixed <strong>z-axis</strong>. Choose a particle P anywhere on it. As the disc turns, P traces a circle whose centre C is on the axis; the circle lies in a plane perpendicular to the axis.</p>
+<p>After the disc turns through an angle Δθ, every marked point shares the <strong>same angular displacement</strong> in the <strong>same time</strong>. But a point twice as far from the axis traces an arc twice as long. Its linear speed must therefore be twice as large.</p>
+<figure class="figure">
+<svg viewBox="0 0 720 300" role="img" aria-label="Two concentric circular tracks, shared angular displacement, greater arc distance at greater radius">
+<defs><marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1684a0"/></marker></defs>
+<rect width="720" height="300" rx="14" fill="#f7fbff"/>
+<circle cx="248" cy="157" r="113" fill="#e5f4f8" stroke="#a6c8d1" stroke-width="2"/>
+<circle cx="248" cy="157" r="56" fill="#f5fbfd" stroke="#9bbdc6" stroke-width="2"/>
+<path d="M248 157 L361 157 M248 157 L304.5 59.2" stroke="#879caf" stroke-width="2"/>
+<path d="M361 157 A113 113 0 0 0 304.5 59.2" fill="none" stroke="#1769b1" stroke-width="6" stroke-linecap="round"/>
+<path d="M304 157 A56 56 0 0 0 276 108.5" fill="none" stroke="#168779" stroke-width="6" stroke-linecap="round"/>
+<circle cx="248" cy="157" r="5" fill="#18334d"/><text x="237" y="178" font-size="15" fill="#18334d">C</text>
+<circle cx="361" cy="157" r="7" fill="#1769b1"/><circle cx="304" cy="157" r="7" fill="#168779"/>
+<path d="M294 140 A50 50 0 0 0 273 114" fill="none" stroke="#f1a23b" stroke-width="3"/><text x="291" y="127" fill="#946210" font-size="17" font-weight="bold">Δθ</text>
+<path d="M370 158 L370 105" stroke="#1769b1" stroke-width="3.5" marker-end="url(#arrA)"/><path d="M314 155 L314 121" stroke="#168779" stroke-width="3.5" marker-end="url(#arrA)"/>
+<text x="398" y="85" fill="#1c486a" font-size="20" font-weight="700">Same Δθ, same Δt</text>
+<text x="398" y="132" fill="#1769b1" font-size="17">Outer arc: s₂ = r₂Δθ</text>
+<text x="398" y="166" fill="#168779" font-size="17">Inner arc: s₁ = r₁Δθ</text>
+<text x="398" y="217" fill="#415770" font-size="16">If r₂ = 2r₁, then s₂ = 2s₁</text>
+<text x="398" y="246" fill="#415770" font-size="16">and v₂ = 2v₁.</text>
+</svg>
+<figcaption>Not to scale. The speed arrows are tangent to the paths. The point on the axis stays at rest.</figcaption>
+</figure>
+<div class="note"><strong>NCERT's characterisation:</strong> in pure translation all points of a rigid body have the same linear velocity at an instant; in pure rotation about a fixed axis all points share the same angular velocity at an instant.</div>
+</section>
+
+<section class="sect" id="measure">
+<p class="eyebrow">02 · From angles to speed</p><h2>Measuring the rate of rotation</h2>
+<p>Measure angular position θ in <strong>radians</strong>. The average angular velocity over an interval is the angular displacement divided by the elapsed time. Shrinking the interval gives the instantaneous rate.</p>
+<div class="eq"><span class="formula">ω<sub>avg</sub> = Δθ / Δt</span><span class="tag">Definition</span></div>
+<div class="eq"><span class="formula">ω = dθ / dt</span><span class="tag">Instantaneous</span></div>
+<p>The standard unit is <strong>rad s<sup>−1</sup></strong>. A revolution is 2π radians. Use a chosen sign convention, normally anticlockwise positive when viewed from the positive axis.</p>
+<h3>Derivation you should remember—not merely memorise</h3>
+<ol class="steps">
+<li>For a point at perpendicular radius r from the axis, its arc length is <strong>s = rθ</strong> (θ in radians).</li>
+<li>On differentiating, the instantaneous tangential speed is <strong>ds/dt = r(dθ/dt)</strong> because r is fixed for a particle in a rigid body rotating about a fixed axis.</li>
+<li>Substitute ω = dθ/dt. For magnitudes, <strong>v = |ω|r</strong>. When ω denotes the nonnegative angular speed, the familiar textbook form is v = ωr.</li>
+</ol>
+<div class="eq"><span class="formula">v<sub>i</sub> = ω r<sub>i</sub></span><span class="tag">NCERT (6.19), speeds</span></div>
+<div class="grid3">
+<div class="mini"><b>Same ω</b><small>All points turn through the same angle per second.</small></div>
+<div class="mini"><b>Different v</b><small>The point at larger perpendicular radius moves faster.</small></div>
+<div class="mini"><b>Axis: r = 0</b><small>Its points have zero linear velocity for pure fixed-axis rotation.</small></div>
+</div>
+<p class="warning"><strong>Exam trap:</strong> here r is distance <em>from the axis</em>, not necessarily the length of a position vector drawn from an arbitrary point on the axis. In the vector derivation we will call the former <strong>r<sub>⊥</sub></strong>.</p>
+</section>
+
+<section class="sect" id="direction">
+<p class="eyebrow">03 · Vector sense</p><h2>Why angular velocity points along the axis</h2>
+<p>Linear velocity <b class="vct">v</b> lies along the instantaneous tangent to each particle's circle. Angular velocity <b class="vct">ω</b> instead points <strong>along the axis of rotation</strong>. The right-hand screw rule sets its direction: curl your right-hand fingers in the sense of rotation; your thumb gives the direction of <b class="vct">ω</b>.</p>
+<div class="grid2">
+<div class="mini"><span class="kicker">Looking from +z toward the disc</span><b>Anticlockwise ↺</b><p>Right thumb points toward you: <strong>+z, out of the page (⊙)</strong>.</p></div>
+<div class="mini"><span class="kicker">Looking from +z toward the disc</span><b>Clockwise ↻</b><p>Right thumb points away from you: <strong>−z, into the page (⊗)</strong>.</p></div>
+</div>
+<p>On reversing rotation, every particle's tangent velocity reverses and the angular velocity vector reverses. In fixed-axis motion the <em>axis line</em> stays fixed, but the vector can reverse direction along it. In more general rotations, the axis direction itself may change.</p>
+<div class="note"><strong>Remember:</strong> “ω points along the axis” is not “ω points in the direction in which particles move.” A particle travels tangentially; ω points perpendicular to its circular plane.</div>
+</section>
+
+<section class="sect" id="vector">
+<p class="eyebrow">04 · NCERT Fig. 6.17 unpacked</p><h2>The vector relation: velocity is a cross product</h2>
+<p>Choose origin O anywhere <strong>on the fixed rotation axis</strong>. Particle P describes a circular path centred at C, also on the axis. Define the full position vector <b class="vct">r</b> = OP. It splits into one part along the axis and one part perpendicular to it:</p>
+<div class="eq"><span class="formula"><b class="vct">r</b> = <b>OC</b> + <b>CP</b></span><span class="tag">Geometry</span></div>
+<figure class="figure">
+<svg viewBox="0 0 720 336" role="img" aria-label="An origin on the vertical rotation axis, an orbit centre C, particle P, and vectors OC, CP, OP">
+<defs><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#256da8"/></marker><marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15967c"/></marker><marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c56b2c"/></marker></defs>
+<rect width="720" height="336" rx="13" fill="#f7fbff"/>
+<ellipse cx="280" cy="160" rx="170" ry="59" fill="#eaf8f7" stroke="#90bcb8" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M280 300V25" stroke="#748eaa" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M280 283L280 163" stroke="#9eaab6" stroke-width="5"/><path d="M280 163 L430 136" stroke="#17947a" stroke-width="5" marker-end="url(#arrC)"/>
+<path d="M280 283 L430 136" stroke="#256da8" stroke-width="4" marker-end="url(#arrB)"/>
+<path d="M280 283 L280 34" stroke="#ba8326" stroke-width="3" marker-end="url(#arrD)"/>
+<path d="M430 136L471 98" stroke="#bb5d53" stroke-width="4" marker-end="url(#arrD)"/>
+<circle cx="280" cy="283" r="6" fill="#18344f"/><circle cx="280" cy="163" r="6" fill="#18344f"/><circle cx="430" cy="136" r="7" fill="#bb5d53"/>
+<g font-family="system-ui" font-size="17" font-weight="600"><text x="259" y="307" fill="#173c57">O</text><text x="260" y="157" fill="#173c57">C</text><text x="438" y="147" fill="#a34d3b">P</text><text x="306" y="67" fill="#9b6712">ω (+z)</text><text x="350" y="244" fill="#256da8">r = OP</text><text x="335" y="141" fill="#168470">r⊥ = CP</text><text x="478" y="96" fill="#a34d3b">v tangent</text><text x="295" y="215" fill="#718298">OC</text><text x="275" y="21" fill="#718298">z</text></g>
+<g font-family="system-ui" font-size="16" fill="#475e74"><text x="495" y="196">ω × OC = 0</text><text x="495" y="228">ω × CP → tangent</text><text x="495" y="260">|v| = |ω| r⊥</text></g>
+</svg>
+<figcaption>A schematic of NCERT Fig. 6.17(b); positions and arrows are illustrative, not to scale.</figcaption>
+</figure>
+<ol class="steps">
+<li>Expand the cross product using distributivity: <strong><b class="vct">ω</b> × <b class="vct">r</b> = <b class="vct">ω</b> × <b>OC</b> + <b class="vct">ω</b> × <b>CP</b></strong>.</li>
+<li>Because <b>OC</b> lies on the axis parallel to <b class="vct">ω</b>, the first cross product is <strong>zero</strong>.</li>
+<li><b>CP</b> is perpendicular to the axis. So <b class="vct">ω</b> × <b>CP</b> has magnitude <strong>|ω| r<sub>⊥</sub></strong>, is perpendicular to the radius and the axis, and points along the correct tangent by the right-hand rule.</li>
+<li>That is precisely the particle's linear velocity. The equation is vectorial: it supplies <strong>both direction and magnitude</strong>.</li>
+</ol>
+<div class="eq"><span class="formula"><b class="vct">v</b> = <b class="vct">ω</b> × <b class="vct">r</b></span><span class="tag">NCERT (6.20)</span></div>
+<div class="eq compact"><span class="formula">|<b class="vct">v</b>| = |<b class="vct">ω</b>||<b class="vct">r</b>| sinφ = |ω|r<sub>⊥</sub></span><span class="tag">Magnitude</span></div>
+<div class="note"><strong>Important:</strong> moving O <em>along the fixed axis</em> changes OP, but not <b class="vct">v</b>, because the extra parallel component vanishes in the cross product. Do not assume the same bare formula for an arbitrarily moving origin; a translational velocity term may then be needed.</div>
+<p>NCERT notes that <b class="vct">v</b> = <b class="vct">ω</b> × <b class="vct">r</b> also applies to a rigid body rotating with <strong>one point fixed</strong> when <b class="vct">r</b> is taken from that fixed point.</p>
+</section>
+
+<section class="sect" id="accel">
+<p class="eyebrow">05 · Section 6.6.1</p><h2>Angular acceleration: is the wheel speeding up?</h2>
+<p>As linear acceleration measures the rate of change of linear velocity, angular acceleration <b class="vct">α</b> measures the rate of change of the <em>angular-velocity vector</em>.</p>
+<div class="eq"><span class="formula"><b class="vct">α</b> = d<b class="vct">ω</b>/dt</span><span class="tag">NCERT (6.21)</span></div>
+<p>For a fixed axis, assign positive and negative senses along that axis. The component equation is then:</p>
+<div class="eq"><span class="formula">α = dω/dt</span><span class="tag">NCERT (6.22)</span></div>
+<div class="tablewrap"><table><thead><tr><th>Angular velocity ω</th><th>Angular acceleration α</th><th>What happens to speed?</th></tr></thead><tbody>
+<tr><td>Positive</td><td>Positive</td><td>Speeds up anticlockwise</td></tr>
+<tr><td>Positive</td><td>Negative</td><td>Slows anticlockwise (may later reverse)</td></tr>
+<tr><td>Negative</td><td>Negative</td><td>Speeds up clockwise</td></tr>
+<tr><td>Negative</td><td>Positive</td><td>Slows clockwise (may later reverse)</td></tr>
+</tbody></table></div>
+<p>In <strong>general rotation</strong>, a change in the magnitude <em>or direction</em> of <b class="vct">ω</b> can produce angular acceleration. For fixed-axis rotation, the direction is confined to the axis line, so signed scalar components are sufficient.</p>
+<div class="warning"><strong>Two accelerations—not the same thing:</strong> a particle in uniform circular motion has α = 0 and tangential acceleration a<sub>t</sub> = 0, but its linear velocity direction keeps changing, so it has centripetal acceleration a<sub>c</sub> = ω<sup>2</sup>r<sub>⊥</sub>. These linear-acceleration components are an exam-useful extension beyond NCERT's definitions in 6.6.1.</div>
+</section>
+
+<section class="sect" id="laboratory">
+<p class="eyebrow">06 · Learn by changing one thing at a time</p><h2>Interactive physics laboratory</h2>
+<p>Gemini's original working simulations are embedded <strong>in full</strong> below, including their own controls, animations, live quantities and six-question concept check. The page runs without external scripts, fonts, CDNs or network access.</p>
+<div class="lab-steps">
+<div><b>Lab 1 · Disc explorer</b>Change signed ω and probe radius. See identical angular velocity, unequal tangent speeds and zero speed on the axis.</div>
+<div><b>Lab 2 · 3D vector lab</b>Drag to rotate the view, shift the origin along z and reverse ω. See the tangent vector stay correct.</div>
+<div><b>Lab 3 · Angular acceleration</b>Brake or accelerate; compare tangential, centripetal and total acceleration with an ω(t) trace.</div>
+<div><b>Lab 4 + Quiz · Coupled pulleys</b>Explore equal belt speed, unequal angular speeds, then answer six concept questions.</div>
+</div>
+<div class="lab-intro"><p class="micro"><strong>How to use:</strong> pick a tab inside the dark simulator. It is independently scrollable. The original Gemini interface and its simulation code are preserved.</p><span class="kicker">Live · offline · touch-friendly</span></div>
+<iframe class="lab-frame" id="gemini-labs" title="Gemini interactive angular velocity simulations with disc, 3D vector, angular acceleration, belt, and quiz" sandbox="allow-scripts" loading="eager" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;NCERT Class 11 Physics — 6.6 Angular Velocity &amp;amp; Linear Velocity&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+  .btn.active-toggle {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type=&quot;range&quot;] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header&gt;
+  &lt;div class=&quot;badge&quot;&gt;NCERT Class 11 • Chapter 6 • Section 6.6&lt;/div&gt;
+  &lt;h1&gt;Angular Velocity &amp;amp; Linear Velocity&lt;/h1&gt;
+  &lt;p&gt;Explore v = ωr, 3D v = ω × r, angular acceleration α &amp;amp; belt drives&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;nav-wrap&quot;&gt;
+  &lt;div class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;
+    &lt;button class=&quot;tab active&quot; data-target=&quot;sec-vr&quot;&gt;1. Same ω, v = ωr&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-3d&quot;&gt;2. 3D v = ω × r&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-alpha&quot;&gt;3. Angular Accel α&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-belt&quot;&gt;4. Belt Drive Lab&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-quiz&quot;&gt;5. Concept Check&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;main&gt;
+  &lt;!-- ================= 1. SAME OMEGA, DIFFERENT v = w * r ================= --&gt;
+  &lt;section id=&quot;sec-vr&quot; class=&quot;panel active&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;1. Same ω, Linear Speed v = ω · r&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Every point on the spinning disc sweeps the exact same angle Δθ in time Δt (same ω), yet outer points travel much faster!&lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;canvas id=&quot;cv-vr&quot; width=&quot;720&quot; height=&quot;460&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;stage-hint&quot;&gt;Drag slider to change ω (CCW + or CW −) • Watch v = ω·r&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Angular Velocity ω&lt;/span&gt;&lt;span id=&quot;val-vr-w&quot;&gt;+2.0 rad/s (CCW)&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-vr-w&quot; min=&quot;-5&quot; max=&quot;5&quot; step=&quot;0.2&quot; value=&quot;2.0&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Probe Particle Radius r_probe (gold)&lt;/span&gt;&lt;span id=&quot;val-vr-r&quot;&gt;2.4 m&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-vr-r&quot; min=&quot;0&quot; max=&quot;3.0&quot; step=&quot;0.1&quot; value=&quot;2.4&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-vr-play&quot;&gt;Pause&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-vr-rev&quot;&gt;Reverse ω&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot; id=&quot;f-vr&quot;&gt;ω = dθ/dt = +2.0 rad/s  |  v_probe = |ω|·r = 2.0 × 2.4 = 4.8 m/s&lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Inner (r=1m)&lt;/div&gt;&lt;div class=&quot;v green&quot; id=&quot;ro-vr-1&quot;&gt;2.0 m/s&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Probe (gold)&lt;/div&gt;&lt;div class=&quot;v amber&quot; id=&quot;ro-vr-p&quot;&gt;4.8 m/s&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Axis (r=0)&lt;/div&gt;&lt;div class=&quot;v cyan&quot;&gt;0.0 m/s&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout&quot;&gt;
+        &lt;strong&gt;NCERT Section 6.6:&lt;/strong&gt; In a rigid body rotating about a fixed axis, &lt;strong&gt;all particles share the same angular velocity ω&lt;/strong&gt;, while linear speed &lt;strong&gt;v = ω r&lt;/strong&gt; scales linearly with perpendicular distance &lt;em&gt;r&lt;/em&gt; from the axis (zero on the axis!).
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 2. 3D VECTOR RELATION v = w x r (NCERT FIG 6.17) ================= --&gt;
+  &lt;section id=&quot;sec-3d&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;2. 3D Vector Relation: v = ω × r (Fig. 6.17)&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Drag to orbit the 3D scene! Now slide the origin O up and down the z-axis — notice how &lt;strong&gt;r&lt;/strong&gt; tilts, yet &lt;strong&gt;v = ω × r&lt;/strong&gt; never changes!&lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;canvas id=&quot;cv-3d&quot; width=&quot;720&quot; height=&quot;500&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;stage-hint&quot;&gt;Drag to rotate 3D view • ω along z, v tangent to circle&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Slide Origin O Along Fixed Axis (z_O)&lt;/span&gt;&lt;span id=&quot;val-3d-zo&quot;&gt;−1.0 m&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-3d-zo&quot; min=&quot;-1.6&quot; max=&quot;1.6&quot; step=&quot;0.1&quot; value=&quot;-1.0&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Angular Velocity ω (Right-Hand Rule)&lt;/span&gt;&lt;span id=&quot;val-3d-w&quot;&gt;+2.0 rad/s (+k̂)&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-3d-w&quot; min=&quot;-3.5&quot; max=&quot;3.5&quot; step=&quot;0.1&quot; value=&quot;2.0&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-3d-toggle&quot;&gt;Pause&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-3d-view&quot;&gt;Reset 3D Angle&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot; id=&quot;f-3d&quot;&gt;r = OC + CP  ⇒  ω × r = 0 + ω × CP  ⇒  |v| = ω·r·sin(θ) = ω·r⊥&lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;|r| = OP&lt;/div&gt;&lt;div class=&quot;v cyan&quot; id=&quot;ro-3d-r&quot;&gt;1.80 m&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;r⊥ = r sin θ&lt;/div&gt;&lt;div class=&quot;v green&quot; id=&quot;ro-3d-rp&quot;&gt;1.50 m&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;|v| = |ω × r|&lt;/div&gt;&lt;div class=&quot;v rose&quot; id=&quot;ro-3d-v&quot;&gt;3.00 m/s&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout green&quot;&gt;
+        &lt;strong&gt;Why Origin O Doesn't Matter (NCERT Fig. 6.17):&lt;/strong&gt; Write &lt;strong&gt;r = OC + CP&lt;/strong&gt;. Since &lt;strong&gt;OC&lt;/strong&gt; lies along the axis parallel to &lt;strong&gt;ω&lt;/strong&gt;, &lt;strong&gt;ω × OC = 0&lt;/strong&gt;! Only the perpendicular radius &lt;strong&gt;CP (r⊥ = r sin θ)&lt;/strong&gt; survives, giving the exact tangent velocity &lt;strong&gt;v = ω × r&lt;/strong&gt;!
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 3. ANGULAR ACCELERATION (SECTION 6.6.1) ================= --&gt;
+  &lt;section id=&quot;sec-alpha&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;3. Angular Acceleration α = dω/dt (6.6.1)&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Adjust α to speed up or brake the wheel! Watch how linear acceleration splits into tangential &lt;strong&gt;a_t = αr&lt;/strong&gt; and centripetal &lt;strong&gt;a_c = ω²r&lt;/strong&gt;.&lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;canvas id=&quot;cv-alpha&quot; width=&quot;720&quot; height=&quot;460&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;stage-hint&quot;&gt;Green = a_t (changes speed) • Rose = a_c (curves path) • Gold = Total a&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Angular Acceleration α&lt;/span&gt;&lt;span id=&quot;val-al-a&quot;&gt;+1.0 rad/s²&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-al-a&quot; min=&quot;-3.0&quot; max=&quot;3.0&quot; step=&quot;0.2&quot; value=&quot;1.0&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-al-reset&quot;&gt;Reset (ω = 0)&lt;/button&gt;
+        &lt;button class=&quot;btn rose&quot; id=&quot;btn-al-brake&quot;&gt;Apply Brake (α = −2)&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-al-const&quot;&gt;Steady (α = 0)&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot;&gt;α = dω/dt  |  a_t = α·r (tangent)  |  a_c = ω²·r (toward centre)&lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Current ω&lt;/div&gt;&lt;div class=&quot;v amber&quot; id=&quot;ro-al-w&quot;&gt;0.0 rad/s&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;a_t = α·r&lt;/div&gt;&lt;div class=&quot;v green&quot; id=&quot;ro-al-at&quot;&gt;2.0 m/s²&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;a_c = ω²·r&lt;/div&gt;&lt;div class=&quot;v rose&quot; id=&quot;ro-al-ac&quot;&gt;0.0 m/s²&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout amber&quot; id=&quot;al-callout&quot;&gt;
+        &lt;strong&gt;Direction of α (NCERT 6.6.1):&lt;/strong&gt; When the axis is fixed, &lt;strong&gt;α&lt;/strong&gt; points along the same axis as &lt;strong&gt;ω&lt;/strong&gt;. If &lt;strong&gt;ω&lt;/strong&gt; and &lt;strong&gt;α&lt;/strong&gt; have the &lt;em&gt;same sign&lt;/em&gt;, the wheel speeds up; if &lt;em&gt;opposite signs&lt;/em&gt;, it slows down!
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 4. COUPLED PULLEYS / BELT DRIVE ================= --&gt;
+  &lt;section id=&quot;sec-belt&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;4. Belt Drive Lab: Same v, Different ω!&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;A non-slipping belt forces both pulley rims to move at the exact same linear speed &lt;strong&gt;v&lt;/strong&gt;. Shrink R₂ and watch ω₂ skyrocket!&lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;canvas id=&quot;cv-belt&quot; width=&quot;720&quot; height=&quot;390&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;stage-hint&quot;&gt;No slip ⇒ v₁ = v₂ ⇒ ω₁·R₁ = ω₂·R₂&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Driver Pulley Radius R₁ (cyan)&lt;/span&gt;&lt;span id=&quot;val-b-r1&quot;&gt;2.0 m&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-b-r1&quot; min=&quot;0.8&quot; max=&quot;2.6&quot; step=&quot;0.1&quot; value=&quot;2.0&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Driven Pulley Radius R₂ (rose)&lt;/span&gt;&lt;span id=&quot;val-b-r2&quot;&gt;1.0 m&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-b-r2&quot; min=&quot;0.6&quot; max=&quot;2.6&quot; step=&quot;0.1&quot; value=&quot;1.0&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Driver Angular Speed ω₁&lt;/span&gt;&lt;span id=&quot;val-b-w1&quot;&gt;2.0 rad/s&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-b-w1&quot; min=&quot;0.5&quot; max=&quot;4.0&quot; step=&quot;0.1&quot; value=&quot;2.0&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot; id=&quot;f-belt&quot;&gt;v = ω₁R₁ = 4.0 m/s  ⇒  ω₂ = v / R₂ = 4.0 / 1.0 = 4.0 rad/s&lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Belt Speed v&lt;/div&gt;&lt;div class=&quot;v amber&quot; id=&quot;ro-b-v&quot;&gt;4.0 m/s&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Driver ω₁&lt;/div&gt;&lt;div class=&quot;v cyan&quot; id=&quot;ro-b-w1&quot;&gt;2.0 rad/s&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Driven ω₂&lt;/div&gt;&lt;div class=&quot;v rose&quot; id=&quot;ro-b-w2&quot;&gt;4.0 rad/s&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout&quot;&gt;
+        &lt;strong&gt;Contrast with Tab 1:&lt;/strong&gt; Points on the &lt;em&gt;same&lt;/em&gt; rigid body share the same &lt;strong&gt;ω&lt;/strong&gt; (so v ∝ r). Two pulleys linked by a non-slipping belt share the same rim speed &lt;strong&gt;v&lt;/strong&gt; (so ω ∝ 1/R)! This is how bicycle chains and engine belts change angular speed.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 5. CONCEPT CHECK QUIZ ================= --&gt;
+  &lt;section id=&quot;sec-quiz&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;5. Section 6.6 Concept Check&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;6 quick questions directly from NCERT Section 6.6 &amp;amp; 6.6.1.&lt;/div&gt;
+
+      &lt;div class=&quot;quiz-progress&quot;&gt;
+        &lt;span id=&quot;q-num&quot;&gt;Question 1 of 6&lt;/span&gt;
+        &lt;span id=&quot;q-score&quot; style=&quot;color:var(--green);font-weight:700&quot;&gt;Score: 0 / 6&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;quiz-scenario&quot;&gt;
+        &lt;div class=&quot;quiz-emoji&quot; id=&quot;q-emoji&quot;&gt;🎡&lt;/div&gt;
+        &lt;div class=&quot;quiz-q&quot; id=&quot;q-title&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;quiz-desc&quot; id=&quot;q-desc&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;quiz-opts&quot; id=&quot;q-opts&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;quiz-feedback&quot; id=&quot;q-fb&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-q-next&quot; style=&quot;display:none&quot;&gt;Next Question →&lt;/button&gt;
+        &lt;button class=&quot;btn green&quot; id=&quot;btn-q-restart&quot; style=&quot;display:none&quot;&gt;Play Again&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout&quot;&gt;
+        &lt;strong&gt;Section 6.6 Summary:&lt;/strong&gt; Every particle of a rigid body rotating about a fixed axis has the same angular velocity &lt;strong&gt;ω&lt;/strong&gt; (directed along the axis by the right-hand rule), linear velocity &lt;strong&gt;v = ω × r&lt;/strong&gt; (magnitude &lt;strong&gt;ω r⊥&lt;/strong&gt;), and angular acceleration &lt;strong&gt;α = dω/dt&lt;/strong&gt;.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;bottom-nav&quot;&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;btn-prev&quot;&gt;← Previous&lt;/button&gt;
+    &lt;button class=&quot;btn primary&quot; id=&quot;btn-next&quot;&gt;Next Topic →&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+// ================= NAVIGATION =================
+const tabOrder = ['sec-vr', 'sec-3d', 'sec-alpha', 'sec-belt', 'sec-quiz'];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) =&gt; {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p =&gt; p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) =&gt; t.addEventListener('click', () =&gt; showTab(i)));
+document.getElementById('btn-prev').onclick = () =&gt; showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () =&gt; showTab(curTab + 1);
+showTab(0);
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4.5) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len &lt; 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * 9, y2 - Math.sin(ang) * 9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 14, y2 - Math.sin(ang - 0.42) * 14);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 14, y2 - Math.sin(ang + 0.42) * 14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. SAME OMEGA, DIFFERENT v = w * r =================
+const cvVr = document.getElementById('cv-vr');
+const ctxVr = cvVr.getContext('2d');
+let vr = { w: 2.0, rProbe: 2.4, th: 0.4, paused: false };
+
+document.getElementById('sl-vr-w').oninput = e =&gt; {
+  vr.w = parseFloat(e.target.value);
+  const dir = vr.w &gt; 0.05 ? '(CCW)' : (vr.w &lt; -0.05 ? '(CW)' : '(Rest)');
+  document.getElementById('val-vr-w').textContent = `${vr.w &gt;= 0 ? '+' : ''}${vr.w.toFixed(1)} rad/s ${dir}`;
+};
+document.getElementById('sl-vr-r').oninput = e =&gt; {
+  vr.rProbe = parseFloat(e.target.value);
+  document.getElementById('val-vr-r').textContent = vr.rProbe.toFixed(1) + ' m';
+};
+document.getElementById('btn-vr-play').onclick = e =&gt; {
+  vr.paused = !vr.paused;
+  e.target.textContent = vr.paused ? 'Resume' : 'Pause';
+};
+document.getElementById('btn-vr-rev').onclick = () =&gt; {
+  vr.w = -vr.w;
+  document.getElementById('sl-vr-w').value = vr.w;
+  const dir = vr.w &gt; 0.05 ? '(CCW)' : (vr.w &lt; -0.05 ? '(CW)' : '(Rest)');
+  document.getElementById('val-vr-w').textContent = `${vr.w &gt;= 0 ? '+' : ''}${vr.w.toFixed(1)} rad/s ${dir}`;
+};
+
+function stepVR(dt) {
+  if (!vr.paused) vr.th += vr.w * dt;
+  const W = cvVr.width, H = cvVr.height;
+  ctxVr.clearRect(0, 0, W, H);
+  ctxVr.fillStyle = '#080e1c';
+  ctxVr.fillRect(0, 0, W, H);
+
+  // Left: Rotating disc (cx=235, cy=230, R_max = 175 px -&gt; 3.0 m)
+  const cx = 235, cy = 230, scale = 56; // 56 px per meter
+  ctxVr.fillStyle = '#121d33';
+  ctxVr.strokeStyle = '#334155';
+  ctxVr.lineWidth = 3;
+  ctxVr.beginPath(); ctxVr.arc(cx, cy, 3 * scale, 0, Math.PI * 2); ctxVr.fill(); ctxVr.stroke();
+
+  // Concentric rings at 1m, 2m
+  [1, 2].forEach(r =&gt; {
+    ctxVr.strokeStyle = '#1e2c48'; ctxVr.setLineDash([5, 5]); ctxVr.lineWidth = 1.5;
+    ctxVr.beginPath(); ctxVr.arc(cx, cy, r * scale, 0, Math.PI * 2); ctxVr.stroke();
+  });
+  ctxVr.setLineDash([]);
+
+  // Reference 0° line &amp; swept sector
+  const drawAng = -vr.th; // canvas y is down, so CCW is negative angle
+  ctxVr.strokeStyle = 'rgba(148,163,184,0.25)'; ctxVr.lineWidth = 1.5;
+  ctxVr.beginPath(); ctxVr.moveTo(cx, cy); ctxVr.lineTo(cx + 3 * scale, cy); ctxVr.stroke();
+
+  // Rotating spoke
+  const sx = cx + 3 * scale * Math.cos(drawAng);
+  const sy = cy + 3 * scale * Math.sin(drawAng);
+  ctxVr.strokeStyle = '#475569'; ctxVr.lineWidth = 4;
+  ctxVr.beginPath(); ctxVr.moveTo(cx, cy); ctxVr.lineTo(sx, sy); ctxVr.stroke();
+
+  // Particles along spoke: r=1 (green), r=probe (gold), r=3 (rose)
+  const pts = [
+    { r: 1.0, col: '#34d399', lbl: 'r=1' },
+    { r: vr.rProbe, col: '#fbbf24', lbl: 'P' },
+    { r: 3.0, col: '#fb7185', lbl: 'r=3' }
+  ];
+  pts.forEach(p =&gt; {
+    const px = cx + p.r * scale * Math.cos(drawAng);
+    const py = cy + p.r * scale * Math.sin(drawAng);
+    // Tangential velocity vector: perpendicular to radius, scaled by w*r
+    const vLen = vr.w * p.r * 10.5;
+    // Tangent unit vector for CCW (+w) in canvas coords is (sin(drawAng), -cos(drawAng))
+    const tx = Math.sin(drawAng), ty = -Math.cos(drawAng);
+    if (Math.abs(vLen) &gt; 3) {
+      drawArrow(ctxVr, px, py, px + tx * vLen, py + ty * vLen, p.col, 4);
+    }
+    ctxVr.fillStyle = p.col; ctxVr.strokeStyle = '#fff'; ctxVr.lineWidth = 2;
+    ctxVr.beginPath(); ctxVr.arc(px, py, p.lbl === 'P' ? 10 : 7.5, 0, Math.PI * 2); ctxVr.fill(); ctxVr.stroke();
+  });
+
+  // Axis symbol at center
+  ctxVr.fillStyle = '#080e1c'; ctxVr.strokeStyle = '#38bdf8'; ctxVr.lineWidth = 2.5;
+  ctxVr.beginPath(); ctxVr.arc(cx, cy, 11, 0, Math.PI * 2); ctxVr.fill(); ctxVr.stroke();
+  if (vr.w &gt;= 0) {
+    ctxVr.fillStyle = '#38bdf8'; ctxVr.beginPath(); ctxVr.arc(cx, cy, 3.5, 0, Math.PI * 2); ctxVr.fill();
+  } else {
+    ctxVr.strokeStyle = '#38bdf8'; ctxVr.lineWidth = 2;
+    ctxVr.beginPath(); ctxVr.moveTo(cx - 5, cy - 5); ctxVr.lineTo(cx + 5, cy + 5); ctxVr.moveTo(cx + 5, cy - 5); ctxVr.lineTo(cx - 5, cy + 5); ctxVr.stroke();
+  }
+
+  // Right side: Live v vs r linear graph!
+  const gx = 460, gy = 345, gw = 220, gh = 230;
+  ctxVr.strokeStyle = '#475569'; ctxVr.lineWidth = 2.5;
+  ctxVr.beginPath(); ctxVr.moveTo(gx, gy - gh); ctxVr.lineTo(gx, gy); ctxVr.lineTo(gx + gw, gy); ctxVr.stroke();
+  ctxVr.fillStyle = '#94a3b8'; ctxVr.font = 'bold 15px sans-serif';
+  ctxVr.fillText('v (m/s)', gx - 12, gy - gh - 12);
+  ctxVr.fillText('r (m)', gx + gw - 30, gy + 24);
+  ctxVr.fillText('0', gx - 16, gy + 16);
+  ctxVr.fillText('3', gx + gw - 8, gy + 16);
+
+  // Slope line v = |w| * r (max v = 15 m/s)
+  const vMax = 15;
+  const endY = gy - Math.min(1, (Math.abs(vr.w) * 3) / vMax) * gh;
+  ctxVr.strokeStyle = '#38bdf8'; ctxVr.lineWidth = 3.5;
+  ctxVr.beginPath(); ctxVr.moveTo(gx, gy); ctxVr.lineTo(gx + gw, endY); ctxVr.stroke();
+  ctxVr.fillStyle = '#38bdf8'; ctxVr.font = 'bold 14px sans-serif';
+  ctxVr.fillText(`slope = |ω| = ${Math.abs(vr.w).toFixed(1)}`, gx + 20, gy - gh + 28);
+
+  // Plot points on graph
+  pts.forEach(p =&gt; {
+    const px = gx + (p.r / 3) * gw;
+    const py = gy - Math.min(1, (Math.abs(vr.w) * p.r) / vMax) * gh;
+    ctxVr.fillStyle = p.col; ctxVr.strokeStyle = '#fff'; ctxVr.lineWidth = 2;
+    ctxVr.beginPath(); ctxVr.arc(px, py, p.lbl === 'P' ? 8 : 6, 0, Math.PI * 2); ctxVr.fill(); ctxVr.stroke();
+  });
+
+  // Readouts
+  const absW = Math.abs(vr.w);
+  document.getElementById('ro-vr-1').textContent = (absW * 1.0).toFixed(1) + ' m/s';
+  document.getElementById('ro-vr-p').textContent = (absW * vr.rProbe).toFixed(1) + ' m/s';
+  document.getElementById('f-vr').textContent =
+    `ω = ${vr.w &gt;= 0 ? '+' : ''}${vr.w.toFixed(1)} rad/s  |  v_probe = |ω|·r = ${absW.toFixed(1)} × ${vr.rProbe.toFixed(1)} = ${(absW * vr.rProbe).toFixed(2)} m/s`;
+}
+
+// ================= 2. 3D VECTOR RELATION v = w x r (NCERT FIG 6.17) =================
+const cv3d = document.getElementById('cv-3d');
+const ctx3d = cv3d.getContext('2d');
+let s3d = {
+  zO: -1.0, w: 2.0, ang: 0.7, paused: false,
+  yaw: 0.45, pitch: 0.38, drag: null
+};
+
+function proj3(x, y, z) {
+  const X0 = x, Y0 = -z, Z0 = y;
+  const cy = Math.cos(s3d.yaw), sy = Math.sin(s3d.yaw);
+  const x1 = X0 * cy + Z0 * sy;
+  const z1 = -X0 * sy + Z0 * cy;
+  const cp = Math.cos(s3d.pitch), sp = Math.sin(s3d.pitch);
+  const y2 = Y0 * cp - z1 * sp;
+  const z2 = Y0 * sp + z1 * cp;
+  const p = 6.0 / (6.0 + z2 * 0.42);
+  return { x: 360 + x1 * 112 * p, y: 265 + y2 * 112 * p, z: z2 };
+}
+
+cv3d.addEventListener('pointerdown', e =&gt; {
+  s3d.drag = { x: e.clientX, y: e.clientY, yaw: s3d.yaw, pitch: s3d.pitch };
+  cv3d.setPointerCapture(e.pointerId);
+});
+cv3d.addEventListener('pointermove', e =&gt; {
+  if (!s3d.drag) return;
+  s3d.yaw = s3d.drag.yaw + (e.clientX - s3d.drag.x) * 0.01;
+  s3d.pitch = Math.max(-1.15, Math.min(1.15, s3d.drag.pitch + (e.clientY - s3d.drag.y) * 0.01));
+});
+window.addEventListener('pointerup', () =&gt; s3d.drag = null);
+
+document.getElementById('sl-3d-zo').oninput = e =&gt; {
+  s3d.zO = parseFloat(e.target.value);
+  document.getElementById('val-3d-zo').textContent = (s3d.zO &gt;= 0 ? '+' : '') + s3d.zO.toFixed(1) + ' m';
+};
+document.getElementById('sl-3d-w').oninput = e =&gt; {
+  s3d.w = parseFloat(e.target.value);
+  const u = s3d.w &gt;= 0 ? '(+k̂)' : '(−k̂)';
+  document.getElementById('val-3d-w').textContent = `${s3d.w &gt;= 0 ? '+' : ''}${s3d.w.toFixed(1)} rad/s ${u}`;
+};
+document.getElementById('btn-3d-toggle').onclick = e =&gt; {
+  s3d.paused = !s3d.paused;
+  e.target.textContent = s3d.paused ? 'Resume' : 'Pause';
+};
+document.getElementById('btn-3d-view').onclick = () =&gt; { s3d.yaw = 0.45; s3d.pitch = 0.38; };
+
+function step3D(dt) {
+  if (!s3d.paused) s3d.ang += s3d.w * dt * 0.65;
+  const W = cv3d.width, H = cv3d.height;
+  ctx3d.clearRect(0, 0, W, H);
+  ctx3d.fillStyle = '#080e1c';
+  ctx3d.fillRect(0, 0, W, H);
+
+  const zC = 0.35; // Plane of particle P's circular orbit
+  const rPerp = 1.5;
+
+  // Fixed z-axis
+  const zb = proj3(0, 0, -1.9), zt = proj3(0, 0, 2.0);
+  ctx3d.strokeStyle = '#475569'; ctx3d.lineWidth = 3;
+  ctx3d.beginPath(); ctx3d.moveTo(zb.x, zb.y); ctx3d.lineTo(zt.x, zt.y); ctx3d.stroke();
+
+  // Circular orbit of P in plane z = zC
+  ctx3d.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+  ctx3d.setLineDash([7, 5]); ctx3d.lineWidth = 2.5;
+  ctx3d.beginPath();
+  for (let i = 0; i &lt;= 60; i++) {
+    const a = (i / 60) * Math.PI * 2;
+    const pt = proj3(rPerp * Math.cos(a), rPerp * Math.sin(a), zC);
+    if (i === 0) ctx3d.moveTo(pt.x, pt.y); else ctx3d.lineTo(pt.x, pt.y);
+  }
+  ctx3d.closePath(); ctx3d.stroke(); ctx3d.setLineDash([]);
+
+  // Key 3D points: Origin O(0,0,zO), Center C(0,0,zC), Particle P
+  const px = rPerp * Math.cos(s3d.ang), py = rPerp * Math.sin(s3d.ang);
+  const O = proj3(0, 0, s3d.zO);
+  const C = proj3(0, 0, zC);
+  const P = proj3(px, py, zC);
+
+  // Vector omega along z-axis starting from O
+  if (Math.abs(s3d.w) &gt; 0.05) {
+    const wTip = proj3(0, 0, s3d.zO + s3d.w * 0.48);
+    drawArrow(ctx3d, O.x, O.y, wTip.x, wTip.y, '#fbbf24', 5.5);
+    ctx3d.fillStyle = '#fbbf24'; ctx3d.font = 'bold 21px sans-serif';
+    ctx3d.fillText('ω', wTip.x + 12, wTip.y + 6);
+  }
+
+  // Component OC (parallel to axis)
+  ctx3d.strokeStyle = '#94a3b8'; ctx3d.lineWidth = 3;
+  ctx3d.beginPath(); ctx3d.moveTo(O.x, O.y); ctx3d.lineTo(C.x, C.y); ctx3d.stroke();
+
+  // Component CP = r_perp (green)
+  drawArrow(ctx3d, C.x, C.y, P.x, P.y, '#34d399', 4);
+  ctx3d.fillStyle = '#34d399'; ctx3d.font = 'bold 17px sans-serif';
+  ctx3d.fillText('r⊥ (CP)', (C.x + P.x) / 2 - 10, (C.y + P.y) / 2 - 10);
+
+  // Position vector r = OP (cyan)
+  drawArrow(ctx3d, O.x, O.y, P.x, P.y, '#38bdf8', 4.5);
+  ctx3d.fillStyle = '#38bdf8'; ctx3d.font = 'bold 19px sans-serif';
+  ctx3d.fillText('r', (O.x + P.x) / 2 - 22, (O.y + P.y) / 2 + 6);
+
+  // Tangent velocity vector v = w x r (rose)
+  const vx = -s3d.w * py * 0.36;
+  const vy =  s3d.w * px * 0.36;
+  if (Math.abs(s3d.w) &gt; 0.05) {
+    const vTip = proj3(px + vx, py + vy, zC);
+    drawArrow(ctx3d, P.x, P.y, vTip.x, vTip.y, '#fb7185', 5.5);
+    ctx3d.fillStyle = '#fb7185'; ctx3d.font = 'bold 20px sans-serif';
+    ctx3d.fillText('v = ω × r', vTip.x + 10, vTip.y + 6);
+  }
+
+  // Dots for O, C, P
+  [[O, '#fff', 'O'], [C, '#94a3b8', 'C'], [P, '#fb7185', 'P']].forEach(([pt, col, lbl]) =&gt; {
+    ctx3d.fillStyle = col;
+    ctx3d.beginPath(); ctx3d.arc(pt.x, pt.y, lbl === 'P' ? 9 : 6.5, 0, Math.PI * 2); ctx3d.fill();
+    ctx3d.fillStyle = col; ctx3d.font = 'bold 18px sans-serif';
+    ctx3d.fillText(lbl, pt.x - 24, pt.y + 6);
+  });
+
+  // Readouts
+  const dz = zC - s3d.zO;
+  const rMag = Math.hypot(rPerp, dz);
+  const vMag = Math.abs(s3d.w) * rPerp;
+  document.getElementById('ro-3d-r').textContent = rMag.toFixed(2) + ' m';
+  document.getElementById('ro-3d-rp').textContent = rPerp.toFixed(2) + ' m';
+  document.getElementById('ro-3d-v').textContent = vMag.toFixed(2) + ' m/s';
+}
+
+// ================= 3. ANGULAR ACCELERATION (SECTION 6.6.1) =================
+const cvAl = document.getElementById('cv-alpha');
+const ctxAl = cvAl.getContext('2d');
+let al = { w: 0.5, alpha: 1.0, th: 0, r: 2.0, histW: [] };
+
+document.getElementById('sl-al-a').oninput = e =&gt; {
+  al.alpha = parseFloat(e.target.value);
+  document.getElementById('val-al-a').textContent = `${al.alpha &gt;= 0 ? '+' : ''}${al.alpha.toFixed(1)} rad/s²`;
+};
+document.getElementById('btn-al-reset').onclick = () =&gt; { al.w = 0; al.th = 0; al.histW = []; };
+document.getElementById('btn-al-brake').onclick = () =&gt; {
+  al.alpha = -2.0; document.getElementById('sl-al-a').value = -2.0;
+  document.getElementById('val-al-a').textContent = '−2.0 rad/s²';
+};
+document.getElementById('btn-al-const').onclick = () =&gt; {
+  al.alpha = 0.0; document.getElementById('sl-al-a').value = 0.0;
+  document.getElementById('val-al-a').textContent = '0.0 rad/s²';
+};
+
+function stepAlpha(dt) {
+  al.w = Math.max(-5.5, Math.min(5.5, al.w + al.alpha * dt * 0.75));
+  al.th += al.w * dt;
+  al.histW.push(al.w);
+  if (al.histW.length &gt; 150) al.histW.shift();
+
+  const W = cvAl.width, H = cvAl.height;
+  ctxAl.clearRect(0, 0, W, H);
+  ctxAl.fillStyle = '#080e1c';
+  ctxAl.fillRect(0, 0, W, H);
+
+  // Left: Wheel with particle showing a_t, a_c, and total a
+  const cx = 225, cy = 235, R = 148;
+  ctxAl.fillStyle = '#121d33'; ctxAl.strokeStyle = '#334155'; ctxAl.lineWidth = 3;
+  ctxAl.beginPath(); ctxAl.arc(cx, cy, R, 0, Math.PI * 2); ctxAl.fill(); ctxAl.stroke();
+
+  const drawAng = -al.th;
+  const px = cx + R * Math.cos(drawAng);
+  const py = cy + R * Math.sin(drawAng);
+  ctxAl.strokeStyle = '#475569'; ctxAl.lineWidth = 3;
+  ctxAl.beginPath(); ctxAl.moveTo(cx, cy); ctxAl.lineTo(px, py); ctxAl.stroke();
+
+  // Unit vectors at particle: inward radial (-cos, -sin), CCW tangent (sin, -cos)
+  const radX = -Math.cos(drawAng), radY = -Math.sin(drawAng);
+  const tanX = Math.sin(drawAng), tanY = -Math.cos(drawAng);
+
+  const atVal = al.alpha * al.r;       // m/s^2
+  const acVal = al.w * al.w * al.r;    // m/s^2
+
+  // Scale vectors nicely so they fit on screen
+  const sAt = Math.max(-115, Math.min(115, atVal * 18));
+  const sAc = Math.min(130, acVal * 3.8);
+
+  const atTipX = px + tanX * sAt, atTipY = py + tanY * sAt;
+  const acTipX = px + radX * sAc, acTipY = py + radY * sAc;
+  const totX = px + tanX * sAt + radX * sAc;
+  const totY = py + tanY * sAt + radY * sAc;
+
+  // Parallelogram dashes for total a
+  if (Math.abs(sAt) &gt; 4 &amp;&amp; sAc &gt; 4) {
+    ctxAl.strokeStyle = 'rgba(251,191,36,0.3)'; ctxAl.setLineDash([5, 4]); ctxAl.lineWidth = 1.8;
+    ctxAl.beginPath(); ctxAl.moveTo(atTipX, atTipY); ctxAl.lineTo(totX, totY); ctxAl.lineTo(acTipX, acTipY); ctxAl.stroke();
+    ctxAl.setLineDash([]);
+  }
+  if (Math.abs(sAt) &gt; 3) drawArrow(ctxAl, px, py, atTipX, atTipY, '#34d399', 4.5);
+  if (sAc &gt; 3) drawArrow(ctxAl, px, py, acTipX, acTipY, '#fb7185', 4.5);
+  if (Math.hypot(totX - px, totY - py) &gt; 5) drawArrow(ctxAl, px, py, totX, totY, '#fbbf24', 5);
+
+  ctxAl.fillStyle = '#38bdf8'; ctxAl.strokeStyle = '#fff'; ctxAl.lineWidth = 2.5;
+  ctxAl.beginPath(); ctxAl.arc(px, py, 10, 0, Math.PI * 2); ctxAl.fill(); ctxAl.stroke();
+
+  // Status banner
+  const speeding = al.w * al.alpha &gt; 0.05;
+  const slowing = al.w * al.alpha &lt; -0.05;
+  ctxAl.fillStyle = speeding ? '#34d399' : (slowing ? '#fb7185' : '#94a3b8');
+  ctxAl.font = 'bold 17px sans-serif';
+  ctxAl.fillText(speeding ? 'ω &amp; α Same Sign ⇒ SPEEDING UP' : (slowing ? 'ω &amp; α Opposite ⇒ SLOWING DOWN' : 'Constant ω (a_t = 0, only a_c)'), 26, 36);
+
+  // Right: Live ω(t) mini-graph
+  const gx = 455, gyMid = 235, gw = 230, gh = 135;
+  ctxAl.strokeStyle = '#475569'; ctxAl.lineWidth = 2;
+  ctxAl.beginPath(); ctxAl.moveTo(gx, gyMid - gh); ctxAl.lineTo(gx, gyMid + gh); ctxAl.stroke();
+  ctxAl.beginPath(); ctxAl.moveTo(gx, gyMid); ctxAl.lineTo(gx + gw, gyMid); ctxAl.stroke();
+  ctxAl.fillStyle = '#94a3b8'; ctxAl.font = 'bold 14px sans-serif';
+  ctxAl.fillText('ω(t) — slope = α', gx + 10, gyMid - gh - 12);
+
+  if (al.histW.length &gt; 1) {
+    ctxAl.strokeStyle = '#fbbf24'; ctxAl.lineWidth = 3.5;
+    ctxAl.beginPath();
+    al.histW.forEach((v, i) =&gt; {
+      const x = gx + (i / 149) * gw;
+      const y = gyMid - (v / 6) * gh;
+      if (i === 0) ctxAl.moveTo(x, y); else ctxAl.lineTo(x, y);
+    });
+    ctxAl.stroke();
+  }
+
+  document.getElementById('ro-al-w').textContent = `${al.w &gt;= 0 ? '+' : ''}${al.w.toFixed(1)} rad/s`;
+  document.getElementById('ro-al-at').textContent = `${atVal.toFixed(1)} m/s²`;
+  document.getElementById('ro-al-ac').textContent = `${acVal.toFixed(1)} m/s²`;
+}
+
+// ================= 4. BELT DRIVE LAB =================
+const cvB = document.getElementById('cv-belt');
+const ctxB = cvB.getContext('2d');
+let belt = { r1: 2.0, r2: 1.0, w1: 2.0, th1: 0, th2: 0, dashOff: 0 };
+
+document.getElementById('sl-b-r1').oninput = e =&gt; {
+  belt.r1 = parseFloat(e.target.value);
+  document.getElementById('val-b-r1').textContent = belt.r1.toFixed(1) + ' m';
+};
+document.getElementById('sl-b-r2').oninput = e =&gt; {
+  belt.r2 = parseFloat(e.target.value);
+  document.getElementById('val-b-r2').textContent = belt.r2.toFixed(1) + ' m';
+};
+document.getElementById('sl-b-w1').oninput = e =&gt; {
+  belt.w1 = parseFloat(e.target.value);
+  document.getElementById('val-b-w1').textContent = belt.w1.toFixed(1) + ' rad/s';
+};
+
+function stepBelt(dt) {
+  const v = belt.w1 * belt.r1;
+  const w2 = v / belt.r2;
+  belt.th1 += belt.w1 * dt;
+  belt.th2 += w2 * dt;
+  belt.dashOff += v * dt * 42;
+
+  const W = cvB.width, H = cvB.height;
+  ctxB.clearRect(0, 0, W, H);
+  ctxB.fillStyle = '#080e1c';
+  ctxB.fillRect(0, 0, W, H);
+
+  const c1x = 205, c2x = 525, cy = 200;
+  const pxR1 = belt.r1 * 48, pxR2 = belt.r2 * 48;
+
+  // Tangent belt lines (top &amp; bottom)
+  const d = c2x - c1x;
+  const sinA = Math.max(-0.9, Math.min(0.9, (pxR1 - pxR2) / d));
+  const ang = Math.asin(sinA);
+  const t1x = c1x + pxR1 * Math.sin(ang), t1y = cy - pxR1 * Math.cos(ang);
+  const t2x = c2x + pxR2 * Math.sin(ang), t2y = cy - pxR2 * Math.cos(ang);
+  const b1x = c1x + pxR1 * Math.sin(ang), b1y = cy + pxR1 * Math.cos(ang);
+  const b2x = c2x + pxR2 * Math.sin(ang), b2y = cy + pxR2 * Math.cos(ang);
+
+  ctxB.strokeStyle = '#fbbf24'; ctxB.lineWidth = 5;
+  ctxB.setLineDash([14, 10]);
+  ctxB.lineDashOffset = -belt.dashOff;
+  ctxB.beginPath(); ctxB.moveTo(t1x, t1y); ctxB.lineTo(t2x, t2y); ctxB.stroke();
+  ctxB.lineDashOffset = belt.dashOff;
+  ctxB.beginPath(); ctxB.moveTo(b1x, b1y); ctxB.lineTo(b2x, b2y); ctxB.stroke();
+  ctxB.setLineDash([]);
+
+  // Draw Pulley helper
+  const drawPulley = (cx, cy, R, th, col, lbl) =&gt; {
+    ctxB.save();
+    ctxB.translate(cx, cy);
+    ctxB.rotate(th);
+    ctxB.fillStyle = col === '#38bdf8' ? 'rgba(56,189,248,0.18)' : 'rgba(251,113,133,0.18)';
+    ctxB.strokeStyle = col; ctxB.lineWidth = 4;
+    ctxB.beginPath(); ctxB.arc(0, 0, R, 0, Math.PI * 2); ctxB.fill(); ctxB.stroke();
+    // Spokes
+    ctxB.strokeStyle = 'rgba(255,255,255,0.35)'; ctxB.lineWidth = 3;
+    for (let k = 0; k &lt; 4; k++) {
+      const a = k * Math.PI / 2;
+      ctxB.beginPath(); ctxB.moveTo(0, 0); ctxB.lineTo(Math.cos(a) * R, Math.sin(a) * R); ctxB.stroke();
+    }
+    // Bright marker dot on rim
+    ctxB.fillStyle = '#fbbf24';
+    ctxB.beginPath(); ctxB.arc(R - 10, 0, 7, 0, Math.PI * 2); ctxB.fill();
+    ctxB.restore();
+
+    ctxB.fillStyle = '#fff';
+    ctxB.beginPath(); ctxB.arc(cx, cy, 6, 0, Math.PI * 2); ctxB.fill();
+    ctxB.fillStyle = col; ctxB.font = 'bold 17px sans-serif'; ctxB.textAlign = 'center';
+    ctxB.fillText(lbl, cx, cy + R + 28);
+    ctxB.textAlign = 'left';
+  };
+
+  drawPulley(c1x, cy, pxR1, belt.th1, '#38bdf8', `R₁ = ${belt.r1.toFixed(1)} m`);
+  drawPulley(c2x, cy, pxR2, belt.th2, '#fb7185', `R₂ = ${belt.r2.toFixed(1)} m`);
+
+  // Velocity arrow on top belt
+  drawArrow(ctxB, 315, (t1y + t2y) / 2 - 22, 415, (t1y + t2y) / 2 - 22, '#fbbf24', 4.5);
+  ctxB.fillStyle = '#fbbf24'; ctxB.font = 'bold 16px sans-serif';
+  ctxB.fillText(`v = ${v.toFixed(1)} m/s`, 322, (t1y + t2y) / 2 - 34);
+
+  document.getElementById('ro-b-v').textContent = v.toFixed(1) + ' m/s';
+  document.getElementById('ro-b-w1').textContent = belt.w1.toFixed(1) + ' rad/s';
+  document.getElementById('ro-b-w2').textContent = w2.toFixed(1) + ' rad/s';
+  document.getElementById('f-belt').textContent =
+    `v = ω₁R₁ = ${v.toFixed(1)} m/s  ⇒  ω₂ = v / R₂ = ${v.toFixed(1)} / ${belt.r2.toFixed(1)} = ${w2.toFixed(2)} rad/s`;
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz66 = [
+  {
+    emoji: '🎡',
+    title: 'Two children sit on a spinning merry-go-round: Asha at 1 m from the centre, Kabir at 2 m.',
+    desc: 'Compare their angular velocities (ω) and linear speeds (v).',
+    opts: [
+      'Both have the same v, but Kabir has double the ω',
+      'Both have the same ω, and Kabir has double the linear speed v',
+      'Asha has double the ω and double the v',
+      'Both have the same ω and the same v'
+    ],
+    ans: 1,
+    exp: 'Correct! On a rigid rotating body, every particle has the exact same ω, while v = ωr doubles when r doubles.'
+  },
+  {
+    emoji: '🧭',
+    title: 'What is the direction of the angular velocity vector ω for a disc spinning counter-clockwise in the x-y plane?',
+    desc: 'Use the right-hand screw rule (NCERT Section 6.6).',
+    opts: [
+      'Radially outward along +r',
+      'Tangential to the rim',
+      'Along the +z axis (out of the plane)',
+      'Along the −z axis (into the plane)'
+    ],
+    ans: 2,
+    exp: 'Correct! Curling the fingers of your right hand counter-clockwise points your thumb out of the plane (+z).'
+  },
+  {
+    emoji: '📐',
+    title: 'In the vector relation v = ω × r (NCERT Fig. 6.17), why does sliding the origin O along the fixed rotation axis NOT change v?',
+    desc: 'Write r = OC + CP, where C is the circle centre on the axis.',
+    opts: [
+      'Because CP is always zero',
+      'Because OC is parallel to ω, so ω × OC = 0',
+      'Because ω changes to compensate',
+      'Because v is a scalar'
+    ],
+    ans: 1,
+    exp: 'Correct! Since OC is parallel to the rotation axis (and ω), ω × OC = 0, leaving v = ω × CP independent of O!'
+  },
+  {
+    emoji: '🚲',
+    title: 'A bicycle chain links a front sprocket (R₁ = 10 cm) to a rear sprocket (R₂ = 5 cm).',
+    desc: 'If the front sprocket turns at ω₁ = 4 rad/s, what is ω₂ of the rear sprocket?',
+    opts: [
+      '2 rad/s',
+      '4 rad/s',
+      '8 rad/s',
+      '16 rad/s'
+    ],
+    ans: 2,
+    exp: 'Correct! The chain enforces equal rim speed v: ω₁R₁ = ω₂R₂ ⇒ 4 × 10 = ω₂ × 5 ⇒ ω₂ = 8 rad/s.'
+  },
+  {
+    emoji: '🛑',
+    title: 'A ceiling fan is spinning counter-clockwise (+ω) and slowing down to a stop.',
+    desc: 'What is the direction of its angular acceleration vector α?',
+    opts: [
+      'Same direction as ω (+z)',
+      'Opposite direction to ω (−z)',
+      'Perpendicular to the axis',
+      'Zero'
+    ],
+    ans: 1,
+    exp: 'Correct! Slowing down means ω is decreasing, so α = dω/dt points opposite to ω (along −z).'
+  },
+  {
+    emoji: '🎯',
+    title: 'For a particle on a rotating wheel with constant angular velocity (α = 0, ω ≠ 0)...',
+    desc: 'Compare its tangential acceleration a_t = αr and centripetal acceleration a_c = ω²r.',
+    opts: [
+      'Both a_t and a_c are zero',
+      'a_t = 0, while a_c = ω²r points toward the axis',
+      'a_c = 0, while a_t ≠ 0',
+      'Both a_t and a_c are non-zero'
+    ],
+    ans: 1,
+    exp: 'Correct! With α = 0, speed is constant (a_t = 0), but direction continuously curves so centripetal acceleration a_c = ω²r is still present!'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz66[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz66.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz66.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) =&gt; {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () =&gt; {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz66.length}`;
+      if (qIdx &lt; quiz66.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () =&gt; { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () =&gt; { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (curTab === 0) stepVR(dt);
+  else if (curTab === 1) step3D(dt);
+  else if (curTab === 2) stepAlpha(dt);
+  else if (curTab === 3) stepBelt(dt);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<p class="meta">Interactive lab source: Google Drive · Claude/gemini/ch6 · 6.6-angular-velocity-and-its-relation-with-linear-velocity.html. Reproduced inside this single file with local inline HTML, CSS, canvas and JavaScript. The belt and acceleration-components labs are marked extensions of the core textbook section.</p>
+</section>
+
+<section class="sect" id="worked">
+<p class="eyebrow">07 · Apply the laws</p><h2>Three worked NEET/JEE-style examples</h2>
+<div class="worked"><h3>Example A · Speeds at different radii</h3><div class="inside"><p>A rigid wheel spins at 4 rad s<sup>−1</sup>. A painted dot A is 0.20 m from its axis; another dot B is 0.60 m away. Find their tangential speeds.</p><ol class="steps"><li>Shared angular speed: ω = 4 rad s<sup>−1</sup>.</li><li>v<sub>A</sub> = ωr<sub>A</sub> = 4 × 0.20 = <strong>0.80 m s<sup>−1</sup></strong>.</li><li>v<sub>B</sub> = ωr<sub>B</sub> = 4 × 0.60 = <strong>2.40 m s<sup>−1</sup></strong>.</li><li>Ratio v<sub>B</sub>/v<sub>A</sub> = 3. The angular-speed ratio remains 1.</li></ol><p class="success"><strong>Check:</strong> the outer point covers three times the arc length in equal time.</p></div></div>
+<div class="worked"><h3>Example B · Full vector calculation</h3><div class="inside"><p>Given <b class="vct">ω</b> = 3<b>k̂</b> rad s<sup>−1</sup> and <b class="vct">r</b> = 2<b>î</b> − <b>ĵ</b> + 4<b>k̂</b> m from an origin on the fixed axis, calculate the particle velocity.</p><ol class="steps"><li>Start with <b class="vct">v</b> = <b class="vct">ω</b> × <b class="vct">r</b>.</li><li>Expand: 3<b>k̂</b> × (2<b>î</b> − <b>ĵ</b> + 4<b>k̂</b>).</li><li>Use <b>k̂</b> × <b>î</b> = <b>ĵ</b>, <b>k̂</b> × <b>ĵ</b> = −<b>î</b>, and <b>k̂</b> × <b>k̂</b> = 0.</li><li>Therefore <strong><b class="vct">v</b> = 3<b>î</b> + 6<b>ĵ</b> m s<sup>−1</sup></strong>; its magnitude is √(3² + 6²) = <strong>3√5 ≈ 6.71 m s<sup>−1</sup></strong>.</li></ol><p class="success"><strong>Independent check:</strong> r<sub>⊥</sub> = √(2² + (−1)²) = √5 m, so |ω|r<sub>⊥</sub> = 3√5 m s<sup>−1</sup>. The 4<b>k̂</b> component changes OP but not velocity.</p></div></div>
+<div class="worked"><h3>Example C · Convert rpm and analyse braking</h3><div class="inside"><p>A disc runs at 120 rpm. Find angular speed and the speed of a particle at 0.25 m. Later its signed angular velocity decreases uniformly from +6 to +2 rad s<sup>−1</sup> in 2 s: find α.</p><ol class="steps"><li>120 rev min<sup>−1</sup> = 2 rev s<sup>−1</sup> = 2 Hz.</li><li>ω = 2πf = 4π rad s<sup>−1</sup>.</li><li>v = ωr = 4π(0.25) = <strong>π m s<sup>−1</sup></strong>.</li><li>α = (ω<sub>f</sub> − ω<sub>i</sub>)/Δt = (2 − 6)/2 = <strong>−2 rad s<sup>−2</sup></strong>.</li></ol><p class="success">The wheel is still turning in the positive sense, but it is slowing because α and ω have opposite signs.</p></div></div>
+</section>
+
+<section class="sect" id="exemplar">
+<p class="eyebrow">08 · Verified against the NCERT Exemplar</p><h2>Original Exemplar questions solved step by step</h2>
+<p class="lead">The supplied official Exemplar chapter is labelled <strong>Chapter Seven</strong>, even though the current textbook's corresponding section is <strong>Chapter Six, 6.6</strong>. The direct matches here are <strong>7.4</strong> and <strong>7.16</strong>; torque, inertia, angular momentum and rolling questions belong to later topics.</p>
+<div class="worked"><h3>NCERT Exemplar 7.4 · Uniform angular velocity <span class="kicker">MCQ I</span></h3><div class="inside">
+<p><strong>Question (restated):</strong> A disc rotates with uniform angular velocity. Which statement is <em>not true</em>? (a) The sense stays the same; (b) the rotation axis orientation stays the same; (c) its nonzero rate of rotation stays the same; (d) angular acceleration is nonzero and constant.</p>
+<ol class="steps"><li><strong>Identify “uniform angular velocity”:</strong> the complete angular-velocity <em>vector</em> is constant, not only its magnitude.</li><li>So the sense does not reverse, and the axis orientation is unchanged. Options (a) and (b) are true.</li><li>Because the disc is rotating and ω is constant, its angular speed is nonzero and unchanged. Option (c) is true.</li><li>Differentiate the vector: <b class="vct">α</b> = d<b class="vct">ω</b>/dt = <strong>0</strong>. The statement “nonzero angular acceleration” is false.</li></ol>
+<div class="success"><strong>Answer: (d).</strong> Uniform angular velocity means <em>zero angular acceleration</em>. A particle on the disc can nevertheless have a nonzero inward <em>linear</em> acceleration.</div>
+</div></div>
+<div class="worked"><h3>NCERT Exemplar 7.16 · Read a θ–t graph <span class="kicker">VSA</span></h3><div class="inside">
+<p><strong>Question (restated):</strong> Figure 7.7 plots angular position θ against time. Does the rising straight line represent clockwise or anticlockwise rotation?</p>
+<figure class="figure">
+<svg viewBox="0 0 640 265" role="img" aria-label="Illustrative angular-position versus time graph with positive constant slope">
+<rect width="640" height="265" rx="13" fill="#f7fbff"/><path d="M84 33V223H582" stroke="#728aa1" stroke-width="3" fill="none"/><path d="M83 223L548 64" class="graphline"/><path d="M82 223h475" stroke="#849aad" stroke-width="1.5" stroke-dasharray="5 6"/><text x="53" y="36" font-size="23" fill="#284d6c">θ</text><text x="589" y="228" font-size="20" fill="#284d6c">t</text><text x="93" y="246" font-size="15" fill="#566d82">0</text><text x="293" y="92" font-size="18" fill="#1769b1">positive slope</text><text x="293" y="116" font-size="16" fill="#1769b1">dθ/dt &gt; 0</text>
+</svg><figcaption>Schematic of the positive-slope feature in Exemplar Fig. 7.7; it is not a reproduction of the printed figure.</figcaption></figure>
+<ol class="steps"><li>Read the <strong>slope</strong> of the angular-position graph, not whether θ happens to be positive or negative.</li><li>The straight line rises as t increases, so dθ/dt = ω is <strong>positive and constant</strong>.</li><li>Under the standard convention that positive θ increases anticlockwise when viewed from +z, ω &gt; 0 means <strong>anticlockwise rotation</strong>.</li><li>Because the line is straight, α = dω/dt = <strong>0</strong>: there is no angular acceleration.</li></ol>
+<div class="success"><strong>Answer with the standard convention: anticlockwise.</strong></div>
+<div class="warning"><strong>Sign-convention caveat:</strong> a θ–t plot alone mathematically establishes the <em>sign of ω relative to the chosen positive direction</em>. If a problem defines clockwise as positive, the same slope represents clockwise rotation. Some circulated answer keys label 7.16 clockwise; without an explicit direction convention such a label is not logically forced by the graph. For physics, state the convention.</div>
+</div></div>
+<p class="meta">Original questions and figures: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">NCERT Exemplar, Class XI Physics, System of Particles and Rotational Motion, pp. 51 and 53</a>. These explanations are paraphrases, not a reproduction of the problem-book pages.</p>
+</section>
+
+<section class="sect" id="traps">
+<p class="eyebrow">09 · Eliminate wrong options quickly</p><h2>Seven common traps</h2>
+<div class="tablewrap"><table><thead><tr><th>Tempting mistake</th><th>What is actually true</th></tr></thead><tbody>
+<tr><td>All points have the same <strong>linear velocity</strong>.</td><td>For fixed-axis rigid rotation they share <strong>angular velocity</strong>, not generally linear velocity.</td></tr>
+<tr><td>Use OP for r in v = ωr, no matter where O is.</td><td>Use the <strong>perpendicular radius r<sub>⊥</sub></strong>. Full OP works in the vector cross product when O is on the fixed axis.</td></tr>
+<tr><td>Angular velocity is tangent to the circle.</td><td>Angular velocity is along the axis. <strong>Linear velocity</strong> is tangent.</td></tr>
+<tr><td>A larger-radius point also has larger ω.</td><td>In one rigid spinning body, ω is the same at every radius.</td></tr>
+<tr><td>Negative α always means slowing down.</td><td>Negative α speeds up a wheel with negative ω, and slows one with positive ω.</td></tr>
+<tr><td>α = 0 ⇒ the rim particle has zero acceleration.</td><td>α = 0 implies zero <em>tangential</em> acceleration, but centripetal acceleration can remain.</td></tr>
+<tr><td>A positive angular position θ means positive ω.</td><td>ω is the <strong>slope</strong> of θ versus t; θ itself can be positive while ω is negative.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sect practice" id="practice">
+<p class="eyebrow">10 · Active recall</p><h2>Try before you reveal</h2><p>Answer first, then expand each solution.</p>
+<details><summary>Q1. Two rigidly attached points have radii 0.15 m and 0.45 m. What is the speed ratio, outer : inner?</summary><div class="answer"><strong>3 : 1.</strong> Both have the same ω, so v<sub>out</sub>/v<sub>in</sub> = r<sub>out</sub>/r<sub>in</sub> = 0.45/0.15 = 3. The angular-speed ratio is 1 : 1.</div></details>
+<details><summary>Q2. ω = −4 rad s⁻¹ and α = −1 rad s⁻². Is the wheel speeding up or slowing down?</summary><div class="answer"><strong>Speeding up clockwise.</strong> ω and α have the same (negative) sign. The magnitude |ω| is increasing.</div></details>
+<details><summary>Q3. A point is 5 m from O, with perpendicular distance 3 m from a fixed axis through O. If |ω| = 2 rad s⁻¹, what is |v|?</summary><div class="answer"><strong>6 m s⁻¹.</strong> Use the perpendicular radius, not |OP|: |v| = |ω|r<sub>⊥</sub> = 2 × 3 = 6 m s<sup>−1</sup>. Equivalently |ω×r| = 2 × 5 × (3/5).</div></details>
+<details><summary>Q4. A disc turns at constant angular speed. Is a particle at the rim accelerated?</summary><div class="answer"><strong>Yes.</strong> Angular acceleration α = 0 and tangential linear acceleration a<sub>t</sub> = 0; inward centripetal acceleration a<sub>c</sub> = ω²r is nonzero when ω ≠ 0 and r ≠ 0.</div></details>
+<details><summary>Q5. A non-slipping open belt joins pulleys of radii 10 cm and 4 cm. If the large pulley spins at 4 rad s⁻¹, find the smaller pulley's angular speed.</summary><div class="answer"><strong>10 rad s⁻¹.</strong> Equal rim speeds: (4)(0.10) = ω<sub>small</sub>(0.04), so ω<sub>small</sub> = 10 rad s<sup>−1</sup>. This is an application extending the one-body relation, not a statement that both pulleys share ω.</div></details>
+</section>
+
+<section class="sect" id="recap">
+<p class="eyebrow">11 · 60-second revision</p><h2>Everything essential, at a glance</h2>
+<div class="grid2">
+<div class="mini"><b>Angular velocity</b><p>ω<sub>avg</sub> = Δθ/Δt; ω = dθ/dt. Unit rad s<sup>−1</sup>.</p></div>
+<div class="mini"><b>Linear speed</b><p>v<sub>i</sub> = ωr<sub>i</sub> (ω as speed). Every particle shares ω; r<sub>i</sub> changes.</p></div>
+<div class="mini"><b>Velocity vector</b><p><b class="vct">v</b> = <b class="vct">ω</b> × <b class="vct">r</b>, with origin on axis / fixed point.</p></div>
+<div class="mini"><b>Direction</b><p>Right-hand screw rule: ω along axis, <b class="vct">v</b> tangent to circle.</p></div>
+<div class="mini"><b>Angular acceleration</b><p><b class="vct">α</b> = d<b class="vct">ω</b>/dt, fixed-axis signed scalar α = dω/dt.</p></div>
+<div class="mini"><b>Need-to-know distinction</b><p>α = 0 does not force a<sub>c</sub> = 0. At axis r<sub>⊥</sub> = 0 ⇒ v = 0.</p></div>
+</div>
+<h3>Source and scope</h3>
+<p class="meta"><strong>Primary text:</strong> NCERT Class XI Physics, Chapter 6, sections 6.6 and 6.6.1, from <code>explain_notes/chapter_notes_v2/phy11-rotation/source/6.06.md</code> on <code>chatgpt/explain-notes</code>. <strong>Interactive component:</strong> original Gemini HTML from Google Drive <code>Claude/gemini/ch6/6.6-angular-velocity-and-its-relation-with-linear-velocity.html</code>. <strong>Questions:</strong> <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf">NCERT Exemplar official PDF</a>, questions 7.4 and 7.16. Extensions are explicitly identified; later topics (angular momentum, torque, inertia and rolling) are not treated as section 6.6 Exemplar matches.</p>
+</section>
+<p class="footer">Class XI · Systems of Particles and Rotational Motion · Section 6.6 · Self-contained learning page</p>
+</main>
+</div>
+</body>
+</html>
