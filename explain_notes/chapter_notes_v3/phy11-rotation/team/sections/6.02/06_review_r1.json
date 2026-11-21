@@ -1,0 +1,88 @@
+{
+  "verdict": "needs_work",
+  "fixed_from_previous_review": [
+    {
+      "previous_issue": "Eq. (6.5a) display collided with its equation number at phone width.",
+      "status": "fixed",
+      "evidence": "The X, Y, and Z equations are now stacked on separate aligned lines in the numbered display; the 390 px screenshot sequence no longer shows the former long single-line expression/tag collision."
+    },
+    {
+      "previous_issue": "Exemplar 7.1 and 7.2 lacked explicit Checks; 7.2 also lacked a Common mistake callout.",
+      "status": "fixed",
+      "evidence": "Both solutions now end with explicit, relevant Check and Common mistake callouts."
+    }
+  ],
+  "issues": [
+    {
+      "where": "Exemplar 7.2, explanation for choosing C over D",
+      "problem": "The symmetry and weighted-mean argument establishes that the combined CM lies below B and between B and the sand's own CM. It does not by itself show that the result is at C rather than D: the page gives neither the shell-to-sand mass ratio nor the sand CM's position relative to those candidates. The statements that D is too far and that the weighted mean is exactly what C represents are therefore unsupported by the shown calculation.",
+      "student": "average",
+      "severity": "major",
+      "cause": "chatgpt",
+      "fix": "Explain from the actual Fig. 7.1 geometry and stated physical assumptions why C is the likely choice and D is too far; make clear that this is a qualitative estimate rather than a deduction from the weighted-mean bound alone. If the supplied information cannot distinguish C from D, say what additional mass-distribution assumption the intended choice relies on."
+    },
+    {
+      "where": "CM Explorer, signed first-moment ledger on a phone",
+      "problem": "At 390 px the ledger's last column (mᵢxᵢ) is clipped at the right edge in the screenshot. The wrapper is horizontally scrollable, but the screenshot gives no cue that more columns are available, so a phone reader can miss the individual signed first moments that the ledger is meant to teach.",
+      "student": "weak",
+      "severity": "minor",
+      "cause": "chatgpt",
+      "fix": "Add a brief visible horizontal-scroll cue to the ledger or reflow the mobile ledger so all four columns, including mᵢxᵢ, are visible without scrolling; keep the total and X readout clear."
+    }
+  ],
+  "exemplar_check": [
+    {
+      "problem": "7.1",
+      "page_answer": "(d) bangle",
+      "my_answer": "(d) bangle; rotational symmetry puts its CM at the empty centre of the ring.",
+      "ok": true,
+      "format_ok": true
+    },
+    {
+      "problem": "7.2",
+      "page_answer": "(c) C",
+      "my_answer": "(c) C is the likely choice; symmetry puts the CM on the vertical axis below B, between the shell CM and the sand CM. The page's selection of C over D is not established by that bound alone.",
+      "ok": true,
+      "format_ok": false
+    },
+    {
+      "problem": "7.6",
+      "page_answer": "(c) III",
+      "my_answer": "(c) III; moving positive mass from quadrant I to O changes the first moment by −m_Q r_Q while total mass stays M.",
+      "ok": true,
+      "format_ok": true
+    },
+    {
+      "problem": "7.7",
+      "page_answer": "(a) 3(2+b)/[4(3+b)] m for L=1 m",
+      "my_answer": "(a); for general L, X=3L(2+bL²)/[4(3+bL²)], which reduces to the stated result at L=1 m.",
+      "ok": true,
+      "format_ok": true
+    },
+    {
+      "problem": "7.22",
+      "page_answer": "R = −a/(n−1)",
+      "my_answer": "R = −a/(n−1); the remaining mass is (n−1)m.",
+      "ok": true,
+      "format_ok": true
+    },
+    {
+      "problem": "7.23",
+      "page_answer": "Half-disc: (0, 4R/(3π)); quarter-disc: (4R/(3π), 4R/(3π)).",
+      "my_answer": "Half-disc: (0, 4R/(3π)); quarter-disc: (4R/(3π), 4R/(3π)).",
+      "ok": true,
+      "format_ok": true
+    }
+  ],
+  "coverage_missing": [],
+  "better_ideas": [
+    "For phone ledgers, consider showing each particle's signed first moment directly beneath its mass and position; this preserves the contribution-ledger idea without hiding the final column off-screen."
+  ],
+  "praise": [
+    "The ruler-and-clip opening makes the distinction between outline and mass distribution intuitive, then carries that idea into the worked examples.",
+    "The Line/Triangle explorer combines adjustable masses and positions with a signed first-moment ledger, making the weighted-average rule concrete.",
+    "The continuous-body derivation now separates the finite-element sums, their integral limits, and the stacked coordinate equations clearly.",
+    "The revised 7.1 and 7.2 solutions now include independent checks and common-mistake callouts; the source Example 6.1, L-shaped lamina, HCl, relocation, removed-disc, rod, and curved-lamina calculations are clearly worked and their numerical results check out.",
+    "The strip-to-medians reveal carefully distinguishes a filled uniform triangular lamina from point masses at its vertices."
+  ]
+}
