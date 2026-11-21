@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0">
+<title>Centre of Mass — Complete Class 11 NCERT Notes · Interactive · Exemplar</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-control.four { grid-template-columns: repeat(2, 1fr); }
+  .seg-control.three { grid-template-columns: repeat(3, 1fr); }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+  }
+  .btn.green {
+    background: var(--green);
+    color: #062118;
+    border-color: var(--green);
+  }
+  .btn.active-toggle {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 9px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13.5px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+  .callout.rose { background: rgba(251, 113, 133, 0.09); border-left-color: var(--rose); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+</style>
+
+<style id="lesson-v4-styles">
+/* v4: authored teaching content, isolated from Gemini's original working labs */
+.lesson-hero{padding:17px 18px;border:1px solid #31507a;border-radius:16px;background:linear-gradient(125deg,#182e4e 0%,#121c32 72%);margin-bottom:16px}
+.lesson-hero h2{font-size:22px;line-height:1.18;color:#fff;letter-spacing:-.45px;margin:5px 0 8px}
+.lesson-hero p,.lesson-block p{font-size:14px;line-height:1.7;color:#d9e3f1;margin:7px 0 11px}
+.lesson-kicker{color:#70d6fc;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800}
+.lesson-block{background:#131c31;border:1px solid #2a3a5c;border-radius:14px;padding:18px;margin:14px 0}
+.lesson-block h2{color:#fff;font-size:19px;line-height:1.3;margin:0 0 11px}
+.lesson-block h3{color:#dcecff;font-size:15px;line-height:1.4;margin:16px 0 7px}
+.lesson-block h4{color:#c5d4ec;font-size:14px;margin:10px 0 6px}
+.lesson-block ul,.lesson-block ol{padding-left:21px;color:#d9e3f1;font-size:14px;line-height:1.75;margin:7px 0 11px}
+.lesson-block li{margin:4px 0}
+.lesson-block strong{color:#fff}
+.lesson-block a{color:#7dd3fc}
+.lesson-rule{padding:12px;border-left:3px solid #38bdf8;border-radius:9px;background:#11243c;margin:10px 0;color:#dceeff;font-size:13.5px;line-height:1.65}
+.lesson-warn{border-left-color:#fbbf24;background:#2b251a}
+.lesson-success{border-left-color:#34d399;background:#122b2c}
+.lesson-formula{border:1px solid #345476;background:#0d182b;padding:13px;border-radius:11px;margin:10px 0;color:#eef8ff;font-size:15px;line-height:1.8;overflow-x:auto;max-width:100%}
+.lesson-formula .eq-label{display:block;color:#8ba5c2;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
+.lesson-formula .eq-line{font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,3.6vw,19px);line-height:1.85;white-space:nowrap;width:max-content;min-width:100%}
+.lesson-formula .tag{display:inline-block;color:#7dd3fc;font:700 11px system-ui,sans-serif;margin-left:10px;vertical-align:middle}
+.lesson-math-strong{color:#fcd778;font-weight:700}
+.lesson-formula math{font-size:1.05rem}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.lesson-tile{padding:13px 12px;border:1px solid #324565;border-radius:10px;background:#1a2741;min-width:0}
+.lesson-tile b{display:block;color:#f8fafc;font-size:13px;margin-bottom:5px}
+.lesson-tile span{display:block;color:#bfd0e5;font-size:12.5px;line-height:1.55}
+.lesson-table-scroll{max-width:100%;overflow-x:auto;scrollbar-color:#536781 #172136;margin:11px 0}
+.lesson-table{border-collapse:collapse;width:100%;font-size:13px;min-width:420px}
+.lesson-table th,.lesson-table td{padding:10px;text-align:left;border:1px solid #2f4260;vertical-align:top;color:#e2e8f0}
+.lesson-table th{background:#1e3452;color:#ccefff}
+.lesson-table tr:nth-child(even) td{background:#142038}
+.lesson-steps{counter-reset:lessonStep;list-style:none!important;padding-left:0!important;margin-top:8px}
+.lesson-steps>li{counter-increment:lessonStep;position:relative;padding:3px 0 13px 37px;margin:0;color:#d9e3f1}
+.lesson-steps>li:before{content:counter(lessonStep);position:absolute;left:0;top:3px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#254969;color:#9de3ff;font-size:12px;font-weight:800}
+.lesson-steps>li:not(:last-child):after{content:"";position:absolute;left:12px;top:31px;bottom:3px;border-left:1px solid #405775}
+.lesson-answer{border:1px solid #365b5c;border-radius:10px;background:#10282e;margin:13px 0;overflow:hidden}
+.lesson-answer summary{cursor:pointer;padding:12px 14px;color:#9ce9d8;font-size:13px;font-weight:800;list-style:auto}
+.lesson-answer .answer-body{padding:0 14px 13px}
+.lesson-answer[open] summary{border-bottom:1px solid #345b59;margin-bottom:9px}
+.lesson-exam{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:#cbd5e1;font-size:12px;margin:9px 0}
+.lesson-pill{display:inline-block;border:1px solid #3c567b;background:#192b49;color:#9fe7ff;border-radius:999px;font-weight:800;font-size:11px;letter-spacing:.02em;padding:4px 9px}
+.lesson-spark{color:#facc6a}
+.lesson-svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #33445f;background:#0b1426;margin:10px 0}
+.lesson-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:11px}
+.lesson-cards>div{border:1px solid #354b69;border-radius:10px;padding:12px;background:#17243c}
+.lesson-cards b{font-size:13px;color:#cceaff}
+.lesson-cards p{font-size:12.5px;margin:4px 0 0}
+.lesson-divider{height:1px;background:#314562;margin:17px 0}
+.lesson-small{font-size:12px!important;color:#9eb1c8!important}
+.lesson-block [id]{scroll-margin-top:150px}
+.lesson-block .chipline{display:flex;flex-wrap:wrap;gap:8px}
+.lesson-ans{color:#7ce6c6;font-weight:800}
+.lesson-part{font-size:12px;color:#aac3de;font-weight:700;margin:10px 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.lesson-inline-frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;min-width:1.2em;font-family:Georgia,serif}
+.lesson-inline-frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
+.lesson-inline-frac>span:last-child{padding:2px 4px 0}
+@media(max-width:460px){
+ .lesson-hero{padding:15px}
+ .lesson-block{padding:14px}
+ .lesson-hero h2{font-size:20px}
+ .lesson-block h2{font-size:18px}
+ .lesson-grid{grid-template-columns:1fr}
+ .lesson-formula{padding:11px}
+ .lesson-formula .eq-line{font-size:16px}
+ .lesson-cards{grid-template-columns:1fr}
+ .lesson-steps>li{font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){.panel,.btn{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">NCERT Class 11 • Chapter 6 • Section 6.2</div>
+  <h1>Centre of Mass</h1>
+  <p>Complete NCERT §6.2 • Interactive labs • Examples 6.1–6.3 • Exemplar 7.1, 7.2, 7.6, 7.7, 7.22 &amp; 7.23</p>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-target="sec-1d">1. Two Particles</button>
+    <button class="tab" data-target="sec-2d">2. 2D &amp; Vectors</button>
+    <button class="tab" data-target="sec-sym">3. Symmetry &amp; Strips</button>
+    <button class="tab" data-target="sec-comp">4. L-Lamina Lab</button>
+    <button class="tab" data-target="sec-exemplar">5. Exemplar Solved</button>
+    <button class="tab" data-target="sec-quiz">6. Concept Check</button>
+  </div>
+</div>
+
+<main>
+  <!-- ================= 1. TWO-PARTICLE SYSTEM (1D) ================= -->
+  <section id="sec-1d" class="panel active">
+
+<div class="lesson-hero">
+ <span class="lesson-kicker">Read · predict · interact · solve · revise</span>
+ <h2>Where is the “average position” of all the mass?</h2>
+ <p>Two children sit at different places on a seesaw. An ordinary average ignores their weights; the <strong>centre of mass (COM)</strong> does not. It is the unique mass-weighted position of the system, measured from any chosen origin.</p>
+ <div class="lesson-grid">
+  <div class="lesson-tile"><b>1 · Learn the rule</b><span>Mass × signed position, add, and divide by total mass.</span></div>
+  <div class="lesson-tile"><b>2 · Test with the lab</b><span>Drag the particles; watch the gold COM point respond.</span></div>
+  <div class="lesson-tile"><b>3 · Extend to shapes</b><span>Use vectors, symmetry, small mass elements and integrals.</span></div>
+  <div class="lesson-tile"><b>4 · Exam mastery</b><span>Three textbook examples, six Exemplar problems, and a concept quiz.</span></div>
+ </div>
+ <div class="lesson-rule"><strong>Definition:</strong> For positive point masses, the centre of mass is the weighted mean of their position vectors. It is a <em>position</em>, not a claim that there is material at that point. All coordinates are relative to one origin.</div>
+</div>
+<div class="lesson-block">
+ <h2>01 · From two particles to a general formula</h2>
+ <p>Take a horizontal x-axis. A 1 kg mass at <strong>x = 0 m</strong> and a 3 kg mass at <strong>x = 4 m</strong> have COM at <strong>x = 3 m</strong>, closer to the 3 kg mass. Their ordinary midpoint, 2 m, is not the COM.</p>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.1) · two particles</span>
+ <div class="eq-line"><i>X</i> = (m₁x₁ + m₂x₂) / (m₁ + m₂) <span class="tag">6.1</span></div>
+ </div>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.2) · n particles on a line</span>
+ <div class="eq-line"><i>X</i> = Σ(mᵢxᵢ) / Σmᵢ = Σ(mᵢxᵢ) / M <span class="tag">6.2</span></div>
+ </div>
+ <div class="lesson-grid">
+  <div class="lesson-tile"><b>Equal masses?</b><span>X = (x₁ + x₂)/2: the midpoint. For 3 equal point masses, the average of the 3 coordinates.</span></div>
+  <div class="lesson-tile"><b>Unequal masses?</b><span>The heavier mass pulls the mean toward itself. If both are positive and lie at x₁ and x₂, COM lies between them.</span></div>
+ </div>
+ <h3>Why the distances obey m₁d₁ = m₂d₂</h3>
+ <ol class="lesson-steps">
+  <li>Let the particles be at x₁ &lt; x₂ and let the COM be X.</li>
+  <li>Multiply the definition by M: (m₁ + m₂)X = m₁x₁ + m₂x₂.</li>
+  <li>Rearrange: m₁(X − x₁) = m₂(x₂ − X).</li>
+  <li>So <strong>m₁d₁ = m₂d₂</strong>; the heavier mass has the shorter COM distance. This is a useful <em>consequence</em> of the definition, not a replacement for signed-coordinate calculations.</li>
+ </ol>
+ <details class="lesson-answer"><summary>Predict first: double m₂ without moving either particle. What changes?</summary><div class="answer-body"><p>The COM moves <strong>towards particle 2</strong>. With x₁=0 m, x₂=4 m, m₁=1 kg, m₂=6 kg: X = 24/7 = <strong>3.429 m</strong>. The total mass increases, while the point stays between 0 and 4 m.</p></div></details>
+</div>
+    <div class="card">
+      <div class="card-title">1. Two-Particle System (1D)</div>
+      <div class="card-sub">Drag m₁ (cyan) or m₂ (rose) along the x-axis. Notice how the balance point (COM) always hugs the heavier mass!</div>
+
+      <div class="stage">
+        <svg id="svg-1d" viewBox="0 0 360 220">
+          <!-- Axis & ticks -->
+          <line x1="24" y1="120" x2="336" y2="120" stroke="#475569" stroke-width="2.5"/>
+          <g id="ticks-1d"></g>
+          <!-- Connecting light rod -->
+          <line id="rod-1d" y1="120" y2="120" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <!-- Lever arm brackets -->
+          <line id="d1-line" y1="74" y2="74" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+          <text id="d1-txt" y="66" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle"></text>
+          <line id="d2-line" y1="74" y2="74" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
+          <text id="d2-txt" y="66" fill="#fb7185" font-size="11" font-weight="700" text-anchor="middle"></text>
+
+          <!-- COM Fulcrum triangle -->
+          <g id="com-1d">
+            <polygon points="0,124 -12,150 12,150" fill="#fbbf24" stroke="#080e1c" stroke-width="1.5"/>
+            <line x1="0" y1="68" x2="0" y2="120" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text y="168" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle" id="com-1d-lbl">X = 5.0</text>
+          </g>
+
+          <!-- Particle 1 -->
+          <g id="p1-1d" style="cursor:grab">
+            <circle r="28" fill="transparent"/>
+            <circle id="p1-1d-c" r="16" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+            <text y="4" fill="#08101f" font-size="11.5" font-weight="800" text-anchor="middle">m₁</text>
+            <text id="p1-1d-pos" y="34" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle"></text>
+          </g>
+
+          <!-- Particle 2 -->
+          <g id="p2-1d" style="cursor:grab">
+            <circle r="28" fill="transparent"/>
+            <circle id="p2-1d-c" r="20" fill="#fb7185" stroke="#fff" stroke-width="2.5"/>
+            <text y="4" fill="#08101f" font-size="11.5" font-weight="800" text-anchor="middle">m₂</text>
+            <text id="p2-1d-pos" y="34" fill="#fb7185" font-size="10.5" font-weight="700" text-anchor="middle"></text>
+          </g>
+        </svg>
+        <div class="stage-hint">Drag m₁ or m₂ horizontally • Watch the gold fulcrum</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Mass m₁ (cyan)</span><span id="val-1d-m1">2.0 kg</span></div>
+        <input type="range" id="sl-1d-m1" min="1" max="10" step="0.5" value="2">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Mass m₂ (rose)</span><span id="val-1d-m2">4.0 kg</span></div>
+        <input type="range" id="sl-1d-m2" min="1" max="10" step="0.5" value="4">
+      </div>
+
+      <div class="formula-box" id="f-1d">X = (2.0×2.0 + 4.0×8.0) / (2.0 + 4.0) = 6.00 m</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">COM X</div><div class="v amber" id="ro-1d-x">6.00 m</div></div>
+        <div class="metric"><div class="k">m₁ · d₁</div><div class="v cyan" id="ro-1d-l">8.0</div></div>
+        <div class="metric"><div class="k">m₂ · d₂</div><div class="v rose" id="ro-1d-r">8.0</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-1d-eq">Equal Masses (m₁ = m₂)</button>
+        <button class="btn" id="btn-1d-heavy">Heavy m₂ (1 : 5)</button>
+      </div>
+
+      <div class="callout">
+        <strong>Mass-Weighted Average (NCERT Eq. 6.1):</strong> X = (m₁x₁ + m₂x₂)/(m₁ + m₂). Notice that <strong>m₁d₁ = m₂d₂</strong> always holds — the heavier mass sits closer to the COM, and when m₁ = m₂ the COM is at the exact midpoint.
+      </div>
+    </div>
+  
+<div class="lesson-block">
+ <h2>Use signed coordinates — not just distances</h2>
+ <p>Positions to the <strong>left of the origin</strong> are negative. Masses are positive; their <em>first moments</em> mᵢxᵢ can be positive or negative. Write a ledger before dividing.</p>
+ <div class="lesson-table-scroll"><table class="lesson-table"><thead><tr><th>Particle</th><th>Mass (kg)</th><th>x (m)</th><th>m × x (kg·m)</th></tr></thead>
+ <tbody><tr><td>1</td><td>2</td><td>−3</td><td>−6</td></tr><tr><td>2</td><td>1</td><td>+6</td><td>+6</td></tr>
+ <tr><th>Total</th><th>3</th><th>—</th><th>0</th></tr></tbody></table></div>
+ <div class="lesson-formula"><span class="eq-label">Worked example · signed coordinates</span><div class="eq-line">X = [2(−3) + 1(+6)] / (2 + 1) = <span class="lesson-math-strong">0 m</span></div></div>
+ <p><strong>Key insight:</strong> The COM coincides with the origin, although neither particle is at the origin. That is cancellation of signed mass moments, not cancellation of physical masses.</p>
+ <div class="lesson-rule lesson-warn"><strong>Trap:</strong> Never average |x₁| and |x₂| or change −3 to +3. Using one origin and retaining signs is essential.</div>
+ <h3>Practice: three particles on a line</h3><p>Masses 1, 2 and 3 kg are at x = −2, +1 and +4 m. Find X.</p>
+ <details class="lesson-answer"><summary>Reveal the step-by-step solution</summary><div class="answer-body">
+ <ol class="lesson-steps"><li>Total mass M = 1 + 2 + 3 = 6 kg.</li><li>Signed moment Σmᵢxᵢ = 1(−2) + 2(+1) + 3(+4) = 12 kg·m.</li><li>X = 12/6 = <strong>+2 m</strong>. The heavier right-hand mass shifts COM to positive x.</li></ol>
+ </div></details>
+</div>
+</section>
+
+  <!-- ================= 2. 2D SYSTEM & VECTOR FORM ================= -->
+  <section id="sec-2d" class="panel">
+
+<div class="lesson-block">
+ <h2>02 · Coordinates and vectors: the same idea in 2D and 3D</h2>
+ <p>Each coordinate is averaged separately using <strong>the same masses</strong>. For three particles forming a triangle, the COM coordinates are mass-weighted x- and y-averages.</p>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eqs. (6.3a, b) · 3 particles in a plane</span><div class="eq-line">X = (m₁x₁ + m₂x₂ + m₃x₃) / M</div><div class="eq-line">Y = (m₁y₁ + m₂y₂ + m₃y₃) / M</div></div>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eqs. (6.4a–d) · n particles in space</span><div class="eq-line">X = Σmᵢxᵢ / M; &nbsp; Y = Σmᵢyᵢ / M; &nbsp; Z = Σmᵢzᵢ / M</div><div class="eq-line"><strong>R</strong> = Σmᵢ<strong>r</strong>ᵢ / M <span class="tag">6.4d</span></div></div>
+ <p>Here <strong>r</strong>ᵢ = xᵢ <strong>î</strong> + yᵢ <strong>ĵ</strong> + zᵢ <strong>k̂</strong>, and <strong>R</strong> is the COM position vector. Because <strong>R</strong> is a vector, the weighted sum above is also a vector sum.</p>
+ <div class="lesson-rule lesson-success"><strong>Special choice of origin:</strong> Put O at COM ⇒ <strong>R</strong> = 0 ⇒ Σmᵢ<strong>r</strong>ᵢ = 0. Shift the origin; the physical COM does <em>not</em> move—only its numerical coordinates change.</div>
+ <h3>Equal point masses at the triangle vertices</h3>
+ <p>For m₁ = m₂ = m₃, each coordinate becomes the ordinary average; the COM is the <strong>centroid</strong>. If masses differ, a geometric centroid is generally <em>not</em> the COM.</p>
+</div>
+    <div class="card">
+      <div class="card-title">2. System of n Particles (2D &amp; Vector R)</div>
+      <div class="card-sub">Drag particles on the x-y plane. Toggle "Origin at COM" to see why Σ(mᵢ rᵢ) = 0 in the COM frame!</div>
+
+      <div class="stage">
+        <svg id="svg-2d" viewBox="0 0 360 280">
+          <defs>
+            <pattern id="grid2d" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#142038" stroke-width="1"/>
+            </pattern>
+            <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 0L10 5L0 10z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+          <rect width="360" height="280" fill="url(#grid2d)"/>
+          <!-- Coordinate axes (movable when Origin at COM is toggled) -->
+          <line id="ax-x" stroke="#475569" stroke-width="2"/>
+          <line id="ax-y" stroke="#475569" stroke-width="2"/>
+          <text id="ax-xlbl" fill="#94a3b8" font-size="11" font-weight="700">x</text>
+          <text id="ax-ylbl" fill="#94a3b8" font-size="11" font-weight="700">y</text>
+          <circle id="origin-dot" r="4" fill="#94a3b8"/>
+          <text id="origin-lbl" fill="#94a3b8" font-size="10.5" font-weight="700">O</text>
+
+          <!-- Position vectors from Origin to particles -->
+          <g id="vecs-2d"></g>
+          <!-- COM position vector R -->
+          <line id="vec-R" stroke="#fbbf24" stroke-width="3" marker-end="url(#arr-gold)"/>
+          <!-- Particles container -->
+          <g id="pts-2d"></g>
+          <!-- COM crosshair -->
+          <g id="com-2d">
+            <circle r="9" fill="none" stroke="#fbbf24" stroke-width="2.8"/>
+            <line x1="-13" y1="0" x2="13" y2="0" stroke="#fbbf24" stroke-width="2"/>
+            <line x1="0" y1="-13" x2="0" y2="13" stroke="#fbbf24" stroke-width="2"/>
+            <text x="13" y="-10" fill="#fbbf24" font-size="12" font-weight="800">COM</text>
+          </g>
+        </svg>
+        <div class="stage-hint">Drag any particle • Gold arrow is R = (1/M) Σ mᵢ rᵢ</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-2d-origin">Origin at COM: OFF</button>
+        <button class="btn primary" id="btn-2d-ex61">NCERT Ex. 6.1 (Triangle)</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btn-2d-add">+ Add Particle</button>
+        <button class="btn" id="btn-2d-reset">Reset 3 Masses</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Total Mass M</div><div class="v cyan" id="ro-2d-M">450 g</div></div>
+        <div class="metric"><div class="k">COM (X, Y)</div><div class="v amber" id="ro-2d-xy">(0.0, 0.0)</div></div>
+        <div class="metric"><div class="k">|Σ mᵢ rᵢ|</div><div class="v green" id="ro-2d-sum">0.0</div></div>
+      </div>
+
+      <div class="callout green" id="callout-2d">
+        <strong>NCERT Example 6.1:</strong> Tap <em>NCERT Ex. 6.1</em> to place 100 g, 150 g, and 200 g at the vertices of a 0.5 m equilateral triangle — the COM lands at <strong>(5/18 m, 1/(3√3) m) ≈ (0.28, 0.19) m</strong>!
+      </div>
+    </div>
+  
+<div class="lesson-block">
+ <div class="lesson-exam"><span class="lesson-pill">NCERT Example 6.1</span><span>Three point masses on an equilateral triangle</span></div>
+ <h2>Worked example: a 0.5 m equilateral triangle</h2>
+ <svg class="lesson-svg" viewBox="0 0 360 215" role="img" aria-label="Equilateral triangle with 100 grams at O (0,0), 150 grams at A (0.5,0), and 200 grams at B (0.25,0.433); weighted COM to the right and above the geometric centroid">
+ <defs><marker id="arr62axes" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="#8294ac"/></marker></defs>
+ <line x1="43" y1="177" x2="334" y2="177" stroke="#8396b2" stroke-width="1.5" marker-end="url(#arr62axes)"/><line x1="64" y1="196" x2="64" y2="15" stroke="#8396b2" stroke-width="1.5" marker-end="url(#arr62axes)"/>
+ <path d="M64 177L292 177L178 22Z" fill="#1f3853" fill-opacity=".50" stroke="#6f93b5" stroke-width="2"/>
+ <path d="M64 177L178 22M292 177L178 22" stroke="#55718d" stroke-dasharray="4 5"/>
+ <circle cx="64" cy="177" r="8" fill="#38bdf8"/><circle cx="292" cy="177" r="10" fill="#fb7185"/><circle cx="178" cy="22" r="11" fill="#a78bfa"/>
+ <circle cx="178" cy="125" r="5" fill="none" stroke="#d6a93d" stroke-dasharray="2 2" stroke-width="2"/>
+ <circle cx="190.7" cy="108.1" r="7" fill="#fbbf24" stroke="#fff" stroke-width="1.8"/>
+ <text x="80" y="165" fill="#dcecff" font-size="11">O · 100 g</text><text x="246" y="198" fill="#e8d5d9" font-size="11">A · 150 g</text><text x="189" y="18" fill="#d9cff4" font-size="11">B · 200 g</text>
+ <text x="203" y="105" fill="#fcd978" font-size="11" font-weight="700">COM</text><text x="198" y="132" fill="#d6c086" font-size="10">centroid</text>
+ <text x="326" y="190" fill="#b9c8da" font-size="11">x</text><text x="49" y="17" fill="#b9c8da" font-size="11">y</text>
+ </svg>
+ <p>Place <strong>100 g at O(0,0)</strong>, <strong>150 g at A(0.5,0)</strong>, and <strong>200 g at B(0.25, √3/4)</strong>. Distances are in metres; √3/4 ≈ 0.433 m.</p>
+ <ol class="lesson-steps">
+  <li>Total mass M = 100 + 150 + 200 = <strong>450 g</strong>. Gram units cancel because every mass uses the same unit.</li>
+  <li>Compute X = [100(0) + 150(0.5) + 200(0.25)] / 450 = 125/450 = <strong>5/18 m ≈ 0.278 m</strong>.</li>
+  <li>Compute Y = [100(0) + 150(0) + 200(√3/4)] / 450 = 50√3/450 = <strong>√3/9 m ≈ 0.192 m</strong>.</li>
+  <li>Compare: the geometric centroid is (0.250, 0.144) m. Because the 200 g particle is at the top, the COM sits above the centroid.</li>
+ </ol>
+ <div class="lesson-rule lesson-success"><strong>Answer:</strong> (X,Y) = (<strong>5/18</strong>, <strong>√3/9</strong>) m. In the interactive 2D lab, choose <em>NCERT Ex. 6.1 (Triangle)</em> and drag a mass to test the prediction.</div>
+</div>
+</section>
+
+  <!-- ================= 3. CONTINUOUS BODIES, SYMMETRY & STRIPS ================= -->
+  <section id="sec-sym" class="panel">
+
+<div class="lesson-block">
+ <h2>03 · How a solid body becomes a sum of tiny pieces</h2>
+ <p>A rod, ring or plate contains far too many atoms to add one by one. Divide it into tiny mass pieces Δmᵢ near position <strong>r</strong>ᵢ, calculate a weighted average, then let each piece shrink to <em>dm</em>. The limit is an integral.</p>
+ <div class="lesson-formula"><span class="eq-label">Discrete → continuous (NCERT 6.5a, 6.5b)</span>
+ <div class="eq-line">X ≈ Σ(xᵢ Δmᵢ)/ΣΔmᵢ &nbsp; → &nbsp; X = (1/M) ∫ x dm</div>
+ <div class="eq-line">Y = (1/M) ∫ y dm; &nbsp; Z = (1/M) ∫ z dm</div>
+ <div class="eq-line"><strong>R</strong> = (1/M) ∫ <strong>r</strong> dm <span class="tag">6.5b</span></div></div>
+ <p>Here <strong>M = ∫ dm</strong>. For a line density λ(x), dm = λ(x) dx; for surface density σ(x,y), dm = σ(x,y) dA; for volume density ρ, dm = ρ dV. Choose the one that matches the object's geometry.</p>
+ <h3>Use symmetry before integration</h3>
+ <p>If every element dm at (x,y,z) is matched by equal mass at (−x,−y,−z), the two first moments cancel. For the origin at this symmetry centre:</p>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.6) · origin at COM</span><div class="eq-line">∫ <strong>r</strong> dm = 0; &nbsp; ∫x dm = ∫y dm = ∫z dm = 0</div></div>
+ <div class="lesson-grid"><div class="lesson-tile"><b>Uniform thin rod</b><span>Every +x slice has an equal −x slice. COM is at the midpoint.</span></div><div class="lesson-tile"><b>Uniform ring or disc</b><span>Opposite sectors cancel. COM is at the geometric centre, even though a ring has no material there.</span></div><div class="lesson-tile"><b>Uniform sphere</b><span>Opposite volume elements cancel in three coordinates. COM at geometric centre.</span></div><div class="lesson-tile"><b>Non-uniform body</b><span>Shape symmetry alone does not guarantee mass symmetry; check the density as well.</span></div></div>
+ <div class="lesson-rule lesson-warn"><strong>NEET trap:</strong> A symmetrical <em>outline</em> is insufficient if one side is denser. Reflection symmetry must apply to the complete mass distribution.</div>
+</div>
+    <div class="card">
+      <div class="card-title">3. Continuous Bodies &amp; Symmetry</div>
+      <div class="card-sub">For rigid bodies, sums become integrals: X = (1/M) ∫ x dm. Explore how reflection symmetry and strip-slicing locate the COM without calculus!</div>
+
+      <div class="seg-control four">
+        <button class="seg-btn active" data-shape="rod">Thin Rod</button>
+        <button class="seg-btn" data-shape="ring">Circular Ring</button>
+        <button class="seg-btn" data-shape="disc">Solid Disc</button>
+        <button class="seg-btn" data-shape="tri">Triangle (Ex. 6.2)</button>
+      </div>
+
+      <div class="stage">
+        <svg id="svg-sym" viewBox="0 0 360 260"></svg>
+        <div class="stage-hint" id="sym-hint">Scrub slider to inspect paired (+x, −x) mass elements</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span id="sym-sl-lbl">Inspect Symmetric Pair (±x)</span><span id="sym-sl-val">60%</span></div>
+        <input type="range" id="sl-sym" min="0.08" max="0.95" step="0.01" value="0.60">
+      </div>
+
+      <div class="metrics two">
+        <div class="metric"><div class="k">COM Location</div><div class="v amber" id="ro-sym-loc">Geometric Centre</div></div>
+        <div class="metric"><div class="k">Inside Material?</div><div class="v green" id="ro-sym-in">Yes</div></div>
+      </div>
+
+      <div class="callout amber" id="sym-callout">
+        <strong>Reflection Symmetry:</strong> Take the origin at the rod's midpoint. For every tiny mass element <em>dm</em> at +x, there is an identical element <em>dm</em> at −x. Their contributions cancel in pairs, so ∫ x dm = 0 ⇒ COM is at the centre!
+      </div>
+    </div>
+  
+<div class="lesson-block">
+ <div class="lesson-exam"><span class="lesson-pill">NCERT Example 6.2</span><span>Uniform triangular lamina</span></div>
+ <h2>Why a triangle's COM is the centroid</h2>
+ <ol class="lesson-steps">
+  <li>Cut a uniform triangular sheet into very thin strips parallel to its base.</li>
+  <li>Every uniform strip has a COM at its midpoint. All those midpoints lie along the <strong>median</strong> from the opposite vertex.</li>
+  <li>Repeat with strips parallel to another side; COM must also lie on another median.</li>
+  <li>The medians meet at the <strong>centroid</strong>. It lies 2/3 of the median from a vertex, or 1/3 from the base.</li>
+ </ol>
+ <div class="lesson-formula"><span class="eq-label">Quick cross-check using an area integral</span><div class="eq-line">Y = (1/M) ∫ y dm = h/3 from the base</div></div>
+ <div class="lesson-rule lesson-success">A uniform triangular <strong>lamina</strong> has area mass distributed throughout its interior. Three <strong>equal point masses at its vertices</strong> happen to give the same centroid. Three <em>unequal</em> vertex masses do not.</div>
+ <details class="lesson-answer"><summary>Challenge: why doesn't the same logic give h/2?</summary><div class="answer-body"><p>The sheet has more area near its wide base and less near the tip. Averaging height uniformly ignores the unequal masses of horizontal strips. Weight each strip by its changing width before taking the mean.</p></div></details>
+</div>
+</section>
+
+  <!-- ================= 4. COMPOSITE L-LAMINA (NCERT EX 6.3) ================= -->
+  <section id="sec-comp" class="panel">
+
+<div class="lesson-block">
+ <h2>04 · Composite shapes: turn geometry into a weighted table</h2>
+ <p>The COM of an object made from simpler uniform pieces is the COM of those pieces treated as point masses <em>at their own COMs</em>. Use each piece's mass (density × length/area/volume), not merely its geometric centre.</p>
+ <ol class="lesson-steps"><li>Choose axes and draw all pieces without gaps or double-counting.</li><li>Find the mass mᵢ of each piece and the centre (xᵢ,yᵢ).</li><li>Build signed columns mᵢxᵢ and mᵢyᵢ.</li><li>Divide each sum by M = Σmᵢ; check units and symmetry.</li></ol>
+ <div class="lesson-formula"><span class="eq-label">For shapes with holes (signed-mass method)</span><div class="eq-line"><strong>R</strong> = (M<sub>full</sub><strong>R</strong><sub>full</sub> − m<sub>hole</sub><strong>r</strong><sub>hole</sub>) / (M<sub>full</sub> − m<sub>hole</sub>)</div></div>
+ <p>“Negative mass” is <strong>bookkeeping for removed material</strong>, not a physically negative mass. For an actual added or relocated piece, use plus and minus contributions as appropriate.</p>
+</div>
+    <div class="card">
+      <div class="card-title">4. L-Shaped Lamina &amp; Custom Shapes</div>
+      <div class="card-sub">Step through NCERT Example 6.3, or tap any cell in the 3×3 grid to build your own composite lamina and see if the COM falls outside the material!</div>
+
+      <div class="seg-control three">
+        <button class="seg-btn active" id="l-step-1">1. Split</button>
+        <button class="seg-btn" id="l-step-2">2. Centres</button>
+        <button class="seg-btn" id="l-step-3">3. Overall COM</button>
+      </div>
+
+      <div class="stage">
+        <svg id="svg-comp" viewBox="0 0 360 280"></svg>
+        <div class="stage-hint">Tap any grid square to add or remove 1 kg tiles</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-preset-L">NCERT Ex. 6.3 (L-Shape)</button>
+        <button class="btn" id="btn-preset-C">C-Shape (Outside COM!)</button>
+      </div>
+
+      <div class="formula-box" id="f-comp">X = (1×0.5 + 1×1.5 + 1×0.5) / 3 = 5/6 = 0.83 m</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Tiles (Mass)</div><div class="v cyan" id="ro-c-m">3 kg</div></div>
+        <div class="metric"><div class="k">COM (X, Y)</div><div class="v amber" id="ro-c-xy">(0.83, 0.83)</div></div>
+        <div class="metric"><div class="k">COM In Solid?</div><div class="v green" id="ro-c-in">Yes</div></div>
+      </div>
+
+      <div class="callout" id="comp-callout">
+        <strong>NCERT Example 6.3 Method:</strong> Divide the 3 kg L-shaped lamina into three 1 m × 1 m squares (1 kg each). Replace each square with a point mass at its centre: C₁(0.5, 0.5), C₂(1.5, 0.5), C₃(0.5, 1.5). Their COM is <strong>(5/6 m, 5/6 m)</strong>, lying on the diagonal of symmetry OD!
+      </div>
+    </div>
+  
+<div class="lesson-block">
+ <div class="lesson-exam"><span class="lesson-pill">NCERT Example 6.3</span><span>Uniform 3 kg L-shaped lamina · 1 m cells</span></div>
+ <h2>Two independent routes to (5/6, 5/6) m</h2>
+ <p>Take a 2 m × 2 m square and remove its <strong>upper-right 1 m × 1 m</strong> corner, leaving three uniform squares of equal area and 1 kg mass.</p>
+ <div class="lesson-table-scroll"><table class="lesson-table"><thead><tr><th>Piece</th><th>Mass</th><th>Centre (x,y), m</th><th>m x</th><th>m y</th></tr></thead><tbody>
+ <tr><td>Bottom-left</td><td>1 kg</td><td>(0.5,0.5)</td><td>0.5</td><td>0.5</td></tr>
+ <tr><td>Bottom-right</td><td>1 kg</td><td>(1.5,0.5)</td><td>1.5</td><td>0.5</td></tr>
+ <tr><td>Top-left</td><td>1 kg</td><td>(0.5,1.5)</td><td>0.5</td><td>1.5</td></tr>
+ <tr><th>Totals</th><th>3 kg</th><th>—</th><th>2.5</th><th>2.5</th></tr></tbody></table></div>
+ <ol class="lesson-steps"><li><strong>Positive decomposition:</strong> X = 2.5/3 = 5/6 m, and Y = 2.5/3 = 5/6 m.</li><li><strong>Subtraction check:</strong> Whole 2 × 2 square would weigh 4 kg and have COM (1,1) m. Remove the 1 kg square centered at (1.5,1.5) m.</li><li>X = [4(1) − 1(1.5)]/(4 − 1) = 5/6 m; identically, Y = 5/6 m.</li><li><strong>Symmetry check:</strong> L-shape is mirrored across y = x, so X must equal Y.</li></ol>
+ <div class="lesson-rule lesson-success"><strong>Answer:</strong> <span class="lesson-ans">(5/6 m, 5/6 m)</span>. The interactive tiles and 3-step reveal above preserve both mass and coordinate bookkeeping.</div>
+ <h3>If the three squares had different masses</h3><p>Keep the same centre coordinates but replace the three 1 kg values with actual masses m₁, m₂, m₃. Then X = (0.5m₁ + 1.5m₂ + 0.5m₃)/(m₁ + m₂ + m₃); Y = (0.5m₁ + 0.5m₂ + 1.5m₃)/(m₁ + m₂ + m₃). The diagonal result X = Y holds only when m₂ = m₃.</p>
+</div>
+</section>
+
+  <!-- ================= 5. CONCEPT CHECK QUIZ ================= -->
+  
+<section id="sec-exemplar" class="panel">
+ <div class="lesson-hero"><span class="lesson-kicker">NCERT Exemplar · chapter 7 numbering in the official PDF</span><h2>Six fully worked COM problems</h2>
+ <p>The official Exemplar groups this material under <strong>Chapter 7</strong>, while this lesson follows the chapter's <strong>6.2</strong> numbering in your NCERT section source. The relevant questions here are 7.1, 7.2, 7.6, 7.7, 7.22 and 7.23. Open the original <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">Exemplar PDF</a> to see Figures 7.1 and 7.3.</p>
+ <div class="chipline"><span class="lesson-pill">Figure verified: 7.1</span><span class="lesson-pill">Figure verified: 7.3</span><span class="lesson-pill">Integrals: 7.7, 7.23</span></div>
+ </div>
+ <div class="lesson-block"><div class="lesson-exam"><span class="lesson-pill">Exemplar 7.1 · MCQ I</span><span>Symmetry and material-free COM</span></div>
+ <h2>Which object can have COM outside its material?</h2><p>Choices in the original: pencil, shotput, dice, bangle.</p>
+ <ol class="lesson-steps"><li>For a uniform pencil, shotput and die, symmetry places COM inside their solid material.</li><li>For a uniform circular bangle, opposite pieces cancel, giving COM at the <strong>central empty hole</strong>.</li><li>Thus COM need not coincide with material, even though it is inside the ring's overall outline.</li></ol>
+ <div class="lesson-rule lesson-success"><strong>Answer: (d) bangle.</strong></div></div>
+ <div class="lesson-block"><div class="lesson-exam"><span class="lesson-pill">Exemplar 7.2 · MCQ I</span><span>Interpret Fig. 7.1 before answering</span></div>
+ <h2>A hollow sphere with air above and sand below</h2>
+ <svg class="lesson-svg" viewBox="0 0 360 255" role="img" aria-label="Simplified schematic of NCERT exemplar figure 7.1: circle partly filled with sand, A above centre, B near middle, C below, D close to bottom. Labels are schematic, not precise density information">
+ <defs><pattern id="sand62" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#6d5960"/><line x1="0" y1="0" x2="0" y2="7" stroke="#f0c8a1" stroke-width="2"/></pattern><clipPath id="sphereClip62"><circle cx="160" cy="126" r="94"/></clipPath></defs>
+ <circle cx="160" cy="126" r="94" fill="#1b3144" stroke="#bbd2ea" stroke-width="3"/>
+ <g clip-path="url(#sphereClip62)"><rect x="65" y="126" width="190" height="96" fill="url(#sand62)"/></g><line x1="66" y1="126" x2="254" y2="126" stroke="#f5d6ad" stroke-width="2"/>
+ <circle cx="160" cy="126" r="3" fill="#f6f9ff"/><circle cx="160" cy="157" r="5" fill="#facc6a"/><circle cx="160" cy="201" r="3" fill="#f0c4ac"/>
+ <text x="172" y="92" fill="#e8f0ff" font-size="13">A</text><text x="172" y="129" fill="#e8f0ff" font-size="13">B</text><text x="172" y="161" fill="#ffdf7c" font-size="13" font-weight="700">C</text><text x="172" y="204" fill="#e8f0ff" font-size="13">D</text>
+ <text x="272" y="77" fill="#b9d3e9" font-size="12">Air</text><text x="272" y="180" fill="#f6d6b1" font-size="12">Sand</text>
+ <path d="M260 74L224 93M264 176L231 172" stroke="#acc9e1" stroke-width="1.5"/>
+ <text x="16" y="245" fill="#91a9c1" font-size="10">Schematic recreation of NCERT Fig. 7.1; not to scale</text>
+ </svg>
+ <ol class="lesson-steps"><li><strong>Read the image:</strong> the cavity's lower half contains sand, while the upper half contains air. The symmetric hollow shell alone has COM at its centre, near B.</li><li>Sand contributes additional mass below the centre. Air has negligible mass compared with sand. The combined COM moves <em>downward</em> on the vertical symmetry axis.</li><li>For uniformly filled lower hemisphere, its own COM lies 3R/8 below the equatorial plane. With symmetric shell mass M<sub>shell</sub> and sand mass m<sub>s</sub>, the combined coordinate is y = −(3R/8) m<sub>s</sub>/(M<sub>shell</sub> + m<sub>s</sub>) when air is neglected.</li><li>The <em>likely</em> illustrated location is C: below the sphere centre but not close to the bottom at D.</li></ol>
+ <div class="lesson-rule lesson-success"><strong>Expected MCQ answer: (c) C.</strong> <strong>Precision caveat:</strong> no densities or masses are specified, so a unique numerical COM position cannot be inferred; the question asks for a likely labelled point, not an exact coordinate.</div>
+ </div>
+ <div class="lesson-block"><div class="lesson-exam"><span class="lesson-pill">Exemplar 7.6 · MCQ I</span><span>Fig. 7.3: relocate a piece of a square plate</span></div>
+ <h2>Moving an irregular piece Q to the centre</h2>
+ <p>The book's Fig. 7.3 places the original piece <strong>Q in quadrant I</strong> of a uniform plate (x &gt; 0, y &gt; 0) and relocates it to the origin, leaving a hole where it was.</p>
+ <ol class="lesson-steps"><li>Initially, the complete uniform square has COM at the origin: <strong>R</strong><sub>old</sub> = 0.</li><li>Let the piece have mass m and initial COM at <strong>r</strong><sub>Q</sub> = (x<sub>Q</sub>, y<sub>Q</sub>) with both components positive. Total mass M stays constant.</li><li>Removing Q changes the first moment by −m<strong>r</strong><sub>Q</sub>. Adding it at the origin contributes +m(0) = 0.</li><li>Hence <strong>R</strong><sub>new</sub> = −(m/M)<strong>r</strong><sub>Q</sub>. Both X and Y are negative.</li></ol>
+ <div class="lesson-rule lesson-success"><strong>Answer: (c) quadrant III.</strong> The exact displacement requires Q's mass and original centre, but the quadrant follows from the figure and positive mass.</div>
+ <p class="lesson-small">This is the COM subquestion following Exemplar 7.5 (which is about moment of inertia and belongs in a later rotational topic).</p>
+ </div>
+ <div class="lesson-block"><div class="lesson-exam"><span class="lesson-pill">Exemplar 7.7 · MCQ I</span><span>Non-uniform 1 m rod: set up dm correctly</span></div>
+ <h2>Rod with density ρ(x) = a(1 + bx²)</h2>
+ <p>For 0 ≤ x ≤ 1 m and uniform cross-sectional area A, dm = ρ(x)A dx. A and a cancel in the ratio. Treat the x values as measured consistently in metres.</p>
+ <ol class="lesson-steps"><li><strong>Total mass:</strong> M = aA ∫₀¹ (1 + bx²)dx = aA(1 + b/3).</li><li><strong>First moment:</strong> ∫x dm = aA ∫₀¹ x(1 + bx²) dx = aA(1/2 + b/4).</li><li>Divide: X = (1/2 + b/4)/(1 + b/3) = [3(2 + b)]/[4(3 + b)] m.</li><li>Check: if b = 0, uniform rod X = 1/2 m; for positive b, material is denser near x = 1, so X &gt; 1/2 m.</li></ol>
+ <div class="lesson-rule lesson-success"><strong>Answer: (a) 3(2 + b) / [4(3 + b)] m</strong> for the problem's 1 m interval.</div></div>
+ <div class="lesson-block"><div class="lesson-exam"><span class="lesson-pill">Exemplar 7.22 · short answer</span><span>Regular n-gon missing one vertex mass</span></div>
+ <h2>Find COM of n−1 equal masses</h2>
+ <p>All n vertices would carry equal masses m, except one <em>vacant</em> vertex whose position vector from the polygon centre is <strong>a</strong>.</p>
+ <ol class="lesson-steps"><li>In a full regular n-gon, vectors of all n vertices sum to zero by rotational symmetry: Σ<sub>all</sub><strong>r</strong>ᵢ = 0.</li><li>Remove the missing vector: Σ<sub>remaining</sub><strong>r</strong>ᵢ = −<strong>a</strong>.</li><li>Mass-weighted sum is −m<strong>a</strong>; remaining mass M = (n−1)m.</li><li>Therefore <strong>R</strong> = −m<strong>a</strong>/[(n−1)m] = <strong>−a</strong>/(n−1).</li></ol>
+ <div class="lesson-rule lesson-success"><strong>Answer:</strong> <strong>R</strong> = −<strong>a</strong>/(n−1). It points away from the empty vertex; for a large n it is a small displacement.</div></div>
+ <div class="lesson-block"><div class="lesson-exam"><span class="lesson-pill">Exemplar 7.23 · long answer</span><span>Uniform half-disc and quarter-disc</span></div>
+ <h2>Derive the COM by integrating in polar coordinates</h2>
+ <p>Let the disc radius be R, with constant surface mass density σ. Choose the origin at the <em>centre of the original full circle</em>, and let dA = r dr dθ, so dm = σr dr dθ.</p>
+ <h3>(a) Upper semicircular lamina</h3>
+ <ol class="lesson-steps"><li>By symmetry, X = 0. The upper half has 0 ≤ θ ≤ π, 0 ≤ r ≤ R, mass M = σπR²/2.</li><li>The first moment about x-axis is ∫ y dm = σ∫₀ᴿ r²dr ∫₀π sinθ dθ = (σR³/3)(2) = 2σR³/3.</li><li>Y = (2σR³/3)/(σπR²/2) = <strong>4R/(3π)</strong>, toward the curved edge (positive y).</li></ol>
+ <div class="lesson-formula"><span class="eq-label">Half-disc answer</span><div class="eq-line">(X,Y) = (0, <span class="lesson-math-strong">4R / 3π</span>)</div></div>
+ <h3>(b) First-quadrant quarter-disc lamina</h3>
+ <ol class="lesson-steps"><li>By symmetry across y = x, X = Y. Angle 0 ≤ θ ≤ π/2; mass M = σπR²/4.</li><li>x first moment = σ∫₀ᴿ r²dr ∫₀π/2 cosθ dθ = σR³/3.</li><li>X = (σR³/3)/(σπR²/4) = 4R/(3π); likewise Y = 4R/(3π).</li><li>Distance from circle centre along diagonal = √(X²+Y²) = <strong>4√2 R/(3π)</strong>.</li></ol>
+ <div class="lesson-formula"><span class="eq-label">Quarter-disc answer</span><div class="eq-line">(X,Y) = (<span class="lesson-math-strong">4R / 3π</span>, <span class="lesson-math-strong">4R / 3π</span>)</div></div>
+ <div class="lesson-rule lesson-warn"><strong>Do not confuse a semicircular/quarter-circular <em>lamina</em> with a thin <em>arc</em>.</strong> The mass element and the resulting COM differ.</div>
+ </div>
+ <div class="lesson-block">
+ <h2>Which questions are deferred?</h2>
+ <p>Exemplar 7.3–7.5, 7.8–7.13, 7.15–7.21, and 7.24–7.28 primarily require angular momentum, torque, rotation or moment of inertia, and are not fully solved here. Exemplar 7.14 compares <em>centre of gravity</em> with COM in a varying gravitational field; that distinction belongs with the later centre-of-gravity discussion, not the definition and calculations of §6.2.</p>
+ <div class="lesson-rule lesson-success">Exam rule: <strong>point masses → weighted sum</strong>; <strong>continuous shape → integral</strong>; <strong>uniform symmetry → cancellation</strong>; <strong>composite body → mass-weighted centres</strong>; <strong>removed material → subtract its moment</strong>.</div>
+ </div>
+</section>
+<section id="sec-quiz" class="panel">
+
+<div class="lesson-block">
+ <h2>05 · One-page revision: centre of mass</h2>
+ <div class="lesson-table-scroll"><table class="lesson-table"><thead><tr><th>Situation</th><th>Working equation / fact</th></tr></thead><tbody>
+ <tr><td>Two point masses</td><td>X = (m₁x₁ + m₂x₂)/(m₁+m₂) · Eq. (6.1)</td></tr>
+ <tr><td>n point masses</td><td><strong>R</strong> = Σmᵢ<strong>r</strong>ᵢ / M · Eq. (6.4d)</td></tr>
+ <tr><td>Continuous body</td><td><strong>R</strong> = (1/M)∫<strong>r</strong>dm · Eq. (6.5b)</td></tr>
+ <tr><td>Origin at COM</td><td>Σmᵢ<strong>r</strong>ᵢ = 0, or ∫<strong>r</strong>dm = 0 · Eq. (6.6)</td></tr>
+ <tr><td>Equal two masses</td><td>COM at midpoint</td></tr>
+ <tr><td>Uniform symmetric body</td><td>COM at symmetry centre (possibly empty space)</td></tr>
+ <tr><td>Uniform triangle sheet</td><td>COM at median intersection, h/3 above base</td></tr>
+ <tr><td>Holes</td><td>Subtract missing mass and its signed moment</td></tr>
+ </tbody></table></div>
+ <h3>Last-minute pitfalls</h3><ul><li>Coordinates are signed; mass is positive.</li><li>Choose one origin and keep consistent units.</li><li>Centre of geometry ≠ COM unless the distribution justifies it.</li><li>“Inside the outline” does not mean “inside the material”.</li><li>For nonuniform density, <em>dm</em> varies with position.</li><li>Do not borrow CM acceleration or rotational dynamics formulas from later sections to solve §6.2.</li></ul>
+ <div class="lesson-rule"><strong>4-step exam habit:</strong> Sketch and choose axes → list mᵢ and signed positions (or dm) → sum the moments → divide by M and test if the direction/units make sense.</div>
+ </div>
+    <div class="card">
+      <div class="card-title">6. Section 6.2 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.2 &amp; Examples 6.1–6.3.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">⚖️</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.2 Summary:</strong> The Centre of Mass is the mass-weighted average position of a system: <strong>R = (1/M) Σ mᵢ rᵢ</strong> (or <strong>(1/M) ∫ r dm</strong> for continuous bodies). It depends only on mass distribution—not on the choice of coordinate origin—and need not lie inside the material of the body.
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous</button>
+    <button class="btn primary" id="btn-next">Next Topic →</button>
+  </div>
+</main>
+
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ['sec-1d', 'sec-2d', 'sec-sym', 'sec-comp', 'sec-exemplar', 'sec-quiz'];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) => t.addEventListener('click', () => showTab(i)));
+document.getElementById('btn-prev').onclick = () => showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () => showTab(curTab + 1);
+showTab(0);
+
+// ================= 1. TWO PARTICLES (1D) =================
+const svg1d = document.getElementById('svg-1d');
+// Map x in [0, 10] m -> px in [36, 324]
+const xToPx = x => 36 + x * 28.8;
+const pxToX = px => Math.max(0, Math.min(10, (px - 36) / 28.8));
+
+// Build ticks once
+const ticks1d = document.getElementById('ticks-1d');
+for (let i = 0; i <= 10; i++) {
+  const px = xToPx(i);
+  ticks1d.innerHTML += `<line x1="${px}" y1="114" x2="${px}" y2="126" stroke="#64748b" stroke-width="1.5"/>` +
+    (i % 2 === 0 ? `<text x="${px}" y="196" fill="#64748b" font-size="10.5" text-anchor="middle">${i} m</text>` : '');
+}
+
+let s1d = { x1: 2.0, x2: 8.0, m1: 2.0, m2: 4.0, drag: 0 };
+
+function render1D() {
+  const M = s1d.m1 + s1d.m2;
+  const X = (s1d.m1 * s1d.x1 + s1d.m2 * s1d.x2) / M;
+  const px1 = xToPx(s1d.x1), px2 = xToPx(s1d.x2), pxC = xToPx(X);
+
+  document.getElementById('rod-1d').setAttribute('x1', Math.min(px1, px2));
+  document.getElementById('rod-1d').setAttribute('x2', Math.max(px1, px2));
+
+  document.getElementById('p1-1d').setAttribute('transform', `translate(${px1},120)`);
+  document.getElementById('p1-1d-c').setAttribute('r', 12 + s1d.m1 * 1.15);
+  document.getElementById('p1-1d-pos').textContent = `x₁=${s1d.x1.toFixed(1)}`;
+
+  document.getElementById('p2-1d').setAttribute('transform', `translate(${px2},120)`);
+  document.getElementById('p2-1d-c').setAttribute('r', 12 + s1d.m2 * 1.15);
+  document.getElementById('p2-1d-pos').textContent = `x₂=${s1d.x2.toFixed(1)}`;
+
+  document.getElementById('com-1d').setAttribute('transform', `translate(${pxC},0)`);
+  document.getElementById('com-1d-lbl').textContent = `X = ${X.toFixed(2)} m`;
+
+  // Lever arm lines
+  const d1 = Math.abs(X - s1d.x1), d2 = Math.abs(s1d.x2 - X);
+  document.getElementById('d1-line').setAttribute('x1', px1);
+  document.getElementById('d1-line').setAttribute('x2', pxC);
+  document.getElementById('d1-txt').setAttribute('x', (px1 + pxC) / 2);
+  document.getElementById('d1-txt').textContent = d1 > 0.35 ? `d₁=${d1.toFixed(1)}` : '';
+
+  document.getElementById('d2-line').setAttribute('x1', pxC);
+  document.getElementById('d2-line').setAttribute('x2', px2);
+  document.getElementById('d2-txt').setAttribute('x', (px2 + pxC) / 2);
+  document.getElementById('d2-txt').textContent = d2 > 0.35 ? `d₂=${d2.toFixed(1)}` : '';
+
+  document.getElementById('f-1d').textContent =
+    `X = (${s1d.m1.toFixed(1)}×${s1d.x1.toFixed(1)} + ${s1d.m2.toFixed(1)}×${s1d.x2.toFixed(1)}) / ${M.toFixed(1)} = ${X.toFixed(2)} m`;
+  document.getElementById('ro-1d-x').textContent = X.toFixed(2) + ' m';
+  document.getElementById('ro-1d-l').textContent = (s1d.m1 * d1).toFixed(1);
+  document.getElementById('ro-1d-r').textContent = (s1d.m2 * d2).toFixed(1);
+}
+
+['p1-1d', 'p2-1d'].forEach((id, idx) => {
+  const el = document.getElementById(id);
+  el.addEventListener('pointerdown', e => { e.preventDefault(); s1d.drag = idx + 1; el.setPointerCapture(e.pointerId); });
+});
+svg1d.addEventListener('pointermove', e => {
+  if (!s1d.drag) return;
+  const r = svg1d.getBoundingClientRect();
+  const px = (e.clientX - r.left) * (360 / r.width);
+  const val = Math.round(pxToX(px) * 10) / 10;
+  if (s1d.drag === 1) s1d.x1 = val; else s1d.x2 = val;
+  render1D();
+});
+window.addEventListener('pointerup', () => s1d.drag = 0);
+
+document.getElementById('sl-1d-m1').oninput = e => {
+  s1d.m1 = parseFloat(e.target.value);
+  document.getElementById('val-1d-m1').textContent = s1d.m1.toFixed(1) + ' kg';
+  render1D();
+};
+document.getElementById('sl-1d-m2').oninput = e => {
+  s1d.m2 = parseFloat(e.target.value);
+  document.getElementById('val-1d-m2').textContent = s1d.m2.toFixed(1) + ' kg';
+  render1D();
+};
+document.getElementById('btn-1d-eq').onclick = () => {
+  s1d.m1 = 4; s1d.m2 = 4; s1d.x1 = 2; s1d.x2 = 8;
+  document.getElementById('sl-1d-m1').value = 4; document.getElementById('val-1d-m1').textContent = '4.0 kg';
+  document.getElementById('sl-1d-m2').value = 4; document.getElementById('val-1d-m2').textContent = '4.0 kg';
+  render1D();
+};
+document.getElementById('btn-1d-heavy').onclick = () => {
+  s1d.m1 = 1.5; s1d.m2 = 7.5; s1d.x1 = 1.5; s1d.x2 = 8.5;
+  document.getElementById('sl-1d-m1').value = 1.5; document.getElementById('val-1d-m1').textContent = '1.5 kg';
+  document.getElementById('sl-1d-m2').value = 7.5; document.getElementById('val-1d-m2').textContent = '7.5 kg';
+  render1D();
+};
+render1D();
+
+// ================= 2. 2D SYSTEM & VECTOR FORM =================
+const svg2d = document.getElementById('svg-2d');
+const palette2d = ['#38bdf8', '#34d399', '#fb7185', '#a78bfa', '#f472b6'];
+let pts2d = [
+  { x: 1.0, y: 1.0, m: 2.0 },
+  { x: 5.5, y: 1.5, m: 3.0 },
+  { x: 2.5, y: 4.5, m: 2.0 }
+];
+let originAtCOM = false;
+let drag2dIdx = -1;
+let unit2d = 'kg'; // or 'g' for NCERT Ex 6.1
+
+// Map world (x in [0, 7], y in [0, 5.5]) -> SVG (360 x 280)
+const w2x = x => 44 + x * 42;
+const w2y = y => 242 - y * 40;
+const x2w = px => Math.max(0, Math.min(7.2, (px - 44) / 42));
+const y2w = py => Math.max(0, Math.min(5.6, (242 - py) / 40));
+
+function render2D() {
+  const M = pts2d.reduce((s, p) => s + p.m, 0);
+  const cx = pts2d.reduce((s, p) => s + p.m * p.x, 0) / M;
+  const cy = pts2d.reduce((s, p) => s + p.m * p.y, 0) / M;
+
+  const ox = originAtCOM ? w2x(cx) : w2x(0);
+  const oy = originAtCOM ? w2y(cy) : w2y(0);
+
+  // Axes
+  document.getElementById('ax-x').setAttribute('x1', 12); document.getElementById('ax-x').setAttribute('x2', 348);
+  document.getElementById('ax-x').setAttribute('y1', oy); document.getElementById('ax-x').setAttribute('y2', oy);
+  document.getElementById('ax-y').setAttribute('x1', ox); document.getElementById('ax-y').setAttribute('x2', ox);
+  document.getElementById('ax-y').setAttribute('y1', 12); document.getElementById('ax-y').setAttribute('y2', 268);
+  document.getElementById('ax-xlbl').setAttribute('x', 338); document.getElementById('ax-xlbl').setAttribute('y', oy - 6);
+  document.getElementById('ax-ylbl').setAttribute('x', ox + 7); document.getElementById('ax-ylbl').setAttribute('y', 22);
+  document.getElementById('origin-dot').setAttribute('cx', ox); document.getElementById('origin-dot').setAttribute('cy', oy);
+  document.getElementById('origin-lbl').setAttribute('x', ox - 14); document.getElementById('origin-lbl').setAttribute('y', oy + 14);
+
+  // Vectors & Particles
+  const vecG = document.getElementById('vecs-2d');
+  const ptG = document.getElementById('pts-2d');
+  vecG.innerHTML = '';
+  ptG.innerHTML = '';
+
+  let sumMx = 0, sumMy = 0;
+  pts2d.forEach((p, i) => {
+    const col = palette2d[i % palette2d.length];
+    const px = w2x(p.x), py = w2y(p.y);
+    const rx = originAtCOM ? (p.x - cx) : p.x;
+    const ry = originAtCOM ? (p.y - cy) : p.y;
+    sumMx += p.m * rx;
+    sumMy += p.m * ry;
+
+    vecG.innerHTML += `<line x1="${ox}" y1="${oy}" x2="${px}" y2="${py}" stroke="${col}" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.7"/>`;
+    const rVis = unit2d === 'g' ? (10 + p.m / 25) : (10 + p.m * 2.2);
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', `translate(${px},${py})`);
+    g.style.cursor = 'grab';
+    g.innerHTML = `<circle r="24" fill="transparent"/>` +
+      `<circle r="${rVis}" fill="${col}" stroke="#fff" stroke-width="2"/>` +
+      `<text y="4" text-anchor="middle" fill="#08101f" font-size="10.5" font-weight="800">${p.m}${unit2d}</text>`;
+    g.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      drag2dIdx = i;
+      g.setPointerCapture(e.pointerId);
+    });
+    ptG.appendChild(g);
+  });
+
+  // Vector R from Origin to COM
+  const cpx = w2x(cx), cpy = w2y(cy);
+  const vecR = document.getElementById('vec-R');
+  if (originAtCOM) {
+    vecR.style.display = 'none';
+  } else {
+    vecR.style.display = '';
+    vecR.setAttribute('x1', ox); vecR.setAttribute('y1', oy);
+    vecR.setAttribute('x2', cpx); vecR.setAttribute('y2', cpy);
+  }
+  document.getElementById('com-2d').setAttribute('transform', `translate(${cpx},${cpy})`);
+
+  const dispX = originAtCOM ? 0 : (unit2d === 'g' ? cx / 10 : cx);
+  const dispY = originAtCOM ? 0 : (unit2d === 'g' ? cy / 10 : cy);
+  document.getElementById('ro-2d-M').textContent = `${M.toFixed(0)} ${unit2d}`;
+  document.getElementById('ro-2d-xy').textContent = `(${dispX.toFixed(2)}, ${dispY.toFixed(2)})`;
+  document.getElementById('ro-2d-sum').textContent = Math.hypot(sumMx, sumMy).toFixed(2);
+}
+
+svg2d.addEventListener('pointermove', e => {
+  if (drag2dIdx < 0) return;
+  const r = svg2d.getBoundingClientRect();
+  const px = (e.clientX - r.left) * (360 / r.width);
+  const py = (e.clientY - r.top) * (280 / r.height);
+  pts2d[drag2dIdx].x = x2w(px);
+  pts2d[drag2dIdx].y = y2w(py);
+  render2D();
+});
+window.addEventListener('pointerup', () => drag2dIdx = -1);
+
+document.getElementById('btn-2d-origin').onclick = e => {
+  originAtCOM = !originAtCOM;
+  e.target.textContent = originAtCOM ? 'Origin at COM: ON' : 'Origin at COM: OFF';
+  e.target.classList.toggle('active-toggle', originAtCOM);
+  render2D();
+};
+document.getElementById('btn-2d-ex61').onclick = () => {
+  // NCERT Ex 6.1: 0.5m equilateral triangle -> scaled x10 for crisp visibility on grid (5.0 units = 0.5 m)
+  unit2d = 'g';
+  pts2d = [
+    { x: 0,   y: 0,                  m: 100 },
+    { x: 5.0, y: 0,                  m: 150 },
+    { x: 2.5, y: 2.5 * Math.sqrt(3), m: 200 }
+  ];
+  originAtCOM = false;
+  document.getElementById('btn-2d-origin').textContent = 'Origin at COM: OFF';
+  document.getElementById('btn-2d-origin').classList.remove('active-toggle');
+  render2D();
+};
+document.getElementById('btn-2d-add').onclick = () => {
+  if (pts2d.length >= 5) return;
+  pts2d.push({ x: 1.5 + Math.random() * 4, y: 1 + Math.random() * 3.5, m: unit2d === 'g' ? 120 : 2 });
+  render2D();
+};
+document.getElementById('btn-2d-reset').onclick = () => {
+  unit2d = 'kg';
+  pts2d = [
+    { x: 1.0, y: 1.0, m: 2 },
+    { x: 5.5, y: 1.5, m: 3 },
+    { x: 2.5, y: 4.5, m: 2 }
+  ];
+  render2D();
+};
+render2D();
+
+// ================= 3. CONTINUOUS BODIES, SYMMETRY & STRIPS =================
+const svgSym = document.getElementById('svg-sym');
+let symShape = 'rod';
+let symVal = 0.60;
+
+function renderSym() {
+  let html = '';
+  const cx = 180, cy = 135;
+
+  if (symShape === 'rod') {
+    const L = 270, x0 = cx - L / 2;
+    const dx = symVal * (L / 2 - 12);
+    html += `<line x1="20" y1="${cy}" x2="340" y2="${cy}" stroke="#334155" stroke-dasharray="4 4"/>`;
+    html += `<rect x="${x0}" y="${cy-12}" width="${L}" height="24" rx="6" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2.5"/>`;
+    // Symmetric elements
+    html += `<rect x="${cx - dx - 8}" y="${cy-12}" width="16" height="24" fill="#fb7185" stroke="#fff" stroke-width="1.5"/>`;
+    html += `<rect x="${cx + dx - 8}" y="${cy-12}" width="16" height="24" fill="#34d399" stroke="#fff" stroke-width="1.5"/>`;
+    html += `<text x="${cx - dx}" y="${cy - 22}" fill="#fb7185" font-size="11.5" font-weight="700" text-anchor="middle">dm at −x</text>`;
+    html += `<text x="${cx + dx}" y="${cy - 22}" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">dm at +x</text>`;
+    // COM
+    html += `<circle cx="${cx}" cy="${cy}" r="7" fill="#fbbf24" stroke="#080e1c" stroke-width="2"/>`;
+    html += `<text x="${cx}" y="${cy + 34}" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">COM (x = 0)  •  (+x dm) + (−x dm) = 0</text>`;
+    document.getElementById('ro-sym-loc').textContent = 'Midpoint (L/2)';
+    document.getElementById('ro-sym-in').textContent = 'Yes';
+    document.getElementById('ro-sym-in').className = 'v green';
+  } else if (symShape === 'ring') {
+    const R = 82;
+    const ang = symVal * Math.PI * 2;
+    const px = cx + R * Math.cos(ang), py = cy + R * Math.sin(ang);
+    const ox = cx - R * Math.cos(ang), oy = cy - R * Math.sin(ang);
+    html += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#38bdf8" stroke-width="14"/>`;
+    html += `<line x1="${ox}" y1="${oy}" x2="${px}" y2="${py}" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.8"/>`;
+    html += `<circle cx="${px}" cy="${py}" r="8" fill="#34d399" stroke="#fff" stroke-width="2"/>`;
+    html += `<circle cx="${ox}" cy="${oy}" r="8" fill="#fb7185" stroke="#fff" stroke-width="2"/>`;
+    html += `<circle cx="${cx}" cy="${cy}" r="7" fill="none" stroke="#fbbf24" stroke-width="3"/>`;
+    html += `<line x1="${cx-11}" y1="${cy}" x2="${cx+11}" y2="${cy}" stroke="#fbbf24" stroke-width="2"/>`;
+    html += `<line x1="${cx}" y1="${cy-11}" x2="${cx}" y2="${cy+11}" stroke="#fbbf24" stroke-width="2"/>`;
+    html += `<text x="${cx}" y="${cy + 24}" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">COM (Empty Space!)</text>`;
+    document.getElementById('ro-sym-loc').textContent = 'Centre of Ring';
+    document.getElementById('ro-sym-in').textContent = 'NO (Empty Space!)';
+    document.getElementById('ro-sym-in').className = 'v rose';
+  } else if (symShape === 'disc') {
+    const R = 84;
+    const r = symVal * (R - 10);
+    const ang = 0.55;
+    const px = cx + r * Math.cos(ang), py = cy - r * Math.sin(ang);
+    const ox = cx - r * Math.cos(ang), oy = cy + r * Math.sin(ang);
+    html += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="3"/>`;
+    html += `<line x1="${ox}" y1="${oy}" x2="${px}" y2="${py}" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.8"/>`;
+    html += `<circle cx="${px}" cy="${py}" r="7" fill="#34d399" stroke="#fff" stroke-width="2"/>`;
+    html += `<circle cx="${ox}" cy="${oy}" r="7" fill="#fb7185" stroke="#fff" stroke-width="2"/>`;
+    html += `<circle cx="${cx}" cy="${cy}" r="6" fill="#fbbf24" stroke="#080e1c" stroke-width="2"/>`;
+    html += `<text x="${cx}" y="${cy + 24}" fill="#fbbf24" font-size="11.5" font-weight="800" text-anchor="middle">COM at Centre</text>`;
+    document.getElementById('ro-sym-loc').textContent = 'Geometric Centre';
+    document.getElementById('ro-sym-in').textContent = 'Yes';
+    document.getElementById('ro-sym-in').className = 'v green';
+  } else {
+    // NCERT Example 6.2: Triangular Lamina (strip slicing + medians -> centroid)
+    const A = { x: 145, y: 34 }, B = { x: 55, y: 222 }, C = { x: 305, y: 222 };
+    const G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+    const nStrips = Math.max(3, Math.round(symVal * 16));
+
+    // Draw horizontal strips parallel to base BC
+    for (let k = 0; k < nStrips; k++) {
+      const t0 = k / nStrips, t1 = (k + 1) / nStrips;
+      const lx0 = A.x + (B.x - A.x) * t0, ly0 = A.y + (B.y - A.y) * t0;
+      const rx0 = A.x + (C.x - A.x) * t0, ry0 = A.y + (C.y - A.y) * t0;
+      const lx1 = A.x + (B.x - A.x) * t1, ly1 = A.y + (B.y - A.y) * t1;
+      const rx1 = A.x + (C.x - A.x) * t1, ry1 = A.y + (C.y - A.y) * t1;
+      const fill = k % 2 === 0 ? 'rgba(56,189,248,0.22)' : 'rgba(56,189,248,0.10)';
+      html += `<polygon points="${lx0},${ly0} ${rx0},${ry0} ${rx1},${ry1} ${lx1},${ly1}" fill="${fill}" stroke="#38bdf8" stroke-width="1"/>`;
+      // Midpoint of strip
+      const mx = (lx0 + rx0 + lx1 + rx1) / 4, my = (ly0 + ly1) / 2;
+      html += `<circle cx="${mx}" cy="${my}" r="2.8" fill="#34d399"/>`;
+    }
+    // Triangle outline
+    html += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
+    // Medians
+    const mBC = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+    const mAC = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+    const mAB = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+    html += `<line x1="${A.x}" y1="${A.y}" x2="${mBC.x}" y2="${mBC.y}" stroke="#34d399" stroke-width="2"/>`;
+    html += `<line x1="${B.x}" y1="${B.y}" x2="${mAC.x}" y2="${mAC.y}" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+    html += `<line x1="${C.x}" y1="${C.y}" x2="${mAB.x}" y2="${mAB.y}" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+    // Centroid
+    html += `<circle cx="${G.x}" cy="${G.y}" r="7" fill="#fbbf24" stroke="#080e1c" stroke-width="2"/>`;
+    html += `<text x="${G.x + 12}" y="${G.y - 6}" fill="#fbbf24" font-size="12" font-weight="800">Centroid (COM)</text>`;
+    document.getElementById('ro-sym-loc').textContent = 'Centroid (h/3 up)';
+    document.getElementById('ro-sym-in').textContent = 'Yes';
+    document.getElementById('ro-sym-in').className = 'v green';
+  }
+  svgSym.innerHTML = html;
+}
+
+document.querySelectorAll('#sec-sym .seg-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#sec-sym .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    symShape = b.dataset.shape;
+    if (symShape === 'tri') {
+      document.getElementById('sym-sl-lbl').textContent = 'Number of Narrow Strips';
+      document.getElementById('sym-hint').textContent = 'Each strip’s midpoint lies on the green median!';
+      document.getElementById('sym-callout').innerHTML = '<strong>NCERT Example 6.2 (Triangular Lamina):</strong> Slice the lamina into narrow strips parallel to the base. Each strip’s COM is at its midpoint, so the total COM lies on the median. Repeating for all 3 sides puts the COM at the <strong>centroid</strong>!';
+    } else if (symShape === 'ring') {
+      document.getElementById('sym-sl-lbl').textContent = 'Rotate Opposite Pair (±r)';
+      document.getElementById('sym-hint').textContent = 'Notice: NO material exists at the COM!';
+      document.getElementById('sym-callout').innerHTML = '<strong>COM Outside Material:</strong> A uniform ring has its COM at the exact centre — even though there is <em>no mass at all</em> at the centre! Same for hollow spheres and boomerangs.';
+    } else {
+      document.getElementById('sym-sl-lbl').textContent = 'Inspect Symmetric Pair (±x)';
+      document.getElementById('sym-hint').textContent = 'Scrub slider to inspect paired (+x, −x) mass elements';
+      document.getElementById('sym-callout').innerHTML = '<strong>Reflection Symmetry:</strong> With origin at the geometric centre, every mass element <em>dm</em> at +r has an identical partner at −r. Their sum cancels to zero, placing the COM right at the geometric centre.';
+    }
+    renderSym();
+  };
+});
+document.getElementById('sl-sym').oninput = e => {
+  symVal = parseFloat(e.target.value);
+  document.getElementById('sym-sl-val').textContent = symShape === 'tri' ? Math.max(3, Math.round(symVal * 16)) + ' strips' : Math.round(symVal * 100) + '%';
+  renderSym();
+};
+renderSym();
+
+// ================= 4. COMPOSITE L-LAMINA (NCERT EX 6.3) =================
+const svgComp = document.getElementById('svg-comp');
+// 3x3 grid of 1m x 1m tiles: (gx in 0..2, gy in 0..2), gy=0 is bottom row
+let gridTiles = [
+  [1, 1, 0], // gy = 0 (bottom): (0,0) and (1,0)
+  [1, 0, 0], // gy = 1 (mid):    (0,1)
+  [0, 0, 0]  // gy = 2 (top)
+];
+let lStep = 3; // 1 = Split, 2 = Centres, 3 = Overall COM
+
+function renderComp() {
+  const cell = 68, ox = 76, oy = 242; // origin (0,0) at bottom-left of grid
+  let html = '';
+
+  // Axes
+  html += `<line x1="${ox - 12}" y1="${oy}" x2="${ox + cell * 3 + 24}" y2="${oy}" stroke="#475569" stroke-width="2"/>`;
+  html += `<line x1="${ox}" y1="${oy + 12}" x2="${ox}" y2="${oy - cell * 3 - 20}" stroke="#475569" stroke-width="2"/>`;
+  html += `<text x="${ox + cell * 3 + 14}" y="${oy + 18}" fill="#94a3b8" font-size="11" font-weight="700">x (m)</text>`;
+  html += `<text x="${ox - 28}" y="${oy - cell * 3 - 8}" fill="#94a3b8" font-size="11" font-weight="700">y (m)</text>`;
+  for (let i = 0; i <= 3; i++) {
+    html += `<text x="${ox + i * cell}" y="${oy + 16}" fill="#64748b" font-size="10.5" text-anchor="middle">${i}</text>`;
+    if (i > 0) html += `<text x="${ox - 12}" y="${oy - i * cell + 4}" fill="#64748b" font-size="10.5" text-anchor="end">${i}</text>`;
+  }
+
+  let active = [];
+  for (let gy = 0; gy < 3; gy++) {
+    for (let gx = 0; gx < 3; gx++) {
+      const rx = ox + gx * cell;
+      const ry = oy - (gy + 1) * cell;
+      const on = gridTiles[gy][gx] === 1;
+      if (on) active.push({ gx, gy, cx: gx + 0.5, cy: gy + 0.5 });
+      const fill = on ? 'rgba(56,189,248,0.24)' : 'rgba(30,41,59,0.22)';
+      const stroke = on ? '#38bdf8' : '#243247';
+      const sw = on ? (lStep >= 1 ? 2.5 : 1.5) : 1;
+      html += `<rect data-gx="${gx}" data-gy="${gy}" x="${rx}" y="${ry}" width="${cell}" height="${cell}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" style="cursor:pointer"/>`;
+    }
+  }
+
+  // Diagonal of symmetry for standard L-shape
+  if (active.length === 3 && gridTiles[0][0] && gridTiles[0][1] && gridTiles[1][0] && lStep === 3) {
+    html += `<line x1="${ox}" y1="${oy}" x2="${ox + cell * 1.4}" y2="${oy - cell * 1.4}" stroke="#34d399" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+  }
+
+  // Step 2+: Show centres C_i of each tile
+  if (lStep >= 2) {
+    active.forEach((t, idx) => {
+      const px = ox + t.cx * cell, py = oy - t.cy * cell;
+      html += `<circle cx="${px}" cy="${py}" r="5.5" fill="#34d399" stroke="#080e1c" stroke-width="1.5" pointer-events="none"/>`;
+      html += `<text x="${px}" y="${py - 9}" fill="#34d399" font-size="10.5" font-weight="700" text-anchor="middle" pointer-events="none">C${idx + 1}</text>`;
+    });
+  }
+
+  // Step 3: Overall COM
+  if (active.length > 0) {
+    const X = active.reduce((s, t) => s + t.cx, 0) / active.length;
+    const Y = active.reduce((s, t) => s + t.cy, 0) / active.length;
+    const cpx = ox + X * cell, cpy = oy - Y * cell;
+    const gxIn = Math.floor(X), gyIn = Math.floor(Y);
+    const inside = (gxIn >= 0 && gxIn < 3 && gyIn >= 0 && gyIn < 3 && gridTiles[gyIn][gxIn] === 1);
+
+    if (lStep >= 3) {
+      html += `<circle cx="${cpx}" cy="${cpy}" r="9" fill="none" stroke="#fbbf24" stroke-width="3" pointer-events="none"/>`;
+      html += `<line x1="${cpx - 13}" y1="${cpy}" x2="${cpx + 13}" y2="${cpy}" stroke="#fbbf24" stroke-width="2" pointer-events="none"/>`;
+      html += `<line x1="${cpx}" y1="${cpy - 13}" x2="${cpx}" y2="${cpy + 13}" stroke="#fbbf24" stroke-width="2" pointer-events="none"/>`;
+      html += `<text x="${cpx + 13}" y="${cpy - 10}" fill="#fbbf24" font-size="12" font-weight="800" pointer-events="none">COM</text>`;
+    }
+
+    document.getElementById('ro-c-m').textContent = `${active.length} kg`;
+    document.getElementById('ro-c-xy').textContent = `(${X.toFixed(2)}, ${Y.toFixed(2)})`;
+    document.getElementById('ro-c-in').textContent = inside ? 'Yes' : 'NO (Empty!)';
+    document.getElementById('ro-c-in').className = inside ? 'v green' : 'v rose';
+    document.getElementById('f-comp').textContent =
+      `X = (${active.map(t => t.cx).join(' + ')}) / ${active.length} = ${X.toFixed(2)} m  |  Y = ${Y.toFixed(2)} m`;
+  } else {
+    document.getElementById('ro-c-m').textContent = '0 kg';
+    document.getElementById('ro-c-xy').textContent = '—';
+    document.getElementById('ro-c-in').textContent = '—';
+    document.getElementById('f-comp').textContent = 'Tap at least one square to compute the COM.';
+  }
+
+  svgComp.innerHTML = html;
+  svgComp.querySelectorAll('rect[data-gx]').forEach(rect => {
+    rect.addEventListener('click', () => {
+      const gx = parseInt(rect.dataset.gx), gy = parseInt(rect.dataset.gy);
+      gridTiles[gy][gx] = gridTiles[gy][gx] ? 0 : 1;
+      renderComp();
+    });
+  });
+}
+
+[1, 2, 3].forEach(st => {
+  document.getElementById('l-step-' + st).onclick = () => {
+    lStep = st;
+    [1, 2, 3].forEach(k => document.getElementById('l-step-' + k).classList.toggle('active', k === st));
+    renderComp();
+  };
+});
+document.getElementById('btn-preset-L').onclick = () => {
+  gridTiles = [[1, 1, 0], [1, 0, 0], [0, 0, 0]];
+  lStep = 3;
+  [1, 2, 3].forEach(k => document.getElementById('l-step-' + k).classList.toggle('active', k === 3));
+  renderComp();
+};
+document.getElementById('btn-preset-C').onclick = () => {
+  gridTiles = [[1, 1, 1], [1, 0, 0], [1, 1, 1]];
+  lStep = 3;
+  [1, 2, 3].forEach(k => document.getElementById('l-step-' + k).classList.toggle('active', k === 3));
+  renderComp();
+};
+renderComp();
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz62 = [
+  {
+    emoji: '⚖️',
+    title: 'Two particles of masses 1 kg and 3 kg are separated by 4 m.',
+    desc: 'Where does the Centre of Mass lie?',
+    opts: [
+      'Midway, 2 m from each mass',
+      '1 m from the 3 kg mass (3 m from the 1 kg mass)',
+      '1 m from the 1 kg mass (3 m from the 3 kg mass)',
+      'At the 3 kg mass itself'
+    ],
+    ans: 1,
+    exp: 'Correct! X = (1×0 + 3×4)/(1+3) = 3 m from the 1 kg mass, which is 1 m from the heavier 3 kg mass (since m₁d₁ = m₂d₂ ⇒ 1×3 = 3×1).'
+  },
+  {
+    emoji: '💍',
+    title: 'Does the Centre of Mass always lie inside the solid material of a body?',
+    desc: 'Think about a circular ring, a hollow sphere, or a C-shaped lamina.',
+    opts: [
+      'Yes, there must always be mass at the COM',
+      'No, it can lie in empty space outside the material',
+      'Only for 2D flat laminae',
+      'Only if the body is rotating'
+    ],
+    ans: 1,
+    exp: 'Correct! For a ring, hollow sphere, or C-shaped plate, the COM lies in empty space where no material exists.'
+  },
+  {
+    emoji: '🎯',
+    title: 'If we choose the origin of our coordinate system right at the Centre of Mass...',
+    desc: 'What is the value of Σ mᵢ rᵢ for the system?',
+    opts: [
+      'Equal to the total mass M',
+      'Always positive',
+      'Equal to zero (0)',
+      'Depends on the orientation of the axes'
+    ],
+    ans: 2,
+    exp: 'Correct! Since R = (1/M) Σ mᵢ rᵢ, setting R = 0 directly gives Σ mᵢ rᵢ = 0.'
+  },
+  {
+    emoji: '🔺',
+    title: 'In NCERT Example 6.2, where is the COM of a uniform triangular lamina?',
+    desc: 'Found by slicing the triangle into narrow strips parallel to its sides.',
+    opts: [
+      'At the circumcentre',
+      'At the orthocentre',
+      'At the centroid (intersection of the medians)',
+      'Halfway up the altitude (h/2)'
+    ],
+    ans: 2,
+    exp: 'Correct! Each strip’s COM is at its midpoint, placing the lamina’s COM on all three medians — i.e., at the centroid.'
+  },
+  {
+    emoji: '📐',
+    title: 'NCERT Example 6.3: A uniform 3 kg L-shaped lamina made of three 1 m × 1 m squares.',
+    desc: 'Squares sit at (0,0)–(1,1), (1,0)–(2,1), and (0,1)–(1,2). What is its COM?',
+    opts: [
+      '(1.0 m, 1.0 m)',
+      '(5/6 m, 5/6 m) ≈ (0.83 m, 0.83 m)',
+      '(0.5 m, 0.5 m)',
+      '(2/3 m, 2/3 m)'
+    ],
+    ans: 1,
+    exp: 'Correct! X = (0.5 + 1.5 + 0.5)/3 = 2.5/3 = 5/6 m, and by symmetry Y = 5/6 m.'
+  },
+  {
+    emoji: '🧭',
+    title: 'If you shift the coordinate origin 10 m to the right, what happens to the physical COM?',
+    desc: 'Think about the physical point in the rigid body vs. its coordinates.',
+    opts: [
+      'The physical COM moves 10 m to the right',
+      'The physical COM stays at the exact same point in the body',
+      'The physical COM moves toward the heavier side',
+      'The COM ceases to be unique'
+    ],
+    ans: 1,
+    exp: 'Correct! The COM is a physical property of the mass distribution alone — only its numerical coordinates change when you move the origin.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz62[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz62.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz62.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz62.length}`;
+      if (qIdx < quiz62.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+</script>
+</body>
+</html>
