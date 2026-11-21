@@ -1,0 +1,1441 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1120"><title>Motion of Centre of Mass · NCERT XI Physics § 6.3</title><style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Segmented controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+  .btn.active-toggle {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+
+:root{--ink:#edf4ff;--soft:#b5c3d9;--line:#334360;--teal:#67e6d2;--sky:#38bdf8;--gold:#fbbf24;--bg:#0b1120;--deep:#080e1c}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:#0b1120;color:var(--ink);line-height:1.72;font-size:15px}
+main{max-width:900px;margin:auto;padding:18px clamp(13px,3vw,30px) 70px}
+article{min-width:0}
+.lesson-hero{padding:clamp(25px,5vw,46px) clamp(18px,5vw,38px);background:radial-gradient(circle at 90% 5%,rgba(56,189,248,.18),transparent 45%),linear-gradient(150deg,#172943,#0d182c 70%);border:1px solid #304767;border-radius:24px;margin:10px 0 24px}
+.lesson-hero h1{font-size:clamp(29px,5vw,49px);line-height:1.12;letter-spacing:-.035em;color:#fff;margin:8px 0 14px}
+.lesson-hero p{font-size:clamp(15px,2vw,18px);color:#c8d5e9;max-width:710px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:#67e6d2;text-transform:uppercase}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 0}.chip{display:inline-block;border:1px solid #33506b;border-radius:999px;padding:4px 10px;font-size:12px;color:#bad4e7;background:#132538}
+.toc{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px;padding:0}
+.toc a{font-size:12px;text-decoration:none;color:#b7d8ed;border:1px solid #36516c;padding:8px 12px;border-radius:10px;background:#122136}
+.toc a:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.lesson{margin:29px 0 36px;scroll-margin-top:24px}
+.lesson > h2{font-size:clamp(21px,3.3vw,28px);color:#fff;letter-spacing:-.02em;line-height:1.25;margin:0 0 12px}
+.lesson > h2 .n{color:var(--teal);font-size:13px;display:block;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.lesson h3{font-size:17px;line-height:1.35;color:#f2f8ff;margin:22px 0 9px}
+.lesson p{margin:10px 0;color:#c6d2e4}
+.lesson ul,.lesson ol{padding-left:21px;margin:12px 0;color:#c6d2e4}.lesson li{margin:8px 0}
+strong{color:#f7fbff}
+.eq{background:linear-gradient(100deg,#101c31,#0e182b);border:1px solid #31445e;border-left:4px solid #69dccc;border-radius:13px;padding:14px 16px;margin:13px 0;position:relative;overflow-wrap:anywhere;overflow-x:auto}
+.eq.gold{border-left-color:var(--gold)}.eq .line{display:block;font-size:clamp(15px,2vw,18px);line-height:1.75;font-weight:650;color:#eff8ff;white-space:normal}.eq .number{display:block;color:#85d8e7;font:700 11px ui-monospace,monospace;margin-bottom:5px;letter-spacing:.08em}
+.vec{font-style:italic;font-weight:900;color:#eefbff}.sm{color:#9cb1ca;font-size:13px;line-height:1.65}
+.term{border-left:3px solid #8dc1ea;background:#13243a;padding:12px 15px;border-radius:8px;margin:15px 0;font-size:14px;color:#c5d6e9}
+.term.amb{border-left-color:#ffcf69;background:#2b251d}.term.ok{border-left-color:#62e9bd}
+.step-list{counter-reset:rule;list-style:none!important;padding:0!important}
+.step-list li{position:relative;padding:12px 13px 12px 48px;margin:9px 0;border:1px solid #2a3e58;background:#121f33;border-radius:12px}
+.step-list li:before{counter-increment:rule;content:counter(rule);position:absolute;left:11px;top:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#284f5b;color:#bffff0;font-weight:800;font-size:13px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat-card{border:1px solid #344861;background:#14243a;border-radius:14px;padding:14px}
+.stat-card b{display:block;color:#8ce3d9;font-size:13px;margin:0 0 5px}.stat-card p{margin:0;font-size:13px}
+.table-scroll{width:100%;overflow-x:auto;border-radius:12px;border:1px solid #34465d;margin:14px 0}
+table.teach{border-collapse:collapse;width:100%;min-width:520px;line-height:1.5}
+.teach th,.teach td{padding:10px 12px;text-align:left;border-bottom:1px solid #2b3c54;font-size:13px;vertical-align:top;color:#c7d6e8}
+.teach th{background:#20364c;color:#f2fafb}.teach tr:last-child td{border-bottom:0}
+.panel{display:block!important;animation:none!important;margin:20px 0}.panel .card{background:#132039;border:1px solid #344a65;padding:clamp(12px,2.3vw,21px);border-radius:17px}
+.panel .card-title{font-size:16px}.panel .card-sub{line-height:1.6}
+.panel .stage-hint{font-size:10px;max-width:95%;white-space:normal;text-align:center}
+.panel .metric .v{font-size:clamp(11px,2vw,13px);overflow-wrap:anywhere}
+.panel .metric .k{font-size:10px}
+.panel .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel .formula-box{white-space:normal;overflow-wrap:anywhere;line-height:1.7}
+.panel button{font-family:inherit}.panel input{max-width:100%}
+.predict{border:1px solid #446d61;border-radius:13px;padding:13px 15px;background:#102b2b;margin:13px 0}
+.predict summary{font-weight:800;color:#abffdb;cursor:pointer;font-size:14px}
+.predict p{margin:9px 0 3px!important;font-size:14px}
+.worked{border:1px solid #3b4d68;border-radius:16px;background:#121e32;padding:clamp(14px,2.5vw,21px);margin:14px 0}
+.worked h3{margin:0 0 12px}.worked .answer{border-top:1px solid #405069;padding-top:10px;margin-top:13px;color:#83ebc7;font-weight:750}
+.tag{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.045em;border:1px solid #4e6783;border-radius:99px;color:#b9ddf1;padding:2px 8px;vertical-align:middle}
+.fig-card{background:#0d182a;border:1px solid #34506b;padding:12px;border-radius:16px;margin:17px 0}
+.fig-card svg{display:block;width:100%;height:auto;max-height:320px}
+.fig-card figcaption{font-size:12px;color:#aebfd5;padding:7px 6px 1px;line-height:1.5}
+.small-note{font-size:13px;color:#9ab3c9}
+.source-notes{border-top:1px solid #38506c;margin:40px 0 0;padding-top:20px;color:#a2b4ce;font-size:12px}
+.source-notes a{color:#80cdec}
+.practice details{border:1px solid #31465c;border-radius:12px;margin:10px 0;background:#121f32;padding:12px 15px}.practice summary{font-weight:750;color:#e7f5ff;cursor:pointer}
+.practice details p{font-size:14px}
+@media(max-width:420px){main{padding:12px 12px 65px}.lesson-hero{border-radius:17px}.toc a{font-size:11px;padding:7px 9px}.eq .line{font-size:15px}.mini-grid{grid-template-columns:1fr}.panel .card{padding:12px}.panel .btn{padding:8px 7px;min-height:44px;font-size:12px}.panel .metrics{gap:5px}.panel .metric{padding:7px 3px}.panel .metric .k{font-size:9px}.panel .metric .v{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<main id="top">
+<article>
+<div class="lesson-hero">
+<div class="eyebrow">NCERT Physics XI · Systems of Particles &amp; Rotational Motion · § 6.3</div>
+<h1>Motion of the Centre of Mass</h1>
+<p>How can a firework break into flying pieces while one invisible point continues exactly as before? Discover the single equation that separates the system’s motion from its internal chaos.</p>
+<div class="chips"><span class="chip">14–20 min concept lesson</span><span class="chip">5 live investigations</span><span class="chip">worked examples + Exemplar</span><span class="chip">offline, one-file HTML</span></div>
+</div>
+<nav class="toc" aria-label="Lesson contents">
+<a href="#idea">Big idea</a><a href="#derive">Derivation</a><a href="#forces">Forces lab</a><a href="#conserve">No external force</a><a href="#explosion">Explosion</a><a href="#rotation">Spinning bodies</a><a href="#problems">Worked examples</a><a href="#exemplar">NCERT Exemplar</a><a href="#quiz">Check yourself</a>
+</nav>
+<section class="lesson" id="idea">
+<h2><span class="n">01 · See the principle</span>One system, thousands of motions—and one simple trajectory</h2>
+<p>Each particle can move differently, rotate, collide with another particle, or break away. Nevertheless, its system centre of mass (COM) behaves like a <strong>single object of total mass <em>M</em></strong> acted on by the <strong>net external force</strong>.</p>
+<div class="eq gold"><span class="number">THE FUNDAMENTAL RESULT · NCERT (6.11)</span><span class="line"><span class="vec">F</span><sub>ext, net</sub> = M<span class="vec">A</span><sub>CM</sub> &nbsp; ⇔ &nbsp; <span class="vec">A</span><sub>CM</sub> = <span class="vec">F</span><sub>ext, net</sub> / M</span></div>
+<div class="mini-grid"><div class="stat-card"><b>External force changes COM motion</b><p>Gravity, a push from outside, or friction from the ground can accelerate the system’s centre.</p></div><div class="stat-card"><b>Internal force rearranges the parts</b><p>Explosions, springs and molecular forces can change relative motion without changing COM momentum by themselves.</p></div></div>
+<figure class="fig-card">
+<svg viewBox="0 0 760 265" role="img" aria-label="Before and after explosion, the projectile center of mass follows one parabola although two fragments diverge">
+<defs><marker id="a603" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#a9dbee" stroke-width="1.4"/></marker></defs>
+<line x1="42" y1="231" x2="724" y2="231" stroke="#698098" stroke-width="3"/>
+<path d="M54 218 Q365 -104 707 218" fill="none" stroke="#fbbf24" stroke-width="3.4" stroke-dasharray="8 7"/>
+<circle cx="372" cy="62" r="8" fill="#fbbf24"/><circle cx="372" cy="62" r="18" fill="none" stroke="#ffce6b" opacity=".5"/>
+<path d="M372 62 Q478 26 592 56" fill="none" stroke="#38bdf8" stroke-width="3"/>
+<path d="M372 62 Q470 110 556 193" fill="none" stroke="#fb7185" stroke-width="3"/>
+<circle cx="591" cy="56" r="11" fill="#38bdf8"/><circle cx="556" cy="193" r="14" fill="#fb7185"/>
+<path d="M372 65 L372 135" stroke="#e9f0f7" stroke-width="1.7" stroke-dasharray="4 5"/>
+<text x="50" y="27" font-size="15" fill="#d5eaff" font-weight="750">Mass centre: original ballistic path</text>
+<text x="378" y="52" fill="#fbd16b" font-size="16" font-weight="700">Blast</text>
+<text x="591" y="40" fill="#7bdcff" font-size="16">m₁</text><text x="567" y="212" fill="#ffa1ae" font-size="16">m₂</text>
+<path d="M255 170 L274 138" stroke="#9ab0c7" stroke-width="2" marker-end="url(#a603)"/>
+<text x="122" y="187" fill="#c1cee0" font-size="14">COM trajectory</text>
+<text x="48" y="251" fill="#9cafc3" font-size="13">Ground</text>
+</svg>
+<figcaption>Conceptual version of NCERT Fig. 6.12 (not to scale). The dashed yellow trajectory belongs to the <strong>mass-weighted centre</strong>, not necessarily to either fragment.</figcaption></figure>
+<details class="predict"><summary>Predict before the lesson: the shell explodes at its highest point. Does its COM fall vertically?</summary><p><strong>No.</strong> It retains its horizontal velocity while gravity accelerates it downward. The COM follows the same parabola it would have followed without exploding, until an external collision changes the forces.</p></details>
+</section>
+<section class="lesson" id="derive">
+<h2><span class="n">02 · Derive, do not memorise</span>From position → velocity → momentum → acceleration → force</h2>
+<p>Take a system of <strong>n particles</strong>. For each particle, its mass <em>m</em><sub>i</sub>, position <span class="vec">r</span><sub>i</sub>, velocity <span class="vec">v</span><sub>i</sub> and acceleration <span class="vec">a</span><sub>i</sub> may differ. Let <em>M</em> be the sum of all masses. Throughout this NCERT derivation the masses are <strong>constant in time</strong>, and we observe the particles in an inertial frame.</p>
+<ol class="step-list">
+<li><b>Begin with the mass-weighted position (6.7).</b> A heavier particle contributes proportionally more to the position of the centre.</li>
+<li><b>Differentiate once (6.8).</b> Since masses are constant, the derivative passes through each <em>m</em><sub>i</sub>. Position becomes velocity. The right-hand side is precisely the sum of particle momenta.</li>
+<li><b>Differentiate again (6.9).</b> Velocities become accelerations. Multiply each particle’s acceleration by its own mass before adding.</li>
+<li><b>Apply Newton’s second law (6.10).</b> For each particle, <em>m</em><sub>i</sub><span class="vec">a</span><sub>i</sub> equals the <em>resultant</em> of all forces on that particle—not one selected force.</li>
+<li><b>Cancel every internal action–reaction pair (6.11).</b> When all particles are included, their internal forces sum to zero. The only surviving sum is the <em>net external</em> force.</li>
+</ol>
+<div class="eq"><span class="number">6.7 · POSITION</span><span class="line">M<span class="vec">R</span> = m₁<span class="vec">r</span>₁ + m₂<span class="vec">r</span>₂ + … + mₙ<span class="vec">r</span>ₙ = Σ mᵢ<span class="vec">r</span>ᵢ</span></div>
+<div class="eq"><span class="number">6.8 · VELOCITY AND TOTAL MOMENTUM</span><span class="line">M<span class="vec">V</span> = m₁<span class="vec">v</span>₁ + m₂<span class="vec">v</span>₂ + … + mₙ<span class="vec">v</span>ₙ = <span class="vec">P</span><sub>total</sub></span><span class="sm">Here <span class="vec">V</span> = d<span class="vec">R</span>/dt, so the COM velocity is <span class="vec">P</span><sub>total</sub>/M, <strong>not</strong> the ordinary average of velocities.</span></div>
+<div class="eq"><span class="number">6.9 · ACCELERATION</span><span class="line">M<span class="vec">A</span> = m₁<span class="vec">a</span>₁ + m₂<span class="vec">a</span>₂ + … + mₙ<span class="vec">a</span>ₙ = Σ mᵢ<span class="vec">a</span>ᵢ</span><span class="sm">Here <span class="vec">A</span> = d<span class="vec">V</span>/dt.</span></div>
+<div class="eq"><span class="number">6.10 · FORCE ON EVERY PARTICLE</span><span class="line">M<span class="vec">A</span> = <span class="vec">F</span>₁ + <span class="vec">F</span>₂ + … + <span class="vec">F</span>ₙ</span><span class="sm">Each <span class="vec">F</span>ᵢ is the net force on particle i, including both internal and external contributions.</span></div>
+<div class="eq gold"><span class="number">6.11 · SYSTEM'S NEWTON SECOND LAW</span><span class="line">M<span class="vec">A</span> = Σ<span class="vec">F</span><sub>internal</sub> + Σ<span class="vec">F</span><sub>external</sub> = 0 + <span class="vec">F</span><sub>ext, net</sub></span></div>
+<div class="term">Why equal-and-opposite forces cancel: the force on 1 by 2, <span class="vec">F</span><sub>12</sub>, and the force on 2 by 1, <span class="vec">F</span><sub>21</sub>, obey <span class="vec">F</span><sub>12</sub> = −<span class="vec">F</span><sub>21</sub>. This holds for internal interactions regardless of how unequal the masses or accelerations are.</div>
+<div class="term amb"><strong>Exact scope:</strong> A closed set of constant-mass particles in an inertial frame. For a rocket losing fuel, include the expelled fuel within the system or explicitly account for the momentum carried across the chosen boundary. Do not blindly differentiate <em>M</em><span class="vec">R</span> as if <em>M</em> remained constant.</div>
+</section>
+<section class="lesson" id="forces">
+<h2><span class="n">03 · Live lab</span>Can internal forces move the centre?</h2>
+<p>First set <strong>external force = 0 N</strong> and trigger the spring. Watch opposite recoil and the unchanged gold centre. Then set <strong>external force = +6 N</strong> while total mass is 6 kg; the COM acceleration readout should be <strong>+1 m/s²</strong> regardless of how the 6 kg is split.</p>
+<details class="predict"><summary>Predict: If the spring pushes both blocks with equal 22 N forces, do they gain equal accelerations?</summary><p><strong>No.</strong> Their forces have equal magnitudes, but a₁ = −22/m₁ and a₂ = +22/m₂ (in N/kg). The lighter object accelerates more; nevertheless, m₁a₁ + m₂a₂ = 0 when there is no external push.</p></details>
+<section class="panel active" id="sec-forces">
+<div class="card">
+<div class="card-title">1. Internal vs. External Forces (M·A = F_ext)</div>
+<div class="card-sub">Fire the internal spring between m₁ and m₂ — they recoil wildly, yet the gold COM doesn't budge! Now turn on an external force F_ext.</div>
+<div class="stage">
+<canvas height="420" id="cv-forces" width="720"></canvas>
+<div class="stage-hint">Equal &amp; opposite internal forces cancel: F₁₂ + F₂₁ = 0</div>
+</div>
+<div class="btn-row">
+<button class="btn amber" id="btn-f-spring">Trigger Internal Spring</button>
+<button class="btn" id="btn-f-reset">Reset</button>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span>External Force F_ext (applied to m₁)</span><span id="val-f-ext">0.0 N</span></div>
+<input id="sl-f-ext" max="12" min="-12" step="1" type="range" value="0"/>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span>Mass Ratio m₁ : m₂</span><span id="val-f-ratio">2 kg : 4 kg</span></div>
+<input id="sl-f-ratio" max="5" min="1" step="0.5" type="range" value="2"/>
+</div>
+<div class="formula-box">M·A_cm = ΣF_int + ΣF_ext = 0 + F_ext  ⇒  A_cm = F_ext / (m₁ + m₂)</div>
+<div class="metrics">
+<div class="metric"><div class="k">Σ F_internal</div><div class="v green" id="ro-f-int">0.0 N</div></div>
+<div class="metric"><div class="k">F_external</div><div class="v rose" id="ro-f-ext">0.0 N</div></div>
+<div class="metric"><div class="k">COM Accel A</div><div class="v amber" id="ro-f-acm">0.00 m/s²</div></div>
+</div>
+<div class="callout">
+<strong>Newton's 3rd Law Magic (NCERT Eq. 6.11):</strong> Internal forces always come in equal and opposite pairs (<strong>F₁₂ = −F₂₁</strong>), so they cancel out completely. The COM moves as if <em>all</em> mass M were concentrated there and <em>all</em> external forces acted on it!
+      </div>
+</div>
+</section>
+<p class="small-note">Diagram distances and animation time use drawing scales. Its acceleration <em>readout</em> is the physical expression F<sub>ext</sub>/M. Trials automatically restart before a block crosses the drawing boundary; these restarts are not physical collisions.</p>
+</section>
+<section class="lesson" id="conserve">
+<h2><span class="n">04 · A powerful corollary</span>Zero external resultant means constant COM velocity</h2>
+<div class="eq gold"><span class="number">WHEN Σ EXTERNAL FORCES = 0</span><span class="line"><span class="vec">A</span><sub>CM</sub> = 0 &nbsp; ⇒ &nbsp; <span class="vec">V</span><sub>CM</sub> = constant &nbsp; ⇒ &nbsp; <span class="vec">P</span><sub>total</sub> = constant</span></div>
+<p>Constant velocity includes the special case <strong>zero velocity</strong>. It does <em>not</em> mean every particle is at rest, that individual velocities are constant, or that the particles have no acceleration. It is also possible to have <strong>zero total momentum</strong> even while every particle is moving.</p>
+<div class="table-scroll"><table class="teach"><thead><tr><th>Statement</th><th>Always follows from F<sub>ext</sub> = 0?</th><th>Reason</th></tr></thead><tbody>
+<tr><td>COM acceleration = 0</td><td>Yes</td><td>M A = 0</td></tr>
+<tr><td>COM remains fixed</td><td>Only if V<sub>CM,0</sub> = 0</td><td>Otherwise moves uniformly</td></tr>
+<tr><td>Every particle has zero acceleration</td><td>No</td><td>Internal forces may accelerate them</td></tr>
+<tr><td>Total momentum is conserved</td><td>Yes</td><td>P = M V<sub>CM</sub></td></tr>
+</tbody></table></div>
+<p>Two useful extensions are a decaying nucleus and an isolated binary-star pair. They illustrate the same theorem but are <strong>applications added to the lesson</strong>, not examples quoted from the supplied NCERT 6.3 text. The mass slider in the sketch is a <em>model ratio</em>, not the actual radon/alpha mass ratio.</p>
+<section class="panel" id="sec-zero">
+<div class="card">
+<div class="card-title">3. When F_ext = 0: V_cm = Constant</div>
+<div class="card-sub">Explore two additional applications of Eq. (6.11) where external force is negligible: radioactive decay (Radium → Radon + α) and orbiting binary stars!</div>
+<div class="seg-control">
+<button class="seg-btn active" id="z-mode-decay">Radioactive Decay</button>
+<button class="seg-btn" id="z-mode-stars">Binary Stars</button>
+</div>
+<div class="stage">
+<canvas height="450" id="cv-zero" width="720"></canvas>
+<div class="stage-hint" id="z-hint">Tap Trigger Decay • Toggle Parent Drift to see V_cm = const!</div>
+</div>
+<div class="btn-row">
+<button class="btn primary" id="btn-z-action">☢️ Trigger Decay</button>
+<button class="btn" id="btn-z-drift">COM Drift: OFF (V = 0)</button>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span id="lbl-z-m">Mass Ratio (Heavy : Light)</span><span id="val-z-m">4 : 1</span></div>
+<input id="sl-z-m" max="8" min="1" step="0.5" type="range" value="4"/>
+</div>
+<div class="metrics">
+<div class="metric"><div class="k">F_ext</div><div class="v green">0 N</div></div>
+<div class="metric"><div class="k">V_cm</div><div class="v amber" id="ro-z-vcm">0 units/s</div></div>
+<div class="metric"><div class="k">Speed Ratio v₂/v₁</div><div class="v cyan" id="ro-z-vr">4.0×</div></div>
+</div>
+<div class="callout green" id="z-callout">
+<strong>Application: radioactive decay:</strong> When a stationary Radium nucleus decays into a heavy Radon nucleus and a light α-particle, the two fly in strictly opposite directions with <strong>m₁v₁ = m₂v₂</strong> (the lighter α-particle shoots out much faster!), while the COM stays fixed at rest. Turn on <em>COM Drift</em> to watch it glide straight at constant V_cm!
+      </div>
+</div>
+</section>
+</section>
+<section class="lesson" id="explosion">
+<h2><span class="n">05 · NCERT figure 6.12</span>Why an exploding projectile keeps its original COM parabola</h2>
+<p>Choose the whole collection of fragments as the system. During the brief explosion the fragment–fragment forces are internal, so their vector sum is zero. In an ideal projectile model without air resistance, the <strong>total external force remains M<span style="font-style:italic">g</span> downward</strong>, before and after the explosion.</p>
+<div class="eq"><span class="number">THE UNEXPLODED REFERENCE PATH</span><span class="line">Rₓ(t) = x₀ + V₀ₓt</span><span class="line">Rᵧ(t) = y₀ + V₀ᵧt − ½gt²</span></div>
+<p>Immediately after splitting, the fragments can have very different velocities, but their <strong>mass-weighted average</strong> equals the velocity the intact shell would have had at that instant. All fragments continue to feel gravity. In the absence of other external forces their weighted centre remains on the same reference curve.</p>
+<details class="predict"><summary>Predict: If the explosion is twice as strong, does the COM path change?</summary><p><strong>No.</strong> Greater internal impulse makes the fragments separate more dramatically, but their total impulse is zero. The external acceleration remains (0, −g).</p></details>
+<section class="panel" id="sec-shell">
+<div class="card">
+<div class="card-title">2. Exploding Projectile (NCERT Fig. 6.12)</div>
+<div class="card-sub">Launch the shell and tap <strong>Explode Mid-Flight!</strong> (or let it auto-explode at the peak). Watch the gold COM crosshair stay dead-on the original parabola!</div>
+<div class="stage">
+<canvas height="460" id="cv-shell" width="720"></canvas>
+<div class="stage-hint" id="shell-hint">Tap Launch, then tap Explode anytime mid-air!</div>
+</div>
+<div class="btn-row">
+<button class="btn primary" id="btn-sh-launch">Launch Shell</button>
+<button class="btn rose" id="btn-sh-boom">💥 Explode Now!</button>
+<button class="btn" id="btn-sh-pause">Pause</button>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span>Blast Strength (Internal Force)</span><span id="val-sh-blast">1.0×</span></div>
+<input id="sl-sh-blast" max="2.0" min="0.4" step="0.1" type="range" value="1.0"/>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span>Fragment Split (m₁ : m₂)</span><span id="val-sh-split">40% : 60%</span></div>
+<input id="sl-sh-split" max="80" min="20" step="5" type="range" value="40"/>
+</div>
+<div class="metrics">
+<div class="metric"><div class="k">Status</div><div class="v amber" id="ro-sh-st">Ready</div></div>
+<div class="metric"><div class="k">Ext Force</div><div class="v cyan">M·g (Down)</div></div>
+<div class="metric"><div class="k">COM Path Deviation</div><div class="v green" id="ro-sh-dev">0.0000 draw units</div></div>
+</div>
+<div class="callout amber">
+<strong>Why doesn't the explosion deflect the COM?</strong> Chemical explosion forces are strictly <strong>internal</strong> to the shell-fragments system. The only external force remains gravity (M·g), so the COM follows the exact same parabola until a fragment hits the ground!
+      </div>
+</div>
+</section>
+<div class="term amb">The simulation stops when the centre or one fragment reaches the ground. <strong>After a fragment hits the ground</strong>, the ground exerts an additional external force, so the full-system COM need not keep the ideal projectile parabola. The horizontal axis and heights in the animation are drawing units, not an SI-scale experiment.</div>
+</section>
+<section class="lesson" id="rotation">
+<h2><span class="n">06 · Rigid body connection</span>Translation of the centre, rotation of the parts</h2>
+<p>Throw a spinning unequal-mass baton. Its light and heavy ends trace complicated paths; the centre traces a clean projectile parabola. The result M<span class="vec">A</span> = <span class="vec">F</span><sub>ext</sub> remains valid even if the body rotates. The COM equation determines the <strong>translation</strong>; it does not determine angular acceleration or orientation. Those require rotational dynamics taught in later sections.</p>
+<div class="eq"><span class="number">SEPARATING THE MOTION</span><span class="line"><span class="vec">r</span>ᵢ(t) = <span class="vec">R</span><sub>CM</sub>(t) + <span class="vec">ρ</span>ᵢ(t), &nbsp; Σ mᵢ<span class="vec">ρ</span>ᵢ(t) = 0</span><span class="sm">The first term is common to the whole body; the second describes each point relative to the COM.</span></div>
+<section class="panel" id="sec-baton">
+<div class="card">
+<div class="card-title">4. Tossed Spinning Baton (COM Parabola)</div>
+<div class="card-sub">An uneven baton spins wildly through the air. Toggle the trails: the heavy &amp; light ends trace messy loops, but the single gold COM traces a pure parabola!</div>
+<div class="stage">
+<canvas height="440" id="cv-baton" width="720"></canvas>
+<div class="stage-hint">Watch the gold COM dot vs. the looping cyan &amp; rose ends</div>
+</div>
+<div class="btn-row">
+<button class="btn primary" id="btn-b-toss">Toss Baton</button>
+<button class="btn active-toggle" id="btn-b-trails">End Trails: ON</button>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span>Spin Speed ω</span><span id="val-b-w">5.5 rad/s</span></div>
+<input id="sl-b-w" max="10" min="0" step="0.5" type="range" value="5.5"/>
+</div>
+<div class="slider-group">
+<div class="slider-label"><span>Heavy End Mass (Rose)</span><span id="val-b-m">4.0 kg (vs 1 kg)</span></div>
+<input id="sl-b-m" max="6" min="1" step="0.5" type="range" value="4"/>
+</div>
+<div class="callout">
+<strong>Decoupling Translation &amp; Rotation:</strong> Complex motion of any rigid body splits cleanly into two simple parts: (1) <strong>translation of the COM</strong> obeying M·A = F_ext (a simple parabola here), plus (2) <strong>rotation about the COM</strong>.
+      </div>
+</div>
+</section>
+</section>
+<section class="lesson" id="problems">
+<h2><span class="n">07 · Apply the theorem</span>Four original worked problems</h2>
+<div class="worked"><h3>Example 1 · Can the centre be at rest when both masses move?</h3>
+<p><strong>Given:</strong> m₁ = 1 kg at v₁ = +6 m/s, m₂ = 3 kg at v₂ = −2 m/s along x. Find total mass, momentum and COM velocity.</p>
+<ol class="step-list"><li>Choose right as positive. M = 1 + 3 = <strong>4 kg</strong>.</li><li>Add <em>signed</em> momenta: Pₓ = (1)(+6) + (3)(−2) = 6 − 6 = <strong>0 kg·m/s</strong>.</li><li>V<sub>CM,x</sub> = Pₓ/M = 0/4 = <strong>0 m/s</strong>.</li></ol><p class="answer">Answer: the centre is instantaneously stationary although the two particles move in opposite directions.</p></div>
+<div class="worked"><h3>Example 2 · External 6 N, internal pair 10 N</h3>
+<p>A 2 kg two-particle system experiences 6 N to the right externally, and two internal forces of 10 N in opposite directions. Find COM acceleration and the weighted acceleration sum.</p>
+<ol class="step-list"><li>System boundary: both particles. The internal pair contributes (+10) + (−10) = <strong>0 N</strong> to the system sum.</li><li>F<sub>ext</sub> = +6 N and M = 2 kg. Therefore A<sub>CM</sub> = 6/2 = <strong>+3 m/s²</strong>.</li><li>From (6.9), m₁a₁ + m₂a₂ = M A<sub>CM</sub> = <strong>+6 N</strong>.</li></ol><p class="answer">Individual accelerations cannot be found without the two particle masses and the allocation/directions of external forces on each.</p></div>
+<div class="worked"><h3>Example 3 · Two-dimensional momentum is a vector sum</h3>
+<p>A 2 kg particle moves at (3, −1) m/s and a 1 kg particle at (−2, 5) m/s. Find the COM velocity.</p>
+<ol class="step-list"><li>Total M = 2 + 1 = <strong>3 kg</strong>.</li><li>Momentum x-component: Pₓ = 2(3) + 1(−2) = <strong>4 kg·m/s</strong>.</li><li>Momentum y-component: Pᵧ = 2(−1) + 1(5) = <strong>3 kg·m/s</strong>.</li><li>Divide each component by M: <span class="vec">V</span><sub>CM</sub> = (4/3, 1) m/s; speed = √[(4/3)² + 1²] = <strong>5/3 m/s</strong>.</li></ol><p class="answer">Answer: (1.333, 1) m/s; direction tan⁻¹(3/4) above +x.</p></div>
+<div class="worked"><h3>Example 4 · The explosion at the top of the arc</h3>
+<p>A 5 kg projectile has velocity (12, 0) m/s at its highest point. It splits into 2 kg and 3 kg parts. Immediately after, the 2 kg part has velocity (4, 9) m/s. Find the second part’s velocity.</p>
+<ol class="step-list"><li>Before splitting: <span class="vec">P</span> = 5(12,0) = (60,0) kg·m/s.</li><li>Over the very short explosion, external gravity impulse is negligible. Thus (60,0) = 2(4,9) + 3(<span class="vec">v</span>₂).</li><li>3<span class="vec">v</span>₂ = (60,0) − (8,18) = (52,−18).</li><li><span class="vec">v</span>₂ = <strong>(52/3, −6) m/s</strong>.</li></ol><p class="answer">Check: weighted velocity after the blast is [(8,18)+(52,−18)]/5 = (12,0) m/s, exactly the previous COM velocity.</p></div>
+</section>
+<section class="lesson" id="exemplar">
+<h2><span class="n">08 · Official NCERT Exemplar</span>Questions selected by conceptual relevance to § 6.3</h2>
+<p>The official Exemplar PDF labels this chapter <strong>Chapter Seven</strong> (different numbering from the main book’s chapter label in this lesson). The most direct question is <strong>7.20</strong>. The translational parts of <strong>7.25</strong> are also useful, but completing that question introduces rolling and torque from later topics. These are solved below and clearly separated.</p>
+<div class="worked"><h3>Exemplar 7.20 · Uniformly rotating wheel: why can its COM be in equilibrium?</h3><span class="tag">Direct application of 6.3</span>
+<p><strong>Question idea:</strong> A full wheel rotates at constant angular speed about its centre. Every particle experiences centripetal acceleration. Why can the entire wheel still have no net external force? What changes for a half-wheel?</p>
+<ol class="step-list"><li>Every small mass element has a radial acceleration towards the rotation axis, supplied by forces from neighbouring material. These forces are <strong>internal</strong> when we choose the entire wheel as the system.</li><li>For each internal force exerted by one element on another, the reverse force exists. Summing across all wheel particles, Σ<span class="vec">F</span><sub>int</sub> = 0.</li><li>The uniform full wheel’s COM stays at the fixed axis: <span class="vec">A</span><sub>CM</sub> = 0. Therefore Σ<span class="vec">F</span><sub>ext</sub> = M<span class="vec">A</span><sub>CM</sub> = 0, even though individual <span class="vec">a</span>ᵢ are nonzero. Rotational equilibrium additionally means no net external torque is needed for <em>constant</em> angular velocity in the ideal symmetric setup.</li><li><strong>Half-wheel, crucial qualification:</strong> With a uniform semicircular plate spinning freely about its <em>own</em> COM along the symmetry-normal axis, the COM is stationary and steady rotation does not require an external resultant in an ideal frictionless model. But if the axis is the full wheel’s <em>original centre</em>, that point is offset from the remaining half’s COM. The half’s COM then moves in a circle and a real axle must supply a centripetal <em>external force</em>. This distinguishes two interpretations of “centre of mass of the wheel”.</li></ol>
+<p class="answer">Takeaway: do not confuse Σmᵢ<span class="vec">a</span>ᵢ = 0 with each <span class="vec">a</span>ᵢ = 0. For half-wheels, first specify the actual rotation axis and the actual COM.</p>
+<div class="term amb"><strong>Editorial note on Exemplar wording:</strong> Published solutions vary in their treatment of the half-wheel, sometimes suggesting an external torque due solely to asymmetry. For planar rotation about an axis normal to the half-disc through its <em>own</em> COM, mass asymmetry alone does <em>not</em> necessitate a sustaining torque. The COM-force principle above is the physically consistent statement for ideal rigid planar motion.</div>
+</div>
+<div class="worked"><h3>Exemplar 7.25 · Spinning uniform disc placed on rough horizontal table</h3><span class="tag">6.3 translation + later rolling extension</span>
+<p><strong>Given:</strong> a uniform disc of mass M and radius R initially spins at angular speed ω₀ with its centre at rest. It is brought into contact with a horizontal table, coefficient of kinetic friction μ<sub>k</sub>. Assume clockwise spin viewed from the side, so the bottom rim initially slips left and friction on the disc points right.</p>
+<ol class="step-list"><li><strong>(a) Initial COM velocity:</strong> V<sub>CM</sub>(0) = 0. Pure spinning about its own fixed centre has no translational motion.</li><li><strong>(b) Initial rim velocity:</strong> a bottom point has rotational speed Rω₀ left relative to the ground immediately upon contact. It slips until no-slip rolling begins.</li><li><strong>(c) COM motion:</strong> the horizontal external force is kinetic friction f = μ<sub>k</sub>Mg (right). Thus M A<sub>CM</sub> = f ⇒ A<sub>CM</sub> = μ<sub>k</sub>g; hence V<sub>CM</sub>(t) = μ<sub>k</sub>gt during slipping.</li><li><strong>(d) Responsible force:</strong> kinetic friction changes both translation and spin; gravity and the normal force cancel vertically.</li><li><strong>(e) No-slip condition:</strong> at the contact point, V<sub>CM</sub> = Rω (in the chosen positive sense), so the point has zero instantaneous velocity relative to the table.</li><li><strong>(f) Time to rolling:</strong> I<sub>CM</sub> = ½MR² for a uniform disc. Torque magnitude fR gives angular deceleration |α| = fR/I = 2μ<sub>k</sub>g/R, so ω(t) = ω₀ − (2μ<sub>k</sub>g/R)t. Equate μ<sub>k</sub>gt = Rω₀ − 2μ<sub>k</sub>gt, obtaining <strong>t = Rω₀/(3μ<sub>k</sub>g)</strong> for μ<sub>k</sub> &gt; 0.</li></ol><p class="answer">COM-specific insight: friction is external to the disc, so the COM accelerates even though the initial velocity is zero. Rolling/torque steps are a preview, not prerequisites for 6.3.</p></div>
+<p class="small-note">Other Exemplar problems about centre-of-mass <em>location</em> (7.1, 7.2, 7.6, 7.7, 7.22, 7.23) fit § 6.2; problems primarily about moments of inertia, torque or angular momentum belong to later sections.</p>
+</section>
+<section class="lesson" id="quiz"><h2><span class="n">09 · Retrieve and repair</span>Check whether you can apply the idea without looking</h2>
+<p>Use the six-question live concept check. Afterward, try the short exam-trap questions below.</p>
+<section class="panel" id="sec-quiz">
+<div class="card">
+<div class="card-title">5. Section 6.3 Concept Check</div>
+<div class="card-sub">Six quick conceptual checks, including two applications beyond the printed § 6.3 examples.</div>
+<div class="quiz-progress">
+<span id="q-num">Question 1 of 6</span>
+<span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+</div>
+<div class="quiz-scenario">
+<div class="quiz-emoji" id="q-emoji">💥</div>
+<div class="quiz-q" id="q-title"></div>
+<div class="quiz-desc" id="q-desc"></div>
+</div>
+<div class="quiz-opts" id="q-opts"></div>
+<div class="quiz-feedback" id="q-fb"></div>
+<div class="btn-row">
+<button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+<button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+</div>
+<div class="callout">
+<strong>Section 6.3 Summary:</strong> Differentiating M·R = Σ mᵢ rᵢ twice gives <strong>M·A = F_ext</strong>. Internal forces cancel by Newton's 3rd Law and can never change the motion of the Centre of Mass.
+      </div>
+</div>
+</section>
+<div class="practice">
+<details><summary>Trap A · If ΣF<sub>ext</sub> = 0, can the COM follow a curved path at constant speed?</summary><p><strong>No</strong> in an inertial frame: zero COM acceleration means the velocity <em>vector</em> is constant, so the path is straight, or the centre remains stationary.</p></details>
+<details><summary>Trap B · Internal impulses are large. Can the COM jump suddenly at an explosion?</summary><p><strong>No.</strong> Position is continuous and internal impulse cancels in the summed momentum equation. Each fragment’s velocity may jump; the mass-weighted total momentum does not.</p></details>
+<details><summary>Trap C · A 10 kg system has external forces 8 N right and 3 N left. Find COM acceleration.</summary><p>Net external force = +8 − 3 = +5 N. Thus A<sub>CM</sub> = 5/10 = <strong>0.5 m/s² right</strong>, regardless of internal forces.</p></details>
+<details><summary>Trap D · Does M A = F<sub>ext</sub> tell us how an irregular object spins?</summary><p><strong>No.</strong> It determines the translational acceleration of the COM only. Spin is governed by net external torque and rotational inertia.</p></details>
+</div></section>
+<section class="lesson" id="recap"><h2><span class="n">10 · One-minute recall</span>The five lines worth retaining</h2>
+<div class="eq"><span class="number">POSITION</span><span class="line">M<span class="vec">R</span> = Σmᵢ<span class="vec">r</span>ᵢ</span></div>
+<div class="eq"><span class="number">MOMENTUM</span><span class="line">M<span class="vec">V</span> = Σmᵢ<span class="vec">v</span>ᵢ = <span class="vec">P</span><sub>total</sub></span></div>
+<div class="eq"><span class="number">WEIGHTED ACCELERATION</span><span class="line">M<span class="vec">A</span> = Σmᵢ<span class="vec">a</span>ᵢ</span></div>
+<div class="eq gold"><span class="number">MASTER LAW</span><span class="line">M<span class="vec">A</span> = Σ<span class="vec">F</span><sub>ext</sub></span></div>
+<div class="eq"><span class="number">ISOLATED SYSTEM</span><span class="line">Σ<span class="vec">F</span><sub>ext</sub> = 0 &nbsp; ⇒ &nbsp; <span class="vec">P</span><sub>total</sub> constant</span></div>
+<p><strong>Decision shortcut:</strong> define the system → draw external forces → add vectors → divide by total mass → only then consider details of the particles or their rotation.</p>
+</section>
+<footer class="source-notes"><strong>Source and attribution.</strong> Re-explained from NCERT Class XI Physics, Systems of Particles and Rotational Motion, § 6.3, Eqs. 6.7–6.11 and Fig. 6.12; Exemplar Physics Chapter Seven questions 7.20 and 7.25, from the <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf">official NCERT problem PDF</a>. Interactive canvas investigations adapted and integrated from the user-supplied Google Drive file <em>6.3-motion-of-centre-of-mass.html</em>. Added problems and commentary are original instructional material. All visual/scripts/styles are embedded locally; source attribution links are optional and not required to use the page.</footer>
+</article>
+</main><script>function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * 9, y2 - Math.sin(ang) * 9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 14, y2 - Math.sin(ang - 0.42) * 14);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 14, y2 - Math.sin(ang + 0.42) * 14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCOMCross(ctx, x, y, label = 'COM') {
+  ctx.save();
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x - 15, y); ctx.lineTo(x + 15, y);
+  ctx.moveTo(x, y - 15); ctx.lineTo(x, y + 15);
+  ctx.stroke();
+  if (label) {
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 17px sans-serif';
+    ctx.fillText(label, x - 20, y - 20);
+  }
+  ctx.restore();
+}
+
+// ================= 1. INTERNAL VS EXTERNAL FORCES =================
+const cvF = document.getElementById('cv-forces');
+const ctxF = cvF.getContext('2d');
+let fState = {
+  m1: 2, m2: 4,
+  x1: 280, x2: 440,
+  v1: 0, v2: 0,
+  fExt: 0,
+  springTimer: 0,
+  initCOM: 0
+};
+function resetForces() {
+  fState.x1 = 300; fState.x2 = 420;
+  fState.v1 = 0; fState.v2 = 0;
+  fState.springTimer = 0;
+  fState.initCOM = (fState.m1 * fState.x1 + fState.m2 * fState.x2) / (fState.m1 + fState.m2);
+}
+resetForces();
+
+document.getElementById('btn-f-spring').onclick = () => {
+  // Apply an internal impulse: equal and opposite forces for 0.35 s!
+  fState.springTimer = 0.35;
+};
+document.getElementById('btn-f-reset').onclick = () => {
+  fState.fExt = 0;
+  document.getElementById('sl-f-ext').value = 0;
+  document.getElementById('val-f-ext').textContent = '0.0 N';
+  resetForces();
+};
+document.getElementById('sl-f-ext').oninput = e => {
+  fState.fExt = parseFloat(e.target.value);
+  document.getElementById('val-f-ext').textContent = fState.fExt.toFixed(1) + ' N';
+};
+document.getElementById('sl-f-ratio').oninput = e => {
+  fState.m1 = parseFloat(e.target.value);
+  fState.m2 = 6 - fState.m1;
+  document.getElementById('val-f-ratio').textContent = `${fState.m1.toFixed(1)} kg : ${fState.m2.toFixed(1)} kg`;
+  resetForces();
+};
+
+function stepForces(dt) {
+  const M = fState.m1 + fState.m2;
+  let fInt = 0; // force on m1 by m2 (pushes m1 left, m2 right)
+  if (fState.springTimer > 0) {
+    fInt = -22; // pushes m1 left (-22), m2 right (+22)
+    fState.springTimer = Math.max(0, fState.springTimer - dt);
+  }
+  const a1 = (fInt + fState.fExt) * 14 / fState.m1;
+  const a2 = (-fInt) * 14 / fState.m2;
+
+  fState.v1 += a1 * dt;
+  fState.v2 += a2 * dt;
+  // Gentle damping only when spring isn't active and fExt=0? No, keep pure physics with soft wall wrap!
+  fState.x1 += fState.v1 * dt;
+  fState.x2 += fState.v2 * dt;
+
+  // Keep inside track gently (if either hits edge, reset cleanly so students see fresh motion)
+  if (fState.x1 < 45 || fState.x1 > 675 || fState.x2 < 45 || fState.x2 > 675) {
+    resetForces(); // restart the illustrated trial, do not introduce unmodelled wall impacts
+  }
+
+  // Draw
+  const W = cvF.width, H = cvF.height;
+  ctxF.clearRect(0, 0, W, H);
+  ctxF.fillStyle = '#080e1c';
+  ctxF.fillRect(0, 0, W, H);
+
+  // Track
+  const ty = 240;
+  ctxF.strokeStyle = '#334155'; ctxF.lineWidth = 4;
+  ctxF.beginPath(); ctxF.moveTo(24, ty + 32); ctxF.lineTo(W - 24, ty + 32); ctxF.stroke();
+
+  // Initial COM vertical reference line
+  ctxF.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+  ctxF.setLineDash([6, 6]); ctxF.lineWidth = 2;
+  ctxF.beginPath(); ctxF.moveTo(fState.initCOM, 55); ctxF.lineTo(fState.initCOM, ty + 65); ctxF.stroke();
+  ctxF.setLineDash([]);
+  ctxF.fillStyle = 'rgba(251,191,36,0.55)'; ctxF.font = 'bold 14px sans-serif';
+  ctxF.fillText('Initial COM', fState.initCOM - 38, 46);
+
+  // Spring zigzag between m1 and m2
+  ctxF.strokeStyle = fState.springTimer > 0 ? '#fbbf24' : '#475569';
+  ctxF.lineWidth = fState.springTimer > 0 ? 4 : 2.5;
+  ctxF.beginPath();
+  const segs = 10;
+  for (let i = 0; i <= segs; i++) {
+    const px = fState.x1 + (fState.x2 - fState.x1) * (i / segs);
+    const py = ty + (i === 0 || i === segs ? 0 : (i % 2 === 0 ? -12 : 12));
+    if (i === 0) ctxF.moveTo(px, py); else ctxF.lineTo(px, py);
+  }
+  ctxF.stroke();
+
+  // Draw internal force pair arrows when firing
+  if (fState.springTimer > 0) {
+    drawArrow(ctxF, fState.x1 - 24, ty - 48, fState.x1 - 105, ty - 48, '#34d399', 4.5);
+    drawArrow(ctxF, fState.x2 + 24, ty - 48, fState.x2 + 105, ty - 48, '#34d399', 4.5);
+    ctxF.fillStyle = '#34d399'; ctxF.font = 'bold 16px sans-serif';
+    ctxF.fillText('F₁₂ (internal)', fState.x1 - 110, ty - 62);
+    ctxF.fillText('F₂₁ = −F₁₂', fState.x2 + 24, ty - 62);
+  }
+
+  // Draw external force arrow on m1
+  if (Math.abs(fState.fExt) > 0.1) {
+    const dir = Math.sign(fState.fExt);
+    const len = Math.abs(fState.fExt) * 7.5 + 24;
+    drawArrow(ctxF, fState.x1, ty - 86, fState.x1 + dir * len, ty - 86, '#fb7185', 5);
+    ctxF.fillStyle = '#fb7185'; ctxF.font = 'bold 17px sans-serif';
+    ctxF.fillText(`F_ext = ${fState.fExt.toFixed(0)} N`, fState.x1 - 35, ty - 100);
+  }
+
+  // Masses
+  const r1 = 16 + fState.m1 * 3.5, r2 = 16 + fState.m2 * 3.5;
+  ctxF.fillStyle = '#38bdf8'; ctxF.strokeStyle = '#fff'; ctxF.lineWidth = 2.5;
+  ctxF.beginPath(); ctxF.arc(fState.x1, ty, r1, 0, Math.PI * 2); ctxF.fill(); ctxF.stroke();
+  ctxF.fillStyle = '#08101f'; ctxF.font = 'bold 16px sans-serif'; ctxF.textAlign = 'center';
+  ctxF.fillText(`m₁`, fState.x1, ty + 5);
+
+  ctxF.fillStyle = '#a78bfa'; ctxF.strokeStyle = '#fff'; ctxF.lineWidth = 2.5;
+  ctxF.beginPath(); ctxF.arc(fState.x2, ty, r2, 0, Math.PI * 2); ctxF.fill(); ctxF.stroke();
+  ctxF.fillStyle = '#08101f'; ctxF.fillText(`m₂`, fState.x2, ty + 5);
+  ctxF.textAlign = 'left';
+
+  // Live COM
+  const comX = (fState.m1 * fState.x1 + fState.m2 * fState.x2) / M;
+  drawCOMCross(ctxF, comX, ty, 'COM');
+
+  // Readouts
+  document.getElementById('ro-f-int').textContent = '0.0 N (Cancels!)';
+  document.getElementById('ro-f-ext').textContent = fState.fExt.toFixed(1) + ' N';
+  document.getElementById('ro-f-acm').textContent = (fState.fExt / M).toFixed(2) + ' m/s²';
+}
+
+// ================= 2. EXPLODING SHELL (NCERT FIG 6.12) =================
+const cvSh = document.getElementById('cv-shell');
+const ctxSh = cvSh.getContext('2d');
+let sh = {
+  running: false, paused: false, exploded: false,
+  t: 0, tBoom: 1.55,
+  x0: 70, y0: 400, vx0: 175, vy0: -265, g: 165,
+  blast: 1.0, split: 0.4,
+  f1: null, f2: null,
+  tr1: [], tr2: [], trCom: [],
+  flash: 0
+};
+
+function launchShell() {
+  sh.running = true; sh.paused = false; sh.exploded = false;
+  sh.t = 0; sh.tr1 = []; sh.tr2 = []; sh.trCom = []; sh.flash = 0;
+  sh.f1 = null; sh.f2 = null;
+  document.getElementById('btn-sh-pause').textContent = 'Pause';
+  document.getElementById('ro-sh-st').textContent = 'In Flight';
+  document.getElementById('ro-sh-dev').textContent='0.0000 draw units';
+}
+
+function triggerBoom() {
+  if (!sh.running || sh.exploded) return;
+  sh.exploded = true;
+  sh.flash = 1.0;
+  const cx = sh.x0 + sh.vx0 * sh.t;
+  const cy = sh.y0 + sh.vy0 * sh.t + 0.5 * sh.g * sh.t * sh.t;
+  const cvx = sh.vx0;
+  const cvy = sh.vy0 + sh.g * sh.t;
+
+  const m1 = sh.split, m2 = 1 - sh.split;
+  // Internal impulse J: m1*dv1 + m2*dv2 = 0 => dv1 = J/m1, dv2 = -J/m2
+  const jx = -55 * sh.blast, jy = -62 * sh.blast;
+  sh.boomTime=sh.t;
+  sh.f1 = { x: cx, y: cy, sx:cx, sy:cy, vx: cvx + jx / m1, vy: cvy + jy / m1, m: m1 };
+  sh.f2 = { x: cx, y: cy, sx:cx, sy:cy, vx: cvx - jx / m2, vy: cvy - jy / m2, m: m2 };
+  sh.tr1 = [{ x: cx, y: cy }];
+  sh.tr2 = [{ x: cx, y: cy }];
+  document.getElementById('ro-sh-st').textContent = 'Exploded!';
+}
+
+document.getElementById('btn-sh-launch').onclick = launchShell;
+document.getElementById('btn-sh-boom').onclick = triggerBoom;
+document.getElementById('btn-sh-pause').onclick = e => {
+  if (!sh.running) return;
+  sh.paused = !sh.paused;
+  e.target.textContent = sh.paused ? 'Resume' : 'Pause';
+};
+document.getElementById('sl-sh-blast').oninput = e => {
+  sh.blast = parseFloat(e.target.value);
+  document.getElementById('val-sh-blast').textContent = sh.blast.toFixed(1) + '×';
+};
+document.getElementById('sl-sh-split').oninput = e => {
+  const pct = parseInt(e.target.value);
+  sh.split = pct / 100;
+  document.getElementById('val-sh-split').textContent = `${pct}% : ${100 - pct}%`;
+};
+
+function stepShell(dt) {
+  const W = cvSh.width, H = cvSh.height;
+  const groundY = 400;
+
+  if (sh.running && !sh.paused) {
+    sh.t += dt;
+    if (sh.flash > 0) sh.flash = Math.max(0, sh.flash - dt * 2.5);
+    // Auto-explode slightly after peak if user hasn't clicked yet
+    if (!sh.exploded && sh.t >= 1.65) triggerBoom();
+
+    const trueComX = sh.x0 + sh.vx0 * sh.t;
+    const trueComY = sh.y0 + sh.vy0 * sh.t + 0.5 * sh.g * sh.t * sh.t;
+
+    if (sh.exploded) {
+      [sh.f1, sh.f2].forEach((f, idx) => {
+        const age=sh.t-sh.boomTime;
+        f.x=f.sx+f.vx*age;
+        f.y=f.sy+f.vy*age+0.5*sh.g*age*age;
+        (idx === 0 ? sh.tr1 : sh.tr2).push({ x: f.x, y: f.y });
+      });
+      // Stop once COM or a fragment hits ground
+      if (trueComY >= groundY || sh.f1.y >= groundY + 12 || sh.f2.y >= groundY + 12) {
+        sh.running = false;
+        document.getElementById('ro-sh-st').textContent = 'Landed';
+      }
+    } else if (trueComY >= groundY) {
+      sh.running = false;
+    }
+    sh.trCom.push({ x: trueComX, y: trueComY });
+  }
+
+  // Draw
+  ctxSh.clearRect(0, 0, W, H);
+  ctxSh.fillStyle = '#080e1c';
+  ctxSh.fillRect(0, 0, W, H);
+
+  // Ground
+  ctxSh.fillStyle = '#141e33';
+  ctxSh.fillRect(0, groundY, W, H - groundY);
+  ctxSh.strokeStyle = '#475569'; ctxSh.lineWidth = 3;
+  ctxSh.beginPath(); ctxSh.moveTo(0, groundY); ctxSh.lineTo(W, groundY); ctxSh.stroke();
+
+  // Reference unexploded parabola (dashed gold)
+  ctxSh.strokeStyle = 'rgba(251, 191, 36, 0.48)';
+  ctxSh.setLineDash([8, 6]); ctxSh.lineWidth = 2.5;
+  ctxSh.beginPath();
+  for (let tt = 0; tt <= 3.4; tt += 0.04) {
+    const px = sh.x0 + sh.vx0 * tt;
+    const py = sh.y0 + sh.vy0 * tt + 0.5 * sh.g * tt * tt;
+    if (py > groundY) break;
+    if (tt === 0) ctxSh.moveTo(px, py); else ctxSh.lineTo(px, py);
+  }
+  ctxSh.stroke();
+  ctxSh.setLineDash([]);
+
+  // Cannon
+  ctxSh.fillStyle = '#475569';
+  ctxSh.beginPath(); ctxSh.arc(sh.x0, groundY, 16, Math.PI, 0); ctxSh.fill();
+
+  // Fragment trails
+  const drawTrail = (arr, col) => {
+    if (arr.length < 2) return;
+    ctxSh.strokeStyle = col; ctxSh.lineWidth = 2.5;
+    ctxSh.beginPath();
+    arr.forEach((p, i) => i === 0 ? ctxSh.moveTo(p.x, p.y) : ctxSh.lineTo(p.x, p.y));
+    ctxSh.stroke();
+  };
+  drawTrail(sh.tr1, 'rgba(56, 189, 248, 0.75)');
+  drawTrail(sh.tr2, 'rgba(251, 113, 133, 0.75)');
+
+  // Flash ring at explosion
+  if (sh.flash > 0 && sh.tr1.length > 0) {
+    const bp = sh.tr1[0];
+    ctxSh.strokeStyle = `rgba(251, 191, 36, ${sh.flash})`;
+    ctxSh.lineWidth = 4;
+    ctxSh.beginPath(); ctxSh.arc(bp.x, bp.y, (1 - sh.flash) * 58 + 10, 0, Math.PI * 2); ctxSh.stroke();
+  }
+
+  // Current objects
+  if (!sh.exploded) {
+    const cx = sh.x0 + sh.vx0 * sh.t;
+    const cy = sh.y0 + sh.vy0 * sh.t + 0.5 * sh.g * sh.t * sh.t;
+    ctxSh.fillStyle = '#fbbf24';
+    ctxSh.beginPath(); ctxSh.arc(cx, Math.min(groundY, cy), 11, 0, Math.PI * 2); ctxSh.fill();
+  } else if (sh.f1 && sh.f2) {
+    // Connecting dashed line through COM
+    ctxSh.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctxSh.setLineDash([4, 4]); ctxSh.lineWidth = 1.8;
+    ctxSh.beginPath(); ctxSh.moveTo(sh.f1.x, sh.f1.y); ctxSh.lineTo(sh.f2.x, sh.f2.y); ctxSh.stroke();
+    ctxSh.setLineDash([]);
+    // Fragment 1
+    ctxSh.fillStyle = '#38bdf8'; ctxSh.strokeStyle = '#fff'; ctxSh.lineWidth = 2;
+    ctxSh.beginPath(); ctxSh.arc(sh.f1.x, sh.f1.y, 7 + sh.f1.m * 10, 0, Math.PI * 2); ctxSh.fill(); ctxSh.stroke();
+    // Fragment 2
+    ctxSh.fillStyle = '#fb7185'; ctxSh.strokeStyle = '#fff'; ctxSh.lineWidth = 2;
+    ctxSh.beginPath(); ctxSh.arc(sh.f2.x, sh.f2.y, 7 + sh.f2.m * 10, 0, Math.PI * 2); ctxSh.fill(); ctxSh.stroke();
+
+    // Computed COM of the two fragments
+    const cX = sh.f1.m * sh.f1.x + sh.f2.m * sh.f2.x;
+    const cY = sh.f1.m * sh.f1.y + sh.f2.m * sh.f2.y;
+    drawCOMCross(ctxSh, cX, cY, 'COM');
+    const rx=sh.x0+sh.vx0*sh.t, ry=sh.y0+sh.vy0*sh.t+0.5*sh.g*sh.t*sh.t;
+    document.getElementById('ro-sh-dev').textContent=Math.hypot(cX-rx,cY-ry).toFixed(4)+' draw units';
+  }
+
+  // Legend
+  ctxSh.fillStyle = '#fbbf24'; ctxSh.font = 'bold 16px sans-serif';
+  ctxSh.fillText('--- Unexploded Parabola = Live COM Path', 24, 34);
+}
+launchShell();
+
+// ================= 3. ZERO EXTERNAL FORCE: DECAY & BINARY STARS =================
+const cvZ = document.getElementById('cv-zero');
+const ctxZ = cvZ.getContext('2d');
+let zMode = 'decay'; // 'decay' | 'stars'
+let zDrift = false;
+let zRatio = 4.0;
+let zState = {
+  decayed: false, t: 0,
+  x0: 360, y0: 225,
+  comX: 360, comY: 225,
+  tr1: [], tr2: [], trCom: [],
+  orbitAng: 0
+};
+
+function resetZero() {
+  zState.decayed = false; zState.t = 0;
+  zState.comX = zDrift ? 120 : 360;
+  zState.comY = 225;
+  zState.tr1 = []; zState.tr2 = []; zState.trCom = [];
+  zState.orbitAng = 0;
+}
+resetZero();
+
+document.getElementById('z-mode-decay').onclick = () => {
+  zMode = 'decay';
+  document.getElementById('z-mode-decay').classList.add('active');
+  document.getElementById('z-mode-stars').classList.remove('active');
+  document.getElementById('btn-z-action').textContent = '☢️ Trigger Decay';
+  document.getElementById('z-hint').textContent = 'Tap Trigger Decay • Toggle COM Drift to see V_cm = const!';
+  document.getElementById('z-callout').innerHTML = '<strong>Application of Eq. (6.11): radioactive decay:</strong> A Radium nucleus decays into a heavy Radon nucleus and a light α-particle. With F_ext = 0, the lighter α-particle recoils faster (<strong>m₁v₁ = m₂v₂</strong>), while the COM keeps moving at constant V_cm!';
+  resetZero();
+};
+document.getElementById('z-mode-stars').onclick = () => {
+  zMode = 'stars';
+  document.getElementById('z-mode-stars').classList.add('active');
+  document.getElementById('z-mode-decay').classList.remove('active');
+  document.getElementById('btn-z-action').textContent = '🔄 Reset Orbits';
+  document.getElementById('z-hint').textContent = 'Mutual gravity is internal — COM moves in a straight line!';
+  document.getElementById('z-callout').innerHTML = '<strong>Application of Eq. (6.11): binary stars:</strong> Two stars pull on each other by mutual gravity (an <strong>internal</strong> force). Turn on <em>COM Drift</em>: the stars trace wild looping paths, while their COM glides in a perfectly straight line!';
+  resetZero();
+};
+document.getElementById('btn-z-action').onclick = () => {
+  if (zMode === 'decay') {
+    if (zState.decayed) resetZero();
+    else { zState.decayed = true; zState.t = 0; zState.tr1 = []; zState.tr2 = []; }
+  } else {
+    resetZero();
+  }
+};
+document.getElementById('btn-z-drift').onclick = e => {
+  zDrift = !zDrift;
+  e.target.textContent = zDrift ? 'COM Drift: ON (V = 65 units/s)' : 'COM Drift: OFF (V = 0)';
+  e.target.classList.toggle('active-toggle', zDrift);
+  document.getElementById('ro-z-vcm').textContent = zDrift ? '65 units/s (const)' : '0 units/s';
+  resetZero();
+};
+document.getElementById('sl-z-m').oninput = e => {
+  zRatio = parseFloat(e.target.value);
+  document.getElementById('val-z-m').textContent = `${zRatio.toFixed(1)} : 1`;
+  document.getElementById('ro-z-vr').textContent = `${zRatio.toFixed(1)}×`;
+  resetZero();
+};
+
+function stepZero(dt) {
+  const W = cvZ.width, H = cvZ.height;
+  ctxZ.clearRect(0, 0, W, H);
+  ctxZ.fillStyle = '#080e1c';
+  ctxZ.fillRect(0, 0, W, H);
+
+  const vDrift = zDrift ? 65 : 0;
+  const m1 = zRatio, m2 = 1.0, M = m1 + m2;
+
+  if (zMode === 'decay') {
+    if (zDrift) {
+      zState.comX += vDrift * dt;
+      if (zState.comX > W - 60) resetZero();
+    }
+    if (!zState.decayed) {
+      // Parent nucleus
+      ctxZ.fillStyle = '#a78bfa'; ctxZ.strokeStyle = '#fff'; ctxZ.lineWidth = 3;
+      ctxZ.beginPath(); ctxZ.arc(zState.comX, zState.comY, 26, 0, Math.PI * 2); ctxZ.fill(); ctxZ.stroke();
+      ctxZ.fillStyle = '#08101f'; ctxZ.font = 'bold 15px sans-serif'; ctxZ.textAlign = 'center';
+      ctxZ.fillText('Radium', zState.comX, zState.comY + 5);
+      ctxZ.textAlign = 'left';
+      drawCOMCross(ctxZ, zState.comX, zState.comY, '');
+    } else {
+      zState.t += dt;
+      // Recoil along angle (horizontal if drift=0, tilted 55 deg if drift>0 so trails look awesome)
+      const ang = zDrift ? 0.95 : 0;
+      const pRel = 140 * zState.t; // momentum impulse * t
+      const d1 = pRel / m1, d2 = pRel / m2;
+      const x1 = zState.comX - Math.cos(ang) * d1, y1 = zState.comY - Math.sin(ang) * d1;
+      const x2 = zState.comX + Math.cos(ang) * d2, y2 = zState.comY + Math.sin(ang) * d2;
+
+      zState.tr1.push({ x: x1, y: y1 });
+      zState.tr2.push({ x: x2, y: y2 });
+      zState.trCom.push({ x: zState.comX, y: zState.comY });
+      if (zState.t > 3.2) resetZero();
+
+      // Trails
+      const drawT = (arr, col, dash = false) => {
+        if (arr.length < 2) return;
+        ctxZ.strokeStyle = col; ctxZ.lineWidth = 2.5;
+        if (dash) ctxZ.setLineDash([6, 5]);
+        ctxZ.beginPath();
+        arr.forEach((p, i) => i === 0 ? ctxZ.moveTo(p.x, p.y) : ctxZ.lineTo(p.x, p.y));
+        ctxZ.stroke();
+        ctxZ.setLineDash([]);
+      };
+      drawT(zState.trCom, 'rgba(251,191,36,0.75)', true);
+      drawT(zState.tr1, '#38bdf8');
+      drawT(zState.tr2, '#fb7185');
+
+      // Connecting line
+      ctxZ.strokeStyle = 'rgba(255,255,255,0.2)'; ctxZ.setLineDash([4, 4]);
+      ctxZ.beginPath(); ctxZ.moveTo(x1, y1); ctxZ.lineTo(x2, y2); ctxZ.stroke();
+      ctxZ.setLineDash([]);
+
+      // Heavy Radon
+      ctxZ.fillStyle = '#38bdf8'; ctxZ.strokeStyle = '#fff'; ctxZ.lineWidth = 2.5;
+      ctxZ.beginPath(); ctxZ.arc(x1, y1, 22, 0, Math.PI * 2); ctxZ.fill(); ctxZ.stroke();
+      ctxZ.fillStyle = '#08101f'; ctxZ.font = 'bold 13px sans-serif'; ctxZ.textAlign = 'center';
+      ctxZ.fillText('Radon', x1, y1 + 4);
+
+      // Light Alpha
+      ctxZ.fillStyle = '#fb7185'; ctxZ.strokeStyle = '#fff'; ctxZ.lineWidth = 2;
+      ctxZ.beginPath(); ctxZ.arc(x2, y2, 12, 0, Math.PI * 2); ctxZ.fill(); ctxZ.stroke();
+      ctxZ.fillStyle = '#fff'; ctxZ.fillText('α', x2, y2 + 4);
+      ctxZ.textAlign = 'left';
+
+      drawCOMCross(ctxZ, zState.comX, zState.comY, 'COM');
+    }
+  } else {
+    // Binary stars
+    zState.orbitAng += dt * 2.4;
+    if (zDrift) {
+      zState.comX += vDrift * dt;
+      if (zState.comX > W - 80) resetZero();
+    }
+    const sep = 155;
+    const r1 = sep * (m2 / M);
+    const r2 = sep * (m1 / M);
+    const x1 = zState.comX - r1 * Math.cos(zState.orbitAng);
+    const y1 = zState.comY - r1 * Math.sin(zState.orbitAng);
+    const x2 = zState.comX + r2 * Math.cos(zState.orbitAng);
+    const y2 = zState.comY + r2 * Math.sin(zState.orbitAng);
+
+    zState.tr1.push({ x: x1, y: y1 });
+    zState.tr2.push({ x: x2, y: y2 });
+    zState.trCom.push({ x: zState.comX, y: zState.comY });
+    if (zState.tr1.length > 260) { zState.tr1.shift(); zState.tr2.shift(); zState.trCom.shift(); }
+
+    // Trails
+    const drawT = (arr, col, dash = false) => {
+      if (arr.length < 2) return;
+      ctxZ.strokeStyle = col; ctxZ.lineWidth = 2.5;
+      if (dash) ctxZ.setLineDash([7, 5]);
+      ctxZ.beginPath();
+      arr.forEach((p, i) => i === 0 ? ctxZ.moveTo(p.x, p.y) : ctxZ.lineTo(p.x, p.y));
+      ctxZ.stroke();
+      ctxZ.setLineDash([]);
+    };
+    drawT(zState.trCom, 'rgba(251,191,36,0.85)', true);
+    drawT(zState.tr1, 'rgba(56,189,248,0.65)');
+    drawT(zState.tr2, 'rgba(251,113,133,0.65)');
+
+    // Line joining stars
+    ctxZ.strokeStyle = 'rgba(255,255,255,0.22)'; ctxZ.setLineDash([4, 4]);
+    ctxZ.beginPath(); ctxZ.moveTo(x1, y1); ctxZ.lineTo(x2, y2); ctxZ.stroke();
+    ctxZ.setLineDash([]);
+
+    // Star 1 (heavier)
+    ctxZ.fillStyle = '#38bdf8'; ctxZ.strokeStyle = '#fff'; ctxZ.lineWidth = 2.5;
+    ctxZ.beginPath(); ctxZ.arc(x1, y1, 14 + Math.min(12, m1 * 1.6), 0, Math.PI * 2); ctxZ.fill(); ctxZ.stroke();
+    // Star 2 (lighter)
+    ctxZ.fillStyle = '#fb7185'; ctxZ.strokeStyle = '#fff'; ctxZ.lineWidth = 2;
+    ctxZ.beginPath(); ctxZ.arc(x2, y2, 11, 0, Math.PI * 2); ctxZ.fill(); ctxZ.stroke();
+
+    drawCOMCross(ctxZ, zState.comX, zState.comY, 'COM');
+  }
+}
+
+// ================= 4. TOSSED BATON =================
+const cvB = document.getElementById('cv-baton');
+const ctxB = cvB.getContext('2d');
+let baton = {
+  t: 0, w: 5.5, mHeavy: 4.0, showEnds: true,
+  trCom: [], trA: [], trB: []
+};
+function resetBaton() {
+  baton.t = 0; baton.trCom = []; baton.trA = []; baton.trB = [];
+}
+document.getElementById('btn-b-toss').onclick = resetBaton;
+document.getElementById('btn-b-trails').onclick = e => {
+  baton.showEnds = !baton.showEnds;
+  e.target.textContent = baton.showEnds ? 'End Trails: ON' : 'End Trails: OFF';
+  e.target.classList.toggle('active-toggle', baton.showEnds);
+};
+document.getElementById('sl-b-w').oninput = e => {
+  baton.w = parseFloat(e.target.value);
+  document.getElementById('val-b-w').textContent = baton.w.toFixed(1) + ' rad/s';
+};
+document.getElementById('sl-b-m').oninput = e => {
+  baton.mHeavy = parseFloat(e.target.value);
+  document.getElementById('val-b-m').textContent = `${baton.mHeavy.toFixed(1)} kg (vs 1 kg)`;
+  resetBaton();
+};
+
+function stepBaton(dt) {
+  const W = cvB.width, H = cvB.height;
+  baton.t += dt;
+  const x0 = 80, y0 = 360, vx = 180, vy = -255, g = 175;
+  const cx = x0 + vx * baton.t;
+  const cy = y0 + vy * baton.t + 0.5 * g * baton.t * baton.t;
+  if (cy > 380 && baton.t > 0.3) { resetBaton(); return; }
+
+  const L = 115;
+  const mA = 1.0, mB = baton.mHeavy, M = mA + mB;
+  const dA = L * (mB / M); // light end further from COM
+  const dB = L * (mA / M); // heavy end closer to COM
+  const ang = baton.w * baton.t;
+
+  const ax = cx - dA * Math.cos(ang), ay = cy - dA * Math.sin(ang);
+  const bx = cx + dB * Math.cos(ang), by = cy + dB * Math.sin(ang);
+
+  baton.trCom.push({ x: cx, y: cy });
+  baton.trA.push({ x: ax, y: ay });
+  baton.trB.push({ x: bx, y: by });
+
+  ctxB.clearRect(0, 0, W, H);
+  ctxB.fillStyle = '#080e1c';
+  ctxB.fillRect(0, 0, W, H);
+
+  const drawT = (arr, col, lw = 2.5, dash = false) => {
+    if (arr.length < 2) return;
+    ctxB.strokeStyle = col; ctxB.lineWidth = lw;
+    if (dash) ctxB.setLineDash([7, 5]);
+    ctxB.beginPath();
+    arr.forEach((p, i) => i === 0 ? ctxB.moveTo(p.x, p.y) : ctxB.lineTo(p.x, p.y));
+    ctxB.stroke();
+    ctxB.setLineDash([]);
+  };
+
+  if (baton.showEnds) {
+    drawT(baton.trA, 'rgba(56, 189, 248, 0.45)', 2);
+    drawT(baton.trB, 'rgba(251, 113, 133, 0.45)', 2);
+  }
+  drawT(baton.trCom, '#fbbf24', 3.5, true);
+
+  // Rod
+  ctxB.strokeStyle = '#cbd5e1'; ctxB.lineWidth = 7; ctxB.lineCap = 'round';
+  ctxB.beginPath(); ctxB.moveTo(ax, ay); ctxB.lineTo(bx, by); ctxB.stroke();
+
+  // Light end A (cyan)
+  ctxB.fillStyle = '#38bdf8'; ctxB.strokeStyle = '#fff'; ctxB.lineWidth = 2;
+  ctxB.beginPath(); ctxB.arc(ax, ay, 11, 0, Math.PI * 2); ctxB.fill(); ctxB.stroke();
+  // Heavy end B (rose)
+  ctxB.fillStyle = '#fb7185'; ctxB.strokeStyle = '#fff'; ctxB.lineWidth = 2;
+  ctxB.beginPath(); ctxB.arc(bx, by, 13 + baton.mHeavy * 2.2, 0, Math.PI * 2); ctxB.fill(); ctxB.stroke();
+
+  // Gold COM dot
+  ctxB.fillStyle = '#fbbf24'; ctxB.strokeStyle = '#080e1c'; ctxB.lineWidth = 2.5;
+  ctxB.beginPath(); ctxB.arc(cx, cy, 8, 0, Math.PI * 2); ctxB.fill(); ctxB.stroke();
+
+  ctxB.fillStyle = '#fbbf24'; ctxB.font = 'bold 16px sans-serif';
+  ctxB.fillText('Gold dashed curve = Smooth COM Parabola', 24, 34);
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz63 = [
+  {
+    emoji: '🚀',
+    title: 'In the equation M·A = F_ext, why do internal forces disappear?',
+    desc: 'Consider all pairs of particles inside a system.',
+    opts: [
+      'Internal forces are always zero',
+      'Internal forces occur in equal and opposite pairs (Newton’s 3rd Law) and sum to zero',
+      'Internal forces only act on the Centre of Mass',
+      'Internal forces are always smaller than gravity'
+    ],
+    ans: 1,
+    exp: 'Correct! By Newton’s 3rd Law, F_ij + F_ji = 0 for every pair, so Σ F_int = 0.'
+  },
+  {
+    emoji: '💥',
+    title: 'A firework shell explodes mid-air into 3 unequal fragments.',
+    desc: 'Ignoring air resistance, how does the COM of the 3 fragments move right after the blast?',
+    opts: [
+      'It stops momentarily at the explosion point',
+      'It curves sharply toward the heaviest fragment',
+      'It continues along the exact same parabolic path as before',
+      'It falls straight down vertically'
+    ],
+    ans: 2,
+    exp: 'Correct! The explosion is an internal force; gravity (F_ext = Mg) is unchanged, so the COM stays on the original parabola (NCERT Fig. 6.12).'
+  },
+  {
+    emoji: '☢️',
+    title: 'A stationary Radium nucleus decays into a heavy Radon nucleus and a light α-particle.',
+    desc: 'No external forces act. Which statement is true?',
+    opts: [
+      'Both move in the same direction',
+      'They move in opposite directions, and the lighter α-particle moves much faster',
+      'The heavier Radon nucleus moves faster',
+      'The COM shifts toward the α-particle'
+    ],
+    ans: 1,
+    exp: 'Correct! V_cm remains 0, so m₁v₁ = m₂v₂ in opposite directions — the lighter α-particle shoots out with higher speed.'
+  },
+  {
+    emoji: '🌌',
+    title: 'Two isolated stars orbit each other under mutual gravitational attraction.',
+    desc: 'What path does their Centre of Mass follow?',
+    opts: [
+      'A circle around the heavier star',
+      'An ellipse',
+      'A straight line at constant velocity (or stays at rest)',
+      'A spiral outward'
+    ],
+    ans: 2,
+    exp: 'Correct! Mutual gravity is an internal force; with F_ext = 0, A_cm = 0 so the COM stays at rest or moves in a straight line at constant velocity.'
+  },
+  {
+    emoji: '🚣',
+    title: 'A person stands on a frictionless stationary boat on still water and walks from one end to the other.',
+    desc: 'There is no horizontal external force on the (person + boat) system. What happens to the COM of the system?',
+    opts: [
+      'The COM moves forward with the person',
+      'The COM moves backward with the boat',
+      'The COM remains at the exact same horizontal position',
+      'The COM oscillates back and forth'
+    ],
+    ans: 2,
+    exp: 'Correct! Walking pushes the boat backward via an internal friction pair. With F_ext,x = 0 and V_cm,0 = 0, the system’s COM stays fixed!'
+  },
+  {
+    emoji: '🔨',
+    title: 'When a spinning hammer is tossed across a room, which single point traces a clean parabola?',
+    desc: 'Think about how translation and rotation separate.',
+    opts: [
+      'The midpoint of the handle',
+      'The heavy metal head',
+      'The Centre of Mass of the hammer',
+      'Every point on the hammer'
+    ],
+    ans: 2,
+    exp: 'Correct! Only the Centre of Mass obeys M·A = M·g directly, tracing a clean parabola while the rest of the hammer rotates around it.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz63[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz63.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz63.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz63.length}`;
+      if (qIdx < quiz63.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+
+// Visible-section scheduler. No external libraries, images, fonts or network are required.
+const labVisible = {'sec-forces':true,'sec-shell':false,'sec-zero':false,'sec-baton':false};
+if ('IntersectionObserver' in window) {
+  const watch = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.target.id in labVisible) labVisible[e.target.id] = e.isIntersecting;
+  }), {rootMargin:'100px 0px 100px 0px',threshold:0});
+  for (const id of Object.keys(labVisible)) watch.observe(document.getElementById(id));
+} else {Object.keys(labVisible).forEach(id=>labVisible[id]=true);}
+let lastTs=performance.now();
+function loop603(now) {
+  const dt=Math.min(0.04,Math.max(0,(now-lastTs)/1000)); lastTs=now;
+  if(!document.hidden) {
+    if(labVisible['sec-forces']) stepForces(dt);
+    if(labVisible['sec-shell']) stepShell(dt);
+    if(labVisible['sec-zero']) stepZero(dt);
+    if(labVisible['sec-baton']) stepBaton(dt);
+  }
+  requestAnimationFrame(loop603);
+}
+requestAnimationFrame(loop603);
+</script></body></html>
