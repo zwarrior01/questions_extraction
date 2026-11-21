@@ -17,4 +17,4 @@
 7. [owner] Solve the NCERT Exemplar problems assigned to the section under that section, with their real numbers (7.N) from the Exemplar book. Ask ChatGPT to open the Exemplar PDF to see each figure, then redraw it as an SVG.
 8. The final prompt asks for ONE self-contained HTML file at the exact path, with all labs kept working, KaTeX for maths, readable at 390 px. It then updates the queue row and commits to branch chatgpt/explain-notes only.
 9. Vectors: write them as bold letters or with an arrow drawn over the letter in KaTeX (\vec{r}). Never use the Unicode combining arrow (U+20D7): it shows as a box on phones.
-10. One ChatGPT chat is shared by all sections in turn. Prompt 1 starts with "[Section 6.N …]". The save prompt must limit itself to what was taught from that message onward, so earlier sections don't leak into the page.
+10. Each section starts in a fresh ChatGPT chat (improvement rounds stay in it). Prompt 1 starts with "[Section 6.N …]". The save prompt must limit itself to what was taught from that message onward, so earlier sections don't leak into the page.
