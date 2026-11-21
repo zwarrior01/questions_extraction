@@ -1,54 +1,72 @@
-# Lead plan — Section 6.03: Motion of centre of mass
+# Section 6.3 plan — Motion of centre of mass
 
-## Decision and rationale
+## Teaching route
 
-Merge A's narrated burst → weighted motion → particle forces → system law story with B's boundary-first problem-solving method. Use eight prompts including the save turn. Keep both differentiations core and unhurried; label impulse-based transfer as extra JEE depth.
+Use eight turns. The central question is how a collection whose particles move differently can still have a simple, predictable translational motion. Start with the surprising exploding-projectile picture, derive the weighted velocity and acceleration in separate turns, then account for particle forces and the whole-system boundary. Use the first live simulation to reveal the internal-force cancellation and the second to test Fig. 6.12 numerically. Finish with original, clearly labelled practice and retrieval before saving.
 
-From A retain the unequal-mass internal-force example, separate first and second differentiations, the effective-particle comparison and the explicit justification of earlier chapters' particle treatment. From B take the boundary-first decision flowchart, live force ledger and concrete signed-velocity burst problem. Use the Creative's linked force-balance lab as the main experiment and its projectile scene as the source application.
+There are no NCERT worked numerical examples and no Exemplar problems assigned to section 6.3. Do not borrow another section's assignments. The opening prompt still names the Exemplar PDF for figure inspection if a problem is assigned or otherwise included; here none is included. Do not invent a connection between the source figure and an Exemplar figure.
 
-Resolve the critiques' opening disagreement by asking for a prediction, then stating the provisional gravity-only result without its full explanation. Return after the force derivation with an experiment and fresh retrieval rather than another reveal. Retain Eq. 6.8 explicitly, not just a jump from position to acceleration. Adopt A's critique of B's impulse wording: gravity supplies external impulse during a finite burst; unchanged CM velocity across the explosion requires an ideal instantaneous burst or negligible external impulse approximation.
+## Complete source coverage
 
-## Teaching route and complete source coverage
+| Source idea, equation, example or figure | Prompt(s) | Teaching requirement |
+|---|---:|---|
+| Eq. 6.7: \(M\mathbf R=\sum_i m_i\mathbf r_i=m_1\mathbf r_1+\cdots+m_n\mathbf r_n\) | 1, 3 | Re-establish the mass-weighted position relation as the starting point for motion; define total mass and position vectors. |
+| First differentiation; constant particle masses | 2, 3 | Show the full derivative line term by term and explain that fixed masses are constants in time differentiation. State fixed system membership. |
+| Eq. 6.8: \(M\mathbf V=\sum_i m_i\mathbf v_i\) | 2, 3, 7 | Define \(\mathbf v_i=d\mathbf r_i/dt\), \(\mathbf V=d\mathbf R/dt\); interpret as total momentum and mass-weighted velocity, not an unweighted mean of speeds. |
+| Second differentiation; constant particle masses | 3, 7 | Show the full derivative line and define each acceleration. |
+| Eq. 6.9: \(M\mathbf A=\sum_i m_i\mathbf a_i\) | 3, 4, 7 | Define \(\mathbf a_i=d\mathbf v_i/dt\), \(\mathbf A=d\mathbf V/dt\); distinguish zero CM acceleration from zero CM velocity. |
+| Newton's second law for each particle, \(\mathbf F_i=m_i\mathbf a_i\) | 4, 5 | Explain \(\mathbf F_i\) as the vector sum (net force) on particle \(i\), not one selected force. |
+| Eq. 6.10: \(M\mathbf A=\mathbf F_1+\cdots+\mathbf F_n\) | 4, 7 | Sum each particle's net force; vectors and system boundary explicit. |
+| Internal/external forces and Newton's third law | 4, 5 | Internal forces are between members of the chosen system and cancel pairwise in the complete force sum as equal/opposite pairs; only external forces remain. Do not claim they cannot affect individual motion. |
+| Eq. 6.11: \(M\mathbf A=\mathbf F_{ext}\) | 4, 5, 6, 7 | Define \(\mathbf F_{ext}\) as the vector sum of all external forces on all system particles. The system's CM acceleration needs no internal-force details. |
+| Effective-particle interpretation and its limits | 5, 7 | For translation, model total mass at the CM with all external resultant force there. This predicts CM translation only; it does not predict orientation, shape, or individual paths. |
+| Rigid-body and many-particle applicability; earlier particle treatment | 5 | Cover arbitrary internal motion, rigid pure translation, and rigid translation plus rotation. Explain that earlier single-particle treatment assumed rotation/internal motion absent or negligible; the CM law justifies translational force analysis without that restriction. |
+| Fig. 6.12 and exploding projectile | 1, 6, 7 | Draw a real SVG; compare intact and fragment paths. Explain internal burst forces do not change CM acceleration; with gravity as the unchanged external force and the same pre-burst CM state, CM follows the intact parabola. Fragment paths differ. State uniform gravity/no air resistance and finite-duration caveat if using an impulse. |
+| NCERT numerical examples / Exemplar assignments | — | None in this section. Mark all devised exercises as original; do not present them as NCERT or Exemplar problems. |
 
-| Prompt | Teaching move | Source coverage |
-|---|---|---|
-| 1 | Source reading; burst prediction; weighted position | Fig. 6.12 preview; expanded and summed Eq. 6.7; M=sum m_i; position vectors; constant particle masses |
-| 2 | First derivative only, term by term | Complete differentiated line; Eq. 6.8; v_i=dr_i/dt, V=dR/dt; mass-weighted vector velocity |
-| 3 | Second derivative only, term by term | Complete differentiated line; Eq. 6.9; a_i=dv_i/dt, A=dV/dt; repeat constant-mass assumption |
-| 4 | Animated particle/system force-accounting lab | Particle Newton laws; F_i is net force; Eq. 6.10; external/internal split; third-law cancellation across different particles; Eq. 6.11; no internal-force details needed for CM acceleration |
-| 5 | Effective-particle model and boundary-first method | All-mass/all-external-forces-at-CM interpretation for translation; arbitrary internal motions; rigid pure translation or translation plus rotation; earlier particle-model justification; predictive limits; tables, flowchart and core practice |
-| 6 | Quantitative projectile lab | Fig. 6.12; internal explosion forces; unchanged total gravity Mg; unchanged CM parabola, differing fragment paths; gravity-only/no-air assumptions |
-| 7 | Numerical extension and retrieval | Weighted-velocity check; short-burst qualification; source recap; bridge to 6.4 without its full conservation lesson |
-| 8 | Assemble, verify and save | Section-only scope, exact HTML and queue paths, designated branch |
+## Live simulation specifications
 
-The source contains no worked numerical examples, and exemplar/map.md assigns no Exemplar problems to 6.03. Do not borrow another section's assignments or label original practice as NCERT/Exemplar. Prompt 1 nevertheless includes the owner's required Exemplar PDF instruction for figure inspection if Exemplar material is used. Source-routing, assignment and queue instructions remain outside student prose.
+All sims must be delivered as actual working **LIVE INTERACTIVE SIMULATIONS rendered directly inside the chat**, not code blocks, ASCII or static images. Each has stepped tabs, a live numerical readout panel, 1–2 meaningful sliders, Play/Pause/Reset, a prediction before play, and “Step N” narration tied to the active tab. The rendered geometry, values and narration must derive from one physical state. Labels must remain legible and non-overlapping at 390 px; keep labels at least 12 px and touch targets large. Maintain a continuous animation clock separately from stepped controls.
 
-## Main lab: particle forces versus whole system
+### Lab A — Particles / whole system force ledger (prompt 4)
 
-Use Two particles/System tabs sharing one physical state and a visible boundary around both particles. In an inertial ground frame, +x points right. Mass sliders m1,m2: 1–5 kg, step 1; internal magnitude f: 0–10 N, step 1; signed external force E: −10 to +10 N, step 1. Apply E to particle 1 only; internal forces are −f on 1 and +f on 2. This resolves the proposals' ambiguous external-force allocation. Show F1=E−f, F2=f, a1=(E−f)/m1, a2=f/m2, M=m1+m2, A=E/M, with units and arrow directions. Internal forces change particle accelerations but cancel only in the complete system sum.
+- **Purpose:** reveal that internal forces can alter individual accelerations while cancelling in the system force sum and leaving CM acceleration unchanged.
+- **Stepped tabs:** `Predict` → `Particles` → `Whole system` → `Compare`. One shared system state drives all tabs.
+- **Physical setup:** inertial ground frame; +x right. Two particles in a visible system boundary. Apply signed external force \(E\) to particle 1 only; internal pair is \(-f\) on particle 1 and \(+f\) on particle 2. Gravity and normal may be shown as a balanced vertical pair or omitted with horizontal-only scope stated.
+- **Controls:** \(m_1,m_2\in[1,5]\,\mathrm{kg}\) (integer steps), \(f\in[0,10]\,\mathrm N\), signed \(E\in[-10,10]\,\mathrm N\). Play/Pause/Reset. Reset: \(m_1=m_2=2\,\mathrm{kg},f=4\,\mathrm N,E=0\); both initially at rest. Restart after parameter changes or freeze controls during playback.
+- **Readouts:** \(F_1=E-f\), \(F_2=f\), \(a_1=(E-f)/m_1\), \(a_2=f/m_2\), \(M=m_1+m_2\), \(\sum_iF_i=E\), \(A=E/M\), all with units and sign/direction. Display particle force arrows distinctly from acceleration arrows. Signed ledger is computed from these same inputs and state.
+- **Motion:** exact constant-acceleration particle positions from stated initial conditions over a finite viewing interval. Compute \(R_{CM}\) from the weighted particle positions and compare to the integrated system result; do not animate the CM independently, clamp coordinates, or add unmodelled collisions. Use viewport fitting/panning.
+- **Expected behavior:** at fixed \(E\), changing \(f\) changes individual accelerations but not \(A\); at \(E=0\), \(A=0\) while particles may accelerate in opposite directions; changing E's sign reverses CM acceleration. \(A=0\) does not imply CM is at rest.
+- **Step narration:** `Particles` derives each net force and acceleration; `Whole system` sums forces and cancels the internal pair; `Compare` checks the weighted CM motion against \(A=E/M\).
 
-Animate exact constant-acceleration motion from stated initial conditions for a finite viewing interval. Compute CM from weighted particle positions and compare with the analytic system result; never move CM independently or clamp coordinates to the screen. Restart when physical parameters change, or freeze controls during a run. Fit/pan the viewport and avoid unmodelled collisions/contact. Reset to m1=m2=2 kg, E=0, f=4 N, both initially at rest. Include play/pause/reset, vector ledger and Previous/Next derivation steps from 6.7 to 6.11 with step count. Distinguish zero CM acceleration from zero CM velocity.
+### Lab B — Burst / intact projectile (prompt 6)
 
-## Fig. 6.12 lab: fragments scatter, CM stays on track
+- **Purpose:** reproduce Fig. 6.12 and verify, rather than impose, the claim that the fragments' weighted CM follows the intact projectile trajectory.
+- **Stepped tabs:** `Predict` → `Intact` → `Burst` → `Compare CM`. One state drives both trajectories, fragment markers, computed CM and readouts.
+- **Setup:** ground frame, +x right, +y up; launch at \((0,0)\) with \((12,16)\,\mathrm{m/s}\); uniform \(g=9.8\,\mathrm{m/s^2}\) downward, no air resistance. Fragments \(m_1=1\,\mathrm{kg},m_2=3\,\mathrm{kg}\). Intact flight time \(T=32/9.8\,\mathrm s\).
+- **Controls:** burst time 20–80% of T in 5% steps; paired horizontal internal impulse magnitude \(J=0\)–12 N s in 1 N s steps. Explain impulse only as force integrated over the brief burst; if comparing velocity immediately across a finite interval, state the approximation that gravity's impulse during that interval is negligible. Play/Pause/Reset and 0–100% flight scrubber; continuous clock separate from slider. Reset to 50% and zero impulse.
+- **Physics:** at burst apply \(+J/m_1\) to fragment 1 and \(-J/m_2\) to fragment 2 horizontally. Their vertical velocities remain shared. Both then accelerate under gravity. Compute fragment trajectories and weighted CM from the fragments, and independently compute the intact parabola. Show numerical CM-reference displacement, not a CM marker pinned to the intact curve. Stop at landing before ground contact.
+- **Readouts / visuals:** labelled fragment positions and velocities, computed \(\mathbf R_{CM}\), intact reference position, CM-reference difference, external gravity force/resultant and transient equal/opposite internal impulse arrows; distinguish force and impulse. Dashed intact path, separate fragment trails, computed CM trace and clear system boundary. Use a single uniform physical-to-SVG scale and derive all plotted coordinates from it.
+- **Expected behavior:** changing burst time or J changes individual fragment paths; computed CM remains on the intact parabola within numeric precision for every scrub/play state. At J=0, the split paths coincide with the intact trajectory. Both fragments land at the intact flight time under this horizontal-impulse setup. Stop before adding contact forces.
+- **Step narration:** `Intact` establishes the reference; `Burst` shows internal impulses and separate paths; `Compare CM` tests weighted positions against the independently calculated reference.
 
-Use two unequal fragments m1=1 kg, m2=3 kg. Ground-frame launch position (0,0), velocity (12,16) m/s; g=9.8 m/s² downward; no air resistance. Reference flight time T=32/9.8 s. Explosion time: 20–80% of T, step 5%; horizontal paired internal impulse magnitude J: 0–12 N s, step 1. At burst add +J/m1 and −J/m2 to horizontal velocities. Both fragments retain the same vertical velocity and subsequently accelerate under the same g.
+## Prompt sequence and handoff
 
-Compute fragment trajectories, compute their weighted CM, and independently compute the intact reference trajectory; show the numerical CM-reference difference. Never simply attach a CM marker to the reference curve. Provide labelled fragment trails, dashed intact path, separate CM trace, an all-fragment boundary, gravity arrows and brief opposite internal impulse arrows. Include play/pause/reset and a 0–100% launch-to-landing scrubber. Use a continuous clock separate from the stepped slider, restart after parameter changes, and fit all fragment/label positions with a uniform coordinate scale. Because impulses are horizontal, both landing times equal the intact flight time. Stop at landing before introducing ground-contact forces and explain that scope. Omit the Creative's optional gravity toggle to keep the lab focused on the source. Define impulse only as needed for the construction; formal conservation belongs to 6.4.
+1. **Hook and Eq. 6.7:** required source route, Fig. 6.12 prediction and provisional gravity-only answer; real SVG; define system and masses.
+2. **First derivative:** derive Eq. 6.8 one line at a time, signed opposing velocities and heavier-particle weighting.
+3. **Second derivative:** derive Eq. 6.9 with complete intermediate line and assumptions; ask what force determines \(\mathbf A\).
+4. **Force ledger lab:** Newton's second law, Eq. 6.10, internal/external distinction, third-law cancellation, Eq. 6.11. Include narrow-phone ledger cards with visible totals.
+5. **Meaning and method:** CM-as-effective-particle scope/limits, rigid and internal motion, earlier particle methods; comparison tables, a decision flowchart with distinct outcomes and clear branch corridors; one easy fully worked original example.
+6. **Projectile lab and Fig. 6.12:** build the computed-CM comparison; explain unchanged external gravity and same CM initial conditions; one prediction and control exploration.
+7. **Apply and retrieve:** one partly guided original external-force problem plus one student-tries-then-reveal original velocity-weighting problem; correct misconceptions, recap Eqs. 6.7–6.11 and bridge to total momentum in 6.4 without teaching its full conservation results.
+8. **Save:** exact page path, section-only scope, all taught materials/labs retained; KaTeX and phone/vector layout constraints; only row T03 marked done; branch instruction.
 
-## Practice and teaching tools
+Every worked problem uses Given (quantities, symbols, units and implied conditions), To find, a real SVG picture where helpful, Idea and why, numbered single-move steps (equation → substitution with units → simplification), boxed answer with direction/unit, an independent Check, and Common mistake. Distinguish numerical values from physical quantities; do not append redundant units to symbolic sums. Include no fabricated worked-example numbers or unassigned Exemplar problems.
 
-Every worked solution: Given (symbols, units, implications), To find, real SVG Picture, Idea (why this law and why the tempting alternative fails), numbered Steps (equation → substitution with units → simplification), boxed Answer with units/direction, Check, Common mistake. No ASCII/text-art diagrams.
+## Mobile and implementation constraints to repeat in prompts
 
-1. **Easy, original:** masses 1 kg and 3 kg on a frictionless horizontal surface push apart through a massless internal mechanism; internal forces −4 N and +4 N, no external horizontal resultant. Find a1=−4 m/s², a2=4/3 m/s², Ax=0. Gravity and normal cancel vertically; do not silently add a massive cart to the system.
-2. **NEET-style, original:** total mass 2 kg, external resultant 6 N right, internal pair magnitude 10 N. Find A=3 m/s² right and sum m_i a_i=6 N right. Individual accelerations require particle masses and force allocation; do not add 10 N to the resultant.
-3. **Extra JEE, original:** 2 kg projectile at apex moving 10 m/s east bursts into two 1 kg fragments moving 30 m/s east and 10 m/s west immediately afterwards. Ground frame and negligible external impulse over the ideal burst. Weighted V_CM=10 m/s east; thereafter A=g down. Explain why apex acceleration is not zero and why the CM law alone does not determine individual fragment velocities.
-
-Tables compare particle/system equations, included forces and predictions, and internal/external forces relative to the chosen boundary. The real SVG flowchart defines the system first, distinguishes CM and individual-particle targets, then routes to the appropriate force selection and equation through separate connector corridors. Retrieval includes doubled internal force at fixed external resultant, nonzero CM velocity when A=0, changed boundaries and unknown orientation/internal paths. Retain Eq. 6.8 in the compact core recap.
-
-## Quality and handoff
-
-Teaching turns provide runnable HTML/SVG lab code blocks for Preview and real SVG for every picture. Final HTML retains all teaching and both working labs. KaTeX renders every formula; vectors use bold letters or KaTeX arrows, never U+20D7. Define quantities and units before substitution; do not multiply symbolic quantity sums by a redundant unit.
-
-At 390 px use labels at least 12 rendered pixels, controls at least 44 px, stacked sliders and scrolling table wrappers where needed. Reserve text bands outside complete moving envelopes and check text against its own panels as well as the viewBox. Trace every flowchart branch. Keep floating-point animation time outside stepped inputs; check actual visible progress at 60/120 Hz, pause/resume/scrub/reset, unequal masses, zero/max controls and reversed E. Verify force ledgers, weighted-CM identities and impulse cancellation. Report verification limits honestly.
-
-Save only this section's teaching from its opening marker onward to explain_notes/chapter_notes_v3/phy11-rotation/6.03-motion-of-centre-of-mass.html. Mark only row id T03 done in explain_notes/chapter_notes_v3/queue.csv after completion. Commit page and queue to chatgpt/explain-notes only; never main or a PR. This planning task changes only sections/6.03/04_plan.md and sections/6.03/prompts.json.
+- No ASCII/text-art diagrams. Use actual SVG for pictures, diagrams and any flowchart.
+- Keep equations legible at 360 and 390 px: stack long component/derivative lines, split equality chains and reserve equation-tag room; never shrink formulas to force a fit.
+- For the signed force ledger, use labelled particle cards or a persistent swipe cue naming hidden columns; keep totals and result visible. Check both simulation tabs and negative external force, unequal masses, and zero/max controls.
+- Before saving, check every SVG at 360 px for overlapping/clipped labels, including axis letters near captions. Keep all panel text inside bounds and outside moving geometry. Use KaTeX \(\vec{}\) or bold vectors, never Unicode combining-arrow accents.
+- Preserve working tabs, controls, readouts, step narration and prediction prompts in the HTML. Keep continuous animation state independent of range-control rounding; check playback, pause/resume, scrub and reset plus the force-ledger identities and computed projectile CM agreement. Do not claim an unperformed visual/runtime check.

@@ -11,6 +11,15 @@ Every section page must be good enough that a student of any level never has to 
 - Everything is grounded in the NCERT text in `source/`: no idea in the source may be missing, and no wrong physics may be added.
 
 ## Who does what
+
+**Slim team, from 6.3 on (owner's decision, 2026-11-21).**
+- One **Planner** (Luna, `roles/planner.md`) replaces the Creative, both Designers and their critiques.
+- The Lead only judges.
+- At most 1 improvement round.
+- The standard is ChatGPT's in-chat LIVE INTERACTIVE SIMULATIONS (the owner's "Explore the wheel" screenshot), rebuilt faithfully in the HTML from a simulation spec.
+- `archive_full_team/` keeps the old 6.3 and 6.4 plans.
+
+The original roles, kept for reference:
 | Role | Model | Writes |
 |---|---|---|
 | Lead | Codex gpt-6.1-sol | `chapter_plan.md`; per section `04_plan.md` + `prompts.json` (from the proposals), `07_verdict.json` (from the review); keeps `playbooks/` and `toolkit.md` up to date |
