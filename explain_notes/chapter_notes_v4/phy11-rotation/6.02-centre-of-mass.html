@@ -360,6 +360,8 @@
 
 <style id="lesson-v4-styles">
 /* v4: authored teaching content, isolated from Gemini's original working labs */
+header{position:relative!important;top:auto!important}
+.nav-wrap{top:0!important}
 .lesson-hero{padding:17px 18px;border:1px solid #31507a;border-radius:16px;background:linear-gradient(125deg,#182e4e 0%,#121c32 72%);margin-bottom:16px}
 .lesson-hero h2{font-size:22px;line-height:1.18;color:#fff;letter-spacing:-.45px;margin:5px 0 8px}
 .lesson-hero p,.lesson-block p{font-size:14px;line-height:1.7;color:#d9e3f1;margin:7px 0 11px}
@@ -416,6 +418,9 @@
 .lesson-inline-frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
 .lesson-inline-frac>span:last-child{padding:2px 4px 0}
 @media(max-width:460px){
+ .lesson-table-scroll::before{content:"Swipe sideways to view every table column →";display:block;position:sticky;left:0;max-width:95vw;z-index:1;background:#172c42;border-bottom:1px solid #435e79;padding:7px 9px;margin-bottom:5px;color:#b2def5;font-size:11px;font-weight:700}
+ .lesson-table{min-width:450px}
+
  .lesson-hero{padding:15px}
  .lesson-block{padding:14px}
  .lesson-hero h2{font-size:20px}
@@ -464,29 +469,7 @@
  </div>
  <div class="lesson-rule"><strong>Definition:</strong> For positive point masses, the centre of mass is the weighted mean of their position vectors. It is a <em>position</em>, not a claim that there is material at that point. All coordinates are relative to one origin.</div>
 </div>
-<div class="lesson-block">
- <h2>01 · From two particles to a general formula</h2>
- <p>Take a horizontal x-axis. A 1 kg mass at <strong>x = 0 m</strong> and a 3 kg mass at <strong>x = 4 m</strong> have COM at <strong>x = 3 m</strong>, closer to the 3 kg mass. Their ordinary midpoint, 2 m, is not the COM.</p>
- <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.1) · two particles</span>
- <div class="eq-line"><i>X</i> = (m₁x₁ + m₂x₂) / (m₁ + m₂) <span class="tag">6.1</span></div>
- </div>
- <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.2) · n particles on a line</span>
- <div class="eq-line"><i>X</i> = Σ(mᵢxᵢ) / Σmᵢ = Σ(mᵢxᵢ) / M <span class="tag">6.2</span></div>
- </div>
- <div class="lesson-grid">
-  <div class="lesson-tile"><b>Equal masses?</b><span>X = (x₁ + x₂)/2: the midpoint. For 3 equal point masses, the average of the 3 coordinates.</span></div>
-  <div class="lesson-tile"><b>Unequal masses?</b><span>The heavier mass pulls the mean toward itself. If both are positive and lie at x₁ and x₂, COM lies between them.</span></div>
- </div>
- <h3>Why the distances obey m₁d₁ = m₂d₂</h3>
- <ol class="lesson-steps">
-  <li>Let the particles be at x₁ &lt; x₂ and let the COM be X.</li>
-  <li>Multiply the definition by M: (m₁ + m₂)X = m₁x₁ + m₂x₂.</li>
-  <li>Rearrange: m₁(X − x₁) = m₂(x₂ − X).</li>
-  <li>So <strong>m₁d₁ = m₂d₂</strong>; the heavier mass has the shorter COM distance. This is a useful <em>consequence</em> of the definition, not a replacement for signed-coordinate calculations.</li>
- </ol>
- <details class="lesson-answer"><summary>Predict first: double m₂ without moving either particle. What changes?</summary><div class="answer-body"><p>The COM moves <strong>towards particle 2</strong>. With x₁=0 m, x₂=4 m, m₁=1 kg, m₂=6 kg: X = 24/7 = <strong>3.429 m</strong>. The total mass increases, while the point stays between 0 and 4 m.</p></div></details>
-</div>
-    <div class="card">
+<div class="card">
       <div class="card-title">1. Two-Particle System (1D)</div>
       <div class="card-sub">Drag m₁ (cyan) or m₂ (rose) along the x-axis. Notice how the balance point (COM) always hugs the heavier mass!</div>
 
@@ -556,7 +539,30 @@
       </div>
     </div>
   
+
 <div class="lesson-block">
+ <h2>01 · From two particles to a general formula</h2>
+ <p>Take a horizontal x-axis. A 1 kg mass at <strong>x = 0 m</strong> and a 3 kg mass at <strong>x = 4 m</strong> have COM at <strong>x = 3 m</strong>, closer to the 3 kg mass. Their ordinary midpoint, 2 m, is not the COM.</p>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.1) · two particles</span>
+ <div class="eq-line"><i>X</i> = (m₁x₁ + m₂x₂) / (m₁ + m₂) <span class="tag">6.1</span></div>
+ </div>
+ <div class="lesson-formula"><span class="eq-label">NCERT Eq. (6.2) · n particles on a line</span>
+ <div class="eq-line"><i>X</i> = Σ(mᵢxᵢ) / Σmᵢ = Σ(mᵢxᵢ) / M <span class="tag">6.2</span></div>
+ </div>
+ <div class="lesson-grid">
+  <div class="lesson-tile"><b>Equal masses?</b><span>X = (x₁ + x₂)/2: the midpoint. For 3 equal point masses, the average of the 3 coordinates.</span></div>
+  <div class="lesson-tile"><b>Unequal masses?</b><span>The heavier mass pulls the mean toward itself. If both are positive and lie at x₁ and x₂, COM lies between them.</span></div>
+ </div>
+ <h3>Why the distances obey m₁d₁ = m₂d₂</h3>
+ <ol class="lesson-steps">
+  <li>Let the particles be at x₁ &lt; x₂ and let the COM be X.</li>
+  <li>Multiply the definition by M: (m₁ + m₂)X = m₁x₁ + m₂x₂.</li>
+  <li>Rearrange: m₁(X − x₁) = m₂(x₂ − X).</li>
+  <li>So <strong>m₁d₁ = m₂d₂</strong>; the heavier mass has the shorter COM distance. This is a useful <em>consequence</em> of the definition, not a replacement for signed-coordinate calculations.</li>
+ </ol>
+ <details class="lesson-answer"><summary>Predict first: double m₂ without moving either particle. What changes?</summary><div class="answer-body"><p>The COM moves <strong>towards particle 2</strong>. With x₁=0 m, x₂=4 m, m₁=1 kg, m₂=6 kg: X = 24/7 = <strong>3.429 m</strong>. The total mass increases, while the point stays between 0 and 4 m.</p></div></details>
+</div>
+    <div class="lesson-block">
  <h2>Use signed coordinates — not just distances</h2>
  <p>Positions to the <strong>left of the origin</strong> are negative. Masses are positive; their <em>first moments</em> mᵢxᵢ can be positive or negative. Write a ledger before dividing.</p>
  <div class="lesson-table-scroll"><table class="lesson-table"><thead><tr><th>Particle</th><th>Mass (kg)</th><th>x (m)</th><th>m × x (kg·m)</th></tr></thead>
@@ -648,17 +654,17 @@
 <div class="lesson-block">
  <div class="lesson-exam"><span class="lesson-pill">NCERT Example 6.1</span><span>Three point masses on an equilateral triangle</span></div>
  <h2>Worked example: a 0.5 m equilateral triangle</h2>
- <svg class="lesson-svg" viewBox="0 0 360 215" role="img" aria-label="Equilateral triangle with 100 grams at O (0,0), 150 grams at A (0.5,0), and 200 grams at B (0.25,0.433); weighted COM to the right and above the geometric centroid">
+ <svg class="lesson-svg" viewBox="0 0 360 250" role="img" aria-label="Equilateral triangle with 100 grams at O (0,0), 150 grams at A (0.5,0), and 200 grams at B (0.25,0.433); weighted COM to the right and above the geometric centroid">
  <defs><marker id="arr62axes" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="#8294ac"/></marker></defs>
- <line x1="43" y1="177" x2="334" y2="177" stroke="#8396b2" stroke-width="1.5" marker-end="url(#arr62axes)"/><line x1="64" y1="196" x2="64" y2="15" stroke="#8396b2" stroke-width="1.5" marker-end="url(#arr62axes)"/>
- <path d="M64 177L292 177L178 22Z" fill="#1f3853" fill-opacity=".50" stroke="#6f93b5" stroke-width="2"/>
- <path d="M64 177L178 22M292 177L178 22" stroke="#55718d" stroke-dasharray="4 5"/>
- <circle cx="64" cy="177" r="8" fill="#38bdf8"/><circle cx="292" cy="177" r="10" fill="#fb7185"/><circle cx="178" cy="22" r="11" fill="#a78bfa"/>
- <circle cx="178" cy="125" r="5" fill="none" stroke="#d6a93d" stroke-dasharray="2 2" stroke-width="2"/>
- <circle cx="190.7" cy="108.1" r="7" fill="#fbbf24" stroke="#fff" stroke-width="1.8"/>
- <text x="80" y="165" fill="#dcecff" font-size="11">O · 100 g</text><text x="246" y="198" fill="#e8d5d9" font-size="11">A · 150 g</text><text x="189" y="18" fill="#d9cff4" font-size="11">B · 200 g</text>
- <text x="203" y="105" fill="#fcd978" font-size="11" font-weight="700">COM</text><text x="198" y="132" fill="#d6c086" font-size="10">centroid</text>
- <text x="326" y="190" fill="#b9c8da" font-size="11">x</text><text x="49" y="17" fill="#b9c8da" font-size="11">y</text>
+ <line x1="43" y1="218" x2="334" y2="218" stroke="#8396b2" stroke-width="1.5" marker-end="url(#arr62axes)"/><line x1="64" y1="240" x2="64" y2="14" stroke="#8396b2" stroke-width="1.5" marker-end="url(#arr62axes)"/>
+ <path d="M64 218L276 218L170 34Z" fill="#1f3853" fill-opacity=".50" stroke="#6f93b5" stroke-width="2"/>
+ <path d="M64 218L170 34M276 218L170 34" stroke="#55718d" stroke-dasharray="4 5"/>
+ <circle cx="64" cy="218" r="8" fill="#38bdf8"/><circle cx="276" cy="218" r="10" fill="#fb7185"/><circle cx="170" cy="34" r="11" fill="#a78bfa"/>
+ <circle cx="170" cy="156.7" r="5" fill="none" stroke="#d6a93d" stroke-dasharray="2 2" stroke-width="2"/>
+ <circle cx="181.8" cy="136.2" r="7" fill="#fbbf24" stroke="#fff" stroke-width="1.8"/>
+ <text x="80" y="206" fill="#dcecff" font-size="11">O · 100 g</text><text x="238" y="238" fill="#e8d5d9" font-size="11">A · 150 g</text><text x="183" y="30" fill="#d9cff4" font-size="11">B · 200 g</text>
+ <text x="195" y="133" fill="#fcd978" font-size="11" font-weight="700">COM</text><text x="186" y="162" fill="#d6c086" font-size="10">centroid</text>
+ <text x="326" y="230" fill="#b9c8da" font-size="11">x</text><text x="49" y="17" fill="#b9c8da" font-size="11">y</text>
  </svg>
  <p>Place <strong>100 g at O(0,0)</strong>, <strong>150 g at A(0.5,0)</strong>, and <strong>200 g at B(0.25, √3/4)</strong>. Distances are in metres; √3/4 ≈ 0.433 m.</p>
  <ol class="lesson-steps">
