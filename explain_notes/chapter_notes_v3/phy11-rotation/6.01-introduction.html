@@ -236,7 +236,7 @@
 (() => {
 'use strict';
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function renderMath(){document.querySelectorAll('[data-katex]').forEach(el=>{if(window.katex){window.katex.render(el.dataset.katex,el,{throwOnError:false,output:'mathml',displayMode:el.classList.contains('display')});}else{el.textContent=el.dataset.katex;}})}
+function renderMath(){document.querySelectorAll('[data-katex]').forEach(el=>{const tex=el.dataset.katex;if(window.katex){window.katex.render(tex,el,{throwOnError:false,output:'mathml',displayMode:el.classList.contains('display')});el.removeAttribute('data-katex');el.querySelectorAll('annotation[encoding="application/x-tex"]').forEach(node=>node.remove());}else{el.textContent=tex;}})}
 renderMath();
 
 function arrowDefs(prefix){return `<defs><marker id="${prefix}Blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1d4ed8"/></marker><marker id="${prefix}Violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#7e22ce"/></marker><marker id="${prefix}Ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#172033"/></marker><marker id="${prefix}Grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64748b"/></marker></defs>`}
