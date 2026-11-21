@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>6.7 Torque and Angular Momentum | NCERT Class 11 Physics • NEET/JEE</title>
+<meta name="description" content="Self-contained NCERT section 6.7 study notes with derivations, NCERT Examples 6.5–6.6, five working interactive labs, step-by-step NCERT Exemplar solutions, and exam traps.">
+<style>
+:root{--ink:#182f48;--muted:#526982;--line:#dce5ee;--paper:#fff;--bg:#f5f8fc;--blue:#14629d;--teal:#157b75;--gold:#95610b;--navy:#132b46}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:15.5px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--blue)}.skip{position:absolute;top:-100px;left:8px;background:#fff;padding:12px;z-index:200}.skip:focus{top:6px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd9712;outline-offset:3px}
+.hero{background:linear-gradient(116deg,#112641 5%,#1f5372 70%,#16736b);color:#fff;padding:48px 20px 41px}
+.hero-inner{max-width:1150px;margin:auto}.overline{font-size:11px;font-weight:850;letter-spacing:.14em;color:#b7eced;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.04em;max-width:900px;margin:13px 0 14px}
+.hero p{color:#e4eff6;max-width:780px;font-size:17px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{border:1px solid #ffffff56;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.layout{max-width:1170px;margin:auto;padding:24px 18px 70px;display:grid;grid-template-columns:215px minmax(0,1fr);align-items:start;gap:24px}
+.toc{position:sticky;top:16px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:15px 11px}
+.toc b{display:block;padding:0 8px 10px;color:#62768c;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;padding:7px 9px;border-radius:7px;text-decoration:none;color:#31506a;font-size:13px;line-height:1.4}
+.toc a:hover{background:#eef6fc}.content{min-width:0}
+section.sheet{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,3.6vw,34px);margin-bottom:19px;box-shadow:0 3px 20px #16243c08;scroll-margin-top:15px}
+.kicker{color:var(--teal);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:clamp(22px,3.4vw,29px);line-height:1.22;letter-spacing:-.027em;color:var(--navy);margin:7px 0 15px}
+h3{font-size:18px;color:var(--navy);line-height:1.35;margin:22px 0 9px}p{margin:10px 0}
+.lead{font-size:16.6px;color:#36536d}.muted{color:var(--muted)}.muted-sm{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid #dbe8f2;background:#f8fbfe;padding:14px;border-radius:12px;min-width:0}
+.tile strong{display:block;color:#164f73}.tile small{color:var(--muted);display:block}
+.eq{display:flex;align-items:center;justify-content:center;gap:13px;border:1px solid #d7e6f1;border-left:4px solid #2871aa;background:#f1f8ff;border-radius:11px;padding:12px 13px;overflow:auto;max-width:100%;margin:15px 0}
+.eq .formula{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:clamp(17px,2.9vw,23px);white-space:nowrap;color:#173b5b;line-height:1.9}
+.eq .tag{background:#e1edf8;color:#436580;font-size:11px;font-weight:800;padding:4px 7px;border-radius:6px;flex:none}
+.eq.small .formula{font-size:18px}.vec{font-weight:800;font-style:italic}.math{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.09em}
+.inline-tag{font-size:11px;border-radius:5px;padding:3px 7px;background:#e7f1f8;color:#315f80;font-weight:800}
+.note,.caution,.answerbox{margin:15px 0;border-radius:10px;padding:13px 15px;background:#edf8fb;border-left:4px solid #218f94;font-size:14px}
+.caution{background:#fff7e9;border-left-color:#d09428}.answerbox{background:#eef9f1;border-left-color:#2f9862}
+.steps{counter-reset:item;list-style:none;padding:0;margin:14px 0}.steps li{counter-increment:item;position:relative;padding:0 0 12px 40px;min-height:30px}
+.steps li:before{content:counter(item);position:absolute;left:0;top:1px;border-radius:50%;height:27px;width:27px;display:grid;place-items:center;background:#e4f0fb;color:#185b8e;font-size:12px;font-weight:850}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e3eaf2;vertical-align:top}th{background:#edf4fa;color:#284860}tr:last-child td{border:0}
+.figure{border:1px solid #e1e9f1;background:#f9fcfe;border-radius:13px;margin:16px 0;padding:12px;overflow:auto}.figure svg{display:block;width:100%;height:auto;min-width:520px}
+.figure figcaption{font-size:12px;color:#5c7187;margin-top:8px}.worked{border:1px solid #d8e4ed;border-radius:12px;margin:15px 0;overflow:hidden;background:#fff}
+.worked h3{margin:0;font-size:16px;background:#eff6fb;padding:12px 15px}.worked .inside{padding:11px 16px 15px}.worked .inside p:first-child{margin-top:2px}
+.practice details{margin:12px 0;border:1px solid #dce7f0;border-radius:10px;background:#fafcfe;padding:12px 15px}
+.practice summary{cursor:pointer;color:#173e60;font-weight:750;line-height:1.5}.practice details[open]{background:#fff}
+.reveal{border-top:1px solid #e4ecf2;padding-top:10px;margin-top:10px}.labframe{padding:10px;background:#0b1120;border:1px solid #19324a;border-radius:14px}
+.interactive-frame{display:block;width:100%;height:970px;border:0;background:#0b1120;border-radius:9px}
+.anchors{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.anchors a{padding:7px 11px;background:#eef5fb;border:1px solid #d8e6f0;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none}
+.foot{font-size:12px;color:#576d84}.foot a{overflow-wrap:anywhere}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}.toc{position:static;display:flex;align-items:center;white-space:nowrap;overflow-x:auto;padding:8px}.toc b{display:inline-block;flex:none;padding:0 8px}.toc a{display:inline-block;flex:none}.interactive-frame{height:1010px}}
+@media(max-width:520px){body{font-size:14.5px}.hero{padding:34px 17px 31px}.hero p{font-size:14.7px}.layout{padding:12px 9px 42px}.sheet{border-radius:13px}.grid2,.grid3{grid-template-columns:1fr}.eq{justify-content:flex-start}.interactive-frame{height:1050px}.labframe{padding:5px}.figure:before{content:"Diagram: scroll horizontally if needed →";display:block;color:#648095;font-size:11px;margin-bottom:4px}.figure svg{width:560px}.worked .inside{padding:10px 13px}}
+@media print{.hero{background:#fff;color:#172c42;padding:15px 0}.hero p,.overline{color:#344}.layout{display:block}.toc,.labframe{display:none}.sheet{break-inside:avoid;box-shadow:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to notes</a>
+<header class="hero"><div class="hero-inner"><div class="overline">NCERT Class XI Physics • Chapter 6 • Section 6.7</div>
+<h1>Torque &amp; Angular Momentum</h1>
+<p>Why a door opens easily at its handle, how a particle travelling straight can possess angular momentum, and why internal forces cannot change the total angular momentum of an isolated system.</p>
+<div class="chips"><span>6.7.1 + 6.7.2</span><span>Equations 6.23–6.29</span><span>NCERT Examples 6.5–6.6</span><span>Interactive lab</span><span>Exemplar • worked</span></div></div></header>
+<div class="layout"><nav class="toc" aria-label="Lesson contents"><b>In this lesson</b>
+<a href="#start">Big picture</a><a href="#torque">Torque</a><a href="#particle">Angular momentum</a><a href="#lab">Live explorer</a><a href="#law">Torque–momentum law</a><a href="#system">Many-particle system</a><a href="#conserve">Conservation</a><a href="#ncert">NCERT examples</a><a href="#exemplar">Exemplar solutions</a><a href="#try">Practice</a><a href="#revise">Revision sheet</a></nav>
+<main class="content" id="main">
+
+<section class="sheet" id="start"><div class="kicker">01 • First principles</div><h2>What changes when you push a door?</h2>
+<p class="lead">Push a door <em>towards its hinge</em> and it barely turns. Push <em>perpendicular to the door</em>, near its handle, and it swings easily. Same force, radically different turning effect.</p>
+<div class="grid3"><div class="tile"><strong>Where?</strong><small>Farther from the axis usually increases the lever arm.</small></div><div class="tile"><strong>Which direction?</strong><small>Only the perpendicular part of the applied force creates turning.</small></div><div class="tile"><strong>About what point?</strong><small>Torque and angular momentum must be specified relative to an origin/axis.</small></div></div>
+<p><strong>Translation:</strong> <span class="math"><span class="vec">F</span> = d<span class="vec">p</span>/dt</span>. <strong>Rotation:</strong> <span class="math"><span class="vec">τ</span> = d<span class="vec">l</span>/dt</span>. The two rotational quantities are built using the <strong>cross product</strong>.</p>
+<div class="caution">Predict before reading: if you double the force and halve the perpendicular lever arm, will the torque double, halve, or remain unchanged? <strong>It remains unchanged:</strong> τ = F × lever arm.</div>
+</section>
+
+<section class="sheet" id="torque"><div class="kicker">02 • NCERT 6.7.1</div><h2>Moment of force: torque</h2>
+<p>Choose a fixed reference point O. Let a force <span class="math"><span class="vec">F</span></span> act on a particle at position <span class="math"><span class="vec">r</span></span> measured from O. The <strong>torque vector</strong> is:</p>
+<div class="eq"><span class="formula"><span class="vec">τ</span> = <span class="vec">r</span> × <span class="vec">F</span></span><span class="tag">6.23</span></div>
+<p>Its magnitude depends on the angle θ between <span class="math"><span class="vec">r</span></span> and <span class="math"><span class="vec">F</span></span>:</p>
+<div class="eq"><span class="formula">|τ| = rF sin θ = (r sin θ)F = r(F sin θ)</span><span class="tag">6.24a–c</span></div>
+<div class="grid2"><div class="tile"><strong>Lever-arm method</strong><span class="math">|τ| = r<sub>⊥</sub>F</span><small>r<sub>⊥</sub> is the shortest distance from O to the force’s <em>line of action</em>.</small></div>
+<div class="tile"><strong>Perpendicular-force method</strong><span class="math">|τ| = rF<sub>⊥</sub></span><small>F<sub>⊥</sub> = F sin θ, the component perpendicular to the position vector.</small></div></div>
+<figure class="figure"><svg viewBox="0 0 570 245" aria-label="Torque lever arm diagram with pivot O, position r to point P and perpendicular upward force"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1986aa"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c65157"/></marker></defs><path d="M88 170H380" stroke="#1986aa" stroke-width="5" marker-end="url(#a1)"/><path d="M370 170V54" stroke="#c65157" stroke-width="5" marker-end="url(#a2)"/><path d="M370 26V207" stroke="#c65157" stroke-dasharray="6 7" stroke-width="1.7" opacity=".55"/><circle cx="88" cy="170" r="9" fill="#1b527b"/><circle cx="370" cy="170" r="8" fill="#b24b51"/><path d="M346 170V146H370" fill="none" stroke="#6f8295" stroke-width="2"/><text x="62" y="200" fill="#253e58" font-size="17" font-weight="700">O</text><text x="381" y="190" fill="#253e58" font-size="16">P</text><text x="224" y="153" fill="#176a91" font-size="18" font-weight="700">r</text><text x="382" y="63" fill="#b94d54" font-size="18" font-weight="800">F</text><text x="190" y="202" fill="#64768b" font-size="15">r⊥ = r at 90°</text><text x="397" y="128" fill="#6e5262" font-size="14">force line</text><text x="397" y="144" fill="#6e5262" font-size="14">of action</text><text x="18" y="28" fill="#126b60" font-size="15" font-weight="800">τ points out of page (⊙)</text></svg><figcaption>Fig. A • Force applied at 90° to the radius: the entire distance becomes the lever arm. Viewed from above, this force turns anticlockwise.</figcaption></figure>
+<h3>Direction: right-hand rule</h3><p>Point the fingers of your right hand along <strong>r</strong> and curl towards <strong>F</strong> through the smaller angle. Your thumb gives <strong>τ</strong>. Anticlockwise in the x–y plane corresponds to +z (⊙, out of page); clockwise to −z (⊗, into page). Reverse F alone → reverse τ; reverse both r and F → leave τ unchanged.</p>
+<div class="tablewrap"><table><tr><th>Situation</th><th>Torque magnitude</th><th>Why</th></tr>
+<tr><td>θ = 0° or 180°</td><td>0</td><td>Force line passes through O: sin θ = 0</td></tr><tr><td>θ = 90°</td><td>rF (maximum)</td><td>Full force is perpendicular</td></tr><tr><td>r = 0 or F = 0</td><td>0</td><td>No lever arm or no force</td></tr><tr><td>θ = 30°</td><td>rF/2</td><td>Only half the force contributes tangentially</td></tr></table></div>
+<p><strong>Units:</strong> N·m; dimensions <span class="math">[M L² T⁻²]</span>. <strong>Not work:</strong> work uses the dot product and is a scalar, even though both have the same dimensions. Write torque in N·m rather than joules.</p>
+<div class="caution"><strong>Origin trap:</strong> the torque of a particular force can be zero about O but nonzero about O′. Always specify the chosen point and whether a question asks for the full torque vector or its component along an axis.</div>
+<h3>Fast component method for JEE</h3><div class="eq small"><span class="formula">τ<sub>x</sub> = yF<sub>z</sub> − zF<sub>y</sub>; &nbsp; τ<sub>y</sub> = zF<sub>x</sub> − xF<sub>z</sub>; &nbsp; τ<sub>z</sub> = xF<sub>y</sub> − yF<sub>x</sub></span></div>
+</section>
+
+<section class="sheet" id="particle"><div class="kicker">03 • NCERT 6.7.2</div><h2>Angular momentum of one particle</h2>
+<p>For a particle of mass m, position vector <span class="math"><span class="vec">r</span></span> relative to O, and linear momentum <span class="math"><span class="vec">p</span> = m<span class="vec">v</span></span>, define the <strong>angular momentum about O</strong> by:</p>
+<div class="eq"><span class="formula"><span class="vec">l</span> = <span class="vec">r</span> × <span class="vec">p</span> = m(<span class="vec">r</span> × <span class="vec">v</span>)</span><span class="tag">6.25a</span></div>
+<div class="eq"><span class="formula">|l| = rp sin θ = r<sub>⊥</sub>p = rp<sub>⊥</sub></span><span class="tag">6.26a–b</span></div>
+<p><strong>Physical meaning:</strong> angular momentum records how much linear motion is happening <em>around a chosen point</em>. Straight-line motion can still have angular momentum about a point outside that line.</p>
+<div class="grid2"><div class="tile"><strong>Zero angular momentum</strong><small>If p = 0, r = 0, or the particle’s momentum line passes through O, then l = 0.</small></div><div class="tile"><strong>Nonzero even without orbiting</strong><small>For straight constant-velocity motion at perpendicular distance d: |l| = mvd, and it stays constant.</small></div></div>
+<p>The direction is again the right-hand cross-product rule. SI unit: <strong>kg·m²/s</strong>; dimensions <span class="math">[M L² T⁻¹]</span>. Using r<sub>⊥</sub>p avoids a common mistake: r changes along a straight trajectory, but r<sub>⊥</sub> remains constant.</p>
+<div class="note"><strong>Reference point matters.</strong> A moving particle may have l = 0 about one point lying on its path and l ≠ 0 about a second point away from the path, at the same instant.</div>
+</section>
+
+<section class="sheet" id="lab"><div class="kicker">04 • Explore and predict</div><h2>Five working interactive physics explorations</h2>
+<p class="lead">These are the original Gemini-built interactive visuals, bundled <strong>inside this HTML file</strong> as a self-contained, isolated laboratory. Switch between all five tabs without leaving the lesson.</p>
+<div class="grid2"><div class="tile"><strong>Torque &amp; lever arm</strong><small>Drag F or vary r, F and θ; compare the two torque formulas; find maximum and zero torque.</small></div><div class="tile"><strong>Straight-line angular momentum</strong><small>Watch r and θ vary while r sin θ and angular momentum stay constant.</small></div><div class="tile"><strong>Torque changes l / central force</strong><small>Apply tangential versus radial force; explore orbital angular-momentum conservation.</small></div><div class="tile"><strong>System forces, Example 6.5, quiz</strong><small>See internal-torque cancellation, vary vector components, and answer concept questions.</small></div></div>
+<div class="note"><strong>Try it as a scientist:</strong> predict the outcome, move one slider, read the quantities, then check the equation. The orbit is a scaled conceptual model, not a source of real astronomical speeds.</div>
+<div class="labframe"><iframe class="interactive-frame" id="original-visuals" title="Five working Gemini physics labs: torque, linear-particle angular momentum, torque and conservation, internal torque and NCERT Example 6.5, and a concept quiz" loading="eager" sandbox="allow-scripts" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;
+&lt;title&gt;NCERT Class 11 Physics — 6.7 Torque and Angular Momentum&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage svg, .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Segmented controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type=&quot;range&quot;] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Component steppers for Ex. 6.5 */
+  .comp-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .stepper {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 5px;
+    text-align: center;
+  }
+  .stepper-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .stepper-row { display: flex; align-items: center; justify-content: space-between; }
+  .st-btn {
+    width: 30px; height: 30px;
+    border: none; border-radius: 6px;
+    background: var(--card); color: #fff;
+    font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .st-btn:active { background: var(--cyan); color: #08101f; }
+  .st-val { font-family: monospace; font-size: 14px; font-weight: 800; }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header&gt;
+  &lt;div class=&quot;badge&quot;&gt;NCERT Class 11 • Chapter 6 • Section 6.7&lt;/div&gt;
+  &lt;h1&gt;Torque &amp;amp; Angular Momentum&lt;/h1&gt;
+  &lt;p&gt;Lever arm τ = r × F, l = r × p, dL/dt = τ_ext &amp;amp; conservation&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;nav-wrap&quot;&gt;
+  &lt;div class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;
+    &lt;button class=&quot;tab active&quot; data-target=&quot;sec-torq&quot;&gt;1. Torque τ = r × F&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-l&quot;&gt;2. Straight-Line l&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-dldt&quot;&gt;3. dl/dt = τ &amp;amp; Orbit&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-sys&quot;&gt;4. System &amp;amp; Ex. 6.5&lt;/button&gt;
+    &lt;button class=&quot;tab&quot; data-target=&quot;sec-quiz&quot;&gt;5. Concept Check&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;main&gt;
+  &lt;!-- ================= 1. TORQUE &amp; LEVER ARM (6.7.1) ================= --&gt;
+  &lt;section id=&quot;sec-torq&quot; class=&quot;panel active&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;1. Moment of Force (Torque): τ = r × F&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Drag the glowing rose arrowhead of &lt;strong&gt;F&lt;/strong&gt; directly (or use sliders)! See how the lever arm &lt;strong&gt;r⊥&lt;/strong&gt; and &lt;strong&gt;F⊥&lt;/strong&gt; give the exact same torque.&lt;/div&gt;
+
+      &lt;div class=&quot;seg-control&quot;&gt;
+        &lt;button class=&quot;seg-btn active&quot; id=&quot;tv-rperp&quot;&gt;View: τ = r⊥ · F&lt;/button&gt;
+        &lt;button class=&quot;seg-btn&quot; id=&quot;tv-fperp&quot;&gt;View: τ = r · F⊥&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;svg id=&quot;svg-torq&quot; viewBox=&quot;0 0 360 270&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;stage-hint&quot; id=&quot;torq-hint&quot;&gt;Drag the rose tip of F • Aim through Pivot O to get τ = 0!&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Distance from Pivot r&lt;/span&gt;&lt;span id=&quot;val-t-r&quot;&gt;2.4 m&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-t-r&quot; min=&quot;0.4&quot; max=&quot;3.0&quot; step=&quot;0.1&quot; value=&quot;2.4&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Force Magnitude F&lt;/span&gt;&lt;span id=&quot;val-t-f&quot;&gt;25 N&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-t-f&quot; min=&quot;5&quot; max=&quot;45&quot; step=&quot;1&quot; value=&quot;25&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Angle θ (between r and F)&lt;/span&gt;&lt;span id=&quot;val-t-th&quot;&gt;60°&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-t-th&quot; min=&quot;-180&quot; max=&quot;180&quot; step=&quot;1&quot; value=&quot;60&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot; id=&quot;f-torq&quot;&gt;τ = r·F·sin(60°) = 2.4 × 25 × 0.87 = +51.96 N·m&lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Lever Arm r⊥&lt;/div&gt;&lt;div class=&quot;v amber&quot; id=&quot;ro-t-rp&quot;&gt;2.08 m&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;F⊥ = F sin θ&lt;/div&gt;&lt;div class=&quot;v green&quot; id=&quot;ro-t-fp&quot;&gt;21.7 N&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Torque τ&lt;/div&gt;&lt;div class=&quot;v cyan&quot; id=&quot;ro-t-tau&quot;&gt;+52.0 N·m&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-t-90&quot;&gt;Max (θ = 90°)&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-t-0&quot;&gt;Zero (θ = 0°)&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-t-neg&quot;&gt;CW (θ = −90°)&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout&quot;&gt;
+        &lt;strong&gt;Two Equivalent Views (NCERT 6.7.1):&lt;/strong&gt; Torque depends on &lt;em&gt;both&lt;/em&gt; force and where/how you push: &lt;strong&gt;τ = r⊥ F = r F⊥&lt;/strong&gt;. Pushing straight toward or away from the hinge (θ = 0° or 180°) makes r⊥ = 0 ⇒ zero turning effect!
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 2. STRAIGHT-LINE ANGULAR MOMENTUM (NCERT EX. 6.6) ================= --&gt;
+  &lt;section id=&quot;sec-l&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;2. Angular Momentum: l = r × p (Ex. 6.6)&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Wait — does a particle moving in a &lt;strong&gt;straight line&lt;/strong&gt; have angular momentum?! Watch &lt;strong&gt;r&lt;/strong&gt; and &lt;strong&gt;θ&lt;/strong&gt; change while &lt;strong&gt;r sin θ = d&lt;/strong&gt; stays locked!&lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;canvas id=&quot;cv-l&quot; width=&quot;720&quot; height=&quot;440&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;stage-hint&quot;&gt;r grows &amp;amp; θ shrinks, yet l = r·p·sin(θ) = d·p stays constant!&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Perpendicular Distance d = r⊥ from O&lt;/span&gt;&lt;span id=&quot;val-l-d&quot;&gt;3.0 m&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-l-d&quot; min=&quot;0&quot; max=&quot;5.0&quot; step=&quot;0.2&quot; value=&quot;3.0&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;slider-group&quot;&gt;
+        &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Linear Momentum p = m·v&lt;/span&gt;&lt;span id=&quot;val-l-p&quot;&gt;10 kg·m/s&lt;/span&gt;&lt;/div&gt;
+        &lt;input type=&quot;range&quot; id=&quot;sl-l-p&quot; min=&quot;2&quot; max=&quot;20&quot; step=&quot;1&quot; value=&quot;10&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-l-toggle&quot;&gt;Pause&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; id=&quot;btn-l-zero&quot;&gt;Set d = 0 (Hits O)&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot; id=&quot;f-l&quot;&gt;l = r · p · sin(θ) = (r sin θ) · p = d · p = 3.0 × 10 = 30.0 kg·m²/s&lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Live |r|&lt;/div&gt;&lt;div class=&quot;v cyan&quot; id=&quot;ro-l-r&quot;&gt;4.2 m&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;Live θ&lt;/div&gt;&lt;div class=&quot;v green&quot; id=&quot;ro-l-th&quot;&gt;45°&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot;&gt;l = r·p·sin θ&lt;/div&gt;&lt;div class=&quot;v amber&quot; id=&quot;ro-l-val&quot;&gt;30.0&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout amber&quot;&gt;
+        &lt;strong&gt;NCERT Example 6.6 Insight:&lt;/strong&gt; Angular momentum doesn't require circular motion! Any particle moving in a straight line at constant velocity has a &lt;strong&gt;constant, non-zero&lt;/strong&gt; angular momentum &lt;strong&gt;l = d · mv&lt;/strong&gt; about any point O off its path (and l = 0 only if its line of motion passes right through O).
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 3. dl/dt = tau &amp; CENTRAL FORCE CONSERVATION ================= --&gt;
+  &lt;section id=&quot;sec-dldt&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;3. dl/dt = τ &amp;amp; Conservation of L&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Switch between applying torque to spin up a particle (dl/dt = τ) and a planet orbiting a star under a central force (τ = 0 ⇒ L = constant)!&lt;/div&gt;
+
+      &lt;div class=&quot;seg-control&quot;&gt;
+        &lt;button class=&quot;seg-btn active&quot; id=&quot;dl-mode-torq&quot;&gt;Apply Torque (dl/dt = τ)&lt;/button&gt;
+        &lt;button class=&quot;seg-btn&quot; id=&quot;dl-mode-orbit&quot;&gt;Central Orbit (τ = 0)&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;canvas id=&quot;cv-dldt&quot; width=&quot;720&quot; height=&quot;450&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;stage-hint&quot; id=&quot;dl-hint&quot;&gt;Apply tangential F to change l; radial F gives τ = 0!&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Controls for Mode A --&gt;
+      &lt;div id=&quot;dl-ctrl-torq&quot;&gt;
+        &lt;div class=&quot;slider-group&quot;&gt;
+          &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Tangential Force F_t (produces τ = r·F_t)&lt;/span&gt;&lt;span id=&quot;val-dl-ft&quot;&gt;+4.0 N&lt;/span&gt;&lt;/div&gt;
+          &lt;input type=&quot;range&quot; id=&quot;sl-dl-ft&quot; min=&quot;-8&quot; max=&quot;8&quot; step=&quot;1&quot; value=&quot;4&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;btn-row&quot;&gt;
+          &lt;button class=&quot;btn amber&quot; id=&quot;btn-dl-rad&quot;&gt;Push Radially (τ = 0!)&lt;/button&gt;
+          &lt;button class=&quot;btn&quot; id=&quot;btn-dl-rst&quot;&gt;Reset l = 0&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Controls for Mode B --&gt;
+      &lt;div id=&quot;dl-ctrl-orbit&quot; style=&quot;display:none&quot;&gt;
+        &lt;div class=&quot;slider-group&quot;&gt;
+          &lt;div class=&quot;slider-label&quot;&gt;&lt;span&gt;Orbit Eccentricity (Stretch Ellipse)&lt;/span&gt;&lt;span id=&quot;val-dl-ecc&quot;&gt;0.55&lt;/span&gt;&lt;/div&gt;
+          &lt;input type=&quot;range&quot; id=&quot;sl-dl-ecc&quot; min=&quot;0.0&quot; max=&quot;0.72&quot; step=&quot;0.04&quot; value=&quot;0.55&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;metrics&quot;&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot; id=&quot;k-dl-1&quot;&gt;Torque τ&lt;/div&gt;&lt;div class=&quot;v rose&quot; id=&quot;ro-dl-1&quot;&gt;+8.0 N·m&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot; id=&quot;k-dl-2&quot;&gt;Live Speed v&lt;/div&gt;&lt;div class=&quot;v cyan&quot; id=&quot;ro-dl-2&quot;&gt;2.0 m/s&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;k&quot; id=&quot;k-dl-3&quot;&gt;Angular Mom. l&lt;/div&gt;&lt;div class=&quot;v amber&quot; id=&quot;ro-dl-3&quot;&gt;12.0&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout green&quot; id=&quot;dl-callout&quot;&gt;
+        &lt;strong&gt;Rotational 2nd Law (NCERT Eq. 6.27):&lt;/strong&gt; &lt;strong&gt;dl/dt = τ&lt;/strong&gt;. Notice that pushing &lt;em&gt;radially&lt;/em&gt; (toward/away from O) creates zero torque, so &lt;strong&gt;l&lt;/strong&gt; never changes. Only tangential force creates torque and tilts the l(t) curve!
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 4. SYSTEM OF PARTICLES &amp; NCERT EX. 6.5 ================= --&gt;
+  &lt;section id=&quot;sec-sys&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;4. System of Particles &amp;amp; NCERT Ex. 6.5&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;Why do internal torques cancel out in dL/dt = τ_ext? Because F₁₂ and F₂₁ share the exact same line of action and lever arm r⊥!&lt;/div&gt;
+
+      &lt;div class=&quot;stage&quot;&gt;
+        &lt;svg id=&quot;svg-sys&quot; viewBox=&quot;0 0 360 215&quot;&gt;&lt;/svg&gt;
+        &lt;div class=&quot;stage-hint&quot;&gt;Equal &amp;amp; opposite forces along same line ⇒ τ₁₂ + τ₂₁ = 0&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout&quot; style=&quot;margin-bottom:14px&quot;&gt;
+        &lt;strong&gt;Strong Newton's 3rd Law:&lt;/strong&gt; Internal forces between particles 1 and 2 are equal, opposite, and act &lt;em&gt;along the line joining them&lt;/em&gt;. Thus they have the exact same perpendicular distance &lt;strong&gt;r⊥&lt;/strong&gt; from O, so &lt;strong&gt;τ_int = r⊥ F₁₂ − r⊥ F₂₁ = 0&lt;/strong&gt; ⇒ &lt;strong&gt;dL/dt = τ_ext&lt;/strong&gt;!
+      &lt;/div&gt;
+
+      &lt;div class=&quot;card-title&quot; style=&quot;font-size:15px&quot;&gt;3D Torque Calculator (NCERT Example 6.5)&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot; style=&quot;margin-bottom:8px&quot;&gt;Compute &lt;strong&gt;τ = r × F&lt;/strong&gt; in components. Pre-loaded with NCERT Ex. 6.5!&lt;/div&gt;
+
+      &lt;div style=&quot;font-size:12px;font-weight:700;color:var(--cyan)&quot;&gt;Position vector r = (x, y, z)&lt;/div&gt;
+      &lt;div class=&quot;comp-inputs&quot; id=&quot;ex65-r&quot;&gt;&lt;/div&gt;
+
+      &lt;div style=&quot;margin-top:8px;font-size:12px;font-weight:700;color:var(--rose)&quot;&gt;Force vector F = (Fₓ, Fᵧ, F_z)&lt;/div&gt;
+      &lt;div class=&quot;comp-inputs&quot; id=&quot;ex65-f&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;formula-box&quot; id=&quot;f-ex65&quot;&gt;τ = r × F = 2î + 12ĵ + 10k̂&lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-ex65-rst&quot;&gt;Reset NCERT Ex. 6.5&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ================= 5. CONCEPT CHECK QUIZ ================= --&gt;
+  &lt;section id=&quot;sec-quiz&quot; class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-title&quot;&gt;5. Section 6.7 Concept Check&lt;/div&gt;
+      &lt;div class=&quot;card-sub&quot;&gt;6 quick questions directly from NCERT Section 6.7 &amp;amp; Examples 6.5–6.6.&lt;/div&gt;
+
+      &lt;div class=&quot;quiz-progress&quot;&gt;
+        &lt;span id=&quot;q-num&quot;&gt;Question 1 of 6&lt;/span&gt;
+        &lt;span id=&quot;q-score&quot; style=&quot;color:var(--green);font-weight:700&quot;&gt;Score: 0 / 6&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;quiz-scenario&quot;&gt;
+        &lt;div class=&quot;quiz-emoji&quot; id=&quot;q-emoji&quot;&gt;🔧&lt;/div&gt;
+        &lt;div class=&quot;quiz-q&quot; id=&quot;q-title&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;quiz-desc&quot; id=&quot;q-desc&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;quiz-opts&quot; id=&quot;q-opts&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;quiz-feedback&quot; id=&quot;q-fb&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;btn-row&quot;&gt;
+        &lt;button class=&quot;btn primary&quot; id=&quot;btn-q-next&quot; style=&quot;display:none&quot;&gt;Next Question →&lt;/button&gt;
+        &lt;button class=&quot;btn green&quot; id=&quot;btn-q-restart&quot; style=&quot;display:none&quot;&gt;Play Again&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;callout&quot;&gt;
+        &lt;strong&gt;Section 6.7 Summary:&lt;/strong&gt; Torque &lt;strong&gt;τ = r × F&lt;/strong&gt; and angular momentum &lt;strong&gt;l = r × p&lt;/strong&gt; are the rotational analogues of force and linear momentum. For any system of particles, &lt;strong&gt;dL/dt = τ_ext&lt;/strong&gt;; when &lt;strong&gt;τ_ext = 0&lt;/strong&gt;, total angular momentum &lt;strong&gt;L&lt;/strong&gt; is conserved!
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class=&quot;bottom-nav&quot;&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;btn-prev&quot;&gt;← Previous&lt;/button&gt;
+    &lt;button class=&quot;btn primary&quot; id=&quot;btn-next&quot;&gt;Next Topic →&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+// ================= NAVIGATION =================
+const tabOrder = ['sec-torq', 'sec-l', 'sec-dldt', 'sec-sys', 'sec-quiz'];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) =&gt; {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p =&gt; p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) =&gt; t.addEventListener('click', () =&gt; showTab(i)));
+document.getElementById('btn-prev').onclick = () =&gt; showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () =&gt; showTab(curTab + 1);
+showTab(0);
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len &lt; 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * 9, y2 - Math.sin(ang) * 9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 14, y2 - Math.sin(ang - 0.42) * 14);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 14, y2 - Math.sin(ang + 0.42) * 14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. TORQUE &amp; LEVER ARM (INTERACTIVE SVG) =================
+const svgT = document.getElementById('svg-torq');
+let tSt = { r: 2.4, F: 25, thDeg: 60, view: 'rperp', dragF: false };
+const PIVO_X = 76, PIVO_Y = 148, R_SCALE = 68;
+
+function renderTorque() {
+  const th = tSt.thDeg * Math.PI / 180;
+  const px = PIVO_X + tSt.r * R_SCALE, py = PIVO_Y;
+  const fLen = tSt.F * 2.15;
+  const fx = px + fLen * Math.cos(th);
+  const fy = py - fLen * Math.sin(th); // y up in math
+
+  const dx = Math.cos(th), dy = -Math.sin(th);
+  // Foot of perpendicular from Pivot O to Line of Action of F
+  const proj = (PIVO_X - px) * dx + (PIVO_Y - py) * dy;
+  const footX = px + proj * dx, footY = py + proj * dy;
+
+  const rPerp = Math.abs(tSt.r * Math.sin(th));
+  const fPerp = tSt.F * Math.sin(th);
+  const tau = tSt.r * tSt.F * Math.sin(th);
+
+  let extra = '';
+  if (tSt.view === 'rperp') {
+    // Highlight Line of Action + Lever Arm r_perp
+    extra = `
+      &lt;line x1=&quot;${px - dx*260}&quot; y1=&quot;${py - dy*260}&quot; x2=&quot;${px + dx*260}&quot; y2=&quot;${py + dy*260}&quot; stroke=&quot;#fb7185&quot; stroke-dasharray=&quot;6 4&quot; stroke-width=&quot;1.6&quot; opacity=&quot;0.6&quot;/&gt;
+      &lt;line x1=&quot;${PIVO_X}&quot; y1=&quot;${PIVO_Y}&quot; x2=&quot;${footX}&quot; y2=&quot;${footY}&quot; stroke=&quot;#fbbf24&quot; stroke-width=&quot;3.5&quot;/&gt;
+      &lt;circle cx=&quot;${footX}&quot; cy=&quot;${footY}&quot; r=&quot;4&quot; fill=&quot;#fbbf24&quot;/&gt;
+      &lt;text x=&quot;${(PIVO_X+footX)/2 - 14}&quot; y=&quot;${(PIVO_Y+footY)/2 - 8}&quot; fill=&quot;#fbbf24&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot;&gt;${rPerp &gt; 0.15 ? 'r⊥' : ''}&lt;/text&gt;
+    `;
+  } else {
+    // Highlight F_perp &amp; F_parallel components
+    extra = `
+      &lt;line x1=&quot;${px}&quot; y1=&quot;${py}&quot; x2=&quot;${fx}&quot; y2=&quot;${py}&quot; stroke=&quot;#64748b&quot; stroke-dasharray=&quot;4 3&quot; stroke-width=&quot;2&quot;/&gt;
+      &lt;line x1=&quot;${fx}&quot; y1=&quot;${py}&quot; x2=&quot;${fx}&quot; y2=&quot;${fy}&quot; stroke=&quot;#34d399&quot; stroke-dasharray=&quot;4 3&quot; stroke-width=&quot;2&quot; opacity=&quot;0.6&quot;/&gt;
+      &lt;line x1=&quot;${px}&quot; y1=&quot;${py}&quot; x2=&quot;${px}&quot; y2=&quot;${fy}&quot; stroke=&quot;#34d399&quot; stroke-width=&quot;3.5&quot; marker-end=&quot;url(#mt-g)&quot;/&gt;
+      &lt;text x=&quot;${px - 24}&quot; y=&quot;${(py+fy)/2}&quot; fill=&quot;#34d399&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot;&gt;${Math.abs(fPerp) &gt; 2 ? 'F⊥' : ''}&lt;/text&gt;
+    `;
+  }
+
+  // Turning sense badge
+  const senseTxt = Math.abs(tau) &lt; 0.3
+    ? 'Zero Torque (Line of action hits Pivot O)'
+    : (tau &gt; 0 ? `CCW Torque: +${tau.toFixed(1)} N·m (⊙ +z)` : `CW Torque: ${tau.toFixed(1)} N·m (⊗ −z)`);
+  const senseCol = Math.abs(tau) &lt; 0.3 ? '#94a3b8' : (tau &gt; 0 ? '#34d399' : '#fb7185');
+
+  svgT.innerHTML = `
+    &lt;defs&gt;
+      &lt;marker id=&quot;mt-r&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L10 5L0 10z&quot; fill=&quot;#fb7185&quot;/&gt;&lt;/marker&gt;
+      &lt;marker id=&quot;mt-g&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L10 5L0 10z&quot; fill=&quot;#34d399&quot;/&gt;&lt;/marker&gt;
+    &lt;/defs&gt;
+    ${extra}
+    &lt;!-- Wrench / Bar --&gt;
+    &lt;rect x=&quot;${PIVO_X - 14}&quot; y=&quot;${PIVO_Y - 8}&quot; width=&quot;234&quot; height=&quot;16&quot; rx=&quot;8&quot; fill=&quot;#334155&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.5&quot;/&gt;
+    &lt;!-- Position vector r --&gt;
+    &lt;line x1=&quot;${PIVO_X}&quot; y1=&quot;${PIVO_Y}&quot; x2=&quot;${px}&quot; y2=&quot;${py}&quot; stroke=&quot;#38bdf8&quot; stroke-width=&quot;3.5&quot;/&gt;
+    &lt;text x=&quot;${(PIVO_X+px)/2}&quot; y=&quot;${PIVO_Y + 24}&quot; fill=&quot;#38bdf8&quot; font-size=&quot;12&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;r = ${tSt.r.toFixed(1)} m&lt;/text&gt;
+    &lt;!-- Pivot O --&gt;
+    &lt;circle cx=&quot;${PIVO_X}&quot; cy=&quot;${PIVO_Y}&quot; r=&quot;11&quot; fill=&quot;#fbbf24&quot; stroke=&quot;#080e1c&quot; stroke-width=&quot;2.5&quot;/&gt;
+    &lt;text x=&quot;${PIVO_X}&quot; y=&quot;${PIVO_Y + 30}&quot; fill=&quot;#fbbf24&quot; font-size=&quot;11.5&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;Pivot O&lt;/text&gt;
+    &lt;!-- Application point --&gt;
+    &lt;circle cx=&quot;${px}&quot; cy=&quot;${py}&quot; r=&quot;7&quot; fill=&quot;#38bdf8&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;!-- Force vector F --&gt;
+    &lt;line x1=&quot;${px}&quot; y1=&quot;${py}&quot; x2=&quot;${fx}&quot; y2=&quot;${fy}&quot; stroke=&quot;#fb7185&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#mt-r)&quot;/&gt;
+    &lt;!-- Draggable handle at F tip --&gt;
+    &lt;g id=&quot;torq-handle&quot; transform=&quot;translate(${fx},${fy})&quot; style=&quot;cursor:grab&quot;&gt;
+      &lt;circle r=&quot;24&quot; fill=&quot;transparent&quot;/&gt;
+      &lt;circle r=&quot;8&quot; fill=&quot;#fb7185&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;
+      &lt;text x=&quot;12&quot; y=&quot;-8&quot; fill=&quot;#fb7185&quot; font-size=&quot;12.5&quot; font-weight=&quot;800&quot;&gt;F&lt;/text&gt;
+    &lt;/g&gt;
+    &lt;text x=&quot;180&quot; y=&quot;26&quot; fill=&quot;${senseCol}&quot; font-size=&quot;13&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;${senseTxt}&lt;/text&gt;
+  `;
+
+  document.getElementById('torq-handle').addEventListener('pointerdown', e =&gt; {
+    e.preventDefault(); tSt.dragF = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  });
+
+  document.getElementById('ro-t-rp').textContent = rPerp.toFixed(2) + ' m';
+  document.getElementById('ro-t-fp').textContent = fPerp.toFixed(1) + ' N';
+  document.getElementById('ro-t-tau').textContent = `${tau &gt;= 0 ? '+' : ''}${tau.toFixed(1)} N·m`;
+  document.getElementById('f-torq').textContent = tSt.view === 'rperp'
+    ? `τ = r⊥ · F = ${rPerp.toFixed(2)} × ${tSt.F} = ${tau &gt;= 0 ? '+' : ''}${tau.toFixed(1)} N·m`
+    : `τ = r · F⊥ = ${tSt.r.toFixed(1)} × (${fPerp.toFixed(1)}) = ${tau &gt;= 0 ? '+' : ''}${tau.toFixed(1)} N·m`;
+}
+
+svgT.addEventListener('pointermove', e =&gt; {
+  if (!tSt.dragF) return;
+  const r = svgT.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (360 / r.width);
+  const my = (e.clientY - r.top) * (270 / r.height);
+  const px = PIVO_X + tSt.r * R_SCALE, py = PIVO_Y;
+  const dx = mx - px, dy = py - my;
+  const len = Math.hypot(dx, dy);
+  tSt.F = Math.round(Math.max(5, Math.min(45, len / 2.15)));
+  tSt.thDeg = Math.round(Math.atan2(dy, dx) * 180 / Math.PI);
+  document.getElementById('sl-t-f').value = tSt.F;
+  document.getElementById('val-t-f').textContent = tSt.F + ' N';
+  document.getElementById('sl-t-th').value = tSt.thDeg;
+  document.getElementById('val-t-th').textContent = tSt.thDeg + '°';
+  renderTorque();
+});
+window.addEventListener('pointerup', () =&gt; tSt.dragF = false);
+
+document.getElementById('tv-rperp').onclick = () =&gt; {
+  tSt.view = 'rperp';
+  document.getElementById('tv-rperp').classList.add('active');
+  document.getElementById('tv-fperp').classList.remove('active');
+  renderTorque();
+};
+document.getElementById('tv-fperp').onclick = () =&gt; {
+  tSt.view = 'fperp';
+  document.getElementById('tv-fperp').classList.add('active');
+  document.getElementById('tv-rperp').classList.remove('active');
+  renderTorque();
+};
+document.getElementById('sl-t-r').oninput = e =&gt; {
+  tSt.r = parseFloat(e.target.value);
+  document.getElementById('val-t-r').textContent = tSt.r.toFixed(1) + ' m';
+  renderTorque();
+};
+document.getElementById('sl-t-f').oninput = e =&gt; {
+  tSt.F = parseInt(e.target.value);
+  document.getElementById('val-t-f').textContent = tSt.F + ' N';
+  renderTorque();
+};
+document.getElementById('sl-t-th').oninput = e =&gt; {
+  tSt.thDeg = parseInt(e.target.value);
+  document.getElementById('val-t-th').textContent = tSt.thDeg + '°';
+  renderTorque();
+};
+document.getElementById('btn-t-90').onclick = () =&gt; {
+  tSt.thDeg = 90; document.getElementById('sl-t-th').value = 90;
+  document.getElementById('val-t-th').textContent = '90°'; renderTorque();
+};
+document.getElementById('btn-t-0').onclick = () =&gt; {
+  tSt.thDeg = 0; document.getElementById('sl-t-th').value = 0;
+  document.getElementById('val-t-th').textContent = '0°'; renderTorque();
+};
+document.getElementById('btn-t-neg').onclick = () =&gt; {
+  tSt.thDeg = -90; document.getElementById('sl-t-th').value = -90;
+  document.getElementById('val-t-th').textContent = '−90°'; renderTorque();
+};
+renderTorque();
+
+// ================= 2. STRAIGHT-LINE ANGULAR MOMENTUM (EX 6.6) =================
+const cvL = document.getElementById('cv-l');
+const ctxL = cvL.getContext('2d');
+let lSt = { d: 3.0, p: 10, x: -4.5, paused: false };
+
+document.getElementById('sl-l-d').oninput = e =&gt; {
+  lSt.d = parseFloat(e.target.value);
+  document.getElementById('val-l-d').textContent = lSt.d.toFixed(1) + ' m';
+};
+document.getElementById('sl-l-p').oninput = e =&gt; {
+  lSt.p = parseInt(e.target.value);
+  document.getElementById('val-l-p').textContent = lSt.p + ' kg·m/s';
+};
+document.getElementById('btn-l-toggle').onclick = e =&gt; {
+  lSt.paused = !lSt.paused;
+  e.target.textContent = lSt.paused ? 'Resume' : 'Pause';
+};
+document.getElementById('btn-l-zero').onclick = () =&gt; {
+  lSt.d = 0; document.getElementById('sl-l-d').value = 0;
+  document.getElementById('val-l-d').textContent = '0.0 m';
+};
+
+function stepStraightL(dt) {
+  if (!lSt.paused) {
+    lSt.x += (lSt.p * 0.22) * dt;
+    if (lSt.x &gt; 5.5) lSt.x = -5.5;
+  }
+  const W = cvL.width, H = cvL.height;
+  ctxL.clearRect(0, 0, W, H);
+  ctxL.fillStyle = '#080e1c';
+  ctxL.fillRect(0, 0, W, H);
+
+  const ox = W / 2, oy = 355; // Reference Origin O
+  const sc = 52; // px per meter
+  const py = oy - lSt.d * sc;
+  const px = ox + lSt.x * sc;
+
+  // Straight-line trajectory
+  ctxL.strokeStyle = '#334155'; ctxL.setLineDash([8, 6]); ctxL.lineWidth = 2.5;
+  ctxL.beginPath(); ctxL.moveTo(20, py); ctxL.lineTo(W - 20, py); ctxL.stroke();
+  ctxL.setLineDash([]);
+
+  // Shaded triangle O-P-(P+p) showing constant height d = r sin theta!
+  const pLen = lSt.p * 6.5;
+  if (lSt.d &gt; 0.05) {
+    ctxL.fillStyle = 'rgba(251, 191, 36, 0.13)';
+    ctxL.beginPath();
+    ctxL.moveTo(ox, oy);
+    ctxL.lineTo(px, py);
+    ctxL.lineTo(px + pLen, py);
+    ctxL.closePath();
+    ctxL.fill();
+
+    // Perpendicular distance d = r_perp
+    ctxL.strokeStyle = '#fbbf24'; ctxL.lineWidth = 3;
+    ctxL.beginPath(); ctxL.moveTo(ox, oy); ctxL.lineTo(ox, py); ctxL.stroke();
+    ctxL.fillStyle = '#fbbf24'; ctxL.font = 'bold 17px sans-serif';
+    ctxL.fillText(`d = r⊥ = ${lSt.d.toFixed(1)} m`, ox + 10, (oy + py) / 2 + 5);
+  }
+
+  // Position vector r from O to P
+  drawArrow(ctxL, ox, oy, px, py, '#38bdf8', 4);
+  ctxL.fillStyle = '#38bdf8'; ctxL.font = 'bold 18px sans-serif';
+  ctxL.fillText('r', (ox + px) / 2 - 20, (oy + py) / 2 - 6);
+
+  // Momentum vector p
+  drawArrow(ctxL, px, py, px + pLen, py, '#fb7185', 5);
+  ctxL.fillStyle = '#fb7185'; ctxL.font = 'bold 18px sans-serif';
+  ctxL.fillText('p = mv', px + pLen + 8, py + 6);
+
+  // Particle P &amp; Origin O
+  ctxL.fillStyle = '#fb7185'; ctxL.strokeStyle = '#fff'; ctxL.lineWidth = 2.5;
+  ctxL.beginPath(); ctxL.arc(px, py, 10, 0, Math.PI * 2); ctxL.fill(); ctxL.stroke();
+
+  ctxL.fillStyle = '#fbbf24'; ctxL.strokeStyle = '#080e1c'; ctxL.lineWidth = 2;
+  ctxL.beginPath(); ctxL.arc(ox, oy, 9, 0, Math.PI * 2); ctxL.fill(); ctxL.stroke();
+  ctxL.fillStyle = '#fbbf24'; ctxL.font = 'bold 17px sans-serif';
+  ctxL.fillText('Origin O (⊗ Into screen)', ox - 92, oy + 32);
+
+  // Live math
+  const rMag = Math.hypot(lSt.x, lSt.d);
+  const sinTh = rMag &gt; 0.01 ? (lSt.d / rMag) : 0;
+  const thDeg = Math.asin(Math.min(1, sinTh)) * 180 / Math.PI;
+  const lVal = lSt.d * lSt.p;
+
+  ctxL.fillStyle = lVal &gt; 0 ? '#34d399' : '#94a3b8';
+  ctxL.font = 'bold 18px sans-serif';
+  ctxL.fillText(lVal &gt; 0 ? `CONSTANT l = d · p = ${lVal.toFixed(1)} kg·m²/s (⊗)` : 'Line of motion passes through O ⇒ l = 0!', 26, 36);
+
+  document.getElementById('ro-l-r').textContent = rMag.toFixed(2) + ' m';
+  document.getElementById('ro-l-th').textContent = thDeg.toFixed(0) + '°';
+  document.getElementById('ro-l-val').textContent = lVal.toFixed(1);
+  document.getElementById('f-l').textContent =
+    `l = r·p·sin(θ) = ${rMag.toFixed(1)} × ${lSt.p} × sin(${thDeg.toFixed(0)}°) = d·p = ${lVal.toFixed(1)} kg·m²/s`;
+}
+
+// ================= 3. dl/dt = tau &amp; CENTRAL ORBIT =================
+const cvDl = document.getElementById('cv-dldt');
+const ctxDl = cvDl.getContext('2d');
+let dl = {
+  mode: 'torq', // 'torq' | 'orbit'
+  ft: 4.0, w: 0.5, th: 0, radPulse: 0, histL: [],
+  ecc: 0.55, orbTh: 0
+};
+
+document.getElementById('dl-mode-torq').onclick = () =&gt; {
+  dl.mode = 'torq';
+  document.getElementById('dl-mode-torq').classList.add('active');
+  document.getElementById('dl-mode-orbit').classList.remove('active');
+  document.getElementById('dl-ctrl-torq').style.display = '';
+  document.getElementById('dl-ctrl-orbit').style.display = 'none';
+  document.getElementById('dl-hint').textContent = 'Apply tangential F to change l; radial F gives τ = 0!';
+  document.getElementById('dl-callout').innerHTML = '&lt;strong&gt;Rotational 2nd Law (NCERT Eq. 6.23):&lt;/strong&gt; &lt;strong&gt;dl/dt = τ&lt;/strong&gt;. Notice that pushing &lt;em&gt;radially&lt;/em&gt; creates zero torque, so &lt;strong&gt;l&lt;/strong&gt; never changes. Only tangential force creates torque and tilts the l(t) curve!';
+};
+document.getElementById('dl-mode-orbit').onclick = () =&gt; {
+  dl.mode = 'orbit';
+  document.getElementById('dl-mode-orbit').classList.add('active');
+  document.getElementById('dl-mode-torq').classList.remove('active');
+  document.getElementById('dl-ctrl-torq').style.display = 'none';
+  document.getElementById('dl-ctrl-orbit').style.display = '';
+  document.getElementById('dl-hint').textContent = 'Gravity points straight at Sun (r ∥ F) ⇒ τ = 0 ⇒ L = const!';
+  document.getElementById('dl-callout').innerHTML = '&lt;strong&gt;Central Force Conservation:&lt;/strong&gt; Gravity always points along &lt;strong&gt;r&lt;/strong&gt; toward the Sun, so &lt;strong&gt;τ = r × F = 0&lt;/strong&gt; everywhere! Thus &lt;strong&gt;L = m r v⊥&lt;/strong&gt; stays strictly conserved — the planet speeds up near the Sun and slows down far away!';
+};
+document.getElementById('sl-dl-ft').oninput = e =&gt; {
+  dl.ft = parseFloat(e.target.value);
+  document.getElementById('val-dl-ft').textContent = `${dl.ft &gt;= 0 ? '+' : ''}${dl.ft.toFixed(1)} N`;
+};
+document.getElementById('btn-dl-rad').onclick = () =&gt; { dl.radPulse = 0.85; };
+document.getElementById('btn-dl-rst').onclick = () =&gt; { dl.w = 0; dl.histL = []; };
+document.getElementById('sl-dl-ecc').oninput = e =&gt; {
+  dl.ecc = parseFloat(e.target.value);
+  document.getElementById('val-dl-ecc').textContent = dl.ecc.toFixed(2);
+};
+
+function stepDlDt(dt) {
+  const W = cvDl.width, H = cvDl.height;
+  ctxDl.clearRect(0, 0, W, H);
+  ctxDl.fillStyle = '#080e1c';
+  ctxDl.fillRect(0, 0, W, H);
+
+  if (dl.mode === 'torq') {
+    const r = 2.0, m = 1.5;
+    const tau = r * dl.ft; // N·m
+    const I = m * r * r; // 6 kg·m^2
+    dl.w = Math.max(-5.5, Math.min(5.5, dl.w + (tau / I) * dt));
+    dl.th += dl.w * dt;
+    if (dl.radPulse &gt; 0) dl.radPulse = Math.max(0, dl.radPulse - dt);
+    const L = I * dl.w;
+    dl.histL.push(L);
+    if (dl.histL.length &gt; 150) dl.histL.shift();
+
+    // Left: Circular track
+    const cx = 215, cy = 235, R = 135;
+    ctxDl.strokeStyle = '#334155'; ctxDl.lineWidth = 3;
+    ctxDl.beginPath(); ctxDl.arc(cx, cy, R, 0, Math.PI * 2); ctxDl.stroke();
+
+    const a = -dl.th;
+    const px = cx + R * Math.cos(a), py = cy + R * Math.sin(a);
+    ctxDl.strokeStyle = '#38bdf8'; ctxDl.lineWidth = 3;
+    ctxDl.beginPath(); ctxDl.moveTo(cx, cy); ctxDl.lineTo(px, py); ctxDl.stroke();
+
+    // Tangential force arrow
+    const tx = Math.sin(a), ty = -Math.cos(a);
+    if (Math.abs(dl.ft) &gt; 0.2) {
+      drawArrow(ctxDl, px, py, px + tx * dl.ft * 12, py + ty * dl.ft * 12, '#fb7185', 4.5);
+    }
+    // Radial force pulse arrow (shows τ = 0!)
+    if (dl.radPulse &gt; 0) {
+      drawArrow(ctxDl, px, py, px + Math.cos(a) * 68, py + Math.sin(a) * 68, '#fbbf24', 4.5);
+      ctxDl.fillStyle = '#fbbf24'; ctxDl.font = 'bold 16px sans-serif';
+      ctxDl.fillText('Radial F ⇒ τ = 0 (l unchanged!)', 24, 38);
+    }
+
+    ctxDl.fillStyle = '#34d399'; ctxDl.strokeStyle = '#fff'; ctxDl.lineWidth = 2.5;
+    ctxDl.beginPath(); ctxDl.arc(px, py, 10, 0, Math.PI * 2); ctxDl.fill(); ctxDl.stroke();
+    ctxDl.fillStyle = '#fbbf24';
+    ctxDl.beginPath(); ctxDl.arc(cx, cy, 6, 0, Math.PI * 2); ctxDl.fill();
+
+    // Right: Live l(t) graph
+    const gx = 430, gyMid = 235, gw = 255, gh = 140;
+    ctxDl.strokeStyle = '#475569'; ctxDl.lineWidth = 2;
+    ctxDl.beginPath(); ctxDl.moveTo(gx, gyMid - gh); ctxDl.lineTo(gx, gyMid + gh); ctxDl.stroke();
+    ctxDl.beginPath(); ctxDl.moveTo(gx, gyMid); ctxDl.lineTo(gx + gw, gyMid); ctxDl.stroke();
+    ctxDl.fillStyle = '#fbbf24'; ctxDl.font = 'bold 15px sans-serif';
+    ctxDl.fillText('l(t) — slope = dl/dt = τ', gx + 10, gyMid - gh - 12);
+
+    if (dl.histL.length &gt; 1) {
+      ctxDl.strokeStyle = '#fbbf24'; ctxDl.lineWidth = 3.5;
+      ctxDl.beginPath();
+      dl.histL.forEach((v, i) =&gt; {
+        const x = gx + (i / 149) * gw;
+        const y = gyMid - (v / 36) * gh;
+        if (i === 0) ctxDl.moveTo(x, y); else ctxDl.lineTo(x, y);
+      });
+      ctxDl.stroke();
+    }
+
+    document.getElementById('k-dl-1').textContent = 'Torque τ';
+    document.getElementById('k-dl-2').textContent = 'Speed v';
+    document.getElementById('k-dl-3').textContent = 'Live l';
+    document.getElementById('ro-dl-1').textContent = `${tau &gt;= 0 ? '+' : ''}${tau.toFixed(1)} N·m`;
+    document.getElementById('ro-dl-2').textContent = `${(dl.w * r).toFixed(1)} m/s`;
+    document.getElementById('ro-dl-3').textContent = `${L.toFixed(1)}`;
+  } else {
+    // Central force elliptical orbit: r(th) = p / (1 + e cos th), dth/dt = L / r^2
+    const aSemi = 215, e = dl.ecc;
+    const pParam = aSemi * (1 - e * e);
+    const rNow = pParam / (1 + e * Math.cos(dl.orbTh));
+    const Lconst = 36000; // visual constant for Keplerian speed
+    dl.orbTh += (Lconst / (rNow * rNow)) * dt;
+
+    // Focus (Sun) positioned so ellipse stays nicely centered
+    const cxEll = W / 2;
+    const sunX = cxEll + aSemi * e;
+    const sunY = H / 2 + 10;
+
+    // Draw ellipse orbit
+    ctxDl.strokeStyle = '#334155'; ctxDl.lineWidth = 2.5;
+    ctxDl.beginPath();
+    for (let i = 0; i &lt;= 120; i++) {
+      const a = (i / 120) * Math.PI * 2;
+      const rr = pParam / (1 + e * Math.cos(a));
+      const ex = sunX + rr * Math.cos(a), ey = sunY - rr * Math.sin(a);
+      if (i === 0) ctxDl.moveTo(ex, ey); else ctxDl.lineTo(ex, ey);
+    }
+    ctxDl.closePath(); ctxDl.stroke();
+
+    const px = sunX + rNow * Math.cos(dl.orbTh);
+    const py = sunY - rNow * Math.sin(dl.orbTh);
+
+    // Position vector r (cyan)
+    ctxDl.strokeStyle = '#38bdf8'; ctxDl.lineWidth = 3;
+    ctxDl.beginPath(); ctxDl.moveTo(sunX, sunY); ctxDl.lineTo(px, py); ctxDl.stroke();
+
+    // Central gravitational force F pointing directly from planet to Sun (anti-parallel to r!)
+    const fDirX = (sunX - px) / rNow, fDirY = (sunY - py) / rNow;
+    const fLen = Math.min(rNow - 24, 18000 / (rNow * 1.4));
+    drawArrow(ctxDl, px, py, px + fDirX * fLen, py + fDirY * fLen, '#fb7185', 4.5);
+
+    // Velocity tangent vector (proportional to actual orbital speed!)
+    const drdth = (pParam * e * Math.sin(dl.orbTh)) / Math.pow(1 + e * Math.cos(dl.orbTh), 2);
+    const dthdt = Lconst / (rNow * rNow);
+    const vx = (drdth * Math.cos(dl.orbTh) - rNow * Math.sin(dl.orbTh)) * dthdt;
+    const vy = -(drdth * Math.sin(dl.orbTh) + rNow * Math.cos(dl.orbTh)) * dthdt;
+    const vScale = 0.22;
+    drawArrow(ctxDl, px, py, px + vx * vScale, py + vy * vScale, '#34d399', 4.5);
+
+    // Sun &amp; Planet
+    ctxDl.fillStyle = '#fbbf24';
+    ctxDl.beginPath(); ctxDl.arc(sunX, sunY, 18, 0, Math.PI * 2); ctxDl.fill();
+    ctxDl.fillStyle = '#08101f'; ctxDl.font = 'bold 13px sans-serif'; ctxDl.textAlign = 'center';
+    ctxDl.fillText('Sun', sunX, sunY + 4); ctxDl.textAlign = 'left';
+
+    ctxDl.fillStyle = '#38bdf8'; ctxDl.strokeStyle = '#fff'; ctxDl.lineWidth = 2.5;
+    ctxDl.beginPath(); ctxDl.arc(px, py, 10, 0, Math.PI * 2); ctxDl.fill(); ctxDl.stroke();
+
+    ctxDl.fillStyle = '#34d399'; ctxDl.font = 'bold 16px sans-serif';
+    ctxDl.fillText('F_gravity antiparallel to r ⇒ τ = 0 ⇒ L = m·r·v⊥ is CONSTANT!', 26, 36);
+
+    const speed = Math.hypot(vx, vy) / 45;
+    document.getElementById('k-dl-1').textContent = 'Torque τ';
+    document.getElementById('k-dl-2').textContent = 'Planet Speed v';
+    document.getElementById('k-dl-3').textContent = 'L (Conserved)';
+    document.getElementById('ro-dl-1').textContent = '0.0 N·m';
+    document.getElementById('ro-dl-2').textContent = `${speed.toFixed(1)} model units/s`;
+    document.getElementById('ro-dl-3').textContent = '36.0 (Const!)';
+  }
+}
+
+// ================= 4. SYSTEM INTERNAL TORQUE CANCEL &amp; EX. 6.5 =================
+(function drawInternalCancel() {
+  const svg = document.getElementById('svg-sys');
+  const ox = 62, oy = 165;
+  const x1 = 152, y1 = 92, x2 = 282, y2 = 52;
+  // Line joining P1 and P2: unit vector u
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  const ux = dx / L, uy = dy / L;
+  // Foot of perpendicular from O to line P1P2
+  const proj = (ox - x1) * ux + (oy - y1) * uy;
+  const fx = x1 + proj * ux, fy = y1 + proj * uy;
+
+  svg.innerHTML = `
+    &lt;defs&gt;
+      &lt;marker id=&quot;ms-g&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;8&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0L10 5L0 10z&quot; fill=&quot;#34d399&quot;/&gt;&lt;/marker&gt;
+    &lt;/defs&gt;
+    &lt;!-- Shared line of action --&gt;
+    &lt;line x1=&quot;${x1 - ux*120}&quot; y1=&quot;${y1 - uy*120}&quot; x2=&quot;${x2 + ux*60}&quot; y2=&quot;${y2 + uy*60}&quot; stroke=&quot;#34d399&quot; stroke-dasharray=&quot;5 4&quot; stroke-width=&quot;1.5&quot; opacity=&quot;0.6&quot;/&gt;
+    &lt;!-- Shared lever arm r_perp --&gt;
+    &lt;line x1=&quot;${ox}&quot; y1=&quot;${oy}&quot; x2=&quot;${fx}&quot; y2=&quot;${fy}&quot; stroke=&quot;#fbbf24&quot; stroke-width=&quot;2.5&quot;/&gt;
+    &lt;text x=&quot;${(ox+fx)/2 - 22}&quot; y=&quot;${(oy+fy)/2}&quot; fill=&quot;#fbbf24&quot; font-size=&quot;11.5&quot; font-weight=&quot;800&quot;&gt;Same r⊥&lt;/text&gt;
+    &lt;!-- r1, r2 --&gt;
+    &lt;line x1=&quot;${ox}&quot; y1=&quot;${oy}&quot; x2=&quot;${x1}&quot; y2=&quot;${y1}&quot; stroke=&quot;#38bdf8&quot; stroke-dasharray=&quot;3 3&quot; stroke-width=&quot;1.5&quot;/&gt;
+    &lt;line x1=&quot;${ox}&quot; y1=&quot;${oy}&quot; x2=&quot;${x2}&quot; y2=&quot;${y2}&quot; stroke=&quot;#a78bfa&quot; stroke-dasharray=&quot;3 3&quot; stroke-width=&quot;1.5&quot;/&gt;
+    &lt;!-- Internal force pair along connecting line --&gt;
+    &lt;line x1=&quot;${x1}&quot; y1=&quot;${y1}&quot; x2=&quot;${x1 + ux*48}&quot; y2=&quot;${y1 + uy*48}&quot; stroke=&quot;#34d399&quot; stroke-width=&quot;3.5&quot; marker-end=&quot;url(#ms-g)&quot;/&gt;
+    &lt;line x1=&quot;${x2}&quot; y1=&quot;${y2}&quot; x2=&quot;${x2 - ux*48}&quot; y2=&quot;${y2 - uy*48}&quot; stroke=&quot;#34d399&quot; stroke-width=&quot;3.5&quot; marker-end=&quot;url(#ms-g)&quot;/&gt;
+    &lt;text x=&quot;${x1 + ux*28}&quot; y=&quot;${y1 + uy*28 - 10}&quot; fill=&quot;#34d399&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot;&gt;F₁₂&lt;/text&gt;
+    &lt;text x=&quot;${x2 - ux*36}&quot; y=&quot;${y2 - uy*36 - 10}&quot; fill=&quot;#34d399&quot; font-size=&quot;11&quot; font-weight=&quot;800&quot;&gt;F₂₁&lt;/text&gt;
+    &lt;!-- Particles &amp; Origin --&gt;
+    &lt;circle cx=&quot;${x1}&quot; cy=&quot;${y1}&quot; r=&quot;11&quot; fill=&quot;#38bdf8&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;text x=&quot;${x1}&quot; y=&quot;${y1+4}&quot; fill=&quot;#08101f&quot; font-size=&quot;10.5&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;1&lt;/text&gt;
+    &lt;circle cx=&quot;${x2}&quot; cy=&quot;${y2}&quot; r=&quot;11&quot; fill=&quot;#a78bfa&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;text x=&quot;${x2}&quot; y=&quot;${y2+4}&quot; fill=&quot;#08101f&quot; font-size=&quot;10.5&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;2&lt;/text&gt;
+    &lt;circle cx=&quot;${ox}&quot; cy=&quot;${oy}&quot; r=&quot;7&quot; fill=&quot;#fbbf24&quot;/&gt;
+    &lt;text x=&quot;${ox - 16}&quot; y=&quot;${oy + 20}&quot; fill=&quot;#fbbf24&quot; font-size=&quot;11.5&quot; font-weight=&quot;800&quot;&gt;Origin O&lt;/text&gt;
+    &lt;text x=&quot;180&quot; y=&quot;24&quot; fill=&quot;#34d399&quot; font-size=&quot;12.5&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot;&gt;τ₁₂ + τ₂₁ = (r⊥ F) − (r⊥ F) = 0&lt;/text&gt;
+  `;
+})();
+
+// NCERT Example 6.5 Calculator
+let exR = [1, -1, 1];
+let exF = [7, 3, -5];
+
+function fmtVec(v) {
+  const [x, y, z] = v;
+  const part = (val, u, first) =&gt; {
+    if (val === 0) return '';
+    const sign = val &gt; 0 ? (first ? '' : ' + ') : (first ? '−' : ' − ');
+    const abs = Math.abs(val);
+    return `${sign}${abs === 1 ? '' : abs}${u}`;
+  };
+  let s = part(x, 'î', true);
+  s += part(y, 'ĵ', s === '');
+  s += part(z, 'k̂', s === '');
+  return s || '0';
+}
+
+function renderEx65() {
+  const tx = exR[1] * exF[2] - exR[2] * exF[1];
+  const ty = -(exR[0] * exF[2] - exR[2] * exF[0]);
+  const tz = exR[0] * exF[1] - exR[1] * exF[0];
+  document.getElementById('f-ex65').textContent = `τ = r × F = ${fmtVec([tx, ty, tz])} N·m`;
+
+  const drawStep = (id, arr, labels, colVar) =&gt; {
+    const box = document.getElementById(id);
+    box.innerHTML = '';
+    arr.forEach((val, idx) =&gt; {
+      const d = document.createElement('div');
+      d.className = 'stepper';
+      d.innerHTML = `&lt;div class=&quot;stepper-lbl&quot;&gt;${labels[idx]}&lt;/div&gt;` +
+        `&lt;div class=&quot;stepper-row&quot;&gt;` +
+        `&lt;button class=&quot;st-btn&quot; data-d=&quot;-1&quot;&gt;−&lt;/button&gt;` +
+        `&lt;span class=&quot;st-val&quot; style=&quot;color:var(${colVar})&quot;&gt;${val}&lt;/span&gt;` +
+        `&lt;button class=&quot;st-btn&quot; data-d=&quot;1&quot;&gt;+&lt;/button&gt;&lt;/div&gt;`;
+      d.querySelectorAll('.st-btn').forEach(btn =&gt; {
+        btn.onclick = () =&gt; {
+          arr[idx] = Math.max(-9, Math.min(9, arr[idx] + parseInt(btn.dataset.d)));
+          renderEx65();
+        };
+      });
+      box.appendChild(d);
+    });
+  };
+  drawStep('ex65-r', exR, ['x', 'y', 'z'], '--cyan');
+  drawStep('ex65-f', exF, ['F_x', 'F_y', 'F_z'], '--rose');
+}
+document.getElementById('btn-ex65-rst').onclick = () =&gt; { exR = [1, -1, 1]; exF = [7, 3, -5]; renderEx65(); };
+renderEx65();
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz67 = [
+  {
+    emoji: '🚪',
+    title: 'Why is a door handle placed near the outer edge, far from the hinges?',
+    desc: 'Recall τ = r⊥ · F.',
+    opts: [
+      'To reduce the mass of the door',
+      'To maximize the lever arm r⊥, so less force F is needed for the same torque',
+      'To make the torque perpendicular to the hinges',
+      'Because force cannot act near the hinges'
+    ],
+    ans: 1,
+    exp: 'Correct! Maximizing the lever arm r⊥ lets you produce the required turning torque τ with much smaller force F.'
+  },
+  {
+    emoji: '📏',
+    title: 'Torque (N·m) and Work (J = N·m) have the exact same dimensions [M L² T⁻²]. Are they the same physical quantity?',
+    desc: 'Think about scalar vs. vector products.',
+    opts: [
+      'Yes, torque is just rotational work',
+      'No — Work is a scalar (F · dr), while Torque is a vector (r × F)',
+      'Yes, both are vectors',
+      'No — Torque has units of kg·m/s'
+    ],
+    ans: 1,
+    exp: 'Correct! Work is a scalar dot product (measured in Joules), whereas Torque is a vector cross product (written in N·m, never Joules).'
+  },
+  {
+    emoji: '🏹',
+    title: 'NCERT Example 6.6: A particle moves in a straight line at constant velocity v.',
+    desc: 'What can we say about its angular momentum l about a fixed point O not on its line of motion?',
+    opts: [
+      'l = 0 because the path is straight, not circular',
+      'l increases continuously as r grows',
+      'l is non-zero and stays constant (l = d · mv)',
+      'l reverses direction as the particle passes O'
+    ],
+    ans: 2,
+    exp: 'Correct! Although r and θ both change, r sin θ = d stays constant, so l = d · mv is constant and non-zero!'
+  },
+  {
+    emoji: '🪐',
+    title: 'Why is the angular momentum L of a planet orbiting the Sun conserved?',
+    desc: 'Consider the gravitational force vector F relative to the position vector r from the Sun.',
+    opts: [
+      'Because the planet’s speed is constant',
+      'Because gravity is a central force (F ∥ r), so τ = r × F = 0',
+      'Because the Sun has zero mass',
+      'Because the orbit is always a circle'
+    ],
+    ans: 1,
+    exp: 'Correct! Gravitational pull points straight along r toward the Sun, so τ = r × F = 0 ⇒ dL/dt = 0 ⇒ L = constant!'
+  },
+  {
+    emoji: '⚖️',
+    title: 'In dL/dt = τ_ext for a system of particles, why does the sum of internal torques τ_int vanish?',
+    desc: 'Remember the strong form of Newton’s 3rd Law (NCERT Section 6.7).',
+    opts: [
+      'Internal forces are always zero',
+      'Internal forces are equal, opposite, and act along the line joining the two particles, so their torques cancel in pairs',
+      'Internal forces only cause linear acceleration',
+      'Only rigid bodies have τ_int = 0'
+    ],
+    ans: 1,
+    exp: 'Correct! Equal and opposite forces along the same line of action share the exact same lever arm r⊥ about O, so τ₁₂ + τ₂₁ = 0.'
+  },
+  {
+    emoji: '🧮',
+    title: 'If F = 20 N is applied at r = 2 m from a pivot at angle θ = 30° to r, what is the torque?',
+    desc: 'Use τ = r F sin θ (note sin 30° = 0.5).',
+    opts: [
+      '10 N·m',
+      '20 N·m',
+      '34.6 N·m',
+      '40 N·m'
+    ],
+    ans: 1,
+    exp: 'Correct! τ = 2 × 20 × sin(30°) = 40 × 0.5 = 20 N·m.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz67[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz67.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz67.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) =&gt; {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () =&gt; {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz67.length}`;
+      if (qIdx &lt; quiz67.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () =&gt; { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () =&gt; { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (curTab === 1) stepStraightL(dt);
+  else if (curTab === 2) stepDlDt(dt);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<p class="muted-sm">Interactive lab: source <a href="https://drive.google.com/file/d/1zkos2FRoaEA_51i5m0Dih1qzg9avzTgb/view">Gemini 6.7 HTML</a>. The full original interface, canvas/SVG, controls and quiz are bundled here; the sandbox isolates its scripts from the notes.</p>
+</section>
+
+<section class="sheet" id="law"><div class="kicker">05 • Core derivation</div><h2>Torque is the rate of change of angular momentum</h2>
+<p>This is the rotational counterpart of Newton's second law. Derive it rather than memorising it.</p>
+<ol class="steps"><li>Start with <span class="math"><span class="vec">l</span> = <span class="vec">r</span> × <span class="vec">p</span></span>.</li>
+<li>Differentiate the cross product, preserving the order:
+<div class="eq small"><span class="formula">d<span class="vec">l</span>/dt = (d<span class="vec">r</span>/dt) × <span class="vec">p</span> + <span class="vec">r</span> × (d<span class="vec">p</span>/dt)</span></div></li>
+<li>Since d<span class="math"><span class="vec">r</span>/dt = <span class="vec">v</span></span> and <span class="math"><span class="vec">p</span> = m<span class="vec">v</span></span>, the first term is <span class="math"><span class="vec">v</span> × m<span class="vec">v</span> = <strong>0</strong></span>; a vector crossed with itself vanishes.</li>
+<li>For a constant-mass Newtonian particle, d<span class="math"><span class="vec">p</span>/dt = <span class="vec">F</span></span>, so the second term is <span class="math"><span class="vec">r</span> × <span class="vec">F</span> = <span class="vec">τ</span></span>.</li></ol>
+<div class="eq"><span class="formula">d<span class="vec">l</span>/dt = <span class="vec">τ</span></span><span class="tag">6.27</span></div>
+<p><strong>Meaning:</strong> torque changes angular momentum — in magnitude, direction, or both. A zero torque does not require zero angular momentum: it requires <strong>constant</strong> angular momentum.</p>
+<h3>Extension: angular impulse</h3><div class="eq small"><span class="formula">Δ<span class="vec">l</span> = ∫<sub>t₁</sub><sup>t₂</sup> <span class="vec">τ</span> dt ; &nbsp; if τ constant, Δ<span class="vec">l</span> = <span class="vec">τ</span> Δt</span></div>
+<p>For an instantaneous collision with a wall, use the change in angular momentum or the angular impulse; you do not need to model the huge, short-lived contact force.</p>
+</section>
+
+<section class="sheet" id="system"><div class="kicker">06 • Many-particle systems</div><h2>Why internal torques cancel</h2>
+<p>Choose the <strong>same fixed inertial origin O</strong> for every particle. Total angular momentum is the <em>vector sum</em> of each particle's angular momentum:</p>
+<div class="eq"><span class="formula"><span class="vec">L</span> = ∑<sub>i</sub> <span class="vec">l</span><sub>i</sub> = ∑<sub>i</sub> (<span class="vec">r</span><sub>i</sub> × <span class="vec">p</span><sub>i</sub>)</span><span class="tag">6.25b</span></div>
+<div class="eq small"><span class="formula">d<span class="vec">L</span>/dt = ∑<sub>i</sub> (<span class="vec">r</span><sub>i</sub> × <span class="vec">F</span><sub>i</sub>) = <span class="vec">τ</span><sub>ext</sub> + <span class="vec">τ</span><sub>int</sub></span><span class="tag">6.28a</span></div>
+<h3>The force-pair proof (crucial assumption)</h3>
+<p>Particles 1 and 2 exert equal, opposite <strong>central</strong> forces on each other: <span class="math"><span class="vec">F</span><sub>12</sub> = −<span class="vec">F</span><sub>21</sub></span>, each acting <em>along the line joining them</em>. Their combined torque is</p>
+<div class="eq small"><span class="formula"><span class="vec">τ</span><sub>12</sub> + <span class="vec">τ</span><sub>21</sub> = (<span class="vec">r</span><sub>1</sub> − <span class="vec">r</span><sub>2</sub>) × <span class="vec">F</span><sub>12</sub> = 0</span></div>
+<p>Because the relative position vector and the internal force are parallel/antiparallel, their cross product is zero. Every internal pair cancels in this way, leaving:</p>
+<div class="eq"><span class="formula">d<span class="vec">L</span>/dt = <span class="vec">τ</span><sub>ext</sub></span><span class="tag">6.28b</span></div>
+<div class="caution"><strong>Never omit the condition.</strong> Equal-and-opposite internal forces alone do <em>not</em> mathematically guarantee vanishing torque if they form a couple. NCERT assumes the strong (central-force) form of Newton's third law here. In more general systems, include internal angular momentum such as spin/field contributions when necessary.</div>
+<p>This applies to a rigid body or a deforming system, provided the stated assumptions hold. Compare with <span class="math">d<span class="vec">P</span>/dt = <span class="vec">F</span><sub>ext</sub></span>: internal forces cancel for linear momentum, and internal <em>central</em> torques cancel for angular momentum.</p>
+</section>
+
+<section class="sheet" id="conserve"><div class="kicker">07 • The conservation law</div><h2>Zero net external torque → conserved angular momentum</h2>
+<div class="eq"><span class="formula"><span class="vec">τ</span><sub>ext</sub> = 0 &nbsp;⇒&nbsp; d<span class="vec">L</span>/dt = 0 &nbsp;⇒&nbsp; <span class="vec">L</span> = constant</span><span class="tag">6.29a</span></div>
+<div class="eq small"><span class="formula">L<sub>x</sub> = K₁, &nbsp; L<sub>y</sub> = K₂, &nbsp; L<sub>z</sub> = K₃</span><span class="tag">6.29b</span></div>
+<p><strong>Vector law:</strong> both magnitude and direction remain unchanged when the full external torque vector vanishes. When only one <em>component</em> of external torque is zero, only the corresponding angular-momentum component is guaranteed constant.</p>
+<div class="grid2"><div class="tile"><strong>Planet under gravity</strong><small>Gravity acts along the Sun–planet radius. r × F = 0 about the Sun, so orbital angular momentum remains constant even as speed changes along an elliptical orbit.</small></div>
+<div class="tile"><strong>Person on a rotating platform</strong><small>With no external torque about the spin axis, angular momentum about that axis is conserved, even when the mass distribution changes. The formula Iω belongs to the upcoming fixed-axis discussion.</small></div></div>
+<p>The spinning bicycle-rim experiment illustrates a different case: gravity can exert a torque perpendicular to the axle's angular momentum and continuously turn the <em>direction</em> of L (precession), without necessarily changing its magnitude much.</p>
+<div class="caution">Zero <em>net</em> torque is not equivalent to “no forces”. Forces may be nonzero but radial, may create no component along the chosen axis, or may have mutually cancelling torques.</div>
+</section>
+
+<section class="sheet" id="ncert"><div class="kicker">08 • Fully worked textbook examples</div><h2>NCERT Examples 6.5 and 6.6</h2>
+<div class="worked"><h3>Example 6.5 • Torque of a three-dimensional force</h3><div class="inside">
+<p><strong>Given:</strong> <span class="math"><span class="vec">r</span> = <b>î</b> − <b>ĵ</b> + <b>k̂</b> m</span>; <span class="math"><span class="vec">F</span> = 7<b>î</b> + 3<b>ĵ</b> − 5<b>k̂</b> N</span>.</p>
+<ol class="steps"><li>Use τ = r × F, not F × r. Cross-product order matters.</li><li>x-component: (−1)(−5) − (1)(3) = 5 − 3 = <strong>2</strong>.</li><li>y-component: (1)(7) − (1)(−5) = 7 + 5 = <strong>12</strong>.</li><li>z-component: (1)(3) − (−1)(7) = 3 + 7 = <strong>10</strong>.</li></ol>
+<div class="answerbox"><strong>Answer:</strong> <span class="math"><span class="vec">τ</span> = 2<b>î</b> + 12<b>ĵ</b> + 10<b>k̂</b> N·m</span>. Its magnitude is √(4+144+100) = <strong>√248 ≈ 15.75 N·m</strong>.</div>
+<p class="muted-sm">The original interactive lab includes a component-by-component torque calculator; change r and F to verify the signs.</p></div></div>
+<div class="worked"><h3>Example 6.6 • A straight-moving particle still has angular momentum</h3><div class="inside">
+<p><strong>Task:</strong> prove that a particle moving at constant velocity has constant angular momentum about <em>any fixed point</em>.</p>
+<ol class="steps"><li>Its trajectory is a fixed straight line. Let O be any fixed reference point and d be the perpendicular distance from O to that line.</li><li>Write <span class="math">|l| = |r × mv| = mvr sin θ = mv d</span>.</li><li>Constant m, speed v and line of motion give <strong>constant d</strong>. So |l| is constant, even though r and θ vary.</li><li>The plane defined by r and v remains fixed, so the right-hand-rule direction of l also remains constant.</li><li>Alternatively, constant velocity means F = 0; hence τ = r × F = 0 and dl/dt = 0.</li></ol>
+<div class="answerbox"><strong>Conclusion:</strong> the angular-momentum vector is constant about every fixed point. It is zero only for points that lie on the line of motion.</div></div></div>
+</section>
+
+<section class="sheet" id="exemplar"><div class="kicker">09 • Verified against official figures / answer key</div><h2>NCERT Exemplar • detailed solutions</h2>
+<p>The Exemplar uses <strong>Chapter 7</strong> numbering for this material, although the supplied textbook identifies it as section 6.7. This section solves the problems directly testing torque, angular momentum, their direction, and conservation. Questions primarily about moments of inertia, rigid-body equilibrium, and rolling are deferred to the relevant later sections.</p>
+<div class="anchors"><a href="#e73">7.3</a><a href="#e79">7.9</a><a href="#e710">7.10</a><a href="#e711">7.11</a><a href="#e712">7.12</a><a href="#e719">7.19</a><a href="#e721">7.21</a><a href="#e78">7.8 (bridge)</a><a href="#e724">7.24 (bridge)</a></div>
+<div class="worked" id="e73"><h3>7.3 • Elastic reflection at a wall — answer (b)</h3><div class="inside">
+<p>Particle moves in the yz-plane at height z = a, initially in +y and after reflection in −y. Find ΔL about the origin; Fig. 7.2 in the official PDF establishes the geometry.</p>
+<ol class="steps"><li>At the collision, <span class="math"><span class="vec">r</span> = y<b>ĵ</b> + a<b>k̂</b></span>.</li><li>Initial momentum = mv<b>ĵ</b>. Thus <span class="math"><span class="vec">l</span><sub>i</sub> = (y<b>ĵ</b> + a<b>k̂</b>) × mv<b>ĵ</b> = −mva<b>î</b></span>.</li><li>Final momentum = −mv<b>ĵ</b>. Thus <span class="math"><span class="vec">l</span><sub>f</sub> = +mva<b>î</b></span>.</li><li>Subtract vectors: <span class="math">Δ<span class="vec">l</span> = <span class="vec">l</span><sub>f</sub> − <span class="vec">l</span><sub>i</sub> = +2mva<b>î</b></span>.</li></ol>
+<div class="answerbox"><strong>(b) +2mva ê<sub>x</sub></strong>. The y-coordinate cancels: momentum along y has no torque arm from the y component of r.</div></div></div>
+<div class="worked" id="e79"><h3>7.9 • Which vector relationships are guaranteed? — answers (a), (c)</h3><div class="inside">
+<ol class="steps"><li><strong>(a) True.</strong> For a general rigid body, L need not align with ω; the inertia distribution can create perpendicular components.</li><li><strong>(b) False.</strong> A fixed geometric rotation axis ensures the <em>axial component</em> L<sub>axis</sub> = I<sub>axis</sub>ω, not necessarily that the <em>whole vector</em> L is parallel to ω for an asymmetric body.</li><li><strong>(c) True.</strong> p = mv for an ordinary particle/body with positive scalar mass, so total translational momentum is aligned with velocity of its CM.</li><li><strong>(d) False.</strong> Acceleration can point sideways or opposite to velocity; think circular motion or braking.</li></ol><div class="answerbox"><strong>Select (a) and (c).</strong> Beware the “axial component versus full vector” trap.</div></div></div>
+<div class="worked" id="e710"><h3>7.10 • Two parallel tracks, opposite velocities — answers (a), (d)</h3><div class="inside">
+<p>The official Fig. 7.4 places both tracks below point A: upper particle 1 travels right at perpendicular distance d₁, lower particle 2 travels left at distance d₂ (d₂ &gt; d₁).</p>
+<figure class="figure"><svg viewBox="0 0 570 280" aria-label="Two particles on lines below point A; upper particle moves right at d1 and lower moves left at d2"><defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#196b9d"/></marker></defs><text x="60" y="31" font-size="18" fill="#20394e" font-weight="700">A</text><circle cx="58" cy="38" r="5" fill="#223a56"/><line x1="58" y1="39" x2="58" y2="245" stroke="#93a6b6" stroke-width="1.5" stroke-dasharray="5 5"/><line x1="86" y1="113" x2="510" y2="113" stroke="#adbcc8" stroke-width="2"/><line x1="86" y1="231" x2="510" y2="231" stroke="#adbcc8" stroke-width="2"/><line x1="58" y1="38" x2="308" y2="113" stroke="#829ab0" stroke-width="2"/><line x1="58" y1="38" x2="280" y2="231" stroke="#829ab0" stroke-width="2"/><circle cx="308" cy="113" r="10" fill="#1f85b1"/><circle cx="280" cy="231" r="10" fill="#be7a25"/><path d="M322 113H411" stroke="#196b9d" stroke-width="4" marker-end="url(#b1)"/><path d="M266 231H155" stroke="#196b9d" stroke-width="4" marker-end="url(#b1)"/><text x="292" y="90" font-size="16" fill="#235172">1</text><text x="282" y="262" font-size="16" fill="#795324">2</text><text x="21" y="93" fill="#58748e" font-size="15">d₁</text><text x="21" y="191" fill="#58748e" font-size="15">d₂</text><text x="435" y="103" fill="#1b6f9e" font-size="15">+v</text><text x="106" y="218" fill="#1b6f9e" font-size="15">−v</text></svg><figcaption>Fig. B • Schematic based on Exemplar Fig. 7.4. Use the perpendicular distances d₁, d₂; the lengths of the position vectors are not the lever arms.</figcaption></figure>
+<ol class="steps"><li>Particle 1: r is downward from A while p points right. Using r × p, l₁ points <strong>out of page</strong>, magnitude mvd₁. So (a) is true.</li><li>Particle 2: r is downward, p points left. Therefore l₂ points <strong>into page</strong>, magnitude mvd₂, not mvr₂. Hence (b) is false.</li><li>Vector-add with out-of-page positive: <span class="math">L<sub>z</sub> = mv d₁ − mv d₂ = −mv(d₂−d₁)</span>.</li><li>The result points <strong>into page</strong> with magnitude mv(d₂−d₁), precisely option (d); (c) incorrectly uses distances and directions.</li></ol><div class="answerbox"><strong>Select (a), (d).</strong> Do not add the two positive magnitudes without signs.</div></div></div>
+<div class="worked" id="e711"><h3>7.11 • Zero external torque about an axis — all options (a)–(d)</h3><div class="inside">
+<p>This MCQ asks about the <em>component of torque along an axis</em>, not necessarily the full torque vector.</p>
+<ol class="steps"><li><strong>(a)</strong> Radial forces from a point on the axis have r × F = 0.</li><li><strong>(b)</strong> Forces applied <em>on</em> the axis have no moment arm about it: τ<sub>axis</sub> = 0.</li><li><strong>(c)</strong> A force parallel to the axis may create some perpendicular torque component but <em>cannot</em> create torque <em>about</em> that axis: (r × F)·ê<sub>axis</sub> = 0.</li><li><strong>(d)</strong> Nonzero individual axial torques can add to zero through cancellation.</li></ol>
+<div class="answerbox"><strong>All four are compatible.</strong> This agrees with the Exemplar answer key; (c) concerns axial projection, not the entire cross product.</div></div></div>
+<div class="worked" id="e712"><h3>7.12 • Force on a lamina; two different axes — answers (b), (c)</h3><div class="inside">
+<p>Refer to <strong>official Fig. 7.5</strong>: z and z′ are different perpendicular axes, with P nearer z′. The figure sets the force direction and the two signed perpendicular lever arms.</p>
+<ol class="steps"><li>About z, curl r towards F: the torque points <strong>+k̂</strong> (out of plane). Thus statement (a), which claims −k̂, is false.</li><li>About z′, the reversed placement of the axis relative to the force line gives <strong>−k̂</strong>. Thus (b) is true.</li><li>Inspect the perpendicular distances to the <em>same force's line of action</em>: the moment arm from z is larger than from z′. Therefore |τ<sub>z</sub>| &gt; |τ<sub>z′</sub>| and (c) is true.</li><li>It is not meaningful to call τ<sub>z</sub> + τ<sub>z′</sub> the “total torque”: these are moments of the <em>same force about different origins</em>. Hence (d) is false.</li></ol><div class="answerbox"><strong>Select (b), (c).</strong> This is an origin trap, not a “torques always add” problem.</div></div></div>
+<div class="worked" id="e719"><h3>7.19 • Does zero torque about O imply zero torque about O′? — No</h3><div class="inside">
+<p>Given nonzero net force F<sub>net</sub> and Στ<sub>O</sub> = 0. Let O′ be displaced from O by vector <span class="math"><span class="vec">a</span></span>.</p>
+<ol class="steps"><li>Each new position vector is <span class="math"><span class="vec">r</span>′<sub>i</sub> = <span class="vec">r</span><sub>i</sub> − <span class="vec">a</span></span>.</li><li>Sum moments: <span class="math">∑<span class="vec">r</span>′<sub>i</sub> × <span class="vec">F</span><sub>i</sub> = ∑<span class="vec">r</span><sub>i</sub> × <span class="vec">F</span><sub>i</sub> − <span class="vec">a</span> × ∑<span class="vec">F</span><sub>i</sub></span>.</li><li>Given the first sum is zero, the second need not vanish because F<sub>net</sub> ≠ 0.</li></ol><div class="eq small"><span class="formula"><span class="vec">τ</span><sub>O′</sub> = <span class="vec">τ</span><sub>O</sub> − <span class="vec">a</span> × <span class="vec">F</span><sub>net</sub> = −<span class="vec">a</span> × <span class="vec">F</span><sub>net</sub></span></div><div class="answerbox"><strong>No.</strong> Torque about the second point is generally nonzero. It would also vanish if a happened to be parallel to F<sub>net</sub>, or if net force were zero.</div></div></div>
+<div class="worked" id="e721"><h3>7.21 • Does a door's weight turn it about vertical hinges? — No</h3><div class="inside">
+<ol class="steps"><li>Take the hinge axis as vertical (z). Weight <span class="math"><span class="vec">W</span> = −mg<b>k̂</b></span> points vertically down.</li><li>The torque about the vertical axis is <span class="math">τ<sub>z</sub> = (<span class="vec">r</span> × <span class="vec">W</span>)·<b>k̂</b> = 0</span>.</li><li>Weight can create a horizontal torque vector that hinges support, but it does not create <em>twisting torque about the vertical hinge axis</em>.</li></ol><div class="answerbox"><strong>No torque about the door's opening/closing axis.</strong> Do not confuse “zero axial torque” with “zero torque vector everywhere.”</div></div></div>
+<h3>Conservation applications — preview of later fixed-axis sections</h3>
+<div class="worked" id="e78"><h3>7.8 • Radial jump from a ring-shaped merry-go-round — answer (b)</h3><div class="inside"><p>Assume negligible external torque about the vertical axis and that the person jumps exactly radially <em>relative to the platform</em> from the rim. A radial relative push does not exert an axial torque on the platform.</p>
+<ol class="steps"><li>Before the jump the ring and person rotate at ω.</li><li>During a radial departure the person's tangential speed relative to ground at release remains Rω; equivalently no axial torque changes the platform's angular momentum.</li><li>Therefore the platform's angular speed after departure stays ω.</li></ol><div class="answerbox"><strong>Answer (b), ω.</strong> It is <em>not</em> 2ω: angular momentum leaves with the person.</div></div></div>
+<div class="worked" id="e724"><h3>7.24 • Coaxial discs brought into frictional contact — full four-part solution</h3><div class="inside">
+<p>Let the discs initially rotate at signed angular speeds ω₁ and ω₂, with moments of inertia I₁ and I₂. They settle to common signed ω after contact. The relative friction torque is internal about their common axis.</p>
+<ol class="steps"><li><strong>(a) Yes, conservation holds about the common axis</strong> if external axial torque is negligible.</li>
+<li><strong>(b) Initial and final angular momentum:</strong> I₁ω₁ + I₂ω₂ = (I₁ + I₂)ω. Hence
+<div class="eq small"><span class="formula">ω = (I₁ω₁ + I₂ω₂)/(I₁ + I₂)</span></div></li>
+<li><strong>(c) Initial kinetic energy:</strong> K<sub>i</sub> = ½(I₁ω₁² + I₂ω₂²). <strong>Final:</strong> K<sub>f</sub> = ½(I₁ + I₂)ω². Substitute the speed above and simplify:
+<div class="eq small"><span class="formula">K<sub>i</sub> − K<sub>f</sub> = I₁I₂(ω₁ − ω₂)²/[2(I₁ + I₂)]</span></div></li>
+<li><strong>(d) Where did energy go?</strong> Into heat, sound, and deformation due to friction. Angular momentum can be conserved while mechanical kinetic energy decreases.</li></ol>
+<div class="answerbox">If ω₁ = ω₂, both initially match and there is no loss. If the discs counter-rotate, retain signs for ω₁ and ω₂ rather than replacing them with positive speeds.</div></div></div>
+<p class="muted-sm">Scope note: Exemplar 7.20 concerns the later distinction between rigid-body equilibrium and internal centripetal forces; 7.17–7.18 and 7.25–7.28 primarily require later rolling/equilibrium/moment-of-inertia tools.</p>
+</section>
+
+<section class="sheet practice" id="try"><div class="kicker">10 • Retrieval practice</div><h2>Predict → solve → reveal</h2>
+<p>Do each in 30–60 seconds before opening the answer. These are original NEET/JEE-style checks, not copied Exemplar questions.</p>
+<details><summary>1. A 4 m lever has a 10 N force at 30° to the lever. What is |τ|? Which change doubles it?</summary><div class="reveal"><strong>20 N·m.</strong> |τ| = 4 × 10 × sin 30° = 20. Doubling F or doubling r (with the angle fixed) doubles |τ|. Changing θ to 90° also doubles it here.</div></details>
+<details><summary>2. A 2 kg particle moves right at 3 m/s along a horizontal path 5 m above O. Find its angular momentum about O (z positive out of page).</summary><div class="reveal"><strong>−30 kg·m²/s along −z.</strong> r<sub>y</sub> = +5 and p<sub>x</sub> = +6, so l<sub>z</sub> = x p<sub>y</sub> − y p<sub>x</sub> = −5×6 = −30. The sign follows the right-hand rule.</div></details>
+<details><summary>3. Net external torque on a system vanishes, but particles collide internally. Can the total L change?</summary><div class="reveal"><strong>No, under NCERT's central internal-force assumption.</strong> Internal equal/opposite central torques cancel pairwise. Individual l<sub>i</sub> values may change but their vector sum remains constant.</div></details>
+<details><summary>4. A constant +6 N·m torque acts for 0.5 s about a fixed axis. Initial axial angular momentum is −1 kg·m²/s. What is final axial angular momentum?</summary><div class="reveal">ΔL = τΔt = +3 kg·m²/s; so L<sub>final</sub> = −1 + 3 = <strong>+2 kg·m²/s</strong>. Signed values matter: the angular momentum reverses direction.</div></details>
+<details><summary>5. Zero torque about the z-axis: must the full torque vector be zero?</summary><div class="reveal"><strong>No.</strong> Only τ·k̂ = 0 is implied. For example r = î, F = k̂ gives r × F = −ĵ: nonzero torque perpendicular to z, but zero torque about the z-axis.</div></details>
+</section>
+
+<section class="sheet" id="revise"><div class="kicker">11 • Two-minute revision sheet</div><h2>Formulas, decisions and the traps to avoid</h2>
+<div class="tablewrap"><table><tr><th>Quantity</th><th>Equation</th><th>Typical unit / interpretation</th></tr>
+<tr><td>Torque about O</td><td>τ = r × F; |τ| = rF sin θ</td><td>N·m; force × lever arm</td></tr>
+<tr><td>Angular momentum of particle</td><td>l = r × p; |l| = mvd</td><td>kg·m²/s; depends on chosen O</td></tr>
+<tr><td>Particle equation</td><td>dl/dt = τ</td><td>Rate of angular momentum change</td></tr>
+<tr><td>Many-particle total</td><td>L = Σ(r<sub>i</sub> × p<sub>i</sub>)</td><td>Vector sum, one common origin</td></tr>
+<tr><td>System law</td><td>dL/dt = τ<sub>ext</sub></td><td>Central internal torques cancel</td></tr>
+<tr><td>Conservation</td><td>τ<sub>ext</sub> = 0 ⇒ L constant</td><td>All three vector components constant</td></tr>
+<tr><td>Origin shift</td><td>τ<sub>O′</sub> = τ<sub>O</sub> − a × F<sub>net</sub></td><td>Changing origin changes torque if F<sub>net</sub> ≠ 0</td></tr></table></div>
+<h3>Five decision rules for exams</h3><ol class="steps"><li>Draw the origin (or axis) first. No origin → the torque/angular momentum calculation is incomplete.</li>
+<li>Find <strong>perpendicular distance</strong> to the force/momentum line, not arbitrary distance to the particle.</li>
+<li>Use <strong>r × F</strong> or <strong>r × p</strong>, never the reversed product; check direction with your right hand.</li>
+<li>Separate <strong>full vectors</strong> from their <strong>axis components</strong> before applying conservation.</li>
+<li>For conservation, check <strong>total external torque</strong>, not whether each force is individually zero.</li></ol>
+<div class="answerbox"><strong>One-sentence memory anchor:</strong> A force changes linear momentum; a torque changes angular momentum; with zero net external torque, the total angular momentum vector stays unchanged.</div>
+<p class="foot"><strong>Sources and scope:</strong> <a href="https://github.com/zwarrior01/questions_extraction/blob/chatgpt/explain-notes/explain_notes/chapter_notes_v2/phy11-rotation/source/6.07.md">NCERT section 6.7 source</a>; <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf">official Exemplar Chapter 7 questions (including figures)</a>; <a href="https://www.ncertbooks.net/exemplar_problems/keep316.pdf">Exemplar answer key/solutions mirror</a>; <a href="https://drive.google.com/file/d/1zkos2FRoaEA_51i5m0Dih1qzg9avzTgb/view">Gemini interactive source HTML</a>. Original explanations and diagrams are authored for this lesson. The animation is educational and not a calibrated laboratory instrument.</p>
+</section>
+<footer class="foot">NCERT Class 11 Physics • 6.7 Torque and Angular Momentum • Self-contained, no external script, font or stylesheet dependencies.</footer>
+</main></div></body></html>
