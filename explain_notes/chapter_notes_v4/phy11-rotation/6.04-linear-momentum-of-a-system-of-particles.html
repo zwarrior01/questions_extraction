@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCERT XI Physics §6.4 — Linear Momentum of a System of Particles | Interactive Study Notes</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage svg, .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Segmented controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-control.three { grid-template-columns: repeat(3, 1fr); }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+  .btn.active-toggle {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+html{scroll-behavior:smooth}body{line-height:1.65}
+header{position:relative;padding:28px max(15px,calc((100vw - 1000px)/2));background:linear-gradient(135deg,#11233e,#0a1424)}
+header h1{font-size:clamp(26px,4.4vw,42px);line-height:1.16;max-width:830px}
+header p{font-size:15px;max-width:760px;line-height:1.6;margin-top:10px}
+main{max-width:1020px;padding:21px 16px 56px}
+.panel{display:block!important;animation:none!important;scroll-margin-top:74px}
+.section-nav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:50;background:#0a1426;border-bottom:1px solid #32465e;padding:10px 12px}
+.section-nav a{flex:0 0 auto;padding:7px 12px;border-radius:30px;background:#1b3048;border:1px solid #456078;color:#ddf0ff;text-decoration:none;font-size:12px;font-weight:750}
+.lesson{margin:30px 0 18px;scroll-margin-top:70px}
+.lesson h2{font-size:clamp(24px,4vw,32px);line-height:1.2;color:#f8fafc;margin:0 0 12px}
+.lesson h3{font-size:19px;line-height:1.35;margin:20px 0 8px;color:#f3f8ff}
+.lesson p,.lesson li{font-size:15px;color:#d6e3f0;line-height:1.75}
+.lesson p{margin:0 0 13px}.lesson ul,.lesson ol{padding-left:24px;margin:12px 0}
+.lesson .eyebrow{font-size:11px;font-weight:800;color:#7ee0ff;letter-spacing:.11em;text-transform:uppercase;margin-bottom:9px}
+.theory{padding:19px;background:#131f34;border:1px solid #344763;border-radius:15px;margin:16px 0}
+.theory p:last-child{margin-bottom:0}
+.lesson .equation{display:flex;gap:10px;justify-content:space-between;align-items:center;overflow-x:auto;white-space:nowrap;background:#0a192b;border:1px solid #31506b;border-radius:9px;padding:10px 13px;margin:11px 0}
+.eq-main{font:normal clamp(16px,2.8vw,22px) Georgia,'Times New Roman',serif;color:#f3f9ff;white-space:nowrap}
+.eqtag{font:700 11px system-ui;color:#97cfe8;white-space:nowrap}
+.vec{font-weight:800;font-style:italic}
+.two-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.note{border-left:4px solid #38bdf8;background:#10283c;padding:12px 16px;margin:15px 0;border-radius:0 9px 9px 0}
+.note.warning{border-left-color:#fbbf24;background:#332a1c}
+.note.green{border-left-color:#34d399;background:#143126}
+.note p{font-size:14px;margin:0}
+.steps{counter-reset:step;list-style:none;padding:0!important}
+.steps li{position:relative;padding:11px 10px 11px 45px!important;background:#0d1a2d;border-radius:8px;margin:8px 0}
+.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:13px;top:13px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#15526b;color:white;font-size:12px;font-weight:800}
+.worked{border:1px solid #3d516e;background:#101e32;padding:17px;border-radius:12px;margin:17px 0}
+.worked h3{margin-top:0}
+details{border:1px solid #39516e;background:#102139;border-radius:10px;margin:10px 0}
+details summary{padding:12px 13px;cursor:pointer;font-weight:700;color:#d6f5ff}
+details .answer{padding:2px 15px 14px}
+.lesson table{border-collapse:collapse;width:100%;font-size:13px}
+.lesson th,.lesson td{border:1px solid #37506b;text-align:left;padding:9px 11px;vertical-align:top}
+.lesson th{background:#183353}.lesson td{background:#0d1c31;color:#dae6f3}
+.table-scroll{overflow-x:auto}
+figure.lesson-figure{margin:13px 0;padding:12px;background:#0b1a2c;border:1px solid #36516d;border-radius:13px}
+.lesson-figure svg{width:100%;height:auto;display:block}
+.lesson-figure figcaption{font-size:12px;line-height:1.55;color:#bbd1e2;margin-top:6px}
+.source-line{font-size:12px!important;color:#a9c4d6!important}
+.source-line a{color:#8fdefd}
+.stage-hint{white-space:normal;max-width:calc(100% - 16px);line-height:1.35;text-align:center}
+.metrics .v{overflow-wrap:anywhere}
+.formula-box{white-space:normal;overflow-wrap:anywhere}
+#svg-vec{touch-action:none}
+@media(max-width:600px){
+main{padding:14px 12px 38px}header{padding:23px 14px}header h1{font-size:29px}header p{font-size:13px}
+.two-cols{grid-template-columns:1fr}.theory{padding:14px}.lesson p{font-size:14px}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics .metric:nth-child(odd):last-child{grid-column:1/-1}
+.lesson .equation{padding:9px}.eq-main{font-size:16px}.card{padding:11px}
+}
+@media print{body{background:white;color:black}header,.section-nav,.btn-row,.slider-group{display:none}.lesson p,.lesson li,.lesson h2,.lesson h3{color:black}.theory,.worked{background:white;color:black}}
+</style>
+</head>
+<body>
+
+
+<header><div class="badge">NCERT · Class XI Physics · Chapter 6 · Section 6.4</div>
+<h1>Linear Momentum of a System of Particles</h1>
+<p>Complete explanations, correct NCERT derivations, worked examples, exam traps, official Exemplar solutions and five live visual explorations.</p></header>
+<nav class="section-nav" aria-label="Jump to lesson"><a href="#intro">Start</a><a href="#maths">P = M V</a><a href="#forces">System force</a><a href="#sec-col">Collisions</a><a href="#sec-dpdt">Graph</a><a href="#frames">COM frame</a><a href="#binary">Binary stars</a><a href="#exemplar">Exemplar</a><a href="#sec-quiz">Quiz</a></nav>
+
+<main>
+<section id="intro" class="lesson"><div class="eyebrow">Learn · Predict · Explore · Apply</div><h2>Many particles, one simple law</h2>
+<p>Two skaters push apart, two pucks collide or a nucleus breaks in two. Every object's velocity may change, but if the net <strong>external</strong> force is zero, the <strong>total momentum vector</strong> of the chosen system cannot change.</p>
+<div class="note"><p><strong>First question:</strong> “What objects belong to my system?” The same push is <em>internal</em> to a two-skater system, but <em>external</em> to a system containing only one skater.</p></div>
+</section>
+<section class="lesson" id="maths"><div class="eyebrow">NCERT Eqs. 6.12–6.15</div><h2>From individual momentum to P = M V<sub>CM</sub></h2>
+<div class="two-cols"><div class="theory"><h3>Single particle</h3>
+<p>Linear momentum is mass multiplied by <strong>velocity</strong>, not speed. For constant mass, Newton’s second law uses the time rate of change of momentum.</p>
+<div class="equation"><span class="eq-main"><span class="vec">p</span> = m<span class="vec">v</span></span><span class="eqtag">6.12</span></div>
+<div class="equation"><span class="eq-main"><span class="vec">F</span> = d<span class="vec">p</span>/dt</span><span class="eqtag">6.13</span></div>
+<p>SI units: kg·m/s = N·s. Momentum and velocity are parallel for positive mass (unless the vector is zero).</p></div>
+<div class="theory"><h3>Whole system</h3><p>For n particles of constant masses, add the momentum vectors. Total mass is M = ∑m<sub>i</sub>.</p>
+<div class="equation"><span class="eq-main"><span class="vec">P</span> = ∑m<sub>i</sub><span class="vec">v</span><sub>i</sub></span><span class="eqtag">6.14</span></div>
+<div class="equation"><span class="eq-main"><span class="vec">P</span> = M<span class="vec">V</span><sub>CM</sub></span><span class="eqtag">6.15</span></div><p><strong>Not</strong> every particle has the COM velocity: it is the <em>mass-weighted velocity average</em>.</p></div></div>
+<h3>The three-line derivation</h3><ol class="steps"><li>Centre of mass: <strong>M R<sub>CM</sub> = ∑m<sub>i</sub>r<sub>i</sub></strong>.</li>
+<li>Differentiate with respect to time, taking masses as constant: <strong>M V<sub>CM</sub> = ∑m<sub>i</sub>v<sub>i</sub></strong>.</li>
+<li>Recognise the sum as the system momentum: <strong>P = M V<sub>CM</sub></strong>.</li></ol>
+<div class="note green"><p><strong>Meaning:</strong> no matter how particles move relative to one another, their total translational momentum behaves like that of a point mass M moving at the COM velocity.</p></div></section>
+  <!-- ================= 1. P = SUM(p_i) = M * V ================= -->
+  <section id="sec-vec" class="panel active">
+    <div class="card">
+      <div class="card-title">1. Total Momentum: P = Σ pᵢ = M · V</div>
+      <div class="card-sub">Drag the glowing arrowheads of p₁, p₂, or p₃! Watch the head-to-tail vector sum equal M·V_cm every single time.</div>
+
+      <div class="stage">
+        <svg id="svg-vec" viewBox="0 0 360 285">
+          <defs>
+            <pattern id="g-vec" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#142038" stroke-width="1"/>
+            </pattern>
+            <marker id="m-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+            <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+            <marker id="m-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fb7185"/></marker>
+            <marker id="m-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+          </defs>
+          <rect width="360" height="285" fill="url(#g-vec)"/>
+          <!-- Axes through center -->
+          <line x1="180" y1="12" x2="180" y2="273" stroke="#253552" stroke-width="1.5"/>
+          <line x1="12" y1="145" x2="348" y2="145" stroke="#253552" stroke-width="1.5"/>
+          <!-- Head-to-tail polygon layer -->
+          <g id="vec-poly"></g>
+          <!-- Individual particle momentum vectors from origin -->
+          <g id="vec-indiv"></g>
+          <!-- Resultant P = M*V -->
+          <line id="vec-P" stroke="#fbbf24" stroke-width="4" marker-end="url(#m-amber)"/>
+          <text id="vec-P-lbl" fill="#fbbf24" font-size="12" font-weight="800"></text>
+          <!-- Draggable handles -->
+          <g id="vec-handles"></g>
+          <circle cx="180" cy="145" r="4.5" fill="#fff"/>
+        </svg>
+        <div class="stage-hint">Drag p₁, p₂, or p₃ tips • Gold arrow = Total P = M·V</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn active-toggle" id="btn-vec-poly">Head-to-Tail Sum: ON</button>
+        <button class="btn" id="btn-vec-zero">Make P = 0!</button>
+      </div>
+
+      <div class="formula-box" id="f-vec">P = p₁ + p₂ + p₃ = (3.0, 2.0) = M·V_cm</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Total Mass M</div><div class="v cyan">6.0 kg</div></div>
+        <div class="metric"><div class="k">|P| = |Σ pᵢ|</div><div class="v amber" id="ro-vec-P">0.0</div></div>
+        <div class="metric"><div class="k">|V_cm| = |P|/M</div><div class="v green" id="ro-vec-V">0.0 m/s</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>NCERT Eqs. 6.14–6.15:</strong> Total momentum <strong>P = m₁v₁ + m₂v₂ + … = M·V</strong>. Tap <em>Make P = 0!</em> to see that a system can have zero total momentum even when every individual particle is moving rapidly!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 2D COLLISION & CONSERVATION ================= -->
+  <section id="sec-col" class="panel">
+    <div class="card">
+      <div class="card-title">2. Collision: Conservation of P (F_ext = 0)</div>
+      <div class="card-sub">Collide two pucks on a frictionless table. Individual momenta p₁ and p₂ change sharply at impact, yet P = p₁ + p₂ and V_cm stay rock-steady!</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="col-elastic">Elastic (e = 1)</button>
+        <button class="seg-btn" id="col-inelastic">Sticky / Inelastic (e = 0)</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv-col" width="720" height="440"></canvas>
+        <div class="stage-hint">Gold COM glides straight through the impact!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-col-fire">Launch Collision</button>
+        <button class="btn" id="btn-col-pause">Pause</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>2D Impact Offset (0 = Head-on)</span><span id="val-col-off">28 px</span></div>
+        <input type="range" id="sl-col-off" min="0" max="54" step="2" value="28">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Target Mass m₂ (vs m₁ = 2 kg)</span><span id="val-col-m2">3.0 kg</span></div>
+        <input type="range" id="sl-col-m2" min="1" max="6" step="0.5" value="3">
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">p₁x / p₂x</div><div class="v cyan" id="ro-col-px">8.0 / 0.0</div></div>
+        <div class="metric"><div class="k">Total Px (Const!)</div><div class="v amber" id="ro-col-Px">8.0</div></div>
+        <div class="metric"><div class="k">Total Py (Const!)</div><div class="v green" id="ro-col-Py">0.0</div></div>
+      </div>
+
+      <div class="callout green">
+        <strong>Component-wise conservation (NCERT Eq. 6.18b):</strong> Even in a 2D glancing or sticky inelastic collision (where kinetic energy is lost!), <strong>P_x</strong> and <strong>P_y</strong> are each individually conserved because impact forces are purely internal!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. dP/dt = F_ext LIVE GRAPH ================= -->
+  <section id="sec-dpdt" class="panel">
+    <div class="card">
+      <div class="card-title">3. Newton's 2nd Law: dP/dt = F_ext</div>
+      <div class="card-sub">Watch the live momentum graph! Trigger internal spring oscillations — p₁ and p₂ swing wildly, while total P stays flat. Now apply F_ext to tilt P!</div>
+
+      <div class="stage">
+        <canvas id="cv-dpdt" width="720" height="460"></canvas>
+        <div class="stage-hint">Slope of the gold Total P(t) line equals F_ext!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn amber" id="btn-dp-int">⚡ Internal Kick</button>
+        <button class="btn" id="btn-dp-reset">Reset Graph</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>External Force F_ext</span><span id="val-dp-f">0.0 N</span></div>
+        <input type="range" id="sl-dp-f" min="-8" max="8" step="1" value="0">
+      </div>
+
+      <div class="formula-box">dP/dt = F_ext  •  When F_ext = 0 ⇒ slope = 0 ⇒ P = constant</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">p₁ (cyan)</div><div class="v cyan" id="ro-dp-p1">0.0</div></div>
+        <div class="metric"><div class="k">p₂ (rose)</div><div class="v rose" id="ro-dp-p2">0.0</div></div>
+        <div class="metric"><div class="k">Total P = p₁+p₂</div><div class="v amber" id="ro-dp-P">0.0</div></div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Look at the Graph:</strong> Whenever you tap <em>Internal Kick</em>, the cyan and rose curves jump by equal and opposite amounts (Δp₁ = −Δp₂), leaving the gold <strong>Total P</strong> line completely unbothered. Only <strong>F_ext</strong> changes the slope of Total P!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. COM FRAME VS LAB FRAME (NCERT FIG 6.13) ================= -->
+  <section id="sec-frame" class="panel">
+    <div class="card">
+      <div class="card-title">4. COM Frame vs. Lab Frame (NCERT Fig. 6.13)</div>
+      <div class="card-sub">See how the exact same Radium → Radon + α decay looks simpler in the COM frame (P = 0, back-to-back) vs. the Lab frame (P = M·V, angled triangle)!</div>
+
+      <div class="seg-control three">
+        <button class="seg-btn active" id="fr-com">COM Frame</button>
+        <button class="seg-btn" id="fr-lab">Lab Frame</button>
+        <button class="seg-btn" id="fr-both">Both</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="cv-frame" width="720" height="450"></canvas>
+        <div class="stage-hint" id="fr-hint">In COM frame: p_Rn + p_α = 0 (strictly opposite!)</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-fr-replay">☢️ Replay Decay</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Parent Speed V_cm (Lab Frame)</span><span id="val-fr-v">90 m/s</span></div>
+        <input type="range" id="sl-fr-v" min="20" max="150" step="10" value="90">
+      </div>
+
+      <div class="metrics two">
+        <div class="metric"><div class="k">COM Frame P</div><div class="v green">0 (p₁ = −p₂)</div></div>
+        <div class="metric"><div class="k">Lab Frame P</div><div class="v amber" id="ro-fr-lab">M·V (Const!)</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Why Physicists Love the COM Frame (NCERT Fig. 6.13):</strong> In the COM frame, total momentum is identically zero (<strong>P = 0</strong>), so two decay products always fly directly opposite each other. Switching to the Lab frame simply adds the constant drift velocity <strong>V_cm</strong> to every particle, forming the vector triangle <strong>p₁ + p₂ = P_parent</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CONCEPT CHECK QUIZ ================= -->
+  <section id="sec-quiz" class="panel">
+    <div class="card">
+      <div class="card-title">5. Section 6.4 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.4.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">🏹</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.4 Summary:</strong> For any system of particles, <strong>P = Σ pᵢ = M·V</strong> and <strong>dP/dt = F_ext</strong>. If <strong>F_ext = 0</strong>, the total linear momentum <strong>P</strong> (and each of its components P_x, P_y, P_z) is strictly conserved.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Sequentially embedded labs; the lesson is a continuous page.\nfunction drawArrow(ctx, x1, y1, x2, y2, color, lw = 4) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * 9, y2 - Math.sin(ang) * 9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 14, y2 - Math.sin(ang - 0.42) * 14);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 14, y2 - Math.sin(ang + 0.42) * 14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. P = SUM(p_i) = M * V =================
+const svgVec = document.getElementById('svg-vec');
+const OX = 180, OY = 145, SCALE = 18; // 18 px per kg·m/s
+let vecs = [
+  { name: 'p₁', col: '#38bdf8', mk: 'url(#m-cyan)',  px: 3.5,  py: 2.5 },
+  { name: 'p₂', col: '#34d399', mk: 'url(#m-green)', px: 2.0,  py: -3.0 },
+  { name: 'p₃', col: '#fb7185', mk: 'url(#m-rose)',  px: -2.0, py: 2.0 }
+];
+let showPoly = true;
+let dragVecIdx = -1;
+
+function renderVec() {
+  const polyG = document.getElementById('vec-poly');
+  const indivG = document.getElementById('vec-indiv');
+  const handG = document.getElementById('vec-handles');
+  polyG.innerHTML = '';
+  indivG.innerHTML = '';
+  handG.innerHTML = '';
+
+  let Px = 0, Py = 0;
+  let curX = OX, curY = OY;
+
+  vecs.forEach((v, i) => {
+    Px += v.px; Py += v.py;
+    const tx = OX + v.px * SCALE;
+    const ty = OY - v.py * SCALE;
+
+    // Individual vector from origin
+    indivG.innerHTML += `<line x1="${OX}" y1="${OY}" x2="${tx}" y2="${ty}" stroke="${v.col}" stroke-width="2.6" marker-end="${v.mk}"/>`;
+
+    // Head-to-tail polygon chain
+    if (showPoly) {
+      const nx = curX + v.px * SCALE;
+      const ny = curY - v.py * SCALE;
+      if (i > 0) {
+        polyG.innerHTML += `<line x1="${curX}" y1="${curY}" x2="${nx}" y2="${ny}" stroke="${v.col}" stroke-width="2" stroke-dasharray="5 4" opacity="0.65"/>`;
+      }
+      curX = nx; curY = ny;
+    }
+
+    // Touch-friendly handle at tip
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', `translate(${tx},${ty})`);
+    g.style.cursor = 'grab';
+    g.innerHTML = `<circle r="24" fill="transparent"/>` +
+      `<circle r="8" fill="${v.col}" stroke="#fff" stroke-width="2"/>` +
+      `<text x="11" y="-8" fill="${v.col}" font-size="11.5" font-weight="800">${v.name}</text>`;
+    g.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      dragVecIdx = i;
+      svgVec.setPointerCapture(e.pointerId);
+    });
+    handG.appendChild(g);
+  });
+
+  // Resultant P
+  const pEndX = OX + Px * SCALE, pEndY = OY - Py * SCALE;
+  const lineP = document.getElementById('vec-P');
+  const lblP = document.getElementById('vec-P-lbl');
+  const magP = Math.hypot(Px, Py);
+  if (magP < 0.15) {
+    lineP.style.display = 'none';
+    lblP.setAttribute('x', OX + 10); lblP.setAttribute('y', OY - 12);
+    lblP.textContent = 'P = 0 (Closed Loop!)';
+  } else {
+    lineP.style.display = '';
+    lineP.setAttribute('x1', OX); lineP.setAttribute('y1', OY);
+    lineP.setAttribute('x2', pEndX); lineP.setAttribute('y2', pEndY);
+    lblP.setAttribute('x', pEndX + 8); lblP.setAttribute('y', pEndY + 4);
+    lblP.textContent = 'P = M·V';
+  }
+
+  const M = 6.0;
+  document.getElementById('ro-vec-P').textContent = magP.toFixed(2);
+  document.getElementById('ro-vec-V').textContent = (magP / M).toFixed(2) + ' m/s';
+  document.getElementById('f-vec').textContent =
+    `P = (${Px.toFixed(1)}, ${Py.toFixed(1)}) kg·m/s  ⇒  V_cm = P/6 = (${(Px/M).toFixed(2)}, ${(Py/M).toFixed(2)}) m/s`;
+}
+
+svgVec.addEventListener('pointermove', e => {
+  if (dragVecIdx < 0) return;
+  const r = svgVec.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (360 / r.width);
+  const y = (e.clientY - r.top) * (285 / r.height);
+  vecs[dragVecIdx].px = Math.max(-7.5, Math.min(7.5, (x - OX) / SCALE));
+  vecs[dragVecIdx].py = Math.max(-6.5, Math.min(6.5, (OY - y) / SCALE));
+  renderVec();
+});
+window.addEventListener('pointerup', () => dragVecIdx = -1);
+svgVec.addEventListener('pointercancel', () => dragVecIdx = -1);
+
+document.getElementById('btn-vec-poly').onclick = e => {
+  showPoly = !showPoly;
+  e.target.textContent = showPoly ? 'Head-to-Tail Sum: ON' : 'Head-to-Tail Sum: OFF';
+  e.target.classList.toggle('active-toggle', showPoly);
+  renderVec();
+};
+document.getElementById('btn-vec-zero').onclick = () => {
+  // Set p3 = -(p1 + p2) so P = 0!
+  vecs[0].px = 3.5; vecs[0].py = 2.0;
+  vecs[1].px = 1.0; vecs[1].py = -3.5;
+  vecs[2].px = -(vecs[0].px + vecs[1].px);
+  vecs[2].py = -(vecs[0].py + vecs[1].py);
+  renderVec();
+};
+renderVec();
+
+// ================= 2. 2D COLLISION & CONSERVATION =================
+const cvCol = document.getElementById('cv-col');
+const ctxCol = cvCol.getContext('2d');
+let col = {
+  e: 1.0, offset: 28, m1: 2.0, m2: 3.0,
+  paused: false, collided: false,
+  p1: null, p2: null, tr1: [], tr2: [], trCom: []
+};
+
+function resetCol() {
+  col.collided = false; col.paused = false;
+  document.getElementById('btn-col-pause').textContent = 'Pause';
+  const r1 = 22 + col.m1 * 3, r2 = 22 + col.m2 * 3;
+  col.p1 = { x: 110, y: 220 - col.offset, vx: 160, vy: 0, m: col.m1, r: r1 };
+  col.p2 = { x: 350, y: 220, vx: 0, vy: 0, m: col.m2, r: r2 };
+  col.tr1 = []; col.tr2 = []; col.trCom = [];
+}
+resetCol();
+
+document.getElementById('col-elastic').onclick = () => {
+  col.e = 1.0;
+  document.getElementById('col-elastic').classList.add('active');
+  document.getElementById('col-inelastic').classList.remove('active');
+  resetCol();
+};
+document.getElementById('col-inelastic').onclick = () => {
+  col.e = 0.0;
+  document.getElementById('col-inelastic').classList.add('active');
+  document.getElementById('col-elastic').classList.remove('active');
+  resetCol();
+};
+document.getElementById('btn-col-fire').onclick = resetCol;
+document.getElementById('btn-col-pause').onclick = e => {
+  col.paused = !col.paused;
+  e.target.textContent = col.paused ? 'Resume' : 'Pause';
+};
+document.getElementById('sl-col-off').oninput = e => {
+  col.offset = parseInt(e.target.value);
+  document.getElementById('val-col-off').textContent = col.offset + ' px';
+  resetCol();
+};
+document.getElementById('sl-col-m2').oninput = e => {
+  col.m2 = parseFloat(e.target.value);
+  document.getElementById('val-col-m2').textContent = col.m2.toFixed(1) + ' kg';
+  resetCol();
+};
+
+function stepCol(dt) {
+  const W = cvCol.width, H = cvCol.height;
+  if (!col.paused) {
+    const a = col.p1, b = col.p2;
+    a.x += a.vx * dt; a.y += a.vy * dt;
+    b.x += b.vx * dt; b.y += b.vy * dt;
+
+    // Check 2D disc collision
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy);
+    const minD = a.r + b.r;
+    if (!col.collided && dist <= minD && dist > 0.001) {
+      col.collided = true;
+      const nx = dx / dist, ny = dy / dist;
+      const rvx = a.vx - b.vx, rvy = a.vy - b.vy;
+      const vn = rvx * nx + rvy * ny;
+      if (vn > 0) {
+        if (col.e === 0) {
+          // Perfectly inelastic (sticky): both move at V_cm!
+          const M = a.m + b.m;
+          const vcmx = (a.m * a.vx + b.m * b.vx) / M;
+          const vcmy = (a.m * a.vy + b.m * b.vy) / M;
+          a.vx = vcmx; a.vy = vcmy;
+          b.vx = vcmx; b.vy = vcmy;
+        } else {
+          const j = (1 + col.e) * vn / (1 / a.m + 1 / b.m);
+          a.vx -= (j / a.m) * nx; a.vy -= (j / a.m) * ny;
+          b.vx += (j / b.m) * nx; b.vy += (j / b.m) * ny;
+        }
+      }
+    }
+
+    const M = a.m + b.m;
+    const cx = (a.m * a.x + b.m * b.x) / M;
+    const cy = (a.m * a.y + b.m * b.y) / M;
+    col.tr1.push({ x: a.x, y: a.y });
+    col.tr2.push({ x: b.x, y: b.y });
+    col.trCom.push({ x: cx, y: cy });
+
+    if (cx > W - 30 || a.y < 10 || a.y > H - 10 || b.y < 10 || b.y > H - 10) {
+      if (cx > W - 30 || (a.x > W + 40 && b.x > W + 40)) resetCol();
+    }
+  }
+
+  // Draw
+  ctxCol.clearRect(0, 0, W, H);
+  ctxCol.fillStyle = '#080e1c';
+  ctxCol.fillRect(0, 0, W, H);
+
+  const drawT = (arr, colr, dash = false) => {
+    if (arr.length < 2) return;
+    ctxCol.strokeStyle = colr; ctxCol.lineWidth = 2.5;
+    if (dash) ctxCol.setLineDash([7, 5]);
+    ctxCol.beginPath();
+    arr.forEach((p, i) => i === 0 ? ctxCol.moveTo(p.x, p.y) : ctxCol.lineTo(p.x, p.y));
+    ctxCol.stroke();
+    ctxCol.setLineDash([]);
+  };
+  drawT(col.tr1, 'rgba(56,189,248,0.65)');
+  drawT(col.tr2, 'rgba(251,113,133,0.65)');
+  drawT(col.trCom, 'rgba(251,191,36,0.85)', true);
+
+  const a = col.p1, b = col.p2, M = a.m + b.m;
+  // Velocity/momentum arrows
+  drawArrow(ctxCol, a.x, a.y, a.x + a.vx * 0.55, a.y + a.vy * 0.55, '#38bdf8', 4);
+  drawArrow(ctxCol, b.x, b.y, b.x + b.vx * 0.55, b.y + b.vy * 0.55, '#fb7185', 4);
+
+  // Pucks
+  ctxCol.fillStyle = '#38bdf8'; ctxCol.strokeStyle = '#fff'; ctxCol.lineWidth = 2.5;
+  ctxCol.beginPath(); ctxCol.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctxCol.fill(); ctxCol.stroke();
+  ctxCol.fillStyle = '#08101f'; ctxCol.font = 'bold 16px sans-serif'; ctxCol.textAlign = 'center';
+  ctxCol.fillText('m₁', a.x, a.y + 6);
+
+  ctxCol.fillStyle = '#fb7185'; ctxCol.strokeStyle = '#fff'; ctxCol.lineWidth = 2.5;
+  ctxCol.beginPath(); ctxCol.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctxCol.fill(); ctxCol.stroke();
+  ctxCol.fillStyle = '#08101f'; ctxCol.fillText('m₂', b.x, b.y + 6);
+  ctxCol.textAlign = 'left';
+
+  // Live COM
+  const cx = (a.m * a.x + b.m * b.x) / M;
+  const cy = (a.m * a.y + b.m * b.y) / M;
+  ctxCol.strokeStyle = '#fbbf24'; ctxCol.lineWidth = 3;
+  ctxCol.beginPath(); ctxCol.arc(cx, cy, 9, 0, Math.PI * 2); ctxCol.stroke();
+  ctxCol.beginPath(); ctxCol.moveTo(cx - 13, cy); ctxCol.lineTo(cx + 13, cy); ctxCol.moveTo(cx, cy - 13); ctxCol.lineTo(cx, cy + 13); ctxCol.stroke();
+
+  // Readouts (scale velocities by 1/40 to nice m/s)
+  const p1x = a.m * (a.vx / 40), p2x = b.m * (b.vx / 40);
+  const p1y = a.m * (-a.vy / 40), p2y = b.m * (-b.vy / 40);
+  document.getElementById('ro-col-px').textContent = `${p1x.toFixed(1)} / ${p2x.toFixed(1)}`;
+  document.getElementById('ro-col-Px').textContent = (p1x + p2x).toFixed(1);
+  document.getElementById('ro-col-Py').textContent = (p1y + p2y).toFixed(1);
+
+  ctxCol.fillStyle = '#fbbf24'; ctxCol.font = 'bold 16px sans-serif';
+  ctxCol.fillText(col.collided ? 'After Impact: p₁ & p₂ changed, Total P unchanged!' : 'Before Impact: Approaching...', 24, 34);
+}
+
+// ================= 3. dP/dt = F_ext LIVE GRAPH =================
+const cvDp = document.getElementById('cv-dpdt');
+const ctxDp = cvDp.getContext('2d');
+let dp = {
+  p1: 0, p2: 0, fExt: 0,
+  intOsc: 0, intPhase: 0,
+  hist1: [], hist2: [], histP: []
+};
+function resetDp() {
+  dp.p1 = 0; dp.p2 = 0; dp.intOsc = 0; dp.intPhase = 0;
+  dp.hist1 = []; dp.hist2 = []; dp.histP = [];
+}
+document.getElementById('btn-dp-int').onclick = () => {
+  // Inject internal spring oscillation: equal & opposite momentum exchange!
+  dp.intOsc = 9.0;
+};
+document.getElementById('btn-dp-reset').onclick = () => {
+  dp.fExt = 0;
+  document.getElementById('sl-dp-f').value = 0;
+  document.getElementById('val-dp-f').textContent = '0.0 N';
+  resetDp();
+};
+document.getElementById('sl-dp-f').oninput = e => {
+  dp.fExt = parseFloat(e.target.value);
+  document.getElementById('val-dp-f').textContent = dp.fExt.toFixed(1) + ' N';
+};
+
+function stepDp(dt) {
+  const W = cvDp.width, H = cvDp.height;
+  // External force changes total P linearly: dP/dt = F_ext
+  // Split external change across system (say applied to particle 1)
+  const Ptot = dp.p1 + dp.p2 + dp.fExt * dt;
+  const clampedP = Ptot; // exact total dP/dt = F_ext, without an unphysical clamp
+
+  // Internal oscillation exchanges momentum symmetrically: p1_int = +A sin(wt), p2_int = -A sin(wt)
+  dp.intPhase += dt * 7.5;
+  dp.intOsc *= Math.pow(0.65, dt);
+  const exc = dp.intOsc * Math.sin(dp.intPhase);
+  dp.p1 = clampedP * 0.5 + exc;
+  dp.p2 = clampedP * 0.5 - exc;
+
+  dp.hist1.push(dp.p1);
+  dp.hist2.push(dp.p2);
+  dp.histP.push(clampedP);
+  const maxPts = 220;
+  if (dp.histP.length > maxPts) { dp.hist1.shift(); dp.hist2.shift(); dp.histP.shift(); }
+
+  // Draw
+  ctxDp.clearRect(0, 0, W, H);
+  ctxDp.fillStyle = '#080e1c';
+  ctxDp.fillRect(0, 0, W, H);
+
+  const gx0 = 56, gyMid = 240, gw = W - 82, gh = 160;
+  // Grid & axes
+  ctxDp.strokeStyle = '#1e293b'; ctxDp.lineWidth = 1.5;
+  [-1, -0.5, 0.5, 1].forEach(f => {
+    const yy = gyMid - f * gh;
+    ctxDp.beginPath(); ctxDp.moveTo(gx0, yy); ctxDp.lineTo(gx0 + gw, yy); ctxDp.stroke();
+  });
+  ctxDp.strokeStyle = '#475569'; ctxDp.lineWidth = 2.5;
+  ctxDp.beginPath(); ctxDp.moveTo(gx0, gyMid); ctxDp.lineTo(gx0 + gw, gyMid); ctxDp.stroke();
+  ctxDp.beginPath(); ctxDp.moveTo(gx0, 58); ctxDp.lineTo(gx0, H - 58); ctxDp.stroke();
+
+  ctxDp.fillStyle = '#94a3b8'; ctxDp.font = 'bold 14px sans-serif';
+  const scaleP = 1.05 * Math.max(20, ...dp.hist1.map(Math.abs), ...dp.hist2.map(Math.abs), ...dp.histP.map(Math.abs));
+  ctxDp.fillText('+' + scaleP.toFixed(0), 14, gyMid - gh + 5);
+  ctxDp.fillText('  0', 14, gyMid + 5);
+  ctxDp.fillText('−' + scaleP.toFixed(0), 14, gyMid + gh + 5);
+  ctxDp.fillText('Time t →', gx0 + gw - 70, gyMid + 24);
+
+  const plot = (arr, col, lw) => {
+    if (arr.length < 2) return;
+    ctxDp.strokeStyle = col; ctxDp.lineWidth = lw;
+    ctxDp.beginPath();
+    arr.forEach((v, i) => {
+      const px = gx0 + (i / (maxPts - 1)) * gw;
+      const py = gyMid - (v / scaleP) * gh;
+      if (i === 0) ctxDp.moveTo(px, py); else ctxDp.lineTo(px, py);
+    });
+    ctxDp.stroke();
+  };
+  plot(dp.hist1, '#38bdf8', 2.5);
+  plot(dp.hist2, '#fb7185', 2.5);
+  plot(dp.histP, '#fbbf24', 4.5);
+
+  // Legend
+  ctxDp.font = 'bold 15px sans-serif';
+  ctxDp.fillStyle = '#38bdf8'; ctxDp.fillText('— p₁(t)', 70, 36);
+  ctxDp.fillStyle = '#fb7185'; ctxDp.fillText('— p₂(t)', 160, 36);
+  ctxDp.fillStyle = '#fbbf24'; ctxDp.fillText('▬ Total P(t) = p₁ + p₂', 250, 36);
+
+  document.getElementById('ro-dp-p1').textContent = dp.p1.toFixed(1);
+  document.getElementById('ro-dp-p2').textContent = dp.p2.toFixed(1);
+  document.getElementById('ro-dp-P').textContent = clampedP.toFixed(1);
+}
+
+// ================= 4. COM FRAME VS LAB FRAME (NCERT FIG 6.13) =================
+const cvFr = document.getElementById('cv-frame');
+const ctxFr = cvFr.getContext('2d');
+let fr = { mode: 'com', vLab: 90, t: 0 };
+
+document.getElementById('fr-com').onclick = () => setFrMode('com');
+document.getElementById('fr-lab').onclick = () => setFrMode('lab');
+document.getElementById('fr-both').onclick = () => setFrMode('both');
+function setFrMode(m) {
+  fr.mode = m; fr.t = 0;
+  ['com', 'lab', 'both'].forEach(k => document.getElementById('fr-' + k).classList.toggle('active', k === m));
+  const hints = {
+    com: 'COM Frame: P = 0 ⇒ Radon & α fly strictly opposite!',
+    lab: 'Lab Frame: P = M·V ⇒ Vector triangle p_Rn + p_α = P_parent!',
+    both: 'Top: COM Frame (P = 0)  •  Bottom: Lab Frame (P = M·V)'
+  };
+  document.getElementById('fr-hint').textContent = hints[m];
+}
+document.getElementById('btn-fr-replay').onclick = () => fr.t = 0;
+document.getElementById('sl-fr-v').oninput = e => {
+  fr.vLab = parseFloat(e.target.value);
+  document.getElementById('val-fr-v').textContent = fr.vLab + ' m/s';
+  fr.t = 0;
+};
+
+function drawDecayScene(ctx, ox, oy, w, h, isLab, t) {
+  const tDec = 0.85;
+  const vDrift = isLab ? fr.vLab : 0;
+  const startX = isLab ? ox + 75 : ox + w / 2;
+  const startY = oy + h / 2 + 6;
+  const comX = startX + vDrift * t;
+  const comY = startY;
+
+  // Frame title
+  ctx.fillStyle = isLab ? '#fbbf24' : '#34d399';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText(isLab ? 'Lab Frame (Parent moving at V_cm)' : 'COM Frame (Parent at rest, V_cm = 0)', ox + 16, oy + 26);
+
+  // COM dashed trajectory
+  if (isLab) {
+    ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.setLineDash([7, 5]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(ox + w - 25, startY); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  if (t < tDec) {
+    // Parent Radium
+    ctx.fillStyle = '#a78bfa'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(comX, comY, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#08101f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Ra', comX, comY + 4); ctx.textAlign = 'left';
+    if (isLab) drawArrow(ctx, comX + 22, comY, comX + 85, comY, '#fbbf24', 3.5);
+  } else {
+    const td = t - tDec;
+    const decX = startX + vDrift * tDec;
+    const ang = 0.95; // recoil angle in COM frame
+    const m1 = 3.5, m2 = 1.0; // Radon vs alpha (exaggerated nicely for visual clarity)
+    const pRel = 125;
+    const v1x = -Math.cos(ang) * (pRel / m1), v1y = Math.sin(ang) * (pRel / m1);
+    const v2x =  Math.cos(ang) * (pRel / m2), v2y = -Math.sin(ang) * (pRel / m2);
+
+    const x1 = decX + (vDrift + v1x) * td, y1 = startY + v1y * td;
+    const x2 = decX + (vDrift + v2x) * td, y2 = startY + v2y * td;
+
+    // Paths from decay point
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(decX, startY); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(decX, startY); ctx.lineTo(x2, y2); ctx.stroke();
+
+    // Particles
+    ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x1, y1, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#08101f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Rn', x1, y1 + 4);
+
+    ctx.fillStyle = '#fb7185'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x2, y2, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillText('α', x2, y2 + 4);
+    ctx.textAlign = 'left';
+
+    // COM crosshair
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(comX, comY, 7, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(comX - 11, comY); ctx.lineTo(comX + 11, comY); ctx.moveTo(comX, comY - 11); ctx.lineTo(comX, comY + 11); ctx.stroke();
+  }
+}
+
+function stepFrame(dt) {
+  const W = cvFr.width, H = cvFr.height;
+  fr.t += dt;
+  if (fr.t > 2.65) fr.t = 0;
+
+  ctxFr.clearRect(0, 0, W, H);
+  ctxFr.fillStyle = '#080e1c';
+  ctxFr.fillRect(0, 0, W, H);
+
+  if (fr.mode === 'com') {
+    drawDecayScene(ctxFr, 0, 0, W, H, false, fr.t);
+  } else if (fr.mode === 'lab') {
+    drawDecayScene(ctxFr, 0, 0, W, H, true, fr.t);
+  } else {
+    drawDecayScene(ctxFr, 0, 0, W, H / 2, false, fr.t);
+    ctxFr.strokeStyle = '#2a3a5c'; ctxFr.lineWidth = 2;
+    ctxFr.beginPath(); ctxFr.moveTo(0, H / 2); ctxFr.lineTo(W, H / 2); ctxFr.stroke();
+    drawDecayScene(ctxFr, 0, H / 2, W, H / 2, true, fr.t);
+  }
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz64 = [
+  {
+    emoji: '🏹',
+    title: 'How is the total linear momentum P of a system of particles related to its Centre of Mass?',
+    desc: 'Total mass of the system is M and COM velocity is V.',
+    opts: [
+      'P = M / V',
+      'P = M · V',
+      'P = ½ M · V²',
+      'P is always zero in any frame'
+    ],
+    ans: 1,
+    exp: 'Correct! P = Σ mᵢ vᵢ = M · V (NCERT Eq. 6.15).'
+  },
+  {
+    emoji: '⚖️',
+    title: 'When the vector sum of all external forces on a system is zero (F_ext = 0)...',
+    desc: 'What happens to the total linear momentum P and individual momenta pᵢ?',
+    opts: [
+      'Every individual particle’s momentum pᵢ must stay constant',
+      'Total momentum P stays constant, even if individual pᵢ change due to internal forces',
+      'Total momentum P drops to zero',
+      'Kinetic energy must also stay constant'
+    ],
+    ans: 1,
+    exp: 'Correct! Internal collisions/explosions can change individual pᵢ (and even kinetic energy), but P = Σ pᵢ stays strictly conserved.'
+  },
+  {
+    emoji: '🧊',
+    title: 'Two skaters push off each other on frictionless ice (initially at rest).',
+    desc: 'Skater A (60 kg) glides left at 2 m/s. How fast does Skater B (40 kg) glide right?',
+    opts: [
+      '1.33 m/s',
+      '2.0 m/s',
+      '3.0 m/s',
+      '4.0 m/s'
+    ],
+    ans: 2,
+    exp: 'Correct! Initial P = 0 ⇒ 60×2 = 40×v_B ⇒ v_B = 120 / 40 = 3.0 m/s.'
+  },
+  {
+    emoji: '📈',
+    title: 'On a graph of Total Momentum P(t) vs. Time t for an interacting system...',
+    desc: 'What does the slope dP/dt represent?',
+    opts: [
+      'The internal force between particles',
+      'The net external force F_ext acting on the system',
+      'The velocity of the Centre of Mass',
+      'The total mass M'
+    ],
+    ans: 1,
+    exp: 'Correct! By Newton’s Second Law for a system of particles, dP/dt = F_ext (NCERT Eq. 6.17).'
+  },
+  {
+    emoji: '☢️',
+    title: 'In NCERT Fig. 6.13, how does a radioactive decay (Ra → Rn + α) look in the COM frame?',
+    desc: 'Remember that in the COM frame, V_cm = 0.',
+    opts: [
+      'Both fragments move in the same direction',
+      'They move at 90° to each other',
+      'They fly strictly in opposite directions with equal and opposite momenta',
+      'The heavier Radon nucleus moves faster than the α-particle'
+    ],
+    ans: 2,
+    exp: 'Correct! In the COM frame, P = M·V = 0, so p_Rn + p_α = 0 ⇒ they fly strictly back-to-back.'
+  },
+  {
+    emoji: '🧭',
+    title: 'Suppose F_ext,x = 0, while gravity pulls downward along the y-axis (F_ext,y = −Mg).',
+    desc: 'Which component of total linear momentum is conserved?',
+    opts: [
+      'Neither P_x nor P_y is conserved',
+      'Only P_x is conserved',
+      'Only P_y is conserved',
+      'Both P_x and P_y are conserved'
+    ],
+    ans: 1,
+    exp: 'Correct! Conservation holds component-by-component: since dP_x/dt = F_ext,x = 0, P_x is strictly conserved even while gravity changes P_y!'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz64[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz64.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz64.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz64.length}`;
+      if (qIdx < quiz64.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  const shown = id => {const r=document.getElementById(id).getBoundingClientRect();return r.bottom>-140 && r.top<innerHeight+140;};
+  if(shown('sec-col')) stepCol(dt);
+  if(shown('sec-dpdt')) stepDp(dt);
+  if(shown('sec-frame')) stepFrame(dt);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
