@@ -134,6 +134,7 @@
     border: 1px solid var(--border);
   }
   canvas.sim { width: 100%; display: block; touch-action: pan-y; }
+  #lay-canvas { cursor: pointer; touch-action: manipulation; }
   .canvas-pill {
     position: absolute; top: 8px; left: 8px;
     font: 800 11.5px ui-monospace, Menlo, monospace;
@@ -370,7 +371,7 @@
     <div class="stage-wrap">
       <div class="canvas-pill" id="hook-pill">Ready · v = 0.08 m/s</div>
       <canvas class="sim" id="hook-canvas" width="540" height="250"></canvas>
-      <div class="canvas-cap">Three identical glass plates (A = 0.10 m<sup>2</sup>) slide over 1.0 mm films at the same constant speed v = 0.08 m/s. Watch how far each spring scale stretches.</div>
+      <div class="canvas-cap">Three identical plates (A = 0.10 m<sup>2</sup>) slide over 1.0 mm liquid films at constant speed v = 0.08 m/s. The spring lengths and force bars illustrate the <b>different steady pulls</b>; the reveal animation is not a time-dependent force law.</div>
     </div>
 
     <!-- Step 1: Predict -->
@@ -441,7 +442,17 @@
         </div>
       </div>
       <div class="explain">
-        <p><b>1. Same shear rate for all three.</b> Because the top speed (\(v = 0.08\text{ m/s}\)) and gap (\(\ell = 1.0\text{ mm}\)) are identical, every liquid is sheared at the same rate (\(80\text{ s}^{-1}\)).</p>
+        <p><b>1. Same shear rate for all three.</b> Their top-plate speeds and film gaps are identical, so their velocity gradients must match:</p>
+        <div class="board">
+          <div class="board-title">Same gradient in every liquid</div>
+          $\begin{aligned}
+          v &= 0.08\,\text{m/s} \\
+          \ell &= 1.0\times10^{-3}\,\text{m} \\
+          \dot{\gamma} &= \frac{v}{\ell} \\
+          \dot{\gamma} &= \frac{0.08}{1.0\times10^{-3}}\,\text{s}^{-1} \\
+          \dot{\gamma} &= 80\,\text{s}^{-1}
+          \end{aligned}$
+        </div>
         <p><b>2. Glycerine fights back hardest.</b> Glycerine has the largest viscosity (\(\eta = 830\text{ mPl}\)), compared with machine oil (\(113\text{ mPl}\)) and water (\(1.0\text{ mPl}\)).</p>
         <p class="rule">At fixed area, speed, and gap, shear stress and required pull are directly proportional to viscosity \(\eta\). Glycerine needs \(830\times\) the pull of water.</p>
       </div>
@@ -594,9 +605,17 @@
     <div class="two-col">
       <div class="mini-card">
         <h4>Units &amp; dimensions</h4>
-        <p>SI: \(\text{Pa}\cdot\text{s} = \text{N}\cdot\text{s}\cdot\text{m}^{-2}\), called the <b>poiseuille</b> (\(\text{Pl}\)).<br>
-        Dimensions: \([\text{M}\,\text{L}^{-1}\,\text{T}^{-1}]\).<br>
-        \(1\text{ Pl} = 1\text{ Pa}\cdot\text{s}\); \(1\text{ mPl} = 10^{-3}\text{ Pa}\cdot\text{s}\); older unit \(1\text{ poise} = 0.1\text{ Pa}\cdot\text{s}\).</p>
+        <p>The SI unit of dynamic viscosity is the <b>poiseuille</b> (Pl), or pascal-second.</p>
+        <div class="board">
+          <div class="board-title">Unit conversions · one equality per line</div>
+          $\begin{aligned}
+          1\,\text{Pl} &= 1\,\text{Pa}\cdot\text{s} \\
+          1\,\text{Pa}\cdot\text{s} &= 1\,\text{N}\cdot\text{s}\cdot\text{m}^{-2} \\
+          1\,\text{mPl} &= 10^{-3}\,\text{Pa}\cdot\text{s} \\
+          1\,\text{poise} &= 0.1\,\text{Pa}\cdot\text{s}
+          \end{aligned}$
+        </div>
+        <p>Dimensions: \([\text{M}\,\text{L}^{-1}\,\text{T}^{-1}]\).</p>
       </div>
       <div class="mini-card">
         <h4>Don't mix them up</h4>
@@ -664,22 +683,22 @@
     <div class="stage-wrap">
       <div class="canvas-pill" id="temp-pill">Cool &rarr; slide to warm</div>
       <canvas class="sim" id="temp-canvas" width="540" height="225"></canvas>
-      <div class="canvas-cap">Slide to heat both chambers. Watch liquid molecules slip past each other more easily while gas molecules transfer momentum faster across layers.</div>
+      <div class="canvas-cap">Slide to heat both chambers. This is a molecule-motion analogy, not a molecular simulation; shown viscosity values interpolate between NCERT Table 9.2 endpoints, not a universal temperature law.</div>
     </div>
 
     <div class="sl">
       <label for="sl-temp">Temperature level <b id="out-temp" style="color:var(--temp)">Cool (Oil 16 &deg;C · Air 0 &deg;C)</b></label>
-      <input type="range" id="sl-temp" min="0" max="100" step="2" value="15">
+      <input type="range" id="sl-temp" min="0" max="100" step="2" value="0">
     </div>
 
     <div class="two-col">
       <div class="mini-card">
         <h4 style="color:var(--visc)">Liquids: &eta; usually decreases</h4>
-        <p>Molecules rearrange and slide past one another more easily when warmed. Machine oil drops from \(113\text{ mPl}\) (\(16\,^\circ\text{C}\)) to \(34\text{ mPl}\) (\(38\,^\circ\text{C}\)).</p>
+        <p>Molecules rearrange and slide past one another more easily when warmed. Machine oil drops from \(113\text{ mPl}\) (16&nbsp;&deg;C) to \(34\text{ mPl}\) (38&nbsp;&deg;C).</p>
       </div>
       <div class="mini-card">
         <h4 style="color:var(--vel)">Gases: &eta; usually increases</h4>
-        <p>Faster molecular motion transfers momentum more effectively between gas layers. Air rises from \(0.017\text{ mPl}\) (\(0\,^\circ\text{C}\)) to \(0.019\text{ mPl}\) (\(40\,^\circ\text{C}\)).</p>
+        <p>Faster molecular motion transfers momentum more effectively between gas layers. Air rises from \(0.017\text{ mPl}\) (0&nbsp;&deg;C) to \(0.019\text{ mPl}\) (40&nbsp;&deg;C).</p>
       </div>
     </div>
 
@@ -701,7 +720,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small">NCERT Table 9.2 (bars use a log scale so both air and glycerine remain visible). Real viscosity depends on material and temperature; blood and many concentrated liquids can be non-Newtonian, so a single value is an approximation under stated conditions. NCERT also notes an approximately constant blood-to-water viscosity ratio over \(0\text{–}37\,^\circ\text{C}\) in its discussion; do not generalize that as an exact law.</p>
+    <p class="small">NCERT Table 9.2 (bars use a log scale so both air and glycerine remain visible). Real viscosity depends on material and temperature; blood and many concentrated liquids can be non-Newtonian, so a single value is an approximation under stated conditions. NCERT also notes an approximately constant blood-to-water viscosity ratio over 0&ndash;37&nbsp;&deg;C in its discussion; do not generalize that as an exact law.</p>
 
     <!-- Inline Predict 03 -->
     <div class="predict-card" id="pred3">
@@ -724,9 +743,9 @@
     <h2>A block pulled across a thin liquid film</h2>
 
     <div class="stage-wrap">
-      <div class="canvas-pill" id="ex98-pill">Constant speed · a = 0 · T = mg = F</div>
+      <div class="canvas-pill" id="ex98-pill">Steady motion · forces balance</div>
       <canvas class="sim" id="ex98-canvas" width="540" height="215"></canvas>
-      <div class="canvas-cap">NCERT Fig. 9.13 schematic: ideal pulley, string tension \(T = mg\), and equal opposing viscous drag \(F\) at constant speed \(v = 0.085\text{ m/s}\). Not to scale.</div>
+      <div class="canvas-cap">NCERT Fig. 9.13 schematic: ideal pulley, tension balancing viscous drag at steady speed. The half-gap toggle shows the <b>new steady speed</b> for unchanged hanging mass and liquid; distances are schematic.</div>
     </div>
 
     <div class="btn-row">
@@ -921,7 +940,7 @@
   </section>
 
   <footer>
-    Source: NCERT Class XI Physics, Chapter 9, &sect;9.5, Figs. 9.12&ndash;9.13, Eq. (9.16), Table 9.2, Example 9.8, and NCERT Exemplar Chapter 10. Mathematical expressions render via KaTeX with semantic typographic super/subscripts throughout.
+    Source: NCERT Class XI Physics, Chapter 9, &sect;9.5, Figs. 9.12&ndash;9.13, Eq. (9.16), Table 9.2, Example 9.8, and <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep310.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Chapter 10 (PDF)</a>. Mathematical expressions render via KaTeX with semantic typographic super/subscripts throughout.
   </footer>
 
 </main>
@@ -948,11 +967,19 @@ document.addEventListener('DOMContentLoaded', () => {
 // Canvas helpers (crisp HiDPI + proper typographic subscripts/superscripts)
 function prepCanvas(canvas) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Read initial HTML dimensions, not the rescaled bitmap dimensions from a prior frame.
+  const baseW = Number(canvas.getAttribute('width'));
+  const baseH = Number(canvas.getAttribute('height'));
   const rect = canvas.getBoundingClientRect();
-  const w = Math.max(300, Math.round(rect.width || canvas.width));
-  const h = Math.round(canvas.height * (w / canvas.width));
+  const w = Math.max(260, Math.round(rect.width || baseW));
+  const mobileMinHeights = {
+    'hook-canvas': 225, 'lab-canvas': 215, 'lay-canvas': 220,
+    'der-canvas': 200, 'pipe-canvas': 260, 'temp-canvas': 225,
+    'ex98-canvas': 240, 'peb-canvas': 195, 're-canvas': 150
+  };
+  const h = Math.round(Math.max(baseH * w / baseW, w <= 420 ? (mobileMinHeights[canvas.id] || 0) : 0));
+  if (canvas.style.height !== h + 'px') canvas.style.height = h + 'px';
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.style.height = h + 'px';
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
   }
@@ -1076,9 +1103,9 @@ function drawHook(t) {
   ctx.clearRect(0, 0, w, h);
 
   const rowH = h / 3;
-  const plateW = Math.min(130, w * 0.28);
+  const plateW = Math.min(130, w * 0.25);
   const startX = 24;
-  const maxTravel = Math.max(40, w * 0.28);
+  const maxTravel = Math.min(68, Math.max(20, (w - 165) * 0.35));
   const shift = hkProg * maxTravel;
 
   HOOK_LIQS.forEach((liq, idx) => {
@@ -1123,7 +1150,7 @@ function drawHook(t) {
     const springStart = px + plateW;
     const baseSpring = 24;
     const extraStretch = (hkState === 'ready' ? 0 : Math.min(1, hkProg * 1.8)) * liq.stretch * Math.min(115, w * 0.24);
-    const springEnd = Math.min(w - 64, springStart + baseSpring + extraStretch);
+    const springEnd = Math.min(w - 83, springStart + baseSpring + extraStretch);
     drawSpring(ctx, springStart, filmTop - 5, springEnd, 7, 4.5, '#d6345a');
     drawArrow(ctx, springEnd, filmTop - 5, springEnd + 18, filmTop - 5, '#d6345a', 2.4);
 
@@ -1257,11 +1284,21 @@ document.querySelectorAll('#lay-mode .chip').forEach(b => {
     document.getElementById('lay-pill').textContent = layMode === 'fluid' ? 'Fluid layers · Tap or slide' : 'Thick book pages analogy';
   };
 });
-document.getElementById('sl-layer').oninput = e => {
-  selLayer = parseInt(e.target.value, 10);
+function selectLayer(n) {
+  selLayer = Math.max(1, Math.min(5, n));
+  document.getElementById('sl-layer').value = String(selLayer);
   const names = ['', 'Bottom layer (1 of 5 · no slip)', 'Layer 2 of 5', 'Middle layer (3 of 5)', 'Layer 4 of 5', 'Top layer (5 of 5 · no slip)'];
   document.getElementById('out-layer').textContent = names[selLayer];
-};
+}
+document.getElementById('sl-layer').oninput = e => selectLayer(parseInt(e.target.value, 10));
+document.getElementById('lay-canvas').addEventListener('click', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const y = e.clientY - rect.top;
+  const topPad = 40, botPad = 28, bandH = (rect.height - topPad - botPad) / 5;
+  if (y < topPad || y >= rect.height - botPad) return;
+  const visualRow = Math.floor((y - topPad) / bandH);
+  selectLayer(5 - visualRow);
+});
 
 function drawLayers(dt) {
   const canvas = document.getElementById('lay-canvas');
@@ -1491,7 +1528,7 @@ function drawPipe(dt) {
 // =========================================================
 // 5. TEMPERATURE VISUALIZER (LIQUID VS GAS)
 // =========================================================
-let tempLevel = 15;
+let tempLevel = 0;
 const liqMols = Array.from({ length: 24 }, (_, i) => ({ x: (i % 6) * 34 + 26, y: Math.floor(i / 6) * 28 + 56, ph: Math.random() * 6.28 }));
 const gasMols = Array.from({ length: 14 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2 }));
 
@@ -1572,8 +1609,8 @@ document.getElementById('ex98-gap').onclick = e => {
   ex98HalfGap = !ex98HalfGap;
   e.target.textContent = ex98HalfGap ? 'Restore gap (0.30 mm)' : 'Try half gap (ℓ/2)';
   document.getElementById('ex98-pill').textContent = ex98HalfGap
-    ? 'Half gap (0.15 mm) · viscous drag doubles → slower v'
-    : 'Constant speed · a = 0 · T = mg = F';
+    ? 'Half gap · at old speed drag doubles; new steady v = 0.0425 m/s'
+    : 'Steady motion · v = 0.085 m/s · forces balance';
 };
 
 function drawEx98(dt) {
@@ -1582,7 +1619,8 @@ function drawEx98(dt) {
   ctx.clearRect(0, 0, w, h);
 
   const speedPx = ex98HalfGap ? 22 : 44;
-  if (ex98Run) ex98Pos = (ex98Pos + dt * speedPx) % 72;
+  const travel = Math.min(46, Math.max(14, h - 196));
+  if (ex98Run) ex98Pos = (ex98Pos + dt * speedPx) % travel;
 
   const tableY = 112;
   const pulleyX = w - 95;
@@ -1614,7 +1652,7 @@ function drawEx98(dt) {
 
   // String
   const stringY = by + bh / 2;
-  const massY = py + 34 + ex98Pos * 0.55;
+  const massY = py + 34 + ex98Pos; // inextensible string: block and hanging mass move equal distances
   ctx.strokeStyle = '#1d2433'; ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(bx + bw, stringY); ctx.lineTo(pulleyX, py - 14);
@@ -1635,8 +1673,8 @@ function drawEx98(dt) {
   drawArrow(ctx, bx + 42, tableY - filmH + 2, bx - 4, tableY - filmH + 2, '#c76f07', 2.4);
   ctx.fillStyle = '#c76f07'; ctx.fillText('F (viscous)', bx - 20, tableY + 28);
 
-  drawArrow(ctx, pulleyX + 14, massY + 25, pulleyX + 14, massY + 52, '#d6345a', 2.2);
-  ctx.fillStyle = '#d6345a'; ctx.fillText('mg', pulleyX + 22, massY + 48);
+  drawArrow(ctx, pulleyX + 14, massY + 25, pulleyX + 14, massY + 42, '#d6345a', 2.2);
+  ctx.fillStyle = '#d6345a'; ctx.fillText('mg', pulleyX + 22, massY + 40);
 }
 
 // =========================================================
@@ -1653,7 +1691,7 @@ function drawPebble(dt) {
   pebT = Math.min(4.2, pebT + dt);
   const tauC = 0.9;
   const vNorm = 1 - Math.exp(-pebT / tauC);
-  const yNorm = Math.min(1, (pebT - tauC * (1 - Math.exp(-pebT / tauC))) / 3.2);
+  const yNorm = Math.min(0.76, 0.76 * (pebT - tauC * (1 - Math.exp(-pebT / tauC))) / 3.2);
 
   // Left: Oil cylinder
   const cylX = 24, cylW = 92, cylY = 34, cylH = h - 50;
@@ -1671,10 +1709,11 @@ function drawPebble(dt) {
   ctx.fillStyle = '#d6345a'; ctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.fillText('mg', px + 11, py + 28);
 
-  // Drag + buoyancy arrow up
-  const upLen = 7 + vNorm * 18;
-  drawArrow(ctx, px, py - 9, px, py - 9 - upLen, '#0f9467', 2.2);
-  drawSub(ctx, 'F', 'd', px + 11, py - 14, '#0f9467', 10.5);
+  // Separate buoyancy (constant) and drag (growing with v): their sum approaches weight.
+  drawArrow(ctx, px - 7, py - 10, px - 7, py - 17, '#0f9467', 1.8);
+  drawSub(ctx, 'F', 'b', px - 33, py - 18, '#0f9467', 10);
+  if (vNorm > 0.05) drawArrow(ctx, px + 7, py - 10, px + 7, py - 10 - 23 * vNorm, '#0b7fb8', 1.8);
+  drawSub(ctx, 'F', 'd', px + 12, py - 18, '#0b7fb8', 10);
 
   // Right: v-t graph
   const gx = 152, gy = 36, gw = w - gx - 24, gh = h - 66;
@@ -1723,7 +1762,7 @@ function updateReUI() {
     ? 'Laminar flow · Low R<sub>e</sub> (best for streamlines)'
     : turb
       ? 'Turbulent eddies · High R<sub>e</sub>'
-      : 'Transitional · Moderate R<sub>e</sub>';
+      : 'Illustrative midrange R<sub>e</sub> · regime depends on speed & geometry';
 }
 document.querySelectorAll('#re-controls .chip').forEach(b => {
   b.onclick = () => {
