@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f8fa">
+<meta name="description" content="Class 11 NCERT Physics 9.3 Streamline Flow: steady velocity fields, streamlines, continuity, an interactive constricted-pipe lab, turbulence, and solved Exemplar 10.2, 10.3, 10.4 and 10.10.">
+<title>9.3 Streamline Flow — NCERT Class 11 Physics</title>
+<style>
+:root{--bg:#f4f8fa;--white:#fff;--ink:#182e3c;--soft:#506679;--navy:#13384d;--blue:#087a9c;--bluebg:#e6f6fc;--teal:#087e71;--tealbg:#e7f8f3;--orange:#bd612e;--orangebg:#fff1e8;--violet:#6b50a9;--violetbg:#f3effd;--line:#d7e4eb;--shadow:0 8px 25px rgba(20,50,69,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}a{color:#056e8b;text-underline-offset:2px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d29c28;outline-offset:3px}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}p{margin:0 0 12px}p:last-child{margin:0}strong{font-weight:770}sub,sup{line-height:0;font-size:.75em}
+.skip{position:absolute;left:-9999px;top:6px;z-index:50;background:white;padding:9px}.skip:focus{left:6px}
+.nav{position:sticky;top:0;z-index:25;background:#f4f8faed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav>div{display:flex;gap:8px;max-width:850px;margin:auto;overflow-x:auto;scrollbar-width:none;padding:9px 15px}
+.nav a{background:white;border:1px solid var(--line);text-decoration:none;white-space:nowrap;color:var(--navy);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800}
+main{max-width:850px;margin:auto;padding:18px 15px 60px;display:grid;gap:20px}section{scroll-margin-top:80px}
+.hero{background:linear-gradient(130deg,#10354c,#175a72 60%,#0787a1);color:#fff;border-radius:24px;padding:clamp(25px,5vw,40px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-180px;width:260px;height:260px;border:2px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 48px #ffffff0a,0 0 0 90px #ffffff09;pointer-events:none}
+.hero h1{font-size:clamp(33px,7vw,49px);margin:8px 0 11px;max-width:580px}.hero p{color:#dff3f7;max-width:600px}
+.eyebrow,.num{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:var(--blue)}.hero .eyebrow{color:#b3f4ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.chips span{border:1px solid #ffffff5c;border-radius:50px;padding:4px 10px;font-size:12px;font-weight:750;background:#ffffff15}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(18px,4vw,28px);box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:clamp(23px,4.5vw,30px);margin:6px 0 12px}.card h3{font-size:18px;margin:4px 0 10px}.muted{color:var(--soft)}.mini{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-width:0;border:1px solid var(--line);background:#fcfeff;border-radius:14px;padding:15px}.tile h3{font-size:17px}
+.accent{border-top:4px solid var(--blue)}.accent.teal{border-color:var(--teal)}.accent.orange{border-color:var(--orange)}
+.diagram{background:linear-gradient(#f9fdff,#eef6fa);border:1px solid var(--line);padding:12px;border-radius:15px;margin:13px 0;min-width:0}
+.diagram svg{display:block;width:100%;height:auto}.caption{text-align:center;color:var(--soft);font-size:12px;margin-top:6px}
+.callout{background:var(--bluebg);border-left:4px solid var(--blue);padding:13px 15px;border-radius:0 11px 11px 0;margin:14px 0;font-size:14px}
+.callout.orange{background:var(--orangebg);border-color:var(--orange)}.callout.teal{background:var(--tealbg);border-color:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tag{font-size:12px;font-weight:800;padding:4px 9px;border-radius:60px}.tag.blue{color:#066d8c;background:var(--bluebg)}.tag.teal{color:#07745f;background:var(--tealbg)}.tag.orange{color:#a34c29;background:var(--orangebg)}.tag.purple{color:var(--violet);background:var(--violetbg)}
+.predict{border:1.5px solid #c9e4d6;border-radius:15px;padding:16px;margin:17px 0 4px;background:#fafffc}.predict h3{font-size:17px;margin:5px 0 4px}
+.options{display:grid;gap:9px;margin-top:12px}.option{display:block;text-align:left;width:100%;border-radius:10px;background:white;border:1.5px solid var(--line);color:var(--ink);padding:10px 13px;min-height:44px;font-size:14px}
+.option:hover:not(:disabled){border-color:#4c98b1;background:#f2fbff}.option.correct{border-color:#0e886e;background:#e8faf3}.option.incorrect{border-color:#c76448;background:#fff1ea}
+.feedback{background:#eaf8f2;border-left:4px solid #119173;border-radius:0 10px 10px 0;margin-top:12px;padding:12px;font-size:14px}.feedback[hidden]{display:none}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif}math[display="block"]{font-size:1.12rem}.board{margin:14px 0;padding:14px 10px;border:1px solid #d7eaf1;background:#f4fbfe;border-radius:13px;overflow-x:auto;max-width:100%}.board math{min-width:max-content;margin:0 auto}.formula{background:#f1f8fb;padding:14px;border:1px solid var(--line);border-radius:12px;margin:13px 0;text-align:center;overflow-x:auto}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}.switch{border:1.5px solid var(--line);border-radius:30px;padding:8px 16px;font-size:13px;font-weight:800;color:var(--ink);background:white;min-height:43px}.switch[aria-pressed="true"]{border-color:#08829e;color:#075d76;background:var(--bluebg)}
+.range{width:100%;accent-color:var(--blue);height:32px;cursor:pointer}.range-label{display:block;font-weight:780;font-size:14px;margin-top:10px}
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.readout{text-align:center;background:#f2f8fb;border:1px solid var(--line);border-radius:13px;padding:11px 5px;min-width:0}
+.readout b{display:block;font-size:clamp(17px,4vw,23px);color:var(--navy);font-variant-numeric:tabular-nums}.readout span{display:block;font-size:11px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy);background:#f3f9fb}
+.steps{display:grid;gap:10px}.step{padding:10px 13px;border-left:3px solid #afd5df;background:#f8fbfd;border-radius:0 10px 10px 0}.step b{color:#0b6782}
+.sol{border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:15px}.sol h3{margin:0 0 9px}.sol .answer{color:#066e5c;background:var(--tealbg);padding:10px;border-radius:10px;margin-top:12px;font-weight:750}
+.flow-panel{display:none}.flow-panel[aria-hidden="false"]{display:block}.pills{display:flex;gap:8px;flex-wrap:wrap}
+.examples-svg{width:100%;height:auto;display:block}
+details.recall{border:1px solid var(--line);border-radius:13px;margin-top:10px;background:#fcfeff;overflow:hidden}
+details.recall summary{cursor:pointer;padding:13px 15px;font-weight:770}details.recall[open] summary{border-bottom:1px solid var(--line);background:#f5fafb}details.recall>div{padding:13px 15px;font-size:14px}
+code{background:#eef5f9;border-radius:5px;padding:1px 4px}ul{margin:9px 0 11px;padding-left:22px}li{margin:5px 0}.foot{font-size:12px;color:var(--soft);margin-top:10px}
+@media(max-width:620px){.two{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.readout:last-child{grid-column:1/-1}.card{padding:18px}.nav a{font-size:11px}.sol{padding:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<nav class="nav" aria-label="Lesson sections"><div>
+<a href="#hook">Try it</a><a href="#steady">Steady ≠ same everywhere</a><a href="#streamlines">Streamlines</a><a href="#continuity">Continuity</a><a href="#lab">Pipe lab</a><a href="#turbulence">Turbulence</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a>
+</div></nav>
+<main id="main">
+<header class="hero"><div class="eyebrow">NCERT Physics · Class XI · Chapter 9 · § 9.3</div><h1>Streamline Flow</h1><p><strong>When water moves, what stays the same?</strong> Not the speed at every location. In steady flow, each location keeps its own velocity as time passes.</p><div class="chips"><span>Velocity at a point</span><span>Streamlines</span><span>Conservation of mass</span><span>Flow rate</span></div></header>
+<section class="card" id="hook"><div class="num">01 · A 20-second tap experiment</div><h2>Turn the tap up. What changes?</h2><p>A slowly opened tap often gives a smooth jet. Turn it up and disturbances may grow into an irregular flow. Compare these <strong>schematic</strong> flow views.</p>
+<div class="controls" role="group" aria-label="Flow patterns"><button class="switch" id="gentle" aria-pressed="true" type="button">Gentle flow</button><button class="switch" id="fast" aria-pressed="false" type="button">Disturbed fast flow</button></div>
+<div class="diagram"><svg viewBox="0 0 720 265" role="img" aria-labelledby="tap-title tap-desc">
+<title id="tap-title">Two possible patterns of water flow below a tap</title><desc id="tap-desc">A straight, ordered jet when gentle, and a visibly uneven jet with vortices when disturbed. The patterns are illustrative, not a universal speed threshold.</desc>
+<defs><linearGradient id="jetFill" x1="0" x2="1"><stop stop-color="#a9e8fa"/><stop offset=".55" stop-color="#5cbeda"/><stop offset="1" stop-color="#1b8ab1"/></linearGradient></defs>
+<rect x="25" y="31" width="169" height="44" rx="13" fill="#69818d"/><rect x="151" y="62" width="45" height="37" rx="7" fill="#879ea7"/><rect x="189" y="75" width="26" height="20" rx="5" fill="#637985"/>
+<g id="flow-gentle"><path d="M214 78 C340 78 430 83 677 82 L677 167 C450 164 331 166 214 166 Z" fill="url(#jetFill)" opacity=".78"/>
+<g fill="none" stroke="#08799d" stroke-width="3.4" opacity=".9"><path d="M214 90 C380 91 498 93 678 96"/><path d="M214 112 C380 112 498 114 678 116"/><path d="M214 135 C380 135 498 136 678 138"/><path d="M214 156 C380 156 498 157 678 160"/></g><g fill="#086f91"><path d="M451 89 l12 4 -12 4z"/><path d="M451 110 l12 4 -12 4z"/><path d="M451 132 l12 4 -12 4z"/></g></g>
+<g id="flow-rough" visibility="hidden"><path d="M214 78 C279 56 340 90 404 75 S516 61 569 88 S646 57 678 85 L678 181 C632 141 601 205 550 162 S447 185 397 166 S275 186 214 166 Z" fill="url(#jetFill)" opacity=".75"/>
+<g stroke="#0a7193" stroke-width="3.3" fill="none"><path d="M216 94 C282 65 333 104 388 93 C441 76 463 128 517 115 C580 100 593 62 676 103"/><path d="M216 125 C291 135 333 109 399 132 S486 169 539 142 S615 109 671 154"/><path d="M216 155 C302 164 353 180 408 148 S507 185 552 171 S628 155 675 173"/><path d="M416 96 c-42 -40 -65 39 -11 27 c30 -9 -1 -38 -13 -17"/><path d="M552 136 c-31 -23 -47 29 -13 30 c23 -1 16 -31 -3 -24"/></g></g>
+<text x="32" y="223" fill="#3d5c6c" font-size="15" font-weight="750">Tap outlet</text><text id="tap-label" x="474" y="223" fill="#076d8d" font-size="16" font-weight="800">Smooth pattern</text></svg><p class="caption">Qualitative comparison only. Flow pattern also depends on viscosity, scale, geometry and disturbances; speed alone does not set one universal transition.</p></div>
+<div class="callout teal"><strong>The question for this section:</strong> How do we describe a smooth, steady flow at each location, and why must water move faster through a narrower passage?</div></section>
+<section class="card" id="steady"><div class="num">02 · The central definition</div><h2>Steady means “same here, whenever you check.”</h2>
+<div class="two"><article class="tile accent teal"><span class="tag teal">Steady in time</span><h3>One fixed point P</h3><p>First particle passes P now; another passes P later. <strong>Both have the same velocity vector at P.</strong></p><p class="mini">Its direction and magnitude at P do not change with time.</p></article><article class="tile accent"><span class="tag blue">May change in space</span><h3>Two different points P and Q</h3><p>Fluid may have <strong>different velocities</strong> at P and Q, even during perfectly steady flow.</p><p class="mini">A particle may accelerate as it travels toward Q.</p></article></div>
+<div class="diagram"><svg viewBox="0 0 680 195" role="img" aria-label="Curving streamline with different velocity vectors at two points">
+<path d="M45 146 C182 146 210 90 332 91 S512 57 642 45" fill="none" stroke="#77c8dc" stroke-width="16" stroke-linecap="round"/>
+<path d="M45 146 C182 146 210 90 332 91 S512 57 642 45" fill="none" stroke="#087a9c" stroke-width="2.8"/>
+<circle cx="137" cy="138" r="8" fill="#0a806c"/><circle cx="519" cy="63" r="8" fill="#b76130"/>
+<path d="M136 138 L217 112" stroke="#068372" stroke-width="5" stroke-linecap="round"/><path d="M207 109 l14 1 -8 12z" fill="#068372"/>
+<path d="M519 63 L637 48" stroke="#b76130" stroke-width="5" stroke-linecap="round"/><path d="M630 41 l14 5 -12 10z" fill="#b76130"/>
+<text x="126" y="171" fill="#066958" font-size="17" font-weight="800">P</text><text x="511" y="96" fill="#a04d27" font-size="17" font-weight="800">Q</text><text x="233" y="35" font-size="15" fill="#536675">Velocity is tangent locally</text></svg>
+<p class="caption">The map of a steady velocity field stays fixed even when the fluid speeds up or turns along its route.</p></div>
+<div class="callout">Chapter 5 connection: <strong>acceleration does not require velocity at a fixed point to change with time.</strong> It can arise because a particle moves into a region with different velocity.</div>
+<div class="predict" data-correct="b"><div class="num">Predict 01 · Commit before revealing</div><h3>Two water particles pass exactly the same point, 3 seconds apart, during steady flow. What is guaranteed?</h3>
+<div class="options"><button type="button" class="option" data-choice="a">Their velocities are equal at every point along the pipe.</button><button type="button" class="option" data-choice="b">Their velocities at this same point are equal.</button><button type="button" class="option" data-choice="c">Each particle moves at constant speed throughout the pipe.</button></div>
+<div class="feedback" hidden><strong class="quizmark"></strong><p>Steady fixes velocity <em>at a location</em>, not at all locations. The particles may accelerate as they travel.</p></div></div></section>
+<section class="card" id="streamlines"><div class="num">03 · A map of motion</div><h2>A streamline is tangent to velocity everywhere.</h2><p>At a chosen instant, a streamline is a curve whose <strong>tangent gives the local direction of fluid velocity</strong>. For <strong>steady</strong> flow, the streamline is also the path a fluid particle traces over time.</p>
+<div class="two"><div class="tile"><h3>Steady flow</h3><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-label="Parallel nonintersecting streamlines curving upward"><g fill="none" stroke="#087e9f" stroke-width="3.5"><path d="M14 138 C109 137 187 108 290 102"/><path d="M14 103 C104 101 182 70 290 64"/><path d="M14 68 C103 67 184 34 290 26"/></g><g fill="#087e9f"><path d="M249 98 l13 4 -11 8z"/><path d="M249 61 l13 4 -11 8z"/><path d="M249 23 l13 4 -11 8z"/></g></svg></div><p class="mini">Ordered direction field. The paths never have to be straight.</p></div>
+<div class="tile"><h3>Impossible crossing</h3><div class="diagram"><svg viewBox="0 0 310 160" role="img" aria-label="Two differently directed streamlines crossing, marked impossible"><path d="M14 135 Q125 27 294 23" fill="none" stroke="#0b7395" stroke-width="4"/><path d="M13 35 Q146 141 295 147" fill="none" stroke="#bd612e" stroke-width="4"/><circle cx="149" cy="93" r="21" fill="none" stroke="#c44c48" stroke-width="3"/><path d="M135 79 l28 28 M163 79 l-28 28" stroke="#c44c48" stroke-width="3"/><text x="188" y="98" font-size="13" fill="#9b4730">two directions?</text></svg></div><p class="mini">At one point, a single-valued velocity cannot point in two directions.</p></div></div>
+<p class="mini">In <strong>unsteady</strong> flow, streamlines can change with time, and individual particle trajectories need not match an instantaneous streamline.</p>
+<div class="predict" data-correct="a"><div class="num">Predict 02 · Right beside the picture</div><h3>Can two different streamlines intersect at a point in a well-defined steady velocity field?</h3><div class="options"><button class="option" type="button" data-choice="a">No — a particle would need two velocity directions there.</button><button class="option" type="button" data-choice="b">Yes — because different particles arrive at different times.</button></div><div class="feedback" hidden><strong class="quizmark"></strong><p>A point has one local velocity direction. A “crossing” drawing cannot represent two distinct streamlines of the same flow. Streamlines may meet at a stagnation point in more advanced treatments, but the ordinary unique-direction crossing shown here is impossible.</p></div></div></section>
+<section class="card" id="continuity"><div class="num">04 · Why water speeds up in a pinch</div><h2>What goes in must come out.</h2><p>Follow a <strong>streamtube</strong>: an imagined tube bounded by streamlines. For a steady flow with no leakage, mass passing each cross-section every second is the same.</p>
+<div class="legend"><span class="tag purple">Area A</span><span class="tag blue">Mean speed v</span><span class="tag teal">Density ρ</span></div>
+<div class="two"><div class="tile"><b>Step 1 · Volume in a short time</b><p>In time <i>Δt</i>, fluid travels a distance <i>vΔt</i> through area <i>A</i>.</p></div><div class="tile"><b>Step 2 · Mass of this volume</b><p>Multiply volume by density <i>ρ</i> to find transported mass.</p></div></div>
+<div class="board" role="group" aria-label="\begin{aligned}\Delta V&amp;=Av\Delta t\\\Delta m&amp;=\rho\Delta V\\\Delta m&amp;=\rho Av\Delta t\end{aligned}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtable columnalign="right center left" columnspacing=".34em" rowspacing=".58em"><mtr><mtd><mi>ΔV</mi></mtd><mtd><mo>=</mo></mtd><mtd><mi>A</mi><mi>v</mi><mi>Δt</mi></mtd></mtr><mtr><mtd><mi>Δm</mi></mtd><mtd><mo>=</mo></mtd><mtd><mi>ρ</mi><mi>ΔV</mi></mtd></mtr><mtr><mtd><mi>Δm</mi></mtd><mtd><mo>=</mo></mtd><mtd><mi>ρ</mi><mi>A</mi><mi>v</mi><mi>Δt</mi></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}\Delta V&amp;=Av\Delta t\\\Delta m&amp;=\rho\Delta V\\\Delta m&amp;=\rho Av\Delta t\end{aligned}</annotation></semantics></math></div>
+<p><strong>Step 3 · No accumulation in a steady streamtube.</strong> At the NCERT cross-sections P, R and Q, the same mass crosses in the same time interval:</p>
+<div class="board" role="group" aria-label="\begin{aligned}\Delta m_P&amp;=\rho_PA_Pv_P\Delta t\\\Delta m_R&amp;=\rho_RA_Rv_R\Delta t\\\Delta m_Q&amp;=\rho_QA_Qv_Q\Delta t\end{aligned}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtable columnalign="right center left" columnspacing=".34em" rowspacing=".58em"><mtr><mtd><msub><mi>Δm</mi><mi>P</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>ρ</mi><mi>P</mi></msub><msub><mi>A</mi><mi>P</mi></msub><msub><mi>v</mi><mi>P</mi></msub><mi>Δt</mi></mtd></mtr><mtr><mtd><msub><mi>Δm</mi><mi>R</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>ρ</mi><mi>R</mi></msub><msub><mi>A</mi><mi>R</mi></msub><msub><mi>v</mi><mi>R</mi></msub><mi>Δt</mi></mtd></mtr><mtr><mtd><msub><mi>Δm</mi><mi>Q</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>ρ</mi><mi>Q</mi></msub><msub><mi>A</mi><mi>Q</mi></msub><msub><mi>v</mi><mi>Q</mi></msub><mi>Δt</mi></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}\Delta m_P&amp;=\rho_PA_Pv_P\Delta t\\\Delta m_R&amp;=\rho_RA_Rv_R\Delta t\\\Delta m_Q&amp;=\rho_QA_Qv_Q\Delta t\end{aligned}</annotation></semantics></math></div>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ρ</mi><mi>P</mi></msub><msub><mi>A</mi><mi>P</mi></msub><msub><mi>v</mi><mi>P</mi></msub><mi>Δt</mi><mo>=</mo><msub><mi>ρ</mi><mi>R</mi></msub><msub><mi>A</mi><mi>R</mi></msub><msub><mi>v</mi><mi>R</mi></msub><mi>Δt</mi><mo>=</mo><msub><mi>ρ</mi><mi>Q</mi></msub><msub><mi>A</mi><mi>Q</mi></msub><msub><mi>v</mi><mi>Q</mi></msub><mi>Δt</mi></mrow><annotation encoding="application/x-tex">\rho_PA_Pv_P\Delta t=\rho_RA_Rv_R\Delta t=\rho_QA_Qv_Q\Delta t</annotation></semantics></math><p class="mini">NCERT equation (9.9): conservation of mass for steady flow.</p></div>
+<p>Cancel the common time interval. Then if the fluid is <strong>incompressible</strong>, its density is the same at P, R and Q. Cancel density too:</p>
+<div class="board" role="group" aria-label="\begin{aligned}\rho_PA_Pv_P&amp;=\rho_RA_Rv_R\\\rho_RA_Rv_R&amp;=\rho_QA_Qv_Q\\A_Pv_P&amp;=A_Rv_R\\A_Rv_R&amp;=A_Qv_Q\end{aligned}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtable columnalign="right center left" columnspacing=".34em" rowspacing=".58em"><mtr><mtd><msub><mi>ρ</mi><mi>P</mi></msub><msub><mi>A</mi><mi>P</mi></msub><msub><mi>v</mi><mi>P</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>ρ</mi><mi>R</mi></msub><msub><mi>A</mi><mi>R</mi></msub><msub><mi>v</mi><mi>R</mi></msub></mtd></mtr><mtr><mtd><msub><mi>ρ</mi><mi>R</mi></msub><msub><mi>A</mi><mi>R</mi></msub><msub><mi>v</mi><mi>R</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>ρ</mi><mi>Q</mi></msub><msub><mi>A</mi><mi>Q</mi></msub><msub><mi>v</mi><mi>Q</mi></msub></mtd></mtr><mtr><mtd><msub><mi>A</mi><mi>P</mi></msub><msub><mi>v</mi><mi>P</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>A</mi><mi>R</mi></msub><msub><mi>v</mi><mi>R</mi></msub></mtd></mtr><mtr><mtd><msub><mi>A</mi><mi>R</mi></msub><msub><mi>v</mi><mi>R</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>A</mi><mi>Q</mi></msub><msub><mi>v</mi><mi>Q</mi></msub></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}\rho_PA_Pv_P&amp;=\rho_RA_Rv_R\\\rho_RA_Rv_R&amp;=\rho_QA_Qv_Q\\A_Pv_P&amp;=A_Rv_R\\A_Rv_R&amp;=A_Qv_Q\end{aligned}</annotation></semantics></math></div>
+<div class="two"><div class="tile accent teal"><h3>General, steady flow</h3><div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mi>A</mi><mi>v</mi><mo>=</mo><mtext>constant</mtext></mrow><annotation encoding="application/x-tex">\rho Av=\mathrm{constant}</annotation></semantics></math></div><p class="mini">Mass flow rate is conserved; density may vary.</p></div>
+<div class="tile accent"><h3>Incompressible, steady flow</h3><div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mtext>constant</mtext></mrow><annotation encoding="application/x-tex">Av=\mathrm{constant}</annotation></semantics></math></div><p class="mini">NCERT eqs. (9.10–9.11), for a streamtube with no sources or sinks.</p></div></div>
+<div class="callout"><strong>What exactly is <i>v</i>?</strong> For a pipe with a nonuniform velocity profile, use <strong>cross-sectional mean normal speed</strong> in <i>Av</i>. Local speeds across the pipe can differ. The visual lab uses a simplified uniform-profile model.</div>
+<div class="callout teal"><strong>Flow rate:</strong> <i>Q = Av</i>, measured in m³/s. Incompressible steady flow means volume per second is conserved, not speed.</div></section>
+<section class="card" id="lab"><div class="num">05 · Interactive concept lab</div><h2>Make the pipe narrower. Watch speed respond.</h2><p>This is a <strong>steady incompressible</strong> flow model. The wide diameter stays at 4 cm. Drag the throat diameter. The model keeps volume flow rate fixed and calculates the mean speed in each portion.</p>
+<label class="range-label" for="throat">Narrow section diameter: <strong><output id="d-label" for="throat">2.0</output> cm</strong></label><input id="throat" class="range" type="range" min="1.5" max="4" step=".5" value="2" aria-describedby="lab-caution">
+<div class="diagram"><svg id="pipe" viewBox="0 0 720 280" role="img" aria-labelledby="pipe-title pipe-desc">
+<title id="pipe-title">Interactive converging and diverging pipe, with streamlines and moving tracer particles</title><desc id="pipe-desc">A pipe narrows in the middle. Streamlines converge through the throat and diverge at the exit. Dots move faster in the narrow throat according to continuity.</desc>
+<defs><linearGradient id="pipe-water" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#def7fd"/><stop offset="1" stop-color="#8ed5eb"/></linearGradient><clipPath id="pipe-clip"><path id="pipe-clipshape" d=""/></clipPath></defs>
+<path id="pipe-outline" fill="url(#pipe-water)" stroke="#587b8e" stroke-width="3" d=""/>
+<g id="tracelines" fill="none" stroke="#0a83a3" stroke-width="2.6" opacity=".8" clip-path="url(#pipe-clip)"></g>
+<g id="tracers" clip-path="url(#pipe-clip)"><circle class="tracer" cy="140" r="6" fill="#064f6d"/><circle class="tracer" cy="140" r="6" fill="#064f6d"/><circle class="tracer" cy="140" r="6" fill="#064f6d"/><circle class="tracer" cy="140" r="6" fill="#064f6d"/><circle class="tracer" cy="140" r="6" fill="#064f6d"/></g>
+<path d="M98 37 v45 M94 43 l4 -10 4 10 M94 77 l4 10 4 -10" stroke="#6b50a9" stroke-width="2.5" fill="none"/>
+<path d="M365 74 v65 M361 80 l4 -10 4 10 M361 133 l4 10 4 -10" stroke="#6b50a9" stroke-width="2.5" fill="none" opacity=".0"/>
+<text x="42" y="24" font-size="16" fill="#6b50a9" font-weight="800">Wide: 4 cm</text><text id="pipe-small-label" x="355" y="24" font-size="16" fill="#6b50a9" font-weight="800">Throat: 2.0 cm</text><text x="66" y="251" font-size="16" fill="#087a9c">Slow</text><text x="340" y="251" font-size="16" fill="#087a9c">Faster when narrow</text>
+</svg><p class="caption">Dots advance according to local mean speed. Streamlines are schematic traces through the modelled tube, not a full 3D velocity-profile calculation.</p></div>
+<div class="readouts" aria-live="polite"><div class="readout"><b id="v-wide">2.00</b><span>Wide mean speed (cm/s)</span></div><div class="readout"><b id="v-throat">8.00</b><span>Throat mean speed (cm/s)</span></div><div class="readout"><b id="speed-ratio">4.00×</b><span>Throat/wide speed ratio</span></div></div>
+<div class="callout teal"><span>Both cross-sections have the same volume flow rate: </span><strong>25.13 cm³/s</strong> <span>(rounded), even though speed changes. The fixed value follows from choosing a wide-section mean speed of 2 cm/s.</span></div>
+<div class="board" role="group" aria-label="\begin{aligned}A_1v_1&amp;=A_2v_2\\v_2&amp;=\frac{A_1}{A_2}v_1\end{aligned}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtable columnalign="right center left" columnspacing=".34em" rowspacing=".58em"><mtr><mtd><msub><mi>A</mi><mi>1</mi></msub><msub><mi>v</mi><mi>1</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>A</mi><mi>2</mi></msub><msub><mi>v</mi><mi>2</mi></msub></mtd></mtr><mtr><mtd><msub><mi>v</mi><mi>2</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><msub><mi>A</mi><mi>1</mi></msub><msub><mi>A</mi><mi>2</mi></msub></mfrac><msub><mi>v</mi><mi>1</mi></msub></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}A_1v_1&amp;=A_2v_2\\v_2&amp;=\frac{A_1}{A_2}v_1\end{aligned}</annotation></semantics></math></div>
+<div class="predict" data-correct="c"><div class="num">Predict 03 · Test the rule with the slider</div><h3>In an incompressible pipe, if the diameter becomes half, what happens to the mean speed when flow rate is fixed?</h3>
+<div class="options"><button class="option" type="button" data-choice="a">It becomes half.</button><button class="option" type="button" data-choice="b">It doubles.</button><button class="option" type="button" data-choice="c">It becomes four times larger.</button></div>
+<div class="feedback" hidden><strong class="quizmark"></strong><p>A circle's area depends on the <em>square</em> of its diameter. Halving the diameter quarters the area, so speed quadruples. Set the slider to 2 cm to see it.</p></div></div>
+<p class="mini" id="lab-caution">Idealised model: fixed flow rate, incompressible liquid, no leaks, mean speeds. The actual pressure change and required driving force are explained next in § 9.4 (Bernoulli).</p></section>
+<section class="card" id="turbulence"><div class="num">06 · Beyond the smooth-flow regime</div><h2>Steady, laminar, turbulent: not interchangeable.</h2>
+<div class="two"><article class="tile accent teal"><span class="tag teal">Laminar</span><h3>Orderly layers</h3><svg viewBox="0 0 320 100" role="img" aria-label="Orderly parallel streamlines"><g fill="none" stroke="#0a859d" stroke-width="3"><path d="M10 20 H310"/><path d="M10 40 H310"/><path d="M10 60 H310"/><path d="M10 80 H310"/></g><g fill="#087995"><path d="M270 16 l12 4 -12 4z"/><path d="M270 36 l12 4 -12 4z"/><path d="M270 56 l12 4 -12 4z"/><path d="M270 76 l12 4 -12 4z"/></g></svg><p class="mini">Layers flow smoothly, with little cross-layer mixing. Speeds of layers need not match.</p></article>
+<article class="tile accent orange"><span class="tag orange">Turbulent</span><h3>Irregular eddies</h3><svg viewBox="0 0 320 100" role="img" aria-label="Disturbed flow around an obstruction and downstream eddies"><g stroke="#b75a30" fill="none" stroke-width="3"><path d="M10 23 C105 23 125 12 162 17 S250 48 312 22"/><path d="M10 50 C110 50 121 41 161 51 S240 78 308 43"/><path d="M10 77 C120 77 122 89 169 82 S267 64 310 80"/><path d="M196 38 c30 -21 42 32 7 28 c-17 -2 -11 -20 0 -19"/><path d="M270 60 c22 -14 30 26 4 22 c-12 -2 -9 -15 2 -13"/></g></svg><p class="mini">At high enough flow conditions, disturbances can grow into fluctuating motion and vortices.</p></article></div>
+<p>NCERT introduces a <strong>critical speed</strong> beyond which a smooth flow can lose steadiness and become turbulent. The transition is not set by speed alone: viscosity, density, pipe size and disturbances matter.</p>
+<div class="callout orange"><strong>Important nuance:</strong> “Steady” refers to no change <em>with time at each point</em>; “laminar” refers to orderly motion in layers. Laminar flow can be time-varying. Turbulent flow typically fluctuates, even if its time-averaged properties are steady.</div>
+<div class="callout"><strong>Next connection:</strong> § 9.4 connects changing speed and pressure using energy; § 9.5 explains viscosity. Later the Reynolds number <i>Re = ρvD/η</i> helps predict whether pipe flow is likely laminar or turbulent, for fixed shape and conditions.</div></section>
+<section class="card" id="exemplar"><div class="num">07 · NCERT Exemplar · fully worked</div><h2>Four questions that connect to this section</h2><p class="muted">NCERT Exemplar prints this chapter as <strong>Chapter 10</strong>, while the current textbook labels it <strong>Chapter 9</strong>. The problem numbers below follow the Exemplar PDF.</p>
+<div class="sol"><h3>Exemplar 10.2 · Which sketch cannot show streamlines?</h3>
+<p class="mini"><strong>Given:</strong> Four sketches, left to right (a), (b), (c), (d).</p>
+<div class="diagram"><svg class="examples-svg" viewBox="0 0 660 200" role="img" aria-label="Four sketches: a parallel curves, b diverging paths, c curved parallel paths, and d crossing paths">
+<g fill="none" stroke-width="3.3" stroke="#0b789c"><path d="M12 137 Q67 59 143 68"/><path d="M13 154 Q78 80 145 88"/><path d="M13 169 Q79 99 145 108"/>
+<path d="M187 164 L181 27"/><path d="M209 164 L209 27"/><path d="M232 164 L242 27"/><path d="M255 164 L274 27"/>
+<path d="M330 36 C374 64 367 108 327 159"/><path d="M351 25 C395 55 390 107 347 167"/><path d="M373 20 C419 54 413 107 372 175"/>
+<path d="M471 159 Q537 55 648 66"/><path d="M469 134 Q561 132 647 136"/><path d="M469 107 Q541 108 646 97"/></g>
+<path d="M516 167 L580 25 M564 168 L638 36" stroke="#bd612e" stroke-width="3.5"/><circle cx="548" cy="99" r="13" stroke="#bd612e" stroke-width="2.5" fill="none"/>
+<g font-size="16" font-weight="800" fill="#315366" text-anchor="middle"><text x="80" y="193">(a)</text><text x="227" y="193">(b)</text><text x="373" y="193">(c)</text><text x="559" y="193">(d)</text></g>
+</svg><p class="caption">Our redraw of the four qualitative panels in NCERT Fig. 10.2. Panel (d) contains crossing curves.</p></div>
+<div class="steps"><div class="step"><b>To find</b> · The sketch that violates the rule for streamlines.</div><div class="step"><b>Idea</b> · At one point, the fluid velocity has one direction; a streamline must be tangent to it.</div><div class="step"><b>Steps</b> · Inspect panels (a), (b), (c): curves remain separate. In panel (d), different curves intersect, implying incompatible local directions.</div></div>
+<div class="answer">Answer: (d), the fourth sketch.</div></div>
+<div class="sol"><h3>Exemplar 10.3 · What is constant along a streamline?</h3>
+<p class="mini"><strong>Given:</strong> Choices concern velocity along the path, velocity at one fixed position, or velocity everywhere at one instant.</p>
+<div class="steps"><div class="step"><b>To find</b> · The true statement for steady streamline flow.</div><div class="step"><b>Idea</b> · Time independence at a point is different from uniformity across space.</div><div class="step"><b>Steps</b> · Choice (a) is false: a particle can speed up or turn. Choice (b) is true: successive particles at one fixed location have identical velocity. Choice (c) is false: different locations can have different velocities. Choice (d) is false: particle speed can change as it travels.</div></div><div class="answer">Answer: (b), velocity is constant for all particles passing a given position (at different times).</div></div>
+<div class="sol"><h3>Exemplar 10.4 · Two circular pipe diameters</h3>
+<p><strong>Given:</strong> A steady incompressible ideal flow; first diameter 2.5 cm, second 3.75 cm.</p><p><strong>To find:</strong> Ratio of mean speeds in that order.</p><p><strong>Idea:</strong> Equal volume flow rates and circular area proportional to diameter squared.</p><b>Steps · One equality per line</b>
+<div class="board" role="group" aria-label="\begin{aligned}A_1v_1&amp;=A_2v_2\\\frac{v_1}{v_2}&amp;=\frac{A_2}{A_1}\\&amp;=\frac{d_2^2}{d_1^2}\\&amp;=\frac{(3.75)^2}{(2.5)^2}\\&amp;=\frac94\end{aligned}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtable columnalign="right center left" columnspacing=".34em" rowspacing=".58em"><mtr><mtd><msub><mi>A</mi><mi>1</mi></msub><msub><mi>v</mi><mi>1</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><msub><mi>A</mi><mi>2</mi></msub><msub><mi>v</mi><mi>2</mi></msub></mtd></mtr><mtr><mtd><mfrac><msub><mi>v</mi><mi>1</mi></msub><msub><mi>v</mi><mi>2</mi></msub></mfrac></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><msub><mi>A</mi><mi>2</mi></msub><msub><mi>A</mi><mi>1</mi></msub></mfrac></mtd></mtr><mtr><mtd><mfrac><msub><mi>v</mi><mi>1</mi></msub><msub><mi>v</mi><mi>2</mi></msub></mfrac></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><msup><msub><mi>d</mi><mi>2</mi></msub><mn>2</mn></msup><msup><msub><mi>d</mi><mi>1</mi></msub><mn>2</mn></msup></mfrac></mtd></mtr><mtr><mtd><mfrac><msub><mi>v</mi><mi>1</mi></msub><msub><mi>v</mi><mi>2</mi></msub></mfrac></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><msup><mn>3.75</mn><mn>2</mn></msup><msup><mn>2.5</mn><mn>2</mn></msup></mfrac></mtd></mtr><mtr><mtd><mfrac><msub><mi>v</mi><mi>1</mi></msub><msub><mi>v</mi><mi>2</mi></msub></mfrac></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><mn>9</mn><mn>4</mn></mfrac></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}A_1v_1&amp;=A_2v_2\\\frac{v_1}{v_2}&amp;=\frac{A_2}{A_1}\\&amp;=\frac{d_2^2}{d_1^2}\\&amp;=\frac{(3.75)^2}{(2.5)^2}\\&amp;=\frac94\end{aligned}</annotation></semantics></math></div>
+<div class="answer">Answer: (a), 9:4. The smaller-diameter section has the higher speed.</div></div>
+<div class="sol"><h3>Exemplar 10.10 · When is streamline flow more likely?</h3><p class="mini"><strong>Forward bridge to § 9.5 Viscosity</strong> · This MCQ II combines this section with a concept developed later.</p>
+<p><strong>Given:</strong> Compare high/low liquid density and high/low viscosity.</p><p><strong>To find:</strong> All conditions favoring smooth, laminar flow for otherwise comparable pipe size and speed.</p><p><strong>Idea:</strong> Lower inertial effects relative to viscosity favor orderly motion.</p><div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Re</mi><mo>=</mo><mfrac><mi>ρ</mi><mi>v</mi><mi>D</mi><mi>η</mi></mfrac></mrow><annotation encoding="application/x-tex">Re=\frac{\rho vD}{\eta}</annotation></semantics></math></div>
+<div class="steps"><div class="step"><b>Steps</b> · Decreasing density decreases the Reynolds number.</div><div class="step"><b>Steps</b> · Increasing dynamic viscosity also decreases the Reynolds number.</div><div class="step"><b>Interpretation</b> · A lower Reynolds number favors laminar flow for comparable geometry and conditions. This is a guide, not an absolute guarantee.</div></div>
+<div class="answer">Answer: (b) high viscosity and (c) low density.</div></div>
+<div class="callout teal"><strong>One quick non-Exemplar check:</strong> A 4 cm diameter pipe carrying water at 2 cm/s narrows to 2 cm. Find the new mean speed.</div>
+<div class="board" role="group" aria-label="\begin{aligned}Av&amp;=Q\\v_2&amp;=\frac{A_1}{A_2}v_1\\&amp;=\frac{4^2}{2^2}(2\ \mathrm{cm/s})\\&amp;=8\ \mathrm{cm/s}\end{aligned}"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtable columnalign="right center left" columnspacing=".34em" rowspacing=".58em"><mtr><mtd><mi>A</mi><mi>v</mi></mtd><mtd><mo>=</mo></mtd><mtd><mi>Q</mi></mtd></mtr><mtr><mtd><msub><mi>v</mi><mi>2</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><msub><mi>A</mi><mi>1</mi></msub><msub><mi>A</mi><mi>2</mi></msub></mfrac><msub><mi>v</mi><mi>1</mi></msub></mtd></mtr><mtr><mtd><msub><mi>v</mi><mi>2</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><mfrac><msup><mn>4</mn><mn>2</mn></msup><msup><mn>2</mn><mn>2</mn></msup></mfrac><mo>×</mo><mn>2</mn><mi>cm/s</mi></mtd></mtr><mtr><mtd><msub><mi>v</mi><mi>2</mi></msub></mtd><mtd><mo>=</mo></mtd><mtd><mn>8</mn><mi>cm/s</mi></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}Av&amp;=Q\\v_2&amp;=\frac{A_1}{A_2}v_1\\&amp;=\frac{4^2}{2^2}(2\ \mathrm{cm/s})\\&amp;=8\ \mathrm{cm/s}\end{aligned}</annotation></semantics></math></div>
+<p class="mini">This is the same 4× speed gain you can verify in the interactive pipe lab.</p>
+</section>
+<section class="card" id="recall"><div class="num">08 · Last 90 seconds</div><h2>Quick recall: tap to reveal</h2><p class="muted">Try each answer aloud first. Open only after you commit.</p>
+<details class="recall"><summary>1. Define steady flow in one sentence.</summary><div>Velocity at each fixed position in the fluid is independent of time; values at different positions may differ.</div></details>
+<details class="recall"><summary>2. What is the relation between a streamline and the fluid's velocity?</summary><div>The tangent to a streamline at any point gives the local direction of the velocity vector.</div></details>
+<details class="recall"><summary>3. Why can’t two distinct streamlines cross in an ordinary well-defined velocity field?</summary><div>A crossing would assign two different directions to the velocity at the same point. (Special stagnation-point geometry is handled separately in advanced fluid mechanics.)</div></details>
+<details class="recall"><summary>4. Which physical conservation law gives the continuity equation?</summary><div>Conservation of mass. For steady, one-dimensional flow the mass flux is <i>ρAv</i>; for an incompressible streamtube the volume flux <i>Av</i> is constant.</div></details>
+<details class="recall"><summary>5. A pipe’s area shrinks to one-third. What happens to mean speed?</summary><div>Speed becomes three times larger, provided flow is incompressible, steady, and the flow rate remains the same.</div></details>
+<details class="recall"><summary>6. Does “steady” always mean “laminar”?</summary><div>No. Steady describes time independence at fixed points; laminar describes ordered layers. A laminar flow may be unsteady, and turbulent flows can have steady time averages even while instantaneous velocities fluctuate.</div></details>
+<div class="callout"><strong>The chapter link:</strong> § 9.2 described pressure in a fluid at rest. § 9.3 explains how mass moves through a changing cross-section. § 9.4 uses energy conservation to connect speed, pressure and height.</div>
+<p class="foot">Aligned with <a href="https://ncert.nic.in/textbook/pdf/keph202.pdf" target="_blank" rel="noopener noreferrer">NCERT Physics § 9.3, pp. 186–187</a> and <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep310.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Mechanical Properties of Fluids</a>. Original redraws and interactive models; diagrams are instructional simplifications.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var gentle=document.getElementById("gentle"),fast=document.getElementById("fast");
+function changeFlow(isFast){
+  gentle.setAttribute("aria-pressed",String(!isFast));fast.setAttribute("aria-pressed",String(isFast));
+  document.getElementById("flow-gentle").setAttribute("visibility",isFast?"hidden":"visible");
+  document.getElementById("flow-rough").setAttribute("visibility",isFast?"visible":"hidden");
+  document.getElementById("tap-label").textContent=isFast?"Disturbed, irregular pattern":"Smooth pattern";
+}
+gentle.addEventListener("click",function(){changeFlow(false)});
+fast.addEventListener("click",function(){changeFlow(true)});
+Array.prototype.forEach.call(document.querySelectorAll(".predict"),function(box){
+  Array.prototype.forEach.call(box.querySelectorAll(".option"),function(button){
+    button.addEventListener("click",function(){
+      if(box.getAttribute("data-answered")==="true")return;
+      box.setAttribute("data-answered","true");
+      var correct=box.getAttribute("data-correct"),chosen=button.getAttribute("data-choice");
+      Array.prototype.forEach.call(box.querySelectorAll(".option"),function(opt){
+        opt.disabled=true;if(opt.getAttribute("data-choice")===correct)opt.classList.add("correct");
+        if(opt===button&&chosen!==correct)opt.classList.add("incorrect");
+      });
+      var feedback=box.querySelector(".feedback");
+      feedback.querySelector(".quizmark").textContent=chosen===correct?"Correct — here is why.":"The highlighted option is correct — here is why.";
+      feedback.hidden=false;
+    });
+  });
+});
+var ns="http://www.w3.org/2000/svg",slide=document.getElementById("throat"),edge=document.getElementById("pipe-outline"),clip=document.getElementById("pipe-clipshape"),lines=document.getElementById("tracelines");
+var particles=[].slice.call(document.querySelectorAll(".tracer")).map(function(el,j){return {el:el,x:50+j*125}});
+var last=null,reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function radius(x,d){
+  var wide=69,small=69*d/4,t;
+  if(x<=210||x>=510)return wide;
+  if(x>=315&&x<=405)return small;
+  if(x<315){t=(x-210)/105;return wide+(small-wide)*t;}
+  t=(x-405)/105;return small+(wide-small)*t;
+}
+function curve(d,fraction){
+  var out="";
+  for(var x=38;x<=686;x+=8){
+    var y=140+radius(x,d)*fraction;
+    out+=(x===38?"M":"L")+x.toFixed(1)+" "+y.toFixed(1)+" ";
+  }
+  return out;
+}
+function draw(){
+  var d=Number(slide.value),ratio=16/(d*d),v=2*ratio;
+  document.getElementById("d-label").textContent=d.toFixed(1);
+  document.getElementById("v-wide").textContent="2.00";
+  document.getElementById("v-throat").textContent=v.toFixed(2);
+  document.getElementById("speed-ratio").textContent=ratio.toFixed(2)+"×";
+  document.getElementById("pipe-small-label").textContent="Throat: "+d.toFixed(1)+" cm";
+  var upper=curve(d,-1),lower=curve(d,1),outline=upper+lower.replace(/^M/,"L").split(/(?=L)/).reverse().join("").replace(/L/g,"L")+"Z";
+  // Build tube outline explicitly in a clockwise direction to guarantee the clipping area.
+  var pp="";
+  for(var x=38;x<=686;x+=8){pp+=(x===38?"M":"L")+x+" "+(140-radius(x,d))+" ";}
+  for(var x=686;x>=38;x-=8){pp+="L"+x+" "+(140+radius(x,d))+" ";}
+  pp+="Z";edge.setAttribute("d",pp);clip.setAttribute("d",pp);
+  while(lines.firstChild)lines.removeChild(lines.firstChild);
+  [-.77,-.43,0,.43,.77].forEach(function(k){var p=document.createElementNS(ns,"path");p.setAttribute("d",curve(d,k));lines.appendChild(p)});
+}
+slide.addEventListener("input",draw);draw();
+function frame(t){
+  if(last===null)last=t;
+  var dt=Math.min((t-last)/1000,.06);last=t;
+  var d=Number(slide.value);
+  particles.forEach(function(p){
+    p.x+=dt*38*Math.pow(69/radius(p.x,d),2);
+    if(p.x>683)p.x=39;
+    p.el.setAttribute("cx",p.x.toFixed(1));
+  });
+  requestAnimationFrame(frame);
+}
+if(!reduce&&typeof requestAnimationFrame==="function")requestAnimationFrame(frame);
+else particles.forEach(function(p){p.el.setAttribute("cx",p.x.toFixed(1))});
+})();
+</script>
+</body></html>
