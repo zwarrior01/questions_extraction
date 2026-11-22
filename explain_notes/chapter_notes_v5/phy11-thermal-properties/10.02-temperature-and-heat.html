@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fb">
+<meta name="description" content="Class 11 NCERT Physics section 10.2: temperature versus heat, an interactive thermal-equilibrium experiment, heat-flow diagrams, instant prediction feedback and five solved NCERT Exemplar questions.">
+<title>10.2 Temperature and Heat | Thermal Properties of Matter</title>
+<style>
+:root{--bg:#f5f8fa;--paper:#fff;--text:#173044;--muted:#526977;--line:#dae5eb;--navy:#15364e;--hot:#c64d26;--hotp:#fff0e7;--cool:#087f9a;--coolp:#e5f7fa;--green:#137450;--greenp:#e8f7ef;--purple:#7155a7;--purplep:#f2eefa;--gold:#99701b;--goldp:#fff8e4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+a{color:#087495;text-underline-offset:3px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d99c37;outline-offset:3px}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em}p{margin:0 0 12px}p:last-child{margin:0}
+main{max-width:890px;padding:17px 14px 62px;margin:auto;display:grid;gap:19px}
+section{scroll-margin-top:75px}
+nav{position:sticky;top:0;z-index:20;background:#f5f8faf2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav .inner{max-width:890px;margin:auto;padding:9px 14px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav a{white-space:nowrap;flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:750;color:var(--navy);text-decoration:none}
+.skip{position:absolute;left:-9999px;top:6px;background:#fff;padding:9px;z-index:30}.skip:focus{left:9px}
+.hero{background:linear-gradient(120deg,#142f44,#20546a 60%,#136b83);border-radius:23px;color:#fff;padding:clamp(25px,5vw,42px);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;right:-90px;top:-95px;border-radius:50%;width:280px;height:280px;border:1px solid #ffffff4a;box-shadow:0 0 0 38px #ffffff10,0 0 0 76px #ffffff0a;pointer-events:none}
+.hero h1{font-size:clamp(32px,6vw,48px);margin:11px 0;max-width:650px}.hero p{color:#e3f0f7;max-width:670px}
+.eyebrow{font-size:11px;font-weight:860;text-transform:uppercase;letter-spacing:.12em;color:var(--cool)}
+.hero .eyebrow{color:#b2edfa}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chips span{border:1px solid #ffffff76;background:#ffffff15;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:740}
+.card{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:clamp(18px,4vw,28px);box-shadow:0 6px 26px #27445909}
+.card h2{margin:5px 0 12px;font-size:clamp(23px,4.7vw,30px)}.card h3{font-size:18px;margin:6px 0 8px}
+.lead{color:var(--muted);font-size:15px}.small{color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{min-width:0;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fafcfe}
+.tile h3{margin:2px 0 8px}.tile p{font-size:14px}
+.tile.hot{background:var(--hotp);border-color:#f2d3c3}.tile.cool{background:var(--coolp);border-color:#c6e7ee}
+.tile.purple{background:var(--purplep);border-color:#e3d7f4}
+.note{margin:15px 0;padding:12px 15px;border-left:4px solid var(--cool);background:var(--coolp);border-radius:0 11px 11px 0;font-size:14px}
+.note.hot{background:var(--hotp);border-left-color:var(--hot)}.note.gold{background:var(--goldp);border-left-color:#cf9a2c}
+.scene{margin:16px 0;border:1px solid var(--line);border-radius:16px;padding:12px;background:linear-gradient(160deg,#fcfeff,#eff7fa);overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.scene svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.scene figcaption,.caption{font-size:12px;color:var(--muted);text-align:center;margin:10px 1px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input[type=range]{width:100%;height:35px;accent-color:var(--hot);cursor:pointer}
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.readout{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fcfdfd;min-width:0}
+.readout small{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.readout strong{display:block;font-size:clamp(17px,3.5vw,23px);line-height:1.3;font-variant-numeric:tabular-nums}
+.readout.hot strong{color:var(--hot)}.readout.cool strong{color:var(--cool)}
+.status{border:1px solid #cddfe7;border-radius:12px;padding:13px 15px;background:#f5fafc;font-size:14px}
+.status b{color:var(--navy)}
+.predict{margin:18px 0 3px;border:1.5px solid #bbdacc;border-radius:15px;background:#fcfffd;padding:16px}
+.predict h3{font-size:16px;margin:6px 0 9px}
+.options{display:grid;gap:8px;margin-top:12px}
+.choice{min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:white;color:var(--text);font-size:14px;line-height:1.45;text-align:left;width:100%}
+.choice:hover:enabled{border-color:var(--cool)}.choice.correct{background:var(--greenp);border-color:var(--green);color:#095338}.choice.wrong{background:#fff0e9;border-color:#c66851;color:#723d2d}
+.feedback[hidden]{display:none}.feedback{margin-top:11px;padding:12px 13px;border:1px solid #b9dfcb;background:var(--greenp);border-radius:12px;font-size:14px}
+.verdict{color:#0c7049;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:850}
+.steps{display:grid;gap:10px;margin:14px 0}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fcfdfd;font-size:14px}
+.step b:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e4f4f9;color:#126f8a}
+.step strong{display:block;margin-bottom:2px}
+.board{border:1px solid #d3e1e8;border-radius:13px;background:#f5f9fb;padding:9px 12px;margin:12px 0;overflow-x:auto}
+.eq{display:grid;grid-template-columns:minmax(70px,1fr) 20px minmax(116px,1.4fr);gap:7px;align-items:center;border-bottom:1px solid #dce7eb;min-height:43px;padding:6px 2px}
+.eq:last-child{border-bottom:0}.lhs{text-align:right}.equals{font-weight:850;color:var(--cool);text-align:center}
+.eq math{font-size:1.05em;white-space:nowrap}
+.board-note{font-size:12px;color:var(--muted)}
+.exemplar{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fcfdfd;margin:14px 0}
+.exemplar h3{margin:0 0 8px}.exemplar p,.exemplar li{font-size:14px}
+.exemplar ol{margin:4px 0 10px;padding-left:21px}.exemplar li{margin:4px 0}
+.stage{display:block;text-transform:uppercase;color:var(--cool);font-size:11px;font-weight:850;letter-spacing:.1em;margin:12px 0 4px}
+.answer{background:var(--greenp);border:1px solid #b6dfcb;border-radius:11px;padding:11px 13px;color:#145b3f;font-size:14px}
+.recall{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:9px 0;background:#fff}
+.recall summary{cursor:pointer;padding:14px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:770;list-style:none}
+.recall summary::-webkit-details-marker{display:none}
+.recall summary:after{content:"Reveal";font-size:11px;color:var(--cool);white-space:nowrap}
+.recall[open] summary:after{content:"Hide"}
+.reveal{padding:13px 14px;background:var(--greenp);border-top:1px solid var(--line);font-size:14px}
+.footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+.footer a{overflow-wrap:anywhere}
+math{font-family:"Cambria Math","STIX Two Math",serif}
+@media(max-width:640px){
+ main{padding:12px 11px 45px;gap:14px}.card{padding:17px}.hero{padding:25px 20px}
+ .hero h1{font-size:33px}.two{grid-template-columns:1fr}
+ .scene{padding:6px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .readouts .readout:last-child{grid-column:1/-1}
+ .eq{grid-template-columns:minmax(56px,.85fr) 16px minmax(106px,1.45fr);gap:5px}
+ .exemplar{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to lesson</a>
+<nav aria-label="Lesson navigation"><div class="inner"><a href="#experiment">Experiment</a><a href="#difference">Definitions</a><a href="#direction">Heat flow</a><a href="#touch">Touch test</a><a href="#next">Connections</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="start">
+<header class="hero">
+ <div class="eyebrow">NCERT Class 11 Physics · Chapter 10 · §10.2</div>
+ <h1>Temperature and Heat</h1>
+ <p>One question unlocks the whole section: <strong>what makes energy flow between two bodies—and what makes it stop?</strong></p>
+ <div class="chips"><span>Interactive thermal contact</span><span>3 predict-and-reveal checks</span><span>5 Exemplar solutions</span></div>
+</header>
+
+<section class="card" id="experiment" aria-labelledby="experiment-title">
+ <div class="eyebrow">01 · Start with a thought experiment</div>
+ <h2 id="experiment-title">An 80°C cup meets a 20°C cup. Who changes?</h2>
+ <p class="lead">Imagine two well-insulated samples of the <strong>same liquid</strong> put in thermal contact (but not mixed). The cold sample has <strong>twice the mass</strong> of the hot sample. Slide to transfer energy and discover the common final temperature.</p>
+ <figure class="scene" aria-label="Two bodies exchanging heat, converging to a shared temperature">
+  <svg viewBox="0 0 680 266" role="img" aria-labelledby="contact-svg-title contact-svg-desc">
+   <title id="contact-svg-title">Thermal contact between two liquid samples</title>
+   <desc id="contact-svg-desc">A smaller hot cup at eighty degrees Celsius cools as a larger cold cup at twenty degrees Celsius warms. They reach forty degrees Celsius in an insulated system.</desc>
+   <rect x="0" y="0" width="680" height="266" rx="12" fill="#f7fbfd"/>
+   <g stroke="#517789" stroke-width="4" fill="none" stroke-linejoin="round"><path d="M72 71 L89 207 Q91 222 111 222 H213 Q230 222 233 207 L250 71"/><path d="M421 43 L438 215 Q440 230 462 230 H585 Q606 230 609 215 L625 43"/></g>
+   <path id="hot-water" d="M88 139 H235 L230 206 Q230 222 213 222 H111 Q92 222 89 207Z" fill="#f6ad83"/>
+   <path id="cool-water" d="M429 109 H617 L609 215 Q606 230 585 230 H462 Q440 230 438 215Z" fill="#8ccee0"/>
+   <g font-size="14" font-weight="740" fill="#25485d" text-anchor="middle"><text x="162" y="46">Small sample</text><text x="522" y="25">Double mass</text></g>
+   <text id="cup-hot-temp" x="162" y="166" text-anchor="middle" font-size="28" font-weight="850" fill="#843b23">80°C</text>
+   <text id="cup-cool-temp" x="522" y="150" text-anchor="middle" font-size="28" font-weight="850" fill="#145b70">20°C</text>
+   <path id="flow-arrow" d="M267 126 H390" stroke="#ca5b36" stroke-width="9" stroke-linecap="round"/>
+   <path id="flow-head" d="M381 113 L404 126 L381 139Z" fill="#ca5b36"/>
+   <text id="flow-label" x="334" y="98" font-size="13" font-weight="780" text-anchor="middle" fill="#a04429">Net heat flow</text>
+   <text x="165" y="248" font-size="12" fill="#526977" text-anchor="middle">Initially hotter</text>
+   <text x="522" y="253" font-size="12" fill="#526977" text-anchor="middle">Initially colder</text>
+  </svg>
+  <figcaption>Model of heat exchange between identical liquids, with negligible heat loss and no phase change. Slider shows the fraction of total heat exchange completed, <em>not</em> elapsed time.</figcaption>
+ </figure>
+ <label for="exchange-slider" style="font-weight:760;font-size:14px">Transfer progress</label>
+ <input id="exchange-slider" type="range" min="0" max="100" value="0" step="1" aria-describedby="exchange-status">
+ <div class="readouts" aria-live="polite">
+  <div class="readout hot"><small>Hot sample</small><strong id="hot-readout">80°C</strong></div>
+  <div class="readout cool"><small>Cold sample</small><strong id="cool-readout">20°C</strong></div>
+  <div class="readout"><small>Energy transfer completed</small><strong id="progress-readout">0%</strong></div>
+ </div>
+ <div id="exchange-status" class="status" aria-live="polite"><b>Different temperatures:</b> net heat flows from hot to cold.</div>
+ <div class="predict" data-answer="b">
+  <div class="eyebrow">Predict 01 · Commit first</div>
+  <h3>In this insulated two-sample system, what will the temperatures be at equilibrium?</h3>
+  <div class="options"><button class="choice" type="button" data-choice="a">A. Both 50°C (the simple average)</button><button class="choice" type="button" data-choice="b">B. Both 40°C (closer to the larger cold sample)</button><button class="choice" type="button" data-choice="c">C. Hot one stays at 80°C, cold one becomes 40°C</button></div>
+  <div class="feedback" hidden><div class="verdict"></div><p><strong>B.</strong> With the same specific heat and no losses, the cold sample has double the thermal capacity. It warms by 20°C while the hot sample cools by 40°C. Both reach 40°C. Drag the slider fully right to see it.</p></div>
+ </div>
+ <details>
+  <summary style="cursor:pointer;font-size:14px;font-weight:760">Show why equilibrium is 40°C (a preview of calorimetry)</summary>
+  <p class="small" style="margin-top:9px">Let the hot sample have mass <math><mi>m</mi></math>, the cold sample <math><mn>2</mn><mi>m</mi></math>, and both have specific heat <math><mi>c</mi></math>. If no energy escapes, the energy lost by the hot sample equals energy gained by the cold one.</p>
+  <div class="board" role="group" aria-label="Board-style steps for equilibrium temperature">
+   <div class="eq"><span class="lhs"><math><msub><mi>Q</mi><mtext>lost</mtext></msub></math></span><span class="equals">=</span><span><math><mi>m</mi><mi>c</mi><mo>(</mo><mn>80</mn><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub><mo>)</mo></math></span></div>
+   <div class="eq"><span class="lhs"><math><msub><mi>Q</mi><mtext>gained</mtext></msub></math></span><span class="equals">=</span><span><math><mn>2</mn><mi>m</mi><mi>c</mi><mo>(</mo><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><mn>20</mn><mo>)</mo></math></span></div>
+   <div class="eq"><span class="lhs"><math><mi>m</mi><mi>c</mi><mo>(</mo><mn>80</mn><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub><mo>)</mo></math></span><span class="equals">=</span><span><math><mn>2</mn><mi>m</mi><mi>c</mi><mo>(</mo><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><mn>20</mn><mo>)</mo></math></span></div>
+   <div class="eq"><span class="lhs"><math><mn>80</mn><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></math></span><span class="equals">=</span><span><math><mn>2</mn><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><mn>40</mn></math></span></div>
+   <div class="eq"><span class="lhs"><math><mn>120</mn></math></span><span class="equals">=</span><span><math><mn>3</mn><msub><mi>T</mi><mi>f</mi></msub></math></span></div>
+   <div class="eq"><span class="lhs"><math><msub><mi>T</mi><mi>f</mi></msub></math></span><span class="equals">=</span><span><math><mn>40</mn><mo>°C</mo></math></span></div>
+  </div>
+  <p class="small">We use the heat-capacity idea here only as a bridge. NCERT develops the full calculations in calorimetry (§10.7).</p>
+ </details>
+</section>
+
+<section class="card" id="difference">
+ <div class="eyebrow">02 · The distinction NEET tests</div><h2>Temperature is a condition. Heat is a transfer.</h2>
+ <div class="two">
+  <div class="tile hot"><h3>Temperature</h3><p><strong>How hot or cold a body is.</strong> It determines the direction of net heat transfer when two systems can exchange energy.</p><p><strong>SI unit:</strong> kelvin (K). Degrees Celsius (°C) are also widely used.</p></div>
+  <div class="tile cool"><h3>Heat</h3><p><strong>Energy transferred because of a temperature difference.</strong> Heat is not a substance inside a cup and is not another name for temperature.</p><p><strong>SI unit:</strong> joule (J).</p></div>
+ </div>
+ <figure class="scene" aria-label="A small cup and large vessel of water at the same temperature">
+  <svg viewBox="0 0 640 210" role="img" aria-labelledby="mass-title mass-desc">
+   <title id="mass-title">Same temperature, different amount of water</title><desc id="mass-desc">Small cup and large pot both contain water at forty degrees Celsius. Their temperature is equal despite different masses.</desc>
+   <rect x="0" y="0" width="640" height="210" rx="10" fill="#f6fbfd"/>
+   <path d="M79 60 L95 174 Q98 185 114 185 H204 Q221 185 223 174 L241 60" stroke="#638b9b" stroke-width="4" fill="none"/>
+   <path d="M85 108 H233 L223 174 Q221 185 204 185 H114 Q98 185 95 174 Z" fill="#b7e3ed"/>
+   <path d="M350 35 L366 182 Q368 195 389 195 H544 Q566 195 568 182 L585 35" stroke="#638b9b" stroke-width="4" fill="none"/>
+   <path d="M358 89 H577 L568 182 Q566 195 544 195 H389 Q368 195 366 182 Z" fill="#b7e3ed"/>
+   <g font-weight="850" fill="#15576b" text-anchor="middle"><text x="159" y="144" font-size="27">40°C</text><text x="467" y="129" font-size="27">40°C</text><text x="159" y="43" font-size="14">Small cup</text><text x="467" y="24" font-size="14">Large pot</text></g>
+  </svg>
+  <figcaption>The pot does not have a higher temperature just because it contains more water. At equal temperature, a larger quantity of the same substance normally has more internal energy.</figcaption>
+ </figure>
+ <p><strong>Internal energy</strong> describes energy stored microscopically in the body (molecular motion and interactions). A body <em>has</em> internal energy; <strong>heat</strong> is energy crossing its boundary due to temperature difference.</p>
+ <div class="predict" data-answer="a">
+  <div class="eyebrow">Predict 02 · At the comparison</div><h3>Which statement about the two 40°C water samples is correct?</h3>
+  <div class="options"><button class="choice" type="button" data-choice="a">A. Same temperature; different amounts of internal energy</button><button class="choice" type="button" data-choice="b">B. The bigger sample must be hotter</button><button class="choice" type="button" data-choice="c">C. Heat is the energy stored inside both samples</button></div>
+  <div class="feedback" hidden><div class="verdict"></div><p><strong>A.</strong> Temperature is not proportional to amount of material. For samples of the same substance and state at the same temperature, greater mass normally means greater internal energy. Heat refers to energy <em>in transfer</em>, not stored energy.</p></div>
+ </div>
+ <div class="note"><strong>Earlier chapters connection:</strong> In mechanics, a body can possess energy and energy can be transferred by work. Here, temperature difference provides a reason for <em>heat transfer</em>. Do not confuse thermal random microscopic motion with the organised motion of an entire object.</div>
+</section>
+
+<section class="card" id="direction">
+ <div class="eyebrow">03 · How heat travels in everyday life</div><h2>Hot tea cools. Ice water warms. Same rule.</h2>
+ <div class="two">
+  <div class="tile hot"><h3>Hot tea on a table</h3><svg viewBox="0 0 290 142" role="img" aria-label="Heat leaves hot tea and goes to the cooler surroundings"><path d="M42 32 H139 L130 102 Q128 113 114 113 H67 Q53 113 50 102Z" fill="#f5ae8a" stroke="#ab613f" stroke-width="3"/><path d="M139 47q52 -16 33 36q-11 20 -37 8" stroke="#ab613f" stroke-width="7" fill="none"/><path d="M183 59 H260" stroke="#c64d26" stroke-width="7" stroke-linecap="round"/><path d="M251 48L273 59L251 70Z" fill="#c64d26"/><text x="92" y="70" text-anchor="middle" font-size="17" font-weight="820" fill="#733b27">Hot tea</text><text x="210" y="29" text-anchor="middle" font-size="12" fill="#8e4c33">Heat out</text><text x="208" y="102" text-anchor="middle" font-size="12" fill="#425968">Cooler air</text></svg><p>The tea has a higher temperature. Its net transfer of energy is <strong>outward</strong>, so it cools toward room temperature.</p></div>
+  <div class="tile cool"><h3>Ice-cold water on a table</h3><svg viewBox="0 0 290 142" role="img" aria-label="Heat enters ice cold water from warmer surroundings"><path d="M154 32 H259 L248 105 Q244 117 230 117 H178 Q166 117 163 105Z" fill="#a8d7e8" stroke="#498ca7" stroke-width="3"/><path d="M171 43l20 0l8 23l-18 8l-16 -16Z" fill="#e7f7fa" stroke="#6ab4ca"/><path d="M30 59H116" stroke="#c64d26" stroke-width="7" stroke-linecap="round"/><path d="M108 48L130 59L108 70Z" fill="#c64d26"/><text x="208" y="96" font-size="15" font-weight="800" text-anchor="middle" fill="#145e77">Cold water</text><text x="77" y="29" text-anchor="middle" font-size="12" fill="#8e4c33">Heat in</text><text x="71" y="100" text-anchor="middle" font-size="12" fill="#425968">Warmer air</text></svg><p>The surrounding air has a higher temperature. Its net transfer of energy is <strong>inward</strong>, so the water warms.</p></div>
+ </div>
+ <div class="steps">
+  <div class="step"><b>1</b><span><strong>Temperature difference</strong> Two bodies begin at unequal temperatures. The hotter one need not contain more total internal energy.</span></div>
+  <div class="step"><b>2</b><span><strong>Energy transfer as heat</strong> When heat exchange is possible, the <em>net</em> transfer is from higher to lower temperature.</span></div>
+  <div class="step"><b>3</b><span><strong>Thermal equilibrium</strong> For two interacting systems allowed to settle, equal temperatures mean no <em>net</em> heat transfer. Microscopic energy exchanges can still occur in both directions.</span></div>
+ </div>
+ <div class="note gold"><strong>NEET trap:</strong> “No net heat transfer” does not mean “no energy exchange at all”, and it does not mean that both objects have equal internal energies.</div>
+</section>
+
+<section class="card" id="touch">
+ <div class="eyebrow">04 · Why a thermometer beats a hand</div><h2>Your skin can give two answers for one water temperature.</h2>
+ <p>NCERT warns that the sense of hot and cold is unreliable. A thought experiment makes the problem obvious. Imagine placing one hand briefly in <strong>cool</strong> water and the other in <strong>comfortably warm</strong> water, then both in the <strong>same lukewarm</strong> water.</p>
+ <figure class="scene" aria-label="Two adapted hands report different sensations when put into the same lukewarm water">
+  <svg viewBox="0 0 670 222" role="img" aria-labelledby="touch-title touch-desc">
+   <title id="touch-title">Skin adapts to earlier water temperatures</title>
+   <desc id="touch-desc">A hand from cooler water and a hand from warmer water both touch lukewarm water at the same temperature; one may feel warm, the other cool.</desc>
+   <g font-weight="760" font-size="14" text-anchor="middle"><text x="125" y="24" fill="#126c88">Hand adapted to cool</text><text x="544" y="24" fill="#ac4e29">Hand adapted to warm</text></g>
+   <path d="M37 59H210L201 137Q199 150 185 150H62Q49 150 47 137Z" fill="#b5e0ec" stroke="#498ba3" stroke-width="3"/>
+   <path d="M457 59H632L622 137Q620 150 607 150H484Q471 150 469 137Z" fill="#f3b69b" stroke="#bc7354" stroke-width="3"/>
+   <g text-anchor="middle" font-size="22" font-weight="850"><text x="124" y="112" fill="#175970">20°C</text><text x="545" y="112" fill="#874122">40°C</text></g>
+   <path d="M217 111H290M380 111H451" stroke="#7492a1" stroke-width="3" stroke-dasharray="5 4"/>
+   <path d="M279 100L296 111L279 122M389 100L373 111L389 122" fill="none" stroke="#7492a1" stroke-width="3"/>
+   <rect x="291" y="73" width="86" height="80" rx="13" fill="#d7efed" stroke="#4d9799" stroke-width="3"/>
+   <text x="334" y="106" text-anchor="middle" font-size="18" font-weight="840" fill="#216d6b">30°C</text>
+   <text x="334" y="129" text-anchor="middle" font-size="11" fill="#385c5c">Same water</text>
+   <g font-size="13" font-weight="720" text-anchor="middle"><text x="125" y="190" fill="#227a56">Feels warmer</text><text x="545" y="190" fill="#a44f31">Feels cooler</text></g>
+  </svg>
+  <figcaption>Illustrative adaptation experiment—temperatures are chosen for explanation, not an instruction to immerse hands in hot water. Sensation depends on earlier skin temperature and heat-transfer rate.</figcaption>
+ </figure>
+ <div class="predict" data-answer="c">
+  <div class="eyebrow">Predict 03 · Touch versus measure</div><h3>Both hands are now in the same 30°C water. Which statement must be true?</h3>
+  <div class="options"><button class="choice" type="button" data-choice="a">A. The water has two temperatures</button><button class="choice" type="button" data-choice="b">B. The hand that feels warmer is reading the true temperature</button><button class="choice" type="button" data-choice="c">C. Its temperature is one value; the sensations can differ</button></div>
+  <div class="feedback" hidden><div class="verdict"></div><p><strong>C.</strong> The same 30°C water can feel different to differently adapted hands. A thermometer uses a measurable physical property and is allowed to reach thermal equilibrium with the object.</p></div>
+ </div>
+ <div class="note"><strong>What makes a thermometer work?</strong> Its bulb must exchange heat with what is being measured (a <em>diathermic</em> boundary), until the thermometer and object have the same temperature. Scale calibration is the subject of §10.3.</div>
+</section>
+
+<section class="card" id="next">
+ <div class="eyebrow">05 · Connect today's lesson with tomorrow's</div>
+ <h2>Adding heat does not guarantee a temperature rise.</h2>
+ <p>What happens to a substance depends on its conditions. NCERT §10.2 lists three possible outcomes of heating; the later sections explain them.</p>
+ <div class="two">
+  <div class="tile"><h3>Temperature change</h3><p>Warm water becomes hotter before it boils. How much energy is needed depends on mass and specific heat.</p><p class="small"><strong>Coming up:</strong> specific heat and calorimetry (§§10.6–10.7).</p></div>
+  <div class="tile hot"><h3>Expansion</h3><p>A metal lid often loosens when gently warmed: material dimensions can change even without a change of state.</p><p class="small"><strong>Coming up:</strong> thermal expansion (§10.4).</p></div>
+  <div class="tile purple"><h3>Change of state</h3><p>Ice melting or water boiling at fixed pressure can absorb energy at almost constant temperature during the phase change.</p><p class="small"><strong>Coming up:</strong> change of state and latent heat (§10.8).</p></div>
+  <div class="tile cool"><h3>Transfer pathways</h3><p>Conduction, convection and radiation explain how the energy travels from one place to another.</p><p class="small"><strong>Coming up:</strong> heat transfer (§10.9).</p></div>
+ </div>
+ <p class="small" style="margin-top:11px">The chapter's temperature scales and thermometers are covered next in §10.3. The three effects above are possibilities, not a claim that every heated object must undergo all three.</p>
+</section>
+
+<section class="card" id="exemplar">
+ <div class="eyebrow">06 · NCERT Exemplar, worked like a board solution</div>
+ <h2>Five questions that test this section's ideas</h2>
+ <p class="lead">The NCERT Exemplar PDF labels this topic <strong>Chapter 11</strong>, even though the supplied textbook labels it <strong>Chapter 10</strong>. These questions focus on the concepts introduced in §10.2; some naturally preview later sections.</p>
+
+ <article class="exemplar">
+  <h3>Exemplar 11.6 · Heat and random molecular motion</h3>
+  <span class="stage">Given</span><p>Which kind of molecular kinetic energy is associated with heat: random, orderly, both, or sometimes either?</p>
+  <span class="stage">To find</span><p>The correct MCQ option.</p>
+  <span class="stage">Idea</span><p>Separate microscopic thermal agitation from organised motion of a body as a whole.</p>
+  <span class="stage">Steps</span><ol><li>Random molecular motion is connected to a substance's thermal state and thermal energy.</li><li>Orderly motion of the whole body is bulk mechanical motion, not thermal random motion.</li><li>In precise thermodynamics, <em>heat</em> means energy transferred due to a temperature difference, rather than kinetic energy stored in molecules. The Exemplar uses “associated with” in the broader microscopic sense.</li></ol>
+  <div class="answer"><strong>Answer: (a)</strong> — kinetic energy of random motion of molecules.</div>
+ </article>
+
+ <article class="exemplar">
+  <h3>Exemplar 11.9 · Who is in thermal equilibrium?</h3>
+  <span class="stage">Given</span><p>System X is in equilibrium with Y, but not Z. In a second case, X is in equilibrium with neither Y nor Z.</p>
+  <span class="stage">To find</span><p>Which assertions about Y and Z are logically possible (multiple correct)?</p>
+  <span class="stage">Idea</span><p>Thermal equilibrium means equal temperatures. Use the given statements directly.</p>
+  <span class="stage">Steps</span>
+  <ol><li>For the first case, X and Y have the same temperature; Z has a different one. Therefore Y and Z cannot be in equilibrium: (b) true, (a) false.</li><li>For the second case, X differs from both. Y and Z could have the same temperature as each other or different temperatures: (d) true, (c) false.</li></ol>
+  <div class="board" role="group" aria-label="Temperature relationships written as aligned steps">
+   <div class="eq"><span class="lhs"><math><msub><mi>T</mi><mi>X</mi></msub></math></span><span class="equals">=</span><span><math><msub><mi>T</mi><mi>Y</mi></msub></math></span></div>
+   <div class="eq"><span class="lhs"><math><msub><mi>T</mi><mi>X</mi></msub></math></span><span class="equals">≠</span><span><math><msub><mi>T</mi><mi>Z</mi></msub></math></span></div>
+   <div class="eq"><span class="lhs"><math><msub><mi>T</mi><mi>Y</mi></msub></math></span><span class="equals">≠</span><span><math><msub><mi>T</mi><mi>Z</mi></msub></math></span></div>
+  </div>
+  <div class="answer"><strong>Answers: (b) and (d).</strong> The second case does <em>not</em> force Y and Z to be either equal or unequal.</div>
+ </article>
+
+ <article class="exemplar">
+  <h3>Exemplar 11.12 · Why does hot milk cool?</h3>
+  <span class="stage">Given</span><p>A glass of hot milk left on a table cools toward the surroundings. Options address constant cooling rate (a), exponential cooling (b), net heat flow (c), and conduction/convection/radiation (d).</p>
+  <span class="stage">To find</span><p>All correct options.</p>
+  <span class="stage">Idea</span><p>Heat transfer is driven by temperature difference. A larger difference generally gives faster cooling. Newton's law of cooling provides the usual approximate model.</p>
+  <span class="stage">Steps</span><ol>
+   <li>The difference between milk and room temperature shrinks with time, so the cooling rate is <em>not constant</em>: reject (a).</li>
+   <li>With constant room temperature and an approximately constant cooling coefficient, Newton's cooling model gives an exponential <em>temperature excess above room temperature</em>: accept (b) in this standard approximation.</li>
+   <li>Energy can be exchanged in both directions, but its <em>net</em> transfer is from warmer milk to cooler surroundings: accept (c).</li>
+   <li>Conduction through the vessel and contact, convection of fluid/air, and thermal radiation can all contribute: accept (d).</li></ol>
+  <div class="board" role="group" aria-label="Aligned steps in Newton's cooling model">
+   <div class="eq"><span class="lhs"><math><mo>Δ</mo><mi>T</mi></math></span><span class="equals">=</span><span><math><msub><mi>T</mi><mtext>milk</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>room</mtext></msub></math></span></div>
+   <div class="eq"><span class="lhs"><math><mfrac><mrow><mi>d</mi><mo>(</mo><mo>Δ</mo><mi>T</mi><mo>)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math></span><span class="equals">=</span><span><math><mo>−</mo><mi>k</mi><mo>Δ</mo><mi>T</mi></math></span></div>
+   <div class="eq"><span class="lhs"><math><mo>Δ</mo><mi>T</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></span><span class="equals">=</span><span><math><mo>Δ</mo><mi>T</mi><mo>(</mo><mn>0</mn><mo>)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mi>t</mi></mrow></msup></math></span></div>
+  </div>
+  <p class="small">Here <math><mi>k</mi></math> is a positive rate constant. In real conditions, it can vary; the simple exponential is an approximation, not a universal exact law.</p>
+  <div class="answer"><strong>Answers: (b), (c) and (d).</strong> Section 10.9 explains the modes; Newton's cooling law is developed in §10.10.</div>
+ </article>
+
+ <article class="exemplar">
+  <h3>Exemplar 11.13 · Thermometer bulb wall</h3>
+  <span class="stage">Given</span><p>Is a thermometer bulb's wall diathermic (permits heat transfer) or adiabatic (ideally blocks heat transfer)?</p>
+  <span class="stage">To find</span><p>The suitable wall type.</p>
+  <span class="stage">Idea</span><p>A thermometer has to come to thermal equilibrium with the body being measured.</p>
+  <span class="stage">Steps</span><ol><li>The bulb and object may begin at different temperatures.</li><li>The bulb must allow energy transfer so the sensing material approaches the object's temperature.</li><li>An ideal adiabatic wall would prevent this equilibration.</li></ol>
+  <div class="answer"><strong>Answer: Diathermic wall.</strong> Allowing heat exchange is essential for an ordinary contact thermometer.</div>
+ </article>
+
+ <article class="exemplar">
+  <h3>Exemplar 11.15 · Metal feels hotter or colder than wood</h3>
+  <span class="stage">Given</span><p>A metal bar and wooden bar are at the <em>same</em> temperature. Metal may feel hotter if both are warmer than your skin, or cooler if both are colder.</p>
+  <span class="stage">To find</span><p>Why touch creates different impressions.</p>
+  <span class="stage">Idea</span><p>Touch senses heat transfer and skin response, not temperature directly. Metal conducts heat better than wood.</p>
+  <span class="stage">Steps</span><ol><li>When both objects are hotter than skin, metal typically transfers energy to the skin faster, so it <em>feels hotter</em>.</li><li>When both are colder than skin, metal takes energy from the skin faster, so it <em>feels colder</em>.</li><li>Both objects can have the same thermometer reading throughout the comparison.</li></ol>
+  <div class="answer"><strong>Answer:</strong> the contrast comes mainly from different rates of heat conduction, not different temperatures. This is developed in heat-transfer theory (§10.9).</div>
+ </article>
+
+ <div class="note gold"><strong>Scope:</strong> Problems on temperature scales, expansion, calorimetry and phase-change calculations belong to the later respective sections, so they are not presented as if §10.2 already teaches those methods.</div>
+</section>
+
+<section class="card" id="recall">
+ <div class="eyebrow">07 · Exit ticket</div><h2>Quick recall — tap to reveal</h2>
+ <p class="lead">Say the answer to yourself before opening each card.</p>
+ <details class="recall"><summary>What is the one-line definition of heat?</summary><div class="reveal">Energy transferred between systems or a system and surroundings because of a temperature difference.</div></details>
+ <details class="recall"><summary>Which SI units go with temperature and heat?</summary><div class="reveal">Temperature: kelvin (K). Energy transferred as heat: joule (J). Celsius is also a common temperature unit.</div></details>
+ <details class="recall"><summary>At thermal equilibrium, must internal energies be equal?</summary><div class="reveal">No. Temperatures are equal and there is no <em>net</em> heat transfer; different masses or materials can have different internal energies.</div></details>
+ <details class="recall"><summary>Why does hot tea cool while cold water warms in the same room?</summary><div class="reveal">The net heat transfer is from higher to lower temperature: out of hotter tea, into colder water, until equilibrium with the surroundings.</div></details>
+ <details class="recall"><summary>Why is touch an unreliable thermometer?</summary><div class="reveal">Skin sensation depends on prior adaptation and the rate of energy transfer, not only on temperature.</div></details>
+ <details class="recall"><summary>Name three possible effects of heating a body.</summary><div class="reveal">Its temperature may rise, it may expand, or it may change physical state. These are possible outcomes, not necessarily simultaneous ones.</div></details>
+</section>
+
+<footer class="footer"><strong>Source:</strong> NCERT Class 11 Physics, <a href="https://ncert.nic.in/textbook/pdf/keph203.pdf" target="_blank" rel="noopener noreferrer">Thermal Properties of Matter, §10.2</a>; <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Ch. 11, Q11.6, 11.9, 11.12, 11.13, 11.15</a>. All diagrams are original teaching schematics. The equilibrium slider demonstrates a deliberately insulated, identical-substance model.</footer>
+</main>
+<script>
+(function(){
+ "use strict";
+ const slider=document.getElementById("exchange-slider");
+ const hot=document.getElementById("hot-readout"), cool=document.getElementById("cool-readout");
+ const hotSVG=document.getElementById("cup-hot-temp"), coolSVG=document.getElementById("cup-cool-temp");
+ const progress=document.getElementById("progress-readout");
+ const flowArrow=document.getElementById("flow-arrow"), flowHead=document.getElementById("flow-head"), flowLabel=document.getElementById("flow-label");
+ const status=document.getElementById("exchange-status");
+ function draw(){
+   const f=Number(slider.value)/100;
+   const h=80-40*f, c=20+20*f;
+   const hs=h.toFixed(1).replace(".0","")+"°C", cs=c.toFixed(1).replace(".0","")+"°C";
+   hot.textContent=hs;cool.textContent=cs;
+   hotSVG.textContent=hs;coolSVG.textContent=cs;
+   progress.textContent=Math.round(f*100)+"%";
+   const opacity=(f===1?0:Math.max(.18,1-f)).toFixed(2);
+   flowArrow.style.opacity=opacity;flowHead.style.opacity=opacity;
+   if(f===1){
+     flowLabel.textContent="No net heat flow";
+     status.innerHTML="<b>Thermal equilibrium:</b> both samples are at 40°C. Energy can still be exchanged microscopically in both directions, but the net exchange is zero.";
+   }else{
+     flowLabel.textContent="Net heat flow";
+     status.innerHTML="<b>Temperature difference remains:</b> net energy transfer is from the hotter sample to the colder one. The cold sample has twice the mass, so it warms less for the same energy.";
+   }
+ }
+ slider.addEventListener("input",draw);draw();
+ document.querySelectorAll(".predict").forEach(function(box){
+   box.querySelectorAll(".choice").forEach(function(btn){
+     btn.addEventListener("click",function(){
+       if(box.dataset.done==="yes")return;
+       box.dataset.done="yes";
+       const correct=box.dataset.answer, picked=btn.dataset.choice;
+       box.querySelectorAll(".choice").forEach(function(other){
+         other.disabled=true;
+         if(other.dataset.choice===correct)other.classList.add("correct");
+         else if(other===btn)other.classList.add("wrong");
+       });
+       const feedback=box.querySelector(".feedback");
+       feedback.querySelector(".verdict").textContent=picked===correct?"Correct — see why":"Good attempt — here is the explanation";
+       feedback.hidden=false;
+     });
+   });
+ });
+})();
+</script>
+</body>
+</html>
