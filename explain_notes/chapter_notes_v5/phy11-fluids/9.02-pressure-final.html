@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>9.2 Pressure — Mechanical Properties of Fluids | Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --force: #d6345a;
+    --force-bg: #fdecef;
+    --area: #7046d8;
+    --area-bg: #f2edfd;
+    --press: #0b7fb8;
+    --press-bg: #eaf4fb;
+    --dens: #0f9467;
+    --dens-bg: #e7f6ef;
+    --amber: #c76f07;
+    --amber-bg: #fdf0e1;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 700; z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact mobile nav */
+  .top-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245,243,238,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-inner {
+    max-width: 600px; margin: 0 auto;
+    display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px;
+    scrollbar-width: none;
+  }
+  .top-nav-inner::-webkit-scrollbar { display: none; }
+  .top-nav a {
+    flex: 0 0 auto; text-decoration: none;
+    font-size: 12px; font-weight: 700; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; transition: .15s;
+  }
+  .top-nav a:hover, .top-nav a:focus { border-color: var(--press); color: var(--press); }
+
+  main {
+    max-width: 600px; margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid; gap: 16px;
+  }
+
+  /* Header */
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--press); }
+  h1 { font-size: 26px; font-weight: 850; letter-spacing: -.02em; line-height: 1.15; margin-top: 3px; }
+  .lead { color: var(--soft); font-size: 15px; margin-top: 6px; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--soft);
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; flex: 0 0 auto; }
+
+  /* Panels & sections */
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    display: grid; gap: 12px; scroll-margin-top: 52px;
+  }
+  .sec-tag { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--amber); }
+  .panel h2 { font-size: 19px; font-weight: 800; line-height: 1.25; }
+  .panel h3 { font-size: 15px; font-weight: 800; line-height: 1.3; margin-top: 2px; }
+  .panel p { font-size: 14.5px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Step pills (Hook Experiment - rolling-race style) */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800; padding: 8px 4px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--muted); cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Visual stage */
+  .stage-wrap {
+    position: relative; width: 100%;
+    border-radius: 13px; overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #f8f6f1 72%, #efeae0 100%);
+    border: 1px solid var(--border);
+  }
+  .stage-wrap canvas { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .stage-badge {
+    position: absolute; top: 8px; left: 8px;
+    font: 700 11.5px ui-monospace, Menlo, monospace;
+    padding: 3px 8px; border-radius: 7px;
+    background: rgba(255,255,255,.92); border: 1px solid var(--border); color: var(--soft);
+    pointer-events: none;
+  }
+
+  /* Prediction grid (visual cards) */
+  .pred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pbtn {
+    font: inherit; cursor: pointer;
+    display: grid; justify-items: center; gap: 5px;
+    padding: 10px 6px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--soft);
+    font-size: 12px; font-weight: 800; line-height: 1.25; text-align: center;
+    min-height: 48px; transition: .15s;
+  }
+  .pbtn svg { width: 36px; height: 30px; }
+  .pbtn.selected { border-color: var(--text); background: #fff; box-shadow: 0 0 0 2px var(--text) inset; color: var(--text); }
+
+  /* Inline prediction choices (Predict 2 & 3) */
+  .predict-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 13px; padding: 13px; display: grid; gap: 9px;
+  }
+  .choice-list { display: grid; gap: 7px; }
+  .cbtn {
+    font: inherit; cursor: pointer; text-align: left;
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 10px 12px; min-height: 44px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 13.5px; font-weight: 600; transition: .15s;
+  }
+  .cbtn b { color: var(--press); flex: 0 0 auto; }
+  .cbtn:hover { border-color: var(--press); }
+  .cbtn.is-right { background: var(--dens-bg); border-color: var(--dens); color: #0c4d36; }
+  .cbtn.is-wrong { background: var(--force-bg); border-color: var(--force); color: #7a1730; }
+
+  /* Action buttons */
+  .btn {
+    font: inherit; cursor: pointer; min-height: 46px; padding: 10px 14px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 14.5px; font-weight: 800;
+    transition: transform .1s, background .15s;
+  }
+  .btn.go { background: var(--dens); color: #fff; border-color: var(--dens); }
+  .btn.primary { background: var(--press); color: #fff; border-color: var(--press); }
+  .btn.toggle-on { background: var(--force); color: #fff; border-color: var(--force); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Verdict & callout boxes */
+  .verdict { padding: 11px 13px; border-radius: 11px; font-size: 14px; line-height: 1.45; }
+  .verdict.ok { background: var(--dens-bg); color: #0d4f39; border-left: 4px solid var(--dens); }
+  .verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+  .callout { background: var(--press-bg); border-left: 4px solid var(--press); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text); }
+  .callout.warn { background: var(--amber-bg); border-left-color: var(--amber); }
+  .rule-box { background: var(--card); border: 1.5px solid var(--text); border-radius: 11px; padding: 11px 13px; font-size: 14px; font-weight: 700; color: var(--text); }
+
+  /* Readout metrics & bars */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+    padding: 9px 8px; text-align: center;
+  }
+  .metric .mlab { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .metric .mval { font-size: 16px; font-weight: 850; color: var(--press); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .metric.force .mval { color: var(--force); }
+  .metric.area .mval { color: var(--area); }
+  .metric.dens .mval { color: var(--dens); }
+
+  .bar-track { display: grid; gap: 6px; }
+  .bar-row { display: grid; grid-template-columns: 88px 1fr 64px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .bar-bg { height: 11px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .bar-bg i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .2s ease; }
+
+  /* Sliders */
+  .sl { display: grid; gap: 3px; }
+  .sl label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--soft); }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; }
+  input[type=range] { width: 100%; height: 30px; accent-color: var(--press); cursor: pointer; }
+  input[type=range].force-sl { accent-color: var(--force); }
+  input[type=range].area-sl { accent-color: var(--area); }
+
+  /* Board work (aligned maths) */
+  .board {
+    background: #fcfbf8; border: 1px solid var(--border); border-left: 4px solid var(--press);
+    border-radius: 11px; padding: 12px 14px; overflow-x: auto;
+  }
+  .board-title { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+
+  /* Formula pair */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 440px) { .two-col { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    display: grid; gap: 6px; align-content: start;
+  }
+  .mini-card.press { border-top: 3px solid var(--press); }
+  .mini-card.dens { border-top: 3px solid var(--dens); }
+  .mini-card.force { border-top: 3px solid var(--force); }
+
+  /* Numbered steps */
+  .num-list { list-style: none; display: grid; gap: 8px; }
+  .num-list li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; font-size: 14px; color: var(--soft); }
+  .num-list .n {
+    width: 24px; height: 24px; border-radius: 999px; background: var(--text); color: #fff;
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Substance chips for density lab */
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; cursor: pointer; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; min-height: 36px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--soft);
+  }
+  .chip.on { background: var(--dens); color: #fff; border-color: var(--dens); }
+
+  /* Data Table */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
+  th, td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--card); }
+  tr:last-child td { border-bottom: none; }
+  tr.active-row td { background: var(--dens-bg); font-weight: 700; }
+
+  /* Structured solution tags */
+  .sol-meta { display: grid; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; font-size: 13.5px; }
+  .sol-meta div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+  .sol-meta dt { font-weight: 800; color: var(--muted); font-size: 12px; text-transform: uppercase; padding-top: 2px; }
+  .sol-meta dd { color: var(--text); }
+
+  /* Exemplar option inspector */
+  .ex-opt {
+    font: inherit; cursor: pointer; text-align: left;
+    padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13.5px; display: grid; gap: 4px;
+  }
+  .ex-opt.selected { border-color: var(--press); background: var(--press-bg); }
+  .ex-opt.ok { border-color: var(--dens); background: var(--dens-bg); }
+  .ex-opt.no { border-color: var(--force); background: var(--force-bg); }
+  .ex-detail { font-size: 13px; color: var(--soft); margin-top: 2px; }
+
+  /* Recall flashcards */
+  .recall-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .recall-count { font-size: 12px; font-weight: 800; color: var(--dens); background: var(--dens-bg); padding: 3px 10px; border-radius: 999px; }
+  details.rcard {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--card); overflow: hidden;
+  }
+  details.rcard summary {
+    cursor: pointer; list-style: none; padding: 12px 14px;
+    font-size: 14px; font-weight: 700; color: var(--text);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  details.rcard summary::-webkit-details-marker { display: none; }
+  details.rcard summary::after { content: "Tap"; font-size: 11px; font-weight: 800; color: var(--press); background: var(--press-bg); padding: 2px 8px; border-radius: 999px; flex: 0 0 auto; }
+  details.rcard[open] summary::after { content: "Shown"; color: var(--dens); background: var(--dens-bg); }
+  details.rcard .rans {
+    padding: 0 14px 13px; font-size: 14px; color: var(--soft);
+    border-top: 1px dashed var(--border); padding-top: 10px; background: var(--surface);
+  }
+
+  /* Segmented mode toggle */
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card); padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
+  .seg button {
+    font: inherit; cursor: pointer; border: none; background: transparent;
+    padding: 8px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 800; color: var(--muted);
+  }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  footer { font-size: 12px; color: var(--muted); text-align: center; padding: 6px 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#sec-hook">Skip to lesson</a>
+
+<nav class="top-nav" aria-label="Lesson sections">
+  <div class="top-nav-inner">
+    <a href="#sec-hook">1 Experiment</a>
+    <a href="#sec-direction">2 Force direction</a>
+    <a href="#sec-scalar">3 Scalar &amp; units</a>
+    <a href="#sec-density">4 Density</a>
+    <a href="#sec-example">5 Example 9.1</a>
+    <a href="#sec-exemplar">6 Exemplar</a>
+    <a href="#sec-connect">7 Connect</a>
+    <a href="#sec-recall">8 Recall</a>
+  </div>
+</nav>
+
+<main>
+  <header>
+    <div class="kicker">Class 11 Physics · Fluids · § 9.2</div>
+    <h1>Pressure: same push, different effect.</h1>
+    <p class="lead">A needle pierces your skin. A spoon pressed with the same force does not. Why? The area receiving the force changes everything.</p>
+    <div class="pill-row">
+      <span class="pill"><i class="dot" style="background:var(--force)"></i>Force $F_{\perp}$</span>
+      <span class="pill"><i class="dot" style="background:var(--area)"></i>Area $A$</span>
+      <span class="pill"><i class="dot" style="background:var(--press)"></i>Pressure $P$</span>
+      <span class="pill"><i class="dot" style="background:var(--dens)"></i>Density $\rho$</span>
+    </div>
+  </header>
+
+  <!-- ==================== 01 · HOOK EXPERIMENT ==================== -->
+  <section class="panel" id="sec-hook">
+    <div class="sec-tag">01 · Hook Experiment · One force, two contact areas</div>
+    <h2>Same push into soft gel — who sinks deeper?</h2>
+
+    <div class="steps" id="hook-steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-badge" id="hook-badge">Ready · F = 20 N each</div>
+      <canvas id="c-hook" width="560" height="270" aria-label="Interactive pressure press simulation comparing a wide pad and a small pad"></canvas>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div id="hook-p1" style="display:grid;gap:10px;">
+      <p>Both pads receive the <strong>exact same downward normal force ($20\text{ N}$)</strong>. The wide pad has contact area $10\text{ cm}^2$; the small pad has $2\text{ cm}^2$. Which produces more pressure?</p>
+      <div class="pred-grid" id="hook-pred-grid">
+        <button class="pbtn" data-p="wide">
+          <svg viewBox="0 0 40 30"><rect x="4" y="14" width="32" height="10" rx="2" fill="#7046d8"/><line x1="20" y1="2" x2="20" y2="12" stroke="#d6345a" stroke-width="3"/><polygon points="15,10 25,10 20,15" fill="#d6345a"/></svg>
+          <span>A. Wide pad<br>(10 cm<sup>2</sup>)</span>
+        </button>
+        <button class="pbtn" data-p="small">
+          <svg viewBox="0 0 40 30"><rect x="14" y="14" width="12" height="10" rx="2" fill="#7046d8"/><line x1="20" y1="2" x2="20" y2="12" stroke="#d6345a" stroke-width="3"/><polygon points="15,10 25,10 20,15" fill="#d6345a"/></svg>
+          <span>B. Small pad<br>(2 cm<sup>2</sup>)</span>
+        </button>
+        <button class="pbtn" data-p="same">
+          <svg viewBox="0 0 40 30"><rect x="8" y="9" width="24" height="4" rx="2" fill="#677085"/><rect x="8" y="17" width="24" height="4" rx="2" fill="#677085"/></svg>
+          <span>C. Both same<br>pressure</span>
+        </button>
+      </div>
+      <button class="btn go" id="btn-hook-run" disabled>Pick your prediction first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div id="hook-p2" hidden style="display:grid;gap:10px;">
+      <p>Watch both pads press into the elastic block with the <strong>same $20\text{ N}$ force</strong>. Look at the depth and the pressure bars.</p>
+      <div class="bar-track">
+        <div class="bar-row">
+          <span>Wide (10 cm<sup>2</sup>)</span>
+          <div class="bar-bg"><i id="bar-wide-w" style="background:var(--area)"></i></div>
+          <span id="txt-wide-w" style="text-align:right">0 kPa</span>
+        </div>
+        <div class="bar-row">
+          <span>Small (2 cm<sup>2</sup>)</span>
+          <div class="bar-bg"><i id="bar-small-w" style="background:var(--press)"></i></div>
+          <span id="txt-small-w" style="text-align:right">0 kPa</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Why? + Interactive Lab -->
+    <div id="hook-p3" hidden style="display:grid;gap:11px;">
+      <div class="verdict" id="hook-verdict"></div>
+      <p><strong>Why:</strong> Force is concentrated over fewer square metres, so the pressure is larger. A wooden plank under an elephant spreads the load over a larger area; a needle concentrates it.</p>
+
+      <div class="board">
+        <div class="board-title">NCERT Eq. (9.1) · Average Pressure</div>
+        $$P_{\mathrm{av}} = \frac{F_{\perp}}{A}$$
+      </div>
+      <p class="small">Average pressure = magnitude of the normal (perpendicular) force ÷ contact area. If the force is already normal, write it simply as $F/A$.</p>
+
+      <h3>Explore: change force and contact area</h3>
+      <div class="sl">
+        <label>Normal force $F_{\perp}$ <b id="v-force" style="color:var(--force)">20 N</b></label>
+        <input class="force-sl" type="range" id="s-force" min="5" max="50" step="1" value="20">
+      </div>
+      <div class="sl">
+        <label>Small-pad contact area $A$ (wide pad stays 10 cm<sup>2</sup>) <b id="v-area" style="color:var(--area)">2.0 cm<sup>2</sup></b></label>
+        <input class="area-sl" type="range" id="s-area" min="0.5" max="10" step="0.5" value="2">
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="mlab">Small-pad $P$</div><div class="mval" id="m-p-small">100 kPa</div></div>
+        <div class="metric area"><div class="mlab">Wide-pad $P$</div><div class="mval" id="m-p-wide">20 kPa</div></div>
+        <div class="metric force"><div class="mlab">Pressure ratio</div><div class="mval" id="m-ratio">5.0×</div></div>
+      </div>
+
+      <div class="bar-track">
+        <div class="bar-row">
+          <span>Small-pad $P$</span>
+          <div class="bar-bg"><i id="bar-ratio" style="background:var(--press);width:25%"></i></div>
+          <span id="txt-ratio-scale" style="text-align:right;font-size:11px;color:var(--muted)">5.0× / 20×</span>
+        </div>
+      </div>
+      <p class="small">Schematic contact patches; not drawn to scale. Both force arrows represent equal forces. Area conversion: $1\text{ cm}^2 = 10^{-4}\text{ m}^2$. A pressure of $1\text{ N cm}^{-2}$ is $10\text{ kPa}$.</p>
+      <button class="btn" id="btn-hook-replay">↺ Replay press animation</button>
+    </div>
+  </section>
+
+  <!-- ==================== 02 · FORCE DIRECTION ==================== -->
+  <section class="panel" id="sec-direction">
+    <div class="sec-tag">02 · Pressure acts normal to a surface</div>
+    <h2>Why doesn’t still water push sideways along a wall?</h2>
+
+    <div class="stage-wrap">
+      <div class="stage-badge" id="dir-badge">NCERT Fig. 9.1(a) · Static fluid</div>
+      <canvas id="c-dir" width="560" height="270" aria-label="Submerged block in still water showing normal fluid forces on every face"></canvas>
+    </div>
+
+    <div class="sl">
+      <label>Tilt the submerged block <b id="v-tilt" style="color:var(--area)">0°</b></label>
+      <input class="area-sl" type="range" id="s-tilt" min="0" max="45" step="1" value="0">
+    </div>
+    <button class="btn" id="btn-shear">Test: What if water pushed sideways along a wall?</button>
+
+    <p>Submerge a block in a fluid at rest. At every point, the fluid pushes <strong>perpendicular (normal)</strong> to the block’s local surface — including from below and along any sloping wall. Arrow lengths here are illustrative.</p>
+    <ol class="num-list">
+      <li><span class="n">1</span><span>Imagine a fluid force with a component parallel to the wall.</span></li>
+      <li><span class="n">2</span><span>By Newton’s third law, the wall exerts an opposing tangential force on the fluid.</span></li>
+      <li><span class="n">3</span><span>A fluid at rest cannot sustain this shear without moving; thus its static contact force has only a normal component.</span></li>
+    </ol>
+
+    <!-- Predict 2 right next to the diagram -->
+    <div class="predict-box" id="pred2">
+      <div class="sec-tag" style="color:var(--press)">Predict 2 · tap your answer</div>
+      <h3>At the bottom face of the submerged block, which way does the fluid push?</h3>
+      <div class="choice-list">
+        <button class="cbtn" data-ok="0"><b>A.</b><span>Downward</span></button>
+        <button class="cbtn" data-ok="0"><b>B.</b><span>Along the horizontal face</span></button>
+        <button class="cbtn" data-ok="1"><b>C.</b><span>Upward</span></button>
+      </div>
+      <div class="verdict" id="pred2-out" hidden></div>
+    </div>
+
+    <h3>How could we measure this force?</h3>
+    <div class="stage-wrap">
+      <div class="stage-badge" id="gauge-badge">NCERT Fig. 9.1(b) · Evacuated piston</div>
+      <canvas id="c-gauge" width="560" height="210" aria-label="Calibrated spring and piston pressure gauge in a fluid"></canvas>
+    </div>
+    <div class="sl">
+      <label>Fluid pressure on piston (area $A = 1\text{ cm}^2$) <b id="v-gp" style="color:var(--press)">100 kPa</b></label>
+      <input type="range" id="s-gp" min="20" max="200" step="10" value="100">
+    </div>
+    <p>NCERT imagines a tiny piston connected to a calibrated spring in an evacuated chamber. The fluid pushes the piston inward; the spring pushes back until both forces balance. If the piston face is small enough to sample a tiny neighbourhood, its ratio $F_{\perp}/A$ measures the local pressure at that point.</p>
+  </section>
+
+  <!-- ==================== 03 · SCALAR, POINT PRESSURE & UNITS ==================== -->
+  <section class="panel" id="sec-scalar">
+    <div class="sec-tag">03 · From average to pressure at a point</div>
+    <h2>Pressure is a scalar, even though force is a vector.</h2>
+
+    <div class="seg" id="scalar-seg">
+      <button class="on" data-mode="probe">1. Rotate sensor at one point</button>
+      <button data-mode="slant">2. Slanted force ($F\cos\theta$)</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-badge" id="scalar-badge">Same point · P = 120 kPa</div>
+      <canvas id="c-scalar" width="560" height="240" aria-label="Interactive sensor rotation and slanted force component visualizer"></canvas>
+    </div>
+
+    <div class="sl" id="sl-probe-wrap">
+      <label>Sensor face orientation <b id="v-pang" style="color:var(--area)">0° (horizontal)</b></label>
+      <input class="area-sl" type="range" id="s-pang" min="0" max="360" step="5" value="0">
+    </div>
+
+    <div class="sl" id="sl-slant-wrap" hidden>
+      <label>Angle $\theta$ from surface normal ($F = 20\text{ N}$, $A = 2\text{ cm}^2$) <b id="v-sang" style="color:var(--force)">0°</b></label>
+      <input class="force-sl" type="range" id="s-sang" min="0" max="80" step="2" value="0">
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card press">
+        <div class="sec-tag" style="color:var(--press)">Average over a finite patch</div>
+        $$P_{\mathrm{av}} = \frac{F_{\perp}}{A}$$
+        <p class="small">Normal force on the patch divided by its area. NCERT Eq. (9.1).</p>
+      </div>
+      <div class="mini-card press">
+        <div class="sec-tag" style="color:var(--press)">Pressure at one point</div>
+        $$P = \lim_{\Delta A \to 0}\frac{\Delta F_{\perp}}{\Delta A}$$
+        <p class="small">Shrink the sampled area around the chosen point. NCERT Eq. (9.2).</p>
+      </div>
+    </div>
+
+    <p>Think of a rain gauge measuring rain per unit area: choosing a smaller representative patch does not turn the rate into a direction. <strong>Pressure is one number at a point.</strong> The force it generates on a particular surface points perpendicular to that surface.</p>
+
+    <!-- Predict 3 right here -->
+    <div class="predict-box" id="pred3">
+      <div class="sec-tag" style="color:var(--amber)">Predict 3 · a common NEET trap</div>
+      <h3>Same point in still water: pressure on a vertical face and on a horizontal face is…</h3>
+      <div class="choice-list">
+        <button class="cbtn" data-ok="1"><b>A.</b><span>The same scalar value, with differently directed forces</span></button>
+        <button class="cbtn" data-ok="0"><b>B.</b><span>Two different vectors called pressures</span></button>
+        <button class="cbtn" data-ok="0"><b>C.</b><span>Zero on the vertical face</span></button>
+      </div>
+      <div class="verdict" id="pred3-out" hidden></div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Important:</strong> You must use the force component normal to the area. For an applied force making angle $\theta$ with the surface normal, that component is $F\cos\theta$; do not divide an arbitrary slanted force magnitude by area.
+    </div>
+
+    <h3>Units and dimensions, step by step</h3>
+    <div class="board">
+      <div class="board-title">Board work · dimensional check</div>
+      $$\begin{aligned}
+      [P] &= \frac{[\text{Force}]}{[\text{Area}]} \\
+          &= \frac{[\mathrm{M\,L\,T^{-2}}]}{[\mathrm{L^{2}}]} \\
+          &= [\mathrm{M\,L^{-1}\,T^{-2}}]
+      \end{aligned}$$
+    </div>
+    <div class="board">
+      <div class="board-title">SI unit &amp; atmosphere</div>
+      $$\begin{aligned}
+      1\text{ Pa}  &= 1\text{ N m}^{-2} \\
+      1\text{ atm} &= 1.013 \times 10^{5}\text{ Pa}
+      \end{aligned}$$
+    </div>
+    <p class="small">The SI unit pascal (Pa) is named for Blaise Pascal. Atmospheric pressure at sea level is approximately one atmosphere.</p>
+  </section>
+
+  <!-- ==================== 04 · DENSITY ==================== -->
+  <section class="panel" id="sec-density">
+    <div class="sec-tag">04 · The partner property</div>
+    <h2>Density tells us how much mass fits into a volume.</h2>
+
+    <div class="stage-wrap">
+      <div class="stage-badge" id="dens-badge">Water vs. Mercury · Equal 1 L cubes</div>
+      <canvas id="c-dens" width="560" height="235" aria-label="Interactive fluid density and compressibility visualizer"></canvas>
+    </div>
+
+    <div class="chip-grid" id="fluid-chips"></div>
+    <button class="btn" id="btn-compress">Pressurize both: Water (liquid) vs. Air (gas)</button>
+
+    <div class="two-col">
+      <div class="mini-card press">
+        <div class="sec-tag" style="color:var(--press)">Pressure · blue</div>
+        $$P = \frac{F_{\perp}}{A}$$
+        <p class="small">Measured in $\text{Pa}$. Changes with applied force/area and with depth in a static fluid.</p>
+      </div>
+      <div class="mini-card dens">
+        <div class="sec-tag" style="color:var(--dens)">Density · green</div>
+        $$\rho = \frac{m}{V}$$
+        <p class="small">Measured in $\text{kg m}^{-3}$. Dimensions $[\mathrm{M\,L^{-3}}]$. NCERT Eq. (9.3).</p>
+      </div>
+    </div>
+
+    <p><strong>Liquids vs. gases:</strong> Liquids are nearly incompressible, so their density varies little with pressure. Gases can compress significantly; their densities can change strongly with pressure and temperature.</p>
+
+    <h3>Relative density has no unit</h3>
+    <div class="board" style="border-left-color:var(--dens)">
+      <div class="board-title">Relative density (dimensionless ratio)</div>
+      $$\text{Relative density} = \frac{\rho_{\text{substance}}}{\rho_{\text{water at } 4\,^\circ\mathrm{C}}}$$
+    </div>
+    <p>At $4\,^\circ\mathrm{C}$, water has density $1.00 \times 10^{3}\text{ kg m}^{-3}$. Aluminium with relative density $2.7$ has density $2.7 \times 10^{3}\text{ kg m}^{-3}$. The $\text{kg m}^{-3}$ units cancel in the ratio.</p>
+
+    <div class="tbl-wrap">
+      <table id="tbl-dens">
+        <thead>
+          <tr><th>Fluid</th><th>Density ($\text{kg m}^{-3}$)</th><th>Rel. density</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small">NCERT Table 9.1, densities under the stated reference conditions (STP: $0\,^\circ\mathrm{C}$ and $1\text{ atm}$). Water’s $4\,^\circ\mathrm{C}$ reference value is used for relative density.</p>
+  </section>
+
+  <!-- ==================== 05 · NCERT EXAMPLE 9.1 ==================== -->
+  <section class="panel" id="sec-example">
+    <div class="sec-tag">05 · NCERT Example 9.1</div>
+    <h2>Two femurs supporting the upper body</h2>
+
+    <div class="stage-wrap">
+      <div class="stage-badge" id="femur-badge">2 femurs sharing 400 N</div>
+      <canvas id="c-femur" width="560" height="225" aria-label="Interactive diagram of two femurs supporting 40 kg upper body mass"></canvas>
+    </div>
+
+    <div class="seg" id="femur-seg">
+      <button class="on" data-legs="2">Both femurs ($20\text{ cm}^2$)</button>
+      <button data-legs="1">What if 1 femur? ($10\text{ cm}^2$)</button>
+    </div>
+
+    <p>Each of the two thigh bones has cross-sectional area $10\text{ cm}^2$. Together they support upper-body mass $40\text{ kg}$. Estimate average pressure on the bones, taking $g = 10\text{ m s}^{-2}$.</p>
+
+    <dl class="sol-meta">
+      <div><dt>Given</dt><dd>Two load-bearing femurs, each with area $10\text{ cm}^2$; supported mass $40\text{ kg}$; $g = 10\text{ m s}^{-2}$.</dd></div>
+      <div><dt>To find</dt><dd>Average normal pressure on the combined load-bearing cross sections.</dd></div>
+      <div><dt>Idea</dt><dd>The bones share the total downward weight. Add both areas before dividing the weight by that total area.</dd></div>
+    </dl>
+
+    <div class="board">
+      <div class="board-title">Step 1 · Total area (convert units)</div>
+      $$\begin{aligned}
+      A &= 2 \times 10\text{ cm}^2 \\
+        &= 20\text{ cm}^2 \\
+        &= 20 \times 10^{-4}\text{ m}^2 \\
+        &= 2 \times 10^{-3}\text{ m}^2
+      \end{aligned}$$
+    </div>
+    <div class="board" style="border-left-color:var(--force)">
+      <div class="board-title">Step 2 · Supporting normal force</div>
+      $$\begin{aligned}
+      F &= mg \\
+        &= (40\text{ kg})(10\text{ m s}^{-2}) \\
+        &= 400\text{ N}
+      \end{aligned}$$
+    </div>
+    <div class="board">
+      <div class="board-title">Step 3 · Average pressure</div>
+      $$\begin{aligned}
+      P_{\mathrm{av}} &= \frac{F}{A} \\
+                      &= \frac{400\text{ N}}{2 \times 10^{-3}\text{ m}^2} \\
+                      &= 2 \times 10^{5}\text{ Pa}
+      \end{aligned}$$
+    </div>
+
+    <div class="verdict ok">
+      <strong>Answer:</strong> $P_{\mathrm{av}} = 2.0 \times 10^{5}\text{ Pa}$. Dividing by the area of just one femur would incorrectly double the pressure to $4.0 \times 10^{5}\text{ Pa}$.
+    </div>
+  </section>
+
+  <!-- ==================== 06 · NCERT EXEMPLAR 10.7 ==================== -->
+  <section class="panel" id="sec-exemplar">
+    <div class="sec-tag">06 · NCERT Exemplar · MCQ II (p. 74)</div>
+    <h2>Exemplar 10.7: Why is pressure scalar?</h2>
+
+    <div class="stage-wrap">
+      <div class="stage-badge" id="ex-badge">Tap any option below to test it visually</div>
+      <canvas id="c-ex" width="560" height="205" aria-label="Visual test of NCERT Exemplar 10.7 options"></canvas>
+    </div>
+
+    <p>The Exemplar asks which statement explains why pressure is a scalar. Tap each option to inspect the physics:</p>
+
+    <div class="choice-list" id="ex-list">
+      <button class="ex-opt" data-k="a">
+        <strong>(a) Force and area are both vectors.</strong>
+        <span class="ex-detail" hidden><strong>False.</strong> The area in this ratio is a scalar magnitude, not a force-like vector; pressure is not vector divided by vector.</span>
+      </button>
+      <button class="ex-opt" data-k="b">
+        <strong>(b) Pressure is the ratio of the full force magnitude to area.</strong>
+        <span class="ex-detail" hidden><strong>False as a general definition.</strong> A force can have a tangential component that does not contribute to the normal pressure.</span>
+      </button>
+      <button class="ex-opt" data-k="c">
+        <strong>(c) Pressure uses the component of force normal to the area.</strong>
+        <span class="ex-detail" hidden><strong>True.</strong> The normal component’s magnitude divided by scalar area gives a scalar value.</span>
+      </button>
+      <button class="ex-opt" data-k="d">
+        <strong>(d) Pressure is independent of the chosen area size.</strong>
+        <span class="ex-detail" hidden><strong>Not the reason pressure is scalar.</strong> Local pressure at a point is defined with a limiting area; independence of a sufficiently small sample size is a separate issue.</span>
+      </button>
+    </div>
+
+    <dl class="sol-meta">
+      <div><dt>Given</dt><dd>A normal force is exerted by a static fluid on a small surface patch of area $A$.</dd></div>
+      <div><dt>To find</dt><dd>The correct choice(s) and the physical reason pressure has no direction.</dd></div>
+      <div><dt>Idea</dt><dd>Use the normal component of force per unit area, not an arbitrary force vector or slanting force magnitude.</dd></div>
+    </dl>
+
+    <div class="board">
+      <div class="board-title">Definition · aligned board work</div>
+      $$\begin{aligned}
+      P_{\mathrm{av}} &= \frac{F_{\perp}}{A} \\
+      F_{\perp}       &= F\cos\theta \quad (\theta \text{ measured from the surface normal})
+      \end{aligned}$$
+    </div>
+
+    <div class="verdict ok">
+      <strong>Answer:</strong> Option <strong>(c)</strong> only. Pressure is a scalar, while each pressure-force vector is normal to the specific surface on which it acts.
+    </div>
+    <p class="small">Note: The Exemplar chapter is numbered 10 in the Exemplar PDF even though the textbook labels this chapter 9. Later Exemplar 10.21 uses variation of pressure with height and belongs with the subsequent hydrostatics discussion, not the definition introduced in § 9.2.</p>
+  </section>
+
+  <!-- ==================== 07 · CONNECT THE DOTS ==================== -->
+  <section class="panel" id="sec-connect">
+    <div class="sec-tag">07 · Connect the dots</div>
+    <h2>Where you’ve seen this — and where it leads</h2>
+
+    <svg viewBox="0 0 540 120" style="width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;" aria-label="Concept map connecting prior physics to Section 9.2 and upcoming fluid mechanics">
+      <rect x="12" y="18" width="150" height="84" rx="10" fill="#ffffff" stroke="#e3dfd5" stroke-width="1.5"/>
+      <text x="87" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#677085">ALREADY LEARNED</text>
+      <text x="87" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d2433">Newton’s 3rd law</text>
+      <text x="87" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d2433">Dimensions · Stress</text>
+
+      <line x1="164" y1="60" x2="192" y2="60" stroke="#0b7fb8" stroke-width="2.5"/>
+      <polygon points="190,54 200,60 190,66" fill="#0b7fb8"/>
+
+      <rect x="202" y="14" width="136" height="92" rx="12" fill="#eaf4fb" stroke="#0b7fb8" stroke-width="2"/>
+      <text x="270" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#0b7fb8">NOW · § 9.2</text>
+      <text x="270" y="61" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d2433">Pressure P</text>
+      <text x="270" y="81" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f9467">&amp; Density ρ</text>
+
+      <line x1="340" y1="60" x2="368" y2="60" stroke="#0f9467" stroke-width="2.5"/>
+      <polygon points="366,54 376,60 366,66" fill="#0f9467"/>
+
+      <rect x="378" y="18" width="150" height="84" rx="10" fill="#ffffff" stroke="#e3dfd5" stroke-width="1.5"/>
+      <text x="453" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#0f9467">COMING NEXT</text>
+      <text x="453" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d2433">Depth &amp; Pascal’s law</text>
+      <text x="453" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d2433">Buoyancy · Bernoulli</text>
+    </svg>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>Already learned</h3>
+        <p class="small"><strong>Newton’s laws:</strong> Contact forces act in equal-and-opposite pairs; a fluid at rest cannot tolerate a sustained tangential push.</p>
+        <p class="small"><strong>Dimensional analysis:</strong> Force is $[\mathrm{M\,L\,T^{-2}}]$. Divide by $[\mathrm{L^{2}}]$ to get pressure.</p>
+        <p class="small"><strong>Solids:</strong> Stress also measures force per area; hydrostatic fluid pressure is specifically isotropic and normal.</p>
+      </div>
+      <div class="mini-card dens">
+        <h3>Coming next</h3>
+        <p class="small"><strong>Variation with depth:</strong> Pressure increases as you descend in still water.</p>
+        <p class="small"><strong>Pascal’s law:</strong> Applied pressure is transmitted through an enclosed fluid.</p>
+        <p class="small"><strong>Buoyancy &amp; Bernoulli:</strong> Forces on submerged surfaces and pressure changes in moving fluids become easier once pressure is clear.</p>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      Keep this mental picture: Force tells you how hard a surface is pushed; area tells you how spread out that push is; pressure combines them. Density tells you how much fluid mass occupies a given volume.
+    </div>
+  </section>
+
+  <!-- ==================== 08 · ONE-MINUTE RECALL ==================== -->
+  <section class="panel" id="sec-recall">
+    <div class="sec-tag">08 · One-minute recall</div>
+    <div class="recall-head">
+      <h2>Tap to reveal your answer</h2>
+      <span class="recall-count" id="recall-count">0 / 6 checked</span>
+    </div>
+    <p class="small">Say your answer out loud before opening each card.</p>
+
+    <details class="rcard">
+      <summary>1. If the same normal force acts on one-quarter the area, what happens to pressure?</summary>
+      <div class="rans">It becomes <strong>four times as large</strong>: pressure is inversely proportional to area for fixed normal force.</div>
+    </details>
+    <details class="rcard">
+      <summary>2. Which way does a still fluid push on a sloping wall?</summary>
+      <div class="rans"><strong>Along the normal</strong> to the sloping surface, not necessarily vertically or horizontally.</div>
+    </details>
+    <details class="rcard">
+      <summary>3. Why can pressure be scalar if the forces on different faces point in different directions?</summary>
+      <div class="rans">Pressure is the magnitude of normal force per area at a point. Each face’s orientation determines its force direction, not the direction of pressure.</div>
+    </details>
+    <details class="rcard">
+      <summary>4. What are the SI unit and dimensions of pressure?</summary>
+      <div class="rans">$\text{Pa} = \text{N m}^{-2}$; dimensions $[\mathrm{M\,L^{-1}\,T^{-2}}]$.</div>
+    </details>
+    <details class="rcard">
+      <summary>5. What is relative density? Why does it have no unit?</summary>
+      <div class="rans">The ratio of a substance’s density to water’s density at $4\,^\circ\mathrm{C}$. Both densities use the same units, so they cancel.</div>
+    </details>
+    <details class="rcard">
+      <summary>6. Two femurs, each 10 cm<sup>2</sup>, support 40 kg at g = 10 m s<sup>−2</sup>. What is the pressure?</summary>
+      <div class="rans">$2 \times 10^{5}\text{ Pa}$. The load is $400\text{ N}$ and the total area is $20\text{ cm}^2 = 0.002\text{ m}^2$.</div>
+    </details>
+  </section>
+
+  <footer>
+    Based on NCERT Class 11 Physics, Section 9.2, Eqs. (9.1)–(9.3), Figs. 9.1(a)–(b), Table 9.1 and Example 9.1; NCERT Exemplar, Mechanical Properties of Fluids, Question 10.7. Figures redrawn for teaching.
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const COL = {
+    force: '#d6345a', area: '#7046d8', press: '#0b7fb8',
+    dens: '#0f9467', amber: '#c76f07', ink: '#1d2433', muted: '#677085'
+  };
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, lw = 3, head = 9) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  /* ==================== 01 · HOOK EXPERIMENT ==================== */
+  const cHook = $('c-hook'), gHook = cHook.getContext('2d');
+  let hookPred = null, hookStep = 1, hookMax = 1;
+  let hookF = 20, hookA = 2.0, hookProg = 0, hookAnim = null;
+
+  function setHookStep(n) {
+    hookStep = n; hookMax = Math.max(hookMax, n);
+    [1, 2, 3].forEach(i => $('hook-p' + i).hidden = i !== n);
+    $('hook-steps').querySelectorAll('button').forEach(b => {
+      const s = +b.dataset.s;
+      b.classList.toggle('on', s === n);
+      b.disabled = s > hookMax;
+    });
+  }
+  $('hook-steps').querySelectorAll('button').forEach(b => b.onclick = () => setHookStep(+b.dataset.s));
+
+  $('hook-pred-grid').querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      hookPred = btn.dataset.p;
+      $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === btn));
+      $('btn-hook-run').disabled = false;
+      $('btn-hook-run').textContent = '▶ Press both pads in';
+    };
+  });
+
+  function drawHook(prog) {
+    const W = 560, H = 270;
+    gHook.clearRect(0, 0, W, H);
+
+    const pWide = (hookF / 10) * 10;      // kPa (wide pad fixed at 10 cm²)
+    const pSmall = (hookF / hookA) * 10;  // kPa
+    const gelTop = 162;
+
+    const dWide = Math.min(72, pWide * 0.48) * prog;
+    const dSmall = Math.min(82, pSmall * 0.48) * prog;
+
+    // Soft elastic gel block with smooth indentation curve
+    gHook.save();
+    gHook.fillStyle = '#dceef7';
+    gHook.strokeStyle = '#9fc7dc';
+    gHook.lineWidth = 2;
+    gHook.beginPath();
+    gHook.moveTo(26, H - 16);
+    gHook.lineTo(26, gelTop);
+    for (let x = 26; x <= W - 26; x += 4) {
+      const w1 = Math.exp(-Math.pow((x - 155) / 56, 2)) * dWide;
+      const w2 = Math.exp(-Math.pow((x - 405) / (18 + hookA * 2.8), 2)) * dSmall;
+      gHook.lineTo(x, gelTop + Math.max(w1, w2));
+    }
+    gHook.lineTo(W - 26, H - 16);
+    gHook.closePath();
+    gHook.fill(); gHook.stroke();
+
+    // Gel label
+    gHook.fillStyle = '#4e7c94';
+    gHook.font = '700 11px -apple-system, sans-serif';
+    gHook.textAlign = 'center';
+    gHook.fillText('Soft elastic gel block', W / 2, H - 24);
+    gHook.restore();
+
+    function drawPad(cx, padW, depth, areaTxt, pVal, isSmall) {
+      const yBottom = gelTop + depth;
+      const yTop = yBottom - 26;
+      // Piston rod
+      gHook.fillStyle = '#b9c0cc';
+      gHook.fillRect(cx - 6, yTop - 36, 12, 36);
+      // Equal red force arrow
+      drawArrow(gHook, cx, yTop - 88, cx, yTop - 40, COL.force, 4, 11);
+      gHook.fillStyle = COL.force;
+      gHook.font = '800 13px -apple-system, sans-serif';
+      gHook.textAlign = 'center';
+      gHook.fillText('F = ' + hookF + ' N', cx, yTop - 95);
+
+      // Pad body
+      gHook.fillStyle = '#434b5c';
+      gHook.beginPath();
+      gHook.roundRect(cx - padW / 2, yTop, padW, 22, 5);
+      gHook.fill();
+
+      // Violet contact patch
+      gHook.fillStyle = COL.area;
+      gHook.fillRect(cx - padW / 2, yBottom - 5, padW, 6);
+
+      // Area label
+      gHook.fillStyle = COL.area;
+      gHook.font = '700 12px -apple-system, sans-serif';
+      gHook.fillText('A = ' + areaTxt, cx, yTop + 15);
+      gHook.fillStyle = '#ffffff';
+      gHook.fillText(areaTxt, cx, yTop + 15);
+
+      // Pressure readout pill when pressed
+      if (prog > 0.05) {
+        const px = Math.round(pVal * prog);
+        gHook.fillStyle = isSmall ? COL.press : COL.muted;
+        gHook.font = '800 13px ui-monospace, Menlo, monospace';
+        gHook.fillText(px + ' kPa', cx, H - 44);
+      }
+    }
+
+    const smallPxW = Math.max(20, Math.min(116, 16 + hookA * 10));
+    drawPad(155, 116, dWide, '10 cm²', pWide, false);
+    drawPad(405, smallPxW, dSmall, hookA.toFixed(1).replace('.0', '') + ' cm²', pSmall, true);
+  }
+
+  function updateHookReadouts() {
+    const pWide = (hookF / 10) * 10;
+    const pSmall = (hookF / hookA) * 10;
+    const ratio = pSmall / pWide;
+    $('v-force').textContent = hookF + ' N';
+    $('v-area').innerHTML = hookA.toFixed(1) + ' cm<sup>2</sup>';
+    $('m-p-small').textContent = Math.round(pSmall) + ' kPa';
+    $('m-p-wide').textContent = Math.round(pWide) + ' kPa';
+    $('m-ratio').textContent = ratio.toFixed(1).replace('.0', '') + '×';
+    $('bar-ratio').style.width = Math.min(100, (ratio / 20) * 100) + '%';
+    $('txt-ratio-scale').textContent = ratio.toFixed(1).replace('.0', '') + '× / 20×';
+    $('hook-badge').textContent = 'F = ' + hookF + ' N · Small A = ' + hookA.toFixed(1) + ' cm²';
+    drawHook(hookProg);
+  }
+
+  function runHookAnimation() {
+    if (hookAnim) cancelAnimationFrame(hookAnim);
+    hookProg = 0;
+    setHookStep(2);
+    const t0 = performance.now(), dur = 1100;
+    const pWide = (hookF / 10) * 10, pSmall = (hookF / hookA) * 10;
+    function tick(now) {
+      const u = Math.min(1, (now - t0) / dur);
+      hookProg = 1 - Math.pow(1 - u, 3);
+      drawHook(hookProg);
+      $('bar-wide-w').style.width = Math.min(100, (pWide * hookProg) / 1.2) + '%';
+      $('bar-small-w').style.width = Math.min(100, (pSmall * hookProg) / 1.2) + '%';
+      $('txt-wide-w').textContent = Math.round(pWide * hookProg) + ' kPa';
+      $('txt-small-w').textContent = Math.round(pSmall * hookProg) + ' kPa';
+      if (u < 1) {
+        hookAnim = requestAnimationFrame(tick);
+      } else {
+        const right = hookPred === 'small';
+        const v = $('hook-verdict');
+        v.className = 'verdict ' + (right ? 'ok' : 'bad');
+        v.innerHTML = right
+          ? '<strong>Correct (B)!</strong> The small pad (2 cm<sup>2</sup>) produced <strong>100 kPa</strong> — 5× the pressure of the wide pad (20 kPa) — and sank much deeper.'
+          : '<strong>Not quite — look at the gel!</strong> The small pad (2 cm<sup>2</sup>) produced <strong>100 kPa</strong> (5× more than the wide pad’s 20 kPa) and sank much deeper.';
+        updateHookReadouts();
+        setTimeout(() => setHookStep(3), 350);
+      }
+    }
+    hookAnim = requestAnimationFrame(tick);
+  }
+
+  $('btn-hook-run').onclick = runHookAnimation;
+  $('btn-hook-replay').onclick = () => {
+    hookF = 20; hookA = 2; $('s-force').value = 20; $('s-area').value = 2;
+    runHookAnimation();
+  };
+  $('s-force').oninput = e => { hookF = +e.target.value; hookProg = 1; updateHookReadouts(); };
+  $('s-area').oninput = e => { hookA = +e.target.value; hookProg = 1; updateHookReadouts(); };
+  drawHook(0);
+
+  /* ==================== 02 · FORCE DIRECTION & GAUGE ==================== */
+  const cDir = $('c-dir'), gDir = cDir.getContext('2d');
+  let dirTilt = 0, shearMode = false, highlightBottom = false, dirTick = 0;
+
+  function drawDir() {
+    const W = 560, H = 270;
+    gDir.clearRect(0, 0, W, H);
+
+    // Water tank
+    gDir.fillStyle = '#dff1fa';
+    gDir.fillRect(40, 34, W - 80, H - 52);
+    gDir.strokeStyle = '#6ba9c9'; gDir.lineWidth = 2;
+    gDir.strokeRect(40, 34, W - 80, H - 52);
+
+    // Subtle fluid particles
+    gDir.fillStyle = 'rgba(11,127,184,.28)';
+    for (let i = 0; i < 24; i++) {
+      const px = 60 + ((i * 47 + (shearMode ? dirTick * 1.6 : Math.sin(dirTick * 0.03 + i) * 3)) % (W - 120));
+      const py = 52 + ((i * 29) % (H - 86));
+      gDir.beginPath(); gDir.arc(px, py, 2.5, 0, Math.PI * 2); gDir.fill();
+    }
+
+    // Submerged block
+    const cx = W / 2, cy = H / 2 + 8, bw = 136, bh = 74;
+    const rad = dirTilt * Math.PI / 180;
+    gDir.save();
+    gDir.translate(cx, cy);
+    gDir.rotate(rad);
+
+    gDir.fillStyle = '#ffffff';
+    gDir.strokeStyle = COL.ink;
+    gDir.lineWidth = 2.5;
+    gDir.beginPath(); gDir.roundRect(-bw / 2, -bh / 2, bw, bh, 6); gDir.fill(); gDir.stroke();
+
+    gDir.fillStyle = COL.muted;
+    gDir.font = '700 12px -apple-system, sans-serif';
+    gDir.textAlign = 'center';
+    gDir.fillText('Submerged block', 0, 4);
+
+    // Normal force arrows on all 4 faces
+    [-40, 0, 40].forEach(x => {
+      drawArrow(gDir, x, -bh / 2 - 34, x, -bh / 2 - 4, COL.force, 2.5, 8);
+      drawArrow(gDir, x, bh / 2 + 34, x, bh / 2 + 4, highlightBottom ? COL.dens : COL.force, highlightBottom ? 3.5 : 2.5, 9);
+    });
+    [-16, 16].forEach(y => {
+      drawArrow(gDir, -bw / 2 - 34, y, -bw / 2 - 4, y, COL.force, 2.5, 8);
+      drawArrow(gDir, bw / 2 + 34, y, bw / 2 + 4, y, COL.force, 2.5, 8);
+    });
+
+    // Shear contradiction overlay
+    if (shearMode) {
+      drawArrow(gDir, -40, -bh / 2 - 12, 42, -bh / 2 - 12, COL.amber, 3.5, 10);
+      drawArrow(gDir, 42, -bh / 2 - 24, -40, -bh / 2 - 24, COL.area, 3.5, 10);
+      gDir.fillStyle = COL.amber;
+      gDir.font = '800 11px -apple-system, sans-serif';
+      gDir.fillText('Tangential push → fluid flows!', 0, -bh / 2 - 42);
+    }
+    gDir.restore();
+
+    if (highlightBottom) {
+      gDir.fillStyle = COL.dens;
+      gDir.font = '800 12px -apple-system, sans-serif';
+      gDir.textAlign = 'center';
+      gDir.fillText('↑ Upward normal force on bottom face', cx, H - 6);
+    }
+  }
+
+  $('s-tilt').oninput = e => { dirTilt = +e.target.value; $('v-tilt').textContent = dirTilt + '°'; };
+  $('btn-shear').onclick = () => {
+    shearMode = !shearMode;
+    $('btn-shear').classList.toggle('toggle-on', shearMode);
+    $('btn-shear').textContent = shearMode ? 'Stop shear test (return to still water)' : 'Test: What if water pushed sideways along a wall?';
+    $('dir-badge').textContent = shearMode ? 'Shear breaks rest → fluid moves!' : 'NCERT Fig. 9.1(a) · Static fluid';
+  };
+
+  // Predict 2
+  $('pred2').querySelectorAll('.cbtn').forEach(btn => {
+    btn.onclick = () => {
+      const ok = btn.dataset.ok === '1';
+      $('pred2').querySelectorAll('.cbtn').forEach(b => {
+        b.classList.remove('is-right', 'is-wrong');
+        if (b.dataset.ok === '1') b.classList.add('is-right');
+      });
+      if (!ok) btn.classList.add('is-wrong');
+      highlightBottom = true;
+      const out = $('pred2-out');
+      out.hidden = false;
+      out.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      out.innerHTML = '<strong>C — upward.</strong> The underside faces the liquid below it, so the liquid pushes upward, normal to that face. Next we will use pressure differences with depth to understand buoyancy.';
+    };
+  });
+
+  // Gauge Canvas (NCERT Fig. 9.1b)
+  const cGauge = $('c-gauge'), gGauge = cGauge.getContext('2d');
+  let gaugeP = 100;
+  function drawGauge() {
+    const W = 560, H = 210;
+    gGauge.clearRect(0, 0, W, H);
+
+    // Fluid bath
+    gGauge.fillStyle = '#dff1fa';
+    gGauge.fillRect(0, 0, W, H);
+
+    // Cylinder housing (evacuated chamber)
+    const cx = 210, cy = 58, cw = 240, ch = 96;
+    const comp = ((gaugeP - 20) / 180) * 68;
+    const pistonX = cx + 24 + comp;
+
+    gGauge.fillStyle = '#ffffff';
+    gGauge.strokeStyle = COL.ink; gGauge.lineWidth = 3;
+    gGauge.fillRect(cx, cy, cw, ch);
+    gGauge.beginPath();
+    gGauge.moveTo(cx, cy); gGauge.lineTo(cx + cw, cy); gGauge.lineTo(cx + cw, cy + ch); gGauge.lineTo(cx, cy + ch);
+    gGauge.stroke();
+
+    // Vacuum label
+    gGauge.fillStyle = COL.muted;
+    gGauge.font = '700 11px -apple-system, sans-serif';
+    gGauge.textAlign = 'center';
+    gGauge.fillText('Evacuated chamber', cx + cw - 72, cy + 20);
+
+    // Spring coils
+    gGauge.strokeStyle = COL.dens; gGauge.lineWidth = 3;
+    gGauge.beginPath();
+    const sStart = pistonX + 14, sEnd = cx + cw - 8, coils = 8;
+    gGauge.moveTo(sStart, cy + ch / 2);
+    for (let i = 1; i < coils; i++) {
+      const x = sStart + (sEnd - sStart) * (i / coils);
+      const y = cy + ch / 2 + (i % 2 === 0 ? -16 : 16);
+      gGauge.lineTo(x, y);
+    }
+    gGauge.lineTo(sEnd, cy + ch / 2);
+    gGauge.stroke();
+
+    // Piston
+    gGauge.fillStyle = COL.area;
+    gGauge.fillRect(pistonX, cy + 3, 14, ch - 6);
+
+    // Fluid force arrow pushing inward & spring force balancing
+    const fNewtons = (gaugeP / 10).toFixed(0);
+    drawArrow(gGauge, pistonX - 74, cy + ch / 2, pistonX - 6, cy + ch / 2, COL.force, 4, 11);
+    drawArrow(gGauge, pistonX + 64, cy + ch - 18, pistonX + 18, cy + ch - 18, COL.dens, 3, 9);
+
+    gGauge.fillStyle = COL.force;
+    gGauge.font = '800 13px -apple-system, sans-serif';
+    gGauge.textAlign = 'right';
+    gGauge.fillText('Fluid push F = ' + fNewtons + ' N', pistonX - 10, cy + 28);
+
+    gGauge.fillStyle = COL.press;
+    gGauge.font = '800 13px ui-monospace, Menlo, monospace';
+    gGauge.textAlign = 'left';
+    gGauge.fillText('P = F/A = ' + gaugeP + ' kPa', 22, H - 18);
+  }
+  $('s-gp').oninput = e => { gaugeP = +e.target.value; $('v-gp').textContent = gaugeP + ' kPa'; drawGauge(); };
+  drawGauge();
+
+  /* ==================== 03 · SCALAR PROBE & SLANTED FORCE ==================== */
+  const cSc = $('c-scalar'), gSc = cSc.getContext('2d');
+  let scMode = 'probe', probeAng = 0, slantAng = 0;
+
+  $('scalar-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      scMode = b.dataset.mode;
+      $('scalar-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      $('sl-probe-wrap').hidden = scMode !== 'probe';
+      $('sl-slant-wrap').hidden = scMode !== 'slant';
+      drawScalar();
+    };
+  });
+
+  function drawScalar() {
+    const W = 560, H = 240;
+    gSc.clearRect(0, 0, W, H);
+
+    if (scMode === 'probe') {
+      gSc.fillStyle = '#dff1fa'; gSc.fillRect(0, 0, W, H);
+      const cx = 195, cy = 126, rad = probeAng * Math.PI / 180;
+
+      // Fixed point marker
+      gSc.strokeStyle = 'rgba(11,127,184,.35)'; gSc.setLineDash([4, 4]);
+      gSc.beginPath(); gSc.arc(cx, cy, 62, 0, Math.PI * 2); gSc.stroke();
+      gSc.setLineDash([]);
+
+      // Rotating surface patch
+      gSc.save();
+      gSc.translate(cx, cy); gSc.rotate(rad);
+      gSc.fillStyle = COL.area;
+      gSc.fillRect(-38, -4, 76, 8);
+      // Normal force arrows on both sides
+      drawArrow(gSc, 0, -56, 0, -9, COL.force, 3.5, 10);
+      drawArrow(gSc, 0, 56, 0, 9, COL.force, 3.5, 10);
+      gSc.restore();
+
+      // Scalar pressure dial on right
+      const dx = 415, dy = 122;
+      gSc.fillStyle = '#ffffff'; gSc.strokeStyle = COL.press; gSc.lineWidth = 3;
+      gSc.beginPath(); gSc.arc(dx, dy, 58, 0, Math.PI * 2); gSc.fill(); gSc.stroke();
+      gSc.fillStyle = COL.muted; gSc.font = '700 11px -apple-system, sans-serif'; gSc.textAlign = 'center';
+      gSc.fillText('SCALAR PRESSURE', dx, dy - 14);
+      gSc.fillStyle = COL.press; gSc.font = '800 22px ui-monospace, Menlo, monospace';
+      gSc.fillText('120 kPa', dx, dy + 14);
+      gSc.fillStyle = COL.dens; gSc.font = '700 11px -apple-system, sans-serif';
+      gSc.fillText('Unchanged!', dx, dy + 35);
+
+      const orient = (probeAng % 180 === 0) ? 'horizontal' : (probeAng % 180 === 90) ? 'vertical' : 'sloped';
+      $('v-pang').textContent = probeAng + '° (' + orient + ')';
+      $('scalar-badge').textContent = 'Same point · P = 120 kPa (constant)';
+    } else {
+      const cx = 220, cy = 182, rad = slantAng * Math.PI / 180;
+      const L = 120;
+      const fx = Math.sin(rad) * L, fy = Math.cos(rad) * L;
+      const fNorm = 20 * Math.cos(rad), pVal = (fNorm / 2) * 10;
+
+      // Surface patch
+      gSc.fillStyle = '#e7e2d7'; gSc.fillRect(40, cy, 360, 26);
+      gSc.fillStyle = COL.area; gSc.fillRect(cx - 50, cy, 100, 7);
+
+      // Surface normal dashed line
+      gSc.strokeStyle = '#9aa3b2'; gSc.setLineDash([5, 4]); gSc.lineWidth = 1.5;
+      gSc.beginPath(); gSc.moveTo(cx, cy - 140); gSc.lineTo(cx, cy); gSc.stroke();
+      gSc.setLineDash([]);
+
+      // Full slanted force F
+      drawArrow(gSc, cx - fx, cy - fy, cx, cy - 3, COL.ink, 3.5, 10);
+      // Normal component F cos θ
+      drawArrow(gSc, cx, cy - fy, cx, cy - 3, COL.force, 4, 10);
+      // Tangential component F sin θ
+      if (slantAng > 2) drawArrow(gSc, cx - fx, cy - fy, cx - 4, cy - fy, '#8b93a3', 2.5, 8);
+
+      // Right-side live readout
+      gSc.fillStyle = COL.ink; gSc.font = '800 13px -apple-system, sans-serif'; gSc.textAlign = 'left';
+      gSc.fillText('Applied F = 20.0 N', 410, 74);
+      gSc.fillStyle = COL.force;
+      gSc.fillText('F⊥ = F cos θ = ' + fNorm.toFixed(1) + ' N', 410, 104);
+      gSc.fillStyle = COL.press;
+      gSc.font = '800 15px ui-monospace, Menlo, monospace';
+      gSc.fillText('P = ' + Math.round(pVal) + ' kPa', 410, 138);
+
+      $('v-sang').textContent = slantAng + '°';
+      $('scalar-badge').textContent = 'Only F⊥ = F cos θ creates pressure';
+    }
+  }
+  $('s-pang').oninput = e => { probeAng = +e.target.value; drawScalar(); };
+  $('s-sang').oninput = e => { slantAng = +e.target.value; drawScalar(); };
+  drawScalar();
+
+  // Predict 3
+  $('pred3').querySelectorAll('.cbtn').forEach(btn => {
+    btn.onclick = () => {
+      const ok = btn.dataset.ok === '1';
+      $('pred3').querySelectorAll('.cbtn').forEach(b => {
+        b.classList.remove('is-right', 'is-wrong');
+        if (b.dataset.ok === '1') b.classList.add('is-right');
+      });
+      if (!ok) btn.classList.add('is-wrong');
+      const out = $('pred3-out');
+      out.hidden = false;
+      out.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      out.innerHTML = '<strong>A.</strong> At a fixed point, static-fluid pressure is the same in every direction. Pressure has no direction; the force on each chosen surface does. If the fluid is at rest, it cannot exert a tangential traction.';
+    };
+  });
+
+  /* ==================== 04 · DENSITY & TABLE 9.1 ==================== */
+  const FLUIDS = [
+    { name: 'Water', disp: '1.00 × 10<sup>3</sup>', val: 1000, rd: '1.00', dots: 55, col: '#0b7fb8' },
+    { name: 'Sea water', disp: '1.03 × 10<sup>3</sup>', val: 1030, rd: '1.03', dots: 60, col: '#0d6e9e' },
+    { name: 'Mercury', disp: '13.6 × 10<sup>3</sup>', val: 13600, rd: '13.6', dots: 190, col: '#5c667a' },
+    { name: 'Ethyl alcohol', disp: '0.806 × 10<sup>3</sup>', val: 806, rd: '0.806', dots: 44, col: '#7046d8' },
+    { name: 'Whole blood', disp: '1.06 × 10<sup>3</sup>', val: 1060, rd: '1.06', dots: 64, col: '#d6345a' },
+    { name: 'Air', disp: '1.29', val: 1.29, rd: '0.00129', dots: 10, col: '#0f9467' },
+    { name: 'Oxygen', disp: '1.43', val: 1.43, rd: '0.00143', dots: 12, col: '#138a72' },
+    { name: 'Hydrogen', disp: '9.0 × 10<sup>−2</sup>', val: 0.09, rd: '9.0 × 10<sup>−5</sup>', dots: 4, col: '#c76f07' },
+    { name: 'Interstellar space', disp: '≈ 10<sup>−20</sup>', val: 1e-20, rd: '≈ 10<sup>−23</sup>', dots: 1, col: '#8b93a3' }
+  ];
+  let selFluid = 2, compressMode = false;
+
+  // Populate Table 9.1 & Chips
+  const tbody = $('tbl-dens').querySelector('tbody');
+  FLUIDS.forEach((f, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${f.name}</td><td>${f.disp}</td><td>${f.rd}</td>`;
+    tr.dataset.i = idx;
+    tbody.appendChild(tr);
+
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (idx === selFluid ? ' on' : '');
+    chip.textContent = f.name;
+    chip.onclick = () => {
+      compressMode = false;
+      $('btn-compress').classList.remove('toggle-on');
+      selFluid = idx;
+      syncDensityUI();
+    };
+    $('fluid-chips').appendChild(chip);
+  });
+
+  const cDens = $('c-dens'), gDens = cDens.getContext('2d');
+  function syncDensityUI() {
+    $('fluid-chips').querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('on', !compressMode && i === selFluid));
+    tbody.querySelectorAll('tr').forEach((r, i) => r.classList.toggle('active-row', !compressMode && i === selFluid));
+    drawDensity();
+  }
+
+  function drawDensity() {
+    const W = 560, H = 235;
+    gDens.clearRect(0, 0, W, H);
+
+    if (compressMode) {
+      $('dens-badge').textContent = 'High pressure · Liquid vs. Gas';
+      // Left: Water (barely compresses)
+      const drawCyl = (x, title, pistonY, col, count, note) => {
+        gDens.fillStyle = '#ffffff'; gDens.strokeStyle = COL.ink; gDens.lineWidth = 2.5;
+        gDens.fillRect(x, 58, 160, 130); gDens.strokeRect(x, 58, 160, 130);
+        gDens.fillStyle = col + '26';
+        gDens.fillRect(x + 2, pistonY + 12, 156, 186 - (pistonY + 12));
+        // Particles
+        gDens.fillStyle = col;
+        for (let i = 0; i < count; i++) {
+          const px = x + 14 + ((i * 37) % 132);
+          const py = pistonY + 20 + ((i * 23) % Math.max(12, 174 - (pistonY + 20)));
+          gDens.beginPath(); gDens.arc(px, py, 3, 0, Math.PI * 2); gDens.fill();
+        }
+        // Piston & red force arrow
+        gDens.fillStyle = '#434b5c'; gDens.fillRect(x + 2, pistonY, 156, 12);
+        drawArrow(gDens, x + 80, 20, x + 80, pistonY - 4, COL.force, 3.5, 9);
+        gDens.fillStyle = COL.ink; gDens.font = '800 13px -apple-system, sans-serif'; gDens.textAlign = 'center';
+        gDens.fillText(title, x + 80, 208);
+        gDens.fillStyle = COL.muted; gDens.font = '700 11.5px -apple-system, sans-serif';
+        gDens.fillText(note, x + 80, 224);
+      };
+      drawCyl(66, 'Water (liquid)', 66, COL.press, 48, 'Nearly incompressible');
+      drawCyl(334, 'Air (gas)', 124, COL.dens, 22, 'Compresses strongly → ρ rises!');
+      return;
+    }
+
+    const f = FLUIDS[selFluid];
+    $('dens-badge').textContent = 'Equal 1 L cubes · Water vs. ' + f.name;
+    const drawCube = (x, label, sub, dots, col) => {
+      gDens.fillStyle = '#ffffff'; gDens.strokeStyle = col; gDens.lineWidth = 2.5;
+      gDens.beginPath(); gDens.roundRect(x, 52, 164, 124, 10); gDens.fill(); gDens.stroke();
+      gDens.fillStyle = col;
+      for (let i = 0; i < dots; i++) {
+        const px = x + 12 + ((i * 53 + 17) % 140);
+        const py = 64 + ((i * 31 + 11) % 100);
+        gDens.beginPath(); gDens.arc(px, py, dots > 100 ? 2.2 : 3.2, 0, Math.PI * 2); gDens.fill();
+      }
+      gDens.fillStyle = COL.ink; gDens.font = '800 13.5px -apple-system, sans-serif'; gDens.textAlign = 'center';
+      gDens.fillText(label, x + 82, 198);
+      gDens.fillStyle = col; gDens.font = '700 12px ui-monospace, Menlo, monospace';
+      gDens.fillText(sub, x + 82, 217);
+    };
+    drawCube(56, 'Water (4 °C ref)', '1.00 kg per litre', 55, COL.press);
+    const massTxt = f.val >= 1 ? (f.val / 1000).toPrecision(3) + ' kg per litre' : '≈ 0 kg per litre';
+    drawCube(340, f.name, massTxt, f.dots, f.col);
+
+    // Ratio badge in center
+    gDens.fillStyle = COL.muted; gDens.font = '800 11px -apple-system, sans-serif'; gDens.textAlign = 'center';
+    gDens.fillText('REL. DENSITY', 280, 106);
+    gDens.fillStyle = COL.dens; gDens.font = '800 15px ui-monospace, Menlo, monospace';
+    gDens.fillText(f.rd.replace(/<sup>/g, '').replace(/<\/sup>/g, '').replace('−', '⁻'), 280, 128);
+  }
+
+  $('btn-compress').onclick = () => {
+    compressMode = !compressMode;
+    $('btn-compress').classList.toggle('toggle-on', compressMode);
+    $('btn-compress').textContent = compressMode ? 'Back to Substance Comparator' : 'Pressurize both: Water (liquid) vs. Air (gas)';
+    syncDensityUI();
+  };
+  syncDensityUI();
+
+  /* ==================== 05 · NCERT EXAMPLE 9.1 (FEMURS) ==================== */
+  const cFem = $('c-femur'), gFem = cFem.getContext('2d');
+  let legs = 2;
+
+  function drawFemurs() {
+    const W = 560, H = 225;
+    gFem.clearRect(0, 0, W, H);
+
+    // Upper body load block
+    gFem.fillStyle = '#fdecef'; gFem.strokeStyle = COL.force; gFem.lineWidth = 2.5;
+    gFem.beginPath(); gFem.roundRect(150, 26, 260, 48, 10); gFem.fill(); gFem.stroke();
+    gFem.fillStyle = COL.force; gFem.font = '800 14px -apple-system, sans-serif'; gFem.textAlign = 'center';
+    gFem.fillText('Upper body · m = 40 kg (F = 400 N)', 280, 55);
+
+    const drawBone = (cx, active) => {
+      gFem.fillStyle = active ? '#ffffff' : '#ece9e1';
+      gFem.strokeStyle = active ? COL.ink : '#b8b3a6';
+      gFem.lineWidth = 2.5;
+      gFem.beginPath(); gFem.roundRect(cx - 26, 104, 52, 82, 10); gFem.fill(); gFem.stroke();
+      // Cross-section patch
+      gFem.fillStyle = active ? COL.area : '#c9c5ba';
+      gFem.beginPath(); gFem.ellipse(cx, 106, 24, 7, 0, 0, Math.PI * 2); gFem.fill();
+      if (active) {
+        drawArrow(gFem, cx, 76, cx, 100, COL.force, 3.5, 9);
+        gFem.fillStyle = COL.area; gFem.font = '700 11.5px -apple-system, sans-serif';
+        gFem.fillText('10 cm²', cx, 206);
+      } else {
+        gFem.fillStyle = COL.muted; gFem.font = '700 11px -apple-system, sans-serif';
+        gFem.fillText('(lifted)', cx, 206);
+      }
+    };
+    drawBone(210, true);
+    drawBone(350, legs === 2);
+
+    // Pressure readout
+    gFem.fillStyle = COL.press; gFem.font = '800 14px ui-monospace, Menlo, monospace'; gFem.textAlign = 'left';
+    gFem.fillText(legs === 2 ? 'Total A = 20 cm²' : 'Total A = 10 cm²', 18, 146);
+    gFem.fillText(legs === 2 ? 'P = 2.0 × 10⁵ Pa' : 'P = 4.0 × 10⁵ Pa', 18, 168);
+
+    $('femur-badge').textContent = legs === 2 ? '2 femurs sharing 400 N' : '1 femur carrying all 400 N (2× pressure!)';
+  }
+  $('femur-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      legs = +b.dataset.legs;
+      $('femur-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      drawFemurs();
+    };
+  });
+  drawFemurs();
+
+  /* ==================== 06 · EXEMPLAR 10.7 VISUAL TESTER ==================== */
+  const cEx = $('c-ex'), gEx = cEx.getContext('2d');
+  let exSel = 'c';
+
+  function drawExemplar() {
+    const W = 560, H = 205;
+    gEx.clearRect(0, 0, W, H);
+    const cx = 210, cy = 148;
+
+    // Surface patch
+    gEx.fillStyle = '#e7e2d7'; gEx.fillRect(70, cy, 280, 22);
+    gEx.fillStyle = COL.area; gEx.fillRect(cx - 46, cy, 92, 7);
+
+    if (exSel === 'a') {
+      drawArrow(gEx, cx - 30, 56, cx - 30, cy - 4, COL.force, 3.5, 9);
+      gEx.fillStyle = COL.force; gEx.font = '800 13px -apple-system, sans-serif'; gEx.textAlign = 'left';
+      gEx.fillText('F (vector)', cx - 20, 74);
+      gEx.fillStyle = COL.area;
+      gEx.fillText('Area A here is scalar size', 370, 96);
+      gEx.fillText('✗ Not vector ÷ vector', 370, 120);
+      $('ex-badge').textContent = 'Option (a) · False';
+    } else if (exSel === 'b') {
+      drawArrow(gEx, cx - 76, 68, cx, cy - 3, COL.ink, 3.5, 10);
+      drawArrow(gEx, cx - 76, 68, cx - 4, 68, COL.amber, 3, 9);
+      gEx.fillStyle = COL.amber; gEx.font = '800 12.5px -apple-system, sans-serif'; gEx.textAlign = 'left';
+      gEx.fillText('Tangential part does NOT', 360, 88);
+      gEx.fillText('create normal pressure!', 360, 108);
+      gEx.fillStyle = COL.force; gEx.fillText('✗ Full |F| / A is wrong', 360, 134);
+      $('ex-badge').textContent = 'Option (b) · False';
+    } else if (exSel === 'c') {
+      drawArrow(gEx, cx - 64, 62, cx, cy - 3, '#9aa3b2', 2.5, 8);
+      drawArrow(gEx, cx, 62, cx, cy - 3, COL.force, 4, 11);
+      gEx.fillStyle = COL.force; gEx.font = '800 13px -apple-system, sans-serif'; gEx.textAlign = 'left';
+      gEx.fillText('Normal component F⊥', 362, 82);
+      gEx.fillStyle = COL.dens;
+      gEx.fillText('✓ Magnitude F⊥ ÷ scalar A', 362, 108);
+      gEx.fillText('= scalar pressure P', 362, 130);
+      $('ex-badge').textContent = 'Option (c) · Correct!';
+    } else {
+      gEx.strokeStyle = COL.press; gEx.lineWidth = 2; gEx.setLineDash([4, 3]);
+      gEx.strokeRect(cx - 26, cy - 6, 52, 18); gEx.setLineDash([]);
+      gEx.fillStyle = COL.muted; gEx.font = '800 12.5px -apple-system, sans-serif'; gEx.textAlign = 'left';
+      gEx.fillText('Shrinking ΔA defines local P,', 358, 92);
+      gEx.fillText('not why P is scalar.', 358, 114);
+      $('ex-badge').textContent = 'Option (d) · Separate issue';
+    }
+  }
+
+  $('ex-list').querySelectorAll('.ex-opt').forEach(btn => {
+    btn.onclick = () => {
+      exSel = btn.dataset.k;
+      $('ex-list').querySelectorAll('.ex-opt').forEach(b => {
+        b.classList.remove('selected', 'ok', 'no');
+        b.querySelector('.ex-detail').hidden = b !== btn;
+      });
+      btn.classList.add(exSel === 'c' ? 'ok' : 'no');
+      drawExemplar();
+    };
+  });
+  drawExemplar();
+
+  /* ==================== 08 · RECALL PROGRESS ==================== */
+  const rcards = document.querySelectorAll('details.rcard');
+  const seen = new Set();
+  rcards.forEach((d, i) => {
+    d.ontoggle = () => {
+      if (d.open) seen.add(i);
+      $('recall-count').textContent = seen.size + ' / ' + rcards.length + ' checked';
+    };
+  });
+
+  /* Subtle animation loop for Section 02 water particles */
+  function loop() {
+    dirTick++;
+    drawDir();
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>
