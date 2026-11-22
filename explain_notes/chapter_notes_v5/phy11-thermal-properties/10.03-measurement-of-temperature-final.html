@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.3 Measurement of Temperature | Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --blue: #0b7fb8;
+    --blue-bg: #eaf4fb;
+    --green: #0f9467;
+    --green-bg: #e7f6ef;
+    --amber: #c76f07;
+    --amber-hi: #e08a12;
+    --amber-bg: #fdf0e1;
+    --rose: #d6345a;
+    --rose-bg: #fcebf0;
+    --violet: #7046d8;
+    --violet-bg: #f2edfd;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.52;
+    overflow-x: hidden;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact jump nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245,243,238,.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 580px; margin: 0 auto;
+    padding: 8px max(14px, env(safe-area-inset-left));
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12px; font-weight: 800;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 999px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .topnav a:hover, .topnav a.active {
+    background: var(--text); color: #fff; border-color: var(--text);
+  }
+
+  main {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Header */
+  .hero { display: grid; gap: 4px; }
+  .kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  h1 {
+    font-size: 26px; font-weight: 850; letter-spacing: -.025em;
+    line-height: 1.15; margin-top: 2px;
+  }
+  .sub { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-size: 11px; font-weight: 700; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px 9px; border-radius: 999px;
+  }
+
+  /* Section wrapper */
+  section.lesson-sec { display: grid; gap: 11px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; gap: 2px; }
+  .sec-num {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .sec-head h2 {
+    font-size: 19px; font-weight: 850; letter-spacing: -.015em;
+    line-height: 1.25; text-wrap: balance;
+  }
+
+  /* Rolling-race style step pills */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .steps button {
+    font: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 8px 2px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; min-height: 36px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Visual stage */
+  .stage-wrap {
+    position: relative; width: 100%;
+    border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, #eef5fa 0%, #f8f6f1 68%, #efeae0 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .pill-row {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
+  }
+  .pill {
+    font: 800 12px ui-monospace, Menlo, monospace;
+    padding: 4px 9px; border-radius: 8px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border);
+    color: var(--soft);
+  }
+  .pill.c-pill { color: var(--blue); border-color: #bfe0f2; }
+  .pill.f-pill { color: var(--amber); border-color: #f3d2a8; }
+  .pill.v-pill { color: var(--violet); border-color: #d6c8f7; }
+
+  /* Panels */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid; gap: 10px;
+  }
+  .step-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .panel h4 { font-size: 14px; font-weight: 800; line-height: 1.3; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Prediction buttons */
+  .pred-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pred-stack { display: grid; gap: 7px; }
+  .pbtn {
+    font: inherit; cursor: pointer;
+    display: grid; justify-items: center; align-content: center; gap: 3px;
+    min-height: 50px; padding: 9px 8px;
+    border-radius: 11px; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--soft);
+    font-size: 13.5px; font-weight: 800; text-align: center;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .pred-stack .pbtn { justify-items: start; text-align: left; padding: 10px 12px; }
+  .pbtn:active { transform: scale(.98); }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+  }
+  .pbtn.correct {
+    border-color: var(--green); background: var(--green-bg);
+    color: #0d4f39; box-shadow: 0 0 0 1.5px var(--green) inset;
+  }
+  .pbtn.wrong {
+    border-color: var(--amber); background: var(--amber-bg);
+    color: #6b3d05;
+  }
+
+  /* Action buttons */
+  .btn {
+    font: inherit; cursor: pointer;
+    min-height: 46px; padding: 10px 14px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 14.5px; font-weight: 800;
+    transition: transform .1s;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn.soft { background: var(--card); color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+  .btn-row-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Segmented toggle */
+  .seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 4px; border-radius: 12px;
+  }
+  .seg button {
+    font: inherit; cursor: pointer; min-height: 40px;
+    border: 0; border-radius: 9px; background: transparent;
+    color: var(--muted); font-size: 13px; font-weight: 800;
+  }
+  .seg button.on-green { background: var(--green); color: #fff; }
+  .seg button.on-rose { background: var(--rose); color: #fff; }
+  .seg button.on-blue { background: var(--blue); color: #fff; }
+  .seg button.on-dark { background: var(--text); color: #fff; }
+
+  /* Progress tracks */
+  .track { display: grid; gap: 8px; }
+  .lane { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; }
+  .lane .bar { height: 12px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .lane .bar i { display: block; height: 100%; width: 0%; border-radius: 999px; transition: width .08s linear; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; vertical-align: -1px; }
+
+  /* Verdicts & callouts */
+  .verdict { padding: 10px 12px; border-radius: 11px; font-size: 14px; }
+  .verdict.ok { background: var(--green-bg); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 14px; color: var(--text); }
+  .rule { background: #fff; border: 1.5px solid var(--text); border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: 13.5px; color: var(--text); }
+  .note { background: var(--blue-bg); border-left: 4px solid var(--blue); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #163b54; }
+  .trap { background: var(--rose-bg); border-left: 4px solid var(--rose); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #5c1628; }
+
+  /* Sliders & preset chips */
+  .sl { display: grid; gap: 4px; }
+  .sl label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--soft); }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; }
+  input[type=range] { width: 100%; height: 32px; accent-color: var(--blue); cursor: pointer; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset {
+    font: inherit; cursor: pointer; font-size: 12px; font-weight: 800;
+    padding: 6px 10px; min-height: 36px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); color: var(--soft);
+  }
+  .preset:hover, .preset.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* 3-step horizontal flow */
+  .flow3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .flow-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 11px; padding: 10px 9px; display: grid; gap: 4px; align-content: start;
+  }
+  .flow-num {
+    display: inline-grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 999px; background: var(--text); color: #fff;
+    font-size: 11.5px; font-weight: 800;
+  }
+  .flow-card b { font-size: 13px; line-height: 1.25; }
+  .flow-card p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  @media (max-width: 420px) {
+    .flow3 { grid-template-columns: 1fr; }
+  }
+
+  /* Two-column cards */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 400px) { .grid2 { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px; display: grid; gap: 4px; align-content: start;
+  }
+  .mini-card.c-card { border-top: 3px solid var(--blue); }
+  .mini-card.f-card { border-top: 3px solid var(--amber); }
+  .mini-card h4 { font-size: 13.5px; font-weight: 800; }
+  .mini-card p { font-size: 12.5px; color: var(--soft); }
+
+  /* Math board (aligned equals like a board) */
+  .math-board {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--violet);
+    border-radius: 10px;
+    padding: 12px 12px;
+    overflow-x: auto;
+    font-size: 15px;
+  }
+  .math-board .katex-display { margin: 0 !important; }
+  .formula-card {
+    background: #fcfbf8; border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px 12px; display: grid; gap: 4px;
+  }
+  .formula-card.c-to-f { border-top: 3px solid var(--amber); }
+  .formula-card.f-to-c { border-top: 3px solid var(--blue); }
+  .formula-card .ftag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+  /* Exemplar structured tags */
+  .ex-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+    display: grid; gap: 11px;
+  }
+  .ex-badge {
+    display: inline-block; width: fit-content;
+    font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--violet-bg); color: var(--violet);
+  }
+  .ex-meta { display: grid; gap: 6px; }
+  .ex-row {
+    display: grid; grid-template-columns: 62px 1fr; gap: 8px;
+    font-size: 13.5px; align-items: baseline;
+  }
+  .ex-row strong {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--muted);
+  }
+  .ex-row span { color: var(--soft); }
+  .ex-steps { padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; color: var(--soft); }
+  .ex-ans {
+    background: var(--green-bg); border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #0d4f39;
+  }
+
+  /* Recall details */
+  details.recall {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); box-shadow: 0 1px 2px rgba(40,36,25,.04);
+  }
+  details.recall > summary {
+    cursor: pointer; padding: 12px 14px;
+    font-size: 14px; font-weight: 800; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    min-height: 48px;
+  }
+  details.recall > summary::-webkit-details-marker { display: none; }
+  details.recall > summary::after {
+    content: "Reveal ▸"; flex: 0 0 auto;
+    font-size: 11.5px; font-weight: 800; color: var(--blue);
+    background: var(--blue-bg); padding: 3px 8px; border-radius: 999px;
+  }
+  details.recall[open] > summary::after { content: "Hide ▾"; color: var(--muted); background: var(--card); }
+  details.recall > .in {
+    padding: 0 14px 13px; border-top: 1px solid var(--border);
+    padding-top: 10px; font-size: 14px; color: var(--soft); display: grid; gap: 8px;
+  }
+
+  footer.meta-foot {
+    border-top: 1px solid var(--border); padding-top: 14px;
+    display: grid; gap: 8px; font-size: 12.5px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#hook">Skip to lesson</a>
+
+<nav class="topnav" aria-label="Lesson sections">
+  <div class="topnav-inner">
+    <a href="#hook" class="active">1 Try it</a>
+    <a href="#how">2 How it works</a>
+    <a href="#calibration">3 Calibration</a>
+    <a href="#conversion">4 Conversion</a>
+    <a href="#exemplar">5 Exemplar</a>
+    <a href="#recall">6 Recall</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT · Class XI Physics · Chapter 10 · §10.3</div>
+    <h1>Measurement of Temperature</h1>
+    <p class="sub">One temperature. Two completely different numbers. How does a thermometer turn a physical change into a trustworthy reading?</p>
+    <div class="chips">
+      <span class="chip">Predict · Watch · Why</span>
+      <span class="chip">Interactive visuals</span>
+      <span class="chip">3 Exemplar solutions</span>
+      <span class="chip">6 quick recall checks</span>
+    </div>
+  </header>
+
+  <!-- ==================== 01 / HOOK EXPERIMENT ==================== -->
+  <section class="lesson-sec" id="hook">
+    <div class="sec-head">
+      <div class="sec-num">01 / Hook experiment</div>
+      <h2>Same warmth, two readings</h2>
+    </div>
+
+    <nav class="steps" id="hook-steps" aria-label="Hook experiment steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+      <button data-s="4">4 Explore</button>
+    </nav>
+
+    <!-- Visual stage: Two idealised liquid thermometers in the same bath -->
+    <div class="stage-wrap">
+      <div class="pill-row">
+        <span class="pill c-pill" id="hook-c-pill">t<sub>C</sub> = 0.0 °C</span>
+        <span class="pill" id="hook-frac-pill">0% of span</span>
+        <span class="pill f-pill" id="hook-f-pill">t<sub>F</sub> = 32.0 °F</span>
+      </div>
+      <svg class="stage-svg" viewBox="0 0 520 278" role="img" aria-label="Two liquid thermometers, Celsius and Fahrenheit, dipped into the same water bath">
+        <defs>
+          <linearGradient id="bathGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" id="bath-top-stop" stop-color="#cde9f9"/>
+            <stop offset="100%" id="bath-bot-stop" stop-color="#9ad3f2"/>
+          </linearGradient>
+          <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+            <stop offset="40%" stop-color="#ffffff" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Water bath beaker -->
+        <rect x="70" y="182" width="380" height="72" rx="14" fill="url(#bathGrad)" stroke="#7cb6d9" stroke-width="2"/>
+        <!-- Water surface shimmer -->
+        <path d="M 76 190 Q 165 184 260 190 T 444 190" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.65"/>
+        <text x="260" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#234861" id="bath-label">Same water bath · Ice point</text>
+
+        <!-- Animated bubbles (visible when heating) -->
+        <g id="hook-bubbles" opacity="0">
+          <circle cx="150" cy="230" r="4" fill="#fff" opacity="0.65"/>
+          <circle cx="235" cy="222" r="3" fill="#fff" opacity="0.6"/>
+          <circle cx="290" cy="232" r="4.5" fill="#fff" opacity="0.55"/>
+          <circle cx="365" cy="225" r="3.5" fill="#fff" opacity="0.65"/>
+        </g>
+
+        <!-- Burner glow underneath (visible when heating) -->
+        <g id="hook-flame" opacity="0">
+          <ellipse cx="260" cy="264" rx="52" ry="7" fill="#e08a12" opacity="0.35"/>
+          <path d="M 244 264 Q 250 248 256 264 Q 260 244 266 264 Q 272 248 276 264 Z" fill="#d6345a"/>
+          <path d="M 251 264 Q 260 251 269 264 Z" fill="#f6b93b"/>
+        </g>
+
+        <!-- Reference dashed guide lines across both thermometers -->
+        <!-- Steam point y=66, Midpoint y=121, Ice point y=176 -->
+        <line x1="86" y1="66" x2="434" y2="66" stroke="#d6345a" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+        <text x="260" y="61" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d6345a">Steam point (100%)</text>
+
+        <line x1="86" y1="121" x2="434" y2="121" stroke="#7046d8" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.45"/>
+        <text x="260" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#7046d8">Midpoint (50%)</text>
+
+        <line x1="86" y1="176" x2="434" y2="176" stroke="#0b7fb8" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+        <text x="260" y="171" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b7fb8">Ice point (0%)</text>
+
+        <!-- Live matched height line -->
+        <line id="hook-level-line" x1="154" y1="176" x2="366" y2="176" stroke="#0f9467" stroke-width="2" stroke-dasharray="2 3" opacity="0.85"/>
+
+        <!-- CELSIUS THERMOMETER (left, x=154) -->
+        <g id="therm-c">
+          <rect x="142" y="46" width="24" height="162" rx="12" fill="#ffffff" stroke="#b9c6d2" stroke-width="2"/>
+          <!-- Capillary bore -->
+          <rect x="150" y="54" width="8" height="150" rx="4" fill="#edf1f5"/>
+          <!-- Liquid column (y from 176 up to 66) -->
+          <rect id="col-c" x="150" y="176" width="8" height="30" rx="4" fill="#0b7fb8"/>
+          <!-- Bulb -->
+          <circle cx="154" cy="212" r="16" fill="#0b7fb8" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="149" cy="207" r="4" fill="#ffffff" opacity="0.4"/>
+          <!-- Glass highlight -->
+          <rect x="142" y="46" width="24" height="162" rx="12" fill="url(#glassShine)"/>
+          <!-- Ticks -->
+          <line x1="132" y1="66" x2="142" y2="66" stroke="#0b7fb8" stroke-width="2"/>
+          <text x="127" y="70" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b7fb8">100 °C</text>
+          <line x1="134" y1="121" x2="142" y2="121" stroke="#677085" stroke-width="1.6"/>
+          <text x="127" y="125" text-anchor="end" font-size="11" font-weight="700" fill="#677085">50 °C</text>
+          <line x1="132" y1="176" x2="142" y2="176" stroke="#0b7fb8" stroke-width="2"/>
+          <text x="127" y="180" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b7fb8">0 °C</text>
+          <text x="154" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0b7fb8">Celsius</text>
+        </g>
+
+        <!-- FAHRENHEIT THERMOMETER (right, x=366) -->
+        <g id="therm-f">
+          <rect x="354" y="46" width="24" height="162" rx="12" fill="#ffffff" stroke="#d9c6b0" stroke-width="2"/>
+          <!-- Capillary bore -->
+          <rect x="362" y="54" width="8" height="150" rx="4" fill="#f5f0e8"/>
+          <!-- Liquid column -->
+          <rect id="col-f" x="362" y="176" width="8" height="30" rx="4" fill="#e08a12"/>
+          <!-- Bulb -->
+          <circle cx="366" cy="212" r="16" fill="#e08a12" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="361" cy="207" r="4" fill="#ffffff" opacity="0.4"/>
+          <!-- Glass highlight -->
+          <rect x="354" y="46" width="24" height="162" rx="12" fill="url(#glassShine)"/>
+          <!-- Ticks -->
+          <line x1="378" y1="66" x2="388" y2="66" stroke="#c76f07" stroke-width="2"/>
+          <text x="393" y="70" text-anchor="start" font-size="11.5" font-weight="800" fill="#c76f07">212 °F</text>
+          <line x1="378" y1="121" x2="386" y2="121" stroke="#677085" stroke-width="1.6"/>
+          <text x="393" y="125" text-anchor="start" font-size="11" font-weight="700" fill="#677085" id="f-mid-label">? °F</text>
+          <line x1="378" y1="176" x2="388" y2="176" stroke="#c76f07" stroke-width="2"/>
+          <text x="393" y="180" text-anchor="start" font-size="11.5" font-weight="800" fill="#c76f07">32 °F</text>
+          <text x="366" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c76f07">Fahrenheit</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hp1">
+      <div class="step-tag">Step 1 · Predict</div>
+      <h3>If the bath warms to 50 °C (exact halfway), what should the Fahrenheit thermometer show?</h3>
+      <p>Both idealised thermometers sit in the same bath: 0 °C and 32 °F mark the same ice point; 100 °C and 212 °F mark the same steam point. Pick your prediction first.</p>
+      <div class="pred-row" id="hook-pred-grid">
+        <button class="pbtn" data-p="A"><span>A</span><strong>50 °F</strong></button>
+        <button class="pbtn" data-p="B"><span>B</span><strong>122 °F</strong></button>
+        <button class="pbtn" data-p="C"><span>C</span><strong>90 °F</strong></button>
+      </div>
+      <button class="btn go" id="hook-start" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hp2" hidden>
+      <div class="step-tag">Step 2 · Watch</div>
+      <p>Heating the bath from 0 °C to 50 °C. Watch both liquid columns climb together to the exact same relative height!</p>
+      <div class="track">
+        <div class="lane">
+          <span><i class="dot" style="background:var(--blue)"></i>Celsius</span>
+          <div class="bar"><i id="hk-bar-c" style="background:var(--blue)"></i></div>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--amber-hi)"></i>Fahrenheit</span>
+          <div class="bar"><i id="hk-bar-f" style="background:var(--amber-hi)"></i></div>
+        </div>
+      </div>
+      <button class="btn" id="hook-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why -->
+    <div class="panel" id="hp3" hidden>
+      <div class="step-tag">Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+      <div class="explain">
+        <p><b>1. Same bath, same fraction.</b> At 50 °C, the Celsius column is halfway between 0 °C and 100 °C (50% of its 100-division span).</p>
+        <p><b>2. Halfway on Fahrenheit.</b> The Fahrenheit span from 32 °F to 212 °F has 180 divisions. Half of 180 is 90 divisions <em>above</em> 32 °F: 32 + 90 = <b>122 °F</b>.</p>
+        <p class="rule">Different numbers do not mean different warmth — the two scales simply start at different zeros and use different step sizes.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="hook-again">↺ Replay</button>
+        <button class="btn go" id="hook-explore">Explore any temp →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Explore freely -->
+    <div class="panel" id="hp4" hidden>
+      <div class="step-tag">Step 4 · Explore</div>
+      <h3>Slide the bath temperature</h3>
+      <div class="sl">
+        <label>Bath temperature <b id="hook-slider-readout" style="color:var(--blue)">25 °C = 77 °F</b></label>
+        <input type="range" id="hook-slider" min="0" max="100" step="1" value="25" aria-label="Bath temperature in degrees Celsius">
+      </div>
+      <div class="preset-row" id="hook-presets">
+        <button class="preset" data-c="0">Ice · 0 °C</button>
+        <button class="preset on" data-c="25">Room · 25 °C</button>
+        <button class="preset" data-c="37">Body · 37 °C</button>
+        <button class="preset" data-c="50">Half · 50 °C</button>
+        <button class="preset" data-c="100">Steam · 100 °C</button>
+      </div>
+      <p class="small">Same bath: both liquid columns always reach the exact same relative position between their reference marks. (The columns are illustrative schematics, not laboratory apparatus.)</p>
+    </div>
+  </section>
+
+  <!-- ==================== 02 / THE PHYSICAL IDEA ==================== -->
+  <section class="lesson-sec" id="how">
+    <div class="sec-head">
+      <div class="sec-num">02 / The physical idea</div>
+      <h2>A thermometer does not sense a number. It senses a property.</h2>
+    </div>
+
+    <!-- Visual FIRST: Interactive Diathermic vs Adiabatic bulb & volume expansion simulator -->
+    <div class="stage-wrap">
+      <div class="pill-row">
+        <span class="pill" id="bulb-wall-pill">Wall: Diathermic (glass)</span>
+        <span class="pill c-pill" id="bulb-temp-pill">Bulb: 20.0 °C</span>
+      </div>
+      <svg class="stage-svg" viewBox="0 0 520 220" role="img" aria-label="Interactive simulation of heat transfer across a thermometer bulb wall into expanding liquid">
+        <!-- Hot bath background on left & bottom -->
+        <rect x="20" y="64" width="248" height="136" rx="14" fill="#fcebf0" stroke="#e8a4b5" stroke-width="2"/>
+        <text x="144" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9c1f3d">Hot object / bath · 75 °C</text>
+
+        <!-- Animated heat arrows (controlled by JS) -->
+        <g id="heat-arrows" opacity="0.9">
+          <path id="ha1" d="M 74 134 L 106 134" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <polygon id="ha1h" points="104,128 114,134 104,140" fill="#d6345a"/>
+          <path id="ha2" d="M 214 134 L 182 134" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <polygon id="ha2h" points="184,128 174,134 184,140" fill="#d6345a"/>
+          <path id="ha3" d="M 144 184 L 144 166" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <polygon id="ha3h" points="138,168 144,158 150,168" fill="#d6345a"/>
+        </g>
+
+        <!-- Thermometer stem rising from bulb -->
+        <rect x="135" y="28" width="18" height="86" rx="9" fill="#ffffff" stroke="#8ea0b2" stroke-width="2"/>
+        <rect x="141" y="34" width="6" height="80" rx="3" fill="#edf1f5"/>
+        <!-- Expanding liquid column inside capillary -->
+        <rect id="bulb-col" x="141" y="92" width="6" height="24" rx="3" fill="#d6345a"/>
+
+        <!-- Bulb wall (changes between thin glass and thick insulated wall) -->
+        <circle id="bulb-wall-ring" cx="144" cy="134" r="24" fill="#ffffff" stroke="#0f9467" stroke-width="3"/>
+        <circle cx="144" cy="134" r="17" fill="#d6345a"/>
+        <!-- Vibrating molecules inside bulb -->
+        <g id="bulb-mols" fill="#ffffff" opacity="0.75">
+          <circle id="bm1" cx="139" cy="129" r="2.3"/>
+          <circle id="bm2" cx="149" cy="131" r="2.3"/>
+          <circle id="bm3" cx="142" cy="140" r="2.3"/>
+          <circle id="bm4" cx="150" cy="139" r="2.3"/>
+        </g>
+
+        <!-- Right side: Live 3-stage readout indicator -->
+        <g transform="translate(286, 48)">
+          <rect x="0" y="0" width="214" height="152" rx="12" fill="#ffffff" stroke="#e3dfd5" stroke-width="1.5"/>
+          <text x="14" y="24" font-size="11" font-weight="800" fill="#c76f07">LIVE MECHANISM</text>
+
+          <circle id="st1-dot" cx="22" cy="48" r="6" fill="#0f9467"/>
+          <text x="36" y="52" font-size="12" font-weight="800" fill="#1d2433" id="st1-txt">1. Thermal contact</text>
+
+          <circle id="st2-dot" cx="22" cy="84" r="6" fill="#e3dfd5"/>
+          <text x="36" y="88" font-size="12" font-weight="800" fill="#1d2433" id="st2-txt">2. Liquid volume expands</text>
+
+          <circle id="st3-dot" cx="22" cy="120" r="6" fill="#e3dfd5"/>
+          <text x="36" y="124" font-size="12" font-weight="800" fill="#1d2433" id="st3-txt">3. Column hits calibrated mark</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="seg" role="group" aria-label="Choose bulb wall type">
+        <button id="btn-dia" class="on-green">Diathermic wall</button>
+        <button id="btn-adi">Adiabatic wall</button>
+      </div>
+      <div class="btn-row-eq">
+        <button class="btn go" id="btn-dip">▶ Dip into 75 °C bath</button>
+        <button class="btn soft" id="btn-dip-reset">↺ Reset to 20 °C</button>
+      </div>
+      <p id="bulb-status" class="small">Choose a wall type and dip the bulb to see whether heat can enter and expand the liquid.</p>
+
+      <div class="flow3">
+        <div class="flow-card">
+          <span class="flow-num">1</span>
+          <b>Thermal contact</b>
+          <p>The bulb exchanges energy with the object or bath until it approaches thermal equilibrium.</p>
+        </div>
+        <div class="flow-card">
+          <span class="flow-num">2</span>
+          <b>Physical change</b>
+          <p>The thermometric liquid expands or contracts; its column moves in the narrow capillary.</p>
+        </div>
+        <div class="flow-card">
+          <span class="flow-num">3</span>
+          <b>Calibrated reading</b>
+          <p>Fixed reference marks and divisions translate the column height into a temperature.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="mini-card">
+          <h4>What changes?</h4>
+          <p>The liquid's volume (observed via column height). Traditional examples include mercury and alcohol; each has its own usable range and expansion behaviour.</p>
+        </div>
+        <div class="mini-card">
+          <h4>What stays conceptually fixed?</h4>
+          <p>The scale's agreed reference points. A temperature is not defined by how tall the liquid happens to be in an uncalibrated tube.</p>
+        </div>
+      </div>
+
+      <div class="note"><b>Connection to §10.2:</b> a thermometer reads the body's temperature only after adequate thermal contact and (approximately) thermal equilibrium. Touch alone is unreliable.</div>
+    </div>
+
+    <!-- Predict 02 right here where the concept is shown -->
+    <div class="panel" id="pred02-panel">
+      <div class="step-tag">Predict 02 · Thermometer bulb</div>
+      <h3>For a thermometer to respond to the object, should its bulb be diathermic (allows heat exchange) or ideally adiabatic (prevents heat exchange)?</h3>
+      <div class="pred-stack" id="pred02-btns">
+        <button class="pbtn" data-p="A">A. Diathermic</button>
+        <button class="pbtn" data-p="B">B. Adiabatic</button>
+        <button class="pbtn" data-p="C">C. Either, with identical response</button>
+      </div>
+      <div class="verdict" id="pred02-ans" hidden></div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 / CALIBRATION ==================== -->
+  <section class="lesson-sec" id="calibration">
+    <div class="sec-head">
+      <div class="sec-num">03 / Give the marks a meaning</div>
+      <h2>Two reference points. Two choices of scale.</h2>
+    </div>
+
+    <!-- Visual FIRST: Interactive Dual-Scale Span & Step-Size Comparator + Altitude toggle -->
+    <div class="stage-wrap">
+      <div class="pill-row">
+        <span class="pill c-pill" id="cal-c-pill">Δt<sub>C</sub> = +10 °C</span>
+        <span class="pill f-pill" id="cal-f-pill">Δt<sub>F</sub> = +18 °F</span>
+      </div>
+      <svg class="stage-svg" viewBox="0 0 520 226" role="img" aria-label="Comparison of 100 Celsius divisions and 180 Fahrenheit divisions between ice point and steam point">
+        <!-- Fixed point badges -->
+        <g transform="translate(24, 44)">
+          <rect x="0" y="0" width="96" height="34" rx="8" fill="#eaf4fb" stroke="#9ecae4"/>
+          <text x="48" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b7fb8">ICE POINT</text>
+          <text x="48" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#3b4456" id="cal-ice-txt">0 °C · 32 °F</text>
+        </g>
+        <g transform="translate(396, 44)">
+          <rect x="0" y="0" width="100" height="34" rx="8" fill="#fcebf0" stroke="#e8a4b5"/>
+          <text x="50" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d6345a" id="cal-steam-head">STEAM POINT</text>
+          <text x="50" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#3b4456" id="cal-steam-txt">100 °C · 212 °F</text>
+        </g>
+
+        <!-- Celsius bar (100 equal divisions) -->
+        <text x="26" y="103" font-size="12" font-weight="800" fill="#0b7fb8">Celsius · 100 equal divisions</text>
+        <rect x="26" y="111" width="468" height="26" rx="7" fill="#ffffff" stroke="#0b7fb8" stroke-width="1.8"/>
+        <rect id="cal-bar-c" x="26" y="111" width="46.8" height="26" rx="7" fill="#0b7fb8" opacity="0.28"/>
+        <!-- 10 major ticks for 0..100 -->
+        <g stroke="#0b7fb8" stroke-width="1.2" opacity="0.65">
+          <line x1="72.8" y1="111" x2="72.8" y2="137"/>
+          <line x1="119.6" y1="111" x2="119.6" y2="137"/>
+          <line x1="166.4" y1="111" x2="166.4" y2="137"/>
+          <line x1="213.2" y1="111" x2="213.2" y2="137"/>
+          <line x1="260" y1="111" x2="260" y2="137"/>
+          <line x1="306.8" y1="111" x2="306.8" y2="137"/>
+          <line x1="353.6" y1="111" x2="353.6" y2="137"/>
+          <line x1="400.4" y1="111" x2="400.4" y2="137"/>
+          <line x1="447.2" y1="111" x2="447.2" y2="137"/>
+        </g>
+        <text x="26" y="150" font-size="10.5" font-weight="800" fill="#0b7fb8">0 °C</text>
+        <text x="494" y="150" text-anchor="end" font-size="10.5" font-weight="800" fill="#0b7fb8" id="cal-c-end">100 °C</text>
+
+        <!-- Fahrenheit bar (180 equal divisions) -->
+        <text x="26" y="172" font-size="12" font-weight="800" fill="#c76f07">Fahrenheit · 180 equal divisions (finer steps)</text>
+        <rect x="26" y="180" width="468" height="26" rx="7" fill="#ffffff" stroke="#e08a12" stroke-width="1.8"/>
+        <rect id="cal-bar-f" x="26" y="180" width="46.8" height="26" rx="7" fill="#e08a12" opacity="0.32"/>
+        <!-- 18 ticks (every 10 °F) -->
+        <g stroke="#c76f07" stroke-width="1" opacity="0.6">
+          <line x1="52" y1="180" x2="52" y2="206"/><line x1="78" y1="180" x2="78" y2="206"/>
+          <line x1="104" y1="180" x2="104" y2="206"/><line x1="130" y1="180" x2="130" y2="206"/>
+          <line x1="156" y1="180" x2="156" y2="206"/><line x1="182" y1="180" x2="182" y2="206"/>
+          <line x1="208" y1="180" x2="208" y2="206"/><line x1="234" y1="180" x2="234" y2="206"/>
+          <line x1="260" y1="180" x2="260" y2="206"/><line x1="286" y1="180" x2="286" y2="206"/>
+          <line x1="312" y1="180" x2="312" y2="206"/><line x1="338" y1="180" x2="338" y2="206"/>
+          <line x1="364" y1="180" x2="364" y2="206"/><line x1="390" y1="180" x2="390" y2="206"/>
+          <line x1="416" y1="180" x2="416" y2="206"/><line x1="442" y1="180" x2="442" y2="206"/>
+          <line x1="468" y1="180" x2="468" y2="206"/>
+        </g>
+        <text x="26" y="219" font-size="10.5" font-weight="800" fill="#c76f07">32 °F</text>
+        <text x="494" y="219" text-anchor="end" font-size="10.5" font-weight="800" fill="#c76f07" id="cal-f-end">212 °F</text>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="sl">
+        <label>Step up from ice point by <b id="cal-step-lbl" style="color:var(--blue)">+10 °C (+18 °F)</b></label>
+        <input type="range" id="cal-slider" min="1" max="100" step="1" value="10" aria-label="Temperature rise from ice point in degrees Celsius">
+      </div>
+      <div class="preset-row">
+        <button class="preset" data-step="1">+1 °C = +1.8 °F</button>
+        <button class="preset on" data-step="10">+10 °C = +18 °F</button>
+        <button class="preset" data-step="50">+50 °C = +90 °F</button>
+        <button class="preset" data-step="100">Full span</button>
+      </div>
+
+      <p>NCERT uses two repeatable phase-change reference temperatures of pure water under standard atmospheric pressure: its <b>ice point</b> and <b>steam point</b>. They anchor a linear scale.</p>
+
+      <div class="grid2">
+        <div class="mini-card c-card">
+          <span class="step-tag" style="color:var(--blue)">Lower fixed point</span>
+          <h4>Ice point</h4>
+          <p>Ice and liquid water in equilibrium at standard pressure. <b>0 °C</b> on Celsius; <b>32 °F</b> on Fahrenheit.</p>
+        </div>
+        <div class="mini-card f-card">
+          <span class="step-tag" style="color:var(--rose)">Upper fixed point</span>
+          <h4>Steam point</h4>
+          <p>Boiling pure water and its steam at standard pressure. <b>100 °C</b> on Celsius; <b>212 °F</b> on Fahrenheit.</p>
+        </div>
+      </div>
+
+      <div class="trap"><b>NEET / JEE trap:</b> a <em>rise</em> of 1 °C corresponds to a <em>rise</em> of 1.8 °F (no +32 added). But a <em>temperature reading</em> in Fahrenheit also includes the 32-degree offset.</div>
+
+      <div class="seg" role="group" aria-label="Compare atmospheric pressure">
+        <button id="btn-sea" class="on-blue">Sea level (1 atm)</button>
+        <button id="btn-mtn">High altitude (~0.7 atm)</button>
+      </div>
+      <p class="small" id="alt-note">At standard pressure (1 atm), pure water boils at 100 °C (212 °F). Fixed-point calibration assumes specified pressure and purity — “water always boils at 100 °C” is not true at every altitude.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 04 / TURN THE GRAPH INTO AN EQUATION ==================== -->
+  <section class="lesson-sec" id="conversion">
+    <div class="sec-head">
+      <div class="sec-num">04 / Turn the graph into an equation</div>
+      <h2>Why the formula contains 32 and 9/5</h2>
+    </div>
+
+    <!-- Visual FIRST: Interactive t_F vs t_C straight-line graph -->
+    <div class="stage-wrap">
+      <div class="pill-row">
+        <span class="pill c-pill" id="gr-c-pill">t<sub>C</sub> = 25 °C</span>
+        <span class="pill f-pill" id="gr-f-pill">t<sub>F</sub> = 77.0 °F</span>
+      </div>
+      <svg class="stage-svg" viewBox="0 0 520 286" role="img" aria-label="Straight line graph of Fahrenheit versus Celsius temperature showing y-intercept 32 and slope 9/5">
+        <!-- Coordinate mapping:
+             tC in [-55, 115] -> x = 44 + (tC + 55) / 170 * 448
+             tF in [-60, 235] -> y = 250 - (tF + 60) / 295 * 204
+             Origin (0, 0): x = 188.94, y = 208.51
+             (0, 32): x = 188.94, y = 186.38
+             (100, 212): x = 452.47, y = 61.90
+             (-40, -40): x = 83.53, y = 236.17
+        -->
+        <!-- Light grid -->
+        <rect x="44" y="42" width="448" height="212" rx="8" fill="#ffffff" stroke="#e3dfd5"/>
+
+        <!-- Axes -->
+        <line x1="44" y1="208.5" x2="492" y2="208.5" stroke="#9aa3b2" stroke-width="1.3"/>
+        <line x1="188.9" y1="42" x2="188.9" y2="254" stroke="#9aa3b2" stroke-width="1.3"/>
+        <text x="486" y="203" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b7fb8">t<tspan dy="3" font-size="9">C</tspan><tspan dy="-3"> (°C)</tspan></text>
+        <text x="196" y="56" font-size="11.5" font-weight="800" fill="#c76f07">t<tspan dy="3" font-size="9">F</tspan><tspan dy="-3"> (°F)</tspan></text>
+
+        <!-- Slope rise/run triangle between (0,32) and (100,212) -->
+        <polygon points="188.9,186.4 452.5,186.4 452.5,61.9" fill="#fdf0e1" opacity="0.55"/>
+        <line x1="188.9" y1="186.4" x2="452.5" y2="186.4" stroke="#0b7fb8" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="452.5" y1="186.4" x2="452.5" y2="61.9" stroke="#e08a12" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="320" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#0b7fb8">Run = 100 °C</text>
+        <text x="458" y="130" font-size="11" font-weight="800" fill="#c76f07">Rise</text>
+        <text x="458" y="143" font-size="11" font-weight="800" fill="#c76f07">180 °F</text>
+
+        <!-- Optional diagonal tF = tC (revealed on toggle or Predict 03) -->
+        <g id="diag-group" opacity="0">
+          <line x1="57.2" y1="243.1" x2="492" y2="132.4" stroke="#7046d8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="424" y="160" font-size="10.5" font-weight="800" fill="#7046d8">t<tspan dy="2.5" font-size="8.5">F</tspan><tspan dy="-2.5"> = t</tspan><tspan dy="2.5" font-size="8.5">C</tspan></text>
+          <circle cx="83.5" cy="236.2" r="6.5" fill="#7046d8" stroke="#ffffff" stroke-width="2"/>
+          <rect x="92" y="220" width="90" height="22" rx="6" fill="#7046d8"/>
+          <text x="137" y="235" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">(−40, −40)</text>
+        </g>
+
+        <!-- Main conversion line from tC = -50 to 110 -->
+        <line x1="57.2" y1="248.6" x2="478.8" y2="49.5" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Fixed points -->
+        <circle cx="188.9" cy="186.4" r="5" fill="#0b7fb8" stroke="#ffffff" stroke-width="1.8"/>
+        <text x="180" y="179" text-anchor="end" font-size="10.5" font-weight="800" fill="#0b7fb8">(0, 32)</text>
+
+        <circle cx="452.5" cy="61.9" r="5" fill="#d6345a" stroke="#ffffff" stroke-width="1.8"/>
+        <text x="442" y="56" text-anchor="end" font-size="10.5" font-weight="800" fill="#d6345a">(100, 212)</text>
+
+        <!-- Live interactive tracker dot & guides -->
+        <line id="gr-vx" x1="254.8" y1="208.5" x2="254.8" y2="155.3" stroke="#0f9467" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <line id="gr-hy" x1="188.9" y1="155.3" x2="254.8" y2="155.3" stroke="#0f9467" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <circle id="gr-dot" cx="254.8" cy="155.3" r="7" fill="#0f9467" stroke="#ffffff" stroke-width="2.2"/>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="sl">
+        <label>Move along the line <b id="gr-live-eq" style="color:var(--green)">25 °C → 77.0 °F</b></label>
+        <input type="range" id="gr-slider" min="-50" max="105" step="1" value="25" aria-label="Move point along Celsius-Fahrenheit line">
+      </div>
+      <div class="preset-row">
+        <button class="preset" id="btn-toggle-diag">Show t<sub>F</sub> = t<sub>C</sub> crossing</button>
+        <button class="preset" data-gr="-40">−40 °C</button>
+        <button class="preset" data-gr="0">0 °C</button>
+        <button class="preset on" data-gr="25">25 °C</button>
+        <button class="preset" data-gr="100">100 °C</button>
+      </div>
+
+      <p>Plot Fahrenheit vertically against Celsius horizontally. Under the linear-scale model, the two fixed-point readings lie on a straight line that meets the Fahrenheit axis at <b>32 °F</b>, not 0 °F. (Axis units have different visual scales.)</p>
+
+      <p>The fraction of the full interval reached must be equal on both scales:</p>
+      <div class="math-board">
+        $$\begin{aligned}
+        \frac{t_{\mathrm{F}} - 32}{212 - 32} &= \frac{t_{\mathrm{C}} - 0}{100 - 0} \\[6pt]
+        \frac{t_{\mathrm{F}} - 32}{180} &= \frac{t_{\mathrm{C}}}{100} \\[6pt]
+        t_{\mathrm{F}} - 32 &= \frac{180}{100}\,t_{\mathrm{C}} \\[6pt]
+        t_{\mathrm{F}} &= \frac{9}{5}\,t_{\mathrm{C}} + 32
+        \end{aligned}$$
+      </div>
+      <p class="small">Equation (10.1), with $t_{\mathrm{C}}$ in degrees Celsius and $t_{\mathrm{F}}$ in degrees Fahrenheit. Subscripts name the scale; they are not powers.</p>
+
+      <div class="grid2">
+        <div class="formula-card c-to-f">
+          <span class="ftag">From °C to °F</span>
+          <div>$$t_{\mathrm{F}} = \frac{9}{5}\,t_{\mathrm{C}} + 32$$</div>
+          <p class="small">Scale the Celsius reading, then add the offset.</p>
+        </div>
+        <div class="formula-card f-to-c">
+          <span class="ftag">From °F to °C</span>
+          <div>$$t_{\mathrm{C}} = \frac{5}{9}\,(t_{\mathrm{F}} - 32)$$</div>
+          <p class="small">Remove the offset first; then scale.</p>
+        </div>
+      </div>
+
+      <h4>Board example · Convert 25 °C to °F</h4>
+      <div class="math-board">
+        $$\begin{aligned}
+        t_{\mathrm{F}} &= \frac{9}{5}\,t_{\mathrm{C}} + 32 \\[5pt]
+        t_{\mathrm{F}} &= \frac{9}{5} \times 25 + 32 \\[5pt]
+        t_{\mathrm{F}} &= 45 + 32 \\[5pt]
+        t_{\mathrm{F}} &= 77\,^{\circ}\mathrm{F}
+        \end{aligned}$$
+      </div>
+    </div>
+
+    <!-- Predict 03 right here where the concept is shown -->
+    <div class="panel" id="pred03-panel">
+      <div class="step-tag">Predict 03 · The crossing</div>
+      <h3>Could the numerical readings in °C and °F ever be equal?</h3>
+      <div class="pred-stack" id="pred03-btns">
+        <button class="pbtn" data-p="A">A. No, because the degree sizes differ</button>
+        <button class="pbtn" data-p="B">B. Yes, at 0° on both scales</button>
+        <button class="pbtn" data-p="C">C. Yes, at −40° on both scales</button>
+      </div>
+      <div class="verdict" id="pred03-ans" hidden></div>
+    </div>
+
+    <div class="note"><b>What comes next (§10.4):</b> different liquids may expand differently between fixed points. A low-density gas thermometer leads to an absolute scale, kelvin (K), instead of defining temperature by one arbitrary liquid.</div>
+  </section>
+
+  <!-- ==================== 05 / NCERT EXEMPLAR ==================== -->
+  <section class="lesson-sec" id="exemplar">
+    <div class="sec-head">
+      <div class="sec-num">05 / NCERT Exemplar · fully worked</div>
+      <h2>Three questions directly on measurement</h2>
+    </div>
+    <p class="small">The supplied NCERT Exemplar PDF calls this Chapter 11, while the textbook section here is Chapter 10, §10.3. We use the Exemplar's own question numbers.</p>
+
+    <!-- Exemplar 11.3 -->
+    <article class="ex-card">
+      <span class="ex-badge">Exemplar 11.3 · MCQ I</span>
+      <h3>Convert between scales A and B</h3>
+
+      <!-- Visual FIRST: Interactive Scale A vs Scale B graph -->
+      <div class="stage-wrap">
+        <div class="pill-row">
+          <span class="pill c-pill" id="ex1-b-pill">t<sub>B</sub> = 50 °B</span>
+          <span class="pill v-pill" id="ex1-a-pill">t<sub>A</sub> = 105 °A</span>
+        </div>
+        <svg class="stage-svg" viewBox="0 0 520 216" role="img" aria-label="Graph of Scale A versus Scale B from (0, 30) to (100, 180)">
+          <rect x="52" y="38" width="430" height="154" rx="8" fill="#ffffff" stroke="#e3dfd5"/>
+          <!-- Axes: B from 0 to 100 (x: 84 to 444), A from 0 to 200 (y: 178 to 50) -->
+          <line x1="84" y1="178" x2="466" y2="178" stroke="#9aa3b2" stroke-width="1.4"/>
+          <line x1="84" y1="46" x2="84" y2="178" stroke="#9aa3b2" stroke-width="1.4"/>
+          <text x="464" y="172" text-anchor="end" font-size="11" font-weight="800" fill="#0b7fb8">Scale B (°B)</text>
+          <text x="92" y="56" font-size="11" font-weight="800" fill="#7046d8">Scale A (°A)</text>
+
+          <!-- Rise/Run triangle: (0,30)->(84,158.8) to (100,180)->(444,62.8) -->
+          <polygon points="84,158.8 444,158.8 444,62.8" fill="#f2edfd" opacity="0.65"/>
+          <line x1="84" y1="158.8" x2="444" y2="158.8" stroke="#0b7fb8" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="444" y1="158.8" x2="444" y2="62.8" stroke="#7046d8" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="264" y="173" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b7fb8">100 divisions on B</text>
+          <text x="450" y="114" font-size="10.5" font-weight="800" fill="#7046d8">150</text>
+          <text x="450" y="126" font-size="10.5" font-weight="800" fill="#7046d8">on A</text>
+
+          <!-- Line -->
+          <line x1="84" y1="158.8" x2="444" y2="62.8" stroke="#7046d8" stroke-width="2.6"/>
+          <circle cx="84" cy="158.8" r="5" fill="#7046d8" stroke="#fff" stroke-width="1.8"/>
+          <text x="78" y="162" text-anchor="end" font-size="10.5" font-weight="800" fill="#7046d8">30</text>
+          <circle cx="444" cy="62.8" r="5" fill="#7046d8" stroke="#fff" stroke-width="1.8"/>
+          <text x="438" y="56" text-anchor="end" font-size="10.5" font-weight="800" fill="#7046d8">(100 °B, 180 °A)</text>
+
+          <!-- Movable point -->
+          <circle id="ex1-dot" cx="264" cy="110.8" r="6.5" fill="#0f9467" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="sl">
+        <label>Slide along Scale B <b id="ex1-lbl" style="color:var(--violet)">50 °B → 105 °A</b></label>
+        <input type="range" id="ex1-slider" min="0" max="100" step="2" value="50" aria-label="Test temperature on scale B">
+      </div>
+
+      <div class="ex-meta">
+        <div class="ex-row"><strong>Given</strong><span>The graph puts scale B on the horizontal axis and scale A on the vertical. It shows 0 °B corresponds to 30 °A, and 100 °B corresponds to 180 °A. There are 100 equal divisions on B and 150 on A between those points.</span></div>
+        <div class="ex-row"><strong>To find</strong><span>The matching scale-conversion equation and MCQ option.</span></div>
+        <div class="ex-row"><strong>Idea</strong><span>Fractions of the same temperature interval must match; subtract each scale's lower fixed-point reading before dividing by its number of divisions.</span></div>
+      </div>
+
+      <ol class="ex-steps">
+        <li>For scale A, the lower reading is 30 and the full span is 150.</li>
+        <li>For scale B, the lower reading is 0 and the full span is 100.</li>
+        <li>Write the equal fractions, then simplify:</li>
+      </ol>
+      <div class="math-board">
+        $$\begin{aligned}
+        \frac{t_{\mathrm{A}} - 30}{180 - 30} &= \frac{t_{\mathrm{B}} - 0}{100 - 0} \\[6pt]
+        \frac{t_{\mathrm{A}} - 30}{150} &= \frac{t_{\mathrm{B}}}{100}
+        \end{aligned}$$
+      </div>
+      <div class="ex-ans"><b>Answer: option (b).</b> The A-scale offset is 30, and its span is 150; do not blindly substitute Celsius/Fahrenheit constants into a new pair of scales.</div>
+    </article>
+
+    <!-- Exemplar 11.13 -->
+    <article class="ex-card">
+      <span class="ex-badge">Exemplar 11.13 · VSA</span>
+      <h3>Which wall makes a thermometer work?</h3>
+
+      <!-- Visual FIRST: Side-by-side Diathermic vs Adiabatic schematic -->
+      <div class="stage-wrap">
+        <svg class="stage-svg" viewBox="0 0 520 148" role="img" aria-label="Comparison of diathermic bulb allowing heat flow and adiabatic bulb blocking heat flow">
+          <!-- Left: Diathermic -->
+          <rect x="14" y="14" width="238" height="120" rx="12" fill="#e7f6ef" stroke="#9ad6bc"/>
+          <text x="133" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0d4f39">Diathermic bulb ✓</text>
+          <circle cx="133" cy="78" r="24" fill="#d6345a" stroke="#0f9467" stroke-width="2.5"/>
+          <path d="M 66 78 L 98 78" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="96,73 105,78 96,83" fill="#d6345a"/>
+          <path d="M 200 78 L 168 78" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="170,73 161,78 170,83" fill="#d6345a"/>
+          <text x="133" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#0d4f39">Heat crosses → equilibrium</text>
+
+          <!-- Right: Adiabatic -->
+          <rect x="268" y="14" width="238" height="120" rx="12" fill="#fcebf0" stroke="#e8a4b5"/>
+          <text x="387" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#7d1933">Adiabatic bulb ✕</text>
+          <circle cx="387" cy="78" r="26" fill="#d6345a" stroke="#1d2433" stroke-width="7"/>
+          <path d="M 320 78 L 348 78" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="350" y1="70" x2="350" y2="86" stroke="#1d2433" stroke-width="2.5"/>
+          <path d="M 454 78 L 426 78" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="424" y1="70" x2="424" y2="86" stroke="#1d2433" stroke-width="2.5"/>
+          <text x="387" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#7d1933">Heat blocked → no response</text>
+        </svg>
+      </div>
+
+      <div class="ex-meta">
+        <div class="ex-row"><strong>Given</strong><span>The bulb of a thermometer is in contact with an object whose temperature is to be measured.</span></div>
+        <div class="ex-row"><strong>To find</strong><span>Whether the bulb wall is diathermic or adiabatic.</span></div>
+        <div class="ex-row"><strong>Idea</strong><span>Reliable measurement requires heat exchange until the sensing liquid approaches the object's temperature.</span></div>
+      </div>
+
+      <ol class="ex-steps">
+        <li>A diathermic wall permits thermal energy exchange.</li>
+        <li>An ideally adiabatic wall does not permit heat exchange, preventing the sensing liquid from equilibrating via the wall.</li>
+        <li>Therefore the bulb needs a diathermic wall.</li>
+      </ol>
+      <div class="ex-ans"><b>Answer: diathermic.</b> The thermometer bulb must allow heat transfer to respond to the body's temperature.</div>
+    </article>
+
+    <!-- Exemplar 11.16 -->
+    <article class="ex-card">
+      <span class="ex-badge">Exemplar 11.16 · VSA</span>
+      <h3>Same numerical Celsius and Fahrenheit value</h3>
+
+      <!-- Visual FIRST: Intersection at (-40, -40) -->
+      <div class="stage-wrap">
+        <svg class="stage-svg" viewBox="0 0 520 154" role="img" aria-label="Intersection of Fahrenheit-Celsius conversion line and equal-value diagonal at minus 40">
+          <rect x="20" y="14" width="480" height="126" rx="10" fill="#ffffff" stroke="#e3dfd5"/>
+          <!-- Axes -->
+          <line x1="40" y1="78" x2="480" y2="78" stroke="#c9c2b2" stroke-width="1.2"/>
+          <line x1="270" y1="22" x2="270" y2="132" stroke="#c9c2b2" stroke-width="1.2"/>
+          <text x="476" y="72" text-anchor="end" font-size="10.5" font-weight="800" fill="#0b7fb8">t<tspan dy="2.5" font-size="8.5">C</tspan></text>
+          <text x="276" y="34" font-size="10.5" font-weight="800" fill="#c76f07">t<tspan dy="2.5" font-size="8.5">F</tspan></text>
+
+          <!-- Lines crossing at x=190, y=108 -->
+          <line x1="150" y1="130" x2="410" y2="26" stroke="#1d2433" stroke-width="2.4"/>
+          <line x1="118" y1="132" x2="420" y2="31" stroke="#7046d8" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <!-- Crossing highlight -->
+          <circle cx="190" cy="108" r="7" fill="#7046d8" stroke="#ffffff" stroke-width="2"/>
+          <rect x="46" y="92" width="128" height="28" rx="7" fill="#7046d8"/>
+          <text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">−40 °C = −40 °F</text>
+          <text x="282" y="61" font-size="10.5" font-weight="800" fill="#0b7fb8">(0, 32)</text>
+          <circle cx="270" cy="64" r="4" fill="#0b7fb8"/>
+        </svg>
+      </div>
+
+      <div class="ex-meta">
+        <div class="ex-row"><strong>Given</strong><span>The Celsius and Fahrenheit temperature readings have the same numerical value; let it be $x$.</span></div>
+        <div class="ex-row"><strong>To find</strong><span>The temperature where the two numerical readings agree.</span></div>
+        <div class="ex-row"><strong>Idea</strong><span>Put both readings equal to $x$ in the conversion equation and solve, one aligned step per line.</span></div>
+      </div>
+
+      <div class="math-board">
+        $$\begin{aligned}
+        \frac{x - 32}{180} &= \frac{x}{100} \\[6pt]
+        100(x - 32) &= 180x \\[4pt]
+        100x - 3200 &= 180x \\[4pt]
+        -3200 &= 80x \\[4pt]
+        x &= -40
+        \end{aligned}$$
+      </div>
+      <div class="ex-ans"><b>Answer: −40 °C and −40 °F are the same temperature.</b> It is the only temperature with equal numerical readings on these two scales.</div>
+    </article>
+
+    <p class="small">Official source: NCERT Exemplar, Thermal Properties of Matter, Chapter Eleven (11.3, 11.13 and 11.16).</p>
+  </section>
+
+  <!-- ==================== 06 / TWO-MINUTE MASTERY CHECK ==================== -->
+  <section class="lesson-sec" id="recall">
+    <div class="sec-head">
+      <div class="sec-num">06 / Two-minute mastery check</div>
+      <h2>Quick recall · tap to reveal</h2>
+    </div>
+    <p class="small">Answer aloud first, then tap to check yourself.</p>
+
+    <details class="recall">
+      <summary>1. What physical quantity makes liquid rise in a glass thermometer?</summary>
+      <div class="in">
+        <p>The liquid generally expands in volume as temperature increases; in the narrow capillary this usually appears as a rise in column height.</p>
+      </div>
+    </details>
+
+    <details class="recall">
+      <summary>2. What are the ice and steam points on both scales?</summary>
+      <div class="in">
+        <p><b>Ice point:</b> 0 °C = 32 °F. <b>Steam point:</b> 100 °C = 212 °F, for pure water at standard atmospheric pressure.</p>
+      </div>
+    </details>
+
+    <details class="recall">
+      <summary>3. Why are there 100 Celsius divisions but 180 Fahrenheit divisions?</summary>
+      <div class="in">
+        <p>Both cover the same physical temperature interval, but the Fahrenheit degree is smaller: one Celsius-degree interval equals 1.8 Fahrenheit-degree intervals.</p>
+      </div>
+    </details>
+
+    <details class="recall">
+      <summary>4. A student gets 98.6 °F. What is it in °C?</summary>
+      <div class="in">
+        <p>First subtract 32, then multiply by five ninths:</p>
+        <div class="math-board">
+          $$\begin{aligned}
+          t_{\mathrm{C}} &= \frac{5}{9}\,(98.6 - 32) \\[5pt]
+          t_{\mathrm{C}} &= \frac{5}{9} \times 66.6 \\[5pt]
+          t_{\mathrm{C}} &= 37\,^{\circ}\mathrm{C}
+          \end{aligned}$$
+        </div>
+      </div>
+    </details>
+
+    <details class="recall">
+      <summary>5. Why must a thermometer bulb permit heat exchange?</summary>
+      <div class="in">
+        <p>So that the sensing material can reach approximately the same temperature as the measured body. An ideal adiabatic bulb would block the required heat flow.</p>
+      </div>
+    </details>
+
+    <details class="recall">
+      <summary>6. At what temperature do the Celsius and Fahrenheit readings have the same number?</summary>
+      <div class="in">
+        <p><b>−40 °C = −40 °F</b>; this follows by putting the two readings equal in the conversion formula.</p>
+      </div>
+    </details>
+
+    <div class="note"><b>Next: §10.4 · Ideal-gas equation and absolute temperature.</b> The thermometer scale here is based on two water reference points; next you will see why the kelvin scale has a fundamentally different zero.</div>
+  </section>
+
+  <footer class="meta-foot">
+    <p><b>Source and scope:</b> NCERT Class XI Physics, Chapter 10, §10.3 (text, Eq. 10.1 and Fig. 10.1), and NCERT Exemplar Chapter Eleven, questions 11.3, 11.13 and 11.16. Graphs and thermometers are original teaching schematics. Readings assume a linear calibration; real thermometer materials and measuring ranges vary.</p>
+  </footer>
+</main>
+
+<script>
+  function renderAllMath() {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+  window.addEventListener('DOMContentLoaded', renderAllMath);
+
+  const $ = id => document.getElementById(id);
+
+  // ==================== 01. HOOK EXPERIMENT (PREDICT -> WATCH -> WHY -> EXPLORE) ====================
+  let hookChoice = null;
+  let hookStep = 1;
+  let hookState = 'ready'; // ready | running | paused | finished
+  let hookTempC = 0;
+  let hookRaf = null;
+  let hookLastTs = 0;
+  let bubblePhase = 0;
+
+  function setHookThermometers(tC, revealMid) {
+    const clamped = Math.max(0, Math.min(100, tC));
+    const frac = clamped / 100;
+    const tF = (9 / 5) * clamped + 32;
+
+    // Column top y: 176 (0%) to 66 (100%)
+    const yTop = 176 - frac * 110;
+    const h = 206 - yTop;
+    $('col-c').setAttribute('y', yTop.toFixed(1));
+    $('col-c').setAttribute('height', h.toFixed(1));
+    $('col-f').setAttribute('y', yTop.toFixed(1));
+    $('col-f').setAttribute('height', h.toFixed(1));
+    $('hook-level-line').setAttribute('y1', yTop.toFixed(1));
+    $('hook-level-line').setAttribute('y2', yTop.toFixed(1));
+
+    $('hook-c-pill').innerHTML = 't<sub>C</sub> = ' + clamped.toFixed(1) + ' °C';
+    $('hook-f-pill').innerHTML = 't<sub>F</sub> = ' + tF.toFixed(1) + ' °F';
+    $('hook-frac-pill').textContent = Math.round(frac * 100) + '% of span';
+
+    if (revealMid) $('f-mid-label').textContent = '122 °F';
+
+    // Warm bath colour tint as temperature rises
+    const r1 = Math.round(205 + frac * 46);
+    const g1 = Math.round(233 - frac * 55);
+    const b1 = Math.round(249 - frac * 78);
+    const r2 = Math.round(154 + frac * 84);
+    const g2 = Math.round(211 - frac * 80);
+    const b2 = Math.round(242 - frac * 110);
+    $('bath-top-stop').setAttribute('stop-color', 'rgb(' + r1 + ',' + g1 + ',' + b1 + ')');
+    $('bath-bot-stop').setAttribute('stop-color', 'rgb(' + r2 + ',' + g2 + ',' + b2 + ')');
+
+    let tag = 'Same water bath';
+    if (clamped < 1) tag = 'Same water bath · Ice point';
+    else if (Math.abs(clamped - 50) < 0.6) tag = 'Same water bath · Exact midpoint';
+    else if (clamped > 99) tag = 'Same water bath · Steam point';
+    else if (Math.abs(clamped - 37) < 0.6) tag = 'Same water bath · Normal body temp';
+    $('bath-label').textContent = tag;
+
+    $('hk-bar-c').style.width = (frac * 100).toFixed(1) + '%';
+    $('hk-bar-f').style.width = (frac * 100).toFixed(1) + '%';
+  }
+
+  function setHookStep(n) {
+    hookStep = n;
+    [1, 2, 3, 4].forEach(i => $('hp' + i).hidden = (i !== n));
+    $('hook-steps').querySelectorAll('button').forEach(b => {
+      const s = +b.dataset.s;
+      b.classList.toggle('on', s === n);
+      if (s === 2) b.disabled = (hookState !== 'running' && hookState !== 'paused');
+      if (s === 3) b.disabled = (hookState !== 'finished');
+    });
+    if (n === 4) {
+      $('hook-flame').setAttribute('opacity', '0');
+      $('hook-bubbles').setAttribute('opacity', '0');
+      const v = parseFloat($('hook-slider').value);
+      setHookThermometers(v, true);
+    }
+  }
+
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      if (!b.disabled) setHookStep(+b.dataset.s);
+    };
+  });
+
+  $('hook-pred-grid').querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      hookChoice = btn.dataset.p;
+      $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === btn));
+      $('hook-start').disabled = false;
+      $('hook-start').textContent = '▶ Heat the bath to 50 °C';
+    };
+  });
+
+  function runHookAnim(ts) {
+    if (hookState !== 'running') return;
+    if (!hookLastTs) hookLastTs = ts;
+    const dt = Math.min(0.05, (ts - hookLastTs) / 1000);
+    hookLastTs = ts;
+
+    hookTempC += dt * 20; // reaches 50 C in 2.5 s
+    bubblePhase += dt * 4;
+    const bubbles = $('hook-bubbles');
+    bubbles.setAttribute('opacity', '0.85');
+    bubbles.setAttribute('transform', 'translate(0,' + (-(bubblePhase % 1) * 26).toFixed(1) + ')');
+    $('hook-flame').setAttribute('opacity', '1');
+
+    if (hookTempC >= 50) {
+      hookTempC = 50;
+      setHookThermometers(50, true);
+      finishHook();
+      return;
+    }
+    setHookThermometers(hookTempC, false);
+    hookRaf = requestAnimationFrame(runHookAnim);
+  }
+
+  function finishHook() {
+    hookState = 'finished';
+    $('hook-flame').setAttribute('opacity', '0');
+    $('hook-bubbles').setAttribute('opacity', '0');
+    const right = (hookChoice === 'B');
+    const v = $('hook-verdict');
+    v.className = 'verdict ' + (right ? 'ok' : 'bad');
+    v.innerHTML = (right
+      ? '<b>✅ Spot on!</b> '
+      : '<b>💡 Not quite</b> — you picked ' + hookChoice + '. ')
+      + 'The Fahrenheit column stops at <b>122 °F</b> — the exact midpoint between 32 °F and 212 °F.';
+    setHookStep(3);
+  }
+
+  $('hook-start').onclick = () => {
+    if (!hookChoice) return;
+    hookTempC = 0;
+    hookLastTs = 0;
+    hookState = 'running';
+    $('hook-pause').textContent = 'Pause';
+    setHookThermometers(0, false);
+    setHookStep(2);
+    hookRaf = requestAnimationFrame(runHookAnim);
+  };
+
+  $('hook-pause').onclick = () => {
+    if (hookState === 'running') {
+      hookState = 'paused';
+      $('hook-pause').textContent = '▶ Resume';
+    } else if (hookState === 'paused') {
+      hookState = 'running';
+      hookLastTs = 0;
+      $('hook-pause').textContent = 'Pause';
+      hookRaf = requestAnimationFrame(runHookAnim);
+    }
+  };
+
+  $('hook-again').onclick = () => {
+    hookState = 'ready';
+    hookChoice = null;
+    hookTempC = 0;
+    $('f-mid-label').textContent = '? °F';
+    $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.remove('selected'));
+    $('hook-start').disabled = true;
+    $('hook-start').textContent = 'Pick your guess first';
+    setHookThermometers(0, false);
+    setHookStep(1);
+  };
+
+  $('hook-explore').onclick = () => {
+    $('hook-slider').value = 50;
+    updateHookSlider(50);
+    setHookStep(4);
+  };
+
+  function updateHookSlider(val) {
+    const c = parseFloat(val);
+    const f = (9 / 5) * c + 32;
+    $('hook-slider-readout').textContent = c + ' °C = ' + f.toFixed(1).replace(/\.0$/, '') + ' °F';
+    $('hook-presets').querySelectorAll('.preset').forEach(p => p.classList.toggle('on', +p.dataset.c === c));
+    setHookThermometers(c, true);
+  }
+  $('hook-slider').oninput = e => updateHookSlider(e.target.value);
+  $('hook-presets').querySelectorAll('.preset').forEach(p => {
+    p.onclick = () => {
+      $('hook-slider').value = p.dataset.c;
+      updateHookSlider(p.dataset.c);
+    };
+  });
+  setHookThermometers(0, false);
+
+  // ==================== 02. BULB WALL & VOLUME EXPANSION SIM ====================
+  let bulbWall = 'diathermic';
+  let bulbTemp = 20;
+  let bulbRunning = false;
+  let bulbPhase = 0;
+
+  function drawBulb() {
+    const frac = (bulbTemp - 20) / 55; // 20 C -> 75 C
+    const colY = 92 - frac * 50;
+    const colH = 116 - colY;
+    $('bulb-col').setAttribute('y', colY.toFixed(1));
+    $('bulb-col').setAttribute('height', colH.toFixed(1));
+    $('bulb-temp-pill').textContent = 'Bulb: ' + bulbTemp.toFixed(1) + ' °C';
+
+    const ring = $('bulb-wall-ring');
+    if (bulbWall === 'diathermic') {
+      ring.setAttribute('stroke', '#0f9467');
+      ring.setAttribute('stroke-width', '3');
+      $('bulb-wall-pill').textContent = 'Wall: Diathermic (glass)';
+    } else {
+      ring.setAttribute('stroke', '#1d2433');
+      ring.setAttribute('stroke-width', '8');
+      $('bulb-wall-pill').textContent = 'Wall: Adiabatic (insulated)';
+    }
+
+    $('st1-dot').setAttribute('fill', bulbRunning || bulbTemp > 21 ? '#0f9467' : '#e3dfd5');
+    $('st2-dot').setAttribute('fill', bulbTemp > 28 ? '#0f9467' : '#e3dfd5');
+    $('st3-dot').setAttribute('fill', bulbTemp > 73 ? '#0f9467' : '#e3dfd5');
+  }
+
+  function stepBulb() {
+    if (!bulbRunning) return;
+    bulbPhase += 0.18;
+    const vib = 0.8 + ((bulbTemp - 20) / 55) * 3.0;
+    $('bm1').setAttribute('cx', (139 + Math.sin(bulbPhase * 1.7) * vib).toFixed(1));
+    $('bm2').setAttribute('cy', (131 + Math.cos(bulbPhase * 2.1) * vib).toFixed(1));
+    $('bm3').setAttribute('cx', (142 + Math.cos(bulbPhase * 1.9) * vib).toFixed(1));
+    $('bm4').setAttribute('cy', (139 + Math.sin(bulbPhase * 2.3) * vib).toFixed(1));
+
+    if (bulbWall === 'diathermic') {
+      $('heat-arrows').setAttribute('opacity', bulbTemp < 74.5 ? '0.95' : '0.25');
+      bulbTemp += (75 - bulbTemp) * 0.055;
+      if (75 - bulbTemp < 0.15) {
+        bulbTemp = 75;
+        bulbRunning = false;
+        $('bulb-status').innerHTML = '<b>Thermal equilibrium reached (75.0 °C).</b> Heat crossed the diathermic bulb, expanded the liquid volume, and raised the column to the 75 °C mark.';
+      }
+    } else {
+      // Bounce heat arrows slightly outside wall
+      const bounce = Math.sin(bulbPhase * 2) * 3;
+      $('heat-arrows').setAttribute('opacity', '0.55');
+      $('heat-arrows').setAttribute('transform', 'translate(' + bounce.toFixed(1) + ',0)');
+      if (bulbPhase > 7) {
+        bulbRunning = false;
+        $('heat-arrows').setAttribute('transform', 'translate(0,0)');
+        $('bulb-status').innerHTML = '<b>No response (still 20.0 °C).</b> The ideally adiabatic wall blocks heat exchange, so the liquid cannot warm up or expand.';
+      }
+    }
+    drawBulb();
+    if (bulbRunning) requestAnimationFrame(stepBulb);
+  }
+
+  $('btn-dia').onclick = () => {
+    bulbWall = 'diathermic';
+    $('btn-dia').className = 'on-green';
+    $('btn-adi').className = '';
+    bulbRunning = false;
+    bulbTemp = 20;
+    $('heat-arrows').setAttribute('opacity', '0.9');
+    $('heat-arrows').setAttribute('transform', 'translate(0,0)');
+    $('bulb-status').textContent = 'Diathermic wall selected. Tap "Dip into 75 °C bath" to watch heat enter.';
+    drawBulb();
+  };
+  $('btn-adi').onclick = () => {
+    bulbWall = 'adiabatic';
+    $('btn-adi').className = 'on-rose';
+    $('btn-dia').className = '';
+    bulbRunning = false;
+    bulbTemp = 20;
+    $('heat-arrows').setAttribute('opacity', '0.55');
+    $('bulb-status').textContent = 'Ideal adiabatic wall selected. Tap "Dip into 75 °C bath" to see what happens.';
+    drawBulb();
+  };
+  $('btn-dip').onclick = () => {
+    bulbTemp = 20;
+    bulbPhase = 0;
+    bulbRunning = true;
+    $('bulb-status').textContent = bulbWall === 'diathermic'
+      ? 'Heat is crossing the bulb wall — liquid molecules speed up and expand…'
+      : 'Heat is blocked by the insulated wall…';
+    requestAnimationFrame(stepBulb);
+  };
+  $('btn-dip-reset').onclick = () => {
+    bulbRunning = false;
+    bulbTemp = 20;
+    $('heat-arrows').setAttribute('transform', 'translate(0,0)');
+    $('bulb-status').textContent = 'Reset to 20.0 °C. Ready to dip again.';
+    drawBulb();
+  };
+  drawBulb();
+
+  // Predict 02
+  $('pred02-btns').querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      const pick = btn.dataset.p;
+      $('pred02-btns').querySelectorAll('.pbtn').forEach(b => {
+        b.classList.remove('correct', 'wrong', 'selected');
+        if (b.dataset.p === 'A') b.classList.add('correct');
+        else if (b === btn) b.classList.add('wrong');
+      });
+      const ans = $('pred02-ans');
+      ans.hidden = false;
+      ans.className = 'verdict ' + (pick === 'A' ? 'ok' : 'bad');
+      ans.innerHTML = (pick === 'A' ? '<b>✅ Correct — A · Diathermic.</b> ' : '<b>💡 Answer: A · Diathermic.</b> ')
+        + 'The bulb must permit energy exchange so the liquid can approach the object\'s temperature. An ideally adiabatic wall blocks that exchange and prevents the intended response.';
+    };
+  });
+
+  // ==================== 03. CALIBRATION STEP COMPARATOR & ALTITUDE ====================
+  function updateCal(stepC) {
+    const dc = parseFloat(stepC);
+    const df = dc * 1.8;
+    const w = (dc / 100) * 468;
+    $('cal-bar-c').setAttribute('width', w.toFixed(1));
+    $('cal-bar-f').setAttribute('width', w.toFixed(1));
+    const dfStr = df.toFixed(1).replace(/\.0$/, '');
+    $('cal-c-pill').innerHTML = 'Δt<sub>C</sub> = +' + dc + ' °C';
+    $('cal-f-pill').innerHTML = 'Δt<sub>F</sub> = +' + dfStr + ' °F';
+    $('cal-step-lbl').textContent = '+' + dc + ' °C (+' + dfStr + ' °F)';
+    document.querySelectorAll('#calibration .preset').forEach(p => p.classList.toggle('on', +p.dataset.step === dc));
+  }
+  $('cal-slider').oninput = e => updateCal(e.target.value);
+  document.querySelectorAll('#calibration .preset').forEach(p => {
+    p.onclick = () => {
+      $('cal-slider').value = p.dataset.step;
+      updateCal(p.dataset.step);
+    };
+  });
+
+  $('btn-sea').onclick = () => {
+    $('btn-sea').className = 'on-blue';
+    $('btn-mtn').className = '';
+    $('cal-steam-head').textContent = 'STEAM POINT';
+    $('cal-steam-txt').textContent = '100 °C · 212 °F';
+    $('cal-c-end').textContent = '100 °C';
+    $('cal-f-end').textContent = '212 °F';
+    $('alt-note').textContent = 'At standard pressure (1 atm), pure water boils at 100 °C (212 °F). Fixed-point calibration assumes specified pressure and purity — “water always boils at 100 °C” is not true at every altitude.';
+  };
+  $('btn-mtn').onclick = () => {
+    $('btn-mtn').className = 'on-rose';
+    $('btn-sea').className = '';
+    $('cal-steam-head').textContent = 'LOW PRESSURE';
+    $('cal-steam-txt').textContent = '~90 °C · ~194 °F';
+    $('cal-c-end').textContent = '~90 °C';
+    $('cal-f-end').textContent = '~194 °F';
+    $('alt-note').innerHTML = '<b>At high altitude (~0.7 atm), water boils around 90 °C instead of 100 °C!</b> Both freezing and boiling points depend on pressure and purity — that is why standard atmospheric pressure must be specified when calibrating.';
+  };
+  updateCal(10);
+
+  // ==================== 04. CONVERSION GRAPH & PREDICT 03 ====================
+  let diagVisible = false;
+  function updateGraph(tC) {
+    const c = parseFloat(tC);
+    const f = (9 / 5) * c + 32;
+    const x = 44 + ((c + 55) / 170) * 448;
+    const y = 250 - ((f + 60) / 295) * 204;
+
+    $('gr-dot').setAttribute('cx', x.toFixed(1));
+    $('gr-dot').setAttribute('cy', y.toFixed(1));
+    $('gr-vx').setAttribute('x1', x.toFixed(1));
+    $('gr-vx').setAttribute('x2', x.toFixed(1));
+    $('gr-vx').setAttribute('y2', y.toFixed(1));
+    $('gr-hy').setAttribute('y1', y.toFixed(1));
+    $('gr-hy').setAttribute('y2', y.toFixed(1));
+    $('gr-hy').setAttribute('x2', x.toFixed(1));
+
+    const cStr = c < 0 ? '−' + Math.abs(c) : String(c);
+    const fAbs = Math.abs(f).toFixed(1).replace(/\.0$/, '');
+    const fStr = f < 0 ? '−' + fAbs : fAbs;
+
+    $('gr-c-pill').innerHTML = 't<sub>C</sub> = ' + cStr + ' °C';
+    $('gr-f-pill').innerHTML = 't<sub>F</sub> = ' + fStr + ' °F';
+    $('gr-live-eq').textContent = cStr + ' °C → ' + fStr + ' °F';
+    document.querySelectorAll('#conversion .preset[data-gr]').forEach(p => p.classList.toggle('on', +p.dataset.gr === c));
+  }
+
+  function showDiag(show) {
+    diagVisible = show;
+    $('diag-group').setAttribute('opacity', show ? '1' : '0');
+    $('btn-toggle-diag').classList.toggle('on', show);
+  }
+
+  $('gr-slider').oninput = e => updateGraph(e.target.value);
+  document.querySelectorAll('#conversion .preset[data-gr]').forEach(p => {
+    p.onclick = () => {
+      $('gr-slider').value = p.dataset.gr;
+      if (+p.dataset.gr === -40) showDiag(true);
+      updateGraph(p.dataset.gr);
+    };
+  });
+  $('btn-toggle-diag').onclick = () => showDiag(!diagVisible);
+  updateGraph(25);
+
+  // Predict 03
+  $('pred03-btns').querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      const pick = btn.dataset.p;
+      $('pred03-btns').querySelectorAll('.pbtn').forEach(b => {
+        b.classList.remove('correct', 'wrong', 'selected');
+        if (b.dataset.p === 'C') b.classList.add('correct');
+        else if (b === btn) b.classList.add('wrong');
+      });
+      showDiag(true);
+      $('gr-slider').value = -40;
+      updateGraph(-40);
+      const ans = $('pred03-ans');
+      ans.hidden = false;
+      ans.className = 'verdict ' + (pick === 'C' ? 'ok' : 'bad');
+      ans.innerHTML = (pick === 'C' ? '<b>✅ Correct — C · −40° on both scales.</b> ' : '<b>💡 Answer: C · −40° on both scales.</b> ')
+        + 'The slope (9/5) differs from 1 and the intercept is 32, so the line crosses the t<sub>F</sub> = t<sub>C</sub> diagonal at one negative temperature: <b>−40 °C = −40 °F</b> (now highlighted on the graph above, and derived step-by-step in Exemplar 11.16 below).';
+    };
+  });
+
+  // ==================== 05. EXEMPLAR 11.3 INTERACTIVE GRAPH ====================
+  function updateEx1(tB) {
+    const b = parseFloat(tB);
+    const a = 30 + 1.5 * b;
+    const x = 84 + (b / 100) * 360;
+    const y = 178 - (a / 200) * 128;
+    $('ex1-dot').setAttribute('cx', x.toFixed(1));
+    $('ex1-dot').setAttribute('cy', y.toFixed(1));
+    const aStr = a.toFixed(1).replace(/\.0$/, '');
+    $('ex1-b-pill').innerHTML = 't<sub>B</sub> = ' + b + ' °B';
+    $('ex1-a-pill').innerHTML = 't<sub>A</sub> = ' + aStr + ' °A';
+    $('ex1-lbl').textContent = b + ' °B → ' + aStr + ' °A';
+  }
+  $('ex1-slider').oninput = e => updateEx1(e.target.value);
+  updateEx1(50);
+
+  // ==================== ACTIVE NAV HIGHLIGHT ON SCROLL ====================
+  const navLinks = Array.from(document.querySelectorAll('.topnav a'));
+  const secIds = navLinks.map(a => a.getAttribute('href').slice(1));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const id = en.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  secIds.forEach(id => { const el = $(id); if (el) io.observe(el); });
+</script>
+</body>
+</html>
