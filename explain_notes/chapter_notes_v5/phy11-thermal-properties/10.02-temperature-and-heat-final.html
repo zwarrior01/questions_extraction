@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>10.2 Temperature and Heat | NCERT Class 11 Physics</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
 <style>
   :root {
     --bg: #f5f3ee;
@@ -273,7 +270,13 @@
     overflow-x: auto;
     font-size: 15px;
   }
-  .math-board .katex-display { margin: 0.2em 0; text-align: left; }
+  /* Native MathML is immediately typeset, even in closed accordions. */
+  .math-steps { display:grid; grid-template-columns:max-content 19px max-content; column-gap:9px; justify-content:center; align-items:center; min-width:max-content; }
+  .math-lhs,.math-rhs { padding:5px 0; white-space:nowrap; }
+  .math-lhs { justify-self:end; } .math-rhs { justify-self:start; }
+  .math-sign { text-align:center; font-weight:800; color:var(--heat); }
+  math { font-family:"Cambria Math","STIX Two Math",serif; }
+  @media (max-width:420px) { .math-board { padding:10px 7px; font-size:13px; } .math-steps { column-gap:5px; grid-template-columns:max-content 15px max-content; } }
 
   /* Accordions */
   details { border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
@@ -422,7 +425,7 @@
     <!-- Step 2: Watch -->
     <div class="panel" id="hook-p2" hidden>
       <div class="step-tag">Step 2 · Watch</div>
-      <p>Watch the glowing energy packets cross the conducting wall. Notice how the hot molecules slow down twice as much as the cold ones speed up.</p>
+      <p>Watch energy-transfer arrows cross the conducting wall. The hot sample cools by 40°C while the cold sample warms by 20°C; molecular speeds do not change in that same ratio.</p>
       <div class="readout-grid">
         <div class="stat"><span>Hot sample</span><b id="ro-hot" style="color:var(--hot)">80°C</b></div>
         <div class="stat"><span>Cold sample</span><b id="ro-cold" style="color:var(--cold)">20°C</b></div>
@@ -450,17 +453,15 @@
       <details>
         <summary>Show why equilibrium is 40°C (a preview of calorimetry)</summary>
         <div class="in">
-          <p>Let the hot sample have mass $m$, the cold sample $2m$, and both have specific heat $c$. If no energy escapes, energy lost by the hot sample equals energy gained by the cold one:</p>
-          <div class="math-board">
-            $$\begin{aligned}
-            Q_{\text{lost}} &= m c (80 - T_f) \\
-            Q_{\text{gained}} &= 2 m c (T_f - 20) \\
-            m c (80 - T_f) &= 2 m c (T_f - 20) \\
-            80 - T_f &= 2 T_f - 40 \\
-            120 &= 3 T_f \\
-            T_f &= 40\,^\circ\text{C}
-            \end{aligned}$$
-          </div>
+          <p>Let the hot sample have mass <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>, the cold sample <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mi>m</mi></math>, and both have specific heat <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math>. If no energy escapes, energy lost by the hot sample equals energy gained by the cold one:</p>
+          <div class="math-board" role="group" aria-label="Calorimetry: six aligned calculation steps"><div class="math-steps">
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Q</mi><mtext>lost</mtext></msub></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mi>c</mi><mo>(</mo><mn>80</mn><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub><mo>)</mo></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Q</mi><mtext>gained</mtext></msub></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mi>m</mi><mi>c</mi><mo>(</mo><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><mn>20</mn><mo>)</mo></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mi>c</mi><mo>(</mo><mn>80</mn><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub><mo>)</mo></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mi>m</mi><mi>c</mi><mo>(</mo><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><mn>20</mn><mo>)</mo></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>80</mn><mo>−</mo><msub><mi>T</mi><mi>f</mi></msub></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><msub><mi>T</mi><mi>f</mi></msub><mo>−</mo><mn>40</mn></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>120</mn></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><msub><mi>T</mi><mi>f</mi></msub></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>f</mi></msub></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>40</mn><mtext> °C</mtext></math></span>
+</div></div>
           <p class="small">We use the heat-capacity idea here only as a bridge. NCERT develops the full calculations in calorimetry (§10.7).</p>
         </div>
       </details>
@@ -605,7 +606,7 @@
 
       <div class="stage-wrap">
         <canvas id="cv-touch" class="stage-canvas" height="225"></canvas>
-        <div class="stage-status" id="touch-status">Step 1: Left hand adapts in cool water (12°C); right hand adapts in warm water (42°C).</div>
+        <div class="stage-status" id="touch-status">Step 1: Left hand adapts in cool water (20°C); right hand adapts in warm water (40°C).</div>
       </div>
 
       <p>NCERT warns that the sense of hot and cold is unreliable. Placing one hand briefly in cool water and the other in comfortably warm water, then both in the same lukewarm water, makes both hands report opposite sensations for the exact same water.</p>
@@ -749,21 +750,19 @@
         </svg>
       </div>
       <div class="ex-meta">
-        <div><b>Given:</b> System $X$ is in equilibrium with $Y$, but not $Z$. In a second case, $X$ is in equilibrium with neither $Y$ nor $Z$.</div>
-        <div><b>To find:</b> Which assertions about $Y$ and $Z$ are logically possible (multiple correct)?</div>
+        <div><b>Given:</b> System <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> is in equilibrium with <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math>, but not <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math>. In a second case, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> is in equilibrium with neither <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> nor <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math>.</div>
+        <div><b>To find:</b> Which assertions about <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math> are logically possible (multiple correct)?</div>
         <div><b>Idea:</b> Thermal equilibrium means equal temperatures. Use the given statements directly.</div>
       </div>
       <ul class="ex-steps">
-        <li>For the first case, $X$ and $Y$ have the same temperature; $Z$ has a different one. Therefore $Y$ and $Z$ cannot be in equilibrium: (b) true, (a) false.</li>
-        <li>For the second case, $X$ differs from both. $Y$ and $Z$ could have the same temperature as each other or different temperatures: (d) true, (c) false.</li>
+        <li>For the first case, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> have the same temperature; <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math> has a different one. Therefore <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math> cannot be in equilibrium: (b) true, (a) false.</li>
+        <li>For the second case, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>X</mi></math> differs from both. <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Y</mi></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Z</mi></math> could have the same temperature as each other or different temperatures: (d) true, (c) false.</li>
       </ul>
-      <div class="math-board">
-        $$\begin{aligned}
-        T_X &= T_Y \\
-        T_X &\neq T_Z \\
-        T_Y &\neq T_Z
-        \end{aligned}$$
-      </div>
+      <div class="math-board" role="group" aria-label="Thermal equilibrium relations"><div class="math-steps">
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>X</mi></msub></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>Y</mi></msub></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>X</mi></msub></math></span><span class="math-sign">≠</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>Z</mi></msub></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>Y</mi></msub></math></span><span class="math-sign">≠</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mi>Z</mi></msub></math></span>
+</div></div>
       <div class="ex-ans">Answers: (b) and (d). The second case does not force Y and Z to be either equal or unequal.</div>
     </article>
 
@@ -796,14 +795,12 @@
         <li>Energy can be exchanged in both directions, but its net transfer is from warmer milk to cooler surroundings: accept (c).</li>
         <li>Conduction through the vessel and contact, convection of fluid/air, and thermal radiation can all contribute: accept (d).</li>
       </ul>
-      <div class="math-board">
-        $$\begin{aligned}
-        \Delta T &= T_{\text{milk}} - T_{\text{room}} \\
-        \frac{d(\Delta T)}{dt} &= -k\,\Delta T \\
-        \Delta T(t) &= \Delta T(0)\,e^{-kt}
-        \end{aligned}$$
-      </div>
-      <p class="small">Here $k$ is a positive rate constant. In real conditions, it can vary; the simple exponential is an approximation, not a universal exact law.</p>
+      <div class="math-board" role="group" aria-label="Cooling: three aligned calculation steps"><div class="math-steps">
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>T</mi></mrow></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>T</mi><mtext>milk</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>room</mtext></msub></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>d</mi><mo>(</mo><mrow><mi>Δ</mi><mi>T</mi></mrow><mo>)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mi>k</mi><mrow><mi>Δ</mi><mi>T</mi></mrow></math></span>
+<span class="math-lhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>T</mi></mrow><mo>(</mo><mi>t</mi><mo>)</mo></math></span><span class="math-sign">=</span><span class="math-rhs"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Δ</mi><mi>T</mi></mrow><mo>(</mo><mn>0</mn><mo>)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mi>t</mi></mrow></msup></math></span>
+</div></div>
+      <p class="small">Here <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> is a positive rate constant. In real conditions, it can vary; the simple exponential is an approximation, not a universal exact law.</p>
       <div class="ex-ans">Answers: (b), (c) and (d). Section 10.9 explains the modes; Newton's cooling law is developed in §10.10.</div>
     </article>
 
@@ -920,20 +917,6 @@
 </main>
 
 <script>
-// ================= KATEX RENDERER =================
-function renderAllMath() {
-  if (typeof renderMathInElement === 'function') {
-    renderMathInElement(document.body, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false }
-      ],
-      throwOnError: false
-    });
-  }
-}
-document.addEventListener('DOMContentLoaded', renderAllMath);
-
 // ================= CANVAS HELPER =================
 const $ = id => document.getElementById(id);
 
@@ -1216,7 +1199,7 @@ $('def-size-controls').querySelectorAll('button[data-temp]').forEach(b => {
     defSim.temp = +b.dataset.temp;
     $('def-size-controls').querySelectorAll('button[data-temp]').forEach(x => x.classList.toggle('active', x === b));
     $('def-status').textContent = defSim.bridged
-      ? `Connected at ${defSim.temp}°C: temperatures are equal, so net heat transfer Q = 0!`
+      ? `Connected at ${defSim.temp}°C: temperatures are equal, so net heat flow is zero.`
       : `Both water samples are at ${defSim.temp}°C. Same average molecular speed, 4× more molecules in the pot.`;
   };
 });
@@ -1224,9 +1207,9 @@ $('def-size-controls').querySelectorAll('button[data-temp]').forEach(b => {
 $('btn-bridge').onclick = () => {
   defSim.bridged = !defSim.bridged;
   $('btn-bridge').classList.toggle('active', defSim.bridged);
-  $('btn-bridge').textContent = defSim.bridged ? 'Bridge connected (Q = 0)' : 'Connect with conducting bridge';
+  $('btn-bridge').textContent = defSim.bridged ? 'Bridge connected (no net heat flow)' : 'Connect with conducting bridge';
   $('def-status').textContent = defSim.bridged
-    ? `Connected at ${defSim.temp}°C: temperatures are equal, so net heat transfer Q = 0!`
+    ? `Connected at ${defSim.temp}°C: temperatures are equal, so net heat flow is zero.`
     : `Both water samples are at ${defSim.temp}°C. Same average molecular speed, 4× more molecules in the pot.`;
 };
 
@@ -1280,7 +1263,7 @@ function drawDef(dt, now) {
       ctx.fillStyle = '#0f9467';
       ctx.font = '800 11.5px -apple-system, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Equal T → Net Q = 0', (cx + cw * 0.5 + px + pw * 0.25) / 2, 16);
+      ctx.fillText('Equal T → net flow 0', (cx + cw * 0.5 + px + pw * 0.25) / 2, 16);
     }
 
     // Internal energy bars below
@@ -1363,7 +1346,7 @@ function drawFlow(dt, now) {
   const isTea = flowSim.mode === 'tea';
   const T0 = isTea ? 80 : 4;
   const Troom = 25;
-  const k = 3.2;
+  const k = 6; // reach close to room temperature by the end of the model sequence
   const Tcurr = Troom + (T0 - Troom) * Math.exp(-k * flowSim.t);
 
   $('flow-pill-drink').textContent = `${isTea ? 'Tea' : 'Ice water'}: ${Tcurr.toFixed(0)}°C`;
@@ -1444,7 +1427,7 @@ $('touch-tabs').querySelectorAll('button').forEach(b => {
     touchStep = +b.dataset.step;
     $('touch-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
     const msgs = {
-      1: 'Step 1: Left hand adapts in cool water (12°C); right hand adapts in warm water (42°C).',
+      1: 'Step 1: Left hand adapts in cool water (20°C); right hand adapts in warm water (40°C).',
       2: 'Step 2: Both hands enter the SAME 30°C water — heat flows INTO left hand (feels warm) and OUT OF right hand (feels cold)!',
       3: 'Step 3: A thermometer bulb (diathermic wall) reaches thermal equilibrium with the water and reads one value: 30°C.'
     };
@@ -1470,7 +1453,7 @@ function drawTouch(now) {
   const pulse = Math.sin(now * 0.006) * 4;
 
   if (touchStep === 1) {
-    // Two separate bowls: 12 C and 42 C
+    // Two separate bowls: 20 C and 40 C
     const bw = Math.min(130, w * 0.36);
     const lx = w * 0.25, rx = w * 0.75;
     ctx.fillStyle = 'rgba(11,127,184,0.22)'; ctx.fillRect(lx - bw / 2, 108, bw, 76);
@@ -1478,8 +1461,8 @@ function drawTouch(now) {
     ctx.fillStyle = 'rgba(214,52,90,0.22)'; ctx.fillRect(rx - bw / 2, 108, bw, 76);
     ctx.strokeStyle = '#d6345a'; ctx.strokeRect(rx - bw / 2, 100, bw, 84);
 
-    drawHand(ctx, lx, 134, '#7ec4e6', 'Cool (12°C)');
-    drawHand(ctx, rx, 134, '#f29cb0', 'Warm (42°C)');
+    drawHand(ctx, lx, 134, '#7ec4e6', 'Cool (20°C)');
+    drawHand(ctx, rx, 134, '#f29cb0', 'Warm (40°C)');
     ctx.fillStyle = '#1d2433'; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('Left hand', lx, 36);
     ctx.fillText('Right hand', rx, 36);
@@ -1550,7 +1533,7 @@ $('conn-tabs').querySelectorAll('button').forEach(b => {
       temp: 'Warm water becomes hotter before it boils. How much energy is needed depends on mass and specific heat (§§10.6–10.7).',
       expand: 'Gently warming a tight metal lid expands it slightly more than the glass jar, loosening it (§10.4).',
       phase: 'Ice melting at 0°C absorbs heat to break its lattice — temperature stays constant during the phase change (§10.8).',
-      modes: 'Heat travels by conduction (solids), convection (fluids), and radiation (electromagnetic waves) (§10.9).'
+      modes: 'Heat travels by conduction (also in fluids), convection (bulk fluid motion), and radiation (electromagnetic waves) (§10.9).'
     };
     $('conn-status').textContent = notes[connSim.mode];
   };
@@ -1572,7 +1555,7 @@ function drawFlame(ctx, x, y, now) {
 }
 
 function drawConn(dt, now) {
-  if (connSim.heating) connSim.level = (connSim.level + dt * 0.18) % 1;
+  if (connSim.heating) connSim.level = Math.min(1, connSim.level + dt * 0.18);
   const { ctx, w, h } = fitCanvas($('cv-conn'), 215);
 
   if (connSim.mode === 'temp') {
@@ -1584,7 +1567,7 @@ function drawConn(dt, now) {
     drawFlame(ctx, w / 2, by + bh + 28, now);
     drawThermometer(ctx, bx + bw + 26, by + 4, 112, T, 0, 100);
     ctx.fillStyle = '#1d2433'; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
-    ctx.fillText(`T = ${T.toFixed(0)}°C (rising)`, w / 2, 34);
+    ctx.fillText(`T = ${T.toFixed(0)}°C (${connSim.level >= 1 ? 'end' : (connSim.heating ? 'rising' : 'paused')})`, w / 2, 34);
   } else if (connSim.mode === 'expand') {
     const gap = connSim.level * 10;
     const cx = w / 2;
@@ -1603,7 +1586,7 @@ function drawConn(dt, now) {
     ctx.fillText(gap > 4 ? 'Metal lid expands → loosens!' : 'Heating tight metal lid…', cx, 38);
   } else if (connSim.mode === 'phase') {
     const bx = w / 2 - 64, by = 54, bw = 128, bh = 108;
-    const iceW = Math.max(8, (1 - connSim.level) * 64);
+    const iceW = Math.max(0, (1 - connSim.level) * 64);
     ctx.fillStyle = 'rgba(11,127,184,0.22)'; ctx.fillRect(bx, by + 24, bw, bh - 24);
     ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 2.2; ctx.strokeRect(bx, by, bw, bh);
     // Shrinking ice block
