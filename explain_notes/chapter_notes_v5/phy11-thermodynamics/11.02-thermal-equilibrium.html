@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10374b">
+<meta name="description" content="NCERT Class 11 Physics section 11.2 Thermal Equilibrium: adiabatic versus diathermic walls, interactive heat exchange, energy balance, worked Exemplar 12.6 and recall.">
+<title>11.2 Thermal Equilibrium | Thermodynamics — Class 11 Physics</title>
+<style>
+:root{--bg:#f1f6f8;--paper:#fff;--ink:#173346;--muted:#536e7d;--line:#d5e4e9;--navy:#113447;--teal:#117d88;--tealbg:#e6f7f6;--coral:#c7633f;--coralbg:#fff1e9;--violet:#7157a0;--violetbg:#f3eefb;--green:#197052;--greenbg:#ebf8ee;--gold:#9b6b1a;--goldbg:#fff9e9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.63 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em}
+h1{font-size:clamp(32px,6vw,52px);margin:9px 0 14px}
+h2{font-size:clamp(23px,4.2vw,31px);margin:5px 0 15px}
+h3{font-size:18px;margin:5px 0 9px}
+p{margin:0 0 13px}p:last-child{margin-bottom:0}
+ul{padding-left:21px;margin:8px 0}li{margin:7px 0}
+a{color:#116e91;text-underline-offset:3px}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f0bc64;outline-offset:3px}
+sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.26em}sup{top:-.47em}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:10px;background:white;padding:10px;z-index:50}.skip:focus{top:8px}
+.nav{position:sticky;top:0;z-index:15;background:#f1f6f8eb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{max-width:970px;margin:auto;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px 13px}
+.nav a{flex:none;color:#28586b;text-decoration:none;font-size:12px;font-weight:850;white-space:nowrap;border:1px solid var(--line);background:white;padding:7px 12px;border-radius:99px}
+main{max-width:970px;margin:auto;padding:15px 13px 50px;display:grid;gap:18px;min-width:0}
+.hero{border-radius:24px;padding:clamp(25px,5vw,44px);color:white;background:radial-gradient(circle at 94% 16%,#22858e 0%,#16556a 32%,#123448 78%);position:relative;isolation:isolate;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-115px;top:-114px;width:290px;height:290px;border:1px solid #ffffff44;border-radius:50%;box-shadow:0 0 0 43px #ffffff0d,0 0 0 83px #ffffff08;z-index:-1}
+.hero p{max-width:660px;color:#ddedf1}
+.eyebrow{font-weight:920;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.hero .eyebrow{color:#b1f3e9}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips span{border:1px solid #ffffff60;background:#ffffff16;padding:5px 10px;font-size:12px;font-weight:800;border-radius:99px}
+.card{scroll-margin-top:75px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(18px,4vw,29px);box-shadow:0 7px 22px #1237480b}
+.lead{color:var(--muted);font-size:15px}
+.mini{font-size:12px;color:var(--muted)}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{min-width:0;padding:15px;border:1px solid var(--line);background:#f9fcfd;border-radius:14px}
+.tile p,.tile li{font-size:14px}
+.coral{background:var(--coralbg);border-color:#efd4c5}.teal{background:var(--tealbg);border-color:#bde3e1}
+.violet{background:var(--violetbg);border-color:#decfee}.green{background:var(--greenbg);border-color:#c4e5d2}
+.callout{margin:14px 0;border-left:4px solid var(--teal);background:#edf7fa;border-radius:0 11px 11px 0;padding:12px 14px;font-size:14px}
+.callout.warning{border-color:var(--coral);background:#fff7ef}
+.switch{display:flex;flex-wrap:wrap;gap:0;border:1px solid #b7d4db;background:white;overflow:hidden;border-radius:12px;margin:14px 0}
+.switch button{min-height:46px;flex:1 1 165px;padding:10px 12px;font-size:14px;font-weight:850;color:#256275;background:transparent;border:0}
+.switch button+button{border-left:1px solid #b7d4db}
+.switch button[aria-pressed=true]{background:#166c7e;color:white}
+.lab{background:#f8fbfd;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:13px}
+.labhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.labtag{background:#e2f3f6;color:#286479;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:850}
+.chambers{display:grid;grid-template-columns:minmax(0,1fr) 59px minmax(0,1fr);align-items:stretch;border:1px solid #cbdde3;border-radius:15px;overflow:hidden;margin:15px 0 12px;background:white;min-width:0}
+.chamber{padding:17px 9px;text-align:center;min-width:0}
+.chamber.a{background:#fff0e7}.chamber.b{background:#e8f6fa}
+.chamber .name{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.chamber .temp{display:block;font-size:clamp(23px,4vw,33px);font-weight:920;font-variant-numeric:tabular-nums;line-height:1.4}
+.chamber.a .name,.chamber.a .temp{color:#ad4c2b}
+.chamber.b .name,.chamber.b .temp{color:#126f91}
+.wall{border-left:1px solid #cbdde3;border-right:1px solid #cbdde3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#eff3f5;text-align:center;min-width:0}
+.wall .bar{height:52px;width:12px;border-radius:5px;background:repeating-linear-gradient(45deg,#738a94 0 5px,#d4dfe4 5px 10px)}
+.wall.conducts .bar{background:#4ba69d}
+.wall span{font-size:10px;line-height:1.2;font-weight:900;color:#456372}
+.wall .flowicon{font-size:20px;line-height:1.1}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 16px}
+.control{min-width:0;margin:10px 0}
+.control label{display:block;font-size:13px;font-weight:850;color:#284b60}
+.control input[type=range]{display:block;width:100%;height:34px;accent-color:var(--teal)}
+.ends{display:flex;justify-content:space-between;gap:5px;font-size:11px;color:var(--muted)}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout{border:1px solid var(--line);border-radius:11px;background:white;padding:10px;min-width:0}
+.readout small{display:block;color:var(--muted);font-size:11px;font-weight:850}
+.readout strong{display:block;line-height:1.4;font-size:clamp(15px,2.4vw,22px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.fig{margin:14px 0;background:#fff;border:1px solid var(--line);padding:12px;border-radius:13px;min-width:0}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
+.predict{margin:15px 0;border:1px solid #eed9b2;background:#fffcf5;border-radius:12px}
+.predict summary{padding:12px 14px;font-size:14px;font-weight:850;color:#825916;cursor:pointer}
+.predict .reveal{padding:0 14px 13px;font-size:14px}
+.predict .reveal strong{color:#816018}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wallcard{border-radius:15px;border:1px solid var(--line);padding:15px;min-width:0}
+.wallcard .stripe{height:14px;border-radius:7px;margin:14px 0}
+.stripe.adiabatic{background:repeating-linear-gradient(45deg,#8ba0a8 0 10px,#e0e9ed 10px 20px)}
+.stripe.diathermic{background:linear-gradient(90deg,#f5b18e,#72c5c4)}
+.wallcard ul{font-size:14px}
+.formula{background:#eff8fb;border:1px solid #d0e5eb;border-radius:13px;margin:13px 0;padding:13px 12px;overflow-x:auto;text-align:center}
+.formula math{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.19em;max-width:100%}
+.formula math[display=block]{display:block}
+.formula small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.board{border:1px solid var(--line);background:#fbfdfe;border-radius:13px;margin:14px 0;overflow:hidden;min-width:0}
+.boardhead{background:#eaf4f8;color:#295c72;font-weight:900;font-size:12px;padding:9px 12px}
+.mathrow{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.35fr);gap:6px;align-items:center;min-width:0;border-top:1px solid #e6eef2;padding:10px 12px;font-size:14px}
+.mathrow .lhs{text-align:right;min-width:0}.mathrow .eq{text-align:center;color:var(--teal);font-weight:900}.mathrow .rhs{min-width:0}
+.mathrow math{font-family:"Cambria Math","STIX Two Math",serif;font-size:1em;max-width:100%}
+.mathrow .rhs,.mathrow .lhs{overflow-wrap:anywhere}
+.frac{display:inline-flex;vertical-align:middle;max-width:100%;flex-direction:column;text-align:center;line-height:1.35;font-size:.92em}
+.frac>span:first-child{border-bottom:1px solid;padding:0 2px 3px}
+.frac>span:last-child{padding:3px 2px 0}
+.stage{font-size:11px;font-weight:920;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:13px 0 5px}
+.problem{min-width:0;border:1px solid var(--line);border-radius:15px;padding:clamp(14px,3vw,19px);margin:15px 0}
+.problem p,.problem li{font-size:14px}
+.stem{background:#f1f7fa;padding:12px 13px;border-radius:11px}
+.answer{background:var(--greenbg);color:#155f42;border:1px solid #bee2cc;border-radius:12px;padding:12px 14px;margin-top:13px;font-size:14px}
+.recall details{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fbfefe}
+.recall summary{font-size:14px;font-weight:850;padding:12px 14px;cursor:pointer}
+.recall details>div{border-top:1px solid var(--line);background:var(--greenbg);border-radius:0 0 12px 12px;padding:12px 14px;font-size:14px}
+.footer{color:var(--muted);text-align:center;font-size:12px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(max-width:700px){.grid2,.grid3,.comparison,.controls{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border-radius:16px}.hero{border-radius:19px}.mathrow{grid-template-columns:minmax(0,.9fr) 12px minmax(0,1.35fr);gap:5px;padding:9px 7px;font-size:12.5px}.lab{padding:12px}}
+@media(max-width:390px){main{padding:11px 10px 39px;gap:13px}.hero{padding:23px 18px}.card{padding:16px}.chambers{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}.chamber{padding:14px 4px}.wall .bar{height:40px}.wall .flowicon{font-size:17px}.readout{padding:8px}.readout strong{font-size:16px}.fig{padding:6px}.mathrow{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<nav class="nav" aria-label="Lesson sections"><div class="navinner"><a href="#hook">Experiment</a><a href="#meaning">Meaning</a><a href="#walls">Two walls</a><a href="#balance">Why equalise?</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="main">
+<header class="hero">
+<div class="eyebrow">NCERT · Class 11 Physics · Chapter 11 · Section 11.2</div>
+<h1>When does heat<br>stop flowing?</h1>
+<p>A hot cup and a cool room eventually share a temperature. But two gases can stay at <em>different</em> temperatures for as long as a wall separates them. <strong>What changed—the gases, or just the wall?</strong></p>
+<div class="chips"><span>Interactive wall experiment</span><span>NCERT Fig. 11.1 unpacked</span><span>Aligned maths</span><span>Exemplar 12.6 solved</span><span>Tap-to-reveal recall</span></div>
+</header>
+
+<section class="card" id="hook">
+<div class="eyebrow">01 / Hook · change only the wall</div>
+<h2>Two vessels. One partition. Two very different outcomes.</h2>
+<p>Start with two insulated, rigid vessels of water at different temperatures. Each is well stirred internally. Their only possible route for heat exchange is the wall between them. Flip that wall from <strong>insulating</strong> to <strong>conducting</strong>.</p>
+<div class="lab">
+<div class="labhead"><strong>Thermal-contact lab</strong><span class="labtag">Calculated model, not measurements</span></div>
+<div class="switch" role="group" aria-label="Partition type"><button type="button" id="conductor" aria-pressed="true">Conducting (diathermic)</button><button type="button" id="insulator" aria-pressed="false">Insulating (adiabatic)</button></div>
+<div class="chambers" role="img" aria-label="Two containers separated by an adjustable wall; temperatures and transfer direction update when controls change">
+<div class="chamber a"><span class="name">Vessel A</span><strong id="vesselA" class="temp">60.0 °C</strong><span class="mini">fixed volume</span></div>
+<div class="wall conducts" id="wallView"><span id="wallText">CONDUCTS</span><span class="bar" aria-hidden="true"></span><span id="flowIcon" class="flowicon" aria-hidden="true">→</span></div>
+<div class="chamber b"><span class="name">Vessel B</span><strong id="vesselB" class="temp">20.0 °C</strong><span class="mini">fixed volume</span></div>
+</div>
+<div class="controls">
+<div class="control"><label for="hot">A · starting temperature: <output id="hotVal" for="hot">60 °C</output></label><input type="range" id="hot" min="25" max="90" step="5" value="60"><div class="ends"><span>25 °C</span><span>90 °C</span></div></div>
+<div class="control"><label for="cold">B · starting temperature: <output id="coldVal" for="cold">20 °C</output></label><input type="range" id="cold" min="10" max="70" step="5" value="20"><div class="ends"><span>10 °C</span><span>70 °C</span></div></div>
+<div class="control"><label for="massA">A · water mass: <output id="massAVal" for="massA">1.0 kg</output></label><input type="range" id="massA" min="0.5" max="2" step="0.25" value="1"><div class="ends"><span>0.5 kg</span><span>2.0 kg</span></div></div>
+<div class="control"><label for="massB">B · water mass: <output id="massBVal" for="massB">1.0 kg</output></label><input type="range" id="massB" min="0.5" max="2" step="0.25" value="1"><div class="ends"><span>0.5 kg</span><span>2.0 kg</span></div></div>
+</div>
+<div class="control"><label for="minutes">Elapsed time: <output id="minutesVal" for="minutes">0 min</output></label><input type="range" id="minutes" min="0" max="60" step="1" value="0"><div class="ends"><span>0 min</span><span>30 min</span><span>60 min</span></div></div>
+<figure class="fig">
+<svg id="tempChart" viewBox="0 0 600 294" role="img" aria-label="Calculated vessel temperatures versus time; coral is vessel A, teal is vessel B, grey dashed is the shared final temperature for the conducting wall">
+<title>How each vessel temperature changes with time</title>
+<rect x="52" y="24" width="511" height="216" rx="11" fill="#f8fcfd" stroke="#d2e4e9"/>
+<g id="chartGrid" fill="#506c7d" font-size="12"></g>
+<path id="eqLine" fill="none" stroke="#81858d" stroke-width="2" stroke-dasharray="6 5"></path>
+<path id="pathA" fill="none" stroke="#c7633f" stroke-width="4.2" stroke-linecap="round"></path>
+<path id="pathB" fill="none" stroke="#117d88" stroke-width="4.2" stroke-linecap="round"></path>
+<line id="cursor" stroke="#38546a" stroke-width="1.5" stroke-dasharray="3 5" x1="52" x2="52" y1="24" y2="240"></line>
+<circle id="dotA" cx="52" cy="116" r="6" fill="#c7633f" stroke="white" stroke-width="2"></circle>
+<circle id="dotB" cx="52" cy="196" r="6" fill="#117d88" stroke="white" stroke-width="2"></circle>
+<text x="54" y="16" fill="#37586d" font-size="13" font-weight="850">Temperature (°C)</text>
+<text x="561" y="279" fill="#37586d" font-size="13" text-anchor="end" font-weight="850">Time (min)</text>
+</svg>
+<figcaption>Coral: A. Teal: B. Dashed grey: predicted common final temperature if the wall conducts. Move the time slider to track both readings.</figcaption>
+</figure>
+<div class="readouts" aria-live="polite" aria-atomic="true">
+<div class="readout"><small>Current temperature gap</small><strong id="gapNow">40.0 °C</strong></div>
+<div class="readout"><small>Net heat-transfer rate</small><strong id="wattsNow">120 W</strong></div>
+<div class="readout"><small>Net energy transferred</small><strong id="joulesNow">0 J</strong></div>
+<div class="readout"><small>Common final temperature if conducting</small><strong id="eqNow">40.0 °C</strong></div>
+</div>
+<p id="labMessage" class="callout" role="status" aria-live="polite">With the conducting wall, energy flows from A to B; the temperatures approach one common value.</p>
+<p class="mini">Model assumptions: both vessels and their contents are rigid, perfectly mixed and insulated from the outside; water has constant specific heat capacity 4180 J kg<sup>−1</sup> K<sup>−1</sup>; the conducting wall has a constant effective conductance of 3 W K<sup>−1</sup>. The exponential curves are a simplified model. No real-time experimental data are implied.</p>
+</div>
+<details class="predict"><summary>Predict here: Switch to an adiabatic wall and move time to 60 minutes. Must their temperatures become equal?</summary><div class="reveal"><strong>No.</strong> No heat passes through the insulating partition in this model. Each stable vessel can remain at its own temperature. Being steady separately does <em>not</em> mean the two are in mutual thermal equilibrium.</div></details>
+<details class="predict"><summary>Predict here: Double the amount of cool water in B, keeping everything else the same. Which way does the final temperature shift?</summary><div class="reveal"><strong>Toward B's initial temperature.</strong> More mass means more heat capacity, so B changes temperature less per joule gained. Try changing B's mass. Equal temperature at the end does <em>not</em> mean each vessel had an equal temperature change.</div></details>
+</section>
+
+<section class="card" id="meaning">
+<div class="eyebrow">02 / A word with two meanings in physics</div>
+<h2>Equilibrium means “no macroscopic change”—but ask: of what?</h2>
+<div class="grid2">
+<div class="tile violet"><h3>Mechanics</h3><p>For a body at mechanical equilibrium, net external force and net external torque vanish.</p><div class="formula"><math display="block"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mtext>ext</mtext></msub><mo>=</mo><mn>0</mn><mspace width=".8em"/><mo>∑</mo><msub><mi>τ</mi><mtext>ext</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F_{\rm ext}=0,\quad\sum\tau_{\rm ext}=0</annotation></semantics></math></div></div>
+<div class="tile teal"><h3>Thermodynamics</h3><p>At thermodynamic equilibrium, macroscopic variables (such as pressure, volume, temperature and composition) stay constant in time under unchanged external constraints. There is no net driving flow.</p><p class="mini">A maintained steady state with continuous heat flow is not necessarily thermodynamic equilibrium.</p></div>
+</div>
+<p>Think of a sealed, rigid, insulated gas container whose pressure, volume, temperature, mass and composition do not change with time. It can be an <strong>equilibrium state</strong>. Now place two such containers side by side: whether they exchange heat depends on their separating wall.</p>
+<div class="formula">
+<math display="block"><semantics><mrow><mtext>Thermal equilibrium</mtext><mo>:</mo><mspace width=".5em"/><msub><mi>T</mi><mi>A</mi></msub><mo>=</mo><msub><mi>T</mi><mi>B</mi></msub><mo>;</mo><mspace width=".5em"/><msub><mi>Q</mi><mtext>net transfer</mtext></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_A=T_B,\quad Q_{\rm net\ transfer}=0</annotation></semantics></math>
+<small>When bodies can exchange heat, equal temperatures mean no net heat flow. Microscopic energy exchanges may still occur in both directions.</small>
+</div>
+<div class="callout warning"><strong>Critical distinction:</strong> equal temperatures are required for <em>mutual thermal equilibrium</em>. Equal pressures are not required when a rigid partition prevents mechanical motion. A sealed chamber at one pressure can be in thermal equilibrium with another at a different pressure.</div>
+<details class="predict"><summary>Predict here: Two sealed rigid chambers both read 30 °C, but their pressures differ. Can they be in thermal equilibrium?</summary><div class="reveal"><strong>Yes.</strong> If they allow heat exchange and there is no net heat flow, they are thermally equilibrated. Their unequal pressures do not cause piston motion because the separating wall is rigid.</div></details>
+</section>
+
+<section class="card" id="walls">
+<div class="eyebrow">03 / Read NCERT Fig. 11.1 like a scientist</div>
+<h2>The partition decides whether heat can cross.</h2>
+<div class="comparison">
+<div class="wallcard" style="background:#f5f8fa"><h3>Fig. 11.1(a) · Adiabatic</h3><div class="stripe adiabatic" aria-hidden="true"></div><p><strong>Insulating boundary.</strong> It blocks heat exchange across that wall. Two separately stable gases A and B need not share the same temperature.</p><ul><li>Net heat across the partition: zero.</li><li>No requirement that A and B initially have equal temperatures.</li><li>Being insulated does not itself make them thermally equilibrated.</li></ul></div>
+<div class="wallcard" style="background:#eef9f8"><h3>Fig. 11.1(b) · Diathermic</h3><div class="stripe diathermic" aria-hidden="true"></div><p><strong>Heat-conducting boundary.</strong> With different temperatures and no competing effects, heat flows spontaneously from hotter to colder until both reach thermal equilibrium.</p><ul><li>Before equilibrium: net heat transfer.</li><li>At equilibrium: no net heat transfer.</li><li>The final state has a common temperature.</li></ul></div>
+</div>
+<p class="mini">Both drawings assume the outside is insulated. The wall may be movable in other situations; here the demo keeps it rigid so only thermal exchange is studied. In NCERT, gas pressures and volumes are denoted by (P<sub>A</sub>, V<sub>A</sub>) and (P<sub>B</sub>, V<sub>B</sub>). If volume is fixed, pressure can change as the gas warms or cools even though volume stays the same.</p>
+<div class="callout"><strong>Use it beyond the textbook:</strong> a steel spoon in hot tea acts as a thermal conductor; a well-insulated flask reduces heat exchange with the room. A good insulator slows or prevents the route for heat exchange—it does not create a magical “coldness”.</div>
+<details class="predict"><summary>Predict here: Why can a gas reach a new temperature while keeping exactly the same volume?</summary><div class="reveal"><strong>Because the vessel is rigid.</strong> The gas may exchange energy as heat through a conducting wall, changing its temperature (and typically its pressure) without changing its volume. “Thermal equilibrium” does not require every state variable to change.</div></details>
+</section>
+
+<section class="card" id="balance">
+<div class="eyebrow">04 / Bridge from Chapter 10 calorimetry</div>
+<h2>Why do the temperatures settle at one value?</h2>
+<p>In an insulated pair, heat lost by the initially hotter vessel equals heat gained by the initially colder vessel. This is the calorimetry idea from §10.7, now used to <em>predict</em> the common equilibrium temperature. For two substances with heat capacities C<sub>A</sub> and C<sub>B</sub>, assume no phase change or external work.</p>
+<div class="board" aria-label="Derivation of final equilibrium temperature, equality signs aligned">
+<div class="boardhead">Board derivation · each equality is one line</div>
+<div class="mathrow"><div class="lhs">Q<sub>A</sub> + Q<sub>B</sub></div><div class="eq">=</div><div class="rhs">0</div></div>
+<div class="mathrow"><div class="lhs">C<sub>A</sub>(T − T<sub>A,0</sub>) + C<sub>B</sub>(T − T<sub>B,0</sub>)</div><div class="eq">=</div><div class="rhs">0</div></div>
+<div class="mathrow"><div class="lhs">T(C<sub>A</sub> + C<sub>B</sub>)</div><div class="eq">=</div><div class="rhs">C<sub>A</sub>T<sub>A,0</sub> + C<sub>B</sub>T<sub>B,0</sub></div></div>
+<div class="mathrow"><div class="lhs">T<sub>eq</sub></div><div class="eq">=</div><div class="rhs"><span class="frac"><span>C<sub>A</sub>T<sub>A,0</sub> + C<sub>B</sub>T<sub>B,0</sub></span><span>C<sub>A</sub> + C<sub>B</sub></span></span></div></div>
+</div>
+<div class="formula">
+<math display="block"><semantics><mrow><msub><mi>C</mi><mi>A</mi></msub><mo>=</mo><msub><mi>m</mi><mi>A</mi></msub><msub><mi>c</mi><mi>A</mi></msub><mspace width="1em"/><msub><mi>C</mi><mi>B</mi></msub><mo>=</mo><msub><mi>m</mi><mi>B</mi></msub><msub><mi>c</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">C_A=m_A c_A,\qquad C_B=m_B c_B</annotation></semantics></math>
+<small>Heat capacity C = mass × specific heat capacity. It is energy needed per unit temperature rise (J K<sup>−1</sup>).</small>
+</div>
+<p>It is a <strong>heat-capacity-weighted average</strong>, not generally the arithmetic mean. If both materials have the same specific heat, their masses become the weights. For unequal heat capacities, the larger heat capacity stays closer to its initial temperature.</p>
+<details class="predict"><summary>Predict here: Equal masses of the same material begin at 80 °C and 20 °C. Is the final temperature always 50 °C?</summary><div class="reveal"><strong>Yes, in the ideal insulated, no-phase-change model.</strong> Their heat capacities are equal, so the weighted mean becomes the arithmetic mean: (80 + 20)/2 = 50 °C. This does not hold automatically if the masses or specific heat capacities differ.</div></details>
+<div class="callout warning"><strong>Model vs definition:</strong> equilibrium means equal temperatures and zero <em>net</em> heat flow. The heat-capacity formula calculates that temperature only when energy is conserved within the chosen isolated pair and the heat capacities can be treated as constant. It is not the definition of equilibrium.</div>
+</section>
+
+<section class="card" id="exemplar">
+<div class="eyebrow">05 / NCERT Exemplar · solve, don't just guess</div>
+<h2>Exemplar 12.6 · Three copper blocks</h2>
+<p class="lead">The Physics Exemplar PDF uses the older chapter number 12, although this textbook chapter is numbered 11. Problem 12.6 directly applies thermal equilibrium and Chapter 10 calorimetry.</p>
+<article class="problem">
+<h3>Three blocks; one final temperature</h3>
+<div class="stem">Three copper blocks have masses M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> and starting temperatures T<sub>1</sub> &gt; T<sub>2</sub> &gt; T<sub>3</sub>. They are brought into thermal contact, with no heat lost to the surroundings. Find the equilibrium temperature T. Each block has the same specific heat capacity s.</div>
+<div class="stage">Given</div>
+<p>Masses M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub>; temperatures T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub>; identical material with specific heat s; isolated combined system.</p>
+<div class="stage">To find</div><p>Common temperature T when there is no further net heat flow.</p>
+<div class="stage">Idea</div><p>Use the sign convention Q<sub>i</sub> = M<sub>i</sub>s(T − T<sub>i</sub>): negative means a block loses thermal energy, positive means it gains. The sum is zero because the surroundings supply no heat.</p>
+<div class="stage">Steps · aligned equalities</div>
+<div class="board" aria-label="Step-by-step energy-conservation solution for three copper blocks">
+<div class="boardhead">Conservation of energy</div>
+<div class="mathrow"><div class="lhs">Q<sub>1</sub> + Q<sub>2</sub> + Q<sub>3</sub></div><div class="eq">=</div><div class="rhs">0</div></div>
+<div class="mathrow"><div class="lhs">s[M<sub>1</sub>(T − T<sub>1</sub>) + M<sub>2</sub>(T − T<sub>2</sub>) + M<sub>3</sub>(T − T<sub>3</sub>)]</div><div class="eq">=</div><div class="rhs">0</div></div>
+<div class="mathrow"><div class="lhs">T(M<sub>1</sub> + M<sub>2</sub> + M<sub>3</sub>)</div><div class="eq">=</div><div class="rhs">M<sub>1</sub>T<sub>1</sub> + M<sub>2</sub>T<sub>2</sub> + M<sub>3</sub>T<sub>3</sub></div></div>
+<div class="mathrow"><div class="lhs">T</div><div class="eq">=</div><div class="rhs"><span class="frac"><span>M<sub>1</sub>T<sub>1</sub> + M<sub>2</sub>T<sub>2</sub> + M<sub>3</sub>T<sub>3</sub></span><span>M<sub>1</sub> + M<sub>2</sub> + M<sub>3</sub></span></span></div></div>
+</div>
+<div class="stage">Answer</div>
+<div class="answer"><strong>Option (b).</strong> The final temperature is the <strong>mass-weighted mean</strong> of the three starting temperatures. The copper-specific-heat factor s cancels because it is common to all blocks.</div>
+<p class="mini">Why the distractors fail: (a) ignores different masses; (c) introduces an unjustified extra factor 3; (d) retains s in the numerator without the balancing s in the denominator (and has inconsistent dimensions).</p>
+</article>
+<article class="problem">
+<h3>Transfer it to a NEET-style numerical</h3>
+<div class="stem">For copper blocks of 1 kg, 2 kg and 3 kg starting at 80 °C, 50 °C and 20 °C respectively, find the final temperature under the same assumptions.</div>
+<div class="stage">Given</div><p>Masses 1, 2, 3 kg and temperatures 80, 50, 20 °C; no energy lost externally.</p>
+<div class="stage">To find</div><p>Equilibrium temperature T.</p>
+<div class="stage">Idea</div><p>Use the Exemplar mass-weighted mean rather than averaging the three temperature readings.</p>
+<div class="stage">Steps · aligned equalities</div>
+<div class="board"><div class="boardhead">Numerical substitution</div>
+<div class="mathrow"><div class="lhs">T</div><div class="eq">=</div><div class="rhs"><span class="frac"><span>1 × 80 + 2 × 50 + 3 × 20</span><span>1 + 2 + 3</span></span> °C</div></div>
+<div class="mathrow"><div class="lhs">T</div><div class="eq">=</div><div class="rhs"><span class="frac"><span>240</span><span>6</span></span> °C</div></div>
+<div class="mathrow"><div class="lhs">T</div><div class="eq">=</div><div class="rhs">40 °C</div></div>
+</div>
+<div class="stage">Answer</div><div class="answer"><strong>40 °C.</strong> The largest mass starts coolest, so the equilibrium temperature lies below the simple mean of 50 °C.</div>
+</article>
+<div class="callout"><strong>Exemplar boundary:</strong> Question 12.7(b) also starts with a cold gas touching a hotter reservoir, but asks about <em>irreversibility</em>, developed later in §11.10. Here you should first understand what thermal contact and a final equilibrium state mean; the direction and reversibility of processes come later.</div>
+</section>
+
+<section class="card" id="next">
+<div class="eyebrow">06 / Connect the dots</div>
+<h2>The idea connects three chapters.</h2>
+<div class="grid3">
+<div class="tile coral"><h3>Already learned · Ch 10</h3><p>Heat moves due to temperature differences (§10.2 and §10.9); calorimetry balances energy gained and lost (§10.7).</p></div>
+<div class="tile teal"><h3>Now · §11.2</h3><p>Which walls permit that exchange? What does it mean when two systems can no longer exchange heat <em>net</em>?</p></div>
+<div class="tile violet"><h3>Coming next · §11.3</h3><p>The <strong>Zeroth Law</strong> explains why temperature can test equilibrium: if A and B each equilibrate with C, they equilibrate with each other.</p></div>
+</div>
+<div class="callout"><strong>Keep the distinction sharp:</strong> <em>steady inside each insulated chamber</em> is not the same claim as <em>mutual thermal equilibrium through a conducting wall</em>.</div>
+</section>
+
+<section class="card recall" id="recall">
+<div class="eyebrow">07 / Quick recall · tap to reveal</div>
+<h2>Can you answer without scrolling back?</h2>
+<details><summary>1. What is the condition for mutual thermal equilibrium?</summary><div>The two bodies have equal temperatures and no <strong>net</strong> heat passes between them when thermal contact is allowed.</div></details>
+<details><summary>2. What is the key difference between adiabatic and diathermic walls?</summary><div>An adiabatic wall prevents heat transfer across it; a diathermic wall permits heat transfer. A diathermic wall does not imply instant equilibrium.</div></details>
+<details><summary>3. Do two insulated, stable gases at different temperatures count as thermally equilibrated with each other?</summary><div>No. Their individual states can stay constant while their temperatures differ. A barrier prevents them from reaching mutual thermal equilibrium through heat exchange.</div></details>
+<details><summary>4. At equal temperatures, can two rigid chambers have different pressures?</summary><div>Yes. Thermal equality is about temperature and net heat transfer; a rigid wall can maintain different pressures without moving.</div></details>
+<details><summary>5. Why does the three-block Exemplar answer use masses as weights?</summary><div>For the same material, heat gained or lost by each block is proportional to its mass and temperature change. Energy conservation therefore gives a mass-weighted mean.</div></details>
+<details><summary>6. Which law gives the formal foundation for using temperature to test thermal equilibrium?</summary><div>The Zeroth Law of Thermodynamics (§11.3), the next section.</div></details>
+</section>
+<p class="footer">NCERT Class XI Physics · Thermodynamics §11.2 · <a href="https://ncert.nic.in/textbook/pdf/keph204.pdf" target="_blank" rel="noopener">Chapter PDF</a> · <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep312.pdf" target="_blank" rel="noopener">Exemplar PDF</a>. The interactive two-water-vessel model is an explanatory extension of NCERT Fig. 11.1's two-gas thought experiment; it is not an NCERT measured dataset.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var ids=["hot","cold","massA","massB","minutes"];
+var el=function(id){return document.getElementById(id);};
+var mode="conductor";
+var specificHeat=4180;
+var conductance=3;
+var W=511,H=216,x0=52,y0=24;
+function xyX(time){return x0+(time/60)*W;}
+function xyY(temp){return y0+(100-temp)/100*H;}
+function fmt(value,digits){return Number(value).toFixed(digits);}
+function stateAt(t,initialA,initialB,capA,capB,equilibrium){
+ if(mode==="insulator")return [initialA,initialB];
+ var factor=Math.exp(-conductance*(t*60)*(1/capA+1/capB));
+ var delta=initialA-initialB;
+ return [equilibrium+(capB/(capA+capB))*delta*factor,equilibrium-(capA/(capA+capB))*delta*factor];
+}
+function curve(which,a,b,ca,cb,teq){
+ var pieces=[];
+ for(var k=0;k<=120;k++){
+  var t=k/2;
+  var temperature=stateAt(t,a,b,ca,cb,teq)[which];
+  pieces.push((k===0?"M":"L")+xyX(t).toFixed(2)+" "+xyY(temperature).toFixed(2));
+ }
+ return pieces.join(" ");
+}
+function update(){
+ var a=Number(el("hot").value),b=Number(el("cold").value);
+ var ma=Number(el("massA").value),mb=Number(el("massB").value);
+ var t=Number(el("minutes").value),ca=ma*specificHeat,cb=mb*specificHeat;
+ var eq=(ca*a+cb*b)/(ca+cb);
+ var pair=stateAt(t,a,b,ca,cb,eq),ta=pair[0],tb=pair[1];
+ var conducts=mode==="conductor";
+ var rate=conducts?conductance*Math.abs(ta-tb):0;
+ var transferred=conducts?Math.abs(ca*(a-ta)):0;
+ el("hotVal").textContent=a+" °C";
+ el("coldVal").textContent=b+" °C";
+ el("massAVal").textContent=fmt(ma,2)+" kg";
+ el("massBVal").textContent=fmt(mb,2)+" kg";
+ el("minutesVal").textContent=t+" min";
+ el("vesselA").textContent=fmt(ta,1)+" °C";
+ el("vesselB").textContent=fmt(tb,1)+" °C";
+ el("gapNow").textContent=fmt(Math.abs(ta-tb),1)+" °C";
+ el("wattsNow").textContent=fmt(rate,1)+" W";
+ el("joulesNow").textContent=fmt(transferred,0)+" J";
+ el("eqNow").textContent=fmt(eq,1)+" °C";
+ el("wallView").classList.toggle("conducts",conducts);
+ el("wallText").textContent=conducts?"CONDUCTS":"INSULATES";
+ el("flowIcon").textContent=conducts?(ta>tb?"→":ta<tb?"←":"↔"):"×";
+ el("eqLine").setAttribute("d",conducts?"M"+x0+" "+xyY(eq)+"L"+(x0+W)+" "+xyY(eq):"");
+ el("pathA").setAttribute("d",curve(0,a,b,ca,cb,eq));
+ el("pathB").setAttribute("d",curve(1,a,b,ca,cb,eq));
+ var px=xyX(t);
+ el("cursor").setAttribute("x1",px);
+ el("cursor").setAttribute("x2",px);
+ el("dotA").setAttribute("cx",px);
+ el("dotA").setAttribute("cy",xyY(ta));
+ el("dotB").setAttribute("cx",px);
+ el("dotB").setAttribute("cy",xyY(tb));
+ if(!conducts){
+  el("labMessage").textContent="Adiabatic partition: no heat crosses. A and B hold their separate initial temperatures; the predicted common value is only for the hypothetical conducting-wall case.";
+ }else if(Math.abs(a-b)<0.0001){
+  el("labMessage").textContent="Both vessels begin at the same temperature. They are already in mutual thermal equilibrium, so there is no net heat flow.";
+ }else{
+  var direction=ta>tb?"A to B":"B to A";
+  el("labMessage").textContent="Conducting partition: heat flows from "+direction+". Their temperatures approach "+fmt(eq,1)+" °C; the remaining gap shrinks with time. The ideal exponential model approaches equality asymptotically.";
+ }
+}
+function setMode(next){
+ mode=next;
+ el("conductor").setAttribute("aria-pressed",String(mode==="conductor"));
+ el("insulator").setAttribute("aria-pressed",String(mode==="insulator"));
+ update();
+}
+function grid(){
+ var markup="";
+ [0,25,50,75,100].forEach(function(n){
+  var y=xyY(n);
+  markup+='<line x1="'+x0+'" x2="'+(x0+W)+'" y1="'+y+'" y2="'+y+'" stroke="#e0e9ed" stroke-width="1"/>';
+  markup+='<text x="44" y="'+(y+4)+'" text-anchor="end">'+n+'</text>';
+ });
+ [0,15,30,45,60].forEach(function(n){
+  var x=xyX(n);
+  markup+='<line x1="'+x+'" x2="'+x+'" y1="'+y0+'" y2="'+(y0+H)+'" stroke="#e0e9ed" stroke-width="1"/>';
+  markup+='<text x="'+x+'" y="258" text-anchor="middle">'+n+'</text>';
+ });
+ el("chartGrid").innerHTML=markup;
+}
+ids.forEach(function(id){el(id).addEventListener("input",update);});
+el("conductor").addEventListener("click",function(){setMode("conductor");});
+el("insulator").addEventListener("click",function(){setMode("insulator");});
+grid();
+update();
+})();
+</script>
+</body>
+</html>
