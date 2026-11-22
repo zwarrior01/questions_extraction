@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>10.3 Measurement of Temperature | Class 11 Physics</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
 <style>
   :root {
     --bg: #f5f3ee;
@@ -292,7 +289,21 @@
     overflow-x: auto;
     font-size: 15px;
   }
-  .math-board .katex-display { margin: 0 !important; }
+  /* Native MathML, fully offline: align every equality in one shared grid. */
+  math { font-family:"Cambria Math","STIX Two Math",serif; }
+  .math-board { display:grid; grid-template-columns:max-content 1.7em max-content;
+    align-items:center; max-width:100%; min-width:0; overflow-x:auto; padding:9px 12px; }
+  .math-board .eq { display:contents; }
+  .math-board .eq > span { display:flex; align-items:center; padding:8px 4px;
+    min-height:38px; border-bottom:1px solid #ebe6df; }
+  .math-board .eq:last-child > span { border-bottom:0; }
+  .math-board .eq .lhs { justify-content:flex-end; text-align:right; }
+  .math-board .eq .equals { justify-content:center; color:var(--violet); font-weight:800; }
+  .math-board .eq > span:last-child { justify-content:flex-start; }
+  .math-board math { font-size:1em; white-space:nowrap; }
+  .native-formula { overflow-x:auto; max-width:100%; padding:7px 0; }
+  .native-formula math { font-size:1.06em; }
+  @media(max-width:420px){.math-board{font-size:13.5px;padding:7px 5px}.math-board .eq>span{padding:8px 2px}}
   .formula-card {
     background: #fcfbf8; border: 1px solid var(--border);
     border-radius: 11px; padding: 11px 12px; display: grid; gap: 4px;
@@ -537,7 +548,7 @@
       <div class="verdict" id="hook-verdict"></div>
       <div class="explain">
         <p><b>1. Same bath, same fraction.</b> At 50 °C, the Celsius column is halfway between 0 °C and 100 °C (50% of its 100-division span).</p>
-        <p><b>2. Halfway on Fahrenheit.</b> The Fahrenheit span from 32 °F to 212 °F has 180 divisions. Half of 180 is 90 divisions <em>above</em> 32 °F: 32 + 90 = <b>122 °F</b>.</p>
+        <p><b>2. Halfway on Fahrenheit.</b> The Fahrenheit span from 32 °F to 212 °F has 180 divisions. Half of 180 is 90 divisions <em>above</em> 32 °F. Add that rise to the 32 °F starting reading to obtain <b>122 °F</b>.</p>
         <p class="rule">Different numbers do not mean different warmth — the two scales simply start at different zeros and use different step sizes.</p>
       </div>
       <div class="btn-row">
@@ -827,7 +838,7 @@
 
         <!-- Optional diagonal tF = tC (revealed on toggle or Predict 03) -->
         <g id="diag-group" opacity="0">
-          <line x1="57.2" y1="243.1" x2="492" y2="132.4" stroke="#7046d8" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="57.2" y1="243.1" x2="492" y2="129.0" stroke="#7046d8" stroke-width="1.8" stroke-dasharray="5 4"/>
           <text x="424" y="160" font-size="10.5" font-weight="800" fill="#7046d8">t<tspan dy="2.5" font-size="8.5">F</tspan><tspan dy="-2.5"> = t</tspan><tspan dy="2.5" font-size="8.5">C</tspan></text>
           <circle cx="83.5" cy="236.2" r="6.5" fill="#7046d8" stroke="#ffffff" stroke-width="2"/>
           <rect x="92" y="220" width="90" height="22" rx="6" fill="#7046d8"/>
@@ -867,38 +878,34 @@
       <p>Plot Fahrenheit vertically against Celsius horizontally. Under the linear-scale model, the two fixed-point readings lie on a straight line that meets the Fahrenheit axis at <b>32 °F</b>, not 0 °F. (Axis units have different visual scales.)</p>
 
       <p>The fraction of the full interval reached must be equal on both scales:</p>
-      <div class="math-board">
-        $$\begin{aligned}
-        \frac{t_{\mathrm{F}} - 32}{212 - 32} &= \frac{t_{\mathrm{C}} - 0}{100 - 0} \\[6pt]
-        \frac{t_{\mathrm{F}} - 32}{180} &= \frac{t_{\mathrm{C}}}{100} \\[6pt]
-        t_{\mathrm{F}} - 32 &= \frac{180}{100}\,t_{\mathrm{C}} \\[6pt]
-        t_{\mathrm{F}} &= \frac{9}{5}\,t_{\mathrm{C}} + 32
-        \end{aligned}$$
-      </div>
-      <p class="small">Equation (10.1), with $t_{\mathrm{C}}$ in degrees Celsius and $t_{\mathrm{F}}$ in degrees Fahrenheit. Subscripts name the scale; they are not powers.</p>
+      <div class="math-board" role="group" aria-label="Aligned board derivation from the two fixed points">
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn></mrow><mrow><mn>212</mn><mo>−</mo><mn>32</mn></mrow></mfrac></math></span><span class="equals">=</span><span><math><mfrac><mrow><msub><mi>t</mi><mi>C</mi></msub><mo>−</mo><mn>0</mn></mrow><mrow><mn>100</mn><mo>−</mo><mn>0</mn></mrow></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn></mrow><mn>180</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><msub><mi>t</mi><mi>C</mi></msub><mn>100</mn></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn></math></span><span class="equals">=</span><span><math><mfrac><mn>180</mn><mn>100</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math></span></div>
+</div>
+      <p class="small">Equation (10.1), with <math><msub><mi>t</mi><mi>C</mi></msub></math> in degrees Celsius and <math><msub><mi>t</mi><mi>F</mi></msub></math> in degrees Fahrenheit. Subscripts name the scale; they are not powers.</p>
 
       <div class="grid2">
         <div class="formula-card c-to-f">
           <span class="ftag">From °C to °F</span>
-          <div>$$t_{\mathrm{F}} = \frac{9}{5}\,t_{\mathrm{C}} + 32$$</div>
+          <div class="native-formula"><math display="block"><msub><mi>t</mi><mi>F</mi></msub><mo>=</mo><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math></div>
           <p class="small">Scale the Celsius reading, then add the offset.</p>
         </div>
         <div class="formula-card f-to-c">
           <span class="ftag">From °F to °C</span>
-          <div>$$t_{\mathrm{C}} = \frac{5}{9}\,(t_{\mathrm{F}} - 32)$$</div>
+          <div class="native-formula"><math display="block"><msub><mi>t</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>(</mo><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><mn>32</mn><mo>)</mo></math></div>
           <p class="small">Remove the offset first; then scale.</p>
         </div>
       </div>
 
       <h4>Board example · Convert 25 °C to °F</h4>
-      <div class="math-board">
-        $$\begin{aligned}
-        t_{\mathrm{F}} &= \frac{9}{5}\,t_{\mathrm{C}} + 32 \\[5pt]
-        t_{\mathrm{F}} &= \frac{9}{5} \times 25 + 32 \\[5pt]
-        t_{\mathrm{F}} &= 45 + 32 \\[5pt]
-        t_{\mathrm{F}} &= 77\,^{\circ}\mathrm{F}
-        \end{aligned}$$
-      </div>
+      <div class="math-board" role="group" aria-label="Conversion calculation showing each equals sign aligned">
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>9</mn><mn>5</mn></mfrac><msub><mi>t</mi><mi>C</mi></msub><mo>+</mo><mn>32</mn></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>9</mn><mn>5</mn></mfrac><mo>×</mo><mn>25</mn><mo>+</mo><mn>32</mn></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mn>45</mn><mo>+</mo><mn>32</mn></math></span></div>
+<div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>F</mi></msub></math></span><span class="equals">=</span><span><math><mn>77</mn><mo>°F</mo></math></span></div>
+</div>
     </div>
 
     <!-- Predict 03 right here where the concept is shown -->
@@ -922,7 +929,7 @@
       <div class="sec-num">05 / NCERT Exemplar · fully worked</div>
       <h2>Three questions directly on measurement</h2>
     </div>
-    <p class="small">The supplied NCERT Exemplar PDF calls this Chapter 11, while the textbook section here is Chapter 10, §10.3. We use the Exemplar's own question numbers.</p>
+    <p class="small">The supplied NCERT Exemplar PDF calls this Chapter 11, while the textbook section here is Chapter 10, §10.3. We use the Exemplar's own question numbers. Questions are paraphrased; the answers are independently worked because no separate Exemplar answer PDF link was supplied.</p>
 
     <!-- Exemplar 11.3 -->
     <article class="ex-card">
@@ -978,12 +985,10 @@
         <li>For scale B, the lower reading is 0 and the full span is 100.</li>
         <li>Write the equal fractions, then simplify:</li>
       </ol>
-      <div class="math-board">
-        $$\begin{aligned}
-        \frac{t_{\mathrm{A}} - 30}{180 - 30} &= \frac{t_{\mathrm{B}} - 0}{100 - 0} \\[6pt]
-        \frac{t_{\mathrm{A}} - 30}{150} &= \frac{t_{\mathrm{B}}}{100}
-        \end{aligned}$$
-      </div>
+      <div class="math-board" role="group" aria-label="Exemplar 11.3 calculation">
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>A</mi></msub><mo>−</mo><mn>30</mn></mrow><mn>150</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><mrow><msub><mi>t</mi><mi>B</mi></msub><mo>−</mo><mn>0</mn></mrow><mn>100</mn></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><mfrac><mrow><msub><mi>t</mi><mi>A</mi></msub><mo>−</mo><mn>30</mn></mrow><mn>150</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><msub><mi>t</mi><mi>B</mi></msub><mn>100</mn></mfrac></math></span></div>
+</div>
       <div class="ex-ans"><b>Answer: option (b).</b> The A-scale offset is 30, and its span is 150; do not blindly substitute Celsius/Fahrenheit constants into a new pair of scales.</div>
     </article>
 
@@ -1046,38 +1051,38 @@
           <text x="476" y="72" text-anchor="end" font-size="10.5" font-weight="800" fill="#0b7fb8">t<tspan dy="2.5" font-size="8.5">C</tspan></text>
           <text x="276" y="34" font-size="10.5" font-weight="800" fill="#c76f07">t<tspan dy="2.5" font-size="8.5">F</tspan></text>
 
-          <!-- Lines crossing at x=190, y=108 -->
-          <line x1="150" y1="130" x2="410" y2="26" stroke="#1d2433" stroke-width="2.4"/>
-          <line x1="118" y1="132" x2="420" y2="31" stroke="#7046d8" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Exact graph: x=270+2t_C; y=78-0.75t_F.
+               Solid line t_F=1.8t_C+32; dashed t_F=t_C.
+               They intersect at t_C=t_F=-40 (x=190,y=108). -->
+          <line x1="164" y1="125.6" x2="310" y2="27" stroke="#1d2433" stroke-width="2.4"/>
+          <line x1="130" y1="130.5" x2="410" y2="25.5" stroke="#7046d8" stroke-width="2" stroke-dasharray="5 4"/>
 
           <!-- Crossing highlight -->
           <circle cx="190" cy="108" r="7" fill="#7046d8" stroke="#ffffff" stroke-width="2"/>
           <rect x="46" y="92" width="128" height="28" rx="7" fill="#7046d8"/>
           <text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">−40 °C = −40 °F</text>
-          <text x="282" y="61" font-size="10.5" font-weight="800" fill="#0b7fb8">(0, 32)</text>
-          <circle cx="270" cy="64" r="4" fill="#0b7fb8"/>
+          <text x="282" y="47" font-size="10.5" font-weight="800" fill="#0b7fb8">(0, 32)</text>
+          <circle cx="270" cy="54" r="4" fill="#0b7fb8"/>
         </svg>
       </div>
 
       <div class="ex-meta">
-        <div class="ex-row"><strong>Given</strong><span>The Celsius and Fahrenheit temperature readings have the same numerical value; let it be $x$.</span></div>
+        <div class="ex-row"><strong>Given</strong><span>The Celsius and Fahrenheit temperature readings have the same numerical value; let it be <math><mi>x</mi></math>.</span></div>
         <div class="ex-row"><strong>To find</strong><span>The temperature where the two numerical readings agree.</span></div>
-        <div class="ex-row"><strong>Idea</strong><span>Put both readings equal to $x$ in the conversion equation and solve, one aligned step per line.</span></div>
+        <div class="ex-row"><strong>Idea</strong><span>Put both readings equal to <math><mi>x</mi></math> in the conversion equation and solve, one aligned step per line.</span></div>
       </div>
 
-      <div class="math-board">
-        $$\begin{aligned}
-        \frac{x - 32}{180} &= \frac{x}{100} \\[6pt]
-        100(x - 32) &= 180x \\[4pt]
-        100x - 3200 &= 180x \\[4pt]
-        -3200 &= 80x \\[4pt]
-        x &= -40
-        \end{aligned}$$
-      </div>
+      <div class="math-board" role="group" aria-label="Exemplar 11.16 complete algebra">
+<div class="eq"><span class="lhs"><math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>32</mn></mrow><mn>180</mn></mfrac></math></span><span class="equals">=</span><span><math><mfrac><mi>x</mi><mn>100</mn></mfrac></math></span></div>
+<div class="eq"><span class="lhs"><math><mn>100</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>32</mn><mo>)</mo></math></span><span class="equals">=</span><span><math><mn>180</mn><mi>x</mi></math></span></div>
+<div class="eq"><span class="lhs"><math><mn>100</mn><mi>x</mi><mo>−</mo><mn>3200</mn></math></span><span class="equals">=</span><span><math><mn>180</mn><mi>x</mi></math></span></div>
+<div class="eq"><span class="lhs"><math><mo>−</mo><mn>3200</mn></math></span><span class="equals">=</span><span><math><mn>80</mn><mi>x</mi></math></span></div>
+<div class="eq"><span class="lhs"><math><mi>x</mi></math></span><span class="equals">=</span><span><math><mo>−</mo><mn>40</mn></math></span></div>
+</div>
       <div class="ex-ans"><b>Answer: −40 °C and −40 °F are the same temperature.</b> It is the only temperature with equal numerical readings on these two scales.</div>
     </article>
 
-    <p class="small">Official source: NCERT Exemplar, Thermal Properties of Matter, Chapter Eleven (11.3, 11.13 and 11.16).</p>
+    <p class="small">Official source: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar, Thermal Properties of Matter, Chapter Eleven</a> (11.3, 11.13 and 11.16).</p>
   </section>
 
   <!-- ==================== 06 / TWO-MINUTE MASTERY CHECK ==================== -->
@@ -1113,13 +1118,7 @@
       <summary>4. A student gets 98.6 °F. What is it in °C?</summary>
       <div class="in">
         <p>First subtract 32, then multiply by five ninths:</p>
-        <div class="math-board">
-          $$\begin{aligned}
-          t_{\mathrm{C}} &= \frac{5}{9}\,(98.6 - 32) \\[5pt]
-          t_{\mathrm{C}} &= \frac{5}{9} \times 66.6 \\[5pt]
-          t_{\mathrm{C}} &= 37\,^{\circ}\mathrm{C}
-          \end{aligned}$$
-        </div>
+        <div class="math-board" role="group" aria-label="Conversion of 98.6 Fahrenheit to Celsius"><div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>C</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>(</mo><mn>98.6</mn><mo>−</mo><mn>32</mn><mo>)</mo></math></span></div><div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>C</mi></msub></math></span><span class="equals">=</span><span><math><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>×</mo><mn>66.6</mn></math></span></div><div class="eq"><span class="lhs"><math><msub><mi>t</mi><mi>C</mi></msub></math></span><span class="equals">=</span><span><math><mn>37</mn><mtext> °C</mtext></math></span></div></div>
       </div>
     </details>
 
@@ -1146,18 +1145,6 @@
 </main>
 
 <script>
-  function renderAllMath() {
-    if (typeof renderMathInElement === 'function') {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
-    }
-  }
-  window.addEventListener('DOMContentLoaded', renderAllMath);
 
   const $ = id => document.getElementById(id);
 
@@ -1353,6 +1340,14 @@
     $('bulb-temp-pill').textContent = 'Bulb: ' + bulbTemp.toFixed(1) + ' °C';
 
     const ring = $('bulb-wall-ring');
+    // Arrows cross a conducting bulb wall, but stop outside an insulated wall.
+    const conducts = bulbWall === 'diathermic';
+    $('ha1').setAttribute('d', conducts ? 'M 74 134 L 136 134' : 'M 74 134 L 106 134');
+    $('ha1h').setAttribute('points', conducts ? '130,128 140,134 130,140' : '104,128 114,134 104,140');
+    $('ha2').setAttribute('d', conducts ? 'M 214 134 L 152 134' : 'M 214 134 L 182 134');
+    $('ha2h').setAttribute('points', conducts ? '158,128 148,134 158,140' : '184,128 174,134 184,140');
+    $('ha3').setAttribute('d', conducts ? 'M 144 184 L 144 139' : 'M 144 184 L 144 166');
+    $('ha3h').setAttribute('points', conducts ? '138,144 144,134 150,144' : '138,168 144,158 150,168');
     if (bulbWall === 'diathermic') {
       ring.setAttribute('stroke', '#0f9467');
       ring.setAttribute('stroke-width', '3');
@@ -1489,11 +1484,12 @@
   $('btn-mtn').onclick = () => {
     $('btn-mtn').className = 'on-rose';
     $('btn-sea').className = '';
-    $('cal-steam-head').textContent = 'LOW PRESSURE';
-    $('cal-steam-txt').textContent = '~90 °C · ~194 °F';
-    $('cal-c-end').textContent = '~90 °C';
-    $('cal-f-end').textContent = '~194 °F';
-    $('alt-note').innerHTML = '<b>At high altitude (~0.7 atm), water boils around 90 °C instead of 100 °C!</b> Both freezing and boiling points depend on pressure and purity — that is why standard atmospheric pressure must be specified when calibrating.';
+    // Only the physical boiling point changes; thermometer graduations remain calibrated.
+    $('cal-steam-head').textContent = 'STD. STEAM POINT';
+    $('cal-steam-txt').textContent = '100 °C · 212 °F';
+    $('cal-c-end').textContent = '100 °C';
+    $('cal-f-end').textContent = '212 °F';
+    $('alt-note').innerHTML = '<b>At lower pressure (~0.7 atm), pure water boils near 90 °C (194 °F).</b> The thermometer shows that lower boiling temperature on the same calibrated scales. The 100 °C/212 °F steam reference applies at standard atmospheric pressure.';
   };
   updateCal(10);
 
