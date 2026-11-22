@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f7fa">
+<meta name="description" content="NCERT Class 11 Physics section 10.6 Specific Heat Capacity: interactive equal-heat comparison, mass and temperature dependence, heat capacity, molar heat, gas Cp/Cv, worked calculations and linked NCERT Exemplar solutions.">
+<title>10.6 Specific Heat Capacity | NCERT Class 11 Physics</title>
+<style>
+:root{--bg:#f2f7fa;--paper:#fff;--ink:#183247;--muted:#526a7c;--line:#d8e6ed;--blue:#08799b;--blue-light:#e8f6fa;--orange:#b9652b;--orange-light:#fff3e7;--copper:#96536e;--copper-light:#faeff4;--green:#167652;--green-light:#e9f8f0;--navy:#122f47}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.64 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--blue);text-underline-offset:3px}h1,h2,h3{line-height:1.23;letter-spacing:-.024em}h1{font-size:clamp(30px,6vw,48px);margin:8px 0 15px}h2{font-size:clamp(23px,4.4vw,30px);margin:6px 0 15px}h3{font-size:18px;margin:5px 0 9px}p{margin:0 0 12px}p:last-child{margin-bottom:0}ul,ol{margin:9px 0;padding-left:22px}li{margin:5px 0}sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.22em}sup{top:-.5em}math{font-family:"Cambria Math","STIX Two Math",serif;max-width:100%}math[display=block]{display:block;font-size:1.17em;margin:10px auto;overflow-x:auto}.skip{position:absolute;left:10px;top:-100px;background:#fff;padding:10px;z-index:100}.skip:focus{top:10px}:focus-visible{outline:3px solid #edab45;outline-offset:3px}
+main{max-width:990px;padding:17px 13px 52px;margin:auto;display:grid;gap:18px}.nav{position:sticky;top:0;z-index:10;background:#f2f7faed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.navinner{max-width:990px;margin:auto;padding:8px 13px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.nav a{color:#214258;background:#fff;text-decoration:none;font-weight:800;font-size:12px;padding:7px 11px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.hero{color:#fff;border-radius:23px;padding:clamp(23px,5vw,42px);background:radial-gradient(circle at 100% 0%,#216c83 0,#122f47 65%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-102px;top:-93px;width:260px;height:260px;border-radius:50%;border:1px solid #fff4;box-shadow:0 0 0 38px #ffffff0b,0 0 0 80px #ffffff0a;pointer-events:none}.hero p{color:#e5f4fa;max-width:710px}.kicker,.eyebrow{font-size:11px;letter-spacing:.105em;text-transform:uppercase;font-weight:900}.kicker{color:#a9e5f0}.eyebrow{color:var(--blue)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.chips span{font-size:12px;font-weight:800;border:1px solid #ffffff7c;background:#ffffff16;border-radius:99px;padding:4px 10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:clamp(17px,4vw,30px);box-shadow:0 6px 24px #15374b08;scroll-margin-top:75px;min-width:0}.lead{color:var(--muted);font-size:15px}.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:15px;border-radius:15px;background:#f8fbfd;border:1px solid var(--line);min-width:0}.tile p,.tile li{font-size:14px}.tile h3{font-size:17px}.water{background:var(--blue-light);border-color:#c8e9f3}.oil{background:var(--orange-light);border-color:#f3d7bd}.copper{background:var(--copper-light);border-color:#ecd3dc}.good{background:var(--green-light);border-color:#ccead9}.note{border-left:4px solid var(--blue);border-radius:0 11px 11px 0;background:#f0f9fc;padding:11px 14px;font-size:14px;margin:14px 0}.note.warn{background:#fff8ef;border-color:var(--orange)}.formula{border:1px solid #cde6ef;background:#f0f9fc;border-radius:13px;padding:10px 13px;margin:11px 0;text-align:center;overflow-x:auto}.formula p{font-size:12px;color:var(--muted)}.formula.accent{background:var(--green-light);border-color:#c8e9d6}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.control{margin:14px 0}.control label{display:block;font-size:14px;font-weight:850}.control input[type=range]{display:block;width:100%;height:36px;accent-color:var(--blue)}.range-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.dashboard{background:#f7fbfd;border:1px solid var(--line);padding:15px;border-radius:16px;margin:14px 0}.labhead{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.labtag{font-size:11px;font-weight:900;color:#117291;background:#def2f8;padding:4px 10px;border-radius:99px}.bars{display:grid;gap:16px;margin:17px 0}.barrow{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:9px;align-items:center;font-size:13px}.barrow b{font-size:13px}.track{height:22px;background:#e5edf3;border-radius:99px;position:relative;overflow:hidden}.track:before{content:"";position:absolute;left:25%;top:0;bottom:0;border-left:1px dashed #94aebe}.fill{height:100%;width:0;border-radius:99px;transition:width .2s ease}.barrow output{text-align:right;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.readout{padding:11px;border:1px solid var(--line);background:#fff;border-radius:12px;min-width:0}.readout small{display:block;color:var(--muted);font-size:12px;font-weight:750}.readout strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(17px,3vw,23px);overflow-wrap:anywhere}.visual{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fbfdff,#eef7fb);margin:13px 0;padding:9px;overflow:hidden}.visual svg{display:block;width:100%;height:auto;max-height:330px}.visual svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.visual figcaption{text-align:center;color:var(--muted);font-size:12px;margin-top:5px}.predict{border:1px solid #ebd5bb;background:#fffaf3;border-radius:13px;margin:15px 0}.predict summary{padding:12px 14px;cursor:pointer;font-size:14px;font-weight:850;color:#83501e}.predict .reveal{padding:0 14px 13px;font-size:14px}.predict strong{color:#94551f}.board{margin:12px 0;border:1px solid #d5e5ed;border-radius:13px;background:#f9fcfd;padding:12px;min-width:0}.boardtitle{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.085em;font-weight:900;margin-bottom:8px}.mathrow{display:grid;grid-template-columns:minmax(66px,.65fr) 18px minmax(0,2.8fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed #e0eaf0;font-size:14px;min-width:0}.mathrow:last-child{border:0}.mathrow .lhs{text-align:right;min-width:0;font-weight:750}.mathrow .eq{text-align:center;color:var(--blue);font-weight:900;font-size:18px;line-height:1.2}.mathrow .rhs{min-width:0;overflow-wrap:anywhere}.mathrow .rhs small{display:block;color:var(--muted);font-size:12px}.tablebox{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin:11px 0}table{width:100%;border-collapse:collapse;font-size:14px;min-width:330px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e4edf1}th{font-size:12px;background:#edf6f9}tr:last-child td{border:0}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.mini{font-size:12px;color:var(--muted)}.stage{margin:14px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:900;color:var(--green)}.problem{border:1px solid var(--line);background:#fcfeff;border-radius:15px;padding:17px;margin:14px 0;scroll-margin-top:80px}.problem h3{font-size:19px}.problem .stem{padding:11px 13px;background:#f1f7fa;border-radius:10px;font-size:14px}.problem p{font-size:14px}.answer{border-left:4px solid var(--green);background:#ecf8f1;border-radius:0 10px 10px 0;padding:10px 12px;font-weight:750;font-size:14px}.quick{display:grid;gap:9px}.quick details{background:#f8fbfd;border:1px solid var(--line);border-radius:12px}.quick summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 14px}.quick .reveal{border-top:1px solid var(--line);background:#fff;padding:12px 14px;font-size:14px;border-radius:0 0 11px 11px}.footer{font-size:13px;color:var(--muted)}.footer a{overflow-wrap:anywhere}
+@media(max-width:690px){main{gap:13px;padding:12px 11px 36px}.card{padding:18px 14px}.hero{border-radius:19px}.grid2,.grid3{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.readout:last-child{grid-column:1/-1}.navinner{padding:7px 10px}.barrow{grid-template-columns:67px minmax(0,1fr) 79px;gap:6px}.barrow b{font-size:12px}.board{padding:10px}.mathrow{grid-template-columns:minmax(56px,.65fr) 16px minmax(0,2.8fr);gap:5px;font-size:13px}.problem{padding:13px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<nav class="nav" aria-label="Lesson sections"><div class="navinner"><a href="#experiment">Try the heat lab</a><a href="#three">Three capacities</a><a href="#materials">Materials</a><a href="#gases">Gases</a><a href="#worked">Worked example</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="main">
+<header class="hero"><div class="kicker">NCERT Class 11 Physics · Chapter 10 · §10.6</div><h1>Specific Heat Capacity</h1>
+<p>Why does a beach get hot while the sea still feels cool? Heat is energy; temperature rise is the <em>response</em>. The material and the amount of it decide how much the temperature moves.</p>
+<div class="chips"><span>Live heat lab</span><span>Same heat ≠ same temperature</span><span>Heat capacity &amp; molar heat</span><span>2 linked Exemplar solutions</span></div></header>
+
+<section class="card" id="experiment"><div class="eyebrow">01 / Try before the formula</div><h2>Give three substances the same heat. Who gets hottest?</h2>
+<p>Picture three well-insulated containers, initially at the same temperature, each with the <strong>same mass</strong>. Give each the same amount of energy. The water temperature rises least; copper rises most.</p>
+<div class="dashboard">
+<div class="labhead"><strong>Interactive heat lab</strong><span class="labtag">Ideal model · no heat loss</span></div>
+<div class="control"><label for="heatSlider">Heat delivered to <em>each</em> sample: <output id="heatLabel" for="heatSlider">10 kJ</output></label><input id="heatSlider" type="range" min="0" max="16" value="10" step="1"><div class="range-ends"><span>0 kJ</span><span>16 kJ</span></div></div>
+<div class="control"><label for="massSlider">Mass of <em>each</em> sample: <output id="massLabel" for="massSlider">1.00 kg</output></label><input id="massSlider" type="range" min=".5" max="2" value="1" step=".25"><div class="range-ends"><span>0.50 kg</span><span>2.00 kg</span></div></div>
+<div class="bars" role="group" aria-label="Temperature increase of three equal-mass samples; all bars share a zero-to-85-kelvin scale">
+<div class="barrow"><b>Water</b><div class="track"><div class="fill" id="barWater" style="background:#08799b;width:2.8%"></div></div><output id="outWater">+2.39 K</output></div>
+<div class="barrow"><b>Edible oil</b><div class="track"><div class="fill" id="barOil" style="background:#b9652b;width:6%"></div></div><output id="outOil">+5.09 K</output></div>
+<div class="barrow"><b>Copper</b><div class="track"><div class="fill" id="barCopper" style="background:#96536e;width:30.5%"></div></div><output id="outCopper">+25.88 K</output></div>
+</div>
+<div class="legend"><span><span class="dot" style="background:#08799b"></span>Water: 4186</span><span><span class="dot" style="background:#b9652b"></span>Oil: 1965</span><span><span class="dot" style="background:#96536e"></span>Copper: 386.4</span><span>Units: J kg<sup>−1</sup> K<sup>−1</sup></span></div>
+<div class="readouts" aria-live="polite"><div class="readout"><small>Common heat input</small><strong id="energyOut">10,000 J</strong></div><div class="readout"><small>Water temperature gain</small><strong id="waterOut">2.39 K</strong></div><div class="readout"><small>Copper temperature gain</small><strong id="copperOut">25.88 K</strong></div></div>
+</div>
+<div class="formula accent">
+<math display="block" aria-label="Temperature change equals heat divided by mass times specific heat capacity"><semantics><mrow><mi>ΔT</mi><mo>=</mo><mfrac><mi>Q</mi><mrow><mi>m</mi><mi>s</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta T=\frac{Q}{ms}</annotation></semantics></math>
+<p>For a single phase and a roughly constant specific heat over this temperature range.</p></div>
+<details class="predict"><summary>Predict here: With heat input unchanged, what happens if you double the mass?</summary><div class="reveal"><strong>Every temperature rise halves.</strong> More mass shares the same energy: the denominator <em>m s</em> doubles. Try 1 kg and 2 kg in the lab.</div></details>
+<details class="predict"><summary>Predict here: With the same mass, how much heat would water need for twice the temperature rise?</summary><div class="reveal"><strong>Twice as much energy</strong> (if the specific heat stays approximately constant). This is exactly the first NCERT hot-water experiment.</div></details>
+<div class="note"><strong>Connect the dots:</strong> §10.2 separated <em>heat</em> (energy transferred) from <em>temperature</em> (state). §10.5 explained <em>size changes</em> caused by heating. Now §10.6 asks: <em>How much heat produces a chosen temperature rise?</em></div>
+</section>
+
+<section class="card" id="three"><div class="eyebrow">02 / The three related quantities</div><h2>One idea, three ways of counting the sample</h2>
+<div class="grid3">
+<div class="tile water"><h3>Heat capacity <em>S</em></h3><p>Heat needed to raise the temperature of the <strong>entire chosen body</strong> by 1 K.</p><div class="formula"><math display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">S=\frac{\Delta Q}{\Delta T}</annotation></semantics></math><p>Eq. 10.10 · J K<sup>−1</sup></p></div><p><strong>Depends on amount and material.</strong> A big pot of water has larger <em>S</em> than a cup.</p></div>
+<div class="tile oil"><h3>Specific heat <em>s</em></h3><p>Heat needed to raise <strong>1 kg of this material</strong> by 1 K.</p><div class="formula"><math display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mi>S</mi><mi>m</mi></mfrac><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>m</mi><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">s=\frac{S}{m}=\frac{\Delta Q}{m\Delta T}</annotation></semantics></math><p>Eq. 10.11 · J kg<sup>−1</sup> K<sup>−1</sup></p></div><p><strong>Property per kilogram.</strong> Water has a much greater <em>s</em> than copper.</p></div>
+<div class="tile copper"><h3>Molar heat <em>C</em></h3><p>Heat needed to raise <strong>1 mole of this material</strong> by 1 K.</p><div class="formula"><math display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mi>S</mi><mi>μ</mi></mfrac><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>μ</mi><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">C=\frac{S}{\mu}=\frac{\Delta Q}{\mu\Delta T}</annotation></semantics></math><p>Eq. 10.12 · J mol<sup>−1</sup> K<sup>−1</sup></p></div><p><strong>Property per mole.</strong> Here <em>μ</em> means number of moles, not mass.</p></div>
+</div>
+<div class="board" role="group" aria-label="Heat calculation written in separate aligned lines"><div class="boardtitle">On the board · rearranging the definition</div>
+<div class="mathrow"><div class="lhs">s</div><div class="eq">=</div><div class="rhs">ΔQ / (m ΔT)</div></div>
+<div class="mathrow"><div class="lhs">m s</div><div class="eq">=</div><div class="rhs">ΔQ / ΔT</div></div>
+<div class="mathrow"><div class="lhs">ΔQ</div><div class="eq">=</div><div class="rhs">m s ΔT</div></div>
+<div class="mathrow"><div class="lhs">S</div><div class="eq">=</div><div class="rhs">m s</div></div>
+<div class="mathrow"><div class="lhs">S</div><div class="eq">=</div><div class="rhs">μ C</div></div>
+</div>
+<div class="grid2"><div class="tile good"><h3>Unit check</h3><p>When mass is measured in kg and the temperature change in K,</p><p><strong>kg × (J kg<sup>−1</sup> K<sup>−1</sup>) × K = J.</strong></p><p>For a temperature <em>difference</em>, 1 °C and 1 K are the same size.</p></div><div class="tile"><h3>Important limits</h3><ul><li>These heat-capacity relations describe heating or cooling <strong>without a phase change</strong>.</li><li>Specific heat varies with temperature; treat <em>s</em> as approximately constant for modest changes.</li><li>For gases, also specify the heating constraint, as below.</li></ul></div></div>
+<details class="predict"><summary>Predict: Two identical copper blocks—one is twice as massive. Do they have the same heat capacity?</summary><div class="reveal"><strong>No.</strong> They have the same <em>specific</em> heat <em>s</em>, but the larger block has twice the heat capacity <em>S</em> because <em>S = m s</em>.</div></details>
+</section>
+
+<section class="card" id="materials"><div class="eyebrow">03 / What the material changes</div><h2>Water stores a lot of energy per degree</h2>
+<div class="tablebox"><table><thead><tr><th>Substance</th><th>Specific heat, <em>s</em> (J kg<sup>−1</sup> K<sup>−1</sup>)</th></tr></thead><tbody>
+<tr><td><strong>Water</strong></td><td>4186.0</td></tr><tr><td>Ice</td><td>2060</td></tr><tr><td>Edible oil</td><td>1965</td></tr><tr><td>Aluminium</td><td>900.0</td></tr><tr><td>Glass</td><td>840</td></tr><tr><td>Iron</td><td>450</td></tr><tr><td><strong>Copper</strong></td><td>386.4</td></tr><tr><td>Lead</td><td>127.7</td></tr></tbody></table></div>
+<p class="mini">Selected values from NCERT Table 10.3 at room temperature and atmospheric pressure. These are measured approximations, not universal constants at every temperature.</p>
+<figure class="visual"><svg viewBox="0 0 680 238" role="img" aria-labelledby="shoreTitle shoreDesc"><title id="shoreTitle">Land and water respond differently to daytime heat</title><desc id="shoreDesc">Qualitative cross section of sand and sea. Sunlight warms the land surface quickly; the sea changes temperature more slowly because of effective heat capacity and mixing.</desc>
+<rect width="680" height="238" rx="13" fill="#e8f5fc"/><rect width="680" height="136" fill="#d5ebf7"/><circle cx="567" cy="40" r="22" fill="#fac35b"/><g stroke="#f0b24d" stroke-width="3"><path d="M567 5v-5M567 75v10M532 40h-13M602 40h13M542 15l-8-8M592 65l8 8M592 15l8-8M542 65l-8 8"/></g><path d="M0 135 L320 135 L354 155 L680 155 L680 238 L0 238Z" fill="#e8c08b"/><path d="M352 155H680V213Q630 207 575 213T465 213T352 213Z" fill="#78c6d9"/><path d="M352 156 Q412 149 473 157T593 156T680 158" fill="none" stroke="#fff" stroke-width="3"/><path d="M198 105 Q293 76 380 105" fill="none" stroke="#288caa" stroke-width="4" stroke-dasharray="8 7"/><path d="M372 100l13 5-13 7" fill="none" stroke="#288caa" stroke-width="4"/><g font-size="16" font-weight="800" text-anchor="middle"><text x="158" y="177" fill="#754a25">LAND</text><text x="520" y="190" fill="#155269">SEA</text></g><g font-size="13" fill="#24485e" text-anchor="middle"><text x="150" y="123">warms quickly</text><text x="515" y="126">warms slowly</text><text x="290" y="73" font-weight="750">sea breeze</text></g></svg><figcaption>Daytime explanation (schematic): land typically heats faster than the sea; cooler marine air can move towards warmer land.</figcaption></figure>
+<div class="grid2"><div class="tile water"><h3>In daily life</h3><ul><li>Car radiators use circulating water (often with additives) to carry away heat.</li><li>Hot-water bags release heat over time as water cools.</li><li>The sea changes temperature more slowly than nearby land, helping create sea breezes.</li></ul></div><div class="tile oil"><h3>What not to overclaim</h3><p>Heat capacity is <em>one</em> reason. Real land–sea temperatures also depend on sunlight absorption, evaporation, depth, mixing, and energy exchange with the air. A large <em>s</em> alone does not give a precise wind speed.</p></div></div>
+<details class="predict"><summary>Predict: Why do deserts often have hot days and cold nights?</summary><div class="reveal"><strong>The surface responds quickly to energy gain and loss.</strong> Dry soil and sand generally have less effective thermal buffering than a large mixed water body; sparse moisture also limits evaporative cooling. Air humidity, clouds and radiation matter too.</div></details>
+</section>
+
+<section class="card" id="gases"><div class="eyebrow">04 / Gases have an extra condition</div><h2>Same gas. Same temperature gain. Different heat needed.</h2>
+<p>Recall the gas piston from §10.4. When a gas heats at <strong>fixed volume</strong>, the piston cannot move. At <strong>fixed pressure</strong>, the gas can expand and do work. Thus the molar specific heat of an ideal gas at constant pressure is larger than at constant volume.</p>
+<div class="grid2"><div class="tile water"><h3>Fixed volume · C<sub>V</sub></h3>
+<figure class="visual"><svg viewBox="0 0 320 150" role="img" aria-label="Gas in a rigid fixed-volume chamber with no moving piston"><rect x="40" y="22" width="230" height="93" rx="9" fill="#cceaf4" stroke="#478ca7" stroke-width="3"/><g fill="#1683a4"><circle cx="70" cy="48" r="5"/><circle cx="112" cy="88" r="5"/><circle cx="173" cy="58" r="5"/><circle cx="224" cy="93" r="5"/><circle cx="238" cy="53" r="5"/><circle cx="92" cy="108" r="5"/><circle cx="166" cy="103" r="5"/></g><path d="M36 123L47 137L58 123" fill="none" stroke="#b9652b" stroke-width="3"/><text x="155" y="143" text-anchor="middle" fill="#26627c" font-size="14">No boundary movement</text></svg></figure><p>Volume is held constant: expansion work at the boundary is zero in this idealised piston model.</p></div>
+<div class="tile oil"><h3>Fixed pressure · C<sub>P</sub></h3>
+<figure class="visual"><svg viewBox="0 0 320 150" role="img" aria-label="Gas pushing a freely movable piston outward while pressure remains fixed"><rect x="23" y="26" width="245" height="87" rx="9" fill="#f1e1cf" stroke="#c58b53" stroke-width="2"/><rect x="28" y="31" width="205" height="77" fill="#fbeac9"/><rect x="231" y="20" width="11" height="99" rx="3" fill="#697f90"/><path d="M242 68H291" stroke="#697f90" stroke-width="8" stroke-linecap="round"/><path d="M265 30h35l-9-7M300 30l-9 7" fill="none" stroke="#b9652b" stroke-width="3"/><g fill="#cb7e45"><circle cx="66" cy="50" r="5"/><circle cx="113" cy="82" r="5"/><circle cx="160" cy="55" r="5"/><circle cx="207" cy="95" r="5"/><circle cx="77" cy="95" r="5"/><circle cx="177" cy="96" r="5"/><circle cx="223" cy="47" r="5"/></g><text x="160" y="143" text-anchor="middle" fill="#865525" font-size="14">Gas expands and does work</text></svg></figure><p>The moving piston lets the gas expand; some of the supplied heat supports expansion work.</p></div></div>
+<div class="formula accent"><math display="block" aria-label="Molar heat capacity at constant pressure is greater than molar heat capacity at constant volume"><semantics><mrow><msub><mi>C</mi><mi>P</mi></msub><mo>&gt;</mo><msub><mi>C</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">C_P>C_V</annotation></semantics></math><p>For ordinary ideal gases; full thermodynamic reasoning comes in the next chapter.</p></div>
+<div class="tablebox"><table><thead><tr><th>Gas</th><th>C<sub>P</sub> (J mol<sup>−1</sup> K<sup>−1</sup>)</th><th>C<sub>V</sub> (J mol<sup>−1</sup> K<sup>−1</sup>)</th></tr></thead><tbody><tr><td>He</td><td>20.8</td><td>12.5</td></tr><tr><td>H<sub>2</sub></td><td>28.8</td><td>20.4</td></tr><tr><td>N<sub>2</sub></td><td>29.1</td><td>20.8</td></tr><tr><td>O<sub>2</sub></td><td>29.4</td><td>21.1</td></tr><tr><td>CO<sub>2</sub></td><td>37.0</td><td>28.5</td></tr></tbody></table></div>
+<p class="mini">NCERT Table 10.4. At fixed gas amount, the measured molar heat capacity depends on the constraint. P and V here are subscripts, not multipliers.</p>
+<div class="board" role="group" aria-label="Helium comparison with aligned individual calculation steps"><div class="boardtitle">Same 1 mol helium · same 10 K rise</div>
+<div class="mathrow"><div class="lhs">ΔQ<sub>V</sub></div><div class="eq">=</div><div class="rhs">μ C<sub>V</sub> ΔT</div></div>
+<div class="mathrow"><div class="lhs">ΔQ<sub>V</sub></div><div class="eq">=</div><div class="rhs">(1 mol)(12.5 J mol<sup>−1</sup> K<sup>−1</sup>)(10 K)</div></div>
+<div class="mathrow"><div class="lhs">ΔQ<sub>V</sub></div><div class="eq">=</div><div class="rhs"><strong>125 J</strong></div></div>
+<div class="mathrow"><div class="lhs">ΔQ<sub>P</sub></div><div class="eq">=</div><div class="rhs">μ C<sub>P</sub> ΔT</div></div>
+<div class="mathrow"><div class="lhs">ΔQ<sub>P</sub></div><div class="eq">=</div><div class="rhs">(1 mol)(20.8 J mol<sup>−1</sup> K<sup>−1</sup>)(10 K)</div></div>
+<div class="mathrow"><div class="lhs">ΔQ<sub>P</sub></div><div class="eq">=</div><div class="rhs"><strong>208 J</strong></div></div>
+</div>
+<details class="predict"><summary>Predict here: Which heating needs more energy for a fixed temperature rise—constant pressure or constant volume?</summary><div class="reveal"><strong>Constant pressure.</strong> For this helium example, 208 J rather than 125 J. Both cases heat the same mole count by 10 K, but only the constant-pressure case has expansion work.</div></details>
+</section>
+
+<section class="card" id="worked"><div class="eyebrow">05 / One full worked example</div><h2>Heat 250 g of water from 20 °C to 50 °C</h2>
+<p><strong>Given:</strong> Mass = 250 g; initial temperature = 20 °C; final temperature = 50 °C; specific heat of water = 4186 J kg<sup>−1</sup> K<sup>−1</sup>.</p>
+<p><strong>To find:</strong> Heat supplied, assuming no losses and no boiling.</p>
+<p><strong>Idea:</strong> Convert grams to kilograms, find the temperature difference in kelvin, then use the mass-specific-heat law.</p>
+<div class="board" role="group" aria-label="Each arithmetic step for heating water on its own aligned line"><div class="boardtitle">Steps · align the equals signs</div>
+<div class="mathrow"><div class="lhs">m</div><div class="eq">=</div><div class="rhs">250 g / 1000</div></div>
+<div class="mathrow"><div class="lhs">m</div><div class="eq">=</div><div class="rhs">0.250 kg</div></div>
+<div class="mathrow"><div class="lhs">ΔT</div><div class="eq">=</div><div class="rhs">50 °C − 20 °C</div></div>
+<div class="mathrow"><div class="lhs">ΔT</div><div class="eq">=</div><div class="rhs">30 K</div></div>
+<div class="mathrow"><div class="lhs">Q</div><div class="eq">=</div><div class="rhs">m s ΔT</div></div>
+<div class="mathrow"><div class="lhs">Q</div><div class="eq">=</div><div class="rhs">(0.250 kg)(4186 J kg<sup>−1</sup> K<sup>−1</sup>)(30 K)</div></div>
+<div class="mathrow"><div class="lhs">Q</div><div class="eq">=</div><div class="rhs">31,395 J</div></div>
+<div class="mathrow"><div class="lhs">Q</div><div class="eq">=</div><div class="rhs">31.4 kJ (three significant figures)</div></div></div>
+<p class="answer"><strong>Answer:</strong> About 31.4 kJ is required.</p>
+<div class="note"><strong>Exam habit:</strong> Never confuse a temperature value with a temperature <em>change</em>. A rise of 30 °C is a rise of 30 K; do not add 273 to that difference.</div>
+</section>
+
+<section class="card" id="exemplar"><div class="eyebrow">06 / NCERT Exemplar · carefully chosen bridges</div><h2>Apply heat capacity in real situations</h2>
+<p class="lead">The linked Exemplar PDF calls this topic <strong>Chapter 11</strong> (older numbering), whereas this textbook labels it §10.6 of Chapter 10. The Exemplar has no stand-alone numerical question devoted only to Eq. 10.11; the two relevant questions below combine heat capacity with the coming ideas of phase change, calorimetry and cooling.</p>
+<div class="problem" id="ex20"><h3>Exemplar 11.20 · Supercooled water suddenly freezes</h3>
+<div class="stem">100 g of water is supercooled to −10 °C. A disturbance makes some water freeze. Find the final temperature and mass frozen. The question gives water’s specific heat as 1 cal g<sup>−1</sup> °C<sup>−1</sup> and latent heat of fusion as 80 cal g<sup>−1</sup>.</div>
+<p class="stage">Given</p><p>100 g water at −10 °C; <em>s</em> = 1 cal g<sup>−1</sup> °C<sup>−1</sup>; <em>L</em> = 80 cal g<sup>−1</sup>.</p>
+<p class="stage">To find</p><p>Final temperature and mass of ice formed.</p>
+<p class="stage">Idea</p><p>Freezing releases latent heat. That heat warms the supercooled sample to its freezing point. Use the standard NCERT approximation that the full 100 g has water’s stated heat capacity over the 10 °C warming.</p>
+<p class="stage">Steps</p><div class="board" role="group" aria-label="Supercooled water energy balance with one equality per row"><div class="boardtitle">Heat released by freezing = heat to reach 0 °C</div>
+<div class="mathrow"><div class="lhs">ΔT</div><div class="eq">=</div><div class="rhs">0 °C − (−10 °C)</div></div>
+<div class="mathrow"><div class="lhs">ΔT</div><div class="eq">=</div><div class="rhs">10 °C</div></div>
+<div class="mathrow"><div class="lhs">Q<sub>warm</sub></div><div class="eq">=</div><div class="rhs">m s ΔT</div></div>
+<div class="mathrow"><div class="lhs">Q<sub>warm</sub></div><div class="eq">=</div><div class="rhs">(100 g)(1 cal g<sup>−1</sup> °C<sup>−1</sup>)(10 °C)</div></div>
+<div class="mathrow"><div class="lhs">Q<sub>warm</sub></div><div class="eq">=</div><div class="rhs">1000 cal</div></div>
+<div class="mathrow"><div class="lhs">Q<sub>freeze</sub></div><div class="eq">=</div><div class="rhs">m<sub>ice</sub> L</div></div>
+<div class="mathrow"><div class="lhs">m<sub>ice</sub> L</div><div class="eq">=</div><div class="rhs">1000 cal</div></div>
+<div class="mathrow"><div class="lhs">m<sub>ice</sub></div><div class="eq">=</div><div class="rhs">1000 cal / (80 cal g<sup>−1</sup>)</div></div>
+<div class="mathrow"><div class="lhs">m<sub>ice</sub></div><div class="eq">=</div><div class="rhs">12.5 g</div></div></div>
+<p class="stage">Answer</p><p class="answer">The mixture reaches <strong>0 °C</strong>; about <strong>12.5 g freezes</strong>, leaving about 87.5 g liquid water. This is a bridge to latent heat, not a pure single-phase problem.</p>
+</div>
+<div class="problem" id="ex21"><h3>Exemplar 11.21 · When should the cold water be added?</h3>
+<div class="stem">Ramesh fills one-third of a bucket with hot water. He must leave for 5–10 minutes before bathing. Is it better to (i) add the remaining two-thirds cold water now, or (ii) let the hot water stand and add the cold water immediately before bathing?</div>
+<p class="stage">Given</p><p>Same bucket; one-third initially hot water, two-thirds cold water at room temperature; equal wait before use.</p>
+<p class="stage">To find</p><p>Which option keeps the final bath water warmer?</p>
+<p class="stage">Idea</p><p>With all water mixed, the mass and total heat capacity exposed to cooling are greater, while the temperature difference from room air is smaller. Under the usual same-container, comparable heat-loss assumptions, this reduces cooling during the wait.</p>
+<p class="stage">Steps</p><div class="board" role="group" aria-label="Water-bucket comparison with separate aligned algebra steps"><div class="boardtitle">Ideal same-water heat balance</div>
+<div class="mathrow"><div class="lhs">m<sub>hot</sub></div><div class="eq">=</div><div class="rhs">M / 3</div></div>
+<div class="mathrow"><div class="lhs">m<sub>cold</sub></div><div class="eq">=</div><div class="rhs">2M / 3</div></div>
+<div class="mathrow"><div class="lhs">T<sub>mix</sub></div><div class="eq">=</div><div class="rhs">(m<sub>hot</sub>T<sub>hot</sub> + m<sub>cold</sub>T<sub>room</sub>) / M</div></div>
+<div class="mathrow"><div class="lhs">T<sub>mix</sub></div><div class="eq">=</div><div class="rhs">(T<sub>hot</sub> + 2T<sub>room</sub>) / 3</div></div>
+<div class="mathrow"><div class="lhs">S<sub>full</sub></div><div class="eq">=</div><div class="rhs">M s</div></div>
+<div class="mathrow"><div class="lhs">S<sub>hot-only</sub></div><div class="eq">=</div><div class="rhs">(M / 3) s</div></div>
+<div class="mathrow"><div class="lhs">S<sub>full</sub></div><div class="eq">=</div><div class="rhs">3S<sub>hot-only</sub></div></div>
+</div>
+<p>Option (i) starts the waiting period nearer room temperature and with three times the water heat capacity. Option (ii) leaves a small, much hotter quantity exposed to a larger temperature difference for the whole wait; it typically loses more useful heat.</p>
+<p class="stage">Answer</p><p class="answer"><strong>Option (i): add the cold water before waiting.</strong> The exact temperature difference requires a heat-loss model; the question gives no cooling coefficient, so inventing a numerical final temperature would be wrong.</p>
+</div>
+<div class="note warn"><strong>Scope check:</strong> The freezing calculation uses latent heat (§10.8); the bucket reasoning previews calorimetry (§10.7) and cooling (§10.11). The chapter’s original Exemplar does not map one-to-one to its current textbook subsection headings.</div>
+</section>
+
+<section class="card" id="recall"><div class="eyebrow">07 / Check before you go</div><h2>Quick recall · tap to reveal</h2><div class="quick">
+<details><summary>1. What does specific heat capacity actually measure?</summary><div class="reveal">Heat needed to raise 1 kg of a substance by 1 K, without phase change, under the stated conditions.</div></details>
+<details><summary>2. Which has the greater temperature rise for the same heat and mass: water or copper?</summary><div class="reveal"><strong>Copper.</strong> Its specific heat is much lower, so the same supplied energy gives a larger temperature change.</div></details>
+<details><summary>3. A body’s mass doubles. What changes: S or s?</summary><div class="reveal"><strong>S doubles;</strong> specific heat <strong>s stays the same</strong> for the same material and temperature conditions.</div></details>
+<details><summary>4. What is the SI unit of molar specific heat capacity?</summary><div class="reveal">J mol<sup>−1</sup> K<sup>−1</sup>.</div></details>
+<details><summary>5. Why are two gas heat capacities C<sub>P</sub> and C<sub>V</sub> needed?</summary><div class="reveal">Constant-pressure heating can involve expansion work; constant-volume heating has no boundary expansion work. For an ideal gas, C<sub>P</sub> is greater than C<sub>V</sub>.</div></details>
+<details><summary>6. For a 15 °C temperature rise, what is ΔT in kelvin?</summary><div class="reveal"><strong>15 K.</strong> The size of the Celsius degree and kelvin are equal for a temperature difference.</div></details>
+<details><summary>7. Does Q = m s ΔT work during melting at fixed temperature?</summary><div class="reveal"><strong>Not by itself.</strong> A phase change needs latent heat even if temperature stays constant; that topic comes next.</div></details>
+</div></section>
+<footer class="footer"><p>Sources: NCERT Class 11 Physics, Chapter 10, §10.6 (equations 10.10–10.12; Tables 10.3 and 10.4) and NCERT Physics Exemplar, Chapter 11, questions 11.20 and 11.21. <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" rel="noopener noreferrer" target="_blank">Official Exemplar questions (PDF)</a>. Calculations are educational approximations; real heating may include losses and changing material properties.</p></footer>
+</main>
+<script>
+(function(){
+  "use strict";
+  var heatSlider=document.getElementById("heatSlider");
+  var massSlider=document.getElementById("massSlider");
+  var substances=[
+    {name:"Water",capacity:4186,bar:"barWater",out:"outWater"},
+    {name:"Oil",capacity:1965,bar:"barOil",out:"outOil"},
+    {name:"Copper",capacity:386.4,bar:"barCopper",out:"outCopper"}
+  ];
+  function updateLab(){
+    var q=Number(heatSlider.value)*1000;
+    var m=Number(massSlider.value);
+    if(!Number.isFinite(q)||!Number.isFinite(m)||m<=0){return;}
+    document.getElementById("heatLabel").textContent=(q/1000).toFixed(0)+" kJ";
+    document.getElementById("massLabel").textContent=m.toFixed(2)+" kg";
+    document.getElementById("energyOut").textContent=q.toLocaleString("en-IN")+" J";
+    substances.forEach(function(sample){
+      var rise=q/(m*sample.capacity);
+      document.getElementById(sample.out).textContent="+"+rise.toFixed(2)+" K";
+      document.getElementById(sample.bar).style.width=Math.min(100,Math.max(0,rise/85*100)).toFixed(2)+"%";
+    });
+    document.getElementById("waterOut").textContent=(q/(m*4186)).toFixed(2)+" K";
+    document.getElementById("copperOut").textContent=(q/(m*386.4)).toFixed(2)+" K";
+  }
+  heatSlider.addEventListener("input",updateLab);
+  massSlider.addEventListener("input",updateLab);
+  updateLab();
+})();
+</script>
+</body>
+</html>
