@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.12 · Angular Momentum about a Fixed Axis | NCERT XI Physics</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Segmented controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+/* Section 6.12 integrated editorial lesson — no external dependencies */
+html{scroll-behavior:smooth} body{line-height:1.66;letter-spacing:.002em}header{position:relative;top:auto;padding:26px max(18px,calc((100vw - 920px)/2));background:radial-gradient(ellipse at 12% 10%,#173e50,transparent 55%),linear-gradient(135deg,#131d34,#0b1120);border-bottom:1px solid #35465b}
+header h1{font-size:clamp(1.72rem,4vw,2.75rem);line-height:1.12;letter-spacing:-.035em;max-width:820px;margin:12px 0}header p{font-size:clamp(.91rem,2vw,1.05rem);max-width:650px;line-height:1.65}header .badge{font-size:11px;padding:5px 10px}
+.eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--green)}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.hero-chip{border:1px solid #476076;background:#182941;border-radius:99px;padding:6px 10px;font-size:.77rem;color:#deebf8}
+.nav-wrap{top:0}.tabs{max-width:950px;margin:auto}.tab{font-size:12px}main{max-width:950px;padding:22px clamp(12px,3vw,26px) 68px}
+.panel,.panel.active{display:block!important;animation:none!important;scroll-margin-top:88px}.panel>.card{border-color:#354965}
+.lesson{margin:24px 0 19px;padding:clamp(18px,3vw,28px);background:#111d32;border:1px solid #30445f;border-radius:17px;scroll-margin-top:88px}
+.lesson h2{font-size:clamp(1.28rem,3vw,1.65rem);letter-spacing:-.02em;color:#fff;margin:0 0 10px;line-height:1.3}.lesson h3{font-size:1.05rem;color:#d3eaff;margin:20px 0 8px}.lesson p,.lesson li{font-size:.945rem;color:#d4e0ee;line-height:1.76}
+.lesson p+p{margin-top:9px}.lesson ul,.lesson ol{padding-left:22px;margin:10px 0 14px}.lesson li+li{margin-top:6px}
+.lesson .kicker{font-size:.77rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:.12em;margin:0 0 7px}
+.lesson strong{color:#fff}.lesson em{color:#e3eafe}
+.eq{padding:12px 16px;margin:11px 0;background:#091426;border:1px solid #355069;border-radius:11px;display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;overflow-x:auto}
+.eq .formula{font-size:clamp(.91rem,2.5vw,1.15rem);font-weight:720;color:#f0fcff;white-space:nowrap;letter-spacing:.01em;line-height:1.7}
+.eq small{font:700 .72rem/1.4 ui-monospace,monospace;white-space:nowrap;color:#88ccea}
+.mini-eq{display:inline-block;background:#10273a;border:1px solid #29506b;color:#e9f8ff;border-radius:5px;padding:1px 6px;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,monospace;font-size:.87em}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.note-box{padding:14px 16px;background:#17263d;border:1px solid #35516b;border-radius:12px}.note-box h3{font-size:.94rem;margin:0 0 5px;color:#7dd3fc}.note-box p{font-size:.86rem;line-height:1.68;margin:0}
+.proof{counter-reset:proof;list-style:none!important;padding:0!important}.proof li{position:relative;padding:10px 12px 10px 46px;background:#15253a;border:1px solid #2d415b;border-radius:9px;margin:8px 0!important}.proof li::before{counter-increment:proof;content:counter(proof);position:absolute;left:13px;top:11px;width:23px;height:23px;display:grid;place-items:center;background:#164e63;border-radius:7px;color:#7dd3fc;font-weight:800;font-size:.82rem}
+.lesson .insight{border-left:3px solid #34d399;background:#0d2b2b;padding:12px 15px;border-radius:0 9px 9px 0;margin:13px 0}
+.lesson .caution{border-left:3px solid #fbbf24;background:#352a1d;padding:12px 15px;border-radius:0 9px 9px 0;margin:13px 0}
+.lesson .quizlet{background:#101f32;border:1px dashed #52708a;border-radius:12px;padding:15px;margin:15px 0}
+.lesson details{background:#152c3b;border:1px solid #36566c;border-radius:9px;padding:10px 13px;margin-top:10px}.lesson summary{cursor:pointer;color:#7dd3fc;font-weight:750}.lesson details p{margin-top:9px}
+.lesson table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}.lesson table th{background:#223850;color:#e2f2ff;text-align:left}.lesson table td,.lesson table th{padding:10px 12px;vertical-align:top;border:1px solid #354963}.lesson table td{color:#d7e2ee}.table-scroll{overflow-x:auto}
+.lesson .example{margin-top:17px;padding:15px 17px;background:#132a3b;border:1px solid #365d70;border-radius:12px}.lesson .example h3{margin:0 0 7px;color:#9ce6d4}
+.legend-line{font-size:.8rem;color:#9cb2c8}.scroll-tip{font-size:.76rem;color:#9fbacb;margin:4px 0 8px}
+.stage{overflow-x:auto!important;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#416f88 #0e1728}
+.stage-hint{font-size:10px;max-width:calc(100% - 16px);text-overflow:ellipsis;overflow:hidden}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));}.metric .v{overflow-wrap:anywhere}.card-sub{line-height:1.55}.formula-box{font-size:12px}
+.bottom-nav{display:none!important}
+footer{margin:22px 0;text-align:center;color:#a1b3c6;font-size:.8rem;border-top:1px solid #2e455f;padding-top:22px}
+@media(max-width:650px){header{padding:21px 16px}.lesson{padding:17px 14px}.note-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric .v{font-size:12px}.stage canvas{width:720px!important;max-width:none!important;height:auto!important;touch-action:pan-x}.stage:focus-visible{outline:3px solid #38bdf8}.nav-wrap{position:sticky;top:0}.lesson .eq .formula{font-size:.88rem}.tab{font-size:11px}.lesson table{min-width:520px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} .panel{animation:none}.tab{transition:none}}
+@media print{body,html{background:white!important;color:#172033!important}.nav-wrap,.stage,.btn-row,.scroll-tip{display:none!important}.lesson,.card{background:white!important;color:black!important;break-inside:avoid}.lesson p,.lesson li,.lesson h2,.lesson strong,.lesson h3{color:#172033!important}.eq{border:1px solid #999;background:#fff}.eq .formula{color:#172033}}
+
+</style>
+</head>
+<body>
+
+<a href="#lesson-start" class="skip" style="position:absolute;top:-100px;left:10px;z-index:200;background:#fff;color:#000;padding:8px" onfocus="this.style.top='8px'" onblur="this.style.top='-100px'">Skip to lesson</a>
+<header>
+<div class="eyebrow">Physics / Systems of Particles and Rotational Motion</div>
+<div class="badge">NCERT Class XI · 6.12 · NEET / JEE</div>
+<h1>Angular momentum<br>about a fixed axis</h1>
+<p>One axis. Two very different facts: the <strong>axial component</strong> obeys <strong>L<sub>z</sub> = Iω</strong>, but the <strong>complete vector</strong> can tilt away from that axis. Learn the distinction, test it live, then apply conservation.</p>
+<div class="hero-chips"><span class="hero-chip">4 working interactive labs</span><span class="hero-chip">4 solved NCERT Exemplar questions</span><span class="hero-chip">Derivations · intuition · traps</span><span class="hero-chip">Offline / single HTML file</span></div>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs">
+<button class="tab active" data-target="sec-sym">① Vector explorer</button>
+<button class="tab" data-target="sec-skater">② Swivel chair</button>
+<button class="tab" data-target="sec-drop">③ Disc coupling</button>
+<button class="tab" data-target="sec-diver">④ Diver</button>
+<button class="tab" data-target="sec-quiz">⑤ Interactive quiz</button>
+</div></div>
+
+<main>
+<section class="lesson" id="lesson-start">
+<div class="kicker">Start here · 60-second overview</div>
+<h2>The principle that makes the whole section work</h2>
+<p>Imagine a spinning wheel, a person turning on a chair, and two discs touching. Their shape and angular speed may change, but only an <strong>external torque about the chosen axis</strong> can change their total <em>axial</em> angular momentum. This is the rotational cousin of conserving linear momentum.</p>
+<div class="eq"><div class="formula">L<sub>z</sub> = Iω</div><small>NCERT (6.42b)</small></div>
+<div class="eq"><div class="formula">τ<sub>z,ext</sub> = d(Iω)/dt</div><small>NCERT (6.43c)</small></div>
+<div class="eq"><div class="formula">τ<sub>z,ext</sub> = 0 &nbsp;⇒&nbsp; I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub></div><small>NCERT (6.44)</small></div>
+<div class="note-grid">
+<div class="note-box"><h3>What must you already know?</h3><p>Cross product <span class="mini-eq">r × p</span>, tangential speed <span class="mini-eq">v = rω</span>, moment of inertia <span class="mini-eq">I = Σmr²</span>, and the right-hand rule.</p></div>
+<div class="note-box"><h3>What will you be able to do?</h3><p>Resolve angular momentum into axial/transverse parts; identify when L and ω align; use torque and conservation; explain energy changes; solve disc coupling and common exam traps.</p></div>
+</div>
+</section>
+<section class="lesson" id="geometry"><div class="kicker">01 · Build the mathematics</div>
+<h2>Why a particle's angular momentum need not follow the rotation axis</h2>
+<p>Pick a fixed <strong>z-axis</strong>. A particle at P revolves in a horizontal circle with centre C on the axis; O is the chosen origin on the same axis. Its position vector splits into two pieces: <strong>OP = OC + CP</strong>, with OC vertical and CP radial.</p>
+<ol class="proof">
+<li><strong>Start from the vector definition.</strong><div class="eq"><span class="formula"><b>L</b> = Σ(<b>r</b><sub>i</sub> × <b>p</b><sub>i</sub>) ; &nbsp; <b>l</b> = <b>r</b> × m<b>v</b></span><small>(6.25b)</small></div></li>
+<li><strong>Split the position vector.</strong><div class="eq"><span class="formula"><b>l</b> = (<b>OC</b> × m<b>v</b>) + (<b>CP</b> × m<b>v</b>)</span><small>distributive law</small></div>The first term is transverse to z; the second points along the axis.</li>
+<li><strong>Evaluate the axial term.</strong> CP is radial, v is tangential, so they are perpendicular. Since <span class="mini-eq">v = ωr<sub>⊥</sub></span>,<div class="eq"><span class="formula"><b>l</b><sub>z</sub> = mr<sub>⊥</sub><sup>2</sup>ω <b>k̂</b></span><small>right-hand rule</small></div></li>
+<li><strong>Add every particle.</strong> A rigid body has the same signed ω for all particles:<div class="eq"><span class="formula"><b>L</b><sub>z</sub> = (Σ m<sub>i</sub>r<sub>⊥i</sub><sup>2</sup>)ω <b>k̂</b> = Iω <b>k̂</b></span><small>(6.42b)</small></div></li>
+</ol>
+<p>Here <strong>r<sub>⊥</sub></strong> is the shortest distance to the <em>axis</em>, not the distance OP to the origin. The definition of I always uses distances perpendicular to the selected rotation axis.</p>
+<div class="eq"><span class="formula"><b>L</b> = <b>L</b><sub>z</sub> + <b>L</b><sub>⊥</sub></span><small>(6.42c)</small></div>
+<div class="eq"><span class="formula"><b>L</b><sub>⊥</sub> = Σ (<b>OC</b><sub>i</sub> × m<sub>i</sub><b>v</b><sub>i</sub>)</span><small>(6.42a)</small></div>
+<div class="insight"><strong>Key insight:</strong> A rotating particle at height z ≠ 0 has a transverse angular-momentum contribution. Translation is different: for any particle, linear momentum <span class="mini-eq"><b>p</b> = m<b>v</b></span> always points in the direction of v.</div>
+<div class="quizlet"><strong>Predict before exploring:</strong> Two equal masses rotate diametrically opposite. If both are at the same height, will transverse components cancel? What if one is above O and one below?<details><summary>Reveal prediction</summary><p>Equal heights: yes, the transverse contributions cancel. Opposite heights: no, the transverse terms reinforce, even though the axial components still add. Try the two states in the live 3D visual immediately below.</p></details></div>
+</section>
+
+  <!-- ================= 1. L = L_z + L_perp & SYMMETRY (3D CANVAS) ================= -->
+  <section id="sec-sym" class="panel active"><h2 class="kicker">LIVE LAB A · Axis versus total vector</h2>
+    <div class="card">
+      <div class="card-title">1. L = L_z + L⊥: Why Symmetry Matters</div>
+      <div class="card-sub">Drag to orbit the 3D view! Switch between a <strong>Symmetric</strong> pair of masses and an <strong>Asymmetric</strong> dumbbell to see when total <strong>L</strong> aligns with <strong>ω</strong>!</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="sym-yes">Symmetric (L⊥ = 0)</button>
+        <button class="seg-btn" id="sym-no">Asymmetric (L⊥ ≠ 0)</button>
+      </div>
+
+      <p class="scroll-tip">↔ Phone tip: swipe sideways to see the full-size diagram. Canvas and controls remain interactive.</p><div class="stage" tabindex="0" role="region" aria-label="Interactive physical simulation; horizontally scrollable on small screens">
+        <canvas id="cv-sym" width="720" height="480"></canvas>
+        <div class="stage-hint">Drag to rotate 3D view • Gold = Total L, Green = L_z = Iω k̂</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Angular Velocity ω</span><span id="val-sy-w">2.0 rad/s</span></div>
+        <input type="range" id="sl-sy-w" min="0.5" max="4.0" step="0.1" value="2.0">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-sy-toggle">Pause</button>
+        <button class="btn" id="btn-sy-view">Reset 3D Angle</button><button class="btn" id="orbit-left">↶ Orbit left</button><button class="btn" id="orbit-right">↷ Orbit right</button>
+      </div>
+
+      <div class="formula-box" id="f-sym">Symmetric: l₁⊥ + l₂⊥ = 0  ⇒  L = L_z = I·ω k̂ (Parallel to ω!)</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Axial L_z = Iω</div><div class="v green" id="ro-sy-lz">8.0</div></div>
+        <div class="metric"><div class="k">Perp. |L⊥|</div><div class="v rose" id="ro-sy-lp">0.0</div></div>
+        <div class="metric"><div class="k">L ∥ ω ?</div><div class="v amber" id="ro-sy-par">YES!</div></div>
+      </div>
+
+      <div class="callout" id="sym-callout">
+        <strong>NCERT Section 6.12 Key Result:</strong> For any rigid body rotating about a fixed z-axis, the axial component is always <strong>L_z = Iω</strong>. When the body is <strong>symmetric</strong> about the axis, perpendicular components cancel in opposite pairs (L⊥ = 0), so <strong>L = Iω k̂</strong> points cleanly along the axis!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. SWIVEL CHAIR / ICE SKATER (6.12.1) ================= -->
+  <section class="lesson" id="symmetry">
+<div class="kicker">02 · The vector trap</div><h2>When does total <b>L</b> equal Iω along the axis?</h2>
+<p>If the mass distribution has <strong>rotational symmetry about z</strong>, diametrically opposite particles cancel the transverse terms. Then the total vector is axial. This symmetry is a <strong>sufficient condition</strong>; more generally, the rotation axis must be a <strong>principal axis of inertia</strong> for <b>L</b> to align with ω.</p>
+<div class="eq"><span class="formula">Symmetric about z &nbsp;⇒&nbsp; <b>L</b><sub>⊥</sub> = 0 &nbsp;⇒&nbsp; <b>L</b> = Iω <b>k̂</b></span><small>(6.42d)</small></div>
+<div class="table-scroll"><table><thead><tr><th>Question</th><th>Always true for fixed-axis rotation?</th><th>Reason</th></tr></thead><tbody>
+<tr><td><span class="mini-eq">L<sub>z</sub> = Iω</span></td><td><strong>Yes</strong></td><td>Axial projection adds all mr²ω terms.</td></tr>
+<tr><td><span class="mini-eq"><b>L</b> ∥ <b>ω</b></span></td><td><strong>No</strong></td><td>Transverse terms can survive for an asymmetric rotor.</td></tr>
+<tr><td><span class="mini-eq"><b>L</b> = I<b>ω</b></span></td><td><strong>Only with axial alignment</strong></td><td>I is a scalar about the chosen axis, not a general replacement for the inertia tensor.</td></tr>
+<tr><td><span class="mini-eq"><b>p</b> ∥ <b>v</b></span></td><td><strong>Yes</strong></td><td>Linear momentum of a particle is m times its velocity.</td></tr></tbody></table></div>
+<div class="example"><h3>Worked vector example · tilted rotor</h3>
+<p>Two equal beads have mass 2 kg each, radius 0.30 m, and rotate with ω = +5 rad/s. One bead sits at z = +0.40 m, the opposite bead at z = −0.40 m.</p>
+<ol class="proof"><li>Compute inertia: <span class="mini-eq">I = 2 × 2 × (0.30)² = 0.36 kg·m²</span>.</li>
+<li>Axial angular momentum: <span class="mini-eq">L<sub>z</sub> = 0.36 × 5 = +1.80 kg·m²/s</span>.</li>
+<li>Each transverse term has magnitude <span class="mini-eq">mωrz = 2 × 5 × 0.30 × 0.40 = 1.20</span> and they point the same way, so <span class="mini-eq">|L<sub>⊥</sub>| = 2.40 kg·m²/s</span>.</li>
+<li>Magnitude of total vector: <span class="mini-eq">|<b>L</b>| = √(1.80² + 2.40²) = 3.00 kg·m²/s</span>.</li></ol>
+<p><strong>Conclusion:</strong> L<sub>z</sub> is 1.80, not 3.00. Never silently replace a full vector magnitude with its axial component.</p></div>
+<div class="caution"><strong>Important mechanical subtlety:</strong> An asymmetric rotor forces its <b>L</b><sub>⊥</sub> direction to rotate with the body. A bearing must generally supply a transverse reaction torque to keep the physical axis fixed. NCERT's projected fixed-axis equations set aside these constraint torques; interpret its <span class="mini-eq">d<b>L</b><sub>⊥</sub>/dt = 0</span> statement in that restricted idealisation, <strong>not</strong> as a general claim for every asymmetric rotor. The axial equation below remains valid.</div>
+</section>
+<section class="lesson" id="torque">
+<div class="kicker">03 · Dynamics from angular momentum</div><h2>Torque changes Iω — not necessarily ω alone</h2>
+<p>Apply the general law <span class="mini-eq">d<b>L</b>/dt = <b>τ</b><sub>ext</sub></span>, then take the component along the fixed z-axis. Because the axis direction is constant, differentiation gives:</p>
+<div class="eq"><span class="formula">τ<sub>z,ext</sub> = dL<sub>z</sub>/dt = d(Iω)/dt</span><small>(6.43a, c)</small></div>
+<div class="eq"><span class="formula">τ<sub>z,ext</sub> = Iα + ω(dI/dt)</span><small>product rule</small></div>
+<p>For an <strong>unchanging rigid body's mass distribution about its fixed axis</strong>, I is constant, so the familiar rotational law returns:</p>
+<div class="eq"><span class="formula">τ<sub>z,ext</sub> = Iα</span><small>(6.41)</small></div>
+<div class="note-grid"><div class="note-box"><h3>When torque is zero</h3><p>If <strong>net axial external torque</strong> is zero, L<sub>z</sub> stays constant. Angular speed can still change if the system changes its I.</p></div>
+<div class="note-box"><h3>When torque is not zero</h3><p>The signed area under a τ<sub>z</sub>–t graph gives <strong>ΔL<sub>z</sub></strong>: <span class="mini-eq">∫τ<sub>z</sub>dt = Δ(Iω)</span>. Bearing torques perpendicular to z do not change L<sub>z</sub>.</p></div></div>
+<div class="quizlet"><strong>Try this:</strong> A wheel with I = 3 kg·m² speeds up from 2 to 6 rad/s under constant net axial torque over 4 s. Find τ<sub>z</sub>.<details><summary>Step-by-step result</summary><p>ΔL<sub>z</sub> = IΔω = 3(6−2) = 12 kg·m²/s. Therefore τ<sub>z</sub> = ΔL<sub>z</sub>/Δt = 12/4 = <strong>+3 N·m</strong>, in the direction of increasing positive rotation.</p></details></div>
+</section>
+<section class="lesson" id="chair-theory">
+<div class="kicker">04 · Conservation in action</div><h2>Why pulling your arms in increases your spin</h2>
+<p>On a low-friction swivel chair, the feet must remain off the ground and external torque about the vertical axis must be negligible. When arms move inward, the mass distribution becomes closer to the axis, so I falls. The same axial angular momentum then demands a larger ω.</p>
+<div class="eq"><span class="formula">τ<sub>z,ext</sub> ≈ 0 &nbsp;⇒&nbsp; I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub></span><small>(6.44)</small></div>
+<div class="eq"><span class="formula">ω<sub>2</sub> = (I<sub>1</sub>/I<sub>2</sub>)ω<sub>1</sub></span><small>idealised isolated system</small></div>
+<p>This applies to a <strong>system</strong> whose I changes — a dancer, diver, skater or person moving dumbbells — even though a truly rigid body's I about its fixed axis does not change merely by spinning.</p>
+<div class="example"><h3>Numerical example: spin doubles? Energy does not stay fixed</h3><p>Start with I<sub>1</sub> = 5 kg·m², ω<sub>1</sub> = 2 rad/s; tuck to I<sub>2</sub> = 2 kg·m². Initial L = 5 × 2 = 10 kg·m²/s; final ω = 10/2 = <strong>5 rad/s</strong>. Initial K = ½ × 5 × 2² = 10 J; final K = ½ × 2 × 5² = 25 J. The <strong>15 J increase</strong> comes from muscular work, not from an external torque.</p></div>
+<div class="eq"><span class="formula">K = ½Iω² = L<sub>z</sub>²/(2I)</span><small>fixed L<sub>z</sub></small></div>
+<div class="insight"><strong>Predict → check:</strong> As I halves, ω doubles and K doubles. <strong>Angular momentum conservation does not imply kinetic-energy conservation.</strong> Use the live chair lab below to see all three readouts.</div>
+</section>
+<section id="sec-skater" class="panel"><h2 class="kicker">LIVE LAB B · Conservation and muscular work</h2>
+    <div class="card">
+      <div class="card-title">2. Conservation of L: Swivel Chair (Fig. 6.32)</div>
+      <div class="card-sub">With zero external torque (<strong>τ_ext = 0</strong>), pull the dumbbells inward! Watch <strong>I</strong> drop, <strong>ω</strong> surge, <strong>L = Iω</strong> stay locked, and <strong>KE</strong> climb!</div>
+
+      <p class="scroll-tip">↔ Phone tip: swipe sideways to see the full-size diagram. Canvas and controls remain interactive.</p><div class="stage" tabindex="0" role="region" aria-label="Interactive physical simulation; horizontally scrollable on small screens">
+        <canvas id="cv-skater" width="720" height="440"></canvas>
+        <div class="stage-hint">Pull arms in ⇒ I drops, ω surges, L stays 100% constant!</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Arm Extension r</span><span id="val-sk-r">1.00 m</span></div>
+        <input type="range" id="sl-sk-r" min="0.20" max="1.10" step="0.02" value="1.00">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-sk-in">⚡ Tuck Arms In</button>
+        <button class="btn" id="btn-sk-out">Stretch Arms Out</button>
+      </div>
+
+      <div class="formula-box" id="f-skater">L = I·ω = 6.00 × 2.00 = 12.0 kg·m²/s (Conserved!)</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Moment I</div><div class="v cyan" id="ro-sk-I">6.00</div></div>
+        <div class="metric"><div class="k">Spin ω = L/I</div><div class="v green" id="ro-sk-w">2.00 rad/s</div></div>
+        <div class="metric"><div class="k">KE = L²/(2I)</div><div class="v rose" id="ro-sk-ke">12.0 J</div></div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Why Does Kinetic Energy INCREASE?</strong> Since K = ½Iω² = L²/(2I) and L is constant, reducing I <em>increases</em> K! That extra energy comes from the <strong>internal muscular work</strong> your arms do pulling the dumbbells inward!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. DROPPED DISC / TURNTABLE COLLISION ================= -->
+  <section class="lesson" id="collisions">
+<div class="kicker">05 · Conservation with energy loss</div><h2>Two discs touching: same angular momentum, less energy</h2>
+<p>Suppose two coaxial discs, originally at signed speeds ω<sub>1</sub> and ω<sub>2</sub>, are pressed together. Friction between the discs exerts <em>internal, equal-and-opposite</em> torques. If there is no significant external axial torque, the <strong>sum</strong> of their angular momenta is unchanged.</p>
+<div class="eq"><span class="formula">I<sub>1</sub>ω<sub>1</sub> + I<sub>2</sub>ω<sub>2</sub> = (I<sub>1</sub> + I<sub>2</sub>)ω<sub>f</sub></span><small>angular momentum</small></div>
+<div class="eq"><span class="formula">ω<sub>f</sub> = (I<sub>1</sub>ω<sub>1</sub> + I<sub>2</sub>ω<sub>2</sub>)/(I<sub>1</sub> + I<sub>2</sub>)</span><small>signed speeds</small></div>
+<div class="eq"><span class="formula">ΔK<sub>lost</sub> = ½ [I<sub>1</sub>I<sub>2</sub>/(I<sub>1</sub> + I<sub>2</sub>)](ω<sub>1</sub> − ω<sub>2</sub>)²</span><small>always ≥ 0</small></div>
+<p><strong>Physical meaning:</strong> The discs start at different speeds, so they slip against one another; friction transfers angular momentum between discs and converts some kinetic energy into thermal energy. The combined system's L is protected by the zero <em>external</em> torque assumption.</p>
+<div class="example"><h3>Original sign-trap example</h3><p>I<sub>1</sub> = 2 kg·m² at +8 rad/s; I<sub>2</sub> = 3 kg·m² at −2 rad/s (opposite direction). Initial L = 16 − 6 = +10. Thus ω<sub>f</sub> = 10/5 = <strong>+2 rad/s</strong>. Initial kinetic energy = ½(2)(8²) + ½(3)(2²) = 70 J. Final kinetic energy = ½(5)(2²) = 10 J, so <strong>60 J is dissipated</strong>. Signs affect L; speeds are squared in K.</p></div>
+<div class="quizlet"><strong>Prediction:</strong> An identical stationary disc joins a spinning disc. Will the common speed be half, equal, or double? What fraction of rotational energy remains?<details><summary>Reveal</summary><p>Half the original speed. The moment of inertia doubles, so ω halves to conserve L; final energy is half the initial energy. The other half is dissipated during sliding.</p></details></div>
+</section>
+<section id="sec-drop" class="panel"><h2 class="kicker">LIVE LAB C · Friction and disc coupling</h2>
+    <div class="card">
+      <div class="card-title">3. Rotational Collision: Dropped Disc</div>
+      <div class="card-sub">A stationary upper disc (I₂) drops gently onto a spinning turntable (I₁, ω₁). Internal friction brings them to one speed: <strong>ω_f = I₁ω₁ / (I₁ + I₂)</strong>!</div>
+
+      <p class="scroll-tip">↔ Phone tip: swipe sideways to see the full-size diagram. Canvas and controls remain interactive.</p><div class="stage" tabindex="0" role="region" aria-label="Interactive physical simulation; horizontally scrollable on small screens">
+        <canvas id="cv-drop" width="720" height="420"></canvas>
+        <div class="stage-hint">L is conserved (100%), while KE drops due to slipping friction!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-dr-drop">⬇️ Drop Upper Disc!</button>
+        <button class="btn" id="btn-dr-rst">Reset</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Turntable Inertia I₁ (cyan)</span><span id="val-dr-i1">4.0 kg·m²</span></div>
+        <input type="range" id="sl-dr-i1" min="1" max="8" step="0.5" value="4">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Dropped Disc Inertia I₂ (rose)</span><span id="val-dr-i2">4.0 kg·m²</span></div>
+        <input type="range" id="sl-dr-i2" min="1" max="8" step="0.5" value="4">
+      </div>
+
+      <div class="formula-box" id="f-drop">I₁ω₁ = (I₁ + I₂)ω_f  ⇒  ω_f = (4.0 × 6.0) / 8.0 = 3.00 rad/s</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Total L</div><div class="v amber" id="ro-dr-L">24.0 (Const!)</div></div>
+        <div class="metric"><div class="k">Final ω_f</div><div class="v cyan" id="ro-dr-w">3.00 rad/s</div></div>
+        <div class="metric"><div class="k">KE Lost (Heat)</div><div class="v rose" id="ro-dr-loss">50%</div></div>
+      </div>
+
+      <div class="callout green">
+        <strong>Compare Tabs 2 &amp; 3:</strong> In both cases τ_ext = 0 so <strong>L is strictly conserved</strong>. In Tab 2, muscles add positive internal work (KE increases); here, slipping friction between the discs does negative internal work (KE decreases as heat)!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. SPRINGBOARD DIVER SOMERSAULT ================= -->
+  <section class="lesson" id="diver-theory"><div class="kicker">06 · Applications and boundaries</div><h2>Why a diver tucks in mid-air — and opens before entry</h2>
+<p>After takeoff, gravity acts through the centre of mass, so its <strong>torque about the COM is zero</strong>. Neglecting air resistance, angular momentum about the COM is conserved in free flight. The diver can change posture to change I and therefore ω without creating angular momentum from nothing.</p>
+<ol class="proof"><li><strong>Takeoff:</strong> A nonzero angular momentum is acquired while touching the board.</li>
+<li><strong>Tuck:</strong> Pull legs and arms closer to the flip axis → I decreases → ω increases → more angular displacement per second.</li>
+<li><strong>Open:</strong> Extend the body before water entry → I increases → ω decreases, allowing controlled alignment.</li></ol>
+<div class="eq"><span class="formula">L ≈ constant ; &nbsp; ω = L/I ; &nbsp; Δθ = ∫ω dt</span><small>ideal mid-air flight</small></div>
+<p>In the live illustration below, a simplified diver changes between I = 12 and 3 kg·m² with L = 24 kg·m²/s, giving 2 and 8 rad/s. The flight path of the COM is independent of body rotation; the depicted values are an educational model, not measured biomechanics.</p>
+<div class="caution"><strong>Not a perpetual-motion trick:</strong> Tucking cannot change the COM trajectory in free flight; it changes orientation rate. Real jump and landing conditions involve air drag, posture limits and contact forces. Conservation is exact only for the chosen system/axis when the corresponding external torque is zero.</div>
+</section>
+<section id="sec-diver" class="panel"><h2 class="kicker">LIVE LAB D · Change posture mid-flight</h2>
+    <div class="card">
+      <div class="card-title">4. Springboard Diver Challenge (6.12.1)</div>
+      <div class="card-sub">Once the diver leaves the board, gravity acts through the COM so <strong>τ_ext = 0 ⇒ L = constant</strong>! Tap <strong>Tuck</strong> mid-air to spin fast, then <strong>Stretch</strong> before splashing in!</div>
+
+      <p class="scroll-tip">↔ Phone tip: swipe sideways to see the full-size diagram. Canvas and controls remain interactive.</p><div class="stage" tabindex="0" role="region" aria-label="Interactive physical simulation; horizontally scrollable on small screens">
+        <canvas id="cv-diver" width="720" height="430"></canvas>
+        <div class="stage-hint">Tap Tuck mid-air to speed up flips, then Stretch to enter cleanly!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-dv-jump">🏊 Jump!</button>
+        <button class="btn amber" id="btn-dv-tuck">🔄 Tuck (Small I → Fast!)</button>
+        <button class="btn green" id="btn-dv-open">🧍 Stretch (Large I → Slow)</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Posture I</div><div class="v cyan" id="ro-dv-I">12.0 kg·m²</div></div>
+        <div class="metric"><div class="k">Live Spin ω</div><div class="v amber" id="ro-dv-w">2.0 rad/s</div></div>
+        <div class="metric"><div class="k">Flips Done</div><div class="v green" id="ro-dv-flips">0.00</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Circus Acrobats &amp; Divers (NCERT 6.12.1):</strong> By curling into a tight ball, a diver reduces Moment of Inertia <strong>I</strong> by ~4×, instantly quadrupling angular speed <strong>ω</strong> without any external push — then stretches out right before water entry to slow spin!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CONCEPT CHECK QUIZ ================= -->
+  <section class="lesson" id="exemplar">
+<div class="kicker">07 · Official NCERT Exemplar · Chapter 7 numbering</div><h2>Worked Exemplar problems that test this section</h2>
+<p>These problem numbers come from the official <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" style="color:#7dd3fc" target="_blank" rel="noopener">NCERT Exemplar PDF, Chapter 7 (pp. 52 and 55)</a>; the textbook labels this lesson <strong>section 6.12</strong>. Solutions below are independently worked and focus on axial angular momentum and conservation.</p>
+<div class="example"><h3>Exemplar 7.8 · Radial jump from a merry-go-round · MCQ I</h3>
+<p><strong>Situation:</strong> A thin ring-like platform of mass M and radius R rotates at angular speed ω. A person of mass M stands on it and jumps radially outward relative to the rotating platform. Find the platform's angular speed just after the jump.</p>
+<ol class="proof">
+<li><strong>Initial axial angular momentum:</strong> for the ring <span class="mini-eq">I<sub>ring</sub> = MR²</span>. If the person's distance is r (not specified), <span class="mini-eq">L<sub>before</sub> = (MR² + Mr²)ω</span>.</li>
+<li><strong>Interpret “radially ... as seen from the round”.</strong> The jumping impulse is radial in the rotating platform frame; it adds no angular impulse about the axis. At separation, the person's tangential velocity component is still <span class="mini-eq">rω</span> in the inertial frame.</li>
+<li><strong>Conserve axial angular momentum:</strong> <span class="mini-eq">(MR²+Mr²)ω = MR² ω<sub>after</sub> + Mr²ω</span>.</li>
+<li><strong>Cancel the person's angular momentum:</strong> <span class="mini-eq">MR² ω<sub>after</sub> = MR²ω</span>. Therefore <strong>ω<sub>after</sub> = ω</strong>.</li></ol>
+<p><strong>Correct option (b).</strong> The frequent wrong answer 2ω assumes the person leaves with zero angular momentum, which does not follow from a radial jump relative to the platform.</p></div>
+<div class="example"><h3>Exemplar 7.9 · Which statements are true? · MCQ II</h3>
+<p><strong>Statements:</strong> (a) In general rotation L and ω need not be parallel; (b) about a fixed axis L and ω are always parallel; (c) in translation p and v are always parallel; (d) in translation a and v are always parallel.</p>
+<ol class="proof">
+<li><strong>(a) True.</strong> The inertia tensor and asymmetric mass distribution can tilt total angular momentum relative to angular velocity.</li>
+<li><strong>(b) False.</strong> Fixed axis guarantees only <span class="mini-eq">L<sub>z</sub>=Iω</span>. A surviving transverse angular momentum component tilts the full vector.</li>
+<li><strong>(c) True.</strong> <span class="mini-eq"><b>p</b>=m<b>v</b></span> (for positive mass), so they are parallel.</li>
+<li><strong>(d) False.</strong> Uniform circular motion has a tangent velocity and a perpendicular, centripetal acceleration.</li></ol>
+<p><strong>Correct alternatives: (a) and (c).</strong></p></div>
+<div class="example"><h3>Exemplar 7.11 · Zero external torque about an axis · MCQ II</h3>
+<p><strong>Question:</strong> Which situations are compatible with net zero torque about the specified axis? (a) radial forces from a point on the axis; (b) forces applied on the axis; (c) forces parallel to the axis; (d) cancellation among torques.</p>
+<ol class="proof">
+<li><strong>(a):</strong> A radial force has zero tangential component → axial moment is zero.</li>
+<li><strong>(b):</strong> For a force applied on the axis, the perpendicular lever arm is zero → axial moment is zero.</li>
+<li><strong>(c):</strong> Any force parallel to z yields <span class="mini-eq">τ<sub>z</sub> = xF<sub>y</sub> − yF<sub>x</sub> = 0</span>, although its full torque vector can have perpendicular components.</li>
+<li><strong>(d):</strong> Different nonzero torques can cancel algebraically when summed about the same axis.</li></ol>
+<p><strong>Correct alternatives: (a), (b), (c), (d).</strong> The question specifies torque <em>about an axis</em>, which is a scalar projection, not necessarily zero three-dimensional torque.</p></div>
+<div class="example"><h3>Exemplar 7.24 · Two rotating discs touch face to face · Long answer</h3>
+<p>Two coaxial discs have inertias I<sub>1</sub>, I<sub>2</sub> and initial signed angular velocities ω<sub>1</sub>, ω<sub>2</sub>. They contact and eventually rotate together. Answer parts (a)–(d).</p>
+<ol class="proof">
+<li><strong>(a) Does conservation apply?</strong> Yes, to the <em>two-disc system</em> about the shared axis, provided the net external torque about that axis is negligible. Inter-disc friction is an internal torque pair.</li>
+<li><strong>(b) Find the common speed.</strong> Write <span class="mini-eq">L<sub>initial</sub>=I<sub>1</sub>ω<sub>1</sub>+I<sub>2</sub>ω<sub>2</sub></span>, and <span class="mini-eq">L<sub>final</sub>=(I<sub>1</sub>+I<sub>2</sub>)ω<sub>f</sub></span>. Equating:<div class="eq"><span class="formula">ω<sub>f</sub> = (I<sub>1</sub>ω<sub>1</sub> + I<sub>2</sub>ω<sub>2</sub>)/(I<sub>1</sub> + I<sub>2</sub>)</span><small>answer (b)</small></div></li>
+<li><strong>(c) Calculate energy lost.</strong> Before contact: <span class="mini-eq">K<sub>i</sub>=½I<sub>1</sub>ω<sub>1</sub>² + ½I<sub>2</sub>ω<sub>2</sub>²</span>. After contact: <span class="mini-eq">K<sub>f</sub>=½(I<sub>1</sub>+I<sub>2</sub>)ω<sub>f</sub>²</span>. Substitute ω<sub>f</sub>, expand and collect terms:<div class="eq"><span class="formula">K<sub>i</sub> − K<sub>f</sub> = I<sub>1</sub>I<sub>2</sub>(ω<sub>1</sub>−ω<sub>2</sub>)² / [2(I<sub>1</sub>+I<sub>2</sub>)]</span><small>answer (c)</small></div></li>
+<li><strong>(d) Explain the loss.</strong> Contact friction performs dissipative work while eliminating relative sliding. Mechanical rotational energy is transformed mainly into internal/thermal energy; axial angular momentum remains constant.</li></ol>
+<p><strong>Check:</strong> let I<sub>1</sub>=4, I<sub>2</sub>=4 kg·m², ω<sub>1</sub>=6, ω<sub>2</sub>=0 rad/s. Then ω<sub>f</sub>=3 rad/s, K<sub>i</sub>=72 J, K<sub>f</sub>=36 J and loss = 36 J. All formulae agree with the live disc lab above.</p></div>
+<div class="caution"><strong>Scope:</strong> Other Chapter 7 Exemplar questions target centre of mass, inertia, torque/geometry and rolling, and are best solved with their corresponding earlier/later sections rather than being forced into 6.12.</div>
+</section>
+<section id="sec-quiz" class="panel"><h2 class="kicker">INTERACTIVE QUIZ · Recall and application</h2>
+    <div class="card">
+      <div class="card-title">5. Section 6.12 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.12 &amp; 6.12.1.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">⛸️</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.12 Summary:</strong> For fixed-axis rotation, <strong>L_z = Iω</strong> (and for symmetric bodies, total <strong>L = Iω k̂</strong>). When net external axial torque is zero (<strong>τ_ext = 0</strong>), angular momentum is conserved: <strong>I₁ω₁ = I₂ω₂</strong>.
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous</button>
+    <button class="btn primary" id="btn-next">Next Topic →</button>
+  </div>
+<section class="lesson" id="revision">
+<div class="kicker">08 · Consolidate</div><h2>Revision sheet · every formula, one place</h2>
+<div class="table-scroll"><table><thead><tr><th>Physics quantity</th><th>Formula / condition</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Particle angular momentum</td><td><span class="mini-eq"><b>l</b> = <b>r</b> × m<b>v</b></span></td><td>Depends on origin and direction.</td></tr>
+<tr><td>Axial particle contribution</td><td><span class="mini-eq">l<sub>z</sub> = mr<sub>⊥</sub>²ω</span></td><td>Distance is from axis, not origin.</td></tr>
+<tr><td>Body angular momentum</td><td><span class="mini-eq"><b>L</b> = <b>L</b><sub>z</sub> + <b>L</b><sub>⊥</sub></span></td><td>Vector decomposition.</td></tr>
+<tr><td>Axial body component</td><td><span class="mini-eq">L<sub>z</sub> = Iω</span></td><td>Always for rotation around a fixed axis.</td></tr>
+<tr><td>Full vector alignment</td><td><span class="mini-eq"><b>L</b> = Iω <b>k̂</b></span></td><td>Requires transverse component zero.</td></tr>
+<tr><td>Torque and angular momentum</td><td><span class="mini-eq">τ<sub>z</sub> = d(Iω)/dt</span></td><td>External axial torque changes axial L.</td></tr>
+<tr><td>Constant-I rigid body</td><td><span class="mini-eq">τ<sub>z</sub> = Iα</span></td><td>Fixed axis, fixed inertia.</td></tr>
+<tr><td>Angular momentum conservation</td><td><span class="mini-eq">I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub></span></td><td>Changing single-system I; zero external axial torque.</td></tr>
+<tr><td>General two-body conservation</td><td><span class="mini-eq">ΣI<sub>i</sub>ω<sub>i</sub> = constant</span></td><td>Signed angular velocities.</td></tr>
+<tr><td>Rotational kinetic energy</td><td><span class="mini-eq">K = ½Iω² = L<sub>z</sub>²/(2I)</span></td><td>Need not be conserved with L.</td></tr>
+<tr><td>Two-disc energy loss</td><td><span class="mini-eq">½[I<sub>1</sub>I<sub>2</sub>/(I<sub>1</sub>+I<sub>2</sub>)](ω<sub>1</sub>−ω<sub>2</sub>)²</span></td><td>Loss is nonnegative; zero if initial speeds agree.</td></tr>
+</tbody></table></div>
+<h3>NEET/JEE traps to eliminate</h3>
+<ul><li>Do not use total <b>L</b> magnitude when the problem only guarantees axial conservation.</li><li>Check that <strong>external torque about the chosen axis is zero</strong> before applying conservation.</li><li>A fixed axis alone does <strong>not</strong> make total <b>L</b> parallel to ω.</li><li><strong>ω carries a sign</strong> for opposite-direction rotations; kinetic energy contains ω².</li><li>Conserved L does <strong>not</strong> imply conserved K; muscular work can raise K, and inter-disc friction can lower K.</li><li>Do not mistake a radial jump <em>relative to the platform</em> for zero angular momentum at takeoff.</li></ul>
+<div class="quizlet"><strong>Final check:</strong> A skater reduces I to one-third, with negligible external axial torque. How do ω and rotational K change?<details><summary>Show answer</summary><p>ω becomes 3ω<sub>0</sub>. Since K = L²/(2I), K becomes 3K<sub>0</sub>. More rotational kinetic energy is supplied by muscular work.</p></details></div>
+<p class="legend-line">Source: NCERT Class XI Physics chapter 6, section 6.12 (text version from the repository) · Original Gemini HTML demos integrated and retained as working canvases · Official Exemplar Chapter 7, questions 7.8, 7.9, 7.11, 7.24. Numerical examples explicitly labelled original were authored for practice.</p>
+</section><footer>Section 6.12 · NCERT Physics XI · Stand-alone offline study page · Read → predict → experiment → solve → revise</footer>
+</main>
+
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ['sec-sym','sec-skater','sec-drop','sec-diver','sec-quiz'];
+let curTab=0;
+function showTab(i, scroll=true){
+ curTab=Math.max(0,Math.min(tabOrder.length-1,i));
+ document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('active',j===curTab));
+ if(scroll) document.getElementById(tabOrder[curTab]).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.tab').forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
+document.getElementById('btn-prev').onclick=()=>showTab(curTab-1);
+document.getElementById('btn-next').onclick=()=>showTab(curTab+1);
+showTab(0,false);
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4.5) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * 9, y2 - Math.sin(ang) * 9); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 14, y2 - Math.sin(ang - 0.42) * 14);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 14, y2 - Math.sin(ang + 0.42) * 14);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. L = L_z + L_perp & SYMMETRY (3D CANVAS) =================
+const cvSym = document.getElementById('cv-sym');
+const ctxSym = cvSym.getContext('2d');
+let sy = { symmetric: true, w: 2.0, ang: 0.5, paused: false, yaw: 0.42, pitch: 0.36, drag: null };
+
+function proj3(x, y, z) {
+  const X0 = x, Y0 = -z, Z0 = y;
+  const cy = Math.cos(sy.yaw), syw = Math.sin(sy.yaw);
+  const x1 = X0 * cy + Z0 * syw;
+  const z1 = -X0 * syw + Z0 * cy;
+  const cp = Math.cos(sy.pitch), sp = Math.sin(sy.pitch);
+  const y2 = Y0 * cp - z1 * sp;
+  const z2 = Y0 * sp + z1 * cp;
+  const p = 6.0 / (6.0 + z2 * 0.42);
+  return { x: 360 + x1 * 112 * p, y: 260 + y2 * 112 * p, z: z2 };
+}
+
+cvSym.addEventListener('pointerdown', e => {
+  if (window.innerWidth<650 && e.pointerType==='touch') return;
+  sy.drag = { x: e.clientX, y: e.clientY, yaw: sy.yaw, pitch: sy.pitch };
+  cvSym.setPointerCapture(e.pointerId);
+});
+cvSym.addEventListener('pointermove', e => {
+  if (!sy.drag) return;
+  sy.yaw = sy.drag.yaw + (e.clientX - sy.drag.x) * 0.01;
+  sy.pitch = Math.max(-1.15, Math.min(1.15, sy.drag.pitch + (e.clientY - sy.drag.y) * 0.01));
+});
+window.addEventListener('pointerup', () => sy.drag = null);
+
+document.getElementById('sym-yes').onclick = () => {
+  sy.symmetric = true;
+  document.getElementById('sym-yes').classList.add('active');
+  document.getElementById('sym-no').classList.remove('active');
+  document.getElementById('f-sym').textContent = 'Symmetric: l₁⊥ + l₂⊥ = 0  ⇒  L = L_z = I·ω k̂ (Parallel to ω!)';
+  document.getElementById('sym-callout').innerHTML = '<strong>Symmetric Body (NCERT 6.12):</strong> Two equal masses sit opposite each other at the same height z. Their perpendicular angular momenta <strong>l₁⊥</strong> and <strong>l₂⊥</strong> cancel identically, so total <strong>L = Iω k̂</strong> points straight along the fixed z-axis!';
+};
+document.getElementById('sym-no').onclick = () => {
+  sy.symmetric = false;
+  document.getElementById('sym-no').classList.add('active');
+  document.getElementById('sym-yes').classList.remove('active');
+  document.getElementById('f-sym').textContent = 'Asymmetric: L⊥ ≠ 0  ⇒  L is TILTED and sweeps a cone around z!';
+  document.getElementById('sym-callout').innerHTML = '<strong>Asymmetric Body (NCERT 6.12):</strong> Now mass 1 sits at +z and mass 2 sits at −z (tilted dumbbell). Their perpendicular components <strong>add up</strong> instead of cancelling! Total <strong>L</strong> is tilted away from <strong>ω</strong> and sweeps out a cone, requiring bearing torques τ⊥ = dL⊥/dt!';
+};
+document.getElementById('sl-sy-w').oninput = e => {
+  sy.w = parseFloat(e.target.value);
+  document.getElementById('val-sy-w').textContent = sy.w.toFixed(1) + ' rad/s';
+};
+document.getElementById('btn-sy-toggle').onclick = e => {
+  sy.paused = !sy.paused; e.target.textContent = sy.paused ? 'Resume' : 'Pause';
+};
+document.getElementById('btn-sy-view').onclick = () => { sy.yaw = 0.42; sy.pitch = 0.36; };
+
+document.getElementById('orbit-left').onclick=()=>{sy.yaw-=0.2;};
+document.getElementById('orbit-right').onclick=()=>{sy.yaw+=0.2;};
+function stepSym(dt) {
+  if (!sy.paused) sy.ang += sy.w * dt * 0.75;
+  const W = cvSym.width, H = cvSym.height;
+  ctxSym.clearRect(0, 0, W, H);
+  ctxSym.fillStyle = '#080e1c';
+  ctxSym.fillRect(0, 0, W, H);
+
+  // Fixed z-axis
+  const zb = proj3(0, 0, -1.7), zt = proj3(0, 0, 1.9);
+  ctxSym.strokeStyle = '#475569'; ctxSym.lineWidth = 3;
+  ctxSym.beginPath(); ctxSym.moveTo(zb.x, zb.y); ctxSym.lineTo(zt.x, zt.y); ctxSym.stroke();
+
+  const O = proj3(0, 0, 0);
+  const r = 1.25;
+  const z1 = sy.symmetric ? 0.55 : 0.75;
+  const z2 = sy.symmetric ? 0.55 : -0.75;
+
+  const p1 = { x:  r * Math.cos(sy.ang), y:  r * Math.sin(sy.ang), z: z1 };
+  const p2 = { x: -r * Math.cos(sy.ang), y: -r * Math.sin(sy.ang), z: z2 };
+
+  // Circular orbits
+  const drawOrbit = zLev => {
+    ctxSym.strokeStyle = 'rgba(56,189,248,0.28)'; ctxSym.setLineDash([6, 5]); ctxSym.lineWidth = 2;
+    ctxSym.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const pt = proj3(r * Math.cos(a), r * Math.sin(a), zLev);
+      if (i === 0) ctxSym.moveTo(pt.x, pt.y); else ctxSym.lineTo(pt.x, pt.y);
+    }
+    ctxSym.closePath(); ctxSym.stroke(); ctxSym.setLineDash([]);
+  };
+  drawOrbit(z1);
+  if (!sy.symmetric) drawOrbit(z2);
+
+  // Rod joining m1 and m2
+  const P1 = proj3(p1.x, p1.y, p1.z);
+  const P2 = proj3(p2.x, p2.y, p2.z);
+  ctxSym.strokeStyle = '#94a3b8'; ctxSym.lineWidth = 5;
+  ctxSym.beginPath(); ctxSym.moveTo(P1.x, P1.y); ctxSym.lineTo(P2.x, P2.y); ctxSym.stroke();
+
+  // Compute exact total angular momentum L = m1 (r1 x v1) + m2 (r2 x v2), m1 = m2 = 1.3 kg
+  // For particle at (x, y, z) with v = (-wy, wx, 0):
+  // r x v = (-w x z, -w y z, w (x^2 + y^2))
+  const m = 1.3;
+  const Lz = 2 * m * r * r * sy.w;
+  const Lpx = -m * sy.w * (p1.x * z1 + p2.x * z2);
+  const Lpy = -m * sy.w * (p1.y * z1 + p2.y * z2);
+  const LperpMag = Math.hypot(Lpx, Lpy);
+
+  const lScale = 0.16;
+  const LzTip = proj3(0, 0, Lz * lScale);
+  const LtotTip = proj3(Lpx * lScale, Lpy * lScale, Lz * lScale);
+
+  // If asymmetric, draw precession cone of L!
+  if (!sy.symmetric) {
+    const rCone = LperpMag * lScale;
+    ctxSym.strokeStyle = 'rgba(251,191,36,0.45)'; ctxSym.setLineDash([5, 4]); ctxSym.lineWidth = 2;
+    ctxSym.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const pt = proj3(rCone * Math.cos(a), rCone * Math.sin(a), Lz * lScale);
+      if (i === 0) ctxSym.moveTo(pt.x, pt.y); else ctxSym.lineTo(pt.x, pt.y);
+    }
+    ctxSym.closePath(); ctxSym.stroke(); ctxSym.setLineDash([]);
+    // L_perp component vector from LzTip to LtotTip
+    drawArrow(ctxSym, LzTip.x, LzTip.y, LtotTip.x, LtotTip.y, '#fb7185', 4);
+  }
+
+  // L_z (green) and Total L (gold)
+  drawArrow(ctxSym, O.x, O.y, LzTip.x, LzTip.y, '#34d399', 5);
+  ctxSym.fillStyle = '#34d399'; ctxSym.font = 'bold 18px sans-serif';
+  ctxSym.fillText('L_z = Iω', LzTip.x + 12, LzTip.y + 4);
+
+  if (!sy.symmetric) {
+    drawArrow(ctxSym, O.x, O.y, LtotTip.x, LtotTip.y, '#fbbf24', 5.5);
+    ctxSym.fillStyle = '#fbbf24'; ctxSym.font = 'bold 20px sans-serif';
+    ctxSym.fillText('L (Tilted!)', LtotTip.x + 10, LtotTip.y - 6);
+  }
+
+  // Masses
+  [[P1, '#38bdf8', 'm₁'], [P2, '#fb7185', 'm₂']].forEach(([pt, col, lbl]) => {
+    ctxSym.fillStyle = col; ctxSym.strokeStyle = '#fff'; ctxSym.lineWidth = 2.5;
+    ctxSym.beginPath(); ctxSym.arc(pt.x, pt.y, 12, 0, Math.PI * 2); ctxSym.fill(); ctxSym.stroke();
+    ctxSym.fillStyle = '#08101f'; ctxSym.font = 'bold 12px sans-serif'; ctxSym.textAlign = 'center';
+    ctxSym.fillText(lbl, pt.x, pt.y + 4);
+  });
+  ctxSym.textAlign = 'left';
+  ctxSym.fillStyle = '#fff'; ctxSym.beginPath(); ctxSym.arc(O.x, O.y, 5.5, 0, Math.PI * 2); ctxSym.fill();
+
+  document.getElementById('ro-sy-lz').textContent = Lz.toFixed(1);
+  document.getElementById('ro-sy-lp').textContent = LperpMag.toFixed(1);
+  document.getElementById('ro-sy-par').textContent = sy.symmetric ? 'YES!' : 'NO (Tilted)';
+  document.getElementById('ro-sy-par').className = sy.symmetric ? 'v green' : 'v rose';
+}
+
+// ================= 2. SWIVEL CHAIR / ICE SKATER (6.12.1) =================
+const cvSk = document.getElementById('cv-skater');
+const ctxSk = cvSk.getContext('2d');
+let sk = { r: 1.00, targetR: 1.00, ang: 0, L: 12.0 };
+
+document.getElementById('sl-sk-r').oninput = e => {
+  sk.targetR = parseFloat(e.target.value);
+  document.getElementById('val-sk-r').textContent = sk.targetR.toFixed(2) + ' m';
+};
+document.getElementById('btn-sk-in').onclick = () => {
+  sk.targetR = 0.22; document.getElementById('sl-sk-r').value = 0.22;
+  document.getElementById('val-sk-r').textContent = '0.22 m';
+};
+document.getElementById('btn-sk-out').onclick = () => {
+  sk.targetR = 1.05; document.getElementById('sl-sk-r').value = 1.05;
+  document.getElementById('val-sk-r').textContent = '1.05 m';
+};
+
+function stepSkater(dt) {
+  sk.r += (sk.targetR - sk.r) * Math.min(1, dt * 8);
+  const I = 1.0 + 5.0 * sk.r * sk.r; // torso 1.0 + two 2.5 kg weights at r
+  const w = sk.L / I;
+  const ke = 0.5 * I * w * w;
+  sk.ang += w * dt;
+
+  const W = cvSk.width, H = cvSk.height;
+  ctxSk.clearRect(0, 0, W, H);
+  ctxSk.fillStyle = '#080e1c';
+  ctxSk.fillRect(0, 0, W, H);
+
+  // Left: Top-down swivel chair spinner
+  const cx = 205, cy = 225, armPx = sk.r * 130;
+  ctxSk.strokeStyle = '#1e293b'; ctxSk.setLineDash([5, 5]); ctxSk.lineWidth = 2;
+  ctxSk.beginPath(); ctxSk.arc(cx, cy, 145, 0, Math.PI * 2); ctxSk.stroke();
+  ctxSk.setLineDash([]);
+
+  ctxSk.save();
+  ctxSk.translate(cx, cy);
+  ctxSk.rotate(-sk.ang);
+  // Arms
+  ctxSk.strokeStyle = '#94a3b8'; ctxSk.lineWidth = 12; ctxSk.lineCap = 'round';
+  ctxSk.beginPath(); ctxSk.moveTo(-armPx, 0); ctxSk.lineTo(armPx, 0); ctxSk.stroke();
+  // Torso
+  ctxSk.fillStyle = '#334155'; ctxSk.strokeStyle = '#cbd5e1'; ctxSk.lineWidth = 3;
+  ctxSk.beginPath(); ctxSk.ellipse(0, 0, 26, 36, 0, 0, Math.PI * 2); ctxSk.fill(); ctxSk.stroke();
+  // Head
+  ctxSk.fillStyle = '#fbbf24';
+  ctxSk.beginPath(); ctxSk.arc(0, 0, 15, 0, Math.PI * 2); ctxSk.fill();
+  // Dumbbells
+  ctxSk.fillStyle = '#38bdf8'; ctxSk.strokeStyle = '#fff'; ctxSk.lineWidth = 2.5;
+  ctxSk.beginPath(); ctxSk.arc(-armPx, 0, 16, 0, Math.PI * 2); ctxSk.fill(); ctxSk.stroke();
+  ctxSk.beginPath(); ctxSk.arc(armPx, 0, 16, 0, Math.PI * 2); ctxSk.fill(); ctxSk.stroke();
+  ctxSk.restore();
+
+  // Right: 4 Live Bars (L = Constant, I, ω, KE)
+  const bx = 385, baseY = 345, maxH = 240;
+  const bar = (x, val, maxV, col, lbl, txt) => {
+    const bh = Math.min(maxH, (val / maxV) * maxH);
+    ctxSk.fillStyle = '#141e33'; ctxSk.fillRect(x, baseY - maxH, 64, maxH);
+    ctxSk.fillStyle = col; ctxSk.fillRect(x, baseY - bh, 64, bh);
+    ctxSk.fillStyle = '#fff'; ctxSk.font = 'bold 13px monospace'; ctxSk.textAlign = 'center';
+    ctxSk.fillText(txt, x + 32, baseY - bh - 10);
+    ctxSk.fillStyle = col; ctxSk.font = 'bold 13px sans-serif';
+    ctxSk.fillText(lbl, x + 32, baseY + 24);
+  };
+  bar(bx,       sk.L, 20,  '#fbbf24', 'L = Iω', `${sk.L.toFixed(0)}`);
+  bar(bx + 78,  I,    7.5, '#38bdf8', 'I',      `${I.toFixed(1)}`);
+  bar(bx + 156, w,    10,  '#34d399', 'ω',      `${w.toFixed(1)}`);
+  bar(bx + 234, ke,   65,  '#fb7185', 'KE',     `${ke.toFixed(0)}J`);
+  ctxSk.textAlign = 'left';
+
+  ctxSk.fillStyle = '#fbbf24'; ctxSk.font = 'bold 16px sans-serif';
+  ctxSk.fillText('Gold L bar stays LOCKED while ω & KE surge!', 360, 48);
+
+  document.getElementById('f-skater').textContent =
+    `L = I·ω = ${I.toFixed(2)} × ${w.toFixed(2)} = 12.0 kg·m²/s (Conserved!)`;
+  document.getElementById('ro-sk-I').textContent = I.toFixed(2);
+  document.getElementById('ro-sk-w').textContent = w.toFixed(2) + ' rad/s';
+  document.getElementById('ro-sk-ke').textContent = ke.toFixed(1) + ' J';
+}
+
+// ================= 3. DROPPED DISC / ROTATIONAL COLLISION =================
+const cvDr = document.getElementById('cv-drop');
+const ctxDr = cvDr.getContext('2d');
+let dr = { I1: 4.0, I2: 4.0, w1Init: 6.0, dropped: false, dropY: 0, w1: 6.0, w2: 0, th1: 0, th2: 0 };
+
+function resetDrop() {
+  dr.dropped = false; dr.dropY = 0; dr.w1 = dr.w1Init; dr.w2 = 0;
+  updateDropText();
+}
+function updateDropText() {
+  const L = dr.I1 * dr.w1Init;
+  const wf = L / (dr.I1 + dr.I2);
+  const keInit = 0.5 * dr.I1 * dr.w1Init * dr.w1Init;
+  const keFin = 0.5 * (dr.I1 + dr.I2) * wf * wf;
+  const lossPct = ((keInit - keFin) / keInit) * 100;
+  document.getElementById('f-drop').textContent =
+    `I₁ω₁ = (I₁ + I₂)ω_f  ⇒  ω_f = (${dr.I1.toFixed(1)}×${dr.w1Init}) / ${(dr.I1+dr.I2).toFixed(1)} = ${wf.toFixed(2)} rad/s`;
+  document.getElementById('ro-dr-L').textContent = `${L.toFixed(1)} (Const!)`;
+  document.getElementById('ro-dr-w').textContent = `${wf.toFixed(2)} rad/s`;
+  document.getElementById('ro-dr-loss').textContent = `${lossPct.toFixed(0)}%`;
+}
+document.getElementById('btn-dr-drop').onclick = () => { dr.dropped = true; };
+document.getElementById('btn-dr-rst').onclick = resetDrop;
+document.getElementById('sl-dr-i1').oninput = e => {
+  dr.I1 = parseFloat(e.target.value);
+  document.getElementById('val-dr-i1').textContent = dr.I1.toFixed(1) + ' kg·m²';
+  resetDrop();
+};
+document.getElementById('sl-dr-i2').oninput = e => {
+  dr.I2 = parseFloat(e.target.value);
+  document.getElementById('val-dr-i2').textContent = dr.I2.toFixed(1) + ' kg·m²';
+  resetDrop();
+};
+resetDrop();
+
+function stepDrop(dt) {
+  const L = dr.I1 * dr.w1Init;
+  const wf = L / (dr.I1 + dr.I2);
+  if (dr.dropped) {
+    if (dr.dropY < 1) {
+      dr.dropY = Math.min(1, dr.dropY + dt * 2.8);
+    } else {
+      // Friction smoothly equalizes angular speeds while conserving L = I1*w1 + I2*w2!
+      dr.w1 += (wf - dr.w1) * Math.min(1, dt * 5.0);
+      dr.w2 = (L - dr.I1 * dr.w1) / dr.I2;
+    }
+  }
+  dr.th1 += dr.w1 * dt;
+  dr.th2 += dr.w2 * dt;
+
+  const W = cvDr.width, H = cvDr.height;
+  ctxDr.clearRect(0, 0, W, H);
+  ctxDr.fillStyle = '#080e1c';
+  ctxDr.fillRect(0, 0, W, H);
+
+  // Left: 3D-ish side-angle stack of two discs on a central spindle
+  const cx = 205, baseDiscY = 290, topStartY = 125;
+  const topY = topStartY + dr.dropY * (baseDiscY - topStartY - 26);
+
+  // Central spindle
+  ctxDr.strokeStyle = '#64748b'; ctxDr.lineWidth = 8;
+  ctxDr.beginPath(); ctxDr.moveTo(cx, 60); ctxDr.lineTo(cx, 355); ctxDr.stroke();
+
+  const drawDisc3D = (y, rx, col, th, lbl) => {
+    ctxDr.fillStyle = col === '#38bdf8' ? 'rgba(56,189,248,0.28)' : 'rgba(251,113,133,0.32)';
+    ctxDr.strokeStyle = col; ctxDr.lineWidth = 3.5;
+    ctxDr.beginPath(); ctxDr.ellipse(cx, y, rx, rx * 0.34, 0, 0, Math.PI * 2); ctxDr.fill(); ctxDr.stroke();
+    // Rotating radial stripe so spin is unmistakable
+    const sx = cx + rx * Math.cos(th), sy = y + rx * 0.34 * Math.sin(th);
+    ctxDr.strokeStyle = '#fbbf24'; ctxDr.lineWidth = 4;
+    ctxDr.beginPath(); ctxDr.moveTo(cx, y); ctxDr.lineTo(sx, sy); ctxDr.stroke();
+    ctxDr.fillStyle = col; ctxDr.font = 'bold 14px sans-serif';
+    ctxDr.fillText(lbl, cx - rx - 46, y + 5);
+  };
+  drawDisc3D(baseDiscY, 108, '#38bdf8', dr.th1, 'I₁');
+  drawDisc3D(topY,      92,  '#fb7185', dr.th2, 'I₂');
+
+  // Right: Live L vs KE comparison bars
+  const curL = dr.I1 * dr.w1 + dr.I2 * dr.w2;
+  const keInit = 0.5 * dr.I1 * dr.w1Init * dr.w1Init;
+  const curKE = 0.5 * dr.I1 * dr.w1 * dr.w1 + 0.5 * dr.I2 * dr.w2 * dr.w2;
+  const bx = 405, baseY = 330, maxH = 220;
+
+  const bar = (x, frac, col, lbl, valTxt) => {
+    const bh = Math.min(maxH, frac * maxH);
+    ctxDr.fillStyle = '#141e33'; ctxDr.fillRect(x, baseY - maxH, 76, maxH);
+    ctxDr.fillStyle = col; ctxDr.fillRect(x, baseY - bh, 76, bh);
+    ctxDr.fillStyle = '#fff'; ctxDr.font = 'bold 14px monospace'; ctxDr.textAlign = 'center';
+    ctxDr.fillText(valTxt, x + 38, baseY - bh - 10);
+    ctxDr.fillStyle = col; ctxDr.font = 'bold 14px sans-serif';
+    ctxDr.fillText(lbl, x + 38, baseY + 24);
+  };
+  bar(bx,       curL / L,       '#fbbf24', 'Total L',  '100%');
+  bar(bx + 105, curKE / keInit, '#34d399', 'Total KE', `${((curKE / keInit) * 100).toFixed(0)}%`);
+  ctxDr.textAlign = 'left';
+
+  ctxDr.fillStyle = dr.dropY >= 1 ? '#34d399' : '#cbd5e1'; ctxDr.font = 'bold 16px sans-serif';
+  ctxDr.fillText(dr.dropY >= 1 ? (Math.abs(dr.w1-dr.w2)<0.05 ? 'Coupled: equal angular speeds' : 'Contact: friction equalises speeds') : 'Tap "Drop Upper Disc" to couple them!', 36, 36);
+}
+
+// ================= 4. SPRINGBOARD DIVER SOMERSAULT =================
+const cvDv = document.getElementById('cv-diver');
+const ctxDv = cvDv.getContext('2d');
+let dv = { t: 0, running: false, tucked: false, th: 0, L: 24.0, I: 12.0, splashed: false };
+
+function startJump() {
+  dv.t = 0; dv.running = true; dv.tucked = false; dv.th = 0; dv.I = 12.0; dv.splashed = false;
+}
+document.getElementById('btn-dv-jump').onclick = startJump;
+document.getElementById('btn-dv-tuck').onclick = () => { dv.tucked = true; };
+document.getElementById('btn-dv-open').onclick = () => { dv.tucked = false; };
+startJump();
+
+function stepDiver(dt) {
+  const targetI = dv.tucked ? 3.0 : 12.0;
+  dv.I += (targetI - dv.I) * Math.min(1, dt * 10);
+  const w = dv.L / dv.I;
+
+  const waterY = 368;
+  // Parabolic jump from springboard (x=115, y=210) to water (y=368)
+  const x0 = 125, y0 = 200, vx = 145, vy0 = -250, g = 215;
+  if (dv.running) {
+    dv.t += dt * 0.75;
+    dv.th += w * dt * 0.75;
+    const cy = y0 + vy0 * dv.t + 0.5 * g * dv.t * dv.t;
+    if (cy >= waterY) { dv.running = false; dv.splashed = true; }
+  }
+
+  const cx = x0 + vx * dv.t;
+  const cy = Math.min(waterY, y0 + vy0 * dv.t + 0.5 * g * dv.t * dv.t);
+
+  const W = cvDv.width, H = cvDv.height;
+  ctxDv.clearRect(0, 0, W, H);
+  ctxDv.fillStyle = '#080e1c';
+  ctxDv.fillRect(0, 0, W, H);
+
+  // Pool water
+  ctxDv.fillStyle = 'rgba(56, 189, 248, 0.22)';
+  ctxDv.fillRect(0, waterY, W, H - waterY);
+  ctxDv.strokeStyle = '#38bdf8'; ctxDv.lineWidth = 3;
+  ctxDv.beginPath(); ctxDv.moveTo(0, waterY); ctxDv.lineTo(W, waterY); ctxDv.stroke();
+
+  // Springboard
+  ctxDv.fillStyle = '#64748b';
+  ctxDv.fillRect(0, 218, 128, 12);
+
+  // Dashed COM parabola
+  ctxDv.strokeStyle = 'rgba(251,191,36,0.35)'; ctxDv.setLineDash([6, 5]); ctxDv.lineWidth = 2;
+  ctxDv.beginPath();
+  for (let tt = 0; tt <= 3.0; tt += 0.05) {
+    const px = x0 + vx * tt, py = y0 + vy0 * tt + 0.5 * g * tt * tt;
+    if (py > waterY) break;
+    if (tt === 0) ctxDv.moveTo(px, py); else ctxDv.lineTo(px, py);
+  }
+  ctxDv.stroke(); ctxDv.setLineDash([]);
+
+  // Draw Diver rotating about COM
+  ctxDv.save();
+  ctxDv.translate(cx, cy);
+  ctxDv.rotate(dv.th);
+  const tuckFrac = (12.0 - dv.I) / 9.0; // 0 = stretched, 1 = tucked
+  if (tuckFrac > 0.5) {
+    // Tucked somersault ball
+    ctxDv.fillStyle = 'rgba(251, 191, 36, 0.25)';
+    ctxDv.strokeStyle = '#fbbf24'; ctxDv.lineWidth = 4;
+    ctxDv.beginPath(); ctxDv.arc(0, 0, 24, 0, Math.PI * 2); ctxDv.fill(); ctxDv.stroke();
+    ctxDv.fillStyle = '#38bdf8';
+    ctxDv.beginPath(); ctxDv.arc(0, -16, 10, 0, Math.PI * 2); ctxDv.fill(); // head
+  } else {
+    // Stretched dive layout
+    ctxDv.strokeStyle = '#34d399'; ctxDv.lineWidth = 10; ctxDv.lineCap = 'round';
+    ctxDv.beginPath(); ctxDv.moveTo(0, -46); ctxDv.lineTo(0, 46); ctxDv.stroke();
+    ctxDv.fillStyle = '#38bdf8';
+    ctxDv.beginPath(); ctxDv.arc(0, -52, 11, 0, Math.PI * 2); ctxDv.fill(); // head
+  }
+  ctxDv.restore();
+
+  // Splash rings if landed
+  if (dv.splashed) {
+    ctxDv.strokeStyle = '#38bdf8'; ctxDv.lineWidth = 3;
+    ctxDv.beginPath(); ctxDv.arc(cx, waterY, 26, Math.PI, 0); ctxDv.stroke();
+    ctxDv.fillStyle = '#34d399'; ctxDv.font = 'bold 18px sans-serif'; ctxDv.textAlign = 'center';
+    ctxDv.fillText(`Splash! Completed ${(dv.th / (2 * Math.PI)).toFixed(2)} flips! Tap Jump to retry.`, W / 2, 42);
+    ctxDv.textAlign = 'left';
+  } else {
+    ctxDv.fillStyle = dv.tucked ? '#fbbf24' : '#34d399'; ctxDv.font = 'bold 17px sans-serif';
+    ctxDv.fillText(dv.tucked ? 'TUCKED: Small I = 3 ⇒ Fast Spin ω = 8 rad/s!' : 'STRETCHED: Large I = 12 ⇒ Slow Spin ω = 2 rad/s', 24, 36);
+  }
+
+  document.getElementById('ro-dv-I').textContent = dv.I.toFixed(1) + ' kg·m²';
+  document.getElementById('ro-dv-w').textContent = w.toFixed(1) + ' rad/s';
+  document.getElementById('ro-dv-flips').textContent = (dv.th / (2 * Math.PI)).toFixed(2);
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz612 = [
+  {
+    emoji: '🎯',
+    title: 'For a rigid body rotating about a fixed z-axis, when does total angular momentum L point strictly along the rotation axis (L = Iω k̂)?',
+    desc: 'Remember the Symmetric vs. Asymmetric 3D demo in Tab 1!',
+    opts: [
+      'Always, for every shape',
+      'Only when ω is constant',
+      'When the body is symmetric about the axis of rotation (so L⊥ = 0)',
+      'Only when torque τ = 0'
+    ],
+    ans: 2,
+    exp: 'Correct! Symmetry about the fixed axis makes all perpendicular angular momentum components cancel (L⊥ = 0), so L = L_z = Iω k̂.'
+  },
+  {
+    emoji: '⛸️',
+    title: 'An ice skater spinning at 2 rad/s pulls her arms in, cutting her Moment of Inertia I in half (I₂ = I₁ / 2).',
+    desc: 'Ignoring ice friction (τ_ext = 0), what is her new angular speed ω₂?',
+    opts: [
+      '1 rad/s',
+      '2 rad/s',
+      '4 rad/s',
+      '8 rad/s'
+    ],
+    ans: 2,
+    exp: 'Correct! By conservation of angular momentum, I₁ω₁ = I₂ω₂ ⇒ ω₂ = 2 × 2 = 4 rad/s!'
+  },
+  {
+    emoji: '⚡',
+    title: 'In that same ice-skater spin (I halved, ω doubled), what happens to her rotational kinetic energy K = ½Iω²?',
+    desc: 'Calculate K₂ = ½ (I₁/2)(2ω₁)² = L²/(2I).',
+    opts: [
+      'It stays constant',
+      'It doubles (2×) because her muscles did internal work pulling her arms inward',
+      'It becomes half (½×)',
+      'It quadruples (4×)'
+    ],
+    ans: 1,
+    exp: 'Correct! K₂ = ½(I/2)(2ω)² = 2(½Iω²) = 2K₁. The extra energy comes from internal muscular work!'
+  },
+  {
+    emoji: '💿',
+    title: 'A stationary disc (I₂ = I) drops onto an identical spinning turntable (I₁ = I, speed ω₀).',
+    desc: 'What is their common final angular speed ω_f?',
+    opts: [
+      'ω₀',
+      'ω₀ / 2',
+      'ω₀ / 4',
+      '2 ω₀'
+    ],
+    ans: 1,
+    exp: 'Correct! I·ω₀ = (I + I)·ω_f ⇒ ω_f = ω₀ / 2 (and 50% of the initial kinetic energy is lost to heat!).'
+  },
+  {
+    emoji: '🏊',
+    title: 'Why does a springboard diver curl into a tight tuck mid-air to perform multiple somersaults?',
+    desc: 'Recall NCERT Section 6.12.1.',
+    opts: [
+      'To increase air resistance',
+      'To increase gravity’s torque',
+      'To reduce Moment of Inertia I, which increases angular speed ω since L = Iω is conserved',
+      'To reduce angular momentum L'
+    ],
+    ans: 2,
+    exp: 'Correct! In mid-air τ_ext = 0 about the COM, so L = Iω is constant; tucking reduces I and boosts ω.'
+  },
+  {
+    emoji: '🌍',
+    title: 'If the Earth suddenly shrank to half its radius (R → R/2) without losing any mass, what would happen to the length of a day?',
+    desc: 'For a solid sphere I = ⅖MR²; L = Iω stays conserved!',
+    opts: [
+      'A day would become 4 times shorter (6 hours)',
+      'A day would become 2 times shorter (12 hours)',
+      'A day would stay 24 hours',
+      'A day would become 4 times longer (96 hours)'
+    ],
+    ans: 0,
+    exp: 'Correct! Halving R reduces I ∝ R² by 4×, so ω increases by 4× — making one full rotation take only 24 / 4 = 6 hours!'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz612[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz612.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz612.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz612.length}`;
+      if (qIdx < quiz612.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+const visibleLabs=[true,true,true,true];
+if ('IntersectionObserver' in window) {
+ const labObserver=new IntersectionObserver(entries=>{
+  for(const e of entries){const n=['sec-sym','sec-skater','sec-drop','sec-diver'].indexOf(e.target.id);if(n>=0) visibleLabs[n]=e.isIntersecting;}
+ },{rootMargin:'250px 0px'});
+ ['sec-sym','sec-skater','sec-drop','sec-diver'].forEach(id=>labObserver.observe(document.getElementById(id)));
+}
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (document.visibilityState !== 'hidden') {
+    if (visibleLabs[0]) stepSym(dt);
+    if (visibleLabs[1]) stepSkater(dt);
+    if (visibleLabs[2]) stepDrop(dt);
+    if (visibleLabs[3]) stepDiver(dt);
+  }
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
