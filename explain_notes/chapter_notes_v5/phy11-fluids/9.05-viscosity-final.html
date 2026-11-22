@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>9.5 Viscosity — NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    /* Consistent physics colour coding */
+    --vel: #0b7fb8;      /* Velocity, speed, shear rate */
+    --vel-bg: #e9f4fb;
+    --visc: #c76f07;     /* Viscosity, viscous drag */
+    --visc-bg: #fdf3e4;
+    --force: #d6345a;    /* Pull force, shear stress, tension */
+    --force-bg: #fcebf0;
+    --geom: #0f9467;     /* Film thickness, area, pipe radius */
+    --geom-bg: #e7f6ef;
+    --temp: #7046d8;     /* Temperature, Reynolds number */
+    --temp-bg: #f2edfc;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  main {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 14px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Header & Jump Nav */
+  .skip-link {
+    position: absolute; left: -999px; top: 8px;
+    background: var(--text); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 13px;
+  }
+  .skip-link:focus { left: 14px; z-index: 100; }
+  .kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--vel);
+  }
+  h1 {
+    font-size: 27px; font-weight: 850; letter-spacing: -.025em;
+    line-height: 1.15; margin-top: 3px;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; margin-top: 5px; }
+  .pill-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  }
+  .tag-pill {
+    font-size: 11px; font-weight: 750; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--soft);
+  }
+  .tag-pill.c-visc { background: var(--visc-bg); border-color: #f3d5a5; color: var(--visc); }
+  .tag-pill.c-force { background: var(--force-bg); border-color: #f4c2cf; color: var(--force); }
+  .tag-pill.c-vel { background: var(--vel-bg); border-color: #bce0f4; color: var(--vel); }
+  .tag-pill.c-geom { background: var(--geom-bg); border-color: #b7e6d3; color: var(--geom); }
+
+  .jump-nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(245,243,238,.94); backdrop-filter: blur(8px);
+    margin: 0 -14px; padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .jump-nav::-webkit-scrollbar { display: none; }
+  .jump-nav a {
+    flex: 0 0 auto; text-decoration: none;
+    font-size: 11.5px; font-weight: 750; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .jump-nav a:hover, .jump-nav a:active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Colour Legend Bar */
+  .color-key {
+    display: flex; flex-wrap: wrap; gap: 6px 12px;
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+    padding: 8px 12px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .dot {
+    display: inline-block; width: 9px; height: 9px; border-radius: 999px;
+    margin-right: 5px; vertical-align: -1px;
+  }
+
+  /* Panels & Typography */
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 15px; box-shadow: var(--shadow);
+    display: grid; gap: 11px;
+  }
+  .sec-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--visc);
+  }
+  .panel h2 { font-size: 18px; font-weight: 800; line-height: 1.28; letter-spacing: -.01em; }
+  .panel h3 { font-size: 15px; font-weight: 800; line-height: 1.3; margin-top: 2px; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Hook Steps Bar (rolling-race-lab style) */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800; padding: 8px 4px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: default; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Canvas Stage */
+  .stage-wrap {
+    position: relative; width: 100%; border-radius: 13px; overflow: hidden;
+    background: linear-gradient(180deg, #f0f5f9 0%, #faf8f4 100%);
+    border: 1px solid var(--border);
+  }
+  canvas.sim { width: 100%; display: block; touch-action: pan-y; }
+  .canvas-pill {
+    position: absolute; top: 8px; left: 8px;
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 3px 8px; border-radius: 7px;
+    background: rgba(255,255,255,.92); border: 1px solid var(--border);
+    color: var(--soft); pointer-events: none;
+  }
+  .canvas-cap {
+    font-size: 12px; color: var(--muted); padding: 7px 10px;
+    background: var(--card); border-top: 1px solid var(--border);
+  }
+
+  /* Predict Grid (rolling-race-lab style) */
+  .pred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pred-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .pbtn {
+    font: inherit; display: grid; justify-items: center; align-content: center; gap: 4px;
+    min-height: 54px; padding: 9px 8px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--card);
+    color: var(--soft); font-size: 12.5px; font-weight: 800; line-height: 1.2;
+    text-align: center; cursor: pointer; transition: transform .1s ease;
+  }
+  .pbtn:active { transform: scale(.98); }
+  .pbtn svg { width: 28px; height: 28px; }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+  }
+  .pbtn.correct {
+    border-color: var(--geom); background: var(--geom-bg); color: #0b5239;
+    box-shadow: 0 0 0 1.5px var(--geom) inset;
+  }
+  .pbtn.wrong {
+    border-color: var(--force); background: var(--force-bg); color: #8c1b36;
+  }
+
+  /* Primary & Secondary Buttons */
+  .btn {
+    font: inherit; min-height: 45px; padding: 10px 14px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .btn.go { background: var(--geom); color: #fff; border-color: var(--geom); }
+  .btn.vel { background: var(--vel); color: #fff; border-color: var(--vel); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: default; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; min-height: 38px; padding: 6px 11px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--card);
+    color: var(--soft); font-size: 12.5px; font-weight: 750; cursor: pointer;
+  }
+  .chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Progress & Comparison Bars */
+  .track { display: grid; gap: 8px; }
+  .lane { display: grid; grid-template-columns: 98px 1fr 64px; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 750; }
+  .lane .bar { height: 11px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .lane .bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .08s linear; }
+  .lane .val { font: 750 12px ui-monospace, Menlo, monospace; text-align: right; color: var(--text); }
+
+  /* Verdict, Callouts, Rule Box */
+  .verdict { padding: 10px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.45; }
+  .verdict.ok { background: var(--geom-bg); color: #0d4f39; border-left: 4px solid var(--geom); }
+  .verdict.bad { background: var(--visc-bg); color: #6b3d05; border-left: 4px solid var(--visc); }
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 12px; padding: 12px; }
+  .explain p { font-size: 13.5px; color: var(--text); }
+  .rule {
+    background: #fff; border: 1.5px solid var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 750; color: var(--text);
+  }
+  .note {
+    background: var(--vel-bg); border-left: 4px solid var(--vel);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text);
+  }
+  .warn {
+    background: var(--visc-bg); border-left: 4px solid var(--visc);
+    border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #5c3404;
+  }
+
+  /* Sliders & Readouts */
+  .sl-group { display: grid; gap: 8px; }
+  .sl { display: grid; gap: 2px; }
+  .sl label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; color: var(--soft); }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; color: var(--vel); font-size: 13.5px; }
+  input[type=range] { width: 100%; height: 30px; accent-color: var(--vel); cursor: pointer; }
+
+  .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+    padding: 8px 9px; display: grid; gap: 2px;
+  }
+  .metric span { font-size: 11px; font-weight: 750; color: var(--muted); }
+  .metric b { font: 800 15px ui-monospace, Menlo, monospace; color: var(--text); }
+  .metric.m-force { border-top: 3px solid var(--force); }
+  .metric.m-vel { border-top: 3px solid var(--vel); }
+  .metric.m-visc { border-top: 3px solid var(--visc); }
+
+  /* Board-Style Maths Box */
+  .board {
+    background: #fcfbf8; border: 1px solid var(--border); border-left: 4px solid var(--visc);
+    border-radius: 11px; padding: 12px 12px; overflow-x: auto;
+  }
+  .board-title {
+    font-size: 11px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+  .board.highlight {
+    background: #fff; border: 1.5px solid var(--text); border-left: 5px solid var(--force);
+  }
+  .katex { font-size: 1.03em; }
+
+  /* Inline Predict Card */
+  .predict-card {
+    background: #fcfbf7; border: 1.5px dashed #cfc7b5;
+    border-radius: 13px; padding: 12px; display: grid; gap: 9px;
+  }
+  .predict-card .ptag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--temp);
+  }
+
+  /* Two-Column Mini Cards */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 380px) { .two-col { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 11px; padding: 10px 11px; display: grid; gap: 4px; align-content: start;
+  }
+  .mini-card h4 { font-size: 13px; font-weight: 800; color: var(--text); }
+  .mini-card p { font-size: 12.5px; color: var(--soft); }
+
+  /* Data Table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  th {
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .04em; background: var(--card);
+  }
+  td.num { font-family: ui-monospace, Menlo, monospace; font-weight: 700; text-align: right; }
+  .bar-cell { width: 78px; }
+  .mini-bar { height: 7px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .mini-bar i { display: block; height: 100%; background: var(--visc); border-radius: 999px; }
+
+  /* Given / To Find / Idea Grid */
+  .meta-list { display: grid; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
+  .meta-list div { font-size: 13.5px; color: var(--soft); }
+  .meta-list b { color: var(--text); }
+
+  /* Exemplar & Recall Disclosures */
+  .ex-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 13px; padding: 12px; display: grid; gap: 10px;
+  }
+  .ex-q { font-size: 14px; font-weight: 700; color: var(--text); }
+
+  details.recall {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+    overflow: hidden;
+  }
+  details.recall > summary {
+    cursor: pointer; padding: 12px 13px; font-size: 14px; font-weight: 750;
+    color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  details.recall > summary::-webkit-details-marker { display: none; }
+  details.recall > summary::after {
+    content: "Reveal"; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--vel); flex-shrink: 0;
+  }
+  details.recall[open] > summary::after { content: "Hide"; color: var(--muted); }
+  details.recall > .ans {
+    padding: 0 13px 13px; font-size: 13.5px; color: var(--soft);
+    border-top: 1px dashed var(--border); padding-top: 10px;
+  }
+
+  footer {
+    font-size: 12px; color: var(--muted); padding: 10px 4px;
+    border-top: 1px solid var(--border); line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#hook">Skip to lesson</a>
+<main>
+
+  <header>
+    <div class="kicker">NCERT Physics · Class XI · Chapter 9 · Section 9.5</div>
+    <h1>Viscosity</h1>
+    <p class="sub">Why does honey resist stirring more than water? Viscosity is the internal resistance that a real fluid offers when neighbouring layers slide past each other. Watch the layers first, then the equation will feel inevitable.</p>
+    <div class="pill-row">
+      <span class="tag-pill c-visc">Internal friction</span>
+      <span class="tag-pill c-force">Shear stress &amp; rate</span>
+      <span class="tag-pill c-vel">No-slip</span>
+      <span class="tag-pill c-geom">Laminar flow</span>
+    </div>
+  </header>
+
+  <nav class="jump-nav" aria-label="Lesson sections">
+    <a href="#hook">Hook test</a>
+    <a href="#lab">Plate lab</a>
+    <a href="#layers">Inside layers</a>
+    <a href="#derive">Derive &eta;</a>
+    <a href="#pipe">Pipe vs plate</a>
+    <a href="#temp">Temperature</a>
+    <a href="#example">Example 9.8</a>
+    <a href="#exemplar">Exemplar</a>
+    <a href="#recall">Recall</a>
+  </nav>
+
+  <div class="color-key" aria-label="Colour coding">
+    <span><i class="dot" style="background:var(--force)"></i>Force &amp; stress (F, &tau;)</span>
+    <span><i class="dot" style="background:var(--vel)"></i>Speed &amp; shear rate (v, &gamma;&#775;)</span>
+    <span><i class="dot" style="background:var(--visc)"></i>Viscosity (&eta;)</span>
+    <span><i class="dot" style="background:var(--geom)"></i>Geometry (&ell;, A)</span>
+  </div>
+
+  <!-- =========================================================
+       HOOK EXPERIMENT: PREDICT -> WATCH -> WHY
+       ========================================================= -->
+  <section class="panel" id="hook">
+    <div class="sec-tag">Hook Experiment · Predict &rarr; Watch &rarr; Why</div>
+    <h2>Three liquids, one speed: which needs the biggest pull?</h2>
+
+    <div class="steps" id="hook-steps">
+      <button type="button" data-s="1" class="on">1 Predict</button>
+      <button type="button" data-s="2" disabled>2 Watch</button>
+      <button type="button" data-s="3" disabled>3 Why?</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="hook-pill">Ready · v = 0.08 m/s</div>
+      <canvas class="sim" id="hook-canvas" width="540" height="250"></canvas>
+      <div class="canvas-cap">Three identical glass plates (A = 0.10 m<sup>2</sup>) slide over 1.0 mm films at the same constant speed v = 0.08 m/s. Watch how far each spring scale stretches.</div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div id="hk-p1" style="display:grid; gap:10px;">
+      <p><b>Predict 01:</b> At the same plate area, speed, and film gap, which liquid needs the <b>largest steady pull</b> to keep the top plate moving?</p>
+      <div class="pred-grid" id="hook-pred-grid">
+        <button type="button" class="pbtn" data-p="water">
+          <svg viewBox="0 0 32 32"><path d="M16 4 C16 4 7 14 7 20 a9 9 0 0 0 18 0 C25 14 16 4 16 4Z" fill="#0b7fb8" opacity=".85"/></svg>
+          <span>Water (20 &deg;C)</span>
+        </button>
+        <button type="button" class="pbtn" data-p="oil">
+          <svg viewBox="0 0 32 32"><path d="M16 4 C16 4 7 14 7 20 a9 9 0 0 0 18 0 C25 14 16 4 16 4Z" fill="#c76f07" opacity=".85"/></svg>
+          <span>Machine oil (16 &deg;C)</span>
+        </button>
+        <button type="button" class="pbtn" data-p="glycerine">
+          <svg viewBox="0 0 32 32"><path d="M16 4 C16 4 7 14 7 20 a9 9 0 0 0 18 0 C25 14 16 4 16 4Z" fill="#7046d8" opacity=".85"/></svg>
+          <span>Glycerine (20 &deg;C)</span>
+        </button>
+        <button type="button" class="pbtn" data-p="same">
+          <svg viewBox="0 0 32 32"><rect x="6" y="11" width="20" height="3.5" rx="1.7" fill="#677085"/><rect x="6" y="18" width="20" height="3.5" rx="1.7" fill="#677085"/></svg>
+          <span>All need the same</span>
+        </button>
+      </div>
+      <button type="button" class="btn go" id="hk-start" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div id="hk-p2" style="display:grid; gap:10px;" hidden>
+      <p>Watch the spring scales stretch as all three top plates move at the exact same speed. Which spring is strained the most?</p>
+      <div class="track">
+        <div class="lane">
+          <span><i class="dot" style="background:var(--vel)"></i>Water</span>
+          <div class="bar"><i id="hk-bar-water" style="background:var(--vel)"></i></div>
+          <span class="val" id="hk-val-water">0.000 N</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--visc)"></i>Machine oil</span>
+          <div class="bar"><i id="hk-bar-oil" style="background:var(--visc)"></i></div>
+          <span class="val" id="hk-val-oil">0.000 N</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--temp)"></i>Glycerine</span>
+          <div class="bar"><i id="hk-bar-glycerine" style="background:var(--temp)"></i></div>
+          <span class="val" id="hk-val-glycerine">0.00 N</span>
+        </div>
+      </div>
+      <button type="button" class="btn" id="hk-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why? -->
+    <div id="hk-p3" style="display:grid; gap:10px;" hidden>
+      <div class="verdict" id="hk-verdict"></div>
+      <div class="track">
+        <div class="lane">
+          <span><i class="dot" style="background:var(--temp)"></i>Glycerine</span>
+          <div class="bar"><i style="width:100%; background:var(--temp)"></i></div>
+          <span class="val">6.64 N</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--visc)"></i>Machine oil</span>
+          <div class="bar"><i style="width:14%; background:var(--visc)"></i></div>
+          <span class="val">0.904 N</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--vel)"></i>Water</span>
+          <div class="bar"><i style="width:2%; background:var(--vel)"></i></div>
+          <span class="val">0.008 N</span>
+        </div>
+      </div>
+      <div class="explain">
+        <p><b>1. Same shear rate for all three.</b> Because the top speed (\(v = 0.08\text{ m/s}\)) and gap (\(\ell = 1.0\text{ mm}\)) are identical, every liquid is sheared at the same rate (\(80\text{ s}^{-1}\)).</p>
+        <p><b>2. Glycerine fights back hardest.</b> Glycerine has the largest viscosity (\(\eta = 830\text{ mPl}\)), compared with machine oil (\(113\text{ mPl}\)) and water (\(1.0\text{ mPl}\)).</p>
+        <p class="rule">At fixed area, speed, and gap, shear stress and required pull are directly proportional to viscosity \(\eta\). Glycerine needs \(830\times\) the pull of water.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="hk-again">&#8634; Test again</button>
+        <a href="#lab" class="btn go" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">Explore the lab &darr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       01 · INTERACTIVE PARALLEL-PLATE LAB
+       ========================================================= -->
+  <section class="panel" id="lab">
+    <div class="sec-tag">01 · Feel the Variables</div>
+    <h2>Drag one plate across a liquid film</h2>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="lab-pill">Machine oil (16 &deg;C)</div>
+      <canvas class="sim" id="lab-canvas" width="540" height="225"></canvas>
+      <div class="canvas-cap">NCERT Fig. 9.12(a) model: blue arrows show the <b>linear velocity profile</b> from zero at the fixed bottom plate (no slip) to \(v\) at the top plate. Arrows depict velocities, not forces.</div>
+    </div>
+
+    <div class="chip-row" id="lab-liquids" role="group" aria-label="Choose liquid">
+      <button type="button" class="chip" data-liq="water">Water (20 &deg;C)</button>
+      <button type="button" class="chip on" data-liq="oil">Machine oil (16 &deg;C)</button>
+      <button type="button" class="chip" data-liq="honey">Honey (NCERT)</button>
+      <button type="button" class="chip" data-liq="glycerine">Glycerine (20 &deg;C)</button>
+    </div>
+
+    <div class="sl-group">
+      <div class="sl">
+        <label for="sl-v">Top-plate speed \(v\) <b id="out-v">0.08 m/s</b></label>
+        <input type="range" id="sl-v" min="0.02" max="0.20" step="0.01" value="0.08">
+      </div>
+      <div class="sl">
+        <label for="sl-l">Film thickness \(\ell\) <b id="out-l" style="color:var(--geom)">1.0 mm</b></label>
+        <input type="range" id="sl-l" min="0.4" max="2.0" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="metric m-force">
+        <span>Required pull F</span>
+        <b id="rd-f">0.904 N</b>
+      </div>
+      <div class="metric m-vel">
+        <span>Shear rate &gamma;&#775;</span>
+        <b id="rd-g">80 s<sup>&minus;1</sup></b>
+      </div>
+      <div class="metric m-visc">
+        <span>Shear stress &tau;</span>
+        <b id="rd-t">9.04 Pa</b>
+      </div>
+    </div>
+
+    <p class="small">Contact area \(A = 0.10\text{ m}^2\) (fixed in this lab) · Idealized Newtonian, steady parallel-layer flow. Numerical viscosities come from NCERT Table 9.2; in steady motion, the external pull balances the equal-magnitude viscous drag.</p>
+  </section>
+
+  <!-- =========================================================
+       02 · WHAT IS HAPPENING INSIDE?
+       ========================================================= -->
+  <section class="panel" id="layers">
+    <div class="sec-tag">02 · Inside the Fluid</div>
+    <h2>Each layer pulls its neighbour</h2>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="lay-pill">Fluid layers · Tap a layer</div>
+      <canvas class="sim" id="lay-canvas" width="540" height="225"></canvas>
+      <div class="canvas-cap">Tap any middle layer (or drag the shear slider) to see the faster layer above pull it <b>forward</b> while the slower layer below holds it <b>back</b>.</div>
+    </div>
+
+    <div class="chip-row" id="lay-mode">
+      <button type="button" class="chip on" data-m="fluid">Fluid layers</button>
+      <button type="button" class="chip" data-m="book">Thick book analogy</button>
+    </div>
+
+    <div class="sl">
+      <label for="sl-layer">Inspect layer <b id="out-layer" style="color:var(--visc)">Middle layer (3 of 5)</b></label>
+      <input type="range" id="sl-layer" min="1" max="5" step="1" value="3">
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>No-slip at a boundary</h4>
+        <p>The liquid directly touching the moving top plate moves at speed \(v\); the liquid touching the fixed bottom plate stays at rest (\(0\)).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Opposing tangential actions</h4>
+        <p>The faster layer above pulls a layer forward; the slower layer below drags it back. This internal friction is <b>viscosity</b>.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Connection to &sect;9.3:</b> Laminar flow can be smooth and steady even when adjacent layers have different speeds. <i>Streamline</i> describes the flow pattern; <i>viscosity</i> describes the resistance to relative sliding.
+    </div>
+    <p class="small"><b>Why rate, not strain?</b> Push the top cover of a thick book sideways and the pages stop at a fixed slant. A flowing fluid keeps deforming continuously, so its response depends on the <b>rate of shear</b> rather than a permanent shear strain.</p>
+  </section>
+
+  <!-- =========================================================
+       03 · DERIVE THE LAW
+       ========================================================= -->
+  <section class="panel" id="derive">
+    <div class="sec-tag">03 · Discover the Law</div>
+    <h2>From moving plates to the viscosity equation</h2>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="der-pill">&Delta;t = 0.00 s · &Delta;x = v&Delta;t</div>
+      <canvas class="sim" id="der-canvas" width="540" height="210"></canvas>
+      <div class="canvas-cap">Fluid element before (dashed rectangle) and after a short interval \(\Delta t\) (shaded parallelogram). While the bottom stays fixed, the top shifts by \(\Delta x = v\,\Delta t\).</div>
+    </div>
+
+    <div class="sl">
+      <label for="sl-dt">Shear interval \(\Delta t\) <b id="out-dt">0.60 s</b></label>
+      <input type="range" id="sl-dt" min="0" max="1" step="0.02" value="0.60">
+    </div>
+
+    <p>Take liquid-film thickness \(\ell\), plate area \(A\), and top speed \(v\). In a short time \(\Delta t\), the top of a fluid element shifts by \(\Delta x\) while its bottom remains fixed.</p>
+
+    <div class="board">
+      <div class="board-title">Step 1 · Shear strain &amp; shear-strain rate</div>
+      $$\begin{aligned}
+      \gamma &= \frac{\Delta x}{\ell} \\
+      \dot{\gamma} &= \frac{\Delta \gamma}{\Delta t} \qquad \text{(mean rate over }\Delta t\text{)} \\
+      \dot{\gamma} &= \frac{\Delta x}{\ell\,\Delta t} \\
+      \dot{\gamma} &= \frac{v}{\ell} \qquad \text{(since }\Delta x = v\,\Delta t\text{)}
+      \end{aligned}$$
+    </div>
+
+    <p class="small"><b>One level deeper:</b> For a curved velocity profile, the local shear rate is the velocity gradient \(\frac{dv}{dy}\). Between parallel plates, the straight-line profile makes it \(\frac{v}{\ell}\). The small-angle strain approximation holds for a small shear displacement.</p>
+
+    <div class="board">
+      <div class="board-title">Step 2 · Stress divided by rate</div>
+      $$\begin{aligned}
+      \tau &= \frac{F}{A} \qquad \text{(shear stress)} \\
+      \eta &= \frac{\tau}{\dot{\gamma}} \qquad \text{(definition of viscosity)} \\
+      \eta &= \frac{F / A}{v / \ell} \\
+      \eta &= \frac{F\ell}{Av} \qquad \text{NCERT (9.16)}
+      \end{aligned}$$
+    </div>
+
+    <div class="board highlight">
+      <div class="board-title">Viscous force between parallel plates</div>
+      $$\begin{aligned}
+      F &= \eta A \frac{v}{\ell}
+      \end{aligned}$$
+      <p class="small" style="margin-top:4px;">Magnitude of the resistive viscous force for a Newtonian liquid between wide parallel plates (edge effects neglected).</p>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Units &amp; dimensions</h4>
+        <p>SI: \(\text{Pa}\cdot\text{s} = \text{N}\cdot\text{s}\cdot\text{m}^{-2}\), called the <b>poiseuille</b> (\(\text{Pl}\)).<br>
+        Dimensions: \([\text{M}\,\text{L}^{-1}\,\text{T}^{-1}]\).<br>
+        \(1\text{ Pl} = 1\text{ Pa}\cdot\text{s}\); \(1\text{ mPl} = 10^{-3}\text{ Pa}\cdot\text{s}\); older unit \(1\text{ poise} = 0.1\text{ Pa}\cdot\text{s}\).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Don't mix them up</h4>
+        <p><b style="color:var(--force)">Shear stress \(\tau\):</b> force / area (\(\text{Pa}\)).<br>
+        <b style="color:var(--vel)">Shear rate \(\dot{\gamma}\):</b> speed / gap (\(\text{s}^{-1}\)).<br>
+        <b style="color:var(--visc)">Viscosity \(\eta\):</b> stress per unit rate (\(\text{Pa}\cdot\text{s}\)).</p>
+      </div>
+    </div>
+
+    <!-- Inline Predict 02 -->
+    <div class="predict-card" id="pred2">
+      <div class="ptag">Predict 02 · Test the law right here</div>
+      <p><b>Keep the liquid, speed \(v\), and area \(A\) unchanged, but halve the film thickness \(\ell\). What happens to the required force \(F\)?</b></p>
+      <div class="pred-grid cols-3" data-ans="doubles">
+        <button type="button" class="pbtn" data-v="halves">It halves</button>
+        <button type="button" class="pbtn" data-v="same">It stays unchanged</button>
+        <button type="button" class="pbtn" data-v="doubles">It doubles</button>
+      </div>
+      <div class="verdict" id="pred2-out" hidden></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       04 · PLATES VS CIRCULAR PIPE
+       ========================================================= -->
+  <section class="panel" id="pipe">
+    <div class="sec-tag">04 · Two Pictures, One Idea</div>
+    <h2>Between plates versus inside a pipe</h2>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="pipe-pill">Linear (plates) vs Parabolic (pipe)</div>
+      <canvas class="sim" id="pipe-canvas" width="540" height="260"></canvas>
+      <div class="canvas-cap">NCERT Fig. 9.12(a) &amp; (b): slide the radial probe to compare speed from the stationary wall (\(v = 0\)) to the pipe axis (\(v = v_{\max}\)).</div>
+    </div>
+
+    <div class="sl">
+      <label for="sl-rad">Pipe radial position \(r/R\) <b id="out-rad">0.00 (axis · v = 100% v<sub>max</sub>)</b></label>
+      <input type="range" id="sl-rad" min="0" max="1" step="0.05" value="0">
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Parallel plates</h4>
+        <p>Upper plate speed is fixed at \(v\); lower plate is stationary. Velocity grows <b>linearly</b> from bottom to top.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Circular pipe</h4>
+        <p>Both walls are stationary (\(v = 0\)). Speed is symmetric around the axis and peaks at the <b>centreline</b> in a smooth parabola.</p>
+      </div>
+    </div>
+
+    <p class="small">At any cylindrical surface of fixed radius \(r\) inside a straight pipe, the axial speed is the same at a given cross-section. Moving toward the wall lowers the speed because of viscosity and no-slip.</p>
+    <div class="warn">
+      <b>Important boundary:</b> The linear plate profile and parabolic pipe profile are different geometries. A parabolic profile assumes steady, fully developed laminar Newtonian flow; it does not describe every turbulent flow.
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 · TEMPERATURE & REAL MATERIALS
+       ========================================================= -->
+  <section class="panel" id="temp">
+    <div class="sec-tag">05 · Real Materials &amp; Temperature</div>
+    <h2>What happens when temperature rises?</h2>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="temp-pill">Cool &rarr; slide to warm</div>
+      <canvas class="sim" id="temp-canvas" width="540" height="225"></canvas>
+      <div class="canvas-cap">Slide to heat both chambers. Watch liquid molecules slip past each other more easily while gas molecules transfer momentum faster across layers.</div>
+    </div>
+
+    <div class="sl">
+      <label for="sl-temp">Temperature level <b id="out-temp" style="color:var(--temp)">Cool (Oil 16 &deg;C · Air 0 &deg;C)</b></label>
+      <input type="range" id="sl-temp" min="0" max="100" step="2" value="15">
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4 style="color:var(--visc)">Liquids: &eta; usually decreases</h4>
+        <p>Molecules rearrange and slide past one another more easily when warmed. Machine oil drops from \(113\text{ mPl}\) (\(16\,^\circ\text{C}\)) to \(34\text{ mPl}\) (\(38\,^\circ\text{C}\)).</p>
+      </div>
+      <div class="mini-card">
+        <h4 style="color:var(--vel)">Gases: &eta; usually increases</h4>
+        <p>Faster molecular motion transfers momentum more effectively between gas layers. Air rises from \(0.017\text{ mPl}\) (\(0\,^\circ\text{C}\)) to \(0.019\text{ mPl}\) (\(40\,^\circ\text{C}\)).</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fluid</th><th>Temp. (&deg;C)</th><th style="text-align:right">&eta; (mPl)</th><th class="bar-cell">Relative</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Water</td><td>20</td><td class="num">1.0</td><td class="bar-cell"><div class="mini-bar"><i style="width:12%"></i></div></td></tr>
+          <tr><td>Water</td><td>100</td><td class="num">0.3</td><td class="bar-cell"><div class="mini-bar"><i style="width:6%"></i></div></td></tr>
+          <tr><td>Blood</td><td>37</td><td class="num">2.7</td><td class="bar-cell"><div class="mini-bar"><i style="width:22%"></i></div></td></tr>
+          <tr><td>Machine oil</td><td>16</td><td class="num">113</td><td class="bar-cell"><div class="mini-bar"><i style="width:70%"></i></div></td></tr>
+          <tr><td>Machine oil</td><td>38</td><td class="num">34</td><td class="bar-cell"><div class="mini-bar"><i style="width:52%"></i></div></td></tr>
+          <tr><td>Glycerine</td><td>20</td><td class="num">830</td><td class="bar-cell"><div class="mini-bar"><i style="width:100%"></i></div></td></tr>
+          <tr><td>Honey</td><td>Not stated</td><td class="num">200</td><td class="bar-cell"><div class="mini-bar"><i style="width:80%"></i></div></td></tr>
+          <tr><td>Air</td><td>0</td><td class="num">0.017</td><td class="bar-cell"><div class="mini-bar"><i style="width:2%"></i></div></td></tr>
+          <tr><td>Air</td><td>40</td><td class="num">0.019</td><td class="bar-cell"><div class="mini-bar"><i style="width:3%"></i></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">NCERT Table 9.2 (bars use a log scale so both air and glycerine remain visible). Real viscosity depends on material and temperature; blood and many concentrated liquids can be non-Newtonian, so a single value is an approximation under stated conditions. NCERT also notes an approximately constant blood-to-water viscosity ratio over \(0\text{–}37\,^\circ\text{C}\) in its discussion; do not generalize that as an exact law.</p>
+
+    <!-- Inline Predict 03 -->
+    <div class="predict-card" id="pred3">
+      <div class="ptag">Predict 03 · Right beside the evidence</div>
+      <p><b>Warm both engine oil and air. Which viscosity trend is expected?</b></p>
+      <div class="pred-grid cols-3" data-ans="opp">
+        <button type="button" class="pbtn" data-v="opp">Oil decreases;<br>air increases</button>
+        <button type="button" class="pbtn" data-v="both">Both<br>decrease</button>
+        <button type="button" class="pbtn" data-v="rev">Oil increases;<br>air decreases</button>
+      </div>
+      <div class="verdict" id="pred3-out" hidden></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       06 · NCERT EXAMPLE 9.8
+       ========================================================= -->
+  <section class="panel" id="example">
+    <div class="sec-tag">06 · NCERT Example 9.8 · Work It on the Board</div>
+    <h2>A block pulled across a thin liquid film</h2>
+
+    <div class="stage-wrap">
+      <div class="canvas-pill" id="ex98-pill">Constant speed · a = 0 · T = mg = F</div>
+      <canvas class="sim" id="ex98-canvas" width="540" height="215"></canvas>
+      <div class="canvas-cap">NCERT Fig. 9.13 schematic: ideal pulley, string tension \(T = mg\), and equal opposing viscous drag \(F\) at constant speed \(v = 0.085\text{ m/s}\). Not to scale.</div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="ex98-toggle">Pause motion</button>
+      <button type="button" class="btn vel" id="ex98-gap">Try half gap (&ell;/2)</button>
+    </div>
+
+    <p>A metal block of contact area \(0.10\text{ m}^2\) rests on a liquid film \(0.30\text{ mm}\) thick. A string and ideal pulley connect it to a hanging mass of \(0.010\text{ kg}\). The block moves at constant speed \(0.085\text{ m/s}\). Find the viscosity.</p>
+
+    <div class="meta-list">
+      <div><b>Given:</b> \(A = 0.10\text{ m}^2\), \(m = 0.010\text{ kg}\), \(\ell = 0.30\text{ mm} = 0.30 \times 10^{-3}\text{ m}\), \(v = 0.085\text{ m/s}\), \(g = 9.8\text{ m/s}^2\).</div>
+      <div><b>To find:</b> Dynamic viscosity \(\eta\) of the liquid in \(\text{Pa}\cdot\text{s}\).</div>
+      <div><b>Idea:</b> Because both the block and hanging mass move at constant speed, their acceleration is zero. The ideal string tension equals the hanging weight, and (neglecting any other horizontal resistance) the viscous shear force on the block equals this tension.</div>
+    </div>
+
+    <div class="board">
+      <div class="board-title">1 · Driving force</div>
+      $$\begin{aligned}
+      F &= T \\
+      T &= mg \\
+      F &= (0.010\text{ kg})(9.8\text{ m/s}^2) \\
+      F &= 0.098\text{ N}
+      \end{aligned}$$
+    </div>
+
+    <div class="board">
+      <div class="board-title">2 · Shear stress and shear rate</div>
+      $$\begin{aligned}
+      \tau &= \frac{F}{A} \\
+      \tau &= \frac{0.098}{0.10}\text{ N/m}^2 \\
+      \tau &= 0.98\text{ Pa} \\[6pt]
+      \dot{\gamma} &= \frac{v}{\ell} \\
+      \dot{\gamma} &= \frac{0.085}{0.30 \times 10^{-3}}\text{ s}^{-1} \\
+      \dot{\gamma} &= 283.33\text{ s}^{-1}
+      \end{aligned}$$
+    </div>
+
+    <div class="board highlight">
+      <div class="board-title">3 · Dynamic viscosity</div>
+      $$\begin{aligned}
+      \eta &= \frac{\tau}{\dot{\gamma}} \\
+      \eta &= \frac{0.98}{283.33}\text{ Pa}\cdot\text{s} \\
+      \eta &= 3.46 \times 10^{-3}\text{ Pa}\cdot\text{s}
+      \end{aligned}$$
+    </div>
+
+    <p class="rule">Answer: \(\eta = 3.46 \times 10^{-3}\text{ Pa}\cdot\text{s}\) (\(3.46\text{ mPl}\)). A smaller gap would produce a larger viscous force for the same liquid and speed.</p>
+  </section>
+
+  <!-- =========================================================
+       07 · NCERT EXEMPLAR (CHAPTER 10 IN EXEMPLAR PDF)
+       ========================================================= -->
+  <section class="panel" id="exemplar">
+    <div class="sec-tag">07 · NCERT Exemplar · Chapter 10 in Exemplar PDF</div>
+    <h2>Problems that actually test viscosity</h2>
+    <p class="small">The Exemplar PDF numbers this chapter 10 (textbook section 9.5 here). All four viscosity-related questions are solved in full below; Exemplar 10.10 also connects back to streamline flow (&sect;9.3).</p>
+
+    <!-- 10.1 -->
+    <div class="ex-card">
+      <h3>10.1 · Pebble dropped into viscous oil</h3>
+      <div class="stage-wrap">
+        <div class="canvas-pill" id="peb-pill">Watch drag grow until F<sub>b</sub> + F<sub>d</sub> = mg</div>
+        <canvas class="sim" id="peb-canvas" width="520" height="200"></canvas>
+        <div class="canvas-cap">Live animation of a pebble falling from rest in oil alongside its \(v\text{–}t\) curve (schematic trend matching option (c)).</div>
+      </div>
+      <button type="button" class="btn" id="peb-replay">&#8634; Drop pebble again</button>
+      <p class="ex-q">Question: Which velocity&ndash;time graph best describes a pebble dropped from rest into viscous oil?</p>
+      <div class="meta-list">
+        <div><b>Given:</b> Initial speed is zero; pebble falls in viscous oil.</div>
+        <div><b>To find:</b> Correct graph from NCERT Exemplar Fig. 10.1.</div>
+        <div><b>Idea:</b> Gravity initially causes downward acceleration. Viscous drag opposes the motion and grows as speed builds, until drag together with buoyancy balances weight and acceleration approaches zero.</div>
+      </div>
+      <div class="board">
+        <div class="board-title">Force balance (downward positive)</div>
+        $$\begin{aligned}
+        F_{\text{net}} &= ma \\
+        F_{\text{net}} &= mg - F_b - F_d \\
+        F_{\text{net}} &= 0 \qquad \text{(at terminal speed)} \\
+        mg &= F_b + F_d
+        \end{aligned}$$
+      </div>
+      <p class="rule">Answer: option (c) &mdash; velocity rises from zero and tends smoothly toward a constant terminal speed. The exact drag law comes in the next section (Stokes' law).</p>
+    </div>
+
+    <!-- 10.9 -->
+    <div class="ex-card">
+      <h3>10.9 · Heating liquids and gases (MCQ II)</h3>
+      <p class="ex-q">Question: With increase in temperature, viscosity of (a) gases decreases, (b) liquids increases, (c) gases increases, (d) liquids decreases. Select all correct.</p>
+      <div class="meta-list">
+        <div><b>Given:</b> Temperature rises.</div>
+        <div><b>To find:</b> Valid changes in \(\eta\).</div>
+        <div><b>Idea:</b> Liquids slide more easily when warmed; gas molecules transfer momentum more rapidly between layers.</div>
+      </div>
+      <p>Comparing both material groups: statement (c) holds for gases, and statement (d) holds for liquids. Statements (a) and (b) reverse those trends.</p>
+      <p class="rule">Answer: (c) and (d). This is a multiple-correct question (MCQ II).</p>
+    </div>
+
+    <!-- 10.10 -->
+    <div class="ex-card">
+      <h3>10.10 · Which liquids favour streamline flow? (MCQ II)</h3>
+      <div class="stage-wrap">
+        <div class="canvas-pill" id="re-pill">Laminar flow · Low R<sub>e</sub></div>
+        <canvas class="sim" id="re-canvas" width="520" height="145"></canvas>
+        <div class="canvas-cap">Toggle density \(\rho\) and viscosity \(\eta\) to see how the Reynolds number \(R_e\) shifts between smooth streamlines and turbulent eddies.</div>
+      </div>
+      <div class="chip-row" id="re-controls">
+        <button type="button" class="chip on" data-re="low-rho">Low &rho;</button>
+        <button type="button" class="chip" data-re="high-rho">High &rho;</button>
+        <button type="button" class="chip on" data-re="high-eta">High &eta;</button>
+        <button type="button" class="chip" data-re="low-eta">Low &eta;</button>
+      </div>
+      <p class="ex-q">Question: Is streamline flow more likely with (a) high density, (b) high viscosity, (c) low density, or (d) low viscosity? Select all correct.</p>
+      <div class="meta-list">
+        <div><b>Given:</b> Compare liquids at the same typical speed \(v\) and size scale \(D\).</div>
+        <div><b>To find:</b> Conditions that tend to suppress turbulence.</div>
+        <div><b>Idea:</b> The Reynolds number compares inertial and viscous effects. Lower values generally favour laminar flow; no single sharp threshold applies to all geometries.</div>
+      </div>
+      <div class="board">
+        <div class="board-title">One comparison, one mathematical reason</div>
+        $$\begin{aligned}
+        R_e &= \frac{\rho v D}{\eta} \\
+        R_e &\propto \frac{\rho}{\eta} \qquad \text{(fixed }v\text{ and }D\text{)}
+        \end{aligned}$$
+      </div>
+      <p>Increasing \(\eta\) lowers \(R_e\). Decreasing \(\rho\) also lowers \(R_e\). The other two changes raise \(R_e\) for fixed speed and size.</p>
+      <p class="rule">Answer: (b) and (c) &mdash; higher viscosity and lower density favour laminar flow. (Also links to &sect;9.3.)</p>
+    </div>
+
+    <!-- 10.11 -->
+    <div class="ex-card">
+      <h3>10.11 · Is viscosity a vector?</h3>
+      <p class="ex-q">Question: Is viscosity a vector?</p>
+      <div class="meta-list">
+        <div><b>Given:</b> The coefficient of viscosity \(\eta\) in the NCERT law for an ordinary isotropic fluid.</div>
+        <div><b>To find:</b> Whether \(\eta\) has a direction.</div>
+        <div><b>Idea:</b> Viscous force has a direction, but \(\eta\) is the proportionality factor between shear stress and shear rate.</div>
+      </div>
+      <p>Its SI unit is \(\text{Pa}\cdot\text{s}\) and its value has no direction for an isotropic Newtonian fluid. The stress and flow geometry provide force directions, not the scalar coefficient itself.</p>
+      <p class="rule">Answer: No. Dynamic viscosity \(\eta\) is a scalar for an isotropic fluid. (More complex anisotropic constitutive laws use tensors, which is outside this section.)</p>
+    </div>
+
+    <div class="note">
+      <b>Up next:</b> This section defined the resistance of sliding layers. <b>Stokes' law</b> takes the next step: how viscous drag acts on a sphere moving through a fluid, explaining the terminal-speed curve in 10.1.
+    </div>
+  </section>
+
+  <!-- =========================================================
+       08 · TWO-MINUTE RECALL
+       ========================================================= -->
+  <section class="panel" id="recall">
+    <div class="sec-tag">08 · Two-Minute Recall</div>
+    <h2>Can you say it without looking?</h2>
+    <p class="small">Say your answer aloud first, then tap each question to check.</p>
+
+    <details class="recall">
+      <summary>1. What is viscosity, and when is its force present?</summary>
+      <div class="ans">Viscosity is internal resistance to relative motion between adjacent fluid layers. The tangential viscous action appears whenever neighbouring layers move at different velocities.</div>
+    </details>
+
+    <details class="recall">
+      <summary>2. At the two plate boundaries, what are the liquid speeds?</summary>
+      <div class="ans"><b>No slip:</b> zero at the fixed lower plate; the top layer moves with the upper plate at speed \(v\).</div>
+    </details>
+
+    <details class="recall">
+      <summary>3. Write the viscosity formula and its SI unit.</summary>
+      <div class="ans">
+        $$\eta = \frac{F\ell}{Av}$$
+        SI unit: \(\text{Pa}\cdot\text{s} = \text{N}\cdot\text{s}\cdot\text{m}^{-2}\) (poiseuille, \(\text{Pl}\)).
+      </div>
+    </details>
+
+    <details class="recall">
+      <summary>4. Why is shear rate used rather than just shear strain?</summary>
+      <div class="ans">A flowing fluid continues to deform. Its shear stress is tied to the rate at which strain changes, \(\dot{\gamma} = \frac{v}{\ell}\), for the steady parallel-plate setup.</div>
+    </details>
+
+    <details class="recall">
+      <summary>5. Where is speed highest in steady laminar pipe flow?</summary>
+      <div class="ans">At the <b>centreline</b> (pipe axis). For fully developed Newtonian laminar flow in a circular pipe, speed falls smoothly toward zero at the stationary wall.</div>
+    </details>
+
+    <details class="recall">
+      <summary>6. What does heating do to liquid viscosity versus gas viscosity?</summary>
+      <div class="ans">Liquid \(\eta\) usually <b>decreases</b>; gas \(\eta\) usually <b>increases</b>.</div>
+    </details>
+
+    <details class="recall">
+      <summary>7. Why does the pebble eventually reach a constant speed?</summary>
+      <div class="ans">As speed grows, viscous drag \(F_d\) increases until drag plus buoyancy balances weight (\(F_b + F_d = mg\)). Net force and acceleration then vanish, leaving a constant terminal speed.</div>
+    </details>
+  </section>
+
+  <footer>
+    Source: NCERT Class XI Physics, Chapter 9, &sect;9.5, Figs. 9.12&ndash;9.13, Eq. (9.16), Table 9.2, Example 9.8, and NCERT Exemplar Chapter 10. Mathematical expressions render via KaTeX with semantic typographic super/subscripts throughout.
+  </footer>
+
+</main>
+
+<script>
+// Render KaTeX once loaded
+document.addEventListener('DOMContentLoaded', () => {
+  const tryRender = () => {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    } else {
+      setTimeout(tryRender, 120);
+    }
+  };
+  tryRender();
+});
+
+// Canvas helpers (crisp HiDPI + proper typographic subscripts/superscripts)
+function prepCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(300, Math.round(rect.width || canvas.width));
+  const h = Math.round(canvas.height * (w / canvas.width));
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.style.height = h + 'px';
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2.2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 3) return;
+  const ang = Math.atan2(dy, dx);
+  const head = Math.min(8, len * 0.4);
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawSub(ctx, base, sub, x, y, color, size = 12) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = `700 ${size}px -apple-system, BlinkMacSystemFont, sans-serif`;
+  ctx.fillText(base, x, y);
+  const bw = ctx.measureText(base).width;
+  ctx.font = `700 ${Math.round(size * 0.72)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+  ctx.fillText(sub, x + bw + 0.5, y + 3.5);
+  ctx.restore();
+}
+
+function drawSpring(ctx, x1, y, x2, coils, amp, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y);
+  const len = Math.max(12, x2 - x1);
+  const step = len / (coils * 2);
+  for (let i = 1; i < coils * 2; i++) {
+    const px = x1 + i * step;
+    const py = y + (i % 2 === 1 ? -amp : amp);
+    ctx.lineTo(px, py);
+  }
+  ctx.lineTo(x2, y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// =========================================================
+// 0. HOOK EXPERIMENT: THREE-LIQUID PULL TEST
+// =========================================================
+const HOOK_LIQS = [
+  { id: 'water', name: 'Water (20 °C)', eta: 0.001, F: 0.008, color: '#0b7fb8', fill: 'rgba(11,127,184,0.18)', stretch: 0.14 },
+  { id: 'oil', name: 'Machine oil (16 °C)', eta: 0.113, F: 0.904, color: '#c76f07', fill: 'rgba(199,111,7,0.22)', stretch: 0.50 },
+  { id: 'glycerine', name: 'Glycerine (20 °C)', eta: 0.830, F: 6.640, color: '#7046d8', fill: 'rgba(112,70,216,0.22)', stretch: 1.00 }
+];
+let hkPred = null, hkState = 'ready', hkStep = 1, hkMax = 1, hkProg = 0;
+
+function setHookStep(n) {
+  hkStep = n; hkMax = Math.max(hkMax, n);
+  [1, 2, 3].forEach(i => document.getElementById('hk-p' + i).hidden = i !== n);
+  document.querySelectorAll('#hook-steps button').forEach(b => {
+    const s = +b.dataset.s;
+    b.classList.toggle('on', s === n);
+    b.disabled = s > hkMax || (s === 2 && hkState !== 'running' && hkState !== 'paused') || (s === 3 && hkState !== 'finished');
+  });
+}
+document.querySelectorAll('#hook-steps button').forEach(b => b.onclick = () => setHookStep(+b.dataset.s));
+
+document.querySelectorAll('#hook-pred-grid .pbtn').forEach(btn => {
+  btn.onclick = () => {
+    hkPred = btn.dataset.p;
+    document.querySelectorAll('#hook-pred-grid .pbtn').forEach(x => x.classList.toggle('selected', x === btn));
+    const st = document.getElementById('hk-start');
+    st.disabled = false; st.textContent = '▶ Pull all three plates';
+  };
+});
+
+document.getElementById('hk-start').onclick = () => {
+  if (!hkPred) return;
+  hkProg = 0; hkState = 'running';
+  document.getElementById('hk-pause').textContent = 'Pause';
+  setHookStep(2);
+};
+
+document.getElementById('hk-pause').onclick = () => {
+  if (hkState === 'running') { hkState = 'paused'; document.getElementById('hk-pause').textContent = '▶ Resume'; }
+  else if (hkState === 'paused') { hkState = 'running'; document.getElementById('hk-pause').textContent = 'Pause'; }
+};
+
+document.getElementById('hk-again').onclick = () => {
+  hkProg = 0; hkState = 'ready'; hkPred = null;
+  document.querySelectorAll('#hook-pred-grid .pbtn').forEach(x => x.classList.remove('selected'));
+  const st = document.getElementById('hk-start');
+  st.disabled = true; st.textContent = 'Pick your guess first';
+  document.getElementById('hook-pill').textContent = 'Ready · v = 0.08 m/s';
+  setHookStep(1);
+};
+
+function finishHook() {
+  hkState = 'finished';
+  const ok = hkPred === 'glycerine';
+  const labels = { water: 'water', oil: 'machine oil', glycerine: 'glycerine', same: 'all the same' };
+  const vd = document.getElementById('hk-verdict');
+  vd.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  vd.innerHTML = ok
+    ? '<b>&#10004; You guessed right!</b> Glycerine needed <b>6.64 N</b> — more than 7&times; machine oil and 830&times; water.'
+    : `<b>Not quite</b> — you guessed ${labels[hkPred]}. Glycerine needed the largest pull (<b>6.64 N</b>), compared with 0.904 N for machine oil and 0.008 N for water.`;
+  document.getElementById('hook-pill').textContent = 'Finished · Glycerine = 6.64 N';
+  setHookStep(3);
+}
+
+function drawHook(t) {
+  const canvas = document.getElementById('hook-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const rowH = h / 3;
+  const plateW = Math.min(130, w * 0.28);
+  const startX = 24;
+  const maxTravel = Math.max(40, w * 0.28);
+  const shift = hkProg * maxTravel;
+
+  HOOK_LIQS.forEach((liq, idx) => {
+    const y0 = idx * rowH;
+    const filmTop = y0 + rowH * 0.44;
+    const filmBot = y0 + rowH * 0.78;
+    const filmH = filmBot - filmTop;
+
+    // Label
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '700 12px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText(liq.name, 14, y0 + 20);
+
+    // Fixed bottom glass plate
+    ctx.fillStyle = '#d7d1c5';
+    ctx.fillRect(14, filmBot, w - 28, 7);
+
+    // Liquid film
+    ctx.fillStyle = liq.fill;
+    ctx.fillRect(14, filmTop, w - 28, filmH);
+
+    // Shearing tracer dots
+    ctx.fillStyle = liq.color;
+    for (let row = 0; row < 3; row++) {
+      const frac = (row + 0.5) / 3; // 0 at bottom, 1 at top
+      const py = filmBot - frac * filmH;
+      const offset = (shift * frac * 1.4) % 44;
+      for (let x = 22; x < w - 24; x += 44) {
+        const px = 22 + ((x - 22 + offset) % (w - 46));
+        ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Moving top plate
+    const px = startX + shift;
+    ctx.fillStyle = '#2d3748';
+    ctx.beginPath();
+    ctx.roundRect(px, filmTop - 10, plateW, 10, 3);
+    ctx.fill();
+
+    // Spring scale attached to right of plate
+    const springStart = px + plateW;
+    const baseSpring = 24;
+    const extraStretch = (hkState === 'ready' ? 0 : Math.min(1, hkProg * 1.8)) * liq.stretch * Math.min(115, w * 0.24);
+    const springEnd = Math.min(w - 64, springStart + baseSpring + extraStretch);
+    drawSpring(ctx, springStart, filmTop - 5, springEnd, 7, 4.5, '#d6345a');
+    drawArrow(ctx, springEnd, filmTop - 5, springEnd + 18, filmTop - 5, '#d6345a', 2.4);
+
+    // Force readout beside arrow
+    const curF = hkState === 'ready' ? 0 : liq.F * Math.min(1, hkProg * 1.8);
+    ctx.fillStyle = '#d6345a';
+    ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+    ctx.fillText(curF < 0.1 ? curF.toFixed(3) + ' N' : curF.toFixed(2) + ' N', Math.min(w - 54, springEnd + 22), filmTop - 1);
+  });
+}
+
+// =========================================================
+// 1. INTERACTIVE PARALLEL-PLATE LAB
+// =========================================================
+const LAB_LIQS = {
+  water:     { name: 'Water (20 °C)', eta: 0.001, color: '#0b7fb8', fill: 'rgba(11,127,184,0.16)' },
+  oil:       { name: 'Machine oil (16 °C)', eta: 0.113, color: '#c76f07', fill: 'rgba(199,111,7,0.20)' },
+  honey:     { name: 'Honey (NCERT)', eta: 0.200, color: '#b45309', fill: 'rgba(217,119,6,0.24)' },
+  glycerine: { name: 'Glycerine (20 °C)', eta: 0.830, color: '#7046d8', fill: 'rgba(112,70,216,0.20)' }
+};
+let labKey = 'oil', labV = 0.08, labLmm = 1.0, labPhase = 0;
+
+function updateLabReadouts() {
+  const liq = LAB_LIQS[labKey];
+  const A = 0.10;
+  const L = labLmm * 1e-3;
+  const gdot = labV / L;
+  const tau = liq.eta * gdot;
+  const F = tau * A;
+
+  document.getElementById('lab-pill').textContent = `${liq.name} · η = ${(liq.eta * 1000).toFixed(liq.eta < 0.01 ? 1 : 0)} mPl`;
+  document.getElementById('out-v').textContent = labV.toFixed(2) + ' m/s';
+  document.getElementById('out-l').textContent = labLmm.toFixed(1) + ' mm';
+  document.getElementById('rd-f').textContent = F < 0.1 ? F.toFixed(4) + ' N' : F.toFixed(3) + ' N';
+  document.getElementById('rd-g').innerHTML = `${Math.round(gdot)} s<sup>&minus;1</sup>`;
+  document.getElementById('rd-t').textContent = tau < 1 ? tau.toFixed(3) + ' Pa' : tau.toFixed(2) + ' Pa';
+}
+
+document.querySelectorAll('#lab-liquids .chip').forEach(b => {
+  b.onclick = () => {
+    labKey = b.dataset.liq;
+    document.querySelectorAll('#lab-liquids .chip').forEach(x => x.classList.toggle('on', x === b));
+    updateLabReadouts();
+  };
+});
+document.getElementById('sl-v').oninput = e => { labV = parseFloat(e.target.value); updateLabReadouts(); };
+document.getElementById('sl-l').oninput = e => { labLmm = parseFloat(e.target.value); updateLabReadouts(); };
+updateLabReadouts();
+
+function drawLab(dt) {
+  const canvas = document.getElementById('lab-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const liq = LAB_LIQS[labKey];
+  labPhase = (labPhase + dt * labV * 420) % 60;
+
+  const botY = h - 34;
+  const gapPx = 44 + ((labLmm - 0.4) / 1.6) * 74;
+  const topY = botY - gapPx;
+
+  // Liquid film
+  ctx.fillStyle = liq.fill;
+  ctx.fillRect(24, topY, w - 48, gapPx);
+
+  // Bottom fixed plate
+  ctx.fillStyle = '#c8c1b4';
+  ctx.fillRect(18, botY, w - 36, 12);
+  ctx.fillStyle = '#4a5568';
+  ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('Fixed bottom glass plate (v = 0, no slip)', 24, botY + 25);
+
+  // Moving top plate
+  ctx.fillStyle = '#1d2433';
+  ctx.beginPath(); ctx.roundRect(44, topY - 14, w - 130, 14, 4); ctx.fill();
+
+  // Pull force arrow on top plate
+  const pullX = w - 86;
+  const pullLen = Math.min(62, 18 + Math.log10(1 + liq.eta * (labV / (labLmm * 1e-3)) * 2) * 20);
+  drawArrow(ctx, pullX, topY - 7, pullX + pullLen, topY - 7, '#d6345a', 3);
+  ctx.fillStyle = '#d6345a';
+  ctx.font = '800 12px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('F', pullX + pullLen + 5, topY - 3);
+
+  // Moving tracer particles
+  const rows = 5;
+  ctx.fillStyle = liq.color;
+  for (let i = 0; i < rows; i++) {
+    const frac = (i + 0.5) / rows;
+    const py = botY - frac * gapPx;
+    for (let j = 0; j < 7; j++) {
+      const px = 30 + ((j * 68 + labPhase * frac) % (w - 64));
+      ctx.beginPath(); ctx.arc(px, py, 2.7, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Linear velocity profile arrows (left side)
+  const profX = 68;
+  ctx.strokeStyle = 'rgba(11,127,184,0.35)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(profX, botY); ctx.lineTo(profX, topY); ctx.stroke();
+  ctx.setLineDash([]);
+  const maxArr = 24 + (labV / 0.20) * 66;
+  for (let k = 1; k <= 5; k++) {
+    const frac = k / 5;
+    const ay = botY - frac * gapPx;
+    drawArrow(ctx, profX, ay, profX + frac * maxArr, ay, '#0b7fb8', 2.2);
+  }
+  ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(profX, botY); ctx.lineTo(profX + maxArr, topY); ctx.stroke();
+
+  // Thickness bracket on right
+  const bx = w - 34;
+  ctx.strokeStyle = '#0f9467'; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(bx - 5, topY); ctx.lineTo(bx, topY); ctx.lineTo(bx, botY); ctx.lineTo(bx - 5, botY);
+  ctx.stroke();
+  ctx.fillStyle = '#0f9467';
+  ctx.font = '800 13px Georgia, serif';
+  ctx.fillText('ℓ', bx + 5, (topY + botY) / 2 + 4);
+}
+
+// =========================================================
+// 2. INSIDE LAYERS & BOOK ANALOGY
+// =========================================================
+let layMode = 'fluid', selLayer = 3, layAnim = 0;
+
+document.querySelectorAll('#lay-mode .chip').forEach(b => {
+  b.onclick = () => {
+    layMode = b.dataset.m;
+    document.querySelectorAll('#lay-mode .chip').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('lay-pill').textContent = layMode === 'fluid' ? 'Fluid layers · Tap or slide' : 'Thick book pages analogy';
+  };
+});
+document.getElementById('sl-layer').oninput = e => {
+  selLayer = parseInt(e.target.value, 10);
+  const names = ['', 'Bottom layer (1 of 5 · no slip)', 'Layer 2 of 5', 'Middle layer (3 of 5)', 'Layer 4 of 5', 'Top layer (5 of 5 · no slip)'];
+  document.getElementById('out-layer').textContent = names[selLayer];
+};
+
+function drawLayers(dt) {
+  const canvas = document.getElementById('lay-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  layAnim += dt;
+  const n = 5;
+  const topPad = 40, botPad = 28;
+  const bandH = (h - topPad - botPad) / n;
+  const baseW = Math.min(260, w * 0.56);
+  const startX = (w - baseW) / 2 - 22;
+
+  for (let i = 0; i < n; i++) {
+    const layerNum = n - i; // 5 at top, 1 at bottom
+    const frac = (layerNum - 1) / (n - 1);
+    const y = topPad + i * bandH;
+    const shear = layMode === 'fluid'
+      ? frac * (28 + Math.sin(layAnim * 1.8) * 14)
+      : frac * 34;
+    const x = startX + shear;
+    const isSel = layerNum === selLayer;
+
+    ctx.fillStyle = isSel
+      ? (layMode === 'fluid' ? '#fdf3e4' : '#fff8eb')
+      : (layMode === 'fluid' ? `rgba(11,127,184,${0.08 + frac * 0.14})` : '#f3efe6');
+    ctx.strokeStyle = isSel ? '#c76f07' : (layMode === 'fluid' ? '#9ecae1' : '#cfc7b8');
+    ctx.lineWidth = isSel ? 2.2 : 1.1;
+    ctx.beginPath();
+    ctx.roundRect(x, y + 3, baseW, bandH - 6, 5);
+    ctx.fill(); ctx.stroke();
+
+    // Label inside layer
+    ctx.fillStyle = isSel ? '#8a4b00' : '#3b4456';
+    ctx.font = `${isSel ? '800' : '600'} 11.5px -apple-system, BlinkMacSystemFont, sans-serif`;
+    const txt = layMode === 'fluid'
+      ? (layerNum === 5 ? 'Top layer (moves at v)' : layerNum === 1 ? 'Bottom layer (at rest, 0)' : `Layer ${layerNum}`)
+      : (layerNum === 5 ? 'Top cover (pushed right)' : layerNum === 1 ? 'Bottom cover (on table)' : `Page group ${layerNum}`);
+    ctx.fillText(txt, x + 10, y + bandH / 2 + 4);
+
+    // Opposing tangential forces on selected layer
+    if (isSel) {
+      if (layerNum < 5) {
+        drawArrow(ctx, x + baseW * 0.52, y + 4, x + baseW * 0.52 + 54, y + 4, '#c76f07', 2.8);
+        ctx.fillStyle = '#c76f07';
+        ctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('Pulled forward by layer above', x + baseW * 0.52 - 18, y - 3);
+      }
+      if (layerNum > 1) {
+        drawArrow(ctx, x + baseW * 0.48, y + bandH - 4, x + baseW * 0.48 - 54, y + bandH - 4, '#d6345a', 2.8);
+        ctx.fillStyle = '#d6345a';
+        ctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('Held back by layer below', x + baseW * 0.48 - 76, y + bandH + 11);
+      }
+    }
+  }
+}
+
+// =========================================================
+// 3. DERIVATION: SHEARING FLUID ELEMENT
+// =========================================================
+let derFrac = 0.60;
+document.getElementById('sl-dt').oninput = e => {
+  derFrac = parseFloat(e.target.value);
+  document.getElementById('out-dt').textContent = derFrac.toFixed(2) + ' s';
+  document.getElementById('der-pill').textContent = `Δt = ${derFrac.toFixed(2)} s · Δx = vΔt`;
+};
+
+function drawDerive() {
+  const canvas = document.getElementById('der-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const botY = h - 34;
+  const topY = 52;
+  const rectW = Math.min(180, w * 0.36);
+  const leftX = w * 0.24;
+  const dx = derFrac * Math.min(96, w * 0.22);
+
+  // Plates
+  ctx.fillStyle = '#d0c9bc';
+  ctx.fillRect(24, botY, w - 48, 8);
+  ctx.fillStyle = '#1d2433';
+  ctx.fillRect(24, topY - 10, w - 48, 10);
+
+  // Shaded deformed parallelogram AEFD
+  ctx.fillStyle = 'rgba(11,127,184,0.20)';
+  ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(leftX, botY);
+  ctx.lineTo(leftX + dx, topY);
+  ctx.lineTo(leftX + rectW + dx, topY);
+  ctx.lineTo(leftX + rectW, botY);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Dashed original rectangle ABCD
+  ctx.strokeStyle = '#677085'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+  ctx.strokeRect(leftX, topY, rectW, botY - topY);
+  ctx.setLineDash([]);
+
+  // Delta x arrow at top
+  if (dx > 8) {
+    drawArrow(ctx, leftX, topY - 20, leftX + dx, topY - 20, '#0b7fb8', 2.2);
+    ctx.fillStyle = '#0b7fb8';
+    ctx.font = '800 12px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('Δx = vΔt', leftX + dx / 2 - 22, topY - 26);
+  }
+
+  // Height l on left
+  ctx.strokeStyle = '#0f9467'; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(leftX - 16, topY); ctx.lineTo(leftX - 16, botY);
+  ctx.stroke();
+  ctx.fillStyle = '#0f9467';
+  ctx.font = '800 14px Georgia, serif';
+  ctx.fillText('ℓ', leftX - 28, (topY + botY) / 2 + 4);
+
+  // Angle arc gamma
+  if (dx > 10) {
+    const ang = Math.atan2(dx, botY - topY);
+    ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(leftX, botY, 34, -Math.PI / 2, -Math.PI / 2 + ang);
+    ctx.stroke();
+    ctx.fillStyle = '#c76f07';
+    ctx.font = '800 13px Georgia, serif';
+    ctx.fillText('γ', leftX + 10, botY - 38);
+  }
+
+  // Corner labels
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('Fixed bottom (v = 0)', leftX + 20, botY + 21);
+}
+
+// =========================================================
+// 4. PLATES VS CIRCULAR PIPE
+// =========================================================
+let pipeProbe = 0, pipePhase = 0;
+document.getElementById('sl-rad').oninput = e => {
+  pipeProbe = parseFloat(e.target.value);
+  const pct = Math.round((1 - pipeProbe * pipeProbe) * 100);
+  const where = pipeProbe === 0 ? 'axis' : pipeProbe === 1 ? 'wall' : 'shell';
+  document.getElementById('out-rad').innerHTML = `${pipeProbe.toFixed(2)} (${where} · v = ${pct}% v<sub>max</sub>)`;
+};
+
+function drawPipe(dt) {
+  const canvas = document.getElementById('pipe-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+  pipePhase += dt * 75;
+
+  // Top half: Parallel plates
+  const pTop = 36, pBot = 104, pH = pBot - pTop;
+  ctx.fillStyle = '#1d2433'; ctx.font = '800 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('Parallel plates · linear profile', 16, 22);
+  ctx.fillStyle = 'rgba(11,127,184,0.12)'; ctx.fillRect(16, pTop, w - 32, pH);
+  ctx.fillStyle = '#1d2433'; ctx.fillRect(16, pTop - 6, w - 32, 6);
+  ctx.fillStyle = '#c8c1b4'; ctx.fillRect(16, pBot, w - 32, 6);
+
+  const ax1 = 56, maxA = Math.min(95, w * 0.22);
+  for (let i = 1; i <= 4; i++) {
+    const f = i / 4;
+    const y = pBot - f * pH;
+    drawArrow(ctx, ax1, y, ax1 + f * maxA, y, '#0b7fb8', 2);
+  }
+  ctx.fillStyle = '#0b7fb8';
+  for (let i = 0; i < 4; i++) {
+    const f = (i + 0.5) / 4;
+    const y = pBot - f * pH;
+    for (let j = 0; j < 4; j++) {
+      const px = 190 + ((j * 72 + pipePhase * f) % (w - 220));
+      ctx.beginPath(); ctx.arc(px, y, 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Bottom half: Circular pipe
+  const cTop = 144, cBot = h - 22, cMid = (cTop + cBot) / 2, R = (cBot - cTop) / 2;
+  ctx.fillStyle = '#1d2433'; ctx.font = '800 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('Circular pipe · parabolic profile', 16, 134);
+  ctx.fillStyle = 'rgba(15,148,103,0.12)'; ctx.fillRect(16, cTop, w - 32, cBot - cTop);
+  ctx.fillStyle = '#b9b1a2'; ctx.fillRect(16, cTop - 6, w - 32, 6); ctx.fillRect(16, cBot, w - 32, 6);
+
+  // Centerline
+  ctx.strokeStyle = 'rgba(29,36,51,0.28)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(16, cMid); ctx.lineTo(w - 16, cMid); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Parabolic curve + arrows
+  ctx.strokeStyle = '#0f9467'; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  for (let s = -1; s <= 1.001; s += 0.1) {
+    const y = cMid + s * R;
+    const vx = (1 - s * s) * maxA;
+    if (s === -1) ctx.moveTo(ax1 + vx, y); else ctx.lineTo(ax1 + vx, y);
+  }
+  ctx.stroke();
+
+  [-0.75, -0.4, 0, 0.4, 0.75].forEach(s => {
+    const y = cMid + s * R;
+    const vx = (1 - s * s) * maxA;
+    drawArrow(ctx, ax1, y, ax1 + vx, y, '#0f9467', 2);
+  });
+
+  // Pipe tracers
+  ctx.fillStyle = '#0f9467';
+  [-0.75, -0.38, 0, 0.38, 0.75].forEach(s => {
+    const y = cMid + s * R;
+    const f = 1 - s * s;
+    for (let j = 0; j < 4; j++) {
+      const px = 190 + ((j * 72 + pipePhase * f) % (w - 220));
+      ctx.beginPath(); ctx.arc(px, y, 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+
+  // Radial probe highlight
+  const py1 = cMid - pipeProbe * R, py2 = cMid + pipeProbe * R;
+  ctx.strokeStyle = '#d6345a'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(16, py1); ctx.lineTo(w - 16, py1);
+  if (pipeProbe > 0) { ctx.moveTo(16, py2); ctx.lineTo(w - 16, py2); }
+  ctx.stroke();
+  drawSub(ctx, 'v', 'max', ax1 + maxA + 5, cMid + 4, '#0f9467', 11);
+}
+
+// =========================================================
+// 5. TEMPERATURE VISUALIZER (LIQUID VS GAS)
+// =========================================================
+let tempLevel = 15;
+const liqMols = Array.from({ length: 24 }, (_, i) => ({ x: (i % 6) * 34 + 26, y: Math.floor(i / 6) * 28 + 56, ph: Math.random() * 6.28 }));
+const gasMols = Array.from({ length: 14 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2 }));
+
+document.getElementById('sl-temp').oninput = e => {
+  tempLevel = parseInt(e.target.value, 10);
+  const f = tempLevel / 100;
+  const oilT = Math.round(16 + f * 22);
+  const airT = Math.round(0 + f * 40);
+  document.getElementById('out-temp').textContent = `Oil ${oilT} °C · Air ${airT} °C`;
+  document.getElementById('temp-pill').textContent = f < 0.35 ? 'Cool · Oil thick, Air low drag' : f > 0.7 ? 'Warm · Oil thin, Air more viscous' : 'Warming up…';
+};
+
+function drawTemp(dt) {
+  const canvas = document.getElementById('temp-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const f = tempLevel / 100;
+  const half = w / 2 - 14;
+  const boxY = 38, boxH = h - 76;
+
+  // Left: Liquid (Machine oil)
+  ctx.fillStyle = `rgba(199,111,7,${0.20 - f * 0.08})`;
+  ctx.strokeStyle = '#e3dfd5'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(10, boxY, half, boxH, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c76f07'; ctx.font = '800 12px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('Liquid (Machine oil)', 18, 26);
+
+  const oilEta = Math.round(113 - f * 79);
+  ctx.fillStyle = '#1d2433'; ctx.font = '800 12px ui-monospace, Menlo, monospace';
+  ctx.fillText(`η ≈ ${oilEta} mPl ${f > 0.5 ? '↓' : ''}`, 18, h - 14);
+
+  liqMols.forEach((m, idx) => {
+    const row = Math.floor(idx / 6);
+    const speed = (12 + f * 58) * (1 - row * 0.22);
+    m.x = ((m.x + speed * dt) % (half - 20));
+    const jitter = (1 + f * 4) * Math.sin(performance.now() * 0.012 + m.ph);
+    const px = 20 + m.x;
+    const py = boxY + 20 + row * ((boxH - 36) / 3) + jitter;
+    ctx.fillStyle = '#c76f07';
+    ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Right: Gas (Air)
+  const rx = w / 2 + 4;
+  ctx.fillStyle = `rgba(11,127,184,${0.08 + f * 0.10})`;
+  ctx.beginPath(); ctx.roundRect(rx, boxY, half, boxH, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0b7fb8'; ctx.font = '800 12px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('Gas (Air)', rx + 8, 26);
+
+  const airEta = (0.017 + f * 0.002).toFixed(3);
+  ctx.fillStyle = '#1d2433'; ctx.font = '800 12px ui-monospace, Menlo, monospace';
+  ctx.fillText(`η ≈ ${airEta} mPl ${f > 0.5 ? '↑' : ''}`, rx + 8, h - 14);
+
+  const gSpeed = 0.25 + f * 0.95;
+  gasMols.forEach(m => {
+    m.x += m.vx * gSpeed * dt;
+    m.y += m.vy * gSpeed * dt;
+    if (m.x < 0.06 || m.x > 0.94) m.vx *= -1;
+    if (m.y < 0.08 || m.y > 0.92) m.vy *= -1;
+    const px = rx + m.x * half;
+    const py = boxY + m.y * boxH;
+    ctx.fillStyle = '#0b7fb8';
+    ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+    drawArrow(ctx, px, py, px + m.vx * (8 + f * 12), py + m.vy * (8 + f * 12), 'rgba(11,127,184,0.65)', 1.4);
+  });
+}
+
+// =========================================================
+// 6. NCERT EXAMPLE 9.8: PULLEY & SLIDING BLOCK
+// =========================================================
+let ex98Run = true, ex98HalfGap = false, ex98Pos = 0;
+document.getElementById('ex98-toggle').onclick = e => {
+  ex98Run = !ex98Run;
+  e.target.textContent = ex98Run ? 'Pause motion' : '▶ Resume motion';
+};
+document.getElementById('ex98-gap').onclick = e => {
+  ex98HalfGap = !ex98HalfGap;
+  e.target.textContent = ex98HalfGap ? 'Restore gap (0.30 mm)' : 'Try half gap (ℓ/2)';
+  document.getElementById('ex98-pill').textContent = ex98HalfGap
+    ? 'Half gap (0.15 mm) · viscous drag doubles → slower v'
+    : 'Constant speed · a = 0 · T = mg = F';
+};
+
+function drawEx98(dt) {
+  const canvas = document.getElementById('ex98-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  const speedPx = ex98HalfGap ? 22 : 44;
+  if (ex98Run) ex98Pos = (ex98Pos + dt * speedPx) % 72;
+
+  const tableY = 112;
+  const pulleyX = w - 95;
+  const filmH = ex98HalfGap ? 7 : 13;
+
+  // Table
+  ctx.fillStyle = '#d6cfc2';
+  ctx.fillRect(20, tableY, pulleyX - 24, 14);
+  ctx.fillRect(pulleyX - 22, tableY, 14, h - tableY - 10);
+
+  // Liquid film
+  ctx.fillStyle = 'rgba(199,111,7,0.28)';
+  ctx.fillRect(30, tableY - filmH, pulleyX - 66, filmH);
+
+  // Sliding metal block
+  const bx = 56 + ex98Pos;
+  const bw = 92, bh = 38;
+  const by = tableY - filmH - bh;
+  ctx.fillStyle = '#475569';
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 5); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 11px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('A = 0.10 m²', bx + 12, by + 23);
+
+  // Pulley
+  const py = tableY - 12;
+  ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(pulleyX, py, 14, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#3b4456'; ctx.beginPath(); ctx.arc(pulleyX, py, 3, 0, Math.PI * 2); ctx.fill();
+
+  // String
+  const stringY = by + bh / 2;
+  const massY = py + 34 + ex98Pos * 0.55;
+  ctx.strokeStyle = '#1d2433'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(bx + bw, stringY); ctx.lineTo(pulleyX, py - 14);
+  ctx.moveTo(pulleyX + 14, py); ctx.lineTo(pulleyX + 14, massY);
+  ctx.stroke();
+
+  // Hanging mass
+  ctx.fillStyle = '#c76f07';
+  ctx.beginPath(); ctx.roundRect(pulleyX + 2, massY, 24, 24, 4); ctx.fill();
+  ctx.fillStyle = '#1d2433'; ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('0.010 kg', pulleyX + 30, massY + 15);
+
+  // Force arrows
+  drawArrow(ctx, bx + bw + 4, stringY - 10, bx + bw + 46, stringY - 10, '#d6345a', 2.4);
+  ctx.fillStyle = '#d6345a'; ctx.font = '800 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('T', bx + bw + 20, stringY - 16);
+
+  drawArrow(ctx, bx + 42, tableY - filmH + 2, bx - 4, tableY - filmH + 2, '#c76f07', 2.4);
+  ctx.fillStyle = '#c76f07'; ctx.fillText('F (viscous)', bx - 20, tableY + 28);
+
+  drawArrow(ctx, pulleyX + 14, massY + 25, pulleyX + 14, massY + 52, '#d6345a', 2.2);
+  ctx.fillStyle = '#d6345a'; ctx.fillText('mg', pulleyX + 22, massY + 48);
+}
+
+// =========================================================
+// 7A. EXEMPLAR 10.1: FALLING PEBBLE + LIVE v-t GRAPH
+// =========================================================
+let pebT = 0;
+document.getElementById('peb-replay').onclick = () => { pebT = 0; };
+
+function drawPebble(dt) {
+  const canvas = document.getElementById('peb-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+
+  pebT = Math.min(4.2, pebT + dt);
+  const tauC = 0.9;
+  const vNorm = 1 - Math.exp(-pebT / tauC);
+  const yNorm = Math.min(1, (pebT - tauC * (1 - Math.exp(-pebT / tauC))) / 3.2);
+
+  // Left: Oil cylinder
+  const cylX = 24, cylW = 92, cylY = 34, cylH = h - 50;
+  ctx.fillStyle = 'rgba(199,111,7,0.20)';
+  ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(cylX, cylY, cylW, cylH, 8); ctx.fill(); ctx.stroke();
+
+  const py = cylY + 18 + yNorm * (cylH - 36);
+  const px = cylX + cylW / 2;
+  ctx.fillStyle = '#334155';
+  ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+
+  // Weight arrow down
+  drawArrow(ctx, px, py + 9, px, py + 34, '#d6345a', 2.2);
+  ctx.fillStyle = '#d6345a'; ctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('mg', px + 11, py + 28);
+
+  // Drag + buoyancy arrow up
+  const upLen = 7 + vNorm * 18;
+  drawArrow(ctx, px, py - 9, px, py - 9 - upLen, '#0f9467', 2.2);
+  drawSub(ctx, 'F', 'd', px + 11, py - 14, '#0f9467', 10.5);
+
+  // Right: v-t graph
+  const gx = 152, gy = 36, gw = w - gx - 24, gh = h - 66;
+  ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+  // Terminal speed dashed line
+  const vtY = gy + 16;
+  ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(gx, vtY); ctx.lineTo(gx + gw, vtY); ctx.stroke();
+  ctx.setLineDash([]);
+  drawSub(ctx, 'v', 't', gx + gw - 18, vtY - 5, '#64748b', 11);
+
+  // Curve up to pebT
+  ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  const steps = 60;
+  for (let i = 0; i <= steps; i++) {
+    const tt = (i / steps) * pebT;
+    const xx = gx + (tt / 4.2) * gw;
+    const yy = gy + gh - (1 - Math.exp(-tt / tauC)) * (gh - 16);
+    if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+  }
+  ctx.stroke();
+
+  // Current dot
+  const cx = gx + (pebT / 4.2) * gw;
+  const cy = gy + gh - vNorm * (gh - 16);
+  ctx.fillStyle = '#0b7fb8';
+  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#1d2433'; ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('v', gx - 14, gy + 10);
+  ctx.fillText('time t', gx + gw - 34, gy + gh + 16);
+}
+
+// =========================================================
+// 7B. EXEMPLAR 10.10: REYNOLDS FLOW GAUGE
+// =========================================================
+let reRho = 'low', reEta = 'high', rePhase = 0;
+function updateReUI() {
+  const laminar = (reRho === 'low' && reEta === 'high');
+  const turb = (reRho === 'high' && reEta === 'low');
+  const pill = document.getElementById('re-pill');
+  pill.innerHTML = laminar
+    ? 'Laminar flow · Low R<sub>e</sub> (best for streamlines)'
+    : turb
+      ? 'Turbulent eddies · High R<sub>e</sub>'
+      : 'Transitional · Moderate R<sub>e</sub>';
+}
+document.querySelectorAll('#re-controls .chip').forEach(b => {
+  b.onclick = () => {
+    const v = b.dataset.re;
+    if (v === 'low-rho' || v === 'high-rho') {
+      reRho = v === 'low-rho' ? 'low' : 'high';
+      document.querySelectorAll('#re-controls [data-re$="rho"]').forEach(x => x.classList.toggle('on', x === b));
+    } else {
+      reEta = v === 'high-eta' ? 'high' : 'low';
+      document.querySelectorAll('#re-controls [data-re$="eta"]').forEach(x => x.classList.toggle('on', x === b));
+    }
+    updateReUI();
+  };
+});
+updateReUI();
+
+function drawRe(dt) {
+  const canvas = document.getElementById('re-canvas');
+  const { ctx, w, h } = prepCanvas(canvas);
+  ctx.clearRect(0, 0, w, h);
+  rePhase += dt * 4.2;
+
+  const turb = (reRho === 'high' ? 1 : 0) + (reEta === 'low' ? 1 : 0); // 0, 1, or 2
+  const amp = turb === 0 ? 0.8 : turb === 1 ? 7 : 18;
+  const col = turb === 0 ? '#0f9467' : turb === 1 ? '#c76f07' : '#d6345a';
+
+  // Pipe walls
+  ctx.fillStyle = '#d4cdc0';
+  ctx.fillRect(14, 28, w - 28, 6);
+  ctx.fillRect(14, h - 22, w - 28, 6);
+
+  for (let row = 0; row < 4; row++) {
+    const baseY = 48 + row * ((h - 86) / 3);
+    ctx.strokeStyle = col; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 20; x <= w - 20; x += 6) {
+      const wave = Math.sin(x * 0.045 - rePhase + row * 1.4) * amp
+                 + (turb === 2 ? Math.cos(x * 0.11 + rePhase * 1.6 + row) * 6 : 0);
+      const y = Math.max(38, Math.min(h - 26, baseY + wave));
+      if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+}
+
+// =========================================================
+// INLINE PREDICT CARDS (PREDICT 02 & PREDICT 03)
+// =========================================================
+function wirePredict(cardId, outId, explainOk, explainBad) {
+  const card = document.getElementById(cardId);
+  const grid = card.querySelector('.pred-grid');
+  const ans = grid.dataset.ans;
+  const out = document.getElementById(outId);
+  grid.querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      grid.querySelectorAll('.pbtn').forEach(x => x.classList.remove('selected', 'correct', 'wrong'));
+      const ok = btn.dataset.v === ans;
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) grid.querySelector(`[data-v="${ans}"]`).classList.add('correct');
+      out.hidden = false;
+      out.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      out.innerHTML = ok ? explainOk : explainBad;
+    };
+  });
+}
+
+wirePredict(
+  'pred2', 'pred2-out',
+  '<b>&#10004; Correct — it doubles!</b> Since F = &eta;Av/&ell; is inversely proportional to the film gap &ell;, halving &ell; doubles the shear rate and therefore doubles the required force. Try sliding &ell; from 1.0 mm to 0.5 mm in the Plate Lab above to see it live.',
+  '<b>Not quite — it doubles.</b> Because F = &eta;Av/&ell; is inversely proportional to &ell;, halving the gap doubles the shear rate v/&ell; and therefore doubles the required force.'
+);
+
+wirePredict(
+  'pred3', 'pred3-out',
+  '<b>&#10004; Correct!</b> Liquid viscosity generally falls on heating (machine oil drops from 113 to 34 mPl), while gas viscosity generally rises (air rises from 0.017 to 0.019 mPl).',
+  '<b>Not quite — oil decreases while air increases.</b> Compare machine oil (113 &rarr; 34 mPl) and air (0.017 &rarr; 0.019 mPl) in NCERT Table 9.2 right above.'
+);
+
+// =========================================================
+// MAIN ANIMATION LOOP
+// =========================================================
+let lastTs = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (hkState === 'running') {
+    hkProg = Math.min(1, hkProg + dt * 0.42);
+    const scale = Math.min(1, hkProg * 1.8);
+    document.getElementById('hk-bar-water').style.width = (2 * scale) + '%';
+    document.getElementById('hk-bar-oil').style.width = (14 * scale) + '%';
+    document.getElementById('hk-bar-glycerine').style.width = (100 * scale) + '%';
+    document.getElementById('hk-val-water').textContent = (0.008 * scale).toFixed(3) + ' N';
+    document.getElementById('hk-val-oil').textContent = (0.904 * scale).toFixed(3) + ' N';
+    document.getElementById('hk-val-glycerine').textContent = (6.64 * scale).toFixed(2) + ' N';
+    document.getElementById('hook-pill').textContent = `Pulling… ${Math.round(hkProg * 100)}%`;
+    if (hkProg >= 1) finishHook();
+  }
+
+  drawHook(now * 0.001);
+  drawLab(dt);
+  drawLayers(dt);
+  drawDerive();
+  drawPipe(dt);
+  drawTemp(dt);
+  drawEx98(dt);
+  drawPebble(dt);
+  drawRe(dt);
+
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
