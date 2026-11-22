@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>6.8 Equilibrium of a Rigid Body · Visual Study Page</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --card: #faf9f6;
+  --border: #e3dfd5;
+  --text: #1d2433;
+  --soft: #3b4456;
+  --muted: #677085;
+
+  /* Consistent Physics Colour Coding */
+  --force: #0b7fb8;      /* Blue: Force / Translation / Load */
+  --force-bg: #eaf5fc;
+  --turn: #7046d8;       /* Violet: Torque / Turning / Couple */
+  --turn-bg: #f2edfc;
+  --ok: #0f9467;         /* Green: Equilibrium / Normal / Balanced */
+  --ok-bg: #e7f6ef;
+  --amber: #c76f07;      /* Amber: Gravity / Pivot O / Trap */
+  --amber-bg: #fdf3e3;
+  --rose: #d6345a;       /* Rose: Friction / Effort / Slip / Warning */
+  --rose-bg: #fdecef;
+
+  --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  --radius: 15px;
+}
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  padding-bottom: 64px;
+}
+
+/* Sticky Top Navigation */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(245, 243, 238, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-pills {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 9px 14px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+.nav-pills a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  transition: all .15s;
+}
+.nav-pills a.on {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px max(14px, env(safe-area-inset-left)) 40px;
+  display: grid;
+  gap: 18px;
+}
+
+/* Header */
+.page-head { display: grid; gap: 4px; }
+.kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--force);
+}
+.page-head h1 {
+  font-size: clamp(23px, 6vw, 30px);
+  font-weight: 850;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+.page-head .sub {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Colour Key Legend */
+.color-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.ck {
+  font-size: 11px;
+  font-weight: 750;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--soft);
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+/* Section Divider */
+.sec-block {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 60px;
+}
+.sec-head {
+  display: grid;
+  gap: 2px;
+  padding-top: 4px;
+}
+.sec-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.sec-head h2 {
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 850;
+  letter-spacing: -.02em;
+  line-height: 1.22;
+}
+
+/* Panels & Cards */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 11px;
+}
+.panel h3 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text);
+}
+.panel p, .panel li {
+  font-size: 14.5px;
+  color: var(--soft);
+  line-height: 1.62;
+}
+.panel ul, .panel ol {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.panel strong, .panel b { color: var(--text); }
+.small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+/* Hook Step Pills */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.steps button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  min-height: 38px;
+  padding: 7px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.steps button:disabled { opacity: .45; cursor: not-allowed; }
+.steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* Visual Stages */
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #edf4fa 0%, #f9f7f2 72%, #f1ede4 100%);
+  border: 1px solid var(--border);
+  touch-action: none;
+  user-select: none;
+}
+.stage-wrap canvas, .stage-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stage-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font: 800 11.5px ui-monospace, Menlo, monospace;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid var(--border);
+  color: var(--soft);
+  pointer-events: none;
+}
+.stage-pill.right { left: auto; right: 8px; }
+.stage-hint {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  padding: 6px 10px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+/* Prediction Grid (Rolling-Race Style) */
+.pred-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.pbtn {
+  font: inherit;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  min-height: 54px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: all .14s;
+}
+.pbtn svg { width: 34px; height: 34px; }
+.pbtn.selected {
+  border-color: var(--text);
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--text) inset;
+  color: var(--text);
+}
+
+/* Buttons & Segmented Controls */
+.btn {
+  font: inherit;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .1s, background .15s;
+}
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn.go { background: var(--ok); color: #fff; border-color: var(--ok); }
+.btn.blue { background: var(--force); color: #fff; border-color: var(--force); }
+.btn.soft { background: var(--card); }
+.btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row .btn { flex: 1 1 120px; }
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: var(--card);
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+}
+.seg.two { grid-template-columns: repeat(2, 1fr); }
+.seg button {
+  font: inherit;
+  min-height: 38px;
+  padding: 6px 6px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.seg button.on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0,0,0,.09);
+}
+
+/* Sliders */
+.sl { display: grid; gap: 3px; }
+.sl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.sl label b {
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--force);
+}
+input[type=range] {
+  width: 100%;
+  height: 32px;
+  accent-color: var(--force);
+  cursor: pointer;
+}
+
+/* Metrics */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.metrics.two { grid-template-columns: repeat(2, 1fr); }
+.metric {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  min-width: 0;
+}
+.metric .k {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.metric .v {
+  font-size: 13.5px;
+  font-weight: 850;
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--text);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.v.blue { color: var(--force); }
+.v.turn { color: var(--turn); }
+.v.ok { color: var(--ok); }
+.v.amber { color: var(--amber); }
+.v.rose { color: var(--rose); }
+
+/* Callouts & Explain Boxes */
+.verdict {
+  padding: 11px 13px;
+  border-radius: 11px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.verdict.ok { background: var(--ok-bg); color: #0c4d37; border-left: 4px solid var(--ok); }
+.verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+
+.explain {
+  display: grid;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+}
+.rule-box {
+  background: var(--surface);
+  border: 1.5px solid var(--text);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-weight: 750;
+  color: var(--text);
+  font-size: 14px;
+}
+.note {
+  background: var(--force-bg);
+  border-left: 4px solid var(--force);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: #16405c;
+}
+.trap {
+  background: var(--amber-bg);
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: #633804;
+}
+.good-note {
+  background: var(--ok-bg);
+  border-left: 4px solid var(--ok);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: #0c4d37;
+}
+
+/* Board-Style Aligned Math Box */
+.board {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--force);
+  border-radius: 11px;
+  padding: 11px 13px;
+  overflow-x: auto;
+}
+.board.turn { border-left-color: var(--turn); }
+.board.ok { border-left-color: var(--ok); }
+.board.amber { border-left-color: var(--amber); }
+.board-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.board .katex-display {
+  margin: 0.35em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+.board-step-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--soft);
+  margin-top: 8px;
+}
+.board-step-label:first-child { margin-top: 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 8px 7px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  background: var(--card);
+}
+
+/* Details / Accordion */
+details {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card);
+}
+details > summary {
+  cursor: pointer;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  font-weight: 800;
+  list-style: none;
+  color: var(--text);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸"; color: var(--force); font-size: 14px; }
+details[open] > summary::before { content: "▾"; }
+details > .in {
+  padding: 0 13px 13px;
+  display: grid;
+  gap: 9px;
+}
+
+/* Exemplar Cards */
+.ex-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 10px;
+}
+.ex-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ex-num {
+  font-size: 11px;
+  font-weight: 850;
+  background: var(--turn-bg);
+  color: var(--turn);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.ex-guide {
+  background: var(--card);
+  border-left: 3px solid var(--force);
+  border-radius: 0 9px 9px 0;
+  padding: 9px 11px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.ans-box {
+  background: var(--ok-bg);
+  border: 1px solid #b8e6d5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #0b4a35;
+}
+
+/* Quiz */
+.quiz-qbox {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  text-align: center;
+  display: grid;
+  gap: 5px;
+}
+.quiz-opts { display: grid; gap: 8px; }
+.qopt {
+  font: inherit;
+  min-height: 46px;
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qopt.correct { background: var(--ok-bg); border-color: var(--ok); color: #0c4d37; }
+.qopt.wrong { background: var(--rose-bg); border-color: var(--rose); color: #7d1530; }
+
+/* Recall Grid */
+.recall-grid { display: grid; gap: 8px; }
+.recall-grid details[open] {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+/* Toggle Switch Chips */
+.switch-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.sw-btn {
+  font: inherit;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.sw-btn.on-ok { background: var(--ok-bg); border-color: var(--ok); color: #0c4d37; }
+.sw-btn.on-force { background: var(--force-bg); border-color: var(--force); color: #084e73; }
+.sw-btn.on-turn { background: var(--turn-bg); border-color: var(--turn); color: #46239e; }
+
+.foot {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 4px 2px;
+}
+.foot a { color: var(--force); }
+
+@media (max-width: 420px) {
+  main { padding: 12px 11px 40px; gap: 14px; }
+  .panel, .ex-card { padding: 13px; }
+  .pred-grid { grid-template-columns: 1fr; }
+  .metric .v { font-size: 12.5px; }
+}
+@media print {
+  .top-nav { display: none !important; }
+  details { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Lesson sections">
+  <div class="nav-pills" id="nav-pills">
+    <a href="#sec-hook" class="on">1 Hook Lab</a>
+    <a href="#sec-balance">2 Two Balances</a>
+    <a href="#sec-couple">3 Couples &amp; Origin</a>
+    <a href="#sec-lever">4 Levers</a>
+    <a href="#sec-cg">5 Centre of Gravity</a>
+    <a href="#sec-ncert">6 NCERT Ex 6.8–6.9</a>
+    <a href="#sec-exemplar">7 Exemplar (6)</a>
+    <a href="#sec-check">8 Quiz &amp; Recall</a>
+  </div>
+</nav>
+
+<main>
+  <!-- HEADER -->
+  <header class="page-head">
+    <div class="kicker">NCERT Class 11 Physics · Chapter 6 · Section 6.8</div>
+    <h1>Equilibrium of a Rigid Body</h1>
+    <p class="sub">Predict first, watch the physics happen, then lock in the maths.</p>
+    <div class="color-key" aria-label="Colour key">
+      <span class="ck"><i class="dot" style="background:var(--force)"></i>Force / Translation</span>
+      <span class="ck"><i class="dot" style="background:var(--turn)"></i>Torque / Turning</span>
+      <span class="ck"><i class="dot" style="background:var(--ok)"></i>Equilibrium / Normal</span>
+      <span class="ck"><i class="dot" style="background:var(--amber)"></i>Gravity / Pivot O</span>
+      <span class="ck"><i class="dot" style="background:var(--rose)"></i>Friction / Effort / Slip</span>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HOOK EXPERIMENT (PREDICT · WATCH · WHY) ==================== -->
+  <section class="sec-block" id="sec-hook">
+    <div class="steps" id="hook-steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-pill" id="hook-time">0.00 s</div>
+      <div class="stage-pill right" id="hook-badge">ΣF = 0 · Στ = ?</div>
+      <canvas id="cv-hook" width="600" height="300"></canvas>
+      <div class="stage-hint" id="hook-stage-hint">A light rigid rod rests on a frictionless surface. Two equal 8 N forces are about to act.</div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hp1">
+      <div class="sec-tag">Hook Experiment · Step 1 · Predict</div>
+      <h3 id="hq-title">Two equal 8 N forces pull opposite ways, 0.5 m apart.</h3>
+      <p id="hq-text">Left end: $8\text{ N}$ down. Right end: $8\text{ N}$ up. The total force is zero ($\sum F = 0$). What happens the moment we let go?</p>
+      <div class="pred-grid" id="hook-pred-grid"></div>
+      <button class="btn go" id="hook-go" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hp2" hidden>
+      <div class="sec-tag">Hook Experiment · Step 2 · Watch</div>
+      <p id="hook-watch-tip">Watch the green crosshair at the centre of mass — and watch the ends of the rod.</p>
+      <div class="metrics">
+        <div class="metric"><div class="k">Net Force ΣF</div><div class="v ok" id="hm-f">0 N</div></div>
+        <div class="metric"><div class="k">Net Torque Στ</div><div class="v turn" id="hm-t">+4.0 N·m</div></div>
+        <div class="metric"><div class="k">COM Speed</div><div class="v blue" id="hm-v">0.0 m/s</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn soft" id="hook-pause">Pause</button>
+        <button class="btn blue" id="hook-skip">See Why →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Why (Revealed right here!) -->
+    <div class="panel" id="hp3" hidden>
+      <div class="sec-tag">Hook Experiment · Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+      <div class="explain" id="hook-explain"></div>
+      <div class="sec-tag" style="margin-top:4px">Try changing the forces right here</div>
+      <div class="seg" id="hook-whatif">
+        <button data-sc="couple" class="on">Opposite (Couple)</button>
+        <button data-sc="same">Both Up (8 N ↑)</button>
+        <button data-sc="collinear">Head-on (← →)</button>
+      </div>
+      <button class="btn soft" id="hook-replay">↺ Replay this case</button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. TWO INDEPENDENT BALANCES ==================== -->
+  <section class="sec-block" id="sec-balance">
+    <div class="sec-head">
+      <div class="sec-tag">Concept 1 · Mechanical Equilibrium</div>
+      <h2>Two independent balances — and “equilibrium” does not mean “at rest”</h2>
+    </div>
+
+    <!-- Visual First -->
+    <div class="panel">
+      <div class="stage-wrap">
+        <div class="stage-pill" id="bal-pill">Complete Equilibrium</div>
+        <canvas id="cv-bal" width="600" height="250"></canvas>
+        <div class="stage-hint">Toggle force balance, torque balance, and initial motion to see all states live.</div>
+      </div>
+
+      <div class="switch-row">
+        <button class="sw-btn on-ok" id="sw-f">ΣF = 0 (Balanced)</button>
+        <button class="sw-btn on-ok" id="sw-t">Στ = 0 (Balanced)</button>
+      </div>
+      <div class="seg two" id="bal-init">
+        <button data-init="rest" class="on">Start: At rest (v=0, ω=0)</button>
+        <button data-init="moving">Start: Already moving &amp; spinning</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Linear Momentum P</div><div class="v ok" id="bm-p">Constant</div></div>
+        <div class="metric"><div class="k">Angular Momentum L</div><div class="v ok" id="bm-l">Constant</div></div>
+        <div class="metric"><div class="k">State</div><div class="v ok" id="bm-st">Static Eq.</div></div>
+      </div>
+    </div>
+
+    <!-- Explain Second -->
+    <div class="panel">
+      <h3>What you just saw</h3>
+      <p>A force changes how fast the centre of mass <strong>moves</strong>; a torque changes how fast the body <strong>turns</strong>. Complete mechanical equilibrium requires <strong>both</strong> to vanish.</p>
+
+      <div class="board ok">
+        <div class="board-cap"><span>Translational &amp; Rotational Conditions</span><span>NCERT 6.30a &amp; 6.30b</span></div>
+        $$\begin{aligned}
+        \sum \mathbf{F}_{\text{ext}} &= \mathbf{0} \qquad (\mathbf{P} = \text{constant}) \\
+        \sum \boldsymbol{\tau}_{\text{ext}, O} &= \mathbf{0} \qquad (\mathbf{L}_O = \text{constant})
+        \end{aligned}$$
+      </div>
+
+      <div class="board">
+        <div class="board-cap"><span>In 3D: Six Scalar Conditions</span><span>NCERT 6.31a &amp; 6.31b</span></div>
+        $$\begin{aligned}
+        \sum F_x &= \sum F_y = \sum F_z = 0 \\
+        \sum \tau_x &= \sum \tau_y = \sum \tau_z = 0
+        \end{aligned}$$
+      </div>
+
+      <p>For <strong>coplanar forces</strong> in the $xy$-plane, only three independent equations remain:</p>
+      <div class="board ok">
+        <div class="board-cap"><span>Plane Equilibrium</span><span>3 Equations</span></div>
+        $$\begin{aligned}
+        \sum F_x &= 0 \\
+        \sum F_y &= 0 \\
+        \sum \tau_z &= 0
+        \end{aligned}$$
+      </div>
+
+      <div class="trap"><strong>Watch out:</strong> Equilibrium means $\mathbf{P}$ and $\mathbf{L}$ are <em>constant</em>, not necessarily zero. Switch “Already moving &amp; spinning” above to see <strong>dynamic equilibrium</strong> — constant velocity and constant spin with zero net force and zero net torque.</div>
+
+      <details>
+        <summary>Where 6.8 fits in Chapter 6 + the 5-step FBD routine</summary>
+        <div class="in">
+          <ul>
+            <li><strong>6.3 (Centre of mass):</strong> $\sum\mathbf{F}_{\text{ext}}$ decides COM acceleration.</li>
+            <li><strong>6.7 (Angular momentum):</strong> $\sum\boldsymbol{\tau}_{\text{ext}}$ decides rotational change.</li>
+            <li><strong>6.8 (This lesson):</strong> Require both balances to solve rods, ladders, levers and supports.</li>
+            <li><strong>6.9–6.12 (Next):</strong> When torques do not cancel, moment of inertia $I$ decides angular acceleration $\alpha$.</li>
+          </ul>
+          <div class="rule-box">5-step Free-Body Diagram (FBD) routine</div>
+          <ol>
+            <li><strong>Isolate</strong> the body and draw every external force (weight, loads, support reactions, friction).</li>
+            <li><strong>Choose axes</strong> and sign convention (e.g., right $+x$, up $+y$, anticlockwise $+\tau$).</li>
+            <li><strong>Pick a pivot</strong> through unknown support forces so their lever arms become zero.</li>
+            <li><strong>Write</strong> $\sum F_x = 0$, $\sum F_y = 0$, and $\sum \tau_z = 0$ using <em>perpendicular</em> lever arms.</li>
+            <li><strong>Check</strong> units ($\text{N}$, $\text{N}\cdot\text{m}$), non-negative normal force ($N \ge 0$), and static friction limit ($|f| \le \mu_s N$).</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== 3. COUPLES & ORIGIN INDEPENDENCE ==================== -->
+  <section class="sec-block" id="sec-couple">
+    <div class="sec-head">
+      <div class="sec-tag">Concept 2 · NCERT Fig. 6.20 &amp; Example 6.7</div>
+      <h2>Couples &amp; when the torque origin doesn't matter</h2>
+    </div>
+
+    <!-- Visual First -->
+    <div class="panel">
+      <div class="seg" id="cp-modes">
+        <button data-m="couple" class="on">Couple (ΣF = 0)</button>
+        <button data-m="par">Same Dir (Στ_C = 0)</button>
+        <button data-m="full">Collinear (0 &amp; 0)</button>
+      </div>
+
+      <div class="stage-wrap">
+        <svg id="svg-cp" viewBox="0 0 360 245"></svg>
+        <div class="stage-hint" id="cp-hint">Drag the amber point O anywhere! Watch Στ about O in Couple mode vs Same-Dir mode.</div>
+      </div>
+
+      <div class="sl">
+        <label>Force magnitude $F$ <b id="val-cpf">10 N</b></label>
+        <input type="range" id="sl-cpf" min="4" max="20" step="1" value="10">
+      </div>
+      <div class="sl">
+        <label>Perpendicular separation $d$ <b id="val-cpd">2.0 m</b></label>
+        <input type="range" id="sl-cpd" min="0.8" max="3.0" step="0.2" value="2.0">
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Net Force ΣF</div><div class="v ok" id="ro-cpf">0 N</div></div>
+        <div class="metric"><div class="k">Torque about O</div><div class="v turn" id="ro-cpt">+20.0 N·m</div></div>
+        <div class="metric"><div class="k">Origin Effect</div><div class="v ok" id="ro-cpo">Independent</div></div>
+      </div>
+    </div>
+
+    <!-- Explain Second -->
+    <div class="panel">
+      <h3>Why dragging $O$ never changed the couple's torque</h3>
+      <p>Shift the torque origin from $O$ to $O'$ by displacement vector $\mathbf{a}$. Every position vector becomes $\mathbf{r}'_i = \mathbf{r}_i - \mathbf{a}$:</p>
+
+      <div class="board turn">
+        <div class="board-cap"><span>Origin-Shift Identity</span><span>Key Proof</span></div>
+        $$\begin{aligned}
+        \sum \boldsymbol{\tau}_{O'} &= \sum (\mathbf{r}_i - \mathbf{a}) \times \mathbf{F}_i \\
+        &= \sum (\mathbf{r}_i \times \mathbf{F}_i) - \mathbf{a} \times \sum \mathbf{F}_i \\
+        &= \sum \boldsymbol{\tau}_O - \mathbf{a} \times \sum \mathbf{F}_i
+        \end{aligned}$$
+      </div>
+
+      <p>When $\sum \mathbf{F}_i = \mathbf{0}$, the second term vanishes and $\sum \boldsymbol{\tau}_{O'} = \sum \boldsymbol{\tau}_O$. When $\sum \mathbf{F}_i \neq \mathbf{0}$ (switch to <strong>Same Dir</strong> above and drag $O$!), the torque <em>does</em> depend on $O$.</p>
+
+      <h3>Couple: two equal, opposite, non-collinear forces</h3>
+      <p>For forces $-\mathbf{F}$ at $A$ and $+\mathbf{F}$ at $B$ separated by perpendicular distance $d$ (NCERT Example 6.7):</p>
+      <div class="board turn">
+        <div class="board-cap"><span>Couple Torque Vector Proof</span><span>NCERT Ex. 6.7</span></div>
+        $$\begin{aligned}
+        \boldsymbol{\tau}_O &= \mathbf{r}_B \times \mathbf{F} + \mathbf{r}_A \times (-\mathbf{F}) \\
+        &= (\mathbf{r}_B - \mathbf{r}_A) \times \mathbf{F} \\
+        &= \mathbf{AB} \times \mathbf{F} \\
+        |\boldsymbol{\tau}_{\text{couple}}| &= F d
+        \end{aligned}$$
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Forces at ends $A, B$ (half-length $a$)</th><th>$\sum F$</th><th>$\sum \tau_C$</th><th>Motion from rest</th></tr></thead>
+          <tbody>
+            <tr><td>Same direction, each $F$ (Fig. 6.20a)</td><td>$2F$</td><td>$-aF + aF = 0$</td><td>Pure translation (COM accelerates)</td></tr>
+            <tr><td>Opposite, different lines (Fig. 6.20b)</td><td>$0$</td><td>$aF + aF = 2aF$</td><td>Pure rotation (spin-up about COM)</td></tr>
+            <tr><td>Equal &amp; opposite, same line</td><td>$0$</td><td>$0$</td><td>Complete equilibrium</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="trap"><strong>NEET trap:</strong> Zero net force from a couple does <em>not</em> mean zero torque. And “translational equilibrium” means zero COM <em>acceleration</em> — a body already moving keeps moving uniformly.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PRINCIPLE OF MOMENTS & LEVERS ==================== -->
+  <section class="sec-block" id="sec-lever">
+    <div class="sec-head">
+      <div class="sec-tag">Concept 3 · NCERT §6.8.1</div>
+      <h2>Principle of moments: trading distance for force</h2>
+    </div>
+
+    <!-- Visual First -->
+    <div class="panel">
+      <div class="stage-wrap">
+        <svg id="svg-lv" viewBox="0 0 360 235"></svg>
+        <div class="stage-hint">Tune load, effort and arms — or tap Auto-Balance to snap $\sum \tau = 0$.</div>
+      </div>
+
+      <div class="sl">
+        <label>Load $F_1$ (left, blue) <b id="val-lvf1">40 N</b></label>
+        <input type="range" id="sl-lvf1" min="10" max="80" step="5" value="40">
+      </div>
+      <div class="sl">
+        <label>Load arm $d_1$ <b id="val-lvd1">1.00 m</b></label>
+        <input type="range" id="sl-lvd1" min="0.5" max="2.5" step="0.25" value="1.0">
+      </div>
+      <div class="sl">
+        <label>Effort $F_2$ (right, rose) <b id="val-lvf2" style="color:var(--rose)">20 N</b></label>
+        <input type="range" id="sl-lvf2" min="5" max="80" step="5" value="20">
+      </div>
+      <div class="sl">
+        <label>Effort arm $d_2$ <b id="val-lvd2" style="color:var(--rose)">2.00 m</b></label>
+        <input type="range" id="sl-lvd2" min="0.5" max="3.0" step="0.25" value="2.0">
+      </div>
+
+      <button class="btn blue" id="btn-lv-bal">⚖️ Auto-Balance Effort F₂</button>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Net Torque Στ</div><div class="v ok" id="ro-lv-net">0.0 N·m</div></div>
+        <div class="metric"><div class="k">Fulcrum R</div><div class="v ok" id="ro-lv-r">60 N</div></div>
+        <div class="metric"><div class="k">Mech. Adv.</div><div class="v turn" id="ro-lv-ma">2.00×</div></div>
+      </div>
+    </div>
+
+    <!-- Explain Second -->
+    <div class="panel">
+      <h3>Why the fulcrum disappears from the torque equation</h3>
+      <p>The upward fulcrum reaction $R$ acts right at the pivot, so its lever arm is zero. Taking moments about the fulcrum eliminates $R$ immediately:</p>
+
+      <div class="board ok">
+        <div class="board-cap"><span>Ideal Massless Lever</span><span>NCERT 6.32a &amp; 6.32b</span></div>
+        $$\begin{aligned}
+        R &= F_1 + F_2 \\
+        F_1 d_1 &= F_2 d_2 \\
+        \mathrm{MA} &= \frac{\text{Load}}{\text{Effort}} = \frac{F_1}{F_2} = \frac{d_2}{d_1}
+        \end{aligned}$$
+      </div>
+
+      <p><strong>Worked example:</strong> A $120\text{ N}$ load sits at $d_1 = 0.40\text{ m}$; effort is applied at $d_2 = 2.0\text{ m}$.</p>
+      <div class="board">
+        <div class="board-cap"><span>Board Calculation</span><span>Effort, MA &amp; Reaction</span></div>
+        $$\begin{aligned}
+        F_1 d_1 &= F_2 d_2 \\
+        120 \times 0.40 &= F_2 \times 2.0 \\
+        48 &= 2.0\, F_2 \\
+        F_2 &= 24\text{ N}
+        \end{aligned}$$
+        $$\begin{aligned}
+        \mathrm{MA} &= \frac{F_1}{F_2} = \frac{120}{24} = 5 \\
+        R &= F_1 + F_2 = 120 + 24 = 144\text{ N (upward)}
+        \end{aligned}$$
+      </div>
+
+      <div class="note"><strong>No free energy:</strong> A longer effort arm lowers the force needed, but your hand moves a proportionally larger distance. If forces are tilted at angle $\theta$, use $r F \sin\theta$. For a real massive lever, include its own weight and friction.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CENTRE OF GRAVITY ==================== -->
+  <section class="sec-block" id="sec-cg">
+    <div class="sec-head">
+      <div class="sec-tag">Concept 4 · NCERT §6.8.2</div>
+      <h2>Centre of gravity: two classic experiments</h2>
+    </div>
+
+    <!-- Visual First -->
+    <div class="panel">
+      <div class="seg two" id="cg-mode-seg">
+        <button data-m="plumb" class="on">Plumb-Line (Fig. 6.25)</button>
+        <button data-m="pencil">Pencil-Tip Balance (Fig. 6.24)</button>
+      </div>
+
+      <!-- Mode A: Plumb Line -->
+      <div id="cg-plumb-wrap" style="display:grid;gap:10px">
+        <div class="stage-wrap">
+          <canvas id="cv-cg" width="600" height="360"></canvas>
+          <div class="stage-hint">Suspend the irregular cardboard from any two pins — the plumb lines intersect at CG.</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn blue" id="pin-0">Pin A</button>
+          <button class="btn soft" id="pin-1">Pin B</button>
+          <button class="btn soft" id="pin-2">Pin C</button>
+          <button class="btn soft" id="pin-rst">Clear</button>
+        </div>
+        <div class="metrics two">
+          <div class="metric"><div class="k">Plumb Lines Traced</div><div class="v blue" id="ro-cg-cnt">1 / 3</div></div>
+          <div class="metric"><div class="k">CG Located?</div><div class="v amber" id="ro-cg-st">Tap 1 more pin</div></div>
+        </div>
+      </div>
+
+      <!-- Mode B: Pencil Tip Balance -->
+      <div id="cg-pencil-wrap" hidden style="display:grid;gap:10px">
+        <div class="stage-wrap">
+          <svg id="svg-pencil" viewBox="0 0 360 220"></svg>
+          <div class="stage-hint">Slide the pencil tip beneath the irregular cardboard until it balances horizontally!</div>
+        </div>
+        <div class="sl">
+          <label>Pencil tip position $x$ <b id="val-pen">110 mm</b></label>
+          <input type="range" id="sl-pen" min="60" max="300" step="2" value="110">
+        </div>
+        <div class="metrics two">
+          <div class="metric"><div class="k">Offset from CG</div><div class="v rose" id="ro-pen-off">-74 mm</div></div>
+          <div class="metric"><div class="k">Cardboard State</div><div class="v rose" id="ro-pen-st">Tips Right!</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explain Second -->
+    <div class="panel">
+      <h3>Why both methods find the exact same point</h3>
+      <p>The <strong>centre of gravity (CG)</strong> is the point about which the total gravitational torque on the body is zero:</p>
+
+      <div class="board amber">
+        <div class="board-cap"><span>Definition of Centre of Gravity</span><span>NCERT 6.33</span></div>
+        $$\begin{aligned}
+        \boldsymbol{\tau}_g &= \sum_i \mathbf{r}_i \times m_i \mathbf{g} = \mathbf{0}
+        \end{aligned}$$
+      </div>
+
+      <p>When $\mathbf{g}$ is uniform across the body, we can pull $\mathbf{g}$ outside the sum:</p>
+      <div class="board ok">
+        <div class="board-cap"><span>Uniform Gravity ⇒ CG = COM</span><span>Factoring g</span></div>
+        $$\begin{aligned}
+        \left(\sum_i m_i \mathbf{r}_i\right) \times \mathbf{g} &= \mathbf{0} \\
+        \sum_i m_i \mathbf{r}_i &= \mathbf{0} \implies \text{CG coincides with COM}
+        \end{aligned}$$
+      </div>
+
+      <ul>
+        <li><strong>Plumb-line method (Fig. 6.25):</strong> At equilibrium, gravitational torque about the pin is zero, so CG hangs vertically below the pin. Two verticals intersect at CG.</li>
+        <li><strong>Pencil-tip method (Fig. 6.24):</strong> Upward normal reaction $R = Mg$ cancels weight; placing the tip directly under CG makes their torques cancel too.</li>
+        <li><strong>Non-uniform gravity:</strong> COM depends only on mass distribution, whereas CG weights mass by local $g$. For very large bodies (tall mountains, planetary scales), CG and COM can differ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 6. NCERT WORKED EXAMPLES 6.8 & 6.9 ==================== -->
+  <section class="sec-block" id="sec-ncert">
+    <div class="sec-head">
+      <div class="sec-tag">Concept 5 · NCERT Worked Examples</div>
+      <h2>Two board-exam classics: Knife-Edge Bar &amp; Leaning Ladder</h2>
+    </div>
+
+    <!-- Example 6.8 Visual First -->
+    <div class="panel">
+      <h3>NCERT Example 6.8 · 70 cm Knife-Edge Bar</h3>
+      <div class="stage-wrap">
+        <svg id="svg-ex68" viewBox="0 0 360 225"></svg>
+        <div class="stage-hint">Slide the 6 kg load along the 70 cm bar. Watch $R_1$ and $R_2$ trade weight!</div>
+      </div>
+
+      <div class="sl">
+        <label>Position of 6 kg load from left end <b id="val-68x">30 cm</b></label>
+        <input type="range" id="sl-68x" min="0" max="70" step="1" value="30">
+      </div>
+      <div class="btn-row">
+        <button class="btn blue" id="btn-68-rst">NCERT Preset (30 cm)</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Left Reaction R₁</div><div class="v blue" id="ro-68-r1">54.9 N</div></div>
+        <div class="metric"><div class="k">Right Reaction R₂</div><div class="v rose" id="ro-68-r2">43.1 N</div></div>
+        <div class="metric"><div class="k">Sum R₁ + R₂</div><div class="v ok" id="ro-68-sum">98.0 N</div></div>
+      </div>
+
+      <!-- Board Solution 6.8 -->
+      <p><strong>Given:</strong> Uniform bar ($L = 70\text{ cm}$, $m = 4.00\text{ kg}$ at $35\text{ cm}$), knife-edges at $10\text{ cm}$ and $60\text{ cm}$ (span $0.50\text{ m}$), $6.00\text{ kg}$ load at $30\text{ cm}$, $g = 9.8\text{ m s}^{-2}$.</p>
+      <div class="board">
+        <div class="board-cap"><span>Step-by-step Board Solution</span><span>NCERT Ex. 6.8</span></div>
+        <div class="board-step-label">1. Weights</div>
+        $$\begin{aligned}
+        W_{\text{load}} &= 6.00 \times 9.8 = 58.8\text{ N} \quad (\text{at } 30\text{ cm}) \\
+        W_{\text{bar}} &= 4.00 \times 9.8 = 39.2\text{ N} \quad (\text{at } 35\text{ cm})
+        \end{aligned}$$
+        <div class="board-step-label">2. Vertical force balance ($\sum F_y = 0$)</div>
+        $$\begin{aligned}
+        R_1 + R_2 &= 58.8 + 39.2 \\
+        R_1 + R_2 &= 98.00\text{ N}
+        \end{aligned}$$
+        <div class="board-step-label">3. Moments about left knife-edge $K_1$ at $x = 10\text{ cm}$ (anticlockwise $+$)</div>
+        $$\begin{aligned}
+        R_2(0.50) - 58.8(0.20) - 39.2(0.25) &= 0 \\
+        0.50\, R_2 &= 11.76 + 9.80 \\
+        0.50\, R_2 &= 21.56 \\
+        R_2 &= 43.12\text{ N}
+        \end{aligned}$$
+        <div class="board-step-label">4. Left support reaction</div>
+        $$\begin{aligned}
+        R_1 &= 98.00 - 43.12 \\
+        R_1 &= 54.88\text{ N}
+        \end{aligned}$$
+      </div>
+      <div class="good-note"><strong>Sanity check:</strong> $54.88 + 43.12 = 98.00\text{ N}$, and $R_1 > R_2$ because the $6\text{ kg}$ load sits closer to $K_1$. Try sliding the load past $10\text{ cm}$ or $60\text{ cm}$ above — when a reaction drops below $0$, the bar lifts off that knife-edge!</div>
+    </div>
+
+    <!-- Example 6.9 Visual First -->
+    <div class="panel">
+      <h3>NCERT Example 6.9 · 3 m Leaning Ladder</h3>
+      <div class="stage-wrap">
+        <svg id="svg-ex69" viewBox="0 0 360 235"></svg>
+        <div class="stage-hint">Lower $\theta$ or $\mu_s$ to see when required friction exceeds $\mu_s N$ and the ladder slips!</div>
+      </div>
+
+      <div class="sl">
+        <label>Ladder angle $\theta$ with floor <b id="val-69th">70.5°</b></label>
+        <input type="range" id="sl-69th" min="30" max="80" step="0.5" value="70.5">
+      </div>
+      <div class="sl">
+        <label>Floor static friction $\mu_s$ <b id="val-69mu" style="color:var(--rose)">0.35</b></label>
+        <input type="range" id="sl-69mu" min="0.10" max="0.80" step="0.05" value="0.35">
+      </div>
+      <div class="btn-row">
+        <button class="btn blue" id="btn-69-rst">NCERT Preset (70.5°, μ=0.35)</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Wall F_w (= f)</div><div class="v blue" id="ro-69-fw">34.7 N</div></div>
+        <div class="metric"><div class="k">Max Friction μN</div><div class="v rose" id="ro-69-fm">68.6 N</div></div>
+        <div class="metric"><div class="k">Status</div><div class="v ok" id="ro-69-st">STABLE</div></div>
+      </div>
+
+      <!-- Board Solution 6.9 -->
+      <p><strong>Given:</strong> Uniform ladder ($L = 3\text{ m}$, $m = 20\text{ kg}$), foot $1\text{ m}$ from a <em>frictionless</em> vertical wall, rough floor, $g = 9.8\text{ m s}^{-2}$.</p>
+      <div class="board">
+        <div class="board-cap"><span>Step-by-step Board Solution</span><span>NCERT Ex. 6.9</span></div>
+        <div class="board-step-label">1. Geometry &amp; weight</div>
+        $$\begin{aligned}
+        h &= \sqrt{3^2 - 1^2} = 2\sqrt{2}\text{ m} \approx 2.83\text{ m} \\
+        \cos\theta &= \frac{1}{3} \implies \theta \approx 70.53^\circ \\
+        W &= 20 \times 9.8 = 196\text{ N}
+        \end{aligned}$$
+        <div class="board-step-label">2. Force balance (smooth wall has no vertical friction)</div>
+        $$\begin{aligned}
+        N &= W = 196\text{ N} \\
+        f &= F_w
+        \end{aligned}$$
+        <div class="board-step-label">3. Moments about the foot ($N$ and $f$ have zero arm)</div>
+        $$\begin{aligned}
+        F_w \cdot (2\sqrt{2}) &= W \cdot \left(\frac{1}{2}\right) \\
+        F_w &= \frac{196}{4\sqrt{2}} \\
+        F_w &\approx 34.65\text{ N}
+        \end{aligned}$$
+        <div class="board-step-label">4. Total floor reaction &amp; minimum friction coefficient</div>
+        $$\begin{aligned}
+        f &= 34.65\text{ N} \\
+        |\mathbf{F}_{\text{floor}}| &= \sqrt{N^2 + f^2} \\
+        &= \sqrt{196^2 + 34.65^2} \\
+        &\approx 199.0\text{ N} \\
+        \mu_{s,\min} &= \frac{f}{N} = \frac{1}{4\sqrt{2}} \approx 0.177
+        \end{aligned}$$
+      </div>
+      <div class="trap"><strong>Exam trap:</strong> Static friction is <em>not</em> automatically $\mu_s N$. It takes whatever value equilibrium requires ($f = F_w = \frac{W}{2}\cot\theta$), provided $f \le \mu_s N$.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. NCERT EXEMPLAR (6 PROBLEMS) ==================== -->
+  <section class="sec-block" id="sec-exemplar">
+    <div class="sec-head">
+      <div class="sec-tag">NCERT Exemplar · Chapter 7 in Exemplar PDF</div>
+      <h2>Six Exemplar problems that test Section 6.8</h2>
+    </div>
+
+    <!-- 7.11 -->
+    <article class="ex-card">
+      <div class="ex-head"><span class="ex-num">Exemplar 7.11</span><h3>When can external torque about an axis be zero?</h3></div>
+      <!-- Visual First -->
+      <div class="stage-wrap">
+        <svg viewBox="0 0 360 118" role="img" aria-label="Four ways axial torque vanishes: radial force, force on axis, force parallel to axis, and cancelling torques">
+          <defs>
+            <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0b7fb8"/></marker>
+            <marker id="ar-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7046d8"/></marker>
+          </defs>
+          <!-- (a) Radial -->
+          <g transform="translate(45,54)">
+            <circle r="5" fill="#c76f07"/><line x1="0" y1="0" x2="32" y2="0" stroke="#0b7fb8" stroke-width="2.5" marker-end="url(#ar-b)"/>
+            <text y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">(a) Radial</text>
+            <text y="47" text-anchor="middle" font-size="9.5" fill="#677085">r ∥ F → τ = 0</text>
+          </g>
+          <!-- (b) On axis -->
+          <g transform="translate(135,54)">
+            <circle r="5" fill="#c76f07"/><line x1="0" y1="0" x2="0" y2="-30" stroke="#0b7fb8" stroke-width="2.5" marker-end="url(#ar-b)"/>
+            <text y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">(b) On axis</text>
+            <text y="47" text-anchor="middle" font-size="9.5" fill="#677085">r = 0 → τ = 0</text>
+          </g>
+          <!-- (c) Parallel to axis -->
+          <g transform="translate(225,54)">
+            <line x1="-10" y1="-28" x2="-10" y2="20" stroke="#c76f07" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="12" y1="14" x2="12" y2="-22" stroke="#0b7fb8" stroke-width="2.5" marker-end="url(#ar-b)"/>
+            <text y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">(c) Parallel</text>
+            <text y="47" text-anchor="middle" font-size="9.5" fill="#677085">τ_axis = 0</text>
+          </g>
+          <!-- (d) Cancel -->
+          <g transform="translate(315,54)">
+            <line x1="-24" y1="0" x2="24" y2="0" stroke="#3b4456" stroke-width="3.5" stroke-linecap="round"/>
+            <circle r="4.5" fill="#c76f07"/>
+            <line x1="-20" y1="0" x2="-20" y2="-25" stroke="#7046d8" stroke-width="2.3" marker-end="url(#ar-v)"/>
+            <line x1="20" y1="0" x2="20" y2="-25" stroke="#7046d8" stroke-width="2.3" marker-end="url(#ar-v)"/>
+            <text y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">(d) Cancel</text>
+            <text y="47" text-anchor="middle" font-size="9.5" fill="#677085">+τ − τ = 0</text>
+          </g>
+        </svg>
+      </div>
+      <p>Four suggested situations: (a) forces are radial from the axis; (b) forces act on the axis; (c) forces are parallel to the axis; (d) torques from some forces cancel others. Which can occur?</p>
+      <div class="ex-guide">
+        <div><strong>Given:</strong> Total axial torque is zero; four force arrangements.</div>
+        <div><strong>Idea:</strong> Axial torque is the component of $\mathbf{r}\times\mathbf{F}$ along the axis.</div>
+      </div>
+      <details>
+        <summary>Reveal step-by-step reasoning</summary>
+        <div class="in">
+          <ol>
+            <li>Torque about a chosen axis is the component of $\mathbf{r} \times \mathbf{F}$ along that axis.</li>
+            <li><strong>(a) Radial force:</strong> $\mathbf{r} \parallel \mathbf{F}$, so $\mathbf{r} \times \mathbf{F} = \mathbf{0}$.</li>
+            <li><strong>(b) Force on the axis:</strong> perpendicular lever arm is zero, so torque is zero.</li>
+            <li><strong>(c) Force parallel to the axis:</strong> $\mathbf{r} \times \mathbf{F}$ is perpendicular to the axis, so its <em>axial component</em> is zero.</li>
+            <li><strong>(d) Cancelling moments:</strong> nonzero axial torques can sum to zero.</li>
+          </ol>
+          <div class="ans-box">Answer: (a), (b), (c) and (d) — all four.</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 7.14 -->
+    <article class="ex-card">
+      <div class="ex-head"><span class="ex-num">Exemplar 7.14</span><h3>When do CG and COM coincide?</h3></div>
+      <!-- Visual First -->
+      <div class="stage-wrap">
+        <svg viewBox="0 0 360 112" role="img" aria-label="Small objects in uniform gravity have CG equal to COM; tall mountain spans varying gravity">
+          <!-- Left: uniform g -->
+          <rect x="14" y="12" width="154" height="88" rx="9" fill="#e7f6ef" stroke="#b8e6d5"/>
+          <text x="91" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4d37">Small (g uniform)</text>
+          <rect x="46" y="42" width="32" height="44" fill="#0b7fb8" opacity=".25" stroke="#0b7fb8" stroke-width="1.8"/>
+          <circle cx="62" cy="64" r="3.5" fill="#0f9467"/>
+          <ellipse cx="128" cy="76" rx="24" ry="8" fill="#0b7fb8" opacity=".25" stroke="#0b7fb8" stroke-width="1.8"/>
+          <circle cx="128" cy="76" r="3.5" fill="#0f9467"/>
+          <text x="91" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4d37">Building, Pond: CG ≈ COM</text>
+          <!-- Right: varying g -->
+          <rect x="192" y="12" width="154" height="88" rx="9" fill="#fdf3e3" stroke="#f0d3a1"/>
+          <text x="269" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#6b3d05">Extended (g varies)</text>
+          <polygon points="222,84 260,36 298,84" fill="#c76f07" opacity=".22" stroke="#c76f07" stroke-width="1.8"/>
+          <circle cx="260" cy="63" r="3.5" fill="#0b7fb8"/>
+          <circle cx="260" cy="73" r="3.5" fill="#d6345a"/>
+          <text x="303" y="65" font-size="9.5" font-weight="800" fill="#0b7fb8">COM</text>
+          <text x="303" y="77" font-size="9.5" font-weight="800" fill="#d6345a">CG</text>
+          <text x="269" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3d05">Deep lake, Mountain: differ</text>
+        </svg>
+      </div>
+      <p>What does “small” mean in this context? Classify a building, pond, deep lake, and mountain.</p>
+      <div class="ex-guide">
+        <div><strong>Given:</strong> Bodies of different vertical scales on Earth.</div>
+        <div><strong>Idea:</strong> Uniformity of $\mathbf{g}$ across the body decides whether $\text{CG} = \text{COM}$.</div>
+      </div>
+      <details>
+        <summary>Reveal step-by-step reasoning</summary>
+        <div class="in">
+          <ol>
+            <li>COM depends purely on mass distribution; CG weights each mass element by the local field $\mathbf{g}$.</li>
+            <li>“Small” means the body's extent is tiny compared with Earth's radius ($R_E \approx 6400\text{ km}$), so variation in $g$ across it is negligible.</li>
+            <li>Then $\mathbf{g}$ factors out of $\sum \mathbf{r}_i \times m_i \mathbf{g} = \mathbf{0}$, reducing it to the COM condition.</li>
+            <li>Qualitatively: a typical building and shallow pond count as small ($\text{CG} \approx \text{COM}$); a deep lake and tall mountain span noticeable gravity variation so CG and COM need not coincide.</li>
+          </ol>
+          <div class="ans-box">Answer: CG ≈ COM for building and pond; they need not coincide for a deep lake or mountain.</div>
+          <p class="small">Note: The distinction is qualitative and depends on actual dimensions and field variation.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- 7.17 Interactive! -->
+    <article class="ex-card">
+      <div class="ex-head"><span class="ex-num">Exemplar 7.17 · Interactive</span><h3>Cube lifted at one edge</h3></div>
+      <!-- Visual First (Interactive!) -->
+      <div class="stage-wrap">
+        <svg id="svg-717" viewBox="0 0 360 205"></svg>
+        <div class="stage-hint">Slide upward force $F$ to watch the normal reaction $N$ shift toward edge $A$, tip, and lift!</div>
+      </div>
+      <div class="sl">
+        <label>Upward force $F$ at right edge <b id="val-717f">0.25 mg</b></label>
+        <input type="range" id="sl-717f" min="0" max="1.20" step="0.05" value="0.25">
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Normal N</div><div class="v ok" id="ro-717n">0.75 mg</div></div>
+        <div class="metric"><div class="k">Position x from A</div><div class="v amber" id="ro-717x">0.33 a</div></div>
+        <div class="metric"><div class="k">Outcome</div><div class="v blue" id="ro-717st">Static (x = a/3)</div></div>
+      </div>
+
+      <p>A uniform cube (mass $m$, edge $a$) rests on a frictionless horizontal floor. An upward vertical force $F$ acts at its right edge; $A$ is the left contact edge. Match the four ranges of $F$ to their outcomes.</p>
+      <div class="ex-guide">
+        <div><strong>Given:</strong> Upward $F$ at right edge; weight $mg$ at centre ($a/2$); normal $N$ at distance $x$ from $A$.</div>
+        <div><strong>Idea:</strong> Keep $N \ge 0$ and $0 \le x \le a$ for static contact.</div>
+      </div>
+      <details>
+        <summary>Reveal board derivation &amp; matching</summary>
+        <div class="in">
+          <div class="board">
+            <div class="board-cap"><span>Equilibrium Equations</span><span>Exemplar 7.17</span></div>
+            <div class="board-step-label">1. Vertical force balance</div>
+            $$\begin{aligned}
+            N + F - mg &= 0 \\
+            N &= mg - F
+            \end{aligned}$$
+            <div class="board-step-label">2. Moments about left edge $A$ (anticlockwise $+$)</div>
+            $$\begin{aligned}
+            Fa + Nx - mg\left(\frac{a}{2}\right) &= 0 \\
+            Nx &= a\left(\frac{mg}{2} - F\right) \\
+            x &= a\,\frac{\frac{mg}{2} - F}{mg - F}
+            \end{aligned}$$
+            <div class="board-step-label">3. Check $F = mg/4$</div>
+            $$\begin{aligned}
+            x &= a\,\frac{\frac{1}{2} - \frac{1}{4}}{1 - \frac{1}{4}} \\
+            &= a\,\frac{1/4}{3/4} \\
+            &= \frac{a}{3}
+            \end{aligned}$$
+          </div>
+          <ol>
+            <li><strong>(d) $F = mg/4$:</strong> $x = a/3$, cube stays static → <strong>(iv)</strong>.</li>
+            <li><strong>(a) $mg/4 < F < mg/2$:</strong> $0 < x < a/3$ still lies on the base, cube stays static → <strong>(ii)</strong>.</li>
+            <li><strong>(b) $F > mg/2$:</strong> formula gives $x < 0$ (impossible on base), so cube rotates about $A$ (book says “slips at $A$”) → <strong>(iii)</strong>.</li>
+            <li><strong>(c) $F > mg$:</strong> $N = mg - F < 0$ (floor cannot pull down), so cube lifts upward → <strong>(i)</strong>.</li>
+          </ol>
+          <div class="ans-box">Answer: (a)–(ii), (b)–(iii), (c)–(i), (d)–(iv).</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 7.19 -->
+    <article class="ex-card">
+      <div class="ex-head"><span class="ex-num">Exemplar 7.19</span><h3>Torque zero here — zero everywhere?</h3></div>
+      <div class="stage-wrap">
+        <svg viewBox="0 0 360 112" role="img" aria-label="Line of action of net force passes through O so torque at O is zero, but shifted point O prime has lever arm">
+          <defs>
+            <marker id="ar-f19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0b7fb8"/></marker>
+            <marker id="ar-a19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c76f07"/></marker>
+          </defs>
+          <line x1="40" y1="36" x2="320" y2="36" stroke="#0b7fb8" stroke-dasharray="5 4" stroke-width="1.5" opacity=".5"/>
+          <line x1="120" y1="36" x2="245" y2="36" stroke="#0b7fb8" stroke-width="3.5" marker-end="url(#ar-f19)"/>
+          <text x="255" y="40" font-size="12" font-weight="800" fill="#0b7fb8">ΣF ≠ 0</text>
+          <circle cx="90" cy="36" r="5" fill="#0f9467"/>
+          <text x="90" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0f9467">O (τ_O = 0)</text>
+          <circle cx="155" cy="84" r="5" fill="#c76f07"/>
+          <text x="155" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">O′ (τ_O′ ≠ 0)</text>
+          <line x1="94" y1="40" x2="150" y2="80" stroke="#c76f07" stroke-width="2" marker-end="url(#ar-a19)"/>
+          <text x="114" y="72" font-size="11" font-weight="800" fill="#c76f07">a</text>
+        </svg>
+      </div>
+      <p>The resultant force on a rigid body is nonzero, yet the resultant torque about $O$ is zero. Must the torque vanish about another arbitrary point $O'$?</p>
+      <div class="ex-guide">
+        <div><strong>Given:</strong> $\sum\mathbf{F} \neq \mathbf{0}$ and $\sum\boldsymbol{\tau}_O = \mathbf{0}$.</div>
+        <div><strong>Idea:</strong> Apply the origin-shift identity with displacement $\mathbf{a} = \overrightarrow{OO'}$.</div>
+      </div>
+      <details>
+        <summary>Reveal vector proof</summary>
+        <div class="in">
+          <div class="board turn">
+            <div class="board-cap"><span>Vector Proof</span><span>Exemplar 7.19</span></div>
+            $$\begin{aligned}
+            \mathbf{r}'_i &= \mathbf{r}_i - \mathbf{a} \\
+            \sum \boldsymbol{\tau}_{O'} &= \sum \boldsymbol{\tau}_O - \mathbf{a} \times \sum \mathbf{F} \\
+            &= \mathbf{0} - \mathbf{a} \times \sum \mathbf{F} \\
+            &= -\mathbf{a} \times \sum \mathbf{F}
+            \end{aligned}$$
+          </div>
+          <p>Since $\sum \mathbf{F} \neq \mathbf{0}$, the cross product $-\mathbf{a} \times \sum \mathbf{F}$ is nonzero for any arbitrary shift $\mathbf{a}$ not parallel to $\sum \mathbf{F}$.</p>
+          <div class="ans-box">Answer: NO. Torque vanishes about every point only when $\sum \mathbf{F} = \mathbf{0}$ (or for special points $O'$ along the line of action of $\sum \mathbf{F}$).</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 7.20 -->
+    <article class="ex-card">
+      <div class="ex-head"><span class="ex-num">Exemplar 7.20</span><h3>Spinning wheel &amp; the half-wheel subtlety</h3></div>
+      <div class="stage-wrap">
+        <svg viewBox="0 0 360 120" role="img" aria-label="Full wheel has COM at centre so internal centripetal forces cancel; half-wheel has offset COM">
+          <!-- Full wheel -->
+          <g transform="translate(90,56)">
+            <circle r="34" fill="#eaf5fc" stroke="#0b7fb8" stroke-width="3"/>
+            <circle r="4" fill="#0f9467"/>
+            <line x1="-26" y1="0" x2="-9" y2="0" stroke="#7046d8" stroke-width="2"/>
+            <line x1="26" y1="0" x2="9" y2="0" stroke="#7046d8" stroke-width="2"/>
+            <text y="50" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">Full wheel: COM at O</text>
+          </g>
+          <!-- Half wheel -->
+          <g transform="translate(265,56)">
+            <path d="M-34,0 A34,34 0 0,1 34,0 Z" fill="#fdecef" stroke="#d6345a" stroke-width="3"/>
+            <circle cx="0" cy="0" r="3.5" fill="#677085"/>
+            <circle cx="0" cy="-15" r="4.5" fill="#c76f07"/>
+            <text x="10" y="-12" font-size="9.5" font-weight="800" fill="#c76f07">COM</text>
+            <text x="8" y="12" font-size="9.5" font-weight="700" fill="#677085">O</text>
+            <text y="50" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">Half-wheel: COM offset</text>
+          </g>
+        </svg>
+      </div>
+      <p>How can a uniformly spinning wheel have zero net external force and torque while every particle accelerates toward the centre? What changes for a half-wheel?</p>
+      <div class="ex-guide">
+        <div><strong>Given:</strong> Particles accelerate centripetally in uniform rotation.</div>
+        <div><strong>Idea:</strong> Separate internal elastic forces from external forces; distinguish the axis of rotation.</div>
+      </div>
+      <details>
+        <summary>Reveal the careful physical explanation</summary>
+        <div class="in">
+          <ol>
+            <li><strong>Full wheel:</strong> Internal elastic forces supply the centripetal acceleration of each particle. By Newton's third law, internal forces sum to zero for the whole rigid body. Because the COM is stationary and $\mathbf{L}$ is constant, zero external force and zero external torque are needed (ideal frictionless case).</li>
+            <li><strong>Half-wheel about the original wheel centre $O$:</strong> Its COM is offset from $O$ and moves in a circle around $O$, so an external axle force is required to provide its centripetal acceleration.</li>
+            <li><strong>Half-wheel about its own COM, perpendicular to its plane:</strong> For an ideal planar half-wheel, the normal through its own COM is a principal axis ($\mathbf{L} \parallel \boldsymbol{\omega}$). Spinning at constant $\omega$ about that axis does <em>not</em> require a continuous external torque.</li>
+          </ol>
+          <div class="ans-box">Book-answer note: NCERT's published key states an external torque is needed for the half-wheel due to asymmetry. That is not generally true for a planar half-wheel spinning about the normal through its own COM — always specify the axis and constraints.</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 7.21 -->
+    <article class="ex-card">
+      <div class="ex-head"><span class="ex-num">Exemplar 7.21</span><h3>Does gravity swing a door about its vertical hinge?</h3></div>
+      <div class="stage-wrap">
+        <svg viewBox="0 0 360 132" role="img" aria-label="Door on vertical hinge axis z; r is horizontal, weight mg is downward, so torque r cross mg is horizontal and perpendicular to hinge axis">
+          <defs>
+            <marker id="ar-d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c76f07"/></marker>
+            <marker id="ar-d2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7046d8"/></marker>
+            <marker id="ar-d3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0b7fb8"/></marker>
+          </defs>
+          <!-- Hinge axis -->
+          <line x1="92" y1="14" x2="92" y2="120" stroke="#0f9467" stroke-width="3" stroke-dasharray="5 3"/>
+          <text x="84" y="24" text-anchor="end" font-size="10.5" font-weight="800" fill="#0f9467">Vertical hinge (z)</text>
+          <!-- Door -->
+          <rect x="94" y="24" width="128" height="82" rx="4" fill="#eaf5fc" stroke="#0b7fb8" stroke-width="2.2"/>
+          <!-- r vector -->
+          <line x1="94" y1="65" x2="154" y2="65" stroke="#0b7fb8" stroke-width="2.6" marker-end="url(#ar-d3)"/>
+          <text x="124" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#0b7fb8">r (horiz.)</text>
+          <!-- mg vector -->
+          <circle cx="158" cy="65" r="4" fill="#c76f07"/>
+          <line x1="158" y1="65" x2="158" y2="112" stroke="#c76f07" stroke-width="3" marker-end="url(#ar-d1)"/>
+          <text x="166" y="102" font-size="11" font-weight="800" fill="#c76f07">mg (−k̂)</text>
+          <!-- Torque vector -->
+          <line x1="158" y1="65" x2="196" y2="44" stroke="#7046d8" stroke-width="2.8" marker-end="url(#ar-d2)"/>
+          <text x="202" y="45" font-size="11" font-weight="800" fill="#7046d8">τ = r × mg (horizontal!)</text>
+          <text x="234" y="80" font-size="11" font-weight="700" fill="#677085">τ_z = 0</text>
+        </svg>
+      </div>
+      <p>A door hangs from a vertical hinge and is free to swing horizontally. Does its own weight produce torque <em>about the vertical hinge axis</em>?</p>
+      <div class="ex-guide">
+        <div><strong>Given:</strong> Vertical hinge along $z$-axis; weight $\mathbf{F} = -mg\hat{\mathbf{k}}$.</div>
+        <div><strong>Idea:</strong> Find the direction of $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$ and project onto $\hat{\mathbf{k}}$.</div>
+      </div>
+      <details>
+        <summary>Reveal cross-product proof</summary>
+        <div class="in">
+          <div class="board turn">
+            <div class="board-cap"><span>Axial Component of Torque</span><span>Exemplar 7.21</span></div>
+            $$\begin{aligned}
+            \mathbf{F} &= -mg\,\hat{\mathbf{k}} \\
+            \mathbf{r} &= r\,\hat{\mathbf{i}} \quad (\text{horizontal from hinge to COM}) \\
+            \boldsymbol{\tau} &= \mathbf{r} \times \mathbf{F} = (r\,\hat{\mathbf{i}}) \times (-mg\,\hat{\mathbf{k}}) = rmg\,\hat{\mathbf{j}} \\
+            \tau_z &= \boldsymbol{\tau} \cdot \hat{\mathbf{k}} = 0
+            \end{aligned}$$
+          </div>
+          <div class="ans-box">Answer: NO gravitational torque about the vertical hinge axis (weight only creates horizontal torque / loading on the hinge screws).</div>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ==================== 8. CHECK YOURSELF: REVISION, QUIZ & RECALL ==================== -->
+  <section class="sec-block" id="sec-check">
+    <div class="sec-head">
+      <div class="sec-tag">Finish &amp; Lock In</div>
+      <h2>60-second revision, 6-question check &amp; recall cards</h2>
+    </div>
+
+    <!-- Revision Table -->
+    <div class="panel">
+      <h3>60-second formula sheet</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Condition / Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Translation</td><td>$\sum\mathbf{F} = \mathbf{0} \implies \mathbf{P} = \text{constant}$</td></tr>
+            <tr><td>Rotation</td><td>$\sum\boldsymbol{\tau}_O = \mathbf{0} \implies \mathbf{L}_O = \text{constant}$</td></tr>
+            <tr><td>Plane static equilibrium</td><td>$\sum F_x = 0,\; \sum F_y = 0,\; \sum \tau_z = 0$</td></tr>
+            <tr><td>Couple</td><td>$\sum\mathbf{F} = \mathbf{0},\; |\boldsymbol{\tau}| = Fd$ (origin-independent)</td></tr>
+            <tr><td>Ideal lever</td><td>$F_1 d_1 = F_2 d_2,\; \mathrm{MA} = d_2/d_1$</td></tr>
+            <tr><td>Centre of gravity</td><td>$\sum \mathbf{r}_i \times m_i\mathbf{g} = \mathbf{0}$; $\text{CG} = \text{COM}$ in uniform $\mathbf{g}$</td></tr>
+            <tr><td>Static contact check</td><td>$N \ge 0$, $|f| \le \mu_s N$, support resultant inside base</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="trap"><strong>Three exam traps:</strong> (1) Cancelling forces can still form a couple. (2) Taking moments about a pivot does <em>not</em> replace $\sum \mathbf{F} = \mathbf{0}$. (3) Friction in a static ladder is what equilibrium requires, not automatically $\mu_s N$.</div>
+    </div>
+
+    <!-- 6-Question Interactive Quiz -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>6-question concept check</h3>
+        <span id="q-score" style="font-size:13px;font-weight:800;color:var(--ok)">Score: 0 / 6</span>
+      </div>
+      <p class="small" id="q-num">Question 1 of 6</p>
+      <div class="quiz-qbox">
+        <div id="q-icon" style="font-size:28px;line-height:1.1">☸️</div>
+        <div id="q-title" style="font-size:15px;font-weight:800;color:var(--text)"></div>
+        <div id="q-desc" class="small"></div>
+      </div>
+      <div class="quiz-opts" id="q-opts"></div>
+      <div id="q-fb" class="verdict" hidden></div>
+      <div class="btn-row">
+        <button class="btn blue" id="btn-q-next" hidden>Next Question →</button>
+        <button class="btn go" id="btn-q-restart" hidden>↺ Play Again</button>
+      </div>
+    </div>
+
+    <!-- 8 Tap-to-Reveal Recall Cards -->
+    <div class="panel">
+      <h3>Can you answer without looking?</h3>
+      <p class="small">Tap each card to check your recall.</p>
+      <div class="recall-grid">
+        <details><summary>1. What are the three independent equilibrium equations in a plane?</summary><div class="in"><p>$\sum F_x = 0$, $\sum F_y = 0$, and $\sum \tau_z = 0$ (about an axis perpendicular to the plane).</p></div></details>
+        <details><summary>2. Can two equal and opposite forces still rotate a body?</summary><div class="in"><p>Yes. If their lines of action are distinct (separated by perpendicular distance $d$), they form a couple of torque magnitude $Fd$.</p></div></details>
+        <details><summary>3. Why choose a support or fulcrum as a pivot?</summary><div class="in"><p>The unknown reaction force acting through that pivot has zero lever arm, so its torque drops out of the moment equation.</p></div></details>
+        <details><summary>4. When is the choice of torque origin irrelevant?</summary><div class="in"><p>When $\sum\mathbf{F} = \mathbf{0}$. In general, $\sum\boldsymbol{\tau}_{O'} = \sum\boldsymbol{\tau}_O - \mathbf{a}\times\sum\mathbf{F}$.</p></div></details>
+        <details><summary>5. How can a body be in equilibrium yet still be rotating?</summary><div class="in"><p>Zero external torque means constant angular momentum $\mathbf{L}$, not necessarily zero angular velocity $\boldsymbol{\omega}$.</p></div></details>
+        <details><summary>6. How do you locate the CG of an irregular cardboard?</summary><div class="in"><p>Suspend it freely from two different points near its edge and draw the vertical plumb line from each. Their intersection is the CG.</p></div></details>
+        <details><summary>7. Why does a door's weight not swing it about a vertical hinge?</summary><div class="in"><p>The cross product of horizontal offset $\mathbf{r}$ and vertical weight $-mg\hat{\mathbf{k}}$ produces a horizontal torque vector with zero vertical component.</p></div></details>
+        <details><summary>8. What extra checks matter in support-contact problems?</summary><div class="in"><p>Normal reaction must satisfy $N \ge 0$, its line of action must stay within the contact base, and static friction must satisfy $|f| \le \mu_s N$.</p></div></details>
+      </div>
+    </div>
+
+    <p class="foot"><strong>Sources:</strong> NCERT Class XI Physics, Chapter 6 (Systems of Particles and Rotational Motion), Section 6.8; <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">NCERT Exemplar Chapter 7</a>. Numerical diagrams use $g = 9.8\text{ m s}^{-2}$.</p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ==================== STICKY NAV ACTIVE PILL ==================== */
+const navLinks = [...document.querySelectorAll('#nav-pills a')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(s => s && obs.observe(s));
+
+/* ==================== 1. HOOK EXPERIMENT (PREDICT · WATCH · WHY) ==================== */
+const HOOK_SCEN = {
+  couple: {
+    title: 'Two equal 8 N forces pull opposite ways, 0.5 m apart.',
+    text: 'Left end: 8 N down. Right end: 8 N up. Total force is zero (ΣF = 0). What happens the moment we let go?',
+    badge: 'F = 8 N ↓↑ · d = 0.5 m',
+    ans: 'spin',
+    netF: 0, netT: 4.0,
+    verdictOk: '<b>✅ You guessed right!</b> The rod <b>spins in place</b> — its centre never moves, even though the ends whip around.',
+    verdictBad: '<b>💡 Surprise!</b> You guessed {G}. Even though ΣF = 0, the rod <b>spins in place</b> around its stationary centre!',
+    explain: `
+      <p><b>1. Forces cancel → centre stays put.</b> 8 N down + 8 N up = 0 N, so the centre of mass has zero acceleration.</p>
+      <p><b>2. Torques add up → rod spins up.</b> Both forces push the rod anticlockwise around its midpoint, giving a net torque of 8 × 0.5 = <b>4.0 N·m</b>.</p>
+      <div class="rule-box">Takeaway: ΣF = 0 alone is NOT equilibrium! Two equal opposite forces on different lines form a couple.</div>`
+  },
+  same: {
+    title: 'Now both 8 N forces push straight UP.',
+    text: 'Left end: 8 N up. Right end: 8 N up. They are symmetric about the midpoint. What happens?',
+    badge: 'F = 8 N ↑↑ · d = 0.5 m',
+    ans: 'slide',
+    netF: 16, netT: 0,
+    verdictOk: '<b>✅ Spot on!</b> The rod <b>accelerates straight up</b> without turning at all.',
+    verdictBad: '<b>💡 Look closely!</b> You guessed {G}. The rod <b>accelerates straight up</b> with zero rotation.',
+    explain: `
+      <p><b>1. Forces add up → COM shoots upward.</b> 8 N + 8 N = <b>16 N upward</b>.</p>
+      <p><b>2. Torques cancel about the centre.</b> The left force tries to turn clockwise while the right tries equally hard anticlockwise, so Στ = 0.</p>
+      <div class="rule-box">Takeaway: Στ = 0 alone is NOT equilibrium either! You need both ΣF = 0 and Στ = 0.</div>`
+  },
+  collinear: {
+    title: 'Now both 8 N forces pull outward along the rod itself.',
+    text: 'Left end: 8 N left. Right end: 8 N right. Both share the exact same line of action. What happens?',
+    badge: 'F = 8 N ← → · collinear',
+    ans: 'still',
+    netF: 0, netT: 0,
+    verdictOk: '<b>✅ Exactly right!</b> The rod <b>stays completely still</b> — complete mechanical equilibrium.',
+    verdictBad: '<b>💡 Check the line of action!</b> You guessed {G}. Because both forces share one line, the rod <b>stays completely still</b>.',
+    explain: `
+      <p><b>1. Forces cancel:</b> 8 N left + 8 N right = <b>0 N</b>.</p>
+      <p><b>2. Lines of action coincide (d = 0):</b> Neither force has a lever arm about the centre, so Στ = <b>0 N·m</b>.</p>
+      <div class="rule-box">Takeaway: Complete equilibrium requires BOTH ΣF = 0 and Στ = 0.</div>`
+  }
+};
+
+const HOOK_OPTS = [
+  { id: 'still', label: 'Stays completely still', svg: '<svg viewBox="0 0 36 36"><rect x="6" y="15" width="24" height="6" rx="3" fill="#0f9467"/><circle cx="18" cy="18" r="2.2" fill="#fff"/></svg>' },
+  { id: 'slide', label: 'Moves up, no spin', svg: '<svg viewBox="0 0 36 36"><rect x="6" y="21" width="24" height="6" rx="3" fill="#0b7fb8"/><path d="M18 18V7M13 12l5-5 5 5" stroke="#0b7fb8" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>' },
+  { id: 'spin',  label: 'Spins in place', svg: '<svg viewBox="0 0 36 36"><rect x="6" y="15" width="24" height="6" rx="3" fill="#7046d8" transform="rotate(-28 18 18)"/><path d="M27 11a11 11 0 0 0-17-1" stroke="#7046d8" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="18" cy="18" r="2.5" fill="#0f9467"/></svg>' },
+  { id: 'both',  label: 'Moves AND spins', svg: '<svg viewBox="0 0 36 36"><rect x="6" y="18" width="24" height="6" rx="3" fill="#d6345a" transform="rotate(-22 18 21)"/><path d="M18 14V5M14 9l4-4 4 4" stroke="#d6345a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>' }
+];
+
+const cvHook = $('cv-hook'), ctxH = cvHook.getContext('2d');
+let hScen = 'couple', hStep = 1, hPred = null, hState = 'ready', hTime = 0;
+let hY = 155, hVy = 0, hAng = 0, hOm = 0, hTrail = [];
+
+function renderHookPreds() {
+  $('hook-pred-grid').innerHTML = HOOK_OPTS.map(o =>
+    `<button class="pbtn" data-p="${o.id}">${o.svg}<span>${o.label}</span></button>`
+  ).join('');
+  $('hook-pred-grid').querySelectorAll('.pbtn').forEach(b => b.onclick = () => {
+    hPred = b.dataset.p;
+    $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === b));
+    $('hook-go').disabled = false;
+    $('hook-go').textContent = '▶ Apply forces & watch';
+  });
+}
+
+function setHookStep(n) {
+  hStep = n;
+  [1, 2, 3].forEach(i => $('hp' + i).hidden = i !== n);
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    const s = +b.dataset.s;
+    b.classList.toggle('on', s === n);
+    b.disabled = (s === 2 && hState === 'ready') || (s === 3 && hState !== 'done');
+  });
+}
+$('hook-steps').querySelectorAll('button').forEach(b => b.onclick = () => setHookStep(+b.dataset.s));
+
+function loadHook(sc, autoRun = false) {
+  hScen = sc;
+  const s = HOOK_SCEN[sc];
+  hPred = null; hState = 'ready'; hTime = 0;
+  hY = sc === 'same' ? 215 : 155; hVy = 0; hAng = 0; hOm = 0; hTrail = [];
+  $('hq-title').textContent = s.title;
+  $('hq-text').textContent = s.text;
+  $('hook-badge').textContent = s.badge;
+  $('hook-time').textContent = '0.00 s';
+  $('hm-f').textContent = s.netF + ' N';
+  $('hm-f').className = 'v ' + (s.netF === 0 ? 'ok' : 'blue');
+  $('hm-t').textContent = (s.netT > 0 ? '+' : '') + s.netT.toFixed(1) + ' N·m';
+  $('hm-t').className = 'v ' + (s.netT === 0 ? 'ok' : 'turn');
+  $('hm-v').textContent = '0.0 m/s';
+  $('hook-whatif').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sc === sc));
+  renderHookPreds();
+  $('hook-go').disabled = true;
+  $('hook-go').textContent = 'Pick your guess first';
+  if (autoRun) {
+    hPred = s.ans;
+    startHook();
+  } else {
+    setHookStep(1);
+  }
+}
+
+function startHook() {
+  hState = 'running'; hTime = 0; hVy = 0; hOm = 0; hTrail = [];
+  hY = hScen === 'same' ? 215 : 155; hAng = 0;
+  $('hook-pause').textContent = 'Pause';
+  setHookStep(2);
+}
+
+function finishHook() {
+  hState = 'done';
+  const s = HOOK_SCEN[hScen];
+  const right = hPred === s.ans;
+  const gLabel = (HOOK_OPTS.find(o => o.id === hPred) || { label: '' }).label.toLowerCase();
+  $('hook-verdict').className = 'verdict ' + (right ? 'ok' : 'bad');
+  $('hook-verdict').innerHTML = right ? s.verdictOk : s.verdictBad.replace('{G}', gLabel);
+  $('hook-explain').innerHTML = s.explain;
+  setHookStep(3);
+}
+
+$('hook-go').onclick = () => { if (hPred) startHook(); };
+$('hook-pause').onclick = () => {
+  if (hState === 'running') { hState = 'paused'; $('hook-pause').textContent = '▶ Resume'; }
+  else if (hState === 'paused') { hState = 'running'; $('hook-pause').textContent = 'Pause'; }
+};
+$('hook-skip').onclick = finishHook;
+$('hook-replay').onclick = () => startHook();
+$('hook-whatif').querySelectorAll('button').forEach(b => b.onclick = () => loadHook(b.dataset.sc, false));
+
+function drawArrow(ctx, x1, y1, x2, y2, col, w = 3.5) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 11 * Math.cos(ang - 0.42), y2 - 11 * Math.sin(ang - 0.42));
+  ctx.lineTo(x2 - 11 * Math.cos(ang + 0.42), y2 - 11 * Math.sin(ang + 0.42));
+  ctx.closePath(); ctx.fill();
+}
+
+function drawHook(dt) {
+  if (hState === 'running') {
+    hTime += dt;
+    $('hook-time').textContent = hTime.toFixed(2) + ' s';
+    if (hScen === 'couple') {
+      hOm += 2.2 * dt; // anticlockwise (negative canvas angle)
+      hAng -= hOm * dt;
+      const ex = 300 + 115 * Math.cos(hAng), ey = hY + 115 * Math.sin(hAng);
+      hTrail.push({ x: ex, y: ey });
+      if (hTrail.length > 50) hTrail.shift();
+    } else if (hScen === 'same') {
+      hVy += 28 * dt;
+      hY -= hVy * dt;
+      $('hm-v').textContent = (hVy / 14).toFixed(1) + ' m/s';
+      if (hY < 72) hY = 72;
+    }
+    if (hTime >= 3.0) finishHook();
+  }
+
+  const W = cvHook.width, H = cvHook.height, cx = W / 2;
+  ctxH.clearRect(0, 0, W, H);
+  // Subtle grid
+  ctxH.strokeStyle = 'rgba(29,36,51,0.06)'; ctxH.lineWidth = 1;
+  for (let x = 30; x < W; x += 30) { ctxH.beginPath(); ctxH.moveTo(x, 0); ctxH.lineTo(x, H); ctxH.stroke(); }
+  for (let y = 30; y < H; y += 30) { ctxH.beginPath(); ctxH.moveTo(0, y); ctxH.lineTo(W, y); ctxH.stroke(); }
+
+  // Rotation trail
+  if (hTrail.length > 2) {
+    ctxH.strokeStyle = 'rgba(112,70,216,0.28)'; ctxH.lineWidth = 3;
+    ctxH.beginPath();
+    hTrail.forEach((p, i) => i ? ctxH.lineTo(p.x, p.y) : ctxH.moveTo(p.x, p.y));
+    ctxH.stroke();
+  }
+
+  // Initial COM reference crosshair
+  const refY = hScen === 'same' ? 215 : 155;
+  ctxH.strokeStyle = 'rgba(15,148,103,0.45)'; ctxH.lineWidth = 1.5; ctxH.setLineDash([4, 4]);
+  ctxH.beginPath(); ctxH.moveTo(cx - 22, refY); ctxH.lineTo(cx + 22, refY); ctxH.moveTo(cx, refY - 22); ctxH.lineTo(cx, refY + 22); ctxH.stroke();
+  ctxH.setLineDash([]);
+
+  // Rod
+  const half = 115;
+  const xL = cx - half * Math.cos(hAng), yL = hY - half * Math.sin(hAng);
+  const xR = cx + half * Math.cos(hAng), yR = hY + half * Math.sin(hAng);
+
+  ctxH.save();
+  ctxH.translate(cx, hY);
+  ctxH.rotate(hAng);
+  ctxH.fillStyle = '#3b4456';
+  ctxH.beginPath(); ctxH.roundRect(-half - 10, -9, 2 * half + 20, 18, 9); ctxH.fill();
+  ctxH.fillStyle = '#0f9467';
+  ctxH.beginPath(); ctxH.arc(0, 0, 6, 0, Math.PI * 2); ctxH.fill();
+  ctxH.fillStyle = '#ffffff';
+  ctxH.beginPath(); ctxH.arc(0, 0, 2.3, 0, Math.PI * 2); ctxH.fill();
+  ctxH.restore();
+
+  // Force arrows
+  if (hScen === 'couple') {
+    const nx = Math.sin(hAng), ny = -Math.cos(hAng); // perpendicular "up" on rod
+    drawArrow(ctxH, xL, yL, xL - nx * 58, yL - ny * 58, '#7046d8', 4);
+    drawArrow(ctxH, xR, yR, xR + nx * 58, yR + ny * 58, '#7046d8', 4);
+    ctxH.fillStyle = '#7046d8'; ctxH.font = '800 13px sans-serif';
+    ctxH.fillText('8 N', xL - nx * 72 - 12, yL - ny * 72 + 4);
+    ctxH.fillText('8 N', xR + nx * 72 - 10, yR + ny * 72 + 4);
+  } else if (hScen === 'same') {
+    drawArrow(ctxH, xL, yL, xL, yL - 60, '#0b7fb8', 4);
+    drawArrow(ctxH, xR, yR, xR, yR - 60, '#0b7fb8', 4);
+    ctxH.fillStyle = '#0b7fb8'; ctxH.font = '800 13px sans-serif';
+    ctxH.fillText('8 N ↑', xL - 18, yL - 68);
+    ctxH.fillText('8 N ↑', xR - 18, yR - 68);
+  } else {
+    drawArrow(ctxH, xL, yL, xL - 62, yL, '#0f9467', 4);
+    drawArrow(ctxH, xR, yR, xR + 62, yR, '#0f9467', 4);
+    ctxH.fillStyle = '#0f9467'; ctxH.font = '800 13px sans-serif';
+    ctxH.fillText('8 N', xL - 92, yL + 4);
+    ctxH.fillText('8 N', xR + 68, yR + 4);
+  }
+
+  ctxH.fillStyle = '#0f9467'; ctxH.font = '700 11.5px sans-serif';
+  ctxH.fillText('COM', cx + 10, hY + 20);
+}
+loadHook('couple');
+
+/* ==================== 2. TWO BALANCES SIMULATOR ==================== */
+const cvBal = $('cv-bal'), ctxB = cvBal.getContext('2d');
+let bal = { fZero: true, tZero: true, init: 'rest', x: 300, vx: 0, ang: 0, om: 0 };
+
+function resetBalMotion() {
+  bal.x = 300; bal.ang = 0;
+  bal.vx = bal.init === 'moving' ? 52 : 0;
+  bal.om = bal.init === 'moving' ? 1.4 : 0;
+  updateBalUI();
+}
+function updateBalUI() {
+  $('sw-f').textContent = bal.fZero ? 'ΣF = 0 (Balanced)' : 'ΣF ≠ 0 (Unbalanced)';
+  $('sw-f').className = 'sw-btn ' + (bal.fZero ? 'on-ok' : 'on-force');
+  $('sw-t').textContent = bal.tZero ? 'Στ = 0 (Balanced)' : 'Στ ≠ 0 (Unbalanced)';
+  $('sw-t').className = 'sw-btn ' + (bal.tZero ? 'on-ok' : 'on-turn');
+  $('bm-p').textContent = bal.fZero ? 'Constant' : 'Changing!';
+  $('bm-p').className = 'v ' + (bal.fZero ? 'ok' : 'blue');
+  $('bm-l').textContent = bal.tZero ? 'Constant' : 'Changing!';
+  $('bm-l').className = 'v ' + (bal.tZero ? 'ok' : 'turn');
+  let st = 'Static Eq.', cls = 'ok', pill = 'Complete Static Equilibrium';
+  if (bal.fZero && bal.tZero) {
+    if (bal.init === 'moving') { st = 'Dynamic Eq.'; pill = 'Dynamic Equilibrium (v, ω constant)'; }
+  } else if (bal.fZero && !bal.tZero) { st = 'Trans. Only'; cls = 'turn'; pill = 'Translational Eq. Only (Accelerating Spin)'; }
+  else if (!bal.fZero && bal.tZero) { st = 'Rot. Only'; cls = 'blue'; pill = 'Rotational Eq. Only (Accelerating COM)'; }
+  else { st = 'Neither'; cls = 'rose'; pill = 'No Equilibrium (Both Accelerating)'; }
+  $('bm-st').textContent = st; $('bm-st').className = 'v ' + cls;
+  $('bal-pill').textContent = pill;
+}
+$('sw-f').onclick = () => { bal.fZero = !bal.fZero; resetBalMotion(); };
+$('sw-t').onclick = () => { bal.tZero = !bal.tZero; resetBalMotion(); };
+$('bal-init').querySelectorAll('button').forEach(b => b.onclick = () => {
+  bal.init = b.dataset.init;
+  $('bal-init').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  resetBalMotion();
+});
+resetBalMotion();
+
+function drawBal(dt) {
+  if (!bal.fZero) bal.vx = Math.min(180, bal.vx + 45 * dt);
+  if (!bal.tZero) bal.om = Math.min(6.5, bal.om + 2.0 * dt);
+  bal.x += bal.vx * dt;
+  if (bal.x > 660) bal.x = -60;
+  bal.ang -= bal.om * dt;
+
+  const W = cvBal.width, H = cvBal.height, cy = 132;
+  ctxB.clearRect(0, 0, W, H);
+  ctxB.strokeStyle = 'rgba(29,36,51,0.06)'; ctxB.lineWidth = 1;
+  for (let x = 40; x < W; x += 40) { ctxB.beginPath(); ctxB.moveTo(x, 0); ctxB.lineTo(x, H); ctxB.stroke(); }
+
+  ctxB.save();
+  ctxB.translate(bal.x, cy);
+  ctxB.rotate(bal.ang);
+  ctxB.fillStyle = '#3b4456';
+  ctxB.beginPath(); ctxB.roundRect(-65, -9, 130, 18, 9); ctxB.fill();
+  ctxB.fillStyle = '#0f9467';
+  ctxB.beginPath(); ctxB.arc(0, 0, 5.5, 0, Math.PI * 2); ctxB.fill();
+  if (!bal.tZero) {
+    drawArrow(ctxB, -52, 0, -52, 34, '#7046d8', 3);
+    drawArrow(ctxB, 52, 0, 52, -34, '#7046d8', 3);
+  }
+  ctxB.restore();
+
+  if (!bal.fZero) {
+    drawArrow(ctxB, bal.x, cy, bal.x + 68, cy, '#0b7fb8', 3.5);
+  }
+}
+
+/* ==================== 3. COUPLES & DRAGGABLE ORIGIN O ==================== */
+const svgCp = $('svg-cp');
+let cp = { mode: 'couple', F: 10, d: 2.0, ox: 180, oy: 128, drag: false };
+
+function renderCp() {
+  const cx = 180, cy = 128, half = cp.d * 38;
+  const x1 = cx - half, x2 = cx + half, fLen = 26 + cp.F * 2.2;
+  const oxm = (cp.ox - cx) / 38;
+  let f1 = 0, f2 = 0, netF = 0, netT = 0, ind = true, topTxt = '', topCol = '#0f9467';
+
+  if (cp.mode === 'couple') {
+    f1 = -cp.F; f2 = +cp.F; netF = 0;
+    netT = (-cp.d / 2 - oxm) * f1 + (cp.d / 2 - oxm) * f2;
+    ind = true; topCol = '#7046d8';
+    topTxt = `Couple: Στ about O = +${netT.toFixed(1)} N·m (constant!)`;
+  } else if (cp.mode === 'par') {
+    f1 = +cp.F; f2 = +cp.F; netF = 2 * cp.F;
+    netT = (-cp.d / 2 - oxm) * f1 + (cp.d / 2 - oxm) * f2;
+    ind = false; topCol = '#0b7fb8';
+    topTxt = `Same Dir: ΣF = +${netF} N · Στ_O changes as O moves!`;
+  } else {
+    netF = 0; netT = 0; ind = true; topCol = '#0f9467';
+    topTxt = 'Collinear: ΣF = 0 and Στ = 0 about every point O';
+  }
+
+  let arrows = '';
+  if (cp.mode === 'full') {
+    arrows = `
+      <line x1="${x1}" y1="${cy}" x2="${x1 - fLen}" y2="${cy}" stroke="#0f9467" stroke-width="3.5" marker-end="url(#cp-g)"/>
+      <line x1="${x2}" y1="${cy}" x2="${x2 + fLen}" y2="${cy}" stroke="#0f9467" stroke-width="3.5" marker-end="url(#cp-g)"/>
+      <text x="${x1 - fLen - 6}" y="${cy + 4}" fill="#0f9467" font-size="11.5" font-weight="800" text-anchor="end">F</text>
+      <text x="${x2 + fLen + 6}" y="${cy + 4}" fill="#0f9467" font-size="11.5" font-weight="800">F</text>`;
+  } else {
+    const col = cp.mode === 'couple' ? '#7046d8' : '#0b7fb8';
+    const mk = cp.mode === 'couple' ? 'cp-v' : 'cp-b';
+    const y1e = cy - Math.sign(f1) * fLen, y2e = cy - Math.sign(f2) * fLen;
+    arrows = `
+      <line x1="${x1}" y1="${cy}" x2="${x1}" y2="${y1e}" stroke="${col}" stroke-width="3.5" marker-end="url(#${mk})"/>
+      <line x1="${x2}" y1="${cy}" x2="${x2}" y2="${y2e}" stroke="${col}" stroke-width="3.5" marker-end="url(#${mk})"/>
+      <text x="${x1 - 12}" y="${y1e + (f1 > 0 ? 4 : 10)}" fill="${col}" font-size="11.5" font-weight="800" text-anchor="end">${cp.F} N</text>
+      <text x="${x2 + 12}" y="${y2e + (f2 > 0 ? 4 : 10)}" fill="${col}" font-size="11.5" font-weight="800">${cp.F} N</text>`;
+  }
+
+  svgCp.innerHTML = `
+    <defs>
+      <marker id="cp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7fb8"/></marker>
+      <marker id="cp-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7046d8"/></marker>
+      <marker id="cp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9467"/></marker>
+    </defs>
+    <line x1="${cp.ox}" y1="${cp.oy}" x2="${x1}" y2="${cy}" stroke="#c76f07" stroke-dasharray="4 3" stroke-width="1.6" opacity=".7"/>
+    <line x1="${cp.ox}" y1="${cp.oy}" x2="${x2}" y2="${cy}" stroke="#c76f07" stroke-dasharray="4 3" stroke-width="1.6" opacity=".7"/>
+    <rect x="${x1 - 10}" y="${cy - 7}" width="${2 * half + 20}" height="14" rx="7" fill="#3b4456"/>
+    <circle cx="${x1}" cy="${cy}" r="4.5" fill="#fff"/>
+    <circle cx="${x2}" cy="${cy}" r="4.5" fill="#fff"/>
+    ${arrows}
+    <g id="cp-O" transform="translate(${cp.ox},${cp.oy})" style="cursor:grab">
+      <circle r="24" fill="transparent"/>
+      <circle r="8.5" fill="#c76f07" stroke="#fff" stroke-width="2.5"/>
+      <text x="12" y="-7" fill="#c76f07" font-size="12" font-weight="800">O</text>
+    </g>
+    <text x="180" y="22" fill="${topCol}" font-size="12" font-weight="800" text-anchor="middle">${topTxt}</text>`;
+
+  $('cp-O').addEventListener('pointerdown', e => { e.preventDefault(); cp.drag = true; e.currentTarget.setPointerCapture(e.pointerId); });
+  $('ro-cpf').textContent = (netF > 0 ? '+' : '') + netF + ' N';
+  $('ro-cpf').className = 'v ' + (netF === 0 ? 'ok' : 'blue');
+  $('ro-cpt').textContent = (netT > 0.05 ? '+' : '') + netT.toFixed(1) + ' N·m';
+  $('ro-cpt').className = 'v ' + (Math.abs(netT) < 0.05 ? 'ok' : 'turn');
+  $('ro-cpo').textContent = ind ? 'Independent' : 'Depends on O!';
+  $('ro-cpo').className = 'v ' + (ind ? 'ok' : 'amber');
+}
+svgCp.addEventListener('pointermove', e => {
+  if (!cp.drag) return;
+  const r = svgCp.getBoundingClientRect();
+  cp.ox = Math.max(24, Math.min(336, (e.clientX - r.left) * (360 / r.width)));
+  cp.oy = Math.max(34, Math.min(225, (e.clientY - r.top) * (245 / r.height)));
+  renderCp();
+});
+window.addEventListener('pointerup', () => cp.drag = false);
+$('cp-modes').querySelectorAll('button').forEach(b => b.onclick = () => {
+  cp.mode = b.dataset.m; cp.ox = 180; cp.oy = 128;
+  $('cp-modes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  renderCp();
+});
+$('sl-cpf').oninput = e => { cp.F = +e.target.value; $('val-cpf').textContent = cp.F + ' N'; renderCp(); };
+$('sl-cpd').oninput = e => { cp.d = +e.target.value; $('val-cpd').textContent = cp.d.toFixed(1) + ' m'; renderCp(); };
+renderCp();
+
+/* ==================== 4. LEVER LAB ==================== */
+const svgLv = $('svg-lv');
+let lv = { f1: 40, d1: 1.0, f2: 20, d2: 2.0 };
+function renderLv() {
+  const m1 = lv.f1 * lv.d1, m2 = lv.f2 * lv.d2, net = m1 - m2;
+  const tilt = Math.max(-15, Math.min(15, -net * 0.22));
+  const fx = 165, fy = 142, sc = 44;
+  const x1 = fx - lv.d1 * sc, x2 = fx + lv.d2 * sc;
+  const balOk = Math.abs(net) < 0.25;
+
+  svgLv.innerHTML = `
+    <defs>
+      <marker id="lv-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7fb8"/></marker>
+      <marker id="lv-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6345a"/></marker>
+      <marker id="lv-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9467"/></marker>
+    </defs>
+    <line x1="20" y1="205" x2="340" y2="205" stroke="#c8c1b4" stroke-width="3"/>
+    <polygon points="${fx},${fy} ${fx - 18},205 ${fx + 18},205" fill="#677085"/>
+    <line x1="${fx}" y1="200" x2="${fx}" y2="${fy + 10}" stroke="#0f9467" stroke-width="3.5" marker-end="url(#lv-g)"/>
+    <text x="${fx + 24}" y="194" fill="#0f9467" font-size="11.5" font-weight="800">R = ${(lv.f1 + lv.f2).toFixed(0)} N</text>
+    <g transform="rotate(${tilt} ${fx} ${fy})">
+      <rect x="${fx - 125}" y="${fy - 9}" width="278" height="10" rx="4" fill="#3b4456"/>
+      <rect x="${x1 - 19}" y="${fy - 35}" width="38" height="26" rx="5" fill="#0b7fb8"/>
+      <text x="${x1}" y="${fy - 18}" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">${lv.f1}N</text>
+      <line x1="${x1}" y1="${fy + 1}" x2="${x1}" y2="${fy + 22 + lv.f1 * 0.42}" stroke="#0b7fb8" stroke-width="3.2" marker-end="url(#lv-b)"/>
+      <text x="${(x1 + fx) / 2}" y="${fy - 43}" fill="#0b7fb8" font-size="10.5" font-weight="800" text-anchor="middle">d₁=${lv.d1}m</text>
+      <rect x="${x2 - 19}" y="${fy - 35}" width="38" height="26" rx="5" fill="#d6345a"/>
+      <text x="${x2}" y="${fy - 18}" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">${lv.f2}N</text>
+      <line x1="${x2}" y1="${fy + 1}" x2="${x2}" y2="${fy + 22 + lv.f2 * 0.42}" stroke="#d6345a" stroke-width="3.2" marker-end="url(#lv-r)"/>
+      <text x="${(x2 + fx) / 2}" y="${fy - 43}" fill="#d6345a" font-size="10.5" font-weight="800" text-anchor="middle">d₂=${lv.d2}m</text>
+    </g>
+    <text x="180" y="22" fill="${balOk ? '#0f9467' : '#c76f07'}" font-size="12.5" font-weight="800" text-anchor="middle">
+      ${balOk ? '✅ BALANCED! F₁d₁ = F₂d₂' : (net > 0 ? 'Tilts Left (F₁d₁ > F₂d₂)' : 'Tilts Right (F₂d₂ > F₁d₁)')}
+    </text>`;
+
+  $('ro-lv-net').textContent = (net > 0.2 ? '+' : '') + net.toFixed(1) + ' N·m';
+  $('ro-lv-net').className = 'v ' + (balOk ? 'ok' : 'rose');
+  $('ro-lv-r').textContent = (lv.f1 + lv.f2).toFixed(1) + ' N';
+  $('ro-lv-ma').textContent = (lv.d2 / lv.d1).toFixed(2) + '×';
+}
+['f1', 'd1', 'f2', 'd2'].forEach(k => {
+  $('sl-lv' + k).oninput = e => {
+    lv[k] = +e.target.value;
+    $('val-lv' + k).textContent = k[0] === 'f' ? lv[k].toFixed(0) + ' N' : lv[k].toFixed(2) + ' m';
+    renderLv();
+  };
+});
+$('btn-lv-bal').onclick = () => {
+  lv.f2 = Math.round((lv.f1 * lv.d1 / lv.d2) * 10) / 10;
+  $('sl-lvf2').value = Math.min(80, Math.max(5, lv.f2));
+  $('val-lvf2').textContent = lv.f2.toFixed(1) + ' N';
+  renderLv();
+};
+renderLv();
+
+/* ==================== 5. CENTRE OF GRAVITY (PLUMB-LINE + PENCIL-TIP) ==================== */
+const cvCg = $('cv-cg'), ctxCg = cvCg.getContext('2d');
+const poly = [
+  { x: -95, y: -60 }, { x: 35, y: -82 }, { x: 112, y: -12 },
+  { x: 74, y: 78 }, { x: -30, y: 55 }, { x: -108, y: 22 }
+];
+let a2 = 0, cgx = 0, cgy = 0;
+for (let i = 0; i < poly.length; i++) {
+  const p = poly[i], q = poly[(i + 1) % poly.length], cr = p.x * q.y - q.x * p.y;
+  a2 += cr; cgx += (p.x + q.x) * cr; cgy += (p.y + q.y) * cr;
+}
+cgx /= (3 * a2); cgy /= (3 * a2);
+const pins = [{ n: 'A', x: -78, y: -44 }, { n: 'B', x: 82, y: -10 }, { n: 'C', x: 52, y: 58 }];
+let cg = { pin: 0, ang: 0, targ: 0, vel: 0, traced: [true, false, false] };
+function targAng(i) { const p = pins[i]; return Math.PI / 2 - Math.atan2(cgy - p.y, cgx - p.x); }
+cg.targ = targAng(0); cg.ang = cg.targ - 0.5;
+
+function setPin(i) {
+  cg.pin = i; cg.targ = targAng(i); cg.ang = cg.targ + (i % 2 ? 0.55 : -0.55); cg.vel = 0; cg.traced[i] = true;
+  [0, 1, 2].forEach(k => $('pin-' + k).className = k === i ? 'btn blue' : (cg.traced[k] ? 'btn go' : 'btn soft'));
+  const cnt = cg.traced.filter(Boolean).length;
+  $('ro-cg-cnt').textContent = cnt + ' / 3';
+  $('ro-cg-st').textContent = cnt >= 2 ? 'YES! Intersection = CG' : 'Tap 1 more pin';
+  $('ro-cg-st').className = 'v ' + (cnt >= 2 ? 'ok' : 'amber');
+}
+[0, 1, 2].forEach(k => $('pin-' + k).onclick = () => setPin(k));
+$('pin-rst').onclick = () => { cg.traced = [false, false, false]; setPin(0); };
+
+function drawCG(dt) {
+  const diff = cg.targ - cg.ang;
+  cg.vel += (diff * 26 - cg.vel * 4.4) * dt;
+  cg.ang += cg.vel * dt;
+
+  const W = cvCg.width, H = cvCg.height, px = W / 2, py = 74, p = pins[cg.pin];
+  ctxCg.clearRect(0, 0, W, H);
+  ctxCg.strokeStyle = '#677085'; ctxCg.lineWidth = 4;
+  ctxCg.beginPath(); ctxCg.moveTo(px, 16); ctxCg.lineTo(px, py); ctxCg.stroke();
+
+  ctxCg.save();
+  ctxCg.translate(px, py); ctxCg.rotate(cg.ang); ctxCg.translate(-p.x, -p.y);
+  ctxCg.fillStyle = 'rgba(11,127,184,0.16)'; ctxCg.strokeStyle = '#0b7fb8'; ctxCg.lineWidth = 3;
+  ctxCg.beginPath();
+  poly.forEach((pt, i) => i ? ctxCg.lineTo(pt.x, pt.y) : ctxCg.moveTo(pt.x, pt.y));
+  ctxCg.closePath(); ctxCg.fill(); ctxCg.stroke();
+
+  pins.forEach((pn, idx) => {
+    if (!cg.traced[idx]) return;
+    const dx = cgx - pn.x, dy = cgy - pn.y, L = Math.hypot(dx, dy);
+    ctxCg.strokeStyle = idx === cg.pin ? '#c76f07' : '#0f9467';
+    ctxCg.lineWidth = idx === cg.pin ? 3 : 2.2;
+    ctxCg.setLineDash([7, 5]);
+    ctxCg.beginPath(); ctxCg.moveTo(pn.x, pn.y); ctxCg.lineTo(pn.x + (dx / L) * 200, pn.y + (dy / L) * 200); ctxCg.stroke();
+    ctxCg.setLineDash([]);
+  });
+
+  pins.forEach((pn, idx) => {
+    ctxCg.fillStyle = idx === cg.pin ? '#d6345a' : '#677085';
+    ctxCg.strokeStyle = '#fff'; ctxCg.lineWidth = 2;
+    ctxCg.beginPath(); ctxCg.arc(pn.x, pn.y, 9, 0, Math.PI * 2); ctxCg.fill(); ctxCg.stroke();
+    ctxCg.fillStyle = '#fff'; ctxCg.font = '800 11px sans-serif'; ctxCg.textAlign = 'center';
+    ctxCg.fillText(pn.n, pn.x, pn.y + 4);
+  });
+  ctxCg.textAlign = 'left';
+
+  if (cg.traced.filter(Boolean).length >= 2) {
+    ctxCg.fillStyle = '#c76f07'; ctxCg.strokeStyle = '#fff'; ctxCg.lineWidth = 2.5;
+    ctxCg.beginPath(); ctxCg.arc(cgx, cgy, 9, 0, Math.PI * 2); ctxCg.fill(); ctxCg.stroke();
+    ctxCg.fillStyle = '#c76f07'; ctxCg.font = '800 15px sans-serif';
+    ctxCg.fillText('CG', cgx + 13, cgy - 6);
+  }
+  ctxCg.restore();
+
+  // Plumb bob
+  ctxCg.strokeStyle = 'rgba(214,52,90,0.75)'; ctxCg.lineWidth = 2;
+  ctxCg.beginPath(); ctxCg.moveTo(px, py); ctxCg.lineTo(px, H - 36); ctxCg.stroke();
+  ctxCg.fillStyle = '#d6345a';
+  ctxCg.beginPath(); ctxCg.moveTo(px, H - 20); ctxCg.lineTo(px - 8, H - 38); ctxCg.lineTo(px + 8, H - 38); ctxCg.closePath(); ctxCg.fill();
+  ctxCg.fillStyle = '#677085'; ctxCg.font = '700 13px sans-serif';
+  ctxCg.fillText('Vertical Plumb Line', px + 14, H - 26);
+}
+
+// Pencil-tip balance (Fig. 6.24)
+const svgPen = $('svg-pencil'), truePenX = 184;
+function renderPencil(px) {
+  const off = px - truePenX;
+  const balOk = Math.abs(off) <= 6;
+  const tilt = balOk ? 0 : Math.max(-18, Math.min(18, -off * 0.25));
+  svgPen.innerHTML = `
+    <defs>
+      <marker id="pn-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c76f07"/></marker>
+      <marker id="pn-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9467"/></marker>
+    </defs>
+    <g transform="rotate(${tilt} ${px} 122)">
+      <path d="M60,114 L300,114 L286,124 L72,124 Z" fill="#0b7fb8" opacity=".25" stroke="#0b7fb8" stroke-width="2.2"/>
+      <circle cx="${truePenX}" cy="119" r="4.5" fill="#c76f07"/>
+      <line x1="${truePenX}" y1="119" x2="${truePenX}" y2="165" stroke="#c76f07" stroke-width="3" marker-end="url(#pn-a)"/>
+      <text x="${truePenX + 8}" y="158" fill="#c76f07" font-size="11" font-weight="800">Mg (CG)</text>
+    </g>
+    <!-- Pencil -->
+    <polygon points="${px},123 ${px - 7},142 ${px + 7},142" fill="#e6cfa3" stroke="#677085"/>
+    <rect x="${px - 7}" y="142" width="14" height="58" fill="#c76f07"/>
+    <line x1="${px}" y1="185" x2="${px}" y2="132" stroke="#0f9467" stroke-width="3" marker-end="url(#pn-g)"/>
+    <text x="${px + 12}" y="182" fill="#0f9467" font-size="11" font-weight="800">R</text>
+    <text x="180" y="24" fill="${balOk ? '#0f9467' : '#d6345a'}" font-size="12.5" font-weight="800" text-anchor="middle">
+      ${balOk ? '✅ BALANCED! Pencil tip is directly under CG' : (off < 0 ? 'Tips Right (Mg creates CW torque)' : 'Tips Left (Mg creates CCW torque)')}
+    </text>`;
+  $('val-pen').textContent = px + ' mm';
+  $('ro-pen-off').textContent = (off > 0 ? '+' : '') + off + ' mm';
+  $('ro-pen-off').className = 'v ' + (balOk ? 'ok' : 'rose');
+  $('ro-pen-st').textContent = balOk ? 'Balanced!' : (off < 0 ? 'Tips Right' : 'Tips Left');
+  $('ro-pen-st').className = 'v ' + (balOk ? 'ok' : 'rose');
+}
+$('sl-pen').oninput = e => renderPencil(+e.target.value);
+renderPencil(110);
+
+$('cg-mode-seg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  const m = b.dataset.m;
+  $('cg-mode-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  $('cg-plumb-wrap').hidden = m !== 'plumb';
+  $('cg-pencil-wrap').hidden = m !== 'pencil';
+});
+
+/* ==================== 6. NCERT EXAMPLES 6.8 & 6.9 ==================== */
+const svg68 = $('svg-ex68');
+function renderEx68(xCm) {
+  const g = 9.8, Wb = 4 * g, Wl = 6 * g;
+  const R2 = (Wb * 25 + Wl * (xCm - 10)) / 50;
+  const R1 = Wb + Wl - R2;
+  const lift = R1 < 0 || R2 < 0;
+  const x0 = 35, sc = 4.14, yB = 116;
+  const k1 = x0 + 10 * sc, k2 = x0 + 60 * sc, mid = x0 + 35 * sc, lx = x0 + xCm * sc;
+
+  svg68.innerHTML = `
+    <defs>
+      <marker id="e68-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7fb8"/></marker>
+      <marker id="e68-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6345a"/></marker>
+      <marker id="e68-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c76f07"/></marker>
+    </defs>
+    <rect x="${x0}" y="${yB - 7}" width="${70 * sc}" height="14" rx="4" fill="#3b4456"/>
+    <polygon points="${k1},${yB + 7} ${k1 - 11},${yB + 32} ${k1 + 11},${yB + 32}" fill="#0b7fb8"/>
+    <polygon points="${k2},${yB + 7} ${k2 - 11},${yB + 32} ${k2 + 11},${yB + 32}" fill="#d6345a"/>
+    <line x1="${k1}" y1="${yB - 10}" x2="${k1}" y2="${yB - 14 - Math.max(0, R1) * 0.72}" stroke="#0b7fb8" stroke-width="3.5" marker-end="url(#e68-b)"/>
+    <text x="${k1}" y="${yB - 20 - Math.max(0, R1) * 0.72}" fill="#0b7fb8" font-size="11" font-weight="800" text-anchor="middle">R₁=${R1.toFixed(1)}N</text>
+    <line x1="${k2}" y1="${yB - 10}" x2="${k2}" y2="${yB - 14 - Math.max(0, R2) * 0.72}" stroke="#d6345a" stroke-width="3.5" marker-end="url(#e68-r)"/>
+    <text x="${k2}" y="${yB - 20 - Math.max(0, R2) * 0.72}" fill="#d6345a" font-size="11" font-weight="800" text-anchor="middle">R₂=${R2.toFixed(1)}N</text>
+    <line x1="${mid}" y1="${yB + 7}" x2="${mid}" y2="${yB + 46}" stroke="#677085" stroke-width="2.6" marker-end="url(#e68-a)"/>
+    <text x="${mid + 6}" y="${yB + 52}" fill="#677085" font-size="10" font-weight="700">4g (35cm)</text>
+    <line x1="${lx}" y1="${yB + 7}" x2="${lx}" y2="${yB + 56}" stroke="#c76f07" stroke-width="2.8"/>
+    <rect x="${lx - 18}" y="${yB + 56}" width="36" height="25" rx="5" fill="#c76f07"/>
+    <text x="${lx}" y="${yB + 72}" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">6 kg</text>
+    <text x="180" y="20" fill="${lift ? '#d6345a' : '#3b4456'}" font-size="11.5" font-weight="800" text-anchor="middle">
+      ${lift ? '⚠️ Reaction < 0: bar tips off a knife-edge!' : '70 cm Bar (4 kg) · Knife-edges at 10 cm & 60 cm'}
+    </text>`;
+
+  $('val-68x').textContent = xCm + ' cm';
+  $('ro-68-r1').textContent = R1.toFixed(1) + ' N';
+  $('ro-68-r2').textContent = R2.toFixed(1) + ' N';
+  $('ro-68-sum').textContent = (R1 + R2).toFixed(1) + ' N';
+}
+$('sl-68x').oninput = e => renderEx68(+e.target.value);
+$('btn-68-rst').onclick = () => { $('sl-68x').value = 30; renderEx68(30); };
+renderEx68(30);
+
+const svg69 = $('svg-ex69');
+let ex69 = { th: 70.5, mu: 0.35 };
+function renderEx69() {
+  const W = 20 * 9.8, rad = ex69.th * Math.PI / 180;
+  const Fw = (W / 2) / Math.tan(rad), fMax = ex69.mu * W, slips = Fw > fMax;
+  const wx = 92, fy = 202, L = 152;
+  const bx = wx + L * Math.cos(rad), ty = fy - L * Math.sin(rad);
+  const mx = (wx + bx) / 2, my = (ty + fy) / 2;
+
+  svg69.innerHTML = `
+    <defs>
+      <marker id="e69-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7fb8"/></marker>
+      <marker id="e69-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6345a"/></marker>
+      <marker id="e69-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9467"/></marker>
+      <marker id="e69-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c76f07"/></marker>
+    </defs>
+    <rect x="68" y="34" width="24" height="170" fill="#e3dfd5"/>
+    <line x1="${wx}" y1="34" x2="${wx}" y2="${fy}" stroke="#677085" stroke-width="2.5"/>
+    <line x1="68" y1="${fy}" x2="335" y2="${fy}" stroke="#677085" stroke-width="2.5"/>
+    <text x="62" y="122" fill="#677085" font-size="10" font-weight="800" text-anchor="end">Smooth</text>
+    <text x="62" y="134" fill="#677085" font-size="10" font-weight="800" text-anchor="end">Wall</text>
+    <line x1="${wx}" y1="${ty}" x2="${bx}" y2="${fy}" stroke="${slips ? '#d6345a' : '#3b4456'}" stroke-width="7" stroke-linecap="round"/>
+    <line x1="${wx}" y1="${ty}" x2="${wx + Math.min(82, Fw * 0.42 + 18)}" y2="${ty}" stroke="#0b7fb8" stroke-width="3.2" marker-end="url(#e69-b)"/>
+    <text x="${wx + Math.min(82, Fw * 0.42 + 18) + 5}" y="${ty + 4}" fill="#0b7fb8" font-size="11" font-weight="800">F_w</text>
+    <line x1="${mx}" y1="${my}" x2="${mx}" y2="${my + Math.min(48, fy - my - 14)}" stroke="#c76f07" stroke-width="3.2" marker-end="url(#e69-a)"/>
+    <text x="${mx + 8}" y="${my + 14}" fill="#c76f07" font-size="11" font-weight="800">W=196N</text>
+    <line x1="${bx}" y1="${fy}" x2="${bx}" y2="${fy - 54}" stroke="#0f9467" stroke-width="3.2" marker-end="url(#e69-g)"/>
+    <text x="${bx + 8}" y="${fy - 44}" fill="#0f9467" font-size="11" font-weight="800">N</text>
+    <line x1="${bx}" y1="${fy}" x2="${bx - Math.min(78, Fw * 0.42 + 18)}" y2="${fy}" stroke="#d6345a" stroke-width="3.2" marker-end="url(#e69-r)"/>
+    <text x="${bx - Math.min(78, Fw * 0.42 + 18) - 4}" y="${fy + 16}" fill="#d6345a" font-size="11" font-weight="800" text-anchor="end">f_req</text>
+    <text x="195" y="21" fill="${slips ? '#d6345a' : '#0f9467'}" font-size="12" font-weight="800" text-anchor="middle">
+      ${slips ? '⚠️ SLIPS! Required f > μ_s N' : '✅ SAFE EQUILIBRIUM (f_req ≤ μ_s N)'}
+    </text>`;
+
+  $('val-69th').textContent = ex69.th.toFixed(1) + '°';
+  $('val-69mu').textContent = ex69.mu.toFixed(2);
+  $('ro-69-fw').textContent = Fw.toFixed(1) + ' N';
+  $('ro-69-fm').textContent = fMax.toFixed(1) + ' N';
+  $('ro-69-st').textContent = slips ? 'SLIPS!' : 'STABLE';
+  $('ro-69-st').className = 'v ' + (slips ? 'rose' : 'ok');
+}
+$('sl-69th').oninput = e => { ex69.th = +e.target.value; renderEx69(); };
+$('sl-69mu').oninput = e => { ex69.mu = +e.target.value; renderEx69(); };
+$('btn-69-rst').onclick = () => { ex69 = { th: 70.5, mu: 0.35 }; $('sl-69th').value = 70.5; $('sl-69mu').value = 0.35; renderEx69(); };
+renderEx69();
+
+/* ==================== 7. EXEMPLAR 7.17 INTERACTIVE CUBE ==================== */
+const svg717 = $('svg-717');
+function render717(fRatio) {
+  const N = Math.max(0, 1 - fRatio);
+  const lifts = fRatio > 1.001, tips = !lifts && fRatio > 0.501;
+  const xFrac = (!lifts && !tips) ? (0.5 - fRatio) / (1 - fRatio) : 0;
+  const aPx = 110, xA = 115, yF = 166;
+  const tilt = tips ? -(fRatio - 0.5) * 32 : 0;
+  const liftY = lifts ? -(fRatio - 1) * 90 : 0;
+  const nx = xA + xFrac * aPx;
+
+  let st = 'Static', stCol = 'ok';
+  if (lifts) { st = 'Lifts up! (c→i)'; stCol = 'rose'; }
+  else if (tips) { st = 'Rotates at A (b→iii)'; stCol = 'amber'; }
+  else if (Math.abs(fRatio - 0.25) < 0.01) { st = 'x = a/3 (d→iv)'; stCol = 'blue'; }
+  else if (fRatio > 0.25) { st = 'Static, x<a/3 (a→ii)'; stCol = 'ok'; }
+
+  svg717.innerHTML = `
+    <defs>
+      <marker id="c7-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9467"/></marker>
+      <marker id="c7-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c76f07"/></marker>
+      <marker id="c7-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7fb8"/></marker>
+    </defs>
+    <line x1="30" y1="${yF}" x2="330" y2="${yF}" stroke="#677085" stroke-width="2.5"/>
+    <g transform="translate(0,${liftY}) rotate(${tilt} ${xA} ${yF})">
+      <rect x="${xA}" y="${yF - aPx}" width="${aPx}" height="${aPx}" fill="#eaf5fc" stroke="#0b7fb8" stroke-width="2.4"/>
+      <line x1="${xA + aPx / 2}" y1="${yF - aPx / 2}" x2="${xA + aPx / 2}" y2="${yF - 4}" stroke="#c76f07" stroke-width="3.2" marker-end="url(#c7-a)"/>
+      <text x="${xA + aPx / 2 + 7}" y="${yF - aPx / 2 + 16}" fill="#c76f07" font-size="11.5" font-weight="800">mg</text>
+      <line x1="${xA + aPx}" y1="${yF - aPx / 2}" x2="${xA + aPx}" y2="${yF - aPx / 2 - Math.max(14, fRatio * 52)}" stroke="#0b7fb8" stroke-width="3.5" marker-end="url(#c7-b)"/>
+      <text x="${xA + aPx + 8}" y="${yF - aPx / 2 - fRatio * 40}" fill="#0b7fb8" font-size="11.5" font-weight="800">F</text>
+    </g>
+    ${!lifts ? `<line x1="${nx}" y1="${yF + 26}" x2="${nx}" y2="${yF + 3}" stroke="#0f9467" stroke-width="3.2" marker-end="url(#c7-g)"/>
+    <text x="${nx + 8}" y="${yF + 24}" fill="#0f9467" font-size="11" font-weight="800">N</text>` : ''}
+    <text x="${xA - 12}" y="${yF + 15}" fill="#1d2433" font-size="12" font-weight="800">A</text>`;
+
+  $('val-717f').textContent = fRatio.toFixed(2) + ' mg';
+  $('ro-717n').textContent = lifts ? '0 (off floor)' : N.toFixed(2) + ' mg';
+  $('ro-717x').textContent = lifts ? '—' : (tips ? '0 (at A)' : xFrac.toFixed(2) + ' a');
+  $('ro-717st').textContent = st;
+  $('ro-717st').className = 'v ' + stCol;
+}
+$('sl-717f').oninput = e => render717(+e.target.value);
+render717(0.25);
+
+/* ==================== 8. 6-QUESTION CONCEPT CHECK QUIZ ==================== */
+const QUIZ = [
+  {
+    icon: '☸️',
+    title: 'A pair of equal and opposite forces with different lines of action (a couple) acts on a steering wheel.',
+    desc: 'What kind of equilibrium is the steering wheel in?',
+    opts: [
+      'Complete mechanical equilibrium',
+      'Translational equilibrium (ΣF = 0), but NOT rotational equilibrium (Στ ≠ 0)',
+      'Rotational equilibrium (Στ = 0), but NOT translational equilibrium',
+      'Neither translational nor rotational equilibrium'
+    ],
+    ans: 1,
+    exp: 'A couple has zero net force (ΣF = 0) but nonzero torque (τ = Fd). That gives angular acceleration with zero centre-of-mass acceleration.'
+  },
+  {
+    icon: '📍',
+    title: 'How does the moment (torque) of a couple depend on the reference point O?',
+    desc: 'Think back to dragging amber Point O in Section 3.',
+    opts: [
+      'It is maximum when O is at the midpoint',
+      'It becomes zero if O lies on one of the forces',
+      'It is completely independent of the choice of point O',
+      'It increases linearly with distance from the midpoint'
+    ],
+    ans: 2,
+    exp: 'τ_couple = (r_B − r_A) × F depends only on the separation vector between the two forces, never on O.'
+  },
+  {
+    icon: '⚖️',
+    title: 'On an ideal lever, a 100 N load sits 0.5 m from the fulcrum. You push down 2.0 m away on the other side.',
+    desc: 'What effort F₂ balances the load, and what is the Mechanical Advantage?',
+    opts: ['F₂ = 25 N, MA = 4', 'F₂ = 50 N, MA = 2', 'F₂ = 200 N, MA = 0.5', 'F₂ = 400 N, MA = 0.25'],
+    ans: 0,
+    exp: 'From F₁d₁ = F₂d₂, we get 100 × 0.5 = F₂ × 2.0, so F₂ = 25 N. Mechanical advantage is d₂/d₁ = 2.0 / 0.5 = 4.'
+  },
+  {
+    icon: '📌',
+    title: 'An irregular cardboard lamina hangs freely in equilibrium from pin A. Where does its Centre of Gravity lie?',
+    desc: 'Recall the plumb-line experiment (NCERT Fig. 6.25).',
+    opts: [
+      'Directly at pin A',
+      'Somewhere along the vertical line directly below pin A',
+      'Horizontally to the right of pin A',
+      'Always outside the lamina'
+    ],
+    ans: 1,
+    exp: 'For gravitational torque about pin A to vanish, the weight vector through CG must pass through A — so CG lies on the vertical plumb line below A.'
+  },
+  {
+    icon: '🌍',
+    title: 'When do the Centre of Gravity (CG) and Centre of Mass (COM) of a body coincide?',
+    desc: 'Recall NCERT Section 6.8.2.',
+    opts: [
+      'Always, for every object of any size in any gravity field',
+      'Whenever the acceleration due to gravity g is uniform across the body',
+      'Only for symmetric spheres',
+      'Never — they are always different points'
+    ],
+    ans: 1,
+    exp: 'When g is uniform across the body, g factors out of Σ r_i × m_i g = 0, making the CG condition identical to the COM condition.'
+  },
+  {
+    icon: '🪜',
+    title: 'In NCERT Example 6.9, a ladder leans against a smooth (frictionless) wall and rests on a rough floor.',
+    desc: 'Which force balances the horizontal reaction F_w exerted by the wall?',
+    opts: [
+      'The weight W of the ladder',
+      'The vertical normal reaction N of the floor',
+      'The horizontal static friction f exerted by the floor toward the wall',
+      'No force — it is unbalanced'
+    ],
+    ans: 2,
+    exp: 'The smooth wall pushes horizontally outward, so horizontal balance (ΣF_x = 0) requires static friction f from the floor pushing inward.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qLock = false;
+function loadQuiz() {
+  const q = QUIZ[qIdx]; qLock = false;
+  $('q-num').textContent = `Question ${qIdx + 1} of ${QUIZ.length}`;
+  $('q-score').textContent = `Score: ${qScore} / ${QUIZ.length}`;
+  $('q-icon').textContent = q.icon;
+  $('q-title').textContent = q.title;
+  $('q-desc').textContent = q.desc;
+  $('q-fb').hidden = true;
+  $('btn-q-next').hidden = true;
+  $('btn-q-restart').hidden = true;
+
+  const box = $('q-opts'); box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'qopt'; b.textContent = txt;
+    b.onclick = () => {
+      if (qLock) return;
+      qLock = true;
+      const all = box.querySelectorAll('.qopt');
+      all[q.ans].classList.add('correct');
+      const ok = i === q.ans;
+      if (ok) qScore++; else b.classList.add('wrong');
+      $('q-score').textContent = `Score: ${qScore} / ${QUIZ.length}`;
+      $('q-fb').className = 'verdict ' + (ok ? 'ok' : 'bad');
+      $('q-fb').innerHTML = (ok ? '<b>✅ Correct!</b> ' : '<b>💡 Not quite.</b> ') + q.exp;
+      $('q-fb').hidden = false;
+      if (qIdx < QUIZ.length - 1) $('btn-q-next').hidden = false;
+      else $('btn-q-restart').hidden = false;
+    };
+    box.appendChild(b);
+  });
+}
+$('btn-q-next').onclick = () => { qIdx++; loadQuiz(); };
+$('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQuiz(); };
+loadQuiz();
+
+/* ==================== MASTER ANIMATION LOOP ==================== */
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+  drawHook(dt);
+  drawBal(dt);
+  if (!$('cg-plumb-wrap').hidden) drawCG(dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
