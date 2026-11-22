@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>6.10 Fixed-Axis Rotational Kinematics | NCERT Class 11 • NEET/JEE Interactive Notes</title>
+<meta name="description" content="Complete Section 6.10 notes: one degree of freedom, sign convention, equations and derivations, annotated live simulations, NCERT Examples 6.10–6.11, Exemplar 7.4 and 7.16 and practice.">
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+
+  /* V4 authored notes: self-contained typography, equations and responsive figures */
+  body { font-size: 15px; line-height: 1.65; }
+  header { position:relative !important; top:auto !important; }
+  .nav-wrap { top:0 !important; }
+  .nav-wrap .tabs { scroll-padding-left:16px; }
+  .panel h2 {font-size:19px;letter-spacing:-.02em;line-height:1.35;color:#f8fafc;margin:0 0 12px;}
+  .panel h3 {font-size:15.5px;color:#fcd34d;margin:18px 0 9px;}
+  .panel p {color:#cbd5e1;margin:10px 0;line-height:1.7;}
+  .panel strong {color:#f8fafc;}
+  .panel a {color:#7dd3fc;word-break:break-word;}
+  .hero-note {background:linear-gradient(145deg,#102647,#111b32);}
+  .hero-note h2{font-size:clamp(20px,3vw,27px);max-width:650px;}
+  .eyebrow {font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#38bdf8;font-weight:800;margin-bottom:8px;}
+  .concept-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .concept-strip span{padding:7px 11px;border:1px solid #395071;border-radius:999px;background:#152744;color:#e2e8f0;font-size:12px;}
+  .dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0;}
+  .mini{background:#0c182c;border:1px solid #2a3a5c;border-radius:12px;padding:12px;min-width:0;}
+  .mini strong{display:block;color:#f8fafc;font-size:13px;}
+  .mini small{display:block;color:#94a3b8;font-size:12px;line-height:1.55;}
+  .formula {font-size:clamp(15px,2.8vw,20px);color:#6ee7b7;font-weight:750;margin:9px 0;overflow-wrap:anywhere;}
+  .diagram{display:block;width:100%;max-width:480px;margin:15px auto;background:#0b172a;border:1px solid #30415d;border-radius:12px;padding:8px;}
+  .table-scroll{overflow-x:auto;max-width:100%;border:1px solid #314361;border-radius:12px;margin:13px 0;}
+  .study-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px;}
+  .study-table th{background:#1c2b45;color:#e2e8f0;text-align:left;padding:11px;white-space:normal;}
+  .study-table td{padding:11px;vertical-align:top;color:#cbd5e1;border-top:1px solid #2a3a5c;}
+  .study-table td:first-child{color:#f8fafc;font-weight:650;}
+  .equation{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;margin:12px 0;background:#112742;border:1px solid #386585;border-left:4px solid #38bdf8;border-radius:10px;}
+  .equation span{font-weight:750;color:#e0f2fe;font-size:clamp(16px,3.2vw,22px);overflow-wrap:anywhere;}
+  .equation b{font-size:11px;background:#163d55;padding:5px 8px;border-radius:8px;color:#a5e6fa;white-space:nowrap;}
+  .math-step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 8px;border-bottom:1px solid #293a56;}
+  .math-step .num{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:#263f62;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;}
+  .math-step .formula{margin:0;font-size:17px;}
+  .why{color:#94a3b8;font-size:12px;grid-column:2;}
+  .steps{margin:12px 0 12px 19px;padding:0;color:#cbd5e1;}
+  .steps li{padding-left:3px;margin:9px 0;}
+  .small{color:#94a3b8!important;font-size:12.5px!important;}
+  .swipe-note{font-size:12px;color:#fcd34d;font-weight:700;margin:8px 2px;}
+  details{border:1px solid #304360;border-radius:10px;margin-top:10px;padding:10px 12px;background:#111d31;}
+  summary{cursor:pointer;color:#7dd3fc;font-weight:700;}
+  .panel .card{scroll-margin-top:70px;}
+  @media(max-width:600px){
+    main{padding:12px 11px 38px;}
+    .card{padding:13px 12px;}
+    .dual{grid-template-columns:1fr;}
+    .stage{overflow-x:auto;touch-action:pan-x;scrollbar-width:thin;overscroll-behavior-x:contain;}
+    .stage canvas{width:600px!important;max-width:none!important;min-width:600px;}
+    .stage-hint{display:none;}
+    .study-table{min-width:520px;}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .metric{min-width:0;}
+    .metric .v{font-size:12px;overflow-wrap:anywhere;}
+  }
+  @media(prefers-reduced-motion:reduce){.panel{animation:none;} .tab{transition:none;}}
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage canvas, .stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Analogy Table */
+  .analogy-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .an-cell {
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    text-align: center;
+    color: #e2e8f0;
+  }
+  .an-cell.lin { border-left: 3px solid var(--cyan); }
+  .an-cell.rot { border-left: 3px solid var(--amber); }
+  .an-mid { color: var(--muted); font-weight: 800; font-size: 13px; }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">NCERT XI • Physics • Chapter 6 • Section 6.10</div>
+  <h1>Kinematics of Rotational Motion About a Fixed Axis</h1>
+  <p>Concept → derive → predict → simulate → solve → revise · NCERT / NEET / JEE</p>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-target="sec-foundations">1. Foundations</button>
+    <button class="tab" data-target="sec-ana">2. Analogy Lab</button>
+    <button class="tab" data-target="sec-derive">3. Derivations</button>
+    <button class="tab" data-target="sec-graph">4. Graph &amp; Area</button>
+    <button class="tab" data-target="sec-motor">5. Motor Lab</button>
+    <button class="tab" data-target="sec-stop">6. Braking Lab</button>
+    <button class="tab" data-target="sec-exemplar">7. Exemplar + Practice</button>
+    <button class="tab" data-target="sec-quiz">8. Self-test</button>
+  </div>
+</div>
+
+<main>
+
+  <section id="sec-foundations" class="panel active">
+    <div class="card hero-note">
+      <div class="eyebrow">THE BIG IDEA · 60-SECOND PREVIEW</div>
+      <h2>One angle tells the story of an entire spinning rigid body.</h2>
+      <p>Picture a motor wheel bolted to a fixed axle. Every painted dot follows its own circle, yet <strong>every dot turns through the same angle in the same time</strong>. That is why one variable, θ(t), is enough to describe its orientation. We study <em>how it moves</em> here; torques and causes of motion come later.</p>
+      <div class="concept-strip"><span>θ = where it points</span><span>ω = how quickly θ changes</span><span>α = how quickly ω changes</span></div>
+      <div class="callout"><strong>Predict first.</strong> If a wheel spins anticlockwise at a constant 3 rad/s for 4 s, will the outer rim rotate through a larger angle than the inner rim? <details><summary>Reveal the answer</summary><p>No. Both turn through <strong>12 rad</strong>; the outer rim travels a longer arc because s = rΔθ.</p></details></div>
+    </div>
+    <div class="card">
+      <h2>1. Specify angular position (NCERT Fig. 6.29 reconstructed)</h2>
+      <p>Choose the fixed <strong>z-axis</strong> perpendicular to the page and a stationary reference ray <strong>x′</strong>. The marked particle P on the wheel forms angle θ with x′. At t = 0 its angle is θ₀. Track the angle continuously, not just modulo one turn.</p>
+      <svg class="diagram" viewBox="0 0 360 220" role="img" aria-label="Fixed z axis shown as centre, reference x prime to right, particle P on circle and anticlockwise angular displacement theta">
+        <defs><marker id="arrow610" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#38bdf8"/></marker></defs>
+        <circle cx="155" cy="115" r="78" fill="#10213b" stroke="#526786" stroke-width="2"/>
+        <line x1="155" y1="115" x2="290" y2="115" stroke="#a7b3c6" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="155" y1="115" x2="200" y2="51" stroke="#fbbf24" stroke-width="3"/>
+        <path d="M198 115 A43 43 0 0 0 180 80" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow610)"/>
+        <circle cx="155" cy="115" r="5" fill="#fff"/>
+        <circle cx="200" cy="51" r="8" fill="#34d399" stroke="#fff" stroke-width="2"/>
+        <text x="295" y="120" fill="#dbeafe" font-size="16">x′</text>
+        <text x="166" y="132" fill="#e2e8f0" font-size="14">O, z</text>
+        <text x="211" y="44" fill="#d1fae5" font-size="15">P</text>
+        <text x="203" y="94" fill="#7dd3fc" font-size="18">θ</text>
+        <text x="22" y="201" fill="#a7b3c6" font-size="13">Viewed from +z: anticlockwise is +θ by convention</text>
+      </svg>
+      <div class="dual">
+        <div class="mini"><strong>Angular displacement</strong><div class="formula">Δθ = θ − θ₀</div><small>Signed angle, measured in radians (rad). 1 full turn = 2π rad.</small></div>
+        <div class="mini"><strong>Angular velocity</strong><div class="formula">ω = dθ/dt</div><small>Rad/s; the slope of the θ–t curve.</small></div>
+        <div class="mini"><strong>Angular acceleration</strong><div class="formula">α = dω/dt = d²θ/dt²</div><small>Rad/s²; the slope of the ω–t curve.</small></div>
+        <div class="mini"><strong>One degree of freedom</strong><div class="formula">θ(t)</div><small>One coordinate describes the body's orientation about the fixed axis.</small></div>
+      </div>
+      <p class="small"><strong>Convention:</strong> viewed from the +z side, anticlockwise positive and clockwise negative. You can choose the opposite convention, but must keep it consistent. In this fixed-axis, one-dimensional treatment ω and α can be handled as <em>signed scalars</em>; their full 3-D vector meaning is not being denied.</p>
+    </div>
+    <div class="card">
+      <h2>2. Never confuse these pairs</h2>
+      <div class="table-scroll"><table class="study-table"><thead><tr><th>Quantity</th><th>What it means</th><th>Test</th></tr></thead><tbody>
+        <tr><td>Δθ vs total angle travelled</td><td>Net change vs sum of magnitudes</td><td>1 turn forward + 1 turn back: displacement 0, distance 4π rad</td></tr>
+        <tr><td>ω vs speed</td><td>Signed rate vs |ω|</td><td>ω = −5 rad/s means 5 rad/s clockwise under the chosen sign convention</td></tr>
+        <tr><td>α vs slowing down</td><td>Sign of change in ω, not automatically braking</td><td>ω = −4, α = −2: speed grows although α is negative</td></tr>
+        <tr><td>Same angle vs same rim speed</td><td>All points have same θ, ω, α; linear speed depends on radius</td><td>v = r|ω|, so the outer dot travels faster</td></tr>
+        <tr><td>Radians vs revolutions</td><td>1 rev = 2π rad</td><td>N = |Δθ|/(2π) for net turns in one sense</td></tr>
+      </tbody></table></div>
+      <div class="callout amber"><strong>Scope condition:</strong> The three school-level rotational SUVAT equations require a fixed rotation axis and <strong>constant signed angular acceleration</strong> over the interval. If acceleration changes, split into intervals or integrate α(t).</div>
+    </div>
+  </section>
+
+  <!-- ================= 1. LINEAR <-> ROTATIONAL ANALOGY ================= -->
+  <section id="sec-ana" class="panel">
+    <div class="card"><h2>3. The translation–rotation dictionary</h2><p>A straight-line particle needs x, v and a; a fixed-axis rotor needs θ, ω and α. They obey corresponding rules, <strong>but units are different</strong> (metres vs radians). In the explorer, matching numerical slider settings are a teaching comparison, not an identity between a and α.</p><div class="callout green"><strong>Try it:</strong> Set initial value = 1 and acceleration = 0.8; pause at t = 5 s. Predict v = ω = 5 numerically and displacement x = Δθ = 15 numerically. Then notice the units: m/s vs rad/s; m vs rad.</div></div>
+    <div class="card">
+      <div class="card-title">3. Perfect Analogy: Linear ↔ Rotational</div>
+      <div class="card-sub">Both the sliding block (x, v, a) and the spinning wheel (θ, ω, α) obey the <strong>same mathematical form</strong> of kinematic equations! Scrub time <strong>t</strong> or press Play.</div>
+
+      <div class="swipe-note">Interactive canvas: on phones, swipe left or right to see the full, readable diagram ↔</div>
+      <div class="stage">
+        <canvas id="cv-ana" width="720" height="430"></canvas>
+        <div class="stage-hint">Same numbers: v₀ = ω₀ and a = α ⇒ x(t) = θ(t)!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-an-play">Pause</button>
+        <button class="btn" id="btn-an-rst">Reset (t = 0)</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Time t</span><span id="val-an-t">0.0 s</span></div>
+        <input type="range" id="sl-an-t" min="0" max="5" step="0.05" value="0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Initial v₀ = ω₀</span><span id="val-an-w0">1.0</span></div>
+        <input type="range" id="sl-an-w0" min="0" max="4" step="0.5" value="1.0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Constant Accel a = α</span><span id="val-an-a">0.8</span></div>
+        <input type="range" id="sl-an-a" min="0" max="2.0" step="0.2" value="0.8">
+      </div>
+
+      <div class="analogy-grid">
+        <div class="an-cell lin">v = v₀ + a·t</div><div class="an-mid">↔</div><div class="an-cell rot">ω = ω₀ + α·t</div>
+        <div class="an-cell lin">x = v₀t + ½at²</div><div class="an-mid">↔</div><div class="an-cell rot">θ = ω₀t + ½αt²</div>
+        <div class="an-cell lin">v² = v₀² + 2ax</div><div class="an-mid">↔</div><div class="an-cell rot">ω² = ω₀² + 2αθ</div>
+      </div>
+
+      <div class="callout">
+        <strong>NCERT Eqs. 6.36–6.38:</strong> Simply swap <strong>x → θ</strong>, <strong>v → ω</strong>, and <strong>a → α</strong>! Every constant-acceleration formula you learned in 1D motion works identically for fixed-axis rotation with constant α.
+      </div>
+    </div>
+  </section>
+
+
+  <section id="sec-derive" class="panel">
+    <div class="card"><div class="eyebrow">FROM DEFINITIONS, NOT MEMORIZATION</div><h2>4. Derive all three NCERT equations</h2>
+      <p>Let the angular acceleration be a constant α during the elapsed time t measured from t = 0. The initial conditions are <strong>θ(0) = θ₀</strong> and <strong>ω(0) = ω₀</strong>.</p>
+      <h3>NCERT Example 6.10 · First equation</h3><p>Start from the definition of angular acceleration:</p>
+      <div class="math-step"><span class="num">1</span><span class="formula">dω/dt = α</span><span class="why">Definition; α constant</span></div>
+      <div class="math-step"><span class="num">2</span><span class="formula">∫<sub>ω₀</sub><sup>ω</sup> dω = ∫<sub>0</sub><sup>t</sup> α dt</span><span class="why">Integrate both sides, with limits</span></div>
+      <div class="math-step"><span class="num">3</span><span class="formula">ω − ω₀ = αt</span><span class="why">Evaluate integrals</span></div>
+      <div class="equation"><span>ω = ω₀ + αt</span><b>Eq. (6.36)</b></div>
+      <h3>Second equation · Integrate angular velocity</h3>
+      <div class="math-step"><span class="num">1</span><span class="formula">dθ/dt = ω₀ + αt</span><span class="why">Use ω = dθ/dt</span></div>
+      <div class="math-step"><span class="num">2</span><span class="formula">θ − θ₀ = ∫<sub>0</sub><sup>t</sup>(ω₀ + αu) du</span><span class="why">Use dummy variable u while integrating</span></div>
+      <div class="math-step"><span class="num">3</span><span class="formula">θ − θ₀ = ω₀t + ½αt²</span><span class="why">Rectangle + triangle on an ω–t plot</span></div>
+      <div class="equation"><span>θ = θ₀ + ω₀t + ½αt²</span><b>Eq. (6.37)</b></div>
+      <h3>Third equation · Eliminate time</h3>
+      <div class="math-step"><span class="num">1</span><span class="formula">t = (ω − ω₀)/α</span><span class="why">From Eq. (6.36), when α ≠ 0</span></div>
+      <div class="math-step"><span class="num">2</span><span class="formula">Δθ = ½(ω₀ + ω)t</span><span class="why">Average angular velocity × time for constant α</span></div>
+      <div class="math-step"><span class="num">3</span><span class="formula">2αΔθ = (ω + ω₀)(ω − ω₀)</span><span class="why">Substitute time, use difference of squares</span></div>
+      <div class="equation"><span>ω² = ω₀² + 2α(θ − θ₀)</span><b>Eq. (6.38)</b></div>
+      <p class="small">For α = 0, the third equation reduces to ω² = ω₀² and still holds, while ω = ω₀ and Δθ = ω₀t directly. When α is not constant, use ω = dθ/dt and α = dω/dt or divide the motion into constant-α intervals.</p>
+    </div>
+    <div class="card"><h2>5. Equation selector · Know what to eliminate</h2>
+      <div class="table-scroll"><table class="study-table"><thead><tr><th>Known / missing</th><th>Use</th><th>Reason</th></tr></thead><tbody>
+        <tr><td>No angular position needed</td><td>ω = ω₀ + αt</td><td>Contains ω, ω₀, α, t only</td></tr>
+        <tr><td>Find angular displacement at a given time</td><td>Δθ = ω₀t + ½αt²</td><td>Contains θ, ω₀, α, t</td></tr>
+        <tr><td>Time is not given</td><td>ω² = ω₀² + 2αΔθ</td><td>Time eliminated</td></tr>
+        <tr><td>Two angular speeds and elapsed time</td><td>Δθ = ½(ω₀ + ω)t</td><td>Trapezoid area for constant α</td></tr>
+      </tbody></table></div>
+      <div class="callout amber"><strong>Critical trap:</strong> Eq. (6.38) contains squared speeds, so <em>it does not by itself give the sign of ω</em>. Use the initial direction and whether the body has reversed, especially if θ is signed.</div>
+      <details><summary>One more derivation: use the chain rule</summary><p>α = dω/dt = (dω/dθ)(dθ/dt) = ω(dω/dθ). Thus ωdω = αdθ. Integrating with constant α gives ½(ω² − ω₀²) = α(θ − θ₀). This is also useful later when α depends on θ.</p></details>
+    </div>
+  </section>
+
+  <!-- ================= 2. OMEGA-t GRAPH AREA & DISPLACEMENT ================= -->
+  <section id="sec-graph" class="panel"><div class="card"><h2>6. Read three graphs like a physicist</h2><div class="dual"><div class="mini"><strong>θ–t</strong><div class="formula">slope = ω</div><small>Steeper position-time means greater angular speed. Curvature indicates changing ω.</small></div><div class="mini"><strong>ω–t</strong><div class="formula">slope = α</div><small>Signed area between graph and time axis = θ − θ₀.</small></div><div class="mini"><strong>α–t</strong><div class="formula">signed area = Δω</div><small>Works even for changing angular acceleration.</small></div><div class="mini"><strong>Zero crossings</strong><div class="formula">ω = 0</div><small>Momentary rest; possible reversal, not automatically α = 0.</small></div></div><p>In the live graph below, ω stays positive. For an ω–t graph dipping below the horizontal axis, count that area as <strong>negative displacement</strong>, even though the angular distance travelled is positive.</p><div class="callout"><strong>Predict:</strong> if ω₀ = 2 rad/s, α = 1 rad/s² and t = 4 s, rectangle area = 8 rad and triangle area = 8 rad. <strong>Total = 16 rad = 2.55 revolutions.</strong></div></div>
+    <div class="card">
+      <div class="card-title">6. Visual Proof: Area Under ω-t = Δθ</div>
+      <div class="card-sub">Watch the area under the <strong>ω(t)</strong> line split into a cyan rectangle (<strong>ω₀t</strong>) and a green triangle (<strong>½αt²</strong>)! Their sum equals total radians turned.</div>
+
+      <div class="swipe-note">Interactive canvas: on phones, swipe left or right to see the full, readable diagram ↔</div>
+      <div class="stage">
+        <canvas id="cv-graph" width="720" height="450"></canvas>
+        <div class="stage-hint">Cyan rect (ω₀t) + Green triangle (½αt²) = Total Δθ!</div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Initial Angular Speed ω₀</span><span id="val-gr-w0">2.0 rad/s</span></div>
+        <input type="range" id="sl-gr-w0" min="0" max="6" step="0.5" value="2.0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Constant Angular Accel α</span><span id="val-gr-a">1.0 rad/s²</span></div>
+        <input type="range" id="sl-gr-a" min="0" max="3" step="0.2" value="1.0">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Elapsed Time t</span><span id="val-gr-t">4.0 s</span></div>
+        <input type="range" id="sl-gr-t" min="0.5" max="6.0" step="0.1" value="4.0">
+      </div>
+
+      <div class="formula-box" id="f-graph">Δθ = (2.0×4.0) + ½(1.0)(4.0)² = 8.0 + 8.0 = 16.0 rad</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Rect (ω₀t)</div><div class="v cyan" id="ro-gr-rect">8.0 rad</div></div>
+        <div class="metric"><div class="k">Tri (½αt²)</div><div class="v green" id="ro-gr-tri">8.0 rad</div></div>
+        <div class="metric"><div class="k">Revolutions N</div><div class="v amber" id="ro-gr-rev">2.55 rev</div></div>
+      </div>
+
+      <div class="callout green">
+        <strong>Converting Radians to Revolutions:</strong> One full turn equals <strong>2π ≈ 6.283 rad</strong>. So once you find <strong>Δθ</strong> (in radians), simply divide by <strong>2π</strong> to get the exact number of revolutions: <strong>N = Δθ / (2π)</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. MOTOR WHEEL LAB (NCERT EXAMPLE) ================= -->
+  <section id="sec-motor" class="panel"><div class="card"><h2>7. NCERT Example 6.11 · Full method</h2><p><strong>Given:</strong> motor wheel rises uniformly from 1200 rpm to 3120 rpm in 16 s. Find angular acceleration and total revolutions.</p><ol class="steps"><li><strong>Convert units first.</strong> ω₀ = 1200 × 2π/60 = 40π rad/s; ω = 3120 × 2π/60 = 104π rad/s.</li><li><strong>Find α.</strong> (104π − 40π)/16 = <strong>4π rad/s²</strong>.</li><li><strong>Find total angle.</strong> Δθ = 40π(16) + ½(4π)(16²) = 640π + 512π = <strong>1152π rad</strong>.</li><li><strong>Convert to turns.</strong> N = (1152π)/(2π) = <strong>576 revolutions</strong>.</li><li><strong>Independent check:</strong> average rpm = (1200 + 3120)/2 = 2160 rpm = 36 rev/s; in 16 s → 36 × 16 = 576 rev.</li></ol><div class="callout green">The motor-wheel lab shows a deliberately slowed visual rotation so the spokes remain visible. The analytical rpm, α and revolution calculations are based on the actual input values.</div></div>
+    <div class="card">
+      <div class="card-title">7. Motor Wheel Lab (NCERT Worked Example)</div>
+      <div class="card-sub">Pre-loaded with the classic NCERT Section 6.10 problem: a motor wheel speeds up from <strong>1200 rpm</strong> to <strong>3120 rpm</strong> in <strong>16 s</strong>!</div>
+
+      <div class="swipe-note">Interactive canvas: on phones, swipe left or right to see the full, readable diagram ↔</div>
+      <div class="stage">
+        <canvas id="cv-motor" width="720" height="420"></canvas>
+        <div class="stage-hint">Live tachometer + revolution counter • Tap Play/Replay!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-mt-play">Replay Run</button>
+        <button class="btn amber" id="btn-mt-ncert">NCERT Preset</button>
+        <button class="btn" id="btn-mt-fan">Braking Fan</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Initial Speed (RPM₀)</span><span id="val-mt-n0">1200 rpm</span></div>
+        <input type="range" id="sl-mt-n0" min="0" max="3600" step="120" value="1200">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Final Speed (RPM_f)</span><span id="val-mt-nf">3120 rpm</span></div>
+        <input type="range" id="sl-mt-nf" min="0" max="3600" step="120" value="3120">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Duration t</span><span id="val-mt-t">16 s</span></div>
+        <input type="range" id="sl-mt-t" min="4" max="30" step="1" value="16">
+      </div>
+
+      <div class="formula-box" id="f-motor">ω₀ = 40π  →  ω = 104π rad/s  |  α = 4π rad/s²  |  N = 576 rev</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Uniform α</div><div class="v cyan" id="ro-mt-a">4.0π rad/s²</div></div>
+        <div class="metric"><div class="k">Total Δθ</div><div class="v green" id="ro-mt-th">1152π rad</div></div>
+        <div class="metric"><div class="k">Total Revs N</div><div class="v amber" id="ro-mt-rev">576 rev</div></div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Exam Shortcut (RPM → rad/s):</strong> Multiply RPM by <strong>2π / 60 = π / 30</strong>! For NCERT's numbers: 1200 rpm = <strong>40π rad/s</strong>, 3120 rpm = <strong>104π rad/s</strong>, so α = (104π − 40π)/16 = <strong>4π rad/s²</strong>, and N = ½(20 + 52)×16 = <strong>576 revolutions</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. STOPPING DISTANCE (w^2 = w0^2 + 2 a theta) ================= -->
+  <section id="sec-stop" class="panel"><div class="card"><h2>8. Uniform braking and reverse direction</h2><p>Take counterclockwise as positive. A wheel starts at +6 rad/s with α = −2 rad/s². It reaches rest after 3 s and covers Δθ = +9 rad. Doubling the initial speed at the <em>same braking magnitude</em> makes the stopping time twice as large and stopping angle <strong>four times larger</strong>.</p><div class="equation"><span>t<sub>stop</sub> = ω₀ / |α|</span><b>if ω₀ &gt; 0</b></div><div class="equation"><span>Δθ<sub>stop</sub> = ω₀² / (2|α|)</span><b>constant braking</b></div><p><strong>Exam trap:</strong> after the wheel has stopped, these stopping formulas no longer describe its motion if a torque continues and it reverses. You must use a signed ω(t) and distinguish net angle from total angular distance.</p></div>
+    <div class="card">
+      <div class="card-title">8. Braking &amp; Stopping Angle (ω² = ω₀² + 2αθ)</div>
+      <div class="card-sub">Spin a wheel at <strong>ω₀</strong> and hit the brakes (<strong>α &lt; 0</strong>). Double ω₀ and watch the stopping revolutions jump by <strong>4×</strong>!</div>
+
+      <div class="swipe-note">Interactive canvas: on phones, swipe left or right to see the full, readable diagram ↔</div>
+      <div class="stage">
+        <canvas id="cv-stop" width="720" height="410"></canvas>
+        <div class="stage-hint">Notice: θ_stop = ω₀² / (2|α|) — quadratic in ω₀!</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn rose" id="btn-st-go">🛑 Spin &amp; Brake!</button>
+        <button class="btn" id="btn-st-2x">Double ω₀ (See 4×!)</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Initial Spin ω₀</span><span id="val-st-w0">6.0 rad/s</span></div>
+        <input type="range" id="sl-st-w0" min="2" max="16" step="1" value="6">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Braking Deceleration |α|</span><span id="val-st-a">2.0 rad/s²</span></div>
+        <input type="range" id="sl-st-a" min="0.5" max="5.0" step="0.5" value="2.0">
+      </div>
+
+      <div class="formula-box" id="f-stop">0 = ω₀² − 2|α|θ_stop  ⇒  θ_stop = 6² / (2×2) = 9.0 rad</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Stop Time t</div><div class="v cyan" id="ro-st-t">3.00 s</div></div>
+        <div class="metric"><div class="k">Stop Angle θ</div><div class="v green" id="ro-st-th">9.0 rad</div></div>
+        <div class="metric"><div class="k">Stop Turns N</div><div class="v amber" id="ro-st-rev">1.43 rev</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Time-Independent Equation (NCERT Eq. 6.38):</strong> When time <em>t</em> isn't given, use <strong>ω² = ω₀² + 2αθ</strong>. Setting final ω = 0 gives <strong>θ_stop = ω₀² / (2|α|)</strong> — just like braking distance s = u² / (2a) for a car!
+      </div>
+    </div>
+  </section>
+
+
+  <section id="sec-exemplar" class="panel">
+    <div class="card">
+      <div class="eyebrow">OFFICIAL NCERT EXEMPLAR · CHAPTER 7</div><h2>9. Assigned problems for Section 6.10</h2>
+      <p>The Exemplar calls this <em>Chapter 7</em>; the section in your current NCERT source is <em>Chapter 6, §6.10</em>. These are the two questions that directly test fixed-axis rotational <strong>kinematics</strong>. Moment of inertia, torque, equilibrium and angular-momentum problems belong in their respective lessons.</p>
+      <h3>Exemplar 7.4 · Uniform angular velocity (MCQ I)</h3>
+      <p><strong>Question:</strong> A disc rotates with uniform angular velocity. Which statement is <em>not true</em>?</p>
+      <div class="table-scroll"><table class="study-table"><thead><tr><th>Option</th><th>Reasoning</th><th>Verdict</th></tr></thead><tbody>
+        <tr><td>(a) Sense of rotation remains the same</td><td>The sign of a constant nonzero ω does not change</td><td>True</td></tr>
+        <tr><td>(b) Orientation of its axis remains the same</td><td>The rotation axis is fixed</td><td>True</td></tr>
+        <tr><td>(c) Rotation speed is constant and nonzero</td><td>Given a rotating disc with uniform nonzero angular velocity</td><td>True</td></tr>
+        <tr><td>(d) Angular acceleration is nonzero and constant</td><td>α = dω/dt = 0 when ω is constant</td><td><strong>False</strong></td></tr>
+      </tbody></table></div>
+      <div class="equation"><span>ω = constant ⇒ α = 0</span><b>Answer: (d)</b></div>
+      <h3>Exemplar 7.16 · Direction from θ–t graph (VSA)</h3>
+      <p><strong>Question:</strong> The official Fig. 7.7 shows angular position θ increasing linearly through zero as time increases. Does that mean clockwise or anticlockwise rotation?</p>
+      <svg class="diagram" viewBox="0 0 360 220" role="img" aria-label="Reconstructed NCERT Exemplar Fig 7.7: theta versus time graph is a rising line crossing theta zero near t2">
+        <line x1="55" y1="110" x2="326" y2="110" stroke="#a7b3c6" stroke-width="2.5"/>
+        <line x1="70" y1="192" x2="70" y2="20" stroke="#a7b3c6" stroke-width="2.5"/>
+        <path d="M92 165 L290 35" fill="none" stroke="#34d399" stroke-width="4"/>
+        <line x1="116" y1="105" x2="116" y2="115" stroke="#a7b3c6"/><line x1="176" y1="105" x2="176" y2="115" stroke="#a7b3c6"/><line x1="238" y1="105" x2="238" y2="115" stroke="#a7b3c6"/>
+        <text x="332" y="115" fill="#fff" font-size="15">t</text><text x="45" y="22" fill="#fff" font-size="17">θ</text>
+        <text x="108" y="133" fill="#cbd5e1" font-size="14">t₁</text><text x="168" y="133" fill="#cbd5e1" font-size="14">t₂</text><text x="229" y="133" fill="#cbd5e1" font-size="14">t₃</text>
+        <text x="190" y="48" fill="#6ee7b7" font-size="15">positive slope</text>
+        <text x="16" y="205" fill="#94a3b8" font-size="12">Schematic reconstruction; refer to NCERT Fig. 7.7</text>
+      </svg>
+      <ol class="steps"><li><strong>Read the graph:</strong> it slopes upward as t increases, even while θ initially lies below zero.</li><li><strong>Convert slope to angular velocity:</strong> ω = dθ/dt &gt; 0 at all displayed times.</li><li><strong>Interpret its sense:</strong> under the usual <em>anticlockwise-positive</em> convention viewed from +z, it rotates <strong>anticlockwise</strong>.</li><li><strong>Nuance:</strong> The plot alone does not specify the viewing side or positive angular sense. If clockwise is <em>defined</em> positive, the same positive slope would instead mean clockwise. Therefore the only convention-independent conclusion is <strong>positive constant angular velocity</strong>. Some published answer keys call it clockwise without specifying that convention.</li></ol>
+      <div class="callout amber"><strong>Trap:</strong> θ = 0 at t₂ means the angular <em>position</em> is zero then, <strong>not</strong> that the wheel stops. Its speed is the nonzero constant slope throughout.</div>
+      <p class="small">Reference: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">NCERT Exemplar, Chapter 7, pp. 51 and 53</a>. Graph is reconstructed from the printed figure rather than extracted artwork.</p>
+    </div>
+    <div class="card"><h2>10. NEET/JEE application · Fully solved</h2>
+      <h3>Problem A · Reversal and signed displacement</h3>
+      <p>Initially ω₀ = +4 rad/s and α = −2 rad/s² for 5 s. Find final ω, net angular displacement, turning instant, and total angular distance.</p>
+      <ol class="steps"><li>ω = 4 − 2(5) = <strong>−6 rad/s</strong>: rotation has reversed.</li><li>Δθ = 4(5) + ½(−2)(5²) = 20 − 25 = <strong>−5 rad</strong>.</li><li>At reversal ω = 0 ⇒ 4 − 2t = 0 ⇒ <strong>t = 2 s</strong>.</li><li>First segment: θ₁ = 4(2) − 2² = +4 rad. Remaining 3 s starts from rest with α = −2: θ₂ = ½(−2)(3²) = −9 rad.</li><li>Total angular <em>distance</em> = |4| + |−9| = <strong>13 rad</strong>. Check displacement: 4 − 9 = −5 rad.</li></ol>
+      <h3>Problem B · Two acceleration stages</h3>
+      <p>Initially at rest. Angular acceleration is +2 rad/s² for 3 s, then −3 rad/s² for 2 s. Find final angular velocity and total angle.</p>
+      <ol class="steps"><li>Stage 1: ω₁ = 0 + 2(3) = 6 rad/s; Δθ₁ = ½·2·3² = 9 rad.</li><li>Stage 2 starts with ω = 6 rad/s: ω₂ = 6 − 3(2) = <strong>0 rad/s</strong>.</li><li>Stage 2 angle: Δθ₂ = 6(2) + ½(−3)(2²) = 12 − 6 = 6 rad.</li><li>Sum: Δθ = 9 + 6 = <strong>15 rad</strong> = 15/(2π) ≈ <strong>2.39 revolutions</strong>.</li></ol>
+      <h3>Problem C · Graph with negative area</h3>
+      <p>A wheel has ω = +4 rad/s for 2 s and then ω = −2 rad/s for 3 s. Find net angular displacement and total angle turned.</p>
+      <ol class="steps"><li>Signed area under ω–t graph: (+4)(2) + (−2)(3) = 8 − 6 = <strong>+2 rad</strong>.</li><li>Total angle traversed: 8 + 6 = <strong>14 rad</strong>.</li><li>Notice: each interval has constant ω, but a reversal between them would require a brief angular acceleration. The area method remains valid even for piecewise ω.</li></ol>
+    </div>
+    <div class="card"><h2>11. Revision ladder · 8 facts</h2>
+      <ol class="steps"><li>Fixed axis → single angular coordinate θ(t).</li><li>Signed Δθ = θ − θ₀; use radians.</li><li>ω = dθ/dt; α = dω/dt.</li><li>θ–t slope = ω; ω–t slope = α; ω–t signed area = Δθ.</li><li>For uniform α: ω = ω₀ + αt.</li><li>For uniform α: θ = θ₀ + ω₀t + ½αt².</li><li>For uniform α: ω² = ω₀² + 2α(θ − θ₀).</li><li>1 rpm = π/30 rad/s; 1 revolution = 2π radians; check signs.</li></ol>
+      <div class="callout green"><strong>Before an exam:</strong> classify constant α? set positive direction → convert rpm → choose the equation missing the unwanted variable → use signed θ → check by graph area or average angular velocity.</div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CONCEPT CHECK QUIZ ================= -->
+  <section id="sec-quiz" class="panel"><div class="card"><h2>12. Self-check · Predict before revealing</h2><p>Answer the six existing interactive questions after studying the notes. If an answer is wrong, return to the matching lab and vary one parameter; then retry.</p></div>
+    <div class="card">
+      <div class="card-title">12. Section 6.10 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.10.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">🔄</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.10 Summary:</strong> For fixed-axis rotation with <strong>constant angular acceleration α</strong>: (1) <strong>ω = ω₀ + αt</strong>, (2) <strong>θ = θ₀ + ω₀t + ½αt²</strong>, and (3) <strong>ω² = ω₀² + 2α(θ − θ₀)</strong>. Always convert RPM to rad/s via <strong>ω = 2π·(RPM)/60</strong>!
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous</button>
+    <button class="btn primary" id="btn-next">Next Topic →</button>
+  </div>
+</main>
+
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ['sec-foundations', 'sec-ana', 'sec-derive', 'sec-graph', 'sec-motor', 'sec-stop', 'sec-exemplar', 'sec-quiz'];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) => t.addEventListener('click', () => showTab(i)));
+document.getElementById('btn-prev').onclick = () => showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () => showTab(curTab + 1);
+showTab(0);
+
+// ================= 1. LINEAR <-> ROTATIONAL ANALOGY =================
+const cvAna = document.getElementById('cv-ana');
+const ctxAna = cvAna.getContext('2d');
+let an = { t: 0, w0: 1.0, a: 0.8, playing: true };
+
+document.getElementById('btn-an-play').onclick = e => {
+  an.playing = !an.playing;
+  e.target.textContent = an.playing ? 'Pause' : 'Play';
+};
+document.getElementById('btn-an-rst').onclick = () => {
+  an.t = 0; document.getElementById('sl-an-t').value = 0;
+  document.getElementById('val-an-t').textContent = '0.0 s';
+};
+document.getElementById('sl-an-t').oninput = e => {
+  an.playing = false; document.getElementById('btn-an-play').textContent = 'Play';
+  an.t = parseFloat(e.target.value);
+  document.getElementById('val-an-t').textContent = an.t.toFixed(1) + ' s';
+};
+document.getElementById('sl-an-w0').oninput = e => {
+  an.w0 = parseFloat(e.target.value);
+  document.getElementById('val-an-w0').textContent = an.w0.toFixed(1);
+};
+document.getElementById('sl-an-a').oninput = e => {
+  an.a = parseFloat(e.target.value);
+  document.getElementById('val-an-a').textContent = an.a.toFixed(1);
+};
+
+function stepAna(dt) {
+  if (an.playing) {
+    an.t += dt * 0.85;
+    if (an.t > 5.0) an.t = 0;
+    document.getElementById('sl-an-t').value = an.t;
+    document.getElementById('val-an-t').textContent = an.t.toFixed(1) + ' s';
+  }
+  const W = cvAna.width, H = cvAna.height;
+  ctxAna.clearRect(0, 0, W, H);
+  ctxAna.fillStyle = '#080e1c';
+  ctxAna.fillRect(0, 0, W, H);
+
+  const disp = an.w0 * an.t + 0.5 * an.a * an.t * an.t;
+  const vel = an.w0 + an.a * an.t;
+
+  // TOP HALF: Linear Sliding Block
+  ctxAna.fillStyle = '#38bdf8'; ctxAna.font = 'bold 17px sans-serif';
+  ctxAna.fillText(`LINEAR:  x = ${disp.toFixed(1)} m   |   v = ${vel.toFixed(1)} m/s   |   a = ${an.a.toFixed(1)} m/s²`, 24, 34);
+
+  const trackY = 120, xStart = 55, xEnd = 665;
+  ctxAna.strokeStyle = '#334155'; ctxAna.lineWidth = 4;
+  ctxAna.beginPath(); ctxAna.moveTo(xStart, trackY + 24); ctxAna.lineTo(xEnd, trackY + 24); ctxAna.stroke();
+
+  // Map disp (up to ~45) onto track
+  const maxD = 45;
+  const bx = xStart + Math.min(1, disp / maxD) * (xEnd - xStart - 56);
+  // Swept distance bar
+  ctxAna.fillStyle = 'rgba(56,189,248,0.22)';
+  ctxAna.fillRect(xStart, trackY + 14, bx - xStart, 10);
+
+  ctxAna.fillStyle = '#38bdf8'; ctxAna.strokeStyle = '#fff'; ctxAna.lineWidth = 2.5;
+  ctxAna.beginPath(); ctxAna.roundRect(bx, trackY - 22, 52, 44, 8); ctxAna.fill(); ctxAna.stroke();
+  ctxAna.fillStyle = '#08101f'; ctxAna.font = 'bold 16px sans-serif'; ctxAna.textAlign = 'center';
+  ctxAna.fillText('m', bx + 26, trackY + 6);
+  ctxAna.textAlign = 'left';
+
+  // Divider
+  ctxAna.strokeStyle = '#1e293b'; ctxAna.lineWidth = 2;
+  ctxAna.beginPath(); ctxAna.moveTo(20, 175); ctxAna.lineTo(W - 20, 175); ctxAna.stroke();
+
+  // BOTTOM HALF: Rotating Wheel
+  ctxAna.fillStyle = '#fbbf24'; ctxAna.font = 'bold 17px sans-serif';
+  ctxAna.fillText(`ROTATIONAL:  θ = ${disp.toFixed(1)} rad   |   ω = ${vel.toFixed(1)} rad/s   |   α = ${an.a.toFixed(1)} rad/s²`, 24, 206);
+
+  const cx = 220, cy = 315, R = 84;
+  ctxAna.fillStyle = '#121d33'; ctxAna.strokeStyle = '#fbbf24'; ctxAna.lineWidth = 4;
+  ctxAna.beginPath(); ctxAna.arc(cx, cy, R, 0, Math.PI * 2); ctxAna.fill(); ctxAna.stroke();
+
+  // Swept angle wedge (mod 2pi)
+  const modTh = disp % (Math.PI * 2);
+  ctxAna.fillStyle = 'rgba(251,191,36,0.22)';
+  ctxAna.beginPath(); ctxAna.moveTo(cx, cy); ctxAna.arc(cx, cy, R - 2, 0, -modTh, true); ctxAna.closePath(); ctxAna.fill();
+
+  // Spoke
+  ctxAna.save();
+  ctxAna.translate(cx, cy);
+  ctxAna.rotate(-disp);
+  ctxAna.strokeStyle = '#fbbf24'; ctxAna.lineWidth = 4;
+  ctxAna.beginPath(); ctxAna.moveTo(0, 0); ctxAna.lineTo(R - 4, 0); ctxAna.stroke();
+  ctxAna.fillStyle = '#fb7185';
+  ctxAna.beginPath(); ctxAna.arc(R - 14, 0, 8, 0, Math.PI * 2); ctxAna.fill();
+  ctxAna.restore();
+  ctxAna.fillStyle = '#fff'; ctxAna.beginPath(); ctxAna.arc(cx, cy, 5.5, 0, Math.PI * 2); ctxAna.fill();
+
+  // Revolution counter on right of wheel
+  ctxAna.fillStyle = '#cbd5e1'; ctxAna.font = 'bold 18px monospace';
+  ctxAna.fillText(`Turns = θ / 2π`, 375, 292);
+  ctxAna.fillStyle = '#34d399'; ctxAna.font = 'bold 30px monospace';
+  ctxAna.fillText(`${(disp / (2 * Math.PI)).toFixed(2)} rev`, 375, 332);
+}
+
+// ================= 2. OMEGA-t GRAPH AREA & DISPLACEMENT =================
+const cvGr = document.getElementById('cv-graph');
+const ctxGr = cvGr.getContext('2d');
+let gr = { w0: 2.0, a: 1.0, t: 4.0 };
+
+function renderGraph() {
+  const W = cvGr.width, H = cvGr.height;
+  ctxGr.clearRect(0, 0, W, H);
+  ctxGr.fillStyle = '#080e1c';
+  ctxGr.fillRect(0, 0, W, H);
+
+  const gx = 78, gy = 375, gw = 590, gh = 295;
+  const maxT = 6.0, maxW = 24.0;
+  const xOf = t => gx + (t / maxT) * gw;
+  const yOf = w => gy - Math.min(1, w / maxW) * gh;
+
+  const wf = gr.w0 + gr.a * gr.t;
+  const xT = xOf(gr.t), y0 = yOf(gr.w0), yF = yOf(wf);
+
+  // Grid
+  ctxGr.strokeStyle = '#15223b'; ctxGr.lineWidth = 1.5;
+  for (let w = 4; w <= maxW; w += 4) {
+    ctxGr.beginPath(); ctxGr.moveTo(gx, yOf(w)); ctxGr.lineTo(gx + gw, yOf(w)); ctxGr.stroke();
+  }
+  for (let t = 1; t <= maxT; t++) {
+    ctxGr.beginPath(); ctxGr.moveTo(xOf(t), gy); ctxGr.lineTo(xOf(t), gy - gh); ctxGr.stroke();
+  }
+
+  // Shaded Rectangle: Area = w0 * t (cyan)
+  ctxGr.fillStyle = 'rgba(56, 189, 248, 0.28)';
+  ctxGr.fillRect(gx, y0, xT - gx, gy - y0);
+
+  // Shaded Triangle: Area = 1/2 * alpha * t^2 (green)
+  ctxGr.fillStyle = 'rgba(52, 211, 153, 0.30)';
+  ctxGr.beginPath();
+  ctxGr.moveTo(gx, y0);
+  ctxGr.lineTo(xT, y0);
+  ctxGr.lineTo(xT, yF);
+  ctxGr.closePath();
+  ctxGr.fill();
+
+  // Dashed horizontal separator at w0
+  ctxGr.strokeStyle = 'rgba(56, 189, 248, 0.7)'; ctxGr.setLineDash([6, 5]); ctxGr.lineWidth = 2;
+  ctxGr.beginPath(); ctxGr.moveTo(gx, y0); ctxGr.lineTo(xT, y0); ctxGr.stroke();
+  ctxGr.setLineDash([]);
+
+  // Axes
+  ctxGr.strokeStyle = '#64748b'; ctxGr.lineWidth = 3;
+  ctxGr.beginPath(); ctxGr.moveTo(gx, gy - gh - 12); ctxGr.lineTo(gx, gy); ctxGr.lineTo(gx + gw + 10, gy); ctxGr.stroke();
+
+  // Main omega(t) line
+  ctxGr.strokeStyle = '#fbbf24'; ctxGr.lineWidth = 4.5;
+  ctxGr.beginPath(); ctxGr.moveTo(gx, y0); ctxGr.lineTo(xT, yF); ctxGr.stroke();
+
+  // Endpoints
+  ctxGr.fillStyle = '#38bdf8'; ctxGr.beginPath(); ctxGr.arc(gx, y0, 7, 0, Math.PI * 2); ctxGr.fill();
+  ctxGr.fillStyle = '#fbbf24'; ctxGr.beginPath(); ctxGr.arc(xT, yF, 8, 0, Math.PI * 2); ctxGr.fill();
+
+  // Labels inside shapes
+  const areaRect = gr.w0 * gr.t;
+  const areaTri = 0.5 * gr.a * gr.t * gr.t;
+  const totTh = areaRect + areaTri;
+
+  ctxGr.font = 'bold 16px sans-serif'; ctxGr.textAlign = 'center';
+  if (gy - y0 > 26 && xT - gx > 70) {
+    ctxGr.fillStyle = '#38bdf8';
+    ctxGr.fillText(`ω₀t = ${areaRect.toFixed(1)} rad`, (gx + xT) / 2, (y0 + gy) / 2 + 6);
+  }
+  if (y0 - yF > 32 && xT - gx > 80) {
+    ctxGr.fillStyle = '#34d399';
+    ctxGr.fillText(`½αt² = ${areaTri.toFixed(1)}`, gx + (xT - gx) * 0.68, y0 - (y0 - yF) * 0.28);
+  }
+
+  // Axis ticks & titles
+  ctxGr.fillStyle = '#94a3b8'; ctxGr.font = 'bold 14px sans-serif';
+  ctxGr.fillText('Time t (s)', gx + gw / 2, gy + 36);
+  for (let t = 0; t <= maxT; t++) ctxGr.fillText(`${t}`, xOf(t), gy + 20);
+  ctxGr.textAlign = 'right';
+  for (let w = 0; w <= maxW; w += 4) ctxGr.fillText(`${w}`, gx - 10, yOf(w) + 5);
+  ctxGr.textAlign = 'left';
+  ctxGr.fillStyle = '#fbbf24'; ctxGr.font = 'bold 17px sans-serif';
+  ctxGr.fillText(`ω(t) = ω₀ + αt   (Slope = α = ${gr.a.toFixed(1)} rad/s²)`, gx + 12, 42);
+
+  document.getElementById('f-graph').textContent =
+    `Δθ = (${gr.w0.toFixed(1)}×${gr.t.toFixed(1)}) + ½(${gr.a.toFixed(1)})(${gr.t.toFixed(1)})² = ${areaRect.toFixed(1)} + ${areaTri.toFixed(1)} = ${totTh.toFixed(1)} rad`;
+  document.getElementById('ro-gr-rect').textContent = areaRect.toFixed(1) + ' rad';
+  document.getElementById('ro-gr-tri').textContent = areaTri.toFixed(1) + ' rad';
+  document.getElementById('ro-gr-rev').textContent = (totTh / (2 * Math.PI)).toFixed(2) + ' rev';
+}
+
+['w0', 'a', 't'].forEach(k => {
+  document.getElementById('sl-gr-' + k).oninput = e => {
+    gr[k] = parseFloat(e.target.value);
+    const u = k === 'w0' ? ' rad/s' : (k === 'a' ? ' rad/s²' : ' s');
+    document.getElementById('val-gr-' + k).textContent = gr[k].toFixed(1) + u;
+    renderGraph();
+  };
+});
+renderGraph();
+
+// ================= 3. MOTOR WHEEL LAB (NCERT WORKED EXAMPLE) =================
+const cvMt = document.getElementById('cv-motor');
+const ctxMt = cvMt.getContext('2d');
+let mt = { n0: 1200, nf: 3120, dur: 16, curT: 0, visualAng: 0 };
+
+function updateMtStats() {
+  const w0Pi = mt.n0 / 30; // in multiples of pi
+  const wfPi = mt.nf / 30;
+  const aPi = (wfPi - w0Pi) / mt.dur;
+  const thPi = 0.5 * (w0Pi + wfPi) * mt.dur; // rad / pi
+  const revs = thPi / 2;
+
+  document.getElementById('f-motor').textContent =
+    `ω₀ = ${w0Pi.toFixed(0)}π → ω = ${wfPi.toFixed(0)}π rad/s  |  α = ${aPi.toFixed(2)}π rad/s²  |  N = ${revs.toFixed(0)} rev`;
+  document.getElementById('ro-mt-a').textContent = `${aPi.toFixed(2)}π rad/s²`;
+  document.getElementById('ro-mt-th').textContent = `${thPi.toFixed(0)}π rad`;
+  document.getElementById('ro-mt-rev').textContent = `${revs.toFixed(0)} rev`;
+}
+
+document.getElementById('btn-mt-play').onclick = () => { mt.curT = 0; };
+document.getElementById('btn-mt-ncert').onclick = () => {
+  mt.n0 = 1200; mt.nf = 3120; mt.dur = 16; mt.curT = 0;
+  document.getElementById('sl-mt-n0').value = 1200; document.getElementById('val-mt-n0').textContent = '1200 rpm';
+  document.getElementById('sl-mt-nf').value = 3120; document.getElementById('val-mt-nf').textContent = '3120 rpm';
+  document.getElementById('sl-mt-t').value = 16; document.getElementById('val-mt-t').textContent = '16 s';
+  updateMtStats();
+};
+document.getElementById('btn-mt-fan').onclick = () => {
+  mt.n0 = 960; mt.nf = 0; mt.dur = 10; mt.curT = 0;
+  document.getElementById('sl-mt-n0').value = 960; document.getElementById('val-mt-n0').textContent = '960 rpm';
+  document.getElementById('sl-mt-nf').value = 0; document.getElementById('val-mt-nf').textContent = '0 rpm';
+  document.getElementById('sl-mt-t').value = 10; document.getElementById('val-mt-t').textContent = '10 s';
+  updateMtStats();
+};
+['n0', 'nf', 't'].forEach(k => {
+  const key = k === 't' ? 'dur' : k;
+  document.getElementById('sl-mt-' + k).oninput = e => {
+    mt[key] = parseInt(e.target.value);
+    document.getElementById('val-mt-' + k).textContent = mt[key] + (k === 't' ? ' s' : ' rpm');
+    mt.curT = 0;
+    updateMtStats();
+  };
+});
+updateMtStats();
+
+function stepMotor(dt) {
+  // Play the full duration over ~4.5 real seconds so students see the entire run smoothly
+  const simRate = mt.dur / 4.5;
+  mt.curT = Math.min(mt.dur, mt.curT + dt * simRate);
+  const frac = mt.curT / mt.dur;
+  const curRPM = mt.n0 + (mt.nf - mt.n0) * frac;
+  // Visual angular speed scaled down so spokes don't alias
+  mt.visualAng += (curRPM / 260) * dt * 2.4;
+
+  const curRevs = (0.5 * (mt.n0 + curRPM) / 60) * mt.curT;
+  const W = cvMt.width, H = cvMt.height;
+  ctxMt.clearRect(0, 0, W, H);
+  ctxMt.fillStyle = '#080e1c';
+  ctxMt.fillRect(0, 0, W, H);
+
+  // Left: Spinning Motor Wheel
+  const cx = 195, cy = 205, R = 118;
+  ctxMt.save();
+  ctxMt.translate(cx, cy);
+  ctxMt.rotate(-mt.visualAng);
+  ctxMt.fillStyle = '#132038'; ctxMt.strokeStyle = '#38bdf8'; ctxMt.lineWidth = 6;
+  ctxMt.beginPath(); ctxMt.arc(0, 0, R, 0, Math.PI * 2); ctxMt.fill(); ctxMt.stroke();
+  ctxMt.strokeStyle = '#475569'; ctxMt.lineWidth = 5;
+  for (let k = 0; k < 6; k++) {
+    const a = k * Math.PI / 3;
+    ctxMt.beginPath(); ctxMt.moveTo(0, 0); ctxMt.lineTo(Math.cos(a) * (R - 6), Math.sin(a) * (R - 6)); ctxMt.stroke();
+  }
+  ctxMt.fillStyle = '#fbbf24';
+  ctxMt.beginPath(); ctxMt.arc(R - 20, 0, 10, 0, Math.PI * 2); ctxMt.fill();
+  ctxMt.restore();
+  ctxMt.fillStyle = '#fff'; ctxMt.beginPath(); ctxMt.arc(cx, cy, 9, 0, Math.PI * 2); ctxMt.fill();
+
+  // Right: Tachometer Gauge + Live Readouts
+  const gx = 520, gy = 185, gR = 112;
+  ctxMt.strokeStyle = '#1e293b'; ctxMt.lineWidth = 18; ctxMt.lineCap = 'round';
+  ctxMt.beginPath(); ctxMt.arc(gx, gy, gR, Math.PI * 0.8, Math.PI * 2.2); ctxMt.stroke();
+
+  const rpmFrac = Math.min(1, curRPM / 3600);
+  const endAng = Math.PI * 0.8 + rpmFrac * Math.PI * 1.4;
+  ctxMt.strokeStyle = '#34d399'; ctxMt.lineWidth = 18;
+  ctxMt.beginPath(); ctxMt.arc(gx, gy, gR, Math.PI * 0.8, endAng); ctxMt.stroke();
+
+  // Needle
+  ctxMt.strokeStyle = '#fb7185'; ctxMt.lineWidth = 4;
+  ctxMt.beginPath(); ctxMt.moveTo(gx, gy); ctxMt.lineTo(gx + Math.cos(endAng) * (gR - 22), gy + Math.sin(endAng) * (gR - 22)); ctxMt.stroke();
+  ctxMt.fillStyle = '#fff'; ctxMt.beginPath(); ctxMt.arc(gx, gy, 7, 0, Math.PI * 2); ctxMt.fill();
+
+  ctxMt.textAlign = 'center';
+  ctxMt.fillStyle = '#fff'; ctxMt.font = 'bold 28px monospace';
+  ctxMt.fillText(`${Math.round(curRPM)}`, gx, gy + 54);
+  ctxMt.fillStyle = '#94a3b8'; ctxMt.font = 'bold 14px sans-serif';
+  ctxMt.fillText('RPM', gx, gy + 74);
+
+  // Bottom progress bar
+  ctxMt.fillStyle = '#1a2540';
+  ctxMt.fillRect(42, 354, W - 84, 14);
+  ctxMt.fillStyle = '#fbbf24';
+  ctxMt.fillRect(42, 354, (W - 84) * frac, 14);
+  ctxMt.fillStyle = '#cbd5e1'; ctxMt.font = 'bold 15px monospace';
+  ctxMt.fillText(`t = ${mt.curT.toFixed(1)} / ${mt.dur} s   •   Revolutions counted: ${curRevs.toFixed(0)} rev`, W / 2, 394);
+  ctxMt.textAlign = 'left';
+}
+
+// ================= 4. STOPPING ANGLE (w^2 = w0^2 + 2 a theta) =================
+const cvSt = document.getElementById('cv-stop');
+const ctxSt = cvSt.getContext('2d');
+let st = { w0: 6.0, aMag: 2.0, w: 6.0, th: 0, t: 0, running: true };
+
+function launchStop() {
+  st.w = st.w0; st.th = 0; st.t = 0; st.running = true;
+  updateStopMetrics();
+}
+function updateStopMetrics() {
+  const tStop = st.w0 / st.aMag;
+  const thStop = (st.w0 * st.w0) / (2 * st.aMag);
+  const revStop = thStop / (2 * Math.PI);
+  document.getElementById('f-stop').textContent =
+    `0 = ${st.w0}² − 2(${st.aMag})θ_stop  ⇒  θ_stop = ${(st.w0*st.w0).toFixed(0)} / ${(2*st.aMag).toFixed(1)} = ${thStop.toFixed(1)} rad`;
+  document.getElementById('ro-st-t').textContent = tStop.toFixed(2) + ' s';
+  document.getElementById('ro-st-th').textContent = thStop.toFixed(1) + ' rad';
+  document.getElementById('ro-st-rev').textContent = revStop.toFixed(2) + ' rev';
+}
+document.getElementById('btn-st-go').onclick = launchStop;
+document.getElementById('btn-st-2x').onclick = () => {
+  st.w0 = Math.min(16, st.w0 * 2);
+  document.getElementById('sl-st-w0').value = st.w0;
+  document.getElementById('val-st-w0').textContent = st.w0.toFixed(1) + ' rad/s';
+  launchStop();
+};
+document.getElementById('sl-st-w0').oninput = e => {
+  st.w0 = parseFloat(e.target.value);
+  document.getElementById('val-st-w0').textContent = st.w0.toFixed(1) + ' rad/s';
+  launchStop();
+};
+document.getElementById('sl-st-a').oninput = e => {
+  st.aMag = parseFloat(e.target.value);
+  document.getElementById('val-st-a').textContent = st.aMag.toFixed(1) + ' rad/s²';
+  launchStop();
+};
+launchStop();
+
+function stepStop(dt) {
+  if (st.running) {
+    st.t = Math.min(st.w0 / st.aMag, st.t + dt);
+    st.w = Math.max(0, st.w0 - st.aMag * st.t);
+    st.th = st.w0 * st.t - 0.5 * st.aMag * st.t * st.t;
+    if (st.t >= st.w0 / st.aMag) { st.w = 0; st.running = false; }
+  }
+  const W = cvSt.width, H = cvSt.height;
+  ctxSt.clearRect(0, 0, W, H);
+  ctxSt.fillStyle = '#080e1c';
+  ctxSt.fillRect(0, 0, W, H);
+
+  // Left: Braking wheel
+  const cx = 200, cy = 205, R = 116;
+  ctxSt.save();
+  ctxSt.translate(cx, cy);
+  ctxSt.rotate(-st.th);
+  ctxSt.fillStyle = '#132038';
+  ctxSt.strokeStyle = st.running ? '#fb7185' : '#34d399';
+  ctxSt.lineWidth = 6;
+  ctxSt.beginPath(); ctxSt.arc(0, 0, R, 0, Math.PI * 2); ctxSt.fill(); ctxSt.stroke();
+  ctxSt.strokeStyle = '#64748b'; ctxSt.lineWidth = 4;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2;
+    ctxSt.beginPath(); ctxSt.moveTo(0, 0); ctxSt.lineTo(Math.cos(a) * (R - 5), Math.sin(a) * (R - 5)); ctxSt.stroke();
+  }
+  ctxSt.fillStyle = '#fbbf24';
+  ctxSt.beginPath(); ctxSt.arc(R - 18, 0, 10, 0, Math.PI * 2); ctxSt.fill();
+  ctxSt.restore();
+
+  // Brake pad on top
+  ctxSt.fillStyle = st.running ? '#fb7185' : '#475569';
+  ctxSt.beginPath(); ctxSt.roundRect(cx - 28, cy - R - 18, 56, 16, 4); ctxSt.fill();
+  ctxSt.fillStyle = '#fb7185'; ctxSt.font = 'bold 14px sans-serif'; ctxSt.textAlign = 'center';
+  ctxSt.fillText(st.running ? 'BRAKING (−α)' : 'STOPPED (ω = 0)', cx, cy - R - 28);
+
+  // Right: Unrolled stopping distance bar (comparing current vs 2x speed!)
+  const bx = 370, bw = 310;
+  ctxSt.textAlign = 'left';
+  ctxSt.fillStyle = '#cbd5e1'; ctxSt.font = 'bold 16px sans-serif';
+  ctxSt.fillText('Live Speed ω:', bx, 105);
+  ctxSt.fillStyle = '#38bdf8'; ctxSt.font = 'bold 26px monospace';
+  ctxSt.fillText(`${st.w.toFixed(1)} rad/s`, bx, 138);
+
+  ctxSt.fillStyle = '#cbd5e1'; ctxSt.font = 'bold 16px sans-serif';
+  ctxSt.fillText('Angle Turned θ (Unrolled):', bx, 195);
+  const thMax = (st.w0 * st.w0) / (2 * st.aMag);
+  const barScale = Math.min(1, thMax / 80); // visual comparison against 80 rad scale
+  ctxSt.fillStyle = '#1a2540';
+  ctxSt.fillRect(bx, 212, bw, 28);
+  ctxSt.fillStyle = '#34d399';
+  ctxSt.fillRect(bx, 212, bw * Math.min(1, st.th / 80), 28);
+  ctxSt.fillStyle = '#fbbf24'; ctxSt.font = 'bold 22px monospace';
+  ctxSt.fillText(`${st.th.toFixed(1)} rad (${(st.th / (2 * Math.PI)).toFixed(2)} rev)`, bx, 272);
+
+  ctxSt.fillStyle = '#94a3b8'; ctxSt.font = 'bold 13.5px sans-serif';
+  ctxSt.fillText(`Tip: Tap "Double ω₀" to see`, bx, 326);
+  ctxSt.fillText(`the green bar grow 4× longer!`, bx, 346);
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz610 = [
+  {
+    emoji: '🔄',
+    title: 'How do you convert an angular speed of 600 rpm into rad/s?',
+    desc: '1 revolution = 2π rad, and 1 minute = 60 seconds.',
+    opts: [
+      '10π rad/s',
+      '20π rad/s',
+      '60π rad/s',
+      '120π rad/s'
+    ],
+    ans: 1,
+    exp: 'Correct! ω = 600 × (2π / 60) = 20π rad/s (10 revolutions per second).'
+  },
+  {
+    emoji: '📐',
+    title: 'The three rotational kinematic equations (ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ) are valid ONLY when:',
+    desc: 'Recall the exact assumption in NCERT Section 6.10.',
+    opts: [
+      'Angular velocity ω is constant',
+      'Angular acceleration α is constant (uniform)',
+      'The body is a sphere',
+      'Initial angular velocity ω₀ = 0'
+    ],
+    ans: 1,
+    exp: 'Correct! Just like 1D kinematics, these three equations require uniform (constant) angular acceleration α.'
+  },
+  {
+    emoji: '📊',
+    title: 'What does the area under an angular velocity vs. time (ω-t) graph represent?',
+    desc: 'Remember the cyan rectangle + green triangle in Tab 2!',
+    opts: [
+      'Angular acceleration α',
+      'Torque τ',
+      'Angular displacement Δθ (in radians)',
+      'Moment of inertia I'
+    ],
+    ans: 2,
+    exp: 'Correct! Integrating ω = dθ/dt gives Δθ = ∫ ω dt = area under the ω-t graph.'
+  },
+  {
+    emoji: '⚙️',
+    title: 'NCERT Worked Example: A motor wheel speeds up from 1200 rpm to 3120 rpm in 16 s. What is its uniform α?',
+    desc: '1200 rpm = 40π rad/s, 3120 rpm = 104π rad/s.',
+    opts: [
+      '2π rad/s²',
+      '4π rad/s²',
+      '8π rad/s²',
+      '16π rad/s²'
+    ],
+    ans: 1,
+    exp: 'Correct! α = (104π − 40π) / 16 = 64π / 16 = 4π rad/s².'
+  },
+  {
+    emoji: '🛑',
+    title: 'A flywheel spinning at ω₀ takes 3 revolutions to brake to a stop under constant deceleration −α.',
+    desc: 'If it starts at DOUBLE the speed (2ω₀) with the same braking −α, how many revolutions does it take to stop?',
+    opts: [
+      '3 revolutions',
+      '6 revolutions',
+      '9 revolutions',
+      '12 revolutions (4× as many!)'
+    ],
+    ans: 3,
+    exp: 'Correct! From ω² = ω₀² − 2αθ, θ_stop ∝ ω₀², so doubling ω₀ quadruples the stopping revolutions: 4 × 3 = 12 rev!'
+  },
+  {
+    emoji: '🌀',
+    title: 'A wheel starts from rest (ω₀ = 0) with constant α = 2 rad/s². How many radians does it turn in 4 seconds?',
+    desc: 'Use θ = ω₀t + ½αt².',
+    opts: [
+      '8 rad',
+      '16 rad',
+      '32 rad',
+      '64 rad'
+    ],
+    ans: 1,
+    exp: 'Correct! θ = 0 + ½ × 2 × 4² = 16 rad.'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz610[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz610.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz610.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz610.length}`;
+      if (qIdx < quiz610.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (tabOrder[curTab] === 'sec-ana') stepAna(dt);
+  else if (tabOrder[curTab] === 'sec-motor') stepMotor(dt);
+  else if (tabOrder[curTab] === 'sec-stop') stepStop(dt);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
