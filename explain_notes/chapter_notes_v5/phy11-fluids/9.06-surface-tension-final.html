@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>9.6 Surface Tension · Class 11 Physics</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+
+    /* Consistent physics colour coding */
+    --blue: #0b7fb8;      /* Liquid / water / interface */
+    --blue-bg: #e7f4fb;
+    --amber: #c76f07;     /* Force / surface energy / pull */
+    --amber-bg: #fdf2e3;
+    --rose: #d6345a;      /* Excess pressure / inward pull */
+    --rose-bg: #fdecef;
+    --green: #0f9467;     /* Correct / equilibrium / wetting */
+    --green-bg: #e7f6ef;
+    --violet: #7046d8;    /* Highlights / active controls */
+    --violet-bg: #f1ecfd;
+
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+    --radius: 14px;
+  }
+
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* Sticky mobile-first nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    scrollbar-width: none;
+  }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--soft);
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .topnav a:hover, .topnav a:focus {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  main {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 14px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 8px;
+  }
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 850;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .sub {
+    color: var(--soft);
+    font-size: 14.5px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Panels / Sections */
+  section.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 12px;
+    scroll-margin-top: 52px;
+  }
+  .step-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .panel h2 {
+    font-size: 19px;
+    font-weight: 850;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .panel h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .panel p {
+    font-size: 14.5px;
+    color: var(--soft);
+  }
+  .small {
+    font-size: 12.5px !important;
+    color: var(--muted) !important;
+  }
+
+  /* Hook step pills (rolling-race-lab style) */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .steps button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  /* Visual stage */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #edf4f9 0%, #faf8f4 100%);
+    border: 1px solid var(--border);
+    padding: 10px;
+    display: grid;
+    gap: 8px;
+  }
+  .stage-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .stage-cap {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Prediction grid (rolling-race-lab style) */
+  .pred-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .pred-q {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .pred-opts {
+    display: grid;
+    gap: 7px;
+  }
+  .pbtn {
+    font: inherit;
+    text-align: left;
+    padding: 10px 12px;
+    min-height: 44px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .pbtn.selected {
+    border-color: var(--text);
+    box-shadow: 0 0 0 1.5px var(--text) inset;
+  }
+  .pbtn.ok {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #0d4f39;
+  }
+  .pbtn.bad {
+    background: var(--rose-bg);
+    border-color: var(--rose);
+    color: #881337;
+  }
+
+  /* Buttons & controls */
+  .btn {
+    font: inherit;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn.go {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .btn:disabled {
+    background: #e9e6df;
+    color: #8f95a3;
+    border-color: #e9e6df;
+    cursor: not-allowed;
+  }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 750;
+    min-height: 38px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--soft);
+    cursor: pointer;
+  }
+  .chip.on {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .sl {
+    display: grid;
+    gap: 2px;
+  }
+  .sl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .sl label b {
+    font-family: ui-monospace, Menlo, monospace;
+    color: var(--blue);
+  }
+  input[type=range] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  /* Metrics strip */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .metric .lbl {
+    font-size: 10.5px;
+    font-weight: 750;
+    color: var(--muted);
+    line-height: 1.2;
+  }
+  .metric .val {
+    font-size: 14.5px;
+    font-weight: 850;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .c-amber { color: var(--amber); }
+  .c-blue { color: var(--blue); }
+  .c-rose { color: var(--rose); }
+  .c-green { color: var(--green); }
+
+  /* Verdict & comparison bars (rolling-race-lab style) */
+  .verdict {
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .verdict.ok {
+    background: var(--green-bg);
+    color: #0d4f39;
+    border-left: 4px solid var(--green);
+  }
+  .verdict.bad {
+    background: var(--amber-bg);
+    color: #6b3d05;
+    border-left: 4px solid var(--amber);
+  }
+  .bars {
+    display: grid;
+    gap: 8px;
+  }
+  .brow {
+    display: grid;
+    gap: 3px;
+  }
+  .brow .blab {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 750;
+  }
+  .btrack {
+    height: 12px;
+    background: #ece8df;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .btrack i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width .15s linear;
+  }
+
+  .explain {
+    display: grid;
+    gap: 8px;
+    background: #f7f5ef;
+    border-radius: 11px;
+    padding: 12px;
+  }
+  .explain p { color: var(--text); font-size: 14px; }
+  .rule {
+    background: #fff;
+    border: 1.5px solid var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-weight: 750;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .note {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .caution {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #5c3405;
+  }
+
+  /* Board-style aligned math */
+  .board {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+  .katex-display {
+    margin: 0.2em 0 !important;
+    text-align: left !important;
+  }
+
+  /* Two-column cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 480px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .mini {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    display: grid;
+    gap: 4px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background: var(--card);
+  }
+
+  /* Exemplar accordions */
+  details.ex {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--card);
+  }
+  details.ex > summary {
+    cursor: pointer;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 800;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  details.ex > summary::-webkit-details-marker { display: none; }
+  details.ex > summary::after {
+    content: "▸";
+    color: var(--blue);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  details.ex[open] > summary::after { content: "▾"; }
+  details.ex > .in {
+    padding: 0 12px 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .meta-line {
+    font-size: 13.5px;
+    color: var(--soft);
+  }
+  .meta-line b { color: var(--text); }
+  .ans-box {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-weight: 750;
+    color: #0d4f39;
+  }
+
+  /* Recall flashcards */
+  .rcard {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    cursor: pointer;
+    display: grid;
+    gap: 6px;
+  }
+  .rq {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .rq .tag {
+    font-size: 11.5px;
+    font-weight: 750;
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+  .ra {
+    display: none;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+    font-size: 13.5px;
+    color: var(--soft);
+  }
+  .rcard.open .ra { display: block; }
+  .rcard.open .rq .tag { color: var(--green); }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Section navigation">
+  <a href="#s-hook">01 Film lab</a>
+  <a href="#s-mol">02 Molecules</a>
+  <a href="#s-def">03 Energy</a>
+  <a href="#s-contact">04 Contact angle</a>
+  <a href="#s-drops">05 Drops &amp; bubbles</a>
+  <a href="#s-cap">06 Capillary</a>
+  <a href="#s-ex910">07 Example 9.10</a>
+  <a href="#s-exemplar">08 Exemplar</a>
+  <a href="#s-recall">09 Recall</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT Class 11 · Physics · Chapter 9 · §9.6</div>
+    <h1>Surface Tension</h1>
+    <p class="sub">A water drop becomes round. A wet paintbrush comes to a point. A thin glass tube lifts water against gravity. All three come from the energy of a liquid surface.</p>
+    <div class="pill-row">
+      <span class="pill">Energy at the surface</span>
+      <span class="pill">Wetting</span>
+      <span class="pill">Drops &amp; bubbles</span>
+      <span class="pill">Capillary rise</span>
+    </div>
+  </header>
+
+  <!-- 01 · HOOK EXPERIMENT: PREDICT -> WATCH -> WHY -->
+  <section class="panel" id="s-hook">
+    <div class="step-tag">01 · Hook experiment</div>
+    <h2>Stretch a soap film: what pulls back?</h2>
+
+    <nav class="steps" id="hook-steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+    </nav>
+
+    <!-- Interactive U-frame stage (always visible above controls) -->
+    <div class="stage-wrap">
+      <svg id="svg-film" viewBox="0 0 360 182" role="img" aria-label="U-frame holding a thin two-faced soap film bounded by a sliding rod">
+        <!-- U-frame -->
+        <path d="M 32 28 L 326 28 M 32 142 L 326 142 M 32 28 L 32 142" stroke="#3b4456" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <!-- Soap film -->
+        <rect id="film-rect" x="35" y="31" width="94" height="108" fill="#0b7fb8" fill-opacity="0.24"/>
+        <!-- Sheen indicating exposed faces -->
+        <line id="film-sheen" x1="45" y1="44" x2="118" y2="44" stroke="#ffffff" stroke-width="3" stroke-opacity="0.9" stroke-linecap="round"/>
+        <text id="film-faces-lbl" x="82" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b7fb8">2 faces</text>
+
+        <!-- Sliding rod -->
+        <rect id="film-rod" x="129" y="20" width="10" height="130" rx="4" fill="#1d2433"/>
+
+        <!-- Inward pull by film -->
+        <g id="arr-in">
+          <line id="arr-in-l" x1="129" y1="85" x2="84" y2="85" stroke="#0b7fb8" stroke-width="3.5"/>
+          <polygon id="arr-in-h" points="76,85 88,79 88,91" fill="#0b7fb8"/>
+          <text id="arr-in-t" x="104" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#0b7fb8">F (film)</text>
+        </g>
+
+        <!-- Outward applied pull -->
+        <g id="arr-out">
+          <line id="arr-out-l" x1="139" y1="85" x2="184" y2="85" stroke="#c76f07" stroke-width="3.5"/>
+          <polygon id="arr-out-h" points="192,85 180,79 180,91" fill="#c76f07"/>
+          <text id="arr-out-t" x="164" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">F (pull)</text>
+        </g>
+
+        <!-- Dimension markers -->
+        <text x="16" y="88" font-size="11.5" font-weight="800" fill="#3b4456" transform="rotate(-90 16 88)" text-anchor="middle">length l</text>
+        <line id="dim-d-l" x1="35" y1="160" x2="129" y2="160" stroke="#677085" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text id="dim-d-t" x="82" y="175" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b4456">stretch d = 4.0 cm</text>
+      </svg>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="lbl">Balancing pull F</div>
+          <div class="val c-amber" id="out-film-f">5.00 mN</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">New area (2 faces)</div>
+          <div class="val c-blue" id="out-film-a">80 cm<sup>2</sup></div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Added energy ΔE</div>
+          <div class="val c-rose" id="out-film-e">200 µJ</div>
+        </div>
+      </div>
+      <div class="stage-cap">Side-on schematic; colour represents film area, not thickness. At fixed rod length, the force stays constant during an ideal quasi-static stretch.</div>
+    </div>
+
+    <!-- Hook Step 1: Predict -->
+    <div id="hk-1" class="pred-card">
+      <div class="pred-q">PREDICT 01 · If you double how far the rod travels (without changing its length), does the steady pull force double?</div>
+      <div class="pred-opts" id="hk-opts">
+        <button class="pbtn" data-p="double">Yes, force doubles (like stretching a spring)</button>
+        <button class="pbtn" data-p="const">No, force stays constant</button>
+      </div>
+      <button class="btn go" id="hk-go" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Hook Step 2: Watch -->
+    <div id="hk-2" hidden class="pred-card">
+      <p><strong>Watch the arrows and bars</strong> as the rod stretches from $d = 4.0\text{ cm}$ to $2d = 8.0\text{ cm}$:</p>
+      <div class="bars">
+        <div class="brow">
+          <div class="blab"><span>Pull force $F$</span><span id="bar-f-txt" class="c-amber">5.00 mN</span></div>
+          <div class="btrack"><i id="bar-f" style="width:50%; background:var(--amber);"></i></div>
+        </div>
+        <div class="brow">
+          <div class="blab"><span>Added surface energy $\Delta E$</span><span id="bar-e-txt" class="c-rose">200 µJ</span></div>
+          <div class="btrack"><i id="bar-e" style="width:40%; background:var(--rose);"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hook Step 3: Why -->
+    <div id="hk-3" hidden style="display:grid; gap:10px;">
+      <div class="verdict" id="hk-verdict"></div>
+      <div class="explain">
+        <p><b>1. Force stays constant.</b> A liquid film is not a spring. Its pull $F = 2Sl$ depends only on the surface tension $S$ and the edge length $l$, not on how far you stretch it.</p>
+        <p><b>2. Energy and area double.</b> Doubling the displacement $d$ doubles the new exposed area on both faces ($\Delta A = 2ld$) and doubles the work done ($W = Fd$).</p>
+        <div class="rule">Rule: a two-faced film pulls with constant force $F = 2Sl$; stretching it further adds area and energy without increasing $F$.</div>
+      </div>
+
+      <!-- Free-explore lab controls -->
+      <div class="pred-card">
+        <div class="small"><b>Explore the film lab yourself:</b></div>
+        <div class="chip-row">
+          <button class="chip on" id="liq-soap" onclick="setFilmLiquid(0.025, this)">Soap solution · 0.025 N/m</button>
+          <button class="chip" id="liq-water" onclick="setFilmLiquid(0.0727, this)">Water · 0.0727 N/m (idealized)</button>
+        </div>
+        <div class="sl">
+          <label>Rod length $l$ <b id="v-rod-l">10 cm</b></label>
+          <input type="range" id="s-rod-l" min="5" max="20" step="1" value="10" oninput="updateFilm()">
+        </div>
+        <div class="sl">
+          <label>Stretch $d$ <b id="v-rod-d">8.0 cm</b></label>
+          <input type="range" id="s-rod-d" min="1" max="10" step="0.5" value="8" oninput="updateFilm()">
+        </div>
+        <button class="btn" onclick="replayHook()">↺ Replay $d \to 2d$ animation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · WHAT MOLECULES EXPLAIN -->
+  <section class="panel" id="s-mol">
+    <div class="step-tag">02 · What molecules explain</div>
+    <h2>At the surface, neighbours are missing</h2>
+
+    <div class="stage-wrap">
+      <svg id="svg-mol" viewBox="0 0 360 198" role="img" aria-label="Interactive molecular cohesion diagram comparing a bulk molecule and a surface molecule">
+        <!-- Air -->
+        <rect x="0" y="0" width="360" height="58" fill="#f7f5f0"/>
+        <text x="12" y="20" font-size="10.5" font-weight="800" fill="#677085">AIR / VAPOUR</text>
+        <!-- Liquid -->
+        <rect x="0" y="58" width="360" height="140" fill="#dff0fa"/>
+        <line x1="0" y1="58" x2="360" y2="58" stroke="#0b7fb8" stroke-width="2.5"/>
+        <text x="12" y="186" font-size="10.5" font-weight="800" fill="#0b7fb8">LIQUID BULK</text>
+
+        <!-- Background jittering molecules -->
+        <g id="mol-bg" fill="#0b7fb8" fill-opacity="0.22"></g>
+
+        <!-- Bulk molecule -->
+        <g id="g-bulk">
+          <circle cx="105" cy="126" r="36" fill="#0f9467" fill-opacity="0.08" stroke="#0f9467" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g stroke="#0f9467" stroke-width="2">
+            <line x1="105" y1="126" x2="105" y2="96"/><line x1="105" y1="126" x2="105" y2="156"/>
+            <line x1="105" y1="126" x2="75" y2="126"/><line x1="105" y1="126" x2="135" y2="126"/>
+            <line x1="105" y1="126" x2="84" y2="105"/><line x1="105" y1="126" x2="126" y2="147"/>
+            <line x1="105" y1="126" x2="126" y2="105"/><line x1="105" y1="126" x2="84" y2="147"/>
+          </g>
+          <circle cx="105" cy="126" r="8" fill="#0f9467"/>
+          <text x="105" y="176" text-anchor="middle" font-size="11" font-weight="800" fill="#0d4f39">Bulk: balanced pulls</text>
+        </g>
+
+        <!-- Surface molecule -->
+        <g id="g-surf">
+          <circle cx="255" cy="58" r="36" fill="#c76f07" fill-opacity="0.08" stroke="#c76f07" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g stroke="#c76f07" stroke-width="2">
+            <line x1="255" y1="58" x2="225" y2="58"/><line x1="255" y1="58" x2="285" y2="58"/>
+            <line x1="255" y1="58" x2="234" y2="79"/><line x1="255" y1="58" x2="276" y2="79"/>
+          </g>
+          <line x1="255" y1="66" x2="255" y2="110" stroke="#d6345a" stroke-width="3.5"/>
+          <polygon points="255,118 249,106 261,106" fill="#d6345a"/>
+          <circle cx="255" cy="58" r="8" fill="#c76f07"/>
+          <text x="255" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#d6345a">Net inward cohesion</text>
+          <text x="255" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b4456">Missing top neighbours</text>
+        </g>
+      </svg>
+
+      <div class="chip-row">
+        <button class="chip on" onclick="focusMol('both', this)">Compare both</button>
+        <button class="chip" onclick="focusMol('bulk', this)">Inspect bulk molecule</button>
+        <button class="chip" onclick="focusMol('surf', this)">Inspect surface molecule</button>
+      </div>
+      <div class="stage-cap" id="mol-cap">Schematic molecular interactions. The average cohesive pull is inward; equilibrium is maintained by other molecular forces and pressure.</div>
+    </div>
+
+    <p>Bulk molecules enjoy attractive neighbours all around. Surface molecules have fewer neighbours and therefore <strong>higher (less negative) potential energy</strong>. Creating surface costs energy, so at fixed volume a free liquid tends to minimise its exposed area. Because molecules move, an actual surface is a thin transition layer, not a razor-sharp sheet.</p>
+
+    <div class="note">
+      <strong>Connect to earlier lessons:</strong> pressure is normal force per area (§9.2); viscosity is resistance between sliding fluid layers (§9.5); surface tension is force per boundary length, or energy per interface area.
+    </div>
+
+    <div class="pred-card">
+      <div class="pred-q">PREDICT 02 · Which molecule has higher potential energy?</div>
+      <div class="pred-opts">
+        <button class="pbtn" data-g="p2" data-ok="0" onclick="inlinePredict(this,'fb-p2')">Molecule deep inside</button>
+        <button class="pbtn" data-g="p2" data-ok="1" onclick="inlinePredict(this,'fb-p2')">Molecule on the free surface</button>
+      </div>
+      <div id="fb-p2" class="verdict ok" hidden>
+        <strong>Molecule on the free surface.</strong> Surface molecules have fewer attractive neighbours. Work must be supplied to transfer molecules from the interior to a new surface.
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · DEFINITION AND DERIVATION -->
+  <section class="panel" id="s-def">
+    <div class="step-tag">03 · Definition and derivation</div>
+    <h2>Surface energy ⇄ surface tension</h2>
+
+    <!-- Visual first: two-faced balance schematic -->
+    <div class="stage-wrap">
+      <svg viewBox="0 0 360 155" role="img" aria-label="Two-faced liquid film balance supporting extra weight mg">
+        <!-- Frame -->
+        <path d="M 65 24 L 235 24 L 235 96 M 65 24 L 65 96" stroke="#3b4456" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Film -->
+        <rect x="68" y="27" width="164" height="58" fill="#0b7fb8" fill-opacity="0.25"/>
+        <!-- Front & back face callout -->
+        <text x="150" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0b7fb8">Front face + Back face</text>
+        <text x="150" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#3b4456">Upward pull = 2S<tspan dy="3" font-size="8.5">la</tspan><tspan dy="-3">l</tspan></text>
+
+        <!-- Movable rod -->
+        <rect x="60" y="85" width="180" height="8" rx="4" fill="#1d2433"/>
+        <!-- Upward arrows -->
+        <line x1="110" y1="85" x2="110" y2="62" stroke="#0b7fb8" stroke-width="2.5"/>
+        <polygon points="110,56 105,65 115,65" fill="#0b7fb8"/>
+        <line x1="190" y1="85" x2="190" y2="62" stroke="#0b7fb8" stroke-width="2.5"/>
+        <polygon points="190,56 185,65 195,65" fill="#0b7fb8"/>
+
+        <!-- Weight mg -->
+        <line x1="150" y1="93" x2="150" y2="118" stroke="#c76f07" stroke-width="2.5"/>
+        <rect x="128" y="118" width="44" height="24" rx="5" fill="#c76f07"/>
+        <text x="150" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">mg</text>
+
+        <!-- Length bracket -->
+        <text x="295" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d2433">Equilibrium:</text>
+        <text x="295" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#c76f07">2S<tspan dy="3" font-size="9">la</tspan><tspan dy="-3">l = mg</tspan></text>
+      </svg>
+      <div class="stage-cap">Simple two-faced film balance (NCERT Eq. 9.21). Both exposed faces pull upward along the contact length $l$ to support the extra weight $mg$.</div>
+    </div>
+
+    <p>Let $S$ be the energy needed per unit newly created interface area. Stretching a film of rod length $l$ by $d$ creates two strips, one on each face:</p>
+
+    <div class="board">
+      $$\begin{aligned}
+        \Delta A &= 2ld \\
+        \Delta E &= S\,\Delta A \\
+        \Delta E &= 2Sld \\
+        W &= Fd \\
+        Fd &= 2Sld \\
+        S &= \frac{F}{2l} \\
+        F &= 2Sl
+      \end{aligned}$$
+    </div>
+
+    <div class="grid-2">
+      <div class="mini">
+        <h3>Force per length</h3>
+        <p>$S = \dfrac{F}{2l}$ for a two-faced film.</p>
+        <p class="small">SI unit: $\mathrm{N\,m^{-1}}$</p>
+      </div>
+      <div class="mini">
+        <h3>Energy per area</h3>
+        <p>$S = \dfrac{\Delta E}{\Delta A}$, numerically identical to $\mathrm{N/m}$.</p>
+        <p class="small">SI unit: $\mathrm{J\,m^{-2}}$</p>
+      </div>
+    </div>
+
+    <div class="board">
+      $$\begin{aligned}
+        [S] &= \frac{[F]}{[l]} \\
+        [S] &= \mathrm{M\,T^{-2}}
+      \end{aligned}$$
+    </div>
+
+    <p>Along an imagined line within a flat interface, opposite surface-tension forces balance. At a film's real free edge, the unbalanced force is tangential to the film, perpendicular to that edge.</p>
+
+    <p>For a simple two-faced film balance with extra mass $m$ and contact length $l$ (NCERT Eq. 9.21):</p>
+    <div class="board">
+      $$\begin{aligned}
+        F &= mg \\
+        S_{la} &= \frac{mg}{2l}
+      \end{aligned}$$
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Liquid</th>
+          <th>Temperature</th>
+          <th>Surface tension ($\mathrm{N/m}$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Ethanol</td><td>$20\,^\circ\mathrm{C}$</td><td>0.0227</td></tr>
+        <tr><td>Water</td><td>$20\,^\circ\mathrm{C}$</td><td>0.0727</td></tr>
+        <tr><td>Mercury</td><td>$20\,^\circ\mathrm{C}$</td><td>0.4355</td></tr>
+      </tbody>
+    </table>
+    <p class="small">From NCERT Table 9.3. Surface tension generally decreases as liquid temperature rises and depends on both media of the interface.</p>
+  </section>
+
+  <!-- 04 · ANGLE OF CONTACT -->
+  <section class="panel" id="s-contact">
+    <div class="step-tag">04 · Angle of contact</div>
+    <h2>Spreads, or forms beads?</h2>
+
+    <div class="stage-wrap">
+      <svg id="svg-contact" viewBox="0 0 360 190" role="img" aria-label="Ideal circular-cap droplet showing contact angle and Young's equation forces">
+        <!-- Solid surface -->
+        <rect x="10" y="146" width="340" height="32" rx="5" fill="#d9d3c7"/>
+        <text x="180" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#3b4456">SOLID SURFACE</text>
+
+        <!-- Drop cap -->
+        <path id="drop-cap" d="" fill="#0b7fb8" fill-opacity="0.34" stroke="#0b7fb8" stroke-width="2.5"/>
+
+        <!-- Contact point O -->
+        <circle id="drop-o" cx="240" cy="146" r="4" fill="#1d2433"/>
+
+        <!-- Tangent line -->
+        <line id="drop-tan" x1="240" y1="146" x2="185" y2="112" stroke="#d6345a" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+        <!-- Interfacial tension vectors -->
+        <line id="v-ssa" x1="240" y1="146" x2="290" y2="146" stroke="#0f9467" stroke-width="2.8"/>
+        <text id="l-ssa" x="294" y="142" font-size="11.5" font-weight="800" fill="#0f9467">S<tspan dy="3" font-size="8.5">sa</tspan></text>
+
+        <line id="v-ssl" x1="240" y1="146" x2="190" y2="146" stroke="#c76f07" stroke-width="2.8"/>
+        <text id="l-ssl" x="174" y="142" font-size="11.5" font-weight="800" fill="#c76f07">S<tspan dy="3" font-size="8.5">sl</tspan></text>
+
+        <text id="drop-th-lbl" x="180" y="26" text-anchor="middle" font-size="13.5" font-weight="850" fill="#1d2433">θ = 25° · Wetting</text>
+      </svg>
+
+      <div class="chip-row">
+        <button class="chip on" onclick="setContact(25, this)">25° · wetting</button>
+        <button class="chip" onclick="setContact(70, this)">70° · partial wetting</button>
+        <button class="chip" onclick="setContact(110, this)">110° · non-wetting</button>
+        <button class="chip" onclick="setContact(140, this)">140° · strong beading</button>
+      </div>
+      <div class="stage-cap">Ideal spherical cap; dimensions are scaled to fit. The contact angle $\theta$ is measured <strong>inside the liquid</strong> between the solid surface and the liquid's tangent at the three-phase contact line. Real drop shape also depends on volume, gravity and texture.</div>
+    </div>
+
+    <p>The interface equilibrium for a smooth ideal solid (Young's equation, NCERT Eq. 9.22) is:</p>
+    <div class="board">
+      $$\begin{aligned}
+        S_{sa} &= S_{sl} + S_{la}\cos\theta
+      \end{aligned}$$
+    </div>
+
+    <p>Subscripts: $la$ = liquid–air, $sl$ = solid–liquid, $sa$ = solid–air. Smaller contact angle generally means wetting. $\theta &gt; 90^\circ$ produces non-wetting behaviour; water on wax and mercury on glass are familiar cases. Soap and detergents can promote wetting by altering interfacial tensions; waterproofing tends to increase the contact angle.</p>
+
+    <div class="pred-card">
+      <div class="pred-q">PREDICT 03 · Mercury against glass has a contact angle around $140^\circ$. What is the meniscus shape?</div>
+      <div class="pred-opts">
+        <button class="pbtn" data-g="p3" data-ok="0" onclick="inlinePredict(this,'fb-p3')">Concave</button>
+        <button class="pbtn" data-g="p3" data-ok="1" onclick="inlinePredict(this,'fb-p3')">Convex</button>
+        <button class="pbtn" data-g="p3" data-ok="0" onclick="inlinePredict(this,'fb-p3')">Always flat</button>
+      </div>
+      <div id="fb-p3" class="verdict ok" hidden>
+        <strong>Convex.</strong> An obtuse contact angle produces a convex meniscus. The level in a narrow tube is depressed below the outside liquid level.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · DROPS, CAVITIES AND SOAP BUBBLES -->
+  <section class="panel" id="s-drops">
+    <div class="step-tag">05 · Drops, cavities and soap bubbles</div>
+    <h2>Curvature creates excess pressure</h2>
+
+    <div class="stage-wrap">
+      <svg id="svg-drop" viewBox="0 0 360 184" role="img" aria-label="Interactive excess pressure comparison for a drop, submerged air cavity, and thin soap bubble">
+        <rect id="d-bg" x="8" y="8" width="344" height="168" rx="10" fill="#faf9f6" stroke="#e3dfd5"/>
+        <text id="d-bg-lbl" x="20" y="28" font-size="10.5" font-weight="800" fill="#677085">OUTSIDE: AIR</text>
+
+        <circle id="d-out" cx="180" cy="94" r="44" fill="#0b7fb8" fill-opacity="0.30" stroke="#0b7fb8" stroke-width="3"/>
+        <circle id="d-in" cx="180" cy="94" r="38" fill="#ffffff" stroke="#0b7fb8" stroke-width="2" stroke-dasharray="4 3" style="display:none;"/>
+
+        <!-- Outward excess pressure arrows -->
+        <g stroke="#d6345a" stroke-width="2.2">
+          <line x1="180" y1="94" x2="180" y2="62"/>
+          <line x1="180" y1="94" x2="180" y2="126"/>
+          <line x1="180" y1="94" x2="148" y2="94"/>
+          <line x1="180" y1="94" x2="212" y2="94"/>
+        </g>
+        <circle cx="180" cy="94" r="14" fill="#ffffff" fill-opacity="0.94"/>
+        <text x="180" y="98" text-anchor="middle" font-size="11.5" font-weight="850" fill="#d6345a">ΔP</text>
+
+        <text id="d-foot" x="180" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d2433">1 liquid–gas interface</text>
+      </svg>
+
+      <div class="chip-row">
+        <button class="chip on" onclick="setDropMode('drop', this)">Liquid drop in air</button>
+        <button class="chip" onclick="setDropMode('cavity', this)">Air bubble in liquid</button>
+        <button class="chip" onclick="setDropMode('soap', this)">Thin soap bubble in air</button>
+      </div>
+
+      <div class="sl">
+        <label>Radius $r$ <b id="v-drop-r">2.0 mm</b></label>
+        <input type="range" id="s-drop-r" min="0.5" max="5.0" step="0.1" value="2.0" oninput="updateDrop()">
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="lbl">Surface tension S</div>
+          <div class="val c-blue" id="o-drop-s">0.0727 N/m</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Interfaces</div>
+          <div class="val" id="o-drop-n">1</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Excess pressure ΔP</div>
+          <div class="val c-rose" id="o-drop-p">72.7 Pa</div>
+        </div>
+      </div>
+      <div class="stage-cap">Excess pressure is measured against the fluid immediately outside the surface; for a cavity, outside means the local liquid pressure at its depth.</div>
+    </div>
+
+    <p>A sphere minimises area for a given volume, explaining small nearly spherical drops. For a drop, an expansion $dr$ increases area and volume, and the pressure work must match the added surface energy:</p>
+    <div class="board">
+      $$\begin{aligned}
+        A &= 4\pi r^2 \\
+        dA &= 8\pi r\,dr \\
+        dE &= S\,dA \\
+        dE &= 8\pi Sr\,dr \\
+        dV &= 4\pi r^2\,dr \\
+        dW &= \Delta P\,dV \\
+        \Delta P\,(4\pi r^2\,dr) &= 8\pi Sr\,dr \\
+        \Delta P &= \frac{2S}{r}
+      \end{aligned}$$
+    </div>
+
+    <div class="grid-2">
+      <div class="mini">
+        <h3>Drop / air cavity</h3>
+        <p>$\Delta P = \dfrac{2S}{r}$: a single curved interface.</p>
+      </div>
+      <div class="mini">
+        <h3>Soap bubble</h3>
+        <p>$\Delta P = \dfrac{4S}{r}$: two nearly concentric surfaces of a thin film.</p>
+      </div>
+    </div>
+
+    <div class="pred-card">
+      <div class="pred-q">PREDICT 04 · At fixed surface tension, what happens if the radius of a liquid drop is halved?</div>
+      <div class="pred-opts">
+        <button class="pbtn" data-g="p4" data-ok="0" onclick="inlinePredict(this,'fb-p4')">Pressure halves</button>
+        <button class="pbtn" data-g="p4" data-ok="1" onclick="inlinePredict(this,'fb-p4')">Pressure doubles</button>
+        <button class="pbtn" data-g="p4" data-ok="0" onclick="inlinePredict(this,'fb-p4')">Pressure quadruples</button>
+      </div>
+      <div id="fb-p4" class="verdict ok" hidden>
+        <strong>Pressure doubles.</strong> Excess pressure is inversely proportional to radius for a fixed type of interface.
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · CAPILLARY RISE -->
+  <section class="panel" id="s-cap">
+    <div class="step-tag">06 · Capillary rise</div>
+    <h2>Pressure difference versus gravity</h2>
+
+    <div class="stage-wrap">
+      <svg id="svg-cap" viewBox="0 0 360 220" role="img" aria-label="Interactive capillary tube showing water rise or mercury depression">
+        <!-- Reservoir -->
+        <rect id="cap-res" x="28" y="136" width="304" height="74" fill="#0b7fb8" fill-opacity="0.28"/>
+        <line id="cap-res-top" x1="28" y1="136" x2="332" y2="136" stroke="#0b7fb8" stroke-width="2"/>
+        <path d="M 28 96 L 28 210 L 332 210 L 332 96" fill="none" stroke="#3b4456" stroke-width="3"/>
+
+        <!-- Liquid column inside tube -->
+        <rect id="cap-col" x="168" y="84" width="24" height="114" fill="#0b7fb8" fill-opacity="0.55"/>
+        <!-- Meniscus -->
+        <path id="cap-men" d="M 168 84 Q 180 94 192 84" fill="#faf9f6" stroke="#0b7fb8" stroke-width="2.4"/>
+
+        <!-- Glass tube walls -->
+        <line id="cap-wl" x1="168" y1="18" x2="168" y2="198" stroke="#1d2433" stroke-width="2.5"/>
+        <line id="cap-wr" x1="192" y1="18" x2="192" y2="198" stroke="#1d2433" stroke-width="2.5"/>
+
+        <!-- Height indicator -->
+        <line id="cap-hl" x1="208" y1="136" x2="208" y2="84" stroke="#d6345a" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <text id="cap-ht" x="216" y="114" font-size="12" font-weight="800" fill="#d6345a">h = +2.97 cm</text>
+
+        <!-- Pressure labels with proper SVG tspan subscripts -->
+        <text x="40" y="128" font-size="11.5" font-weight="800" fill="#3b4456">P<tspan dy="3" font-size="8.5">0</tspan><tspan dy="-3"> (air)</tspan></text>
+        <text id="cap-pm-lbl" x="128" y="90" font-size="11.5" font-weight="800" fill="#0b7fb8">P<tspan dy="3" font-size="8.5">m</tspan></text>
+      </svg>
+
+      <div class="chip-row">
+        <button class="chip on" onclick="setCap('water', this)">Water on glass · 0°</button>
+        <button class="chip" onclick="setCap('mercury', this)">Mercury on glass · 140°</button>
+      </div>
+
+      <div class="sl">
+        <label>Tube radius $a$ <b id="v-cap-a">0.50 mm</b></label>
+        <input type="range" id="s-cap-a" min="0.2" max="1.5" step="0.05" value="0.5" oninput="updateCap()">
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="lbl">Contact angle θ</div>
+          <div class="val" id="o-cap-th">0°</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Level change h</div>
+          <div class="val c-blue" id="o-cap-h">+2.97 cm</div>
+        </div>
+        <div class="metric">
+          <div class="lbl">Meniscus</div>
+          <div class="val" id="o-cap-m">Concave</div>
+        </div>
+      </div>
+      <div class="stage-cap">Vertical positions are scaled schematically; tube radius and curvature are exaggerated for clarity.</div>
+    </div>
+
+    <p>A concave water meniscus creates lower pressure just below it than outside air, so water rises until the hydrostatic pressure difference balances this. A convex non-wetting meniscus causes depression.</p>
+
+    <p>Define $P_0$ as pressure at the outside reservoir's free surface and $P_m$ as liquid pressure immediately under the meniscus. Let $h$ be signed height relative to the reservoir, and $a$ the capillary radius:</p>
+    <div class="board">
+      $$\begin{aligned}
+        P_0 - P_m &= \frac{2S\cos\theta}{a} \\
+        P_0 &= P_m + \rho gh \\
+        \rho gh &= P_0 - P_m \\
+        \rho gh &= \frac{2S\cos\theta}{a} \\
+        h &= \frac{2S\cos\theta}{\rho ga}
+      \end{aligned}$$
+    </div>
+
+    <p>If $\theta &gt; 90^\circ$, $\cos\theta$ is negative, hence height $h$ is negative: <strong>capillary depression</strong>. Smaller radius gives greater rise or depression magnitude.</p>
+
+    <div class="pred-card">
+      <div class="pred-q">PREDICT 05 · A wetting tube radius is halved. The height of capillary rise becomes…</div>
+      <div class="pred-opts">
+        <button class="pbtn" data-g="p5" data-ok="1" onclick="inlinePredict(this,'fb-p5')">Twice as large</button>
+        <button class="pbtn" data-g="p5" data-ok="0" onclick="inlinePredict(this,'fb-p5')">Half as large</button>
+        <button class="pbtn" data-g="p5" data-ok="0" onclick="inlinePredict(this,'fb-p5')">Unchanged</button>
+      </div>
+      <div id="fb-p5" class="verdict ok" hidden>
+        <strong>Twice as large.</strong> The capillary-height formula contains $1/a$, so halving the radius doubles the rise with all other properties fixed.
+      </div>
+    </div>
+
+    <div class="note">
+      This helps a cotton wick draw oil or water upward. Tall trees still need transpiration pull and cohesion–tension through xylem; simple capillary rise by itself is too small.
+    </div>
+  </section>
+
+  <!-- 07 · NCERT EXAMPLE 9.10 -->
+  <section class="panel" id="s-ex910">
+    <div class="step-tag">07 · NCERT Example 9.10</div>
+    <h2>Blow an air bubble at a submerged tube tip</h2>
+
+    <div class="stage-wrap">
+      <svg viewBox="0 0 360 176" role="img" aria-label="Hemispherical air bubble at a tube tip submerged 8 cm below water">
+        <rect x="18" y="38" width="324" height="128" fill="#dff0fa"/>
+        <line x1="18" y1="38" x2="342" y2="38" stroke="#0b7fb8" stroke-width="2.5"/>
+        <text x="28" y="28" font-size="11.5" font-weight="800" fill="#3b4456">P<tspan dy="3" font-size="8.5">atm</tspan><tspan dy="-3"> = 1.01 × 10</tspan><tspan dy="-4" font-size="8.5">5</tspan><tspan dy="4"> Pa</tspan></text>
+
+        <!-- Tube -->
+        <rect x="166" y="14" width="28" height="104" fill="#ffffff" stroke="#1d2433" stroke-width="2.5"/>
+        <!-- Hemispherical bubble -->
+        <path d="M 166 118 A 14 14 0 0 0 194 118 Z" fill="#ffffff" stroke="#d6345a" stroke-width="2.5"/>
+
+        <!-- Depth arrow -->
+        <line x1="226" y1="38" x2="226" y2="118" stroke="#0b7fb8" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="235" y="83" font-size="12" font-weight="800" fill="#0b7fb8">h = 8.00 cm</text>
+
+        <text x="180" y="154" text-anchor="middle" font-size="11.5" font-weight="800" fill="#d6345a">r = 1.00 mm (1 interface: ΔP = 2S/r)</text>
+      </svg>
+    </div>
+
+    <p>A $2.00\text{ mm}$ diameter tube tip lies $8.00\text{ cm}$ below a water surface. Surface tension is $0.0730\text{ N/m}$, water density is $1000\text{ kg/m}^3$, gravity is $9.80\text{ m/s}^2$, and atmospheric pressure is $1.01 \times 10^5\text{ Pa}$.</p>
+
+    <div class="meta-line"><b>Given:</b> Radius $r = 1.00 \times 10^{-3}\text{ m}$, depth $h = 0.0800\text{ m}$.</div>
+    <div class="meta-line"><b>To find:</b> Pressure inside the hemispherical air bubble and its excess over surrounding water pressure.</div>
+    <div class="meta-line"><b>Idea:</b> Pressure at depth includes $\rho gh$; an air bubble submerged in liquid has one liquid–gas interface, so its Laplace excess is $2S/r$.</div>
+
+    <div class="board">
+      $$\begin{aligned}
+        P_{\text{out}} &= P_{\text{atm}} + \rho gh \\
+        P_{\text{out}} &= 101000 + 1000 \times 9.8 \times 0.08 \\
+        P_{\text{out}} &= 101784\,\mathrm{Pa} \\
+        \Delta P &= \frac{2S}{r} \\
+        \Delta P &= \frac{2 \times 0.0730}{0.00100} \\
+        \Delta P &= 146\,\mathrm{Pa} \\
+        P_{\text{in}} &= 101784 + 146 \\
+        P_{\text{in}} &= 101930\,\mathrm{Pa}
+      \end{aligned}$$
+    </div>
+
+    <div class="ans-box">
+      Answer: Internal pressure $1.02 \times 10^5\text{ Pa}$ (3 s.f.); excess over water at that depth $146\text{ Pa}$ (and excess over atmospheric pressure $930\text{ Pa}$).
+    </div>
+  </section>
+
+  <!-- 08 · NCERT EXEMPLAR -->
+  <section class="panel" id="s-exemplar">
+    <div class="step-tag">08 · NCERT Exemplar · Chapter 10 numbering</div>
+    <h2>Eight worked problems for §9.6</h2>
+    <p class="small">These are the problems directly connected with surface molecules, wetting, capillarity and surface energy. The Exemplar PDF calls the fluids chapter Chapter 10; the textbook section here is 9.6.</p>
+
+    <details class="ex" open>
+      <summary>Exemplar 10.5 · Which liquid gives a convex glass-capillary meniscus?</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> Water ($0^\circ$), ethanol ($0^\circ$), mercury ($140^\circ$) and methyl iodide ($30^\circ$).</div>
+        <div class="meta-line"><b>To find:</b> Choose the liquid.</div>
+        <div class="meta-line"><b>Idea:</b> Only an obtuse contact angle produces a convex meniscus.</div>
+        <div class="board">
+          $$\begin{aligned}
+            \theta_{\text{mercury}} &= 140^\circ \\
+            \cos\theta_{\text{mercury}} &= -0.766
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Option (c) — mercury.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.6 · Which statements about a surface molecule hold?</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> Options: (a) net force zero, (b) inward resultant, (c) lower energy than bulk, (d) higher energy than bulk.</div>
+        <div class="meta-line"><b>To find:</b> Select all correct options.</div>
+        <div class="meta-line"><b>Idea:</b> The simple cohesion picture has a net inward attraction and fewer neighbours at the surface.</div>
+        <div class="board">
+          $$\begin{aligned}
+            U_{\text{surface}} &= U_{\text{bulk}} + \Delta U \\
+            \Delta U &gt; 0
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: (b) and (d). The average attraction is inward; potential energy is higher at the surface.</div>
+        <p class="small">This molecular force picture is schematic: a surface in mechanical equilibrium does not continually accelerate inward.</p>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.12 · Is surface tension a vector?</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> An ordinary isotropic liquid interface.</div>
+        <div class="meta-line"><b>To find:</b> State whether surface tension is a scalar.</div>
+        <div class="meta-line"><b>Idea:</b> Surface tension is a scalar material-interface coefficient; the force due to it along an edge has a direction.</div>
+        <div class="board">
+          $$\begin{aligned}
+            S &= \frac{F}{l} \\
+            [S] &= \mathrm{N/m}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: No. Surface tension is scalar; its force acts along the surface, perpendicular to a chosen line.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.16 · Does capillarity alone raise sap to any treetop?</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> Tube radius $a = 2.5 \times 10^{-5}\text{ m}$, surface tension $S = 0.0728\text{ N/m}$, angle $\theta = 0^\circ$; take water density $\rho = 1000\text{ kg/m}^3$ and $g = 9.8\text{ m/s}^2$.</div>
+        <div class="meta-line"><b>To find:</b> Compute height and judge.</div>
+        <div class="meta-line"><b>Idea:</b> Balance capillary pressure with a column's hydrostatic pressure.</div>
+        <div class="board">
+          $$\begin{aligned}
+            h &= \frac{2S\cos\theta}{\rho ga} \\
+            h &= \frac{2(0.0728)(1)}{1000(9.8)(2.5 \times 10^{-5})} \\
+            h &= 0.594\,\mathrm{m}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: About $0.59\text{ m}$, so no. Transpiration pull and water cohesion are also needed.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.18 · Energy released as two mercury drops merge</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> Radii $r_1 = 0.1\text{ cm}$ and $r_2 = 0.2\text{ cm}$, mercury $S = 0.4355\text{ N/m}$.</div>
+        <div class="meta-line"><b>To find:</b> Calculate released surface energy.</div>
+        <div class="meta-line"><b>Idea:</b> Volume is conserved; final area is smaller.</div>
+        <div class="board">
+          $$\begin{aligned}
+            R^3 &= r_1^3 + r_2^3 \\
+            R^3 &= 9 \times 10^{-9}\,\mathrm{m^3} \\
+            R &= 2.08008 \times 10^{-3}\,\mathrm{m} \\
+            \Delta A &= 4\pi\left(r_1^2 + r_2^2 - R^2\right) \\
+            \Delta A &= 8.4603 \times 10^{-6}\,\mathrm{m^2} \\
+            E_{\text{released}} &= S\,\Delta A \\
+            E_{\text{released}} &= 3.6845 \times 10^{-6}\,\mathrm{J}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: $3.68 \times 10^{-6}\text{ J}$ released.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.19 · Cooling when a drop fragments</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> Initial radius $R$; $N$ equal droplets of radius $r$; density $\rho$; specific heat $c$; surface tension $S$.</div>
+        <div class="meta-line"><b>To find:</b> Find positive temperature-drop magnitude $\Delta T$.</div>
+        <div class="meta-line"><b>Idea:</b> Increasing surface area takes energy from the droplets' thermal store if the breakup is adiabatic.</div>
+        <div class="board">
+          $$\begin{aligned}
+            R^3 &= Nr^3 \\
+            \Delta A &= 4\pi\left(Nr^2 - R^2\right) \\
+            m &= \frac{4\pi}{3}\rho R^3 \\
+            mc\,\Delta T &= S\,\Delta A \\
+            \Delta T &= \frac{3S\left(Nr^2 - R^2\right)}{\rho cR^3} \\
+            \Delta T &= \frac{3S}{\rho c}\left(\frac{1}{r} - \frac{1}{R}\right)
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: $\Delta T = \dfrac{3S}{\rho c}\left(\dfrac{1}{r} - \dfrac{1}{R}\right)$. Final droplets cool by this magnitude.</div>
+        <p class="small">Assumes negligible heat exchange and roughly constant $S$, $\rho$ and $c$.</p>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.20 · Exemplar's minimum-radius estimate</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> Water $S = 0.0728\text{ N/m}$; vapour pressure $P_v = 2.33 \times 10^3\text{ Pa}$ at $20\,^\circ\mathrm{C}$.</div>
+        <div class="meta-line"><b>To find:</b> Calculate the textbook pressure-balance estimate of radius.</div>
+        <div class="meta-line"><b>Idea:</b> Equate $2S/r$ to the stated vapour-pressure scale.</div>
+        <div class="board">
+          $$\begin{aligned}
+            \frac{2S}{r} &= P_v \\
+            r &= \frac{2S}{P_v} \\
+            r &= \frac{2(0.0728)}{2.33 \times 10^3} \\
+            r &= 6.25 \times 10^{-5}\,\mathrm{m}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: $6.25 \times 10^{-5}\text{ m}$ ($62.5\,\mu\text{m}$) under the Exemplar's simplified model.</div>
+        <div class="caution">Caution: real droplet stability and evaporation depend on vapour saturation, humidity and Kelvin curvature effects; this pressure comparison is not a universal minimum radius.</div>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary>Exemplar 10.22 · Molecular energy, spacing and force</summary>
+      <div class="in">
+        <div class="meta-line"><b>Given:</b> $L_v = 540\text{ kcal/kg}$; $J = 4.2\text{ J/cal}$; water density $1000\text{ kg/m}^3$; molecular mass $18\text{ kg/kmol}$; $N_A = 6 \times 10^{26}\text{ molecules/kmol}$; $1\text{ g}$ steam volume $1601\text{ cm}^3$.</div>
+        <div class="meta-line"><b>To find:</b> (a) evaporation energy per molecule; (b) liquid spacing; (c) vapour spacing; (d) mean force; (e) force/spacing.</div>
+        <div class="meta-line"><b>Idea:</b> Mass per molecule divided by density gives its occupied volume. Estimate an average force by treating energy as work over changing intermolecular separation.</div>
+        <div class="board">
+          $$\begin{aligned}
+            E_m &= \frac{(540 \times 1000)(4.2)(18)}{6 \times 10^{26}} \\
+            E_m &= 6.804 \times 10^{-20}\,\mathrm{J} \\
+            d^3 &= \frac{18}{(6 \times 10^{26})(1000)} \\
+            d &= 3.107 \times 10^{-10}\,\mathrm{m} \\
+            N_{\text{vap}} &= \frac{0.001}{18}\left(6 \times 10^{26}\right) \\
+            N_{\text{vap}} &= 3.333 \times 10^{22} \\
+            d' &= \left(\frac{1.601 \times 10^{-3}}{3.333 \times 10^{22}}\right)^{1/3} \\
+            d' &= 3.635 \times 10^{-9}\,\mathrm{m} \\
+            E_m &= F(d' - d) \\
+            F &= \frac{6.804 \times 10^{-20}}{3.635 \times 10^{-9} - 3.107 \times 10^{-10}} \\
+            F &= 2.05 \times 10^{-11}\,\mathrm{N} \\
+            \frac{F}{d} &= \frac{2.05 \times 10^{-11}}{3.107 \times 10^{-10}} \\
+            \frac{F}{d} &= 0.0659\,\mathrm{N/m}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: (a) $6.80 \times 10^{-20}\text{ J}$; (b) $3.11 \times 10^{-10}\text{ m}$; (c) $3.63 \times 10^{-9}\text{ m}$; (d) $2.05 \times 10^{-11}\text{ N}$; (e) $0.0659\text{ N/m}$, the right order for water.</div>
+        <p class="small">The Exemplar question's printed density unit is inconsistent; $1000\text{ kg/m}^3$ ($1\text{ kg/L}$) is the physically correct density. The molecular model is approximate.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 09 · QUICK RECALL -->
+  <section class="panel" id="s-recall">
+    <div class="step-tag">09 · Quick recall · tap to reveal</div>
+    <h2>Check your understanding</h2>
+
+    <button class="rcard" onclick="toggleRecall(this)">
+      <div class="rq"><span>Why is forming a new liquid surface costly?</span><span class="tag">Reveal</span></div>
+      <div class="ra">Molecules at the surface have fewer attractive neighbours and higher potential energy, so new surface area needs energy.</div>
+    </button>
+
+    <button class="rcard" onclick="toggleRecall(this)">
+      <div class="rq"><span>Why does a soap film exert $2Sl$, not $Sl$, on its free edge?</span><span class="tag">Reveal</span></div>
+      <div class="ra">The film has two liquid–air interfaces. Both contribute to its energy change and inward pull.</div>
+    </button>
+
+    <button class="rcard" onclick="toggleRecall(this)">
+      <div class="rq"><span>How are $\mathrm{N/m}$ and $\mathrm{J/m^2}$ related?</span><span class="tag">Reveal</span></div>
+      <div class="ra">Both express surface tension; $1\text{ J} = 1\text{ N}\cdot\text{m}$, so $1\text{ J/m}^2 = 1\text{ N/m}$.</div>
+    </button>
+
+    <button class="rcard" onclick="toggleRecall(this)">
+      <div class="rq"><span>Which pressure jump applies to a liquid drop, an air bubble in water, and a soap bubble?</span><span class="tag">Reveal</span></div>
+      <div class="ra">A drop and a submerged gas bubble each have one interface: $2S/r$. A thin soap film has two: $4S/r$.</div>
+    </button>
+
+    <button class="rcard" onclick="toggleRecall(this)">
+      <div class="rq"><span>What sign does capillary height have if the contact angle exceeds $90^\circ$?</span><span class="tag">Reveal</span></div>
+      <div class="ra">Negative, because $\cos\theta$ is negative; a non-wetting liquid is depressed below the reservoir level.</div>
+    </button>
+
+    <button class="rcard" onclick="toggleRecall(this)">
+      <div class="rq"><span>Are viscosity and surface tension the same?</span><span class="tag">Reveal</span></div>
+      <div class="ra">No. Viscosity resists interlayer shear during flow. Surface tension governs interface area and forces along surface boundaries.</div>
+    </button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ========= 01 · HOOK EXPERIMENT (PREDICT -> WATCH -> WHY) ========= */
+let hookPred = null;
+let hookStep = 1;
+let hookMax = 1;
+let filmS = 0.025;
+let filmAnim = null;
+
+$('hk-opts').querySelectorAll('.pbtn').forEach(btn => {
+  btn.onclick = () => {
+    hookPred = btn.dataset.p;
+    $('hk-opts').querySelectorAll('.pbtn').forEach(b => b.classList.toggle('selected', b === btn));
+    $('hk-go').disabled = false;
+    $('hk-go').textContent = '▶ Stretch the film (d → 2d)';
+  };
+});
+
+function setHookStep(n) {
+  hookStep = n;
+  hookMax = Math.max(hookMax, n);
+  [1, 2, 3].forEach(i => $('hk-' + i).hidden = i !== n);
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    const s = +b.dataset.s;
+    b.classList.toggle('on', s === n);
+    b.disabled = s > hookMax;
+  });
+}
+
+$('hook-steps').querySelectorAll('button').forEach(b => {
+  b.onclick = () => setHookStep(+b.dataset.s);
+});
+
+$('hk-go').onclick = () => {
+  if (!hookPred) return;
+  runHookStretch();
+};
+
+function runHookStretch() {
+  setHookStep(2);
+  if (filmAnim) cancelAnimationFrame(filmAnim);
+  $('s-rod-l').value = 10;
+  filmS = 0.025;
+  const dStart = 4.0;
+  const dEnd = 8.0;
+  const dur = 1200;
+  const t0 = performance.now();
+
+  function frame(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const curD = dStart + (dEnd - dStart) * p;
+    $('s-rod-d').value = curD.toFixed(1);
+    updateFilm();
+
+    // Update live Watch bars
+    $('bar-f').style.width = '50%';
+    $('bar-e').style.width = (40 + 40 * p).toFixed(1) + '%';
+    $('bar-f-txt').textContent = $('out-film-f').textContent;
+    $('bar-e-txt').textContent = $('out-film-e').textContent;
+
+    if (p < 1) {
+      filmAnim = requestAnimationFrame(frame);
+    } else {
+      const right = hookPred === 'const';
+      const v = $('hk-verdict');
+      v.className = 'verdict ' + (right ? 'ok' : 'bad');
+      v.innerHTML = right
+        ? '<b>✅ You guessed right!</b> The steady pull stayed fixed at 5.00 mN while the new area and added energy both doubled.'
+        : '<b>💡 Not quite</b> — you guessed the force would double. Watch the amber arrow: the pull stayed fixed at 5.00 mN, while only the area and added energy doubled.';
+      setHookStep(3);
+    }
+  }
+  filmAnim = requestAnimationFrame(frame);
+}
+
+function replayHook() {
+  runHookStretch();
+}
+
+function setFilmLiquid(val, btn) {
+  filmS = val;
+  ['liq-soap', 'liq-water'].forEach(id => $(id).classList.remove('on'));
+  btn.classList.add('on');
+  updateFilm();
+}
+
+function updateFilm() {
+  const lCm = parseFloat($('s-rod-l').value);
+  const dCm = parseFloat($('s-rod-d').value);
+  $('v-rod-l').textContent = lCm + ' cm';
+  $('v-rod-d').textContent = dCm.toFixed(1) + ' cm';
+
+  const lM = lCm / 100;
+  const dM = dCm / 100;
+  const F = 2 * filmS * lM;
+  const areaCm2 = 2 * lCm * dCm;
+  const E = F * dM;
+
+  $('out-film-f').textContent = (F * 1000).toFixed(2) + ' mN';
+  $('out-film-a').innerHTML = areaCm2.toFixed(0) + ' cm<sup>2</sup>';
+  $('out-film-e').textContent = (E * 1e6).toFixed(0) + ' µJ';
+
+  const x0 = 35;
+  const wPx = 24 + dCm * 20;
+  const rodX = x0 + wPx;
+
+  $('film-rect').setAttribute('width', wPx);
+  $('film-sheen').setAttribute('x2', Math.max(52, rodX - 10));
+  $('film-faces-lbl').setAttribute('x', x0 + wPx / 2);
+  $('film-rod').setAttribute('x', rodX);
+
+  const arrLen = Math.min(68, Math.max(26, F * 3200));
+  $('arr-in-l').setAttribute('x1', rodX);
+  $('arr-in-l').setAttribute('x2', rodX - arrLen);
+  $('arr-in-h').setAttribute('points', `${rodX - arrLen - 8},85 ${rodX - arrLen + 4},79 ${rodX - arrLen + 4},91`);
+  $('arr-in-t').setAttribute('x', rodX - arrLen / 2);
+
+  const rodR = rodX + 10;
+  $('arr-out-l').setAttribute('x1', rodR);
+  $('arr-out-l').setAttribute('x2', rodR + arrLen);
+  $('arr-out-h').setAttribute('points', `${rodR + arrLen + 8},85 ${rodR + arrLen - 4},79 ${rodR + arrLen - 4},91`);
+  $('arr-out-t').setAttribute('x', rodR + arrLen / 2);
+
+  $('dim-d-l').setAttribute('x2', rodX);
+  $('dim-d-t').setAttribute('x', x0 + wPx / 2);
+  $('dim-d-t').textContent = 'stretch d = ' + dCm.toFixed(1) + ' cm';
+}
+
+/* ========= INLINE PREDICTIONS (02, 04, 05, 06) ========= */
+function inlinePredict(btn, fbId) {
+  const g = btn.dataset.g;
+  document.querySelectorAll(`button[data-g="${g}"]`).forEach(b => {
+    b.classList.remove('ok', 'bad');
+    if (b.dataset.ok === '1') b.classList.add('ok');
+  });
+  if (btn.dataset.ok !== '1') btn.classList.add('bad');
+  $(fbId).hidden = false;
+}
+
+/* ========= 02 · MOLECULAR MOTION ========= */
+(function initMolecules() {
+  const bg = $('mol-bg');
+  const pts = [
+    [35,84],[68,162],[152,92],[178,148],[205,112],[312,96],[326,154],[294,166],[48,144],[144,168]
+  ];
+  pts.forEach(([x, y]) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', '5');
+    c.dataset.bx = x;
+    c.dataset.by = y;
+    c.dataset.ph = (Math.random() * 6.28).toFixed(2);
+    bg.appendChild(c);
+  });
+  function jitter(t) {
+    bg.querySelectorAll('circle').forEach(c => {
+      const ph = parseFloat(c.dataset.ph);
+      c.setAttribute('cx', (parseFloat(c.dataset.bx) + Math.sin(t / 420 + ph) * 2.2).toFixed(1));
+      c.setAttribute('cy', (parseFloat(c.dataset.by) + Math.cos(t / 380 + ph) * 2.2).toFixed(1));
+    });
+    requestAnimationFrame(jitter);
+  }
+  requestAnimationFrame(jitter);
+})();
+
+function focusMol(mode, btn) {
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  $('g-bulk').style.opacity = mode === 'surf' ? '0.2' : '1';
+  $('g-surf').style.opacity = mode === 'bulk' ? '0.2' : '1';
+  $('mol-cap').textContent =
+    mode === 'bulk' ? 'Bulk molecule: surrounded symmetrically by liquid neighbours — net cohesive pull averages to zero, lower potential energy.' :
+    mode === 'surf' ? 'Surface molecule: missing neighbours above — net cohesive pull is inward, and potential energy is higher than in the bulk.' :
+    'Schematic molecular interactions. The average cohesive pull is inward; equilibrium is maintained by other molecular forces and pressure.';
+}
+
+/* ========= 04 · CONTACT ANGLE ========= */
+function setContact(deg, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  const rad = deg * Math.PI / 180;
+  const y0 = 146;
+  const cx = 180;
+  const R = deg < 90 ? 78 : 50;
+  const hb = R * Math.sin(rad);
+  const xL = cx - hb;
+  const xR = cx + hb;
+  const largeArc = deg > 90 ? 1 : 0;
+
+  $('drop-cap').setAttribute('d', `M ${xL.toFixed(1)} ${y0} A ${R} ${R} 0 ${largeArc} 1 ${xR.toFixed(1)} ${y0} Z`);
+  $('drop-o').setAttribute('cx', xR.toFixed(1));
+
+  const tLen = 58;
+  $('drop-tan').setAttribute('x1', xR.toFixed(1));
+  $('drop-tan').setAttribute('y1', y0);
+  $('drop-tan').setAttribute('x2', (xR - tLen * Math.cos(rad)).toFixed(1));
+  $('drop-tan').setAttribute('y2', (y0 - tLen * Math.sin(rad)).toFixed(1));
+
+  $('v-ssa').setAttribute('x1', xR.toFixed(1));
+  $('v-ssa').setAttribute('x2', Math.min(336, xR + 46).toFixed(1));
+  $('l-ssa').setAttribute('x', Math.min(338, xR + 49).toFixed(1));
+
+  $('v-ssl').setAttribute('x1', xR.toFixed(1));
+  $('v-ssl').setAttribute('x2', (xR - 46).toFixed(1));
+  $('l-ssl').setAttribute('x', (xR - 64).toFixed(1));
+
+  const kind = deg < 60 ? 'Wetting' : deg < 90 ? 'Partial wetting' : deg < 125 ? 'Non-wetting' : 'Strong beading';
+  $('drop-th-lbl').textContent = `θ = ${deg}° · ${kind}`;
+}
+
+/* ========= 05 · DROPS, CAVITIES & BUBBLES ========= */
+let dropMode = 'drop';
+function setDropMode(mode, btn) {
+  dropMode = mode;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updateDrop();
+}
+
+function updateDrop() {
+  const rMm = parseFloat($('s-drop-r').value);
+  $('v-drop-r').textContent = rMm.toFixed(1) + ' mm';
+  const rM = rMm / 1000;
+  const S = dropMode === 'soap' ? 0.025 : 0.0727;
+  const n = dropMode === 'soap' ? 2 : 1;
+  const dP = (2 * n * S) / rM;
+
+  $('o-drop-s').textContent = S + ' N/m';
+  $('o-drop-n').textContent = String(n);
+  $('o-drop-p').textContent = dP.toFixed(1) + ' Pa';
+
+  const rPx = 24 + (rMm - 0.5) * 8.2;
+  $('d-out').setAttribute('r', rPx.toFixed(1));
+  $('d-in').setAttribute('r', Math.max(12, rPx - 6).toFixed(1));
+
+  if (dropMode === 'drop') {
+    $('d-bg').setAttribute('fill', '#faf9f6');
+    $('d-bg-lbl').textContent = 'OUTSIDE: AIR';
+    $('d-out').setAttribute('fill', '#0b7fb8');
+    $('d-out').setAttribute('fill-opacity', '0.32');
+    $('d-in').style.display = 'none';
+    $('d-foot').textContent = 'Liquid drop · 1 interface (ΔP = 2S/r)';
+  } else if (dropMode === 'cavity') {
+    $('d-bg').setAttribute('fill', '#dff0fa');
+    $('d-bg-lbl').textContent = 'OUTSIDE: LIQUID';
+    $('d-out').setAttribute('fill', '#ffffff');
+    $('d-out').setAttribute('fill-opacity', '0.96');
+    $('d-in').style.display = 'none';
+    $('d-foot').textContent = 'Air cavity in liquid · 1 interface (ΔP = 2S/r)';
+  } else {
+    $('d-bg').setAttribute('fill', '#faf9f6');
+    $('d-bg-lbl').textContent = 'OUTSIDE: AIR';
+    $('d-out').setAttribute('fill', '#0b7fb8');
+    $('d-out').setAttribute('fill-opacity', '0.28');
+    $('d-in').style.display = 'block';
+    $('d-foot').textContent = 'Thin soap bubble · 2 interfaces (ΔP = 4S/r)';
+  }
+}
+
+/* ========= 06 · CAPILLARY RISE ========= */
+let capLiq = 'water';
+function setCap(liq, btn) {
+  capLiq = liq;
+  btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updateCap();
+}
+
+function updateCap() {
+  const aMm = parseFloat($('s-cap-a').value);
+  $('v-cap-a').textContent = aMm.toFixed(2) + ' mm';
+  const aM = aMm / 1000;
+  const g = 9.8;
+
+  const isW = capLiq === 'water';
+  const S = isW ? 0.0727 : 0.4355;
+  const rho = isW ? 1000 : 13600;
+  const deg = isW ? 0 : 140;
+  const col = isW ? '#0b7fb8' : '#7b8794';
+
+  const hCm = ((2 * S * Math.cos(deg * Math.PI / 180)) / (rho * g * aM)) * 100;
+  const sign = hCm >= 0 ? '+' : '';
+
+  $('o-cap-th').textContent = deg + '°';
+  $('o-cap-h').textContent = sign + hCm.toFixed(2) + ' cm';
+  $('o-cap-h').className = 'val ' + (isW ? 'c-blue' : 'c-rose');
+  $('o-cap-m').textContent = isW ? 'Concave' : 'Convex';
+
+  const hw = Math.max(8, Math.min(24, aMm * 17));
+  const xL = 180 - hw;
+  const xR = 180 + hw;
+  $('cap-wl').setAttribute('x1', xL); $('cap-wl').setAttribute('x2', xL);
+  $('cap-wr').setAttribute('x1', xR); $('cap-wr').setAttribute('x2', xR);
+
+  const yRes = 136;
+  const yLvl = Math.max(32, Math.min(184, yRes - hCm * 13));
+
+  $('cap-col').setAttribute('x', xL);
+  $('cap-col').setAttribute('width', hw * 2);
+  $('cap-col').setAttribute('y', yLvl);
+  $('cap-col').setAttribute('height', 198 - yLvl);
+  $('cap-col').setAttribute('fill', col);
+  $('cap-res').setAttribute('fill', col);
+  $('cap-res-top').setAttribute('stroke', col);
+
+  const men = $('cap-men');
+  if (isW) {
+    men.setAttribute('d', `M ${xL} ${yLvl} Q 180 ${yLvl + 10} ${xR} ${yLvl}`);
+    men.setAttribute('fill', '#faf9f6');
+    men.setAttribute('stroke', '#0b7fb8');
+  } else {
+    men.setAttribute('d', `M ${xL} ${yLvl} Q 180 ${yLvl - 10} ${xR} ${yLvl}`);
+    men.setAttribute('fill', col);
+    men.setAttribute('stroke', '#3b4456');
+  }
+
+  $('cap-hl').setAttribute('x1', xR + 14);
+  $('cap-hl').setAttribute('x2', xR + 14);
+  $('cap-hl').setAttribute('y1', yRes);
+  $('cap-hl').setAttribute('y2', yLvl);
+  $('cap-ht').setAttribute('x', xR + 22);
+  $('cap-ht').setAttribute('y', (yRes + yLvl) / 2 + 4);
+  $('cap-ht').textContent = `h = ${sign}${hCm.toFixed(2)} cm`;
+  $('cap-pm-lbl').setAttribute('y', yLvl + 14);
+}
+
+/* ========= 09 · RECALL CARDS ========= */
+function toggleRecall(card) {
+  card.classList.toggle('open');
+  card.querySelector('.tag').textContent = card.classList.contains('open') ? 'Hide' : 'Reveal';
+}
+
+/* ========= INITIALIZE ========= */
+updateFilm();
+setContact(25);
+updateDrop();
+updateCap();
+</script>
+</body>
+</html>
