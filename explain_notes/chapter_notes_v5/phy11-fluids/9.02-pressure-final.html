@@ -207,7 +207,8 @@
     border-radius: 11px; padding: 12px 14px; overflow-x: auto;
   }
   .board-title { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+  .board .katex-display { margin: 4px 0 !important; text-align: left !important; overflow-x: auto; overflow-y: hidden; }
+  .board .katex-display > .katex { max-width: 100%; }
 
   /* Formula pair */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -566,7 +567,8 @@
     <h3>Relative density has no unit</h3>
     <div class="board" style="border-left-color:var(--dens)">
       <div class="board-title">Relative density (dimensionless ratio)</div>
-      $$\text{Relative density} = \frac{\rho_{\text{substance}}}{\rho_{\text{water at } 4\,^\circ\mathrm{C}}}$$
+      <p class="small">Let $\rho_{\mathrm{s}}$ denote the substance density and $\rho_{\mathrm{w},\,4^\circ\mathrm{C}}$ the density of water at $4^\circ\mathrm{C}$.</p>
+      $\mathrm{RD} = \frac{\rho_{\mathrm{s}}}{\rho_{\mathrm{w},\,4^\circ\mathrm{C}}}$
     </div>
     <p>At $4\,^\circ\mathrm{C}$, water has density $1.00 \times 10^{3}\text{ kg m}^{-3}$. Aluminium with relative density $2.7$ has density $2.7 \times 10^{3}\text{ kg m}^{-3}$. The $\text{kg m}^{-3}$ units cancel in the ratio.</p>
 
@@ -683,7 +685,7 @@
     <div class="verdict ok">
       <strong>Answer:</strong> Option <strong>(c)</strong> only. Pressure is a scalar, while each pressure-force vector is normal to the specific surface on which it acts.
     </div>
-    <p class="small">Note: The Exemplar chapter is numbered 10 in the Exemplar PDF even though the textbook labels this chapter 9. Later Exemplar 10.21 uses variation of pressure with height and belongs with the subsequent hydrostatics discussion, not the definition introduced in § 9.2.</p>
+    <p class="small">Note: The Exemplar chapter is numbered 10 in the Exemplar PDF even though the textbook labels this chapter 9. Later Exemplar 10.21 uses variation of pressure with height and belongs with the subsequent hydrostatics discussion, not the definition introduced in § 9.2. <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep310.pdf" target="_blank" rel="noopener noreferrer">Official NCERT Exemplar PDF</a>.</p>
   </section>
 
   <!-- ==================== 07 · CONNECT THE DOTS ==================== -->
@@ -765,7 +767,17 @@
     </details>
     <details class="rcard">
       <summary>6. Two femurs, each 10 cm<sup>2</sup>, support 40 kg at g = 10 m s<sup>−2</sup>. What is the pressure?</summary>
-      <div class="rans">$2 \times 10^{5}\text{ Pa}$. The load is $400\text{ N}$ and the total area is $20\text{ cm}^2 = 0.002\text{ m}^2$.</div>
+      <div class="rans"><div class="board"><div class="board-title">Check the calculation</div>
+        $\begin{aligned}
+        F &= mg \\
+          &= (40\,\mathrm{kg})(10\,\mathrm{m\,s^{-2}}) \\
+          &= 400\,\mathrm{N} \\
+        A &= 2(10\,\mathrm{cm}^2) \\
+          &= 0.002\,\mathrm{m}^2 \\
+        P_{\mathrm{av}} &= \frac{F}{A} \\
+          &= 2.0\times10^5\,\mathrm{Pa}
+        \end{aligned}$
+      </div></div>
     </details>
   </section>
 
@@ -1228,6 +1240,18 @@
     { name: 'Interstellar space', disp: '≈ 10<sup>−20</sup>', val: 1e-20, rd: '≈ 10<sup>−23</sup>', dots: 1, col: '#8b93a3' }
   ];
   let selFluid = 2, compressMode = false;
+  // True superscript characters in canvas: stripping HTML <sup> tags leaves misleading baseline powers.
+  const superscript = value => String(value).replace(/[0-9−-]/g, c => ({
+    '0':'⁰', '1':'¹', '2':'²', '3':'³', '4':'⁴', '5':'⁵',
+    '6':'⁶', '7':'⁷', '8':'⁸', '9':'⁹', '−':'⁻', '-':'⁻'
+  })[c]);
+  const formatMassPerLitre = densityKgPerCubicMetre => {
+    const kg = densityKgPerCubicMetre / 1000;
+    if (kg >= 0.01) return kg.toPrecision(3) + ' kg per litre';
+    if (kg >= 1e-7) return (kg * 1000).toPrecision(3) + ' g per litre';
+    const parts = kg.toExponential(1).split('e');
+    return parts[0] + ' × 10' + superscript(Number(parts[1])) + ' kg/L';
+  };
 
   // Populate Table 9.1 & Chips
   const tbody = $('tbl-dens').querySelector('tbody');
@@ -1305,14 +1329,14 @@
       gDens.fillText(sub, x + 82, 217);
     };
     drawCube(56, 'Water (4 °C ref)', '1.00 kg per litre', 55, COL.press);
-    const massTxt = f.val >= 1 ? (f.val / 1000).toPrecision(3) + ' kg per litre' : '≈ 0 kg per litre';
+    const massTxt = formatMassPerLitre(f.val);
     drawCube(340, f.name, massTxt, f.dots, f.col);
 
     // Ratio badge in center
     gDens.fillStyle = COL.muted; gDens.font = '800 11px -apple-system, sans-serif'; gDens.textAlign = 'center';
     gDens.fillText('REL. DENSITY', 280, 106);
     gDens.fillStyle = COL.dens; gDens.font = '800 15px ui-monospace, Menlo, monospace';
-    gDens.fillText(f.rd.replace(/<sup>/g, '').replace(/<\/sup>/g, '').replace('−', '⁻'), 280, 128);
+    gDens.fillText(f.rd.replace(/<sup>([^<]+)<\/sup>/g, (_, exponent) => superscript(exponent)), 280, 128);
   }
 
   $('btn-compress').onclick = () => {
@@ -1375,7 +1399,7 @@
 
   /* ==================== 06 · EXEMPLAR 10.7 VISUAL TESTER ==================== */
   const cEx = $('c-ex'), gEx = cEx.getContext('2d');
-  let exSel = 'c';
+  let exSel = null;
 
   function drawExemplar() {
     const W = 560, H = 205;
@@ -1386,7 +1410,14 @@
     gEx.fillStyle = '#e7e2d7'; gEx.fillRect(70, cy, 280, 22);
     gEx.fillStyle = COL.area; gEx.fillRect(cx - 46, cy, 92, 7);
 
-    if (exSel === 'a') {
+    if (exSel === null) {
+      drawArrow(gEx, cx, 50, cx, cy - 4, COL.force, 3.5, 9);
+      gEx.fillStyle = COL.muted;
+      gEx.font = '800 13px -apple-system, sans-serif';
+      gEx.textAlign = 'left';
+      gEx.fillText('Choose an option to test', 355, 96);
+      gEx.fillText('the pressure definition.', 355, 116);
+    } else if (exSel === 'a') {
       drawArrow(gEx, cx - 30, 56, cx - 30, cy - 4, COL.force, 3.5, 9);
       gEx.fillStyle = COL.force; gEx.font = '800 13px -apple-system, sans-serif'; gEx.textAlign = 'left';
       gEx.fillText('F (vector)', cx - 20, 74);
