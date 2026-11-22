@@ -857,12 +857,12 @@
             <text x="120" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#3b4456">V = fixed</text>
           </g>
           <!-- Live Gauge Bars on the right -->
-          <text x="195" y="42" font-size="11.5" font-weight="800" fill="#3b4456">Relative Volume (V/V<tspan dy="3" font-size="8">0</tspan><tspan dy="-3">)</tspan></text>
+          <text x="195" y="42" font-size="11.5" font-weight="800" fill="#3b4456">Volume V/V<tspan dy="3" font-size="8">0</tspan></text>
           <rect x="195" y="49" width="125" height="14" rx="7" fill="#e5e1d8"/>
           <rect id="gas-v-bar" x="195" y="49" width="76" height="14" rx="7" fill="#0b7fb8"/>
           <text id="gas-v-txt" x="320" y="42" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b7fb8">1.10×</text>
 
-          <text x="195" y="88" font-size="11.5" font-weight="800" fill="#3b4456">Relative Pressure (P/P<tspan dy="3" font-size="8">0</tspan><tspan dy="-3">)</tspan></text>
+          <text x="195" y="88" font-size="11.5" font-weight="800" fill="#3b4456">Pressure P/P<tspan dy="3" font-size="8">0</tspan></text>
           <rect x="195" y="95" width="125" height="14" rx="7" fill="#e5e1d8"/>
           <rect id="gas-p-bar" x="195" y="95" width="69" height="14" rx="7" fill="#d6345a"/>
           <text id="gas-p-txt" x="320" y="88" text-anchor="end" font-size="11.5" font-weight="800" fill="#d6345a">1.00×</text>
@@ -1931,14 +1931,14 @@
     } else if (t > 4) {
       waterTVal.textContent = t.toFixed(1) + ' °C (Normal contraction)';
       lakeIce.hidden = true;
-      lakeTopLbl.textContent = 'Surface: ' + t.toFixed(1) + ' °C cools & sinks';
+      lakeTopLbl.textContent = t.toFixed(1) + ' °C · cooling, sinks';
       lakeFlowLbl.textContent = '↕ Convection mixes lake';
       lakeBotLbl.textContent = 'Deep water cooling toward 4 °C';
     } else {
       waterTVal.textContent = t.toFixed(1) + ' °C (Anomalous expansion!)';
       lakeIce.hidden = t > 0.6;
-      lakeTopLbl.textContent = t <= 0.6 ? 'Ice cap at 0 °C (floats!)' : 'Surface: ' + t.toFixed(1) + ' °C (less dense, stays up)';
-      lakeFlowLbl.textContent = '— No sinking; surface stays on top —';
+      lakeTopLbl.textContent = t <= 0.6 ? 'Ice cap at 0 °C (floats)' : t.toFixed(1) + ' °C · stays at top';
+      lakeFlowLbl.textContent = 'Stable layers · little mixing';
       lakeBotLbl.textContent = 'Deep water can stay near 4 °C';
     }
   }
@@ -1982,7 +1982,7 @@
       bar.setAttribute('x', '38');
       bar.setAttribute('width', '284');
       bar.setAttribute('fill', dt > 0 ? '#d998a7' : '#8b97a8');
-      status.textContent = dt === 0 ? 'No heating yet → zero thermal stress' : 'Rigid walls resist growth → compressive stress = ' + stressMPa.toFixed(1) + ' MPa';
+      status.textContent = dt === 0 ? 'Fixed ends · zero stress' : 'Fixed ends · compression ' + stressMPa.toFixed(1) + ' MPa';
       status.setAttribute('fill', dt === 0 ? '#677085' : '#d6345a');
     } else {
       walls.hidden = true;
@@ -1991,7 +1991,7 @@
       bar.setAttribute('x', (38 - growPx / 2).toFixed(1));
       bar.setAttribute('width', (284 + growPx).toFixed(1));
       bar.setAttribute('fill', '#7ab8d9');
-      status.textContent = 'Free ends expand by ' + dlMm.toFixed(2) + ' mm → idealised thermal stress = 0 MPa';
+      status.textContent = 'Free growth ' + dlMm.toFixed(2) + ' mm · zero stress';
       status.setAttribute('fill', '#0f9467');
     }
   }
