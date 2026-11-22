@@ -28,6 +28,7 @@
   }
 
   [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   html { scroll-behavior: smooth; }
@@ -137,12 +138,12 @@
 
   .pill-row {
     position: absolute; top: 8px; left: 8px; right: 8px;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
     gap: 6px; pointer-events: none; z-index: 5;
   }
   .pill {
-    font: 800 11.5px ui-monospace, Menlo, Consolas, monospace;
-    padding: 4px 9px; border-radius: 8px;
+    font: 800 clamp(9px, 2.6vw, 11.5px) ui-monospace, Menlo, Consolas, monospace;
+    padding: 4px 6px; border-radius: 8px;
     background: rgba(255,255,255,.94); border: 1px solid var(--border);
     color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.05);
   }
@@ -634,7 +635,7 @@
     <!-- VISUAL FIRST -->
     <div class="stage-wrap">
       <div class="pill-row">
-        <span class="pill cold" id="ring-temp-pill">25 °C · Cold iron</span>
+        <span class="pill cold" id="ring-temp-pill">Cold iron · 0% heating</span>
         <span class="pill hot" id="ring-fit-pill">Too tight to fit</span>
       </div>
       <canvas id="ring-canvas" width="520" height="235" aria-label="Iron ring expanding when heated to fit over a wooden wheel rim"></canvas>
@@ -647,7 +648,7 @@
     <div class="sl-box">
       <div class="sl-head">
         <span>Heat the iron ring (illustrative control)</span>
-        <b id="ring-sl-val">25 °C</b>
+        <b id="ring-sl-val">0% heating</b>
       </div>
       <input type="range" id="ring-slider" min="0" max="100" step="1" value="0" aria-label="Heat the iron ring">
       <div class="sl-ends">
@@ -655,6 +656,7 @@
         <span>Hotter ring (fits rim)</span>
       </div>
       <p class="small" id="ring-desc">At first: the ring's inner opening is smaller than the wooden wheel rim.</p>
+      <p class="small">Size changes are greatly exaggerated so you can see the hole widen. The heating slider is qualitative, not a real temperature or energy scale.</p>
     </div>
 
     <!-- EXPLAIN SECOND -->
@@ -915,7 +917,7 @@
       <div class="ex-ans">
         <strong>Answer:</strong> The different sensation is caused by different rates of heat flow, because metal conducts heat better than wood. Its temperature need not be higher or lower.
       </div>
-      <p class="small">The detailed explanation of conduction is in §10.9.1. Read the official NCERT Exemplar question paper (Chapter Eleven) for the original wording.</p>
+      <p class="small">The detailed explanation of conduction is in §10.9.1. Read the official <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar question paper (Chapter Eleven)</a> for the original wording.</p>
     </div>
   </section>
 
@@ -968,7 +970,7 @@
   </div>
 
   <footer>
-    <p>Sources: NCERT Class XI Physics, “Thermal Properties of Matter”, §10.1 and section headings 10.2–10.10; NCERT Exemplar Chapter Eleven questions 11.6 and 11.15. All visualisations are original conceptual simulations (heating curve and ring sizes are schematic, not laboratory measurements).</p>
+    <p>Sources: NCERT Class XI Physics, “Thermal Properties of Matter”, §10.1 and section headings 10.2–10.10; <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Chapter Eleven questions 11.6 and 11.15</a>. All visualisations are original conceptual simulations (heating curve and ring sizes are schematic, not laboratory measurements).</p>
     <p>Keyboard-accessible predictions reveal answers on the spot; all simulations run locally with zero external image dependencies.</p>
   </footer>
 </main>
@@ -1101,7 +1103,7 @@
   }
 
   hookSkip.addEventListener('click', () => {
-    hookHeat = 92;
+    hookHeat = 84;
     finishHookWatch();
   });
 
@@ -1154,8 +1156,8 @@
   function drawHook(tSec, dt) {
     if (hookRunning && !hookPaused) {
       hookHeat += dt * 7.2;
-      if (hookHeat >= 94) {
-        hookHeat = 94;
+      if (hookHeat >= 84) {
+        hookHeat = 84;
         finishHookWatch();
       }
     }
@@ -1468,14 +1470,16 @@
   const ringSlVal = document.getElementById('ring-sl-val');
   const ringDesc = document.getElementById('ring-desc');
   let ringHeat = 0;
+  const RIM_RADIUS = 58;
+  function ringHoleRadius(heatLevel) { return 51 + (heatLevel / 100) * 12; }
 
   ringSlider.addEventListener('input', e => {
     ringHeat = parseFloat(e.target.value);
-    const temp = Math.round(25 + ringHeat * 5.75);
-    ringTempPill.textContent = `${temp} °C · ${ringHeat < 30 ? 'Cold iron' : ringHeat < 65 ? 'Warming iron' : 'Red-hot iron'}`;
+    // Heating level is qualitative: drawn radial change is intentionally exaggerated.
+    ringTempPill.textContent = `${ringHeat < 30 ? 'Cool iron' : ringHeat < 65 ? 'Warming iron' : 'Hot iron'} · ${ringHeat}% heating`;
     ringTempPill.className = 'pill ' + (ringHeat < 35 ? 'cold' : 'hot');
-    ringSlVal.textContent = temp + ' °C';
-    const fits = ringHeat >= 62;
+    ringSlVal.textContent = ringHeat + '% heating';
+    const fits = ringHoleRadius(ringHeat) >= RIM_RADIUS;
     ringFitPill.textContent = fits ? '✓ Fits over wheel rim!' : 'Too tight to fit';
     ringFitPill.className = 'pill ' + (fits ? 'ok' : 'hot');
     ringDesc.textContent = fits
@@ -1486,9 +1490,9 @@
   function drawRing(tSec) {
     rCtx.clearRect(0, 0, 520, 235);
     const cx = 260, cy = 126;
-    const rimR = 58; // fixed wooden wheel rim radius
+    const rimR = RIM_RADIUS; // fixed wooden wheel rim radius
     const frac = ringHeat / 100;
-    const innerR = 51 + frac * 12; // 51 -> 63 (passes 58 at ~58-62%)
+    const innerR = ringHoleRadius(ringHeat); // 51 -> 63 (passes 58 at ~58-62%)
     const outerR = innerR + 18 + frac * 2.5;
 
     // Wooden wheel background circle
