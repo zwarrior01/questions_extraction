@@ -535,8 +535,23 @@
       <div class="verdict" id="hook-verdict"></div>
       <div class="explain">
         <p><b>1. Water cannot pile up or compress.</b> Every second, the exact same volume of water entering the wide pipe must exit the narrow throat.</p>
-        <p><b>2. Halving diameter quarters the area.</b> A circular pipe's cross-section scales with diameter squared (\(A = \tfrac{\pi}{4}d^2\)), so half the diameter means <b>\(\tfrac{1}{4}\) the area</b>.</p>
-        <p><b>3. Four times tighter means four times faster.</b> To push the same volume through \(\tfrac{1}{4}\) the opening, the water must stretch <b>4× longer</b> and shoot through at <b>\(4 \times 2 = 8\text{ cm/s}\)</b>.</p>
+        <p><b>2. Halving diameter quarters the area.</b> For a circular pipe, \(A = \frac{\pi d^2}{4}\). Therefore:</p>
+        <div class="board green">
+          \[\begin{aligned}
+          \frac{A_2}{A_1} &= \left(\frac{d_2}{d_1}\right)^2 \\
+          &= \left(\frac{2}{4}\right)^2 \\
+          &= \frac{1}{4}
+          \end{aligned}\]
+        </div>
+        <p><b>3. Four times tighter means four times faster.</b> The same volume per second must pass through one-quarter the area. Once the marked water packet is fully in the throat, its length is four times greater (schematic, ignoring the transition region).</p>
+        <div class="board green">
+          \[\begin{aligned}
+          A_1v_1 &= A_2v_2 \\
+          v_2 &= \frac{A_1}{A_2}\,v_1 \\
+          &= 4\,(2\,\mathrm{cm/s}) \\
+          &= 8\,\mathrm{cm/s}
+          \end{aligned}\]
+        </div>
         <div class="rule">Rule: In steady incompressible flow, volume per second (\(A v\)) is constant — never speed.</div>
       </div>
       <div class="row-2">
@@ -705,7 +720,10 @@
       \Delta m_R &= \rho_R A_R v_R \Delta t \\
       \Delta m_Q &= \rho_Q A_Q v_Q \Delta t
       \end{aligned}\]
-      \[\rho_P A_P v_P \Delta t = \rho_R A_R v_R \Delta t = \rho_Q A_Q v_Q \Delta t\]
+      \[\begin{aligned}
+      \rho_P A_P v_P \Delta t &= \rho_R A_R v_R \Delta t \\
+      &= \rho_Q A_Q v_Q \Delta t
+      \end{aligned}\]
       <div class="eq-label">NCERT equation (9.9): conservation of mass for steady flow.</div>
     </div>
 
@@ -714,9 +732,9 @@
     <div class="board green">
       \[\begin{aligned}
       \rho_P A_P v_P &= \rho_R A_R v_R \\
-      \rho_R A_R v_R &= \rho_Q A_Q v_Q \\
+      &= \rho_Q A_Q v_Q \\
       A_P v_P &= A_R v_R \\
-      A_R v_R &= A_Q v_Q
+      &= A_Q v_Q
       \end{aligned}\]
     </div>
 
@@ -1125,7 +1143,7 @@ function smoothstep(edge0, edge1, x) {
     dots.push({ u: (i / 36), lane: ((i % 5) - 2) / 2.6 });
   }
   // Highlighted water slug (equal volume)
-  let slugPos = 0.08;
+  let slugTail = 0.06, slugHead = 0.108;
 
   function setStep(n) {
     maxStep = Math.max(maxStep, n);
@@ -1152,7 +1170,7 @@ function smoothstep(edge0, edge1, x) {
   btnGo.onclick = () => {
     if (!guess) return;
     simT = 0;
-    slugPos = 0.06;
+    slugTail = 0.06; slugHead = 0.108;
     state = 'running';
     btnPause.textContent = 'Pause';
     setStep(2);
@@ -1165,7 +1183,7 @@ function smoothstep(edge0, edge1, x) {
 
   btnReplay.onclick = () => {
     simT = 0;
-    slugPos = 0.06;
+    slugTail = 0.06; slugHead = 0.108;
     state = 'running';
     btnPause.textContent = 'Pause';
     setStep(2);
@@ -1203,13 +1221,16 @@ function smoothstep(edge0, edge1, x) {
     if (state === 'running') {
       simT += dt;
       timerEl.textContent = simT.toFixed(2) + ' s';
-      const baseSpeed = 0.11;
+      const baseSpeed = 0.09;
       dots.forEach(d => {
         d.u += baseSpeed * speedAt(d.u) * dt;
         if (d.u > 1.02) d.u -= 1.04;
       });
-      slugPos += baseSpeed * speedAt(slugPos) * dt;
-      if (slugPos > 0.92) slugPos = 0.06;
+      // Both packet faces advect at local speed; the material volume stretches
+      // naturally through the constriction rather than being resized ad hoc.
+      slugTail += baseSpeed * speedAt(slugTail) * dt;
+      slugHead += baseSpeed * speedAt(slugHead) * dt;
+      if (slugHead > 0.99) { slugTail = 0.06; slugHead = 0.108; }
 
       const progWide = Math.min(100, (simT / DURATION) * 25);
       const progThroat = Math.min(100, (simT / DURATION) * 100);
@@ -1249,10 +1270,9 @@ function smoothstep(edge0, edge1, x) {
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Equal-volume highlighted packet (stretches 4x in throat!)
-    const lenPacket = 0.048 * speedAt(slugPos);
-    const uA = Math.max(0.01, slugPos - lenPacket / 2);
-    const uB = Math.min(0.99, slugPos + lenPacket / 2);
+    // Same material packet at every frame; faces move with the fluid.
+    const uA = slugTail;
+    const uB = slugHead;
     ctx.beginPath();
     for (let i = 0; i <= 16; i++) {
       const u = uA + (uB - uA) * (i / 16);
@@ -1264,9 +1284,9 @@ function smoothstep(edge0, edge1, x) {
       ctx.lineTo(xOf(u), cy + halfH(u, h) - 2);
     }
     ctx.closePath();
-    ctx.fillStyle = slugPos > 0.48 ? 'rgba(224,138,18,0.28)' : 'rgba(11,127,184,0.26)';
+    ctx.fillStyle = slugHead > 0.48 ? 'rgba(224,138,18,0.28)' : 'rgba(11,127,184,0.26)';
     ctx.fill();
-    ctx.strokeStyle = slugPos > 0.48 ? '#c76f07' : '#0b7fb8';
+    ctx.strokeStyle = slugHead > 0.48 ? '#c76f07' : '#0b7fb8';
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
@@ -1471,9 +1491,11 @@ function smoothstep(edge0, edge1, x) {
   }
   function speedFactor(u) {
     const s = smoothstep(0.35, 0.72, u);
-    const base = 1 + 2.4 * s;
-    if (steady) return base;
-    return base * (1 + 0.45 * Math.sin(t * 4.2 + u * 2));
+    const radiusScale = 1 - 0.5 * s;
+    const continuityRatio = 1 / (radiusScale * radiusScale);
+    // Same time-dependent flux at each cross-section (idealised unsteady mode).
+    const timeFactor = steady ? 1 : 1 + 0.4 * Math.sin(t * 4.2);
+    return continuityRatio * timeFactor;
   }
 
   function drawSteady(dt) {
@@ -1544,11 +1566,11 @@ function smoothstep(edge0, edge1, x) {
 
     // Sensor P and Sensor Q
     const uP = 0.22, uQ = 0.78;
-    const drawProbe = (u, lbl, color, baseLen) => {
+    const drawProbe = (u, lbl, color) => {
       const x = xOf(u), y = centerY(u, h);
       const dy = (centerY(u + 0.01, h) - centerY(u - 0.01, h)) / (0.02 * span);
-      const ang = Math.atan(dy) + (steady ? 0 : 0.28 * Math.sin(t * 4.5 + u * 5));
-      const len = baseLen * (steady ? 1 : (1 + 0.4 * Math.sin(t * 4.2 + u * 2)));
+      const ang = Math.atan(dy); // tangent to centreline in both modes
+      const len = Math.min(90, 22 * speedFactor(u));
       ctx.beginPath();
       ctx.arc(x, y, 4.5, 0, Math.PI * 2);
       ctx.fillStyle = '#fff';
@@ -1561,12 +1583,12 @@ function smoothstep(edge0, edge1, x) {
       ctx.font = '800 12px -apple-system, sans-serif';
       ctx.fillText(lbl, x - 5, y - halfH(u, h) - 8);
     };
-    drawProbe(uP, 'P', '#0b7fb8', 26);
-    drawProbe(uQ, 'Q', '#c76f07', 58);
+    drawProbe(uP, 'P', '#0b7fb8');
+    drawProbe(uQ, 'Q', '#c76f07');
 
     // Mini readout badges
-    const vP = (2.0 * (steady ? 1 : (1 + 0.4 * Math.sin(t * 4.2 + 0.4)))).toFixed(1);
-    const vQ = (6.8 * (steady ? 1 : (1 + 0.4 * Math.sin(t * 4.2 + 1.5)))).toFixed(1);
+    const vP = (2.0 * speedFactor(uP)).toFixed(1);
+    const vQ = (2.0 * speedFactor(uQ)).toFixed(1);
     ctx.fillStyle = 'rgba(255,255,255,0.92)';
     ctx.strokeStyle = '#e3dfd5';
     ctx.lineWidth = 1;
