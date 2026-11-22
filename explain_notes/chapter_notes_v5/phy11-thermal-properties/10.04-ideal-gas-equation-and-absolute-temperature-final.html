@@ -151,11 +151,12 @@
   .metric {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 10px; padding: 8px 9px; display: grid; gap: 1px;
+    min-width: 0;
   }
   .metric .mlab { font-size: 11px; font-weight: 750; color: var(--muted); }
   .metric .mval {
     font: 800 15px ui-monospace, Menlo, Consolas, monospace;
-    color: var(--text);
+    color: var(--text); overflow-wrap: anywhere;
   }
   .metric .msub { font-size: 11px; color: var(--muted); }
   .metric.t-m { border-top: 3px solid var(--t-col); }
@@ -210,7 +211,8 @@
 
   .sl { display: grid; gap: 3px; }
   .sl label {
-    display: flex; justify-content: space-between; align-items: baseline;
+    display: flex; flex-wrap: wrap; gap: 2px 10px;
+    justify-content: space-between; align-items: baseline;
     font-size: 13px; font-weight: 700; color: var(--soft);
   }
   .sl label b { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
@@ -221,7 +223,7 @@
   input[type=range].v-sl { accent-color: var(--v-col); }
   input[type=range].n-sl { accent-color: var(--n-col); }
   .sl-ends {
-    display: flex; justify-content: space-between;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px;
     font-size: 11px; color: var(--muted); font-weight: 600;
   }
 
@@ -493,7 +495,7 @@
         <canvas id="boyle-canvas" width="560" height="210" aria-label="Interactive Boyle's law cylinder and pressure versus volume curve"></canvas>
       </div>
       <div class="sl">
-        <label for="boyle-slider">Adjust volume <i>V</i> <b id="boyle-v-val">1.00 L → <i>P</i> = 100.0 kPa</b></label>
+        <label for="boyle-slider">Adjust volume <i>V</i> <b id="boyle-v-val">1.00 L · <i>P</i> = 100.0 kPa</b></label>
         <input type="range" id="boyle-slider" class="v-sl" min="0.45" max="2.00" step="0.05" value="1.00">
         <div class="sl-ends"><span>0.45 L (compressed)</span><span>2.00 L (expanded)</span></div>
       </div>
@@ -513,7 +515,7 @@
       </div>
       <div class="sl">
         <label for="charles-slider">Adjust temperature <b id="charles-t-val">20 °C (293.15 K) → <i>V</i> = 1.000 L</b></label>
-        <input type="range" id="charles-slider" class="t-sl" min="0" max="350" step="1" value="20">
+        <input type="range" id="charles-slider" class="t-sl" min="0" max="350" step="0.05" value="20">
         <div class="sl-ends"><span>0 °C (273.15 K)</span><span>350 °C (623.15 K)</span></div>
       </div>
       <div class="chip-row" id="charles-presets">
@@ -809,7 +811,7 @@
       </div>
 
       <div class="rule-box">Answer: −40 °C = −40 °F numerically. On the kelvin scale it is 233.15 K.</div>
-      <p class="small">For the full Exemplar problem set see the official NCERT Exemplar PDF. The linked chapter has no separate solutions PDF recorded in the source database.</p>
+      <p class="small">For the full Exemplar problem set see the <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">official NCERT Exemplar PDF</a>. The linked chapter has no separate solutions PDF recorded in the source database.</p>
     </div>
   </section>
 
@@ -846,7 +848,7 @@
   </section>
 
   <footer class="foot">
-    <div>Study source: NCERT Class XI Physics, Chapter 10 “Thermal Properties of Matter”, §10.4 and Figs 10.2–10.4; NCERT textbook &amp; Exemplar problems.</div>
+    <div>Study source: NCERT Class XI Physics, Chapter 10 “Thermal Properties of Matter”, §10.4 and Figs 10.2–10.4; <a href="https://ncert.nic.in/textbook/pdf/keph203.pdf" target="_blank" rel="noopener noreferrer">NCERT textbook PDF</a> · <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar PDF</a>.</div>
     <div>Interactive teaching page · Aligned LaTeX maths · Mobile-first light theme.</div>
   </footer>
 </main>
@@ -942,13 +944,14 @@
     $('hook-steps').querySelectorAll('button').forEach(b => {
       const s = +b.dataset.s;
       b.classList.toggle('on', s === n);
-      b.disabled = s > hkState.maxStep;
+      b.disabled = s > hkState.maxStep || (hkState.running && s !== 2);
     });
   }
   $('hook-steps').querySelectorAll('button').forEach(b => b.onclick = () => setHookStep(+b.dataset.s));
 
   $('hook-pred-grid').querySelectorAll('.pbtn').forEach(btn => {
     btn.onclick = () => {
+      if (hkState.maxStep > 1) return; // Prediction is locked once submitted.
       hkState.guess = btn.dataset.ans;
       $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === btn));
       $('hook-start').disabled = false;
@@ -960,6 +963,8 @@
     if (!hkState.guess) return;
     hkState.mode = 'locked';
     hkState.tC = 20;
+    hkState.heatGlow = 0;
+    $('hook-prog').style.width = '0%';
     hkState.running = true;
     hkState.paused = false;
     $('hook-pause').textContent = 'Pause';
@@ -1006,8 +1011,15 @@
     hkState.mode = 'locked';
     hkState.tC = 20;
     hkState.running = false;
+    hkState.paused = false;
+    hkState.heatGlow = 0;
     hkState.guess = null;
     hkState.maxStep = 1;
+    $('hook-prog').style.width = '0%';
+    $('hook-pause').textContent = 'Pause';
+    $('hook-slider').value = 20;
+    $('hook-slider-val').textContent = '20 °C';
+    $('hook-mode-caption').textContent = 'Locked: With the same gas amount and fixed volume, a higher temperature produces higher pressure.';
     $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.remove('selected'));
     $('hook-start').disabled = true;
     $('hook-start').textContent = 'Pick your guess first';
@@ -1222,10 +1234,15 @@
     ctx.strokeStyle = '#677085'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
 
-    // PV area rectangle
+    // Guides mark the selected (V, P) state; a truncated rectangle would
+    // misleadingly suggest an area equal to PV on nonzero-based axes.
     const px = xOf(boyleV), pyPt = yOf(P);
-    ctx.fillStyle = 'rgba(11,127,184,0.10)';
-    ctx.fillRect(gx, pyPt, px - gx, gy + gh - pyPt);
+    ctx.save(); ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(11,127,184,0.40)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(px, pyPt); ctx.lineTo(px, gy + gh);
+    ctx.moveTo(px, pyPt); ctx.lineTo(gx, pyPt);
+    ctx.stroke(); ctx.restore();
 
     // Hyperbola curve
     ctx.strokeStyle = C.blue; ctx.lineWidth = 2.8;
@@ -1253,7 +1270,7 @@
   $('boyle-slider').oninput = e => {
     boyleV = +e.target.value;
     const P = 100 / boyleV;
-    $('boyle-v-val').innerHTML = `${boyleV.toFixed(2)} L → <i>P</i> = ${P.toFixed(1)} kPa`;
+    $('boyle-v-val').innerHTML = `${boyleV.toFixed(2)} L · <i>P</i> = ${P.toFixed(1)} kPa`;
     $('boyle-pv-pill').innerHTML = `<i>PV</i> = ${(P * boyleV).toFixed(1)} kPa·L`;
     drawBoyle();
   };
@@ -1338,7 +1355,7 @@
 
   function setCharlesTC(val) {
     chTC = val;
-    $('charles-slider').value = Math.round(val);
+    $('charles-slider').value = val;
     const T = chTC + 273.15, V = T / 293.15;
     $('charles-t-val').innerHTML = `${chTC.toFixed(1)} °C (${T.toFixed(2)} K) → <i>V</i> = ${V.toFixed(3)} L`;
     $('charles-presets').querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.tc - chTC) < 0.6));
@@ -1474,11 +1491,10 @@
     const xOf = tc => gx + ((tc + 300) / 470) * gw;
     const yOf = p => gy + gh - (p / 190) * gh;
 
-    // Subtle condensation zone near -273.15 °C
-    ctx.fillStyle = 'rgba(199,111,7,0.08)';
-    ctx.fillRect(xOf(-273.15), gy, xOf(-180) - xOf(-273.15), gh);
-    ctx.fillStyle = C.amber; ctx.font = '700 10px -apple-system, sans-serif';
-    ctx.fillText('Real gases condense', xOf(-266), gy + 14);
+    // No universal condensation zone exists; the left part of this graph
+    // is an ideal-model extrapolation, not measurements of a real gas.
+    ctx.fillStyle = C.amber; ctx.font = '700 11px -apple-system, sans-serif';
+    ctx.fillText('Ideal extrapolation only', xOf(-266), gy + 14);
 
     // Grid
     ctx.strokeStyle = '#e7e2d7'; ctx.lineWidth = 1;
@@ -1496,13 +1512,13 @@
     // Helper to plot a gas line (slope determined by P0 at 0 °C)
     function plotGas(pAt0, solidCol, label) {
       const pOf = tc => pAt0 * ((tc + 273.15) / 273.15);
-      // Dashed extrapolation -273.15 to 0
+      // Dashed ideal-model extension from -273.15 °C to 0 °C
       ctx.save();
       ctx.setLineDash([6, 5]);
       ctx.strokeStyle = C.amber; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(xOf(-273.15), yOf(0)); ctx.lineTo(xOf(0), yOf(pAt0)); ctx.stroke();
       ctx.restore();
-      // Solid measured range 0 to 150
+      // Solid illustrative ideal-model range 0 °C to 150 °C
       ctx.strokeStyle = solidCol; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(xOf(0), yOf(pAt0)); ctx.lineTo(xOf(150), yOf(pOf(150))); ctx.stroke();
       // Label near end
