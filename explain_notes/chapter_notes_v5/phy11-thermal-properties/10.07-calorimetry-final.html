@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.7 Calorimetry | NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --card: #faf9f6;
+  --border: #e3dfd5;
+  --text: #1d2433;
+  --muted: #677085;
+  --soft: #3b4456;
+  --blue: #0b7fb8;
+  --blue-bg: #eef7fc;
+  --green: #0f9467;
+  --green-bg: #ecf9f4;
+  --amber: #c76f07;
+  --amber-bg: #fef6ea;
+  --rose: #d6345a;
+  --rose-bg: #fdf0f3;
+  --violet: #7046d8;
+  --violet-bg: #f4f0fd;
+  --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  --radius: 14px;
+}
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--text); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100;
+  font-size: 13px; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
+
+/* Sticky top navigation */
+.top-nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(245, 243, 238, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px max(12px, env(safe-area-inset-left));
+}
+.nav-inner {
+  max-width: 680px; margin: 0 auto;
+  display: flex; gap: 6px; overflow-x: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-pill {
+  flex: 0 0 auto;
+  text-decoration: none;
+  font-size: 12px; font-weight: 700;
+  padding: 7px 12px; border-radius: 999px;
+  background: var(--surface); color: var(--soft);
+  border: 1px solid var(--border);
+  transition: background .15s, color .15s, border-color .15s;
+  min-height: 36px; display: inline-flex; align-items: center;
+}
+.nav-pill:hover, .nav-pill.active {
+  background: var(--text); color: #fff; border-color: var(--text);
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+  display: grid;
+  gap: 18px;
+}
+
+/* Header */
+.hero { display: grid; gap: 6px; padding-top: 4px; }
+.kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--blue);
+}
+h1 {
+  font-size: 28px; font-weight: 850; letter-spacing: -.025em;
+  line-height: 1.15; color: var(--text);
+}
+.sub { color: var(--muted); font-size: 14.5px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip {
+  font-size: 11.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--soft);
+}
+
+/* Panels & Sections */
+.section-head {
+  display: grid; gap: 3px; margin-top: 8px;
+}
+.sec-num {
+  font-size: 11px; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--amber);
+}
+h2 {
+  font-size: 20px; font-weight: 800; letter-spacing: -.015em;
+  line-height: 1.25; color: var(--text);
+}
+h3 {
+  font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.3;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 12px;
+}
+.panel p { font-size: 14.5px; color: var(--soft); }
+.small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+/* Step tabs (Rolling Race Lab style) */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.steps button {
+  font: inherit; font-size: 12px; font-weight: 800;
+  min-height: 40px; padding: 7px 4px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  cursor: pointer; transition: all .15s;
+}
+.steps button:disabled { opacity: .45; cursor: not-allowed; }
+.steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* Stage / Visual Box */
+.stage-wrap {
+  position: relative; width: 100%; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(180deg, #edf4f9 0%, #f9f7f2 72%, #efeae0 100%);
+  border: 1px solid var(--border);
+}
+.stage-badge {
+  position: absolute; top: 8px; left: 8px;
+  font-size: 11px; font-weight: 800;
+  padding: 4px 9px; border-radius: 7px;
+  background: rgba(255,255,255,.92); border: 1px solid var(--border);
+  color: var(--soft); z-index: 5; pointer-events: none;
+}
+.stage-readout {
+  position: absolute; top: 8px; right: 8px;
+  font: 800 12px ui-monospace, Menlo, monospace;
+  padding: 4px 9px; border-radius: 7px;
+  background: rgba(255,255,255,.94); border: 1px solid var(--border);
+  color: var(--green); z-index: 5; pointer-events: none;
+}
+
+/* Prediction buttons */
+.pred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 500px) { .pred-grid.four { grid-template-columns: repeat(4, 1fr); } }
+.pbtn {
+  font: inherit; min-height: 48px; padding: 10px 8px;
+  border-radius: 11px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--soft);
+  font-size: 13.5px; font-weight: 800; text-align: center;
+  cursor: pointer; transition: all .15s;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.pbtn span.hint { font-size: 11px; font-weight: 600; color: var(--muted); }
+.pbtn.selected {
+  border-color: var(--text); background: #fff;
+  box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+}
+.pbtn.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); box-shadow: none; }
+.pbtn.wrong { border-color: var(--rose); background: var(--rose-bg); color: var(--rose); box-shadow: none; }
+
+/* Action buttons */
+.btn {
+  font: inherit; min-height: 46px; padding: 10px 14px;
+  border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  font-size: 14.5px; font-weight: 800; cursor: pointer;
+  transition: transform .1s, background .15s;
+}
+.btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+.btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn.violet { background: var(--violet); color: #fff; border-color: var(--violet); }
+.btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.btn-row.even { grid-template-columns: 1fr 1fr; }
+.btn-sm {
+  font: inherit; min-height: 36px; padding: 6px 11px;
+  border-radius: 9px; border: 1px solid var(--border);
+  background: var(--card); color: var(--soft);
+  font-size: 12px; font-weight: 750; cursor: pointer;
+}
+.btn-sm.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* Verdict / Callout boxes */
+.verdict {
+  padding: 12px 13px; border-radius: 11px;
+  border: 1.5px solid var(--border); background: var(--card);
+  font-size: 14px; color: var(--soft); display: grid; gap: 6px;
+}
+.verdict.ok { border-color: #9edec7; background: var(--green-bg); }
+.verdict.ok strong.v-head { color: var(--green); }
+.verdict.miss { border-color: #f2b6c4; background: var(--rose-bg); }
+.verdict.miss strong.v-head { color: var(--rose); }
+.verdict.note { border-color: #f0d2a5; background: var(--amber-bg); }
+.verdict.note strong.v-head { color: var(--amber); }
+.verdict.info { border-color: #b7dcf0; background: var(--blue-bg); }
+.verdict.info strong.v-head { color: var(--blue); }
+
+/* Metric tiles */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 11px; padding: 10px 8px; text-align: center;
+  display: grid; gap: 2px;
+}
+.stat .lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+.stat .val { font-size: 17px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.stat .sub-lbl { font-size: 10.5px; color: var(--muted); }
+.c-rose { color: var(--rose) !important; }
+.c-blue { color: var(--blue) !important; }
+.c-amber { color: var(--amber) !important; }
+.c-green { color: var(--green) !important; }
+.c-violet { color: var(--violet) !important; }
+
+/* Energy bars */
+.ebar-group { display: grid; gap: 8px; }
+.ebar-row { display: grid; gap: 4px; }
+.ebar-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 12.5px; font-weight: 750; color: var(--soft);
+}
+.ebar-track {
+  height: 16px; background: #ece8df; border-radius: 999px;
+  overflow: hidden; display: flex;
+}
+.ebar-fill {
+  height: 100%; transition: width .25s ease;
+}
+.ebar-fill.rose { background: var(--rose); }
+.ebar-fill.blue { background: var(--blue); }
+.ebar-fill.amber { background: var(--amber); }
+.ebar-fill.violet { background: var(--violet); }
+.ebar-legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+}
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: -1px; }
+
+/* Sliders & Toggles */
+.ctrl-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 11px; padding: 12px; display: grid; gap: 11px;
+}
+.slider-row { display: grid; gap: 5px; }
+.slider-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; font-weight: 750; color: var(--text);
+}
+.slider-val { font-variant-numeric: tabular-nums; font-weight: 800; }
+input[type="range"] {
+  width: 100%; height: 6px; border-radius: 999px;
+  background: #ded9ce; outline: none; -webkit-appearance: none; appearance: none;
+  accent-color: var(--blue);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--text); border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer;
+}
+.slider-bounds {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--muted); font-weight: 600;
+}
+.toggle-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13.5px; font-weight: 700; color: var(--text);
+  cursor: pointer; padding: 4px 0;
+}
+.toggle-row input {
+  width: 20px; height: 20px; accent-color: var(--amber); cursor: pointer; flex: 0 0 auto;
+}
+
+/* Inline Predict-Here Card */
+.predict-card {
+  background: var(--card); border: 1.5px dashed #cfc9bc;
+  border-radius: 12px; padding: 12px; display: grid; gap: 8px;
+}
+.predict-tag {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--violet);
+}
+.predict-q { font-size: 14px; font-weight: 750; color: var(--text); }
+.predict-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.predict-ans {
+  font-size: 13.5px; color: var(--soft);
+  padding: 9px 11px; border-radius: 9px;
+  background: var(--green-bg); border: 1px solid #a8e2cd;
+}
+
+/* Board Math Box */
+.math-board {
+  background: #fbfaf7;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 11px;
+  padding: 12px 14px;
+  display: grid; gap: 8px;
+  overflow-x: auto;
+}
+.math-board.rose { border-left-color: var(--rose); }
+.math-board.violet { border-left-color: var(--violet); }
+.math-board.green { border-left-color: var(--green); }
+.board-label {
+  font-size: 11px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.math-scroll { overflow-x: auto; padding: 2px 0; }
+.katex-display { margin: 0.35em 0 !important; text-align: left !important; }
+
+/* Two-column formula cards */
+.two-col { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 520px) { .two-col { grid-template-columns: 1fr 1fr; } }
+.mini-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 11px; padding: 12px; display: grid; gap: 6px;
+}
+.mini-card.rose { border-top: 3px solid var(--rose); }
+.mini-card.blue { border-top: 3px solid var(--blue); }
+.mini-card.amber { border-top: 3px solid var(--amber); }
+.mini-card.green { border-top: 3px solid var(--green); }
+
+/* Calorimeter interactive diagram */
+.cal-hotspots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cal-btn {
+  font: inherit; min-height: 44px; padding: 8px 4px;
+  border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--soft);
+  font-size: 12px; font-weight: 800; cursor: pointer;
+  transition: all .15s;
+}
+.cal-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.cal-detail {
+  background: var(--blue-bg); border: 1px solid #b9def2;
+  border-radius: 11px; padding: 11px 13px;
+  font-size: 14px; color: var(--text);
+}
+
+/* Procedure strip */
+.proc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.proc-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 11px; padding: 10px; display: grid; gap: 4px;
+  align-content: start;
+}
+.proc-num {
+  width: 24px; height: 24px; border-radius: 999px;
+  background: var(--text); color: #fff;
+  font-size: 12px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.proc-card p { font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+
+/* Given / To Find / Idea / Answer blocks */
+.meta-grid { display: grid; gap: 8px; }
+.meta-row {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px;
+  font-size: 13.5px; color: var(--soft);
+}
+.meta-row strong.m-tag {
+  display: inline-block; font-size: 11px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--blue); margin-bottom: 3px;
+}
+
+/* Recall accordion */
+.recall-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px;
+}
+.recall-count {
+  font-size: 12px; font-weight: 800; color: var(--green);
+  background: var(--green-bg); border: 1px solid #a8e2cd;
+  padding: 4px 10px; border-radius: 999px;
+}
+.recall-list { display: grid; gap: 8px; }
+.recall-item {
+  border: 1px solid var(--border); border-radius: 11px;
+  background: var(--card); overflow: hidden;
+}
+.recall-q {
+  width: 100%; text-align: left; font: inherit;
+  min-height: 48px; padding: 11px 13px;
+  background: transparent; border: none; color: var(--text);
+  font-size: 14px; font-weight: 750; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.recall-q .chev {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: transform .2s;
+}
+.recall-item.open .recall-q .chev { transform: rotate(180deg); background: var(--green); color: #fff; border-color: var(--green); }
+.recall-a {
+  padding: 0 13px 12px; font-size: 13.8px; color: var(--soft);
+  border-top: 1px solid var(--border); padding-top: 10px;
+  background: var(--surface);
+}
+
+footer {
+  font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 14px; display: grid; gap: 6px;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#lesson-start">Skip to lesson</a>
+
+<nav class="top-nav" aria-label="Lesson sections">
+  <div class="nav-inner">
+    <a class="nav-pill active" href="#sec-hook">1. Mixing lab</a>
+    <a class="nav-pill" href="#sec-rule">2. The rule</a>
+    <a class="nav-pill" href="#sec-device">3. Calorimeter</a>
+    <a class="nav-pill" href="#sec-ex103">4. Example 10.3</a>
+    <a class="nav-pill" href="#sec-exemplar">5. Exemplar</a>
+    <a class="nav-pill" href="#sec-recall">6. Recall</a>
+  </div>
+</nav>
+
+<main id="lesson-start">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT Class 11 Physics &middot; Chapter 10 &middot; &sect;10.7</div>
+    <h1>Calorimetry</h1>
+    <p class="sub">Drop a 100 &deg;C aluminium sphere into cooler water. Why does everything settle near 23 &deg;C, not halfway to 60 &deg;C? Follow the energy, not just the temperatures.</p>
+    <div class="chip-row">
+      <span class="chip">Interactive mixing lab</span>
+      <span class="chip">Heat lost = heat gained</span>
+      <span class="chip">NCERT Example 10.3</span>
+      <span class="chip">2 linked Exemplar problems</span>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 01: HOOK EXPERIMENT (PREDICT -> WATCH -> WHY)     -->
+  <!-- ========================================================= -->
+  <section id="sec-hook" class="section-head">
+    <div class="sec-num">01 / Hook experiment &middot; Predict, watch, why</div>
+    <h2>Can a tiny hot sphere warm a whole cup?</h2>
+  </section>
+
+  <div class="panel">
+    <div class="steps" role="tablist" aria-label="Experiment steps">
+      <button id="hook-tab-1" class="on" type="button" onclick="setHookStep(1)">1. Predict</button>
+      <button id="hook-tab-2" type="button" disabled onclick="setHookStep(2)">2. Watch</button>
+      <button id="hook-tab-3" type="button" disabled onclick="setHookStep(3)">3. Why</button>
+    </div>
+
+    <!-- Animated Hook Stage -->
+    <div class="stage-wrap">
+      <div class="stage-badge" id="hook-badge">Ready &middot; insulated calorimeter</div>
+      <div class="stage-readout" id="hook-temp-pill">Water: 20.0 &deg;C</div>
+      <canvas id="hook-canvas" width="640" height="270" style="width:100%;height:auto;display:block;"></canvas>
+    </div>
+
+    <!-- STEP 1: PREDICT -->
+    <div id="hook-panel-1" style="display:grid;gap:10px;">
+      <p>A <strong>0.047 kg aluminium sphere at 100 &deg;C</strong> is dropped into a <strong>0.14 kg copper cup</strong> holding <strong>0.25 kg of water at 20 &deg;C</strong>. No heat escapes. Where will the final steady temperature settle?</p>
+      <div class="pred-grid four" id="hook-choices">
+        <button class="pbtn" type="button" onclick="pickHook(0)">~80 &deg;C<span class="hint">Near hot sphere</span></button>
+        <button class="pbtn" type="button" onclick="pickHook(1)">~60 &deg;C<span class="hint">Halfway point</span></button>
+        <button class="pbtn" type="button" onclick="pickHook(2)">~40 &deg;C<span class="hint">Warm bath</span></button>
+        <button class="pbtn" type="button" onclick="pickHook(3)">~23 &deg;C<span class="hint">Barely warmer</span></button>
+      </div>
+      <button class="btn go" id="hook-drop-btn" type="button" disabled onclick="runHookDrop()">Drop the sphere &rarr;</button>
+    </div>
+
+    <!-- STEP 2: WATCH -->
+    <div id="hook-panel-2" hidden style="display:grid;gap:10px;">
+      <p id="hook-watch-text">Dropping the 100 &deg;C sphere into 20 &deg;C water&hellip; watch the heat packets flow until both reach one temperature.</p>
+      <div class="ebar-group">
+        <div class="ebar-row">
+          <div class="ebar-head">
+            <span class="c-rose">Hot sphere: energy released</span>
+            <span id="hook-q-lost">0 J</span>
+          </div>
+          <div class="ebar-track"><div class="ebar-fill rose" id="hook-bar-lost" style="width:0%"></div></div>
+        </div>
+        <div class="ebar-row">
+          <div class="ebar-head">
+            <span><span class="c-blue">Water</span> + <span class="c-amber">copper cup</span>: energy received</span>
+            <span id="hook-q-gain">0 J</span>
+          </div>
+          <div class="ebar-track">
+            <div class="ebar-fill blue" id="hook-bar-w" style="width:0%"></div>
+            <div class="ebar-fill amber" id="hook-bar-cu" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="runHookDrop()">Replay drop</button>
+        <button class="btn go" id="hook-why-btn" type="button" disabled onclick="setHookStep(3)">See why &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: WHY -->
+    <div id="hook-panel-3" hidden style="display:grid;gap:10px;">
+      <div class="verdict" id="hook-verdict"></div>
+      <p>The aluminium sphere drops by <strong>77 &deg;C</strong> (100 &deg;C &rarr; 23.0 &deg;C) and releases <strong>3297 J</strong>. The water and copper cup absorb that exact same <strong>3297 J</strong>, yet their temperature rises by only <strong>3.0 &deg;C</strong> because water has a much larger mass and specific heat capacity.</p>
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="resetHook()">Try again</button>
+        <button class="btn primary" type="button" onclick="document.getElementById('live-lab').scrollIntoView({behavior:'smooth'})">Explore the sliders &darr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE MIXING LAB -->
+  <div class="panel" id="live-lab">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+      <h3>Live heat-balance lab</h3>
+      <span class="small">No heat escapes &middot; no phase change</span>
+    </div>
+
+    <!-- Live visual summary row -->
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="lbl">Aluminium (hot)</span>
+        <span class="val c-rose">100 &deg;C</span>
+        <span class="sub-lbl" id="lab-mal-tag">0.047 kg</span>
+      </div>
+      <div class="stat">
+        <span class="lbl">Water + cup</span>
+        <span class="val c-blue">20 &deg;C</span>
+        <span class="sub-lbl" id="lab-mw-tag">0.250 kg + cup</span>
+      </div>
+      <div class="stat" style="border-color:#9edec7;background:var(--green-bg);">
+        <span class="lbl">Equilibrium <i>T</i><sub>f</sub></span>
+        <span class="val c-green" id="lab-tf">23.0 &deg;C</span>
+        <span class="sub-lbl">Common final temp</span>
+      </div>
+    </div>
+
+    <!-- Live energy bars -->
+    <div class="ebar-group">
+      <div class="ebar-row">
+        <div class="ebar-head">
+          <span class="c-rose">Hot sphere: energy released (<i>Q</i><sub>Al</sub>)</span>
+          <span id="lab-qal" class="c-rose">3297 J</span>
+        </div>
+        <div class="ebar-track"><div class="ebar-fill rose" id="lab-bar-al" style="width:100%"></div></div>
+      </div>
+      <div class="ebar-row">
+        <div class="ebar-head">
+          <span>Cold bodies: energy received</span>
+          <span id="lab-qcold">3297 J</span>
+        </div>
+        <div class="ebar-track">
+          <div class="ebar-fill blue" id="lab-bar-w" style="width:95.1%"></div>
+          <div class="ebar-fill amber" id="lab-bar-cu" style="width:4.9%"></div>
+        </div>
+      </div>
+      <div class="ebar-legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Water: <b id="lab-qw">3135 J</b></span>
+        <span><i class="dot" style="background:var(--amber)"></i>Copper cup: <b id="lab-qcu">162 J</b></span>
+        <span>Same full bar = equal energy, not equal &Delta;<i>T</i></span>
+      </div>
+    </div>
+
+    <!-- Sliders -->
+    <div class="ctrl-box">
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="sl-al">Aluminium mass (<i>m</i><sub>Al</sub>)</label>
+          <span class="slider-val c-rose" id="val-al">0.047 kg</span>
+        </div>
+        <input id="sl-al" type="range" min="0.025" max="0.150" step="0.001" value="0.047" oninput="updateLab()">
+        <div class="slider-bounds"><span>0.025 kg</span><span>0.150 kg</span></div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="sl-w">Water mass (<i>m</i><sub>w</sub>)</label>
+          <span class="slider-val c-blue" id="val-w">0.250 kg</span>
+        </div>
+        <input id="sl-w" type="range" min="0.100" max="0.500" step="0.005" value="0.250" oninput="updateLab()">
+        <div class="slider-bounds"><span>0.100 kg</span><span>0.500 kg</span></div>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="chk-cup" checked onchange="updateLab()">
+        <span>Count the 0.14 kg copper cup as another body that warms up</span>
+      </label>
+    </div>
+
+    <p class="small">Model: specific heat of aluminium inferred from NCERT Example 10.3 (about 912 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>), water 4180 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>, copper 386 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>; cup and water begin at 20 &deg;C. The sliders represent complete mixing, not the speed of the process.</p>
+
+    <!-- Inline Predict 1 -->
+    <div class="predict-card">
+      <div class="predict-tag">Predict here &middot; test on the sliders</div>
+      <div class="predict-q">If you double the mass of hot aluminium without changing the water, will the final temperature move closer to 100 &deg;C or 20 &deg;C?</div>
+      <div class="predict-opts">
+        <button class="btn-sm" type="button" onclick="checkInline(this, true, 'p1-ans')">Closer to 100 &deg;C</button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p1-ans')">Closer to 20 &deg;C</button>
+        <button class="btn-sm" type="button" onclick="setLabPreset(0.094, 0.250, true)">Test 2&times; <i>m</i><sub>Al</sub> on sliders</button>
+      </div>
+      <div class="predict-ans" id="p1-ans" hidden>
+        <strong>Closer to 100 &deg;C.</strong> The hot body's heat capacity grows, so it can give off more energy for each degree it cools (at 0.094 kg, <i>T</i><sub>f</sub> rises from 23.0 &deg;C to 25.8 &deg;C).
+      </div>
+    </div>
+
+    <!-- Inline Predict 2 -->
+    <div class="predict-card">
+      <div class="predict-tag">Predict here &middot; test the checkbox</div>
+      <div class="predict-q">If the copper cup also warms up, will the water finish slightly hotter or cooler?</div>
+      <div class="predict-opts">
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p2-ans')">Slightly hotter</button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, true, 'p2-ans')">Slightly cooler</button>
+        <button class="btn-sm" type="button" onclick="toggleCupDemo()">Toggle copper cup</button>
+      </div>
+      <div class="predict-ans" id="p2-ans" hidden>
+        <strong>Slightly cooler.</strong> Some heat must warm the copper vessel as well as the water. Turn off &ldquo;Count the copper cup&rdquo; to see <i>T</i><sub>f</sub> edge up from 23.0 &deg;C to 23.2 &deg;C.
+      </div>
+    </div>
+
+    <div class="verdict info">
+      <strong class="v-head">Connect the dots</strong>
+      <span>&sect;10.2 distinguished heat (energy crossing between bodies) from temperature (how hot a body is). &sect;10.6 gave the material rule $Q = m s \Delta T$. Calorimetry combines those ideas using conservation of energy. Next, &sect;10.8 adds heat used to melt or boil a substance.</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 02: THE ENTIRE PRINCIPLE                          -->
+  <!-- ========================================================= -->
+  <section id="sec-rule" class="section-head">
+    <div class="sec-num">02 / The entire principle</div>
+    <h2>Count every place the heat can go</h2>
+  </section>
+
+  <div class="panel">
+    <!-- VISUAL FIRST: Heat-Capacity Balance Seesaw -->
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+      <h3>Visual: Why <i>T</i><sub>f</sub> is a weighted balance point</h3>
+      <span class="small">Drag the heat-capacity weights</span>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-badge">Weighted temperature balance</div>
+      <div class="stage-readout" id="bal-tf-pill"><i>T</i><sub>f</sub> = 23.0 &deg;C</div>
+      <canvas id="balance-canvas" width="640" height="190" style="width:100%;height:auto;display:block;"></canvas>
+    </div>
+
+    <div class="predict-opts">
+      <button class="btn-sm active" id="bp-ncert" type="button" onclick="setBalancePreset('ncert')">NCERT setup (<i>C</i><sub>c</sub> &gg; <i>C</i><sub>h</sub>)</button>
+      <button class="btn-sm" id="bp-equal" type="button" onclick="setBalancePreset('equal')">Equal <i>C</i><sub>h</sub> = <i>C</i><sub>c</sub></button>
+      <button class="btn-sm" id="bp-hot" type="button" onclick="setBalancePreset('hot')">Heavy hot body (<i>C</i><sub>h</sub> &gt; <i>C</i><sub>c</sub>)</button>
+    </div>
+
+    <p>An isolated system exchanges no heat with its surroundings. Energy leaving the hotter body enters the colder bodies until they reach thermal equilibrium:</p>
+
+    <div class="math-board green">
+      <div class="board-label">Conservation of heat energy (isolated system, no phase change)</div>
+      <div class="math-scroll">
+        $$Q_{\mathrm{lost}} = Q_{\mathrm{gained}}$$
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card rose">
+        <h3 class="c-rose">Hot body cools</h3>
+        <p class="small">Lost heat is written as a positive drop:</p>
+        <div class="math-scroll">$$Q_h = m_h s_h (T_h - T_f)$$</div>
+      </div>
+      <div class="mini-card blue">
+        <h3 class="c-blue">Cold body warms</h3>
+        <p class="small">Gained heat is written as a positive rise:</p>
+        <div class="math-scroll">$$Q_c = m_c s_c (T_f - T_c)$$</div>
+      </div>
+    </div>
+
+    <p class="small">Here $m$ is mass, $s$ is specific heat capacity, $T_h$ is initial hot temperature, $T_c$ is initial cold temperature, and $T_f$ is the final common temperature. Temperature differences have the same numerical size in &deg;C and K.</p>
+
+    <!-- Board Derivation: aligned equals signs -->
+    <div class="math-board">
+      <div class="board-label">On the board &middot; sphere + water + copper cup</div>
+      <div class="math-scroll">
+        $$\begin{aligned}
+        Q_{\mathrm{Al}} &= Q_{\mathrm{water}} + Q_{\mathrm{cup}} \\
+        m_{\mathrm{Al}} s_{\mathrm{Al}} (T_h - T_f) &= m_{\mathrm{w}} s_{\mathrm{w}} (T_f - T_c) + m_{\mathrm{Cu}} s_{\mathrm{Cu}} (T_f - T_c) \\
+        C_h (T_h - T_f) &= C_c (T_f - T_c) \\
+        C_h T_h + C_c T_c &= (C_h + C_c) T_f \\
+        T_f &= \frac{C_h T_h + C_c T_c}{C_h + C_c}
+        \end{aligned}$$
+      </div>
+      <p class="small">Here $C_h = m_{\mathrm{Al}} s_{\mathrm{Al}}$ and $C_c = m_{\mathrm{w}} s_{\mathrm{w}} + m_{\mathrm{Cu}} s_{\mathrm{Cu}}$ are total heat capacities (in J K<sup>&minus;1</sup>), not temperatures. Only include bodies that actually exchange heat.</p>
+    </div>
+
+    <div class="verdict note">
+      <strong class="v-head">Typical trap</strong>
+      <span>Do not average temperatures unless the two bodies have equal heat capacities. Equal masses alone are not enough when their specific heats differ. Also, a real calorimeter only reduces heat loss; it is not a perfectly isolated system.</span>
+    </div>
+
+    <!-- Inline Predict 3 -->
+    <div class="predict-card">
+      <div class="predict-tag">Predict here &middot; check the weighted average</div>
+      <div class="predict-q">Mix equal masses of the same liquid at 80 &deg;C and 20 &deg;C in a perfectly insulated, negligible-heat-capacity vessel. What is the final temperature?</div>
+      <div class="predict-opts">
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p3-ans')">40 &deg;C</button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, true, 'p3-ans')">50 &deg;C</button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p3-ans')">60 &deg;C</button>
+      </div>
+      <div class="predict-ans" id="p3-ans" hidden>
+        <strong>50 &deg;C.</strong> Their heat capacities are equal ($C_h = C_c$), so the weighted average reduces to the ordinary midpoint $(80 + 20)/2 = 50\text{ }^\circ\text{C}$. For unequal heat capacities, use the weighted equation above.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 03: THE DEVICE (NCERT FIG. 10.20)                 -->
+  <!-- ========================================================= -->
+  <section id="sec-device" class="section-head">
+    <div class="sec-num">03 / The device &middot; NCERT Fig. 10.20</div>
+    <h2>What is inside a calorimeter?</h2>
+  </section>
+
+  <div class="panel">
+    <!-- VISUAL FIRST: Interactive SVG Schematic -->
+    <p class="small">Tap a part on the schematic or a button below to inspect its role.</p>
+
+    <div class="stage-wrap" style="padding:10px;">
+      <svg id="cal-svg" viewBox="0 0 420 260" width="100%" style="display:block;max-height:260px;" role="img" aria-label="Labelled schematic of a calorimeter">
+        <!-- Wooden outer jacket (B) -->
+        <g id="svg-part-B" style="cursor:pointer;" onclick="selectCalPart('B')">
+          <rect x="82" y="56" width="210" height="186" rx="10" fill="#d9b38c" stroke="#8a5a2b" stroke-width="2.5"/>
+          <!-- Lid -->
+          <rect x="74" y="44" width="226" height="16" rx="5" fill="#c99e72" stroke="#8a5a2b" stroke-width="2"/>
+          <!-- Glass wool / insulation lining -->
+          <rect x="96" y="64" width="182" height="164" rx="7" fill="#f3ead8" stroke="#c8b89a" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <!-- Insulation texture dots -->
+          <circle cx="106" cy="95" r="2.2" fill="#b8a582"/><circle cx="108" cy="145" r="2.2" fill="#b8a582"/>
+          <circle cx="106" cy="195" r="2.2" fill="#b8a582"/><circle cx="268" cy="100" r="2.2" fill="#b8a582"/>
+          <circle cx="266" cy="155" r="2.2" fill="#b8a582"/><circle cx="268" cy="200" r="2.2" fill="#b8a582"/>
+          <circle cx="187" cy="221" r="2.2" fill="#b8a582"/>
+        </g>
+
+        <!-- Metallic inner vessel (C) -->
+        <g id="svg-part-C" style="cursor:pointer;" onclick="selectCalPart('C')">
+          <rect x="118" y="72" width="138" height="140" rx="6" fill="#e69a63" stroke="#9e4f16" stroke-width="2.5"/>
+          <!-- Water inside -->
+          <rect x="124" y="106" width="126" height="100" rx="3" fill="#b9e2f8"/>
+          <path d="M124 106 Q155 100 187 106 T250 106 L250 116 L124 116 Z" fill="#8fd0f3" opacity="0.75"/>
+          <!-- Submerged hot sphere -->
+          <circle cx="164" cy="176" r="14" fill="#d6345a" stroke="#961837" stroke-width="2"/>
+        </g>
+
+        <!-- Thermometer (A) -->
+        <g id="svg-part-A" style="cursor:pointer;" onclick="selectCalPart('A')">
+          <rect x="148" y="10" width="10" height="150" rx="5" fill="#ffffff" stroke="#3b4456" stroke-width="2"/>
+          <circle cx="153" cy="162" r="8" fill="#d6345a" stroke="#3b4456" stroke-width="1.8"/>
+          <rect x="151" y="72" width="4" height="86" fill="#d6345a"/>
+          <!-- Tick marks -->
+          <line x1="158" y1="24" x2="163" y2="24" stroke="#3b4456" stroke-width="1.5"/>
+          <line x1="158" y1="36" x2="163" y2="36" stroke="#3b4456" stroke-width="1.5"/>
+          <line x1="158" y1="48" x2="163" y2="48" stroke="#3b4456" stroke-width="1.5"/>
+          <line x1="158" y1="60" x2="163" y2="60" stroke="#3b4456" stroke-width="1.5"/>
+        </g>
+
+        <!-- Stirrer (D) -->
+        <g id="svg-part-D" style="cursor:pointer;" onclick="selectCalPart('D')">
+          <line x1="220" y1="16" x2="220" y2="188" stroke="#3b4456" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="220" cy="188" rx="18" ry="5" fill="none" stroke="#3b4456" stroke-width="3"/>
+          <circle cx="220" cy="16" r="6" fill="#3b4456"/>
+        </g>
+
+        <!-- Callout badges A, B, C, D -->
+        <g id="badge-A" style="cursor:pointer;" onclick="selectCalPart('A')">
+          <line x1="158" y1="30" x2="322" y2="30" stroke="#0b7fb8" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="336" cy="30" r="14" fill="#0b7fb8"/>
+          <text x="336" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">A</text>
+          <text x="357" y="34" fill="#1d2433" font-size="11.5" font-weight="700">Thermometer</text>
+        </g>
+
+        <g id="badge-B" style="cursor:pointer;" onclick="selectCalPart('B')">
+          <line x1="292" y1="92" x2="322" y2="92" stroke="#677085" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="336" cy="92" r="14" fill="#677085"/>
+          <text x="336" y="97" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">B</text>
+          <text x="357" y="96" fill="#1d2433" font-size="11.5" font-weight="700">Jacket</text>
+        </g>
+
+        <g id="badge-C" style="cursor:pointer;" onclick="selectCalPart('C')">
+          <line x1="256" y1="154" x2="322" y2="154" stroke="#677085" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="336" cy="154" r="14" fill="#677085"/>
+          <text x="336" y="159" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">C</text>
+          <text x="357" y="158" fill="#1d2433" font-size="11.5" font-weight="700">Inner vessel</text>
+        </g>
+
+        <g id="badge-D" style="cursor:pointer;" onclick="selectCalPart('D')">
+          <line x1="226" y1="212" x2="322" y2="212" stroke="#677085" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="336" cy="212" r="14" fill="#677085"/>
+          <text x="336" y="217" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">D</text>
+          <text x="357" y="216" fill="#1d2433" font-size="11.5" font-weight="700">Stirrer</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cal-hotspots">
+      <button class="cal-btn active" id="cbtn-A" type="button" onclick="selectCalPart('A')">A &middot; Thermo</button>
+      <button class="cal-btn" id="cbtn-B" type="button" onclick="selectCalPart('B')">B &middot; Jacket</button>
+      <button class="cal-btn" id="cbtn-C" type="button" onclick="selectCalPart('C')">C &middot; Vessel</button>
+      <button class="cal-btn" id="cbtn-D" type="button" onclick="selectCalPart('D')">D &middot; Stirrer</button>
+    </div>
+
+    <div class="cal-detail" id="cal-detail">
+      <strong>A &middot; Thermometer:</strong> Reads the initial temperature of the water and the final common steady temperature after mixing.
+    </div>
+
+    <p><strong>Why use copper or aluminium?</strong> Both conduct heat well and let the vessel approach the water's temperature quickly. The heat capacity of the vessel still matters in precise calculations.</p>
+
+    <h3>How the experiment works</h3>
+    <div class="proc-grid">
+      <div class="proc-card">
+        <span class="proc-num">1</span>
+        <strong>Prepare</strong>
+        <p>Heat a solid to a known initial temperature; measure water and vessel masses and their starting temperature.</p>
+      </div>
+      <div class="proc-card">
+        <span class="proc-num">2</span>
+        <strong>Transfer</strong>
+        <p>Quickly put the hot solid into the water, cover the calorimeter, and gently stir.</p>
+      </div>
+      <div class="proc-card">
+        <span class="proc-num">3</span>
+        <strong>Measure</strong>
+        <p>Read the steady common temperature. Balance heat lost by the solid against heat gained by water and vessel.</p>
+      </div>
+    </div>
+
+    <p class="small"><strong>In real experiments:</strong> transfer time, thermometer heat capacity, evaporation, and imperfect insulation can change the reading. The textbook calculation neglects these small effects.</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 04: NCERT EXAMPLE 10.3                            -->
+  <!-- ========================================================= -->
+  <section id="sec-ex103" class="section-head">
+    <div class="sec-num">04 / NCERT textbook &middot; Example 10.3</div>
+    <h2>Measure aluminium's specific heat from the final temperature</h2>
+  </section>
+
+  <div class="panel">
+    <p>A 0.047 kg aluminium sphere at 100 &deg;C is transferred into a 0.14 kg copper calorimeter containing 0.25 kg water at 20 &deg;C. The final steady temperature is 23 &deg;C. Find the aluminium's specific heat capacity.</p>
+
+    <!-- VISUAL FIRST: Energy Accounting + Toggle Copper Cup Effect -->
+    <div class="ctrl-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong>Visual: Energy ledger for Example 10.3</strong>
+        <label class="toggle-row" style="padding:0;font-size:12.5px;">
+          <input type="checkbox" id="ex-cup-toggle" checked onchange="updateEx103()">
+          <span>Include copper cup (162.12 J)</span>
+        </label>
+      </div>
+
+      <div class="ebar-group">
+        <div class="ebar-row">
+          <div class="ebar-head">
+            <span>Total heat gained counted (<i>Q</i><sub>gained</sub>)</span>
+            <span id="ex-qtot" class="c-green">3297.12 J</span>
+          </div>
+          <div class="ebar-track">
+            <div class="ebar-fill blue" id="ex-bar-w" style="width:95.1%"></div>
+            <div class="ebar-fill amber" id="ex-bar-cu" style="width:4.9%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="lbl">Water (<i>Q</i><sub>w</sub>)</span>
+          <span class="val c-blue">3135 J</span>
+          <span class="sub-lbl">&Delta;<i>T</i> = 3 K</span>
+        </div>
+        <div class="stat" id="ex-cu-stat">
+          <span class="lbl">Copper cup (<i>Q</i><sub>Cu</sub>)</span>
+          <span class="val c-amber" id="ex-cu-val">162.12 J</span>
+          <span class="sub-lbl">&Delta;<i>T</i> = 3 K</span>
+        </div>
+        <div class="stat" style="border-color:#9edec7;background:var(--green-bg);">
+          <span class="lbl">Inferred <i>s</i><sub>Al</sub></span>
+          <span class="val c-green" id="ex-sal-val">911.1</span>
+          <span class="sub-lbl">J kg<sup>&minus;1</sup> K<sup>&minus;1</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-row">
+        <strong class="m-tag">Given</strong><br>
+        $m_{\mathrm{Al}} = 0.047\text{ kg}$, $m_{\mathrm{w}} = 0.25\text{ kg}$, $m_{\mathrm{Cu}} = 0.14\text{ kg}$. Initial temperatures: aluminium $100\text{ }^\circ\text{C}$, water and cup $20\text{ }^\circ\text{C}$. Final temperature $23\text{ }^\circ\text{C}$. $s_{\mathrm{w}} = 4180\text{ J kg}^{-1}\text{ K}^{-1}$, $s_{\mathrm{Cu}} = 386\text{ J kg}^{-1}\text{ K}^{-1}$.
+      </div>
+      <div class="meta-row">
+        <strong class="m-tag">To find</strong><br>
+        Specific heat capacity $s_{\mathrm{Al}}$ of aluminium.
+      </div>
+      <div class="meta-row">
+        <strong class="m-tag">Idea</strong><br>
+        Heat lost by the hot aluminium sphere equals the sum of heat gained by the water and copper vessel. Each has a different mass, specific heat, and temperature change.
+      </div>
+    </div>
+
+    <!-- Board-aligned steps -->
+    <div class="math-board">
+      <div class="board-label">Step 1 &middot; Write the temperature changes first</div>
+      <div class="math-scroll">
+        $$\begin{aligned}
+        \Delta T_{\mathrm{Al}} &= 100 - 23 \\
+        &= 77\text{ K} \\[6pt]
+        \Delta T_{\mathrm{cold}} &= 23 - 20 \\
+        &= 3\text{ K}
+        \end{aligned}$$
+      </div>
+    </div>
+
+    <div class="math-board">
+      <div class="board-label">Step 2 &middot; Find the heat gained by each cold part</div>
+      <div class="math-scroll">
+        $$\begin{aligned}
+        Q_{\mathrm{water}} &= (0.25)(4180)(3) \\
+        &= 3135\text{ J} \\[6pt]
+        Q_{\mathrm{cup}} &= (0.14)(386)(3) \\
+        &= 162.12\text{ J} \\[6pt]
+        Q_{\mathrm{gained}} &= 3135 + 162.12 \\
+        &= 3297.12\text{ J}
+        \end{aligned}$$
+      </div>
+    </div>
+
+    <div class="math-board green">
+      <div class="board-label">Step 3 &middot; Equate the lost and gained heat</div>
+      <div class="math-scroll">
+        $$\begin{aligned}
+        Q_{\mathrm{lost}} &= m_{\mathrm{Al}} s_{\mathrm{Al}} \Delta T_{\mathrm{Al}} \\
+        &= (0.047)\, s_{\mathrm{Al}}\, (77) \\[6pt]
+        (0.047)\, s_{\mathrm{Al}}\, (77) &= 3297.12 \\
+        s_{\mathrm{Al}} &= \frac{3297.12}{0.047 \times 77} \\
+        s_{\mathrm{Al}} &= 911.1\text{ J kg}^{-1}\text{ K}^{-1} \\
+        s_{\mathrm{Al}} &\approx 0.911\text{ kJ kg}^{-1}\text{ K}^{-1}
+        \end{aligned}$$
+      </div>
+    </div>
+
+    <div class="verdict ok">
+      <strong class="v-head">Answer</strong>
+      <span>Aluminium's specific heat is approximately <strong>$0.911\text{ kJ kg}^{-1}\text{ K}^{-1}$</strong>, matching NCERT's stated answer.</span>
+    </div>
+
+    <!-- Inline Intuition Check -->
+    <div class="predict-card">
+      <div class="predict-tag">Check your intuition here</div>
+      <div class="predict-q">What error happens if you ignore the copper vessel in this experiment?</div>
+      <div class="predict-opts">
+        <button class="btn-sm" type="button" onclick="checkInline(this, true, 'p4-ans')">Underestimate <i>s</i><sub>Al</sub></button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p4-ans')">Overestimate <i>s</i><sub>Al</sub></button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p4-ans')">No change</button>
+      </div>
+      <div class="predict-ans" id="p4-ans" hidden>
+        <strong>You underestimate $s_{\mathrm{Al}}$.</strong> You count too little heat gained (missing about $162\text{ J}$ absorbed by the copper vessel), which drops the calculated $s_{\mathrm{Al}}$ from $911.1$ down to $866.3\text{ J kg}^{-1}\text{ K}^{-1}$. Uncheck &ldquo;Include copper cup&rdquo; above to see it happen.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 05: NCERT EXEMPLAR LINKED QUESTIONS               -->
+  <!-- ========================================================= -->
+  <section id="sec-exemplar" class="section-head">
+    <div class="sec-num">05 / NCERT Exemplar &middot; linked questions</div>
+    <h2>Use the energy-balance idea in unfamiliar situations</h2>
+  </section>
+
+  <p class="small" style="padding:0 2px;">The linked Exemplar calls this chapter Chapter 11 in its older numbering. Question 11.21 is a direct application of mixing and cooling; 11.20 is a related energy-balance extension that introduces latent heat from the next section.</p>
+
+  <!-- EXEMPLAR 11.21 -->
+  <div class="panel">
+    <h3>Exemplar 11.21 &middot; Should cold water be added now or later?</h3>
+    <p>A bucket has one-third hot water. Ramesh will add the remaining two-thirds cold water at room temperature but must wait 5&ndash;10 minutes before bathing. Should he add the cold water before waiting or after waiting to keep the bath water warmer?</p>
+
+    <!-- VISUAL FIRST: Cooling Race Animation -->
+    <div class="stage-wrap">
+      <div class="stage-badge" id="bkt-badge">Cooling race &middot; 10-minute wait</div>
+      <div class="stage-readout" id="bkt-time">t = 0 min</div>
+      <canvas id="bucket-canvas" width="640" height="230" style="width:100%;height:auto;display:block;"></canvas>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="bkt-run-btn" type="button" onclick="runBucketSim()">Run 10-min wait</button>
+      <label class="toggle-row" style="justify-content:center;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:0 10px;">
+        <input type="checkbox" id="bkt-iso" onchange="resetBucketSim()">
+        <span style="font-size:12.5px;">Perfectly insulated bucket</span>
+      </label>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-row">
+        <strong class="m-tag">Given</strong><br>
+        Hot-water mass is $M/3$. Cold-water mass is $2M/3$. Both portions are water; the cold portion is at room temperature $T_r$ and the hot portion starts at $T_h$.
+      </div>
+      <div class="meta-row">
+        <strong class="m-tag">To find</strong><br>
+        Which order, for comparable cooling conditions, leads to warmer final water?
+      </div>
+      <div class="meta-row">
+        <strong class="m-tag">Idea</strong><br>
+        First use calorimetry to find the immediate mixing temperature. Then use the cooling idea: a hotter body generally loses heat more quickly to the same surroundings. Mixing early brings the water closer to room temperature and increases the heat capacity present during the wait.
+      </div>
+    </div>
+
+    <div class="math-board">
+      <div class="board-label">At the moment of mixing &middot; ideal balance</div>
+      <div class="math-scroll">
+        $$\begin{aligned}
+        m_h &= \frac{M}{3} \\
+        m_c &= \frac{2M}{3} \\[6pt]
+        m_h s (T_h - T_{\mathrm{mix}}) &= m_c s (T_{\mathrm{mix}} - T_r) \\
+        T_h - T_{\mathrm{mix}} &= 2(T_{\mathrm{mix}} - T_r) \\
+        T_h + 2T_r &= 3T_{\mathrm{mix}} \\
+        T_{\mathrm{mix}} &= \frac{T_h + 2T_r}{3}
+        \end{aligned}$$
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card green">
+        <h3 class="c-green">Option (i) &middot; Mix first</h3>
+        <p class="small">During the wait, the entire bucket starts near $T_{\mathrm{mix}}$. Its temperature difference from the room is relatively small, so its usual cooling rate is lower.</p>
+      </div>
+      <div class="mini-card rose">
+        <h3 class="c-rose">Option (ii) &middot; Mix later</h3>
+        <p class="small">Only the one-third portion remains hot during the wait. It starts at a much higher temperature above room temperature and ordinarily loses heat more quickly.</p>
+      </div>
+    </div>
+
+    <div class="verdict ok">
+      <strong class="v-head">Answer</strong>
+      <span><strong>Option (i): mix the cold water before waiting.</strong> This is the intended NCERT Exemplar answer under the usual comparable heat-loss conditions.</span>
+    </div>
+
+    <p class="small"><strong>Physics qualification:</strong> real cooling depends on exposed area, insulation, evaporation, and air movement. The question gives no values for these, so there is no justified numerical final temperature or exact cooling rate.</p>
+
+    <div class="predict-card">
+      <div class="predict-tag">Predict here &middot; test with the insulated toggle</div>
+      <div class="predict-q">If the bucket were perfectly insulated, would the order of mixing matter?</div>
+      <div class="predict-opts">
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p5-ans')">Yes, mix first still wins</button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, true, 'p5-ans')">No, same final temperature</button>
+      </div>
+      <div class="predict-ans" id="p5-ans" hidden>
+        <strong>No.</strong> With no energy leaving the system, the same hot and cold water end at the exact same final temperature irrespective of when they are mixed. Check &ldquo;Perfectly insulated bucket&rdquo; above and run the simulation to verify!
+      </div>
+    </div>
+  </div>
+
+  <!-- EXEMPLAR 11.20 -->
+  <div class="panel">
+    <h3>Exemplar 11.20 &middot; When freezing itself releases heat</h3>
+    <p>A 100 g sample of liquid water has been supercooled to &minus;10 &deg;C. A disturbance causes some to freeze. Estimate the final temperature and mass that freezes. Given $s_{\mathrm{w}} = 1\text{ cal g}^{-1}\text{ }^\circ\text{C}^{-1}$ and latent heat of fusion $L = 80\text{ cal g}^{-1}$.</p>
+
+    <!-- VISUAL FIRST: Supercooled Beaker Simulation -->
+    <div class="stage-wrap">
+      <div class="stage-badge" id="ice-badge">Supercooled liquid &middot; metastable</div>
+      <div class="stage-readout" id="ice-temp-pill">&minus;10.0 &deg;C</div>
+      <canvas id="ice-canvas" width="640" height="220" style="width:100%;height:auto;display:block;"></canvas>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn violet" id="ice-trig-btn" type="button" onclick="triggerFreeze()">Disturb / tap beaker</button>
+      <button class="btn" type="button" onclick="resetFreeze()">Reset to &minus;10 &deg;C</button>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="lbl">Final temp</span>
+        <span class="val c-green" id="ice-s-temp">&minus;10.0 &deg;C</span>
+        <span class="sub-lbl">Target: 0 &deg;C</span>
+      </div>
+      <div class="stat">
+        <span class="lbl">Ice formed</span>
+        <span class="val c-violet" id="ice-s-mass">0.0 g</span>
+        <span class="sub-lbl">Releases 1000 cal</span>
+      </div>
+      <div class="stat">
+        <span class="lbl">Liquid left</span>
+        <span class="val c-blue" id="ice-s-liq">100.0 g</span>
+        <span class="sub-lbl">At 0 &deg;C</span>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-row">
+        <strong class="m-tag">Given</strong><br>
+        $100\text{ g}$ supercooled water at $-10\text{ }^\circ\text{C}$; specific heat of water $s_{\mathrm{w}} = 1\text{ cal g}^{-1}\text{ }^\circ\text{C}^{-1}$; latent heat of fusion $L = 80\text{ cal g}^{-1}$.
+      </div>
+      <div class="meta-row">
+        <strong class="m-tag">To find</strong><br>
+        Equilibrium temperature and approximate mass of ice formed.
+      </div>
+      <div class="meta-row">
+        <strong class="m-tag">Idea</strong><br>
+        When some liquid freezes, it releases latent heat. Use the Exemplar's simplified energy balance: heat from freezing warms the initially supercooled $100\text{ g}$ of water to the normal freezing temperature, $0\text{ }^\circ\text{C}$.
+      </div>
+    </div>
+
+    <div class="math-board violet">
+      <div class="board-label">Heat released by freezing = heat absorbed to warm to 0 &deg;C</div>
+      <div class="math-scroll">
+        $$\begin{aligned}
+        \Delta T &= 0 - (-10) \\
+        &= 10\text{ }^\circ\text{C} \\[6pt]
+        Q_{\mathrm{warm}} &= m s_{\mathrm{w}} \Delta T \\
+        &= (100)(1)(10) \\
+        &= 1000\text{ cal} \\[6pt]
+        Q_{\mathrm{freeze}} &= m_{\mathrm{ice}} L \\
+        m_{\mathrm{ice}} (80) &= 1000 \\
+        m_{\mathrm{ice}} &= \frac{1000}{80} \\
+        m_{\mathrm{ice}} &= 12.5\text{ g}
+        \end{aligned}$$
+      </div>
+    </div>
+
+    <div class="verdict ok">
+      <strong class="v-head">Answer</strong>
+      <span>The sample comes to approximately <strong>$0\text{ }^\circ\text{C}$</strong>; <strong>$12.5\text{ g}$</strong> freezes and <strong>$87.5\text{ g}$</strong> remains liquid water in the standard Exemplar approximation.</span>
+    </div>
+
+    <p class="small"><strong>Extension to &sect;10.8:</strong> latent heat is not calculated using the simple temperature-change formula $Q = m s \Delta T$. The textbook solution treats the sample's warming with the supplied water specific heat and neglects smaller corrections such as warming the newly formed ice.</p>
+
+    <div class="predict-card">
+      <div class="predict-tag">Predict here</div>
+      <div class="predict-q">If no water froze, could the isolated sample warm itself from &minus;10 &deg;C to 0 &deg;C?</div>
+      <div class="predict-opts">
+        <button class="btn-sm" type="button" onclick="checkInline(this, false, 'p6-ans')">Yes, spontaneously</button>
+        <button class="btn-sm" type="button" onclick="checkInline(this, true, 'p6-ans')">No, energy must come from somewhere</button>
+      </div>
+      <div class="predict-ans" id="p6-ans" hidden>
+        <strong>No.</strong> Energy must come from somewhere. Freezing part of the sample releases the latent heat ($1000\text{ cal}$) that warms the rest to $0\text{ }^\circ\text{C}$.
+      </div>
+    </div>
+
+    <p class="small"><strong>Scope:</strong> These are the Exemplar questions most directly useful for this section's heat-balance reasoning. Other questions in the same Exemplar chapter concern expansion, phase diagrams, conduction, cooling, and radiation.</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 06: 60-SECOND QUICK RECALL                        -->
+  <!-- ========================================================= -->
+  <section id="sec-recall" class="section-head">
+    <div class="sec-num">06 / A 60-second check</div>
+    <div class="recall-head">
+      <h2>Quick recall &middot; tap to reveal</h2>
+      <span class="recall-count" id="recall-count">0 / 7 checked</span>
+    </div>
+  </section>
+
+  <div class="recall-list" id="recall-list">
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>1. What is calorimetry?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>Measurement of heat exchanged. In a well-insulated mixing experiment, total heat lost by hotter parts equals total heat gained by colder parts.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>2. What happens at thermal equilibrium?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>All parts in thermal contact settle at a common temperature; no net heat flows between them.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>3. Does the copper vessel count in the heat balance?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>Yes. The vessel warms and absorbs heat, so add its $m_{\mathrm{Cu}} s_{\mathrm{Cu}} \Delta T$ term.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>4. What is the unit of specific heat capacity?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>$\mathrm{J\ kg^{-1}\ K^{-1}}$. The product $\text{mass} \times \text{specific heat} \times \text{temperature change}$ has units of joules.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>5. When can you simply average two initial temperatures?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>For an isolated mixing problem with equal heat capacities and no phase change, not merely because the starting temperatures differ equally.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>6. Why does the sphere at 100 &deg;C not bring all the water to 60 &deg;C?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>Its heat capacity is much smaller than that of the water and copper vessel. Final temperature is weighted by heat capacity, not an ordinary average.</div>
+    </div>
+
+    <div class="recall-item">
+      <button class="recall-q" type="button" onclick="toggleRecall(this)">
+        <span>7. What new heat term becomes important during freezing or melting?</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <div class="recall-a" hidden>Latent heat. Energy is exchanged during a change of state even while the temperature stays constant.</div>
+    </div>
+  </div>
+
+  <footer>
+    <div>Source: NCERT Class 11 Physics, Chapter 10 &sect;10.7 (calorimetry, Fig. 10.20, Example 10.3); specific heat values from &sect;10.6; NCERT Physics Exemplar, older Chapter 11, questions 11.20&ndash;11.21.</div>
+    <div>The heat lab and animations are ideal models designed to build intuition, not real-time experimental timing simulations.</div>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   CONSTANTS & HELPERS
+   ============================================================ */
+const S_AL = 912;   // J kg^-1 K^-1 (inferred from NCERT Example 10.3)
+const S_W  = 4180;  // J kg^-1 K^-1
+const S_CU = 386;   // J kg^-1 K^-1
+const M_CU = 0.14;  // kg
+const T_H  = 100;   // deg C
+const T_C  = 20;    // deg C
+
+/* ============================================================
+   01. HOOK EXPERIMENT: PREDICT -> WATCH -> WHY
+   ============================================================ */
+let hookChoice = -1;
+let hookAnimId = null;
+let hookState = { t: 0, running: false, done: false };
+const hookLabels = ['~80 °C', '~60 °C', '~40 °C', '~23 °C'];
+
+function setHookStep(step) {
+  [1, 2, 3].forEach(n => {
+    document.getElementById('hook-tab-' + n).classList.toggle('on', n === step);
+    document.getElementById('hook-panel-' + n).hidden = (n !== step);
+  });
+}
+
+function pickHook(idx) {
+  hookChoice = idx;
+  const btns = document.querySelectorAll('#hook-choices .pbtn');
+  btns.forEach((b, i) => b.classList.toggle('selected', i === idx));
+  document.getElementById('hook-drop-btn').disabled = false;
+}
+
+function resetHook() {
+  cancelAnimationFrame(hookAnimId);
+  hookChoice = -1;
+  hookState = { t: 0, running: false, done: false };
+  document.querySelectorAll('#hook-choices .pbtn').forEach(b => b.classList.remove('selected', 'correct', 'wrong'));
+  document.getElementById('hook-drop-btn').disabled = true;
+  document.getElementById('hook-tab-2').disabled = true;
+  document.getElementById('hook-tab-3').disabled = true;
+  document.getElementById('hook-why-btn').disabled = true;
+  document.getElementById('hook-badge').textContent = 'Ready · insulated calorimeter';
+  document.getElementById('hook-temp-pill').textContent = 'Water: 20.0 °C';
+  setHookStep(1);
+  drawHookScene(0);
+}
+
+function runHookDrop() {
+  cancelAnimationFrame(hookAnimId);
+  document.getElementById('hook-tab-2').disabled = false;
+  setHookStep(2);
+  document.getElementById('hook-why-btn').disabled = true;
+  document.getElementById('hook-badge').textContent = 'Mixing · heat flowing';
+  hookState = { t: 0, running: true, done: false };
+
+  const duration = 2600;
+  const start = performance.now();
+
+  function frame(now) {
+    const p = Math.min(1, (now - start) / duration);
+    hookState.t = p;
+    drawHookScene(p);
+
+    // Phase 1 (0..0.28): sphere drops; Phase 2 (0.28..1): heat exchange
+    const heatP = Math.max(0, (p - 0.28) / 0.72);
+    const ease = 1 - Math.pow(1 - heatP, 3);
+    const curWaterT = 20 + 3.0 * ease;
+    const curQ = Math.round(3297 * ease);
+
+    document.getElementById('hook-temp-pill').textContent = 'Water: ' + curWaterT.toFixed(1) + ' °C';
+    document.getElementById('hook-q-lost').textContent = curQ + ' J';
+    document.getElementById('hook-q-gain').textContent = curQ + ' J';
+    document.getElementById('hook-bar-lost').style.width = (100 * ease).toFixed(1) + '%';
+    document.getElementById('hook-bar-w').style.width = (95.1 * ease).toFixed(1) + '%';
+    document.getElementById('hook-bar-cu').style.width = (4.9 * ease).toFixed(1) + '%';
+
+    if (p < 1) {
+      hookAnimId = requestAnimationFrame(frame);
+    } else {
+      hookState.running = false;
+      hookState.done = true;
+      document.getElementById('hook-badge').textContent = 'Equilibrium reached · 23.0 °C';
+      document.getElementById('hook-watch-text').textContent = 'Settled! Sphere cooled from 100 °C to 23.0 °C while water + cup warmed from 20.0 °C to 23.0 °C.';
+      document.getElementById('hook-tab-3').disabled = false;
+      document.getElementById('hook-why-btn').disabled = false;
+      buildHookVerdict();
+    }
+  }
+  hookAnimId = requestAnimationFrame(frame);
+}
+
+function buildHookVerdict() {
+  const v = document.getElementById('hook-verdict');
+  if (hookChoice === 3) {
+    v.className = 'verdict ok';
+    v.innerHTML = '<strong class="v-head">Spot on! You predicted ~23 °C.</strong><span>Even though the sphere starts 80 °C hotter than the water, the water barely warms by 3 °C.</span>';
+  } else {
+    v.className = 'verdict miss';
+    v.innerHTML = '<strong class="v-head">Surprising, right? You picked ' + hookLabels[hookChoice] + ', but it settles at 23.0 °C.</strong><span>Temperature is not energy. The tiny sphere carries far less heat per degree than the whole cup of water.</span>';
+  }
+}
+
+function drawHookScene(p) {
+  const canvas = document.getElementById('hook-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Drop phase vs heat phase
+  const dropP = Math.min(1, p / 0.28);
+  const heatP = Math.max(0, (p - 0.28) / 0.72);
+  const ease = 1 - Math.pow(1 - heatP, 3);
+
+  const sphereT = 100 - 77 * ease;
+  const waterT = 20 + 3.0 * ease;
+
+  // Wooden calorimeter jacket
+  ctx.fillStyle = '#d9b38c';
+  ctx.strokeStyle = '#8a5a2b';
+  ctx.lineWidth = 2.5;
+  roundRect(ctx, 195, 92, 210, 152, 12, true, true);
+
+  // Insulation layer
+  ctx.fillStyle = '#f3ead8';
+  roundRect(ctx, 210, 102, 180, 132, 8, true, false);
+
+  // Copper inner cup
+  ctx.fillStyle = '#e69a63';
+  ctx.strokeStyle = '#9e4f16';
+  ctx.lineWidth = 2.5;
+  roundRect(ctx, 224, 108, 152, 118, 6, true, true);
+
+  // Water
+  ctx.fillStyle = '#b9e2f8';
+  ctx.fillRect(230, 134, 140, 86);
+  // Water surface ripple during splash
+  ctx.beginPath();
+  const splash = (dropP > 0.65 && heatP < 0.25) ? Math.sin((p * 40)) * 4 : 0;
+  ctx.moveTo(230, 134);
+  ctx.quadraticCurveTo(300, 134 + splash, 370, 134);
+  ctx.strokeStyle = '#0b7fb8';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Aluminium sphere position & color
+  const sy = 40 + (182 - 40) * (1 - Math.pow(1 - dropP, 2));
+  const sx = 300;
+  // Blend color from rose (#d6345a) to cool slate-rose
+  const r = Math.round(214 - 80 * ease);
+  const g = Math.round(52 + 88 * ease);
+  const b = Math.round(90 + 60 * ease);
+  ctx.beginPath();
+  ctx.arc(sx, sy, 17, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+  ctx.fill();
+  ctx.strokeStyle = '#6b2034';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Heat pulse rings during heat exchange
+  if (heatP > 0 && heatP < 0.95) {
+    for (let k = 0; k < 3; k++) {
+      const rp = (heatP * 2.4 + k * 0.33) % 1;
+      ctx.beginPath();
+      ctx.arc(sx, 182, 18 + rp * 54, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(214, 52, 90, ' + (0.55 * (1 - rp)) + ')';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+  }
+
+  // Sphere temperature tag
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 13px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Al sphere: ' + sphereT.toFixed(1) + ' °C', 110, 74);
+  ctx.font = '700 11.5px -apple-system, sans-serif';
+  ctx.fillStyle = '#677085';
+  ctx.fillText('0.047 kg', 110, 92);
+
+  // Thermometer on right
+  const tx = 472;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 2;
+  roundRect(ctx, tx - 8, 42, 16, 168, 8, true, true);
+  ctx.beginPath();
+  ctx.arc(tx, 214, 14, 0, Math.PI * 2);
+  ctx.fillStyle = '#d6345a';
+  ctx.fill();
+  ctx.stroke();
+
+  // Mercury height: 20 °C -> y=165, 100 °C -> y=58
+  const mercY = 165 - ((waterT - 20) / 80) * 107;
+  ctx.fillStyle = '#d6345a';
+  ctx.fillRect(tx - 4, mercY, 8, 214 - mercY);
+
+  // Thermometer scale labels
+  ctx.fillStyle = '#3b4456';
+  ctx.font = '700 11px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('100 °C', tx + 16, 62);
+  ctx.fillText('60 °C', tx + 16, 115);
+  ctx.fillText('20 °C', tx + 16, 169);
+
+  // Water + cup label
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0b7fb8';
+  ctx.font = '800 12.5px -apple-system, sans-serif';
+  ctx.fillText('Water 0.25 kg + Cu cup 0.14 kg', 300, 260);
+}
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  if (fill) ctx.fill();
+  if (stroke) ctx.stroke();
+}
+
+/* ============================================================
+   LIVE MIXING LAB SLIDERS
+   ============================================================ */
+function updateLab() {
+  const mAl = parseFloat(document.getElementById('sl-al').value);
+  const mW  = parseFloat(document.getElementById('sl-w').value);
+  const useCup = document.getElementById('chk-cup').checked;
+
+  const Ch = mAl * S_AL;
+  const Cw = mW * S_W;
+  const Ccu = useCup ? (M_CU * S_CU) : 0;
+  const Cc = Cw + Ccu;
+
+  const Tf = (Ch * T_H + Cc * T_C) / (Ch + Cc);
+  const Qal = Ch * (T_H - Tf);
+  const Qw  = Cw * (Tf - T_C);
+  const Qcu = Ccu * (Tf - T_C);
+
+  document.getElementById('val-al').textContent = mAl.toFixed(3) + ' kg';
+  document.getElementById('val-w').textContent = mW.toFixed(3) + ' kg';
+  document.getElementById('lab-mal-tag').textContent = mAl.toFixed(3) + ' kg';
+  document.getElementById('lab-mw-tag').textContent = mW.toFixed(3) + ' kg' + (useCup ? ' + cup' : ' (no cup)');
+  document.getElementById('lab-tf').textContent = Tf.toFixed(1) + ' °C';
+
+  document.getElementById('lab-qal').textContent = Math.round(Qal) + ' J';
+  document.getElementById('lab-qcold').textContent = Math.round(Qw + Qcu) + ' J';
+  document.getElementById('lab-qw').textContent = Math.round(Qw) + ' J';
+  document.getElementById('lab-qcu').textContent = Math.round(Qcu) + ' J';
+
+  const wPct = Qal > 0 ? (Qw / Qal) * 100 : 100;
+  const cuPct = Qal > 0 ? (Qcu / Qal) * 100 : 0;
+  document.getElementById('lab-bar-w').style.width = wPct.toFixed(1) + '%';
+  document.getElementById('lab-bar-cu').style.width = cuPct.toFixed(1) + '%';
+}
+
+function setLabPreset(mAl, mW, useCup) {
+  document.getElementById('sl-al').value = mAl;
+  document.getElementById('sl-w').value = mW;
+  document.getElementById('chk-cup').checked = useCup;
+  updateLab();
+}
+
+function toggleCupDemo() {
+  const chk = document.getElementById('chk-cup');
+  chk.checked = !chk.checked;
+  updateLab();
+}
+
+/* ============================================================
+   INLINE PREDICTION CHECKER
+   ============================================================ */
+function checkInline(btn, isCorrect, ansId) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.btn-sm').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const box = document.getElementById(ansId);
+  box.hidden = false;
+  box.style.background = isCorrect ? 'var(--green-bg)' : 'var(--amber-bg)';
+  box.style.borderColor = isCorrect ? '#a8e2cd' : '#f0d2a5';
+}
+
+/* ============================================================
+   02. WEIGHTED TEMPERATURE BALANCE VISUAL
+   ============================================================ */
+let balCh = 42.9, balCc = 1099;
+
+function setBalancePreset(mode) {
+  ['bp-ncert', 'bp-equal', 'bp-hot'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (mode === 'ncert') {
+    balCh = 42.9; balCc = 1099;
+    document.getElementById('bp-ncert').classList.add('active');
+  } else if (mode === 'equal') {
+    balCh = 500; balCc = 500;
+    document.getElementById('bp-equal').classList.add('active');
+  } else {
+    balCh = 900; balCc = 300;
+    document.getElementById('bp-hot').classList.add('active');
+  }
+  drawBalance();
+}
+
+function drawBalance() {
+  const canvas = document.getElementById('balance-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const Tf = (balCh * 100 + balCc * 20) / (balCh + balCc);
+  document.getElementById('bal-tf-pill').innerHTML = '<i>T</i><sub>f</sub> = ' + Tf.toFixed(1) + ' &deg;C';
+
+  const leftX = 90, rightX = 550, beamY = 112;
+  const fulcX = leftX + ((Tf - 20) / 80) * (rightX - leftX);
+
+  // Number line ticks
+  ctx.strokeStyle = '#cfc9bc';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(leftX, beamY);
+  ctx.lineTo(rightX, beamY);
+  ctx.stroke();
+
+  // Beam bar
+  ctx.fillStyle = '#3b4456';
+  roundRect(ctx, leftX, beamY - 4, rightX - leftX, 8, 4, true, false);
+
+  // Fulcrum triangle at Tf
+  ctx.beginPath();
+  ctx.moveTo(fulcX, beamY + 4);
+  ctx.lineTo(fulcX - 14, beamY + 34);
+  ctx.lineTo(fulcX + 14, beamY + 34);
+  ctx.closePath();
+  ctx.fillStyle = '#0f9467';
+  ctx.fill();
+
+  // Helper to draw a symbol with a proper canvas subscript
+  function drawSubSymbol(base, sub, cx, cy, size, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.font = 'italic 800 ' + size + 'px -apple-system, sans-serif';
+    const bw = ctx.measureText(base).width;
+    ctx.font = '800 ' + Math.round(size * 0.72) + 'px -apple-system, sans-serif';
+    const sw = ctx.measureText(sub).width;
+    const startX = cx - (bw + sw) / 2;
+    ctx.font = 'italic 800 ' + size + 'px -apple-system, sans-serif';
+    ctx.fillText(base, startX, cy);
+    ctx.font = '800 ' + Math.round(size * 0.72) + 'px -apple-system, sans-serif';
+    ctx.fillText(sub, startX + bw, cy + Math.round(size * 0.25));
+    ctx.restore();
+  }
+
+  // Fulcrum label with proper subscript
+  ctx.save();
+  ctx.fillStyle = '#0f9467';
+  const fPre = 'Balance point ';
+  const fPost = ' = ' + Tf.toFixed(1) + ' °C';
+  ctx.font = '800 13px -apple-system, sans-serif';
+  const wPre = ctx.measureText(fPre).width;
+  const wPost = ctx.measureText(fPost).width;
+  ctx.font = 'italic 800 13px -apple-system, sans-serif';
+  const wT = ctx.measureText('T').width;
+  ctx.font = '800 9.5px -apple-system, sans-serif';
+  const wF = ctx.measureText('f').width;
+  const totalW = wPre + wT + wF + wPost;
+  let fx = Math.max(12, Math.min(W - totalW - 12, fulcX - totalW / 2));
+  ctx.textAlign = 'left';
+  ctx.font = '800 13px -apple-system, sans-serif';
+  ctx.fillText(fPre, fx, beamY + 54); fx += wPre;
+  ctx.font = 'italic 800 13px -apple-system, sans-serif';
+  ctx.fillText('T', fx, beamY + 54); fx += wT;
+  ctx.font = '800 9.5px -apple-system, sans-serif';
+  ctx.fillText('f', fx, beamY + 57); fx += wF;
+  ctx.font = '800 13px -apple-system, sans-serif';
+  ctx.fillText(fPost, fx, beamY + 54);
+  ctx.restore();
+
+  // Cold weight block (left, 20 °C)
+  const coldSize = 24 + Math.min(46, (balCc / 1100) * 44);
+  ctx.fillStyle = '#0b7fb8';
+  roundRect(ctx, leftX - coldSize / 2, beamY - 6 - coldSize, coldSize, coldSize, 7, true, false);
+  drawSubSymbol('C', 'c', leftX, beamY - 6 - coldSize / 2 + 4, 13, '#ffffff');
+  ctx.fillStyle = '#0b7fb8';
+  ctx.font = '750 12px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('20 °C (Cold)', leftX, beamY + 24);
+
+  // Hot weight block (right, 100 °C)
+  const hotSize = 24 + Math.min(46, (balCh / 1100) * 44);
+  ctx.fillStyle = '#d6345a';
+  roundRect(ctx, rightX - hotSize / 2, beamY - 6 - hotSize, hotSize, hotSize, 7, true, false);
+  drawSubSymbol('C', 'h', rightX, beamY - 6 - hotSize / 2 + 4, 13, '#ffffff');
+  ctx.fillStyle = '#d6345a';
+  ctx.font = '750 12px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('100 °C (Hot)', rightX, beamY + 24);
+
+  // Midpoint marker (60 °C)
+  const midX = (leftX + rightX) / 2;
+  ctx.strokeStyle = '#9aa2b2';
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(midX, 55);
+  ctx.lineTo(midX, beamY - 6);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 11px -apple-system, sans-serif';
+  ctx.fillText('Midpoint 60 °C', midX, 46);
+}
+
+/* ============================================================
+   03. INTERACTIVE CALORIMETER DIAGRAM
+   ============================================================ */
+const calParts = {
+  A: '<strong>A &middot; Thermometer:</strong> Reads the initial water temperature and the final common steady temperature after mixing.',
+  B: '<strong>B &middot; Insulation + wooden jacket:</strong> Glass wool and the wooden outer box reduce heat exchange with the room.',
+  C: '<strong>C &middot; Metallic inner vessel:</strong> Made of copper or aluminium; it holds the water and also absorbs heat during mixing.',
+  D: '<strong>D &middot; Stirrer:</strong> Gently mixes the liquid so the water reaches a nearly uniform temperature quickly.'
+};
+
+function selectCalPart(key) {
+  ['A', 'B', 'C', 'D'].forEach(k => {
+    document.getElementById('cbtn-' + k).classList.toggle('active', k === key);
+    const badge = document.getElementById('badge-' + k);
+    const circle = badge.querySelector('circle');
+    const line = badge.querySelector('line');
+    circle.setAttribute('fill', k === key ? '#0b7fb8' : '#677085');
+    line.setAttribute('stroke', k === key ? '#0b7fb8' : '#677085');
+  });
+  document.getElementById('cal-detail').innerHTML = calParts[key];
+}
+
+/* ============================================================
+   04. EXAMPLE 10.3 LIVE COPPER-CUP TOGGLE
+   ============================================================ */
+function updateEx103() {
+  const inc = document.getElementById('ex-cup-toggle').checked;
+  const qw = 3135;
+  const qcu = inc ? 162.12 : 0;
+  const qtot = qw + qcu;
+  const sal = qtot / (0.047 * 77);
+
+  document.getElementById('ex-qtot').textContent = qtot.toFixed(2) + ' J';
+  document.getElementById('ex-cu-val').textContent = qcu.toFixed(2) + ' J';
+  document.getElementById('ex-cu-stat').style.opacity = inc ? '1' : '0.45';
+  document.getElementById('ex-sal-val').textContent = sal.toFixed(1);
+  document.getElementById('ex-bar-w').style.width = ((qw / 3297.12) * 100).toFixed(1) + '%';
+  document.getElementById('ex-bar-cu').style.width = ((qcu / 3297.12) * 100).toFixed(1) + '%';
+}
+
+/* ============================================================
+   05A. EXEMPLAR 11.21 BUCKET COOLING RACE
+   ============================================================ */
+let bktAnimId = null;
+
+function resetBucketSim() {
+  cancelAnimationFrame(bktAnimId);
+  document.getElementById('bkt-time').textContent = 't = 0 min';
+  document.getElementById('bkt-badge').textContent = document.getElementById('bkt-iso').checked
+    ? 'Perfectly insulated · no heat loss'
+    : 'Cooling race · 10-minute wait';
+  drawBucketScene(0);
+}
+
+function runBucketSim() {
+  cancelAnimationFrame(bktAnimId);
+  const start = performance.now();
+  const dur = 2400;
+  function frame(now) {
+    const p = Math.min(1, (now - start) / dur);
+    document.getElementById('bkt-time').textContent = 't = ' + (p * 10).toFixed(1) + ' min';
+    drawBucketScene(p);
+    if (p < 1) bktAnimId = requestAnimationFrame(frame);
+  }
+  bktAnimId = requestAnimationFrame(frame);
+}
+
+function drawBucketScene(p) {
+  const canvas = document.getElementById('bucket-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const iso = document.getElementById('bkt-iso').checked;
+  // Illustrative temperatures: Th = 80 °C, Tr = 20 °C -> Tmix = (80 + 40)/3 = 40 °C
+  // With Newton cooling k: Option (i) has larger mass (3x) and smaller (T-Tr), so cools gently.
+  // Option (ii) has 1/3 mass at 80 °C, cools rapidly, then mixes with 20 °C water at p=1.
+  const k1 = iso ? 0 : 0.14;
+  const k2 = iso ? 0 : 0.42;
+
+  const t1 = 20 + (40 - 20) * Math.exp(-k1 * p * 1.5);
+  const hotWaitT = 20 + (80 - 20) * Math.exp(-k2 * p * 1.5);
+  const t2Final = (hotWaitT + 2 * 20) / 3;
+  const showMixed2 = p >= 0.96;
+
+  // Left bucket: Option (i) Mix First
+  drawBucket(ctx, 90, 62, 165, 115, 0.85, '#0f9467', t1, 'Option (i): Mix first', 'Full bucket · gentler cooling');
+
+  // Right bucket: Option (ii) Mix Later
+  const fill2 = showMixed2 ? 0.85 : 0.30;
+  const col2 = showMixed2 ? '#c76f07' : '#d6345a';
+  const temp2 = showMixed2 ? t2Final : hotWaitT;
+  const sub2 = showMixed2 ? 'Cold added at end' : '1/3 hot water · faster heat loss';
+  drawBucket(ctx, 385, 62, 165, 115, fill2, col2, temp2, 'Option (ii): Mix later', sub2);
+
+  // Heat loss wavy arrows when not insulated and running
+  if (!iso && p > 0.05) {
+    ctx.strokeStyle = 'rgba(214, 52, 90, 0.65)';
+    ctx.lineWidth = 2;
+    // Few small arrows on Option (i)
+    ctx.beginPath(); ctx.moveTo(172, 54); ctx.lineTo(172, 34); ctx.stroke();
+    // Many taller arrows on Option (ii)
+    [432, 467, 502].forEach(ax => {
+      ctx.beginPath(); ctx.moveTo(ax, 54); ctx.lineTo(ax, 24); ctx.stroke();
+    });
+  }
+
+  // Final verdict ribbon
+  if (p >= 0.99) {
+    ctx.fillStyle = iso ? '#0b7fb8' : '#0f9467';
+    ctx.font = '800 13px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      iso ? 'Insulated: both finish at the exact same temperature!' : 'Mix first finishes warmer! (illustrative model)',
+      W / 2, H - 10
+    );
+  }
+}
+
+function drawBucket(ctx, x, y, w, h, fillFrac, col, temp, title, sub) {
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#8f95a3';
+  ctx.lineWidth = 2.5;
+  roundRect(ctx, x, y, w, h, 10, true, true);
+
+  const fh = (h - 10) * fillFrac;
+  ctx.fillStyle = col;
+  ctx.globalAlpha = 0.24;
+  roundRect(ctx, x + 5, y + h - 5 - fh, w - 10, fh, 6, true, false);
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = col;
+  ctx.font = '800 18px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(temp.toFixed(1) + ' °C', x + w / 2, y + h / 2 + 6);
+
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 13px -apple-system, sans-serif';
+  ctx.fillText(title, x + w / 2, y + h + 20);
+  ctx.fillStyle = '#677085';
+  ctx.font = '600 11.5px -apple-system, sans-serif';
+  ctx.fillText(sub, x + w / 2, y + h + 36);
+}
+
+/* ============================================================
+   05B. EXEMPLAR 11.20 SUPERCOOLED WATER SIMULATION
+   ============================================================ */
+let iceAnimId = null;
+
+function resetFreeze() {
+  cancelAnimationFrame(iceAnimId);
+  document.getElementById('ice-badge').textContent = 'Supercooled liquid · metastable';
+  document.getElementById('ice-temp-pill').textContent = '−10.0 °C';
+  document.getElementById('ice-s-temp').textContent = '−10.0 °C';
+  document.getElementById('ice-s-mass').textContent = '0.0 g';
+  document.getElementById('ice-s-liq').textContent = '100.0 g';
+  drawIceScene(0);
+}
+
+function triggerFreeze() {
+  cancelAnimationFrame(iceAnimId);
+  document.getElementById('ice-badge').textContent = 'Freezing · releasing latent heat';
+  const start = performance.now();
+  const dur = 2200;
+  function frame(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const curT = -10 + 10 * ease;
+    const mIce = 12.5 * ease;
+    const mLiq = 100 - mIce;
+
+    document.getElementById('ice-temp-pill').textContent = (curT >= -0.05 ? '0.0' : curT.toFixed(1)) + ' °C';
+    document.getElementById('ice-s-temp').textContent = (curT >= -0.05 ? '0.0' : curT.toFixed(1)) + ' °C';
+    document.getElementById('ice-s-mass').textContent = mIce.toFixed(1) + ' g';
+    document.getElementById('ice-s-liq').textContent = mLiq.toFixed(1) + ' g';
+
+    drawIceScene(ease);
+    if (p < 1) {
+      iceAnimId = requestAnimationFrame(frame);
+    } else {
+      document.getElementById('ice-badge').textContent = 'Equilibrium · ice + water at 0 °C';
+    }
+  }
+  iceAnimId = requestAnimationFrame(frame);
+}
+
+function drawIceScene(ease) {
+  const canvas = document.getElementById('ice-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Beaker
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#677085';
+  ctx.lineWidth = 2.5;
+  roundRect(ctx, 210, 44, 220, 150, 10, true, true);
+
+  // Liquid water
+  ctx.fillStyle = '#bfe6fa';
+  roundRect(ctx, 216, 74, 208, 114, 6, true, false);
+
+  // Ice crystals forming at top (12.5% visual band)
+  if (ease > 0.01) {
+    const iceH = 26 * ease;
+    ctx.fillStyle = '#ede7fe';
+    ctx.strokeStyle = '#7046d8';
+    ctx.lineWidth = 2;
+    roundRect(ctx, 220, 76, 200, iceH, 5, true, true);
+
+    // Latent heat pulses moving down into water
+    if (ease < 0.98) {
+      ctx.fillStyle = '#c76f07';
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Latent heat released (+1000 cal) ↓', 320, 128 + ease * 18);
+    } else {
+      ctx.fillStyle = '#7046d8';
+      ctx.font = '800 12.5px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('12.5 g ice (0 °C)', 320, 94);
+      ctx.fillStyle = '#0b7fb8';
+      ctx.fillText('87.5 g liquid water (0 °C)', 320, 150);
+    }
+  } else {
+    ctx.fillStyle = '#0b7fb8';
+    ctx.font = '800 13px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('100 g supercooled water (−10 °C)', 320, 136);
+  }
+}
+
+/* ============================================================
+   06. QUICK RECALL ACCORDION
+   ============================================================ */
+const checkedRecall = new Set();
+
+function toggleRecall(btn) {
+  const item = btn.parentElement;
+  const ans = item.querySelector('.recall-a');
+  const isOpen = item.classList.toggle('open');
+  ans.hidden = !isOpen;
+  if (isOpen) {
+    checkedRecall.add(btn.textContent.trim());
+    document.getElementById('recall-count').textContent = checkedRecall.size + ' / 7 checked';
+  }
+}
+
+/* ============================================================
+   NAV HIGHLIGHT ON SCROLL & INITIAL DRAW
+   ============================================================ */
+const navPills = document.querySelectorAll('.nav-pill');
+const sections = ['sec-hook', 'sec-rule', 'sec-device', 'sec-ex103', 'sec-exemplar', 'sec-recall'];
+window.addEventListener('scroll', () => {
+  let cur = sections[0];
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 110) cur = id;
+  }
+  navPills.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+// Initial renders
+drawHookScene(0);
+updateLab();
+drawBalance();
+updateEx103();
+drawBucketScene(0);
+drawIceScene(0);
+</script>
+</body>
+</html>
