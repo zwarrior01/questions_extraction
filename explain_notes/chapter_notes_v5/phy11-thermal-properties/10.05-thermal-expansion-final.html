@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.5 Thermal Expansion · NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --blue: #0b7fb8;
+    --blue-bg: #eef7fc;
+    --green: #0f9467;
+    --green-bg: #edf8f3;
+    --amber: #c76f07;
+    --amber-bg: #fdf5e8;
+    --rose: #d6345a;
+    --rose-bg: #fdf0f3;
+    --violet: #7046d8;
+    --violet-bg: #f4f0fd;
+    --brass: #c98a1c;
+    --glass: #4fa3c7;
+    --al: #5f7d95;
+    --cu: #c86432;
+    --steel: #4a5568;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100;
+    text-decoration: none; font-weight: 700; font-size: 13px;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact top nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(245,243,238,.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 680px; margin: 0 auto;
+    padding: 8px 12px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12px; font-weight: 750;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .nav-pill:active, .nav-pill:hover { border-color: var(--blue); color: var(--blue); }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Header */
+  .hero { display: grid; gap: 6px; padding-top: 2px; }
+  .kicker {
+    font-size: 11px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  h1 {
+    font-size: 28px; font-weight: 850; letter-spacing: -.025em; line-height: 1.12;
+  }
+  .sub { color: var(--muted); font-size: 14.5px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip {
+    font-size: 11.5px; font-weight: 750; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 999px;
+  }
+
+  /* Section & Panel */
+  .section { display: grid; gap: 10px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; gap: 2px; }
+  .sec-num {
+    font-size: 11px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .sec-head h2 {
+    font-size: 20px; font-weight: 850; letter-spacing: -.015em; line-height: 1.22;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 12px;
+  }
+  .panel h3 { font-size: 15.5px; font-weight: 800; line-height: 1.3; color: var(--text); }
+  .panel p { font-size: 14.5px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Step Pills (Predict -> Watch -> Why) */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 8px 4px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; min-height: 38px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Interactive Visual Stage */
+  .stage-wrap {
+    position: relative; width: 100%;
+    border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, #edf4f9 0%, #f9f7f2 68%, #f1ece2 100%);
+    border: 1px solid var(--border);
+    padding: 12px;
+    display: grid; gap: 10px;
+  }
+  .stage-wrap svg { width: 100%; height: auto; display: block; }
+  .stage-badge {
+    position: absolute; top: 10px; left: 10px;
+    font: 800 11.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 4px 9px; border-radius: 8px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border); color: var(--soft);
+  }
+  .stage-badge.right { left: auto; right: 10px; color: var(--rose); }
+
+  /* Prediction choice buttons */
+  .pred-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pbtn {
+    font: inherit; text-align: left;
+    display: grid; gap: 4px; padding: 11px 12px;
+    border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--soft);
+    font-size: 13px; font-weight: 750; line-height: 1.28;
+    cursor: pointer; min-height: 54px;
+    transition: border-color .15s, background .15s;
+  }
+  .pbtn .p-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 1.5px var(--text) inset; color: var(--text);
+  }
+
+  /* Buttons & Segmented Controls */
+  .btn {
+    font: inherit; min-height: 46px; padding: 10px 16px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.985); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .seg {
+    display: flex; gap: 6px; background: var(--bg);
+    padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .seg button {
+    flex: 1; font: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 8px 6px; border-radius: 9px; border: none;
+    background: transparent; color: var(--muted); cursor: pointer; min-height: 38px;
+  }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  /* Sliders */
+  .ctrl { display: grid; gap: 6px; }
+  .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; font-weight: 750; }
+  .ctrl-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: var(--blue); }
+  input[type="range"] {
+    width: 100%; height: 32px; accent-color: var(--blue); cursor: pointer;
+  }
+  .range-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: -4px; }
+
+  /* Readout metrics */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 11px; padding: 9px 10px; display: grid; gap: 2px;
+  }
+  .metric .m-lbl { font-size: 11px; font-weight: 750; color: var(--muted); line-height: 1.2; }
+  .metric .m-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14.5px; font-weight: 850; color: var(--text);
+  }
+  .metric.brass .m-val { color: var(--brass); }
+  .metric.glass .m-val { color: var(--blue); }
+  .metric.good .m-val { color: var(--green); }
+  .metric.warn .m-val { color: var(--rose); }
+
+  /* Verdict / Callout boxes */
+  .verdict {
+    padding: 12px 13px; border-radius: 12px;
+    border: 1.5px solid var(--green); background: var(--green-bg);
+    display: grid; gap: 4px;
+  }
+  .verdict.miss { border-color: var(--amber); background: var(--amber-bg); }
+  .verdict .v-title { font-size: 14px; font-weight: 850; color: var(--text); }
+  .verdict p { font-size: 13.5px; color: var(--soft); }
+
+  .callout {
+    padding: 11px 13px; border-radius: 12px;
+    border-left: 3.5px solid var(--blue); background: var(--blue-bg);
+    font-size: 13.5px; color: var(--soft);
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+  .callout.violet { border-left-color: var(--violet); background: var(--violet-bg); }
+  .callout strong { color: var(--text); }
+
+  /* Inline Predict Card */
+  .predict-box {
+    background: var(--card); border: 1.5px dashed var(--violet);
+    border-radius: 13px; padding: 12px 13px; display: grid; gap: 8px;
+  }
+  .predict-tag {
+    font-size: 10.5px; font-weight: 850; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--violet);
+  }
+  .predict-q { font-size: 14px; font-weight: 750; color: var(--text); }
+  .predict-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+  .predict-opt {
+    font: inherit; font-size: 13px; font-weight: 750;
+    padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--soft);
+    cursor: pointer; min-height: 40px;
+  }
+  .predict-opt.correct { background: var(--green-bg); border-color: var(--green); color: #0a6345; }
+  .predict-opt.wrong { background: var(--rose-bg); border-color: var(--rose); color: #9c1f3c; }
+  .predict-ans {
+    font-size: 13.5px; color: var(--soft);
+    padding-top: 6px; border-top: 1px solid var(--border);
+  }
+
+  /* Board-style Equation Box */
+  .eq-hero {
+    background: var(--card); border: 1.5px solid var(--blue);
+    border-radius: 13px; padding: 12px 14px;
+    text-align: center; overflow-x: auto;
+  }
+  .eq-caption {
+    font-size: 11.5px; font-weight: 750; color: var(--muted);
+    margin-top: 4px; text-align: center;
+  }
+  .board {
+    background: #fcfbf8; border: 1px solid var(--border);
+    border-left: 3.5px solid var(--text);
+    border-radius: 12px; padding: 12px 14px;
+    overflow-x: auto;
+  }
+  .board-title {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  .board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+  .board .katex { font-size: 1.02em; }
+
+  /* Rod bars */
+  .rod-list { display: grid; gap: 10px; }
+  .rod-item { display: grid; gap: 4px; }
+  .rod-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+  .rod-track {
+    height: 18px; background: #e8e3d9; border-radius: 999px;
+    position: relative; overflow: hidden; display: flex; align-items: center;
+  }
+  .rod-base { height: 100%; background: var(--steel); opacity: .28; }
+  .rod-gain { height: 100%; border-radius: 0 999px 999px 0; transition: width .12s ease-out; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--card); font-weight: 800; color: var(--text); font-size: 12.5px; }
+  tr:last-child td { border-bottom: none; }
+  td.num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+
+  /* Symbol list */
+  .sym-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sym-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; font-size: 13px; color: var(--soft);
+  }
+  .sym-card b { color: var(--text); }
+
+  /* Exemplar Jump Bar & Cards */
+  .ex-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ex-pill {
+    text-decoration: none; font-size: 12px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--blue);
+  }
+  .ex-pill:hover { background: var(--blue-bg); border-color: var(--blue); }
+
+  details.ex-card, details.recall-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  details.ex-card > summary, details.recall-card > summary {
+    list-style: none; cursor: pointer;
+    padding: 13px 14px; font-weight: 800; font-size: 14.5px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    user-select: none;
+  }
+  details.ex-card > summary::-webkit-details-marker,
+  details.recall-card > summary::-webkit-details-marker { display: none; }
+  .sum-tag {
+    flex: 0 0 auto; font-size: 11px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px;
+    background: var(--blue-bg); color: var(--blue);
+  }
+  .sum-tag.sa { background: var(--amber-bg); color: var(--amber); }
+  .sum-tag.la { background: var(--violet-bg); color: var(--violet); }
+  .sum-tag.rev { background: var(--green-bg); color: var(--green); }
+  .ex-body {
+    padding: 0 14px 14px; display: grid; gap: 10px;
+    border-top: 1px solid var(--border); padding-top: 12px;
+  }
+  .ex-meta { display: grid; gap: 6px; font-size: 13.5px; color: var(--soft); }
+  .ex-meta strong { color: var(--text); }
+  .ans-box {
+    background: var(--green-bg); border: 1px solid var(--green);
+    border-radius: 10px; padding: 9px 11px; font-size: 13.5px; font-weight: 700; color: #0a583d;
+  }
+  .mini-fig {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 11px; padding: 8px;
+  }
+  .mini-fig svg { width: 100%; height: auto; display: block; }
+
+  .recall-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .recall-count {
+    font-size: 12px; font-weight: 800; color: var(--green);
+    background: var(--green-bg); padding: 4px 10px; border-radius: 999px;
+  }
+
+  footer {
+    font-size: 12px; color: var(--muted); line-height: 1.55;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    display: grid; gap: 6px;
+  }
+
+  @media (max-width: 440px) {
+    h1 { font-size: 25px; }
+    .pred-choices { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: 1fr; }
+    .sym-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#lesson-start">Skip to lesson</a>
+
+<nav class="topnav" aria-label="Lesson sections">
+  <div class="topnav-inner">
+    <a class="nav-pill" href="#sec-hook">1. Hot Lid</a>
+    <a class="nav-pill" href="#sec-linear">2. Linear</a>
+    <a class="nav-pill" href="#sec-area-vol">3. Area &amp; Vol</a>
+    <a class="nav-pill" href="#sec-substances">4. Gases</a>
+    <a class="nav-pill" href="#sec-water">5. Water 4 °C</a>
+    <a class="nav-pill" href="#sec-stress">6. Stress</a>
+    <a class="nav-pill" href="#sec-textbook">7. Textbook</a>
+    <a class="nav-pill" href="#sec-exemplar">8. Exemplar</a>
+    <a class="nav-pill" href="#sec-recall">9. Recall</a>
+  </div>
+</nav>
+
+<main id="lesson-start">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT Class 11 Physics · Chapter 10 · §10.5</div>
+    <h1>Thermal Expansion</h1>
+    <p class="sub">Why a metal lid loosens in warm water, why lakes freeze from the top, and why railway tracks need room to move — all come from the same temperature-driven change in size.</p>
+    <div class="hero-chips">
+      <span class="chip">Predict · Watch · Why</span>
+      <span class="chip">1D · 2D · 3D Visual Labs</span>
+      <span class="chip">12 Worked Exemplars</span>
+      <span class="chip">8 Recall Checks</span>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       01 / HOOK EXPERIMENT: PREDICT -> WATCH -> WHY
+       ========================================================= -->
+  <section class="section" id="sec-hook">
+    <div class="sec-head">
+      <div class="sec-num">01 / Hook Experiment · Start with a real observation</div>
+      <h2>Why does a hot metal lid become easier to open?</h2>
+    </div>
+
+    <div class="steps" role="tablist" aria-label="Hook experiment steps">
+      <button id="hook-tab-1" class="on" type="button">1 · Predict</button>
+      <button id="hook-tab-2" type="button" disabled>2 · Watch</button>
+      <button id="hook-tab-3" type="button" disabled>3 · Why</button>
+    </div>
+
+    <div class="panel">
+      <!-- Interactive Visual Stage (always visible, responds to Watch & Slider) -->
+      <div class="stage-wrap">
+        <div class="stage-badge" id="lid-temp-badge">ΔT = 0 °C (Room temp)</div>
+        <div class="stage-badge right" id="lid-gap-badge">Gap: 0.000 mm</div>
+        <svg viewBox="0 0 360 220" aria-label="Brass ring around Pyrex glass neck model">
+          <defs>
+            <radialGradient id="waterGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9e44" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#ff9e44" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Warm glow when heated -->
+          <circle id="lid-glow" cx="180" cy="112" r="92" fill="url(#waterGlow)" opacity="0"/>
+          <!-- Outer brass ring (outer r=76, inner r=62 at ΔT=0) -->
+          <circle id="brass-outer" cx="180" cy="112" r="76" fill="#d89b2b" stroke="#99640b" stroke-width="2"/>
+          <!-- Clearance gap circle (background color shows between brass inner & glass outer) -->
+          <circle id="brass-inner" cx="180" cy="112" r="62" fill="#f7f5f0" stroke="#99640b" stroke-width="1.5"/>
+          <!-- Pyrex glass neck -->
+          <circle id="glass-neck" cx="180" cy="112" r="62" fill="#b9dff0" stroke="#2d7a9c" stroke-width="2"/>
+          <circle cx="180" cy="112" r="46" fill="#e8f4fa" stroke="#7fb9d4" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+          <!-- Dimension callouts -->
+          <line x1="180" y1="112" x2="242" y2="112" stroke="#1d2433" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="180" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d2433">Pyrex neck</text>
+          <text x="180" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d7a9c">D<tspan dy="3" font-size="8">0</tspan><tspan dy="-3"> = 70 mm</tspan></text>
+          <text x="180" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#99640b">Brass ring (tight fit at 0 °C rise)</text>
+          <text id="gap-callout" x="180" y="206" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f9467">Pick a prediction below to heat the jar</text>
+        </svg>
+      </div>
+
+      <!-- STEP 1: PREDICT -->
+      <div id="hook-step-1" style="display:grid; gap:10px;">
+        <p>A tight-fitting <strong>70 mm</strong> diameter brass ring sits around a Pyrex glass neck. You run hot water over <strong>both</strong> together (raising temperature by 50 °C). What happens to the fit?</p>
+        <div class="pred-choices" id="hook-choices">
+          <button class="pbtn" type="button" data-choice="loosen">
+            Brass grows more → lid loosens
+            <span class="p-sub">A tiny clearance gap opens up</span>
+          </button>
+          <button class="pbtn" type="button" data-choice="tighten">
+            Glass grows more → lid jams tighter
+            <span class="p-sub">Neck pushes harder into the ring</span>
+          </button>
+          <button class="pbtn" type="button" data-choice="same">
+            Both grow equally → no change
+            <span class="p-sub">Same heating means same growth</span>
+          </button>
+          <button class="pbtn" type="button" data-choice="shrink">
+            Metal shrinks → lid grips tighter
+            <span class="p-sub">Heat contracts the ring inward</span>
+          </button>
+        </div>
+        <button class="btn go" id="hook-run-btn" type="button" disabled>Heat both by 50 °C &amp; watch →</button>
+      </div>
+
+      <!-- STEP 2: WATCH -->
+      <div id="hook-step-2" hidden style="display:grid; gap:10px;">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="lid-slider">Temperature rise (ΔT)</label>
+            <span class="ctrl-val" id="lid-dt-val">50 °C</span>
+          </div>
+          <input type="range" id="lid-slider" min="0" max="100" value="50" step="1">
+          <div class="range-ends"><span>No warming (0 °C)</span><span>100 °C rise</span></div>
+        </div>
+        <div class="metrics">
+          <div class="metric brass">
+            <span class="m-lbl">Brass diameter gain</span>
+            <span class="m-val" id="lid-brass-gain">0.063 mm</span>
+          </div>
+          <div class="metric glass">
+            <span class="m-lbl">Pyrex diameter gain</span>
+            <span class="m-val" id="lid-glass-gain">0.011 mm</span>
+          </div>
+          <div class="metric good">
+            <span class="m-lbl">Extra clearance</span>
+            <span class="m-val" id="lid-clearance">0.052 mm</span>
+          </div>
+        </div>
+        <p class="small">Illustrative ring-and-neck model, not an accurate depiction of threads or lid seals. Expansion is exaggerated visually so you can see the clearance gap.</p>
+        <div class="btn-row">
+          <button class="btn" id="lid-replay-btn" type="button">Replay heating</button>
+          <button class="btn primary" id="hook-why-btn" type="button">See Why →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: WHY -->
+      <div id="hook-step-3" hidden style="display:grid; gap:10px;">
+        <div class="verdict" id="hook-verdict">
+          <div class="v-title" id="hook-verdict-title">Spot on!</div>
+          <p id="hook-verdict-text">Brass has a much larger linear expansion coefficient (α<sub>l</sub> = 1.8 × 10<sup>−5</sup> K<sup>−1</sup>) than Pyrex glass (α<sub>l</sub> = 0.32 × 10<sup>−5</sup> K<sup>−1</sup>). For a 50 °C rise, the 70 mm brass ring grows by 0.063 mm while the Pyrex neck grows by only 0.011 mm — opening 0.052 mm of extra clearance so the tight fit loosens.</p>
+        </div>
+
+        <div class="predict-box">
+          <div class="predict-tag">Predict right here</div>
+          <div class="predict-q">If metal and glass had identical expansion coefficients, would heating both together create extra clearance?</div>
+          <div class="predict-opts">
+            <button class="predict-opt" type="button" data-ok="false">Yes, heat always loosens lids</button>
+            <button class="predict-opt" type="button" data-ok="true">No, diameters stay matched</button>
+          </div>
+          <div class="predict-ans" hidden>
+            <strong>No.</strong> For an initially matched diameter, equal fractional expansion keeps their diameters matched. Real lids also depend on friction, seals, and temperature distribution.
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Connect the dots:</strong> §10.3 described why a thermometer liquid climbs on warming; §10.4 related gas volume to absolute temperature. Both are examples of thermal expansion. We now quantify the size change of different materials.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       02 / LINEAR EXPANSION (1D)
+       ========================================================= -->
+  <section class="section" id="sec-linear">
+    <div class="sec-head">
+      <div class="sec-num">02 / Expansion in one dimension</div>
+      <h2>A longer rod changes more — at the same temperature rise</h2>
+    </div>
+
+    <div class="panel">
+      <!-- SHOW FIRST: Live 3-rod interactive lab -->
+      <h3>Live comparison · three heated rods</h3>
+      <div class="seg" role="group" aria-label="Initial rod length toggle">
+        <button id="rod-len-1" class="on" type="button">Initial length L<sub>0</sub> = 1 m</button>
+        <button id="rod-len-2" type="button">Double length L<sub>0</sub> = 2 m</button>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="rod-slider">Increase in temperature (ΔT)</label>
+            <span class="ctrl-val" id="rod-dt-val">60 °C</span>
+          </div>
+          <input type="range" id="rod-slider" min="0" max="100" value="60" step="1">
+        </div>
+
+        <div class="rod-list">
+          <div class="rod-item">
+            <div class="rod-head">
+              <span>Aluminium (α<sub>l</sub> = 2.5 × 10<sup>−5</sup> K<sup>−1</sup>)</span>
+              <span style="color:var(--blue)" id="rod-al-val">1.500 mm</span>
+            </div>
+            <div class="rod-track">
+              <div class="rod-base" id="rod-al-base" style="width:45%"></div>
+              <div class="rod-gain" id="rod-al-bar" style="width:27%; background:var(--blue)"></div>
+            </div>
+          </div>
+
+          <div class="rod-item">
+            <div class="rod-head">
+              <span>Copper (α<sub>l</sub> = 1.7 × 10<sup>−5</sup> K<sup>−1</sup>)</span>
+              <span style="color:var(--cu)" id="rod-cu-val">1.020 mm</span>
+            </div>
+            <div class="rod-track">
+              <div class="rod-base" id="rod-cu-base" style="width:45%"></div>
+              <div class="rod-gain" id="rod-cu-bar" style="width:18.4%; background:var(--cu)"></div>
+            </div>
+          </div>
+
+          <div class="rod-item">
+            <div class="rod-head">
+              <span>Pyrex glass (α<sub>l</sub> = 0.32 × 10<sup>−5</sup> K<sup>−1</sup>)</span>
+              <span style="color:var(--green)" id="rod-py-val">0.192 mm</span>
+            </div>
+            <div class="rod-track">
+              <div class="rod-base" id="rod-py-base" style="width:45%"></div>
+              <div class="rod-gain" id="rod-py-bar" style="width:3.5%; background:var(--green)"></div>
+            </div>
+          </div>
+        </div>
+        <p class="small">Grey bar = original rod; coloured extension = magnified ΔL. Read the exact millimetre gains on the right. Copper expands about 5.3 times as much as Pyrex.</p>
+      </div>
+
+      <!-- EXPLAIN SECOND -->
+      <p>For a uniform free rod over a small temperature interval, its <strong>fractional length change</strong> depends on the material and temperature rise, not on the initial length.</p>
+
+      <div class="eq-hero">
+        $$\frac{\Delta L}{L_0} = \alpha_l \Delta T$$
+        <div class="eq-caption">Linear expansion law · NCERT Eq. 10.4</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Rearrange the linear expansion law</div>
+        $$\begin{aligned}
+        \Delta L &= L_0 \alpha_l \Delta T \\
+        L &= L_0 + \Delta L \\
+        L &= L_0 (1 + \alpha_l \Delta T)
+        \end{aligned}$$
+      </div>
+
+      <div class="sym-grid">
+        <div class="sym-card"><b>L<sub>0</sub></b> — initial length</div>
+        <div class="sym-card"><b>ΔL</b> — change in length</div>
+        <div class="sym-card"><b>α<sub>l</sub></b> — linear expansion coefficient</div>
+        <div class="sym-card"><b>ΔT</b> — temperature rise (same size in K and °C)</div>
+      </div>
+
+      <div class="callout amber">
+        <strong>Watch the units:</strong> α<sub>l</sub> has units <strong>K<sup>−1</sup></strong> because ΔL/L<sub>0</sub> is dimensionless. For cooling, ΔT is negative and the usual result is contraction. The coefficient can vary slightly with temperature.
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Material (NCERT Table 10.1, 0–100 °C avg)</th><th>α<sub>l</sub> (× 10<sup>−5</sup> K<sup>−1</sup>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Aluminium</td><td class="num">2.5</td></tr>
+            <tr><td>Brass</td><td class="num">1.8</td></tr>
+            <tr><td>Copper</td><td class="num">1.7</td></tr>
+            <tr><td>Iron</td><td class="num">1.2</td></tr>
+            <tr><td>Pyrex glass</td><td class="num">0.32</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-tag">Predict right here</div>
+        <div class="predict-q">Keep the material and temperature rise the same. What happens to ΔL if the original rod is twice as long?</div>
+        <div class="predict-opts">
+          <button class="predict-opt" type="button" data-ok="true">Absolute elongation doubles</button>
+          <button class="predict-opt" type="button" data-ok="false">Stays the same</button>
+        </div>
+        <div class="predict-ans" hidden>
+          <strong>Its absolute elongation doubles</strong> (try the "2 m" toggle above to see it!). The fractional elongation stays α<sub>l</sub>ΔT, while ΔL = α<sub>l</sub>L<sub>0</sub>ΔT is proportional to initial length L<sub>0</sub>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       03 / ONE, TWO AND THREE DIMENSIONS + HOLE IN PLATE
+       ========================================================= -->
+  <section class="section" id="sec-area-vol">
+    <div class="sec-head">
+      <div class="sec-num">03 / One, two and three dimensions</div>
+      <h2>A sheet spreads. A cube swells. Even a hole grows.</h2>
+    </div>
+
+    <div class="panel">
+      <!-- SHOW FIRST: Interactive 2D / 3D / Hole visual lab -->
+      <div class="seg" role="tablist" aria-label="Dimension explorer">
+        <button id="dim-tab-2d" class="on" type="button">2D Sheet (2α<sub>l</sub>)</button>
+        <button id="dim-tab-3d" type="button">3D Cube (3α<sub>l</sub>)</button>
+        <button id="dim-tab-hole" type="button">Hole in Plate</button>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="dim-slider">Thermal expansion scale (x = α<sub>l</sub>ΔT)</label>
+            <span class="ctrl-val" id="dim-x-val">x = 12% (magnified)</span>
+          </div>
+          <input type="range" id="dim-slider" min="0" max="25" value="12" step="1">
+        </div>
+
+        <!-- 2D Sheet SVG -->
+        <svg id="svg-2d" viewBox="0 0 340 210" aria-label="2D thermal area expansion visual">
+          <!-- Base sheet a x b -->
+          <rect x="60" y="55" width="160" height="105" fill="#d9edf7" stroke="#0b7fb8" stroke-width="2"/>
+          <!-- Right strip b * Δa -->
+          <rect id="strip-r" x="220" y="55" width="24" height="105" fill="#fde4b8" stroke="#c76f07" stroke-width="1.5"/>
+          <!-- Bottom strip a * Δb -->
+          <rect id="strip-b" x="60" y="160" width="160" height="16" fill="#fde4b8" stroke="#c76f07" stroke-width="1.5"/>
+          <!-- Tiny corner Δa * Δb -->
+          <rect id="strip-c" x="220" y="160" width="24" height="16" fill="#f7c4d0" stroke="#d6345a" stroke-width="1.5"/>
+
+          <text x="140" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#0b7fb8">Original A = ab</text>
+          <text id="lbl-2d-a" x="140" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d2433">a</text>
+          <text id="lbl-2d-da" x="232" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">Δa</text>
+          <text x="45" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d2433">b</text>
+          <text id="lbl-2d-db" x="45" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">Δb</text>
+          <text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="750" fill="#3b4456">Two amber strips = 2xA · Tiny rose corner = x<tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4">A (negligible!)</tspan></text>
+        </svg>
+
+        <!-- 3D Cube SVG -->
+        <svg id="svg-3d" viewBox="0 0 340 210" hidden aria-label="3D thermal volume expansion visual">
+          <!-- Outer expanded cube (back-to-front isometric) -->
+          <g id="cube-outer" transform="translate(170,115)">
+            <polygon id="c-top" points="0,-78 68,-44 0,-10 -68,-44" fill="#fde4b8" stroke="#c76f07" stroke-width="1.5"/>
+            <polygon id="c-left" points="-68,-44 0,-10 0,66 -68,32" fill="#f8d49a" stroke="#c76f07" stroke-width="1.5"/>
+            <polygon id="c-right" points="68,-44 0,-10 0,66 68,32" fill="#f4c47a" stroke="#c76f07" stroke-width="1.5"/>
+          </g>
+          <!-- Original inner cube -->
+          <g transform="translate(170,115)">
+            <polygon points="0,-60 52,-34 0,-8 -52,-34" fill="#d9edf7" stroke="#0b7fb8" stroke-width="1.8"/>
+            <polygon points="-52,-34 0,-8 0,50 -52,24" fill="#bfe2f4" stroke="#0b7fb8" stroke-width="1.8"/>
+            <polygon points="52,-34 0,-8 0,50 52,24" fill="#9fd3ee" stroke="#0b7fb8" stroke-width="1.8"/>
+          </g>
+          <text x="170" y="200" text-anchor="middle" font-size="11.5" font-weight="750" fill="#3b4456">3 growing faces give ΔV/V<tspan dy="3" font-size="8.5">0</tspan><tspan dy="-3"> ≈ 3α</tspan><tspan dy="3" font-size="8.5">l</tspan><tspan dy="-3">ΔT (so α</tspan><tspan dy="3" font-size="8.5">V</tspan><tspan dy="-3"> ≈ 3α</tspan><tspan dy="3" font-size="8.5">l</tspan><tspan dy="-3">)</tspan></text>
+        </svg>
+
+        <!-- Hole in Plate SVG -->
+        <svg id="svg-hole" viewBox="0 0 340 210" hidden aria-label="Heated metal plate with a circular hole">
+          <!-- Reference cold outline -->
+          <rect x="85" y="30" width="170" height="130" rx="8" fill="none" stroke="#9aa3b2" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <!-- Heated metal plate -->
+          <rect id="hole-plate" x="78" y="24" width="184" height="142" rx="10" fill="#cfdbe6" stroke="#4a5568" stroke-width="2"/>
+          <!-- Heated circular hole -->
+          <circle id="hole-circle" cx="170" cy="95" r="34" fill="#f9f7f2" stroke="#d6345a" stroke-width="2.2"/>
+          <!-- Cold hole reference dashed circle -->
+          <circle cx="170" cy="95" r="30" fill="none" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <!-- Optional imaginary metal plug -->
+          <circle id="hole-plug" cx="170" cy="95" r="34" fill="#cfdbe6" fill-opacity="0.72" stroke="#0f9467" stroke-width="2" stroke-dasharray="5 3" hidden/>
+          <text id="hole-lbl" x="170" y="196" text-anchor="middle" font-size="11.5" font-weight="800" fill="#d6345a">Dashed grey = original hole · Solid rose = heated hole (grows!)</text>
+        </svg>
+
+        <div id="hole-plug-wrap" hidden style="display:flex; justify-content:center;">
+          <button class="btn" id="hole-plug-btn" type="button" style="min-height:40px; font-size:13px;">Show imaginary metal plug</button>
+        </div>
+      </div>
+
+      <!-- EXPLAIN SECOND -->
+      <p>For an <strong>isotropic solid</strong> (one that expands equally in every direction), the familiar factors of 2 and 3 are first-order approximations for small temperature changes.</p>
+
+      <div class="metrics">
+        <div class="metric">
+          <span class="m-lbl">Linear · 1D</span>
+          <span class="m-val">ΔL/L<sub>0</sub> = α<sub>l</sub>ΔT</span>
+        </div>
+        <div class="metric brass">
+          <span class="m-lbl">Area · 2D</span>
+          <span class="m-val">ΔA/A ≈ 2α<sub>l</sub>ΔT</span>
+        </div>
+        <div class="metric glass">
+          <span class="m-lbl">Volume · 3D</span>
+          <span class="m-val">ΔV/V<sub>0</sub> ≈ 3α<sub>l</sub>ΔT</span>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Derive area expansion (let x = α<sub>l</sub>ΔT)</div>
+        $$\begin{aligned}
+        a' &= a(1 + x) \\
+        b' &= b(1 + x) \\
+        A' &= a'b' \\
+        A' &= ab(1 + x)^2 \\
+        \Delta A &= ab\left[(1 + x)^2 - 1\right] \\
+        \Delta A &= A(2x + x^2) \\
+        \frac{\Delta A}{A} &= 2\alpha_l \Delta T + (\alpha_l \Delta T)^2 \\
+        \frac{\Delta A}{A} &\approx 2\alpha_l \Delta T \quad (\text{for small } x)
+        \end{aligned}$$
+      </div>
+
+      <div class="board">
+        <div class="board-title">Derive volume expansion (cube of side L<sub>0</sub>, x = α<sub>l</sub>ΔT)</div>
+        $$\begin{aligned}
+        V_0 &= L_0^3 \\
+        V' &= L_0^3(1 + x)^3 \\
+        \Delta V &= V_0\left[(1 + x)^3 - 1\right] \\
+        \Delta V &= V_0(3x + 3x^2 + x^3) \\
+        \frac{\Delta V}{V_0} &\approx 3\alpha_l \Delta T \quad (\text{ignore } x^2, x^3) \\
+        \alpha_V &= 3\alpha_l
+        \end{aligned}$$
+      </div>
+
+      <div class="eq-hero">
+        $$\alpha_A \approx 2\alpha_l \qquad \alpha_V = \frac{\Delta V / V_0}{\Delta T} \approx 3\alpha_l$$
+        <div class="eq-caption">NCERT Eq. 10.5 · Units of α<sub>V</sub> are K<sup>−1</sup>. For liquids and gases we measure α<sub>V</sub> directly because they have no fixed shape.</div>
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-tag">Predict right here</div>
+        <div class="predict-q">A circular hole is cut in a metal plate. Does the hole shrink when the plate is heated?</div>
+        <div class="predict-opts">
+          <button class="predict-opt" type="button" data-ok="false">Yes, metal expands inward</button>
+          <button class="predict-opt" type="button" data-ok="true">No, the hole expands too</button>
+        </div>
+        <div class="predict-ans" hidden>
+          <strong>No — the hole expands with the surrounding plate.</strong> Imagine filling the hole with the same metal before heating (tap "Hole in Plate" → "Show imaginary metal plug" above); that plug would expand just like everything else, so the opening must grow. Its diameter follows the linear expansion rule.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       04 / COMPARING SUBSTANCES & IDEAL GAS
+       ========================================================= -->
+  <section class="section" id="sec-substances">
+    <div class="sec-head">
+      <div class="sec-num">04 / Comparing substances</div>
+      <h2>Liquids expand; gas expansion is much larger</h2>
+    </div>
+
+    <div class="panel">
+      <!-- SHOW FIRST: Interactive Flexible Balloon vs Rigid Vessel lab -->
+      <h3>Ideal gas: flexible balloon vs rigid sealed vessel</h3>
+      <div class="seg" role="group" aria-label="Gas container mode">
+        <button id="gas-mode-flex" class="on" type="button">Flexible Balloon (constant P)</button>
+        <button id="gas-mode-rigid" type="button">Rigid Vessel (fixed V)</button>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="gas-slider">Gas temperature (T)</label>
+            <span class="ctrl-val" id="gas-t-val">300 K (27 °C)</span>
+          </div>
+          <input type="range" id="gas-slider" min="273" max="450" value="300" step="1">
+        </div>
+
+        <svg viewBox="0 0 340 165" aria-label="Gas expansion in flexible balloon versus rigid vessel">
+          <!-- Balloon / Container -->
+          <g id="gas-flex-g">
+            <ellipse id="gas-balloon" cx="120" cy="80" rx="46" ry="52" fill="#e5f4fc" stroke="#0b7fb8" stroke-width="2.5"/>
+            <polygon points="114,132 126,132 120,141" fill="#0b7fb8"/>
+            <text x="120" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#0b7fb8">V ∝ T</text>
+            <text x="120" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#3b4456">P = constant</text>
+          </g>
+          <g id="gas-rigid-g" hidden>
+            <rect x="74" y="30" width="92" height="100" rx="8" fill="#eef1f5" stroke="#4a5568" stroke-width="4"/>
+            <text x="120" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#d6345a">P ∝ T</text>
+            <text x="120" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#3b4456">V = fixed</text>
+          </g>
+          <!-- Live Gauge Bars on the right -->
+          <text x="195" y="42" font-size="11.5" font-weight="800" fill="#3b4456">Relative Volume (V/V<tspan dy="3" font-size="8">0</tspan><tspan dy="-3">)</tspan></text>
+          <rect x="195" y="49" width="125" height="14" rx="7" fill="#e5e1d8"/>
+          <rect id="gas-v-bar" x="195" y="49" width="76" height="14" rx="7" fill="#0b7fb8"/>
+          <text id="gas-v-txt" x="320" y="42" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b7fb8">1.10×</text>
+
+          <text x="195" y="88" font-size="11.5" font-weight="800" fill="#3b4456">Relative Pressure (P/P<tspan dy="3" font-size="8">0</tspan><tspan dy="-3">)</tspan></text>
+          <rect x="195" y="95" width="125" height="14" rx="7" fill="#e5e1d8"/>
+          <rect id="gas-p-bar" x="195" y="95" width="69" height="14" rx="7" fill="#d6345a"/>
+          <text id="gas-p-txt" x="320" y="88" text-anchor="end" font-size="11.5" font-weight="800" fill="#d6345a">1.00×</text>
+
+          <text id="gas-alpha-txt" x="195" y="138" font-size="11.5" font-weight="800" fill="#0f9467">α<tspan dy="3" font-size="8">V</tspan><tspan dy="-3"> = 1/T = 3.33 × 10</tspan><tspan dy="-4" font-size="8">−3</tspan><tspan dy="4"> K</tspan><tspan dy="-4" font-size="8">−1</tspan></text>
+        </svg>
+      </div>
+
+      <!-- EXPLAIN SECOND -->
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Substance (NCERT Table 10.2, 0–100 °C)</th><th>α<sub>V</sub> (K<sup>−1</sup>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Invar (solid alloy)</td><td class="num">2 × 10<sup>−6</sup></td></tr>
+            <tr><td>Pyrex glass</td><td class="num">1 × 10<sup>−5</sup></td></tr>
+            <tr><td>Mercury</td><td class="num">18.2 × 10<sup>−5</sup></td></tr>
+            <tr><td>Water (0–100 °C average)*</td><td class="num">20.7 × 10<sup>−5</sup></td></tr>
+            <tr><td>Ethanol</td><td class="num">110 × 10<sup>−5</sup></td></tr>
+            <tr><td><strong>Ideal gas at 273.15 K (const P)</strong></td><td class="num"><strong>3.66 × 10<sup>−3</sup></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">*Water does not expand monotonically within 0–100 °C (see Section 05 below).</p>
+
+      <div class="board">
+        <div class="board-title">Ideal gas volume coefficient at constant pressure · NCERT Eq. 10.6</div>
+        $$\begin{aligned}
+        PV &= nRT \\
+        V &= \frac{nRT}{P} \\
+        \Delta V &= \frac{nR}{P}\,\Delta T \\
+        \frac{\Delta V}{V} &= \frac{\Delta T}{T} \\
+        \alpha_V &= \frac{1}{T}
+        \end{aligned}$$
+      </div>
+
+      <p>At 273.15 K, α<sub>V</sub> ≈ 3.66 × 10<sup>−3</sup> K<sup>−1</sup> — far larger than solids or liquids, and it decreases at higher kelvin temperatures. This is a constant-pressure ideal-gas result, not a fixed material constant.</p>
+
+      <div class="callout amber">
+        <strong>Be careful:</strong> If a gas is trapped in a rigid vessel, its volume cannot expand; on heating, pressure rises instead (switch to "Rigid Vessel" above to see this distinction from §10.4).
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-tag">Predict right here</div>
+        <div class="predict-q">Warm a balloon with a flexible wall at approximately constant external pressure. What changes?</div>
+        <div class="predict-opts">
+          <button class="predict-opt" type="button" data-ok="true">Its volume rises as the gas warms</button>
+          <button class="predict-opt" type="button" data-ok="false">Volume stays fixed; only pressure rises</button>
+        </div>
+        <div class="predict-ans" hidden>
+          <strong>Its volume rises</strong> as the gas warms, provided the amount of gas stays fixed and the pressure stays approximately constant. A rigid sealed container would show a pressure rise instead.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 / ANOMALOUS EXPANSION OF WATER (4 °C)
+       ========================================================= -->
+  <section class="section" id="sec-water">
+    <div class="sec-head">
+      <div class="sec-num">05 / Famous exception</div>
+      <h2>Why water is densest near 4 °C — and lakes freeze from the top</h2>
+    </div>
+
+    <div class="panel">
+      <!-- SHOW FIRST: Interactive Lake + Volume/Density Curve -->
+      <div class="stage-wrap">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="water-slider">Surface water temperature</label>
+            <span class="ctrl-val" id="water-t-val">4 °C (Max density!)</span>
+          </div>
+          <input type="range" id="water-slider" min="0" max="20" value="4" step="0.5">
+          <div class="range-ends"><span>0 °C (Ice cap)</span><span>4 °C (Densest)</span><span>20 °C (Warm)</span></div>
+        </div>
+
+        <svg viewBox="0 0 360 190" aria-label="Anomalous expansion curve and freezing lake cross section">
+          <!-- Left: Schematic Volume vs T curve -->
+          <rect x="8" y="10" width="166" height="168" rx="10" fill="#ffffff" stroke="#e3dfd5"/>
+          <text x="91" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">Volume of fixed mass</text>
+          <!-- Axes -->
+          <line x1="28" y1="148" x2="162" y2="148" stroke="#677085" stroke-width="1.3"/>
+          <line x1="28" y1="40" x2="28" y2="148" stroke="#677085" stroke-width="1.3"/>
+          <!-- 4 C vertical guide -->
+          <line x1="56" y1="46" x2="56" y2="148" stroke="#0f9467" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <!-- Schematic V(T) curve: minimum at x=56 (4°C), slightly higher at 0°C, rising to 20°C -->
+          <path d="M 28 112 Q 42 134 56 134 Q 100 134 158 56" fill="none" stroke="#0b7fb8" stroke-width="2.6"/>
+          <!-- Moving dot -->
+          <circle id="water-dot" cx="56" cy="134" r="5.5" fill="#d6345a" stroke="#fff" stroke-width="2"/>
+          <text x="56" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="#0f9467">4 °C</text>
+          <text x="28" y="162" text-anchor="middle" font-size="9.5" fill="#677085">0</text>
+          <text x="155" y="162" text-anchor="middle" font-size="9.5" fill="#677085">20 °C</text>
+          <text x="91" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#677085">Min V = Max ρ at 4 °C</text>
+
+          <!-- Right: Lake cross section -->
+          <rect x="184" y="10" width="168" height="168" rx="10" fill="#e8f5fc" stroke="#e3dfd5"/>
+          <!-- Sky -->
+          <rect x="185" y="11" width="166" height="32" rx="9" fill="#dcebf7"/>
+          <text id="lake-air-txt" x="268" y="31" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">Cold winter air</text>
+          <!-- Water layers -->
+          <rect id="lake-top" x="185" y="43" width="166" height="30" fill="#84c5e8"/>
+          <rect id="lake-mid" x="185" y="73" width="166" height="45" fill="#4fa3d1"/>
+          <rect id="lake-bot" x="185" y="118" width="166" height="59" rx="0" fill="#2374a6"/>
+          <!-- Ice layer (visible below 1°C) -->
+          <rect id="lake-ice" x="185" y="42" width="166" height="12" fill="#ffffff" stroke="#99cbe6" stroke-width="1.5" hidden/>
+          <!-- Labels inside lake -->
+          <text id="lake-top-lbl" x="268" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Surface: 4 °C (sinks!)</text>
+          <text id="lake-bot-lbl" x="268" y="150" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Bottom: 4 °C liquid</text>
+          <text id="lake-flow-lbl" x="268" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fefefe">↕ Convection mixing</text>
+        </svg>
+        <p class="small">Schematic curve (not a numerical data plot). Drag the slider from 20 °C down to 0 °C to watch convection stop below 4 °C and ice form at the top.</p>
+      </div>
+
+      <!-- EXPLAIN SECOND -->
+      <p>Most substances contract when cooled. Water is unusual near freezing: on cooling from <strong>4 °C to 0 °C</strong>, its volume <em>increases</em> and its density <em>decreases</em>.</p>
+
+      <div class="sym-grid">
+        <div class="sym-card">
+          <b>Cooling from 20 °C → 4 °C</b><br>
+          Surface water becomes denser and sinks. Convection mixes the lake while cooling continues.
+        </div>
+        <div class="sym-card">
+          <b>Cooling below 4 °C</b><br>
+          Surface water becomes <em>less</em> dense, stays near the top, and freezes. Floating ice insulates the 4 °C water beneath.
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Density connection (§9):</strong> For a fixed mass, ρ = m/V. Smaller volume means greater density — which links thermal expansion directly to buoyancy and fluid mechanics.
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-tag">Predict right here</div>
+        <div class="predict-q">Is liquid water at 0 °C denser than liquid water at 4 °C?</div>
+        <div class="predict-opts">
+          <button class="predict-opt" type="button" data-ok="false">Yes, colder is always denser</button>
+          <button class="predict-opt" type="button" data-ok="true">No, 4 °C water is denser</button>
+        </div>
+        <div class="predict-ans" hidden>
+          <strong>No.</strong> Liquid water at approximately 4 °C has the highest density. Near 0 °C it occupies slightly more volume for the same mass.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       06 / THERMAL STRESS (BLOCKED EXPANSION)
+       ========================================================= -->
+  <section class="section" id="sec-stress">
+    <div class="sec-head">
+      <div class="sec-num">06 / When expansion is blocked</div>
+      <h2>A rail wants to grow. The supports resist.</h2>
+    </div>
+
+    <div class="panel">
+      <!-- SHOW FIRST: Interactive Steel Rail Lab -->
+      <div class="seg" role="group" aria-label="Rail boundary condition">
+        <button id="rail-mode-fixed" class="on" type="button">Fully Restrained Ends</button>
+        <button id="rail-mode-free" type="button">Free Ends (Unrestrained)</button>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label for="rail-slider">Steel rail temperature rise (ΔT)</label>
+            <span class="ctrl-val" id="rail-dt-val">10 °C</span>
+          </div>
+          <input type="range" id="rail-slider" min="0" max="50" value="10" step="1">
+          <div class="range-ends"><span>0 °C rise</span><span>50 °C rise</span></div>
+        </div>
+
+        <svg viewBox="0 0 360 120" aria-label="Steel rail between rigid supports">
+          <!-- Left & Right rigid walls (hidden when free) -->
+          <g id="rail-walls">
+            <rect x="16" y="20" width="22" height="72" rx="4" fill="#677085"/>
+            <rect x="322" y="20" width="22" height="72" rx="4" fill="#677085"/>
+          </g>
+          <!-- Steel rail -->
+          <rect id="rail-bar" x="38" y="42" width="284" height="28" rx="4" fill="#8b97a8" stroke="#3b4456" stroke-width="2"/>
+          <!-- Compressive arrows when restrained & ΔT > 0 -->
+          <g id="rail-arrows">
+            <path d="M 46 56 L 86 56 M 78 50 L 86 56 L 78 62" stroke="#d6345a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 314 56 L 274 56 M 282 50 L 274 56 L 282 62" stroke="#d6345a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <text id="rail-status" x="180" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="#d6345a">Rigid walls push inward → Compressive thermal stress</text>
+        </svg>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="m-lbl">Would-be free growth (5 m)</span>
+            <span class="m-val" id="rail-dl">0.60 mm</span>
+          </div>
+          <div class="metric warn">
+            <span class="m-lbl">Compressive stress |σ|</span>
+            <span class="m-val" id="rail-stress">24.0 MPa</span>
+          </div>
+          <div class="metric warn">
+            <span class="m-lbl">Force on 40 cm<sup>2</sup></span>
+            <span class="m-val" id="rail-force">96 kN</span>
+          </div>
+        </div>
+        <p class="small">Steel model: α<sub>l</sub> = 1.2 × 10<sup>−5</sup> K<sup>−1</sup>, Y = 2.0 × 10<sup>11</sup> Pa. Fully fixed rail stays straight in this stress-only model; if stability fails, it may buckle.</p>
+      </div>
+
+      <!-- EXPLAIN SECOND -->
+      <p>If a heated rod cannot elongate, the supports apply an opposing compressive stress. This connects directly to <strong>Young’s modulus (Y)</strong> from mechanical properties of solids.</p>
+
+      <div class="eq-hero">
+        $$|\sigma| = Y \alpha_l |\Delta T|$$
+        <div class="eq-caption">Magnitude for a fully restrained, uniform, linear elastic rod</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Derive the thermal-stress magnitude</div>
+        $$\begin{aligned}
+        \text{Free thermal strain} &= \alpha_l \Delta T \\
+        \text{Mechanical strain required} &= -\alpha_l \Delta T \\
+        \sigma &= Y(-\alpha_l \Delta T) \\
+        |\sigma| &= Y \alpha_l \Delta T \quad (\text{for heating}) \\
+        |F| &= A|\sigma|
+        \end{aligned}$$
+      </div>
+
+      <div class="callout amber">
+        <strong>Sign matters:</strong> Heating a fully fixed rod causes <strong>compression</strong>; cooling it while restrained causes <strong>tension</strong>. Assumes no plastic flow, uniform temperature, and complete restraint.
+      </div>
+
+      <div class="predict-box">
+        <div class="predict-tag">Predict right here</div>
+        <div class="predict-q">Does a completely free rod develop the same thermal stress when heated?</div>
+        <div class="predict-opts">
+          <button class="predict-opt" type="button" data-ok="true">No — thermal stress is zero</button>
+          <button class="predict-opt" type="button" data-ok="false">Yes, stress depends only on ΔT</button>
+        </div>
+        <div class="predict-ans" hidden>
+          <strong>No.</strong> If the rod is free to expand (tap "Free Ends" above!), it gains length without needing opposing mechanical strain. The idealised thermal stress is zero, even though its size changes.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       07 / WORKED NCERT TEXTBOOK EXAMPLES
+       ========================================================= -->
+  <section class="section" id="sec-textbook">
+    <div class="sec-head">
+      <div class="sec-num">07 / Worked NCERT textbook examples</div>
+      <h2>Two textbook questions, fully worked</h2>
+    </div>
+
+    <!-- Example 10.1 -->
+    <div class="panel">
+      <h3>NCERT Example 10.1 · Why area coefficient is twice linear coefficient</h3>
+      <div class="ex-meta">
+        <div><strong>Given:</strong> Rectangular plate of original sides a and b; uniform small temperature rise ΔT; isotropic linear coefficient α<sub>l</sub>.</div>
+        <div><strong>To find:</strong> α<sub>A</sub>, the area-expansion coefficient.</div>
+        <div><strong>Idea:</strong> Multiply the warmed side lengths, subtract original area, and discard the second-order contribution.</div>
+      </div>
+      <div class="board">
+        <div class="board-title">Aligned board solution</div>
+        $$\begin{aligned}
+        \Delta a &= \alpha_l a \Delta T \\
+        \Delta b &= \alpha_l b \Delta T \\
+        A' &= (a + \Delta a)(b + \Delta b) \\
+        \Delta A &= a\Delta b + b\Delta a + \Delta a \Delta b \\
+        \Delta A &= 2ab\alpha_l \Delta T + ab(\alpha_l \Delta T)^2 \\
+        \frac{\Delta A}{A \Delta T} &= 2\alpha_l + \alpha_l^2 \Delta T \\
+        \alpha_A &\approx 2\alpha_l \quad (\text{first order})
+        \end{aligned}$$
+      </div>
+      <div class="ans-box">Answer: The area-expansion coefficient is approximately 2α<sub>l</sub>.</div>
+    </div>
+
+    <!-- Example 10.2 -->
+    <div class="panel">
+      <h3>NCERT Example 10.2 · Fit the hot iron ring</h3>
+      <div class="mini-fig">
+        <svg viewBox="0 0 340 88" aria-label="Iron ring heated to fit wooden wheel rim">
+          <circle cx="82" cy="44" r="30" fill="none" stroke="#4a5568" stroke-width="5"/>
+          <text x="82" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2433">Iron ring</text>
+          <text x="82" y="54" text-anchor="middle" font-size="9.5" fill="#677085">5.231 m @ 27 °C</text>
+          <path d="M 126 44 L 188 44 M 181 39 L 188 44 L 181 49" stroke="#c76f07" stroke-width="2.2" fill="none"/>
+          <text x="157" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#c76f07">Heat +191 °C</text>
+          <circle cx="248" cy="44" r="34" fill="#f8e3be" stroke="#c76f07" stroke-width="4.5"/>
+          <text x="248" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2433">Fits rim</text>
+          <text x="248" y="54" text-anchor="middle" font-size="9.5" fill="#99640b">5.243 m @ 218 °C</text>
+        </svg>
+      </div>
+      <p>A 5.231 m iron ring at 27 °C must fit a wooden rim of diameter 5.243 m. Find the required ring temperature (use iron α = 1.20 × 10<sup>−5</sup> K<sup>−1</sup>).</p>
+      <div class="ex-meta">
+        <div><strong>Given:</strong> Initial diameter D<sub>0</sub> = 5.231 m; final required diameter D = 5.243 m; initial temperature T<sub>1</sub> = 27 °C.</div>
+        <div><strong>To find:</strong> Heating temperature T<sub>2</sub>.</div>
+        <div><strong>Idea:</strong> Every linear dimension of the ring, including its inner diameter, expands by the same small fraction.</div>
+      </div>
+      <div class="board">
+        <div class="board-title">Aligned board solution</div>
+        $$\begin{aligned}
+        \Delta D &= 5.243 - 5.231 \\
+        \Delta D &= 0.012\text{ m} \\
+        \Delta T &= \frac{\Delta D}{\alpha D_0} \\
+        \Delta T &= \frac{0.012}{1.20 \times 10^{-5} \times 5.231} \\
+        \Delta T &= 191.17\text{ }^\circ\text{C} \\
+        T_2 &= 27 + 191.17 \\
+        T_2 &= 218.17\text{ }^\circ\text{C}
+        \end{aligned}$$
+      </div>
+      <div class="ans-box">Answer: Heat the ring to approximately 218 °C to reach the required diameter.</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       08 / NCERT EXEMPLAR · 12 WORKED QUESTIONS
+       ========================================================= -->
+  <section class="section" id="sec-exemplar">
+    <div class="sec-head">
+      <div class="sec-num">08 / NCERT Exemplar · Focused Practice</div>
+      <h2>12 questions that test thermal expansion</h2>
+    </div>
+
+    <div class="panel" style="gap:8px;">
+      <p class="small">From Class XI Exemplar Chapter 11 (“Thermal Properties of Matter”, corresponding to textbook Chapter 10). Tap any question to open its full board-style solution.</p>
+      <div class="ex-pills">
+        <a class="ex-pill" href="#ex-11-1">11.1</a>
+        <a class="ex-pill" href="#ex-11-2">11.2</a>
+        <a class="ex-pill" href="#ex-11-4">11.4</a>
+        <a class="ex-pill" href="#ex-11-5">11.5</a>
+        <a class="ex-pill" href="#ex-11-7">11.7</a>
+        <a class="ex-pill" href="#ex-11-14">11.14</a>
+        <a class="ex-pill" href="#ex-11-18">11.18</a>
+        <a class="ex-pill" href="#ex-11-22">11.22</a>
+        <a class="ex-pill" href="#ex-11-23">11.23</a>
+        <a class="ex-pill" href="#ex-11-24">11.24</a>
+        <a class="ex-pill" href="#ex-11-25">11.25</a>
+        <a class="ex-pill" href="#ex-11-26">11.26</a>
+      </div>
+    </div>
+
+    <!-- 11.1 -->
+    <details class="ex-card" id="ex-11-1" open>
+      <summary><span>11.1 · Bimetallic strip bending</span><span class="sum-tag">MCQ</span></summary>
+      <div class="ex-body">
+        <div class="mini-fig">
+          <svg viewBox="0 0 320 76" aria-label="Bimetallic strip of aluminium and steel bending on heating">
+            <path d="M 40 58 Q 160 8 280 58" fill="none" stroke="#0b7fb8" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 44 65 Q 160 18 276 65" fill="none" stroke="#4a5568" stroke-width="7" stroke-linecap="round"/>
+            <text x="160" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0b7fb8">Aluminium (outer, convex — longer)</text>
+            <text x="160" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4a5568">Steel (inner, concave — shorter)</text>
+          </svg>
+        </div>
+        <p>An aluminium–steel bonded strip is warmed. Which side becomes concave?</p>
+        <div class="ex-meta">
+          <div><strong>Given:</strong> α<sub>Al</sub> &gt; α<sub>steel</sub>.</div>
+          <div><strong>To find:</strong> The direction of bending.</div>
+          <div><strong>Idea:</strong> If separate, aluminium would become longer. Bonding forces the two into a curved arc; the longer strip must lie on the outside (convex) and the shorter strip on the inside (concave).</div>
+        </div>
+        <div class="ans-box">Answer: Option (d) — the strip bends with steel on the concave side.</div>
+      </div>
+    </details>
+
+    <!-- 11.2 -->
+    <details class="ex-card" id="ex-11-2">
+      <summary><span>11.2 · Heated spinning rod &amp; angular speed</span><span class="sum-tag">MCQ</span></summary>
+      <div class="ex-body">
+        <p>A freely rotating uniform metal rod is heated while rotating about its perpendicular bisector. What happens to its angular speed?</p>
+        <div class="ex-meta">
+          <div><strong>Given:</strong> Uniform rod of fixed mass M; length rises by fraction αΔT; negligible external torque.</div>
+          <div><strong>To find:</strong> Whether angular speed ω increases, decreases, or stays fixed.</div>
+          <div><strong>Idea:</strong> Expansion increases moment of inertia I; conservation of angular momentum (Iω = constant) then lowers ω.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          I_0 &= \frac{ML_0^2}{12} \\
+          L &= L_0(1 + \alpha \Delta T) \\
+          I &= I_0(1 + \alpha \Delta T)^2 \\
+          I\omega &= I_0 \omega_0 \\
+          \omega &= \frac{\omega_0}{(1 + \alpha \Delta T)^2} \\
+          \omega &\approx \omega_0(1 - 2\alpha \Delta T)
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Option (b) — the angular speed decreases.</div>
+      </div>
+    </details>
+
+    <!-- 11.4 -->
+    <details class="ex-card" id="ex-11-4">
+      <summary><span>11.4 · Buoyancy in water at 0 °C vs 4 °C</span><span class="sum-tag">MCQ</span></summary>
+      <div class="ex-body">
+        <p>Compare buoyancy on a fully immersed aluminium sphere in water at 0 °C and 4 °C.</p>
+        <div class="ex-meta">
+          <div><strong>Given:</strong> Same sphere, fully immersed; ordinary water has its maximum density near 4 °C.</div>
+          <div><strong>To find:</strong> At which water temperature the buoyant force is larger.</div>
+          <div><strong>Idea:</strong> Archimedes’ force equals ρ<sub>water</sub> g V<sub>displaced</sub>. Both water density and sphere volume are slightly larger at 4 °C than at 0 °C.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Comparison</div>
+          $$\begin{aligned}
+          F_B &= \rho_{\text{water}} \, g \, V_{\text{displaced}} \\
+          \rho_{\text{water}}(4\,^\circ\text{C}) &> \rho_{\text{water}}(0\,^\circ\text{C}) \\
+          V_{\text{sphere}}(4\,^\circ\text{C}) &> V_{\text{sphere}}(0\,^\circ\text{C}) \\
+          F_B(0\,^\circ\text{C}) &< F_B(4\,^\circ\text{C})
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Option (a) — buoyancy is less at 0 °C than at 4 °C (sphere stays fully immersed).</div>
+      </div>
+    </details>
+
+    <!-- 11.5 -->
+    <details class="ex-card" id="ex-11-5">
+      <summary><span>11.5 · Heated simple pendulum period</span><span class="sum-tag">MCQ</span></summary>
+      <div class="ex-body">
+        <p>The temperature of a simple pendulum is increased. How does its time period change?</p>
+        <div class="ex-meta">
+          <div><strong>Given:</strong> Effective length L expands on heating; g is unchanged.</div>
+          <div><strong>To find:</strong> Change in time period P.</div>
+          <div><strong>Idea:</strong> Linear expansion increases the distance from pivot to the bob’s centre of mass (which stays at the geometric centre of a symmetric bob).</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          L' &= L(1 + \alpha \Delta T) \\
+          P_0 &= 2\pi\sqrt{\frac{L}{g}} \\
+          P' &= 2\pi\sqrt{\frac{L(1 + \alpha \Delta T)}{g}} \\
+          \frac{P'}{P_0} &= \sqrt{1 + \alpha \Delta T} \\
+          \frac{P'}{P_0} &\approx 1 + \frac{1}{2}\alpha \Delta T
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Option (a) — the period increases as effective length increases.</div>
+      </div>
+    </details>
+
+    <!-- 11.7 -->
+    <details class="ex-card" id="ex-11-7">
+      <summary><span>11.7 · Volume increase of a metal sphere</span><span class="sum-tag">MCQ</span></summary>
+      <div class="ex-body">
+        <p>A metal sphere of radius R expands slightly for temperature rise ΔT. Find its approximate volume increase.</p>
+        <div class="ex-meta">
+          <div><strong>Given:</strong> Initial radius R and linear coefficient α.</div>
+          <div><strong>To find:</strong> First-order change in sphere volume ΔV.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          V_0 &= \frac{4}{3}\pi R^3 \\
+          R' &= R(1 + \alpha \Delta T) \\
+          V' &= \frac{4}{3}\pi R^3(1 + \alpha \Delta T)^3 \\
+          \Delta V &= \frac{4}{3}\pi R^3\left[(1 + \alpha \Delta T)^3 - 1\right] \\
+          \Delta V &\approx \frac{4}{3}\pi R^3(3\alpha \Delta T) \\
+          \Delta V &\approx 4\pi R^3 \alpha \Delta T
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Option (d) — ΔV ≈ 4πR<sup>3</sup>αΔT.</div>
+      </div>
+    </details>
+
+    <!-- 11.14 -->
+    <details class="ex-card" id="ex-11-14">
+      <summary><span>11.14 · Detect wrong rod readings</span><span class="sum-tag sa">VSA</span></summary>
+      <div class="ex-body">
+        <p>A rod has recorded (L, ΔT, ΔL): Row 1 (2 m, 10 °C, 4 × 10<sup>−4</sup> m); Row 2 (1 m, 10 °C, 4 × 10<sup>−4</sup> m); Row 3 (2 m, 20 °C, 2 × 10<sup>−4</sup> m); Row 4 (3 m, 10 °C, 6 × 10<sup>−4</sup> m). If Row 1 is correct, assess Rows 2–4.</p>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          \alpha &= \frac{\Delta L}{L \Delta T} \\
+          \alpha &= \frac{4 \times 10^{-4}}{2 \times 10} \\
+          \alpha &= 2 \times 10^{-5}\text{ K}^{-1} \\
+          \Delta L_{2,\text{expected}} &= (2 \times 10^{-5})(1)(10) = 2 \times 10^{-4}\text{ m} \\
+          \Delta L_{3,\text{expected}} &= (2 \times 10^{-5})(2)(20) = 8 \times 10^{-4}\text{ m} \\
+          \Delta L_{4,\text{expected}} &= (2 \times 10^{-5})(3)(10) = 6 \times 10^{-4}\text{ m}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Only Row 4 is consistent; Rows 2 and 3 are incorrect (ΔL must be proportional to both L and ΔT).</div>
+      </div>
+    </details>
+
+    <!-- 11.18 -->
+    <details class="ex-card" id="ex-11-18">
+      <summary><span>11.18 · Change in moment of inertia of a rod</span><span class="sum-tag sa">SA</span></summary>
+      <div class="ex-body">
+        <p>Find the change in moment of inertia of a uniformly heated rod (mass M, length L<sub>0</sub>, coefficient α) about its perpendicular bisector for a small rise ΔT.</p>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          I_0 &= \frac{ML_0^2}{12} \\
+          L' &= L_0(1 + \alpha \Delta T) \\
+          I' &= \frac{M}{12}L_0^2(1 + \alpha \Delta T)^2 \\
+          \Delta I &= I_0\left[(1 + \alpha \Delta T)^2 - 1\right] \\
+          \Delta I &= I_0\left[2\alpha \Delta T + (\alpha \Delta T)^2\right] \\
+          \Delta I &\approx 2 I_0 \alpha \Delta T \\
+          \Delta I &\approx \frac{ML_0^2}{6}\,\alpha \Delta T
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: ΔI ≈ 2I<sub>0</sub>αΔT = ML<sub>0</sub><sup>2</sup>αΔT / 6.</div>
+      </div>
+    </details>
+
+    <!-- 11.22 -->
+    <details class="ex-card" id="ex-11-22">
+      <summary><span>11.22 · Temperature-stable 10 cm scale</span><span class="sum-tag la">LA</span></summary>
+      <div class="ex-body">
+        <p>Make a temperature-stable 10 cm length from the difference between iron (α<sub>iron</sub> = 1.2 × 10<sup>−5</sup> K<sup>−1</sup>) and brass (α<sub>brass</sub> = 1.8 × 10<sup>−5</sup> K<sup>−1</sup>) strips.</p>
+        <div class="ex-meta">
+          <div><strong>Idea:</strong> Match the two absolute elongations so L<sub>iron</sub> − L<sub>brass</sub> stays 10 cm to first order.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          \alpha_{\text{iron}} L_{\text{iron}} &= \alpha_{\text{brass}} L_{\text{brass}} \\
+          1.2\, L_{\text{iron}} &= 1.8\, L_{\text{brass}} \\
+          L_{\text{iron}} &= 1.5\, L_{\text{brass}} \\
+          L_{\text{iron}} - L_{\text{brass}} &= 10\text{ cm} \\
+          0.5\, L_{\text{brass}} &= 10\text{ cm} \\
+          L_{\text{brass}} &= 20\text{ cm} \\
+          L_{\text{iron}} &= 30\text{ cm}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Use 30 cm of iron and 20 cm of brass. Their difference stays 10 cm for a common small ΔT.</div>
+      </div>
+    </details>
+
+    <!-- 11.23 -->
+    <details class="ex-card" id="ex-11-23">
+      <summary><span>11.23 · Temperature-stable 100 cm<sup>3</sup> vessel</span><span class="sum-tag la">LA</span></summary>
+      <div class="ex-body">
+        <p>Design a 100 cm<sup>3</sup> free volume using brass (β<sub>brass</sub> = 6 × 10<sup>−5</sup> K<sup>−1</sup>) and iron (β<sub>iron</sub> = 3.55 × 10<sup>−5</sup> K<sup>−1</sup>) so its capacity stays temperature-stable to first order.</p>
+        <div class="ex-meta">
+          <div><strong>Idea:</strong> Place a brass insert inside an iron outer cavity so ΔV<sub>iron</sub> = ΔV<sub>brass</sub>.</div>
+        </div>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          V_{\text{iron}} - V_{\text{brass}} &= 100\text{ cm}^3 \\
+          \beta_{\text{iron}} V_{\text{iron}} &= \beta_{\text{brass}} V_{\text{brass}} \\
+          3.55\, V_{\text{iron}} &= 6\, V_{\text{brass}} \\
+          V_{\text{iron}} &= \frac{6}{3.55}\, V_{\text{brass}} \\
+          \left(\frac{6}{3.55} - 1\right) V_{\text{brass}} &= 100\text{ cm}^3 \\
+          V_{\text{brass}} &= 144.90\text{ cm}^3 \\
+          V_{\text{iron}} &= 244.90\text{ cm}^3
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: Iron outer cavity ≈ 244.90 cm<sup>3</sup> with a brass insert displacing ≈ 144.90 cm<sup>3</sup>, leaving 100 cm<sup>3</sup> free.</div>
+      </div>
+    </details>
+
+    <!-- 11.24 -->
+    <details class="ex-card" id="ex-11-24">
+      <summary><span>11.24 · Confined copper tooth filling stress</span><span class="sum-tag la">LA</span></summary>
+      <div class="ex-body">
+        <p>Estimate the stress inside a confined copper filling (α<sub>Cu</sub> = 1.7 × 10<sup>−5</sup> K<sup>−1</sup>, bulk modulus B = 140 × 10<sup>9</sup> Pa) when hot tea warms it from 37 °C to 57 °C (ΔT = 20 K).</p>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          \beta &= 3\alpha \\
+          \beta &= 3 \times 1.7 \times 10^{-5}\text{ K}^{-1} \\
+          \beta &= 5.1 \times 10^{-5}\text{ K}^{-1} \\
+          \frac{|\Delta V|}{V} &= \beta \Delta T \\
+          \frac{|\Delta V|}{V} &= 5.1 \times 10^{-5} \times 20 \\
+          \frac{|\Delta V|}{V} &= 1.02 \times 10^{-3} \\
+          |\Delta P| &= B\,\frac{|\Delta V|}{V} \\
+          |\Delta P| &= 140 \times 10^{9} \times 1.02 \times 10^{-3} \\
+          |\Delta P| &= 1.428 \times 10^{8}\text{ Pa}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: About 1.43 × 10<sup>8</sup> Pa compressive stress (ideal rigid-cavity upper-scale estimate).</div>
+      </div>
+    </details>
+
+    <!-- 11.25 -->
+    <details class="ex-card" id="ex-11-25">
+      <summary><span>11.25 · Rail V-buckling geometry</span><span class="sum-tag la">LA</span></summary>
+      <div class="ex-body">
+        <div class="mini-fig">
+          <svg viewBox="0 0 320 82" aria-label="Triangular rail buckling diagram">
+            <line x1="30" y1="64" x2="290" y2="64" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polyline points="30,64 160,22 290,64" fill="none" stroke="#d6345a" stroke-width="3"/>
+            <line x1="160" y1="22" x2="160" y2="64" stroke="#0b7fb8" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <text x="167" y="47" font-size="11" font-weight="800" fill="#0b7fb8">x</text>
+            <text x="95" y="76" text-anchor="middle" font-size="10.5" font-weight="750" fill="#3b4456">5 m</text>
+            <text x="225" y="76" text-anchor="middle" font-size="10.5" font-weight="750" fill="#3b4456">5 m</text>
+            <text x="86" y="37" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d6345a">s = 5.0012 m</text>
+          </svg>
+        </div>
+        <p>A 10 m steel rail (α<sub>steel</sub> = 1.2 × 10<sup>−5</sup> K<sup>−1</sup>) is fixed at both ends. Warming by 20 °C produces a symmetric triangular buckle. Find the centre displacement x.</p>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          \Delta L &= \alpha L_0 \Delta T \\
+          \Delta L &= 1.2 \times 10^{-5} \times 10 \times 20 \\
+          \Delta L &= 0.0024\text{ m} \\
+          L' &= 10 + 0.0024 \\
+          L' &= 10.0024\text{ m} \\
+          s &= \frac{L'}{2} \\
+          s &= 5.0012\text{ m} \\
+          x^2 &= s^2 - 5^2 \\
+          x^2 &= (5.0012)^2 - 25 \\
+          x^2 &= 0.01200144\text{ m}^2 \\
+          x &= \sqrt{0.01200144} \\
+          x &= 0.10955\text{ m}
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: The centre rises about 0.110 m ≈ 11 cm in the idealised V-shaped buckle.</div>
+      </div>
+    </details>
+
+    <!-- 11.26 -->
+    <details class="ex-card" id="ex-11-26">
+      <summary><span>11.26 · Rod with different end temperatures</span><span class="sum-tag la">LA</span></summary>
+      <div class="ex-body">
+        <div class="mini-fig">
+          <svg viewBox="0 0 320 66" aria-label="Rod with linear temperature gradient from theta 1 to theta 2">
+            <defs>
+              <linearGradient id="rodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4fa3c7"/>
+                <stop offset="100%" stop-color="#d6345a"/>
+              </linearGradient>
+            </defs>
+            <rect x="44" y="24" width="232" height="18" rx="4" fill="url(#rodGrad)" stroke="#3b4456" stroke-width="1.5"/>
+            <text x="34" y="37" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b7fb8">θ<tspan dy="3" font-size="8">1</tspan></text>
+            <text x="286" y="37" text-anchor="start" font-size="11.5" font-weight="800" fill="#d6345a">θ<tspan dy="3" font-size="8">2</tspan></text>
+            <text x="160" y="57" text-anchor="middle" font-size="10.5" font-weight="750" fill="#3b4456">Linear steady profile · mean temp = (θ<tspan dy="3" font-size="8">1</tspan><tspan dy="-3"> + θ</tspan><tspan dy="3" font-size="8">2</tspan><tspan dy="-3">)/2</tspan></text>
+          </svg>
+        </div>
+        <p>A thin rod has reference length L<sub>0</sub> at 0 °C. Its ends are held at θ<sub>1</sub> and θ<sub>2</sub> (steady linear temperature profile, no lateral heat loss). Find its new length L.</p>
+        <div class="board">
+          <div class="board-title">Aligned steps</div>
+          $$\begin{aligned}
+          \theta(x) &= \theta_1 + (\theta_2 - \theta_1)\frac{x}{L_0} \\
+          \Delta L &= \alpha \int_0^{L_0} \theta(x)\,dx \\
+          \Delta L &= \alpha \int_0^{L_0} \left[\theta_1 + (\theta_2 - \theta_1)\frac{x}{L_0}\right] dx \\
+          \Delta L &= \alpha \left[\theta_1 L_0 + (\theta_2 - \theta_1)\frac{L_0}{2}\right] \\
+          \Delta L &= \alpha L_0\,\frac{\theta_1 + \theta_2}{2} \\
+          L &= L_0\left[1 + \alpha\,\frac{\theta_1 + \theta_2}{2}\right]
+          \end{aligned}$$
+        </div>
+        <div class="ans-box">Answer: L = L<sub>0</sub>[1 + α(θ<sub>1</sub> + θ<sub>2</sub>)/2]. Celsius temperatures work here because reference length is at 0 °C and only differences matter.</div>
+      </div>
+    </details>
+
+    <div class="callout violet">
+      <strong>Exam pattern:</strong> MCQs probe direction and physical interpretation; longer Exemplar questions combine thermal expansion with angular momentum, Young’s modulus, bulk modulus, constrained geometry, and steady temperature profiles.
+    </div>
+  </section>
+
+  <!-- =========================================================
+       09 / CLOSE THE BOOK AND RECALL (8 QUESTIONS)
+       ========================================================= -->
+  <section class="section" id="sec-recall">
+    <div class="sec-head">
+      <div class="sec-num">09 / Close the book and recall</div>
+      <div class="recall-head">
+        <h2>Can you answer in one breath?</h2>
+        <span class="recall-count" id="recall-counter">0 / 8 checked</span>
+      </div>
+    </div>
+
+    <p class="small">Try each answer out loud before tapping to reveal it. If you hesitate, jump back to that section’s visual.</p>
+
+    <details class="recall-card">
+      <summary><span>1. How much does a 2 m aluminium rod grow for a 20 °C rise?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <div class="board">
+          $$\begin{aligned}
+          \Delta L &= \alpha L_0 \Delta T \\
+          \Delta L &= 2.5 \times 10^{-5} \times 2 \times 20 \\
+          \Delta L &= 1.0 \times 10^{-3}\text{ m} \\
+          \Delta L &= 1.0\text{ mm}
+          \end{aligned}$$
+        </div>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>2. What are the approximate area and volume coefficients of an isotropic solid?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p>Area coefficient α<sub>A</sub> ≈ 2α<sub>l</sub>; volume coefficient α<sub>V</sub> ≈ 3α<sub>l</sub>, valid to first order in α<sub>l</sub>ΔT.</p>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>3. Does a hole in a heated sheet expand or shrink?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p><strong>Expand.</strong> Its linear dimensions increase with the surrounding isotropic sheet.</p>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>4. At what temperature is liquid water most dense?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p>Approximately <strong>4 °C</strong> at ordinary atmospheric pressure; lakes therefore freeze from their upper surface.</p>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>5. What is the volume-expansion coefficient of an ideal gas at constant pressure?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p><strong>α<sub>V</sub> = 1/T</strong> with T measured in kelvin. It depends on absolute temperature.</p>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>6. What stress develops when a steel bar is heated but cannot expand?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p>Compressive thermal stress of magnitude <strong>Yα<sub>l</sub>ΔT</strong>, assuming complete restraint and linear elastic behaviour.</p>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>7. Can a longer rod and a shorter rod have the same fractional expansion?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p><strong>Yes.</strong> For the same material and temperature rise their fractional changes (α<sub>l</sub>ΔT) are equal; the longer rod gains more absolute length.</p>
+      </div>
+    </details>
+
+    <details class="recall-card">
+      <summary><span>8. Why does a metal lid generally loosen after warming?</span><span class="sum-tag rev">Reveal</span></summary>
+      <div class="ex-body">
+        <p>The metal typically expands faster than the glass neck, opening a tiny clearance so the fit loosens. Real lids also depend on friction, seals, and heating distribution.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <div>Source: NCERT Class XI Physics, Thermal Properties of Matter §10.5, Figures 10.5–10.8, Tables 10.1–10.2, Examples 10.1–10.2; NCERT Exemplar Chapter 11 (independently worked solutions).</div>
+    <div>Interactive diagrams are explanatory schematics designed for visual intuition; maths is typeset with KaTeX aligned equations and semantic HTML subscripts/superscripts.</div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  /* =========================================================
+     1. HOOK EXPERIMENT: PREDICT -> WATCH -> WHY
+     ========================================================= */
+  let hookChoice = null;
+  let hookAnimId = null;
+
+  const tab1 = document.getElementById('hook-tab-1');
+  const tab2 = document.getElementById('hook-tab-2');
+  const tab3 = document.getElementById('hook-tab-3');
+  const step1 = document.getElementById('hook-step-1');
+  const step2 = document.getElementById('hook-step-2');
+  const step3 = document.getElementById('hook-step-3');
+  const runBtn = document.getElementById('hook-run-btn');
+  const whyBtn = document.getElementById('hook-why-btn');
+  const replayBtn = document.getElementById('lid-replay-btn');
+  const lidSlider = document.getElementById('lid-slider');
+
+  const brassOuter = document.getElementById('brass-outer');
+  const brassInner = document.getElementById('brass-inner');
+  const glassNeck = document.getElementById('glass-neck');
+  const lidGlow = document.getElementById('lid-glow');
+  const lidTempBadge = document.getElementById('lid-temp-badge');
+  const lidGapBadge = document.getElementById('lid-gap-badge');
+  const gapCallout = document.getElementById('gap-callout');
+  const lidDtVal = document.getElementById('lid-dt-val');
+  const lidBrassGain = document.getElementById('lid-brass-gain');
+  const lidGlassGain = document.getElementById('lid-glass-gain');
+  const lidClearance = document.getElementById('lid-clearance');
+
+  function updateLidVisual(dt) {
+    const D0 = 70; // mm
+    const dBrass = D0 * 1.8e-5 * dt;
+    const dGlass = D0 * 0.32e-5 * dt;
+    const gap = dBrass - dGlass;
+
+    // Magnified visual radii (base: brass inner=62, outer=76, glass=62)
+    const visScale = 105; // px per mm for clear visibility
+    const rGlass = 62 + dGlass * visScale;
+    const rBrassIn = 62 + dBrass * visScale;
+    const rBrassOut = rBrassIn + 14;
+
+    glassNeck.setAttribute('r', rGlass.toFixed(2));
+    brassInner.setAttribute('r', rBrassIn.toFixed(2));
+    brassOuter.setAttribute('r', rBrassOut.toFixed(2));
+    lidGlow.setAttribute('opacity', Math.min(1, dt / 70).toFixed(2));
+
+    lidTempBadge.textContent = dt === 0 ? 'ΔT = 0 °C (Room temp)' : 'ΔT = +' + Math.round(dt) + ' °C';
+    lidGapBadge.textContent = 'Gap: ' + gap.toFixed(3) + ' mm';
+    lidDtVal.textContent = Math.round(dt) + ' °C';
+    lidBrassGain.textContent = dBrass.toFixed(3) + ' mm';
+    lidGlassGain.textContent = dGlass.toFixed(3) + ' mm';
+    lidClearance.textContent = gap.toFixed(3) + ' mm';
+
+    if (dt < 2) {
+      gapCallout.textContent = 'Tight fit at room temperature (0.000 mm clearance)';
+      gapCallout.setAttribute('fill', '#677085');
+    } else {
+      gapCallout.textContent = 'Brass ring pulls ahead → ' + gap.toFixed(3) + ' mm extra clearance!';
+      gapCallout.setAttribute('fill', '#0f9467');
+    }
+  }
+
+  function showHookStep(n) {
+    [tab1, tab2, tab3].forEach((t, i) => t.classList.toggle('on', i + 1 === n));
+    step1.hidden = n !== 1;
+    step2.hidden = n !== 2;
+    step3.hidden = n !== 3;
+  }
+
+  function animateLidTo(targetDt) {
+    if (hookAnimId) cancelAnimationFrame(hookAnimId);
+    const start = performance.now();
+    const dur = 1100;
+    function frame(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const cur = targetDt * ease;
+      lidSlider.value = Math.round(cur);
+      updateLidVisual(cur);
+      if (p < 1) hookAnimId = requestAnimationFrame(frame);
+    }
+    hookAnimId = requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('#hook-choices .pbtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#hook-choices .pbtn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      hookChoice = btn.dataset.choice;
+      runBtn.disabled = false;
+    });
+  });
+
+  runBtn.addEventListener('click', () => {
+    tab2.disabled = false;
+    tab3.disabled = false;
+    showHookStep(2);
+    animateLidTo(50);
+
+    const verdict = document.getElementById('hook-verdict');
+    const vTitle = document.getElementById('hook-verdict-title');
+    if (hookChoice === 'loosen') {
+      verdict.classList.remove('miss');
+      vTitle.textContent = 'Spot on — your prediction matched the experiment!';
+    } else {
+      verdict.classList.add('miss');
+      vTitle.textContent = 'Good hypothesis — here is what actually happened:';
+    }
+  });
+
+  lidSlider.addEventListener('input', () => {
+    if (hookAnimId) cancelAnimationFrame(hookAnimId);
+    updateLidVisual(parseFloat(lidSlider.value));
+  });
+  replayBtn.addEventListener('click', () => animateLidTo(50));
+  whyBtn.addEventListener('click', () => showHookStep(3));
+  tab1.addEventListener('click', () => showHookStep(1));
+  tab2.addEventListener('click', () => { if (!tab2.disabled) showHookStep(2); });
+  tab3.addEventListener('click', () => { if (!tab3.disabled) showHookStep(3); });
+
+  /* =========================================================
+     2. INLINE PREDICT CARDS (EVERY SECTION)
+     ========================================================= */
+  document.querySelectorAll('.predict-box').forEach(box => {
+    const opts = box.querySelectorAll('.predict-opt');
+    const ans = box.querySelector('.predict-ans');
+    opts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        opts.forEach(b => {
+          b.classList.remove('correct', 'wrong');
+          if (b.dataset.ok === 'true') b.classList.add('correct');
+        });
+        if (btn.dataset.ok !== 'true') btn.classList.add('wrong');
+        ans.hidden = false;
+      });
+    });
+  });
+
+  /* =========================================================
+     3. LINEAR EXPANSION (3 RODS + L0 TOGGLE)
+     ========================================================= */
+  let rodLen = 1; // 1 m or 2 m
+  const rodSlider = document.getElementById('rod-slider');
+  const rodDtVal = document.getElementById('rod-dt-val');
+  const rodLen1 = document.getElementById('rod-len-1');
+  const rodLen2 = document.getElementById('rod-len-2');
+
+  function updateRods() {
+    const dt = parseFloat(rodSlider.value);
+    rodDtVal.textContent = dt + ' °C';
+    const baseW = rodLen === 1 ? 36 : 56;
+    ['al', 'cu', 'py'].forEach(k => {
+      document.getElementById('rod-' + k + '-base').style.width = baseW + '%';
+    });
+
+    const dlAl = rodLen * 1000 * 2.5e-5 * dt;
+    const dlCu = rodLen * 1000 * 1.7e-5 * dt;
+    const dlPy = rodLen * 1000 * 0.32e-5 * dt;
+
+    document.getElementById('rod-al-val').textContent = dlAl.toFixed(3) + ' mm';
+    document.getElementById('rod-cu-val').textContent = dlCu.toFixed(3) + ' mm';
+    document.getElementById('rod-py-val').textContent = dlPy.toFixed(3) + ' mm';
+
+    const maxMm = 5.0; // max possible at 2m, 100°C Al
+    const scale = 42 / maxMm;
+    document.getElementById('rod-al-bar').style.width = (dlAl * scale).toFixed(1) + '%';
+    document.getElementById('rod-cu-bar').style.width = (dlCu * scale).toFixed(1) + '%';
+    document.getElementById('rod-py-bar').style.width = (dlPy * scale).toFixed(1) + '%';
+  }
+  rodSlider.addEventListener('input', updateRods);
+  rodLen1.addEventListener('click', () => {
+    rodLen = 1; rodLen1.classList.add('on'); rodLen2.classList.remove('on'); updateRods();
+  });
+  rodLen2.addEventListener('click', () => {
+    rodLen = 2; rodLen2.classList.add('on'); rodLen1.classList.remove('on'); updateRods();
+  });
+  updateRods();
+
+  /* =========================================================
+     4. 2D SHEET / 3D CUBE / HOLE IN PLATE
+     ========================================================= */
+  const dimSlider = document.getElementById('dim-slider');
+  const dimXVal = document.getElementById('dim-x-val');
+  const svg2d = document.getElementById('svg-2d');
+  const svg3d = document.getElementById('svg-3d');
+  const svgHole = document.getElementById('svg-hole');
+  const plugWrap = document.getElementById('hole-plug-wrap');
+  const plugBtn = document.getElementById('hole-plug-btn');
+  const holePlug = document.getElementById('hole-plug');
+
+  const dimTabs = [
+    { btn: document.getElementById('dim-tab-2d'), mode: '2d' },
+    { btn: document.getElementById('dim-tab-3d'), mode: '3d' },
+    { btn: document.getElementById('dim-tab-hole'), mode: 'hole' }
+  ];
+
+  function updateDimVisual() {
+    const pct = parseFloat(dimSlider.value);
+    const f = pct / 100;
+    dimXVal.textContent = 'x = ' + pct + '% (magnified)';
+
+    // 2D Sheet
+    const da = 160 * f;
+    const db = 105 * f;
+    const sr = document.getElementById('strip-r');
+    const sb = document.getElementById('strip-b');
+    const sc = document.getElementById('strip-c');
+    sr.setAttribute('width', da.toFixed(1));
+    sb.setAttribute('height', db.toFixed(1));
+    sc.setAttribute('width', da.toFixed(1));
+    sc.setAttribute('height', db.toFixed(1));
+    document.getElementById('lbl-2d-da').setAttribute('x', (220 + da / 2).toFixed(1));
+    document.getElementById('lbl-2d-db').setAttribute('y', (164 + db / 2).toFixed(1));
+
+    // 3D Cube scale
+    const s3 = 1 + f * 1.15;
+    document.getElementById('cube-outer').setAttribute('transform', 'translate(170,115) scale(' + s3.toFixed(3) + ')');
+
+    // Hole in Plate
+    const pw = 170 * (1 + f);
+    const ph = 130 * (1 + f);
+    const hr = 30 * (1 + f);
+    const hp = document.getElementById('hole-plate');
+    hp.setAttribute('x', (170 - pw / 2).toFixed(1));
+    hp.setAttribute('y', (95 - ph / 2).toFixed(1));
+    hp.setAttribute('width', pw.toFixed(1));
+    hp.setAttribute('height', ph.toFixed(1));
+    document.getElementById('hole-circle').setAttribute('r', hr.toFixed(1));
+    holePlug.setAttribute('r', hr.toFixed(1));
+  }
+
+  dimTabs.forEach(t => {
+    t.btn.addEventListener('click', () => {
+      dimTabs.forEach(x => x.btn.classList.remove('on'));
+      t.btn.classList.add('on');
+      svg2d.hidden = t.mode !== '2d';
+      svg3d.hidden = t.mode !== '3d';
+      svgHole.hidden = t.mode !== 'hole';
+      plugWrap.hidden = t.mode !== 'hole';
+    });
+  });
+  plugBtn.addEventListener('click', () => {
+    const showing = !holePlug.hidden;
+    holePlug.hidden = showing;
+    plugBtn.textContent = showing ? 'Show imaginary metal plug' : 'Hide imaginary metal plug';
+  });
+  dimSlider.addEventListener('input', updateDimVisual);
+  updateDimVisual();
+
+  /* =========================================================
+     5. IDEAL GAS: FLEXIBLE BALLOON VS RIGID VESSEL
+     ========================================================= */
+  let gasMode = 'flex';
+  const gasSlider = document.getElementById('gas-slider');
+  const gasTVal = document.getElementById('gas-t-val');
+  const gasFlexBtn = document.getElementById('gas-mode-flex');
+  const gasRigidBtn = document.getElementById('gas-mode-rigid');
+
+  function updateGas() {
+    const T = parseFloat(gasSlider.value);
+    const T0 = 273.15;
+    const ratio = T / T0;
+    const c = Math.round(T - 273.15);
+    gasTVal.textContent = T + ' K (' + c + ' °C)';
+
+    const vRel = gasMode === 'flex' ? ratio : 1.0;
+    const pRel = gasMode === 'flex' ? 1.0 : ratio;
+
+    document.getElementById('gas-flex-g').hidden = gasMode !== 'flex';
+    document.getElementById('gas-rigid-g').hidden = gasMode !== 'rigid';
+
+    const rScale = Math.cbrt(vRel);
+    document.getElementById('gas-balloon').setAttribute('rx', (42 * rScale).toFixed(1));
+    document.getElementById('gas-balloon').setAttribute('ry', (48 * rScale).toFixed(1));
+
+    const maxR = 450 / 273.15;
+    document.getElementById('gas-v-bar').setAttribute('width', ((vRel / maxR) * 125).toFixed(1));
+    document.getElementById('gas-p-bar').setAttribute('width', ((pRel / maxR) * 125).toFixed(1));
+    document.getElementById('gas-v-txt').textContent = vRel.toFixed(2) + '×';
+    document.getElementById('gas-p-txt').textContent = pRel.toFixed(2) + '×';
+
+    const alphaV = (1 / T) * 1000; // in 10^-3 K^-1
+    const alphaTxt = document.getElementById('gas-alpha-txt');
+    if (gasMode === 'flex') {
+      alphaTxt.innerHTML = 'α<tspan dy="3" font-size="8">V</tspan><tspan dy="-3"> = 1/T = ' + alphaV.toFixed(2) + ' × 10</tspan><tspan dy="-4" font-size="8">−3</tspan><tspan dy="4"> K</tspan><tspan dy="-4" font-size="8">−1</tspan>';
+    } else {
+      alphaTxt.textContent = 'Volume locked → pressure rises instead!';
+    }
+  }
+  gasSlider.addEventListener('input', updateGas);
+  gasFlexBtn.addEventListener('click', () => {
+    gasMode = 'flex'; gasFlexBtn.classList.add('on'); gasRigidBtn.classList.remove('on'); updateGas();
+  });
+  gasRigidBtn.addEventListener('click', () => {
+    gasMode = 'rigid'; gasRigidBtn.classList.add('on'); gasFlexBtn.classList.remove('on'); updateGas();
+  });
+  updateGas();
+
+  /* =========================================================
+     6. ANOMALOUS WATER (4 °C) & LAKE
+     ========================================================= */
+  const waterSlider = document.getElementById('water-slider');
+  const waterTVal = document.getElementById('water-t-val');
+  const waterDot = document.getElementById('water-dot');
+  const lakeIce = document.getElementById('lake-ice');
+  const lakeTopLbl = document.getElementById('lake-top-lbl');
+  const lakeFlowLbl = document.getElementById('lake-flow-lbl');
+  const lakeBotLbl = document.getElementById('lake-bot-lbl');
+
+  function updateWater() {
+    const t = parseFloat(waterSlider.value);
+    const x = 28 + (t / 20) * 130;
+    let y;
+    if (t <= 4) {
+      const u = (4 - t) / 4;
+      y = 134 - 22 * u * u;
+    } else {
+      const u = (t - 4) / 16;
+      y = 134 - 78 * u * u;
+    }
+    waterDot.setAttribute('cx', x.toFixed(1));
+    waterDot.setAttribute('cy', y.toFixed(1));
+
+    if (Math.abs(t - 4) < 0.26) {
+      waterTVal.textContent = '4 °C (Max density!)';
+      lakeIce.hidden = true;
+      lakeTopLbl.textContent = 'Surface: 4 °C (densest — sinks)';
+      lakeFlowLbl.textContent = '↓ Whole lake reaches 4 °C';
+      lakeBotLbl.textContent = 'Bottom: 4 °C liquid';
+    } else if (t > 4) {
+      waterTVal.textContent = t.toFixed(1) + ' °C (Normal contraction)';
+      lakeIce.hidden = true;
+      lakeTopLbl.textContent = 'Surface: ' + t.toFixed(1) + ' °C cools & sinks';
+      lakeFlowLbl.textContent = '↕ Convection mixes lake';
+      lakeBotLbl.textContent = 'Deep water cooling toward 4 °C';
+    } else {
+      waterTVal.textContent = t.toFixed(1) + ' °C (Anomalous expansion!)';
+      lakeIce.hidden = t > 0.6;
+      lakeTopLbl.textContent = t <= 0.6 ? 'Ice cap at 0 °C (floats!)' : 'Surface: ' + t.toFixed(1) + ' °C (less dense, stays up)';
+      lakeFlowLbl.textContent = '— No sinking; surface stays on top —';
+      lakeBotLbl.textContent = 'Bottom stays 4 °C (aquatic life safe)';
+    }
+  }
+  waterSlider.addEventListener('input', updateWater);
+  updateWater();
+
+  /* =========================================================
+     7. THERMAL STRESS (STEEL RAIL)
+     ========================================================= */
+  let railMode = 'fixed';
+  const railSlider = document.getElementById('rail-slider');
+  const railDtVal = document.getElementById('rail-dt-val');
+  const railFixedBtn = document.getElementById('rail-mode-fixed');
+  const railFreeBtn = document.getElementById('rail-mode-free');
+
+  function updateRail() {
+    const dt = parseFloat(railSlider.value);
+    railDtVal.textContent = dt + ' °C';
+
+    const L0 = 5.0; // m (gives 0.60 mm at 10 °C)
+    const alpha = 1.2e-5;
+    const Y = 2.0e11;
+    const A = 40e-4; // 40 cm^2 in m^2
+
+    const dlMm = L0 * 1000 * alpha * dt;
+    const stressMPa = railMode === 'fixed' ? (Y * alpha * dt) / 1e6 : 0;
+    const forceKN = railMode === 'fixed' ? (stressMPa * 1e6 * A) / 1e3 : 0;
+
+    document.getElementById('rail-dl').textContent = dlMm.toFixed(2) + ' mm';
+    document.getElementById('rail-stress').textContent = stressMPa.toFixed(1) + ' MPa';
+    document.getElementById('rail-force').textContent = forceKN.toFixed(0) + ' kN';
+
+    const walls = document.getElementById('rail-walls');
+    const arrows = document.getElementById('rail-arrows');
+    const bar = document.getElementById('rail-bar');
+    const status = document.getElementById('rail-status');
+
+    if (railMode === 'fixed') {
+      walls.hidden = false;
+      arrows.hidden = dt === 0;
+      bar.setAttribute('x', '38');
+      bar.setAttribute('width', '284');
+      bar.setAttribute('fill', dt > 0 ? '#d998a7' : '#8b97a8');
+      status.textContent = dt === 0 ? 'No heating yet → zero thermal stress' : 'Rigid walls resist growth → compressive stress = ' + stressMPa.toFixed(1) + ' MPa';
+      status.setAttribute('fill', dt === 0 ? '#677085' : '#d6345a');
+    } else {
+      walls.hidden = true;
+      arrows.hidden = true;
+      const growPx = (dt / 50) * 32;
+      bar.setAttribute('x', (38 - growPx / 2).toFixed(1));
+      bar.setAttribute('width', (284 + growPx).toFixed(1));
+      bar.setAttribute('fill', '#7ab8d9');
+      status.textContent = 'Free ends expand by ' + dlMm.toFixed(2) + ' mm → idealised thermal stress = 0 MPa';
+      status.setAttribute('fill', '#0f9467');
+    }
+  }
+  railSlider.addEventListener('input', updateRail);
+  railFixedBtn.addEventListener('click', () => {
+    railMode = 'fixed'; railFixedBtn.classList.add('on'); railFreeBtn.classList.remove('on'); updateRail();
+  });
+  railFreeBtn.addEventListener('click', () => {
+    railMode = 'free'; railFreeBtn.classList.add('on'); railFixedBtn.classList.remove('on'); updateRail();
+  });
+  updateRail();
+
+  /* =========================================================
+     8. RECALL PROGRESS COUNTER
+     ========================================================= */
+  const recallCards = document.querySelectorAll('.recall-card');
+  const recallCounter = document.getElementById('recall-counter');
+  const seen = new Set();
+  recallCards.forEach((card, idx) => {
+    card.addEventListener('toggle', () => {
+      if (card.open) seen.add(idx);
+      recallCounter.textContent = seen.size + ' / ' + recallCards.length + ' checked';
+    });
+  });
+})();
+</script>
+</body>
+</html>
