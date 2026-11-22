@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eff6f9">
+<meta name="description" content="NCERT Class 11 Physics 10.10 Newton's Law of Cooling: interactive cooling curves, aligned derivations, Example 10.8, three Exemplar solutions and recall checks.">
+<title>10.10 Newton's Law of Cooling | NCERT Class 11 Physics</title>
+<style>
+:root{--bg:#eef5f8;--paper:#fff;--ink:#19374a;--muted:#526e7e;--line:#d5e5ec;--hot:#be603b;--hotbg:#fff1e8;--cold:#126b9c;--coldbg:#e8f5fb;--green:#197557;--greenbg:#ebf8f0;--purple:#78599e;--purplebg:#f4effc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.22}h1{font-size:clamp(31px,6vw,49px);margin:8px 0 13px}h2{font-size:clamp(23px,4.2vw,30px);margin:5px 0 14px}h3{font-size:18px;margin:4px 0 10px}p{margin:0 0 13px}p:last-child{margin-bottom:0}ul,ol{padding-left:22px;margin:10px 0}li{margin:6px 0}
+a{color:#076f99;text-underline-offset:3px}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}sub,sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.26em}sup{top:-.48em}
+:focus-visible{outline:3px solid #f5b85b;outline-offset:3px}
+.skip{position:absolute;left:10px;top:-120px;background:white;padding:10px;z-index:30}.skip:focus{top:10px}
+.nav{position:sticky;top:0;z-index:11;background:#eef5f8ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navinner{max-width:990px;margin:auto;display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:8px 12px}
+.nav a{flex:none;white-space:nowrap;text-decoration:none;border:1px solid var(--line);background:#fff;color:#23536a;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:850}
+main{max-width:990px;margin:auto;padding:14px 12px 42px;display:grid;gap:18px}
+.hero{position:relative;overflow:hidden;border-radius:23px;background:radial-gradient(circle at 94% 10%,#437c9c,#1c506a 34%,#14354b 81%);color:#fff;padding:clamp(24px,5vw,42px)}
+.hero:after{content:"";position:absolute;right:-105px;top:-125px;width:300px;height:300px;border:1px solid #ffffff66;box-shadow:0 0 0 40px #ffffff12,0 0 0 82px #ffffff0a;border-radius:50%;pointer-events:none}
+.hero>*{position:relative;z-index:1}.hero p{color:#dceaf2;max-width:700px}
+.kicker,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:950}
+.kicker{color:#b5e5f2}.eyebrow{color:#0c7d9e}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.chips span{font-size:12px;font-weight:800;border:1px solid #ffffff66;background:#ffffff16;border-radius:99px;padding:5px 10px}
+.card{scroll-margin-top:78px;background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:0 6px 25px #23495a0a;padding:clamp(18px,4vw,29px);min-width:0}
+.lead{font-size:15px;color:var(--muted)}.mini{font-size:12px;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{min-width:0;border:1px solid var(--line);background:#f9fcfe;border-radius:15px;padding:15px}.tile p,.tile li{font-size:14px}.hot{background:var(--hotbg);border-color:#f0d5c6}.cold{background:var(--coldbg);border-color:#c5e4f2}.green{background:var(--greenbg);border-color:#c2e5d4}.purple{background:var(--purplebg);border-color:#e2d3f2}
+.note{border-left:4px solid var(--cold);background:#eff8fc;padding:12px 14px;margin:15px 0;border-radius:0 11px 11px 0;font-size:14px}.note.warn{background:#fff8f0;border-color:var(--hot)}.note.good{background:var(--greenbg);border-color:var(--green)}
+.lab{background:#f7fbfd;border:1px solid var(--line);border-radius:17px;padding:16px;margin:15px 0}.labhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.labtag{background:#dff0f7;color:#136983;font-size:11px;font-weight:900;padding:4px 9px;border-radius:99px}
+.fig{border:1px solid var(--line);background:linear-gradient(150deg,#fff,#eef7fb);border-radius:15px;padding:12px;margin:14px 0;min-width:0}
+.fig svg{display:block;width:100%;height:auto}.fig figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.controlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.control{margin:12px 0;min-width:0}.control label{display:block;font-size:14px;font-weight:850}.control input[type=range]{width:100%;height:36px;accent-color:var(--cold)}.control select{width:100%;min-height:43px;padding:8px;border-radius:10px;border:1px solid #bed3df;background:white;color:var(--ink)}
+.ends{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.readout{min-width:0;background:white;border:1px solid var(--line);padding:10px;border-radius:12px}.readout small{display:block;color:var(--muted);font-size:11px;font-weight:850}.readout strong{display:block;font-size:clamp(17px,2.5vw,23px);font-variant-numeric:tabular-nums;line-height:1.35;overflow-wrap:anywhere}
+.switch{display:flex;flex-wrap:wrap;max-width:390px;border:1px solid #bed4dd;border-radius:12px;overflow:hidden;background:#fff;margin:14px 0 9px}
+.switch button{flex:1;min-height:42px;background:transparent;border:0;color:#26576c;font-size:13px;font-weight:900;padding:9px 10px}
+.switch button+button{border-left:1px solid #bed4dd}.switch button[aria-pressed=true]{background:#176f89;color:#fff}
+.quickset{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.quickset button{background:white;border:1px solid #bed4dd;border-radius:10px;color:#265c70;font-size:12px;font-weight:850;padding:7px 12px;min-height:39px}.quickset button:active{background:#e4f2f8}
+.predict{margin:14px 0;border:1px solid #eecfae;border-radius:12px;background:#fffbf5}.predict summary{padding:12px 14px;cursor:pointer;font-size:14px;font-weight:900;color:#8a531d}.predict .reveal{padding:0 14px 13px;font-size:14px}.predict strong{color:#885119}
+.formula{margin:13px 0;padding:11px 12px;border-radius:13px;background:#f0f8fc;border:1px solid #cee4ef;text-align:center;overflow-x:auto}
+.formula math{font-family:"Cambria Math","STIX Two Math",serif;max-width:100%;font-size:1.22em}.formula math[display=block]{display:block;overflow-x:auto}.formula small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.board{min-width:0;margin:13px 0;border:1px solid var(--line);border-radius:13px;background:#fafcfd;overflow:hidden}
+.boardhead{background:#eaf3f7;padding:9px 12px;font-size:12px;color:#295b71;font-weight:900}
+.mathrow{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1.35fr);gap:7px;align-items:start;border-top:1px solid #e5eef3;padding:9px 12px;font-size:14px;min-width:0}
+.mathrow .lhs{text-align:right;min-width:0;overflow-wrap:anywhere}.mathrow .eq{text-align:center;color:#177e9e;font-weight:950}.mathrow .rhs{min-width:0;overflow-wrap:anywhere}
+.frac{display:inline-flex;vertical-align:middle;align-items:stretch;flex-direction:column;text-align:center;line-height:1.3;max-width:100%;font-size:.95em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px 2px}.frac>span:last-child{padding:2px 3px 0}
+.stage{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:950;color:var(--green);margin:13px 0 3px}
+.problem{min-width:0;margin:15px 0;padding:clamp(14px,3vw,20px);border:1px solid var(--line);border-radius:16px}.problem h3{margin:0 0 10px}.problem p{font-size:14px}.stem{background:#f1f7fa;border-radius:11px;padding:12px;font-size:14px}.answer{border-radius:12px;background:var(--greenbg);border:1px solid #c2e4d3;color:#145e43;padding:12px 13px;font-size:14px;margin-top:12px}
+.checks details{background:#fcfeff;border:1px solid var(--line);border-radius:12px;margin:9px 0}.checks summary{font-size:14px;font-weight:850;cursor:pointer;padding:12px 14px}.checks details>div{padding:0 14px 13px;color:#34596a;font-size:14px}
+.footer{font-size:12px;color:var(--muted);text-align:center;padding:0 9px}
+@media(max-width:710px){.grid3{grid-template-columns:1fr}.grid2,.controlgrid{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border-radius:16px}.mathrow{grid-template-columns:minmax(0,.95fr) 13px minmax(0,1.28fr);gap:5px;padding:8px;font-size:12.5px}.lab{padding:12px}.hero{border-radius:18px}}
+@media(max-width:370px){.readouts{gap:6px}.readout{padding:8px}.readout strong{font-size:16px}.mathrow{font-size:12px}.navinner{padding:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<nav class="nav" aria-label="Section navigation"><div class="navinner"><a href="#hook">Experiment</a><a href="#law">The law</a><a href="#derivation">Derivation</a><a href="#plots">Graph test</a><a href="#example">Example 10.8</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a></div></nav>
+<main id="main">
+<header class="hero"><div class="kicker">NCERT · Class 11 Physics · Chapter 10 · Section 10.10</div>
+<h1>Newton's Law of Cooling</h1>
+<p>Hot tea cools quickly at first, then almost refuses to cool. <strong>Why does the same cup lose degrees more slowly as it approaches room temperature?</strong> Build the curve yourself, then see where its equation comes from.</p>
+<div class="chips"><span>Interactive water experiment</span><span>Two graphs</span><span>Aligned maths</span><span>4 worked problems</span><span>Tap-to-reveal recall</span></div></header>
+
+<section class="card" id="hook"><div class="eyebrow">01 / Hook · observe before memorising</div><h2>Follow a cooling cup for 30 minutes</h2>
+<p>NCERT's activity puts about <strong>300 mL of water</strong> in a lidded calorimeter with a stirrer and thermometer. Measure room temperature, heat the water to about <strong>40 °C above it</strong>, then stir gently and read the thermometer each minute until the water is around 5 °C above the room.</p>
+<p class="lead">This interactive curve models that experiment. It is a calculated prediction, not actual laboratory measurements.</p>
+<div class="lab"><div class="labhead"><strong>Cooling lab · change one variable at a time</strong><span class="labtag">Exponential physics model</span></div>
+<div class="controlgrid">
+<div class="control"><label for="ambient">Room temperature · <output id="ambientValue" for="ambient">25 °C</output></label><input id="ambient" type="range" min="15" max="35" step="1" value="25"><div class="ends"><span>15 °C</span><span>35 °C</span></div></div>
+<div class="control"><label for="initial">Starting water temperature · <output id="initialValue" for="initial">65 °C</output></label><input id="initial" type="range" min="55" max="95" step="1" value="65"><div class="ends"><span>55 °C</span><span>95 °C</span></div></div>
+<div class="control"><label for="mass">Mass of water · <output id="massValue" for="mass">300 g</output></label><input id="mass" type="range" min="200" max="600" step="50" value="300"><div class="ends"><span>200 g</span><span>600 g</span></div></div>
+<div class="control"><label for="surface">Heat-loss conditions</label><select id="surface"><option value="0.85">Less exposed / better insulated</option><option value="1.7" selected>Ordinary cup (reference)</option><option value="3.4">More exposed / moving air</option></select><div class="ends"><span>Modelled conductance changes</span><span>Not a measured cup</span></div></div>
+</div>
+<div class="switch" role="group" aria-label="Choose cooling graph"><button type="button" id="tempMode" aria-pressed="true">Temperature vs time</button><button type="button" id="logMode" aria-pressed="false">Log excess vs time</button></div>
+<figure class="fig"><svg id="coolChart" viewBox="0 0 540 290" role="img" aria-label="Water temperature versus time with ambient reference, exponential cooling curve, and selected point">
+<title>Cooling curve and its logarithmic test</title><rect x="53" y="30" width="452" height="203" rx="11" fill="#fff"/>
+<g id="gridLines" fill="#526c7c" font-family="system-ui" font-size="12"></g>
+<path id="ambientLine" d="" fill="none" stroke="#1581a9" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path id="coolPath" d="" fill="none" stroke="#c46d3c" stroke-width="4.5" stroke-linecap="round"/>
+<path id="tangent" d="" fill="none" stroke="#8766ad" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line id="timeLine" x1="53" x2="53" y1="35" y2="233" stroke="#45667d" stroke-dasharray="3 4"/>
+<circle id="point" cx="53" cy="90" r="7" stroke="#16394e" stroke-width="2.5" fill="#ffc567"/>
+<text id="axisY" x="55" y="17" fill="#365e73" font-size="13" font-weight="800">Temperature (°C)</text>
+<text x="501" y="273" text-anchor="end" fill="#365e73" font-size="13" font-weight="800">Time (minutes)</text></svg>
+<figcaption id="chartCaption">Orange: water temperature. Blue dashed: steady surroundings. Purple dashed: instantaneous tangent near selected time.</figcaption></figure>
+<div class="control"><label for="elapsed">Time since heating stopped · <output id="elapsedValue" for="elapsed">0 min</output></label><input id="elapsed" type="range" min="0" max="30" step="1" value="0"><div class="ends"><span>0 min</span><span>30 min</span></div></div>
+<div class="quickset" aria-label="Jump to a time"><button type="button" data-minute="0">Start</button><button type="button" data-minute="5">5 min</button><button type="button" data-minute="10">10 min</button><button type="button" data-minute="20">20 min</button><button type="button" data-minute="30">30 min</button></div>
+<div class="readouts" aria-live="polite" aria-atomic="true">
+<div class="readout"><small>Water now · T<sub>2</sub></small><strong id="waterNow">65.0 °C</strong></div>
+<div class="readout"><small>Excess · ΔT</small><strong id="excessNow">40.0 °C</strong></div>
+<div class="readout"><small>Cooling speed</small><strong id="rateNow">3.25 °C/min</strong></div>
+<div class="readout"><small>Heat loss</small><strong id="powerNow">68.0 W</strong></div>
+</div>
+<p class="mini" id="modelDetails">Assumptions: water specific heat 4180 J kg<sup>−1</sup> K<sup>−1</sup>; fixed surroundings; uniform water temperature; a constant effective heat-loss conductance for the chosen condition.</p>
+</div>
+<details class="predict"><summary>Predict here: At the same room temperature, which cools faster initially: water 40 °C above room, or 10 °C above?</summary><div class="reveal"><strong>The 40 °C-excess water.</strong> With the same mass, surface and conditions, its instantaneous heat-loss power and cooling speed are four times those for a 10 °C excess. Drag “Starting water temperature” to test it.</div></details>
+<details class="predict"><summary>Predict here: With the same cup surface, will twice as much water cool faster or slower?</summary><div class="reveal"><strong>Slower in temperature per minute.</strong> The same heat loss is shared by more heat capacity. Doubling mass halves the fractional cooling constant in this simplified model; the assumption of unchanged surface conductance matters.</div></details>
+</section>
+
+<section class="card" id="law"><div class="eyebrow">02 / The one sentence that explains the shape</div><h2>More temperature gap, more heat lost per second</h2>
+<div class="grid3">
+<div class="tile hot"><h3>Hot water</h3><p>Early in cooling, the water is much hotter than the surroundings. Heat loss is high, so the curve falls steeply.</p></div>
+<div class="tile cold"><h3>Approaching room temperature</h3><p>The temperature gap shrinks. Heat flows out more slowly, making the curve gradually flatten.</p></div>
+<div class="tile green"><h3>Thermal equilibrium</h3><p>At room temperature the net heat flow is zero in the ideal model. The curve approaches this level asymptotically.</p></div>
+</div>
+<div class="formula">
+<math display="block" aria-label="Negative rate of change of heat content equals k times T two minus T one"><semantics><mrow><mo>−</mo><mfrac><mrow><mi>d</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mo>(</mo><msub><mi>T</mi><mn>2</mn></msub><mo>−</mo><msub><mi>T</mi><mn>1</mn></msub><mo>)</mo></mrow><annotation encoding="application/x-tex">-\frac{dQ}{dt}=k(T_2-T_1)</annotation></semantics></math>
+<small>NCERT Eq. (10.19) · here Q means the thermal energy of the cooling body, so its derivative is negative.</small></div>
+<p><strong>T<sub>2</sub></strong> is the object's temperature; <strong>T<sub>1</sub></strong> is the constant surrounding temperature. The positive constant <strong>k</strong> describes overall heat transfer (its units are W K<sup>−1</sup>). For a fixed surface and transfer mechanism, increasing exposed area generally increases k.</p>
+<div class="grid2">
+<div class="tile"><h3>What stays the same?</h3><ul><li>Surroundings remain at a fixed temperature.</li><li>The body is approximately uniform in temperature (well mixed).</li><li>Its mass, heat capacity and effective heat-loss coefficient stay roughly constant.</li></ul></div>
+<div class="tile"><h3>Where is the approximation useful?</h3><ul><li>A cup of tea on a table.</li><li>Heat loss through room walls.</li><li>A radiator cooling toward room temperature.</li></ul></div></div>
+<div class="note warn"><strong>Validity matters:</strong> Newton's proportionality law is an approximation, particularly useful for relatively small temperature differences. Real cooling combines conduction, convection and radiation. Radiation alone follows a fourth-power temperature law, and evaporation, wind or changing contact can alter k. Never assume the simple exponential law is exact for every hot object.</div>
+<details class="predict"><summary>Predict here: Could a cold drink placed in a warm room follow this law?</summary><div class="reveal"><strong>Yes, approximately.</strong> The sign of the temperature difference reverses: net heat flows <em>into</em> the drink. Its temperature rises toward room temperature with the same mathematical exponential form when the assumptions hold.</div></details>
+</section>
+
+<section class="card" id="derivation"><div class="eyebrow">03 / Derive it · every equality has its own line</div><h2>From specific heat to the exponential curve</h2>
+<p>Recall §10.6: changing the temperature of mass <strong>m</strong> and specific heat capacity <strong>s</strong> changes thermal energy. Here <strong>dT<sub>2</sub></strong> is negative as the body cools. The negative sign in Newton's law makes outward heat-loss power positive.</p>
+<div class="board" aria-label="Board derivation with equals signs vertically aligned"><div class="boardhead">Board 1 · energy rate and separation of variables</div>
+<div class="mathrow"><span class="lhs">dQ</span><span class="eq">=</span><span class="rhs">ms dT<sub>2</sub></span></div>
+<div class="mathrow"><span class="lhs"><span class="frac"><span>dQ</span><span>dt</span></span></span><span class="eq">=</span><span class="rhs">ms <span class="frac"><span>dT<sub>2</sub></span><span>dt</span></span></span></div>
+<div class="mathrow"><span class="lhs">−ms <span class="frac"><span>dT<sub>2</sub></span><span>dt</span></span></span><span class="eq">=</span><span class="rhs">k(T<sub>2</sub> − T<sub>1</sub>)</span></div>
+<div class="mathrow"><span class="lhs"><span class="frac"><span>dT<sub>2</sub></span><span>T<sub>2</sub> − T<sub>1</sub></span></span></span><span class="eq">=</span><span class="rhs">−<span class="frac"><span>k</span><span>ms</span></span> dt</span></div>
+<div class="mathrow"><span class="lhs"><span class="frac"><span>dT<sub>2</sub></span><span>T<sub>2</sub> − T<sub>1</sub></span></span></span><span class="eq">=</span><span class="rhs">−K dt</span></div></div>
+<p class="mini">Define the cooling constant <strong>K</strong> with units of reciprocal time. Unlike k, it also depends on the body's thermal mass.</p>
+<div class="formula"><math display="block" aria-label="Cooling constant K is k divided by mass times specific heat"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><mi>k</mi><mrow><mi>m</mi><mi>s</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">K=\frac{k}{ms}</annotation></semantics></math><small>For k in W K<sup>−1</sup> and s in J kg<sup>−1</sup> K<sup>−1</sup>, K is in s<sup>−1</sup>.</small></div>
+<p>Integrate between the start and time t. Write the logarithm as a <strong>ratio of temperature differences</strong> so its argument is dimensionless. Define the initial excess temperature as ΔT<sub>0</sub>.</p>
+<div class="board" aria-label="Integrated exponential solution in separately aligned equation rows"><div class="boardhead">Board 2 · integrate and apply the initial condition</div>
+<div class="mathrow"><span class="lhs">ΔT<sub>0</sub></span><span class="eq">=</span><span class="rhs">T<sub>2</sub>(0) − T<sub>1</sub></span></div>
+<div class="mathrow"><span class="lhs">ln <span class="frac"><span>T<sub>2</sub> − T<sub>1</sub></span><span>ΔT<sub>0</sub></span></span></span><span class="eq">=</span><span class="rhs">−Kt</span></div>
+<div class="mathrow"><span class="lhs"><span class="frac"><span>T<sub>2</sub> − T<sub>1</sub></span><span>ΔT<sub>0</sub></span></span></span><span class="eq">=</span><span class="rhs">e<sup>−Kt</sup></span></div>
+<div class="mathrow"><span class="lhs">T<sub>2</sub> − T<sub>1</sub></span><span class="eq">=</span><span class="rhs">ΔT<sub>0</sub> e<sup>−Kt</sup></span></div>
+<div class="mathrow"><span class="lhs">T<sub>2</sub>(t)</span><span class="eq">=</span><span class="rhs">T<sub>1</sub> + ΔT<sub>0</sub> e<sup>−Kt</sup></span></div></div>
+<div class="formula"><math display="block" aria-label="Temperature at time t is surroundings temperature plus initial excess times exponential negative K t"><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>T</mi><mn>1</mn></msub><mo>+</mo><msub><mrow><mo>Δ</mo><mi>T</mi></mrow><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>K</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">T_2(t)=T_1+\Delta T_0e^{-Kt}</annotation></semantics></math><small>NCERT Eq. (10.23) · C′ in the textbook is the initial excess ΔT<sub>0</sub>.</small></div>
+<div class="note good"><strong>Conceptual checkpoint:</strong> The body does not lose equal degrees in equal minutes. Instead it loses approximately the same <em>fraction of the remaining temperature excess</em> in equal time intervals.</div>
+</section>
+
+<section class="card" id="plots"><div class="eyebrow">04 / Read the graphs like an examiner</div><h2>Curved temperature graph, straight logarithm graph</h2>
+<div class="grid2"><div class="tile hot"><h3>Graph A · temperature against time</h3><p>Starts at T<sub>2</sub>(0), falls steeply, and flattens toward T<sub>1</sub>. The <strong>tangent slope</strong> gives the negative instantaneous cooling speed.</p></div><div class="tile purple"><h3>Graph B · logarithmic excess against time</h3><p>For the ratio of the excess to its initial value, the graph is a straight line through zero with <strong>slope −K</strong>. This is the verification test in NCERT Fig. 10.20.</p></div></div>
+<div class="formula"><math display="block" aria-label="Natural logarithm of temperature excess divided by initial excess equals negative K t"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mo>(</mo><mfrac><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>−</mo><msub><mi>T</mi><mn>1</mn></msub></mrow><msub><mrow><mo>Δ</mo><mi>T</mi></mrow><mn>0</mn></msub></mfrac><mo>)</mo><mo>=</mo><mo>−</mo><mi>K</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\ln\left(\frac{T_2-T_1}{\Delta T_0}\right)=-Kt</annotation></semantics></math><small>Equivalent to NCERT Eq. (10.22), after subtracting the initial intercept to make the logarithm dimensionless.</small></div>
+<figure class="fig"><svg viewBox="0 0 620 188" role="img" aria-label="Schematic NCERT calorimeter apparatus: inner copper calorimeter with hot water inside a double walled vessel with water in its jacket and two thermometers">
+<rect x="7" y="7" width="606" height="171" rx="14" fill="#fff"/>
+<path d="M64 48 L64 151 Q64 160 77 160 H312 Q325 160 325 151 V48" fill="#e3eef6" stroke="#52768d" stroke-width="5"/>
+<path d="M81 61 V145 Q81 152 91 152 H302 Q309 152 309 145 V61" fill="#9bcdda" fill-opacity=".48" stroke="#88aebf" stroke-width="2"/>
+<rect x="132" y="79" width="125" height="73" rx="8" fill="#ffd8b9" stroke="#c5784c" stroke-width="4"/>
+<rect x="141" y="91" width="107" height="51" rx="3" fill="#f2a870"/>
+<path d="M159 20 V108 M236 20 V85" stroke="#345b6f" stroke-width="6" stroke-linecap="round"/>
+<rect x="153" y="42" width="12" height="47" rx="4" fill="#f8fcff" stroke="#345b6f" stroke-width="2"/><path d="M159 89 V105" stroke="#c83c2c" stroke-width="5"/>
+<rect x="230" y="42" width="12" height="47" rx="4" fill="#f8fcff" stroke="#345b6f" stroke-width="2"/><path d="M236 89 V69" stroke="#c83c2c" stroke-width="5"/>
+<path d="M257 102 L345 87 L356 87 M307 129 L345 135 L357 135" stroke="#607c8e" fill="none" stroke-width="1.8"/>
+<g font-size="15" font-family="system-ui" fill="#234e64"><text x="365" y="46" font-weight="850">Thermometers</text><text x="365" y="65">Inner water: T₂</text><text x="365" y="84">Jacket water: T₁</text><text x="365" y="107">Copper calorimeter</text><text x="365" y="139">Double-walled vessel</text></g>
+</svg><figcaption>Adapted schematic of the verification idea in NCERT Fig. 10.20. The water jacket helps define a surrounding temperature, ideally kept nearly constant while collecting readings.</figcaption></figure>
+<details class="predict"><summary>Predict here: If the straight-line graph becomes twice as steep, what happened to K?</summary><div class="reveal"><strong>K doubled</strong> (in magnitude): the slope is −K, so the body loses its remaining temperature excess more rapidly. Switch the lab to “Log excess vs time” and change the surface condition to see it.</div></details>
+<p class="lead">One more exam shortcut: a body's temperature <em>excess</em> halves after a fixed half-life, even though the number of degrees lost in each successive half-life becomes smaller.</p>
+<div class="formula"><math display="block" aria-label="Half life equals natural logarithm of two divided by cooling constant K"><semantics><mrow><msub><mi>t</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mn>2</mn></mrow><mi>K</mi></mfrac></mrow><annotation encoding="application/x-tex">t_{1/2}=\frac{\ln2}{K}</annotation></semantics></math><small>Time to halve ΔT, not time to halve the absolute temperature.</small></div>
+</section>
+
+<section class="card" id="example"><div class="eyebrow">05 / NCERT worked example</div><h2>Example 10.8 · how long for the next two degrees?</h2>
+<div class="problem"><p class="stem">A pan cools from <strong>94 °C to 86 °C in 2 min</strong> in a room at <strong>20 °C</strong>. Find the approximate time to cool from <strong>71 °C to 69 °C</strong>.</p>
+<p class="stage">Given</p><p>Room temperature: 20 °C. First interval: 8 °C fall in 2 min. Second interval: 2 °C fall over an unknown time.</p>
+<p class="stage">To find</p><p>Time for the second cooling interval.</p>
+<p class="stage">Idea</p><p>For each short interval, use the <strong>average temperature excess</strong> to approximate its cooling rate. The same K applies to both intervals.</p>
+<p class="stage">Steps</p><div class="board"><div class="boardhead">Average-excess method used by NCERT</div>
+<div class="mathrow"><span class="lhs">T<sub>avg,1</sub></span><span class="eq">=</span><span class="rhs"><span class="frac"><span>94 + 86</span><span>2</span></span> °C</span></div>
+<div class="mathrow"><span class="lhs">T<sub>avg,1</sub></span><span class="eq">=</span><span class="rhs">90 °C</span></div>
+<div class="mathrow"><span class="lhs">ΔT<sub>1</sub></span><span class="eq">=</span><span class="rhs">90 − 20 = 70 °C</span></div>
+<div class="mathrow"><span class="lhs">r<sub>1</sub></span><span class="eq">=</span><span class="rhs"><span class="frac"><span>8 °C</span><span>2 min</span></span></span></div>
+<div class="mathrow"><span class="lhs">r<sub>1</sub></span><span class="eq">=</span><span class="rhs">4 °C/min</span></div>
+<div class="mathrow"><span class="lhs">K</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>4 °C/min</span><span>70 °C</span></span></span></div>
+<div class="mathrow"><span class="lhs">K</span><span class="eq">=</span><span class="rhs">2/35 min<sup>−1</sup></span></div>
+<div class="mathrow"><span class="lhs">T<sub>avg,2</sub></span><span class="eq">=</span><span class="rhs"><span class="frac"><span>71 + 69</span><span>2</span></span> °C</span></div>
+<div class="mathrow"><span class="lhs">T<sub>avg,2</sub></span><span class="eq">=</span><span class="rhs">70 °C</span></div>
+<div class="mathrow"><span class="lhs">ΔT<sub>2</sub></span><span class="eq">=</span><span class="rhs">70 − 20 = 50 °C</span></div>
+<div class="mathrow"><span class="lhs">r<sub>2</sub></span><span class="eq">=</span><span class="rhs">K × 50 °C</span></div>
+<div class="mathrow"><span class="lhs">r<sub>2</sub></span><span class="eq">=</span><span class="rhs">20/7 °C/min</span></div>
+<div class="mathrow"><span class="lhs">t</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>2 °C</span><span>20/7 °C/min</span></span></span></div>
+<div class="mathrow"><span class="lhs">t</span><span class="eq">=</span><span class="rhs">0.70 min</span></div>
+<div class="mathrow"><span class="lhs">t</span><span class="eq">=</span><span class="rhs">42 s</span></div></div>
+<p class="stage">Answer</p><div class="answer"><strong>42 seconds.</strong> The second, smaller two-degree drop takes substantial time because the pan is much closer to room temperature.</div>
+<details class="predict"><summary>Extra precision: Does solving the exponential law exactly change 42 s?</summary><div class="reveal"><p>It gives <strong>41.96 s</strong>, essentially the same answer here. The exact calculation compares temperature <em>excesses at the endpoints</em> rather than using interval averages.</p>
+<div class="board"><div class="boardhead">Exact exponential check</div>
+<div class="mathrow"><span class="lhs">K</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>ln(74/66)</span><span>2 min</span></span></span></div>
+<div class="mathrow"><span class="lhs">K</span><span class="eq">=</span><span class="rhs">0.057205 min<sup>−1</sup></span></div>
+<div class="mathrow"><span class="lhs">t</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>ln(51/49)</span><span>K</span></span></span></div>
+<div class="mathrow"><span class="lhs">t</span><span class="eq">=</span><span class="rhs">0.69933 min</span></div>
+<div class="mathrow"><span class="lhs">t</span><span class="eq">=</span><span class="rhs">41.96 s</span></div></div></div></details>
+</div>
+</section>
+
+<section class="card" id="exemplar"><div class="eyebrow">06 / Apply it · NCERT Exemplar</div><h2>Three directly relevant Exemplar questions</h2>
+<p class="lead">The linked Exemplar calls this chapter <strong>Chapter 11</strong>, although the textbook section used here is <strong>10.10</strong>. Questions 11.8, 11.12 and 11.21 test the cooling law directly. Each solution follows Given, To find, Idea, Steps, Answer.</p>
+<div class="problem"><h3>Exemplar 11.8 · which shape cools fastest?</h3>
+<p class="stem">A sphere, a cube and a thin circular plate have the same mass and material and start at the same high temperature. Which cools fastest and which slowest?</p>
+<p class="stage">Given</p><p>Same mass, material and initial temperature; different shapes, with comparable surface heat-transfer conditions.</p>
+<p class="stage">To find</p><p>The order of cooling rates.</p>
+<p class="stage">Idea</p><p>For equal thermal mass and temperature excess, a larger exposed surface generally has a larger heat-transfer conductance k. The sphere has the <strong>least area for a given volume</strong>; a thin plate exposes much more area.</p>
+<p class="stage">Steps</p>
+<div class="grid3"><div class="tile hot"><h3>Thin plate</h3><svg viewBox="0 0 150 70" role="img" aria-label="Thin circular plate seen obliquely"><ellipse cx="75" cy="35" rx="56" ry="17" fill="#f4b88f" stroke="#a86444" stroke-width="3"/><path d="M19 35 V41 Q75 75 131 41 V35" fill="#cc8a61" stroke="#a86444" stroke-width="2"/></svg><p>Large area per unit mass · fastest.</p></div><div class="tile"><h3>Cube</h3><svg viewBox="0 0 150 70" role="img" aria-label="Cube"><path d="M45 18 L93 12 L113 28 L67 35 Z" fill="#aacde0" stroke="#40778f" stroke-width="2"/><path d="M45 18 V53 L67 64 V35 Z" fill="#6cb3d1" stroke="#40778f" stroke-width="2"/><path d="M67 35 V64 L113 56 V28 Z" fill="#8dc7dc" stroke="#40778f" stroke-width="2"/></svg><p>Intermediate surface area.</p></div><div class="tile cold"><h3>Sphere</h3><svg viewBox="0 0 150 70" role="img" aria-label="Sphere"><circle cx="75" cy="35" r="30" fill="#91c8e0" stroke="#337d9f" stroke-width="3"/><ellipse cx="65" cy="24" rx="11" ry="7" fill="#d7f2fb"/></svg><p>Least surface area · slowest.</p></div></div>
+<div class="board"><div class="boardhead">Same excess temperature and thermal mass</div>
+<div class="mathrow"><span class="lhs">Cooling speed</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>k ΔT</span><span>ms</span></span></span></div>
+<div class="mathrow"><span class="lhs">k</span><span class="eq">∝</span><span class="rhs">Exposed area (all else equal)</span></div>
+</div>
+<p class="stage">Answer</p><div class="answer"><strong>Option (c): plate fastest, sphere slowest.</strong> The cube lies between them. This idealized area argument assumes comparable heat-transfer coefficients; actual cooling can also depend on airflow and internal temperature gradients.</div></div>
+
+<div class="problem"><h3>Exemplar 11.12 · why does hot milk cool?</h3>
+<p class="stem">Hot milk cools on a table. Evaluate the statements: (a) cooling rate remains constant, (b) temperature falls exponentially, (c) heat travels both ways but net flow is outward, and (d) conduction, convection and radiation contribute.</p>
+<p class="stage">Given</p><p>Hot milk and cooler surroundings; choose every physically correct option under the Newtonian approximation.</p>
+<p class="stage">To find</p><p>The correct choices and the conceptual reason for each.</p>
+<p class="stage">Idea</p><p>Rate is proportional to the <em>remaining excess</em>, not constant. Thermal exchange can occur in both directions, with a net loss; multiple modes transfer energy.</p>
+<p class="stage">Steps</p><div class="board"><div class="boardhead">Excess temperature, rather than raw temperature, decays exponentially</div>
+<div class="mathrow"><span class="lhs"><span class="frac"><span>dT<sub>2</sub></span><span>dt</span></span></span><span class="eq">=</span><span class="rhs">−K(T<sub>2</sub> − T<sub>1</sub>)</span></div>
+<div class="mathrow"><span class="lhs">T<sub>2</sub>(t) − T<sub>1</sub></span><span class="eq">=</span><span class="rhs">ΔT<sub>0</sub> e<sup>−Kt</sup></span></div></div>
+<ul><li><strong>(a) False:</strong> the cooling rate decreases as milk approaches room temperature.</li><li><strong>(b) True in textbook shorthand:</strong> specifically, the <em>temperature difference above room temperature</em> decays exponentially; absolute temperature tends to room temperature, not zero.</li><li><strong>(c) True:</strong> energy exchange occurs both ways; net heat transfer is from warmer milk to cooler surroundings.</li><li><strong>(d) True:</strong> conduction, convection and thermal radiation can all contribute.</li></ul>
+<p class="stage">Answer</p><div class="answer"><strong>Options (b), (c) and (d).</strong> Statement (b) is correctly understood as exponential decay of excess temperature.</div></div>
+
+<div class="problem"><h3>Exemplar 11.21 · when should Ramesh add cold water?</h3>
+<p class="stem">One-third of a bucket contains hot water. Ramesh must add the remaining two-thirds as room-temperature water, but will bathe in 5–10 minutes. Should he add the cold water now or just before bathing?</p>
+<p class="stage">Given</p><p>Initially m mass of hot water at T<sub>h</sub>; add 2m of cold water at T<sub>1</sub>. Cooling takes place for time t. We compare the two possible orders.</p>
+<p class="stage">To find</p><p>Which choice keeps the final bath water warmer.</p>
+<p class="stage">Idea</p><p>Adding cold water immediately reduces the temperature gap with the surroundings and increases the thermal mass. Under the <strong>same effective heat-loss conductance</strong>, that makes the mixture cool more slowly.</p>
+<p class="stage">Steps</p><div class="board"><div class="boardhead">Option (i) · mix first, then wait</div>
+<div class="mathrow"><span class="lhs">T<sub>mix,0</sub></span><span class="eq">=</span><span class="rhs"><span class="frac"><span>mT<sub>h</sub> + 2mT<sub>1</sub></span><span>3m</span></span></span></div>
+<div class="mathrow"><span class="lhs">T<sub>mix,0</sub> − T<sub>1</sub></span><span class="eq">=</span><span class="rhs"><span class="frac"><span>T<sub>h</sub> − T<sub>1</sub></span><span>3</span></span></span></div>
+<div class="mathrow"><span class="lhs">ΔT<sub>i</sub>(t)</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>T<sub>h</sub> − T<sub>1</sub></span><span>3</span></span> e<sup>−kt/(3ms)</sup></span></div></div>
+<div class="board"><div class="boardhead">Option (ii) · wait with hot water, then mix</div>
+<div class="mathrow"><span class="lhs">T<sub>hot</sub>(t) − T<sub>1</sub></span><span class="eq">=</span><span class="rhs">(T<sub>h</sub> − T<sub>1</sub>) e<sup>−kt/(ms)</sup></span></div>
+<div class="mathrow"><span class="lhs">ΔT<sub>ii</sub>(t)</span><span class="eq">=</span><span class="rhs"><span class="frac"><span>T<sub>h</sub> − T<sub>1</sub></span><span>3</span></span> e<sup>−kt/(ms)</sup></span></div></div>
+<p>For positive t, the exponent in option (i) has a smaller magnitude, so its final excess temperature is larger.</p>
+<p class="stage">Answer</p><div class="answer"><strong>Option (i): add the cold water first.</strong> This is the NCERT Exemplar conclusion for the idealised comparison. In a real bucket, the exposed surface area, evaporation and effective conductance may change with water depth; the simple model explicitly holds those effects comparable.</div></div>
+<p class="mini">Reference: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Physics, Thermal Properties of Matter (PDF)</a>. The Exemplar PDF is labelled Chapter 11 in its edition; this textbook lesson is section 10.10.</p>
+</section>
+
+<section class="card checks" id="recall"><div class="eyebrow">07 / Quick recall · tap to reveal</div><h2>Can you explain it without looking?</h2>
+<details><summary>1. Why is a cooling graph steep initially but almost horizontal near room temperature?</summary><div>Because heat-loss power is approximately proportional to the temperature excess. That gap is largest initially and approaches zero near thermal equilibrium.</div></details>
+<details><summary>2. Which quantity decreases exponentially: temperature or temperature excess?</summary><div><strong>Temperature excess</strong> above fixed surroundings. The body temperature tends toward room temperature, not toward absolute zero.</div></details>
+<details><summary>3. What is the slope of the natural-log excess versus time graph?</summary><div>It is <strong>−K</strong> when the vertical coordinate is ln(ΔT/ΔT<sub>0</sub>) and the time unit matches K.</div></details>
+<details><summary>4. What happens to K when mass doubles but k and s remain constant?</summary><div>K is halved, since K = k/(ms). The body cools more slowly in fractional excess temperature per unit time.</div></details>
+<details><summary>5. Does doubling the initial temperature excess double the time to reach room temperature exactly?</summary><div>No. The exponential curve approaches room temperature asymptotically; the exact equality is never reached in finite time by this ideal model. Time to reach a <em>specified excess</em> can be calculated.</div></details>
+<details><summary>6. Which earlier chapters help here, and what comes next?</summary><div>Specific heat (§10.6) connects heat loss to temperature change; heat-transfer mechanisms (§10.9) explain what contributes to k. Later thermodynamics studies energy exchange and thermal processes in a broader framework.</div></details>
+<div class="note good"><strong>One-line takeaway:</strong> Heat-loss rate depends on how far the object's temperature is from its surroundings. Constant fractional loss of that excess creates an exponential cooling curve.</div>
+</section>
+<p class="footer">NCERT Class 11 Physics · Section 10.10 · Equations based on constant surroundings and a fixed effective heat-transfer coefficient. All graphics and interactions are embedded in this page.</p>
+</main>
+<script>
+(function(){
+'use strict';
+var ambient=document.getElementById('ambient'),initial=document.getElementById('initial'),mass=document.getElementById('mass'),surface=document.getElementById('surface'),elapsed=document.getElementById('elapsed');
+var tempMode=document.getElementById('tempMode'),logMode=document.getElementById('logMode');
+var mode='temp';
+function el(id){return document.getElementById(id);}
+function fmt(value,digits){return Number(value).toFixed(digits);}
+function model(){
+ var a=Number(ambient.value),start=Number(initial.value),m=Number(mass.value)/1000,k=Number(surface.value);
+ var K=60*k/(m*4180);
+ return {a:a,start:start,m:m,k:k,K:K,delta:start-a,t:Number(elapsed.value)};
+}
+function pointAt(v,t){return v.a+v.delta*Math.exp(-v.K*t);}
+function x(t){return 54+(t/30)*451;}
+function y(v,t){if(mode==='temp')return 232-pointAt(v,t)*1.97;return 232-(8-v.K*t)*24.625;}
+function drawGrid(v){
+ var lines='',text='',i,val,yy,xx;
+ for(i=0;i<=4;i++){
+  val=mode==='temp'?i*25:-i*2;
+  yy=mode==='temp'?232-val*1.97:35+i*49.25;
+  lines+='<path d="M54 '+fmt(yy,1)+' H505" stroke="#dde9ef" stroke-width="1"/>';
+  text+='<text x="45" y="'+fmt(yy+4,1)+'" text-anchor="end">'+val+'</text>';
+ }
+ for(i=0;i<=3;i++){
+  xx=x(i*10);
+  lines+='<path d="M'+fmt(xx,1)+' 35 V232" stroke="#ecf2f5" stroke-width="1"/>';
+  text+='<text x="'+fmt(xx,1)+'" y="251" text-anchor="middle">'+(i*10)+'</text>';
+ }
+ el('gridLines').innerHTML=lines+text;
+}
+function draw(){
+ var v=model(),t=v.t,pts=[],i,ti;
+ drawGrid(v);
+ for(i=0;i<=120;i++){ti=i/4;pts.push((i?'L':'M')+fmt(x(ti),2)+' '+fmt(y(v,ti),2));}
+ el('coolPath').setAttribute('d',pts.join(' '));
+ var yy=y(v,t);
+ el('point').setAttribute('cx',fmt(x(t),2));el('point').setAttribute('cy',fmt(yy,2));
+ el('timeLine').setAttribute('x1',fmt(x(t),2));el('timeLine').setAttribute('x2',fmt(x(t),2));
+ if(mode==='temp'){
+  var ay=232-v.a*1.97;
+  el('ambientLine').setAttribute('d','M54 '+fmt(ay,2)+' H505');el('ambientLine').style.display='';
+  var l=Math.max(0,t-3),r=Math.min(30,t+3),slope=-v.K*(pointAt(v,t)-v.a);
+  var ly=Math.max(33,Math.min(234,yy-1.97*slope*(l-t))),ry=Math.max(33,Math.min(234,yy-1.97*slope*(r-t)));
+  el('tangent').setAttribute('d','M'+fmt(x(l),2)+' '+fmt(ly,2)+' L'+fmt(x(r),2)+' '+fmt(ry,2));
+  el('tangent').style.display='';
+  el('axisY').textContent='Temperature (°C)';
+  el('chartCaption').textContent='Orange: modelled water temperature. Blue dashed: room temperature. Purple dashed: tangent showing local cooling speed.';
+  el('coolChart').setAttribute('aria-label','Exponential water temperature cooling toward room temperature; selected point at '+t+' minutes');
+ }else{
+  el('ambientLine').style.display='none';el('tangent').style.display='none';
+  el('axisY').textContent='ln(ΔT/ΔT₀) · dimensionless';
+  el('chartCaption').textContent='The logarithm of normalized excess temperature forms a straight line; its slope per minute is −K.';
+  el('coolChart').setAttribute('aria-label','Straight line of natural logarithm normalized excess temperature against time, with slope minus K');
+ }
+ el('ambientValue').textContent=v.a+' °C';el('initialValue').textContent=v.start+' °C';el('massValue').textContent=Math.round(v.m*1000)+' g';el('elapsedValue').textContent=t+' min';
+ el('waterNow').textContent=fmt(pointAt(v,t),1)+' °C';
+ el('excessNow').textContent=fmt(v.delta*Math.exp(-v.K*t),1)+' °C';
+ el('rateNow').textContent=fmt(v.K*v.delta*Math.exp(-v.K*t),2)+' °C/min';
+ el('powerNow').textContent=fmt(v.k*v.delta*Math.exp(-v.K*t),1)+' W';
+ el('modelDetails').innerHTML='Model: k = '+fmt(v.k,2)+' W K<sup>−1</sup>; K = '+fmt(v.K,4)+' min<sup>−1</sup>; half-life = '+fmt(Math.log(2)/v.K,1)+' min. Water heat capacity assumed 4180 J kg<sup>−1</sup> K<sup>−1</sup>. Surroundings are fixed, and water is uniform in temperature.';
+}
+[ambient,initial,mass,surface,elapsed].forEach(function(control){control.addEventListener('input',draw);control.addEventListener('change',draw);});
+tempMode.addEventListener('click',function(){mode='temp';tempMode.setAttribute('aria-pressed','true');logMode.setAttribute('aria-pressed','false');draw();});
+logMode.addEventListener('click',function(){mode='log';logMode.setAttribute('aria-pressed','true');tempMode.setAttribute('aria-pressed','false');draw();});
+document.querySelectorAll('[data-minute]').forEach(function(button){button.addEventListener('click',function(){elapsed.value=button.getAttribute('data-minute');draw();});});
+draw();
+})();
+</script>
+</body>
+</html>
