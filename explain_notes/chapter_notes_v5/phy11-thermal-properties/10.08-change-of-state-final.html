@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.8 Change of State · NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --blue: #0b7fb8;
+    --blue-bg: #eaf4fb;
+    --green: #0f9467;
+    --green-bg: #e7f6ef;
+    --amber: #c76f07;
+    --amber-bg: #fdf0e1;
+    --rose: #d6345a;
+    --rose-bg: #fdecef;
+    --violet: #7046d8;
+    --violet-bg: #f2edfd;
+    --heat: #e08a12;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 12px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; z-index: 100; text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact top nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245,243,238,.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 600px; margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 11.5px; font-weight: 800;
+    padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--soft);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .topnav a:hover, .topnav a.active {
+    background: var(--text); color: #fff; border-color: var(--text);
+  }
+
+  main {
+    max-width: 600px; margin: 0 auto;
+    padding: 14px max(14px, env(safe-area-inset-left)) 48px;
+    display: grid; gap: 14px;
+  }
+
+  header.hero { display: grid; gap: 4px; }
+  .kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  h1 {
+    font-size: 26px; font-weight: 850; letter-spacing: -.025em; line-height: 1.15;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; margin-top: 2px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px 9px; border-radius: 999px;
+  }
+
+  /* Stepper pills (rolling-race-lab style) */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 8px 4px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; min-height: 38px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Section & Panel cards */
+  .sec-head { display: grid; gap: 2px; margin-top: 10px; scroll-margin-top: 56px; }
+  .sec-num {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .sec-head h2 {
+    font-size: 20px; font-weight: 850; letter-spacing: -.015em; line-height: 1.25;
+  }
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+    display: grid; gap: 11px;
+  }
+  .step-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .panel h4 { font-size: 14px; font-weight: 800; color: var(--text); }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Visual stage wrap */
+  .stage-wrap {
+    position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, #edf4f9 0%, #faf9f6 65%, #f1ece2 100%);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .stage-wrap canvas { width: 100%; display: block; }
+  .stage-badges {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    pointer-events: none; z-index: 5;
+  }
+  .badge {
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 4px 9px; border-radius: 8px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .badge.blue { color: var(--blue); border-color: #c5e2f2; }
+  .badge.green { color: var(--green); border-color: #bfe8d8; }
+  .badge.amber { color: var(--amber); border-color: #f3d4ad; }
+  .badge.rose { color: var(--rose); border-color: #f4c2ce; }
+
+  /* Prediction grid (rolling-race-lab style) */
+  .pred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pbtn {
+    font: inherit; display: grid; justify-items: center; gap: 6px;
+    padding: 10px 8px; border-radius: 11px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--soft);
+    font-size: 12px; font-weight: 800; line-height: 1.25; text-align: center;
+    cursor: pointer; min-height: 82px;
+  }
+  .pbtn svg { width: 52px; height: 34px; }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+  }
+
+  /* Buttons & controls */
+  .btn {
+    font: inherit; min-height: 44px; padding: 9px 14px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: transform .08s, background .15s;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-row .btn { flex: 1 1 auto; min-height: 40px; font-size: 12.5px; padding: 7px 10px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 7px 11px; min-height: 36px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--soft);
+    cursor: pointer;
+  }
+  .chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Sliders */
+  .sl { display: grid; gap: 4px; }
+  .sl-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; font-weight: 700; color: var(--soft);
+  }
+  .sl-head b { font-family: ui-monospace, Menlo, monospace; color: var(--blue); font-size: 14px; }
+  .sl-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; }
+  input[type=range] {
+    width: 100%; height: 30px; accent-color: var(--blue); cursor: pointer;
+  }
+
+  /* Readout metrics grid */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 9px; display: grid; gap: 2px;
+  }
+  .metric span { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .metric b { font-size: 14.5px; font-weight: 800; color: var(--text); font-family: ui-monospace, Menlo, monospace; }
+  .metric.blue b { color: var(--blue); }
+  .metric.green b { color: var(--green); }
+  .metric.rose b { color: var(--rose); }
+  .metric.amber b { color: var(--amber); }
+
+  /* Verdict, notes, energy bars */
+  .verdict { padding: 11px 12px; border-radius: 11px; font-size: 14px; }
+  .verdict.ok { background: var(--green-bg); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 14px; color: var(--text); }
+  .rule { background: #fff; border: 1.5px solid var(--text); border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: 13.5px; color: var(--text); }
+  .note { background: var(--blue-bg); border-left: 4px solid var(--blue); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text); }
+  .warn { background: var(--rose-bg); border-left: 4px solid var(--rose); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #6e152b; }
+  .nuance { background: var(--amber-bg); border-left: 4px solid var(--amber); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #5c3404; }
+
+  .ebars { display: grid; gap: 8px; }
+  .erow { display: grid; gap: 3px; }
+  .erow .lab { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .erow .lab em { font-style: normal; font-family: ui-monospace, Menlo, monospace; color: var(--soft); }
+  .ebar { height: 12px; border-radius: 999px; overflow: hidden; background: #ece8df; }
+  .ebar i { display: block; height: 100%; border-radius: 999px; }
+
+  /* Inline Predict-Here micro-check cards */
+  .predict-box {
+    border: 1.5px solid #d5e6f2; background: #f8fbfd;
+    border-radius: 12px; padding: 11px 12px; display: grid; gap: 8px;
+  }
+  .predict-q { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .predict-q .tag {
+    display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; background: var(--blue); color: #fff;
+    padding: 2px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px;
+  }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt-btn {
+    font: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 8px 11px; min-height: 38px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: #fff; color: var(--soft);
+    cursor: pointer; text-align: left;
+  }
+  .opt-btn.picked-ok { border-color: var(--green); background: var(--green-bg); color: #0d4f39; }
+  .opt-btn.picked-bad { border-color: var(--amber); background: var(--amber-bg); color: #6b3d05; }
+  .predict-ans {
+    font-size: 13.5px; color: var(--text);
+    background: #fff; border-left: 3.5px solid var(--green);
+    border-radius: 8px; padding: 9px 10px;
+  }
+
+  /* Math board block */
+  .math-board {
+    background: #fff; border: 1px solid var(--border);
+    border-left: 3.5px solid var(--amber); border-radius: 10px;
+    padding: 10px 12px; overflow-x: auto;
+  }
+  .math-board .katex-display { margin: 4px 0 !important; text-align: left !important; }
+  .math-label {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--muted); margin-bottom: 4px;
+  }
+
+  /* Compact info grid (paired with visuals) */
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .mini-grid.two { grid-template-columns: repeat(2, 1fr); }
+  .mcard {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 10px; display: grid; gap: 3px;
+  }
+  .mcard b { font-size: 13px; color: var(--text); }
+  .mcard p { font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; vertical-align: -1px; }
+
+  /* Details / Exemplar & Recall */
+  details { border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  details > summary {
+    cursor: pointer; padding: 11px 12px; font-size: 14px; font-weight: 800;
+    list-style: none; display: flex; align-items: center; gap: 6px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸"; color: var(--muted); font-size: 13px; flex-shrink: 0; }
+  details[open] > summary::before { content: "▾"; color: var(--blue); }
+  details > .in { padding: 0 12px 12px; display: grid; gap: 9px; }
+
+  .ex-badge {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    padding: 2px 7px; border-radius: 6px; background: var(--violet-bg); color: var(--violet);
+  }
+  .ex-block { display: grid; gap: 3px; }
+  .ex-block .lbl {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  }
+  .ex-ans {
+    background: var(--green-bg); border-left: 4px solid var(--green);
+    border-radius: 9px; padding: 9px 11px; font-size: 13.5px; color: #0d4f39;
+  }
+  .ex-steps-list { padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; color: var(--soft); }
+
+  /* Recall cards */
+  .recall-item {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); overflow: hidden;
+  }
+  .recall-q {
+    width: 100%; font: inherit; text-align: left;
+    background: none; border: none; padding: 12px;
+    font-size: 14px; font-weight: 800; color: var(--text);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    cursor: pointer;
+  }
+  .recall-q .chev { color: var(--blue); font-size: 13px; flex-shrink: 0; }
+  .recall-a {
+    padding: 0 12px 12px; font-size: 13.5px; color: var(--soft);
+    border-top: 1px dashed var(--border); padding-top: 10px;
+  }
+
+  .roadmap {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 12px; font-size: 12.5px; color: var(--soft);
+  }
+  .roadmap .rm-item {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 8px; font-weight: 700;
+  }
+  .roadmap .rm-item.now { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+
+  footer {
+    text-align: center; font-size: 12px; color: var(--muted);
+    padding: 8px 0 18px; display: grid; gap: 6px;
+  }
+  footer a { color: var(--blue); font-weight: 800; text-decoration: none; }
+
+  @media (max-width: 420px) {
+    .metrics { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .metric { padding: 7px 6px; }
+    .metric b { font-size: 13px; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .mini-grid.two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#content-start">Skip to learning content</a>
+
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a href="#sec-experiment">Experiment</a>
+    <a href="#sec-states">State changes</a>
+    <a href="#sec-regelation">Regelation</a>
+    <a href="#sec-pressure">Pressure</a>
+    <a href="#sec-phasemaps">Phase maps</a>
+    <a href="#sec-exemplar">Exemplar</a>
+    <a href="#sec-recall">Recall</a>
+  </div>
+</nav>
+
+<main id="content-start">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT · Class 11 Physics · Chapter 10 · Section 10.8</div>
+    <h1>Change of State</h1>
+    <p class="sub">Why can you keep heating ice without raising its temperature? Why does a pressure cooker cook faster, while water can boil below 100 °C on a mountain? One idea connects all three: <strong>energy can rearrange matter without making it hotter.</strong></p>
+    <div class="pill-row">
+      <span class="pill">6-minute concept map</span>
+      <span class="pill">Live heating curve</span>
+      <span class="pill">Two P–T diagrams</span>
+      <span class="pill">3 Exemplar solutions</span>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 01 / HOOK EXPERIMENT: PREDICT -> WATCH -> WHY                         -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-experiment">
+    <div class="sec-num">01 / Hook experiment</div>
+    <h2>Keep adding heat. Watch what refuses to warm up.</h2>
+  </div>
+
+  <nav class="steps" id="hook-steps" aria-label="Experiment steps">
+    <button data-s="1" class="on">1 Predict</button>
+    <button data-s="2" disabled>2 Watch</button>
+    <button data-s="3" disabled>3 Why?</button>
+  </nav>
+
+  <!-- LIVE ANIMATED STAGE: BEAKER + THERMOMETER + HEATING CURVE -->
+  <div class="stage-wrap">
+    <div class="stage-badges">
+      <span class="badge blue" id="hk-badge-t">−20.0 °C</span>
+      <span class="badge amber" id="hk-badge-q">Q = 0.0 kJ</span>
+      <span class="badge green" id="hk-badge-phase">Ice</span>
+    </div>
+    <canvas id="hook-canvas" height="275"></canvas>
+  </div>
+
+  <!-- STEP 1: PREDICT -->
+  <section class="panel" id="hk-p1">
+    <div class="step-tag">Step 1 · Predict</div>
+    <h3>A steady flame heats 100 g of ice from −20 °C to steam.</h3>
+    <p>You stir gently as soon as liquid appears. What does the thermometer do <strong>while the ice is melting</strong>?</p>
+    <div class="pred-grid" id="hk-pred-grid">
+      <button class="pbtn" data-p="rise">
+        <svg viewBox="0 0 56 34"><polyline points="6,28 50,6" fill="none" stroke="#d6345a" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Rises steadily the whole time</span>
+      </button>
+      <button class="pbtn" data-p="flat">
+        <svg viewBox="0 0 56 34"><polyline points="6,28 18,18 38,18 50,8" fill="none" stroke="#0f9467" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Stops at 0 °C until all ice melts</span>
+      </button>
+      <button class="pbtn" data-p="jump">
+        <svg viewBox="0 0 56 34"><polyline points="6,28 24,20 26,10 50,6" fill="none" stroke="#c76f07" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Jumps suddenly at 0 °C</span>
+      </button>
+      <button class="pbtn" data-p="drop">
+        <svg viewBox="0 0 56 34"><polyline points="6,22 20,16 32,24 50,10" fill="none" stroke="#0b7fb8" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Drops slightly while melting</span>
+      </button>
+    </div>
+    <button class="btn go" id="hk-start" disabled>Pick your guess first</button>
+  </section>
+
+  <!-- STEP 2: WATCH (Interactive Simulation + Slider) -->
+  <section class="panel" id="hk-p2" hidden>
+    <div class="step-tag">Step 2 · Watch</div>
+    <p id="hk-watch-tip">Watch the thermometer and the particles as heat flows in continuously at 1 atm. Drag the slider anytime to inspect any stage.</p>
+
+    <div class="metrics">
+      <div class="metric blue"><span>Temperature</span><b id="hc-temp">−20.0 °C</b></div>
+      <div class="metric green"><span>Phase(s)</span><b id="hc-phase">Ice</b></div>
+      <div class="metric amber"><span>Stage progress</span><b id="hc-prog">0%</b></div>
+    </div>
+
+    <div class="sl">
+      <div class="sl-head"><span>Total heat supplied (Q)</span><b id="hc-q">0.0 kJ</b></div>
+      <input type="range" id="hc-slider" min="0" max="309.4" step="0.2" value="0">
+      <div class="sl-ends"><span>0 kJ · ice (−20 °C)</span><span>309.4 kJ · steam (120 °C)</span></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn dark" id="hc-play">Pause</button>
+      <button class="btn go" id="hc-to-why">See Why? →</button>
+    </div>
+
+    <div class="chip-row" aria-label="Jump to stage">
+      <button class="chip" data-q="2.1">Warm ice</button>
+      <button class="chip" data-q="20.9">Melting</button>
+      <button class="chip" data-q="58.5">Warm water</button>
+      <button class="chip" data-q="192.4">Boiling</button>
+      <button class="chip" data-q="307.4">Steam</button>
+      <button class="chip" data-q="0">Reset</button>
+    </div>
+    <p class="small">O–A: ice warming; A–B: melting; B–C: liquid warming; C–D: boiling; D–E: steam warming. Model: 0.10 kg pure water at 1 atm, no heat loss, approximate constants.</p>
+  </section>
+
+  <!-- STEP 3: WHY? -->
+  <section class="panel" id="hk-p3" hidden>
+    <div class="step-tag">Step 3 · Why?</div>
+    <div class="verdict" id="hk-verdict"></div>
+
+    <div class="explain">
+      <p><strong>Notice the two flat plateaus.</strong> While ice and water coexist at 0 °C (A–B), added heat melts more ice. While liquid water and steam coexist at 100 °C (C–D), added heat vaporises more water.</p>
+      <p class="rule">Temperature stays steady on a plateau because added energy changes molecular arrangement (potential energy) rather than increasing average kinetic energy.</p>
+    </div>
+
+    <h4>Where did the 309.4 kJ of heat actually go?</h4>
+    <div class="ebars">
+      <div class="erow">
+        <div class="lab"><span><i class="dot" style="background:var(--blue)"></i>O–A · Warm ice (−20 → 0 °C)</span><em>4.2 kJ (1.4%)</em></div>
+        <div class="ebar"><i style="width:2.5%;background:var(--blue)"></i></div>
+      </div>
+      <div class="erow">
+        <div class="lab"><span><i class="dot" style="background:var(--amber)"></i>A–B · Melt ice at 0 °C</span><em>33.4 kJ (10.8%)</em></div>
+        <div class="ebar"><i style="width:10.8%;background:var(--amber)"></i></div>
+      </div>
+      <div class="erow">
+        <div class="lab"><span><i class="dot" style="background:var(--green)"></i>B–C · Warm water (0 → 100 °C)</span><em>41.8 kJ (13.5%)</em></div>
+        <div class="ebar"><i style="width:13.5%;background:var(--green)"></i></div>
+      </div>
+      <div class="erow">
+        <div class="lab"><span><i class="dot" style="background:var(--rose)"></i>C–D · Boil water at 100 °C</span><em>226.0 kJ (73.0%)</em></div>
+        <div class="ebar"><i style="width:73.0%;background:var(--rose)"></i></div>
+      </div>
+      <div class="erow">
+        <div class="lab"><span><i class="dot" style="background:var(--violet)"></i>D–E · Warm steam (100 → 120 °C)</span><em>4.0 kJ (1.3%)</em></div>
+        <div class="ebar"><i style="width:2.5%;background:var(--violet)"></i></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="hk-back-watch">↺ Explore slider again</button>
+    </div>
+
+    <!-- Inline Predict Checks for Section 01 -->
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>On the 0 °C plateau, what changes if we double the heating power?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="0">Temperature rises above 0 °C</button>
+        <button class="opt-btn" data-ok="1">Ice melts twice as fast, T stays 0 °C</button>
+        <button class="opt-btn" data-ok="0">Less total energy is needed</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> The ice melts faster, but the temperature stays about 0 °C while both phases coexist at 1 atm. The same energy is required for the same mass; supplying it twice as fast halves the ideal plateau duration.</div>
+    </div>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>Is steam at 100 °C energetically identical to water at 100 °C?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="0">Yes — same temperature means same energy</button>
+        <button class="opt-btn" data-ok="1">No — steam carries far more internal energy</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> No. Steam has much higher internal energy even at the same temperature. The boiling plateau (226 kJ for 100 g) represents the extra energy needed to separate the molecules.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 02 / SIX DIRECTIONS, THREE FAMILIAR STATES                            -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-states">
+    <div class="sec-num">02 / The idea behind the plateaus</div>
+    <h2>Six directions, three familiar states</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Show first: Interactive Particle & 6-Path Explorer -->
+    <div class="stage-wrap">
+      <div class="stage-badges">
+        <span class="badge blue" id="st-badge-state">Solid · Ice</span>
+        <span class="badge amber" id="st-badge-path">Tap a state or transition</span>
+      </div>
+      <canvas id="state-canvas" height="205"></canvas>
+    </div>
+
+    <div class="chip-row" id="state-tabs" aria-label="Choose matter state">
+      <button class="chip on" data-st="solid">Solid (Ice)</button>
+      <button class="chip" data-st="liquid">Liquid (Water)</button>
+      <button class="chip" data-st="gas">Gas (Steam)</button>
+    </div>
+
+    <div class="chip-row" id="trans-tabs" aria-label="Choose phase transition">
+      <button class="chip" data-tr="melt">Melting (S → L)</button>
+      <button class="chip" data-tr="freeze">Freezing (L → S)</button>
+      <button class="chip" data-tr="boil">Boiling (L → G)</button>
+      <button class="chip" data-tr="cond">Condensation (G → L)</button>
+      <button class="chip" data-tr="subl">Sublimation (S → G)</button>
+      <button class="chip" data-tr="depo">Deposition (G → S)</button>
+    </div>
+
+    <!-- Explain second -->
+    <div class="mini-grid">
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--blue)"></i>Solid</b>
+        <p>Particles remain around fixed positions in an ordered arrangement. Example: ice.</p>
+      </div>
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--green)"></i>Liquid</b>
+        <p>Particles stay close but can rearrange and flow. Example: water.</p>
+      </div>
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--rose)"></i>Gas</b>
+        <p>Particles move far apart and occupy the space available. Example: steam.</p>
+      </div>
+    </div>
+
+    <p><strong>Reversible paths:</strong> which direction occurs depends on temperature and pressure.</p>
+
+    <div class="mini-grid two">
+      <div class="mcard">
+        <b>Melting and freezing</b>
+        <p>At a fixed pressure, the <strong>melting point</strong> is the temperature at which solid and liquid coexist in thermal equilibrium. The reverse transition is freezing. Pure water at 1 atm: <strong>0 °C</strong>.</p>
+      </div>
+      <div class="mcard">
+        <b>Boiling and condensation</b>
+        <p>At the <strong>boiling point</strong>, liquid and vapour can coexist in equilibrium. In ordinary open-air conditions, pure water boils at <strong>100 °C</strong> at 1 atm.</p>
+      </div>
+    </div>
+
+    <div class="note"><strong>Normal melting / boiling point</strong> means the value at standard atmospheric pressure (1 atm). Those temperatures depend on pressure; they are not universal constants.</div>
+
+    <div class="math-board">
+      <div class="math-label">Latent-heat rule (developed in §10.8.1)</div>
+      $$Q = mL$$
+      <p class="small" style="margin-top:4px">Explains why a plateau absorbs or releases energy even though temperature stays fixed.</p>
+    </div>
+
+    <details>
+      <summary>Behind the interactive curve · 100 g water at 1 atm</summary>
+      <div class="in">
+        <div class="math-board">
+          <div class="math-label">Stage-by-stage heat calculation</div>
+          $$\begin{aligned}
+          Q_{\text{warm ice}} &= m s_{\text{ice}} \Delta T \\
+          &= (0.10)(2100)(20)\text{ J} \\
+          &= 4.2\text{ kJ}
+          \end{aligned}$$
+          $$\begin{aligned}
+          Q_{\text{melt}} &= m L_f \\
+          &= (0.10)(334)\text{ kJ} \\
+          &= 33.4\text{ kJ}
+          \end{aligned}$$
+          $$\begin{aligned}
+          Q_{\text{warm water}} &= m s_{\text{water}} \Delta T \\
+          &= (0.10)(4.18)(100)\text{ kJ} \\
+          &= 41.8\text{ kJ}
+          \end{aligned}$$
+          $$\begin{aligned}
+          Q_{\text{boil}} &= m L_v \\
+          &= (0.10)(2260)\text{ kJ} \\
+          &= 226\text{ kJ}
+          \end{aligned}$$
+          $$\begin{aligned}
+          Q_{\text{warm steam}} &= m s_{\text{steam}} \Delta T \\
+          &= (0.10)(2.0)(20)\text{ kJ} \\
+          &= 4.0\text{ kJ}
+          \end{aligned}$$
+          $$\begin{aligned}
+          Q_{\text{total}} &= 4.2 + 33.4 + 41.8 + 226 + 4.0\text{ kJ} \\
+          &= 309.4\text{ kJ}
+          \end{aligned}$$
+        </div>
+        <p class="small">Approximate constants: specific heats of ice, liquid water and steam are $2.1$, $4.18$ and $2.0\text{ kJ kg}^{-1}\text{ K}^{-1}$; latent heats of fusion and vaporisation are $334$ and $2260\text{ kJ kg}^{-1}$.</p>
+      </div>
+    </details>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>Would all substances boil at 100 °C?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="0">Yes — 100 °C is the universal boiling point</button>
+        <button class="opt-btn" data-ok="1">No — it depends on the substance and pressure</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> No. Boiling points are material- and pressure-dependent. The 100 °C value applies to pure water at approximately 1 atm.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 03 / ICE UNDER PRESSURE: REGELATION                                   -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-regelation">
+    <div class="sec-num">03 / Ice under pressure</div>
+    <h2>A wire passes through ice without splitting it</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Show first: Interactive Regelation Animation -->
+    <div class="stage-wrap">
+      <div class="stage-badges">
+        <span class="badge blue" id="reg-badge-stage">Ready · Wire on top</span>
+        <span class="badge green" id="reg-badge-state">Block intact</span>
+      </div>
+      <canvas id="reg-canvas" height="235"></canvas>
+    </div>
+
+    <div class="sl">
+      <div class="sl-head"><span>Wire travel through ice</span><b id="reg-pct">0%</b></div>
+      <input type="range" id="reg-slider" min="0" max="100" step="1" value="0">
+      <div class="sl-ends"><span>Top of block</span><span>Passing through</span><span>Emerges below</span></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" id="reg-play">▶ Run regelation</button>
+      <button class="btn" id="reg-reset">↺ Reset</button>
+    </div>
+
+    <!-- Explain second -->
+    <p>NCERT's <strong>regelation</strong> experiment puts a loaded metal wire over an ice block near its melting point. The narrow contact creates high local pressure, which slightly lowers ice's melting temperature. Water forms beneath the wire; after the wire passes, pressure is relieved and the water freezes again.</p>
+
+    <div class="mini-grid">
+      <div class="mcard">
+        <b>1. Press</b>
+        <p>Weights create a concentrated downward force on the thin wire.</p>
+      </div>
+      <div class="mcard">
+        <b>2. Melt locally</b>
+        <p>A thin melt layer lets the wire sink downward through the block.</p>
+      </div>
+      <div class="mcard">
+        <b>3. Refreeze</b>
+        <p>Water above the wire refreezes, leaving the ice slab intact.</p>
+      </div>
+    </div>
+
+    <div class="nuance"><strong>Physics nuance:</strong> Pressure melting is especially relevant for ice close to 0 °C. Ice sliding and skating also involve frictional heating and a premelted surface layer; pressure alone is not a complete explanation of every skating condition.</div>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>Why does increased pressure lower ice's melting point, unlike most solids?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="1">Liquid water is denser than ice</button>
+        <button class="opt-btn" data-ok="0">Ice is denser than liquid water</button>
+        <button class="opt-btn" data-ok="0">Water molecules shrink only when frozen</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> Liquid water is denser than ordinary ice. Melting reduces volume, so pressure favours the liquid state. This is why water's fusion curve slopes the unusual way (to the left) on its P–T map.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 04 / BOILING IS A PRESSURE STORY                                      -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-pressure">
+    <div class="sec-num">04 / Boiling is a pressure story</div>
+    <h2>100 °C is not a universal boiling temperature</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Show first: Interactive Pressure & Boiling Lab -->
+    <div class="stage-wrap">
+      <div class="stage-badges">
+        <span class="badge rose" id="bp-badge-p">101.3 kPa</span>
+        <span class="badge amber" id="bp-badge-t">T<sub>boil</sub> = 100.0 °C</span>
+      </div>
+      <canvas id="bp-canvas" height="225"></canvas>
+    </div>
+
+    <div class="sl">
+      <div class="sl-head"><span>External pressure</span><b id="bp-val">101.3 kPa</b></div>
+      <input type="range" id="bp-slider" min="45" max="200" step="0.5" value="101.3">
+      <div class="sl-ends"><span>45 kPa · low pressure</span><span>101.3 kPa · 1 atm</span><span>200 kPa · high</span></div>
+    </div>
+
+    <div class="chip-row" id="bp-presets">
+      <button class="chip" data-p="47.4">Inverted flask (47 kPa)</button>
+      <button class="chip" data-p="70">Mountain pot (70 kPa)</button>
+      <button class="chip on" data-p="101.3">Open pot (101.3 kPa)</button>
+      <button class="chip" data-p="198">Pressure cooker (198 kPa)</button>
+    </div>
+
+    <div class="metrics">
+      <div class="metric rose"><span>Boiling temp</span><b id="bp-temp">100.0 °C</b></div>
+      <div class="metric blue"><span>vs 1 atm</span><b id="bp-cmp">Normal</b></div>
+      <div class="metric green"><span>Example</span><b id="bp-ex">Open pot</b></div>
+    </div>
+    <p class="small">Interpolated from approximate pure-water saturation data. Shows equilibrium boiling temperature, not instant boiling from a pressure jump alone.</p>
+
+    <!-- Explain second -->
+    <p>A liquid boils when its <strong>saturated vapour pressure matches the external pressure</strong>. Raise external pressure, and it takes a higher temperature for vapour bubbles to survive. Lower the pressure, and boiling occurs at a lower temperature.</p>
+
+    <div class="mini-grid two">
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--rose)"></i>Pressure cooker</b>
+        <p>Higher pressure raises water's boiling point. Water and steam reach higher temperatures, transferring thermal energy to food faster.</p>
+      </div>
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--blue)"></i>High-altitude cooking</b>
+        <p>Air pressure is lower, so water boils at a lower temperature. Food cooks more slowly even while the pot boils vigorously.</p>
+      </div>
+    </div>
+
+    <div class="note"><strong>NCERT's flask experiment:</strong> close the steam outlet briefly and boiling stops; later, cooling vapour in a sealed inverted flask lowers internal pressure, permitting boiling below 100 °C. <em>Safety: do not seal and heat a rigid flask yourself.</em></div>
+
+    <div class="explain">
+      <p><strong>What you see as water heats up:</strong> early tiny bubbles may be dissolved air; later vapour bubbles form at the hot bottom and collapse in cooler upper water. At full boiling, vapour bubbles survive all the way to the surface. Invisible hot water vapour becomes a visible white mist after condensing into droplets outside the outlet.</p>
+    </div>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>Water is already at 100 °C. If you suddenly increase the pressure, does it keep boiling steadily?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="0">Yes — 100 °C always boils</button>
+        <button class="opt-btn" data-ok="1">No — boiling pauses until further heated</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> No. The higher boiling point means the water is now below its new boiling temperature. Sustained boiling resumes only after further heating.</div>
+    </div>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>How can water at about 80 °C start boiling without further heating?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="1">Lower the external pressure to ~47 kPa</button>
+        <button class="opt-btn" data-ok="0">Increase the external pressure</button>
+        <button class="opt-btn" data-ok="0">Add more water at 80 °C</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> Reduce the pressure enough. Its boiling point falls to roughly 80 °C at about 47 kPa. This is the principle of NCERT's inverted-flask demonstration.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 05 / MAPS OF POSSIBLE STATES: P-T PHASE DIAGRAMS                      -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-phasemaps">
+    <div class="sec-num">05 / Maps of possible states</div>
+    <h2>P–T phase diagrams: read the borders</h2>
+  </div>
+
+  <section class="panel">
+    <!-- Show first: Interactive Dual P-T Phase Map Explorer -->
+    <div class="chip-row" id="pt-sub-tabs">
+      <button class="chip on" data-sub="water">Water (H<sub>2</sub>O) · special melting line</button>
+      <button class="chip" data-sub="co2">Carbon dioxide (CO<sub>2</sub>) · usual melting line</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-badges">
+        <span class="badge blue" id="pt-badge-reg">Tap or drag on the map</span>
+        <span class="badge violet" id="pt-badge-slope">Fusion slope: negative (leans left)</span>
+      </div>
+      <canvas id="pt-canvas" height="250" style="touch-action:none;cursor:crosshair"></canvas>
+    </div>
+
+    <div class="chip-row" id="pt-demos">
+      <button class="chip" data-demo="triple">Triple point</button>
+      <button class="chip" data-demo="atm">Trace 1 atm line</button>
+      <button class="chip" data-demo="press">Squeeze ice near 0 °C</button>
+    </div>
+
+    <p class="small" id="pt-caption">Inside a region, one phase is stable. Along a boundary curve, two phases coexist. At the triple point, solid, liquid and gas coexist together. Sketches are qualitative, not to scale.</p>
+
+    <!-- Explain second -->
+    <div class="mini-grid two">
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--blue)"></i>Water's triple point</b>
+        <p>$273.16\text{ K}$ ($0.01\ ^\circ\text{C}$) and approximately $611\text{ Pa}$ ($0.611\text{ kPa}$). It lies <strong>below</strong> $1\text{ atm}$, so ice melts to liquid water at ordinary pressure.</p>
+      </div>
+      <div class="mcard">
+        <b><i class="dot" style="background:var(--violet)"></i>CO<sub>2</sub>'s triple point</b>
+        <p>Approximately $216.58\text{ K}$ ($-56.57\ ^\circ\text{C}$) and $5.18\text{ bar}$. Because $1\text{ atm}$ lies <strong>below</strong> the triple point, solid CO<sub>2</sub> (dry ice) sublimes near $-78.5\ ^\circ\text{C}$.</p>
+      </div>
+    </div>
+
+    <p class="small"><strong>Three boundaries:</strong> Sublimation = solid + vapour coexist; Fusion = solid + liquid coexist; Vaporisation = liquid + vapour coexist. Beyond a critical point the liquid–vapour distinction ends.</p>
+
+    <div class="warn"><strong>Common numerical trap:</strong> Water's triple-point pressure is $6.11 \times 10^{2}\text{ Pa}$, <strong>not</strong> $6.11 \times 10^{-3}\text{ Pa}$. A decimal-point or exponent mistake changes the physical scale by five orders of magnitude.</div>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>Why does dry ice not form a puddle at atmospheric pressure?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="1">1 atm lies below CO<sub>2</sub>'s triple point</button>
+        <button class="opt-btn" data-ok="0">CO<sub>2</sub> has no liquid phase at any pressure</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> The liquid phase is not stable at 1 atm for CO<sub>2</sub>. The atmospheric-pressure line misses its liquid region, so warming solid CO<sub>2</sub> crosses the solid–gas boundary directly (sublimation).</div>
+    </div>
+
+    <div class="predict-box" data-predict>
+      <div class="predict-q"><span class="tag">Predict</span>On water's fusion curve, increasing pressure at the same near-melting temperature favours which state?</div>
+      <div class="opt-row">
+        <button class="opt-btn" data-ok="0">Solid (ice)</button>
+        <button class="opt-btn" data-ok="1">Liquid (water)</button>
+      </div>
+      <div class="predict-ans" hidden><strong>Answer:</strong> The liquid state, because liquid water occupies less volume than ordinary ice. Moving straight up on water's P–T map crosses the left-leaning fusion line into the liquid region — the basis of regelation.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 06 / NCERT EXEMPLAR SOLUTIONS (ORIGINAL CHAPTER 11)                   -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-exemplar">
+    <div class="sec-num">06 / NCERT Exemplar · original numbering chapter 11</div>
+    <h2>Three related Exemplar questions, solved</h2>
+  </div>
+
+  <p class="small" style="padding:0 2px">The linked NCERT Exemplar uses the older chapter number 11 for Thermal Properties of Matter. Questions 11.11 and 11.19 cover phase behaviour, while 11.20 introduces the latent-heat energy balance developed next in §10.8.1.</p>
+
+  <!-- Exemplar 11.11 -->
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="ex-badge">Exemplar 11.11</span>
+      <span class="small">Heating graph intervals</span>
+    </div>
+    <h3>Which parts of the heating graph are correct?</h3>
+    <p>The diagram has successive points O–A–B–C–D–E for heating ice through liquid water to steam. Judge these statements: <strong>(a)</strong> A–B is ice and water in equilibrium; <strong>(b)</strong> boiling starts at B; <strong>(c)</strong> all water has become steam at C; <strong>(d)</strong> C–D is water and steam in equilibrium.</p>
+
+    <!-- Interactive interval visual -->
+    <div class="stage-wrap">
+      <div class="stage-badges">
+        <span class="badge blue" id="ex11-badge">Tap a segment below to inspect</span>
+      </div>
+      <canvas id="ex11-canvas" height="155"></canvas>
+    </div>
+    <div class="chip-row" id="ex11-chips">
+      <button class="chip on" data-seg="AB">A–B (a)</button>
+      <button class="chip" data-seg="BC">B–C (b)</button>
+      <button class="chip" data-seg="C">Point C (c)</button>
+      <button class="chip" data-seg="CD">C–D (d)</button>
+    </div>
+
+    <div class="ex-block">
+      <span class="lbl">Given</span>
+      <p>A–B is the 0 °C flat part of the textbook curve; B–C warms liquid water; C–D is the 100 °C flat part; D–E heats steam. Atmospheric pressure is assumed.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">To find</span>
+      <p>Which option letters are true.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">Idea</span>
+      <p>On each horizontal plateau, two phases coexist while heat drives a phase change. Rising segments warm a single phase.</p>
+    </div>
+    <div class="math-board">
+      <div class="math-label">Steps · Read one interval at a time</div>
+      $$\begin{aligned}
+      \text{A–B} &= \text{Ice + liquid coexist at } 0\ ^\circ\text{C} \quad\text{(a) true} \\
+      \text{B–C} &= \text{Liquid water warms from } 0\text{ to } 100\ ^\circ\text{C} \quad\text{(b) false} \\
+      \text{C} &= \text{Boiling begins; water is not all steam yet} \quad\text{(c) false} \\
+      \text{C–D} &= \text{Water + vapour coexist at } 100\ ^\circ\text{C} \quad\text{(d) true}
+      \end{aligned}$$
+    </div>
+    <div class="ex-ans"><strong>Answer:</strong> <strong>(a) and (d)</strong> are correct. A phase-change plateau means coexisting phases, not a lack of heat input.</div>
+  </section>
+
+  <!-- Exemplar 11.19 -->
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="ex-badge">Exemplar 11.19</span>
+      <span class="small">P–T diagram & regelation</span>
+    </div>
+    <h3>Why can crushed snow form a firm ball?</h3>
+    <p>Crushed ice is squeezed into an ice ball, or snow is squeezed into a snowball. Explain using water's pressure–temperature phase diagram.</p>
+
+    <!-- Visual schematic SVG: Squeeze -> Fusion line -> Refreeze -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:11px;padding:10px">
+      <svg viewBox="0 0 360 92" style="width:100%;height:auto;display:block">
+        <!-- Grain 1 & 2 pressed -->
+        <rect x="6" y="10" width="100" height="72" rx="10" fill="#eaf4fb" stroke="#b9dcf0"/>
+        <circle cx="42" cy="46" r="16" fill="#0b7fb8" opacity=".25" stroke="#0b7fb8" stroke-width="2"/>
+        <circle cx="70" cy="46" r="16" fill="#0b7fb8" opacity=".25" stroke="#0b7fb8" stroke-width="2"/>
+        <path d="M16 46 L25 46 M96 46 L87 46" stroke="#d6345a" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="56" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2433">1. Squeeze grains</text>
+
+        <text x="118" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#677085">→</text>
+
+        <!-- Mini P-T jump -->
+        <rect x="130" y="10" width="100" height="72" rx="10" fill="#faf9f6" stroke="#e3dfd5"/>
+        <line x1="146" y1="64" x2="218" y2="64" stroke="#677085" stroke-width="1.4"/>
+        <line x1="146" y1="64" x2="146" y2="18" stroke="#677085" stroke-width="1.4"/>
+        <line x1="184" y1="62" x2="170" y2="22" stroke="#0b7fb8" stroke-width="2.2"/>
+        <line x1="176" y1="54" x2="176" y2="30" stroke="#d6345a" stroke-width="2" stroke-dasharray="3,2"/>
+        <circle cx="176" cy="54" r="3" fill="#0b7fb8"/>
+        <circle cx="176" cy="30" r="3" fill="#0f9467"/>
+        <text x="180" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2433">2. Cross fusion line</text>
+
+        <text x="242" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#677085">→</text>
+
+        <!-- Bonded ball -->
+        <rect x="254" y="10" width="100" height="72" rx="10" fill="#e7f6ef" stroke="#b6e2cf"/>
+        <path d="M292 31 A15 15 0 1 0 292 61 L316 61 A15 15 0 1 0 316 31 Z" fill="#0f9467" opacity=".25" stroke="#0f9467" stroke-width="2"/>
+        <text x="304" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#0d4f39">3. Release → refreeze</text>
+      </svg>
+    </div>
+
+    <div class="ex-block">
+      <span class="lbl">Given</span>
+      <p>Snow or crushed ice is compressed near its melting temperature. Water's fusion curve has an unusual negative slope.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">To find</span>
+      <p>How the separate ice particles become joined.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">Idea</span>
+      <p>Pressure slightly lowers ice's melting point; an interfacial liquid layer can form, and refreezing on pressure release bonds adjacent particles.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">Steps</span>
+      <ul class="ex-steps-list">
+        <li>Squeezing raises local pressure where small ice grains touch.</li>
+        <li>Because the fusion line slopes left on the P–T diagram, increased pressure favours the liquid phase near melting.</li>
+        <li>A very thin film of liquid water helps particles contact one another.</li>
+        <li>After pressure is reduced, some film refreezes, forming bonds between the pieces.</li>
+      </ul>
+    </div>
+    <div class="ex-ans"><strong>Answer:</strong> Regelation can bind the crushed ice into a ball. This textbook account applies best near the melting point; real snowball cohesion also depends on moisture content, temperature, sintering and mechanical interlocking.</div>
+  </section>
+
+  <!-- Exemplar 11.20 -->
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="ex-badge">Exemplar 11.20</span>
+      <span class="small">Latent-heat energy balance</span>
+    </div>
+    <h3>Supercooled water suddenly freezes</h3>
+    <p>100 g of water is supercooled to −10 °C. A disturbance makes part of it freeze. Find the final equilibrium temperature and the mass of ice formed. Take the specific heat of water as $1\text{ cal g}^{-1}\ ^\circ\text{C}^{-1}$ and latent heat of fusion as $80\text{ cal g}^{-1}$.</p>
+
+    <!-- Energy balance visual -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:11px;padding:10px 12px;display:grid;gap:6px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800">
+        <span style="color:var(--blue)">12.5 g freezes (12.5%)</span>
+        <span style="color:var(--green)">87.5 g stays liquid (87.5%)</span>
+      </div>
+      <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;background:#e9e6df">
+        <div style="width:12.5%;background:var(--blue)"></div>
+        <div style="width:87.5%;background:var(--green)"></div>
+      </div>
+      <div style="font-size:12px;color:var(--soft);text-align:center">
+        Latent heat released by $12.5\text{ g}$ freezing ($1000\text{ cal}$) $=$ Heat warming all $100\text{ g}$ from $-10\ ^\circ\text{C}$ to $0\ ^\circ\text{C}$ ($1000\text{ cal}$)
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <span class="lbl">Given</span>
+      <p>Initial water mass $M = 100\text{ g}$; initial temperature $-10\ ^\circ\text{C}$; specific heat of water $s_w = 1\text{ cal g}^{-1}\ ^\circ\text{C}^{-1}$; specific latent heat of fusion $L_f = 80\text{ cal g}^{-1}$. Assume an insulated system and the usual textbook approximation.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">To find</span>
+      <p>Final equilibrium temperature and frozen mass $m$.</p>
+    </div>
+    <div class="ex-block">
+      <span class="lbl">Idea</span>
+      <p>As some supercooled water freezes, it releases latent heat. That released heat warms the initial 100 g sample to the normal freezing point (0 °C), where a stable ice–water mixture coexists.</p>
+    </div>
+
+    <div class="math-board">
+      <div class="math-label">Step 1 · Heat required for the initial water to warm to 0 °C</div>
+      $$\begin{aligned}
+      \Delta T &= 0 - (-10)\ ^\circ\text{C} \\
+      &= 10\ ^\circ\text{C} \\
+      Q_{\text{warm}} &= M s_w \Delta T \\
+      &= (100)(1)(10)\text{ cal} \\
+      &= 1000\text{ cal}
+      \end{aligned}$$
+    </div>
+
+    <div class="math-board">
+      <div class="math-label">Step 2 · Equate latent heat released to heat required</div>
+      $$\begin{aligned}
+      Q_{\text{freeze}} &= m L_f \\
+      m L_f &= 1000\text{ cal} \\
+      80m &= 1000 \\
+      m &= \frac{1000}{80}\text{ g} \\
+      m &= 12.5\text{ g} \\
+      m_{\text{liquid}} &= 100 - 12.5\text{ g} \\
+      &= 87.5\text{ g}
+      \end{aligned}$$
+    </div>
+
+    <div class="ex-ans"><strong>Answer:</strong> The final equilibrium temperature is <strong>0 °C</strong>; <strong>12.5 g</strong> freezes and <strong>87.5 g</strong> remains liquid, under the stated idealised energy balance. This is an early preview of §10.8.1, Latent Heat.</div>
+
+    <div class="warn"><strong>Exam trap:</strong> Supercooled water is still liquid below 0 °C until freezing is triggered. After partial freezing, the released latent heat warms the mixture; the final temperature is <strong>not</strong> −10 °C.</div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 07 / FAST RECALL · TAP TO REVEAL                                      -->
+  <!-- ===================================================================== -->
+  <div class="sec-head" id="sec-recall">
+    <div class="sec-num">07 / Fast recall · tap to reveal</div>
+    <h2>Can you explain it without notes?</h2>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" id="rc-show-all">Show all answers</button>
+    <button class="btn" id="rc-hide-all">Hide all</button>
+  </div>
+
+  <div style="display:grid;gap:8px" id="recall-list">
+    <div class="recall-item">
+      <button class="recall-q"><span>1. Why does an ice–water mixture stay at 0 °C even if you keep heating it?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden>Heat goes into melting ice. Two phases coexist at their equilibrium melting point at 1 atm, so temperature remains approximately constant until the ice has melted.</div>
+    </div>
+    <div class="recall-item">
+      <button class="recall-q"><span>2. What is the difference between melting point and normal melting point?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden>Melting point is defined at a chosen pressure. Normal melting point is the melting point at standard atmospheric pressure, 1 atm.</div>
+    </div>
+    <div class="recall-item">
+      <button class="recall-q"><span>3. Which way does water's melting point change when pressure rises?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden>It decreases slightly because ordinary ice occupies more volume than liquid water. Water's fusion curve therefore has a negative slope.</div>
+    </div>
+    <div class="recall-item">
+      <button class="recall-q"><span>4. Why does food cook faster in a pressure cooker?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden>Higher pressure raises water's boiling temperature; the water and steam reach higher temperatures and transfer heat to food faster.</div>
+    </div>
+    <div class="recall-item">
+      <button class="recall-q"><span>5. What is the triple point, and what is the value for water?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden>The unique temperature and pressure where solid, liquid and vapour can coexist in equilibrium. For water: 273.16 K (0.01 °C) and about 611 Pa.</div>
+    </div>
+    <div class="recall-item">
+      <button class="recall-q"><span>6. Why does dry ice sublime at 1 atm?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden>At 1 atm, the carbon dioxide phase diagram does not contain a stable liquid region; warming solid CO<sub>2</sub> takes it directly into the gas region.</div>
+    </div>
+    <div class="recall-item">
+      <button class="recall-q"><span>7. For Exemplar 11.11, which answer choices are correct?</span><span class="chev">▸</span></button>
+      <div class="recall-a" hidden><strong>(a) and (d)</strong>. Ice + water coexist on the 0 °C plateau (A–B); water + vapour coexist on the 100 °C plateau (C–D).</div>
+    </div>
+  </div>
+
+  <!-- Connect the dots -->
+  <div class="roadmap">
+    <strong style="width:100%;color:var(--text);font-size:13px">Connect the dots</strong>
+    <span class="rm-item">§10.2 Heat is energy transferred</span>
+    <span>→</span>
+    <span class="rm-item">§10.6 Single phase: $Q = ms\Delta T$</span>
+    <span>→</span>
+    <span class="rm-item">§10.7 Heat lost = heat gained</span>
+    <span>→</span>
+    <span class="rm-item now">§10.8 Change of state (flat T)</span>
+    <span>→</span>
+    <span class="rm-item">§10.8.1 Latent heat $Q = mL$</span>
+  </div>
+
+  <footer>
+    <span>Designed from NCERT Class 11 Physics §10.8 and linked NCERT Exemplar · all diagrams schematic</span>
+    <a href="#top">↑ Back to top</a>
+  </footer>
+</main>
+
+<script>
+// ================= KATEX AUTO-RENDER =================
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+
+const $ = id => document.getElementById(id);
+
+function setupHiDPI(canvas, cssHeight) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.parentElement.clientWidth || 360;
+  const h = cssHeight;
+  canvas.style.height = h + 'px';
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+// ================= INLINE PREDICT-HERE MICRO-CHECKS =================
+document.querySelectorAll('[data-predict]').forEach(box => {
+  const ans = box.querySelector('.predict-ans');
+  const btns = box.querySelectorAll('.opt-btn');
+  btns.forEach(b => {
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('picked-ok', 'picked-bad'));
+      const ok = b.dataset.ok === '1';
+      b.classList.add(ok ? 'picked-ok' : 'picked-bad');
+      ans.hidden = false;
+    });
+  });
+});
+
+// ================= RECALL TAP-TO-REVEAL =================
+document.querySelectorAll('.recall-item').forEach(item => {
+  const btn = item.querySelector('.recall-q');
+  const ans = item.querySelector('.recall-a');
+  const chev = item.querySelector('.chev');
+  btn.addEventListener('click', () => {
+    ans.hidden = !ans.hidden;
+    chev.textContent = ans.hidden ? '▸' : '▾';
+  });
+});
+$('rc-show-all').onclick = () => {
+  document.querySelectorAll('.recall-item').forEach(it => {
+    it.querySelector('.recall-a').hidden = false;
+    it.querySelector('.chev').textContent = '▾';
+  });
+};
+$('rc-hide-all').onclick = () => {
+  document.querySelectorAll('.recall-item').forEach(it => {
+    it.querySelector('.recall-a').hidden = true;
+    it.querySelector('.chev').textContent = '▸';
+  });
+};
+
+// ================= 01 / HOOK EXPERIMENT: HEATING CURVE + BEAKER =================
+// Energy boundaries (kJ) for 0.10 kg water at 1 atm
+const Q1 = 4.2;     // O-A: ice -20 -> 0
+const Q2 = 37.6;    // A-B: melt (+33.4)
+const Q3 = 79.4;    // B-C: water 0 -> 100 (+41.8)
+const Q4 = 305.4;   // C-D: boil (+226.0)
+const Q5 = 309.4;   // D-E: steam 100 -> 120 (+4.0)
+
+function heatingState(q) {
+  q = Math.max(0, Math.min(Q5, q));
+  if (q <= Q1) {
+    const f = q / Q1;
+    return { T: -20 + 20 * f, phase: 'Ice', stage: 'Ice warming', seg: 'OA', frac: f, color: '#0b7fb8' };
+  }
+  if (q <= Q2) {
+    const f = (q - Q1) / (Q2 - Q1);
+    return { T: 0, phase: 'Ice + Water', stage: 'Melting plateau', seg: 'AB', frac: f, color: '#c76f07' };
+  }
+  if (q <= Q3) {
+    const f = (q - Q2) / (Q3 - Q2);
+    return { T: 100 * f, phase: 'Liquid water', stage: 'Water warming', seg: 'BC', frac: f, color: '#0f9467' };
+  }
+  if (q <= Q4) {
+    const f = (q - Q3) / (Q4 - Q3);
+    return { T: 100, phase: 'Water + Steam', stage: 'Boiling plateau', seg: 'CD', frac: f, color: '#d6345a' };
+  }
+  const f = (q - Q4) / (Q5 - Q4);
+  return { T: 100 + 20 * f, phase: 'Steam', stage: 'Steam warming', seg: 'DE', frac: f, color: '#7046d8' };
+}
+
+// Piecewise visual X mapping (schematic horizontal spacing so O-A, A-B, B-C, C-D, D-E are all legible)
+function qToSchematicU(q) {
+  if (q <= Q1) return 0.12 * (q / Q1);
+  if (q <= Q2) return 0.12 + 0.24 * ((q - Q1) / (Q2 - Q1));
+  if (q <= Q3) return 0.36 + 0.22 * ((q - Q2) / (Q3 - Q2));
+  if (q <= Q4) return 0.58 + 0.30 * ((q - Q3) / (Q4 - Q3));
+  return 0.88 + 0.12 * ((q - Q4) / (Q5 - Q4));
+}
+
+let hkPred = null;
+let hkStep = 1;
+let hkMaxStep = 1;
+let hkQ = 0;
+let hkPlaying = false;
+let hkVerdictDone = false;
+
+const hkStepsNav = $('hook-steps');
+function setHookStep(n) {
+  hkStep = n;
+  hkMaxStep = Math.max(hkMaxStep, n);
+  [1, 2, 3].forEach(i => $('hk-p' + i).hidden = i !== n);
+  hkStepsNav.querySelectorAll('button').forEach(b => {
+    const s = +b.dataset.s;
+    b.classList.toggle('on', s === n);
+    b.disabled = s > hkMaxStep;
+  });
+}
+hkStepsNav.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => setHookStep(+b.dataset.s));
+});
+
+$('hk-pred-grid').querySelectorAll('.pbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    hkPred = b.dataset.p;
+    $('hk-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === b));
+    $('hk-start').disabled = false;
+    $('hk-start').textContent = '▶ Light the burner';
+  });
+});
+
+function showHookWhy() {
+  hkPlaying = false;
+  $('hc-play').textContent = '▶ Play';
+  const ok = hkPred === 'flat';
+  const names = {
+    rise: 'it rises steadily the whole time',
+    flat: 'it stops at 0 °C until all ice melts',
+    jump: 'it jumps suddenly at 0 °C',
+    drop: 'it drops slightly while melting'
+  };
+  $('hk-verdict').className = 'verdict ' + (ok ? 'ok' : 'bad');
+  $('hk-verdict').innerHTML = ok
+    ? '<strong>Spot on!</strong> The thermometer stops dead at 0 °C for the entire melting plateau (A–B) — and stops again at 100 °C while boiling (C–D).'
+    : `<strong>Surprising, right?</strong> You guessed ${names[hkPred] || 'another option'}. In reality, the thermometer locks at <strong>0 °C</strong> until every bit of ice melts, then locks again at <strong>100 °C</strong> while boiling.`;
+  hkVerdictDone = true;
+  setHookStep(3);
+}
+
+$('hk-start').addEventListener('click', () => {
+  if (!hkPred) return;
+  hkQ = 0;
+  hkPlaying = true;
+  $('hc-play').textContent = 'Pause';
+  setHookStep(2);
+});
+$('hc-to-why').addEventListener('click', showHookWhy);
+$('hk-back-watch').addEventListener('click', () => setHookStep(2));
+
+$('hc-play').addEventListener('click', () => {
+  if (hkQ >= Q5 - 0.1) hkQ = 0;
+  hkPlaying = !hkPlaying;
+  $('hc-play').textContent = hkPlaying ? 'Pause' : '▶ Play';
+});
+
+$('hc-slider').addEventListener('input', e => {
+  hkPlaying = false;
+  $('hc-play').textContent = '▶ Play';
+  hkQ = parseFloat(e.target.value);
+  updateHookReadouts();
+});
+
+document.querySelectorAll('#hk-p2 .chip').forEach(c => {
+  c.addEventListener('click', () => {
+    hkPlaying = false;
+    $('hc-play').textContent = '▶ Play';
+    hkQ = parseFloat(c.dataset.q);
+    $('hc-slider').value = hkQ;
+    updateHookReadouts();
+  });
+});
+
+function updateHookReadouts() {
+  const st = heatingState(hkQ);
+  const tStr = (st.T < 0 ? '−' + Math.abs(st.T).toFixed(1) : st.T.toFixed(1)) + ' °C';
+  $('hc-temp').textContent = tStr;
+  $('hc-phase').textContent = st.phase;
+  $('hc-prog').textContent = Math.round(st.frac * 100) + '%';
+  $('hc-q').textContent = hkQ.toFixed(1) + ' kJ';
+  $('hk-badge-t').textContent = tStr;
+  $('hk-badge-q').textContent = 'Q = ' + hkQ.toFixed(1) + ' kJ';
+  $('hk-badge-phase').textContent = st.phase;
+}
+
+// Particles for hook beaker
+const hkParticles = Array.from({ length: 24 }, (_, i) => ({
+  col: i % 6, row: Math.floor(i / 6),
+  x: 0, y: 0, vx: (Math.random() - 0.5) * 40, vy: (Math.random() - 0.5) * 40,
+  ph: Math.random() * Math.PI * 2
+}));
+
+function drawHookCanvas(t) {
+  const canvas = $('hook-canvas');
+  const { ctx, w, h } = setupHiDPI(canvas, 275);
+  ctx.clearRect(0, 0, w, h);
+
+  const st = heatingState(hkQ);
+  const splitX = Math.min(165, w * 0.41);
+
+  // ---- LEFT: BEAKER + THERMOMETER + FLAME ----
+  const bx = 22, by = 56, bw = splitX - 54, bh = 132;
+  // Flame
+  const flameOn = hkPlaying || hkQ > 0;
+  const flicker = Math.sin(t * 0.018) * 3;
+  ctx.fillStyle = '#677085';
+  ctx.fillRect(bx + bw * 0.25, by + bh + 22, bw * 0.5, 8);
+  if (flameOn) {
+    ctx.beginPath();
+    ctx.moveTo(bx + bw * 0.35, by + bh + 22);
+    ctx.quadraticCurveTo(bx + bw * 0.5, by + bh - 4 + flicker, bx + bw * 0.65, by + bh + 22);
+    ctx.fillStyle = '#e08a12';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(bx + bw * 0.42, by + bh + 22);
+    ctx.quadraticCurveTo(bx + bw * 0.5, by + bh + 6 + flicker * 0.6, bx + bw * 0.58, by + bh + 22);
+    ctx.fillStyle = '#ffd166';
+    ctx.fill();
+  }
+
+  // Beaker liquid/ice fill
+  const liquidFrac = st.seg === 'OA' ? 0 : st.seg === 'AB' ? st.frac : st.seg === 'BC' ? 1 : st.seg === 'CD' ? 1 - st.frac : 0;
+  const iceFrac = st.seg === 'OA' ? 1 : st.seg === 'AB' ? 1 - st.frac : 0;
+  const steamFrac = st.seg === 'CD' ? st.frac : st.seg === 'DE' ? 1 : 0;
+
+  if (liquidFrac > 0.01) {
+    const lh = bh * 0.72 * liquidFrac;
+    ctx.fillStyle = 'rgba(15,148,103,0.18)';
+    ctx.fillRect(bx + 3, by + bh - lh - 2, bw - 6, lh);
+  }
+  if (iceFrac > 0.01) {
+    const ih = bh * 0.56 * iceFrac;
+    ctx.fillStyle = 'rgba(11,127,184,0.22)';
+    ctx.fillRect(bx + 8, by + bh - ih - 6, bw - 16, ih);
+  }
+
+  // Particles inside beaker
+  hkParticles.forEach((p, idx) => {
+    const isSteam = idx < Math.round(steamFrac * 24);
+    const isIce = !isSteam && idx >= 24 - Math.round(iceFrac * 24);
+    let px, py, col;
+    if (isIce) {
+      const gx = bx + 14 + p.col * ((bw - 28) / 5);
+      const gy = by + bh - 16 - p.row * 16;
+      const amp = 1.2 + (st.T + 20) * 0.08;
+      px = gx + Math.sin(t * 0.015 + p.ph) * amp;
+      py = gy + Math.cos(t * 0.017 + p.ph) * amp;
+      col = '#0b7fb8';
+    } else if (isSteam) {
+      px = bx + 10 + ((p.col * 23 + t * 0.055 * (1 + (idx % 3) * 0.3)) % (bw - 20));
+      py = by + 10 + ((p.row * 29 + t * 0.07 * (1 + (idx % 2) * 0.4)) % (bh - 20));
+      col = '#d6345a';
+    } else {
+      const topY = by + bh - Math.max(26, bh * 0.72 * Math.max(0.25, liquidFrac));
+      const spanY = Math.max(18, by + bh - 8 - topY);
+      px = bx + 10 + ((p.col * 19 + Math.sin(t * 0.004 + p.ph) * 14 + t * 0.015) % (bw - 20));
+      py = topY + ((p.row * 17 + Math.cos(t * 0.005 + p.ph) * 10) % spanY);
+      col = '#0f9467';
+    }
+    ctx.beginPath();
+    ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+  });
+
+  // Beaker outline
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by);
+  ctx.stroke();
+
+  // Thermometer next to beaker
+  const tx = bx + bw + 14, ty = by + 4, th = bh - 10;
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#677085';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(tx - 4, ty, 8, th, 4);
+  ctx.fill(); ctx.stroke();
+  const tNorm = Math.max(0, Math.min(1, (st.T + 20) / 140));
+  const fillH = Math.max(4, tNorm * (th - 6));
+  ctx.fillStyle = st.T >= 100 ? '#d6345a' : st.T > 0 ? '#e08a12' : '#0b7fb8';
+  ctx.fillRect(tx - 2.2, ty + th - fillH - 2, 4.4, fillH);
+  ctx.beginPath();
+  ctx.arc(tx, ty + th + 3, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---- RIGHT: HEATING CURVE O-A-B-C-D-E ----
+  const gx0 = splitX + 26, gx1 = w - 16, gy0 = 54, gy1 = h - 38;
+  const gw = gx1 - gx0, gh = gy1 - gy0;
+
+  // Axes
+  ctx.strokeStyle = '#8f95a3';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1);
+  ctx.stroke();
+
+  const yOfT = temp => gy1 - ((temp + 20) / 140) * gh;
+  const xOfU = u => gx0 + u * gw;
+
+  // Dashed 0 C and 100 C reference lines
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = '#d4cfc4';
+  [0, 100].forEach(val => {
+    const yy = yOfT(val);
+    ctx.beginPath(); ctx.moveTo(gx0, yy); ctx.lineTo(gx1, yy); ctx.stroke();
+    ctx.fillStyle = '#677085';
+    ctx.font = '700 10px -apple-system, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(val + '°', gx0 - 4, yy + 3);
+  });
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px -apple-system, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('−20°', gx0 - 4, yOfT(-20) + 3);
+  ctx.textAlign = 'center';
+  ctx.fillText('Heat supplied (Q) →', gx0 + gw * 0.5, gy1 + 24);
+
+  // Ghost full path
+  const pts = [
+    { lbl: 'O', u: 0.00, T: -20 },
+    { lbl: 'A', u: 0.12, T: 0 },
+    { lbl: 'B', u: 0.36, T: 0 },
+    { lbl: 'C', u: 0.58, T: 100 },
+    { lbl: 'D', u: 0.88, T: 100 },
+    { lbl: 'E', u: 1.00, T: 120 }
+  ];
+  ctx.strokeStyle = '#ddd7ca';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const px = xOfU(p.u), py = yOfT(p.T);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+
+  // Active drawn path up to hkQ
+  const curU = qToSchematicU(hkQ);
+  const segColors = ['#0b7fb8', '#c76f07', '#0f9467', '#d6345a', '#7046d8'];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i], p1 = pts[i + 1];
+    if (curU <= p0.u) break;
+    const endU = Math.min(curU, p1.u);
+    const f = (endU - p0.u) / (p1.u - p0.u);
+    const endT = p0.T + (p1.T - p0.T) * f;
+    ctx.strokeStyle = segColors[i];
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(xOfU(p0.u), yOfT(p0.T));
+    ctx.lineTo(xOfU(endU), yOfT(endT));
+    ctx.stroke();
+  }
+
+  // Labels O A B C D E
+  ctx.fillStyle = '#3b4456';
+  ctx.font = '800 10.5px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  pts.forEach((p, i) => {
+    const px = xOfU(p.u), py = yOfT(p.T);
+    ctx.fillText(p.lbl, px, i === 0 || i === 1 || i === 2 ? py + 13 : py - 7);
+  });
+
+  // Current dot
+  const cx = xOfU(curU), cy = yOfT(st.T);
+  ctx.beginPath();
+  ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = st.color;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#fff';
+  ctx.stroke();
+}
+
+// ================= 02 / STATE & 6-TRANSITION PARTICLE EXPLORER =================
+let stMode = 'solid';
+let stNote = 'Ordered lattice · particles vibrate in place';
+const stPts = Array.from({ length: 30 }, (_, i) => ({
+  col: i % 6, row: Math.floor(i / 6),
+  x: 60 + (i % 6) * 28, y: 55 + Math.floor(i / 6) * 24,
+  vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.5) * 90,
+  ph: Math.random() * Math.PI * 2
+}));
+
+const ST_INFO = {
+  solid: { badge: 'Solid · Ice', note: 'Particles vibrate around fixed positions', col: '#0b7fb8' },
+  liquid: { badge: 'Liquid · Water', note: 'Particles stay close, slide and flow', col: '#0f9467' },
+  gas: { badge: 'Gas · Steam', note: 'Particles fly far apart, filling the box', col: '#d6345a' }
+};
+const TR_INFO = {
+  melt: { target: 'liquid', badge: 'Melting · Solid → Liquid', note: 'Absorbs heat at 0 °C (1 atm)' },
+  freeze: { target: 'solid', badge: 'Freezing · Liquid → Solid', note: 'Releases heat at 0 °C (1 atm)' },
+  boil: { target: 'gas', badge: 'Boiling · Liquid → Gas', note: 'Absorbs heat at 100 °C (1 atm)' },
+  cond: { target: 'liquid', badge: 'Condensation · Gas → Liquid', note: 'Releases heat at 100 °C (1 atm)' },
+  subl: { target: 'gas', badge: 'Sublimation · Solid → Gas', note: 'Skips liquid (e.g. dry ice at 1 atm)' },
+  depo: { target: 'solid', badge: 'Deposition · Gas → Solid', note: 'Vapour directly forms frost/solid' }
+};
+
+$('state-tabs').querySelectorAll('.chip').forEach(b => {
+  b.addEventListener('click', () => {
+    stMode = b.dataset.st;
+    $('state-tabs').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    $('trans-tabs').querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+    $('st-badge-state').textContent = ST_INFO[stMode].badge;
+    $('st-badge-path').textContent = ST_INFO[stMode].note;
+  });
+});
+
+$('trans-tabs').querySelectorAll('.chip').forEach(b => {
+  b.addEventListener('click', () => {
+    const tr = TR_INFO[b.dataset.tr];
+    stMode = tr.target;
+    $('trans-tabs').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    $('state-tabs').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.st === stMode));
+    $('st-badge-state').textContent = tr.badge;
+    $('st-badge-path').textContent = tr.note;
+  });
+});
+
+function drawStateCanvas(t) {
+  const canvas = $('state-canvas');
+  const { ctx, w, h } = setupHiDPI(canvas, 205);
+  ctx.clearRect(0, 0, w, h);
+
+  const bx = 24, by = 46, bw = w - 48, bh = h - 62;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#d5cfc2';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.fill(); ctx.stroke();
+
+  const col = ST_INFO[stMode].col;
+  stPts.forEach((p, idx) => {
+    let px, py;
+    if (stMode === 'solid') {
+      const sx = bx + bw * 0.5 - 75 + p.col * 30;
+      const sy = by + bh - 18 - p.row * 22;
+      px = sx + Math.sin(t * 0.015 + p.ph) * 2.2;
+      py = sy + Math.cos(t * 0.018 + p.ph) * 2.2;
+    } else if (stMode === 'liquid') {
+      const spanX = bw - 36;
+      const spanY = bh * 0.48;
+      px = bx + 18 + ((p.col * 47 + Math.sin(t * 0.0035 + p.ph) * 24 + t * 0.018 * (1 + (idx % 3) * 0.2)) % spanX);
+      py = by + bh - 12 - ((p.row * 16 + Math.abs(Math.sin(t * 0.004 + p.ph)) * 18) % spanY);
+    } else {
+      const spanX = bw - 28;
+      const spanY = bh - 28;
+      px = bx + 14 + Math.abs(((p.col * 53 + t * 0.085 * (1 + (idx % 4) * 0.25)) % (spanX * 2)) - spanX);
+      py = by + 14 + Math.abs(((p.row * 41 + t * 0.075 * (1 + (idx % 3) * 0.3)) % (spanY * 2)) - spanY);
+    }
+    ctx.beginPath();
+    ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+  });
+}
+
+// ================= 03 / REGELATION SIMULATOR =================
+let regProg = 0;
+let regRunning = false;
+
+$('reg-slider').addEventListener('input', e => {
+  regRunning = false;
+  $('reg-play').textContent = '▶ Run regelation';
+  regProg = parseFloat(e.target.value);
+  updateRegBadges();
+});
+$('reg-play').addEventListener('click', () => {
+  if (regProg >= 100) regProg = 0;
+  regRunning = !regRunning;
+  $('reg-play').textContent = regRunning ? 'Pause' : '▶ Run regelation';
+});
+$('reg-reset').addEventListener('click', () => {
+  regRunning = false;
+  regProg = 0;
+  $('reg-slider').value = 0;
+  $('reg-play').textContent = '▶ Run regelation';
+  updateRegBadges();
+});
+
+function updateRegBadges() {
+  $('reg-pct').textContent = Math.round(regProg) + '%';
+  if (regProg < 6) {
+    $('reg-badge-stage').textContent = '1. Press · Wire on top';
+    $('reg-badge-state').textContent = 'Block intact';
+  } else if (regProg < 94) {
+    $('reg-badge-stage').textContent = '2. Melt below · 3. Refreeze above';
+    $('reg-badge-state').textContent = 'Ice heals behind wire';
+  } else {
+    $('reg-badge-stage').textContent = 'Wire emerged below!';
+    $('reg-badge-state').textContent = 'Ice slab still 1 piece';
+  }
+}
+
+function drawRegCanvas() {
+  const canvas = $('reg-canvas');
+  const { ctx, w, h } = setupHiDPI(canvas, 235);
+  ctx.clearRect(0, 0, w, h);
+
+  const frac = regProg / 100;
+  const cx = w * 0.38;
+  const blockW = Math.min(150, w * 0.42), blockH = 92;
+  const bx = cx - blockW / 2, by = 64;
+
+  // Support stands
+  ctx.fillStyle = '#c5bfb2';
+  ctx.fillRect(bx - 16, by + blockH, 28, 66);
+  ctx.fillRect(bx + blockW - 12, by + blockH, 28, 66);
+
+  // Ice block
+  ctx.fillStyle = 'rgba(11,127,184,0.18)';
+  ctx.strokeStyle = '#0b7fb8';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(bx, by, blockW, blockH, 8); ctx.fill(); ctx.stroke();
+
+  // Wire Y position
+  const wireY = by + frac * (blockH + 22);
+
+  // Refrozen seam above wire (inside ice)
+  if (frac > 0.04) {
+    const seamEnd = Math.min(wireY, by + blockH);
+    ctx.strokeStyle = 'rgba(15,148,103,0.45)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(cx, by + 2);
+    ctx.lineTo(cx, seamEnd);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Thin melt layer just beneath wire if inside block
+  if (wireY > by + 2 && wireY < by + blockH - 2) {
+    ctx.fillStyle = '#0f9467';
+    ctx.beginPath();
+    ctx.ellipse(cx, wireY + 3, 10, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Wire loop & hanging weights
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(cx - 24, wireY + 52);
+  ctx.lineTo(cx - 24, wireY + 8);
+  ctx.quadraticCurveTo(cx, wireY - 4, cx + 24, wireY + 8);
+  ctx.lineTo(cx + 24, wireY + 52);
+  ctx.stroke();
+
+  // Weights
+  ctx.fillStyle = '#3b4456';
+  ctx.beginPath(); ctx.roundRect(cx - 34, wireY + 52, 20, 22, 4); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(cx + 14, wireY + 52, 20, 22, 4); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = '800 9px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('M', cx - 24, wireY + 66);
+  ctx.fillText('M', cx + 24, wireY + 66);
+
+  // Magnifier inset on the right
+  const mx = w * 0.77, my = 128, mr = Math.min(54, w * 0.16);
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#c76f07';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(mx, my, mr - 2, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = 'rgba(11,127,184,0.16)';
+  ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+  // Refrozen ice above
+  ctx.fillStyle = 'rgba(15,148,103,0.22)';
+  ctx.fillRect(mx - 12, my - mr, 24, mr);
+  // Thin liquid film below wire
+  ctx.fillStyle = '#0f9467';
+  ctx.beginPath(); ctx.ellipse(mx, my + 8, 17, 7, 0, 0, Math.PI * 2); ctx.fill();
+  // Wire cross-section
+  ctx.fillStyle = '#1d2433';
+  ctx.beginPath(); ctx.arc(mx, my, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = '#3b4456';
+  ctx.font = '800 10.5px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Zoom at wire', mx, my - mr - 7);
+  ctx.fillStyle = '#0f9467';
+  ctx.font = '700 9.5px sans-serif';
+  ctx.fillText('Refreezes above', mx, my - 15);
+  ctx.fillStyle = '#d6345a';
+  ctx.fillText('High P melts below', mx, my + 28);
+}
+
+// ================= 04 / BOILING & PRESSURE LAB =================
+const SAT_PTS = [
+  [45, 78.7], [47.4, 80.0], [50, 81.3], [60, 85.9], [70, 90.0],
+  [85, 95.1], [101.3, 100.0], [120, 104.8], [140, 109.3],
+  [170, 115.2], [200, 120.2]
+];
+function boilTempAtP(p) {
+  if (p <= SAT_PTS[0][0]) return SAT_PTS[0][1];
+  for (let i = 0; i < SAT_PTS.length - 1; i++) {
+    const [p0, t0] = SAT_PTS[i], [p1, t1] = SAT_PTS[i + 1];
+    if (p <= p1) return t0 + ((p - p0) / (p1 - p0)) * (t1 - t0);
+  }
+  return SAT_PTS[SAT_PTS.length - 1][1];
+}
+
+let bpPressure = 101.3;
+const bubbles = Array.from({ length: 18 }, () => ({
+  x: Math.random(), y: Math.random(), r: 2.5 + Math.random() * 4.5, spd: 0.4 + Math.random() * 0.7
+}));
+
+function updateBP() {
+  const tb = boilTempAtP(bpPressure);
+  $('bp-val').textContent = bpPressure.toFixed(1) + ' kPa';
+  $('bp-badge-p').textContent = bpPressure.toFixed(1) + ' kPa';
+  $('bp-badge-t').innerHTML = 'T<sub>boil</sub> = ' + tb.toFixed(1) + ' °C';
+  $('bp-temp').textContent = tb.toFixed(1) + ' °C';
+
+  let cmp = 'Normal', ex = 'Open pot';
+  if (bpPressure < 58) { cmp = 'Much lower'; ex = 'Inverted flask'; }
+  else if (bpPressure < 92) { cmp = 'Lower'; ex = 'Mountain pot'; }
+  else if (bpPressure > 115) { cmp = 'Higher'; ex = 'Pressure cooker'; }
+  $('bp-cmp').textContent = cmp;
+  $('bp-ex').textContent = ex;
+}
+
+$('bp-slider').addEventListener('input', e => {
+  bpPressure = parseFloat(e.target.value);
+  $('bp-presets').querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  updateBP();
+});
+$('bp-presets').querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', () => {
+    bpPressure = parseFloat(c.dataset.p);
+    $('bp-slider').value = bpPressure;
+    $('bp-presets').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c));
+    updateBP();
+  });
+});
+
+function drawBPCanvas(t) {
+  const canvas = $('bp-canvas');
+  const { ctx, w, h } = setupHiDPI(canvas, 225);
+  ctx.clearRect(0, 0, w, h);
+
+  const tb = boilTempAtP(bpPressure);
+  const potW = Math.min(180, w * 0.46), potH = 115;
+  const px = w * 0.30 - potW / 2, py = 74;
+
+  // Water inside pot
+  ctx.fillStyle = 'rgba(11,127,184,0.18)';
+  ctx.fillRect(px + 3, py + 32, potW - 6, potH - 35);
+
+  // Downward external pressure arrows
+  const nArrows = bpPressure < 75 ? 2 : bpPressure < 125 ? 4 : 6;
+  ctx.strokeStyle = '#d6345a';
+  ctx.fillStyle = '#d6345a';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < nArrows; i++) {
+    const ax = px + 18 + (i + 0.5) * ((potW - 36) / nArrows);
+    const ay0 = py - 8;
+    const ay1 = py + 24;
+    ctx.beginPath(); ctx.moveTo(ax, ay0); ctx.lineTo(ax, ay1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax - 4, ay1 - 5); ctx.lineTo(ax, ay1); ctx.lineTo(ax + 4, ay1 - 5); ctx.fill();
+  }
+
+  // Rising vapour bubbles
+  bubbles.forEach(b => {
+    const yFrac = (b.y + t * 0.00055 * b.spd) % 1;
+    const bx = px + 16 + b.x * (potW - 32);
+    const by = py + potH - 10 - yFrac * (potH - 46);
+    ctx.beginPath();
+    ctx.arc(bx, by, b.r * (0.6 + 0.5 * yFrac), 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.fill(); ctx.stroke();
+  });
+
+  // Pot walls + lid if pressure cooker
+  ctx.strokeStyle = '#1d2433';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(px, py + 12); ctx.lineTo(px, py + potH); ctx.lineTo(px + potW, py + potH); ctx.lineTo(px + potW, py + 12);
+  ctx.stroke();
+  if (bpPressure > 120) {
+    ctx.fillStyle = '#3b4456';
+    ctx.fillRect(px - 6, py + 6, potW + 12, 7);
+    ctx.fillRect(px + potW / 2 - 8, py - 2, 16, 8);
+  }
+
+  // Mini boiling curve on the right
+  const gx0 = w * 0.60, gx1 = w - 18, gy0 = 60, gy1 = h - 34;
+  ctx.strokeStyle = '#8f95a3';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+
+  const xOfP = p => gx0 + ((p - 45) / 155) * (gx1 - gx0);
+  const yOfT = temp => gy1 - ((temp - 75) / 50) * (gy1 - gy0);
+
+  ctx.strokeStyle = '#d6345a';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  SAT_PTS.forEach(([p, temp], i) => {
+    const x = xOfP(p), y = yOfT(temp);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  const cx = xOfP(bpPressure), cy = yOfT(tb);
+  ctx.setLineDash([3, 3]);
+  ctx.strokeStyle = '#c76f07';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(gx0, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, gy1); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#d6345a'; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Pressure P →', (gx0 + gx1) / 2, gy1 + 20);
+  ctx.textAlign = 'right';
+  ctx.fillText('T', gx0 - 5, gy0 + 8);
+}
+
+// ================= 05 / DUAL P-T PHASE DIAGRAM EXPLORER =================
+let ptSub = 'water';
+let ptCursor = { u: 0.56, v: 0.52 }; // normalized (0..1, 0=bottom, 1=top)
+let ptTrace = null; // optional animated path
+
+function ptTriple(sub) {
+  return sub === 'water' ? { u: 0.42, v: 0.34 } : { u: 0.44, v: 0.54 };
+}
+function ptFusionU(sub, v) {
+  const tp = ptTriple(sub);
+  return sub === 'water' ? tp.u - (v - tp.v) * 0.22 : tp.u + (v - tp.v) * 0.24;
+}
+function ptVapV(sub, u) {
+  const tp = ptTriple(sub);
+  const f = Math.max(0, (u - tp.u) / (0.86 - tp.u));
+  return tp.v + Math.pow(f, 1.55) * (0.88 - tp.v);
+}
+function ptSublV(sub, u) {
+  const tp = ptTriple(sub);
+  const f = Math.max(0, u / tp.u);
+  return 0.04 + Math.pow(f, 1.6) * (tp.v - 0.04);
+}
+function ptClassify(sub, u, v) {
+  const tp = ptTriple(sub);
+  if (Math.hypot(u - tp.u, v - tp.v) < 0.055) return 'Triple point (Solid + Liquid + Gas)';
+  if (u <= tp.u && v < ptSublV(sub, u)) return 'Gas (Vapour)';
+  if (u > tp.u && v < ptVapV(sub, u)) return 'Gas (Vapour)';
+  if (v >= tp.v && u < ptFusionU(sub, v)) return 'Solid';
+  if (u < tp.u && v >= ptSublV(sub, u)) return 'Solid';
+  return 'Liquid';
+}
+
+$('pt-sub-tabs').querySelectorAll('.chip').forEach(b => {
+  b.addEventListener('click', () => {
+    ptSub = b.dataset.sub;
+    ptTrace = null;
+    $('pt-sub-tabs').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    $('pt-badge-slope').textContent = ptSub === 'water'
+      ? 'Fusion slope: negative (leans left)'
+      : 'Fusion slope: positive (leans right)';
+    const tp = ptTriple(ptSub);
+    ptCursor = { u: tp.u + 0.14, v: ptSub === 'water' ? 0.54 : 0.28 };
+    $('pt-badge-reg').textContent = ptClassify(ptSub, ptCursor.u, ptCursor.v);
+  });
+});
+
+$('pt-demos').querySelectorAll('.chip').forEach(b => {
+  b.addEventListener('click', () => {
+    const d = b.dataset.demo;
+    const tp = ptTriple(ptSub);
+    if (d === 'triple') {
+      ptCursor = { u: tp.u, v: tp.v };
+      ptTrace = null;
+      $('pt-badge-reg').textContent = ptSub === 'water'
+        ? 'Triple point: 273.16 K, 611 Pa'
+        : 'Triple point: 216.58 K, 5.18 bar';
+    } else if (d === 'atm') {
+      const atmV = ptSub === 'water' ? 0.56 : 0.28;
+      ptTrace = { type: 'atm', v: atmV, prog: 0 };
+      $('pt-badge-reg').textContent = ptSub === 'water'
+        ? '1 atm crosses Solid → Liquid → Gas'
+        : '1 atm misses Liquid → dry ice sublimes!';
+    } else if (d === 'press') {
+      ptSub = 'water';
+      $('pt-sub-tabs').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.sub === 'water'));
+      $('pt-badge-slope').textContent = 'Fusion slope: negative (leans left)';
+      ptTrace = { type: 'press', u: 0.34, prog: 0 };
+      $('pt-badge-reg').textContent = 'Higher P pushes ice into Liquid!';
+    }
+  });
+});
+
+const ptCanvas = $('pt-canvas');
+function handlePTPointer(ev) {
+  const rect = ptCanvas.getBoundingClientRect();
+  const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+  const py = (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top;
+  const gx0 = 42, gx1 = rect.width - 18, gy0 = 44, gy1 = rect.height - 34;
+  const u = Math.max(0.02, Math.min(0.96, (px - gx0) / (gx1 - gx0)));
+  const v = Math.max(0.04, Math.min(0.95, (gy1 - py) / (gy1 - gy0)));
+  ptTrace = null;
+  ptCursor = { u, v };
+  $('pt-badge-reg').textContent = ptClassify(ptSub, u, v);
+}
+let ptDragging = false;
+ptCanvas.addEventListener('pointerdown', e => { ptDragging = true; handlePTPointer(e); });
+window.addEventListener('pointermove', e => { if (ptDragging) handlePTPointer(e); });
+window.addEventListener('pointerup', () => { ptDragging = false; });
+
+function drawPTCanvas() {
+  const { ctx, w, h } = setupHiDPI(ptCanvas, 250);
+  ctx.clearRect(0, 0, w, h);
+
+  const gx0 = 42, gx1 = w - 18, gy0 = 44, gy1 = h - 34;
+  const gw = gx1 - gx0, gh = gy1 - gy0;
+  const X = u => gx0 + u * gw;
+  const Y = v => gy1 - v * gh;
+  const tp = ptTriple(ptSub);
+
+  // Soft region tints
+  // Solid tint
+  ctx.fillStyle = 'rgba(11,127,184,0.10)';
+  ctx.beginPath();
+  ctx.moveTo(X(0), Y(1));
+  ctx.lineTo(X(ptFusionU(ptSub, 1)), Y(1));
+  ctx.lineTo(X(tp.u), Y(tp.v));
+  for (let u = tp.u; u >= 0; u -= 0.04) ctx.lineTo(X(u), Y(ptSublV(ptSub, u)));
+  ctx.closePath();
+  ctx.fill();
+
+  // Liquid tint
+  ctx.fillStyle = 'rgba(15,148,103,0.10)';
+  ctx.beginPath();
+  ctx.moveTo(X(ptFusionU(ptSub, 1)), Y(1));
+  ctx.lineTo(X(0.86), Y(1));
+  ctx.lineTo(X(0.86), Y(0.88));
+  for (let u = 0.86; u >= tp.u; u -= 0.04) ctx.lineTo(X(u), Y(ptVapV(ptSub, u)));
+  ctx.lineTo(X(tp.u), Y(tp.v));
+  ctx.closePath();
+  ctx.fill();
+
+  // Gas tint
+  ctx.fillStyle = 'rgba(214,52,90,0.08)';
+  ctx.beginPath();
+  ctx.moveTo(X(0), Y(0.04));
+  for (let u = 0; u <= tp.u; u += 0.04) ctx.lineTo(X(u), Y(ptSublV(ptSub, u)));
+  for (let u = tp.u; u <= 0.86; u += 0.04) ctx.lineTo(X(u), Y(ptVapV(ptSub, u)));
+  ctx.lineTo(X(1), Y(0.88));
+  ctx.lineTo(X(1), Y(0));
+  ctx.lineTo(X(0), Y(0));
+  ctx.closePath();
+  ctx.fill();
+
+  // 1 atm dashed reference line
+  const atmV = ptSub === 'water' ? 0.56 : 0.28;
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = '#c76f07';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(X(0), Y(atmV)); ctx.lineTo(X(1), Y(atmV)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#c76f07';
+  ctx.font = '800 10.5px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('1 atm', X(0.99), Y(atmV) - 5);
+
+  // Sublimation curve
+  ctx.strokeStyle = '#7046d8';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let u = 0; u <= tp.u + 0.001; u += 0.02) {
+    const x = X(u), y = Y(ptSublV(ptSub, u));
+    if (u === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Fusion curve
+  ctx.strokeStyle = '#0b7fb8';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(X(tp.u), Y(tp.v));
+  ctx.lineTo(X(ptFusionU(ptSub, 0.96)), Y(0.96));
+  ctx.stroke();
+
+  // Vaporisation curve
+  ctx.strokeStyle = '#d6345a';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  for (let u = tp.u; u <= 0.861; u += 0.02) {
+    const x = X(u), y = Y(ptVapV(ptSub, u));
+    if (u === tp.u) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  // Triple point dot
+  ctx.beginPath(); ctx.arc(X(tp.u), Y(tp.v), 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#7046d8'; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Critical point dot
+  ctx.beginPath(); ctx.arc(X(0.86), Y(0.88), 4.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#d6345a'; ctx.fill();
+
+  // Region labels
+  ctx.font = '800 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0b7fb8'; ctx.fillText('SOLID', X(0.16), Y(0.72));
+  ctx.fillStyle = '#0f9467'; ctx.fillText('LIQUID', X(0.56), Y(0.78));
+  ctx.fillStyle = '#d6345a'; ctx.fillText('GAS', X(0.76), Y(0.18));
+
+  ctx.font = '700 9.5px sans-serif';
+  ctx.fillStyle = '#7046d8'; ctx.fillText('Triple pt', X(tp.u) - 22, Y(tp.v) + 16);
+  ctx.fillStyle = '#3b4456'; ctx.fillText('Fusion', X(ptFusionU(ptSub, 0.88)) + (ptSub === 'water' ? -24 : 26), Y(0.88));
+  ctx.fillText('Vaporisation', X(0.75), Y(ptVapV(ptSub, 0.72)) + 15);
+  ctx.fillText('Sublimation', X(0.22), Y(ptSublV(ptSub, 0.22)) + 16);
+
+  // Axes
+  ctx.strokeStyle = '#3b4456';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+  ctx.fillStyle = '#677085';
+  ctx.font = '700 10.5px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Temperature T →', gx0 + gw / 2, gy1 + 22);
+  ctx.save();
+  ctx.translate(15, gy0 + gh / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Pressure P →', 0, 0);
+  ctx.restore();
+
+  // Optional animated trace
+  if (ptTrace) {
+    if (ptTrace.type === 'atm') {
+      const u = 0.08 + ptTrace.prog * 0.84;
+      ptCursor = { u, v: ptTrace.v };
+      ctx.strokeStyle = '#c76f07';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(X(0.08), Y(ptTrace.v)); ctx.lineTo(X(u), Y(ptTrace.v)); ctx.stroke();
+    } else if (ptTrace.type === 'press') {
+      const v = 0.42 + ptTrace.prog * 0.46;
+      ptCursor = { u: ptTrace.u, v };
+      ctx.strokeStyle = '#0f9467';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(X(ptTrace.u), Y(0.42)); ctx.lineTo(X(ptTrace.u), Y(v)); ctx.stroke();
+    }
+  }
+
+  // Interactive cursor dot
+  ctx.beginPath(); ctx.arc(X(ptCursor.u), Y(ptCursor.v), 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#1d2433'; ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+// ================= 06 / EXEMPLAR 11.11 INTERACTIVE MINI-GRAPH =================
+let ex11Seg = 'AB';
+const EX11_NOTES = {
+  AB: 'A–B: Ice + liquid water coexist at 0 °C → (a) TRUE',
+  BC: 'B–C: Liquid water warms 0 → 100 °C → (b) FALSE',
+  C: 'Point C: Boiling just starts; not all steam → (c) FALSE',
+  CD: 'C–D: Liquid water + steam coexist at 100 °C → (d) TRUE'
+};
+$('ex11-chips').querySelectorAll('.chip').forEach(b => {
+  b.addEventListener('click', () => {
+    ex11Seg = b.dataset.seg;
+    $('ex11-chips').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    $('ex11-badge').textContent = EX11_NOTES[ex11Seg];
+    drawEx11Canvas();
+  });
+});
+
+function drawEx11Canvas() {
+  const canvas = $('ex11-canvas');
+  const { ctx, w, h } = setupHiDPI(canvas, 155);
+  ctx.clearRect(0, 0, w, h);
+
+  const gx0 = 38, gx1 = w - 18, gy0 = 38, gy1 = h - 24;
+  const gw = gx1 - gx0, gh = gy1 - gy0;
+  const X = u => gx0 + u * gw;
+  const Y = temp => gy1 - ((temp + 20) / 140) * gh;
+
+  ctx.strokeStyle = '#8f95a3'; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0, gy1); ctx.lineTo(gx1, gy1); ctx.stroke();
+
+  const pts = [
+    { lbl: 'O', u: 0.00, T: -20 }, { lbl: 'A', u: 0.12, T: 0 },
+    { lbl: 'B', u: 0.36, T: 0 }, { lbl: 'C', u: 0.58, T: 100 },
+    { lbl: 'D', u: 0.88, T: 100 }, { lbl: 'E', u: 1.00, T: 120 }
+  ];
+  ctx.strokeStyle = '#cfc9bc'; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(X(p.u), Y(p.T)) : ctx.moveTo(X(p.u), Y(p.T)));
+  ctx.stroke();
+
+  // Highlight selected segment
+  const segMap = { AB: [1, 2, '#0f9467'], BC: [2, 3, '#d6345a'], CD: [3, 4, '#0f9467'] };
+  if (ex11Seg === 'C') {
+    ctx.beginPath(); ctx.arc(X(pts[3].u), Y(pts[3].T), 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#d6345a'; ctx.fill();
+  } else {
+    const [i0, i1, col] = segMap[ex11Seg];
+    ctx.strokeStyle = col; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(X(pts[i0].u), Y(pts[i0].T)); ctx.lineTo(X(pts[i1].u), Y(pts[i1].T)); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#3b4456'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+  pts.forEach((p, i) => ctx.fillText(p.lbl, X(p.u), i < 3 ? Y(p.T) + 14 : Y(p.T) - 7));
+}
+
+// ================= MASTER ANIMATION LOOP =================
+let lastTime = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  if (hkPlaying) {
+    const rate = (hkQ > Q3 && hkQ < Q4) ? 55 : 18;
+    hkQ = Math.min(Q5, hkQ + rate * dt);
+    $('hc-slider').value = hkQ;
+    updateHookReadouts();
+    if (hkQ >= Q5) {
+      hkPlaying = false;
+      $('hc-play').textContent = '▶ Replay';
+      if (!hkVerdictDone) showHookWhy();
+    }
+  }
+  if (regRunning) {
+    regProg = Math.min(100, regProg + 26 * dt);
+    $('reg-slider').value = regProg;
+    updateRegBadges();
+    if (regProg >= 100) {
+      regRunning = false;
+      $('reg-play').textContent = '▶ Run again';
+    }
+  }
+  if (ptTrace && ptTrace.prog < 1) {
+    ptTrace.prog = Math.min(1, ptTrace.prog + 0.45 * dt);
+  }
+
+  drawHookCanvas(now);
+  drawStateCanvas(now);
+  drawRegCanvas();
+  drawBPCanvas(now);
+  drawPTCanvas();
+}
+
+updateHookReadouts();
+updateRegBadges();
+updateBP();
+$('ex11-badge').textContent = EX11_NOTES[ex11Seg];
+drawEx11Canvas();
+window.addEventListener('resize', drawEx11Canvas);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
