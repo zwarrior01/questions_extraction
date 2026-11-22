@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>6.9 Moment of Inertia — Understand it, see it, remember it | Class 11 Physics</title>
+<meta name="description" content="NCERT Class 11 Physics §6.9: predictions, live mass-distribution lab, derivation, NCERT Table 6.1, radius of gyration, and stepwise NCERT Exemplar answers.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" defer></script>
+<style>
+:root{--page:#f5f7fc;--paper:#fff;--ink:#19243a;--muted:#58677c;--line:#dce5ef;--teal:#067e83;--teal-light:#e8f7f5;--blue:#285fce;--blue-light:#edf4ff;--pink:#bd4b74;--pink-light:#fff0f5;--amber:#a05c09;--amber-light:#fff4d8;--navy:#111e34;--soft:#f9fbfe;--radius:17px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #eba640;outline-offset:3px}
+button,input{font:inherit}button{cursor:pointer}p{margin:0 0 1rem}h1,h2,h3{line-height:1.18;letter-spacing:-.025em;margin:0 0 .7em}h1{font-size:clamp(2.25rem,5.6vw,4.25rem)}h2{font-size:clamp(1.65rem,3.3vw,2.3rem)}h3{font-size:1.14rem}strong{font-weight:750}
+.wrap{max-width:1080px;margin:auto;padding:0 19px}.hero{background:radial-gradient(ellipse at 92% 3%,#224d68,transparent 40%),linear-gradient(135deg,#0e1b31,#1c304d);color:#fff;padding:38px 0 28px}
+.hero .eyebrow{display:inline-block;color:#9fe7e5;border:1px solid #47797f;border-radius:100px;padding:4px 13px;font-size:.76rem;letter-spacing:.09em;font-weight:800}
+.hero h1{margin:16px 0 8px}.hero p{font-size:1.14rem;color:#d9e6f5;max-width:670px}.hero .hero-formula{display:inline-block;background:#ffffff14;border:1px solid #ffffff36;border-radius:12px;padding:8px 16px;font-size:1.4rem;font-weight:750;color:#9ff5e5}
+.hero-foot{display:flex;gap:9px;flex-wrap:wrap;margin:19px 0 0}.hero-foot span{border-radius:100px;border:1px solid #ffffff38;color:#dce7f3;padding:4px 10px;font-size:.83rem}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:13px 0;position:sticky;top:0;z-index:30}
+.toc .wrap{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin}.toc a{white-space:nowrap;text-decoration:none;background:#f2f5fa;border:1px solid #dae3ee;border-radius:100px;color:#253d5a;font-size:.84rem;font-weight:700;padding:7px 13px}.toc a:hover{background:var(--teal-light);border-color:#9ed1d0}
+main{padding:26px 0 48px}.section{scroll-margin-top:94px;margin-bottom:24px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,3vw,29px);box-shadow:0 3px 16px #1e325208}
+.kicker{font-size:.76rem;color:var(--teal);font-weight:850;letter-spacing:.11em;text-transform:uppercase;margin-bottom:10px}.intro{color:var(--muted);max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mini{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}.mini p:last-child{margin-bottom:0}
+.pred{border-left:4px solid var(--amber);background:#fffbf2}.pred b{font-size:.78rem;letter-spacing:.08em;color:#89580f}.pred p{margin:8px 0 0;font-weight:650}
+.tag{font-size:.73rem;text-transform:uppercase;font-weight:850;letter-spacing:.07em}.tag.i{color:var(--teal)}.tag.r{color:var(--pink)}.tag.w{color:var(--blue)}.tag.k{color:var(--amber)}
+.equations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.eqcard{padding:19px;background:var(--teal-light);border-radius:13px;border:1px solid #b7dddb;min-width:0}.eqcard.alt{background:var(--blue-light);border-color:#c8d7f5}.eqcard small{display:block;color:var(--muted);font-weight:750;font-size:.8rem}.math{font-family:Cambria,"Times New Roman",serif;white-space:normal}.eq{display:block;margin:11px 0;text-align:center;font:700 clamp(1.05rem,2.4vw,1.35rem) Cambria,"Times New Roman",serif;line-height:1.6;color:var(--ink);overflow-x:auto;overflow-y:hidden;padding:5px 3px;scrollbar-width:thin}.eq .katex-display{margin:.2em 0}.katex{font-size:1.06em}.eqcard .eq{color:var(--teal)}.eqcard.alt .eq{color:var(--blue)}
+.flow{counter-reset:step;display:grid;gap:12px;padding:0;margin:16px 0;list-style:none}.flow li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:11px;align-items:start}.flow li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:35px;height:35px;background:var(--teal-light);border:1px solid #a7d4d1;color:var(--teal);border-radius:50%;font-weight:850}
+.bridge{background:#eef5ff;border:1px solid #c5dbfc;border-radius:12px;padding:16px;margin:16px 0}.bridge strong{color:#1e52a7}
+.caution{background:#fff6e5;border:1px solid #f1d5a5;border-left:4px solid #c58414;border-radius:10px;padding:14px 17px;margin:15px 0}
+details{border-radius:12px;border:1px solid var(--line);background:#fff;padding:12px 16px;margin:11px 0}details[open]{background:#fcfeff}summary{cursor:pointer;color:#144f7c;font-weight:750;line-height:1.5}details .reveal{padding:12px 2px 2px;color:var(--ink)}
+.stage{background:#111e34;color:#d6e8fc;border-radius:14px;padding:15px;overflow:hidden}.stage svg{width:100%;height:auto;display:block;max-height:305px}.stage .caption{font-size:.79rem;color:#b6cce3;margin:6px 0 0;text-align:center}
+.control{margin:10px 0}.control label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:.9rem;font-weight:750}.control output{font-variant-numeric:tabular-nums;color:var(--teal);white-space:nowrap}.control input{display:block;width:100%;accent-color:var(--teal);margin:7px 0 15px;min-height:23px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.stat{background:#f0f6fa;border-radius:12px;padding:12px;min-width:0}.stat b{display:block;font-size:1.22rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat small{font-size:.75rem;color:#597087;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btn{border-radius:9px;padding:9px 13px;background:#eff5fb;border:1px solid #c7d8ec;color:#15415a;font-weight:750;min-height:40px}.btn.active,.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn:hover{filter:brightness(.96)}
+.analogy{display:grid;grid-template-columns:1fr 1fr;gap:12px}.analogy .mini{background:#f7fafe}.analogy .mini:first-child{border-top:4px solid var(--blue)}.analogy .mini:last-child{border-top:4px solid var(--teal)}
+.tablewrap{overflow-x:auto;margin:15px 0;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:580px;font-size:.91rem}th,td{text-align:left;padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#eaf0f7;font-size:.83rem;color:#30435e}tbody tr:nth-child(even){background:#f9fbfe}tbody tr:last-child td{border-bottom:0}.axis{color:var(--muted);font-size:.85rem}.formula{font-family:Cambria,"Times New Roman",serif;font-size:1rem;font-weight:750;color:#08666e;white-space:nowrap}
+.ring{width:100%;max-width:245px;display:block;margin:0 auto}.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.example{border-radius:13px;background:#f8fbff;border:1px solid var(--line);padding:18px}
+.panel-outline{background:#eaf6f5;border:1px solid #b3dcd9;border-radius:12px;padding:16px}.panel-outline .eq{margin:0}
+.muted{color:var(--muted)}.small{font-size:.84rem}.special{color:var(--pink);font-weight:800}
+.problem{border:1px solid var(--line);border-radius:14px;padding:20px;margin:15px 0;background:#fff}.problem h3{margin:3px 0 8px}.problem .qnum{display:inline-block;background:#eaf4ff;border-radius:100px;color:#245ead;padding:3px 10px;font-weight:850;font-size:.8rem}.problem .solution{margin:9px 0}.problem .solution b{display:inline-block;min-width:64px;color:var(--teal)}.answer{border-radius:10px;background:#e9f7f2;padding:12px 14px;font-weight:750;color:#075d50;margin:10px 0}.answer b{color:#075d50}.problem ol{margin:8px 0 8px 20px;padding:0}.problem li{padding:0 0 6px 5px}
+.fig-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.fig-row svg{max-width:100%;height:auto;background:#f3f6fb;border-radius:12px;border:1px solid var(--line)}
+.quiz{display:grid;gap:11px}.quiz details{margin:0}.quiz .small{margin-top:10px}
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 0 45px;color:var(--muted);font-size:.83rem}
+@media(max-width:760px){.grid,.three,.duo,.examples,.equations{grid-template-columns:1fr}.card{padding:19px}.hero{padding:32px 0 25px}.hero h1{font-size:2.65rem}.stage{padding:9px}.fig-row{grid-template-columns:1fr}.fig-row svg{max-height:190px}.analogy{grid-template-columns:1fr}.flow li{grid-template-columns:33px 1fr}table{min-width:560px}}
+@media(max-width:385px){.hero h1{font-size:2.23rem}.card{padding:15px}.wrap{padding:0 13px}.eq{font-size:1.03rem}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:1.03rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{.hero{background:white;color:#18243c}.hero p{color:#34445b}nav,.btns,.control{display:none!important}.card,.problem{break-inside:avoid;box-shadow:none}.section{margin:12px 0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <span class="eyebrow">NCERT CLASS 11 PHYSICS · CHAPTER 6 · §6.9</span>
+  <h1>Moment of Inertia</h1>
+  <p>Why two objects with the <em>same mass</em> can be completely different to spin — and how one simple sum explains it all.</p>
+  <span class="hero-formula">I = ∑ mᵢrᵢ²</span>
+  <div class="hero-foot"><span>Read → predict → test</span><span>Two interactive explorations</span><span>All 8 NCERT formulas</span><span>4 worked Exemplar problems</span></div>
+ </div>
+</header>
+<nav class="toc" aria-label="Lesson sections"><div class="wrap">
+ <a href="#predict">Predict</a><a href="#why">Understand</a><a href="#lab">Live lab</a><a href="#shapes">Shapes & axes</a><a href="#gyration">Radius of gyration</a><a href="#flywheel">Flywheel</a><a href="#exemplar">Exemplar</a><a href="#recall">Recall</a>
+</div></nav>
+<main class="wrap">
+<section class="card section" id="predict">
+ <div class="kicker">00 · Before the explanation</div><h2>Make three predictions</h2>
+ <p class="intro">Don't calculate yet. Think what you expect. Your answers appear at the point where the idea becomes clear.</p>
+ <div class="grid three">
+  <div class="mini pred"><b>PREDICTION 1</b><p>Two equal masses: one 1 m from the axis, the other 2 m. Is the farther one's contribution 2×, 4× or 8×?</p><p class="small muted">Reveal after the live lab.</p></div>
+  <div class="mini pred"><b>PREDICTION 2</b><p>Same mass and radius: which has larger moment of inertia — a thin ring or a solid disc?</p><p class="small muted">Reveal with NCERT Table 6.1.</p></div>
+  <div class="mini pred"><b>PREDICTION 3</b><p>Speed up an unchanged rigid wheel. Does its moment of inertia increase?</p><p class="small muted">Reveal after the derivation.</p></div>
+ </div>
+</section>
+<section class="card section" id="why">
+ <div class="kicker">01 · Connect to what you know</div><h2>Mass has a rotational partner</h2>
+ <p>In straight-line motion, <strong>mass</strong> tells you how reluctant an object is to change its velocity. In rotation, the answer depends on <strong>mass <em>and where it is placed relative to the axis</em></strong>. That new quantity is the <span class="tag i">moment of inertia I</span>.</p>
+ <div class="analogy">
+  <div class="mini"><span class="tag w">Translation</span><p>Every part moves with the same velocity <strong>v</strong> (pure translation).</p><div class="eq" data-tex="K=\frac12 Mv^2">K = ½ Mv²</div><p class="small muted">The inertial property is M (kg).</p></div>
+  <div class="mini"><span class="tag i">Fixed-axis rotation</span><p>Every particle has the same angular speed <strong>ω</strong> but different linear speed <strong>vᵢ</strong>.</p><div class="eq" data-tex="K=\frac12 I\omega^2">K = ½ Iω²</div><p class="small muted">The inertial property is I (kg·m²).</p></div>
+ </div>
+ <h3 style="margin-top:24px">Build the equation. No memorising required.</h3>
+ <ol class="flow">
+  <li><div><strong>Choose the axis first.</strong> Imagine a rigid body as many tiny masses mᵢ. Let rᵢ be each mass's <span class="special">perpendicular distance from that axis</span>, not its distance from the centre of mass.</div></li>
+  <li><div><strong>Bring back §6.6.</strong> For rotation at the same ω, a farther particle travels a longer circle in the same time.<div class="eq" data-tex="v_i=r_i\omega">vᵢ = rᵢω</div></div></li>
+  <li><div><strong>Add the particles' kinetic energies.</strong><div class="eq" data-tex="K=\sum_i\frac12 m_i v_i^2=\sum_i\frac12 m_i r_i^2\omega^2">K = Σ ½mᵢvᵢ² = Σ ½mᵢrᵢ²ω²</div></div></li>
+  <li><div><strong>Use the rigid-body clue:</strong> ω is common, so take it outside the sum.<div class="eq" data-tex="K=\frac12\left(\sum_i m_ir_i^2\right)\omega^2">K = ½ (Σ mᵢrᵢ²) ω²</div></div></li>
+ </ol>
+ <div class="equations">
+  <div class="eqcard"><small>Definition · NCERT Eq. (6.34)</small><div class="eq" data-tex="\boxed{I=\sum_{i=1}^{n}m_ir_i^2}">I = Σᵢ mᵢrᵢ²</div><small>I depends on mass distribution and chosen axis, not on ω.</small></div>
+  <div class="eqcard alt"><small>Rotational kinetic energy · Eq. (6.35)</small><div class="eq" data-tex="\boxed{K=\frac12 I\omega^2}">K = ½ Iω²</div><small>At fixed I, doubling ω makes K four times as large.</small></div>
+ </div>
+ <div class="bridge"><strong>What comes before and after?</strong> §6.6 gave v = rω; §6.7 defined torque and angular momentum; §6.8 balanced forces and torques. Now I translates mass distribution into an energy/inertia quantity. Later you will use <span class="math" data-tex="\tau_{\rm net}=I\alpha">τ = Iα</span> for a fixed axis and <span class="math" data-tex="L_{\text{axis}}=I\omega">L = Iω</span> for the axial angular momentum component.</div>
+ <div class="caution"><strong>Units check:</strong> kg × m² = <strong>kg·m²</strong>. Dimensions: <span class="math" data-tex="[ML^2]">[ML²]</span>. Not kg alone, not N·m (torque). Never forget: changing the rotation axis generally changes I.</div>
+ <details><summary>Prediction 3 · If ω increases, does I increase?</summary><div class="reveal"><strong>No.</strong> For an unchanged rigid body and the same axis, all mᵢ and rᵢ are unchanged, so I is unchanged. Rotational energy changes with ω²; I does not.</div></details>
+</section>
+<section class="card section" id="lab">
+ <div class="kicker">02 · Touch the idea</div><h2>Live mass-distribution lab</h2>
+ <p>Watch two masses on a <strong>negligible-mass</strong> rigid bar rotating about a perpendicular central axis. Shift them or change their masses. The drawing rotates, and the ledger recalculates without guesswork.</p>
+ <div class="duo">
+  <div>
+   <div class="stage">
+    <svg id="rotorSvg" viewBox="0 0 560 290" role="img" aria-label="Animated two point masses on a rigid rod rotating about its centre. Cyan is mass one, pink mass two.">
+     <defs><pattern id="gridp" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#567089" stroke-opacity=".17" fill="none"/></pattern></defs>
+     <rect width="560" height="290" fill="url(#gridp)"/><circle cx="280" cy="142" r="125" fill="none" stroke="#425e7d" stroke-dasharray="4 7"/>
+     <circle cx="280" cy="142" r="75" fill="none" stroke="#395676" stroke-dasharray="3 8"/>
+     <g id="rotorAssembly" transform="rotate(0 280 142)">
+      <line id="leftBar" x1="280" y1="142" x2="231" y2="142" stroke="#78a2c6" stroke-width="8" stroke-linecap="round"/>
+      <line id="rightBar" x1="280" y1="142" x2="380" y2="142" stroke="#78a2c6" stroke-width="8" stroke-linecap="round"/>
+      <circle id="dot1" cx="231" cy="142" r="16" fill="#68e3ee" stroke="#dffcff" stroke-width="3"/>
+      <circle id="dot2" cx="380" cy="142" r="16" fill="#ff7fa5" stroke="#ffdbeb" stroke-width="3"/>
+     </g>
+     <circle cx="280" cy="142" r="9" fill="#fff" stroke="#102036" stroke-width="3"/>
+     <text x="18" y="26" fill="#9db9d7" font-size="14">TOP VIEW · AXIS ⊙</text>
+     <circle cx="22" cy="256" r="6" fill="#68e3ee"/><text x="35" y="262" fill="#dceaf6" font-size="15">m₁ at r₁</text>
+     <circle cx="165" cy="256" r="6" fill="#ff7fa5"/><text x="178" y="262" fill="#dceaf6" font-size="15">m₂ at r₂</text>
+     <text x="412" y="261" fill="#9db9d7" font-size="13">Not to scale</text>
+    </svg>
+    <div class="caption">Both weights share ω; each has its own linear speed v = rω.</div>
+   </div>
+   <div class="stats" aria-live="polite">
+    <div class="stat"><small>Total I</small><b id="outI">10.00 kg·m²</b></div>
+    <div class="stat"><small>Rotational K</small><b id="outK">20.00 J</b></div>
+    <div class="stat"><small>Radius of gyration k</small><b id="outG">1.58 m</b></div>
+    <div class="stat"><small>Individual contributions</small><b id="outParts" style="font-size:.96rem">2 + 8</b></div>
+   </div>
+   <p class="small muted" id="liveNarration" aria-live="polite">m₂ is twice as far from the axis and contributes four times as much to I.</p>
+  </div>
+  <div>
+   <div class="mini">
+    <h3>Change one thing at a time</h3>
+    <div class="control"><label for="r1"><span>Distance r₁ · <span class="tag r">radius</span></span><output id="vR1">1.0 m</output></label><input id="r1" type="range" min=".2" max="2.4" step=".1" value="1"></div>
+    <div class="control"><label for="r2"><span>Distance r₂</span><output id="vR2">2.0 m</output></label><input id="r2" type="range" min=".2" max="2.4" step=".1" value="2"></div>
+    <div class="control"><label for="m1"><span>Cyan mass m₁</span><output id="vM1">2.0 kg</output></label><input id="m1" type="range" min=".5" max="5" step=".5" value="2"></div>
+    <div class="control"><label for="m2"><span>Pink mass m₂</span><output id="vM2">2.0 kg</output></label><input id="m2" type="range" min=".5" max="5" step=".5" value="2"></div>
+    <div class="control"><label for="omega"><span>Angular speed ω</span><output id="vW">2.0 rad/s</output></label><input id="omega" type="range" min="0" max="4" step=".25" value="2"></div>
+    <div class="btns"><button class="btn" id="presetDefault" type="button">1 : 2 distances</button><button class="btn" id="presetEqual" type="button">Equal distances</button><button class="btn" id="presetFar" type="button">Move both outward</button><button class="btn" id="toggleSpin" type="button" aria-pressed="false">Pause animation</button></div>
+    <p class="small muted">The rod is treated as massless; if it had appreciable mass, its own I would be added.</p>
+   </div>
+  </div>
+ </div>
+ <details><summary>Prediction 1 · Why 4× and not 2×?</summary><div class="reveal">For equal masses, contributions are <span class="math" data-tex="I_1=2(1)^2=2">I₁ = 2(1)² = 2</span> and <span class="math" data-tex="I_2=2(2)^2=8">I₂ = 2(2)² = 8</span> kg·m². The radius is <em>squared</em>, so doubling it multiplies the contribution by <strong>4</strong>. Try doubling ω: I stays fixed, but K becomes 4×.</div></details>
+</section>
+<section class="card section" id="shapes">
+ <div class="kicker">03 · The axis is part of the answer</div><h2>Same mass. Different shape. Different I.</h2>
+ <p>A useful question is never just “What is the I of a ring?” It is <strong>“About which axis?”</strong> All expressions below are the eight cases from NCERT §6.9 Table 6.1, with uniform mass distribution and the specified axis.</p>
+ <div class="examples">
+  <div class="example">
+   <h3>NCERT case A: Thin ring</h3>
+   <svg class="ring" viewBox="0 0 260 155" role="img" aria-label="Circular thin ring showing every mass element at radius R from the central perpendicular axis">
+    <circle cx="128" cy="72" r="54" fill="none" stroke="#10929a" stroke-width="13"/>
+    <circle cx="128" cy="72" r="5" fill="#172c43"/><path d="M128 72 L176 50" stroke="#bd4b74" stroke-width="3"/><text x="159" y="52" fill="#a4385e" font-size="15">R</text><text x="128" y="145" text-anchor="middle" fill="#45566d" font-size="13">Axis ⊙ at centre</text>
+   </svg>
+   <p>Every tiny mass lies at the same perpendicular radius R. Pull R² outside the sum.</p><div class="eq" data-tex="I=\sum m_iR^2=MR^2">I = Σ mᵢR² = MR²</div>
+   <p class="small muted">Only for the axis through the centre, perpendicular to its plane.</p>
+  </div>
+  <div class="example">
+   <h3>NCERT case B: Two masses at the ends</h3>
+   <svg class="ring" viewBox="0 0 260 155" role="img" aria-label="Two equal masses M over 2 at the ends of a massless rod length l with central perpendicular axis">
+    <line x1="40" y1="72" x2="220" y2="72" stroke="#6c89ad" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="40" cy="72" r="16" fill="#65d2da"/><circle cx="220" cy="72" r="16" fill="#ff8aab"/><circle cx="130" cy="72" r="7" fill="#26364a"/>
+    <text x="40" y="41" text-anchor="middle" fill="#235c64" font-size="15">M/2</text><text x="220" y="41" text-anchor="middle" fill="#ae476e" font-size="15">M/2</text>
+    <text x="130" y="113" text-anchor="middle" fill="#485c73" font-size="15">ℓ/2 each</text>
+    <text x="130" y="140" text-anchor="middle" fill="#45566d" font-size="12">Perpendicular axis at midpoint</text>
+   </svg>
+   <p>Negligible-mass rod, total mass M, length ℓ. Each point mass is M/2 at ℓ/2.</p><div class="eq" data-tex="I=2\left(\frac M2\right)\left(\frac{\ell}{2}\right)^2=\frac{M\ell^2}{4}">I = 2(M/2)(ℓ/2)² = Mℓ²/4</div>
+   <p class="small muted"><strong>Trap:</strong> this is not a uniform massive rod; its I would be ML²/12.</p>
+  </div>
+ </div>
+ <div class="tablewrap" aria-label="Moment of inertia table, scroll horizontally if necessary"><table>
+  <thead><tr><th>Body</th><th>Axis (essential!)</th><th>I</th></tr></thead>
+  <tbody>
+   <tr><td>Thin circular ring</td><td class="axis">Through centre, perpendicular to plane</td><td class="formula">MR²</td></tr>
+   <tr><td>Thin circular ring</td><td class="axis">Along a diameter (in its plane)</td><td class="formula">MR²/2</td></tr>
+   <tr><td>Thin uniform rod</td><td class="axis">Through midpoint, perpendicular to rod</td><td class="formula">ML²/12</td></tr>
+   <tr><td>Uniform circular disc</td><td class="axis">Through centre, perpendicular to plane</td><td class="formula">MR²/2</td></tr>
+   <tr><td>Uniform circular disc</td><td class="axis">Along a diameter (in its plane)</td><td class="formula">MR²/4</td></tr>
+   <tr><td>Thin-walled hollow cylinder</td><td class="axis">Along cylinder's symmetry axis</td><td class="formula">MR²</td></tr>
+   <tr><td>Uniform solid cylinder</td><td class="axis">Along cylinder's symmetry axis</td><td class="formula">MR²/2</td></tr>
+   <tr><td>Uniform solid sphere</td><td class="axis">Through centre, along a diameter</td><td class="formula">2MR²/5</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small muted">Here M is total mass, R the stated radius, and L the rod length. “Hollow cylinder” is treated as thin-walled, so mass is at radius R. Results for other axes may differ.</p>
+ <h3>Interactive shape comparison — hold M and R fixed</h3>
+ <div class="duo">
+  <div class="mini">
+   <div class="btns" id="shapeButtons"><button type="button" class="btn active" data-shape="ring">Thin ring</button><button type="button" class="btn" data-shape="disc">Solid disc</button><button type="button" class="btn" data-shape="sphere">Solid sphere</button><button type="button" class="btn" data-shape="cylinder">Hollow cylinder</button></div>
+   <p class="small muted">Take M = 2 kg, R = 1 m. Relevant axes are the central symmetry axes specified in the NCERT table.</p>
+   <div class="panel-outline" aria-live="polite"><div class="tag i" id="shapeLabel">Thin ring</div><div id="shapeEq" class="eq">I = 2.00 kg·m²</div><p id="shapeExplanation" style="margin:0">All the mass is 1 m from the rotation axis.</p></div>
+  </div>
+  <div class="mini" style="display:grid;align-items:center">
+   <svg viewBox="0 0 360 220" role="img" aria-label="Reference circles for ring and solid disc with a shared central rotation axis">
+    <circle cx="92" cy="103" r="68" fill="none" stroke="#099297" stroke-width="17"/><circle cx="92" cy="103" r="5" fill="#111e34"/><circle cx="265" cy="103" r="68" fill="#6bb4ba" fill-opacity=".5" stroke="#099297" stroke-width="3"/><circle cx="265" cy="103" r="5" fill="#111e34"/><text x="92" y="203" text-anchor="middle" fill="#37546b" font-size="17">Ring</text><text x="265" y="203" text-anchor="middle" fill="#37546b" font-size="17">Disc</text><text x="180" y="22" fill="#b35373" font-size="14" text-anchor="middle">same M, same R</text>
+   </svg>
+   <p class="small muted" style="text-align:center">Ring: all mass at the edge. Disc: some mass nearer the axis.</p>
+  </div>
+ </div>
+ <details><summary>Prediction 2 · Who has more rotational inertia?</summary><div class="reveal"><strong>Thin ring:</strong> about each central perpendicular axis, <span class="math" data-tex="I_{\rm ring}=MR^2">Iring = MR²</span> while <span class="math" data-tex="I_{\rm disc}=\frac12 MR^2">Idisc = ½MR²</span>. The ring's I is <strong>twice</strong> the disc's, even though their masses and radii match.</div></details>
+ <div class="caution"><strong>JEE/NEET trap:</strong> At fixed <em>ω</em>, a larger I means larger K; at fixed <em>K</em>, a larger I means smaller ω. Always ask what is being held constant. “More difficult to speed up” is not the same as “must be rotating more slowly” in every situation.</div>
+</section>
+<section class="card section" id="gyration">
+ <div class="kicker">04 · Collapse a distributed mass into one distance</div><h2>Radius of gyration, k</h2>
+ <p>Suppose you could concentrate <em>all</em> the body's mass M at one effective distance k from the chosen axis while keeping the same moment of inertia. What k would reproduce the original value?</p>
+ <div class="equations">
+  <div class="eqcard"><small>Definition</small><div class="eq" data-tex="\boxed{I=Mk^2}">I = Mk²</div><small>k is an effective distance, not necessarily a physical radius.</small></div>
+  <div class="eqcard alt"><small>So k is the mass-weighted root-mean-square radius</small><div class="eq" data-tex="\boxed{k=\sqrt{\frac{I}{M}}=\sqrt{\frac{\sum_i m_i r_i^2}{\sum_i m_i}}}">k = √(I/M)</div><small>Units: metres. Depends on shape <em>and</em> axis.</small></div>
+ </div>
+ <div class="examples">
+  <div class="example"><h3>Uniform rod · central perpendicular axis</h3><p>From Table 6.1, I = ML²/12. Equate it to Mk².</p><div class="eq" data-tex="k=\frac{L}{\sqrt{12}}">k = L/√12</div><p class="muted small">Contrast: the two concentrated end masses had k = L/2, a larger value.</p></div>
+  <div class="example"><h3>Uniform disc · along a diameter</h3><p>From Table 6.1, I = MR²/4, not MR²/2 because the axis lies <em>within</em> the plane.</p><div class="eq" data-tex="k=\frac{R}{2}">k = R/2</div><p class="muted small">For the perpendicular central axis, k = R/√2 instead.</p></div>
+ </div>
+ <div class="bridge"><strong>A memory shortcut:</strong> k² is a <em>weighted average of squared perpendicular distances</em>. For an unchanged rigid object, it is a geometric property of that body-axis combination. k is not its centre-of-mass distance and need not coincide with any mass point's actual location.</div>
+</section>
+<section class="card section" id="flywheel">
+ <div class="kicker">05 · From textbook to engine</div><h2>Why engines use flywheels</h2>
+ <p>Engines deliver fluctuating turning effects. A flywheel with large I makes the angular speed <strong>change more gradually</strong>, helping smooth out the power pulses. Think of it as a reservoir of rotational kinetic energy, not a device that creates energy.</p>
+ <div class="duo">
+  <div class="stage">
+   <svg viewBox="0 0 540 235" role="img" aria-label="Two animated flywheels, low and high moment of inertia, subjected to the same idealized torque">
+    <g id="wheelLow" transform="rotate(0 145 112)"><circle cx="145" cy="112" r="73" fill="none" stroke="#6cdbe4" stroke-width="10"/><path d="M72 112H218M145 39V185M93 60L197 164M93 164L197 60" stroke="#8db5d9" stroke-width="5"/><circle cx="145" cy="112" r="12" fill="#d9ebfd"/></g>
+    <g id="wheelHigh" transform="rotate(0 391 112)"><circle cx="391" cy="112" r="73" fill="none" stroke="#ffae7a" stroke-width="20"/><path d="M318 112H464M391 39V185M339 60L443 164M339 164L443 60" stroke="#c8a18f" stroke-width="5"/><circle cx="391" cy="112" r="12" fill="#d9ebfd"/></g>
+    <text x="145" y="22" text-anchor="middle" fill="#89dbe7" font-size="17">LOW I = 1</text><text x="391" y="22" text-anchor="middle" fill="#ffcc99" font-size="17">HIGH I = 4</text>
+    <text x="145" y="218" text-anchor="middle" fill="#dbe9f7" font-size="14">responds quickly</text><text x="391" y="218" text-anchor="middle" fill="#dbe9f7" font-size="14">responds gradually</text>
+   </svg>
+   <p class="caption">Idealised model: same constant torque of 2 N·m on frictionless fixed axes; both start at rest.</p>
+  </div>
+  <div class="mini">
+   <h3>Watch the two responses</h3>
+   <p class="small muted"><strong>Beyond NCERT §6.9 — preview of dynamics §6.11:</strong> for a rigid body around a fixed axis, α = τ/I. This simulation uses that additional result.</p>
+   <div class="eq" data-tex="\alpha=\frac{\tau}{I},\quad\omega(t)=\frac{\tau t}{I}">α = τ/I, ω(t) = τt/I</div>
+   <div class="stats">
+    <div class="stat"><small>Time elapsed</small><b id="flyTime">0.0 s</b></div>
+    <div class="stat"><small>Same torque</small><b>2 N·m</b></div>
+    <div class="stat"><small>Low I angular speed</small><b id="flySlow">0.00 rad/s</b></div>
+    <div class="stat"><small>High I angular speed</small><b id="flyFast">0.00 rad/s</b></div>
+   </div>
+   <div class="btns"><button class="btn primary" id="flyPlay" type="button">Play</button><button class="btn" id="flyPause" type="button">Pause</button><button class="btn" id="flyReset" type="button">Reset</button></div>
+   <p class="small muted">At t = 3 s, low I gives 6 rad/s; high I gives 1.5 rad/s. A larger I reduces angular acceleration under the <em>same</em> torque.</p>
+  </div>
+ </div>
+ <div class="caution"><strong>Scope:</strong> the <em>definition</em> of I and the flywheel's smoothing function are in NCERT §6.9. The torque–angular acceleration equation is a labelled look-ahead, not part of the section's derivation. Real flywheels also lose energy to friction.</div>
+</section>
+<section class="card section" id="exemplar">
+ <div class="kicker">06 · Apply it in the NCERT Exemplar</div><h2>Four questions worth doing carefully</h2>
+ <p class="intro">The Exemplar labels this chapter <strong>Chapter 7</strong> (the textbook excerpt supplied in your database labels it <strong>Chapter 6</strong>). Question numbering below follows the official Exemplar. We solve direct §6.9 questions first, then show the axis-theorem extension separately.</p>
+ <div class="problem">
+  <span class="qnum">EXEMPLAR 7.5 · MCQ I</span><h3>A piece of a square plate is moved to its centre</h3>
+  <p><strong>Question:</strong> a small irregular piece Q is cut from a uniform square plate and glued to its centre, leaving a hole at its original location. Does its moment of inertia about the central z-axis increase, decrease, stay the same, or change unpredictably?</p>
+  <div class="fig-row">
+   <svg viewBox="0 0 290 175" role="img" aria-label="Square plate before: small cutout Q in the upper right, with z axis through centre">
+    <rect x="66" y="20" width="140" height="140" rx="3" fill="#dbe8f3" stroke="#537087" stroke-width="3"/><rect x="153" y="47" width="31" height="26" rx="3" fill="#ffa4b9" stroke="#ae5273" stroke-dasharray="4 3"/><circle cx="136" cy="90" r="5" fill="#117f83"/><line x1="136" y1="90" x2="169" y2="60" stroke="#b34c6a" stroke-width="3" stroke-dasharray="5 3"/><text x="171" y="39" fill="#a64464" font-size="17">Q</text><text x="136" y="109" fill="#1c7279" font-size="14">z ⊙</text><text x="245" y="150" text-anchor="middle" fill="#52677c" font-size="12">BEFORE</text>
+   </svg>
+   <svg viewBox="0 0 290 175" role="img" aria-label="Square plate after: hole in the upper right and removed piece placed over the central z axis">
+    <rect x="66" y="20" width="140" height="140" rx="3" fill="#dbe8f3" stroke="#537087" stroke-width="3"/><rect x="153" y="47" width="31" height="26" rx="3" fill="#fff" stroke="#ae5273" stroke-dasharray="4 3"/><rect x="125" y="80" width="23" height="21" rx="3" fill="#ffa4b9" stroke="#ae5273"/><circle cx="136" cy="90" r="5" fill="#117f83"/><text x="136" y="117" text-anchor="middle" fill="#1c7279" font-size="14">z ⊙</text><text x="245" y="150" text-anchor="middle" fill="#52677c" font-size="12">AFTER</text>
+   </svg>
+  </div>
+  <p class="small muted">Schematic (not the exact NCERT Fig. 7.3); the mass moved closer to the same axis.</p>
+  <div class="solution"><b>Given</b> A fixed central z-axis; the same piece is relocated closer to it, without changing total mass.</div>
+  <div class="solution"><b>To find</b> Whether I increases, decreases or stays fixed.</div>
+  <div class="solution"><b>Idea</b> Sum <span class="math" data-tex="I=\sum m_i r_i^2">I = Σ mᵢrᵢ²</span> about the <em>same axis</em>.</div>
+  <div class="solution"><b>Steps</b><ol><li>Unmoved portions retain the same contributions to I.</li><li>Every mass element in Q previously has some distance r_old from the central axis; after relocation, its squared-distance distribution becomes smaller (the piece is small and brought to the centre).</li><li>So <span class="math" data-tex="\Delta I=I_{Q,\text{new}}-I_{Q,\text{old}}<0">ΔI = I(Q,new) − I(Q,old) &lt; 0</span>.</li></ol></div>
+  <div class="answer"><b>Answer:</b> (b) Decreased. The missing mass was shifted inward, not destroyed.</div>
+ </div>
+ <div class="problem">
+  <span class="qnum">EXEMPLAR 7.15 · VERY SHORT ANSWER</span><h3>Solid sphere versus hollow cylinder</h3>
+  <p><strong>Question:</strong> Why does a solid sphere have a smaller moment of inertia than a hollow cylinder of the same mass and radius, each about its symmetry axis?</p>
+  <div class="solution"><b>Given</b> Both have M, R; each rotates around its own central symmetry axis. The cylinder is thin-walled.</div>
+  <div class="solution"><b>To find</b> Which I is larger and why.</div>
+  <div class="solution"><b>Idea</b> Rotational inertia weighs mass by the square of its distance from the axis.</div>
+  <div class="solution"><b>Steps</b><ol><li>The hollow cylinder has essentially all its mass at perpendicular distance R: <span class="math" data-tex="I_{\rm cyl}=MR^2">Icyl = MR²</span>.</li><li>The sphere has material spread from its centre towards the surface, so many portions have perpendicular distances below R.</li><li>From NCERT Table 6.1, <span class="math" data-tex="I_{\rm sphere}=\frac25MR^2">Isphere = (2/5)MR²</span>.</li><li>Compare: <span class="math" data-tex="\frac{I_{\rm sphere}}{I_{\rm cyl}}=\frac25">Isphere/Icyl = 2/5</span>.</li></ol></div>
+  <div class="answer"><b>Answer:</b> The solid sphere has 40% of the thin hollow cylinder's I. More of its mass is closer to the axis.</div>
+  <p class="small muted"><strong>Common error:</strong> the question says <em>hollow cylinder</em>, not hollow sphere; those are different shapes.</p>
+ </div>
+ <div class="problem">
+  <span class="qnum">EXEMPLAR 7.27 · LONG ANSWER · JEE EXTENSION</span><h3>Same area and mass: square versus rectangle</h3>
+  <p><strong>Question:</strong> a rectangular plate of horizontal length a and vertical height b, and a square plate of side c, have the same mass M and area. The figure shows a &gt; b. Prove <span class="math" data-tex="I_{xR}/I_{xS}<1">IxR/IxS &lt; 1</span>, <span class="math" data-tex="I_{yR}/I_{yS}>1">IyR/IyS &gt; 1</span>, and <span class="math" data-tex="I_{zR}/I_{zS}>1">IzR/IzS &gt; 1</span>.</p>
+  <div class="fig-row">
+   <svg viewBox="0 0 320 185" role="img" aria-label="Rectangle wider than tall, x horizontal through its centre, y vertical through its centre">
+    <rect x="34" y="56" width="246" height="79" fill="#ccece9" stroke="#258e90" stroke-width="3"/><line x1="15" y1="96" x2="302" y2="96" stroke="#29549e" stroke-width="2"/><line x1="157" y1="20" x2="157" y2="166" stroke="#a34768" stroke-width="2"/><text x="301" y="88" fill="#29549e" font-size="15">x</text><text x="164" y="21" fill="#a34768" font-size="15">y</text><text x="156" y="77" fill="#147b7f" text-anchor="middle" font-size="16">R</text><text x="155" y="152" fill="#3d6570" text-anchor="middle" font-size="14">a (horizontal) &gt; b</text>
+   </svg>
+   <svg viewBox="0 0 320 185" role="img" aria-label="Square plate of side c with x horizontal and y vertical through its centre">
+    <rect x="96" y="33" width="127" height="127" fill="#d2e0ff" stroke="#4268bb" stroke-width="3"/><line x1="48" y1="96" x2="270" y2="96" stroke="#29549e" stroke-width="2"/><line x1="159" y1="15" x2="159" y2="179" stroke="#a34768" stroke-width="2"/><text x="274" y="89" fill="#29549e" font-size="15">x</text><text x="165" y="21" fill="#a34768" font-size="15">y</text><text x="159" y="82" text-anchor="middle" fill="#29549e" font-size="16">S</text><text x="235" y="149" fill="#29549e" font-size="14">c</text>
+   </svg>
+  </div>
+  <div class="solution"><b>Given</b> Same total mass M and area, hence <span class="math" data-tex="ab=c^2">ab = c²</span>; the pictured rectangle is wider than tall, a &gt; b.</div>
+  <div class="solution"><b>To find</b> Three ratios around axes through plate centres.</div>
+  <div class="solution"><b>Idea</b> For a uniform thin rectangle, <span class="math" data-tex="I_x=\frac{Mb^2}{12},\ I_y=\frac{Ma^2}{12}">Ix = Mb²/12; Iy = Ma²/12</span>. For the square, replace a,b by c. For a <em>plane lamina</em>, <span class="math" data-tex="I_z=I_x+I_y">Iz = Ix + Iy</span>. These plate results are a JEE-level extension beyond §6.9's given table.</div>
+  <div class="solution"><b>Steps</b><ol>
+    <li>About x, <span class="math" data-tex="\frac{I_{xR}}{I_{xS}}=\frac{Mb^2/12}{Mc^2/12}=\frac{b^2}{ab}=\frac ba<1">IxR/IxS = b²/c² = b/a &lt; 1</span>.</li>
+    <li>About y, <span class="math" data-tex="\frac{I_{yR}}{I_{yS}}=\frac{Ma^2/12}{Mc^2/12}=\frac{a^2}{ab}=\frac ab>1">IyR/IyS = a²/c² = a/b &gt; 1</span>.</li>
+    <li>About perpendicular z, <span class="math" data-tex="\frac{I_{zR}}{I_{zS}}=\frac{a^2+b^2}{2c^2}=\frac{a^2+b^2}{2ab}=1+\frac{(a-b)^2}{2ab}>1">IzR/IzS = (a²+b²)/(2ab) = 1 + (a−b)²/(2ab) &gt; 1</span>, since a ≠ b.</li>
+   </ol></div>
+  <div class="answer"><b>Answer:</b> (i) b/a &lt; 1; (ii) a/b &gt; 1; (iii) 1 + (a−b)²/(2ab) &gt; 1.</div>
+  <p class="small muted"><strong>Sanity check:</strong> if a = b = c, all three ratios become exactly 1. The strict inequalities use the non-square rectangle shown in the Exemplar figure.</p>
+ </div>
+ <div class="problem">
+  <span class="qnum">EXEMPLAR 7.13 · AXIS-THEOREM EXTENSION</span><h3>The cube: when an attractive theorem fails</h3>
+  <p><strong>Question:</strong> for a uniform solid cube of edge a and mass m, judge four proposed relations about axes x,y,z,z′,z″ shown in official Fig. 7.6. This question extends beyond §6.9: it tests parallel/perpendicular-axis reasoning.</p>
+  <div class="solution"><b>Given</b> A <em>solid 3D</em> cube, centre O; z is a central axis, z′ is a parallel axis through a face corner at distance a/√2, and z″ is the body-diagonal axis in the diagram.</div>
+  <div class="solution"><b>To find</b> True or false: (a) Iz = Ix + Iy; (b) Iz′ = Iz + ma²/2; (c) Iz″ = Iz + ma²/2; (d) Ix = Iy.</div>
+  <div class="solution"><b>Idea</b> The perpendicular-axis theorem is valid for a <em>thin plane lamina</em>, not for a solid cube. The parallel-axis theorem requires <em>parallel</em> axes, one through the centre of mass.</div>
+  <div class="solution"><b>Steps</b><ol>
+    <li><strong>(a) False.</strong> Cube symmetry gives <span class="math" data-tex="I_x=I_y=I_z=\frac{ma^2}{6}">Ix = Iy = Iz = ma²/6</span>, so Ix + Iy = ma²/3 ≠ Iz. Do <em>not</em> apply the lamina theorem to a volume.</li>
+    <li><strong>(b) True.</strong> z′ is parallel to z, separation <span class="math" data-tex="d=\sqrt{(a/2)^2+(a/2)^2}=a/\sqrt2">d = a/√2</span>. By the parallel-axis theorem, <span class="math" data-tex="I_{z'}=I_z+md^2=I_z+\frac{ma^2}{2}">Iz′ = Iz + ma²/2</span>.</li>
+    <li><strong>(c) False.</strong> The body diagonal z″ passes through O but is not parallel to z. A uniform cube has the same central I about any axis through O, so <span class="math" data-tex="I_{z''}=\frac{ma^2}{6}">Iz″ = ma²/6</span>, not Iz + ma²/2.</li>
+    <li><strong>(d) True.</strong> The x and y axes are symmetry-equivalent; Ix = Iy.</li>
+   </ol></div>
+  <div class="answer"><b>Answer:</b> (a) False · (b) True · (c) False · (d) True.</div>
+  <div class="caution"><strong>Why the warning matters:</strong> some online answer keys incorrectly mark (a) true by using <span class="math" data-tex="I_z=I_x+I_y">Iz = Ix + Iy</span> for a 3D cube. Check directly using Ix = Iy = Iz = ma²/6 — a decisive counterexample.</div>
+ </div>
+ <p class="small muted"><strong>Scope map:</strong> Exemplar 7.5 & 7.15 test §6.9's core mass-distribution ideas. 7.27 also tests I but needs plate-axis results (extension). 7.13 is a later axis-theorem extension included here because it directly probes moment of inertia. Other chapter questions focus primarily on centre of mass, torque, angular momentum conservation, rolling or dynamics.</p>
+</section>
+<section class="card section" id="recall">
+ <div class="kicker">07 · Retrieval practice</div><h2>Close the page with six fast recalls</h2>
+ <p>Tap each question to reveal its answer. Say your answer <em>before</em> opening it.</p>
+ <div class="quiz">
+  <details><summary>1. Which quantity in rotation plays the role of mass in translation?</summary><div class="reveal">Moment of inertia <span class="math" data-tex="I=\sum_i m_i r_i^2">I = Σ mᵢrᵢ²</span>, always relative to a stated axis.</div></details>
+  <details><summary>2. If every mass moves twice as far from the same axis, what happens to I?</summary><div class="reveal">I becomes <strong>4 times</strong> its original value (provided the same masses remain and all distances double).</div></details>
+  <details><summary>3. For a fixed I, what happens to K if ω triples?</summary><div class="reveal"><strong>9 times.</strong> <span class="math" data-tex="K=\frac12 I\omega^2">K = ½ Iω²</span>.</div></details>
+  <details><summary>4. Give I for a thin ring and a solid disc about the same central perpendicular axis.</summary><div class="reveal">Ring <strong>MR²</strong>; disc <strong>MR²/2</strong>.</div></details>
+  <details><summary>5. What is the radius of gyration, and its SI unit?</summary><div class="reveal"><span class="math" data-tex="k=\sqrt{I/M}">k = √(I/M)</span>; unit <strong>m</strong>. It's the equivalent all-mass distance from the axis.</div></details>
+  <details><summary>6. What is wrong with applying Iz = Ix + Iy to a solid cube?</summary><div class="reveal">That <em>perpendicular-axis theorem</em> applies to a thin plane lamina, not a 3D cube. For a uniform cube, all three central orthogonal moments are ma²/6.</div></details>
+ </div>
+ <div class="panel-outline" style="margin-top:19px"><strong>One breath summary</strong><p style="margin:7px 0 0">Earlier: <span class="tag w">v = rω</span> → each particle's kinetic energy → <span class="tag i">I = Σmr²</span> → <span class="tag w">K = ½Iω²</span> → <span class="tag k">I = Mk²</span>. Same mass is not enough: <strong>shape and chosen axis matter</strong>.</p></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>Grounded in:</strong> NCERT Class XI Physics, Systems of Particles and Rotational Motion, §6.9, Eqs. 6.34–6.35, two worked examples and Table 6.1, as stored in Supabase <code>textbook_chunks</code>. <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener noreferrer">NCERT Exemplar Chapter 7, questions PDF</a> (Q7.5, Q7.13, Q7.15, Q7.27). All explanations, SVGs and simulation code are original. Formula source is embedded as LaTeX in the HTML; KaTeX enhances its rendering when online, and readable fallback content remains without it. No Supabase credentials or external app calls are used.</div></footer>
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id);}
+function fmt(x,n){return Number(x).toFixed(n===undefined?2:n);}
+const controls=['r1','r2','m1','m2','omega'];
+let rot=0,rotPlaying=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function calculate(){
+ const r1=+el('r1').value,r2=+el('r2').value,m1=+el('m1').value,m2=+el('m2').value,w=+el('omega').value;
+ const i1=m1*r1*r1,i2=m2*r2*r2,I=i1+i2,K=.5*I*w*w,k=Math.sqrt(I/(m1+m2));
+ ['R1','R2','M1','M2'].forEach(function(s,idx){el('v'+s).textContent=fmt(+el(controls[idx]).value,1)+(idx<2?' m':' kg');});
+ el('vW').textContent=fmt(w,2)+' rad/s';
+ el('outI').textContent=fmt(I)+' kg·m²';
+ el('outK').textContent=fmt(K)+' J';
+ el('outG').textContent=fmt(k)+' m';
+ el('outParts').textContent=fmt(i1,2)+' + '+fmt(i2,2);
+ el('liveNarration').textContent='Cyan: '+fmt(i1,2)+' kg·m²; pink: '+fmt(i2,2)+' kg·m². Speeds: '+fmt(r1*w,2)+' m/s and '+fmt(r2*w,2)+' m/s. I stays the same if only ω changes.';
+ el('leftBar').setAttribute('x2',280-r1*48);el('rightBar').setAttribute('x2',280+r2*48);
+ el('dot1').setAttribute('cx',280-r1*48);el('dot2').setAttribute('cx',280+r2*48);
+ return w;
+}
+controls.forEach(function(id){el(id).addEventListener('input',calculate);});
+function preset(vals){controls.forEach(function(id,i){el(id).value=vals[i];});calculate();}
+el('presetDefault').onclick=function(){preset([1,2,2,2,2]);};
+el('presetEqual').onclick=function(){preset([1,1,2,2,2]);};
+el('presetFar').onclick=function(){preset([2.4,2.4,2,2,2]);};
+el('toggleSpin').onclick=function(){rotPlaying=!rotPlaying;el('toggleSpin').textContent=rotPlaying?'Pause animation':'Play animation';el('toggleSpin').setAttribute('aria-pressed',String(!rotPlaying));};
+if(!rotPlaying){el('toggleSpin').textContent='Play animation';el('toggleSpin').setAttribute('aria-pressed','true');}
+calculate();
+const models={
+ ring:{label:'Thin ring',factor:1,formula:'MR²',message:'All the mass is at perpendicular distance R.'},
+ disc:{label:'Solid disc',factor:.5,formula:'½ MR²',message:'Much of its mass sits nearer the axis; I is half the ring value.'},
+ sphere:{label:'Solid sphere',factor:.4,formula:'⅖ MR²',message:'The three-dimensional sphere has an even smaller average squared distance.'},
+ cylinder:{label:'Thin hollow cylinder',factor:1,formula:'MR²',message:'The thin wall puts virtually all mass at radius R, like the thin ring.'}
+};
+document.querySelectorAll('[data-shape]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  document.querySelectorAll('[data-shape]').forEach(function(b){b.classList.toggle('active',b===btn);});
+  const s=models[btn.getAttribute('data-shape')];el('shapeLabel').textContent=s.label;
+  el('shapeEq').textContent='I = '+s.formula+' = '+fmt(2*s.factor)+' kg·m²';
+  el('shapeExplanation').textContent=s.message;
+ });
+});
+let flyT=0,flyPlaying=false,frameLast=0;
+function syncFly(){
+ const tau=2,ilow=1,ihigh=4,thLow=.5*tau/ilow*flyT*flyT,thHigh=.5*tau/ihigh*flyT*flyT;
+ el('wheelLow').setAttribute('transform','rotate('+fmt(thLow*180/Math.PI,3)+' 145 112)');
+ el('wheelHigh').setAttribute('transform','rotate('+fmt(thHigh*180/Math.PI,3)+' 391 112)');
+ el('flyTime').textContent=fmt(flyT,1)+' s';
+ el('flySlow').textContent=fmt(tau*flyT/ilow)+' rad/s';
+ el('flyFast').textContent=fmt(tau*flyT/ihigh)+' rad/s';
+}
+el('flyPlay').onclick=function(){if(flyT>=4.5){flyT=0;}flyPlaying=true;syncFly();};
+el('flyPause').onclick=function(){flyPlaying=false;};
+el('flyReset').onclick=function(){flyPlaying=false;flyT=0;syncFly();};
+function frame(ts){
+ if(frameLast){const dt=Math.min(.05,(ts-frameLast)/1000);if(rotPlaying){rot+=dt*+el('omega').value*180/Math.PI;}if(flyPlaying){flyT+=dt;if(flyT>=4.5){flyT=4.5;flyPlaying=false;}syncFly();}}
+ frameLast=ts;
+ el('rotorAssembly').setAttribute('transform','rotate('+fmt(rot%360,2)+' 280 142)');
+ window.requestAnimationFrame(frame);
+}
+syncFly();window.requestAnimationFrame(frame);
+window.addEventListener('load',function(){
+ if(!window.katex)return;
+ document.querySelectorAll('[data-tex]').forEach(function(node){
+  try{window.katex.render(node.getAttribute('data-tex'),node,{throwOnError:false,displayMode:node.classList.contains('eq'),strict:'ignore'});}catch(e){/* Keep readable fallback. */}
+ });
+});
+})();
+</script>
+</body>
+</html>
