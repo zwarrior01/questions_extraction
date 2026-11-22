@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.4 Ideal-Gas Equation &amp; Absolute Temperature | NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --blue: #0b7fb8;
+    --green: #0f9467;
+    --amber: #c76f07;
+    --rose: #d6345a;
+    --violet: #7046d8;
+    --p-col: #0b7fb8;
+    --v-col: #0f9467;
+    --t-col: #d6345a;
+    --n-col: #7046d8;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245, 243, 238, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 600px; margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topbar-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto; text-decoration: none;
+    font-size: 12px; font-weight: 750; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--text); color: #fff; border-color: var(--text);
+  }
+
+  main {
+    max-width: 600px; margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 52px;
+    display: grid; gap: 18px;
+  }
+
+  header.hero { display: grid; gap: 8px; }
+  .kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  h1 {
+    font-size: 26px; font-weight: 850; letter-spacing: -.025em;
+    line-height: 1.14; color: var(--text);
+  }
+  .sub { color: var(--muted); font-size: 14.5px; line-height: 1.48; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .meta-chip {
+    font-size: 11px; font-weight: 700; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px 9px; border-radius: 999px;
+  }
+
+  .color-key {
+    display: flex; flex-wrap: wrap; gap: 6px 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 8px 11px; font-size: 12px; font-weight: 700;
+    color: var(--soft); box-shadow: var(--shadow);
+  }
+  .color-key span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; flex: 0 0 auto; }
+
+  section.block { display: grid; gap: 11px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; gap: 2px; }
+  .sec-num {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .sec-head h2 {
+    font-size: 20px; font-weight: 850; letter-spacing: -.015em; line-height: 1.2;
+  }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+    display: grid; gap: 11px;
+  }
+  .step-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.28; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800; padding: 8px 4px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    min-height: 38px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .stage-wrap {
+    position: relative; width: 100%; border-radius: 13px; overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #faf8f3 72%, #f1ece2 100%);
+    border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .stage-wrap canvas { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .badge-pill {
+    position: absolute; top: 8px; left: 8px;
+    font: 800 11.5px ui-monospace, Menlo, Consolas, monospace;
+    padding: 4px 9px; border-radius: 7px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border);
+    color: var(--soft); pointer-events: none;
+  }
+  .badge-pill.right { left: auto; right: 8px; }
+
+  .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 9px; display: grid; gap: 1px;
+  }
+  .metric .mlab { font-size: 11px; font-weight: 750; color: var(--muted); }
+  .metric .mval {
+    font: 800 15px ui-monospace, Menlo, Consolas, monospace;
+    color: var(--text);
+  }
+  .metric .msub { font-size: 11px; color: var(--muted); }
+  .metric.t-m { border-top: 3px solid var(--t-col); }
+  .metric.p-m { border-top: 3px solid var(--p-col); }
+  .metric.v-m { border-top: 3px solid var(--v-col); }
+  .metric.n-m { border-top: 3px solid var(--n-col); }
+
+  .pred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pbtn {
+    font: inherit; display: grid; justify-items: center; gap: 5px;
+    padding: 10px 8px; border-radius: 11px;
+    border: 1.5px solid var(--border); background: var(--card);
+    color: var(--soft); font-size: 12.5px; font-weight: 750;
+    line-height: 1.25; text-align: center; cursor: pointer; min-height: 46px;
+  }
+  .pbtn svg { width: 34px; height: 34px; }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+  }
+  .pbtn.correct { border-color: var(--green); background: #e7f6ef; color: #0d4f39; }
+  .pbtn.wrong { border-color: var(--amber); background: #fdf0e1; color: #6b3d05; }
+
+  .btn {
+    font: inherit; min-height: 46px; padding: 10px 14px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 14.5px; font-weight: 800; cursor: pointer;
+    transition: transform .08s, background .15s;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.985); }
+
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .seg button {
+    font: inherit; min-height: 44px; padding: 8px 10px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--card);
+    color: var(--soft); font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .seg button.on {
+    background: var(--text); color: #fff; border-color: var(--text);
+  }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-btn {
+    font: inherit; font-size: 12px; font-weight: 750; padding: 6px 10px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--soft); cursor: pointer; min-height: 34px;
+  }
+  .chip-btn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .sl { display: grid; gap: 3px; }
+  .sl label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; font-weight: 700; color: var(--soft);
+  }
+  .sl label b { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--text); }
+  input[type=range] {
+    width: 100%; height: 32px; accent-color: var(--blue); cursor: pointer;
+  }
+  input[type=range].t-sl { accent-color: var(--t-col); }
+  input[type=range].v-sl { accent-color: var(--v-col); }
+  input[type=range].n-sl { accent-color: var(--n-col); }
+  .sl-ends {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--muted); font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 10px; background: #ece8df; border-radius: 999px; overflow: hidden;
+  }
+  .progress-bar i {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--t-col));
+    border-radius: 999px;
+  }
+
+  .verdict {
+    padding: 11px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.48;
+  }
+  .verdict.ok { background: #e7f6ef; color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: #fdf0e1; color: #6b3d05; border-left: 4px solid var(--amber); }
+
+  .note {
+    background: #eaf4fb; border-left: 4px solid var(--blue);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text);
+  }
+  .warn {
+    background: #fdf5e8; border-left: 4px solid var(--amber);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #543307;
+  }
+  .explain-box {
+    display: grid; gap: 8px; background: #f7f5ef;
+    border-radius: 11px; padding: 12px; font-size: 13.5px; color: var(--text);
+  }
+  .rule-box {
+    background: #fff; border: 1.5px solid var(--text);
+    border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: 13.5px;
+  }
+
+  .math-board {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3.5px solid var(--blue); border-radius: 10px;
+    padding: 10px 12px; overflow-x: auto;
+  }
+  .math-board.rose { border-left-color: var(--t-col); }
+  .math-board.green { border-left-color: var(--v-col); }
+  .math-board.violet { border-left-color: var(--n-col); }
+  .math-board .board-cap {
+    font-size: 11px; font-weight: 800; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+  }
+  .katex-display { margin: 0.35em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+  .sym-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .sym-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sym-badge {
+    width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto;
+    display: grid; place-items: center; font-weight: 850; font-size: 14px; color: #fff;
+  }
+
+  .gti-grid { display: grid; gap: 7px; }
+  .gti-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 11px; font-size: 13.5px;
+  }
+  .gti-item b {
+    display: block; font-size: 11px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
+  }
+
+  .conv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .conv-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 6px; text-align: center;
+    font-size: 12px; font-weight: 750; color: var(--text);
+  }
+  .conv-card span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  .predict-inline {
+    background: #fcfaf5; border: 1.5px solid #e7dcc7;
+    border-radius: 12px; padding: 12px; display: grid; gap: 9px;
+  }
+  .predict-inline .ptag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .predict-inline .pq { font-size: 14px; font-weight: 750; color: var(--text); }
+
+  .recall-list { display: grid; gap: 8px; }
+  details.rcard {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  }
+  details.rcard > summary {
+    cursor: pointer; padding: 12px 13px; font-size: 14px; font-weight: 750;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    color: var(--text);
+  }
+  details.rcard > summary::-webkit-details-marker { display: none; }
+  details.rcard > summary::after {
+    content: "Reveal"; flex: 0 0 auto; font-size: 11.5px; font-weight: 800;
+    color: var(--blue); background: #eaf4fb; padding: 4px 9px; border-radius: 999px;
+  }
+  details.rcard[open] > summary::after { content: "Hide"; background: #ece8df; color: var(--soft); }
+  details.rcard > .rans {
+    padding: 0 13px 13px; font-size: 13.5px; color: var(--soft);
+    border-top: 1px solid #f0ece3; padding-top: 10px; background: var(--card);
+  }
+
+  footer.foot {
+    border-top: 1px solid var(--border); padding-top: 14px;
+    font-size: 12px; color: var(--muted); display: grid; gap: 4px;
+  }
+
+  @media (max-width: 420px) {
+    h1 { font-size: 23px; }
+    .readouts { gap: 5px; }
+    .metric { padding: 7px 7px; }
+    .metric .mval { font-size: 13.5px; }
+    .sym-grid { grid-template-columns: 1fr; }
+    .conv-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a href="#lesson-start" class="skip-link">Skip to lesson</a>
+
+<nav class="topbar" aria-label="Lesson sections">
+  <div class="topbar-inner">
+    <a class="nav-pill active" href="#hook">Try it</a>
+    <a class="nav-pill" href="#laws">Two gas laws</a>
+    <a class="nav-pill" href="#equation">The equation</a>
+    <a class="nav-pill" href="#abszero">Absolute zero</a>
+    <a class="nav-pill" href="#exemplar">Exemplar</a>
+    <a class="nav-pill" href="#recall">Quick recall</a>
+  </div>
+</nav>
+
+<main id="lesson-start">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT Class 11 Physics · Chapter 10 · Section 10.4</div>
+    <h1>Ideal-Gas Equation &amp; Absolute Temperature</h1>
+    <p class="sub">One gas, two experiments, one simple equation. Discover why gas pressure can act as a thermometer — and why physicists measure gas temperatures in kelvin.</p>
+    <div class="meta-row">
+      <span class="meta-chip">8-minute concept lesson</span>
+      <span class="meta-chip">Live experiments</span>
+      <span class="meta-chip">Aligned maths</span>
+      <span class="meta-chip">Exemplar bridge</span>
+    </div>
+    <div class="color-key" aria-label="Colour coding key">
+      <span><i class="dot" style="background:var(--p-col)"></i><i>P</i> Pressure</span>
+      <span><i class="dot" style="background:var(--v-col)"></i><i>V</i> Volume</span>
+      <span><i class="dot" style="background:var(--t-col)"></i><i>T</i> Temperature</span>
+      <span><i class="dot" style="background:var(--n-col)"></i><i>n</i>, <i>μ</i> Moles &amp; <i>R</i></span>
+    </div>
+  </header>
+
+  <!-- 01 HOOK EXPERIMENT: PREDICT -> WATCH -> WHY -->
+  <section class="block" id="hook">
+    <div class="sec-head">
+      <div class="sec-num">01 / Hook experiment</div>
+      <h2>Warm the same gas. What changes?</h2>
+    </div>
+
+    <div class="steps" id="hook-steps" role="tablist" aria-label="Hook experiment steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="badge-pill" id="hook-mode-pill">🔒 Piston locked</div>
+      <div class="badge-pill right" id="hook-temp-pill">20 °C</div>
+      <canvas id="hook-canvas" width="560" height="250" aria-label="Animated gas cylinder with piston, molecules and pressure gauge"></canvas>
+    </div>
+
+    <div class="readouts">
+      <div class="metric t-m">
+        <span class="mlab">Temperature <i>T</i></span>
+        <span class="mval" id="hk-T">293.15 K</span>
+        <span class="msub" id="hk-tC">20.0 °C</span>
+      </div>
+      <div class="metric p-m">
+        <span class="mlab">Pressure <i>P</i></span>
+        <span class="mval" id="hk-P">100.0 kPa</span>
+        <span class="msub" id="hk-P-sub">1.00 × initial</span>
+      </div>
+      <div class="metric v-m">
+        <span class="mlab">Volume <i>V</i></span>
+        <span class="mval" id="hk-V">1.000 L</span>
+        <span class="msub" id="hk-V-sub">fixed cylinder</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hook-p1">
+      <div class="step-tag">Step 1 · Predict</div>
+      <h3>If the piston is locked and the gas warms from 20 °C to 100 °C, does its volume increase?</h3>
+      <p>A small sample of low-density gas starts at 20 °C inside a frictionless cylinder. We lock the piston in place and heat the gas without adding or removing molecules. Pick what happens:</p>
+      <div class="pred-grid" id="hook-pred-grid">
+        <button class="pbtn" data-ans="vol">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="6" width="22" height="24" rx="3" fill="none" stroke="#0f9467" stroke-width="2.2"/><line x1="7" y1="13" x2="29" y2="13" stroke="#1d2433" stroke-width="3"/><path d="M18 11 L18 5 M15 8 L18 5 L21 8" fill="none" stroke="#0f9467" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Yes — volume rises, <i>P</i> stays fixed</span>
+        </button>
+        <button class="pbtn" data-ans="pres">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="6" width="22" height="24" rx="3" fill="none" stroke="#0b7fb8" stroke-width="2.2"/><line x1="7" y1="15" x2="29" y2="15" stroke="#1d2433" stroke-width="3"/><circle cx="18" cy="23" r="4.5" fill="none" stroke="#0b7fb8" stroke-width="2"/><line x1="18" y1="23" x2="21.5" y2="20" stroke="#d6345a" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>No — pressure rises, <i>V</i> stays fixed</span>
+        </button>
+        <button class="pbtn" data-ans="both">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="6" width="22" height="24" rx="3" fill="none" stroke="#c76f07" stroke-width="2.2"/><path d="M13 24 L13 13 M10 16 L13 13 L16 16" fill="none" stroke="#0f9467" stroke-width="2" stroke-linecap="round"/><path d="M23 24 L23 13 M20 16 L23 13 L26 16" fill="none" stroke="#0b7fb8" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Both volume and pressure rise</span>
+        </button>
+        <button class="pbtn" data-ans="none">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="6" width="22" height="24" rx="3" fill="none" stroke="#677085" stroke-width="2.2"/><line x1="12" y1="16" x2="24" y2="16" stroke="#677085" stroke-width="2.4" stroke-linecap="round"/><line x1="12" y1="22" x2="24" y2="22" stroke="#677085" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>Neither <i>P</i> nor <i>V</i> changes</span>
+        </button>
+      </div>
+      <button class="btn go" id="hook-start" disabled>Pick your guess first</button>
+      <p class="small">Schematic, not a molecular simulation. Dots represent the same fixed number of particles in both modes.</p>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hook-p2" hidden>
+      <div class="step-tag">Step 2 · Watch</div>
+      <h3>Heating the locked cylinder from 20 °C to 100 °C…</h3>
+      <p>Watch the molecules speed up and strike the locked piston harder — keep an eye on the pressure gauge and volume readout.</p>
+      <div class="progress-bar"><i id="hook-prog"></i></div>
+      <button class="btn" id="hook-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why -->
+    <div class="panel" id="hook-p3" hidden>
+      <div class="step-tag">Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+      <div class="explain-box">
+        <p><b>Locked piston (fixed <i>V</i>):</b> No. The rigid cylinder prevents expansion. As temperature rises from 293.15 K to 373.15 K, molecules hit the walls faster and harder, so pressure climbs from 100.0 kPa to 127.3 kPa. At fixed volume and amount, pressure is proportional to absolute temperature.</p>
+        <p><b>Free piston (fixed <i>P</i>):</b> Now unlock the piston below! When pressure stays constant at 100.0 kPa, heating the same gas pushes the piston upward so the volume expands from 1.000 L to 1.273 L.</p>
+      </div>
+
+      <h3>Explore both modes yourself</h3>
+      <div class="seg" id="hook-mode-seg">
+        <button data-mode="locked" class="on">🔒 Lock piston · volume fixed</button>
+        <button data-mode="free">↔ Free piston · pressure fixed</button>
+      </div>
+      <div class="sl">
+        <label for="hook-slider">Gas temperature <b id="hook-slider-val">100 °C</b></label>
+        <input type="range" id="hook-slider" class="t-sl" min="20" max="100" step="1" value="100">
+        <div class="sl-ends"><span>20 °C · initial</span><span>100 °C · warmer</span></div>
+      </div>
+      <p class="small" id="hook-mode-caption">Locked: With the same gas amount and fixed volume, a higher temperature produces higher pressure.</p>
+      <button class="btn" id="hook-replay">↺ Reset &amp; try prediction again</button>
+    </div>
+  </section>
+
+  <!-- 02 TWO GAS LAWS -->
+  <section class="block" id="laws">
+    <div class="sec-head">
+      <div class="sec-num">02 / What experiments established</div>
+      <h2>Two laws become one idea</h2>
+    </div>
+
+    <!-- Visual 2A: Boyle's Law -->
+    <div class="panel">
+      <div class="step-tag" style="color:var(--p-col)">Boyle’s law · Keep temperature <i>T</i> fixed</div>
+      <div class="stage-wrap">
+        <div class="badge-pill"><i>T</i> = 300 K (fixed)</div>
+        <div class="badge-pill right" id="boyle-pv-pill"><i>PV</i> = 100.0 kPa·L</div>
+        <canvas id="boyle-canvas" width="560" height="210" aria-label="Interactive Boyle's law cylinder and pressure versus volume curve"></canvas>
+      </div>
+      <div class="sl">
+        <label for="boyle-slider">Adjust volume <i>V</i> <b id="boyle-v-val">1.00 L → <i>P</i> = 100.0 kPa</b></label>
+        <input type="range" id="boyle-slider" class="v-sl" min="0.45" max="2.00" step="0.05" value="1.00">
+        <div class="sl-ends"><span>0.45 L (compressed)</span><span>2.00 L (expanded)</span></div>
+      </div>
+      <p>Compress the gas at constant temperature and its pressure rises. The pressure–volume graph is an inverse curve (hyperbola), not a straight line: more volume means less pressure.</p>
+      <div class="math-board">
+        \[ PV = \text{constant} \]
+      </div>
+    </div>
+
+    <!-- Visual 2B: Charles' Law -->
+    <div class="panel">
+      <div class="step-tag" style="color:var(--v-col)">Charles’ law · Keep pressure <i>P</i> fixed</div>
+      <div class="stage-wrap">
+        <div class="badge-pill"><i>P</i> = 100 kPa (fixed)</div>
+        <div class="badge-pill right" id="charles-vt-pill"><i>V</i>/<i>T</i> = 3.41 mL/K</div>
+        <canvas id="charles-canvas" width="560" height="215" aria-label="Interactive Charles' law free piston and volume versus kelvin temperature line"></canvas>
+      </div>
+      <div class="sl">
+        <label for="charles-slider">Adjust temperature <b id="charles-t-val">20 °C (293.15 K) → <i>V</i> = 1.000 L</b></label>
+        <input type="range" id="charles-slider" class="t-sl" min="0" max="350" step="1" value="20">
+        <div class="sl-ends"><span>0 °C (273.15 K)</span><span>350 °C (623.15 K)</span></div>
+      </div>
+      <div class="chip-row" id="charles-presets">
+        <button class="chip-btn on" data-tc="20">20 °C (1.00× <i>V</i>)</button>
+        <button class="chip-btn" data-tc="40">40 °C (1.07× <i>V</i>)</button>
+        <button class="chip-btn" data-tc="313.2">313.2 °C (2.00× <i>V</i>)</button>
+      </div>
+      <p>Warm a freely moving piston at constant pressure and its volume rises along a straight line through the origin on the idealized kelvin scale.</p>
+      <div class="math-board green">
+        \[ \frac{V}{T} = \text{constant} \]
+      </div>
+
+      <!-- Predict right where Charles' law is shown -->
+      <div class="predict-inline" id="charles-predict">
+        <div class="ptag">Predict right here</div>
+        <div class="pq">At fixed pressure, can you double a gas’s volume just by warming it from 20 °C to 40 °C?</div>
+        <div class="seg" id="charles-pred-btns">
+          <button data-ans="yes">Yes — 40 °C is double 20 °C</button>
+          <button data-ans="no">No — volume grows only slightly</button>
+        </div>
+        <div id="charles-pred-out" hidden></div>
+      </div>
+    </div>
+
+    <div class="warn">
+      <b>Assumptions matter.</b> These laws are good approximations for low-density (sufficiently dilute) gases. For a fixed sample: Boyle’s law requires constant <i>T</i>; Charles’ law requires constant <i>P</i>. They are not two claims about the same unrestricted experiment.
+    </div>
+  </section>
+
+  <!-- 03 THE IDEAL-GAS EQUATION -->
+  <section class="block" id="equation">
+    <div class="sec-head">
+      <div class="sec-num">03 / NCERT equations 10.2</div>
+      <h2>The ideal-gas equation</h2>
+    </div>
+
+    <!-- Visual 3A: Interactive Ideal-Gas Chamber -->
+    <div class="panel">
+      <div class="step-tag" style="color:var(--n-col)">Interactive gas law explorer · Vary <i>n</i>, <i>T</i> and <i>V</i></div>
+      <div class="stage-wrap">
+        <div class="badge-pill" id="ig-eq-pill"><i>PV</i> = <i>nRT</i></div>
+        <div class="badge-pill right" id="ig-j-pill"><i>PV</i> = 2493 J</div>
+        <canvas id="ideal-canvas" width="560" height="190" aria-label="Interactive ideal gas container showing molecules responding to moles, temperature, and volume"></canvas>
+      </div>
+      <div class="readouts">
+        <div class="metric p-m">
+          <span class="mlab">Pressure <i>P</i></span>
+          <span class="mval" id="ig-P">101.3 kPa</span>
+          <span class="msub" id="ig-Pa">1.013 × 10<sup>5</sup> Pa</span>
+        </div>
+        <div class="metric v-m">
+          <span class="mlab">Volume <i>V</i></span>
+          <span class="mval" id="ig-V">24.6 L</span>
+          <span class="msub" id="ig-Vm3">0.0246 m<sup>3</sup></span>
+        </div>
+        <div class="metric n-m">
+          <span class="mlab">Amount <i>n</i> (<i>μ</i>)</span>
+          <span class="mval" id="ig-n">1.00 mol</span>
+          <span class="msub" id="ig-T-sub">at 300 K</span>
+        </div>
+      </div>
+      <div class="sl">
+        <label for="ig-n-sl">Amount of gas <i>n</i> (NCERT <i>μ</i>) <b id="ig-n-val">1.00 mol</b></label>
+        <input type="range" id="ig-n-sl" class="n-sl" min="0.50" max="2.50" step="0.10" value="1.00">
+      </div>
+      <div class="sl">
+        <label for="ig-T-sl">Absolute temperature <i>T</i> <b id="ig-T-val">300 K</b></label>
+        <input type="range" id="ig-T-sl" class="t-sl" min="150" max="600" step="10" value="300">
+      </div>
+      <div class="sl">
+        <label for="ig-V-sl">Volume <i>V</i> <b id="ig-V-val">24.6 L</b></label>
+        <input type="range" id="ig-V-sl" class="v-sl" min="10.0" max="50.0" step="0.2" value="24.6">
+      </div>
+
+      <p>Combine Boyle’s observation (at constant <i>T</i>, <i>PV</i> is fixed) and Charles’ observation (at constant <i>P</i>, <i>V</i>/<i>T</i> is fixed) for a fixed amount of gas, then allow the amount to vary:</p>
+
+      <div class="math-board violet">
+        <div class="board-cap">Combining the laws · aligned steps</div>
+        \[
+        \begin{aligned}
+        \frac{PV}{T} &= \text{constant} \\
+        \frac{PV}{T} &= nR \\
+        PV &= nRT
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="note">
+        <b>NCERT notation:</b> NCERT denotes the number of moles by <i>μ</i>, writing \(PV = \mu RT\). The symbol <i>n</i> here means exactly the same thing: amount of gas in moles, not number of individual molecules.
+      </div>
+
+      <div class="sym-grid">
+        <div class="sym-card"><span class="sym-badge" style="background:var(--p-col)"><i>P</i></span><div><b>Pressure</b><div class="small">SI unit: Pa (N m<sup>−2</sup>)</div></div></div>
+        <div class="sym-card"><span class="sym-badge" style="background:var(--v-col)"><i>V</i></span><div><b>Volume</b><div class="small">SI unit: m<sup>3</sup> (1 m<sup>3</sup> = 1000 L)</div></div></div>
+        <div class="sym-card"><span class="sym-badge" style="background:var(--n-col)"><i>n</i></span><div><b>Moles (NCERT <i>μ</i>)</b><div class="small">SI unit: mol</div></div></div>
+        <div class="sym-card"><span class="sym-badge" style="background:var(--t-col)"><i>T</i></span><div><b>Absolute temp.</b><div class="small">SI unit: K (never °C directly)</div></div></div>
+      </div>
+
+      <div class="math-board">
+        <div class="board-cap">Universal gas constant</div>
+        \[ R = 8.31\text{ J mol}^{-1}\text{ K}^{-1} \]
+      </div>
+
+      <p class="small"><b>Units check:</b> <i>PV</i> has units Pa·m<sup>3</sup> = J. So <i>nRT</i> must also give joules. Always use kelvin in a gas-law calculation, never Celsius directly.</p>
+    </div>
+
+    <!-- Worked Example -->
+    <div class="panel">
+      <div class="step-tag">Worked example · Find volume</div>
+      <h3>What volume does 1.00 mol of ideal gas occupy at 300 K and 1.013 × 10<sup>5</sup> Pa?</h3>
+
+      <!-- Visual 3B: 24.6 L Cube Scale -->
+      <div class="stage-wrap">
+        <canvas id="vol-canvas" width="560" height="135" aria-label="Visual scale showing 24.6 litres is a cube about 29 cm on each side"></canvas>
+      </div>
+
+      <div class="gti-grid">
+        <div class="gti-item"><b>Given</b>Amount: <i>n</i> = 1.00 mol; temperature: <i>T</i> = 300 K; pressure: <i>P</i> = 1.013 × 10<sup>5</sup> Pa.</div>
+        <div class="gti-item"><b>To find</b>Volume <i>V</i> in cubic metres (m<sup>3</sup>) and litres (L).</div>
+        <div class="gti-item"><b>Idea</b>Rearrange the ideal-gas equation to isolate <i>V</i>, then substitute consistent SI units.</div>
+      </div>
+
+      <div class="math-board green">
+        <div class="board-cap">Steps · equals signs aligned</div>
+        \[
+        \begin{aligned}
+        PV &= nRT \\
+        V &= \frac{nRT}{P} \\
+        V &= \frac{1.00 \times 8.31 \times 300}{1.013 \times 10^{5}}\text{ m}^{3} \\
+        V &= 0.02461\text{ m}^{3} \\
+        V &= 24.6\text{ L}
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="rule-box">Answer: About 24.6 L. This is why the convenient estimate “1 mol near room temperature and atmospheric pressure occupies roughly 24 L” works.</div>
+    </div>
+  </section>
+
+  <!-- 04 ABSOLUTE ZERO -->
+  <section class="block" id="abszero">
+    <div class="sec-head">
+      <div class="sec-num">04 / NCERT equations 10.3 · Figures 10.2–10.4</div>
+      <h2>How a gas reveals absolute zero</h2>
+    </div>
+
+    <!-- Visual 4A: Constant-volume gas thermometer graph -->
+    <div class="panel">
+      <div class="step-tag" style="color:var(--p-col)">Constant-volume gas thermometer · Extrapolation</div>
+      <div class="stage-wrap">
+        <div class="badge-pill" id="abs-pill">Gas A: 0 °C → 100.0 kPa</div>
+        <canvas id="abs-canvas" width="560" height="245" aria-label="Graph of pressure versus Celsius temperature extrapolating to minus 273.15 degrees Celsius"></canvas>
+      </div>
+      <div class="readouts">
+        <div class="metric t-m">
+          <span class="mlab">Celsius <i>t</i><sub>C</sub></span>
+          <span class="mval" id="abs-tC">0 °C</span>
+          <span class="msub">ice point = 0 °C</span>
+        </div>
+        <div class="metric p-m">
+          <span class="mlab">Pressure (fixed <i>V</i>)</span>
+          <span class="mval" id="abs-P">100.0 kPa</span>
+          <span class="msub">Gas A reading</span>
+        </div>
+        <div class="metric n-m">
+          <span class="mlab">Absolute <i>T</i></span>
+          <span class="mval" id="abs-K">273.15 K</span>
+          <span class="msub"><i>t</i><sub>C</sub> + 273.15 K</span>
+        </div>
+      </div>
+      <div class="sl">
+        <label for="abs-slider">Change temperature of constant-volume gas <b id="abs-sl-val">0 °C</b></label>
+        <input type="range" id="abs-slider" class="t-sl" min="0" max="150" step="1" value="0">
+        <div class="sl-ends"><span>0 °C</span><span>150 °C</span></div>
+      </div>
+      <div class="chip-row">
+        <button class="chip-btn" id="abs-gas2-btn">+ Compare a 2nd dilute gas (Gas B)</button>
+      </div>
+      <p class="small"><b>Blue solid line:</b> ideal-gas model at ordinary temperatures. <b>Orange dashed line:</b> extrapolation back to absolute zero; no real gas is assumed to stay gaseous all the way down.</p>
+
+      <p>At fixed volume and fixed gas amount, the ideal-gas equation becomes a pressure thermometer: pressure is directly proportional to kelvin temperature. Extending the straight-line graph of pressure versus Celsius temperature hits zero pressure at −273.15 °C.</p>
+      <div class="math-board">
+        \[ \frac{P}{T} = \text{constant} \quad (\text{at fixed volume and amount}) \]
+      </div>
+
+      <div class="warn">
+        <b>Important distinction:</b> −273.15 °C is an extrapolated zero-pressure intercept of the ideal-gas line, not an experimental claim that every real gas can be cooled to that temperature while remaining a gas. Real gases condense, and ideal-gas behaviour fails sufficiently near condensation.
+      </div>
+
+      <!-- Predict right where absolute zero extrapolation is shown -->
+      <div class="predict-inline" id="abs-predict">
+        <div class="ptag">Predict right here</div>
+        <div class="pq">Two different dilute gases are calibrated by pressure at the same fixed volume. Do they indicate different absolute-zero intercepts?</div>
+        <div class="seg" id="abs-pred-btns">
+          <button data-ans="yes">Yes — each gas has its own intercept</button>
+          <button data-ans="no">No — both extrapolate to −273.15 °C</button>
+        </div>
+        <div id="abs-pred-out" hidden></div>
+      </div>
+    </div>
+
+    <!-- Visual 4B: Celsius vs Kelvin dual thermometer -->
+    <div class="panel">
+      <div class="step-tag" style="color:var(--t-col)">Celsius and kelvin · Same step size, different zero</div>
+      <div class="stage-wrap">
+        <canvas id="scale-canvas" width="560" height="175" aria-label="Side by side Celsius and Kelvin temperature scales moving together"></canvas>
+      </div>
+      <div class="sl">
+        <label for="scale-slider">Slide temperature across both scales <b id="scale-val">0.00 °C ↔ 273.15 K</b></label>
+        <input type="range" id="scale-slider" class="t-sl" min="-273.15" max="100" step="0.05" value="0">
+        <div class="sl-ends"><span>−273.15 °C (0 K)</span><span>100 °C (373.15 K)</span></div>
+      </div>
+      <div class="chip-row" id="scale-presets">
+        <button class="chip-btn" data-c="-273.15">Absolute zero</button>
+        <button class="chip-btn on" data-c="0">Ice point (0 °C)</button>
+        <button class="chip-btn" data-c="20">Room (20 °C)</button>
+        <button class="chip-btn" data-c="100">Boiling (100 °C)</button>
+      </div>
+      <p><b>Celsius:</b> 0 °C is the familiar ice-point reference near standard pressure; negative values are possible. <b>Kelvin:</b> 0 K is absolute zero, and a change of 1 K equals a change of 1 °C.</p>
+      <div class="math-board rose">
+        \[ T = t_{\text{C}} + 273.15\text{ K} \]
+      </div>
+      <div class="conv-grid">
+        <div class="conv-card">−273.15 °C ↔ 0 K<span>Absolute zero</span></div>
+        <div class="conv-card">0 °C ↔ 273.15 K<span>Ice point</span></div>
+        <div class="conv-card">100 °C ↔ 373.15 K<span>Steam point</span></div>
+      </div>
+      <div class="note">
+        <b>Connection to §10.3:</b> Liquid thermometers can disagree away from calibration points because materials expand differently. A sufficiently dilute gas gives a more universal temperature reference. <b>Coming next (§10.5):</b> thermal expansion explains the motion of thermometer liquids, metal lids and heated gases.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 NCERT EXEMPLAR CONNECTION -->
+  <section class="block" id="exemplar">
+    <div class="sec-head">
+      <div class="sec-num">05 / NCERT Exemplar connection</div>
+      <h2>Apply the absolute scale</h2>
+    </div>
+
+    <div class="warn">
+      <b>Source check:</b> The linked NCERT Class XI Thermal Properties of Matter Exemplar (Chapter 11 in that collection) contains no question specifically asking for the ideal-gas equation or zero-pressure extrapolation. Exemplar 11.16 is a clearly labelled temperature-scale bridge from §10.3, extended here into kelvin; it is not misrepresented as an ideal-gas question.
+    </div>
+
+    <div class="panel">
+      <div class="step-tag">Exemplar 11.16 · Equal numerical readings on Celsius and Fahrenheit scales</div>
+      <h3>Where do the Celsius and Fahrenheit scales read the exact same number?</h3>
+
+      <!-- Visual 5A: t_F vs t_C intersection graph -->
+      <div class="stage-wrap">
+        <div class="badge-pill" id="ex-pill"><i>t</i><sub>C</sub> = −40 °C, <i>t</i><sub>F</sub> = −40 °F</div>
+        <canvas id="ex-canvas" width="560" height="220" aria-label="Graph showing Fahrenheit versus Celsius crossing the equality line at minus 40"></canvas>
+      </div>
+      <div class="sl">
+        <label for="ex-slider">Scrub <i>t</i><sub>C</sub> to find where <i>t</i><sub>F</sub> = <i>t</i><sub>C</sub> <b id="ex-read">−40 °C = −40 °F (233.15 K)</b></label>
+        <input type="range" id="ex-slider" class="t-sl" min="-60" max="100" step="1" value="-40">
+        <div class="sl-ends"><span>−60 °C</span><span>−40 °C (cross)</span><span>100 °C</span></div>
+      </div>
+      <div class="chip-row">
+        <button class="chip-btn on" id="ex-jump-btn">Jump to intersection (−40 °C)</button>
+      </div>
+
+      <p><b>Question:</b> Find the temperature with the same numerical value on the Celsius and Fahrenheit scales. Then express that temperature on the absolute scale.</p>
+
+      <div class="gti-grid">
+        <div class="gti-item"><b>Given</b>For the same temperature, the Celsius and Fahrenheit numerical readings are equal. Let both equal <i>x</i>.</div>
+        <div class="gti-item"><b>To find</b>The common reading in degrees Celsius and degrees Fahrenheit, and the equivalent kelvin temperature.</div>
+        <div class="gti-item"><b>Idea</b>Use the linear scale-conversion rule from §10.3; once the Celsius reading is known, add 273.15.</div>
+      </div>
+
+      <div class="math-board">
+        <div class="board-cap">Step 1 · Scale equation</div>
+        \[
+        \begin{aligned}
+        t_{\text{F}} &= \frac{9}{5}t_{\text{C}} + 32 \\
+        x &= \frac{9}{5}x + 32 \\
+        5x &= 9x + 160 \\
+        -4x &= 160 \\
+        x &= -40
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="math-board rose">
+        <div class="board-cap">Step 2 · Convert to absolute temperature</div>
+        \[
+        \begin{aligned}
+        T &= t_{\text{C}} + 273.15 \\
+        T &= -40 + 273.15 \\
+        T &= 233.15\text{ K}
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="rule-box">Answer: −40 °C = −40 °F numerically. On the kelvin scale it is 233.15 K.</div>
+      <p class="small">For the full Exemplar problem set see the official NCERT Exemplar PDF. The linked chapter has no separate solutions PDF recorded in the source database.</p>
+    </div>
+  </section>
+
+  <!-- 06 QUICK RECALL -->
+  <section class="block" id="recall">
+    <div class="sec-head">
+      <div class="sec-num">06 / Quick recall · Tap to reveal</div>
+      <h2>Five things to check in 60 seconds</h2>
+    </div>
+    <p class="small" id="recall-count">0 of 5 revealed</p>
+
+    <div class="recall-list" id="recall-list">
+      <details class="rcard">
+        <summary>1. At fixed temperature, if the volume of a dilute gas is halved, what happens to its pressure?</summary>
+        <div class="rans">It doubles (for the same gas amount), because \(PV = \text{constant}\).</div>
+      </details>
+      <details class="rcard">
+        <summary>2. At constant pressure, which temperature scale must be used in Charles’ law?</summary>
+        <div class="rans"><b>Kelvin.</b> Volume is proportional to absolute temperature <i>T</i>, not to the numerical Celsius reading <i>t</i><sub>C</sub>.</div>
+      </details>
+      <details class="rcard">
+        <summary>3. What does NCERT’s <i>μ</i> mean in the ideal-gas equation?</summary>
+        <div class="rans"><b>Number of moles of gas.</b> It is the exact same quantity many textbooks denote by <i>n</i>.</div>
+      </details>
+      <details class="rcard">
+        <summary>4. Where does an ideal constant-volume pressure line extrapolate to zero pressure on the Celsius axis?</summary>
+        <div class="rans"><b>−273.15 °C</b>, corresponding to 0 K. Real gases cease to behave ideally near condensation.</div>
+      </details>
+      <details class="rcard">
+        <summary>5. Is a rise of 20 °C also a rise of 20 K?</summary>
+        <div class="rans"><b>Yes.</b> The intervals are the same size; only the zero points differ. However, a temperature of 20 °C is 293.15 K, not 20 K.</div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>Study source: NCERT Class XI Physics, Chapter 10 “Thermal Properties of Matter”, §10.4 and Figs 10.2–10.4; NCERT textbook &amp; Exemplar problems.</div>
+    <div>Interactive teaching page · Aligned LaTeX maths · Mobile-first light theme.</div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const C = {
+    bg: '#faf8f3', ink: '#1d2433', muted: '#677085', border: '#dcd6c9',
+    blue: '#0b7fb8', green: '#0f9467', rose: '#d6345a', violet: '#7046d8', amber: '#c76f07'
+  };
+
+  function setupCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = parseInt(canvas.getAttribute('width'), 10);
+    const h = parseInt(canvas.getAttribute('height'), 10);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawSubLabel(ctx, base, sub, x, y, fontBase, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.font = fontBase;
+    ctx.fillText(base, x, y);
+    const bw = ctx.measureText(base).width;
+    ctx.font = fontBase.replace(/(\d+)px/, (_, n) => Math.max(9, Math.round(+n * 0.72)) + 'px');
+    ctx.fillText(sub, x + bw + 0.5, y + 3.5);
+    ctx.restore();
+  }
+
+  /* ================= TOP NAV ACTIVE STATE ================= */
+  const navLinks = [...document.querySelectorAll('.nav-pill')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => s && io.observe(s));
+
+  /* ================= 01 HOOK EXPERIMENT ================= */
+  const hookCanvas = $('hook-canvas');
+  const hk = setupCanvas(hookCanvas);
+  const T0 = 293.15; // 20 °C
+  let hkState = {
+    step: 1, maxStep: 1, guess: null, mode: 'locked',
+    tC: 20, running: false, paused: false, heatGlow: 0
+  };
+
+  // Gas molecules for hook simulation
+  const hkMols = Array.from({ length: 24 }, (_, i) => ({
+    x: 0.1 + (i % 6) * 0.15 + Math.random() * 0.04,
+    y: 0.15 + Math.floor(i / 6) * 0.2 + Math.random() * 0.05,
+    vx: (Math.random() - 0.5) * 2.2 || 0.9,
+    vy: (Math.random() - 0.5) * 2.2 || -0.9
+  }));
+
+  function hookPhysics() {
+    const T = hkState.tC + 273.15;
+    let P, V;
+    if (hkState.mode === 'locked') {
+      V = 1.000;
+      P = 100.0 * (T / T0);
+    } else {
+      P = 100.0;
+      V = 1.000 * (T / T0);
+    }
+    return { T, P, V };
+  }
+
+  function updateHookReadouts() {
+    const { T, P, V } = hookPhysics();
+    $('hk-T').textContent = T.toFixed(2) + ' K';
+    $('hk-tC').textContent = hkState.tC.toFixed(1) + ' °C';
+    $('hk-P').textContent = P.toFixed(1) + ' kPa';
+    $('hk-P-sub').textContent = (P / 100).toFixed(2) + ' × initial';
+    $('hk-V').textContent = V.toFixed(3) + ' L';
+    $('hk-V-sub').textContent = hkState.mode === 'locked' ? 'fixed cylinder' : (V / 1.0).toFixed(2) + ' × initial';
+    $('hook-mode-pill').textContent = hkState.mode === 'locked' ? '🔒 Piston locked' : '↔ Piston free';
+    $('hook-temp-pill').textContent = Math.round(hkState.tC) + ' °C';
+  }
+
+  function setHookStep(n) {
+    hkState.step = n;
+    hkState.maxStep = Math.max(hkState.maxStep, n);
+    [1, 2, 3].forEach(i => $('hook-p' + i).hidden = i !== n);
+    $('hook-steps').querySelectorAll('button').forEach(b => {
+      const s = +b.dataset.s;
+      b.classList.toggle('on', s === n);
+      b.disabled = s > hkState.maxStep;
+    });
+  }
+  $('hook-steps').querySelectorAll('button').forEach(b => b.onclick = () => setHookStep(+b.dataset.s));
+
+  $('hook-pred-grid').querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      hkState.guess = btn.dataset.ans;
+      $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === btn));
+      $('hook-start').disabled = false;
+      $('hook-start').textContent = '▶ Heat the gas to 100 °C';
+    };
+  });
+
+  $('hook-start').onclick = () => {
+    if (!hkState.guess) return;
+    hkState.mode = 'locked';
+    hkState.tC = 20;
+    hkState.running = true;
+    hkState.paused = false;
+    $('hook-pause').textContent = 'Pause';
+    setHookStep(2);
+  };
+
+  $('hook-pause').onclick = () => {
+    hkState.paused = !hkState.paused;
+    $('hook-pause').textContent = hkState.paused ? '▶ Resume' : 'Pause';
+  };
+
+  function finishHookWatch() {
+    hkState.running = false;
+    hkState.tC = 100;
+    $('hook-slider').value = 100;
+    $('hook-slider-val').textContent = '100 °C';
+    const right = hkState.guess === 'pres';
+    $('hook-verdict').className = 'verdict ' + (right ? 'ok' : 'bad');
+    $('hook-verdict').innerHTML = right
+      ? '<b>✅ Spot on!</b> Volume stayed fixed at 1.000 L while pressure rose from 100.0 kPa to 127.3 kPa.'
+      : '<b>💡 Good test!</b> Look at the readouts: the locked piston kept volume at 1.000 L, so heating raised the pressure to 127.3 kPa instead.';
+    setHookStep(3);
+    updateHookReadouts();
+  }
+
+  $('hook-mode-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      hkState.mode = b.dataset.mode;
+      $('hook-mode-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      $('hook-mode-caption').textContent = hkState.mode === 'locked'
+        ? 'Locked: With the same gas amount and fixed volume, a higher temperature produces higher pressure.'
+        : 'Free piston: With constant external pressure, warming the gas expands its volume proportionally to kelvin temperature.';
+      updateHookReadouts();
+    };
+  });
+
+  $('hook-slider').oninput = e => {
+    hkState.tC = +e.target.value;
+    $('hook-slider-val').textContent = hkState.tC + ' °C';
+    updateHookReadouts();
+  };
+
+  $('hook-replay').onclick = () => {
+    hkState.mode = 'locked';
+    hkState.tC = 20;
+    hkState.running = false;
+    hkState.guess = null;
+    hkState.maxStep = 1;
+    $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.remove('selected'));
+    $('hook-start').disabled = true;
+    $('hook-start').textContent = 'Pick your guess first';
+    $('hook-mode-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.mode === 'locked'));
+    setHookStep(1);
+    updateHookReadouts();
+  };
+
+  function drawHook(dt) {
+    if (hkState.running && !hkState.paused) {
+      hkState.tC = Math.min(100, hkState.tC + dt * 26);
+      hkState.heatGlow = Math.min(1, hkState.heatGlow + dt * 3);
+      $('hook-prog').style.width = ((hkState.tC - 20) / 80 * 100).toFixed(1) + '%';
+      updateHookReadouts();
+      if (hkState.tC >= 100) finishHookWatch();
+    } else {
+      const targetGlow = (hkState.tC - 20) / 80;
+      hkState.heatGlow += (targetGlow - hkState.heatGlow) * Math.min(1, dt * 6);
+    }
+
+    const { ctx, w, h } = hk;
+    const { T, P, V } = hookPhysics();
+    ctx.clearRect(0, 0, w, h);
+
+    // Cylinder geometry
+    const cylX = 160, cylW = 190, cylBot = 212, maxChH = 148;
+    const chH = 104 * V; // 1.000 L -> 104px, 1.273 L -> 132px
+    const pistonY = cylBot - chH;
+
+    // Heater plate & flame under cylinder
+    ctx.fillStyle = '#3b4456';
+    ctx.beginPath();
+    ctx.roundRect(cylX + 8, cylBot + 8, cylW - 16, 12, 4);
+    ctx.fill();
+    if (hkState.heatGlow > 0.04) {
+      const g = ctx.createRadialGradient(cylX + cylW / 2, cylBot + 6, 4, cylX + cylW / 2, cylBot + 6, 75);
+      g.addColorStop(0, `rgba(214,52,90,${0.48 * hkState.heatGlow})`);
+      g.addColorStop(1, 'rgba(214,52,90,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(cylX - 10, cylBot - 22, cylW + 20, 34);
+    }
+
+    // Gas chamber fill
+    const warm = (hkState.tC - 20) / 80;
+    const gasBg = `rgba(${Math.round(11 + warm * 200)}, ${Math.round(127 - warm * 55)}, ${Math.round(184 - warm * 94)}, 0.12)`;
+    ctx.fillStyle = gasBg;
+    ctx.fillRect(cylX + 6, pistonY, cylW - 12, chH);
+
+    // Molecules update & draw
+    const speed = Math.sqrt(T / T0) * 1.15;
+    const molCol = warm > 0.5 ? '#c43b5a' : '#0b7fb8';
+    ctx.fillStyle = molCol;
+    for (const m of hkMols) {
+      m.x += m.vx * dt * 0.55 * speed;
+      m.y += m.vy * dt * 0.55 * speed;
+      if (m.x < 0.05) { m.x = 0.05; m.vx = Math.abs(m.vx); }
+      if (m.x > 0.95) { m.x = 0.95; m.vx = -Math.abs(m.vx); }
+      if (m.y < 0.07) { m.y = 0.07; m.vy = Math.abs(m.vy); }
+      if (m.y > 0.93) { m.y = 0.93; m.vy = -Math.abs(m.vy); }
+      const px = cylX + 10 + m.x * (cylW - 20);
+      const py = pistonY + 6 + m.y * (chH - 12);
+      ctx.beginPath();
+      ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Cylinder walls
+    ctx.strokeStyle = '#3b4456';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cylX, cylBot - maxChH - 12);
+    ctx.lineTo(cylX, cylBot);
+    ctx.lineTo(cylX + cylW, cylBot);
+    ctx.lineTo(cylX + cylW, cylBot - maxChH - 12);
+    ctx.stroke();
+
+    // Piston head & rod
+    ctx.fillStyle = '#535e73';
+    ctx.beginPath();
+    ctx.roundRect(cylX + 4, pistonY - 12, cylW - 8, 12, 3);
+    ctx.fill();
+    ctx.fillStyle = '#8b95a7';
+    ctx.fillRect(cylX + cylW / 2 - 5, pistonY - 46, 10, 34);
+
+    // Lock pins or free arrows
+    if (hkState.mode === 'locked') {
+      ctx.fillStyle = C.amber;
+      ctx.fillRect(cylX - 8, pistonY - 9, 14, 6);
+      ctx.fillRect(cylX + cylW - 6, pistonY - 9, 14, 6);
+    } else {
+      ctx.strokeStyle = C.green;
+      ctx.lineWidth = 2.2;
+      const ax = cylX + cylW / 2 + 18;
+      ctx.beginPath();
+      ctx.moveTo(ax, pistonY - 40); ctx.lineTo(ax, pistonY - 20);
+      ctx.moveTo(ax - 4, pistonY - 35); ctx.lineTo(ax, pistonY - 40); ctx.lineTo(ax + 4, pistonY - 35);
+      ctx.moveTo(ax - 4, pistonY - 25); ctx.lineTo(ax, pistonY - 20); ctx.lineTo(ax + 4, pistonY - 25);
+      ctx.stroke();
+    }
+
+    // Left Thermometer bar
+    const thX = 76, thTop = 62, thH = 132;
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(thX - 8, thTop, 16, thH, 8);
+    ctx.fill(); ctx.stroke();
+    const fillH = 26 + ((hkState.tC - 20) / 80) * (thH - 36);
+    ctx.fillStyle = C.rose;
+    ctx.beginPath();
+    ctx.roundRect(thX - 4.5, thTop + thH - fillH, 9, fillH, 4.5);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(thX, thTop + thH + 4, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = C.muted;
+    ctx.font = '700 11px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Temp', thX, thTop - 8);
+    ctx.fillStyle = C.rose;
+    ctx.font = '800 12px ui-monospace, monospace';
+    ctx.fillText(Math.round(hkState.tC) + ' °C', thX, thTop + thH + 28);
+
+    // Right Pressure Gauge
+    const gx = 452, gy = 136, gr = 48;
+    // Pipe from cylinder to gauge
+    ctx.strokeStyle = '#677085';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cylX + cylW, cylBot - 32);
+    ctx.lineTo(gx, cylBot - 32);
+    ctx.lineTo(gx, gy + gr);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Gauge arc
+    ctx.strokeStyle = '#e6eef5';
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(gx, gy, gr - 10, Math.PI * 0.78, Math.PI * 2.22); ctx.stroke();
+    const pFrac = Math.max(0, Math.min(1, (P - 80) / 70));
+    ctx.strokeStyle = C.blue;
+    ctx.beginPath(); ctx.arc(gx, gy, gr - 10, Math.PI * 0.78, Math.PI * (0.78 + pFrac * 1.44)); ctx.stroke();
+
+    // Needle
+    const ang = Math.PI * (0.78 + pFrac * 1.44);
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.lineTo(gx + Math.cos(ang) * (gr - 14), gy + Math.sin(ang) * (gr - 14));
+    ctx.stroke();
+    ctx.fillStyle = C.ink;
+    ctx.beginPath(); ctx.arc(gx, gy, 4, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = C.muted;
+    ctx.font = '700 11px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Pressure', gx, gy - gr - 10);
+    ctx.fillStyle = C.blue;
+    ctx.font = '800 12px ui-monospace, monospace';
+    ctx.fillText(P.toFixed(1) + ' kPa', gx, gy + 26);
+    ctx.textAlign = 'left';
+  }
+
+  /* ================= 02A BOYLE'S LAW ================= */
+  const boyle = setupCanvas($('boyle-canvas'));
+  let boyleV = 1.00;
+  function drawBoyle() {
+    const { ctx, w, h } = boyle;
+    const P = 100.0 / boyleV;
+    ctx.clearRect(0, 0, w, h);
+
+    // Left mini-piston
+    const cx = 36, cy = 44, cw = 105, ch = 138;
+    const gasH = (boyleV / 2.0) * (ch - 14);
+    const py = cy + ch - gasH;
+    ctx.fillStyle = 'rgba(11,127,184,0.12)';
+    ctx.fillRect(cx + 3, py, cw - 6, gasH);
+    // Dots scaled by density
+    ctx.fillStyle = C.blue;
+    for (let i = 0; i < 16; i++) {
+      const dx = cx + 14 + (i % 4) * 25 + ((i * 7) % 5);
+      const dy = py + 8 + Math.floor(i / 4) * ((gasH - 16) / 3.4);
+      ctx.beginPath(); ctx.arc(dx, dy, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + ch); ctx.lineTo(cx + cw, cy + ch); ctx.lineTo(cx + cw, cy); ctx.stroke();
+    ctx.fillStyle = '#535e73';
+    ctx.fillRect(cx + 3, py - 9, cw - 6, 9);
+    ctx.fillStyle = C.green;
+    ctx.font = '800 12px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('V = ' + boyleV.toFixed(2) + ' L', cx + cw / 2, cy + ch + 18);
+
+    // Right P-V graph
+    const gx = 205, gy = 38, gw = 320, gh = 136;
+    const xOf = v => gx + ((v - 0.3) / 1.85) * gw;
+    const yOf = p => gy + gh - ((p - 30) / 220) * gh;
+
+    // Grid
+    ctx.strokeStyle = '#e7e2d7'; ctx.lineWidth = 1;
+    [50, 100, 150, 200].forEach(p => {
+      const y = yOf(p);
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+    });
+    // Axes
+    ctx.strokeStyle = '#677085'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+    // PV area rectangle
+    const px = xOf(boyleV), pyPt = yOf(P);
+    ctx.fillStyle = 'rgba(11,127,184,0.10)';
+    ctx.fillRect(gx, pyPt, px - gx, gy + gh - pyPt);
+
+    // Hyperbola curve
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    for (let v = 0.42; v <= 2.05; v += 0.03) {
+      const x = xOf(v), y = yOf(100 / v);
+      if (v === 0.42) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Current point
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.blue; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(px, pyPt, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = C.blue; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('P (kPa)', gx + 6, gy + 12);
+    ctx.fillStyle = C.green; ctx.textAlign = 'right';
+    ctx.fillText('V (L)', gx + gw, gy + gh + 18);
+    ctx.fillStyle = C.ink; ctx.font = '700 11.5px ui-monospace, monospace';
+    ctx.textAlign = px > gx + gw - 110 ? 'right' : 'left';
+    ctx.fillText(`(${boyleV.toFixed(2)} L, ${P.toFixed(0)} kPa)`, px + (px > gx + gw - 110 ? -10 : 10), Math.max(gy + 16, pyPt - 8));
+    ctx.textAlign = 'left';
+  }
+  $('boyle-slider').oninput = e => {
+    boyleV = +e.target.value;
+    const P = 100 / boyleV;
+    $('boyle-v-val').innerHTML = `${boyleV.toFixed(2)} L → <i>P</i> = ${P.toFixed(1)} kPa`;
+    $('boyle-pv-pill').innerHTML = `<i>PV</i> = ${(P * boyleV).toFixed(1)} kPa·L`;
+    drawBoyle();
+  };
+
+  /* ================= 02B CHARLES' LAW ================= */
+  const charles = setupCanvas($('charles-canvas'));
+  let chTC = 20, chShowCompare = false;
+  function drawCharles() {
+    const { ctx, w, h } = charles;
+    const T = chTC + 273.15;
+    const V = T / 293.15; // 1.000 L at 20 °C
+    ctx.clearRect(0, 0, w, h);
+
+    // Left mini free piston
+    const cx = 36, cy = 44, cw = 105, ch = 138;
+    const gasH = Math.min(ch - 10, (V / 2.2) * (ch - 12));
+    const py = cy + ch - gasH;
+    ctx.fillStyle = 'rgba(15,148,103,0.13)';
+    ctx.fillRect(cx + 3, py, cw - 6, gasH);
+    ctx.fillStyle = C.green;
+    for (let i = 0; i < 14; i++) {
+      const dx = cx + 15 + (i % 4) * 24;
+      const dy = py + 8 + Math.floor(i / 4) * ((gasH - 16) / 3.3);
+      ctx.beginPath(); ctx.arc(dx, dy, 3.1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + ch); ctx.lineTo(cx + cw, cy + ch); ctx.lineTo(cx + cw, cy); ctx.stroke();
+    ctx.fillStyle = '#535e73';
+    ctx.fillRect(cx + 3, py - 9, cw - 6, 9);
+    ctx.fillStyle = C.green; ctx.font = '800 12px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('V = ' + V.toFixed(3) + ' L', cx + cw / 2, cy + ch + 18);
+
+    // Right V vs T (K) line through origin
+    const gx = 205, gy = 38, gw = 320, gh = 138;
+    const xOf = k => gx + (k / 660) * gw;
+    const yOf = v => gy + gh - (v / 2.25) * gh;
+
+    ctx.strokeStyle = '#e7e2d7'; ctx.lineWidth = 1;
+    [0.5, 1.0, 1.5, 2.0].forEach(v => {
+      const y = yOf(v);
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+    });
+    ctx.strokeStyle = '#677085'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+    // Dashed extrapolation 0 K -> 250 K
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(xOf(0), yOf(0)); ctx.lineTo(xOf(250), yOf(250 / 293.15)); ctx.stroke();
+    ctx.restore();
+
+    // Solid line 250 K -> 630 K
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(xOf(250), yOf(250 / 293.15)); ctx.lineTo(xOf(630), yOf(630 / 293.15)); ctx.stroke();
+
+    // Comparison markers if student answered Predict
+    if (chShowCompare) {
+      [[293.15, '20 °C'], [313.15, '40 °C (+6.8%)'], [586.3, '313.2 °C (2× V)']].forEach(([tk, lbl]) => {
+        const mx = xOf(tk), my = yOf(tk / 293.15);
+        ctx.fillStyle = C.amber;
+        ctx.beginPath(); ctx.arc(mx, my, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 10px -apple-system, sans-serif';
+        ctx.textAlign = tk > 500 ? 'right' : 'left';
+        ctx.fillText(lbl, mx + (tk > 500 ? -6 : 6), my + (tk === 293.15 ? 12 : -7));
+      });
+    }
+
+    // Current point
+    const px = xOf(T), pyPt = yOf(V);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.green; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(px, pyPt, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = C.green; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('V (L)', gx + 6, gy + 12);
+    ctx.fillStyle = C.rose; ctx.textAlign = 'right';
+    ctx.fillText('T (K)', gx + gw, gy + gh + 18);
+    ctx.fillStyle = C.muted; ctx.font = '700 10.5px ui-monospace, monospace'; ctx.textAlign = 'left';
+    ctx.fillText('0 K', gx + 2, gy + gh + 15);
+  }
+
+  function setCharlesTC(val) {
+    chTC = val;
+    $('charles-slider').value = Math.round(val);
+    const T = chTC + 273.15, V = T / 293.15;
+    $('charles-t-val').innerHTML = `${chTC.toFixed(1)} °C (${T.toFixed(2)} K) → <i>V</i> = ${V.toFixed(3)} L`;
+    $('charles-presets').querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.tc - chTC) < 0.6));
+    drawCharles();
+  }
+  $('charles-slider').oninput = e => setCharlesTC(+e.target.value);
+  $('charles-presets').querySelectorAll('.chip-btn').forEach(b => b.onclick = () => setCharlesTC(+b.dataset.tc));
+
+  $('charles-pred-btns').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      const right = b.dataset.ans === 'no';
+      chShowCompare = true;
+      setCharlesTC(40);
+      $('charles-pred-btns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      const out = $('charles-pred-out');
+      out.hidden = false;
+      out.className = 'verdict ' + (right ? 'ok' : 'bad');
+      out.innerHTML = (right ? '<b>✅ Correct!</b> ' : '<b>💡 Careful with Celsius!</b> ') +
+        'No. In kelvin those temperatures are 293.15 K and 313.15 K, so the ideal-gas volume increases only by about <b>6.8%</b>. To double the volume from 20 °C at fixed pressure, the gas would need to reach <b>586.3 K</b>, or about <b>313.2 °C</b> (marked on the graph above).';
+    };
+  });
+
+  /* ================= 03 IDEAL-GAS EXPLORER & 24.6 L VISUAL ================= */
+  const igCanvas = setupCanvas($('ideal-canvas'));
+  let ig = { n: 1.00, T: 300, V: 24.6 };
+  const igMols = Array.from({ length: 48 }, () => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - 0.5) * 2.2 || 0.8,
+    vy: (Math.random() - 0.5) * 2.2 || -0.8
+  }));
+
+  function updateIdealUI() {
+    const Ppa = (ig.n * 8.31 * ig.T) / (ig.V / 1000);
+    const Pkpa = Ppa / 1000;
+    const pvJ = ig.n * 8.31 * ig.T;
+    $('ig-P').textContent = Pkpa.toFixed(1) + ' kPa';
+    $('ig-Pa').innerHTML = (Ppa / 1e5).toFixed(3) + ' × 10<sup>5</sup> Pa';
+    $('ig-V').textContent = ig.V.toFixed(1) + ' L';
+    $('ig-Vm3').innerHTML = (ig.V / 1000).toFixed(4) + ' m<sup>3</sup>';
+    $('ig-n').textContent = ig.n.toFixed(2) + ' mol';
+    $('ig-T-sub').textContent = 'at ' + ig.T + ' K';
+    $('ig-n-val').textContent = ig.n.toFixed(2) + ' mol';
+    $('ig-T-val').textContent = ig.T + ' K';
+    $('ig-V-val').textContent = ig.V.toFixed(1) + ' L';
+    $('ig-j-pill').innerHTML = `<i>PV</i> = <i>nRT</i> = ${Math.round(pvJ)} J`;
+  }
+  $('ig-n-sl').oninput = e => { ig.n = +e.target.value; updateIdealUI(); };
+  $('ig-T-sl').oninput = e => { ig.T = +e.target.value; updateIdealUI(); };
+  $('ig-V-sl').oninput = e => { ig.V = +e.target.value; updateIdealUI(); };
+
+  function drawIdeal(dt) {
+    const { ctx, w, h } = igCanvas;
+    ctx.clearRect(0, 0, w, h);
+    const boxX = 32, boxY = 44, maxW = 496, boxH = 122;
+    const curW = 110 + ((ig.V - 10) / 40) * (maxW - 110);
+
+    // Outer track
+    ctx.fillStyle = '#f2eee6';
+    ctx.fillRect(boxX, boxY, maxW, boxH);
+    // Active gas region
+    const tNorm = (ig.T - 150) / 450;
+    ctx.fillStyle = `rgba(${Math.round(11 + tNorm * 200)}, ${Math.round(127 - tNorm * 55)}, ${Math.round(184 - tNorm * 95)}, 0.13)`;
+    ctx.fillRect(boxX, boxY, curW, boxH);
+
+    // Molecules
+    const count = Math.round(ig.n * 18);
+    const sp = Math.sqrt(ig.T / 300) * 1.1;
+    ctx.fillStyle = tNorm > 0.55 ? C.rose : C.blue;
+    for (let i = 0; i < count; i++) {
+      const m = igMols[i];
+      m.x += m.vx * dt * 0.42 * sp;
+      m.y += m.vy * dt * 0.65 * sp;
+      if (m.x < 0.03) { m.x = 0.03; m.vx = Math.abs(m.vx); }
+      if (m.x > 0.97) { m.x = 0.97; m.vx = -Math.abs(m.vx); }
+      if (m.y < 0.07) { m.y = 0.07; m.vy = Math.abs(m.vy); }
+      if (m.y > 0.93) { m.y = 0.93; m.vy = -Math.abs(m.vy); }
+      ctx.beginPath();
+      ctx.arc(boxX + 6 + m.x * (curW - 12), boxY + 6 + m.y * (boxH - 12), 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Chamber walls & movable right piston
+    ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(boxX + maxW, boxY); ctx.lineTo(boxX, boxY); ctx.lineTo(boxX, boxY + boxH); ctx.lineTo(boxX + maxW, boxY + boxH);
+    ctx.stroke();
+    ctx.fillStyle = '#535e73';
+    ctx.fillRect(boxX + curW - 5, boxY + 2, 10, boxH - 4);
+  }
+
+  // Worked example 24.6 L visual cube
+  function drawVolCube() {
+    const { ctx, w, h } = setupCanvas($('vol-canvas'));
+    ctx.clearRect(0, 0, w, h);
+    // Isometric-style 29 cm cube on left
+    const x = 105, y = 46, s = 58, dx = 24, dy = -16;
+    ctx.fillStyle = 'rgba(15,148,103,0.16)';
+    ctx.strokeStyle = C.green; ctx.lineWidth = 2;
+    // Front face
+    ctx.fillRect(x, y, s, s); ctx.strokeRect(x, y, s, s);
+    // Top face
+    ctx.beginPath();
+    ctx.moveTo(x, y); ctx.lineTo(x + dx, y + dy); ctx.lineTo(x + s + dx, y + dy); ctx.lineTo(x + s, y); ctx.closePath();
+    ctx.fillStyle = 'rgba(15,148,103,0.26)'; ctx.fill(); ctx.stroke();
+    // Side face
+    ctx.beginPath();
+    ctx.moveTo(x + s, y); ctx.lineTo(x + s + dx, y + dy); ctx.lineTo(x + s + dx, y + s + dy); ctx.lineTo(x + s, y + s); ctx.closePath();
+    ctx.fillStyle = 'rgba(15,148,103,0.10)'; ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = C.ink; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('24.6 L', x + s / 2, y + s / 2 + 5);
+    ctx.fillStyle = C.muted; ctx.font = '700 11px -apple-system, sans-serif';
+    ctx.fillText('~29 cm', x + s / 2, y + s + 16);
+
+    // Explanatory callout on right
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.ink; ctx.font = '800 14px -apple-system, sans-serif';
+    ctx.fillText('1.00 mol at 300 K & 1.013 × 10⁵ Pa', 225, 52);
+    ctx.fillStyle = C.soft; ctx.font = '600 12.5px -apple-system, sans-serif';
+    ctx.fillText('Occupies 0.02461 m³ = 24.6 L', 225, 76);
+    ctx.fillStyle = C.muted; ctx.font = '600 12px -apple-system, sans-serif';
+    ctx.fillText('A cube about 29 cm on each side (≈ 24 one-litre bottles).', 225, 98);
+  }
+
+  /* ================= 04A ABSOLUTE ZERO EXTRAPOLATION ================= */
+  const absC = setupCanvas($('abs-canvas'));
+  let absTC = 0, showGas2 = false;
+  function drawAbsZero() {
+    const { ctx, w, h } = absC;
+    ctx.clearRect(0, 0, w, h);
+
+    const gx = 54, gy = 38, gw = 478, gh = 166;
+    const xOf = tc => gx + ((tc + 300) / 470) * gw;
+    const yOf = p => gy + gh - (p / 190) * gh;
+
+    // Subtle condensation zone near -273.15 °C
+    ctx.fillStyle = 'rgba(199,111,7,0.08)';
+    ctx.fillRect(xOf(-273.15), gy, xOf(-180) - xOf(-273.15), gh);
+    ctx.fillStyle = C.amber; ctx.font = '700 10px -apple-system, sans-serif';
+    ctx.fillText('Real gases condense', xOf(-266), gy + 14);
+
+    // Grid
+    ctx.strokeStyle = '#e7e2d7'; ctx.lineWidth = 1;
+    [50, 100, 150].forEach(p => {
+      const y = yOf(p);
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+    });
+    // Zero-Celsius vertical axis
+    ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(xOf(0), gy); ctx.lineTo(xOf(0), gy + gh); ctx.stroke();
+    // Bottom P=0 axis
+    ctx.strokeStyle = '#677085'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+    // Helper to plot a gas line (slope determined by P0 at 0 °C)
+    function plotGas(pAt0, solidCol, label) {
+      const pOf = tc => pAt0 * ((tc + 273.15) / 273.15);
+      // Dashed extrapolation -273.15 to 0
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = C.amber; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(xOf(-273.15), yOf(0)); ctx.lineTo(xOf(0), yOf(pAt0)); ctx.stroke();
+      ctx.restore();
+      // Solid measured range 0 to 150
+      ctx.strokeStyle = solidCol; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xOf(0), yOf(pAt0)); ctx.lineTo(xOf(150), yOf(pOf(150))); ctx.stroke();
+      // Label near end
+      ctx.fillStyle = solidCol; ctx.font = '800 11px -apple-system, sans-serif';
+      ctx.fillText(label, xOf(150) - 42, yOf(pOf(150)) - 8);
+      return pOf;
+    }
+
+    const pA = plotGas(100.0, C.blue, 'Gas A');
+    if (showGas2) plotGas(64.0, C.violet, 'Gas B');
+
+    // Intercept marker at -273.15 °C
+    ctx.fillStyle = C.rose;
+    ctx.beginPath(); ctx.arc(xOf(-273.15), yOf(0), 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '800 11px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('−273.15 °C (0 K)', xOf(-273.15) + 34, yOf(0) + 18);
+
+    // Axis ticks
+    ctx.fillStyle = C.muted; ctx.font = '700 10.5px ui-monospace, monospace';
+    ctx.fillText('0 °C', xOf(0), yOf(0) + 18);
+    ctx.fillText('150 °C', xOf(150), yOf(0) + 18);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.blue; ctx.font = '800 11.5px -apple-system, sans-serif';
+    ctx.fillText('P (kPa)', xOf(0) + 6, gy + 12);
+
+    // Current movable point on Gas A
+    const curP = pA(absTC);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.blue; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(xOf(absTC), yOf(curP), 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    $('abs-tC').textContent = absTC + ' °C';
+    $('abs-P').textContent = curP.toFixed(1) + ' kPa';
+    $('abs-K').textContent = (absTC + 273.15).toFixed(2) + ' K';
+    $('abs-sl-val').textContent = absTC + ' °C';
+    $('abs-pill').textContent = `Gas A: ${absTC} °C → ${curP.toFixed(1)} kPa`;
+  }
+
+  $('abs-slider').oninput = e => { absTC = +e.target.value; drawAbsZero(); };
+  $('abs-gas2-btn').onclick = () => {
+    showGas2 = !showGas2;
+    $('abs-gas2-btn').classList.toggle('on', showGas2);
+    $('abs-gas2-btn').textContent = showGas2 ? '✓ Comparing Gas A & Gas B' : '+ Compare a 2nd dilute gas (Gas B)';
+    drawAbsZero();
+  };
+
+  $('abs-pred-btns').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      const right = b.dataset.ans === 'no';
+      showGas2 = true;
+      $('abs-gas2-btn').classList.add('on');
+      $('abs-gas2-btn').textContent = '✓ Comparing Gas A & Gas B';
+      drawAbsZero();
+      $('abs-pred-btns').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      const out = $('abs-pred-out');
+      out.hidden = false;
+      out.className = 'verdict ' + (right ? 'ok' : 'bad');
+      out.innerHTML = (right ? '<b>✅ Exactly right!</b> ' : '<b>💡 Look at Gas B on the graph above!</b> ') +
+        'Ideally, no. In the low-density limit, both follow the same proportionality between pressure and kelvin temperature, and their extrapolated Celsius intercept is <b>−273.15 °C</b>. Their slopes can differ because the gas amount and volume may differ.';
+    };
+  });
+
+  /* ================= 04B DUAL THERMOMETER SCALES ================= */
+  const scaleC = setupCanvas($('scale-canvas'));
+  let scVal = 0;
+  function drawScales() {
+    const { ctx, w, h } = scaleC;
+    ctx.clearRect(0, 0, w, h);
+    const x0 = 56, x1 = w - 42, span = x1 - x0;
+    const xOf = c => x0 + ((c + 273.15) / 373.15) * span;
+
+    // Two parallel horizontal bars: Celsius (top) and Kelvin (bottom)
+    const yC = 58, yK = 122;
+    [yC, yK].forEach(y => {
+      ctx.fillStyle = '#ece8df';
+      ctx.beginPath(); ctx.roundRect(x0, y - 7, span, 14, 7); ctx.fill();
+    });
+    const curX = xOf(scVal);
+    ctx.fillStyle = C.rose;
+    ctx.beginPath(); ctx.roundRect(x0, yC - 7, Math.max(8, curX - x0), 14, 7); ctx.fill();
+    ctx.fillStyle = C.violet;
+    ctx.beginPath(); ctx.roundRect(x0, yK - 7, Math.max(8, curX - x0), 14, 7); ctx.fill();
+
+    // Vertical link line between both scales
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(curX, yC - 16); ctx.lineTo(curX, yK + 16); ctx.stroke();
+    [yC, yK].forEach((y, i) => {
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = i === 0 ? C.rose : C.violet; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(curX, y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+
+    // Scale labels
+    ctx.fillStyle = C.rose; ctx.font = '800 13px -apple-system, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('°C', 18, yC + 5);
+    ctx.fillStyle = C.violet;
+    ctx.fillText('K', 22, yK + 5);
+
+    // Reference ticks
+    const marks = [[-273.15, '−273.15', '0 K'], [0, '0 °C', '273.15 K'], [100, '100 °C', '373.15 K']];
+    ctx.font = '700 11px ui-monospace, monospace'; ctx.textAlign = 'center';
+    marks.forEach(([c, lc, lk]) => {
+      const mx = xOf(c);
+      ctx.fillStyle = C.muted;
+      ctx.fillText(lc, mx, yC - 16);
+      ctx.fillText(lk, mx, yK + 28);
+    });
+    ctx.textAlign = 'left';
+
+    const K = scVal + 273.15;
+    $('scale-val').textContent = `${scVal.toFixed(2)} °C ↔ ${K.toFixed(2)} K`;
+  }
+  function setScaleC(v) {
+    scVal = v;
+    $('scale-slider').value = v;
+    $('scale-presets').querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.c - v) < 0.2));
+    drawScales();
+  }
+  $('scale-slider').oninput = e => setScaleC(+e.target.value);
+  $('scale-presets').querySelectorAll('.chip-btn').forEach(b => b.onclick = () => setScaleC(+b.dataset.c));
+
+  /* ================= 05 EXEMPLAR 11.16 INTERSECTION GRAPH ================= */
+  const exC = setupCanvas($('ex-canvas'));
+  let exTC = -40;
+  function drawExemplar() {
+    const { ctx, w, h } = exC;
+    ctx.clearRect(0, 0, w, h);
+    const gx = 54, gy = 30, gw = 478, gh = 158;
+    const xOf = c => gx + ((c + 70) / 180) * gw;
+    const yOf = f => gy + gh - ((f + 90) / 320) * gh;
+
+    // Grid & zero axes
+    ctx.strokeStyle = '#e7e2d7'; ctx.lineWidth = 1;
+    [-40, 0, 100, 200].forEach(f => {
+      const y = yOf(f);
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+    });
+    ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(xOf(0), gy); ctx.lineTo(xOf(0), gy + gh); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx, yOf(0)); ctx.lineTo(gx + gw, yOf(0)); ctx.stroke();
+
+    // Equality line t_F = t_C
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(xOf(-65), yOf(-65)); ctx.lineTo(xOf(105), yOf(105)); ctx.stroke();
+    ctx.restore();
+
+    // Conversion line t_F = 9/5 t_C + 32
+    ctx.strokeStyle = C.rose; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(xOf(-65), yOf(1.8 * -65 + 32)); ctx.lineTo(xOf(105), yOf(1.8 * 105 + 32)); ctx.stroke();
+
+    // Highlight intersection (-40, -40)
+    const ix = xOf(-40), iy = yOf(-40);
+    ctx.fillStyle = C.amber;
+    ctx.beginPath(); ctx.arc(ix, iy, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '800 11px ui-monospace, monospace';
+    ctx.fillText('(−40, −40)', ix + 8, iy + 14);
+
+    // Current scrubbed point
+    const curF = 1.8 * exTC + 32;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = C.rose; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(xOf(exTC), yOf(curF), 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Line labels with proper subscripts
+    drawSubLabel(ctx, 't', 'F', xOf(62), yOf(1.8 * 62 + 32) - 10, '800 12px -apple-system, sans-serif', C.rose);
+    ctx.fillStyle = C.rose; ctx.font = '700 11.5px -apple-system, sans-serif';
+    ctx.fillText(' = (9/5)t', xOf(62) + 12, yOf(1.8 * 62 + 32) - 10);
+    drawSubLabel(ctx, '', 'C', xOf(62) + 57, yOf(1.8 * 62 + 32) - 10, '700 11.5px -apple-system, sans-serif', C.rose);
+    ctx.fillText(' + 32', xOf(62) + 64, yOf(1.8 * 62 + 32) - 10);
+
+    drawSubLabel(ctx, 't', 'F', xOf(68), yOf(68) + 16, '800 12px -apple-system, sans-serif', C.blue);
+    ctx.fillStyle = C.blue; ctx.font = '700 11.5px -apple-system, sans-serif';
+    ctx.fillText(' = ', xOf(68) + 12, yOf(68) + 16);
+    drawSubLabel(ctx, 't', 'C', xOf(68) + 27, yOf(68) + 16, '800 12px -apple-system, sans-serif', C.blue);
+
+    // Update readouts
+    const K = exTC + 273.15;
+    $('ex-pill').innerHTML = `<i>t</i><sub>C</sub> = ${exTC} °C, <i>t</i><sub>F</sub> = ${curF.toFixed(1)} °F`;
+    $('ex-read').textContent = `${exTC} °C → ${curF.toFixed(1)} °F (${K.toFixed(2)} K)`;
+    $('ex-jump-btn').classList.toggle('on', exTC === -40);
+  }
+  $('ex-slider').oninput = e => { exTC = +e.target.value; drawExemplar(); };
+  $('ex-jump-btn').onclick = () => { exTC = -40; $('ex-slider').value = -40; drawExemplar(); };
+
+  /* ================= 06 QUICK RECALL COUNTER ================= */
+  const rcards = [...document.querySelectorAll('#recall-list details.rcard')];
+  const seenRecall = new Set();
+  rcards.forEach((d, idx) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) seenRecall.add(idx);
+      $('recall-count').textContent = `${seenRecall.size} of ${rcards.length} revealed`;
+    });
+  });
+
+  /* ================= INIT & ANIMATION LOOP ================= */
+  updateHookReadouts();
+  drawBoyle();
+  setCharlesTC(20);
+  updateIdealUI();
+  drawVolCube();
+  drawAbsZero();
+  drawScales();
+  drawExemplar();
+
+  let last = performance.now();
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    drawHook(dt);
+    drawIdeal(dt);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
