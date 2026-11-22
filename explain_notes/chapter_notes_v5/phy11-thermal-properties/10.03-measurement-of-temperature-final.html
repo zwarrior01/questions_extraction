@@ -140,6 +140,14 @@
   }
   .pill.c-pill { color: var(--blue); border-color: #bfe0f2; }
   .pill.f-pill { color: var(--amber); border-color: #f3d2a8; }
+  /* At 390 px avoid clipped scale pills or unreadably small SVG labels. */
+  @media(max-width:420px) {
+    .stage-wrap { overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; }
+    .stage-wrap .pill-row { position:relative; top:auto; left:auto; right:auto;
+      padding:8px; flex-wrap:wrap; justify-content:flex-start; }
+    .stage-wrap .pill { font-size:11px; padding:4px 6px; }
+    .stage-wrap .stage-svg { width:440px; max-width:none; }
+  }
   .pill.v-pill { color: var(--violet); border-color: #d6c8f7; }
 
   /* Panels */
@@ -1177,6 +1185,8 @@
     $('hook-frac-pill').textContent = Math.round(frac * 100) + '% of span';
 
     if (revealMid) $('f-mid-label').textContent = '122 °F';
+    // The 0–50 °C heating hook cannot boil water; bubbles are only shown at boiling.
+    $('hook-bubbles').setAttribute('opacity', clamped >= 99.5 ? '0.8' : '0');
 
     // Warm bath colour tint as temperature rises
     const r1 = Math.round(205 + frac * 46);
@@ -1200,6 +1210,12 @@
   }
 
   function setHookStep(n) {
+    // Navigating to free exploration must not allow an old animation to overwrite the slider.
+    if (n === 4 && hookState === 'running') {
+      hookState = 'paused';
+      if (hookRaf !== null) cancelAnimationFrame(hookRaf);
+      hookRaf = null;
+    }
     hookStep = n;
     [1, 2, 3, 4].forEach(i => $('hp' + i).hidden = (i !== n));
     $('hook-steps').querySelectorAll('button').forEach(b => {
@@ -1239,9 +1255,7 @@
 
     hookTempC += dt * 20; // reaches 50 C in 2.5 s
     bubblePhase += dt * 4;
-    const bubbles = $('hook-bubbles');
-    bubbles.setAttribute('opacity', '0.85');
-    bubbles.setAttribute('transform', 'translate(0,' + (-(bubblePhase % 1) * 26).toFixed(1) + ')');
+    // Warm water is not shown boiling: no vapour bubbles below 100 °C.
     $('hook-flame').setAttribute('opacity', '1');
 
     if (hookTempC >= 50) {
