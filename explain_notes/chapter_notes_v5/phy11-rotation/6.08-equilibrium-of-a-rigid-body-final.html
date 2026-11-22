@@ -840,6 +840,10 @@
     .panel { display: block !important; }
     .nav-wrap, .btn-row, .bottom-nav { display: none !important; }
   }
+
+  .native-math { display: inline; font-family: "Cambria Math", "STIX Two Math", serif; }
+  .native-math.display { display: block; overflow-x:auto; text-align: center; padding: 7px 0; }
+  .native-math math { max-width:100%; }
 </style>
 </head>
 <body>
@@ -1275,7 +1279,7 @@
     <div class="grid-2">
       <div class="mini-card eq">
         <h4>Uniform $\mathbf{g}$ (Everyday Objects)</h4>
-        <p>$\mathbf{g}$ factors out of Eq. 6.33 $\implies \sum m_i \mathbf{r}_i = \mathbf{0}$. Hence <strong>CG = COM</strong>.</p>
+        <p>For uniform $\mathbf{g}$, choose the origin at the centre of mass: $\sum_i m_i\mathbf{r}_i=\mathbf{0}$ by definition. Therefore $\sum_i\mathbf{r}_i\times m_i\mathbf{g}=\mathbf{0}$: the resultant weight acts through the COM, so <strong>CG = COM</strong>. The converse of the cross-product equation alone would not establish $\sum_i m_i\mathbf{r}_i=\mathbf{0}$.</p>
       </div>
       <div class="mini-card trap">
         <h4>Non-uniform $\mathbf{g}$ (Huge Bodies)</h4>
@@ -1522,7 +1526,7 @@
       <ol>
         <li>COM depends solely on mass distribution; CG weights each mass element by the local gravitational field strength $g_i$.</li>
         <li>“Small” means the body’s dimensions are negligible compared to Earth’s radius $R_E$, so variation in $\mathbf{g}$ across the body is negligible.</li>
-        <li>Under uniform $\mathbf{g}$, $\sum \mathbf{r}_i \times m_i \mathbf{g} = \mathbf{0} \implies (\sum m_i \mathbf{r}_i) \times \mathbf{g} = \mathbf{0}$, which coincides with the COM condition.</li>
+        <li>With uniform $\mathbf{g}$, measure positions from the COM, where $\sum_i m_i\mathbf{r}_i=\mathbf{0}$ by definition. Hence $\sum_i\mathbf{r}_i\times m_i\mathbf{g}=(\sum_i m_i\mathbf{r}_i)\times\mathbf{g}=\mathbf{0}$, and the resultant weight acts through COM: CG = COM. Zero cross product alone does not imply its first factor is zero.</li>
         <li>Qualitatively: a typical <strong>building</strong> and shallow <strong>pond</strong> are “small” ($\text{CG} \approx \text{COM}$); a <strong>deep lake</strong> and tall <strong>mountain</strong> are extended, so CG and COM need not coincide.</li>
       </ol>
       <div class="ans-box">Answer: CG $\approx$ COM for a building and pond; they need not coincide for a deep lake or mountain.</div>
@@ -1783,26 +1787,99 @@
 </main>
 
 <script>
-// ================= KATEX AUTO-RENDER =================
-function renderMath(el) {
-  if (typeof renderMathInElement === 'function') {
-    renderMathInElement(el || document.body, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false }
-      ],
-      throwOnError: false
-    });
+// ================= MATH: KATEX WITH OFFLINE MATHML FALLBACK =================
+// KaTeX is optional: equations remain readable if the page is opened offline.
+function texToNativeMathML(tex, display) {
+  let i=0;
+  const ent=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const sym={sum:'∑',tau:'τ',theta:'θ',omega:'ω',mu:'μ',alpha:'α',Delta:'Δ',
+    times:'×',cdot:'⋅',implies:'⇒',neq:'≠',ge:'≥',le:'≤',approx:'≈',
+    perp:'⊥',parallel:'∥',circ:'°'};
+  function rawGroup() {
+    while(tex[i]===' ')i++;
+    if(tex[i]!=='{')return tex[i++]||'';
+    i++;let depth=1,start=i;
+    while(i<tex.length&&depth){if(tex[i]==='{')depth++;else if(tex[i]==='}')depth--;i++;}
+    return tex.slice(start,i-1);
   }
+  function atom(){
+    while(tex[i]===' ')i++;
+    let c=tex[i++];if(!c)return '';
+    if(c==='{')return '<mrow>'+sequence('}')+'</mrow>';
+    if(c==='\\'){
+      const m=/^[a-zA-Z]+/.exec(tex.slice(i));
+      if(!m)return '<mo>'+ent(tex[i++]||'')+'</mo>';
+      const cmd=m[0];i+=cmd.length;
+      if(cmd==='left'||cmd==='right')return atom();
+      if(cmd==='quad'||cmd==='qquad')return '<mspace width="'+(cmd==='quad'?'1em':'2em')+'"/>';
+      if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac')return '<mfrac>'+atom()+atom()+'</mfrac>';
+      if(cmd==='sqrt')return '<msqrt>'+atom()+'</msqrt>';
+      if(cmd==='overrightarrow'||cmd==='hat')return '<mover accent="true">'+atom()+'<mo>'+(cmd==='hat'?'ˆ':'→')+'</mo></mover>';
+      if(cmd==='mathbf'||cmd==='boldsymbol')return '<mstyle mathvariant="bold">'+atom()+'</mstyle>';
+      if(cmd==='text'||cmd==='mathrm')return '<mtext>'+ent(rawGroup())+'</mtext>';
+      if(cmd==='sin'||cmd==='cos'||cmd==='cot')return '<mi>'+cmd+'</mi>';
+      if(sym[cmd])return '<mo>'+sym[cmd]+'</mo>';
+      return '<mi>'+ent(cmd)+'</mi>';
+    }
+    if(/[0-9]/.test(c)){
+      while(i<tex.length&&/[0-9.]/.test(tex[i]))c+=tex[i++];
+      return '<mn>'+ent(c)+'</mn>';
+    }
+    if(/[a-zA-Z]/.test(c))return '<mi>'+ent(c)+'</mi>';
+    if(c==='~')return '<mspace width="0.2em"/>';
+    return '<mo>'+ent(c)+'</mo>';
+  }
+  function sequence(end){
+    let out='';
+    while(i<tex.length&&tex[i]!==end){
+      if(/\s/.test(tex[i])){i++;continue;}
+      let base=atom(),low=null,high=null;
+      while(tex[i]==='_'||tex[i]==='^'){
+        const k=tex[i++],val=atom();
+        if(k==='_')low=val;else high=val;
+      }
+      if(low&&high)base='<msubsup>'+base+low+high+'</msubsup>';
+      else if(low)base='<msub>'+base+low+'</msub>';
+      else if(high)base='<msup>'+base+high+'</msup>';
+      out+=base;
+    }
+    if(tex[i]===end)i++;
+    return out;
+  }
+  return '<math xmlns="http://www.w3.org/1998/Math/MathML"'+(display?' display="block"':'')+'><mrow>'+sequence('\u0000')+'</mrow></math>';
 }
-window.addEventListener('DOMContentLoaded', () => {
-  // KaTeX scripts are deferred; wait briefly if needed
-  const tryRender = () => {
-    if (typeof renderMathInElement === 'function') renderMath(document.body);
-    else setTimeout(tryRender, 80);
-  };
-  tryRender();
-});
+function renderOfflineMath(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  const pattern=/\$\$([\s\S]*?)\$\$|\$([^$\n]+?)\$/g;
+  while(walker.nextNode()){
+    const n=walker.currentNode,p=n.parentElement;
+    if(n.nodeValue.includes('$')&&p&&!p.closest('style,script,textarea,pre,code,svg,math,.katex'))nodes.push(n);
+  }
+  nodes.forEach(n=>{
+    const value=n.nodeValue,fragment=document.createDocumentFragment();
+    let last=0,match;pattern.lastIndex=0;
+    while((match=pattern.exec(value))){
+      if(match.index>last)fragment.appendChild(document.createTextNode(value.slice(last,match.index)));
+      const display=match[1]!==undefined;
+      const wrap=document.createElement(display?'div':'span');
+      wrap.className=display?'native-math display':'native-math';
+      wrap.innerHTML=texToNativeMathML(display?match[1]:match[2],display);
+      fragment.appendChild(wrap);last=pattern.lastIndex;
+    }
+    if(!last)return;
+    if(last<value.length)fragment.appendChild(document.createTextNode(value.slice(last)));
+    n.parentNode.replaceChild(fragment,n);
+  });
+}
+function renderMath(el) {
+  const root=el||document.body;
+  if(typeof renderMathInElement==='function')
+    renderMathInElement(root,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}],throwOnError:false});
+  else renderOfflineMath(root);
+}
+window.addEventListener('DOMContentLoaded',()=>renderMath(document.body));
 
 // ================= NAVIGATION =================
 const tabOrder = ['sec-start', 'sec-eq', 'sec-lever', 'sec-cg', 'sec-ex', 'sec-exemplar', 'sec-quiz'];
@@ -2024,7 +2101,13 @@ function renderLever() {
 });
 document.getElementById('btn-lv-bal').onclick = () => {
   lv.f2 = Math.round((lv.f1 * lv.d1 / lv.d2) * 10) / 10;
-  document.getElementById('sl-lv-f2').value = Math.min(80, Math.max(5, lv.f2));
+  const effortSlider = document.getElementById('sl-lv-f2');
+  // Expand the default 5–80 N range when equilibrium requires an effort outside it.
+  // This prevents the slider thumb from disagreeing with the displayed force.
+  effortSlider.min = Math.min(5, Math.floor(lv.f2 * 10) / 10);
+  effortSlider.max = Math.max(80, Math.ceil(lv.f2 * 10) / 10);
+  effortSlider.step = '0.1';
+  effortSlider.value = lv.f2;
   document.getElementById('val-lv-f2').textContent = lv.f2.toFixed(1) + ' N';
   renderLever();
 };
@@ -2320,8 +2403,11 @@ document.getElementById('sl-68-mu').oninput = e => {
   renderEx();
 };
 document.getElementById('btn-68-rst').onclick = () => {
-  ex68.th = 70.5; document.getElementById('sl-68-th').value = 70.5;
-  document.getElementById('val-68-th').textContent = '70.5°'; renderEx();
+  ex68.th = 70.5; ex68.mu = 0.35;
+  document.getElementById('sl-68-th').value = 70.5;
+  document.getElementById('sl-68-mu').value = 0.35;
+  document.getElementById('val-68-th').textContent = '70.5°';
+  document.getElementById('val-68-mu').textContent = '0.35'; renderEx();
 };
 renderEx();
 
