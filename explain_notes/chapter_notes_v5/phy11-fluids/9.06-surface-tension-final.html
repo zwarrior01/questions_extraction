@@ -688,7 +688,14 @@
 
     <!-- Hook Step 2: Watch -->
     <div id="hk-2" hidden class="pred-card">
-      <p><strong>Watch the arrows and bars</strong> as the rod stretches from $d = 4.0\text{ cm}$ to $2d = 8.0\text{ cm}$:</p>
+      <p><strong>Watch the arrows and bars</strong> as the rod's displacement doubles while its length stays fixed:</p>
+      <div class="board">
+        $\begin{aligned}
+          d_1 &= 4.0\,\text{cm} \\
+          d_2 &= 2d_1 \\
+              &= 8.0\,\text{cm}
+        \end{aligned}$
+      </div>
       <div class="bars">
         <div class="brow">
           <div class="blab"><span>Pull force $F$</span><span id="bar-f-txt" class="c-amber">5.00 mN</span></div>
@@ -706,7 +713,18 @@
       <div class="verdict" id="hk-verdict"></div>
       <div class="explain">
         <p><b>1. Force stays constant.</b> A liquid film is not a spring. Its pull $F = 2Sl$ depends only on the surface tension $S$ and the edge length $l$, not on how far you stretch it.</p>
-        <p><b>2. Energy and area double.</b> Doubling the displacement $d$ doubles the new exposed area on both faces ($\Delta A = 2ld$) and doubles the work done ($W = Fd$).</p>
+        <p><b>2. Energy and area double.</b> The rod moves twice as far at the same force. Both newly created interface area and work (added surface energy) therefore double:</p>
+        <div class="board">
+          $\begin{aligned}
+            \Delta A(d) &= 2ld \\
+            \Delta A(2d) &= 2l(2d) \\
+                          &= 2\,\Delta A(d) \\
+            W(d) &= Fd \\
+            W(2d) &= F(2d) \\
+                  &= 2W(d) \\
+            \Delta E(2d) &= 2\,\Delta E(d)
+          \end{aligned}$
+        </div>
         <div class="rule">Rule: a two-faced film pulls with constant force $F = 2Sl$; stretching it further adds area and energy without increasing $F$.</div>
       </div>
 
@@ -722,8 +740,8 @@
           <input type="range" id="s-rod-l" min="5" max="20" step="1" value="10" oninput="updateFilm()">
         </div>
         <div class="sl">
-          <label>Stretch $d$ <b id="v-rod-d">8.0 cm</b></label>
-          <input type="range" id="s-rod-d" min="1" max="10" step="0.5" value="8" oninput="updateFilm()">
+          <label>Stretch $d$ <b id="v-rod-d">4.0 cm</b></label>
+          <input type="range" id="s-rod-d" min="1" max="10" step="0.1" value="4" oninput="updateFilm()">
         </div>
         <button class="btn" onclick="replayHook()">↺ Replay $d \to 2d$ animation</button>
       </div>
@@ -1432,6 +1450,10 @@ function runHookStretch() {
   if (filmAnim) cancelAnimationFrame(filmAnim);
   $('s-rod-l').value = 10;
   filmS = 0.025;
+  $('liq-soap').classList.add('on');
+  $('liq-water').classList.remove('on');
+  $('s-rod-d').value = 4.0;
+  updateFilm();
   const dStart = 4.0;
   const dEnd = 8.0;
   const dur = 1200;
