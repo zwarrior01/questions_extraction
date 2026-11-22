@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.6 Specific Heat Capacity | NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --blue: #0b7fb8;
+    --blue-bg: #eaf4fb;
+    --green: #0f9467;
+    --green-bg: #e7f6ef;
+    --amber: #c76f07;
+    --amber-bg: #fdf0e1;
+    --rose: #d6345a;
+    --rose-bg: #fdebf0;
+    --violet: #7046d8;
+    --violet-bg: #f1ecfc;
+    --water: #0b7fb8;
+    --oil: #c76f07;
+    --copper: #d6345a;
+    --heat: #e06d12;
+    --work: #7046d8;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--text);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact top jump bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 18px;
+  }
+
+  /* Hero */
+  .hero { display: grid; gap: 6px; }
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 850;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+
+  /* Section wrapper & headers */
+  .sec { display: grid; gap: 11px; scroll-margin-top: 52px; }
+  .sec-head { display: grid; gap: 2px; margin-top: 4px; }
+  .sec-num {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .sec-head h2 {
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.015em;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+
+  /* Panels & cards */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 11px;
+  }
+  .step-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .panel h4 { font-size: 14px; font-weight: 800; line-height: 1.3; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Hook step pills */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    min-height: 38px;
+    padding: 7px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Visual stage */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #f9f7f2 72%, #efeae0 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stage-canvas { width: 100%; height: 270px; display: block; }
+  .stage-canvas.tall { height: 285px; }
+  .stage-canvas.mid { height: 230px; }
+  .stage-canvas.short { height: 195px; }
+  .hud-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    pointer-events: none;
+  }
+  .hud-pill.right { left: auto; right: 8px; }
+  .legend {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--soft);
+    pointer-events: none;
+  }
+  .legend span {
+    background: rgba(255,255,255,.9);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(227,223,213,.8);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+
+  /* Predict grid (rolling-race-lab style) */
+  .pred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pbtn {
+    font: inherit;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 10px 4px 8px;
+    min-height: 76px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+  }
+  .pbtn svg { width: 28px; height: 28px; }
+  .pbtn.selected {
+    border-color: var(--text);
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset;
+    color: var(--text);
+  }
+
+  /* Buttons */
+  .btn {
+    font: inherit;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+  .row-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Segmented toggle */
+  .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    background: #ece8df;
+    padding: 4px;
+    border-radius: 11px;
+  }
+  .seg button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    min-height: 36px;
+    padding: 6px 6px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+  }
+  .seg button.on {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+
+  /* Bars & podium */
+  .track { display: grid; gap: 8px; }
+  .lane {
+    display: grid;
+    grid-template-columns: 88px 1fr 64px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .lane .bar {
+    height: 11px;
+    background: #ece8df;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .lane .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    transition: width .12s linear;
+  }
+  .lane .val {
+    font: 800 12px ui-monospace, Menlo, monospace;
+    text-align: right;
+    color: var(--text);
+  }
+
+  .verdict { padding: 10px 12px; border-radius: 11px; font-size: 14px; }
+  .verdict.ok { background: var(--green-bg); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-bg); color: #6b3d05; border-left: 4px solid var(--amber); }
+
+  .podium { list-style: none; display: grid; gap: 6px; }
+  .podium li {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    padding: 7px 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .podium .t { font: 700 13px ui-monospace, Menlo, monospace; color: var(--text); }
+
+  /* Explain / Note / Rule callouts */
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 13.5px; color: var(--text); }
+  .rule {
+    background: #fff;
+    border: 1.5px solid var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .note {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .warn {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: #5c3404;
+  }
+
+  /* Sliders */
+  .sl { display: grid; gap: 3px; }
+  .sl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; color: var(--blue); }
+  input[type=range] { width: 100%; height: 28px; accent-color: var(--blue); cursor: pointer; }
+
+  /* Inline Predict box (answered right where concept is shown) */
+  .predict-box {
+    background: var(--card);
+    border: 1.5px dashed #cfc8b8;
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .predict-q { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .predict-q span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--violet);
+    background: var(--violet-bg);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .pchoices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pchoice {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 38px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .pchoice.picked-ok { background: var(--green-bg); border-color: var(--green); color: #0d4f39; }
+  .pchoice.picked-no { background: var(--amber-bg); border-color: var(--amber); color: #6b3d05; }
+  .panswer {
+    font-size: 13.5px;
+    color: var(--text);
+    background: #fff;
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+
+  /* Board math block (aligned equals signs) */
+  .board {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--amber);
+    border-radius: 10px;
+    padding: 11px 12px;
+    overflow-x: auto;
+  }
+  .board-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .board .katex-display { margin: 2px 0; text-align: left; }
+  .board .katex { font-size: 1.0em; }
+
+  /* 3-quantity cards */
+  .q-grid { display: grid; gap: 9px; }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 5px;
+  }
+  .q-card .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .q-card .q-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .q-eq {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    overflow-x: auto;
+  }
+  .q-eq .katex-display { margin: 0; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    text-align: left;
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 800;
+  }
+  tr.hl { background: var(--blue-bg); font-weight: 700; }
+
+  /* Interactive material bars */
+  .mat-bars { display: grid; gap: 6px; }
+  .mat-row {
+    font: inherit;
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 84px 1fr 56px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: var(--card);
+    cursor: pointer;
+  }
+  .mat-row.on { border-color: var(--blue); background: var(--blue-bg); }
+  .mat-name { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .mat-track { height: 12px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .mat-fill { height: 100%; border-radius: 999px; }
+  .mat-num { font: 800 12px ui-monospace, Menlo, monospace; text-align: right; color: var(--soft); }
+
+  /* Energy split bar for gases */
+  .ebars { display: grid; gap: 8px; }
+  .erow { display: grid; gap: 3px; }
+  .erow .lab { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+  .ebar { display: flex; height: 15px; border-radius: 999px; overflow: hidden; background: #ece8df; }
+  .ebar .u { background: var(--heat); transition: width .25s ease; }
+  .ebar .w { background: var(--work); transition: width .25s ease; }
+  .ekey { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .ekey i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+  /* Structured list */
+  .bul { padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; color: var(--soft); }
+  .bul li::marker { color: var(--blue); }
+
+  /* Readout strip */
+  .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  .stat span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .stat b { display: block; font: 800 14px ui-monospace, Menlo, monospace; margin-top: 2px; }
+
+  /* Exemplar meta labels */
+  .ex-meta { display: grid; gap: 6px; font-size: 13.5px; color: var(--soft); }
+  .ex-meta b { color: var(--text); }
+
+  /* Recall tap-to-reveal */
+  .recall-list { display: grid; gap: 8px; }
+  .rcard {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(40,36,25,.04);
+    overflow: hidden;
+  }
+  .rcard summary {
+    cursor: pointer;
+    padding: 12px 13px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+  }
+  .rcard summary::-webkit-details-marker { display: none; }
+  .rcard summary::after {
+    content: "Reveal";
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--blue);
+    background: var(--blue-bg);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .rcard[open] summary::after { content: "Hide"; background: #ece8df; color: var(--soft); }
+  .rcard .rans {
+    padding: 0 13px 12px;
+    font-size: 13.5px;
+    color: var(--soft);
+    border-top: 1px solid #f0ece3;
+    padding-top: 10px;
+  }
+
+  footer.sources {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 520px) {
+    .q-grid { grid-template-columns: 1fr; }
+    .stage-canvas { height: 280px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#lesson-start">Skip to lesson</a>
+
+<nav class="topbar" aria-label="Lesson sections">
+  <div class="topbar-inner">
+    <a class="nav-pill active" href="#sec-hook">Try the heat lab</a>
+    <a class="nav-pill" href="#sec-capacities">Three capacities</a>
+    <a class="nav-pill" href="#sec-materials">Materials</a>
+    <a class="nav-pill" href="#sec-gases">Gases</a>
+    <a class="nav-pill" href="#sec-example">Worked example</a>
+    <a class="nav-pill" href="#sec-exemplar">Exemplar</a>
+    <a class="nav-pill" href="#sec-recall">Recall</a>
+  </div>
+</nav>
+
+<main id="lesson-start">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">NCERT Class 11 Physics · Chapter 10 · §10.6</div>
+    <h1>Specific Heat Capacity</h1>
+    <p class="sub">Why does a beach get hot while the sea still feels cool? Heat is energy; temperature rise is the response. The material and the amount of it decide how much the temperature moves.</p>
+    <div class="chip-row">
+      <span class="chip">Live heat lab</span>
+      <span class="chip">Same heat ≠ same temperature</span>
+      <span class="chip">Heat capacity &amp; molar heat</span>
+      <span class="chip">3 linked Exemplar solutions</span>
+    </div>
+  </header>
+
+  <!-- ==================== 01 / HOOK EXPERIMENT ==================== -->
+  <section class="sec" id="sec-hook">
+    <div class="sec-head">
+      <div class="sec-num">01 / Try before the formula</div>
+      <h2>Give three substances the same heat. Who gets hottest?</h2>
+    </div>
+
+    <nav class="steps" id="hook-steps" aria-label="Experiment steps">
+      <button type="button" data-s="1" class="on">1 Predict</button>
+      <button type="button" data-s="2" disabled>2 Watch</button>
+      <button type="button" data-s="3" disabled>3 Why?</button>
+    </nav>
+
+    <div class="stage-wrap">
+      <div class="hud-pill" id="hook-q-pill">Q = 0.0 kJ</div>
+      <div class="hud-pill right" id="hook-m-pill">m = 1.00 kg each</div>
+      <canvas class="stage-canvas tall" id="hook-canvas" aria-label="Three insulated containers of water, edible oil, and copper on identical heaters"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--water)"></i>Water (4186)</span>
+        <span><i class="dot" style="background:var(--oil)"></i>Edible oil (1965)</span>
+        <span><i class="dot" style="background:var(--copper)"></i>Copper (386.4)</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hp1">
+      <div class="step-tag">Step 1 · Predict</div>
+      <h3>Three insulated containers, equal mass (1.00 kg), same starting temperature (20 °C).</h3>
+      <p>Each receives the exact same <b>10 kJ</b> of heat energy (ideal model, no heat loss). Which sample ends up hottest?</p>
+      <div class="pred-grid" id="hook-pred-grid">
+        <button type="button" class="pbtn" data-p="water">
+          <svg viewBox="0 0 32 32"><rect x="7" y="6" width="18" height="20" rx="3" fill="#eaf4fb" stroke="#0b7fb8" stroke-width="2"/><path d="M8 14 Q12 11 16 14 T24 14 L24 25 L8 25 Z" fill="#0b7fb8"/></svg>
+          <span>Water</span>
+        </button>
+        <button type="button" class="pbtn" data-p="oil">
+          <svg viewBox="0 0 32 32"><rect x="7" y="6" width="18" height="20" rx="3" fill="#fdf0e1" stroke="#c76f07" stroke-width="2"/><path d="M8 14 Q12 12 16 14 T24 14 L24 25 L8 25 Z" fill="#c76f07"/></svg>
+          <span>Edible<br>oil</span>
+        </button>
+        <button type="button" class="pbtn" data-p="copper">
+          <svg viewBox="0 0 32 32"><rect x="7" y="10" width="18" height="15" rx="2.5" fill="#d6345a"/><rect x="9" y="12" width="14" height="3" rx="1" fill="#fff" opacity=".35"/></svg>
+          <span>Copper</span>
+        </button>
+        <button type="button" class="pbtn" data-p="tie">
+          <svg viewBox="0 0 32 32"><rect x="7" y="11" width="18" height="3.2" rx="1.6" fill="#677085"/><rect x="7" y="18" width="18" height="3.2" rx="1.6" fill="#677085"/></svg>
+          <span>All<br>tie</span>
+        </button>
+      </div>
+      <button type="button" class="btn go" id="hook-start" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hp2" hidden>
+      <div class="step-tag">Step 2 · Watch</div>
+      <p>Identical heaters deliver the exact same energy to every sample. Watch the thermometers climb!</p>
+      <div class="track">
+        <div class="lane">
+          <span><i class="dot" style="background:var(--water)"></i>Water</span>
+          <div class="bar"><i id="hb-water" style="background:var(--water)"></i></div>
+          <span class="val" id="hv-water">+0.00 K</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--oil)"></i>Edible oil</span>
+          <div class="bar"><i id="hb-oil" style="background:var(--oil)"></i></div>
+          <span class="val" id="hv-oil">+0.00 K</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--copper)"></i>Copper</span>
+          <div class="bar"><i id="hb-copper" style="background:var(--copper)"></i></div>
+          <span class="val" id="hv-copper">+0.00 K</span>
+        </div>
+      </div>
+      <button type="button" class="btn" id="hook-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why? + Interactive Lab -->
+    <div class="panel" id="hp3" hidden>
+      <div class="step-tag">Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+      <ol class="podium">
+        <li><b>1</b><span><i class="dot" style="background:var(--copper)"></i>Copper (hottest)</span><span class="t">+25.88 K</span></li>
+        <li><b>2</b><span><i class="dot" style="background:var(--oil)"></i>Edible oil</span><span class="t">+5.09 K</span></li>
+        <li><b>3</b><span><i class="dot" style="background:var(--water)"></i>Water (coolest)</span><span class="t">+2.39 K</span></li>
+      </ol>
+      <div class="explain">
+        <p><b>Same heat, very different response.</b> All three samples received 10,000 J, yet copper jumped almost 11 times more in temperature than water.</p>
+        <p><b>Why?</b> Water needs <b>4186 J</b> to warm 1 kg by 1 K. Copper needs only <b>386.4 J</b>. That “thermal stubbornness” per kilogram is <b>specific heat capacity</b> (\(s\)).</p>
+        <div class="rule">\[\Delta T = \frac{Q}{m s}\]</div>
+        <p class="small">For a single phase and a roughly constant specific heat over this temperature range. Units of \(s\): J kg<sup>−1</sup> K<sup>−1</sup>.</p>
+      </div>
+      <button type="button" class="btn" id="hook-replay">↺ Run the 10 kJ test again</button>
+    </div>
+
+    <!-- Interactive Heat Lab Explorer (always accessible right below) -->
+    <div class="panel" id="heat-lab-controls">
+      <div class="step-tag">Interactive heat lab · Ideal model · no heat loss</div>
+      <p class="small">Drag heat \(Q\) and mass \(m\) to test the three samples live on the stage above.</p>
+      <div class="sl">
+        <label for="sl-q">Heat delivered to each sample <b id="out-q">10.0 kJ</b></label>
+        <input type="range" id="sl-q" min="0" max="16" step="0.5" value="10">
+      </div>
+      <div class="sl">
+        <label for="sl-m">Mass of each sample <b id="out-m">1.00 kg</b></label>
+        <input type="range" id="sl-m" min="0.5" max="2.0" step="0.25" value="1.0">
+      </div>
+      <div class="stats-3">
+        <div class="stat"><span>Common heat</span><b id="st-q" style="color:var(--amber)">10,000 J</b></div>
+        <div class="stat"><span>Water ΔT</span><b id="st-w" style="color:var(--water)">+2.39 K</b></div>
+        <div class="stat"><span>Copper ΔT</span><b id="st-c" style="color:var(--copper)">+25.88 K</b></div>
+      </div>
+      <p class="small">Water: 4186 · Oil: 1965 · Copper: 386.4 (J kg<sup>−1</sup> K<sup>−1</sup>). Edible oil ΔT: <b id="st-o" style="color:var(--oil)">+5.09 K</b>.</p>
+
+      <!-- Inline Predict 1 -->
+      <div class="predict-box">
+        <div class="predict-q"><span>Predict</span>With heat input unchanged, what happens if you double the mass?</div>
+        <div class="pchoices" data-ans="halves">
+          <button type="button" class="pchoice" data-v="doubles">Temperature rise doubles</button>
+          <button type="button" class="pchoice" data-v="halves">Every temperature rise halves</button>
+          <button type="button" class="pchoice" data-v="same">Stays the same</button>
+        </div>
+        <div class="panswer" hidden><b>Every temperature rise halves.</b> More mass shares the same energy: the denominator \(m s\) doubles. Try 1.00 kg and 2.00 kg on the slider above!</div>
+      </div>
+
+      <!-- Inline Predict 2 -->
+      <div class="predict-box">
+        <div class="predict-q"><span>Predict</span>With the same mass, how much heat would water need for twice the temperature rise?</div>
+        <div class="pchoices" data-ans="twice">
+          <button type="button" class="pchoice" data-v="half">Half as much energy</button>
+          <button type="button" class="pchoice" data-v="twice">Twice as much energy</button>
+          <button type="button" class="pchoice" data-v="four">Four times as much</button>
+        </div>
+        <div class="panswer" hidden><b>Twice as much energy</b> (if the specific heat stays approximately constant). This is exactly the first NCERT hot-water experiment.</div>
+      </div>
+
+      <div class="note"><b>Connect the dots:</b> §10.2 separated heat (energy transferred) from temperature (state). §10.5 explained size changes caused by heating. Now §10.6 asks: <i>How much heat produces a chosen temperature rise?</i></div>
+    </div>
+  </section>
+
+  <!-- ==================== 02 / THREE CAPACITIES ==================== -->
+  <section class="sec" id="sec-capacities">
+    <div class="sec-head">
+      <div class="sec-num">02 / The three related quantities</div>
+      <h2>One idea, three ways of counting the sample</h2>
+    </div>
+
+    <!-- SHOW FIRST: Interactive visual comparing S, s, C -->
+    <div class="panel">
+      <div class="step-tag">Visual first · Tap a counting mode</div>
+      <div class="seg" id="cap-seg" role="tablist">
+        <button type="button" class="on" data-mode="S">Whole body (S)</button>
+        <button type="button" data-mode="s">Per 1 kg (s)</button>
+        <button type="button" data-mode="C">Per 1 mol (C)</button>
+      </div>
+      <div class="stage-wrap">
+        <div class="hud-pill" id="cap-hud">Mode: Whole body S</div>
+        <canvas class="stage-canvas mid" id="cap-canvas" aria-label="Visual comparison of heat capacity S, specific heat s, and molar heat C"></canvas>
+      </div>
+      <div class="sl" id="cap-mass-wrap">
+        <label for="sl-cap-m">Copper sample mass <b id="out-cap-m">1.0 kg</b></label>
+        <input type="range" id="sl-cap-m" min="0.5" max="3.0" step="0.5" value="1.0">
+      </div>
+      <p class="small" id="cap-caption">Slide the mass: for the whole body, total heat needed per 1 K (<b>S</b>) scales directly with mass, while the material property per kilogram (<b>s</b>) stays fixed.</p>
+    </div>
+
+    <!-- EXPLAIN SECOND -->
+    <div class="panel">
+      <div class="q-grid">
+        <div class="q-card">
+          <div class="q-head"><h4>Heat capacity \(S\)</h4><span class="q-tag">Eq. 10.10 · J K<sup>−1</sup></span></div>
+          <p class="small">Heat needed to raise the temperature of the <b>entire chosen body</b> by 1 K.</p>
+          <div class="q-eq">\[S = \frac{\Delta Q}{\Delta T}\]</div>
+          <p class="small">Depends on amount and material. A big pot of water has larger \(S\) than a cup.</p>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head"><h4>Specific heat \(s\)</h4><span class="q-tag">Eq. 10.11 · J kg<sup>−1</sup> K<sup>−1</sup></span></div>
+          <p class="small">Heat needed to raise <b>1 kg</b> of this material by 1 K.</p>
+          <div class="q-eq">\[s = \frac{S}{m} = \frac{\Delta Q}{m\,\Delta T}\]</div>
+          <p class="small">Property per kilogram. Water has a much greater \(s\) than copper.</p>
+        </div>
+
+        <div class="q-card">
+          <div class="q-head"><h4>Molar heat \(C\)</h4><span class="q-tag">Eq. 10.12 · J mol<sup>−1</sup> K<sup>−1</sup></span></div>
+          <p class="small">Heat needed to raise <b>1 mole</b> of this material by 1 K.</p>
+          <div class="q-eq">\[C = \frac{S}{\mu} = \frac{\Delta Q}{\mu\,\Delta T}\]</div>
+          <p class="small">Property per mole. Here \(\mu\) means number of moles, not mass.</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">On the board · rearranging the definition</div>
+        \[\begin{aligned}
+          s &= \frac{\Delta Q}{m\,\Delta T} \\[4pt]
+          m s &= \frac{\Delta Q}{\Delta T} \\[4pt]
+          \Delta Q &= m s\,\Delta T \\[4pt]
+          S &= m s \\[4pt]
+          S &= \mu C
+        \end{aligned}\]
+      </div>
+
+      <div class="explain">
+        <p><b>Unit check:</b> When mass is measured in kg and temperature change in K:</p>
+        <div class="board" style="border-left-color:var(--blue)">
+          \[\text{kg} \times (\text{J kg}^{-1}\text{ K}^{-1}) \times \text{K} = \text{J}\]
+        </div>
+        <p class="small">For a temperature <i>difference</i>, 1 °C and 1 K are the exact same size.</p>
+      </div>
+
+      <div>
+        <h4>Important limits</h4>
+        <ul class="bul" style="margin-top:5px">
+          <li>These heat-capacity relations describe heating or cooling <b>without a phase change</b>.</li>
+          <li>Specific heat varies with temperature; treat \(s\) as approximately constant for modest changes.</li>
+          <li>For gases, also specify the heating constraint (constant volume or constant pressure), as below.</li>
+        </ul>
+      </div>
+
+      <!-- Inline Predict 3 -->
+      <div class="predict-box">
+        <div class="predict-q"><span>Predict</span>Two identical copper blocks—one is twice as massive. Do they have the same heat capacity?</div>
+        <div class="pchoices" data-ans="no">
+          <button type="button" class="pchoice" data-v="yes">Yes, both are copper</button>
+          <button type="button" class="pchoice" data-v="no">No — larger block has twice S</button>
+        </div>
+        <div class="panswer" hidden><b>No.</b> They have the same specific heat \(s\), but the larger block has twice the heat capacity \(S\) because \(S = m s\).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 / MATERIALS & SEA BREEZE ==================== -->
+  <section class="sec" id="sec-materials">
+    <div class="sec-head">
+      <div class="sec-num">03 / What the material changes</div>
+      <h2>Water stores a lot of energy per degree</h2>
+    </div>
+
+    <!-- SHOW FIRST: Interactive material bar explorer + Animated Sea Breeze -->
+    <div class="panel">
+      <div class="step-tag">Visual first · Tap any material from NCERT Table 10.3</div>
+      <div class="mat-bars" id="mat-bars"></div>
+      <div class="note" id="mat-detail"></div>
+    </div>
+
+    <div class="panel">
+      <div class="step-tag">Animated schematic · Daytime sea breeze</div>
+      <div class="stage-wrap">
+        <div class="hud-pill">Daytime heating (schematic)</div>
+        <canvas class="stage-canvas mid" id="breeze-canvas" aria-label="Animated daytime sea breeze schematic showing land heating faster than the sea"></canvas>
+      </div>
+      <p class="small">Land typically heats faster than the sea; warm air rises over land and cooler marine air can move towards warmer land.</p>
+    </div>
+
+    <!-- EXPLAIN SECOND -->
+    <div class="panel">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Substance</th><th>Specific heat, s (J kg<sup>−1</sup> K<sup>−1</sup>)</th></tr>
+          </thead>
+          <tbody>
+            <tr class="hl"><td>Water</td><td>4186.0</td></tr>
+            <tr><td>Ice</td><td>2060</td></tr>
+            <tr><td>Edible oil</td><td>1965</td></tr>
+            <tr><td>Aluminium</td><td>900.0</td></tr>
+            <tr><td>Glass</td><td>840</td></tr>
+            <tr><td>Iron</td><td>450</td></tr>
+            <tr><td>Copper</td><td>386.4</td></tr>
+            <tr><td>Lead</td><td>127.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Selected values from NCERT Table 10.3 at room temperature and atmospheric pressure. These are measured approximations, not universal constants at every temperature.</p>
+
+      <div>
+        <h4>In daily life</h4>
+        <ul class="bul" style="margin-top:5px">
+          <li><b>Car radiators</b> use circulating water (often with additives) to carry away heat.</li>
+          <li><b>Hot-water bags</b> release heat over time as water cools.</li>
+          <li><b>Coastal moderation:</b> the sea changes temperature more slowly than nearby land, helping create sea breezes.</li>
+        </ul>
+      </div>
+
+      <div class="warn"><b>What not to overclaim:</b> Heat capacity is one reason. Real land–sea temperatures also depend on sunlight absorption, evaporation, depth, mixing, and energy exchange with the air. A large \(s\) alone does not give a precise wind speed.</div>
+
+      <!-- Inline Predict 4 -->
+      <div class="predict-box">
+        <div class="predict-q"><span>Predict</span>Why do deserts often have hot days and cold nights?</div>
+        <div class="pchoices" data-ans="fast">
+          <button type="button" class="pchoice" data-v="fast">Dry soil &amp; sand warm and cool quickly</button>
+          <button type="button" class="pchoice" data-v="slow">Sand stores more heat than ocean water</button>
+        </div>
+        <div class="panswer" hidden><b>The surface responds quickly to energy gain and loss.</b> Dry soil and sand generally have less effective thermal buffering than a large mixed water body; sparse moisture also limits evaporative cooling. Air humidity, clouds and radiation matter too.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 / GASES: CP vs CV ==================== -->
+  <section class="sec" id="sec-gases">
+    <div class="sec-head">
+      <div class="sec-num">04 / Gases have an extra condition</div>
+      <h2>Same gas. Same temperature gain. Different heat needed.</h2>
+    </div>
+
+    <!-- SHOW FIRST: Animated Twin Piston Simulator -->
+    <div class="panel">
+      <div class="step-tag">Visual first · Twin gas pistons (1 mol, ΔT = +10 K)</div>
+      <div class="seg" id="gas-seg">
+        <button type="button" class="on" data-g="He">He</button>
+        <button type="button" data-g="H2">H<sub>2</sub></button>
+        <button type="button" data-g="N2">N<sub>2</sub></button>
+        <button type="button" data-g="O2">O<sub>2</sub></button>
+        <button type="button" data-g="CO2">CO<sub>2</sub></button>
+      </div>
+      <div class="stage-wrap">
+        <div class="hud-pill" id="gas-hud-l">Fixed V · ΔQ<sub>V</sub> = 0 J</div>
+        <div class="hud-pill right" id="gas-hud-r">Fixed P · ΔQ<sub>P</sub> = 0 J</div>
+        <canvas class="stage-canvas tall" id="gas-canvas" aria-label="Animated comparison of constant-volume and constant-pressure gas pistons"></canvas>
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn" id="gas-reset">↺ Reset</button>
+        <button type="button" class="btn go" id="gas-heat">🔥 Heat both by +10 K</button>
+      </div>
+
+      <div class="ebars">
+        <div class="erow">
+          <div class="lab"><span>Fixed volume (C<sub>V</sub>)</span><span id="g-qv-lbl">125 J total</span></div>
+          <div class="ebar"><div class="u" id="g-bar-v" style="width:60%"></div></div>
+        </div>
+        <div class="erow">
+          <div class="lab"><span>Fixed pressure (C<sub>P</sub>)</span><span id="g-qp-lbl">208 J total</span></div>
+          <div class="ebar"><div class="u" id="g-bar-pu" style="width:60%"></div><div class="w" id="g-bar-pw" style="width:40%"></div></div>
+        </div>
+      </div>
+      <div class="ekey">
+        <span><i style="background:var(--heat)"></i>Warms gas (raises T)</span>
+        <span><i style="background:var(--work)"></i>Expansion work (pushes piston)</span>
+      </div>
+    </div>
+
+    <!-- EXPLAIN SECOND -->
+    <div class="panel">
+      <p>Recall the gas piston from §10.4. When a gas heats at <b>fixed volume</b>, the piston cannot move: expansion work at the boundary is zero in this idealised piston model. At <b>fixed pressure</b>, the moving piston lets the gas expand; some of the supplied heat supports expansion work.</p>
+
+      <div class="rule" style="text-align:center">\[C_P > C_V\]</div>
+      <p class="small">For ordinary ideal gases; full thermodynamic reasoning comes in the next chapter. \(P\) and \(V\) here are subscripts, not multipliers.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Gas</th><th>C<sub>P</sub> (J mol<sup>−1</sup> K<sup>−1</sup>)</th><th>C<sub>V</sub> (J mol<sup>−1</sup> K<sup>−1</sup>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>He</td><td>20.8</td><td>12.5</td></tr>
+            <tr><td>H<sub>2</sub></td><td>28.8</td><td>20.4</td></tr>
+            <tr><td>N<sub>2</sub></td><td>29.1</td><td>20.8</td></tr>
+            <tr><td>O<sub>2</sub></td><td>29.4</td><td>21.1</td></tr>
+            <tr><td>CO<sub>2</sub></td><td>37.0</td><td>28.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">NCERT Table 10.4. At fixed gas amount, the measured molar heat capacity depends on the constraint.</p>
+
+      <div class="board">
+        <div class="board-title">Same 1 mol helium · same 10 K rise</div>
+        \[\begin{aligned}
+          \Delta Q_V &= \mu C_V \Delta T \\[4pt]
+          \Delta Q_V &= (1\text{ mol})(12.5\text{ J mol}^{-1}\text{ K}^{-1})(10\text{ K}) \\[4pt]
+          \Delta Q_V &= 125\text{ J} \\[10pt]
+          \Delta Q_P &= \mu C_P \Delta T \\[4pt]
+          \Delta Q_P &= (1\text{ mol})(20.8\text{ J mol}^{-1}\text{ K}^{-1})(10\text{ K}) \\[4pt]
+          \Delta Q_P &= 208\text{ J}
+        \end{aligned}\]
+      </div>
+
+      <!-- Inline Predict 5 -->
+      <div class="predict-box">
+        <div class="predict-q"><span>Predict</span>Which heating needs more energy for a fixed temperature rise—constant pressure or constant volume?</div>
+        <div class="pchoices" data-ans="cp">
+          <button type="button" class="pchoice" data-v="cp">Constant pressure (C<sub>P</sub>)</button>
+          <button type="button" class="pchoice" data-v="cv">Constant volume (C<sub>V</sub>)</button>
+        </div>
+        <div class="panswer" hidden><b>Constant pressure.</b> For this helium example, 208 J rather than 125 J. Both cases heat the same mole count by 10 K, but only the constant-pressure case has expansion work.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05 / WORKED EXAMPLE ==================== -->
+  <section class="sec" id="sec-example">
+    <div class="sec-head">
+      <div class="sec-num">05 / One full worked example</div>
+      <h2>Heat 250 g of water from 20 °C to 50 °C</h2>
+    </div>
+
+    <!-- SHOW FIRST: Interactive Heating Progress Gauge -->
+    <div class="panel">
+      <div class="step-tag">Visual first · Drag the temperature from 20 °C to 50 °C</div>
+      <div class="stage-wrap">
+        <div class="hud-pill" id="ex-hud-t">T = 50 °C (ΔT = 30 K)</div>
+        <div class="hud-pill right" id="ex-hud-q">Q = 31.4 kJ</div>
+        <canvas class="stage-canvas short" id="ex-canvas" aria-label="Interactive heating gauge for 250 g of water from 20 to 50 degrees Celsius"></canvas>
+      </div>
+      <div class="sl">
+        <label for="sl-ex-t">Target temperature <b id="out-ex-t">50 °C</b></label>
+        <input type="range" id="sl-ex-t" min="20" max="50" step="1" value="50">
+      </div>
+    </div>
+
+    <!-- EXPLAIN SECOND -->
+    <div class="panel">
+      <div class="ex-meta">
+        <div><b>Given:</b> Mass = 250 g; initial temperature = 20 °C; final temperature = 50 °C; specific heat of water = 4186 J kg<sup>−1</sup> K<sup>−1</sup>.</div>
+        <div><b>To find:</b> Heat supplied, assuming no losses and no boiling.</div>
+        <div><b>Idea:</b> Convert grams to kilograms, find the temperature difference in kelvin, then use the mass-specific-heat law.</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Steps · align the equals signs</div>
+        \[\begin{aligned}
+          m &= \frac{250\text{ g}}{1000} \\[4pt]
+          m &= 0.250\text{ kg} \\[8pt]
+          \Delta T &= 50\,^\circ\text{C} - 20\,^\circ\text{C} \\[4pt]
+          \Delta T &= 30\text{ K} \\[8pt]
+          Q &= m s\,\Delta T \\[4pt]
+          Q &= (0.250\text{ kg})(4186\text{ J kg}^{-1}\text{ K}^{-1})(30\text{ K}) \\[4pt]
+          Q &= 31{,}395\text{ J} \\[4pt]
+          Q &= 31.4\text{ kJ}\quad\text{(three significant figures)}
+        \end{aligned}\]
+      </div>
+
+      <div class="verdict ok"><b>Answer:</b> About <b>31.4 kJ</b> is required.</div>
+      <div class="warn"><b>Exam habit:</b> Never confuse a temperature <i>value</i> with a temperature <i>change</i>. A rise of 30 °C is a rise of 30 K; do not add 273 to that difference.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 06 / NCERT EXEMPLAR ==================== -->
+  <section class="sec" id="sec-exemplar">
+    <div class="sec-head">
+      <div class="sec-num">06 / NCERT Exemplar · carefully chosen bridges</div>
+      <h2>Apply heat capacity in real situations</h2>
+    </div>
+
+    <div class="note">The linked Exemplar PDF calls this topic <b>Chapter 11</b> (older numbering), whereas this textbook labels it <b>§10.6 of Chapter 10</b>. The Exemplar has no stand-alone numerical question devoted only to Eq. 10.11; the linked questions below combine heat capacity with the coming ideas of phase change, calorimetry and cooling.</div>
+
+    <!-- Exemplar 11.10 -->
+    <div class="panel">
+      <div class="step-tag">Exemplar 11.10 · Small and large snacks in the oven</div>
+      <h3>Two spherical gulab jamuns (radii R and 2R) &amp; two disc pizzas (radii R and 2R). Which heat sooner?</h3>
+
+      <!-- Visual FIRST -->
+      <div class="seg" id="e10-seg">
+        <button type="button" class="on" data-shape="sphere">Spheres (Gulab jamuns)</button>
+        <button type="button" data-shape="disc">Discs (Pizzas)</button>
+      </div>
+      <div class="stage-wrap">
+        <div class="hud-pill" id="e10-hud">Volume &amp; heat ratio = 8 : 1</div>
+        <canvas class="stage-canvas short" id="e10-canvas" aria-label="Visual size and heat scaling of R versus 2R spheres and discs"></canvas>
+      </div>
+
+      <div class="ex-meta">
+        <div><b>Given:</b> Same material in each comparison, same initial and target temperatures; the large radius is twice the small radius. Assume the pizzas have equal thickness.</div>
+        <div><b>To find:</b> The relative heat needed for each size and the Exemplar’s intended size-order answer.</div>
+        <div><b>Idea:</b> At fixed material and temperature rise, required heat is proportional to mass. A sphere’s mass grows with the cube of its radius; a thin disc’s mass grows with the square of its radius when thickness is held fixed.</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Steps · heat required for the same temperature rise</div>
+        \[\begin{aligned}
+          Q &= m s\,\Delta T \\[6pt]
+          V_{\text{sphere}} &= \frac{4}{3}\pi R^3 \\[4pt]
+          \frac{m_{\text{big}}}{m_{\text{small}}} &= \frac{(2R)^3}{R^3} \\[4pt]
+          \frac{m_{\text{big}}}{m_{\text{small}}} &= 8 \quad\text{(for the spherical jamuns)} \\[4pt]
+          \frac{Q_{\text{big}}}{Q_{\text{small}}} &= 8 \quad\text{(same } s \text{ and } \Delta T\text{)} \\[10pt]
+          V_{\text{disc}} &= \pi R^2 h \quad\text{(same thickness } h\text{)} \\[4pt]
+          \frac{m_{\text{big}}}{m_{\text{small}}} &= \frac{(2R)^2}{R^2} \\[4pt]
+          \frac{m_{\text{big}}}{m_{\text{small}}} &= 4 \quad\text{(for the disc pizzas)} \\[4pt]
+          \frac{Q_{\text{big}}}{Q_{\text{small}}} &= 4 \quad\text{(same } s \text{ and } \Delta T\text{)}
+        \end{aligned}\]
+      </div>
+
+      <div class="verdict ok"><b>Answer:</b> The Exemplar’s intended options are <b>(b) and (c)</b>: the smaller jamun and the smaller pizza heat sooner in the simplified comparison.</div>
+      <div class="warn"><b>Physics precision:</b> Ratios 8 and 4 are ratios of <i>heat required</i>, not automatically heating times. Actual times also depend on exposed surface area, thermal conduction, pizza thickness, airflow and heating method. In particular, uniformly heating equal-thickness pizzas through both broad faces need not yield a four-to-one time ratio.</div>
+    </div>
+
+    <!-- Exemplar 11.20 -->
+    <div class="panel">
+      <div class="step-tag">Exemplar 11.20 · Supercooled water suddenly freezes</div>
+      <h3>100 g of water is supercooled to −10 °C. A disturbance makes some water freeze.</h3>
+
+      <!-- Visual FIRST -->
+      <div class="stage-wrap">
+        <div class="hud-pill" id="e20-hud">Supercooled liquid: −10.0 °C</div>
+        <div class="hud-pill right" id="e20-ice">Ice: 0.0 g</div>
+        <canvas class="stage-canvas short" id="e20-canvas" aria-label="Interactive animation of supercooled water freezing partly and warming to 0 degrees Celsius"></canvas>
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn" id="e20-reset">↺ Reset to −10 °C</button>
+        <button type="button" class="btn primary" id="e20-tap">❄️ Disturb supercooled water</button>
+      </div>
+
+      <div class="ex-meta">
+        <div><b>Given:</b> 100 g water at −10 °C; \(s = 1\text{ cal g}^{-1}\,^\circ\text{C}^{-1}\); \(L = 80\text{ cal g}^{-1}\).</div>
+        <div><b>To find:</b> Final temperature and mass of ice formed.</div>
+        <div><b>Idea:</b> Freezing releases latent heat. That heat warms the supercooled sample to its freezing point. Use the standard NCERT approximation that the full 100 g has water’s stated heat capacity over the 10 °C warming.</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Steps · heat released by freezing = heat to reach 0 °C</div>
+        \[\begin{aligned}
+          \Delta T &= 0\,^\circ\text{C} - (-10\,^\circ\text{C}) \\[4pt]
+          \Delta T &= 10\,^\circ\text{C} \\[8pt]
+          Q_{\text{warm}} &= m s\,\Delta T \\[4pt]
+          Q_{\text{warm}} &= (100\text{ g})(1\text{ cal g}^{-1}\,^\circ\text{C}^{-1})(10\,^\circ\text{C}) \\[4pt]
+          Q_{\text{warm}} &= 1000\text{ cal} \\[8pt]
+          Q_{\text{freeze}} &= m_{\text{ice}} L \\[4pt]
+          m_{\text{ice}} L &= 1000\text{ cal} \\[4pt]
+          m_{\text{ice}} &= \frac{1000\text{ cal}}{80\text{ cal g}^{-1}} \\[4pt]
+          m_{\text{ice}} &= 12.5\text{ g}
+        \end{aligned}\]
+      </div>
+
+      <div class="verdict ok"><b>Answer:</b> The mixture reaches <b>0 °C</b>; about <b>12.5 g</b> freezes, leaving about <b>87.5 g</b> liquid water. This is a bridge to latent heat, not a pure single-phase problem.</div>
+    </div>
+
+    <!-- Exemplar 11.21 -->
+    <div class="panel">
+      <div class="step-tag">Exemplar 11.21 · When should the cold water be added?</div>
+      <h3>Ramesh fills one-third of a bucket with hot water and must wait 5–10 minutes before bathing.</h3>
+      <p class="small">Is it better to <b>(i)</b> add the remaining two-thirds cold water now, or <b>(ii)</b> let the hot water stand and add the cold water immediately before bathing?</p>
+
+      <!-- Visual FIRST -->
+      <div class="stage-wrap">
+        <div class="hud-pill" id="e21-hud">Wait time: 0.0 min</div>
+        <canvas class="stage-canvas mid" id="e21-canvas" aria-label="Animated bucket cooling comparison between mixing before waiting versus mixing after waiting"></canvas>
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn" id="e21-reset">↺ Reset</button>
+        <button type="button" class="btn go" id="e21-run">▶ Simulate 10 min wait</button>
+      </div>
+
+      <div class="ex-meta">
+        <div><b>Given:</b> Same bucket; one-third initially hot water, two-thirds cold water at room temperature; equal wait before use.</div>
+        <div><b>To find:</b> Which option keeps the final bath water warmer?</div>
+        <div><b>Idea:</b> With all water mixed, the mass and total heat capacity exposed to cooling are greater, while the temperature difference from room air is smaller. Under the usual same-container, comparable heat-loss assumptions, this reduces cooling during the wait.</div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Steps · ideal same-water heat balance</div>
+        \[\begin{aligned}
+          m_{\text{hot}} &= \frac{M}{3} \\[4pt]
+          m_{\text{cold}} &= \frac{2M}{3} \\[6pt]
+          T_{\text{mix}} &= \frac{m_{\text{hot}} T_{\text{hot}} + m_{\text{cold}} T_{\text{room}}}{M} \\[4pt]
+          T_{\text{mix}} &= \frac{T_{\text{hot}} + 2 T_{\text{room}}}{3} \\[8pt]
+          S_{\text{full}} &= M s \\[4pt]
+          S_{\text{hot-only}} &= \left(\frac{M}{3}\right) s \\[4pt]
+          S_{\text{full}} &= 3\,S_{\text{hot-only}}
+        \end{aligned}\]
+      </div>
+
+      <p>Option (i) starts the waiting period nearer room temperature and with three times the water heat capacity. Option (ii) leaves a small, much hotter quantity exposed to a larger temperature difference for the whole wait; it typically loses more useful heat.</p>
+
+      <div class="verdict ok"><b>Answer:</b> <b>Option (i): add the cold water before waiting.</b> The exact temperature difference requires a heat-loss model; the question gives no cooling coefficient, so inventing a numerical final temperature would be wrong.</div>
+      <div class="note"><b>Scope check:</b> The freezing calculation uses latent heat (§10.8); the bucket reasoning previews calorimetry (§10.7) and cooling (§10.11). The chapter’s original Exemplar does not map one-to-one to its current textbook subsection headings.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 07 / QUICK RECALL ==================== -->
+  <section class="sec" id="sec-recall">
+    <div class="sec-head">
+      <div class="sec-num">07 / Check before you go</div>
+      <h2>Quick recall · tap to reveal</h2>
+    </div>
+
+    <div class="recall-list">
+      <details class="rcard">
+        <summary>1. What does specific heat capacity actually measure?</summary>
+        <div class="rans">Heat needed to raise 1 kg of a substance by 1 K, without phase change, under the stated conditions.</div>
+      </details>
+
+      <details class="rcard">
+        <summary>2. Which has the greater temperature rise for the same heat and mass: water or copper?</summary>
+        <div class="rans"><b>Copper.</b> Its specific heat is much lower, so the same supplied energy gives a larger temperature change.</div>
+      </details>
+
+      <details class="rcard">
+        <summary>3. A body’s mass doubles. What changes: S or s?</summary>
+        <div class="rans"><b>S doubles;</b> specific heat <b>s</b> stays the same for the same material and temperature conditions.</div>
+      </details>
+
+      <details class="rcard">
+        <summary>4. What is the SI unit of molar specific heat capacity?</summary>
+        <div class="rans">J mol<sup>−1</sup> K<sup>−1</sup>.</div>
+      </details>
+
+      <details class="rcard">
+        <summary>5. Why are two gas heat capacities C<sub>P</sub> and C<sub>V</sub> needed?</summary>
+        <div class="rans">Constant-pressure heating can involve expansion work; constant-volume heating has no boundary expansion work. For an ideal gas, C<sub>P</sub> is greater than C<sub>V</sub>.</div>
+      </details>
+
+      <details class="rcard">
+        <summary>6. For a 15 °C temperature rise, what is ΔT in kelvin?</summary>
+        <div class="rans"><b>15 K.</b> The size of the Celsius degree and kelvin are equal for a temperature difference.</div>
+      </details>
+
+      <details class="rcard">
+        <summary>7. Does Q = m s ΔT work during melting at fixed temperature?</summary>
+        <div class="rans"><b>Not by itself.</b> A phase change needs latent heat even if temperature stays constant; that topic comes next.</div>
+      </details>
+    </div>
+
+    <footer class="sources">
+      <b>Sources:</b> NCERT Class 11 Physics, Chapter 10, §10.6 (equations 10.10–10.12; Tables 10.3 and 10.4) and NCERT Physics Exemplar, Chapter 11, questions 11.10, 11.20 and 11.21. Calculations are educational approximations; real heating may include losses and changing material properties.
+    </footer>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // KaTeX auto-render on load
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  });
+
+  // Helper: HiDPI canvas setup
+  function prepCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.round(rect.width));
+    const h = Math.max(160, Math.round(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // ==================== INLINE PREDICT WIDGETS ====================
+  document.querySelectorAll('.pchoices').forEach(group => {
+    const ans = group.dataset.ans;
+    const answerBox = group.parentElement.querySelector('.panswer');
+    group.querySelectorAll('.pchoice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.pchoice').forEach(b => b.classList.remove('picked-ok', 'picked-no'));
+        const ok = btn.dataset.v === ans;
+        btn.classList.add(ok ? 'picked-ok' : 'picked-no');
+        answerBox.hidden = false;
+      });
+    });
+  });
+
+  // ==================== 01 / HOOK EXPERIMENT & HEAT LAB ====================
+  const SAMPLES = [
+    { id: 'water', name: 'Water', s: 4186.0, color: '#0b7fb8', fill: '#bfe3f7', liquid: true },
+    { id: 'oil', name: 'Edible oil', s: 1965.0, color: '#c76f07', fill: '#f8dca8', liquid: true },
+    { id: 'copper', name: 'Copper', s: 386.4, color: '#d6345a', fill: '#df6c85', liquid: false }
+  ];
+
+  let hookGuess = null;
+  let hookState = 'predict'; // predict | running | paused | done | explore
+  let hookQ = 0; // kJ currently displayed
+  let hookMass = 1.0; // kg
+  let hookTargetQ = 10.0;
+  let hookMaxStep = 1;
+  let wavePhase = 0;
+
+  function setHookStep(n) {
+    hookMaxStep = Math.max(hookMaxStep, n);
+    [1, 2, 3].forEach(i => $('hp' + i).hidden = i !== n);
+    $('hook-steps').querySelectorAll('button').forEach(b => {
+      const s = +b.dataset.s;
+      b.classList.toggle('on', s === n);
+      b.disabled = s > hookMaxStep;
+    });
+  }
+
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => setHookStep(+b.dataset.s));
+  });
+
+  $('hook-pred-grid').querySelectorAll('.pbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      hookGuess = b.dataset.p;
+      $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === b));
+      $('hook-start').disabled = false;
+      $('hook-start').textContent = '🔥 Turn on all 3 heaters';
+    });
+  });
+
+  function startHookRun() {
+    hookMass = 1.0;
+    hookTargetQ = 10.0;
+    hookQ = 0;
+    $('sl-q').value = 10;
+    $('sl-m').value = 1.0;
+    updateLabReadouts(0, 1.0);
+    hookState = 'running';
+    $('hook-pause').textContent = 'Pause';
+    setHookStep(2);
+  }
+
+  $('hook-start').addEventListener('click', () => {
+    if (!hookGuess) return;
+    startHookRun();
+  });
+
+  $('hook-pause').addEventListener('click', () => {
+    if (hookState === 'running') {
+      hookState = 'paused';
+      $('hook-pause').textContent = '▶ Resume';
+    } else if (hookState === 'paused') {
+      hookState = 'running';
+      $('hook-pause').textContent = 'Pause';
+    }
+  });
+
+  $('hook-replay').addEventListener('click', startHookRun);
+
+  function finishHookRun() {
+    hookState = 'done';
+    hookQ = 10.0;
+    updateLabReadouts(10.0, 1.0);
+    const right = hookGuess === 'copper';
+    const names = { water: 'water', oil: 'edible oil', copper: 'copper', tie: 'a tie' };
+    $('hook-verdict').className = 'verdict ' + (right ? 'ok' : 'bad');
+    $('hook-verdict').innerHTML = right
+      ? '<b>✅ You guessed right!</b> Copper shot up by <b>+25.88 K</b>, while water rose only <b>+2.39 K</b>.'
+      : '<b>💡 Not quite</b> — you guessed ' + names[hookGuess] + '. Copper rose by <b>+25.88 K</b>, while water rose only <b>+2.39 K</b>.';
+    setHookStep(3);
+  }
+
+  function updateLabReadouts(qKJ, massKg) {
+    const qJ = qKJ * 1000;
+    const dW = qJ / (massKg * 4186.0);
+    const dO = qJ / (massKg * 1965.0);
+    const dC = qJ / (massKg * 386.4);
+    $('hook-q-pill').textContent = 'Q = ' + qKJ.toFixed(1) + ' kJ';
+    $('hook-m-pill').textContent = 'm = ' + massKg.toFixed(2) + ' kg each';
+    $('out-q').textContent = qKJ.toFixed(1) + ' kJ';
+    $('out-m').textContent = massKg.toFixed(2) + ' kg';
+    $('st-q').textContent = Math.round(qJ).toLocaleString() + ' J';
+    $('st-w').textContent = '+' + dW.toFixed(2) + ' K';
+    $('st-o').textContent = '+' + dO.toFixed(2) + ' K';
+    $('st-c').textContent = '+' + dC.toFixed(2) + ' K';
+
+    const maxDT = 30;
+    $('hb-water').style.width = Math.min(100, (dW / maxDT) * 100) + '%';
+    $('hb-oil').style.width = Math.min(100, (dO / maxDT) * 100) + '%';
+    $('hb-copper').style.width = Math.min(100, (dC / maxDT) * 100) + '%';
+    $('hv-water').textContent = '+' + dW.toFixed(2) + ' K';
+    $('hv-oil').textContent = '+' + dO.toFixed(2) + ' K';
+    $('hv-copper').textContent = '+' + dC.toFixed(2) + ' K';
+  }
+
+  function onLabSlider() {
+    hookState = 'explore';
+    hookQ = parseFloat($('sl-q').value);
+    hookMass = parseFloat($('sl-m').value);
+    updateLabReadouts(hookQ, hookMass);
+  }
+  $('sl-q').addEventListener('input', onLabSlider);
+  $('sl-m').addEventListener('input', onLabSlider);
+
+  function drawHookStage() {
+    const { ctx, w, h } = prepCanvas($('hook-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    const benchY = h - 46;
+    ctx.fillStyle = '#e5dfd2';
+    ctx.fillRect(0, benchY, w, h - benchY);
+    ctx.strokeStyle = '#d3cbb9';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, benchY); ctx.lineTo(w, benchY); ctx.stroke();
+
+    const cols = [w * 0.19, w * 0.5, w * 0.81];
+    const boxW = Math.min(92, w * 0.25);
+    const boxH = 92;
+    const heating = hookState === 'running' || (hookState === 'explore' && hookQ > 0);
+    const maxScaleDT = 60;
+
+    SAMPLES.forEach((smp, idx) => {
+      const cx = cols[idx];
+      const qJ = hookQ * 1000;
+      const dT = qJ / (hookMass * smp.s);
+      const finalT = 20 + dT;
+
+      // Heater base
+      const heaterY = benchY - 14;
+      roundRect(ctx, cx - boxW * 0.44, heaterY, boxW * 0.88, 14, 4);
+      ctx.fillStyle = '#3b4456';
+      ctx.fill();
+
+      // Glowing coil
+      const glow = heating ? (0.55 + 0.35 * Math.sin(wavePhase * 4 + idx)) : 0.12;
+      ctx.fillStyle = 'rgba(232, 93, 28, ' + glow.toFixed(2) + ')';
+      roundRect(ctx, cx - boxW * 0.34, heaterY + 3, boxW * 0.68, 5, 2.5);
+      ctx.fill();
+
+      // Rising heat squiggles when actively heating
+      if (hookState === 'running') {
+        ctx.strokeStyle = 'rgba(224, 109, 18, 0.72)';
+        ctx.lineWidth = 1.8;
+        for (let k = -1; k <= 1; k++) {
+          const sx = cx + k * 14;
+          const sy = heaterY - 2;
+          ctx.beginPath();
+          for (let t = 0; t <= 12; t += 2) {
+            const xOff = Math.sin(wavePhase * 7 + t * 0.5 + k) * 2.5;
+            if (t === 0) ctx.moveTo(sx + xOff, sy - t);
+            else ctx.lineTo(sx + xOff, sy - t);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // Insulated beaker
+      const bx = cx - boxW / 2;
+      const by = heaterY - boxH - 6;
+      roundRect(ctx, bx, by, boxW, boxH, 8);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fill();
+      ctx.strokeStyle = '#9aa3b2';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Fill height scales gently with mass (0.5 to 2.0 kg)
+      const massFrac = 0.45 + ((hookMass - 0.5) / 1.5) * 0.42;
+      const fillH = (boxH - 12) * massFrac;
+      const fillY = by + boxH - 6 - fillH;
+
+      if (smp.liquid) {
+        roundRect(ctx, bx + 5, fillY, boxW - 10, fillH, 4);
+        ctx.fillStyle = smp.fill;
+        ctx.fill();
+        ctx.fillStyle = smp.color;
+        ctx.globalAlpha = 0.25;
+        ctx.fillRect(bx + 5, fillY, boxW - 10, 4);
+        ctx.globalAlpha = 1;
+      } else {
+        // Copper block
+        const cw = boxW - 16;
+        roundRect(ctx, cx - cw / 2, fillY + 4, cw, fillH - 4, 4);
+        ctx.fillStyle = smp.fill;
+        ctx.fill();
+        ctx.strokeStyle = smp.color;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      // Thermometer stem on right edge of container
+      const tx = bx + boxW - 12;
+      const ty = by - 36;
+      const th = boxH + 14;
+      roundRect(ctx, tx - 3.5, ty, 7, th, 3.5);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.strokeStyle = '#677085';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Thermometer bulb
+      ctx.beginPath();
+      ctx.arc(tx, ty + th + 2, 6, 0, Math.PI * 2);
+      ctx.fillStyle = smp.color;
+      ctx.fill();
+
+      // Mercury level
+      const frac = Math.min(1, 0.14 + (dT / maxScaleDT) * 0.84);
+      const mh = th * frac;
+      ctx.fillStyle = smp.color;
+      ctx.fillRect(tx - 2, ty + th - mh, 4, mh + 2);
+
+      // Digital ΔT badge above beaker
+      const badgeW = Math.min(82, boxW);
+      roundRect(ctx, cx - badgeW / 2 - 4, by - 64, badgeW, 24, 7);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.strokeStyle = smp.color;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = smp.color;
+      ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('+' + dT.toFixed(2) + ' K', cx - 4, by - 48);
+
+      // Temp value & name below bench
+      ctx.fillStyle = '#1d2433';
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.fillText(smp.name, cx, benchY + 18);
+      ctx.fillStyle = '#677085';
+      ctx.font = '700 10.5px ui-monospace, Menlo, monospace';
+      ctx.fillText(finalT.toFixed(1) + ' °C', cx, benchY + 32);
+    });
+  }
+
+  // ==================== 02 / THREE CAPACITIES VISUAL ====================
+  let capMode = 'S';
+  let capMass = 1.0;
+
+  $('cap-seg').querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      capMode = b.dataset.mode;
+      $('cap-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      $('cap-mass-wrap').hidden = capMode !== 'S';
+      drawCapCanvas();
+    });
+  });
+
+  $('sl-cap-m').addEventListener('input', e => {
+    capMass = parseFloat(e.target.value);
+    $('out-cap-m').textContent = capMass.toFixed(1) + ' kg';
+    drawCapCanvas();
+  });
+
+  function drawCapCanvas() {
+    const { ctx, w, h } = prepCanvas($('cap-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    if (capMode === 'S') {
+      const Sval = Math.round(capMass * 386.4);
+      $('cap-hud').textContent = 'Whole body: S = m s = ' + Sval + ' J K⁻¹';
+      $('cap-caption').innerHTML = 'For <b>' + capMass.toFixed(1) + ' kg of copper</b>, raising the whole block by 1 K takes <b>' + Sval + ' J</b>. Double the mass → double <b>S</b>.';
+
+      // Draw copper blocks (each 0.5 kg = 1 unit block)
+      const units = Math.round(capMass / 0.5);
+      const bw = Math.min(44, (w - 80) / Math.max(units, 2));
+      const totalW = units * (bw + 6) - 6;
+      const startX = (w - totalW) / 2;
+      const by = h * 0.44;
+
+      for (let i = 0; i < units; i++) {
+        const x = startX + i * (bw + 6);
+        roundRect(ctx, x, by, bw, 56, 7);
+        ctx.fillStyle = '#df6c85';
+        ctx.fill();
+        ctx.strokeStyle = '#d6345a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fff';
+        ctx.font = '800 10.5px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('0.5 kg', x + bw / 2, by + 32);
+
+        // Heat packet arrow below each block
+        ctx.fillStyle = '#c76f07';
+        ctx.font = '800 11px ui-monospace, Menlo, monospace';
+        ctx.fillText('↑ 193 J', x + bw / 2, by + 76);
+      }
+
+      ctx.fillStyle = '#1d2433';
+      ctx.font = '800 13.5px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Total heat for +1 K = ' + Sval + ' J', w / 2, h - 18);
+    } else if (capMode === 's') {
+      $('cap-hud').textContent = 'Per 1 kg: s = S / m (material property)';
+      $('cap-caption').innerHTML = 'Divide by mass to get a fair material comparison: <b>1 kg of water</b> needs <b>4186 J</b> for +1 K, while <b>1 kg of copper</b> needs only <b>386.4 J</b>.';
+
+      const cx1 = w * 0.28, cx2 = w * 0.72, y = h * 0.40;
+      // 1 kg Water
+      roundRect(ctx, cx1 - 46, y, 92, 66, 9);
+      ctx.fillStyle = '#bfe3f7';
+      ctx.fill();
+      ctx.strokeStyle = '#0b7fb8';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.fillStyle = '#0b7fb8';
+      ctx.font = '800 13px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1 kg Water', cx1, y + 30);
+      ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('4186 J / K', cx1, y + 50);
+
+      // 1 kg Copper
+      roundRect(ctx, cx2 - 46, y, 92, 66, 9);
+      ctx.fillStyle = '#f8d0da';
+      ctx.fill();
+      ctx.strokeStyle = '#d6345a';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.fillStyle = '#d6345a';
+      ctx.font = '800 13px -apple-system, sans-serif';
+      ctx.fillText('1 kg Copper', cx2, y + 30);
+      ctx.font = '800 11.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('386.4 J / K', cx2, y + 50);
+
+      ctx.fillStyle = '#677085';
+      ctx.font = '700 12px -apple-system, sans-serif';
+      ctx.fillText('Same 1 kg mass → ~10.8× more heat for water', w / 2, h - 18);
+    } else {
+      $('cap-hud').textContent = 'Per 1 mol: C = S / μ (particle count)';
+      $('cap-caption').innerHTML = 'Count by <b>moles (μ)</b> instead of kilograms: 1 mole always contains 6.02 × 10<sup>23</sup> particles, which is especially natural for gases.';
+
+      // Draw 1 mol box of particles
+      const bx = w * 0.24, by = h * 0.27, bw = w * 0.52, bh = 96;
+      roundRect(ctx, bx, by, bw, bh, 12);
+      ctx.fillStyle = '#f1ecfc';
+      ctx.fill();
+      ctx.strokeStyle = '#7046d8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Particle grid
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 6; c++) {
+          const px = bx + 20 + (c * (bw - 40)) / 5;
+          const py = by + 22 + (r * (bh - 44)) / 2;
+          ctx.beginPath();
+          ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#7046d8';
+          ctx.fill();
+        }
+      }
+      ctx.fillStyle = '#1d2433';
+      ctx.font = '800 13px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1 mole (μ = 1 mol) · heat for +1 K = C', w / 2, h - 20);
+    }
+  }
+
+  // ==================== 03 / MATERIALS & SEA BREEZE ====================
+  const MATS = [
+    { name: 'Water', s: 4186.0, color: '#0b7fb8', note: 'Highest on the list: 1 kg of water absorbs 41,860 J for a 10 K rise — great for radiators and coastal climate buffering.' },
+    { name: 'Ice', s: 2060, color: '#3b9cd1', note: 'About half of liquid water’s specific heat: 1 kg of ice warms by 10 K with 20,600 J (while staying below 0 °C).' },
+    { name: 'Edible oil', s: 1965, color: '#c76f07', note: 'Heats up more than twice as fast as water for the same energy input — one reason cooking oil gets hot quickly.' },
+    { name: 'Aluminium', s: 900.0, color: '#5c6b82', note: 'Relatively high for a metal, yet still less than a quarter of water’s specific heat.' },
+    { name: 'Glass', s: 840, color: '#6b8599', note: '1 kg of glass needs 8,400 J to warm by 10 K.' },
+    { name: 'Iron', s: 450, color: '#565d6d', note: 'Nearly 10× smaller than water: 10 kJ warms 1 kg of iron by 22.2 K.' },
+    { name: 'Copper', s: 386.4, color: '#d6345a', note: 'Very responsive to heat: 10 kJ warms 1 kg of copper by 25.9 K.' },
+    { name: 'Lead', s: 127.7, color: '#7b5fa3', note: 'Lowest in Table 10.3: 10 kJ warms 1 kg of lead by 78.3 K!' }
+  ];
+  let selMat = 0;
+
+  function renderMaterials() {
+    $('mat-bars').innerHTML = MATS.map((m, i) => {
+      const pct = (m.s / 4186.0) * 100;
+      return `<button type="button" class="mat-row${i === selMat ? ' on' : ''}" data-i="${i}">
+        <span class="mat-name">${m.name}</span>
+        <span class="mat-track"><span class="mat-fill" style="display:block;width:${pct.toFixed(1)}%;background:${m.color}"></span></span>
+        <span class="mat-num">${m.s}</span>
+      </button>`;
+    }).join('');
+    const m = MATS[selMat];
+    const dt10kJ = (10000 / m.s).toFixed(1);
+    $('mat-detail').innerHTML = `<b>${m.name}</b> (s = ${m.s} J kg<sup>−1</sup> K<sup>−1</sup>): giving 10 kJ to 1 kg raises its temperature by <b>+${dt10kJ} K</b>. ${m.note}`;
+    $('mat-bars').querySelectorAll('.mat-row').forEach(b => {
+      b.addEventListener('click', () => {
+        selMat = +b.dataset.i;
+        renderMaterials();
+      });
+    });
+  }
+  renderMaterials();
+
+  // Animated Daytime Sea Breeze Canvas
+  let breezeT = 0;
+  function drawBreeze() {
+    const { ctx, w, h } = prepCanvas($('breeze-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    // Sky gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+    sky.addColorStop(0, '#d9eefc');
+    sky.addColorStop(1, '#f8f5ec');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // Sun
+    const sx = w * 0.84, sy = 38;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#f5a623';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(245,166,35,0.45)';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    // Sea (left half)
+    const seaY = h * 0.70;
+    ctx.fillStyle = '#0b7fb8';
+    ctx.fillRect(0, seaY, w * 0.52, h - seaY);
+    // Gentle wave shimmer
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 3; i++) {
+      const wy = seaY + 14 + i * 15;
+      ctx.beginPath();
+      for (let x = 8; x < w * 0.48; x += 12) {
+        const yOff = Math.sin(breezeT * 2 + x * 0.06 + i) * 2;
+        if (x === 8) ctx.moveTo(x, wy + yOff);
+        else ctx.lineTo(x, wy + yOff);
+      }
+      ctx.stroke();
+    }
+
+    // Land (right half)
+    ctx.fillStyle = '#d9a45b';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.48, h);
+    ctx.lineTo(w * 0.52, seaY);
+    ctx.quadraticCurveTo(w * 0.72, seaY - 14, w, seaY - 4);
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Labels on sea & land
+    ctx.fillStyle = '#fff';
+    ctx.font = '800 12px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('COOLER SEA (high s)', w * 0.25, h - 18);
+    ctx.fillStyle = '#5c3404';
+    ctx.fillText('WARMER LAND (heats faster)', w * 0.76, h - 18);
+
+    // Animated convection loop arrows
+    const cx = w * 0.52, cy = h * 0.44;
+    const rx = w * 0.27, ry = h * 0.17;
+    ctx.strokeStyle = 'rgba(11, 127, 184, 0.22)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Moving air parcels along loop (counter-clockwise: right at bottom, up over land, left aloft, down over sea)
+    for (let k = 0; k < 6; k++) {
+      const ang = -breezeT * 0.9 + (k * Math.PI * 2) / 6;
+      const px = cx + Math.cos(ang) * rx;
+      const py = cy + Math.sin(ang) * ry;
+      const tx = Math.sin(ang) * rx;
+      const ty = -Math.cos(ang) * ry;
+      const heading = Math.atan2(ty, tx);
+      const isWarm = Math.cos(ang) > 0.1;
+
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(heading);
+      ctx.fillStyle = isWarm ? '#d6345a' : '#0b7fb8';
+      ctx.beginPath();
+      ctx.moveTo(8, 0);
+      ctx.lineTo(-5, -4.5);
+      ctx.lineTo(-2.5, 0);
+      ctx.lineTo(-5, 4.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.fillStyle = '#0b7fb8';
+    ctx.font = '800 11.5px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Cool marine air →', cx, cy + ry + 15);
+    ctx.fillStyle = '#d6345a';
+    ctx.fillText('Warm air rises ↑', w * 0.80, cy + 4);
+  }
+
+  // ==================== 04 / TWIN GAS PISTONS ====================
+  const GASES = {
+    He:  { label: 'He',  cp: 20.8, cv: 12.5 },
+    H2:  { label: 'H₂',  cp: 28.8, cv: 20.4 },
+    N2:  { label: 'N₂',  cp: 29.1, cv: 20.8 },
+    O2:  { label: 'O₂',  cp: 29.4, cv: 21.1 },
+    CO2: { label: 'CO₂', cp: 37.0, cv: 28.5 }
+  };
+  let curGas = 'He';
+  let gasProg = 0; // 0 to 1
+  let gasRunning = false;
+
+  // Gas particles
+  const particles = Array.from({ length: 18 }, (_, i) => ({
+    x: (i * 0.17 + 0.1) % 0.8 + 0.1,
+    y: (i * 0.29 + 0.15) % 0.7 + 0.15,
+    vx: ((i % 2 === 0 ? 1 : -1) * (0.45 + (i % 5) * 0.12)),
+    vy: ((i % 3 === 0 ? 1 : -1) * (0.40 + (i % 4) * 0.14))
+  }));
+
+  function updateGasBars() {
+    const g = GASES[curGas];
+    const qv = g.cv * 10;
+    const qp = g.cp * 10;
+    const uPct = (qv / qp) * 100;
+    const wPct = 100 - uPct;
+    $('g-qv-lbl').textContent = qv.toFixed(0) + ' J total';
+    $('g-qp-lbl').textContent = qp.toFixed(0) + ' J total';
+    $('g-bar-v').style.width = uPct.toFixed(1) + '%';
+    $('g-bar-pu').style.width = uPct.toFixed(1) + '%';
+    $('g-bar-pw').style.width = wPct.toFixed(1) + '%';
+    $('gas-hud-l').innerHTML = 'Fixed V · ΔQ<sub>V</sub> = ' + (qv * gasProg).toFixed(0) + ' J';
+    $('gas-hud-r').innerHTML = 'Fixed P · ΔQ<sub>P</sub> = ' + (qp * gasProg).toFixed(0) + ' J';
+  }
+
+  $('gas-seg').querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      curGas = b.dataset.g;
+      $('gas-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      gasProg = 0;
+      gasRunning = false;
+      updateGasBars();
+    });
+  });
+
+  $('gas-heat').addEventListener('click', () => {
+    gasProg = 0;
+    gasRunning = true;
+  });
+  $('gas-reset').addEventListener('click', () => {
+    gasProg = 0;
+    gasRunning = false;
+    updateGasBars();
+  });
+  updateGasBars();
+
+  function drawGasStage(dt) {
+    const { ctx, w, h } = prepCanvas($('gas-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    if (gasRunning) {
+      gasProg = Math.min(1, gasProg + dt * 0.45);
+      if (gasProg >= 1) gasRunning = false;
+      updateGasBars();
+    }
+
+    const speedMul = 1 + gasProg * 1.15;
+    particles.forEach(p => {
+      p.x += p.vx * dt * speedMul;
+      p.y += p.vy * dt * speedMul;
+      if (p.x < 0.08) { p.x = 0.08; p.vx = Math.abs(p.vx); }
+      if (p.x > 0.92) { p.x = 0.92; p.vx = -Math.abs(p.vx); }
+      if (p.y < 0.08) { p.y = 0.08; p.vy = Math.abs(p.vy); }
+      if (p.y > 0.92) { p.y = 0.92; p.vy = -Math.abs(p.vy); }
+    });
+
+    const cylW = Math.min(130, w * 0.36);
+    const cylH = 140;
+    const baseY = h - 42;
+    const leftX = w * 0.26 - cylW / 2;
+    const rightX = w * 0.74 - cylW / 2;
+
+    const g = GASES[curGas];
+
+    [
+      { x: leftX, fixed: true, title: 'Fixed Volume (Cᵥ)', dT: (10 * gasProg).toFixed(1) },
+      { x: rightX, fixed: false, title: 'Fixed Pressure (Cₚ)', dT: (10 * gasProg).toFixed(1) }
+    ].forEach(c => {
+      const topY = baseY - cylH;
+      const pistonOffset = c.fixed ? 48 : (48 - gasProg * 36);
+      const pistonY = topY + pistonOffset;
+      const chamberH = baseY - pistonY - 12;
+
+      // Cylinder walls
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(c.x, topY, cylW, cylH);
+      ctx.strokeStyle = '#3b4456';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(c.x, topY);
+      ctx.lineTo(c.x, baseY);
+      ctx.lineTo(c.x + cylW, baseY);
+      ctx.lineTo(c.x + cylW, topY);
+      ctx.stroke();
+
+      // Gas tint
+      ctx.fillStyle = c.fixed ? 'rgba(11, 127, 184, 0.12)' : 'rgba(112, 70, 216, 0.12)';
+      ctx.fillRect(c.x + 2, pistonY + 12, cylW - 4, chamberH);
+
+      // Particles
+      ctx.fillStyle = gasProg > 0.5 ? '#d6345a' : '#0b7fb8';
+      particles.forEach(p => {
+        const px = c.x + 6 + p.x * (cylW - 12);
+        const py = pistonY + 16 + p.y * Math.max(18, chamberH - 8);
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Piston plate
+      ctx.fillStyle = '#677085';
+      ctx.fillRect(c.x + 2, pistonY, cylW - 4, 12);
+
+      if (c.fixed) {
+        // Lock pins
+        ctx.fillStyle = '#d6345a';
+        ctx.fillRect(c.x - 8, pistonY + 3, 12, 6);
+        ctx.fillRect(c.x + cylW - 4, pistonY + 3, 12, 6);
+        ctx.fillStyle = '#d6345a';
+        ctx.font = '800 10px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LOCKED', c.x + cylW / 2, pistonY - 6);
+      } else {
+        // Constant weight on top of movable piston
+        roundRect(ctx, c.x + cylW * 0.28, pistonY - 18, cylW * 0.44, 16, 4);
+        ctx.fillStyle = '#7046d8';
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = '800 10px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('const P', c.x + cylW / 2, pistonY - 7);
+        if (gasProg > 0.05) {
+          ctx.fillStyle = '#7046d8';
+          ctx.font = '800 10.5px -apple-system, sans-serif';
+          ctx.fillText('↑ Work done', c.x + cylW / 2, topY - 4);
+        }
+      }
+
+      // Heater flame under cylinder
+      const glow = gasRunning ? 0.85 : (gasProg > 0 ? 0.35 : 0.1);
+      ctx.fillStyle = 'rgba(224, 109, 18, ' + glow + ')';
+      roundRect(ctx, c.x + 14, baseY + 4, cylW - 28, 7, 3.5);
+      ctx.fill();
+
+      // Label
+      ctx.fillStyle = '#1d2433';
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(c.title, c.x + cylW / 2, baseY + 25);
+      ctx.fillStyle = '#677085';
+      ctx.font = '700 11px ui-monospace, Menlo, monospace';
+      ctx.fillText(g.label + ' · ΔT = +' + c.dT + ' K', c.x + cylW / 2, baseY + 38);
+    });
+  }
+
+  // ==================== 05 / WORKED EXAMPLE GAUGE ====================
+  function drawExCanvas() {
+    const T = parseFloat($('sl-ex-t').value);
+    const dT = T - 20;
+    const qJ = 0.250 * 4186 * dT;
+    const qKJ = qJ / 1000;
+    $('out-ex-t').textContent = T + ' °C';
+    $('ex-hud-t').textContent = 'T = ' + T + ' °C (ΔT = ' + dT + ' K)';
+    $('ex-hud-q').textContent = 'Q = ' + qKJ.toFixed(1) + ' kJ';
+
+    const { ctx, w, h } = prepCanvas($('ex-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    // Beaker on left
+    const bx = w * 0.14, by = 52, bw = 82, bh = 96;
+    roundRect(ctx, bx, by, bw, bh, 8);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.strokeStyle = '#677085';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Water color shifts subtly warmer
+    const frac = dT / 30;
+    roundRect(ctx, bx + 5, by + 26, bw - 10, bh - 31, 5);
+    ctx.fillStyle = frac > 0.6 ? '#e27d60' : (frac > 0.25 ? '#4ea5d9' : '#0b7fb8');
+    ctx.globalAlpha = 0.35;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '800 12px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('250 g', bx + bw / 2, by + 58);
+    ctx.font = '700 11px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = '#677085';
+    ctx.fillText('0.250 kg', bx + bw / 2, by + 74);
+
+    // Right: Energy progress bar
+    const rx = bx + bw + 28;
+    const rw = Math.max(120, w - rx - 20);
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '800 12.5px -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Temperature rise: +' + dT + ' °C = +' + dT + ' K', rx, 72);
+
+    roundRect(ctx, rx, 82, rw, 16, 8);
+    ctx.fillStyle = '#ece8df';
+    ctx.fill();
+    if (frac > 0) {
+      roundRect(ctx, rx, 82, Math.max(12, rw * frac), 16, 8);
+      ctx.fillStyle = '#c76f07';
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '800 13px ui-monospace, Menlo, monospace';
+    ctx.fillText('Q = ' + Math.round(qJ).toLocaleString() + ' J (' + qKJ.toFixed(1) + ' kJ)', rx, 122);
+    ctx.fillStyle = '#677085';
+    ctx.font = '700 11px -apple-system, sans-serif';
+    ctx.fillText('20 °C → ' + T + ' °C · s = 4186 J kg⁻¹ K⁻¹', rx, 142);
+  }
+  $('sl-ex-t').addEventListener('input', drawExCanvas);
+
+  // ==================== 06 / EXEMPLAR VISUALS ====================
+  // 11.10 Sphere vs Disc scaling
+  let e10Shape = 'sphere';
+  $('e10-seg').querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      e10Shape = b.dataset.shape;
+      $('e10-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      drawE10();
+    });
+  });
+
+  function drawE10() {
+    const { ctx, w, h } = prepCanvas($('e10-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    const cx1 = w * 0.28, cx2 = w * 0.70, cy = h * 0.56;
+    if (e10Shape === 'sphere') {
+      $('e10-hud').textContent = 'Sphere: radius 2× → mass & heat 8×';
+      // Small sphere R
+      ctx.beginPath(); ctx.arc(cx1, cy, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#b96528'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx1 - 7, cy - 7, 6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
+
+      // Big sphere 2R
+      ctx.beginPath(); ctx.arc(cx2, cy, 44, 0, Math.PI * 2);
+      ctx.fillStyle = '#9e4d17'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx2 - 14, cy - 14, 11, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fill();
+
+      ctx.fillStyle = '#1d2433'; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Radius R → 1× Q', cx1, h - 14);
+      ctx.fillText('Radius 2R → 8× Q', cx2, h - 14);
+    } else {
+      $('e10-hud').textContent = 'Equal-thickness disc: radius 2× → mass & heat 4×';
+      // Small pizza R
+      ctx.beginPath(); ctx.ellipse(cx1, cy + 4, 26, 11, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#c76f07'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx1, cy, 26, 11, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#f3b749'; ctx.fill();
+      ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Big pizza 2R (same thickness!)
+      ctx.beginPath(); ctx.ellipse(cx2, cy + 4, 52, 22, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#c76f07'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx2, cy, 52, 22, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#f3b749'; ctx.fill();
+      ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.fillStyle = '#1d2433'; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Radius R, h → 1× Q', cx1, h - 14);
+      ctx.fillText('Radius 2R, same h → 4× Q', cx2, h - 14);
+    }
+  }
+
+  // 11.20 Supercooled water freezing animation
+  let e20Prog = 0;
+  let e20Run = false;
+  $('e20-tap').addEventListener('click', () => { e20Prog = 0; e20Run = true; });
+  $('e20-reset').addEventListener('click', () => { e20Prog = 0; e20Run = false; });
+
+  function drawE20(dt) {
+    if (e20Run) {
+      e20Prog = Math.min(1, e20Prog + dt * 0.7);
+      if (e20Prog >= 1) e20Run = false;
+    }
+    const curT = -10 + 10 * e20Prog;
+    const iceG = 12.5 * e20Prog;
+    const liqG = 100 - iceG;
+    $('e20-hud').textContent = (e20Prog === 0 ? 'Supercooled: ' : 'Mixture: ') + curT.toFixed(1) + ' °C';
+    $('e20-ice').textContent = 'Ice: ' + iceG.toFixed(1) + ' g';
+
+    const { ctx, w, h } = prepCanvas($('e20-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    const bx = w * 0.14, by = 48, bw = 110, bh = 110;
+    roundRect(ctx, bx, by, bw, bh, 10);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.strokeStyle = '#677085';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Liquid water
+    roundRect(ctx, bx + 5, by + 22, bw - 10, bh - 27, 6);
+    ctx.fillStyle = '#bfe3f7';
+    ctx.fill();
+
+    // Growing ice layer at top (12.5% of mass)
+    if (e20Prog > 0.01) {
+      const iceH = 18 * e20Prog;
+      roundRect(ctx, bx + 6, by + 22, bw - 12, iceH, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#0b7fb8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Explanation panel on right
+    const rx = bx + bw + 20;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1d2433';
+    ctx.font = '800 13px -apple-system, sans-serif';
+    ctx.fillText('T = ' + curT.toFixed(1) + ' °C', rx, 76);
+    ctx.fillStyle = '#0b7fb8';
+    ctx.font = '700 12px ui-monospace, Menlo, monospace';
+    ctx.fillText('Ice formed: ' + iceG.toFixed(1) + ' g', rx, 100);
+    ctx.fillStyle = '#3b4456';
+    ctx.fillText('Liquid left: ' + liqG.toFixed(1) + ' g', rx, 120);
+    ctx.fillStyle = '#c76f07';
+    ctx.font = '700 11.5px -apple-system, sans-serif';
+    ctx.fillText('Latent heat released: ' + Math.round(1000 * e20Prog) + ' cal', rx, 144);
+  }
+
+  // 11.21 Ramesh's bucket cooling simulation
+  let e21Prog = 0; // 0 to 1 (represents 0 to 10 min)
+  let e21Run = false;
+  $('e21-run').addEventListener('click', () => { e21Prog = 0; e21Run = true; });
+  $('e21-reset').addEventListener('click', () => { e21Prog = 0; e21Run = false; });
+
+  function drawE21(dt) {
+    if (e21Run) {
+      e21Prog = Math.min(1, e21Prog + dt * 0.42);
+      if (e21Prog >= 1) e21Run = false;
+    }
+    $('e21-hud').textContent = 'Wait time: ' + (e21Prog * 10).toFixed(1) + ' min';
+
+    const { ctx, w, h } = prepCanvas($('e21-canvas'));
+    ctx.clearRect(0, 0, w, h);
+
+    // Schematic cooling curves (qualitative Newton's cooling: room = 25, hot = 85 -> Tmix = 45)
+    // Option (i): full bucket (3x heat capacity, smaller ΔT=20) cools very slowly: 45 -> 42.8
+    // Option (ii): 1/3 hot bucket (1x heat capacity, larger ΔT=60) cools much faster: 85 -> 65, then mixed with 2/3 at 25 -> 38.3
+    const padL = 44, padR = 18, padT = 36, padB = 34;
+    const gw = w - padL - padR, gh = h - padT - padB;
+
+    // Axes
+    ctx.strokeStyle = '#c5beaf';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + gh);
+    ctx.lineTo(padL + gw, padT + gh);
+    ctx.stroke();
+
+    const tToY = temp => padT + gh - ((temp - 20) / 70) * gh;
+    const xToX = p => padL + p * gw;
+
+    // Room temp line
+    const yRoom = tToY(25);
+    ctx.strokeStyle = '#9aa3b2';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, yRoom); ctx.lineTo(padL + gw, yRoom); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#677085';
+    ctx.font = '700 10px -apple-system, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('Room', padL - 5, yRoom + 3);
+
+    // Option (i) curve (Green)
+    ctx.strokeStyle = '#0f9467';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const p = (i / 40) * e21Prog;
+      const temp = 25 + 20 * Math.exp(-0.12 * p);
+      if (i === 0) ctx.moveTo(xToX(p), tToY(temp));
+      else ctx.lineTo(xToX(p), tToY(temp));
+    }
+    ctx.stroke();
+
+    // Option (ii) hot water waiting curve (Rose)
+    ctx.strokeStyle = '#d6345a';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const p = (i / 40) * e21Prog;
+      const temp = 25 + 60 * Math.exp(-0.42 * p);
+      if (i === 0) ctx.moveTo(xToX(p), tToY(temp));
+      else ctx.lineTo(xToX(p), tToY(temp));
+    }
+    ctx.stroke();
+
+    // Final mix drop for Option (ii) at p = 1
+    if (e21Prog >= 0.99) {
+      const hotEnd = 25 + 60 * Math.exp(-0.42);
+      const opt2Mix = (hotEnd + 2 * 25) / 3;
+      const opt1End = 25 + 20 * Math.exp(-0.12);
+
+      ctx.strokeStyle = '#d6345a';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xToX(1), tToY(hotEnd));
+      ctx.lineTo(xToX(1), tToY(opt2Mix));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#0f9467';
+      ctx.beginPath(); ctx.arc(xToX(1), tToY(opt1End), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#d6345a';
+      ctx.beginPath(); ctx.arc(xToX(1), tToY(opt2Mix), 5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = '800 11px -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0f9467';
+      ctx.fillText('Option (i) ends warmer', xToX(1) - 8, tToY(opt1End) - 7);
+      ctx.fillStyle = '#d6345a';
+      ctx.fillText('Option (ii) after mixing', xToX(1) - 8, tToY(opt2Mix) + 14);
+    }
+
+    // Legend labels
+    ctx.textAlign = 'left';
+    ctx.font = '800 11px -apple-system, sans-serif';
+    ctx.fillStyle = '#0f9467';
+    ctx.fillText('— (i) Mix now (3× S, smaller ΔT)', padL + 6, padT + 12);
+    ctx.fillStyle = '#d6345a';
+    ctx.fillText('— (ii) Hot only (loses heat faster)', padL + 6, padT + 26);
+    ctx.fillStyle = '#677085';
+    ctx.textAlign = 'center';
+    ctx.fillText('Waiting time (qualitative schematic)', padL + gw / 2, h - 10);
+  }
+
+  // ==================== TOPBAR ACTIVE LINK ON SCROLL ====================
+  const navLinks = Array.from(document.querySelectorAll('.nav-pill'));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 90;
+    let activeIdx = 0;
+    sections.forEach((sec, i) => {
+      if (sec && sec.offsetTop <= y) activeIdx = i;
+    });
+    navLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+  }, { passive: true });
+
+  // ==================== MAIN ANIMATION LOOP ====================
+  let lastTs = performance.now();
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    wavePhase += dt;
+    breezeT += dt;
+
+    if (hookState === 'running') {
+      hookQ = Math.min(hookTargetQ, hookQ + dt * 3.4);
+      updateLabReadouts(hookQ, hookMass);
+      if (hookQ >= hookTargetQ) finishHookRun();
+    }
+
+    drawHookStage();
+    drawBreeze();
+    drawGasStage(dt);
+    drawE20(dt);
+    drawE21(dt);
+  }
+
+  // Static/event-driven redraws on resize + initial paint
+  function redrawStatic() {
+    drawCapCanvas();
+    drawExCanvas();
+    drawE10();
+  }
+  window.addEventListener('resize', redrawStatic);
+  updateLabReadouts(0, 1.0);
+  redrawStatic();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
