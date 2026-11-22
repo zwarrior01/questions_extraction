@@ -60,7 +60,7 @@
 <div class="metric"><small>Wide-pad pressure</small><div id="widePressure" class="val">20 kPa</div></div>
 <div class="metric"><small>Pressure ratio</small><div id="pressureRatio" class="val">5×</div></div>
 </div>
-<div class="mini">Smaller-pad pressure compared with reference</div><div class="bar-back" aria-hidden="true"><div class="bar-fill" id="compareBar"></div></div>
+<div class="mini">Small-pad pressure · bar scale: 0–20 times the reference</div><div class="bar-back" aria-hidden="true"><div class="bar-fill" id="compareBar"></div></div>
 <p class="ratio" style="margin-top:11px"><strong>Area conversion:</strong> 1 cm<sup>2</sup> = 10<sup>−4</sup> m<sup>2</sup>. A pressure of 1 N/cm<sup>2</sup> is <strong>10 kPa</strong>.</p>
 <div class="predict" data-correct="b">
 <div class="eyebrow">Predict 1 · tap your answer</div><h3>Same force: which produces more pressure?</h3>
@@ -288,10 +288,9 @@
     document.getElementById("smallPressure").textContent = fmt(narrowKPa) + " kPa";
     document.getElementById("widePressure").textContent = fmt(wideKPa) + " kPa";
     document.getElementById("pressureRatio").textContent = fmt(ratio) + "×";
-    document.getElementById("smallPressureSvg").textContent = fmt(a) + " cm²";
     document.getElementById("smallPressureSvg").textContent = fmt(narrowKPa) + " kPa";
     document.getElementById("widePressureSvg").textContent = fmt(wideKPa) + " kPa";
-    document.getElementById("compareBar").style.width = (100 * a / 10).toFixed(1) + "%";
+    document.getElementById("compareBar").style.width = (Math.min(100, 100 * ratio / 20)).toFixed(1) + "%";
     var width = 198 * a / 10;
     document.getElementById("smallPad").setAttribute("x", String(174 - width / 2));
     document.getElementById("smallPad").setAttribute("width", String(width));
