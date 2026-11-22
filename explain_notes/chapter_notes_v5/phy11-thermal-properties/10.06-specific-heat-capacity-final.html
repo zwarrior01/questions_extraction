@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>10.6 Specific Heat Capacity | NCERT Class 11 Physics</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
   :root {
     --bg: #f5f3ee;
@@ -471,8 +468,14 @@
     color: var(--muted);
     margin-bottom: 6px;
   }
-  .board .katex-display { margin: 2px 0; text-align: left; }
-  .board .katex { font-size: 1.0em; }
+  /* Equations are native MathML: visible offline, without JavaScript. */
+  math { font-family: "Cambria Math", "STIX Two Math", serif; }
+  .board math[display="block"], .q-eq math[display="block"] {
+    display: block; width: max-content; max-width: none; margin: 0;
+    font-size: clamp(12px, 3.35vw, 16px);
+  }
+  .board, .q-eq { -webkit-overflow-scrolling: touch; }
+  .board mtable { margin: 0; }
 
   /* 3-quantity cards */
   .q-grid { display: grid; gap: 9px; }
@@ -503,7 +506,7 @@
     padding: 8px 10px;
     overflow-x: auto;
   }
-  .q-eq .katex-display { margin: 0; }
+  .q-eq math { margin: 0; }
 
   /* Tables */
   .tbl-wrap { overflow-x: auto; }
@@ -746,9 +749,9 @@
       </ol>
       <div class="explain">
         <p><b>Same heat, very different response.</b> All three samples received 10,000 J, yet copper jumped almost 11 times more in temperature than water.</p>
-        <p><b>Why?</b> Water needs <b>4186 J</b> to warm 1 kg by 1 K. Copper needs only <b>386.4 J</b>. That “thermal stubbornness” per kilogram is <b>specific heat capacity</b> (\(s\)).</p>
-        <div class="rule">\[\Delta T = \frac{Q}{m s}\]</div>
-        <p class="small">For a single phase and a roughly constant specific heat over this temperature range. Units of \(s\): J kg<sup>−1</sup> K<sup>−1</sup>.</p>
+        <p><b>Why?</b> Water needs <b>4186 J</b> to warm 1 kg by 1 K. Copper needs only <b>386.4 J</b>. That “thermal stubbornness” per kilogram is <b>specific heat capacity</b> (<math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math>).</p>
+        <div class="rule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\Delta T = \frac{Q}{m s}"><mrow><mi>Δ</mi><mi>T</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mi>m</mi><mi>s</mi></mrow></mfrac></mrow></math></div>
+        <p class="small">For a single phase and a roughly constant specific heat over this temperature range. Units of <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math>: J kg<sup>−1</sup> K<sup>−1</sup>.</p>
       </div>
       <button type="button" class="btn" id="hook-replay">↺ Run the 10 kJ test again</button>
     </div>
@@ -756,7 +759,7 @@
     <!-- Interactive Heat Lab Explorer (always accessible right below) -->
     <div class="panel" id="heat-lab-controls">
       <div class="step-tag">Interactive heat lab · Ideal model · no heat loss</div>
-      <p class="small">Drag heat \(Q\) and mass \(m\) to test the three samples live on the stage above.</p>
+      <p class="small">Drag heat <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Q"><mrow><mi>Q</mi></mrow></math> and mass <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="m"><mrow><mi>m</mi></mrow></math> to test the three samples live on the stage above.</p>
       <div class="sl">
         <label for="sl-q">Heat delivered to each sample <b id="out-q">10.0 kJ</b></label>
         <input type="range" id="sl-q" min="0" max="16" step="0.5" value="10">
@@ -780,7 +783,7 @@
           <button type="button" class="pchoice" data-v="halves">Every temperature rise halves</button>
           <button type="button" class="pchoice" data-v="same">Stays the same</button>
         </div>
-        <div class="panswer" hidden><b>Every temperature rise halves.</b> More mass shares the same energy: the denominator \(m s\) doubles. Try 1.00 kg and 2.00 kg on the slider above!</div>
+        <div class="panswer" hidden><b>Every temperature rise halves.</b> More mass shares the same energy: the denominator <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="m s"><mrow><mi>m</mi><mi>s</mi></mrow></math> doubles. Try 1.00 kg and 2.00 kg on the slider above!</div>
       </div>
 
       <!-- Inline Predict 2 -->
@@ -828,42 +831,36 @@
     <div class="panel">
       <div class="q-grid">
         <div class="q-card">
-          <div class="q-head"><h4>Heat capacity \(S\)</h4><span class="q-tag">Eq. 10.10 · J K<sup>−1</sup></span></div>
+          <div class="q-head"><h4>Heat capacity <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="S"><mrow><mi>S</mi></mrow></math></h4><span class="q-tag">Eq. 10.10 · J K<sup>−1</sup></span></div>
           <p class="small">Heat needed to raise the temperature of the <b>entire chosen body</b> by 1 K.</p>
-          <div class="q-eq">\[S = \frac{\Delta Q}{\Delta T}\]</div>
-          <p class="small">Depends on amount and material. A big pot of water has larger \(S\) than a cup.</p>
+          <div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="S = \frac{\Delta Q}{\Delta T}"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow></math></div>
+          <p class="small">Depends on amount and material. A big pot of water has larger <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="S"><mrow><mi>S</mi></mrow></math> than a cup.</p>
         </div>
 
         <div class="q-card">
-          <div class="q-head"><h4>Specific heat \(s\)</h4><span class="q-tag">Eq. 10.11 · J kg<sup>−1</sup> K<sup>−1</sup></span></div>
+          <div class="q-head"><h4>Specific heat <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math></h4><span class="q-tag">Eq. 10.11 · J kg<sup>−1</sup> K<sup>−1</sup></span></div>
           <p class="small">Heat needed to raise <b>1 kg</b> of this material by 1 K.</p>
-          <div class="q-eq">\[s = \frac{S}{m} = \frac{\Delta Q}{m\,\Delta T}\]</div>
-          <p class="small">Property per kilogram. Water has a much greater \(s\) than copper.</p>
+          <div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} s &amp;= \frac{S}{m} \\[4pt] s &amp;= \frac{\Delta Q}{m\,\Delta T} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>s</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>S</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>s</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>m</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow></mtd></mtr></mtable></math></div>
+          <p class="small">Property per kilogram. Water has a much greater <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math> than copper.</p>
         </div>
 
         <div class="q-card">
-          <div class="q-head"><h4>Molar heat \(C\)</h4><span class="q-tag">Eq. 10.12 · J mol<sup>−1</sup> K<sup>−1</sup></span></div>
+          <div class="q-head"><h4>Molar heat <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="C"><mrow><mi>C</mi></mrow></math></h4><span class="q-tag">Eq. 10.12 · J mol<sup>−1</sup> K<sup>−1</sup></span></div>
           <p class="small">Heat needed to raise <b>1 mole</b> of this material by 1 K.</p>
-          <div class="q-eq">\[C = \frac{S}{\mu} = \frac{\Delta Q}{\mu\,\Delta T}\]</div>
-          <p class="small">Property per mole. Here \(\mu\) means number of moles, not mass.</p>
+          <div class="q-eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} C &amp;= \frac{S}{\mu} \\[4pt] C &amp;= \frac{\Delta Q}{\mu\,\Delta T} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>C</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>S</mi></mrow><mrow><mi>μ</mi></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>C</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>μ</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow></mtd></mtr></mtable></math></div>
+          <p class="small">Property per mole. Here <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mu"><mrow><mi>μ</mi></mrow></math> means number of moles, not mass.</p>
         </div>
       </div>
 
       <div class="board">
         <div class="board-title">On the board · rearranging the definition</div>
-        \[\begin{aligned}
-          s &= \frac{\Delta Q}{m\,\Delta T} \\[4pt]
-          m s &= \frac{\Delta Q}{\Delta T} \\[4pt]
-          \Delta Q &= m s\,\Delta T \\[4pt]
-          S &= m s \\[4pt]
-          S &= \mu C
-        \end{aligned}\]
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} s &amp;= \frac{\Delta Q}{m\,\Delta T} \\[4pt] m s &amp;= \frac{\Delta Q}{\Delta T} \\[4pt] \Delta Q &amp;= m s\,\Delta T \\[4pt] S &amp;= m s \\[4pt] S &amp;= \mu C \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>s</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>m</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>m</mi><mi>s</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>Δ</mi><mi>Q</mi></mrow><mrow><mi>Δ</mi><mi>T</mi></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><mi>Q</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>m</mi><mi>s</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>S</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>m</mi><mi>s</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>S</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>μ</mi><mi>C</mi></mrow></mtd></mtr></mtable></math>
       </div>
 
       <div class="explain">
         <p><b>Unit check:</b> When mass is measured in kg and temperature change in K:</p>
         <div class="board" style="border-left-color:var(--blue)">
-          \[\text{kg} \times (\text{J kg}^{-1}\text{ K}^{-1}) \times \text{K} = \text{J}\]
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\text{kg} \times (\text{J kg}^{-1}\text{ K}^{-1}) \times \text{K} = \text{J}"><mrow><mtext>kg</mtext><mo>×</mo><mo>(</mo><msup><mtext>J kg</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mtext> K</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>×</mo><mtext>K</mtext><mo>=</mo><mtext>J</mtext></mrow></math>
         </div>
         <p class="small">For a temperature <i>difference</i>, 1 °C and 1 K are the exact same size.</p>
       </div>
@@ -872,7 +869,7 @@
         <h4>Important limits</h4>
         <ul class="bul" style="margin-top:5px">
           <li>These heat-capacity relations describe heating or cooling <b>without a phase change</b>.</li>
-          <li>Specific heat varies with temperature; treat \(s\) as approximately constant for modest changes.</li>
+          <li>Specific heat varies with temperature; treat <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math> as approximately constant for modest changes.</li>
           <li>For gases, also specify the heating constraint (constant volume or constant pressure), as below.</li>
         </ul>
       </div>
@@ -884,7 +881,7 @@
           <button type="button" class="pchoice" data-v="yes">Yes, both are copper</button>
           <button type="button" class="pchoice" data-v="no">No — larger block has twice S</button>
         </div>
-        <div class="panswer" hidden><b>No.</b> They have the same specific heat \(s\), but the larger block has twice the heat capacity \(S\) because \(S = m s\).</div>
+        <div class="panswer" hidden><b>No.</b> They have the same specific heat <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math>, but the larger block has twice the heat capacity <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="S"><mrow><mi>S</mi></mrow></math> because <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="S = m s"><mrow><mi>S</mi><mo>=</mo><mi>m</mi><mi>s</mi></mrow></math>.</div>
       </div>
     </div>
   </section>
@@ -942,7 +939,7 @@
         </ul>
       </div>
 
-      <div class="warn"><b>What not to overclaim:</b> Heat capacity is one reason. Real land–sea temperatures also depend on sunlight absorption, evaporation, depth, mixing, and energy exchange with the air. A large \(s\) alone does not give a precise wind speed.</div>
+      <div class="warn"><b>What not to overclaim:</b> Heat capacity is one reason. Real land–sea temperatures also depend on sunlight absorption, evaporation, depth, mixing, and energy exchange with the air. A large <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s"><mrow><mi>s</mi></mrow></math> alone does not give a precise wind speed.</div>
 
       <!-- Inline Predict 4 -->
       <div class="predict-box">
@@ -1003,8 +1000,8 @@
     <div class="panel">
       <p>Recall the gas piston from §10.4. When a gas heats at <b>fixed volume</b>, the piston cannot move: expansion work at the boundary is zero in this idealised piston model. At <b>fixed pressure</b>, the moving piston lets the gas expand; some of the supplied heat supports expansion work.</p>
 
-      <div class="rule" style="text-align:center">\[C_P > C_V\]</div>
-      <p class="small">For ordinary ideal gases; full thermodynamic reasoning comes in the next chapter. \(P\) and \(V\) here are subscripts, not multipliers.</p>
+      <div class="rule" style="text-align:center"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="C_P &gt; C_V"><mrow><msub><mi>C</mi><mi>P</mi></msub><mo>&gt;</mo><msub><mi>C</mi><mi>V</mi></msub></mrow></math></div>
+      <p class="small">For ordinary ideal gases; full thermodynamic reasoning comes in the next chapter. <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="P"><mrow><mi>P</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="V"><mrow><mi>V</mi></mrow></math> here are subscripts, not multipliers.</p>
 
       <div class="tbl-wrap">
         <table>
@@ -1024,14 +1021,7 @@
 
       <div class="board">
         <div class="board-title">Same 1 mol helium · same 10 K rise</div>
-        \[\begin{aligned}
-          \Delta Q_V &= \mu C_V \Delta T \\[4pt]
-          \Delta Q_V &= (1\text{ mol})(12.5\text{ J mol}^{-1}\text{ K}^{-1})(10\text{ K}) \\[4pt]
-          \Delta Q_V &= 125\text{ J} \\[10pt]
-          \Delta Q_P &= \mu C_P \Delta T \\[4pt]
-          \Delta Q_P &= (1\text{ mol})(20.8\text{ J mol}^{-1}\text{ K}^{-1})(10\text{ K}) \\[4pt]
-          \Delta Q_P &= 208\text{ J}
-        \end{aligned}\]
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} \Delta Q_V &amp;= \mu C_V \Delta T \\[4pt] \Delta Q_V &amp;= (1\text{ mol})(12.5\text{ J mol}^{-1}\text{ K}^{-1})(10\text{ K}) \\[4pt] \Delta Q_V &amp;= 125\text{ J} \\[10pt] \Delta Q_P &amp;= \mu C_P \Delta T \\[4pt] \Delta Q_P &amp;= (1\text{ mol})(20.8\text{ J mol}^{-1}\text{ K}^{-1})(10\text{ K}) \\[4pt] \Delta Q_P &amp;= 208\text{ J} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><msub><mi>Q</mi><mi>V</mi></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>μ</mi><msub><mi>C</mi><mi>V</mi></msub><mi>Δ</mi><mi>T</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><msub><mi>Q</mi><mi>V</mi></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mo>(</mo><mn>1</mn><mtext> mol</mtext><mo>)</mo><mo>(</mo><mn>12.5</mn><msup><mtext> J mol</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mtext> K</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>10</mn><mtext> K</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><msub><mi>Q</mi><mi>V</mi></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>125</mn><mtext> J</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><msub><mi>Q</mi><mi>P</mi></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>μ</mi><msub><mi>C</mi><mi>P</mi></msub><mi>Δ</mi><mi>T</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><msub><mi>Q</mi><mi>P</mi></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mo>(</mo><mn>1</mn><mtext> mol</mtext><mo>)</mo><mo>(</mo><mn>20.8</mn><msup><mtext> J mol</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mtext> K</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>10</mn><mtext> K</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><msub><mi>Q</mi><mi>P</mi></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>208</mn><mtext> J</mtext></mrow></mtd></mtr></mtable></math>
       </div>
 
       <!-- Inline Predict 5 -->
@@ -1077,16 +1067,7 @@
 
       <div class="board">
         <div class="board-title">Steps · align the equals signs</div>
-        \[\begin{aligned}
-          m &= \frac{250\text{ g}}{1000} \\[4pt]
-          m &= 0.250\text{ kg} \\[8pt]
-          \Delta T &= 50\,^\circ\text{C} - 20\,^\circ\text{C} \\[4pt]
-          \Delta T &= 30\text{ K} \\[8pt]
-          Q &= m s\,\Delta T \\[4pt]
-          Q &= (0.250\text{ kg})(4186\text{ J kg}^{-1}\text{ K}^{-1})(30\text{ K}) \\[4pt]
-          Q &= 31{,}395\text{ J} \\[4pt]
-          Q &= 31.4\text{ kJ}\quad\text{(three significant figures)}
-        \end{aligned}\]
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} m &amp;= \frac{250\text{ g}}{1000} \\[4pt] m &amp;= 0.250\text{ kg} \\[8pt] \Delta T &amp;= 50\,°\text{C} - 20\,°\text{C} \\[4pt] \Delta T &amp;= 30\text{ K} \\[8pt] Q &amp;= m s\,\Delta T \\[4pt] Q &amp;= (0.250\text{ kg})(4186\text{ J kg}^{-1}\text{ K}^{-1})(30\text{ K}) \\[4pt] Q &amp;= 31{,}395\text{ J} \\[4pt] Q &amp;= 31.4\text{ kJ}\quad\text{(three significant figures)} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>m</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mn>250</mn><mtext> g</mtext></mrow><mrow><mn>1000</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>m</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>0.250</mn><mtext> kg</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><mi>T</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>50</mn><mspace width="0.167em"/><mo>°</mo><mtext>C</mtext><mo>−</mo><mn>20</mn><mspace width="0.167em"/><mo>°</mo><mtext>C</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><mi>T</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>30</mn><mtext> K</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Q</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>m</mi><mi>s</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Q</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mo>(</mo><mn>0.250</mn><mtext> kg</mtext><mo>)</mo><mo>(</mo><mn>4186</mn><msup><mtext> J kg</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mtext> K</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>30</mn><mtext> K</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Q</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>31</mn><mrow><mo>,</mo></mrow><mn>395</mn><mtext> J</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Q</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>31.4</mn><mtext> kJ</mtext><mspace width="1em"/><mtext>(three significant figures)</mtext></mrow></mtd></mtr></mtable></math>
       </div>
 
       <div class="verdict ok"><b>Answer:</b> About <b>31.4 kJ</b> is required.</div>
@@ -1126,17 +1107,7 @@
 
       <div class="board">
         <div class="board-title">Steps · heat required for the same temperature rise</div>
-        \[\begin{aligned}
-          Q &= m s\,\Delta T \\[6pt]
-          V_{\text{sphere}} &= \frac{4}{3}\pi R^3 \\[4pt]
-          \frac{m_{\text{big}}}{m_{\text{small}}} &= \frac{(2R)^3}{R^3} \\[4pt]
-          \frac{m_{\text{big}}}{m_{\text{small}}} &= 8 \quad\text{(for the spherical jamuns)} \\[4pt]
-          \frac{Q_{\text{big}}}{Q_{\text{small}}} &= 8 \quad\text{(same } s \text{ and } \Delta T\text{)} \\[10pt]
-          V_{\text{disc}} &= \pi R^2 h \quad\text{(same thickness } h\text{)} \\[4pt]
-          \frac{m_{\text{big}}}{m_{\text{small}}} &= \frac{(2R)^2}{R^2} \\[4pt]
-          \frac{m_{\text{big}}}{m_{\text{small}}} &= 4 \quad\text{(for the disc pizzas)} \\[4pt]
-          \frac{Q_{\text{big}}}{Q_{\text{small}}} &= 4 \quad\text{(same } s \text{ and } \Delta T\text{)}
-        \end{aligned}\]
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} Q &amp;= m s\,\Delta T \\[6pt] V_{\text{sphere}} &amp;= \frac{4}{3}\pi R^3 \\[4pt] \frac{m_{\text{big}}}{m_{\text{small}}} &amp;= \frac{(2R)^3}{R^3} \\[4pt] \frac{m_{\text{big}}}{m_{\text{small}}} &amp;= 8 \quad\text{(for the spherical jamuns)} \\[4pt] \frac{Q_{\text{big}}}{Q_{\text{small}}} &amp;= 8 \quad\text{(same } s \text{ and } \Delta T\text{)} \\[10pt] V_{\text{disc}} &amp;= \pi R^2 h \quad\text{(same thickness } h\text{)} \\[4pt] \frac{m_{\text{big}}}{m_{\text{small}}} &amp;= \frac{(2R)^2}{R^2} \\[4pt] \frac{m_{\text{big}}}{m_{\text{small}}} &amp;= 4 \quad\text{(for the disc pizzas)} \\[4pt] \frac{Q_{\text{big}}}{Q_{\text{small}}} &amp;= 4 \quad\text{(same } s \text{ and } \Delta T\text{)} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>Q</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>m</mi><mi>s</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>V</mi><mrow><mtext>sphere</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>π</mi><msup><mi>R</mi><mn>3</mn></msup></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mfrac><mrow><msub><mi>m</mi><mrow><mtext>big</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mrow><mtext>small</mtext></mrow></msub></mrow></mfrac></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mo>(</mo><mn>2</mn><mi>R</mi><msup><mo>)</mo><mn>3</mn></msup></mrow><mrow><msup><mi>R</mi><mn>3</mn></msup></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mfrac><mrow><msub><mi>m</mi><mrow><mtext>big</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mrow><mtext>small</mtext></mrow></msub></mrow></mfrac></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>8</mn><mspace width="1em"/><mtext>(for the spherical jamuns)</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mfrac><mrow><msub><mi>Q</mi><mrow><mtext>big</mtext></mrow></msub></mrow><mrow><msub><mi>Q</mi><mrow><mtext>small</mtext></mrow></msub></mrow></mfrac></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>8</mn><mspace width="1em"/><mtext>(same </mtext><mi>s</mi><mtext> and </mtext><mi>Δ</mi><mi>T</mi><mtext>)</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>V</mi><mrow><mtext>disc</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mi>h</mi><mspace width="1em"/><mtext>(same thickness </mtext><mi>h</mi><mtext>)</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mfrac><mrow><msub><mi>m</mi><mrow><mtext>big</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mrow><mtext>small</mtext></mrow></msub></mrow></mfrac></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mo>(</mo><mn>2</mn><mi>R</mi><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mfrac><mrow><msub><mi>m</mi><mrow><mtext>big</mtext></mrow></msub></mrow><mrow><msub><mi>m</mi><mrow><mtext>small</mtext></mrow></msub></mrow></mfrac></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>4</mn><mspace width="1em"/><mtext>(for the disc pizzas)</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mfrac><mrow><msub><mi>Q</mi><mrow><mtext>big</mtext></mrow></msub></mrow><mrow><msub><mi>Q</mi><mrow><mtext>small</mtext></mrow></msub></mrow></mfrac></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>4</mn><mspace width="1em"/><mtext>(same </mtext><mi>s</mi><mtext> and </mtext><mi>Δ</mi><mi>T</mi><mtext>)</mtext></mrow></mtd></mtr></mtable></math>
       </div>
 
       <div class="verdict ok"><b>Answer:</b> The Exemplar’s intended options are <b>(b) and (c)</b>: the smaller jamun and the smaller pizza heat sooner in the simplified comparison.</div>
@@ -1160,24 +1131,14 @@
       </div>
 
       <div class="ex-meta">
-        <div><b>Given:</b> 100 g water at −10 °C; \(s = 1\text{ cal g}^{-1}\,^\circ\text{C}^{-1}\); \(L = 80\text{ cal g}^{-1}\).</div>
+        <div><b>Given:</b> 100 g water at −10 °C; <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s = 1\text{ cal g}^{-1}\,°\text{C}^{-1}"><mrow><mi>s</mi><mo>=</mo><mn>1</mn><msup><mtext> cal g</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"/><mo>°</mo><msup><mtext>C</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="L = 80\text{ cal g}^{-1}"><mrow><mi>L</mi><mo>=</mo><mn>80</mn><msup><mtext> cal g</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>.</div>
         <div><b>To find:</b> Final temperature and mass of ice formed.</div>
         <div><b>Idea:</b> Freezing releases latent heat. That heat warms the supercooled sample to its freezing point. Use the standard NCERT approximation that the full 100 g has water’s stated heat capacity over the 10 °C warming.</div>
       </div>
 
       <div class="board">
         <div class="board-title">Steps · heat released by freezing = heat to reach 0 °C</div>
-        \[\begin{aligned}
-          \Delta T &= 0\,^\circ\text{C} - (-10\,^\circ\text{C}) \\[4pt]
-          \Delta T &= 10\,^\circ\text{C} \\[8pt]
-          Q_{\text{warm}} &= m s\,\Delta T \\[4pt]
-          Q_{\text{warm}} &= (100\text{ g})(1\text{ cal g}^{-1}\,^\circ\text{C}^{-1})(10\,^\circ\text{C}) \\[4pt]
-          Q_{\text{warm}} &= 1000\text{ cal} \\[8pt]
-          Q_{\text{freeze}} &= m_{\text{ice}} L \\[4pt]
-          m_{\text{ice}} L &= 1000\text{ cal} \\[4pt]
-          m_{\text{ice}} &= \frac{1000\text{ cal}}{80\text{ cal g}^{-1}} \\[4pt]
-          m_{\text{ice}} &= 12.5\text{ g}
-        \end{aligned}\]
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} \Delta T &amp;= 0\,°\text{C} - (-10\,°\text{C}) \\[4pt] \Delta T &amp;= 10\,°\text{C} \\[8pt] Q_{\text{warm}} &amp;= m s\,\Delta T \\[4pt] Q_{\text{warm}} &amp;= (100\text{ g})(1\text{ cal g}^{-1}\,°\text{C}^{-1})(10\,°\text{C}) \\[4pt] Q_{\text{warm}} &amp;= 1000\text{ cal} \\[8pt] Q_{\text{freeze}} &amp;= m_{\text{ice}} L \\[4pt] m_{\text{ice}} L &amp;= 1000\text{ cal} \\[4pt] m_{\text{ice}} &amp;= \frac{1000\text{ cal}}{80\text{ cal g}^{-1}} \\[4pt] m_{\text{ice}} &amp;= 12.5\text{ g} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><mi>T</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>0</mn><mspace width="0.167em"/><mo>°</mo><mtext>C</mtext><mo>−</mo><mo>(</mo><mo>−</mo><mn>10</mn><mspace width="0.167em"/><mo>°</mo><mtext>C</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><mi>Δ</mi><mi>T</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>10</mn><mspace width="0.167em"/><mo>°</mo><mtext>C</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>Q</mi><mrow><mtext>warm</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>m</mi><mi>s</mi><mspace width="0.167em"/><mi>Δ</mi><mi>T</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>Q</mi><mrow><mtext>warm</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mo>(</mo><mn>100</mn><mtext> g</mtext><mo>)</mo><mo>(</mo><mn>1</mn><msup><mtext> cal g</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"/><mo>°</mo><msup><mtext>C</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>(</mo><mn>10</mn><mspace width="0.167em"/><mo>°</mo><mtext>C</mtext><mo>)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>Q</mi><mrow><mtext>warm</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>1000</mn><mtext> cal</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>Q</mi><mrow><mtext>freeze</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><msub><mi>m</mi><mrow><mtext>ice</mtext></mrow></msub><mi>L</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>m</mi><mrow><mtext>ice</mtext></mrow></msub><mi>L</mi></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>1000</mn><mtext> cal</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>m</mi><mrow><mtext>ice</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mn>1000</mn><mtext> cal</mtext></mrow><mrow><mn>80</mn><msup><mtext> cal g</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>m</mi><mrow><mtext>ice</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>12.5</mn><mtext> g</mtext></mrow></mtd></mtr></mtable></math>
       </div>
 
       <div class="verdict ok"><b>Answer:</b> The mixture reaches <b>0 °C</b>; about <b>12.5 g</b> freezes, leaving about <b>87.5 g</b> liquid water. This is a bridge to latent heat, not a pure single-phase problem.</div>
@@ -1207,15 +1168,7 @@
 
       <div class="board">
         <div class="board-title">Steps · ideal same-water heat balance</div>
-        \[\begin{aligned}
-          m_{\text{hot}} &= \frac{M}{3} \\[4pt]
-          m_{\text{cold}} &= \frac{2M}{3} \\[6pt]
-          T_{\text{mix}} &= \frac{m_{\text{hot}} T_{\text{hot}} + m_{\text{cold}} T_{\text{room}}}{M} \\[4pt]
-          T_{\text{mix}} &= \frac{T_{\text{hot}} + 2 T_{\text{room}}}{3} \\[8pt]
-          S_{\text{full}} &= M s \\[4pt]
-          S_{\text{hot-only}} &= \left(\frac{M}{3}\right) s \\[4pt]
-          S_{\text{full}} &= 3\,S_{\text{hot-only}}
-        \end{aligned}\]
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\begin{aligned} m_{\text{hot}} &amp;= \frac{M}{3} \\[4pt] m_{\text{cold}} &amp;= \frac{2M}{3} \\[6pt] T_{\text{mix}} &amp;= \frac{m_{\text{hot}} T_{\text{hot}} + m_{\text{cold}} T_{\text{room}}}{M} \\[4pt] T_{\text{mix}} &amp;= \frac{T_{\text{hot}} + 2 T_{\text{room}}}{3} \\[8pt] S_{\text{full}} &amp;= M s \\[4pt] S_{\text{hot-only}} &amp;= \left(\frac{M}{3}\right) s \\[4pt] S_{\text{full}} &amp;= 3\,S_{\text{hot-only}} \end{aligned}"><mtable columnalign="right center left" columnspacing="0.20em" rowspacing="0.55em"><mtr><mtd columnalign="right"><mrow><msub><mi>m</mi><mrow><mtext>hot</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mi>M</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>m</mi><mrow><mtext>cold</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><mn>2</mn><mi>M</mi></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>T</mi><mrow><mtext>mix</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><msub><mi>m</mi><mrow><mtext>hot</mtext></mrow></msub><msub><mi>T</mi><mrow><mtext>hot</mtext></mrow></msub><mo>+</mo><msub><mi>m</mi><mrow><mtext>cold</mtext></mrow></msub><msub><mi>T</mi><mrow><mtext>room</mtext></mrow></msub></mrow><mrow><mi>M</mi></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>T</mi><mrow><mtext>mix</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mfrac><mrow><msub><mi>T</mi><mrow><mtext>hot</mtext></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>T</mi><mrow><mtext>room</mtext></mrow></msub></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>S</mi><mrow><mtext>full</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mi>M</mi><mi>s</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>S</mi><mrow><mtext>hot-only</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mo>(</mo><mfrac><mrow><mi>M</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo><mi>s</mi></mrow></mtd></mtr><mtr><mtd columnalign="right"><mrow><msub><mi>S</mi><mrow><mtext>full</mtext></mrow></msub></mrow></mtd><mtd columnalign="center"><mo>=</mo></mtd><mtd columnalign="left"><mrow><mn>3</mn><mspace width="0.167em"/><msub><mi>S</mi><mrow><mtext>hot-only</mtext></mrow></msub></mrow></mtd></mtr></mtable></math>
       </div>
 
       <p>Option (i) starts the waiting period nearer room temperature and with three times the water heat capacity. Option (ii) leaves a small, much hotter quantity exposed to a larger temperature difference for the whole wait; it typically loses more useful heat.</p>
@@ -1270,7 +1223,7 @@
     </div>
 
     <footer class="sources">
-      <b>Sources:</b> NCERT Class 11 Physics, Chapter 10, §10.6 (equations 10.10–10.12; Tables 10.3 and 10.4) and NCERT Physics Exemplar, Chapter 11, questions 11.10, 11.20 and 11.21. Calculations are educational approximations; real heating may include losses and changing material properties.
+      <b>Sources:</b> NCERT Class 11 Physics, Chapter 10, §10.6 (equations 10.10–10.12; Tables 10.3 and 10.4) and NCERT Physics Exemplar, Chapter 11, questions 11.10, 11.20 and 11.21. <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">Official Exemplar questions (PDF)</a>. Calculations are educational approximations; real heating may include losses and changing material properties.
     </footer>
   </section>
 </main>
@@ -1278,19 +1231,6 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-
-  // KaTeX auto-render on load
-  document.addEventListener('DOMContentLoaded', () => {
-    if (window.renderMathInElement) {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: '\\[', right: '\\]', display: true },
-          { left: '\\(', right: '\\)', display: false }
-        ],
-        throwOnError: false
-      });
-    }
-  });
 
   // Helper: HiDPI canvas setup
   function prepCanvas(canvas) {
@@ -1790,9 +1730,11 @@
     ctx.fillStyle = '#fff';
     ctx.font = '800 12px -apple-system, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('COOLER SEA (high s)', w * 0.25, h - 18);
+    ctx.fillText('COOLER SEA', w * 0.25, h - 26);
+    ctx.fillText('(high specific heat)', w * 0.25, h - 11, w * 0.43);
     ctx.fillStyle = '#5c3404';
-    ctx.fillText('WARMER LAND (heats faster)', w * 0.76, h - 18);
+    ctx.fillText('WARMER LAND', w * 0.76, h - 26);
+    ctx.fillText('(heats faster)', w * 0.76, h - 11, w * 0.43);
 
     // Animated convection loop arrows
     const cx = w * 0.52, cy = h * 0.44;
@@ -2046,7 +1988,7 @@
     ctx.fillStyle = '#1d2433';
     ctx.font = '800 12.5px -apple-system, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('Temperature rise: +' + dT + ' °C = +' + dT + ' K', rx, 72);
+    ctx.fillText('Rise: +' + dT + ' °C = +' + dT + ' K', rx, 72, w - rx - 8);
 
     roundRect(ctx, rx, 82, rw, 16, 8);
     ctx.fillStyle = '#ece8df';
@@ -2059,10 +2001,11 @@
 
     ctx.fillStyle = '#1d2433';
     ctx.font = '800 13px ui-monospace, Menlo, monospace';
-    ctx.fillText('Q = ' + Math.round(qJ).toLocaleString() + ' J (' + qKJ.toFixed(1) + ' kJ)', rx, 122);
+    ctx.fillText('Q = ' + Math.round(qJ).toLocaleString() + ' J', rx, 120, w - rx - 8);
+    ctx.fillText('(' + qKJ.toFixed(1) + ' kJ)', rx, 136, w - rx - 8);
     ctx.fillStyle = '#677085';
     ctx.font = '700 11px -apple-system, sans-serif';
-    ctx.fillText('20 °C → ' + T + ' °C · s = 4186 J kg⁻¹ K⁻¹', rx, 142);
+    ctx.fillText('s = 4186 J kg⁻¹ K⁻¹', rx, 151, w - rx - 8);
   }
   $('sl-ex-t').addEventListener('input', drawExCanvas);
 
@@ -2173,12 +2116,12 @@
     ctx.fillText('T = ' + curT.toFixed(1) + ' °C', rx, 76);
     ctx.fillStyle = '#0b7fb8';
     ctx.font = '700 12px ui-monospace, Menlo, monospace';
-    ctx.fillText('Ice formed: ' + iceG.toFixed(1) + ' g', rx, 100);
+    ctx.fillText('Ice formed: ' + iceG.toFixed(1) + ' g', rx, 100, w - rx - 8);
     ctx.fillStyle = '#3b4456';
-    ctx.fillText('Liquid left: ' + liqG.toFixed(1) + ' g', rx, 120);
+    ctx.fillText('Liquid left: ' + liqG.toFixed(1) + ' g', rx, 120, w - rx - 8);
     ctx.fillStyle = '#c76f07';
     ctx.font = '700 11.5px -apple-system, sans-serif';
-    ctx.fillText('Latent heat released: ' + Math.round(1000 * e20Prog) + ' cal', rx, 144);
+    ctx.fillText('Heat released: ' + Math.round(1000 * e20Prog) + ' cal', rx, 144, w - rx - 8);
   }
 
   // 11.21 Ramesh's bucket cooling simulation
@@ -2281,9 +2224,9 @@
     ctx.textAlign = 'left';
     ctx.font = '800 11px -apple-system, sans-serif';
     ctx.fillStyle = '#0f9467';
-    ctx.fillText('— (i) Mix now (3× S, smaller ΔT)', padL + 6, padT + 12);
+    ctx.fillText('— (i) Mix now (3× S, smaller ΔT)', padL + 6, padT + 12, gw - 12);
     ctx.fillStyle = '#d6345a';
-    ctx.fillText('— (ii) Hot only (loses heat faster)', padL + 6, padT + 26);
+    ctx.fillText('— (ii) Hot only (loses heat faster)', padL + 6, padT + 26, gw - 12);
     ctx.fillStyle = '#677085';
     ctx.textAlign = 'center';
     ctx.fillText('Waiting time (qualitative schematic)', padL + gw / 2, h - 10);
