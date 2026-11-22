@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>9.3 Streamline Flow — NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    --blue: #0b7fb8;
+    --blue-soft: #eaf4fb;
+    --green: #0f9467;
+    --green-soft: #e7f6ef;
+    --amber: #c76f07;
+    --amber-bright: #e08a12;
+    --amber-soft: #fdf0e1;
+    --rose: #d6345a;
+    --rose-soft: #fdebf0;
+    --violet: #7046d8;
+    --violet-soft: #f2edfd;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+    font-size: 15px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 12px;
+    border-radius: 8px; font-weight: 700; font-size: 13px; z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 14px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Sticky compact nav */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(245, 243, 238, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    margin: 0 -14px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-nav::-webkit-scrollbar { display: none; }
+  .top-nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .top-nav a:hover, .top-nav a:active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  /* Header */
+  header.hero { display: grid; gap: 5px; padding-top: 2px; }
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 850;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip {
+    font-size: 11px; font-weight: 750;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Hook step pills */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 8px 4px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Visual stage */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #e7f0f7 0%, #f7f5f0 74%, #eee9df 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    touch-action: pan-y;
+  }
+  .stage-wrap.tall { height: 255px; }
+  .stage-wrap.short { height: 205px; }
+  .stage-wrap.interactive { touch-action: none; cursor: crosshair; }
+  .stage-wrap canvas { width: 100%; height: 100%; display: block; }
+
+  .pill-tl, .pill-tr {
+    position: absolute; top: 8px;
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 4px 9px; border-radius: 7px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    z-index: 10; pointer-events: none;
+  }
+  .pill-tl { left: 8px; }
+  .pill-tr { right: 8px; }
+
+  .legend {
+    position: absolute; left: 8px; right: 8px; bottom: 7px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px;
+    font-size: 10.5px; font-weight: 750; color: var(--soft);
+    pointer-events: none; z-index: 10;
+  }
+  .legend span {
+    background: rgba(255,255,255,.90);
+    padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(227,223,213,.85);
+  }
+  .dot {
+    display: inline-block; width: 9px; height: 9px;
+    border-radius: 999px; margin-right: 4px; vertical-align: -1px;
+  }
+
+  /* Panels & sections */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 11px;
+    scroll-margin-top: 52px;
+  }
+  .step-tag {
+    font-size: 10.5px; font-weight: 800;
+    letter-spacing: .07em; text-transform: uppercase;
+    color: var(--amber);
+  }
+  .step-tag.blue { color: var(--blue); }
+  .step-tag.green { color: var(--green); }
+  .step-tag.violet { color: var(--violet); }
+
+  .panel h2 { font-size: 18px; font-weight: 850; line-height: 1.25; letter-spacing: -.01em; }
+  .panel h3 { font-size: 14.5px; font-weight: 800; color: var(--text); }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Hook prediction grid */
+  .pred-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pbtn {
+    font: inherit;
+    display: grid; justify-items: center; gap: 4px;
+    padding: 9px 4px 8px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--soft);
+    font-size: 11.5px; font-weight: 800; line-height: 1.2; text-align: center;
+    cursor: pointer;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .pbtn svg { width: 32px; height: 24px; }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+  }
+  .pbtn:active { transform: scale(.97); }
+
+  /* Buttons */
+  .btn {
+    font: inherit; min-height: 46px; padding: 10px 14px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 14.5px; font-weight: 800; cursor: pointer;
+    transition: transform .1s, background .15s;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn.sm { min-height: 36px; padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Segmented toggles */
+  .seg {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    gap: 5px; background: var(--bg); padding: 4px;
+    border-radius: 11px; border: 1px solid var(--border);
+  }
+  .seg button {
+    font: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 8px 8px; border-radius: 8px; border: none;
+    background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .seg button.on {
+    background: var(--surface); color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+
+  /* Progress bars / comparison bars */
+  .track { display: grid; gap: 8px; }
+  .lane {
+    display: grid; grid-template-columns: 112px 1fr 64px;
+    align-items: center; gap: 8px; font-size: 12px; font-weight: 750;
+  }
+  .lane .bar { height: 11px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .lane .bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .12s linear; }
+  .lane .val { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; text-align: right; color: var(--soft); }
+
+  /* Callouts & verdicts */
+  .verdict { padding: 11px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.45; }
+  .verdict.ok { background: var(--green-soft); color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: var(--amber-soft); color: #6b3d05; border-left: 4px solid var(--amber); }
+
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 13.5px; color: var(--text); }
+  .rule {
+    background: #fff; border: 1.5px solid var(--text);
+    border-radius: 10px; padding: 10px 12px;
+    font-size: 13.5px; font-weight: 750; color: var(--text);
+  }
+  .note {
+    background: var(--blue-soft); border-left: 4px solid var(--blue);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text);
+  }
+  .note.violet { background: var(--violet-soft); border-left-color: var(--violet); }
+  .note.amber { background: var(--amber-soft); border-left-color: var(--amber); }
+
+  /* Inline prediction quiz box */
+  .quiz-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    gap: 9px;
+  }
+  .quiz-tag {
+    font-size: 10.5px; font-weight: 850; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .quiz-q { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .quiz-opts { display: grid; gap: 6px; }
+  .qopt {
+    font: inherit; text-align: left;
+    padding: 10px 12px; min-height: 44px;
+    border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 13.5px; font-weight: 650; line-height: 1.35;
+    cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .qopt:hover { border-color: var(--blue); }
+  .qopt.correct { border-color: var(--green); background: var(--green-soft); color: #0d4f39; font-weight: 750; }
+  .qopt.wrong { border-color: var(--rose); background: var(--rose-soft); color: #7a142d; }
+
+  /* Two-column mini cards */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 420px) { .duo { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px;
+    display: grid;
+    gap: 5px;
+    align-content: start;
+  }
+  .mini-card.blue-top { border-top: 3px solid var(--blue); }
+  .mini-card.amber-top { border-top: 3px solid var(--amber-bright); }
+  .mini-card.green-top { border-top: 3px solid var(--green); }
+  .mini-card.rose-top { border-top: 3px solid var(--rose); }
+  .mini-badge {
+    font-size: 10px; font-weight: 850; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Math board block */
+  .board {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 11px 12px;
+    overflow-x: auto;
+  }
+  .board.green { border-left-color: var(--green); }
+  .board.violet { border-left-color: var(--violet); }
+  .board .katex-display { margin: 0.25em 0; text-align: left; }
+  .eq-label {
+    font-size: 11.5px; color: var(--muted); margin-top: 5px; font-weight: 650;
+  }
+
+  /* Metrics strip */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .metric {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 7px; text-align: center;
+  }
+  .metric .num {
+    font: 850 16px ui-monospace, Menlo, monospace;
+    color: var(--text);
+  }
+  .metric .num.blue { color: var(--blue); }
+  .metric .num.amber { color: var(--amber); }
+  .metric .num.green { color: var(--green); }
+  .metric .lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; line-height: 1.25; }
+
+  /* Slider control */
+  .sl-box { display: grid; gap: 5px; background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; }
+  .sl-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; font-weight: 750; color: var(--soft); }
+  .sl-head b { font-family: ui-monospace, Menlo, monospace; font-size: 15px; color: var(--amber); }
+  input[type=range] { width: 100%; height: 28px; accent-color: var(--blue); cursor: pointer; }
+  .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .preset {
+    font: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--soft);
+    cursor: pointer;
+  }
+  .preset.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* Exemplar cards & SVG panels */
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    display: grid;
+    gap: 9px;
+  }
+  .ex-meta { display: grid; gap: 4px; font-size: 13.5px; color: var(--soft); }
+  .ex-meta b { color: var(--text); }
+  .ans-pill {
+    display: inline-block;
+    background: var(--green-soft); color: #0d4f39;
+    border: 1px solid rgba(15,148,103,.3);
+    font-size: 13px; font-weight: 800;
+    padding: 6px 10px; border-radius: 9px;
+  }
+  .fig-grid-4 {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  }
+  .fig-tile {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 7px; text-align: center;
+    cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .fig-tile svg { width: 100%; height: 78px; display: block; }
+  .fig-tile span { display: block; font-size: 12px; font-weight: 800; color: var(--soft); margin-top: 3px; }
+  .fig-tile.correct { border-color: var(--green); background: var(--green-soft); }
+  .fig-tile.wrong { border-color: var(--rose); background: var(--rose-soft); }
+
+  /* Accordions (Recall & details) */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--card);
+  }
+  details > summary {
+    cursor: pointer;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    list-style: none;
+    line-height: 1.35;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸ "; color: var(--blue); }
+  details[open] > summary::before { content: "▾ "; }
+  details > .in {
+    padding: 0 13px 12px;
+    font-size: 13.5px;
+    color: var(--soft);
+    display: grid;
+    gap: 7px;
+  }
+
+  /* Footer */
+  footer.foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 6px 16px;
+    display: grid;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#hook">Skip to lesson</a>
+
+<main>
+  <nav class="top-nav" aria-label="Lesson sections">
+    <a href="#hook">Hook</a>
+    <a href="#tap">Tap</a>
+    <a href="#steady">Steady</a>
+    <a href="#streamlines">Streamlines</a>
+    <a href="#continuity">Continuity</a>
+    <a href="#lab">Pipe Lab</a>
+    <a href="#regimes">Turbulence</a>
+    <a href="#exemplar">Exemplar</a>
+    <a href="#recall">Recall</a>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker">NCERT Physics · Class XI · Chapter 9 · § 9.3</div>
+    <h1>Streamline Flow</h1>
+    <p class="sub">When water moves, what stays the same? Not the speed everywhere. In steady flow, each location keeps its own velocity as time passes.</p>
+    <div class="chip-row">
+      <span class="chip">Velocity at a point</span>
+      <span class="chip">Streamlines</span>
+      <span class="chip">Conservation of mass</span>
+      <span class="chip">Flow rate</span>
+    </div>
+  </header>
+
+  <!-- ================= 00 · HOOK EXPERIMENT (PREDICT -> WATCH -> WHY) ================= -->
+  <section class="panel" id="hook">
+    <div class="step-tag">Hook Experiment · Predict → Watch → Why</div>
+    <h2>Pinch a pipe to half its diameter. How fast does the water go?</h2>
+
+    <div class="steps" id="hook-steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+    </div>
+
+    <div class="stage-wrap" id="hook-stage">
+      <div class="pill-tl" id="hook-timer">0.00 s</div>
+      <div class="pill-tr" id="hook-qpill"><i>Q</i> = 25.13 cm<sup>3</sup>/s</div>
+      <canvas id="hook-canvas"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Wide: <i>d</i><sub>1</sub> = 4 cm, <i>v</i><sub>1</sub> = 2 cm/s</span>
+        <span><i class="dot" style="background:var(--amber-bright)"></i>Throat: <i>d</i><sub>2</sub> = 2 cm</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div id="hk-p1" style="display:grid;gap:10px;">
+      <p>Water flows steadily through a pipe of diameter <b>4 cm</b> at <b>2 cm/s</b>, then squeezes into a narrow throat of diameter <b>2 cm</b> (half as wide). What is its speed in the throat?</p>
+      <div class="pred-grid" id="hook-pred-grid">
+        <button class="pbtn" data-v="1">
+          <svg viewBox="0 0 36 24"><line x1="6" y1="12" x2="18" y2="12" stroke="#677085" stroke-width="3" stroke-linecap="round"/><polygon points="18,8 25,12 18,16" fill="#677085"/></svg>
+          <span>Half<br>1 cm/s</span>
+        </button>
+        <button class="pbtn" data-v="2">
+          <svg viewBox="0 0 36 24"><line x1="4" y1="12" x2="22" y2="12" stroke="#0b7fb8" stroke-width="3" stroke-linecap="round"/><polygon points="22,8 29,12 22,16" fill="#0b7fb8"/></svg>
+          <span>Same<br>2 cm/s</span>
+        </button>
+        <button class="pbtn" data-v="4">
+          <svg viewBox="0 0 36 24"><line x1="3" y1="8" x2="23" y2="8" stroke="#c76f07" stroke-width="2.6" stroke-linecap="round"/><polygon points="23,5 29,8 23,11" fill="#c76f07"/><line x1="3" y1="16" x2="23" y2="16" stroke="#c76f07" stroke-width="2.6" stroke-linecap="round"/><polygon points="23,13 29,16 23,19" fill="#c76f07"/></svg>
+          <span>2× faster<br>4 cm/s</span>
+        </button>
+        <button class="pbtn" data-v="8">
+          <svg viewBox="0 0 36 24"><line x1="2" y1="12" x2="26" y2="12" stroke="#0f9467" stroke-width="3.6" stroke-linecap="round"/><polygon points="25,6 35,12 25,18" fill="#0f9467"/></svg>
+          <span>4× faster<br>8 cm/s</span>
+        </button>
+      </div>
+      <button class="btn go" id="hook-go" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div id="hk-p2" hidden style="display:grid;gap:10px;">
+      <p>Watch the shaded water packet stretch as it enters the throat. Compare how far each tracer moves in the same time:</p>
+      <div class="track">
+        <div class="lane">
+          <span><i class="dot" style="background:var(--blue)"></i>Wide (<i>d</i><sub>1</sub> = 4 cm)</span>
+          <div class="bar"><i id="hk-bar1" style="background:var(--blue)"></i></div>
+          <span class="val" id="hk-v1">2.0 cm/s</span>
+        </div>
+        <div class="lane">
+          <span><i class="dot" style="background:var(--amber-bright)"></i>Throat (<i>d</i><sub>2</sub> = 2 cm)</span>
+          <div class="bar"><i id="hk-bar2" style="background:var(--amber-bright)"></i></div>
+          <span class="val" id="hk-v2">8.0 cm/s</span>
+        </div>
+      </div>
+      <button class="btn" id="hook-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why -->
+    <div id="hk-p3" hidden style="display:grid;gap:10px;">
+      <div class="verdict" id="hook-verdict"></div>
+      <div class="explain">
+        <p><b>1. Water cannot pile up or compress.</b> Every second, the exact same volume of water entering the wide pipe must exit the narrow throat.</p>
+        <p><b>2. Halving diameter quarters the area.</b> A circular pipe's cross-section scales with diameter squared (\(A = \tfrac{\pi}{4}d^2\)), so half the diameter means <b>\(\tfrac{1}{4}\) the area</b>.</p>
+        <p><b>3. Four times tighter means four times faster.</b> To push the same volume through \(\tfrac{1}{4}\) the opening, the water must stretch <b>4× longer</b> and shoot through at <b>\(4 \times 2 = 8\text{ cm/s}\)</b>.</p>
+        <div class="rule">Rule: In steady incompressible flow, volume per second (\(A v\)) is constant — never speed.</div>
+      </div>
+      <div class="row-2">
+        <button class="btn" id="hook-replay">↺ Watch again</button>
+        <a class="btn go" href="#tap" style="display:grid;place-items:center;text-decoration:none;">Start lesson ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 · A 20-SECOND TAP EXPERIMENT ================= -->
+  <section class="panel" id="tap">
+    <div class="step-tag blue">01 · A 20-second tap experiment</div>
+    <h2>Turn the tap up. What changes?</h2>
+
+    <div class="stage-wrap short">
+      <div class="pill-tl" id="tap-pill">Gentle flow</div>
+      <canvas id="tap-canvas"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Smooth jet</span>
+        <span><i class="dot" style="background:var(--rose)"></i>Growing disturbances</span>
+      </div>
+    </div>
+
+    <div class="seg" id="tap-seg">
+      <button class="on" data-mode="gentle">Gentle flow</button>
+      <button data-mode="fast">Disturbed fast flow</button>
+    </div>
+
+    <p>A slowly opened tap often gives a smooth, glassy jet. Turn it up and disturbances may grow into an irregular, churning flow.</p>
+    <p class="small">Qualitative comparison only. Flow pattern also depends on viscosity, scale, geometry and disturbances; speed alone does not set one universal transition.</p>
+    <div class="note"><b>The question for this section:</b> How do we describe a smooth, steady flow at each location, and why must water move faster through a narrower passage?</div>
+  </section>
+
+  <!-- ================= 02 · STEADY != SAME EVERYWHERE ================= -->
+  <section class="panel" id="steady">
+    <div class="step-tag blue">02 · The central definition</div>
+    <h2>Steady means “same here, whenever you check.”</h2>
+
+    <div class="stage-wrap tall">
+      <div class="pill-tl" id="steady-pill">Steady flow · sensors locked</div>
+      <canvas id="steady-canvas"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Probe <i>P</i> (slow, steady)</span>
+        <span><i class="dot" style="background:var(--amber-bright)"></i>Probe <i>Q</i> (fast, steady)</span>
+        <span><i class="dot" style="background:var(--green)"></i>Tracked particle</span>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <button class="btn sm primary" id="btn-drop-tracer">Drop highlighted particle</button>
+      <button class="btn sm" id="btn-toggle-steady">Switch to Unsteady</button>
+    </div>
+
+    <div class="duo">
+      <div class="mini-card blue-top">
+        <div class="mini-badge">Steady in time</div>
+        <h3>One fixed point <i>P</i></h3>
+        <p>First particle passes <i>P</i> now; another passes <i>P</i> later. Both have the <b>same velocity vector</b> at <i>P</i>. Its direction and magnitude at <i>P</i> do not change with time.</p>
+      </div>
+      <div class="mini-card amber-top">
+        <div class="mini-badge">May change in space</div>
+        <h3>Two different points <i>P</i> and <i>Q</i></h3>
+        <p>Fluid may have <b>different velocities</b> at <i>P</i> and <i>Q</i>, even during perfectly steady flow. A particle may accelerate as it travels toward <i>Q</i>.</p>
+      </div>
+    </div>
+
+    <p>The map of a steady velocity field stays fixed even when the fluid speeds up or turns along its route.</p>
+    <div class="note violet"><b>Chapter 5 connection:</b> Acceleration does not require velocity at a fixed point to change with time. It can arise because a particle moves into a region with a different velocity.</div>
+
+    <!-- Predict 01 right here -->
+    <div class="quiz-box" data-quiz="p1">
+      <div class="quiz-tag">Predict 01 · Commit before revealing</div>
+      <div class="quiz-q">Two water particles pass exactly the same point, 3 seconds apart, during steady flow. What is guaranteed?</div>
+      <div class="quiz-opts">
+        <button class="qopt" data-ok="0">Their velocities are equal at every point along the pipe.</button>
+        <button class="qopt" data-ok="1">Their velocities at this same point are equal.</button>
+        <button class="qopt" data-ok="0">Each particle moves at constant speed throughout the pipe.</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= 03 · STREAMLINES ================= -->
+  <section class="panel" id="streamlines">
+    <div class="step-tag blue">03 · A map of motion</div>
+    <h2>A streamline is tangent to velocity everywhere.</h2>
+
+    <div class="stage-wrap interactive" id="sl-stage">
+      <div class="pill-tl" id="sl-pill">Touch / drag on curve to inspect tangent</div>
+      <canvas id="sl-canvas"></canvas>
+      <div class="legend" id="sl-legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Streamline</span>
+        <span><i class="dot" style="background:var(--amber-bright)"></i>Tangent velocity vector</span>
+      </div>
+    </div>
+
+    <div class="seg" id="sl-seg">
+      <button class="on" data-mode="steady">Steady flow (tangent)</button>
+      <button data-mode="cross">Impossible crossing</button>
+    </div>
+
+    <div class="duo">
+      <div class="mini-card blue-top">
+        <div class="mini-badge">Steady flow</div>
+        <h3>Ordered direction field</h3>
+        <p>At a chosen instant, a streamline is a curve whose tangent gives the local direction of fluid velocity. Paths never have to be straight. For steady flow, the streamline is also the path a fluid particle traces over time.</p>
+      </div>
+      <div class="mini-card rose-top">
+        <div class="mini-badge">Impossible crossing</div>
+        <h3>One point, one velocity</h3>
+        <p>At one point, a single-valued velocity cannot point in two directions at once. In unsteady flow, streamlines can change with time, and individual particle trajectories need not match an instantaneous streamline.</p>
+      </div>
+    </div>
+
+    <!-- Predict 02 right here -->
+    <div class="quiz-box" data-quiz="p2">
+      <div class="quiz-tag">Predict 02 · Right beside the picture</div>
+      <div class="quiz-q">Can two different streamlines intersect at a point in a well-defined steady velocity field?</div>
+      <div class="quiz-opts">
+        <button class="qopt" data-ok="1">No — a particle would need two velocity directions there.</button>
+        <button class="qopt" data-ok="0">Yes — because different particles arrive at different times.</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= 04 · EQUATION OF CONTINUITY ================= -->
+  <section class="panel" id="continuity">
+    <div class="step-tag green">04 · Why water speeds up in a pinch</div>
+    <h2>What goes in must come out.</h2>
+
+    <div class="stage-wrap">
+      <div class="pill-tl" id="tube-pill">Equal time interval Δ<i>t</i></div>
+      <canvas id="tube-canvas"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Section <i>P</i></span>
+        <span><i class="dot" style="background:var(--violet)"></i>Section <i>R</i></span>
+        <span><i class="dot" style="background:var(--amber-bright)"></i>Section <i>Q</i></span>
+      </div>
+    </div>
+
+    <p>Follow a <b>streamtube</b>: an imagined tube bounded by streamlines. For a steady flow with no leakage, the mass passing each cross-section every second is the same.</p>
+
+    <div class="chip-row">
+      <span class="chip">Area <i>A</i></span>
+      <span class="chip">Mean speed <i>v</i></span>
+      <span class="chip">Density <i>&rho;</i></span>
+    </div>
+
+    <p><b>Step 1 · Volume in a short time:</b> In time \(\Delta t\), fluid travels a distance \(v\Delta t\) through area \(A\).</p>
+    <p><b>Step 2 · Mass of this volume:</b> Multiply volume by density \(\rho\) to find the transported mass.</p>
+
+    <div class="board">
+      \[\begin{aligned}
+      \Delta V &= A v \Delta t \\
+      \Delta m &= \rho \Delta V \\
+      \Delta m &= \rho A v \Delta t
+      \end{aligned}\]
+    </div>
+
+    <p><b>Step 3 · No accumulation in a steady streamtube:</b> At the NCERT cross-sections \(P\), \(R\) and \(Q\), the same mass crosses in the same time interval \(\Delta t\):</p>
+
+    <div class="board">
+      \[\begin{aligned}
+      \Delta m_P &= \rho_P A_P v_P \Delta t \\
+      \Delta m_R &= \rho_R A_R v_R \Delta t \\
+      \Delta m_Q &= \rho_Q A_Q v_Q \Delta t
+      \end{aligned}\]
+      \[\rho_P A_P v_P \Delta t = \rho_R A_R v_R \Delta t = \rho_Q A_Q v_Q \Delta t\]
+      <div class="eq-label">NCERT equation (9.9): conservation of mass for steady flow.</div>
+    </div>
+
+    <p>Cancel the common time interval \(\Delta t\). Then, if the fluid is <b>incompressible</b>, its density is the same at \(P\), \(R\) and \(Q\) (\(\rho_P = \rho_R = \rho_Q\)), so cancel density too:</p>
+
+    <div class="board green">
+      \[\begin{aligned}
+      \rho_P A_P v_P &= \rho_R A_R v_R \\
+      \rho_R A_R v_R &= \rho_Q A_Q v_Q \\
+      A_P v_P &= A_R v_R \\
+      A_R v_R &= A_Q v_Q
+      \end{aligned}\]
+    </div>
+
+    <div class="duo">
+      <div class="mini-card blue-top">
+        <div class="mini-badge">General, steady flow</div>
+        <div style="font-size:15px;">\[\rho A v = \mathrm{constant}\]</div>
+        <p class="small">Mass flow rate is conserved; density may vary.</p>
+      </div>
+      <div class="mini-card green-top">
+        <div class="mini-badge">Incompressible, steady flow</div>
+        <div style="font-size:15px;">\[A v = \mathrm{constant}\]</div>
+        <p class="small">NCERT eqs. (9.10–9.11), for a streamtube with no sources or sinks.</p>
+      </div>
+    </div>
+
+    <div class="note"><b>What exactly is <i>v</i>?</b> For a pipe with a nonuniform velocity profile, use the cross-sectional <b>mean normal speed</b> in \(Av\). Local speeds across the pipe can differ. The visual lab below uses a simplified uniform-profile model.</div>
+    <p><b>Flow rate:</b> \(Q = Av\), measured in \(\mathrm{m^3/s}\). Incompressible steady flow means <b>volume per second</b> is conserved, not speed.</p>
+  </section>
+
+  <!-- ================= 05 · INTERACTIVE PIPE LAB ================= -->
+  <section class="panel" id="lab">
+    <div class="step-tag green">05 · Interactive concept lab</div>
+    <h2>Make the pipe narrower. Watch speed respond.</h2>
+
+    <div class="stage-wrap">
+      <div class="pill-tl" id="lab-qpill"><i>Q</i> = 25.13 cm<sup>3</sup>/s (fixed)</div>
+      <canvas id="lab-canvas"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Wide: <i>d</i><sub>1</sub> = 4.0 cm</span>
+        <span><i class="dot" style="background:var(--amber-bright)"></i>Throat: <span id="lab-d2-leg"><i>d</i><sub>2</sub> = 2.0 cm</span></span>
+      </div>
+    </div>
+
+    <div class="sl-box">
+      <div class="sl-head">
+        <span>Narrow section diameter <i>d</i><sub>2</sub></span>
+        <b id="lab-d2-val">2.0 cm</b>
+      </div>
+      <input type="range" id="lab-slider" min="1.0" max="4.0" step="0.1" value="2.0" aria-label="Narrow section diameter in cm">
+      <div class="preset-row" id="lab-presets">
+        <button class="preset" data-d="1.0">1.0 cm</button>
+        <button class="preset on" data-d="2.0">2.0 cm (half)</button>
+        <button class="preset" data-d="3.0">3.0 cm</button>
+        <button class="preset" data-d="4.0">4.0 cm (equal)</button>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="num blue" id="m-v1">2.00</div>
+        <div class="lbl">Wide mean speed<br><i>v</i><sub>1</sub> (cm/s)</div>
+      </div>
+      <div class="metric">
+        <div class="num amber" id="m-v2">8.00</div>
+        <div class="lbl">Throat mean speed<br><i>v</i><sub>2</sub> (cm/s)</div>
+      </div>
+      <div class="metric">
+        <div class="num green" id="m-ratio">4.00×</div>
+        <div class="lbl">Speed ratio<br><i>v</i><sub>2</sub> / <i>v</i><sub>1</sub></div>
+      </div>
+    </div>
+
+    <p class="small">Dots advance according to local mean speed. Streamlines are schematic traces through the modelled tube, not a full 3D velocity-profile calculation. Both cross-sections share the same volume flow rate: <b>25.13 cm<sup>3</sup>/s</b> (rounded), set by choosing <i>d</i><sub>1</sub> = 4.0 cm and <i>v</i><sub>1</sub> = 2.00 cm/s.</p>
+
+    <div class="board green">
+      \[\begin{aligned}
+      A_1 v_1 &= A_2 v_2 \\
+      v_2 &= \frac{A_1}{A_2} v_1 \\
+      &= \frac{d_1^2}{d_2^2} v_1
+      \end{aligned}\]
+    </div>
+
+    <!-- Predict 03 right here -->
+    <div class="quiz-box" data-quiz="p3">
+      <div class="quiz-tag">Predict 03 · Test the rule with the slider</div>
+      <div class="quiz-q">In an incompressible pipe, if the diameter becomes half, what happens to the mean speed when flow rate is fixed?</div>
+      <div class="quiz-opts">
+        <button class="qopt" data-ok="0">It becomes half.</button>
+        <button class="qopt" data-ok="0">It doubles.</button>
+        <button class="qopt" data-ok="1">It becomes four times larger.</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+
+    <p class="small">Idealised model: fixed flow rate, incompressible liquid, no leaks, mean speeds. The actual pressure change and required driving force are explained next in <b>§ 9.4 (Bernoulli)</b>.</p>
+  </section>
+
+  <!-- ================= 06 · BEYOND SMOOTH FLOW ================= -->
+  <section class="panel" id="regimes">
+    <div class="step-tag violet">06 · Beyond the smooth-flow regime</div>
+    <h2>Steady, laminar, turbulent: not interchangeable.</h2>
+
+    <div class="stage-wrap short">
+      <div class="pill-tl" id="reg-pill">Laminar · orderly layers</div>
+      <canvas id="reg-canvas"></canvas>
+      <div class="legend" id="reg-legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Fast centre layer</span>
+        <span><i class="dot" style="background:var(--violet)"></i>Slower wall layers</span>
+      </div>
+    </div>
+
+    <div class="seg" id="reg-seg">
+      <button class="on" data-mode="laminar">Laminar (orderly layers)</button>
+      <button data-mode="turbulent">Turbulent (irregular eddies)</button>
+    </div>
+
+    <div class="duo">
+      <div class="mini-card blue-top">
+        <div class="mini-badge">Laminar</div>
+        <h3>Orderly layers</h3>
+        <p>Layers flow smoothly with little cross-layer mixing. Notice above: speeds of layers need not match (centre moves faster than near the walls).</p>
+      </div>
+      <div class="mini-card rose-top">
+        <div class="mini-badge">Turbulent</div>
+        <h3>Irregular eddies</h3>
+        <p>At high enough flow conditions, disturbances grow into fluctuating motion, cross-layer mixing, and swirling vortices.</p>
+      </div>
+    </div>
+
+    <p>NCERT introduces a <b>critical speed</b> beyond which a smooth flow can lose steadiness and become turbulent. The transition is not set by speed alone: <b>viscosity, density, pipe size, and disturbances</b> all matter.</p>
+
+    <div class="note amber"><b>Important nuance:</b> “Steady” refers to no change with time at each point; “laminar” refers to orderly motion in layers. Laminar flow can be time-varying (unsteady). Turbulent flow typically fluctuates instantaneously, even if its time-averaged properties are steady.</div>
+
+    <div class="note violet">
+      <b>Next connection:</b> § 9.4 connects changing speed and pressure using energy; § 9.5 explains viscosity. Later, the Reynolds number helps predict whether pipe flow is likely laminar or turbulent for fixed shape and conditions:
+      \[Re = \frac{\rho v D}{\eta}\]
+    </div>
+  </section>
+
+  <!-- ================= 07 · NCERT EXEMPLAR ================= -->
+  <section class="panel" id="exemplar">
+    <div class="step-tag">07 · NCERT Exemplar · fully worked</div>
+    <h2>Four questions that connect to this section</h2>
+    <p class="small">NCERT Exemplar prints this chapter as Chapter 10, while the current textbook labels it Chapter 9. Problem numbers below follow the Exemplar PDF.</p>
+
+    <!-- Exemplar 10.2 -->
+    <div class="ex-card">
+      <h3>Exemplar 10.2 · Which sketch cannot show streamlines?</h3>
+      <p class="small">Tap the panel that violates the streamline rule (redraw of NCERT Fig. 10.2):</p>
+      <div class="fig-grid-4" id="ex102-grid">
+        <button class="fig-tile" data-ans="a">
+          <svg viewBox="0 0 140 76">
+            <path d="M10,16 Q70,16 130,16" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <path d="M10,38 Q70,38 130,38" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <path d="M10,60 Q70,60 130,60" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <polygon points="75,12 83,16 75,20" fill="#0b7fb8"/>
+            <polygon points="75,34 83,38 75,42" fill="#0b7fb8"/>
+            <polygon points="75,56 83,60 75,64" fill="#0b7fb8"/>
+          </svg>
+          <span>(a) Parallel straight</span>
+        </button>
+        <button class="fig-tile" data-ans="b">
+          <svg viewBox="0 0 140 76">
+            <path d="M10,12 C50,12 75,26 130,26" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <path d="M10,38 L130,38" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <path d="M10,64 C50,64 75,50 130,50" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <polygon points="94,22 102,26 94,30" fill="#0b7fb8"/>
+            <polygon points="94,34 102,38 94,42" fill="#0b7fb8"/>
+            <polygon points="94,46 102,50 94,54" fill="#0b7fb8"/>
+          </svg>
+          <span>(b) Converging</span>
+        </button>
+        <button class="fig-tile" data-ans="c">
+          <svg viewBox="0 0 140 76">
+            <path d="M10,56 Q70,12 130,20" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <path d="M10,66 Q70,26 130,36" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <path d="M10,74 Q70,42 130,54" fill="none" stroke="#0b7fb8" stroke-width="2.4"/>
+            <polygon points="72,22 80,24 73,29" fill="#0b7fb8"/>
+            <polygon points="72,36 80,38 73,43" fill="#0b7fb8"/>
+          </svg>
+          <span>(c) Smoothly curved</span>
+        </button>
+        <button class="fig-tile" data-ans="d">
+          <svg viewBox="0 0 140 76">
+            <path d="M10,16 Q70,38 130,62" fill="none" stroke="#d6345a" stroke-width="2.5"/>
+            <path d="M10,62 Q70,38 130,16" fill="none" stroke="#0b7fb8" stroke-width="2.5"/>
+            <circle cx="70" cy="39" r="5" fill="#fff" stroke="#d6345a" stroke-width="2.2"/>
+            <polygon points="92,42 100,48 90,50" fill="#d6345a"/>
+            <polygon points="90,26 100,28 92,34" fill="#0b7fb8"/>
+          </svg>
+          <span>(d) Crossing curves</span>
+        </button>
+      </div>
+      <div class="verdict" id="ex102-verdict" hidden></div>
+      <div class="ex-meta">
+        <div><b>Given:</b> Four sketches, left to right (a), (b), (c), (d).</div>
+        <div><b>To find:</b> The sketch that violates the rule for streamlines.</div>
+        <div><b>Idea:</b> At one point, fluid velocity has one direction; a streamline must be tangent to it.</div>
+        <div><b>Steps:</b> Inspect panels (a), (b), (c): curves remain separate. In panel (d), different curves intersect, implying incompatible local velocity directions at the same point.</div>
+      </div>
+      <div><span class="ans-pill">Answer: (d), the fourth sketch.</span></div>
+    </div>
+
+    <!-- Exemplar 10.3 -->
+    <div class="ex-card">
+      <h3>Exemplar 10.3 · What is constant along a streamline?</h3>
+      <div class="ex-meta">
+        <div><b>Given:</b> Choices concern velocity along the path, velocity at one fixed position, or velocity everywhere at one instant.</div>
+        <div><b>To find:</b> The true statement for steady streamline flow.</div>
+        <div><b>Idea:</b> Time independence at a point is different from uniformity across space.</div>
+        <div><b>Steps:</b>
+          <br>• Choice (a) is false: a particle can speed up or turn along its path.
+          <br>• Choice (b) is true: successive particles at one fixed location have identical velocity.
+          <br>• Choice (c) is false: different locations can have different velocities.
+          <br>• Choice (d) is false: particle speed can change as it travels.
+        </div>
+      </div>
+      <div><span class="ans-pill">Answer: (b), velocity is constant for all particles passing a given position (at different times).</span></div>
+    </div>
+
+    <!-- Exemplar 10.4 -->
+    <div class="ex-card">
+      <h3>Exemplar 10.4 · Two circular pipe diameters</h3>
+      <div class="ex-meta">
+        <div><b>Given:</b> A steady incompressible ideal flow; first diameter \(d_1 = 2.5\text{ cm}\), second diameter \(d_2 = 3.75\text{ cm}\).</div>
+        <div><b>To find:</b> Ratio of mean speeds \(v_1 / v_2\) in that order.</div>
+        <div><b>Idea:</b> Equal volume flow rates and circular area proportional to diameter squared.</div>
+      </div>
+      <div class="board green">
+        \[\begin{aligned}
+        A_1 v_1 &= A_2 v_2 \\
+        \frac{v_1}{v_2} &= \frac{A_2}{A_1} \\
+        &= \frac{d_2^2}{d_1^2} \\
+        &= \frac{(3.75)^2}{(2.5)^2} \\
+        &= \frac{9}{4}
+        \end{aligned}\]
+      </div>
+      <div><span class="ans-pill">Answer: (a), 9 : 4. The smaller-diameter section has the higher speed.</span></div>
+    </div>
+
+    <!-- Exemplar 10.10 -->
+    <div class="ex-card">
+      <div class="mini-badge" style="color:var(--violet)">Forward bridge to § 9.5 Viscosity · MCQ II</div>
+      <h3>Exemplar 10.10 · When is streamline flow more likely?</h3>
+      <div class="ex-meta">
+        <div><b>Given:</b> Compare high/low liquid density and high/low viscosity.</div>
+        <div><b>To find:</b> All conditions favoring smooth, laminar flow for otherwise comparable pipe size and speed.</div>
+        <div><b>Idea:</b> Lower inertial effects relative to viscosity favor orderly motion.</div>
+      </div>
+      <div class="board violet">
+        \[Re = \frac{\rho v D}{\eta}\]
+      </div>
+      <div class="ex-meta">
+        <div><b>Step 1:</b> Decreasing density (\(\rho\)) decreases the Reynolds number.</div>
+        <div><b>Step 2:</b> Increasing dynamic viscosity (\(\eta\)) also decreases the Reynolds number.</div>
+        <div><b>Interpretation:</b> A lower Reynolds number favors laminar flow for comparable geometry and conditions. This is a guide, not an absolute guarantee.</div>
+      </div>
+      <div><span class="ans-pill">Answer: (b) high viscosity and (c) low density.</span></div>
+    </div>
+
+    <!-- Non-Exemplar Quick Check -->
+    <div class="ex-card">
+      <div class="mini-badge" style="color:var(--blue)">Quick check · matches the Pipe Lab</div>
+      <h3>A 4 cm diameter pipe carrying water at 2 cm/s narrows to 2 cm. Find the new mean speed.</h3>
+      <div class="board">
+        \[\begin{aligned}
+        A v &= Q \\
+        v_2 &= \frac{A_1}{A_2} v_1 \\
+        &= \frac{4^2}{2^2}\,(2\text{ cm/s}) \\
+        &= 8\text{ cm/s}
+        \end{aligned}\]
+      </div>
+      <p class="small">This is the same 4× speed gain you saw in the opening Hook Experiment and can verify in the Interactive Pipe Lab.</p>
+    </div>
+  </section>
+
+  <!-- ================= 08 · QUICK RECALL ================= -->
+  <section class="panel" id="recall">
+    <div class="step-tag green">08 · Last 90 seconds</div>
+    <h2>Quick recall: tap to reveal</h2>
+    <p class="small">Try each answer aloud first. Open only after you commit.</p>
+
+    <details>
+      <summary>1. Define steady flow in one sentence.</summary>
+      <div class="in">Velocity at each fixed position in the fluid is independent of time; values at different positions may differ.</div>
+    </details>
+
+    <details>
+      <summary>2. What is the relation between a streamline and the fluid's velocity?</summary>
+      <div class="in">The tangent to a streamline at any point gives the local direction of the velocity vector.</div>
+    </details>
+
+    <details>
+      <summary>3. Why can’t two distinct streamlines cross in an ordinary well-defined velocity field?</summary>
+      <div class="in">A crossing would assign two different directions to the velocity at the same point. (Special stagnation-point geometry is handled separately in advanced fluid mechanics.)</div>
+    </details>
+
+    <details>
+      <summary>4. Which physical conservation law gives the continuity equation?</summary>
+      <div class="in"><b>Conservation of mass.</b> For steady, one-dimensional flow the mass flux is \(\rho A v\); for an incompressible streamtube the volume flux \(A v\) is constant.</div>
+    </details>
+
+    <details>
+      <summary>5. A pipe’s area shrinks to one-third. What happens to mean speed?</summary>
+      <div class="in">Speed becomes <b>three times larger</b>, provided flow is incompressible, steady, and the flow rate remains the same.</div>
+    </details>
+
+    <details>
+      <summary>6. Does “steady” always mean “laminar”?</summary>
+      <div class="in"><b>No.</b> Steady describes time independence at fixed points; laminar describes ordered layers. A laminar flow may be unsteady, and turbulent flows can have steady time averages even while instantaneous velocities fluctuate.</div>
+    </details>
+
+    <div class="note"><b>The chapter link:</b> § 9.2 described pressure in a fluid at rest. § 9.3 explains how mass moves through a changing cross-section. § 9.4 uses energy conservation to connect speed, pressure, and height.</div>
+  </section>
+
+  <footer class="foot">
+    <div>Aligned with NCERT Physics Class XI § 9.3 (pp. 186–187) and NCERT Exemplar: Mechanical Properties of Fluids.</div>
+    <div>Original redraws and interactive models; diagrams are instructional simplifications.</div>
+  </footer>
+</main>
+
+<script>
+// ================= KATEX AUTO-RENDER =================
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+
+// ================= CANVAS HELPERS =================
+function fitCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return { w: 0, h: 0, ctx: canvas.getContext('2d') };
+  const targetW = Math.round(rect.width * dpr);
+  const targetH = Math.round(rect.height * dpr);
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: rect.width, h: rect.height, ctx };
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, head = 8) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.44), y2 - head * Math.sin(ang - 0.44));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.44), y2 - head * Math.sin(ang + 0.44));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSubLabel(ctx, base, sub, x, y, color, fontBase = '700 12px -apple-system, sans-serif', fontSub = '700 9px -apple-system, sans-serif') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = fontBase;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(base, x, y);
+  const bw = ctx.measureText(base).width;
+  ctx.font = fontSub;
+  ctx.fillText(sub, x + bw + 0.5, y + 3.5);
+  ctx.restore();
+}
+
+// Smoothstep helper
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+// ================= 00 · HOOK EXPERIMENT (PINCHED PIPE) =================
+(() => {
+  const canvas = document.getElementById('hook-canvas');
+  const stepBtns = document.querySelectorAll('#hook-steps button');
+  const p1 = document.getElementById('hk-p1');
+  const p2 = document.getElementById('hk-p2');
+  const p3 = document.getElementById('hk-p3');
+  const predGrid = document.getElementById('hook-pred-grid');
+  const btnGo = document.getElementById('hook-go');
+  const btnPause = document.getElementById('hook-pause');
+  const btnReplay = document.getElementById('hook-replay');
+  const timerEl = document.getElementById('hook-timer');
+  const bar1 = document.getElementById('hk-bar1');
+  const bar2 = document.getElementById('hk-bar2');
+  const verdict = document.getElementById('hook-verdict');
+
+  let guess = null;
+  let state = 'ready'; // ready | running | paused | done
+  let maxStep = 1;
+  let simT = 0;
+  const DURATION = 4.6;
+
+  // Tracer particles inside hook pipe
+  const dots = [];
+  for (let i = 0; i < 36; i++) {
+    dots.push({ u: (i / 36), lane: ((i % 5) - 2) / 2.6 });
+  }
+  // Highlighted water slug (equal volume)
+  let slugPos = 0.08;
+
+  function setStep(n) {
+    maxStep = Math.max(maxStep, n);
+    p1.hidden = n !== 1;
+    p2.hidden = n !== 2;
+    p3.hidden = n !== 3;
+    stepBtns.forEach(b => {
+      const s = +b.dataset.s;
+      b.classList.toggle('on', s === n);
+      b.disabled = s > maxStep || (s === 2 && state === 'ready') || (s === 3 && state !== 'done');
+    });
+  }
+  stepBtns.forEach(b => b.onclick = () => setStep(+b.dataset.s));
+
+  predGrid.querySelectorAll('.pbtn').forEach(btn => {
+    btn.onclick = () => {
+      guess = btn.dataset.v;
+      predGrid.querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === btn));
+      btnGo.disabled = false;
+      btnGo.textContent = '▶ Open the valve';
+    };
+  });
+
+  btnGo.onclick = () => {
+    if (!guess) return;
+    simT = 0;
+    slugPos = 0.06;
+    state = 'running';
+    btnPause.textContent = 'Pause';
+    setStep(2);
+  };
+
+  btnPause.onclick = () => {
+    if (state === 'running') { state = 'paused'; btnPause.textContent = '▶ Resume'; }
+    else if (state === 'paused') { state = 'running'; btnPause.textContent = 'Pause'; }
+  };
+
+  btnReplay.onclick = () => {
+    simT = 0;
+    slugPos = 0.06;
+    state = 'running';
+    btnPause.textContent = 'Pause';
+    setStep(2);
+  };
+
+  function finishHook() {
+    state = 'done';
+    const right = guess === '8';
+    verdict.className = 'verdict ' + (right ? 'ok' : 'bad');
+    verdict.innerHTML = right
+      ? '<b>Spot on!</b> The water shoots through the half-diameter throat at <b>8 cm/s</b> — four times faster, not twice.'
+      : `<b>Not quite</b> — you guessed <b>${guess} cm/s</b>. The water actually jumped to <b>8 cm/s</b> (4× faster)!`;
+    setStep(3);
+  }
+
+  function halfH(u, H) {
+    const rWide = H * 0.30;
+    const rNarrow = H * 0.15;
+    const t = smoothstep(0.36, 0.56, u);
+    return rWide * (1 - t) + rNarrow * t;
+  }
+
+  function speedAt(u) {
+    // diameter scales linearly with halfH; area ~ halfH^2 -> speed ~ (rWide/r)^2
+    const t = smoothstep(0.36, 0.56, u);
+    const ratio = 1 / (1 - 0.5 * t);
+    return ratio * ratio; // 1 in wide, 4 in throat
+  }
+
+  function drawHook(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    ctx.clearRect(0, 0, w, h);
+
+    if (state === 'running') {
+      simT += dt;
+      timerEl.textContent = simT.toFixed(2) + ' s';
+      const baseSpeed = 0.11;
+      dots.forEach(d => {
+        d.u += baseSpeed * speedAt(d.u) * dt;
+        if (d.u > 1.02) d.u -= 1.04;
+      });
+      slugPos += baseSpeed * speedAt(slugPos) * dt;
+      if (slugPos > 0.92) slugPos = 0.06;
+
+      const progWide = Math.min(100, (simT / DURATION) * 25);
+      const progThroat = Math.min(100, (simT / DURATION) * 100);
+      bar1.style.width = progWide.toFixed(1) + '%';
+      bar2.style.width = progThroat.toFixed(1) + '%';
+
+      if (simT >= DURATION) finishHook();
+    } else if (state === 'ready') {
+      // gentle idle preview drift
+      dots.forEach(d => {
+        d.u += 0.025 * speedAt(d.u) * dt;
+        if (d.u > 1.02) d.u -= 1.04;
+      });
+    }
+
+    const cy = h * 0.50;
+    const padX = 16;
+    const span = w - padX * 2;
+    const xOf = u => padX + u * span;
+
+    // Pipe fluid fill
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const u = i / 60;
+      const x = xOf(u), y = cy - halfH(u, h);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let i = 60; i >= 0; i--) {
+      const u = i / 60;
+      ctx.lineTo(xOf(u), cy + halfH(u, h));
+    }
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0, cy - h * 0.3, 0, cy + h * 0.3);
+    grad.addColorStop(0, 'rgba(11,127,184,0.16)');
+    grad.addColorStop(0.5, 'rgba(11,127,184,0.07)');
+    grad.addColorStop(1, 'rgba(11,127,184,0.18)');
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Equal-volume highlighted packet (stretches 4x in throat!)
+    const lenPacket = 0.048 * speedAt(slugPos);
+    const uA = Math.max(0.01, slugPos - lenPacket / 2);
+    const uB = Math.min(0.99, slugPos + lenPacket / 2);
+    ctx.beginPath();
+    for (let i = 0; i <= 16; i++) {
+      const u = uA + (uB - uA) * (i / 16);
+      const x = xOf(u), y = cy - halfH(u, h) + 2;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let i = 16; i >= 0; i--) {
+      const u = uA + (uB - uA) * (i / 16);
+      ctx.lineTo(xOf(u), cy + halfH(u, h) - 2);
+    }
+    ctx.closePath();
+    ctx.fillStyle = slugPos > 0.48 ? 'rgba(224,138,18,0.28)' : 'rgba(11,127,184,0.26)';
+    ctx.fill();
+    ctx.strokeStyle = slugPos > 0.48 ? '#c76f07' : '#0b7fb8';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Streamlines
+    ctx.strokeStyle = 'rgba(11,127,184,0.26)';
+    ctx.lineWidth = 1.1;
+    [-0.62, 0, 0.62].forEach(lane => {
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const u = i / 50;
+        const x = xOf(u), y = cy + lane * halfH(u, h);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Tracer dots
+    dots.forEach(d => {
+      if (d.u < 0 || d.u > 1) return;
+      const x = xOf(d.u);
+      const y = cy + d.lane * halfH(d.u, h) * 0.85;
+      const inThroat = d.u > 0.52;
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = inThroat ? '#e08a12' : '#0b7fb8';
+      ctx.fill();
+    });
+
+    // Pipe walls
+    ctx.strokeStyle = '#3b4456';
+    ctx.lineWidth = 3;
+    [ -1, 1 ].forEach(sign => {
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60;
+        const x = xOf(u), y = cy + sign * halfH(u, h);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Velocity arrows in wide & throat
+    drawArrow(ctx, xOf(0.14), cy, xOf(0.14) + 26, cy, '#0b7fb8', 2.6, 7);
+    drawSubLabel(ctx, 'v', '1', xOf(0.14) + 2, cy - 10, '#0b7fb8');
+
+    const throatArrowLen = state === 'ready' ? 30 : 62;
+    drawArrow(ctx, xOf(0.66), cy, xOf(0.66) + throatArrowLen, cy, '#c76f07', 2.8, 8);
+    drawSubLabel(ctx, state === 'ready' ? 'v' : 'v', '2', xOf(0.66) + 2, cy - 10, '#c76f07');
+    if (state === 'ready') {
+      ctx.fillStyle = '#c76f07';
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.fillText('= ?', xOf(0.66) + 17, cy - 10);
+    }
+  }
+
+  window._loops = window._loops || [];
+  window._loops.push(drawHook);
+})();
+
+// ================= 01 · TAP EXPERIMENT =================
+(() => {
+  const canvas = document.getElementById('tap-canvas');
+  const pill = document.getElementById('tap-pill');
+  const seg = document.getElementById('tap-seg');
+  let mode = 'gentle';
+  let t = 0;
+
+  seg.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      mode = b.dataset.mode;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      pill.textContent = mode === 'gentle' ? 'Gentle flow · smooth jet' : 'Disturbed fast flow · eddies grow';
+    };
+  });
+
+  function drawTap(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    t += dt;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5;
+    const spoutY = 34;
+
+    // Faucet nozzle
+    ctx.fillStyle = '#677085';
+    ctx.fillRect(cx - 22, 6, 44, 18);
+    ctx.fillStyle = '#3b4456';
+    ctx.fillRect(cx - 16, 24, 32, 10);
+
+    // Water jet
+    if (mode === 'gentle') {
+      // Smooth narrowing glassy column
+      ctx.beginPath();
+      for (let y = spoutY; y <= h - 26; y += 4) {
+        const f = (y - spoutY) / (h - 26 - spoutY);
+        const rad = 12 * (1 - 0.34 * Math.sqrt(f));
+        if (y === spoutY) ctx.moveTo(cx - rad, y); else ctx.lineTo(cx - rad, y);
+      }
+      for (let y = h - 26; y >= spoutY; y -= 4) {
+        const f = (y - spoutY) / (h - 26 - spoutY);
+        const rad = 12 * (1 - 0.34 * Math.sqrt(f));
+        ctx.lineTo(cx + rad, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(11,127,184,0.28)';
+      ctx.fill();
+      ctx.strokeStyle = '#0b7fb8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Smooth falling streamlines
+      ctx.strokeStyle = 'rgba(11,127,184,0.65)';
+      ctx.lineWidth = 1.4;
+      [-4, 0, 4].forEach(dx => {
+        ctx.beginPath();
+        for (let y = spoutY; y <= h - 26; y += 6) {
+          const f = (y - spoutY) / (h - 26 - spoutY);
+          const x = cx + dx * (1 - 0.35 * f);
+          if (y === spoutY) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      // Smooth falling beads
+      for (let i = 0; i < 6; i++) {
+        const p = ((t * 0.7 + i / 6) % 1);
+        const y = spoutY + p * (h - 62);
+        ctx.beginPath();
+        ctx.arc(cx, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#0b7fb8';
+        ctx.fill();
+      }
+    } else {
+      // Disturbed fast flow: widens, wobbles, irregular eddies
+      ctx.beginPath();
+      for (let y = spoutY; y <= h - 26; y += 4) {
+        const f = (y - spoutY) / (h - 26 - spoutY);
+        const wob = f * 10 * Math.sin(y * 0.14 - t * 14) + f * 5 * Math.cos(y * 0.27 - t * 9);
+        const rad = 13 + f * 16 + wob * 0.4;
+        if (y === spoutY) ctx.moveTo(cx - rad + wob * 0.25, y);
+        else ctx.lineTo(cx - rad + wob * 0.25, y);
+      }
+      for (let y = h - 26; y >= spoutY; y -= 4) {
+        const f = (y - spoutY) / (h - 26 - spoutY);
+        const wob = f * 10 * Math.sin(y * 0.14 - t * 14 + 1.1) + f * 5 * Math.cos(y * 0.23 - t * 11);
+        const rad = 13 + f * 16 - wob * 0.4;
+        ctx.lineTo(cx + rad + wob * 0.25, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(214,52,90,0.18)';
+      ctx.fill();
+      ctx.strokeStyle = '#d6345a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Swirling eddies inside fast stream
+      for (let i = 0; i < 12; i++) {
+        const p = ((t * 1.45 + i / 12) % 1);
+        const y = spoutY + 12 + p * (h - 74);
+        const spread = p * 18;
+        const x = cx + Math.sin(i * 2.4 + t * 8) * spread;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.5 + p * 3.5, t * 7 + i, t * 7 + i + Math.PI * 1.4);
+        ctx.strokeStyle = i % 2 ? '#d6345a' : '#0b7fb8';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+    }
+  }
+  window._loops.push(drawTap);
+})();
+
+// ================= 02 · STEADY != SAME EVERYWHERE =================
+(() => {
+  const canvas = document.getElementById('steady-canvas');
+  const pill = document.getElementById('steady-pill');
+  const btnDrop = document.getElementById('btn-drop-tracer');
+  const btnMode = document.getElementById('btn-toggle-steady');
+
+  let steady = true;
+  let t = 0;
+  let tracers = [0.05];
+  const bgDots = Array.from({ length: 24 }, (_, i) => ({ u: i / 24, lane: ((i % 3) - 1) * 0.5 }));
+
+  btnDrop.onclick = () => {
+    tracers.push(0.02);
+    if (tracers.length > 5) tracers.shift();
+  };
+  btnMode.onclick = () => {
+    steady = !steady;
+    btnMode.textContent = steady ? 'Switch to Unsteady' : 'Switch to Steady';
+    pill.textContent = steady ? 'Steady flow · sensors locked' : 'Unsteady · velocities fluctuate in time';
+  };
+
+  function centerY(u, h) {
+    return h * 0.50 - Math.sin(u * Math.PI) * (h * 0.13);
+  }
+  function halfH(u, h) {
+    const s = smoothstep(0.35, 0.72, u);
+    return (h * 0.24) * (1 - s) + (h * 0.12) * s;
+  }
+  function speedFactor(u) {
+    const s = smoothstep(0.35, 0.72, u);
+    const base = 1 + 2.4 * s;
+    if (steady) return base;
+    return base * (1 + 0.45 * Math.sin(t * 4.2 + u * 2));
+  }
+
+  function drawSteady(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    t += dt;
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 18, span = w - pad * 2;
+    const xOf = u => pad + u * span;
+
+    // Advance particles
+    bgDots.forEach(d => {
+      d.u += 0.12 * speedFactor(d.u) * dt;
+      if (d.u > 1.02) d.u -= 1.04;
+    });
+    tracers = tracers.map(u => u + 0.12 * speedFactor(u) * dt).filter(u => u <= 1.02);
+    if (tracers.length === 0) tracers.push(0.02);
+
+    // Pipe body
+    ctx.beginPath();
+    for (let i = 0; i <= 50; i++) {
+      const u = i / 50;
+      const x = xOf(u), y = centerY(u, h) - halfH(u, h);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let i = 50; i >= 0; i--) {
+      const u = i / 50;
+      ctx.lineTo(xOf(u), centerY(u, h) + halfH(u, h));
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(11,127,184,0.12)';
+    ctx.fill();
+
+    // Walls
+    ctx.strokeStyle = '#3b4456';
+    ctx.lineWidth = 2.6;
+    [-1, 1].forEach(sign => {
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const u = i / 50;
+        const x = xOf(u), y = centerY(u, h) + sign * halfH(u, h);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Background flow dots
+    bgDots.forEach(d => {
+      if (d.u < 0 || d.u > 1) return;
+      ctx.beginPath();
+      ctx.arc(xOf(d.u), centerY(d.u, h) + d.lane * halfH(d.u, h), 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(11,127,184,0.55)';
+      ctx.fill();
+    });
+
+    // Tracked green particles (accelerate from P to Q!)
+    tracers.forEach(u => {
+      const x = xOf(u), y = centerY(u, h);
+      ctx.beginPath();
+      ctx.arc(x, y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f9467';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+
+    // Sensor P and Sensor Q
+    const uP = 0.22, uQ = 0.78;
+    const drawProbe = (u, lbl, color, baseLen) => {
+      const x = xOf(u), y = centerY(u, h);
+      const dy = (centerY(u + 0.01, h) - centerY(u - 0.01, h)) / (0.02 * span);
+      const ang = Math.atan(dy) + (steady ? 0 : 0.28 * Math.sin(t * 4.5 + u * 5));
+      const len = baseLen * (steady ? 1 : (1 + 0.4 * Math.sin(t * 4.2 + u * 2)));
+      ctx.beginPath();
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      drawArrow(ctx, x, y, x + Math.cos(ang) * len, y + Math.sin(ang) * len, color, 2.8, 8);
+      ctx.fillStyle = color;
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.fillText(lbl, x - 5, y - halfH(u, h) - 8);
+    };
+    drawProbe(uP, 'P', '#0b7fb8', 26);
+    drawProbe(uQ, 'Q', '#c76f07', 58);
+
+    // Mini readout badges
+    const vP = (2.0 * (steady ? 1 : (1 + 0.4 * Math.sin(t * 4.2 + 0.4)))).toFixed(1);
+    const vQ = (6.8 * (steady ? 1 : (1 + 0.4 * Math.sin(t * 4.2 + 1.5)))).toFixed(1);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = '#e3dfd5';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(10, h - 54, 92, 22, 6);
+    ctx.roundRect(w - 102, h - 54, 92, 22, 6);
+    ctx.fill();
+    ctx.stroke();
+    drawSubLabel(ctx, 'v', 'P', 18, h - 39, '#0b7fb8');
+    ctx.fillStyle = '#1d2433'; ctx.font = '700 11px ui-monospace, Menlo, monospace';
+    ctx.fillText('= ' + vP + ' cm/s', 34, h - 39);
+
+    drawSubLabel(ctx, 'v', 'Q', w - 94, h - 39, '#c76f07');
+    ctx.fillStyle = '#1d2433';
+    ctx.fillText('= ' + vQ + ' cm/s', w - 77, h - 39);
+  }
+  window._loops.push(drawSteady);
+})();
+
+// ================= 03 · STREAMLINES & IMPOSSIBLE CROSSING =================
+(() => {
+  const canvas = document.getElementById('sl-canvas');
+  const stage = document.getElementById('sl-stage');
+  const pill = document.getElementById('sl-pill');
+  const seg = document.getElementById('sl-seg');
+
+  let mode = 'steady';
+  let probeU = 0.48;
+  let probeLane = 1; // 0, 1, 2
+  let t = 0;
+  let dragging = false;
+
+  seg.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      mode = b.dataset.mode;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      pill.textContent = mode === 'steady'
+        ? 'Touch / drag on curve to inspect tangent'
+        : 'Conflict: two velocity directions at one point!';
+    };
+  });
+
+  function curveY(u, laneIdx, h) {
+    const base = h * (0.28 + laneIdx * 0.22);
+    const amp = h * (0.14 - laneIdx * 0.02);
+    return base - Math.sin(u * Math.PI * 1.15 - 0.2) * amp;
+  }
+
+  function updateProbe(clientX, clientY) {
+    if (mode !== 'steady') return;
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    probeU = Math.max(0.08, Math.min(0.90, (x - 20) / (rect.width - 40)));
+    let bestLane = 1, bestDist = 1e9;
+    [0, 1, 2].forEach(l => {
+      const d = Math.abs(y - curveY(probeU, l, rect.height));
+      if (d < bestDist) { bestDist = d; bestLane = l; }
+    });
+    probeLane = bestLane;
+  }
+
+  stage.addEventListener('pointerdown', e => { dragging = true; updateProbe(e.clientX, e.clientY); });
+  window.addEventListener('pointermove', e => { if (dragging) updateProbe(e.clientX, e.clientY); });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  function drawSL(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    t += dt;
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 20, span = w - pad * 2;
+    const xOf = u => pad + u * span;
+
+    if (mode === 'steady') {
+      [0, 1, 2].forEach(l => {
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60;
+          const x = xOf(u), y = curveY(u, l, h);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = l === probeLane ? '#0b7fb8' : 'rgba(11,127,184,0.45)';
+        ctx.lineWidth = l === probeLane ? 2.6 : 1.8;
+        ctx.stroke();
+
+        // Moving particles along each streamline
+        for (let k = 0; k < 4; k++) {
+          const u = (t * 0.22 + k * 0.25 + l * 0.08) % 1;
+          ctx.beginPath();
+          ctx.arc(xOf(u), curveY(u, l, h), 3.3, 0, Math.PI * 2);
+          ctx.fillStyle = '#0b7fb8';
+          ctx.fill();
+        }
+      });
+
+      // Tangent velocity arrow at probe
+      const px = xOf(probeU);
+      const py = curveY(probeU, probeLane, h);
+      const dy = (curveY(probeU + 0.01, probeLane, h) - curveY(probeU - 0.01, probeLane, h)) / (0.02 * span);
+      const ang = Math.atan(dy);
+      const len = 54;
+      drawArrow(ctx, px, py, px + Math.cos(ang) * len, py + Math.sin(ang) * len, '#c76f07', 3.2, 9);
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.strokeStyle = '#c76f07';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      ctx.fillStyle = '#c76f07';
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.fillText('v (tangent)', px + Math.cos(ang) * len * 0.45 - 8, py + Math.sin(ang) * len * 0.45 - 12);
+    } else {
+      // Impossible crossing animation
+      const cx = w * 0.5, cy = h * 0.5;
+      ctx.lineWidth = 2.6;
+
+      // Curve 1
+      ctx.beginPath();
+      ctx.moveTo(pad, h * 0.24);
+      ctx.quadraticCurveTo(cx, cy, w - pad, h * 0.74);
+      ctx.strokeStyle = '#0b7fb8';
+      ctx.stroke();
+
+      // Curve 2
+      ctx.beginPath();
+      ctx.moveTo(pad, h * 0.74);
+      ctx.quadraticCurveTo(cx, cy, w - pad, h * 0.24);
+      ctx.strokeStyle = '#d6345a';
+      ctx.stroke();
+
+      // Conflicting velocity arrows pulsing at intersection
+      const pulse = 44 + 6 * Math.sin(t * 6);
+      const ang1 = Math.atan2(h * 0.25, span * 0.5);
+      const ang2 = -ang1;
+      drawArrow(ctx, cx, cy, cx + Math.cos(ang1) * pulse, cy + Math.sin(ang1) * pulse, '#0b7fb8', 3, 9);
+      drawArrow(ctx, cx, cy, cx + Math.cos(ang2) * pulse, cy + Math.sin(ang2) * pulse, '#d6345a', 3, 9);
+
+      // Pulsing red ring at intersection
+      ctx.beginPath();
+      ctx.arc(cx, cy, 8 + 3 * Math.sin(t * 6), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(214,52,90,0.18)';
+      ctx.fill();
+      ctx.strokeStyle = '#d6345a';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#d6345a';
+      ctx.font = '800 12px -apple-system, sans-serif';
+      ctx.fillText('Impossible!', cx - 34, cy - 22);
+    }
+  }
+  window._loops.push(drawSL);
+})();
+
+// ================= 04 · STREAMTUBE CONTINUITY VISUALIZER =================
+(() => {
+  const canvas = document.getElementById('tube-canvas');
+  let t = 0;
+
+  function halfH(u, h) {
+    return h * (0.28 - 0.14 * u);
+  }
+
+  function drawTube(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    t += dt;
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 18, span = w - pad * 2;
+    const xOf = u => pad + u * span;
+    const cy = h * 0.50;
+
+    // Streamtube fill
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), cy - halfH(0, h));
+    ctx.lineTo(xOf(1), cy - halfH(1, h));
+    ctx.lineTo(xOf(1), cy + halfH(1, h));
+    ctx.lineTo(xOf(0), cy + halfH(0, h));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(11,127,184,0.10)';
+    ctx.fill();
+
+    // Streamtube boundary curves
+    ctx.strokeStyle = '#0b7fb8';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([6, 4]);
+    [-1, 1].forEach(s => {
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), cy + s * halfH(0, h));
+      ctx.lineTo(xOf(1), cy + s * halfH(1, h));
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // Equal-volume slices at P, R, Q (area ~ r^2, so length ~ 1/r^2)
+    const phase = (Math.sin(t * 1.8) * 0.5 + 0.5); // subtle breathing sweep of delta-t
+    const sections = [
+      { u: 0.15, name: 'P', color: '#0b7fb8', fill: 'rgba(11,127,184,0.28)' },
+      { u: 0.48, name: 'R', color: '#7046d8', fill: 'rgba(112,70,216,0.26)' },
+      { u: 0.78, name: 'Q', color: '#c76f07', fill: 'rgba(224,138,18,0.28)' }
+    ];
+
+    const r0 = halfH(0.15, h);
+    sections.forEach(sec => {
+      const r = halfH(sec.u, h);
+      const lenPx = (16 + 10 * phase) * (r0 / r) * (r0 / r);
+      const x1 = xOf(sec.u);
+      const x2 = Math.min(w - pad, x1 + lenPx);
+      const r2 = halfH((x2 - pad) / span, h);
+
+      ctx.beginPath();
+      ctx.moveTo(x1, cy - r);
+      ctx.lineTo(x2, cy - r2);
+      ctx.lineTo(x2, cy + r2);
+      ctx.lineTo(x1, cy + r);
+      ctx.closePath();
+      ctx.fillStyle = sec.fill;
+      ctx.fill();
+      ctx.strokeStyle = sec.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Cross-section ellipse
+      ctx.beginPath();
+      ctx.ellipse(x1, cy, 4.5, r, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.strokeStyle = sec.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = sec.color;
+      ctx.font = '800 12.5px -apple-system, sans-serif';
+      ctx.fillText(sec.name, x1 - 4, cy - r - 10);
+      drawSubLabel(ctx, 'A', sec.name, x1 - 7, cy + r + 15, sec.color);
+    });
+  }
+  window._loops.push(drawTube);
+})();
+
+// ================= 05 · INTERACTIVE PIPE LAB =================
+(() => {
+  const canvas = document.getElementById('lab-canvas');
+  const slider = document.getElementById('lab-slider');
+  const d2Val = document.getElementById('lab-d2-val');
+  const d2Leg = document.getElementById('lab-d2-leg');
+  const mV2 = document.getElementById('m-v2');
+  const mRatio = document.getElementById('m-ratio');
+  const presets = document.querySelectorAll('#lab-presets .preset');
+
+  const d1 = 4.0, v1 = 2.0;
+  let d2 = 2.0;
+
+  const dots = Array.from({ length: 42 }, (_, i) => ({
+    u: i / 42,
+    lane: ((i % 5) - 2) / 2.5
+  }));
+
+  function setD2(val) {
+    d2 = Math.max(1.0, Math.min(4.0, +val));
+    slider.value = d2.toFixed(1);
+    d2Val.textContent = d2.toFixed(1) + ' cm';
+    d2Leg.innerHTML = `<i>d</i><sub>2</sub> = ${d2.toFixed(1)} cm`;
+    const ratio = (d1 * d1) / (d2 * d2);
+    const v2 = v1 * ratio;
+    mV2.textContent = v2.toFixed(2);
+    mRatio.textContent = ratio.toFixed(2) + '×';
+    presets.forEach(p => p.classList.toggle('on', Math.abs(+p.dataset.d - d2) < 0.05));
+  }
+
+  slider.oninput = e => setD2(e.target.value);
+  presets.forEach(p => p.onclick = () => setD2(p.dataset.d));
+  setD2(2.0);
+
+  function halfH(u, h) {
+    const rWide = h * 0.30;
+    const rNarrow = rWide * (d2 / d1);
+    const s = smoothstep(0.36, 0.56, u);
+    return rWide * (1 - s) + rNarrow * s;
+  }
+  function speedFactor(u) {
+    const s = smoothstep(0.36, 0.56, u);
+    const dLocal = d1 * (1 - s) + d2 * s;
+    return (d1 * d1) / (dLocal * dLocal);
+  }
+
+  function drawLab(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 16, span = w - pad * 2;
+    const xOf = u => pad + u * span;
+    const cy = h * 0.50;
+
+    dots.forEach(d => {
+      d.u += 0.065 * speedFactor(d.u) * dt;
+      if (d.u > 1.02) d.u -= 1.04;
+    });
+
+    // Pipe interior
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const u = i / 60;
+      const x = xOf(u), y = cy - halfH(u, h);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let i = 60; i >= 0; i--) {
+      const u = i / 60;
+      ctx.lineTo(xOf(u), cy + halfH(u, h));
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(11,127,184,0.13)';
+    ctx.fill();
+
+    // Streamlines
+    ctx.strokeStyle = 'rgba(11,127,184,0.28)';
+    ctx.lineWidth = 1.1;
+    [-0.65, 0, 0.65].forEach(l => {
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const u = i / 50;
+        const x = xOf(u), y = cy + l * halfH(u, h);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Dots
+    dots.forEach(d => {
+      if (d.u < 0 || d.u > 1) return;
+      const x = xOf(d.u), y = cy + d.lane * halfH(d.u, h) * 0.84;
+      ctx.beginPath();
+      ctx.arc(x, y, 3.1, 0, Math.PI * 2);
+      ctx.fillStyle = d.u > 0.50 ? '#e08a12' : '#0b7fb8';
+      ctx.fill();
+    });
+
+    // Walls
+    ctx.strokeStyle = '#3b4456';
+    ctx.lineWidth = 3;
+    [-1, 1].forEach(s => {
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60;
+        const x = xOf(u), y = cy + s * halfH(u, h);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // Velocity arrows
+    drawArrow(ctx, xOf(0.10), cy, xOf(0.10) + 22, cy, '#0b7fb8', 2.5, 7);
+    const ratio = (d1 * d1) / (d2 * d2);
+    const arrow2 = Math.min(82, 18 + ratio * 10);
+    drawArrow(ctx, xOf(0.66), cy, xOf(0.66) + arrow2, cy, '#c76f07', 2.8, 8);
+  }
+  window._loops.push(drawLab);
+})();
+
+// ================= 06 · LAMINAR VS TURBULENT =================
+(() => {
+  const canvas = document.getElementById('reg-canvas');
+  const pill = document.getElementById('reg-pill');
+  const seg = document.getElementById('reg-seg');
+  const legend = document.getElementById('reg-legend');
+  let mode = 'laminar';
+  let t = 0;
+
+  const lamDots = Array.from({ length: 35 }, (_, i) => {
+    const lane = ((i % 5) - 2) / 2.2; // -0.9 to 0.9
+    return { u: (i / 35), lane };
+  });
+  const turbDots = Array.from({ length: 42 }, (_, i) => ({
+    x: Math.random(),
+    y: (Math.random() - 0.5) * 1.6,
+    phase: i * 1.37
+  }));
+
+  seg.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      mode = b.dataset.mode;
+      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      pill.textContent = mode === 'laminar' ? 'Laminar · orderly layers' : 'Turbulent · irregular eddies';
+      legend.innerHTML = mode === 'laminar'
+        ? '<span><i class="dot" style="background:var(--blue)"></i>Fast centre layer</span><span><i class="dot" style="background:var(--violet)"></i>Slower wall layers</span>'
+        : '<span><i class="dot" style="background:var(--rose)"></i>Swirling vortices &amp; mixing</span>';
+    };
+  });
+
+  function drawReg(dt) {
+    const { w, h, ctx } = fitCanvas(canvas);
+    if (!w) return;
+    t += dt;
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 16, span = w - pad * 2;
+    const cy = h * 0.48, rh = h * 0.28;
+
+    // Pipe walls & fill
+    ctx.fillStyle = mode === 'laminar' ? 'rgba(11,127,184,0.09)' : 'rgba(214,52,90,0.08)';
+    ctx.fillRect(pad, cy - rh, span, rh * 2);
+    ctx.strokeStyle = '#3b4456';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(pad, cy - rh); ctx.lineTo(w - pad, cy - rh);
+    ctx.moveTo(pad, cy + rh); ctx.lineTo(w - pad, cy + rh);
+    ctx.stroke();
+
+    if (mode === 'laminar') {
+      // Smooth parallel layers with parabolic speed profile
+      [-0.78, -0.39, 0, 0.39, 0.78].forEach(l => {
+        const y = cy + l * rh;
+        ctx.beginPath();
+        ctx.moveTo(pad, y); ctx.lineTo(w - pad, y);
+        ctx.strokeStyle = Math.abs(l) < 0.2 ? 'rgba(11,127,184,0.45)' : 'rgba(112,70,216,0.28)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
+
+      lamDots.forEach(d => {
+        const speed = 0.26 * (1 - 0.72 * d.lane * d.lane); // parabolic!
+        d.u = (d.u + speed * dt) % 1;
+        const x = pad + d.u * span;
+        const y = cy + d.lane * rh * 0.88;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = Math.abs(d.lane) < 0.3 ? '#0b7fb8' : '#7046d8';
+        ctx.fill();
+      });
+    } else {
+      // Turbulent eddies
+      turbDots.forEach(d => {
+        d.x += (0.28 + 0.12 * Math.sin(t * 5 + d.phase)) * dt;
+        if (d.x > 1) d.x -= 1;
+        d.y += Math.sin(t * 7 + d.phase + d.x * 14) * 1.6 * dt;
+        if (d.y > 0.85) d.y = 0.85;
+        if (d.y < -0.85) d.y = -0.85;
+        const px = pad + d.x * span;
+        const py = cy + d.y * rh;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#d6345a';
+        ctx.fill();
+      });
+
+      // Swirling vortex curls
+      for (let i = 0; i < 5; i++) {
+        const vx = pad + (((t * 0.22 + i * 0.2) % 1) * span);
+        const vy = cy + Math.sin(i * 2.1 + t * 2) * rh * 0.45;
+        ctx.beginPath();
+        ctx.arc(vx, vy, 11, t * 6 + i, t * 6 + i + Math.PI * 1.45);
+        ctx.strokeStyle = 'rgba(214,52,90,0.55)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+  }
+  window._loops.push(drawReg);
+})();
+
+// ================= INLINE PREDICTION QUIZZES =================
+const QUIZ_FEEDBACK = {
+  p1: {
+    ok: '<b>Correct!</b> Steady fixes velocity at a location, not at all locations. Both particles have the exact same velocity as they pass that point, even though they may accelerate later.',
+    bad: '<b>Not quite.</b> Steady flow fixes velocity at a fixed location as time passes — not across the whole pipe. Particles can still accelerate as they travel to narrower or curved regions.'
+  },
+  p2: {
+    ok: '<b>Correct!</b> A point has one local velocity direction. A “crossing” drawing cannot represent two distinct streamlines of the same flow. (Streamlines may meet at a stagnation point in more advanced treatments, but the ordinary unique-direction crossing shown here is impossible.)',
+    bad: '<b>Not quite.</b> Even if different particles arrive at different times, steady flow assigns one unique velocity direction at that point — so two distinct streamlines cannot cross.'
+  },
+  p3: {
+    ok: '<b>Correct!</b> A circle’s area depends on the square of its diameter. Halving the diameter quarters the area, so speed quadruples. Set the slider above to 2.0 cm to see it!',
+    bad: '<b>Not quite.</b> Area scales with diameter squared, not diameter itself. Halving diameter makes area one-fourth, so speed becomes 4× larger. Try setting the slider to 2.0 cm!'
+  }
+};
+
+document.querySelectorAll('.quiz-box').forEach(box => {
+  const id = box.dataset.quiz;
+  const vBox = box.querySelector('.verdict');
+  const opts = box.querySelectorAll('.qopt');
+  opts.forEach(btn => {
+    btn.onclick = () => {
+      const ok = btn.dataset.ok === '1';
+      opts.forEach(x => {
+        x.classList.remove('correct', 'wrong');
+        if (x.dataset.ok === '1') x.classList.add('correct');
+      });
+      if (!ok) btn.classList.add('wrong');
+      vBox.hidden = false;
+      vBox.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      vBox.innerHTML = ok ? QUIZ_FEEDBACK[id].ok : QUIZ_FEEDBACK[id].bad;
+    };
+  });
+});
+
+// ================= EXEMPLAR 10.2 INTERACTIVE TILES =================
+(() => {
+  const tiles = document.querySelectorAll('#ex102-grid .fig-tile');
+  const v = document.getElementById('ex102-verdict');
+  tiles.forEach(tile => {
+    tile.onclick = () => {
+      const ok = tile.dataset.ans === 'd';
+      tiles.forEach(x => {
+        x.classList.remove('correct', 'wrong');
+        if (x.dataset.ans === 'd') x.classList.add('correct');
+      });
+      if (!ok) tile.classList.add('wrong');
+      v.hidden = false;
+      v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+      v.innerHTML = ok
+        ? '<b>Spot on!</b> Panel (d) has crossing curves, which would require two different velocity directions at the same point.'
+        : `<b>Look closer at (${tile.dataset.ans}).</b> Those curves never cross, so they are valid streamlines. Check panel <b>(d)</b> where two curves intersect!`;
+    };
+  });
+})();
+
+// ================= MASTER ANIMATION LOOP =================
+let lastTs = performance.now();
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+  if (window._loops) window._loops.forEach(fn => fn(dt));
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
