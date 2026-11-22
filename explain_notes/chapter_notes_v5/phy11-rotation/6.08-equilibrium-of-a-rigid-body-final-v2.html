@@ -692,18 +692,26 @@ details > .in {
       <button data-s="3" disabled>3 Why?</button>
     </div>
 
+    <div class="note" id="original-predictions">
+      <strong>Make all three predictions before revealing the answers at the end.</strong>
+      <ol>
+        <li>Two upward 8 N forces act at opposite ends of a free rod. Does it translate, rotate, or both?</li>
+        <li>8 N downward at the left and 8 N upward at the right, 0.5 m apart: does zero net force mean no motion?</li>
+        <li>On a seesaw, a 12 N load sits 20 cm left of a pivot. What downward effort 60 cm right balances it?</li>
+      </ol>
+    </div>
     <div class="stage-wrap">
       <div class="stage-pill" id="hook-time">0.00 s</div>
       <div class="stage-pill right" id="hook-badge">ΣF = 0 · Στ = ?</div>
       <canvas id="cv-hook" width="600" height="300"></canvas>
-      <div class="stage-hint" id="hook-stage-hint">A light rigid rod rests on a frictionless surface. Two equal 8 N forces are about to act.</div>
+      <div class="stage-hint" id="hook-stage-hint">A freely moving rod starts from rest. Two equal 8 N forces form a maintained couple: the force arrows turn with the rod. Animation time is slowed for clarity.</div>
     </div>
 
     <!-- Step 1: Predict -->
     <div class="panel" id="hp1">
       <div class="sec-tag">Hook Experiment · Step 1 · Predict</div>
       <h3 id="hq-title">Two equal 8 N forces pull opposite ways, 0.5 m apart.</h3>
-      <p id="hq-text">Left end: $8\text{ N}$ down. Right end: $8\text{ N}$ up. The total force is zero ($\sum F = 0$). What happens the moment we let go?</p>
+      <p id="hq-text">Initially, left: $8\text{ N}$ down; right: $8\text{ N}$ up. They stay perpendicular to the rod as it turns. With $\sum F=0$, what happens?</p>
       <div class="pred-grid" id="hook-pred-grid"></div>
       <button class="btn go" id="hook-go" disabled>Pick your guess first</button>
     </div>
@@ -755,7 +763,7 @@ details > .in {
 
       <div class="switch-row">
         <button class="sw-btn on-ok" id="sw-f">ΣF = 0 (Balanced)</button>
-        <button class="sw-btn on-ok" id="sw-t">Στ = 0 (Balanced)</button>
+        <button class="sw-btn on-ok" id="sw-t">Στ_COM = 0 (Balanced)</button>
       </div>
       <div class="seg two" id="bal-init">
         <button data-init="rest" class="on">Start: At rest (v=0, ω=0)</button>
@@ -763,7 +771,7 @@ details > .in {
       </div>
       <div class="metrics">
         <div class="metric"><div class="k">Linear Momentum P</div><div class="v ok" id="bm-p">Constant</div></div>
-        <div class="metric"><div class="k">Angular Momentum L</div><div class="v ok" id="bm-l">Constant</div></div>
+        <div class="metric"><div class="k">Spin Momentum L_COM</div><div class="v ok" id="bm-l">Constant</div></div>
         <div class="metric"><div class="k">State</div><div class="v ok" id="bm-st">Static Eq.</div></div>
       </div>
     </div>
@@ -799,7 +807,7 @@ details > .in {
         \end{aligned}$$
       </div>
 
-      <div class="trap"><strong>Watch out:</strong> Equilibrium means $\mathbf{P}$ and $\mathbf{L}$ are <em>constant</em>, not necessarily zero. Switch “Already moving &amp; spinning” above to see <strong>dynamic equilibrium</strong> — constant velocity and constant spin with zero net force and zero net torque.</div>
+      <div class="trap"><strong>Watch out:</strong> Full equilibrium means constant $\mathbf P$ and angular momentum about a fixed inertial origin, not necessarily zero values. “Already moving &amp; spinning” shows uniform COM motion and spin. This simulator's torque toggle is specifically <em>about the COM</em>; when $\sum\mathbf F\ne\mathbf0$, zero torque about the COM need not mean zero torque about an arbitrary fixed point.</div>
 
       <details>
         <summary>Where 6.8 fits in Chapter 6 + the 5-step FBD routine</summary>
@@ -926,7 +934,7 @@ details > .in {
       </div>
       <div class="sl">
         <label>Effort $F_2$ (right, rose) <b id="val-lvf2" style="color:var(--rose)">20 N</b></label>
-        <input type="range" id="sl-lvf2" min="5" max="80" step="5" value="20">
+        <input type="range" id="sl-lvf2" min="1" max="400" step="0.1" value="20">
       </div>
       <div class="sl">
         <label>Effort arm $d_2$ <b id="val-lvd2" style="color:var(--rose)">2.00 m</b></label>
@@ -938,7 +946,7 @@ details > .in {
       <div class="metrics">
         <div class="metric"><div class="k">Net Torque Στ</div><div class="v ok" id="ro-lv-net">0.0 N·m</div></div>
         <div class="metric"><div class="k">Fulcrum R</div><div class="v ok" id="ro-lv-r">60 N</div></div>
-        <div class="metric"><div class="k">Mech. Adv.</div><div class="v turn" id="ro-lv-ma">2.00×</div></div>
+        <div class="metric"><div class="k">Ideal MA (at balance)</div><div class="v turn" id="ro-lv-ma">2.00×</div></div>
       </div>
     </div>
 
@@ -952,7 +960,9 @@ details > .in {
         $$\begin{aligned}
         R &= F_1 + F_2 \\
         F_1 d_1 &= F_2 d_2 \\
-        \mathrm{MA} &= \frac{\text{Load}}{\text{Effort}} = \frac{F_1}{F_2} = \frac{d_2}{d_1}
+        \mathrm{MA} &= \frac{\text{Load}}{\text{Effort}} \\
+        &= \frac{F_1}{F_2} \\
+        &= \frac{d_2}{d_1}
         \end{aligned}$$
       </div>
 
@@ -966,8 +976,12 @@ details > .in {
         F_2 &= 24\text{ N}
         \end{aligned}$$
         $$\begin{aligned}
-        \mathrm{MA} &= \frac{F_1}{F_2} = \frac{120}{24} = 5 \\
-        R &= F_1 + F_2 = 120 + 24 = 144\text{ N (upward)}
+        \mathrm{MA} &= \frac{F_1}{F_2} \\
+        &= \frac{120}{24} \\
+        &= 5 \\
+        R &= F_1 + F_2 \\
+        &= 120 + 24 \\
+        &= 144\text{ N (upward)}
         \end{aligned}$$
       </div>
 
@@ -1027,7 +1041,7 @@ details > .in {
     <!-- Explain Second -->
     <div class="panel">
       <h3>Why both methods find the exact same point</h3>
-      <p>The <strong>centre of gravity (CG)</strong> is the point about which the total gravitational torque on the body is zero:</p>
+      <p>The <strong>centre of gravity (CG)</strong> is the point about which the total gravitational torque is zero. In the next equation $\mathbf r_i$ is measured <em>from the CG</em>:</p>
 
       <div class="board amber">
         <div class="board-cap"><span>Definition of Centre of Gravity</span><span>NCERT 6.33</span></div>
@@ -1040,9 +1054,12 @@ details > .in {
       <div class="board ok">
         <div class="board-cap"><span>Uniform Gravity ⇒ CG = COM</span><span>Factoring g</span></div>
         $$\begin{aligned}
-        \left(\sum_i m_i \mathbf{r}_i\right) \times \mathbf{g} &= \mathbf{0} \\
-        \sum_i m_i \mathbf{r}_i &= \mathbf{0} \implies \text{CG coincides with COM}
+        \mathbf{R}_{\rm CM} &= \frac{1}{M}\sum_i m_i\mathbf{r}_i \\
+        \boldsymbol{\tau}_{g,O} &= \sum_i\mathbf{r}_i\times(m_i\mathbf g) \\
+        &= \left(\sum_i m_i\mathbf{r}_i\right)\times\mathbf g \\
+        &= \mathbf{R}_{\rm CM}\times(M\mathbf g)
         \end{aligned}$$
+        <p class="small">Thus the resultant weight $M\mathbf g$ acts through the COM in uniform gravity: CG and COM coincide. A zero cross product alone only means vectors are parallel; it does not prove their individual values are zero.</p>
       </div>
 
       <ul>
@@ -1087,8 +1104,10 @@ details > .in {
         <div class="board-cap"><span>Step-by-step Board Solution</span><span>NCERT Ex. 6.8</span></div>
         <div class="board-step-label">1. Weights</div>
         $$\begin{aligned}
-        W_{\text{load}} &= 6.00 \times 9.8 = 58.8\text{ N} \quad (\text{at } 30\text{ cm}) \\
-        W_{\text{bar}} &= 4.00 \times 9.8 = 39.2\text{ N} \quad (\text{at } 35\text{ cm})
+        W_{\text{load}} &= 6.00 \times 9.8 \\
+        &= 58.8\text{ N} \quad (\text{at } 30\text{ cm}) \\
+        W_{\text{bar}} &= 4.00 \times 9.8 \\
+        &= 39.2\text{ N} \quad (\text{at } 35\text{ cm})
         \end{aligned}$$
         <div class="board-step-label">2. Vertical force balance ($\sum F_y = 0$)</div>
         $$\begin{aligned}
@@ -1108,7 +1127,7 @@ details > .in {
         R_1 &= 54.88\text{ N}
         \end{aligned}$$
       </div>
-      <div class="good-note"><strong>Sanity check:</strong> $54.88 + 43.12 = 98.00\text{ N}$, and $R_1 > R_2$ because the $6\text{ kg}$ load sits closer to $K_1$. Try sliding the load past $10\text{ cm}$ or $60\text{ cm}$ above — when a reaction drops below $0$, the bar lifts off that knife-edge!</div>
+      <div class="good-note"><strong>Sanity check:</strong> $54.88 + 43.12 = 98.00\text{ N}$, and $R_1 > R_2$ because the $6\text{ kg}$ load sits closer to $K_1$. Even at the bar's ends, both support reactions stay non-negative for these masses. No lift-off occurs within this slider's 0–70 cm range.</div>
     </div>
 
     <!-- Example 6.9 Visual First -->
@@ -1142,9 +1161,13 @@ details > .in {
         <div class="board-cap"><span>Step-by-step Board Solution</span><span>NCERT Ex. 6.9</span></div>
         <div class="board-step-label">1. Geometry &amp; weight</div>
         $$\begin{aligned}
-        h &= \sqrt{3^2 - 1^2} = 2\sqrt{2}\text{ m} \approx 2.83\text{ m} \\
-        \cos\theta &= \frac{1}{3} \implies \theta \approx 70.53^\circ \\
-        W &= 20 \times 9.8 = 196\text{ N}
+        h &= \sqrt{3^2 - 1^2} \\
+        &= 2\sqrt{2}\text{ m} \\
+        &\approx 2.83\text{ m} \\
+        \cos\theta &= \frac{1}{3} \\
+        \theta &\approx 70.53^\circ \\
+        W &= 20 \times 9.8 \\
+        &= 196\text{ N}
         \end{aligned}$$
         <div class="board-step-label">2. Force balance (smooth wall has no vertical friction)</div>
         $$\begin{aligned}
@@ -1163,7 +1186,9 @@ details > .in {
         |\mathbf{F}_{\text{floor}}| &= \sqrt{N^2 + f^2} \\
         &= \sqrt{196^2 + 34.65^2} \\
         &\approx 199.0\text{ N} \\
-        \mu_{s,\min} &= \frac{f}{N} = \frac{1}{4\sqrt{2}} \approx 0.177
+        \mu_{s,\min} &= \frac{f}{N} \\
+        &= \frac{1}{4\sqrt{2}} \\
+        &\approx 0.177
         \end{aligned}$$
       </div>
       <div class="trap"><strong>Exam trap:</strong> Static friction is <em>not</em> automatically $\mu_s N$. It takes whatever value equilibrium requires ($f = F_w = \frac{W}{2}\cot\theta$), provided $f \le \mu_s N$.</div>
@@ -1259,7 +1284,7 @@ details > .in {
           <circle cx="260" cy="73" r="3.5" fill="#d6345a"/>
           <text x="303" y="65" font-size="9.5" font-weight="800" fill="#0b7fb8">COM</text>
           <text x="303" y="77" font-size="9.5" font-weight="800" fill="#d6345a">CG</text>
-          <text x="269" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3d05">Deep lake, Mountain: differ</text>
+          <text x="269" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#6b3d05">Deep lake, Mountain: may differ</text>
         </svg>
       </div>
       <p>What does “small” mean in this context? Classify a building, pond, deep lake, and mountain.</p>
@@ -1273,7 +1298,7 @@ details > .in {
           <ol>
             <li>COM depends purely on mass distribution; CG weights each mass element by the local field $\mathbf{g}$.</li>
             <li>“Small” means the body's extent is tiny compared with Earth's radius ($R_E \approx 6400\text{ km}$), so variation in $g$ across it is negligible.</li>
-            <li>Then $\mathbf{g}$ factors out of $\sum \mathbf{r}_i \times m_i \mathbf{g} = \mathbf{0}$, reducing it to the COM condition.</li>
+            <li>With uniform $\mathbf g$, the resultant gravitational force acts through the mass-weighted position $\mathbf R_{\rm CM}$, so CG and COM coincide.</li>
             <li>Qualitatively: a typical building and shallow pond count as small ($\text{CG} \approx \text{COM}$); a deep lake and tall mountain span noticeable gravity variation so CG and COM need not coincide.</li>
           </ol>
           <div class="ans-box">Answer: CG ≈ COM for building and pond; they need not coincide for a deep lake or mountain.</div>
@@ -1288,7 +1313,7 @@ details > .in {
       <!-- Visual First (Interactive!) -->
       <div class="stage-wrap">
         <svg id="svg-717" viewBox="0 0 360 205"></svg>
-        <div class="stage-hint">Slide upward force $F$ to watch the normal reaction $N$ shift toward edge $A$, tip, and lift!</div>
+        <div class="stage-hint">Increase upward $F$ to see the static support move to $A$, followed by tipping or lift-off. The tilted poses are illustrative, not time-integrated dynamics.</div>
       </div>
       <div class="sl">
         <label>Upward force $F$ at right edge <b id="val-717f">0.25 mg</b></label>
@@ -1465,8 +1490,11 @@ details > .in {
             $$\begin{aligned}
             \mathbf{F} &= -mg\,\hat{\mathbf{k}} \\
             \mathbf{r} &= r\,\hat{\mathbf{i}} \quad (\text{horizontal from hinge to COM}) \\
-            \boldsymbol{\tau} &= \mathbf{r} \times \mathbf{F} = (r\,\hat{\mathbf{i}}) \times (-mg\,\hat{\mathbf{k}}) = rmg\,\hat{\mathbf{j}} \\
-            \tau_z &= \boldsymbol{\tau} \cdot \hat{\mathbf{k}} = 0
+            \boldsymbol{\tau} &= \mathbf{r} \times \mathbf{F} \\
+            &= (r\,\hat{\mathbf{i}}) \times (-mg\,\hat{\mathbf{k}}) \\
+            &= rmg\,\hat{\mathbf{j}} \\
+            \tau_z &= \boldsymbol{\tau} \cdot \hat{\mathbf{k}} \\
+            &= 0
             \end{aligned}$$
           </div>
           <div class="ans-box">Answer: NO gravitational torque about the vertical hinge axis (weight only creates horizontal torque / loading on the hinge screws).</div>
@@ -1522,6 +1550,24 @@ details > .in {
       </div>
     </div>
 
+    <div class="panel" id="original-predictions-answers">
+      <h3>Reveal the original three predictions</h3>
+      <p class="small">Check these after making all three guesses.</p>
+      <details><summary>1. Two upward 8 N pushes — translate or rotate?</summary><div class="in"><p>The 16 N resultant accelerates the COM upward. Equal opposite torques about the midpoint cancel, so the rod released from rest does not start spinning.</p></div></details>
+      <details><summary>2. Opposite 8 N pushes, 0.5 m apart — does it stay still?</summary>
+        <div class="in"><p>No: the net force vanishes but a couple spins the rod about its stationary COM.</p>
+          <div class="board">$$\begin{aligned}
+          |\tau| &= Fd \\
+          &= 8\,(0.5)\ \text{N}\cdot\text{m} \\
+          &= 4.0\ \text{N}\cdot\text{m}
+          \end{aligned}$$</div></div></details>
+      <details><summary>3. Seesaw: 12 N at 20 cm — effort at 60 cm?</summary>
+        <div class="in"><div class="board">$$\begin{aligned}
+          12(0.20) &= F(0.60) \\
+          2.4 &= 0.60F \\
+          F &= 4\text{ N}
+          \end{aligned}$$</div></div></details>
+    </div>
     <!-- 8 Tap-to-Reveal Recall Cards -->
     <div class="panel">
       <h3>Can you answer without looking?</h3>
@@ -1562,7 +1608,7 @@ sections.forEach(s => s && obs.observe(s));
 const HOOK_SCEN = {
   couple: {
     title: 'Two equal 8 N forces pull opposite ways, 0.5 m apart.',
-    text: 'Left end: 8 N down. Right end: 8 N up. Total force is zero (ΣF = 0). What happens the moment we let go?',
+    text: 'Initially 8 N down at left, 8 N up at right. These opposite forces remain perpendicular as the rod turns. With ΣF = 0, what happens?',
     badge: 'F = 8 N ↓↑ · d = 0.5 m',
     ans: 'spin',
     netF: 0, netT: 4.0,
@@ -1570,7 +1616,8 @@ const HOOK_SCEN = {
     verdictBad: '<b>💡 Surprise!</b> You guessed {G}. Even though ΣF = 0, the rod <b>spins in place</b> around its stationary centre!',
     explain: `
       <p><b>1. Forces cancel → centre stays put.</b> 8 N down + 8 N up = 0 N, so the centre of mass has zero acceleration.</p>
-      <p><b>2. Torques add up → rod spins up.</b> Both forces push the rod anticlockwise around its midpoint, giving a net torque of 8 × 0.5 = <b>4.0 N·m</b>.</p>
+      <p><b>2. Torques add:</b> Both forces turn the rod anticlockwise. Their perpendicular separation stays 0.5 m, so the maintained couple has torque <b>4.0 N·m</b>.</p>
+      <p><b>Model note:</b> The force arrows turn with the rod to keep the torque constant. If both force directions instead stayed vertical in space, the torque would vary as the rod turned. The animation time is schematic.</p>
       <div class="rule-box">Takeaway: ΣF = 0 alone is NOT equilibrium! Two equal opposite forces on different lines form a couple.</div>`
   },
   same: {
@@ -1704,7 +1751,7 @@ function drawHook(dt) {
     hTime += dt;
     $('hook-time').textContent = hTime.toFixed(2) + ' s';
     if (hScen === 'couple') {
-      hOm += 2.2 * dt; // anticlockwise (negative canvas angle)
+      hOm += 2.2 * dt; // illustrative spin-up under a maintained couple; time scale is schematic
       hAng -= hOm * dt;
       const ex = 300 + 115 * Math.cos(hAng), ey = hY + 115 * Math.sin(hAng);
       hTrail.push({ x: ex, y: ey });
@@ -1795,7 +1842,7 @@ function resetBalMotion() {
 function updateBalUI() {
   $('sw-f').textContent = bal.fZero ? 'ΣF = 0 (Balanced)' : 'ΣF ≠ 0 (Unbalanced)';
   $('sw-f').className = 'sw-btn ' + (bal.fZero ? 'on-ok' : 'on-force');
-  $('sw-t').textContent = bal.tZero ? 'Στ = 0 (Balanced)' : 'Στ ≠ 0 (Unbalanced)';
+  $('sw-t').textContent = bal.tZero ? 'Στ_COM = 0 (Balanced)' : 'Στ_COM ≠ 0 (Unbalanced)';
   $('sw-t').className = 'sw-btn ' + (bal.tZero ? 'on-ok' : 'on-turn');
   $('bm-p').textContent = bal.fZero ? 'Constant' : 'Changing!';
   $('bm-p').className = 'v ' + (bal.fZero ? 'ok' : 'blue');
@@ -1911,7 +1958,7 @@ function renderCp() {
     </g>
     <text x="180" y="22" fill="${topCol}" font-size="12" font-weight="800" text-anchor="middle">${topTxt}</text>`;
 
-  $('cp-O').addEventListener('pointerdown', e => { e.preventDefault(); cp.drag = true; e.currentTarget.setPointerCapture(e.pointerId); });
+  $('cp-O').addEventListener('pointerdown', e => { e.preventDefault(); cp.drag = true; svgCp.setPointerCapture(e.pointerId); });
   $('ro-cpf').textContent = (netF > 0 ? '+' : '') + netF + ' N';
   $('ro-cpf').className = 'v ' + (netF === 0 ? 'ok' : 'blue');
   $('ro-cpt').textContent = (netT > 0.05 ? '+' : '') + netT.toFixed(1) + ' N·m';
@@ -1960,11 +2007,11 @@ function renderLv() {
       <rect x="${fx - 125}" y="${fy - 9}" width="278" height="10" rx="4" fill="#3b4456"/>
       <rect x="${x1 - 19}" y="${fy - 35}" width="38" height="26" rx="5" fill="#0b7fb8"/>
       <text x="${x1}" y="${fy - 18}" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">${lv.f1}N</text>
-      <line x1="${x1}" y1="${fy + 1}" x2="${x1}" y2="${fy + 22 + lv.f1 * 0.42}" stroke="#0b7fb8" stroke-width="3.2" marker-end="url(#lv-b)"/>
+      <line x1="${x1}" y1="${fy + 1}" x2="${x1}" y2="${fy + Math.min(55, 22 + lv.f1 * 0.42)}" stroke="#0b7fb8" stroke-width="3.2" marker-end="url(#lv-b)"/>
       <text x="${(x1 + fx) / 2}" y="${fy - 43}" fill="#0b7fb8" font-size="10.5" font-weight="800" text-anchor="middle">d₁=${lv.d1}m</text>
       <rect x="${x2 - 19}" y="${fy - 35}" width="38" height="26" rx="5" fill="#d6345a"/>
       <text x="${x2}" y="${fy - 18}" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">${lv.f2}N</text>
-      <line x1="${x2}" y1="${fy + 1}" x2="${x2}" y2="${fy + 22 + lv.f2 * 0.42}" stroke="#d6345a" stroke-width="3.2" marker-end="url(#lv-r)"/>
+      <line x1="${x2}" y1="${fy + 1}" x2="${x2}" y2="${fy + Math.min(55, 22 + lv.f2 * 0.42)}" stroke="#d6345a" stroke-width="3.2" marker-end="url(#lv-r)"/>
       <text x="${(x2 + fx) / 2}" y="${fy - 43}" fill="#d6345a" font-size="10.5" font-weight="800" text-anchor="middle">d₂=${lv.d2}m</text>
     </g>
     <text x="180" y="22" fill="${balOk ? '#0f9467' : '#c76f07'}" font-size="12.5" font-weight="800" text-anchor="middle">
@@ -1985,7 +2032,7 @@ function renderLv() {
 });
 $('btn-lv-bal').onclick = () => {
   lv.f2 = Math.round((lv.f1 * lv.d1 / lv.d2) * 10) / 10;
-  $('sl-lvf2').value = Math.min(80, Math.max(5, lv.f2));
+  $('sl-lvf2').value = lv.f2;
   $('val-lvf2').textContent = lv.f2.toFixed(1) + ' N';
   renderLv();
 };
@@ -2017,7 +2064,12 @@ function setPin(i) {
   $('ro-cg-st').className = 'v ' + (cnt >= 2 ? 'ok' : 'amber');
 }
 [0, 1, 2].forEach(k => $('pin-' + k).onclick = () => setPin(k));
-$('pin-rst').onclick = () => { cg.traced = [false, false, false]; setPin(0); };
+$('pin-rst').onclick = () => {
+  cg.traced = [false, false, false]; cg.pin = 0; cg.targ = targAng(0); cg.ang = cg.targ; cg.vel = 0;
+  [0, 1, 2].forEach(k => $('pin-' + k).className = 'btn soft');
+  $('ro-cg-cnt').textContent = '0 / 3';
+  $('ro-cg-st').textContent = 'Choose a pin'; $('ro-cg-st').className = 'v amber';
+};
 
 function drawCG(dt) {
   const diff = cg.targ - cg.ang;
@@ -2203,17 +2255,23 @@ renderEx69();
 /* ==================== 7. EXEMPLAR 7.17 INTERACTIVE CUBE ==================== */
 const svg717 = $('svg-717');
 function render717(fRatio) {
-  const N = Math.max(0, 1 - fRatio);
-  const lifts = fRatio > 1.001, tips = !lifts && fRatio > 0.501;
-  const xFrac = (!lifts && !tips) ? (0.5 - fRatio) / (1 - fRatio) : 0;
+  const lifts = fRatio > 1.001;
+  const tips = !lifts && fRatio > 0.501;
+  const staticContact = !tips && !lifts;
+  const N = staticContact ? 1 - fRatio : null;
+  const xFrac = staticContact ? (0.5 - fRatio) / (1 - fRatio) : 0;
   const aPx = 110, xA = 115, yF = 166;
-  const tilt = tips ? -(fRatio - 0.5) * 32 : 0;
+  const tilt = (tips || lifts) ? -Math.min(24, (fRatio - 0.5) * 32) : 0;
   const liftY = lifts ? -(fRatio - 1) * 90 : 0;
+  const r = tilt * Math.PI / 180;
+  const cx = xA + aPx * (Math.cos(r) + Math.sin(r)) / 2;
+  const cy = yF + aPx * (Math.sin(r) - Math.cos(r)) / 2 + liftY;
+  const fx = xA + aPx * Math.cos(r) + aPx * Math.sin(r) / 2;
+  const fy = yF + aPx * Math.sin(r) - aPx * Math.cos(r) / 2 + liftY;
   const nx = xA + xFrac * aPx;
-
   let st = 'Static', stCol = 'ok';
-  if (lifts) { st = 'Lifts up! (c→i)'; stCol = 'rose'; }
-  else if (tips) { st = 'Rotates at A (b→iii)'; stCol = 'amber'; }
+  if (lifts) { st = 'Lifts; may rotate (c→i)'; stCol = 'rose'; }
+  else if (tips) { st = 'Tips about A (b→iii)'; stCol = 'amber'; }
   else if (Math.abs(fRatio - 0.25) < 0.01) { st = 'x = a/3 (d→iv)'; stCol = 'blue'; }
   else if (fRatio > 0.25) { st = 'Static, x<a/3 (a→ii)'; stCol = 'ok'; }
 
@@ -2226,18 +2284,18 @@ function render717(fRatio) {
     <line x1="30" y1="${yF}" x2="330" y2="${yF}" stroke="#677085" stroke-width="2.5"/>
     <g transform="translate(0,${liftY}) rotate(${tilt} ${xA} ${yF})">
       <rect x="${xA}" y="${yF - aPx}" width="${aPx}" height="${aPx}" fill="#eaf5fc" stroke="#0b7fb8" stroke-width="2.4"/>
-      <line x1="${xA + aPx / 2}" y1="${yF - aPx / 2}" x2="${xA + aPx / 2}" y2="${yF - 4}" stroke="#c76f07" stroke-width="3.2" marker-end="url(#c7-a)"/>
-      <text x="${xA + aPx / 2 + 7}" y="${yF - aPx / 2 + 16}" fill="#c76f07" font-size="11.5" font-weight="800">mg</text>
-      <line x1="${xA + aPx}" y1="${yF - aPx / 2}" x2="${xA + aPx}" y2="${yF - aPx / 2 - Math.max(14, fRatio * 52)}" stroke="#0b7fb8" stroke-width="3.5" marker-end="url(#c7-b)"/>
-      <text x="${xA + aPx + 8}" y="${yF - aPx / 2 - fRatio * 40}" fill="#0b7fb8" font-size="11.5" font-weight="800">F</text>
     </g>
+    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + 43}" stroke="#c76f07" stroke-width="3.2" marker-end="url(#c7-a)"/>
+    <text x="${cx + 7}" y="${cy + 19}" fill="#c76f07" font-size="11.5" font-weight="800">mg</text>
+    <line x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy - Math.max(14, fRatio * 52)}" stroke="#0b7fb8" stroke-width="3.5" marker-end="url(#c7-b)"/>
+    <text x="${fx + 8}" y="${fy - fRatio * 40}" fill="#0b7fb8" font-size="11.5" font-weight="800">F</text>
     ${!lifts ? `<line x1="${nx}" y1="${yF + 26}" x2="${nx}" y2="${yF + 3}" stroke="#0f9467" stroke-width="3.2" marker-end="url(#c7-g)"/>
-    <text x="${nx + 8}" y="${yF + 24}" fill="#0f9467" font-size="11" font-weight="800">N</text>` : ''}
+    <text x="${nx + 8}" y="${yF + 24}" fill="#0f9467" font-size="11" font-weight="800">${tips ? 'N (dynamic)' : 'N'}</text>` : ''}
     <text x="${xA - 12}" y="${yF + 15}" fill="#1d2433" font-size="12" font-weight="800">A</text>`;
 
   $('val-717f').textContent = fRatio.toFixed(2) + ' mg';
-  $('ro-717n').textContent = lifts ? '0 (off floor)' : N.toFixed(2) + ' mg';
-  $('ro-717x').textContent = lifts ? '—' : (tips ? '0 (at A)' : xFrac.toFixed(2) + ' a');
+  $('ro-717n').textContent = lifts ? '0 (off floor)' : (tips ? 'Dynamic; not mg−F' : N.toFixed(2) + ' mg');
+  $('ro-717x').textContent = lifts ? '—' : (tips ? 'Contact at A' : xFrac.toFixed(2) + ' a');
   $('ro-717st').textContent = st;
   $('ro-717st').className = 'v ' + stCol;
 }
@@ -2278,7 +2336,7 @@ const QUIZ = [
     desc: 'What effort F₂ balances the load, and what is the Mechanical Advantage?',
     opts: ['F₂ = 25 N, MA = 4', 'F₂ = 50 N, MA = 2', 'F₂ = 200 N, MA = 0.5', 'F₂ = 400 N, MA = 0.25'],
     ans: 0,
-    exp: 'From F₁d₁ = F₂d₂, we get 100 × 0.5 = F₂ × 2.0, so F₂ = 25 N. Mechanical advantage is d₂/d₁ = 2.0 / 0.5 = 4.'
+    exp: 'The load moment is 50 N·m; balancing with a 2 m effort arm requires 25 N. The ideal mechanical advantage is 4.'
   },
   {
     icon: '📌',
@@ -2304,7 +2362,7 @@ const QUIZ = [
       'Never — they are always different points'
     ],
     ans: 1,
-    exp: 'When g is uniform across the body, g factors out of Σ r_i × m_i g = 0, making the CG condition identical to the COM condition.'
+    exp: 'When g is uniform across the body, the weight acts through its centre of mass. This effective point of application is also the centre of gravity.'
   },
   {
     icon: '🪜',
