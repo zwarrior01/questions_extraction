@@ -411,6 +411,7 @@ details[open] summary::after{content:"−";background:var(--i-main);color:#fff;b
   font-size:.8rem;font-weight:750;background:var(--k-bg);color:var(--k-dark);border:1px solid var(--k-border);
 }
 .pred-feedback.right{background:var(--ok-bg);color:var(--ok-main);border-color:var(--ok-border)}
+.pred-feedback[hidden]{display:none}
 
 /* Exemplar Problems */
 .problem{
@@ -557,7 +558,7 @@ footer{
 <section class="card section" id="predict">
   <div class="kicker">00 · Before the explanation</div>
   <h2>Lock in three predictions</h2>
-  <p class="lead">Tap your gut answer first — no formulas yet. Your choices stay saved and unlock feedback as you reach each concept.</p>
+  <p class="lead">Tap your gut answer first — no formulas yet. Your choices stay marked as you read, and feedback waits inside the later reveal sections.</p>
 
   <div class="grid-3">
     <div class="pred-card" data-pred="p1">
@@ -679,9 +680,9 @@ footer{
         <text x="239" y="121" fill="#075753" font-size="14" font-weight="800">mᵢ</text>
 
         <!-- Tangential velocity vector -->
-        <line x1="225" y1="116" x2="255" y2="146" stroke="#2558c4" stroke-width="2.8"/>
-        <polygon points="256,140 261,152 249,147" fill="#2558c4"/>
-        <text x="262" y="158" fill="#2558c4" font-size="13" font-weight="800">vᵢ = rᵢω</text>
+        <line x1="225" y1="116" x2="225" y2="77" stroke="#2558c4" stroke-width="2.8"/>
+        <polygon points="219,84 225,71 231,84" fill="#2558c4"/>
+        <text x="237" y="88" fill="#2558c4" font-size="13" font-weight="800">vᵢ = rᵢω</text>
       </svg>
       <div class="stage-cap"><strong class="c-r">Critical:</strong> <span class="math" data-tex="r_i">rᵢ</span> is perpendicular to the <em>axis</em>, not distance to the centre of mass.</div>
     </div>
@@ -714,7 +715,7 @@ footer{
     <div class="tl-node"><span class="tl-sec">§6.7 Before</span>Torque <span class="math" data-tex="\tau">τ</span> &amp; <span class="math" data-tex="L">L</span></div>
     <div class="tl-node"><span class="tl-sec">§6.8 Before</span>Equilibrium</div>
     <div class="tl-node now"><span class="tl-sec">§6.9 Here</span><strong class="c-i">I</strong> &amp; <span class="math" data-tex="K=\frac{1}{2}I\omega^2">K = ½Iω²</span></div>
-    <div class="tl-node next"><span class="tl-sec">§6.11 Next</span><span class="math" data-tex="\tau_{\text{net}}=I\alpha">τ = Iα</span>, <span class="math" data-tex="L_{\text{axis}}=I\omega">L = Iω</span></div>
+    <div class="tl-node next"><span class="tl-sec">§6.11 Next</span><span class="math" data-tex="\tau_{\text{net}}=I\alpha">τ_net = Iα</span>, <span class="math" data-tex="L_{\text{axis}}=I\omega">L_axis = Iω</span></div>
   </div>
 
   <div class="callout warn">
@@ -947,7 +948,7 @@ footer{
           <span class="shape-f-badge"><span class="math" data-tex="\frac{1}{12}ML^2">ML²/12</span></span>
           <span class="shape-k-badge"><span class="math" data-tex="k = \frac{L}{\sqrt{12}}">k = L/√12</span></span>
         </div>
-        <div class="coeff-track"><div class="coeff-fill" style="width:16%"></div></div>
+        <div class="coeff-track"><div class="coeff-fill" style="width:8.33%"></div></div>
         <span class="coeff-lbl">0.083 ML² (length L)</span>
       </div>
     </div>
@@ -1136,12 +1137,12 @@ footer{
 
       <!-- Right: Collapsed point mass -->
       <line x1="354" y1="14" x2="354" y2="112" stroke="#c23666" stroke-width="2.5" stroke-dasharray="5 3"/>
-      <line x1="354" y1="62" x2="430" y2="62" stroke="#a95e00" stroke-width="3"/>
-      <circle cx="430" cy="62" r="14" fill="#0b7a75" stroke="#fff" stroke-width="2.5"/>
-      <text x="430" y="66" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">M</text>
-      <text x="392" y="50" text-anchor="middle" fill="#a95e00" font-size="14" font-weight="850">k</text>
+      <line x1="354" y1="62" x2="408" y2="62" stroke="#a95e00" stroke-width="3"/>
+      <circle cx="408" cy="62" r="14" fill="#0b7a75" stroke="#fff" stroke-width="2.5"/>
+      <text x="408" y="66" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">M</text>
+      <text x="381" y="50" text-anchor="middle" fill="#a95e00" font-size="14" font-weight="850">k</text>
       <text x="425" y="130" text-anchor="middle" fill="#162032" font-size="12" font-weight="750">Equivalent point mass at k = L/√12</text>
-      <text x="425" y="96" text-anchor="middle" fill="#7d4400" font-size="11.5" font-weight="750">I = Mk² (≈ 0.289 L)</text>
+      <text x="425" y="96" text-anchor="middle" fill="#7d4400" font-size="11.5" font-weight="750">k ≈ 0.289L; I = Mk²</text>
     </svg>
   </div>
 
@@ -1315,7 +1316,7 @@ footer{
         <ol>
           <li>Unmoved portions keep the exact same contributions to <span class="math" data-tex="I">I</span>.</li>
           <li>Every mass element in Q originally sat at larger distances <span class="math" data-tex="r_{\text{old}}">r_old</span>; after gluing at the centre, its squared-distance distribution is smaller.</li>
-          <li>Therefore <span class="math" data-tex="\Delta I = I_{Q,\text{new}} - I_{Q,\text{old}} < 0">ΔI = I_(Q,new) − I_(Q,old) &lt; 0</span>.</li>
+          <li>Therefore <span class="math" data-tex="\Delta I = I_{Q,\text{new}} - I_{Q,\text{old}} &lt; 0">ΔI = I_(Q,new) − I_(Q,old) &lt; 0</span>.</li>
         </ol>
       </div>
     </div>
@@ -1358,7 +1359,7 @@ footer{
       <div class="sol-row"><span class="sol-lbl">Steps</span>
         <ol>
           <li>The thin-walled hollow cylinder puts essentially all its mass at distance <span class="math" data-tex="R">R</span>: <span class="math" data-tex="I_{\text{cyl}} = MR^2">I_cyl = MR²</span>.</li>
-          <li>The solid sphere spreads mass from its centre (<span class="math" data-tex="r=0">r=0</span>) out to <span class="math" data-tex="R">R</span>, so much of its mass has <span class="math" data-tex="r < R">r &lt; R</span>.</li>
+          <li>The solid sphere spreads mass from its centre (<span class="math" data-tex="r=0">r=0</span>) out to <span class="math" data-tex="R">R</span>, so much of its mass has <span class="math" data-tex="r &lt; R">r &lt; R</span>.</li>
           <li>From NCERT Table 6.1, <span class="math" data-tex="I_{\text{sphere}} = \frac{2}{5}MR^2">I_sphere = (2/5)MR²</span>.</li>
           <li>Ratio: <span class="math" data-tex="\frac{I_{\text{sphere}}}{I_{\text{cyl}}} = \frac{2}{5} = 0.40">I_sphere/I_cyl = 2/5</span>.</li>
         </ol>
@@ -1374,7 +1375,7 @@ footer{
       <span class="q-badge ext">Exemplar 7.27 · Long Answer · JEE Extension</span>
     </div>
     <h3>Same area and mass: square versus rectangle</h3>
-    <p><strong>Question:</strong> A rectangular plate of horizontal length <span class="math" data-tex="a">a</span> and vertical height <span class="math" data-tex="b">b</span>, and a square plate of side <span class="math" data-tex="c">c</span>, have the same mass <span class="math" data-tex="M">M</span> and area. The figure shows <span class="math" data-tex="a > b">a &gt; b</span>. Prove <span class="math" data-tex="I_{xR}/I_{xS} < 1">IxR/IxS &lt; 1</span>, <span class="math" data-tex="I_{yR}/I_{yS} > 1">IyR/IyS &gt; 1</span>, and <span class="math" data-tex="I_{zR}/I_{zS} > 1">IzR/IzS &gt; 1</span>.</p>
+    <p><strong>Question:</strong> A rectangular plate of horizontal length <span class="math" data-tex="a">a</span> and vertical height <span class="math" data-tex="b">b</span>, and a square plate of side <span class="math" data-tex="c">c</span>, have the same mass <span class="math" data-tex="M">M</span> and area. The figure shows <span class="math" data-tex="a &gt; b">a &gt; b</span>. Prove <span class="math" data-tex="I_{xR}/I_{xS} &lt; 1">IxR/IxS &lt; 1</span>, <span class="math" data-tex="I_{yR}/I_{yS} &gt; 1">IyR/IyS &gt; 1</span>, and <span class="math" data-tex="I_{zR}/I_{zS} &gt; 1">IzR/IzS &gt; 1</span>.</p>
 
     <div class="exemplar-figs" style="margin:10px 0">
       <div class="stage">
@@ -1403,18 +1404,18 @@ footer{
     </div>
 
     <div class="sol-grid">
-      <div class="sol-row"><span class="sol-lbl">Given</span><span>Same total mass <span class="math" data-tex="M">M</span> and equal area <span class="math" data-tex="ab = c^2">ab = c²</span>, with <span class="math" data-tex="a > b">a &gt; b</span>.</span></div>
+      <div class="sol-row"><span class="sol-lbl">Given</span><span>Same total mass <span class="math" data-tex="M">M</span> and equal area <span class="math" data-tex="ab = c^2">ab = c²</span>, with <span class="math" data-tex="a &gt; b">a &gt; b</span>.</span></div>
       <div class="sol-row"><span class="sol-lbl">To find</span><span>Three ratios <span class="math" data-tex="I_{xR}/I_{xS},\; I_{yR}/I_{yS},\; I_{zR}/I_{zS}">IxR/IxS, IyR/IyS, IzR/IzS</span> about central axes.</span></div>
       <div class="sol-row"><span class="sol-lbl">Idea</span><span>For a uniform thin rectangular plate, <span class="math" data-tex="I_x = \frac{Mb^2}{12}">Ix = Mb²/12</span> and <span class="math" data-tex="I_y = \frac{Ma^2}{12}">Iy = Ma²/12</span> (replace <span class="math" data-tex="a,b">a,b</span> by <span class="math" data-tex="c">c</span> for the square). For a <em>plane lamina</em>, <span class="math" data-tex="I_z = I_x + I_y">Iz = Ix + Iy</span>. (JEE-level extension beyond §6.9's table.)</span></div>
       <div class="sol-row"><span class="sol-lbl">Steps</span>
         <ol>
-          <li>About <span class="math" data-tex="x">x</span>: <span class="math" data-tex="\dfrac{I_{xR}}{I_{xS}} = \dfrac{Mb^2/12}{Mc^2/12} = \dfrac{b^2}{ab} = \dfrac{b}{a} < 1">IxR/IxS = b/a &lt; 1</span>.</li>
-          <li>About <span class="math" data-tex="y">y</span>: <span class="math" data-tex="\dfrac{I_{yR}}{I_{yS}} = \dfrac{Ma^2/12}{Mc^2/12} = \dfrac{a^2}{ab} = \dfrac{a}{b} > 1">IyR/IyS = a/b &gt; 1</span>.</li>
-          <li>About perpendicular <span class="math" data-tex="z">z</span>: <span class="math" data-tex="\dfrac{I_{zR}}{I_{zS}} = \dfrac{a^2+b^2}{2c^2} = \dfrac{a^2+b^2}{2ab} = 1 + \dfrac{(a-b)^2}{2ab} > 1">IzR/IzS = 1 + (a−b)²/(2ab) &gt; 1</span>, since <span class="math" data-tex="a \neq b">a ≠ b</span>.</li>
+          <li>About <span class="math" data-tex="x">x</span>: <span class="math" data-tex="\dfrac{I_{xR}}{I_{xS}} = \dfrac{Mb^2/12}{Mc^2/12} = \dfrac{b^2}{ab} = \dfrac{b}{a} &lt; 1">IxR/IxS = b/a &lt; 1</span>.</li>
+          <li>About <span class="math" data-tex="y">y</span>: <span class="math" data-tex="\dfrac{I_{yR}}{I_{yS}} = \dfrac{Ma^2/12}{Mc^2/12} = \dfrac{a^2}{ab} = \dfrac{a}{b} &gt; 1">IyR/IyS = a/b &gt; 1</span>.</li>
+          <li>About perpendicular <span class="math" data-tex="z">z</span>: <span class="math" data-tex="\dfrac{I_{zR}}{I_{zS}} = \dfrac{a^2+b^2}{2c^2} = \dfrac{a^2+b^2}{2ab} = 1 + \dfrac{(a-b)^2}{2ab} &gt; 1">IzR/IzS = 1 + (a−b)²/(2ab) &gt; 1</span>, since <span class="math" data-tex="a \neq b">a ≠ b</span>.</li>
         </ol>
       </div>
     </div>
-    <div class="ans-box">Answer: (i) <span class="math" data-tex="b/a < 1">b/a &lt; 1</span> · (ii) <span class="math" data-tex="a/b > 1">a/b &gt; 1</span> · (iii) <span class="math" data-tex="1 + \frac{(a-b)^2}{2ab} > 1">1 + (a−b)²/(2ab) &gt; 1</span>.</div>
+    <div class="ans-box">Answer: (i) <span class="math" data-tex="b/a &lt; 1">b/a &lt; 1</span> · (ii) <span class="math" data-tex="a/b &gt; 1">a/b &gt; 1</span> · (iii) <span class="math" data-tex="1 + \frac{(a-b)^2}{2ab} &gt; 1">1 + (a−b)²/(2ab) &gt; 1</span>.</div>
     <p class="small" style="color:var(--muted);margin-top:8px"><strong>Sanity check:</strong> If <span class="math" data-tex="a = b = c">a = b = c</span>, all three ratios become exactly 1. Strict inequalities follow from the non-square rectangle shown.</p>
   </article>
 
@@ -1540,14 +1541,14 @@ footer{
   const el = id => document.getElementById(id);
   const fmt = (x, n = 2) => Number(x).toFixed(n);
 
-  function renderMathIn(node, tex, display){
+  function renderMathIn(node, tex, display, fallback){
     if(window.katex){
       try{
         window.katex.render(tex, node, {throwOnError:false, displayMode:!!display, strict:'ignore'});
         return;
       }catch(e){}
     }
-    node.textContent = tex;
+    node.textContent = fallback || tex;
   }
 
   /* ===== 1. INTERACTIVE PREDICTIONS ===== */
@@ -1560,7 +1561,7 @@ footer{
         card.querySelectorAll('.choice-btn').forEach(b => b.classList.toggle('picked', b === btn));
         const val = btn.getAttribute('data-val');
         picked[key] = val;
-        el('st-' + key).textContent = 'Locked: ' + val;
+        el('st-' + key).textContent = 'Selected: ' + val;
         const fb = el('fb-' + key);
         if(fb){
           fb.hidden = false;
@@ -1674,12 +1675,19 @@ footer{
     sphere: { label:'Solid sphere', tex:'I = \\frac{2}{5}MR^2 = 0.80\\text{ kg}\\cdot\\text{m}^2', msg:'In 3D, even more mass packs near the diameter axis, giving the smallest I of the four.' }
   };
 
+  const plainFormulas = {
+    ring: "I = MR² = 2.00 kg·m²",
+    cylinder: "I = MR² = 2.00 kg·m²",
+    disc: "I = ½MR² = 1.00 kg·m²",
+    sphere: "I = ⅖MR² = 0.80 kg·m²"
+  };
+
   function selectShape(key){
     const s = models[key];
     document.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('active', b.getAttribute('data-shape') === key));
     document.querySelectorAll('[data-rank]').forEach(r => r.classList.toggle('active', r.getAttribute('data-rank') === key));
     el('shapeLabel').textContent = s.label;
-    renderMathIn(el('shapeEq'), s.tex, true);
+    renderMathIn(el('shapeEq'), s.tex, true, plainFormulas[key]);
     el('shapeExplanation').textContent = s.msg;
   }
   document.querySelectorAll('[data-shape]').forEach(btn => {
@@ -1748,10 +1756,11 @@ footer{
 
   /* ===== 6. KATEX RENDERING ===== */
   window.addEventListener('load', () => {
-    if(!window.katex) return;
-    document.querySelectorAll('[data-tex]').forEach(node => {
-      renderMathIn(node, node.getAttribute('data-tex'), node.classList.contains('eq'));
-    });
+    if(window.katex){
+      document.querySelectorAll('[data-tex]').forEach(node => {
+        renderMathIn(node, node.getAttribute('data-tex'), node.classList.contains('eq'));
+      });
+    }
     selectShape('ring');
   });
 })();
