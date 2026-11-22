@@ -257,6 +257,39 @@ main {
   border-top: 1px solid var(--border);
 }
 
+
+/* Original predictions now live with their matching interactive lab. */
+.inline-pred {
+  display: grid;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.inline-pred p { margin: 0; }
+.inline-pred-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.inline-pred-options button {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  padding: 9px 11px;
+  min-height: 40px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+.inline-pred-options button:hover:not(:disabled), .inline-pred-options button:focus-visible { border-color: var(--force); }
+.inline-pred-options button:disabled { cursor: default; opacity: .7; }
+.inline-pred-options button.chosen { border-color: var(--turn); opacity: 1; }
+.inline-pred-options button.right { border-color: var(--ok); background: var(--ok-bg); opacity: 1; }
+.inline-pred-answer { padding-top: 10px; border-top: 1px solid var(--border); }
+.inline-pred-answer .inline-pred-verdict { font-weight: 800; color: var(--ok); }
+.inline-pred-answer .board { margin-top: 9px; }
+
 /* Prediction Grid (Rolling-Race Style) */
 .pred-grid {
   display: grid;
@@ -692,14 +725,6 @@ details > .in {
       <button data-s="3" disabled>3 Why?</button>
     </div>
 
-    <div class="note" id="original-predictions">
-      <strong>Make all three predictions before revealing the answers at the end.</strong>
-      <ol>
-        <li>Two upward 8 N forces act at opposite ends of a free rod. Does it translate, rotate, or both?</li>
-        <li>8 N downward at the left and 8 N upward at the right, 0.5 m apart: does zero net force mean no motion?</li>
-        <li>On a seesaw, a 12 N load sits 20 cm left of a pivot. What downward effort 60 cm right balances it?</li>
-      </ol>
-    </div>
     <div class="stage-wrap">
       <div class="stage-pill" id="hook-time">0.00 s</div>
       <div class="stage-pill right" id="hook-badge">ΣF = 0 · Στ = ?</div>
@@ -863,13 +888,54 @@ details > .in {
       </div>
       <div class="sl">
         <label>Perpendicular separation $d$ <b id="val-cpd">2.0 m</b></label>
-        <input type="range" id="sl-cpd" min="0.8" max="3.0" step="0.2" value="2.0">
+        <input type="range" id="sl-cpd" min="0.5" max="3.0" step="0.1" value="2.0">
       </div>
 
       <div class="metrics">
         <div class="metric"><div class="k">Net Force ΣF</div><div class="v ok" id="ro-cpf">0 N</div></div>
         <div class="metric"><div class="k">Torque about O</div><div class="v turn" id="ro-cpt">+20.0 N·m</div></div>
         <div class="metric"><div class="k">Origin Effect</div><div class="v ok" id="ro-cpo">Independent</div></div>
+      </div>
+
+      <!-- In-context predictions: answer appears on the first committed choice, beside the force lab. -->
+      <div class="inline-pred" data-pred="same-up" data-mode="par">
+        <div class="sec-tag">Original prediction 1 · Same-direction forces</div>
+        <p><strong>Two upward 8 N forces act at opposite ends of a free rod. Does it translate, rotate, or both?</strong></p>
+        <div class="inline-pred-options" role="group" aria-label="Predict the motion under two upward 8-newton forces">
+          <button type="button" data-correct="true">Translates, no spin-up</button>
+          <button type="button">Spins in place</button>
+          <button type="button">Both translation and spin-up</button>
+        </div>
+        <div class="inline-pred-answer" hidden aria-live="polite" tabindex="-1">
+          <p class="inline-pred-verdict"></p>
+          <p>The upward forces add, while their moments about the midpoint cancel. Starting from rest, the COM accelerates upward but the rod does not begin rotating.</p>
+          <div class="board">$$\begin{aligned}
+            \sum F_y &= 8 + 8 \\
+            &= 16\text{ N (upward)} \\
+            \sum\tau_C &= -Fa + Fa \\
+            &= 0
+          \end{aligned}$$</div>
+        </div>
+      </div>
+      <div class="inline-pred" data-pred="opposite" data-mode="couple">
+        <div class="sec-tag">Original prediction 2 · Equal opposite forces</div>
+        <p><strong>8 N acts downward at the left and 8 N upward at the right, their lines of action 0.5 m apart. Does zero resultant force mean no motion?</strong></p>
+        <div class="inline-pred-options" role="group" aria-label="Predict the motion under an eight-newton couple">
+          <button type="button">Yes — remains at rest</button>
+          <button type="button" data-correct="true">No — spins about its stationary COM</button>
+          <button type="button">No — accelerates straight up</button>
+        </div>
+        <div class="inline-pred-answer" hidden aria-live="polite" tabindex="-1">
+          <p class="inline-pred-verdict"></p>
+          <p>The net force vanishes, but the two torques reinforce: a maintained couple of 4 N·m spins the rod up without accelerating its COM.</p>
+          <div class="board">$$\begin{aligned}
+            \sum F_y &= -8 + 8 \\
+            &= 0 \\
+            |\tau_C| &= Fd \\
+            &= 8(0.5) \\
+            &= 4.0\text{ N}\cdot\text{m}
+          \end{aligned}$$</div>
+        </div>
       </div>
     </div>
 
@@ -932,11 +998,11 @@ details > .in {
 
       <div class="sl">
         <label>Load $F_1$ (left, blue) <b id="val-lvf1">40 N</b></label>
-        <input type="range" id="sl-lvf1" min="10" max="80" step="5" value="40">
+        <input type="range" id="sl-lvf1" min="10" max="80" step="1" value="40">
       </div>
       <div class="sl">
         <label>Load arm $d_1$ <b id="val-lvd1">1.00 m</b></label>
-        <input type="range" id="sl-lvd1" min="0.5" max="2.5" step="0.25" value="1.0">
+        <input type="range" id="sl-lvd1" min="0.2" max="2.5" step="0.05" value="1.0">
       </div>
       <div class="sl">
         <label>Effort $F_2$ (right, rose) <b id="val-lvf2" style="color:var(--rose)">20 N</b></label>
@@ -944,7 +1010,7 @@ details > .in {
       </div>
       <div class="sl">
         <label>Effort arm $d_2$ <b id="val-lvd2" style="color:var(--rose)">2.00 m</b></label>
-        <input type="range" id="sl-lvd2" min="0.5" max="3.0" step="0.25" value="2.0">
+        <input type="range" id="sl-lvd2" min="0.2" max="3.0" step="0.05" value="2.0">
       </div>
 
       <button class="btn blue" id="btn-lv-bal">⚖️ Auto-Balance Effort F₂</button>
@@ -953,6 +1019,27 @@ details > .in {
         <div class="metric"><div class="k">Net Torque Στ</div><div class="v ok" id="ro-lv-net">0.0 N·m</div></div>
         <div class="metric"><div class="k">Fulcrum R</div><div class="v ok" id="ro-lv-r">60 N</div></div>
         <div class="metric"><div class="k">Ideal MA (at balance)</div><div class="v turn" id="ro-lv-ma">2.00×</div></div>
+      </div>
+
+      <!-- In-context seesaw prediction uses the same ideal-lever model above. -->
+      <div class="inline-pred" data-pred="seesaw" data-mode="lever">
+        <div class="sec-tag">Original prediction 3 · Seesaw</div>
+        <p><strong>A 12 N load sits 20 cm left of the pivot. What downward effort is needed 60 cm to the right to balance it?</strong></p>
+        <div class="inline-pred-options" role="group" aria-label="Predict the balancing seesaw effort">
+          <button type="button">2 N</button>
+          <button type="button" data-correct="true">4 N</button>
+          <button type="button">6 N</button>
+          <button type="button">36 N</button>
+        </div>
+        <div class="inline-pred-answer" hidden aria-live="polite" tabindex="-1">
+          <p class="inline-pred-verdict"></p>
+          <p>The load moment and effort moment must balance about the pivot. The lever lab above now displays these exact values.</p>
+          <div class="board">$$\begin{aligned}
+            12(0.20) &= F(0.60) \\
+            2.4 &= 0.60F \\
+            F &= 4\text{ N}
+          \end{aligned}$$</div>
+        </div>
       </div>
     </div>
 
@@ -1559,24 +1646,6 @@ details > .in {
       </div>
     </div>
 
-    <div class="panel" id="original-predictions-answers">
-      <h3>Reveal the original three predictions</h3>
-      <p class="small">Check these after making all three guesses.</p>
-      <details><summary>1. Two upward 8 N pushes — translate or rotate?</summary><div class="in"><p>The 16 N resultant accelerates the COM upward. Equal opposite torques about the midpoint cancel, so the rod released from rest does not start spinning.</p></div></details>
-      <details><summary>2. Opposite 8 N pushes, 0.5 m apart — does it stay still?</summary>
-        <div class="in"><p>No: the net force vanishes but a couple spins the rod about its stationary COM.</p>
-          <div class="board">$$\begin{aligned}
-          |\tau| &= Fd \\
-          &= 8\,(0.5)\ \text{N}\cdot\text{m} \\
-          &= 4.0\ \text{N}\cdot\text{m}
-          \end{aligned}$$</div></div></details>
-      <details><summary>3. Seesaw: 12 N at 20 cm — effort at 60 cm?</summary>
-        <div class="in"><div class="board">$$\begin{aligned}
-          12(0.20) &= F(0.60) \\
-          2.4 &= 0.60F \\
-          F &= 4\text{ N}
-          \end{aligned}$$</div></div></details>
-    </div>
     <!-- 8 Tap-to-Reveal Recall Cards -->
     <div class="panel">
       <h3>Can you answer without looking?</h3>
@@ -1998,7 +2067,7 @@ let lv = { f1: 40, d1: 1.0, f2: 20, d2: 2.0 };
 function renderLv() {
   const m1 = lv.f1 * lv.d1, m2 = lv.f2 * lv.d2, net = m1 - m2;
   const tilt = Math.max(-15, Math.min(15, -net * 0.22));
-  const fx = 165, fy = 142, sc = 44;
+  const fx = 165, fy = 142, sc = Math.min(90, 125 / Math.max(lv.d1, lv.d2));
   const x1 = fx - lv.d1 * sc, x2 = fx + lv.d2 * sc;
   const balOk = Math.abs(net) < 0.25;
 
@@ -2310,6 +2379,46 @@ function render717(fRatio) {
 }
 $('sl-717f').oninput = e => render717(+e.target.value);
 render717(0.25);
+
+
+/* Three original predictions: one choice commits, reveals immediately, and
+   sets the neighbouring lab to the exact case (without changing the top hook). */
+document.querySelectorAll('.inline-pred').forEach(card => {
+  const answer = card.querySelector('.inline-pred-answer');
+  const opts = [...card.querySelectorAll('.inline-pred-options button')];
+  opts.forEach(btn => btn.addEventListener('click', () => {
+    if (!answer.hidden) return;
+    const correct = btn.dataset.correct === 'true';
+    opts.forEach(option => {
+      option.disabled = true;
+      if (option.dataset.correct === 'true') option.classList.add('right');
+    });
+    btn.classList.add('chosen');
+    card.querySelector('.inline-pred-verdict').textContent =
+      correct ? 'Correct — here is why.' : 'Not quite — compare your choice with the explanation.';
+    answer.hidden = false;
+
+    if (card.dataset.mode === 'par' || card.dataset.mode === 'couple') {
+      cp.mode = card.dataset.mode;
+      cp.F = 8; cp.d = 0.5; cp.ox = 180; cp.oy = 128;
+      $('sl-cpf').value = String(cp.F);
+      $('sl-cpd').value = String(cp.d);
+      $('val-cpf').textContent = '8 N';
+      $('val-cpd').textContent = '0.5 m';
+      $('cp-modes').querySelectorAll('button').forEach(b =>
+        b.classList.toggle('on', b.dataset.m === cp.mode));
+      renderCp();
+    } else if (card.dataset.mode === 'lever') {
+      lv.f1 = 12; lv.d1 = 0.2; lv.f2 = 4; lv.d2 = 0.6;
+      for (const key of ['f1', 'd1', 'f2', 'd2']) {
+        $('sl-lv' + key).value = String(lv[key]);
+        $('val-lv' + key).textContent =
+          key[0] === 'f' ? lv[key].toFixed(0) + ' N' : lv[key].toFixed(2) + ' m';
+      }
+      renderLv();
+    }
+  }));
+});
 
 /* ==================== 8. 6-QUESTION CONCEPT CHECK QUIZ ==================== */
 const QUIZ = [
