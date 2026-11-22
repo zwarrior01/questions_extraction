@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>10.2 Temperature and Heat | NCERT Class 11 Physics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+
+    /* Consistent thermal colour coding */
+    --hot: #d6345a;
+    --cold: #0b7fb8;
+    --heat: #c76f07;
+    --eq: #0f9467;
+    --energy: #7046d8;
+
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--text); color: #fff; padding: 8px 12px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact mobile-first section nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(245, 243, 238, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 600px; margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto; text-decoration: none;
+    font-size: 12px; font-weight: 800; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .topnav a:active, .topnav a:hover { border-color: var(--text); color: var(--text); }
+
+  main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 56px;
+    display: grid;
+    gap: 16px;
+  }
+
+  header.hero { display: grid; gap: 6px; }
+  .kicker {
+    font-size: 11px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--cold);
+  }
+  h1 {
+    font-size: 27px; font-weight: 850; letter-spacing: -.025em; line-height: 1.15;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .hero-pills span {
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  /* Colour key bar */
+  .colour-key {
+    display: flex; flex-wrap: wrap; gap: 8px 12px;
+    font-size: 11.5px; font-weight: 700; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 8px 12px;
+  }
+  .colour-key span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot {
+    display: inline-block; width: 9px; height: 9px;
+    border-radius: 999px; flex: 0 0 auto;
+  }
+
+  /* Section wrapper & panel */
+  section.block { display: grid; gap: 10px; scroll-margin-top: 56px; }
+  .sec-head { display: grid; gap: 2px; }
+  .sec-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--heat);
+  }
+  .sec-head h2 {
+    font-size: 20px; font-weight: 850; letter-spacing: -.015em; line-height: 1.25;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 11px;
+  }
+  .step-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--heat);
+  }
+  .panel h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .panel h4 { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Rolling-race style step bar */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 8px 4px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; min-height: 38px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Interactive stage */
+  .stage-wrap {
+    position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, #eef4f9 0%, #f9f7f2 72%, #efeae0 100%);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .stage-canvas { width: 100%; display: block; touch-action: manipulation; }
+  .stage-badges {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
+  }
+  .pill {
+    font: 800 11.5px ui-monospace, Menlo, Consolas, monospace;
+    padding: 4px 8px; border-radius: 7px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .stage-status {
+    padding: 8px 12px; font-size: 12.5px; font-weight: 700;
+    background: var(--card); border-top: 1px solid var(--border); color: var(--soft);
+  }
+
+  /* Buttons & controls */
+  .btn {
+    font: inherit; min-height: 46px; padding: 10px 14px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn.go { background: var(--eq); color: #fff; border-color: var(--eq); }
+  .btn.heat-btn { background: var(--heat); color: #fff; border-color: var(--heat); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.985); }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button {
+    flex: 1 1 auto; min-height: 40px; padding: 7px 10px;
+    font: inherit; font-size: 12.5px; font-weight: 800;
+    border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--card); color: var(--soft); cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--text); color: #fff; border-color: var(--text);
+  }
+
+  /* Prediction choices */
+  .choice-list { display: grid; gap: 7px; }
+  .choice {
+    font: inherit; text-align: left; width: 100%; min-height: 46px;
+    padding: 10px 12px; border-radius: 11px;
+    border: 1.5px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 13.5px; font-weight: 700;
+    display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start;
+    cursor: pointer;
+  }
+  .choice .opt {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 999px;
+    background: #ece8df; color: var(--soft); font-size: 12px; font-weight: 800;
+  }
+  .choice.selected { border-color: var(--text); background: #fff; box-shadow: 0 0 0 1.5px var(--text) inset; }
+  .choice.selected .opt { background: var(--text); color: #fff; }
+  .choice.correct { border-color: var(--eq); background: #e7f6ef; }
+  .choice.correct .opt { background: var(--eq); color: #fff; }
+  .choice.wrong { border-color: var(--heat); background: #fdf0e1; }
+  .choice.wrong .opt { background: var(--heat); color: #fff; }
+
+  .verdict {
+    padding: 10px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.5;
+  }
+  .verdict.ok { background: #e7f6ef; color: #0d4f39; border-left: 4px solid var(--eq); }
+  .verdict.bad { background: #fdf0e1; color: #6b3d05; border-left: 4px solid var(--heat); }
+
+  /* Readout & slider */
+  .readout-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 9px; display: grid; gap: 2px;
+  }
+  .stat span { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .stat b { font: 800 15px ui-monospace, Menlo, monospace; }
+
+  .slider-box { display: grid; gap: 4px; }
+  .slider-box label {
+    display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--soft);
+  }
+  input[type=range] { width: 100%; height: 30px; accent-color: var(--heat); cursor: pointer; }
+
+  /* Callouts & notes */
+  .note {
+    background: #eaf4fb; border-left: 4px solid var(--cold);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: var(--text);
+  }
+  .trap {
+    background: #fdf0e1; border-left: 4px solid var(--heat);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #5c3404;
+  }
+  .rule {
+    background: #fff; border: 1.5px solid var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; color: var(--text);
+  }
+
+  /* Two-column definition cards */
+  .def-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  @media (min-width: 480px) { .def-grid { grid-template-columns: 1fr 1fr; } }
+  .def-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; display: grid; gap: 5px;
+    border-top: 3px solid var(--cold);
+  }
+  .def-card.heat-card { border-top-color: var(--heat); }
+  .unit-pill {
+    display: inline-block; width: fit-content;
+    font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--border); color: var(--text);
+  }
+
+  /* Board-style aligned math box */
+  .math-board {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--heat);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 15px;
+  }
+  .math-board .katex-display { margin: 0.2em 0; text-align: left; }
+
+  /* Accordions */
+  details { border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
+  details > summary {
+    cursor: pointer; padding: 11px 12px; font-size: 13.5px; font-weight: 800;
+    list-style: none; display: flex; align-items: center; gap: 6px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸"; color: var(--muted); font-size: 13px; }
+  details[open] > summary::before { content: "▾"; }
+  details > .in { padding: 0 12px 12px; display: grid; gap: 9px; }
+
+  /* Numbered sequence */
+  .seq-list { display: grid; gap: 8px; }
+  .seq-item {
+    display: grid; grid-template-columns: 28px 1fr; gap: 9px; align-items: start;
+    background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 10px;
+  }
+  .seq-num {
+    width: 26px; height: 26px; border-radius: 999px;
+    background: var(--text); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 800;
+  }
+
+  /* Exemplar board cards */
+  .ex-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+    display: grid; gap: 10px;
+  }
+  .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ex-badge {
+    font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; background: #eaf4fb; color: var(--cold);
+  }
+  .ex-diagram {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px; display: flex; justify-content: center;
+  }
+  .ex-diagram svg { width: 100%; max-width: 340px; height: auto; display: block; }
+  .ex-meta { display: grid; gap: 6px; font-size: 13.5px; color: var(--soft); }
+  .ex-meta div b { color: var(--text); }
+  .ex-steps { padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; color: var(--soft); }
+  .ex-ans {
+    background: #e7f6ef; border-left: 4px solid var(--eq);
+    border-radius: 9px; padding: 9px 11px; font-size: 13.5px; color: #0d4f39; font-weight: 700;
+  }
+
+  /* Recall flashcards */
+  .recall-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .recall-card {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); overflow: hidden; box-shadow: var(--shadow);
+  }
+  .recall-q {
+    width: 100%; text-align: left; font: inherit; font-size: 14px; font-weight: 800;
+    color: var(--text); background: transparent; border: 0;
+    padding: 13px 14px; min-height: 48px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .recall-q .chev { color: var(--muted); font-size: 13px; flex: 0 0 auto; }
+  .recall-a {
+    padding: 0 14px 13px; font-size: 13.5px; color: var(--soft);
+    border-top: 1px dashed var(--border); padding-top: 10px; background: var(--card);
+  }
+
+  footer.source {
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+    border-top: 1px solid var(--border); padding-top: 14px;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#experiment">Skip to lesson</a>
+
+<nav class="topnav" aria-label="Lesson sections">
+  <div class="topnav-inner">
+    <a href="#experiment">Experiment</a>
+    <a href="#definitions">Definitions</a>
+    <a href="#heat-flow">Heat flow</a>
+    <a href="#touch-test">Touch test</a>
+    <a href="#connections">Connections</a>
+    <a href="#exemplar">Exemplar</a>
+    <a href="#recall">Recall</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="kicker">NCERT Class 11 Physics · Chapter 10 · §10.2</div>
+    <h1>Temperature and Heat</h1>
+    <p class="sub">One question unlocks the whole section: what makes energy flow between two bodies—and what makes it stop?</p>
+    <div class="hero-pills">
+      <span>Interactive thermal contact</span>
+      <span>3 predict-and-reveal checks</span>
+      <span>5 Exemplar solutions</span>
+    </div>
+  </header>
+
+  <div class="colour-key" aria-label="Colour coding">
+    <span><i class="dot" style="background:var(--hot)"></i>Higher temperature</span>
+    <span><i class="dot" style="background:var(--cold)"></i>Lower temperature</span>
+    <span><i class="dot" style="background:var(--heat)"></i>Heat transfer (Q)</span>
+    <span><i class="dot" style="background:var(--eq)"></i>Equilibrium</span>
+    <span><i class="dot" style="background:var(--energy)"></i>Internal energy (U)</span>
+  </div>
+
+  <!-- =========================================================
+       01 · HOOK EXPERIMENT (PREDICT -> WATCH -> WHY)
+       ========================================================= -->
+  <section class="block" id="experiment">
+    <div class="sec-head">
+      <div class="sec-tag">01 · Hook experiment</div>
+      <h2>An 80°C cup meets a 20°C cup. Who changes?</h2>
+    </div>
+
+    <nav class="steps" id="hook-steps" aria-label="Experiment steps">
+      <button type="button" data-s="1" class="on">1 Predict</button>
+      <button type="button" data-s="2" disabled>2 Watch</button>
+      <button type="button" data-s="3" disabled>3 Why?</button>
+    </nav>
+
+    <div class="stage-wrap">
+      <div class="stage-badges">
+        <span class="pill" id="pill-hot" style="color:var(--hot)">Hot (m): 80°C</span>
+        <span class="pill" id="pill-cold" style="color:var(--cold)">Cold (2m): 20°C</span>
+      </div>
+      <canvas id="cv-hook" class="stage-canvas" height="235"></canvas>
+      <div class="stage-status" id="hook-status">Different temperatures: net heat flows from hot to cold once contact begins.</div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hook-p1">
+      <div class="step-tag">Step 1 · Predict (commit first)</div>
+      <h3>In this insulated two-sample system, what will the temperatures be at equilibrium?</h3>
+      <p>Two well-insulated samples of the same liquid are placed in thermal contact (not mixed). The cold sample has <strong>twice the mass</strong> (2m) of the hot sample (m).</p>
+      <div class="choice-list" id="p1-choices">
+        <button type="button" class="choice" data-val="A"><span class="opt">A</span><span>Both 50°C (the simple average)</span></button>
+        <button type="button" class="choice" data-val="B"><span class="opt">B</span><span>Both 40°C (closer to the larger cold sample)</span></button>
+        <button type="button" class="choice" data-val="C"><span class="opt">C</span><span>Hot one stays at 80°C, cold one becomes 40°C</span></button>
+      </div>
+      <button type="button" class="btn go" id="btn-run-hook" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hook-p2" hidden>
+      <div class="step-tag">Step 2 · Watch</div>
+      <p>Watch the glowing energy packets cross the conducting wall. Notice how the hot molecules slow down twice as much as the cold ones speed up.</p>
+      <div class="readout-grid">
+        <div class="stat"><span>Hot sample</span><b id="ro-hot" style="color:var(--hot)">80°C</b></div>
+        <div class="stat"><span>Cold sample</span><b id="ro-cold" style="color:var(--cold)">20°C</b></div>
+        <div class="stat"><span>Transfer done</span><b id="ro-pct" style="color:var(--heat)">0%</b></div>
+      </div>
+      <div class="row2">
+        <button type="button" class="btn" id="btn-pause-hook">Pause</button>
+        <button type="button" class="btn dark" id="btn-skip-hook">Jump to equilibrium →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Why -->
+    <div class="panel" id="hook-p3" hidden>
+      <div class="step-tag">Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+
+      <div class="slider-box">
+        <label for="hook-slider"><span>Explore transfer progress</span><b id="slider-pct" style="color:var(--heat)">100%</b></label>
+        <input type="range" id="hook-slider" min="0" max="100" value="100">
+        <p class="small">Model of heat exchange between identical liquids, with negligible heat loss and no phase change. Slider shows the fraction of total heat exchange completed, not elapsed time.</p>
+      </div>
+
+      <p><strong>B. Both 40°C.</strong> With the same specific heat and no losses, the cold sample has double the thermal capacity. It warms by 20°C while the hot sample cools by 40°C. Both reach 40°C, and net heat transfer stops.</p>
+
+      <details>
+        <summary>Show why equilibrium is 40°C (a preview of calorimetry)</summary>
+        <div class="in">
+          <p>Let the hot sample have mass $m$, the cold sample $2m$, and both have specific heat $c$. If no energy escapes, energy lost by the hot sample equals energy gained by the cold one:</p>
+          <div class="math-board">
+            $$\begin{aligned}
+            Q_{\text{lost}} &= m c (80 - T_f) \\
+            Q_{\text{gained}} &= 2 m c (T_f - 20) \\
+            m c (80 - T_f) &= 2 m c (T_f - 20) \\
+            80 - T_f &= 2 T_f - 40 \\
+            120 &= 3 T_f \\
+            T_f &= 40\,^\circ\text{C}
+            \end{aligned}$$
+          </div>
+          <p class="small">We use the heat-capacity idea here only as a bridge. NCERT develops the full calculations in calorimetry (§10.7).</p>
+        </div>
+      </details>
+
+      <button type="button" class="btn" id="btn-replay-hook">↺ Replay experiment</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       02 · DEFINITIONS: TEMPERATURE vs HEAT vs INTERNAL ENERGY
+       ========================================================= -->
+  <section class="block" id="definitions">
+    <div class="sec-head">
+      <div class="sec-tag">02 · The distinction NEET tests</div>
+      <h2>Temperature is a condition. Heat is a transfer.</h2>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="def-mode-tabs">
+        <button type="button" class="active" data-mode="size">Cup vs Pot (same T)</button>
+        <button type="button" data-mode="motion">Random vs Bulk motion</button>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="cv-def" class="stage-canvas" height="220"></canvas>
+        <div class="stage-status" id="def-status">Both water samples are at 40°C. Same average molecular speed, 4× more molecules in the pot.</div>
+      </div>
+
+      <div id="def-size-controls" class="seg">
+        <button type="button" data-temp="20">Set 20°C</button>
+        <button type="button" class="active" data-temp="40">Set 40°C</button>
+        <button type="button" data-temp="70">Set 70°C</button>
+        <button type="button" id="btn-bridge">Connect with conducting bridge</button>
+      </div>
+
+      <div class="def-grid">
+        <div class="def-card">
+          <h4>Temperature</h4>
+          <p>How hot or cold a body is. It determines the direction of net heat transfer when two systems can exchange energy.</p>
+          <span class="unit-pill">SI unit: kelvin (K) · also °C</span>
+        </div>
+        <div class="def-card heat-card">
+          <h4>Heat</h4>
+          <p>Energy transferred because of a temperature difference. Heat is not a substance inside a cup and is not another name for temperature.</p>
+          <span class="unit-pill">SI unit: joule (J)</span>
+        </div>
+      </div>
+
+      <p>The pot does not have a higher temperature just because it contains more water. At equal temperature, a larger quantity of the same substance normally has more <strong>internal energy</strong>.</p>
+      <div class="rule">Internal energy describes energy stored microscopically in the body (molecular motion and interactions). A body has internal energy; heat is energy crossing its boundary due to temperature difference.</div>
+
+      <!-- Predict 02 right here -->
+      <div style="border-top:1px solid var(--border); padding-top:12px; display:grid; gap:9px;">
+        <div class="step-tag">Predict 02 · At the comparison</div>
+        <h3>Which statement about the two 40°C water samples is correct?</h3>
+        <div class="choice-list" id="p2-choices">
+          <button type="button" class="choice" data-val="A"><span class="opt">A</span><span>Same temperature; different amounts of internal energy</span></button>
+          <button type="button" class="choice" data-val="B"><span class="opt">B</span><span>The bigger sample must be hotter</span></button>
+          <button type="button" class="choice" data-val="C"><span class="opt">C</span><span>Heat is the energy stored inside both samples</span></button>
+        </div>
+        <div class="verdict" id="p2-verdict" hidden></div>
+      </div>
+
+      <div class="note">
+        <strong>Earlier chapters connection:</strong> In mechanics, a body can possess energy and energy can be transferred by work. Here, temperature difference provides a reason for heat transfer. Do not confuse thermal random microscopic motion with the organised motion of an entire object.
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       03 · HOW HEAT TRAVELS IN EVERYDAY LIFE
+       ========================================================= -->
+  <section class="block" id="heat-flow">
+    <div class="sec-head">
+      <div class="sec-tag">03 · How heat travels in everyday life</div>
+      <h2>Hot tea cools. Ice water warms. Same rule.</h2>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="flow-tabs">
+        <button type="button" class="active" data-case="tea">Hot tea (80°C)</button>
+        <button type="button" data-case="ice">Ice-cold water (4°C)</button>
+        <button type="button" id="btn-flow-replay">↺ Replay</button>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-badges">
+          <span class="pill" id="flow-pill-drink" style="color:var(--hot)">Tea: 80°C</span>
+          <span class="pill" style="color:var(--muted)">Room air: 25°C</span>
+        </div>
+        <canvas id="cv-flow" class="stage-canvas" height="215"></canvas>
+        <div class="stage-status" id="flow-status">Tea is hotter than room air → net heat flows outward.</div>
+      </div>
+
+      <div class="def-grid">
+        <div class="def-card" style="border-top-color:var(--hot)">
+          <h4>Hot tea on a table</h4>
+          <p>The tea has a higher temperature. Its net transfer of energy is outward, so it cools toward room temperature.</p>
+        </div>
+        <div class="def-card" style="border-top-color:var(--cold)">
+          <h4>Ice-cold water on a table</h4>
+          <p>The surrounding air has a higher temperature. Its net transfer of energy is inward, so the water warms.</p>
+        </div>
+      </div>
+
+      <div class="seq-list">
+        <div class="seq-item">
+          <span class="seq-num">1</span>
+          <div><strong>Temperature difference</strong><p>Two bodies begin at unequal temperatures. The hotter one need not contain more total internal energy.</p></div>
+        </div>
+        <div class="seq-item">
+          <span class="seq-num">2</span>
+          <div><strong>Energy transfer as heat</strong><p>When heat exchange is possible, the net transfer is from higher to lower temperature.</p></div>
+        </div>
+        <div class="seq-item">
+          <span class="seq-num">3</span>
+          <div><strong>Thermal equilibrium</strong><p>For two interacting systems allowed to settle, equal temperatures mean no net heat transfer. Microscopic energy exchanges can still occur in both directions.</p></div>
+        </div>
+      </div>
+
+      <div class="trap">
+        <strong>NEET trap:</strong> “No net heat transfer” does not mean “no energy exchange at all”, and it does not mean that both objects have equal internal energies.
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       04 · WHY A THERMOMETER BEATS A HAND
+       ========================================================= -->
+  <section class="block" id="touch-test">
+    <div class="sec-head">
+      <div class="sec-tag">04 · Why a thermometer beats a hand</div>
+      <h2>Your skin can give two answers for one water temperature.</h2>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="touch-tabs">
+        <button type="button" class="active" data-step="1">1 Pre-soak</button>
+        <button type="button" data-step="2">2 Both in 30°C</button>
+        <button type="button" data-step="3">3 Thermometer</button>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="cv-touch" class="stage-canvas" height="225"></canvas>
+        <div class="stage-status" id="touch-status">Step 1: Left hand adapts in cool water (12°C); right hand adapts in warm water (42°C).</div>
+      </div>
+
+      <p>NCERT warns that the sense of hot and cold is unreliable. Placing one hand briefly in cool water and the other in comfortably warm water, then both in the same lukewarm water, makes both hands report opposite sensations for the exact same water.</p>
+      <p class="small">Illustrative adaptation experiment—temperatures are chosen for explanation, not an instruction to immerse hands in hot water. Sensation depends on earlier skin temperature and heat-transfer rate.</p>
+
+      <!-- Predict 03 right here -->
+      <div style="border-top:1px solid var(--border); padding-top:12px; display:grid; gap:9px;">
+        <div class="step-tag">Predict 03 · Touch versus measure</div>
+        <h3>Both hands are now in the same 30°C water. Which statement must be true?</h3>
+        <div class="choice-list" id="p3-choices">
+          <button type="button" class="choice" data-val="A"><span class="opt">A</span><span>The water has two temperatures</span></button>
+          <button type="button" class="choice" data-val="B"><span class="opt">B</span><span>The hand that feels warmer is reading the true temperature</span></button>
+          <button type="button" class="choice" data-val="C"><span class="opt">C</span><span>Its temperature is one value; the sensations can differ</span></button>
+        </div>
+        <div class="verdict" id="p3-verdict" hidden></div>
+      </div>
+
+      <div class="note">
+        <strong>What makes a thermometer work?</strong> Its bulb must exchange heat with what is being measured (a <strong>diathermic boundary</strong>), until the thermometer and object have the same temperature. Scale calibration is the subject of §10.3.
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 · THREE POSSIBLE OUTCOMES OF HEATING
+       ========================================================= -->
+  <section class="block" id="connections">
+    <div class="sec-head">
+      <div class="sec-tag">05 · Connect today's lesson with tomorrow's</div>
+      <h2>Adding heat does not guarantee a temperature rise.</h2>
+    </div>
+
+    <div class="panel">
+      <div class="seg" id="conn-tabs">
+        <button type="button" class="active" data-c="temp">Temp rise</button>
+        <button type="button" data-c="expand">Expansion</button>
+        <button type="button" data-c="phase">State change</button>
+        <button type="button" data-c="modes">Pathways</button>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="cv-conn" class="stage-canvas" height="215"></canvas>
+        <div class="stage-status" id="conn-status">Warm water gets hotter before it boils. How much energy is needed depends on mass and specific heat.</div>
+      </div>
+
+      <button type="button" class="btn heat-btn" id="btn-heat-toggle">🔥 Burner: ON (tap to pause)</button>
+
+      <div class="def-grid">
+        <div class="def-card" style="border-top-color:var(--hot)">
+          <h4>Temperature change</h4>
+          <p>Warm water becomes hotter before it boils. Energy needed depends on mass and specific heat.</p>
+          <span class="unit-pill">Coming up: §§10.6–10.7</span>
+        </div>
+        <div class="def-card" style="border-top-color:var(--heat)">
+          <h4>Expansion</h4>
+          <p>A metal lid often loosens when gently warmed: dimensions can change without a change of state.</p>
+          <span class="unit-pill">Coming up: §10.4</span>
+        </div>
+        <div class="def-card" style="border-top-color:var(--cold)">
+          <h4>Change of state</h4>
+          <p>Ice melting or water boiling at fixed pressure absorbs energy at almost constant temperature.</p>
+          <span class="unit-pill">Coming up: §10.8</span>
+        </div>
+        <div class="def-card" style="border-top-color:var(--energy)">
+          <h4>Transfer pathways</h4>
+          <p>Conduction, convection and radiation explain how energy travels from one place to another.</p>
+          <span class="unit-pill">Coming up: §10.9</span>
+        </div>
+      </div>
+
+      <p class="small">The chapter's temperature scales and thermometers are covered next in §10.3. The three effects above are possibilities, not a claim that every heated object must undergo all three.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       06 · NCERT EXEMPLAR SOLUTIONS (WORKED LIKE A BOARD)
+       ========================================================= -->
+  <section class="block" id="exemplar">
+    <div class="sec-head">
+      <div class="sec-tag">06 · NCERT Exemplar, worked like a board solution</div>
+      <h2>Five questions that test this section's ideas</h2>
+    </div>
+    <p class="small">The NCERT Exemplar PDF labels this topic Chapter 11, even though the supplied textbook labels it Chapter 10. These questions focus on the concepts introduced in §10.2; some naturally preview later sections.</p>
+
+    <!-- Exemplar 11.6 -->
+    <article class="ex-card">
+      <div class="ex-head">
+        <h3>Exemplar 11.6 · Heat and random molecular motion</h3>
+        <span class="ex-badge">MCQ</span>
+      </div>
+      <div class="ex-diagram">
+        <svg viewBox="0 0 320 82" aria-label="Random molecular motion versus organised bulk motion">
+          <rect x="6" y="8" width="144" height="66" rx="9" fill="#fff" stroke="#e3dfd5"/>
+          <text x="78" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#d6345a">Random thermal motion</text>
+          <circle cx="40" cy="48" r="5" fill="#d6345a"/><path d="M40 48 L56 36" stroke="#d6345a" stroke-width="1.8"/>
+          <circle cx="80" cy="54" r="5" fill="#d6345a"/><path d="M80 54 L68 38" stroke="#d6345a" stroke-width="1.8"/>
+          <circle cx="115" cy="45" r="5" fill="#d6345a"/><path d="M115 45 L130 58" stroke="#d6345a" stroke-width="1.8"/>
+          <rect x="170" y="8" width="144" height="66" rx="9" fill="#fff" stroke="#e3dfd5"/>
+          <text x="242" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="#0b7fb8">Orderly bulk motion</text>
+          <circle cx="198" cy="48" r="5" fill="#0b7fb8"/><path d="M203 48 L224 48" stroke="#0b7fb8" stroke-width="1.8"/>
+          <circle cx="238" cy="48" r="5" fill="#0b7fb8"/><path d="M243 48 L264 48" stroke="#0b7fb8" stroke-width="1.8"/>
+          <circle cx="278" cy="48" r="5" fill="#0b7fb8"/><path d="M283 48 L304 48" stroke="#0b7fb8" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="ex-meta">
+        <div><b>Given:</b> Which kind of molecular kinetic energy is associated with heat: random, orderly, both, or sometimes either?</div>
+        <div><b>To find:</b> The correct MCQ option.</div>
+        <div><b>Idea:</b> Separate microscopic thermal agitation from organised motion of a body as a whole.</div>
+      </div>
+      <ul class="ex-steps">
+        <li>Random molecular motion is connected to a substance's thermal state and thermal energy.</li>
+        <li>Orderly motion of the whole body is bulk mechanical motion, not thermal random motion.</li>
+        <li>In precise thermodynamics, heat means energy transferred due to a temperature difference, rather than kinetic energy stored in molecules. The Exemplar uses “associated with” in the broader microscopic sense.</li>
+      </ul>
+      <div class="ex-ans">Answer: (a) — kinetic energy of random motion of molecules.</div>
+    </article>
+
+    <!-- Exemplar 11.9 -->
+    <article class="ex-card">
+      <div class="ex-head">
+        <h3>Exemplar 11.9 · Who is in thermal equilibrium?</h3>
+        <span class="ex-badge">Multi-correct</span>
+      </div>
+      <div class="ex-diagram">
+        <svg viewBox="0 0 320 84" aria-label="Thermal equilibrium logic for systems X, Y and Z">
+          <rect x="6" y="8" width="146" height="68" rx="9" fill="#fff" stroke="#e3dfd5"/>
+          <text x="79" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f9467">Case 1: X = Y, X ≠ Z</text>
+          <circle cx="38" cy="48" r="13" fill="#e7f6ef" stroke="#0f9467" stroke-width="2"/><text x="38" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2433">X</text>
+          <text x="61" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#0f9467">=</text>
+          <circle cx="84" cy="48" r="13" fill="#e7f6ef" stroke="#0f9467" stroke-width="2"/><text x="84" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2433">Y</text>
+          <text x="108" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#d6345a">≠</text>
+          <circle cx="131" cy="48" r="13" fill="#fce8ee" stroke="#d6345a" stroke-width="2"/><text x="131" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2433">Z</text>
+
+          <rect x="168" y="8" width="146" height="68" rx="9" fill="#fff" stroke="#e3dfd5"/>
+          <text x="241" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c76f07">Case 2: X ≠ Y and X ≠ Z</text>
+          <circle cx="196" cy="48" r="13" fill="#eaf4fb" stroke="#0b7fb8" stroke-width="2"/><text x="196" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2433">X</text>
+          <text x="220" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#677085">≠</text>
+          <circle cx="244" cy="48" r="13" fill="#fdf0e1" stroke="#c76f07" stroke-width="2"/><text x="244" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2433">Y</text>
+          <text x="268" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#c76f07">?</text>
+          <circle cx="292" cy="48" r="13" fill="#fdf0e1" stroke="#c76f07" stroke-width="2"/><text x="292" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2433">Z</text>
+        </svg>
+      </div>
+      <div class="ex-meta">
+        <div><b>Given:</b> System $X$ is in equilibrium with $Y$, but not $Z$. In a second case, $X$ is in equilibrium with neither $Y$ nor $Z$.</div>
+        <div><b>To find:</b> Which assertions about $Y$ and $Z$ are logically possible (multiple correct)?</div>
+        <div><b>Idea:</b> Thermal equilibrium means equal temperatures. Use the given statements directly.</div>
+      </div>
+      <ul class="ex-steps">
+        <li>For the first case, $X$ and $Y$ have the same temperature; $Z$ has a different one. Therefore $Y$ and $Z$ cannot be in equilibrium: (b) true, (a) false.</li>
+        <li>For the second case, $X$ differs from both. $Y$ and $Z$ could have the same temperature as each other or different temperatures: (d) true, (c) false.</li>
+      </ul>
+      <div class="math-board">
+        $$\begin{aligned}
+        T_X &= T_Y \\
+        T_X &\neq T_Z \\
+        T_Y &\neq T_Z
+        \end{aligned}$$
+      </div>
+      <div class="ex-ans">Answers: (b) and (d). The second case does not force Y and Z to be either equal or unequal.</div>
+    </article>
+
+    <!-- Exemplar 11.12 -->
+    <article class="ex-card">
+      <div class="ex-head">
+        <h3>Exemplar 11.12 · Why does hot milk cool?</h3>
+        <span class="ex-badge">Multi-correct</span>
+      </div>
+      <div class="ex-diagram">
+        <svg viewBox="0 0 320 88" aria-label="Exponential cooling curve approaching room temperature">
+          <line x1="34" y1="72" x2="300" y2="72" stroke="#677085" stroke-width="1.5"/>
+          <line x1="34" y1="12" x2="34" y2="72" stroke="#677085" stroke-width="1.5"/>
+          <line x1="34" y1="56" x2="296" y2="56" stroke="#0b7fb8" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <path d="M 38 18 Q 100 50, 294 55" fill="none" stroke="#d6345a" stroke-width="2.6"/>
+          <text x="16" y="18" font-size="11" font-weight="800" fill="#1d2433">T</text>
+          <text x="288" y="83" font-size="11" font-weight="800" fill="#1d2433">t</text>
+          <text x="218" y="49" font-size="10.5" font-weight="700" fill="#0b7fb8">Room temperature</text>
+          <text x="64" y="26" font-size="10.5" font-weight="700" fill="#d6345a">Slope flattens as ΔT shrinks</text>
+        </svg>
+      </div>
+      <div class="ex-meta">
+        <div><b>Given:</b> A glass of hot milk left on a table cools toward the surroundings. Options address constant cooling rate (a), exponential cooling (b), net heat flow (c), and conduction/convection/radiation (d).</div>
+        <div><b>To find:</b> All correct options.</div>
+        <div><b>Idea:</b> Heat transfer is driven by temperature difference. A larger difference generally gives faster cooling. Newton's law of cooling provides the usual approximate model.</div>
+      </div>
+      <ul class="ex-steps">
+        <li>The difference between milk and room temperature shrinks with time, so the cooling rate is not constant: reject (a).</li>
+        <li>With constant room temperature and an approximately constant cooling coefficient, Newton's cooling model gives an exponential temperature excess above room temperature: accept (b) in this standard approximation.</li>
+        <li>Energy can be exchanged in both directions, but its net transfer is from warmer milk to cooler surroundings: accept (c).</li>
+        <li>Conduction through the vessel and contact, convection of fluid/air, and thermal radiation can all contribute: accept (d).</li>
+      </ul>
+      <div class="math-board">
+        $$\begin{aligned}
+        \Delta T &= T_{\text{milk}} - T_{\text{room}} \\
+        \frac{d(\Delta T)}{dt} &= -k\,\Delta T \\
+        \Delta T(t) &= \Delta T(0)\,e^{-kt}
+        \end{aligned}$$
+      </div>
+      <p class="small">Here $k$ is a positive rate constant. In real conditions, it can vary; the simple exponential is an approximation, not a universal exact law.</p>
+      <div class="ex-ans">Answers: (b), (c) and (d). Section 10.9 explains the modes; Newton's cooling law is developed in §10.10.</div>
+    </article>
+
+    <!-- Exemplar 11.13 -->
+    <article class="ex-card">
+      <div class="ex-head">
+        <h3>Exemplar 11.13 · Thermometer bulb wall</h3>
+        <span class="ex-badge">Concept</span>
+      </div>
+      <div class="ex-diagram">
+        <svg viewBox="0 0 320 76" aria-label="Diathermic bulb wall allowing heat exchange versus adiabatic wall">
+          <rect x="8" y="10" width="144" height="56" rx="9" fill="#e7f6ef" stroke="#0f9467"/>
+          <text x="80" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#0d4f39">Diathermic wall ✓</text>
+          <circle cx="80" cy="48" r="11" fill="#d6345a" stroke="#1d2433" stroke-width="1.6"/>
+          <path d="M40 48 L63 48 M120 48 L97 48" stroke="#c76f07" stroke-width="2.2"/>
+          <rect x="168" y="10" width="144" height="56" rx="9" fill="#fdf0e1" stroke="#c76f07"/>
+          <text x="240" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#6b3d05">Adiabatic wall ✕</text>
+          <circle cx="240" cy="48" r="11" fill="#9aa2b1" stroke="#1d2433" stroke-width="3.5" stroke-dasharray="3,2"/>
+          <text x="240" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">NO Q</text>
+        </svg>
+      </div>
+      <div class="ex-meta">
+        <div><b>Given:</b> Is a thermometer bulb's wall diathermic (permits heat transfer) or adiabatic (ideally blocks heat transfer)?</div>
+        <div><b>To find:</b> The suitable wall type.</div>
+        <div><b>Idea:</b> A thermometer has to come to thermal equilibrium with the body being measured.</div>
+      </div>
+      <ul class="ex-steps">
+        <li>The bulb and object may begin at different temperatures.</li>
+        <li>The bulb must allow energy transfer so the sensing material approaches the object's temperature.</li>
+        <li>An ideal adiabatic wall would prevent this equilibration.</li>
+      </ul>
+      <div class="ex-ans">Answer: Diathermic wall. Allowing heat exchange is essential for an ordinary contact thermometer.</div>
+    </article>
+
+    <!-- Exemplar 11.15 -->
+    <article class="ex-card">
+      <div class="ex-head">
+        <h3>Exemplar 11.15 · Metal feels hotter or colder than wood</h3>
+        <span class="ex-badge">Concept</span>
+      </div>
+      <div class="ex-diagram">
+        <svg viewBox="0 0 320 78" aria-label="Metal conducts heat faster than wood at the same temperature">
+          <rect x="8" y="10" width="144" height="58" rx="9" fill="#fff" stroke="#e3dfd5"/>
+          <text x="80" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#0b7fb8">Metal (same T)</text>
+          <rect x="26" y="42" width="108" height="16" rx="4" fill="#9fb2c7"/>
+          <text x="80" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2433">Fast heat flow ⚡⚡⚡</text>
+          <rect x="168" y="10" width="144" height="58" rx="9" fill="#fff" stroke="#e3dfd5"/>
+          <text x="240" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#c76f07">Wood (same T)</text>
+          <rect x="186" y="42" width="108" height="16" rx="4" fill="#d9b991"/>
+          <text x="240" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#1d2433">Slow heat flow ·</text>
+        </svg>
+      </div>
+      <div class="ex-meta">
+        <div><b>Given:</b> A metal bar and wooden bar are at the same temperature. Metal may feel hotter if both are warmer than your skin, or cooler if both are colder.</div>
+        <div><b>To find:</b> Why touch creates different impressions.</div>
+        <div><b>Idea:</b> Touch senses heat transfer and skin response, not temperature directly. Metal conducts heat better than wood.</div>
+      </div>
+      <ul class="ex-steps">
+        <li>When both objects are hotter than skin, metal typically transfers energy to the skin faster, so it feels hotter.</li>
+        <li>When both are colder than skin, metal takes energy from the skin faster, so it feels colder.</li>
+        <li>Both objects can have the same thermometer reading throughout the comparison.</li>
+      </ul>
+      <div class="ex-ans">Answer: The contrast comes mainly from different rates of heat conduction, not different temperatures. This is developed in heat-transfer theory (§10.9).</div>
+    </article>
+
+    <p class="small"><strong>Scope:</strong> Problems on temperature scales, expansion, calorimetry and phase-change calculations belong to the later respective sections, so they are not presented as if §10.2 already teaches those methods.</p>
+  </section>
+
+  <!-- =========================================================
+       07 · EXIT TICKET — QUICK RECALL
+       ========================================================= -->
+  <section class="block" id="recall">
+    <div class="sec-head">
+      <div class="sec-tag">07 · Exit ticket</div>
+      <h2>Quick recall — tap to reveal</h2>
+    </div>
+
+    <div class="recall-bar">
+      <span class="small" id="recall-count">Say the answer to yourself before opening each card · 0 / 6 checked</span>
+      <button type="button" class="btn" id="btn-recall-all" style="min-height:36px;padding:6px 10px;font-size:12px;">Reveal all</button>
+    </div>
+
+    <div class="choice-list" id="recall-list">
+      <div class="recall-card">
+        <button type="button" class="recall-q" aria-expanded="false"><span>1. What is the one-line definition of heat?</span><span class="chev">▸</span></button>
+        <div class="recall-a" hidden>Energy transferred between systems or a system and surroundings because of a temperature difference.</div>
+      </div>
+      <div class="recall-card">
+        <button type="button" class="recall-q" aria-expanded="false"><span>2. Which SI units go with temperature and heat?</span><span class="chev">▸</span></button>
+        <div class="recall-a" hidden>Temperature: kelvin (K). Energy transferred as heat: joule (J). Celsius is also a common temperature unit.</div>
+      </div>
+      <div class="recall-card">
+        <button type="button" class="recall-q" aria-expanded="false"><span>3. At thermal equilibrium, must internal energies be equal?</span><span class="chev">▸</span></button>
+        <div class="recall-a" hidden>No. Temperatures are equal and there is no net heat transfer; different masses or materials can have different internal energies.</div>
+      </div>
+      <div class="recall-card">
+        <button type="button" class="recall-q" aria-expanded="false"><span>4. Why does hot tea cool while cold water warms in the same room?</span><span class="chev">▸</span></button>
+        <div class="recall-a" hidden>The net heat transfer is from higher to lower temperature: out of hotter tea, into colder water, until equilibrium with the surroundings.</div>
+      </div>
+      <div class="recall-card">
+        <button type="button" class="recall-q" aria-expanded="false"><span>5. Why is touch an unreliable thermometer?</span><span class="chev">▸</span></button>
+        <div class="recall-a" hidden>Skin sensation depends on prior adaptation and the rate of energy transfer, not only on temperature.</div>
+      </div>
+      <div class="recall-card">
+        <button type="button" class="recall-q" aria-expanded="false"><span>6. Name three possible effects of heating a body.</span><span class="chev">▸</span></button>
+        <div class="recall-a" hidden>Its temperature may rise, it may expand, or it may change physical state. These are possible outcomes, not necessarily simultaneous ones.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="source">
+    Source: NCERT Class 11 Physics, Thermal Properties of Matter, §10.2; NCERT Exemplar Ch. 11, Q11.6, 11.9, 11.12, 11.13, 11.15. All diagrams are original teaching schematics. The equilibrium slider demonstrates a deliberately insulated, identical-substance model.
+  </footer>
+</main>
+
+<script>
+// ================= KATEX RENDERER =================
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+document.addEventListener('DOMContentLoaded', renderAllMath);
+
+// ================= CANVAS HELPER =================
+const $ = id => document.getElementById(id);
+
+function fitCanvas(canvas, cssHeight) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.parentElement.clientWidth || 360;
+  canvas.style.height = cssHeight + 'px';
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(cssHeight * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h: cssHeight };
+}
+
+function tempColor(t) {
+  // Maps 0..85 C smoothly from cold blue -> warm neutral -> hot rose
+  const f = Math.max(0, Math.min(1, (t - 10) / 70));
+  const r = Math.round(11 + (214 - 11) * f);
+  const g = Math.round(127 + (52 - 127) * f);
+  const b = Math.round(184 + (90 - 184) * f);
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawThermometer(ctx, x, y, h, temp, minT, maxT) {
+  const frac = Math.max(0.05, Math.min(1, (temp - minT) / (maxT - minT)));
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#677085';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(x - 5, y, 10, h - 10, 5);
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y + h - 7, 8, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+
+  const col = tempColor(temp);
+  const fillH = (h - 18) * frac;
+  ctx.fillStyle = col;
+  ctx.fillRect(x - 2.6, y + h - 12 - fillH, 5.2, fillH + 4);
+  ctx.beginPath();
+  ctx.arc(x, y + h - 7, 5.6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 2.4) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 8 * Math.cos(ang - 0.45), y2 - 8 * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - 8 * Math.cos(ang + 0.45), y2 - 8 * Math.sin(ang + 0.45));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 01 · HOOK EXPERIMENT =================
+const hook = {
+  step: 1, maxStep: 1, guess: null,
+  progress: 0, running: false, paused: false,
+  hotParts: [], coldParts: [], packets: []
+};
+for (let i = 0; i < 14; i++) hook.hotParts.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 });
+for (let i = 0; i < 28; i++) hook.coldParts.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 });
+for (let i = 0; i < 5; i++) hook.packets.push({ p: i / 5, y: 0.25 + (i % 3) * 0.25 });
+
+function hookTemps() {
+  return {
+    tHot: 80 - 40 * hook.progress,
+    tCold: 20 + 20 * hook.progress
+  };
+}
+
+function setHookStep(n) {
+  hook.step = n;
+  hook.maxStep = Math.max(hook.maxStep, n);
+  [1, 2, 3].forEach(i => $('hook-p' + i).hidden = i !== n);
+  $('hook-steps').querySelectorAll('button').forEach(b => {
+    const s = +b.dataset.s;
+    b.classList.toggle('on', s === n);
+    b.disabled = s > hook.maxStep;
+  });
+}
+
+$('hook-steps').querySelectorAll('button').forEach(b => {
+  b.onclick = () => setHookStep(+b.dataset.s);
+});
+
+$('p1-choices').querySelectorAll('.choice').forEach(btn => {
+  btn.onclick = () => {
+    hook.guess = btn.dataset.val;
+    $('p1-choices').querySelectorAll('.choice').forEach(c => c.classList.toggle('selected', c === btn));
+    $('btn-run-hook').disabled = false;
+    $('btn-run-hook').textContent = '▶ Run thermal contact';
+  };
+});
+
+function finishHook() {
+  hook.progress = 1;
+  hook.running = false;
+  hook.paused = false;
+  $('hook-slider').value = 100;
+  $('slider-pct').textContent = '100%';
+  const ok = hook.guess === 'B';
+  const v = $('hook-verdict');
+  v.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  v.innerHTML = ok
+    ? '<strong>Spot on!</strong> Both samples settled at <strong>40°C</strong> — closer to the larger 2m cold sample.'
+    : `<strong>Not quite</strong> — you picked option ${hook.guess}. Both samples settled at <strong>40°C</strong> because the cold sample has twice the mass (2m).`;
+  setHookStep(3);
+  updateHookReadouts();
+}
+
+$('btn-run-hook').onclick = () => {
+  if (!hook.guess) return;
+  hook.progress = 0;
+  hook.running = true;
+  hook.paused = false;
+  $('btn-pause-hook').textContent = 'Pause';
+  setHookStep(2);
+};
+
+$('btn-pause-hook').onclick = () => {
+  if (!hook.running) return;
+  hook.paused = !hook.paused;
+  $('btn-pause-hook').textContent = hook.paused ? '▶ Resume' : 'Pause';
+};
+
+$('btn-skip-hook').onclick = finishHook;
+
+$('hook-slider').oninput = e => {
+  hook.running = false;
+  hook.progress = Number(e.target.value) / 100;
+  $('slider-pct').textContent = e.target.value + '%';
+  updateHookReadouts();
+};
+
+$('btn-replay-hook').onclick = () => {
+  hook.progress = 0;
+  hook.running = true;
+  hook.paused = false;
+  $('btn-pause-hook').textContent = 'Pause';
+  setHookStep(2);
+};
+
+function updateHookReadouts() {
+  const { tHot, tCold } = hookTemps();
+  const pct = Math.round(hook.progress * 100);
+  $('pill-hot').textContent = `Hot (m): ${tHot.toFixed(0)}°C`;
+  $('pill-cold').textContent = `Cold (2m): ${tCold.toFixed(0)}°C`;
+  $('ro-hot').textContent = `${tHot.toFixed(0)}°C`;
+  $('ro-cold').textContent = `${tCold.toFixed(0)}°C`;
+  $('ro-pct').textContent = `${pct}%`;
+  if (pct >= 100) {
+    $('hook-status').textContent = 'Thermal equilibrium at 40°C: net heat transfer is zero (microscopic exchanges continue).';
+  } else if (pct === 0 && hook.step === 1) {
+    $('hook-status').textContent = 'Different temperatures: net heat flows from hot to cold once contact begins.';
+  } else {
+    $('hook-status').textContent = `Net heat flows from hot (${tHot.toFixed(0)}°C) to cold (${tCold.toFixed(0)}°C) — ${pct}% transfer completed.`;
+  }
+}
+
+function drawHook(dt, now) {
+  if (hook.running && !hook.paused) {
+    hook.progress = Math.min(1, hook.progress + dt * 0.24);
+    updateHookReadouts();
+    if (hook.progress >= 1) finishHook();
+  }
+  const { ctx, w, h } = fitCanvas($('cv-hook'), 235);
+  const { tHot, tCold } = hookTemps();
+
+  // Insulated outer casing
+  const padX = Math.max(16, w * 0.06);
+  const boxY = 44, boxH = 152, boxW = w - padX * 2;
+  ctx.fillStyle = '#e5dfd2';
+  ctx.strokeStyle = '#9b917d';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(padX - 8, boxY - 8, boxW + 16, boxH + 16, 14);
+  ctx.fill(); ctx.stroke();
+
+  // Split 1:2 width for mass m vs 2m
+  const wallX = padX + boxW * 0.36;
+  const hotW = wallX - padX - 4;
+  const coldX = wallX + 4;
+  const coldW = padX + boxW - coldX;
+
+  // Hot chamber liquid
+  ctx.fillStyle = tempColor(tHot);
+  ctx.globalAlpha = 0.22;
+  ctx.fillRect(padX, boxY, hotW, boxH);
+  // Cold chamber liquid
+  ctx.fillStyle = tempColor(tCold);
+  ctx.fillRect(coldX, boxY, coldW, boxH);
+  ctx.globalAlpha = 1;
+
+  // Conducting wall
+  ctx.fillStyle = '#c76f07';
+  ctx.fillRect(wallX - 4, boxY, 8, boxH);
+
+  // Particles
+  const speedH = 0.25 + (tHot / 80) * 1.1;
+  const speedC = 0.25 + (tCold / 80) * 1.1;
+  ctx.fillStyle = tempColor(tHot);
+  hook.hotParts.forEach(p => {
+    p.x += p.vx * dt * speedH; p.y += p.vy * dt * speedH;
+    if (p.x < 0.08 || p.x > 0.92) { p.vx *= -1; p.x = Math.max(0.08, Math.min(0.92, p.x)); }
+    if (p.y < 0.1 || p.y > 0.9) { p.vy *= -1; p.y = Math.max(0.1, Math.min(0.9, p.y)); }
+    ctx.beginPath();
+    ctx.arc(padX + p.x * hotW, boxY + p.y * boxH, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle = tempColor(tCold);
+  hook.coldParts.forEach(p => {
+    p.x += p.vx * dt * speedC; p.y += p.vy * dt * speedC;
+    if (p.x < 0.05 || p.x > 0.95) { p.vx *= -1; p.x = Math.max(0.05, Math.min(0.95, p.x)); }
+    if (p.y < 0.1 || p.y > 0.9) { p.vy *= -1; p.y = Math.max(0.1, Math.min(0.9, p.y)); }
+    ctx.beginPath();
+    ctx.arc(coldX + p.x * coldW, boxY + p.y * boxH, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Heat packets crossing wall
+  const diff = tHot - tCold;
+  if (diff > 1 && (hook.running || hook.progress > 0)) {
+    hook.packets.forEach(pk => {
+      pk.p = (pk.p + dt * (0.4 + diff / 100)) % 1;
+      const px = wallX - 24 + pk.p * 48;
+      const py = boxY + pk.y * boxH;
+      drawArrow(ctx, px - 10, py, px + 10, py, '#c76f07', 2.4);
+    });
+  } else if (diff <= 1) {
+    // Tiny equal bidirectional microscopic exchange arrows
+    const sway = Math.sin(now * 0.005) * 3;
+    drawArrow(ctx, wallX - 14 + sway, boxY + 54, wallX + 14 + sway, boxY + 54, '#0f9467', 2);
+    drawArrow(ctx, wallX + 14 - sway, boxY + 96, wallX - 14 - sway, boxY + 96, '#0f9467', 2);
+  }
+
+  // Thermometers
+  drawThermometer(ctx, padX + 18, boxY + 24, 108, tHot, 0, 90);
+  drawThermometer(ctx, padX + boxW - 18, boxY + 24, 108, tCold, 0, 90);
+
+  // Labels
+  ctx.fillStyle = '#1d2433';
+  ctx.font = '800 11.5px -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Mass m', padX + hotW * 0.54, boxY + boxH + 22);
+  ctx.fillText('Mass 2m (twice as much)', coldX + coldW * 0.46, boxY + boxH + 22);
+}
+
+// ================= 02 · DEFINITIONS VISUAL =================
+const defSim = { mode: 'size', temp: 40, bridged: false, cupP: [], potP: [], blockX: 0 };
+for (let i = 0; i < 8; i++) defSim.cupP.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 });
+for (let i = 0; i < 32; i++) defSim.potP.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 });
+
+$('def-mode-tabs').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    defSim.mode = b.dataset.mode;
+    $('def-mode-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    $('def-size-controls').hidden = defSim.mode !== 'size';
+    $('def-status').textContent = defSim.mode === 'size'
+      ? `Both water samples are at ${defSim.temp}°C. Same average molecular speed, 4× more molecules in the pot.`
+      : 'Top: random microscopic agitation (thermal). Bottom: organised motion of the whole block (mechanical).';
+  };
+});
+
+$('def-size-controls').querySelectorAll('button[data-temp]').forEach(b => {
+  b.onclick = () => {
+    defSim.temp = +b.dataset.temp;
+    $('def-size-controls').querySelectorAll('button[data-temp]').forEach(x => x.classList.toggle('active', x === b));
+    $('def-status').textContent = defSim.bridged
+      ? `Connected at ${defSim.temp}°C: temperatures are equal, so net heat transfer Q = 0!`
+      : `Both water samples are at ${defSim.temp}°C. Same average molecular speed, 4× more molecules in the pot.`;
+  };
+});
+
+$('btn-bridge').onclick = () => {
+  defSim.bridged = !defSim.bridged;
+  $('btn-bridge').classList.toggle('active', defSim.bridged);
+  $('btn-bridge').textContent = defSim.bridged ? 'Bridge connected (Q = 0)' : 'Connect with conducting bridge';
+  $('def-status').textContent = defSim.bridged
+    ? `Connected at ${defSim.temp}°C: temperatures are equal, so net heat transfer Q = 0!`
+    : `Both water samples are at ${defSim.temp}°C. Same average molecular speed, 4× more molecules in the pot.`;
+};
+
+function drawDef(dt, now) {
+  const { ctx, w, h } = fitCanvas($('cv-def'), 220);
+  if (defSim.mode === 'size') {
+    const col = tempColor(defSim.temp);
+    const spd = 0.25 + (defSim.temp / 75) * 1.1;
+
+    // Small cup (left)
+    const cx = w * 0.14, cw = Math.min(74, w * 0.2), cy = 74, ch = 96;
+    ctx.fillStyle = col; ctx.globalAlpha = 0.22;
+    ctx.fillRect(cx, cy + 20, cw, ch - 20); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 2;
+    ctx.strokeRect(cx, cy, cw, ch);
+
+    // Big pot (right)
+    const px = w * 0.48, pw = Math.min(155, w * 0.42), py = 46, ph = 124;
+    ctx.fillStyle = col; ctx.globalAlpha = 0.22;
+    ctx.fillRect(px, py + 14, pw, ph - 14); ctx.globalAlpha = 1;
+    ctx.strokeRect(px, py, pw, ph);
+
+    // Particles
+    ctx.fillStyle = col;
+    defSim.cupP.forEach(p => {
+      p.x += p.vx * dt * spd; p.y += p.vy * dt * spd;
+      if (p.x < .1 || p.x > .9) p.vx *= -1;
+      if (p.y < .1 || p.y > .9) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(cx + p.x * cw, cy + 20 + p.y * (ch - 20), 3.4, 0, Math.PI * 2); ctx.fill();
+    });
+    defSim.potP.forEach(p => {
+      p.x += p.vx * dt * spd; p.y += p.vy * dt * spd;
+      if (p.x < .06 || p.x > .94) p.vx *= -1;
+      if (p.y < .08 || p.y > .92) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(px + p.x * pw, py + 14 + p.y * (ph - 14), 3.4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Thermometers
+    drawThermometer(ctx, cx - 14, cy + 4, 88, defSim.temp, 0, 85);
+    drawThermometer(ctx, px + pw + 14, py + 24, 88, defSim.temp, 0, 85);
+
+    // Optional conducting bridge
+    if (defSim.bridged) {
+      ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(cx + cw * 0.5, cy + 28);
+      ctx.lineTo(cx + cw * 0.5, 22);
+      ctx.lineTo(px + pw * 0.25, 22);
+      ctx.lineTo(px + pw * 0.25, py + 28);
+      ctx.stroke();
+      ctx.fillStyle = '#0f9467';
+      ctx.font = '800 11.5px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Equal T → Net Q = 0', (cx + cw * 0.5 + px + pw * 0.25) / 2, 16);
+    }
+
+    // Internal energy bars below
+    ctx.fillStyle = '#1d2433'; ctx.font = '800 11.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`Cup (m): ${defSim.temp}°C`, cx + cw / 2, 188);
+    ctx.fillText(`Pot (4m): ${defSim.temp}°C`, px + pw / 2, 188);
+    ctx.fillStyle = '#7046d8';
+    ctx.fillRect(cx + cw / 2 - 14, 196, 28, 8);
+    ctx.fillRect(px + pw / 2 - 56, 196, 112, 8);
+    ctx.fillStyle = '#7046d8'; ctx.font = '700 10.5px -apple-system, sans-serif';
+    ctx.fillText('U (1×)', cx + cw / 2, 215);
+    ctx.fillText('Internal energy U (4×)', px + pw / 2, 215);
+  } else {
+    // Random vs Bulk motion visual
+    const midY = h / 2;
+    ctx.strokeStyle = '#e3dfd5'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(12, midY); ctx.lineTo(w - 12, midY); ctx.stroke();
+
+    // Top: random agitation in stationary box
+    const bx = w * 0.32, bw = w * 0.36;
+    ctx.strokeStyle = '#d6345a'; ctx.lineWidth = 2;
+    ctx.strokeRect(bx, 26, bw, 66);
+    ctx.fillStyle = '#d6345a'; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Random microscopic motion (thermal)', w / 2, 18);
+    defSim.cupP.forEach((p, idx) => {
+      const x = bx + 14 + ((idx * 37) % Math.max(40, bw - 28)) + Math.sin(now * 0.012 + idx * 2) * 7;
+      const y = 42 + ((idx * 23) % 36) + Math.cos(now * 0.014 + idx * 3) * 7;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Bottom: organised bulk motion
+    defSim.blockX = (defSim.blockX + dt * 75) % (w - 90);
+    const sx = 24 + defSim.blockX;
+    ctx.fillStyle = '#0b7fb8'; ctx.font = '800 12px -apple-system, sans-serif';
+    ctx.fillText('Organised motion of whole body (mechanical)', w / 2, midY + 20);
+    ctx.fillStyle = '#eaf4fb'; ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2;
+    ctx.fillRect(sx, midY + 34, 66, 46); ctx.strokeRect(sx, midY + 34, 66, 46);
+    ctx.fillStyle = '#0b7fb8';
+    for (let i = 0; i < 6; i++) {
+      const mx = sx + 14 + (i % 3) * 19;
+      const my = midY + 48 + Math.floor(i / 3) * 18;
+      ctx.beginPath(); ctx.arc(mx, my, 3.6, 0, Math.PI * 2); ctx.fill();
+    }
+    drawArrow(ctx, sx + 70, midY + 57, sx + 96, midY + 57, '#0b7fb8', 2.4);
+  }
+}
+
+// Predict 02 handler
+$('p2-choices').querySelectorAll('.choice').forEach(btn => {
+  btn.onclick = () => {
+    const val = btn.dataset.val;
+    $('p2-choices').querySelectorAll('.choice').forEach(c => {
+      c.classList.remove('selected', 'correct', 'wrong');
+      if (c.dataset.val === 'A') c.classList.add('correct');
+      else if (c === btn) c.classList.add('wrong');
+    });
+    const v = $('p2-verdict');
+    v.hidden = false;
+    v.className = 'verdict ' + (val === 'A' ? 'ok' : 'bad');
+    v.innerHTML = (val === 'A' ? '<strong>Correct!</strong> ' : '<strong>Check again:</strong> ') +
+      'A. Temperature is not proportional to amount of material. For samples of the same substance and state at the same temperature, greater mass normally means greater internal energy. Heat refers to energy in transfer, not stored energy.';
+  };
+});
+
+// ================= 03 · HEAT FLOW EVERYDAY VISUAL =================
+const flowSim = { mode: 'tea', t: 0 };
+
+$('flow-tabs').querySelectorAll('button[data-case]').forEach(b => {
+  b.onclick = () => {
+    flowSim.mode = b.dataset.case;
+    flowSim.t = 0;
+    $('flow-tabs').querySelectorAll('button[data-case]').forEach(x => x.classList.toggle('active', x === b));
+  };
+});
+$('btn-flow-replay').onclick = () => { flowSim.t = 0; };
+
+function drawFlow(dt, now) {
+  flowSim.t = Math.min(1, flowSim.t + dt * 0.14);
+  const { ctx, w, h } = fitCanvas($('cv-flow'), 215);
+  const isTea = flowSim.mode === 'tea';
+  const T0 = isTea ? 80 : 4;
+  const Troom = 25;
+  const k = 3.2;
+  const Tcurr = Troom + (T0 - Troom) * Math.exp(-k * flowSim.t);
+
+  $('flow-pill-drink').textContent = `${isTea ? 'Tea' : 'Ice water'}: ${Tcurr.toFixed(0)}°C`;
+  $('flow-pill-drink').style.color = tempColor(Tcurr);
+  if (Math.abs(Tcurr - Troom) < 2.2) {
+    $('flow-status').textContent = 'Near 25°C thermal equilibrium: net heat transfer approaches zero, while microscopic exchanges continue.';
+  } else {
+    $('flow-status').textContent = isTea
+      ? `Tea (${Tcurr.toFixed(0)}°C) > room air (25°C) → net heat flows outward.`
+      : `Room air (25°C) > ice water (${Tcurr.toFixed(0)}°C) → net heat flows inward.`;
+  }
+
+  // Left: cup on table
+  const cx = w * 0.26, cy = 148;
+  ctx.fillStyle = '#ddd3c0';
+  ctx.fillRect(14, cy + 28, w * 0.44, 10);
+  // Cup body
+  ctx.fillStyle = tempColor(Tcurr); ctx.globalAlpha = 0.25;
+  ctx.fillRect(cx - 28, cy - 32, 56, 58); ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 2.2;
+  ctx.strokeRect(cx - 28, cy - 38, 56, 64);
+  // Handle
+  ctx.beginPath(); ctx.arc(cx + 28, cy - 6, 12, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+
+  // Animated arrows
+  const diff = Math.abs(Tcurr - Troom);
+  const pulse = (now * 0.002) % 1;
+  if (diff > 2.2) {
+    const off = pulse * 14;
+    if (isTea) {
+      drawArrow(ctx, cx - 34 - off, cy - 6, cx - 54 - off, cy - 6, '#c76f07', 2.4);
+      drawArrow(ctx, cx + 44 + off, cy - 6, cx + 64 + off, cy - 6, '#c76f07', 2.4);
+      drawArrow(ctx, cx, cy - 42 - off * 0.7, cx, cy - 62 - off * 0.7, '#c76f07', 2.4);
+    } else {
+      drawArrow(ctx, cx - 60 + off, cy - 6, cx - 38 + off, cy - 6, '#c76f07', 2.4);
+      drawArrow(ctx, cx + 68 - off, cy - 6, cx + 46 - off, cy - 6, '#c76f07', 2.4);
+      drawArrow(ctx, cx, cy - 66 + off * 0.7, cx, cy - 44 + off * 0.7, '#c76f07', 2.4);
+    }
+  } else {
+    drawArrow(ctx, cx - 50, cy - 12, cx - 34, cy - 12, '#0f9467', 1.8);
+    drawArrow(ctx, cx - 34, cy + 2, cx - 50, cy + 2, '#0f9467', 1.8);
+  }
+
+  // Right: live cooling/warming curve
+  const gx = w * 0.54, gy = 54, gw = w * 0.4, gh = 122;
+  ctx.strokeStyle = '#677085'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+
+  const yOf = T => gy + gh - (T / 85) * gh;
+  // Room line
+  ctx.strokeStyle = '#0b7fb8'; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(gx, yOf(25)); ctx.lineTo(gx + gw, yOf(25)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#0b7fb8'; ctx.font = '700 10px -apple-system, sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText('25°C', gx + gw, yOf(25) - 4);
+
+  // Curve
+  ctx.strokeStyle = tempColor(Tcurr); ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const s = (i / 40) * flowSim.t;
+    const T = Troom + (T0 - Troom) * Math.exp(-k * s);
+    const px = gx + s * gw, py = yOf(T);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.fillStyle = tempColor(Tcurr);
+  ctx.beginPath(); ctx.arc(gx + flowSim.t * gw, yOf(Tcurr), 4.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#677085'; ctx.font = '700 10.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Time →', gx + gw / 2, gy + gh + 16);
+}
+
+// ================= 04 · TOUCH TEST VISUAL =================
+let touchStep = 1;
+$('touch-tabs').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    touchStep = +b.dataset.step;
+    $('touch-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    const msgs = {
+      1: 'Step 1: Left hand adapts in cool water (12°C); right hand adapts in warm water (42°C).',
+      2: 'Step 2: Both hands enter the SAME 30°C water — heat flows INTO left hand (feels warm) and OUT OF right hand (feels cold)!',
+      3: 'Step 3: A thermometer bulb (diathermic wall) reaches thermal equilibrium with the water and reads one value: 30°C.'
+    };
+    $('touch-status').textContent = msgs[touchStep];
+  };
+});
+
+function drawHand(ctx, cx, cy, color, label) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = '#1d2433'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(cx - 16, cy - 14, 32, 32, 9); ctx.fill(); ctx.stroke();
+  for (let i = -1.5; i <= 1.5; i++) {
+    ctx.beginPath(); ctx.roundRect(cx + i * 7.5 - 3, cy - 30, 6, 18, 3); ctx.fill(); ctx.stroke();
+  }
+  ctx.fillStyle = '#1d2433'; ctx.font = '800 11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(label, cx, cy + 34);
+  ctx.restore();
+}
+
+function drawTouch(now) {
+  const { ctx, w, h } = fitCanvas($('cv-touch'), 225);
+  const pulse = Math.sin(now * 0.006) * 4;
+
+  if (touchStep === 1) {
+    // Two separate bowls: 12 C and 42 C
+    const bw = Math.min(130, w * 0.36);
+    const lx = w * 0.25, rx = w * 0.75;
+    ctx.fillStyle = 'rgba(11,127,184,0.22)'; ctx.fillRect(lx - bw / 2, 108, bw, 76);
+    ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2; ctx.strokeRect(lx - bw / 2, 100, bw, 84);
+    ctx.fillStyle = 'rgba(214,52,90,0.22)'; ctx.fillRect(rx - bw / 2, 108, bw, 76);
+    ctx.strokeStyle = '#d6345a'; ctx.strokeRect(rx - bw / 2, 100, bw, 84);
+
+    drawHand(ctx, lx, 134, '#7ec4e6', 'Cool (12°C)');
+    drawHand(ctx, rx, 134, '#f29cb0', 'Warm (42°C)');
+    ctx.fillStyle = '#1d2433'; ctx.font = '800 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Left hand', lx, 36);
+    ctx.fillText('Right hand', rx, 36);
+  } else if (touchStep === 2) {
+    // One shared 30 C basin
+    const bw = Math.min(280, w * 0.82);
+    const bx = (w - bw) / 2;
+    ctx.fillStyle = 'rgba(15,148,103,0.16)'; ctx.fillRect(bx, 96, bw, 92);
+    ctx.strokeStyle = '#0f9467'; ctx.lineWidth = 2.2; ctx.strokeRect(bx, 88, bw, 100);
+    ctx.fillStyle = '#0d4f39'; ctx.font = '800 12.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Same lukewarm water: 30°C', w / 2, 30);
+
+    const lx = w * 0.32, rx = w * 0.68;
+    drawHand(ctx, lx, 134, '#7ec4e6', 'Feels WARM!');
+    drawHand(ctx, rx, 134, '#f29cb0', 'Feels COLD!');
+
+    // Heat into left hand, out of right hand
+    drawArrow(ctx, lx - 42 + pulse, 134, lx - 22 + pulse, 134, '#c76f07', 2.4);
+    drawArrow(ctx, rx + 22 + pulse, 134, rx + 42 + pulse, 134, '#c76f07', 2.4);
+    ctx.fillStyle = '#c76f07'; ctx.font = '800 10.5px -apple-system, sans-serif';
+    ctx.fillText('Heat IN →', lx - 10, 74);
+    ctx.fillText('← Heat OUT', rx + 10, 74);
+  } else {
+    // Thermometer in 30 C water
+    const bw = Math.min(250, w * 0.74);
+    const bx = (w - bw) / 2;
+    ctx.fillStyle = 'rgba(15,148,103,0.16)'; ctx.fillRect(bx, 110, bw, 82);
+    ctx.strokeStyle = '#0f9467'; ctx.lineWidth = 2.2; ctx.strokeRect(bx, 102, bw, 90);
+    drawThermometer(ctx, w / 2, 34, 136, 30, 0, 60);
+
+    // Highlight diathermic bulb
+    ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.arc(w / 2, 163, 20, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#1d2433'; ctx.font = '800 12.5px -apple-system, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('One steady reading: 30°C', w / 2 + 24, 64);
+    ctx.fillStyle = '#c76f07'; ctx.font = '800 11.5px -apple-system, sans-serif';
+    ctx.fillText('Diathermic wall', w / 2 + 26, 166);
+  }
+}
+
+// Predict 03 handler
+$('p3-choices').querySelectorAll('.choice').forEach(btn => {
+  btn.onclick = () => {
+    const val = btn.dataset.val;
+    $('p3-choices').querySelectorAll('.choice').forEach(c => {
+      c.classList.remove('selected', 'correct', 'wrong');
+      if (c.dataset.val === 'C') c.classList.add('correct');
+      else if (c === btn) c.classList.add('wrong');
+    });
+    const v = $('p3-verdict');
+    v.hidden = false;
+    v.className = 'verdict ' + (val === 'C' ? 'ok' : 'bad');
+    v.innerHTML = (val === 'C' ? '<strong>Exactly right!</strong> ' : '<strong>Not quite:</strong> ') +
+      'C. The same 30°C water can feel different to differently adapted hands. A thermometer uses a measurable physical property and is allowed to reach thermal equilibrium with the object.';
+  };
+});
+
+// ================= 05 · CONNECTIONS VISUAL =================
+const connSim = { mode: 'temp', heating: true, level: 0.25 };
+
+$('conn-tabs').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    connSim.mode = b.dataset.c;
+    connSim.level = 0.15;
+    $('conn-tabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    const notes = {
+      temp: 'Warm water becomes hotter before it boils. How much energy is needed depends on mass and specific heat (§§10.6–10.7).',
+      expand: 'Gently warming a tight metal lid expands it slightly more than the glass jar, loosening it (§10.4).',
+      phase: 'Ice melting at 0°C absorbs heat to break its lattice — temperature stays constant during the phase change (§10.8).',
+      modes: 'Heat travels by conduction (solids), convection (fluids), and radiation (electromagnetic waves) (§10.9).'
+    };
+    $('conn-status').textContent = notes[connSim.mode];
+  };
+});
+
+$('btn-heat-toggle').onclick = () => {
+  connSim.heating = !connSim.heating;
+  $('btn-heat-toggle').textContent = connSim.heating ? '🔥 Burner: ON (tap to pause)' : '▶ Burner: PAUSED (tap to heat)';
+  $('btn-heat-toggle').classList.toggle('heat-btn', connSim.heating);
+};
+
+function drawFlame(ctx, x, y, now) {
+  if (!connSim.heating) return;
+  const f = Math.sin(now * 0.02) * 3;
+  ctx.fillStyle = '#e08a12';
+  ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.quadraticCurveTo(x, y - 24 - f, x + 10, y); ctx.fill();
+  ctx.fillStyle = '#d6345a';
+  ctx.beginPath(); ctx.moveTo(x - 5, y); ctx.quadraticCurveTo(x, y - 14 - f * 0.6, x + 5, y); ctx.fill();
+}
+
+function drawConn(dt, now) {
+  if (connSim.heating) connSim.level = (connSim.level + dt * 0.18) % 1;
+  const { ctx, w, h } = fitCanvas($('cv-conn'), 215);
+
+  if (connSim.mode === 'temp') {
+    const T = 25 + connSim.level * 65;
+    const bx = w / 2 - 58, by = 52, bw = 116, bh = 110;
+    ctx.fillStyle = tempColor(T); ctx.globalAlpha = 0.24;
+    ctx.fillRect(bx, by + 16, bw, bh - 16); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 2.2; ctx.strokeRect(bx, by, bw, bh);
+    drawFlame(ctx, w / 2, by + bh + 28, now);
+    drawThermometer(ctx, bx + bw + 26, by + 4, 112, T, 0, 100);
+    ctx.fillStyle = '#1d2433'; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`T = ${T.toFixed(0)}°C (rising)`, w / 2, 34);
+  } else if (connSim.mode === 'expand') {
+    const gap = connSim.level * 10;
+    const cx = w / 2;
+    // Glass jar
+    ctx.fillStyle = '#eaf4fb'; ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(cx - 46, 94, 92, 84, 10); ctx.fill(); ctx.stroke();
+    // Metal lid expanding outward
+    ctx.fillStyle = '#c76f07'; ctx.globalAlpha = 0.25;
+    ctx.fillRect(cx - 48 - gap, 66, 96 + gap * 2, 26); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#c76f07'; ctx.lineWidth = 2.4;
+    ctx.strokeRect(cx - 48 - gap, 66, 96 + gap * 2, 26);
+    drawArrow(ctx, cx - 50, 79, cx - 64 - gap, 79, '#c76f07', 2);
+    drawArrow(ctx, cx + 50, 79, cx + 64 + gap, 79, '#c76f07', 2);
+    drawFlame(ctx, cx, 204, now);
+    ctx.fillStyle = '#1d2433'; ctx.font = '800 12.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(gap > 4 ? 'Metal lid expands → loosens!' : 'Heating tight metal lid…', cx, 38);
+  } else if (connSim.mode === 'phase') {
+    const bx = w / 2 - 64, by = 54, bw = 128, bh = 108;
+    const iceW = Math.max(8, (1 - connSim.level) * 64);
+    ctx.fillStyle = 'rgba(11,127,184,0.22)'; ctx.fillRect(bx, by + 24, bw, bh - 24);
+    ctx.strokeStyle = '#3b4456'; ctx.lineWidth = 2.2; ctx.strokeRect(bx, by, bw, bh);
+    // Shrinking ice block
+    ctx.fillStyle = '#d4eefc'; ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2;
+    ctx.fillRect(w / 2 - iceW / 2, by + 32, iceW, iceW * 0.72);
+    ctx.strokeRect(w / 2 - iceW / 2, by + 32, iceW, iceW * 0.72);
+    drawFlame(ctx, w / 2, by + bh + 28, now);
+    drawThermometer(ctx, bx + bw + 26, by + 4, 112, 0, -10, 50);
+    ctx.fillStyle = '#0b7fb8'; ctx.font = '800 13px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('T stays at 0°C while ice melts!', w / 2, 34);
+  } else {
+    // 3 transfer pathways
+    const colW = w / 3;
+    ctx.font = '800 11.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    // Conduction
+    ctx.fillStyle = '#d6345a'; ctx.fillText('Conduction', colW * 0.5, 34);
+    const g = ctx.createLinearGradient(14, 0, colW - 14, 0);
+    g.addColorStop(0, '#d6345a'); g.addColorStop(1, '#0b7fb8');
+    ctx.fillStyle = g; ctx.fillRect(14, 96, colW - 28, 18);
+    drawArrow(ctx, 24, 132, colW - 24, 132, '#c76f07', 2.2);
+    // Convection
+    ctx.fillStyle = '#0b7fb8'; ctx.fillText('Convection', colW * 1.5, 34);
+    ctx.strokeStyle = '#0b7fb8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(colW * 1.5, 108, 28, 0, Math.PI * 2); ctx.stroke();
+    const ang = now * 0.003;
+    ctx.fillStyle = '#c76f07';
+    ctx.beginPath(); ctx.arc(colW * 1.5 + Math.cos(ang) * 28, 108 + Math.sin(ang) * 28, 5, 0, Math.PI * 2); ctx.fill();
+    // Radiation
+    ctx.fillStyle = '#7046d8'; ctx.fillText('Radiation', colW * 2.5, 34);
+    ctx.fillStyle = '#e08a12';
+    ctx.beginPath(); ctx.arc(colW * 2.5, 108, 12, 0, Math.PI * 2); ctx.fill();
+    const rPulse = 18 + (now * 0.025) % 24;
+    ctx.strokeStyle = '#7046d8'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(colW * 2.5, 108, rPulse, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+// ================= 07 · RECALL CARDS =================
+const recallChecked = new Set();
+const recallBtns = document.querySelectorAll('.recall-q');
+
+function updateRecallCount() {
+  $('recall-count').textContent = `Say the answer to yourself before opening each card · ${recallChecked.size} / ${recallBtns.length} checked`;
+}
+
+recallBtns.forEach((btn, idx) => {
+  btn.onclick = () => {
+    const ans = btn.nextElementSibling;
+    const open = ans.hidden;
+    ans.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('.chev').textContent = open ? '▾' : '▸';
+    if (open) recallChecked.add(idx);
+    updateRecallCount();
+  };
+});
+
+let allOpen = false;
+$('btn-recall-all').onclick = () => {
+  allOpen = !allOpen;
+  recallBtns.forEach((btn, idx) => {
+    const ans = btn.nextElementSibling;
+    ans.hidden = !allOpen;
+    btn.setAttribute('aria-expanded', String(allOpen));
+    btn.querySelector('.chev').textContent = allOpen ? '▾' : '▸';
+    if (allOpen) recallChecked.add(idx);
+  });
+  $('btn-recall-all').textContent = allOpen ? 'Hide all' : 'Reveal all';
+  updateRecallCount();
+};
+
+// ================= MAIN ANIMATION LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  drawHook(dt, now);
+  drawDef(dt, now);
+  drawFlow(dt, now);
+  drawTouch(now);
+  drawConn(dt, now);
+  requestAnimationFrame(loop);
+}
+updateHookReadouts();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
