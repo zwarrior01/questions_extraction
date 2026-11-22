@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>6.11 | Dynamics of Rotational Motion about a Fixed Axis — NCERT, NEET & JEE</title>
+<meta name="description" content="Self-contained interactive Class 11 NCERT Physics section 6.11: complete explanations, derivations, Example 6.12, four live labs, solved Exemplar and NEET/JEE practice.">
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --card: #1a2540;
+    --border: #2a3a5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #131c31 0%, #0b1120 100%);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  header h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  header p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Scrollable mobile pill tabs */
+  .nav-wrap {
+    background: #0e1628;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 76px;
+    z-index: 45;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--cyan);
+    color: #08101f;
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Visual Stage */
+  .stage {
+    position: relative;
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .stage canvas, .stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 17, 32, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Segmented controls */
+  .seg-control {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: #0b1120;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 8px;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--cyan); color: #08101f; border-color: var(--cyan); }
+  .btn.amber { background: var(--amber); color: #1c1300; border-color: var(--amber); }
+  .btn.rose { background: var(--rose); color: #1f060c; border-color: var(--rose); }
+  .btn.green { background: var(--green); color: #062118; border-color: var(--green); }
+
+  /* Sliders */
+  .slider-group { margin-top: 10px; }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .slider-label span:last-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 30px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .metrics.two { grid-template-columns: repeat(2, 1fr); }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .metric .v {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fff;
+  }
+  .v.cyan { color: var(--cyan); }
+  .v.green { color: var(--green); }
+  .v.amber { color: var(--amber); }
+  .v.rose { color: var(--rose); }
+
+  /* Analogy Table */
+  .analogy-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .an-cell {
+    background: #0d1526;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    text-align: center;
+    color: #e2e8f0;
+  }
+  .an-cell.lin { border-left: 3px solid var(--cyan); }
+  .an-cell.rot { border-left: 3px solid var(--amber); }
+  .an-mid { color: var(--muted); font-weight: 800; font-size: 13px; }
+
+  .callout {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--cyan);
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .callout strong { color: #fff; }
+  .callout.amber { background: rgba(251, 191, 36, 0.08); border-left-color: var(--amber); }
+  .callout.green { background: rgba(52, 211, 153, 0.08); border-left-color: var(--green); }
+
+  /* Quiz */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .quiz-scenario {
+    background: #080e1c;
+    border: 1px solid #22304d;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .quiz-emoji { font-size: 34px; line-height: 1.2; margin-bottom: 6px; }
+  .quiz-q { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .quiz-desc { font-size: 12.5px; color: var(--muted); }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt {
+    min-height: 44px;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(251, 113, 133, 0.18); border-color: var(--rose); color: var(--rose); }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+/* V4: authored lesson and phone-accessible original interactive labs */
+body{font-size:15px;line-height:1.65}
+header{position:relative!important;top:auto!important;padding:18px max(16px,calc((100vw - 860px)/2))}
+header h1{font-size:clamp(21px,3.5vw,28px);line-height:1.25}
+header p{font-size:13px;max-width:850px;line-height:1.5}
+.nav-wrap{top:0!important}
+main{max-width:900px;padding:18px 15px 55px}
+.panel .card{padding:clamp(15px,3vw,22px)}
+.panel h2{font-size:clamp(18px,3vw,23px);line-height:1.35;margin:0 0 12px;color:#fff}
+.panel h3{font-size:16px;color:#fde68a;margin:19px 0 9px}
+.panel p{color:#cbd5e1;line-height:1.7;margin:10px 0}
+.panel strong{color:#f8fafc}
+.panel ul,.panel ol{color:#cbd5e1;padding-left:22px;margin:12px 0}
+.panel li{margin:9px 0}
+.panel a{color:#7dd3fc;overflow-wrap:anywhere}
+.eyebrow{color:#67e8f9;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.hero{background:linear-gradient(130deg,#102846,#121a2f);border-color:#2b5474}
+.hero h2{font-size:clamp(22px,3.8vw,28px);max-width:750px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips span{background:#16304e;border:1px solid #3d5d79;border-radius:999px;color:#c8e7fa;padding:6px 11px;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:15px 0}
+.tile{background:#0b192d;border:1px solid #2c4261;border-radius:12px;padding:12px;min-width:0;color:#cbd5e1}
+.tile strong{display:block;margin-bottom:5px}
+.tile small{font-size:12px;color:#98b0ca;display:block}
+.equation{display:flex;justify-content:space-between;gap:14px;background:#0c2032;border-left:4px solid #34d399;border-radius:10px;border-top:1px solid #244861;border-right:1px solid #244861;border-bottom:1px solid #244861;padding:12px 14px;margin:12px 0;align-items:flex-start}
+.equation .math{color:#a7f3d0;font-size:clamp(15px,2.7vw,21px);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.equation .tag{font:700 11px ui-monospace,Consolas,monospace;color:#abbdd2;border:1px solid #38536c;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.mathline{font-family:ui-monospace,Consolas,monospace;color:#e3edf9;font-size:clamp(12px,2.3vw,14px);overflow-wrap:anywhere}
+.steps{list-style:none;padding:0!important;counter-reset:n}
+.steps li{counter-increment:n;position:relative;background:#0d1c31;border:1px solid #29415d;border-radius:9px;padding:12px 12px 12px 43px!important;margin:10px 0!important}
+.steps li:before{content:counter(n);position:absolute;left:10px;top:12px;background:#15506b;color:#b9f3ff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:12px;font-weight:800}
+.note{border-left:4px solid #fbbf24;background:#2c2415;color:#fef3c7;border-radius:9px;padding:12px 14px;margin:14px 0}
+.good{border-left:4px solid #34d399;background:#12291f;color:#d1fae5;border-radius:9px;padding:12px 14px;margin:14px 0}
+.diagram{display:block;background:#091627;border:1px solid #36506b;border-radius:12px;width:100%;max-width:650px;height:auto;margin:14px auto}
+.table-scroll-v4{border:1px solid #324866;border-radius:11px;overflow-x:auto;max-width:100%;margin:13px 0}
+.study-table{border-collapse:collapse;min-width:560px;width:100%;font-size:13px}
+.study-table th,.study-table td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid #2d425d}
+.study-table th{color:#fff;background:#1a2b43}
+.study-table td{color:#d1dceb}
+details.study{border:1px solid #34516c;background:#0b1b2f;border-radius:10px;margin:12px 0;padding:7px 12px}
+details.study summary{cursor:pointer;color:#80dffb;font-weight:750;padding:5px 0}
+details.study[open]{padding-bottom:12px}
+.lab-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px;scrollbar-color:#617d9c #111f33}
+.lab-scroll .stage{min-width:720px;width:720px}
+.lab-scroll canvas{width:720px;max-width:none}
+.swipe-tip{font-size:12px;padding:6px 3px;color:#b5d1e7}
+.small-note{font-size:12px!important;color:#9eb2c9!important}
+.links a{display:inline-block;border:1px solid #3a5773;border-radius:9px;padding:7px 10px;margin:5px 5px 0 0}
+@media(max-width:540px){.cols{grid-template-columns:1fr}.equation{flex-direction:column;gap:5px}.equation .tag{align-self:flex-start}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{min-height:44px}.panel .card{padding:15px}.an-cell{font-size:10px;padding:6px 4px}.nav-wrap .tabs{padding:8px 12px}header{padding:15px 16px}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none!important}}
+@media print{.nav-wrap,.bottom-nav{display:none!important}.panel{display:block!important;break-before:page}.card{break-inside:avoid}.lab-scroll{overflow:visible}body{background:#fff!important;color:#111!important}}
+
+</style>
+</head>
+<body>
+
+<header><div class="badge">NCERT • Class 11 Physics • § 6.11</div><h1>Dynamics of Rotational Motion About a Fixed Axis</h1><p>Complete theory and derivations, a fully solved NCERT flywheel example, four working Gemini simulations and section-aligned Exemplar problems. Designed for deep understanding and quick revision.</p></header>
+
+<div class="nav-wrap">
+  <div class="tabs" id="tabs">
+<button class="tab active" data-target="sec-intro">1. Core ideas</button>
+<button class="tab" data-target="sec-derive">2. Derive the laws</button>
+<button class="tab" data-target="sec-tia">3. Torque lab</button>
+<button class="tab" data-target="sec-wp">4. Work & power</button>
+<button class="tab" data-target="sec-fly">5. NCERT flywheel</button>
+<button class="tab" data-target="sec-hang">6. Heavy pulley</button>
+<button class="tab" data-target="sec-exemplar">7. Exemplar</button>
+<button class="tab" data-target="sec-recap">8. Practice & recap</button>
+<button class="tab" data-target="sec-quiz">9. Self-test</button>
+</div>
+</div>
+<main>
+
+<section id="sec-intro" class="panel active">
+ <div class="card hero"><div class="eyebrow">NCERT § 6.11 · Class XI · NEET/JEE learning path</div><h2>Push a wheel. Watch it accelerate. Account for every joule.</h2>
+ <p>A force can make a wheel spin faster, slower, or not change its spin at all. The outcome depends on the force's <strong>moment about the axle</strong>, the wheel's <strong>moment of inertia</strong>, and whether the torque assists or opposes the rotation. One equation describes the acceleration, and another describes the energy transfer.</p>
+ <div class="chips"><span>Axial torque</span><span>Work dW = τ dθ</span><span>Power P = τω</span><span>Newton's law τ = Iα</span></div>
+ <div class="good"><strong>Predict, then reveal:</strong> Two wheels receive the same net torque; wheel B has twice the moment of inertia of wheel A. Which accelerates faster? <details class="study"><summary>Show explanation</summary><p>Wheel A. Its acceleration is α<sub>A</sub> = τ/I, but α<sub>B</sub> = τ/(2I) = α<sub>A</sub>/2. Double the rotational inertia halves the acceleration for fixed net torque.</p></details></div>
+ <p class="links"><a href="#" data-goto="sec-derive">Understand the derivations</a><a href="#" data-goto="sec-fly">Solve NCERT 6.12</a><a href="#" data-goto="sec-exemplar">Exemplar solutions</a></p></div>
+ <div class="card">
+  <h2>1 · First choose the axis: only τ<sub>z</sub> drives the rotation</h2>
+  <p>Suppose the axle is the fixed z-axis. Looking from +z, take counterclockwise as positive. The torque vector of a force is r × F, but <strong>only its component along this fixed axis</strong> appears in the one-dimensional rotational equation. Bearings supply constraint forces and moments to prevent unwanted tilting of the axle.</p>
+  <div class="equation"><span class="math">τ<sub>z</sub> = (r × F) · ẑ = r<sub>⊥</sub>F<sub>t</sub></span><span class="tag">signed axial torque</span></div>
+  <svg class="diagram" viewBox="0 0 620 275" aria-label="Top view of wheel with tangential and radial force components">
+   <defs><marker id="a611" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#34d399"/></marker></defs>
+   <circle cx="158" cy="132" r="83" fill="#122c47" stroke="#7dd3fc" stroke-width="3"/><circle cx="158" cy="132" r="5" fill="#fff"/>
+   <line x1="158" y1="132" x2="241" y2="132" stroke="#fbbf24" stroke-width="2.5"/>
+   <line x1="241" y1="132" x2="241" y2="57" stroke="#34d399" stroke-width="4" marker-end="url(#a611)"/>
+   <line x1="158" y1="132" x2="63" y2="132" stroke="#fb7185" stroke-width="4"/>
+   <polygon points="55,132 70,124 70,140" fill="#fb7185"/>
+   <path d="M206 132 A48 48 0 0 0 193 99" fill="none" stroke="#fbbf24" stroke-width="3"/>
+   <text x="252" y="66" fill="#86efac" font-size="16">Tangential Fₜ</text><text x="17" y="154" fill="#fda4af" font-size="14">Radial Fᵣ</text>
+   <text x="168" y="153" fill="#e2e8f0" font-size="14">+z ⊙</text>
+   <line x1="375" y1="45" x2="375" y2="225" stroke="#42637d" stroke-dasharray="5 6"/>
+   <text x="396" y="74" fill="#f8fafc" font-size="16" font-weight="700">Which component turns it?</text>
+   <text x="396" y="118" fill="#86efac" font-size="16">τz = +rFₜ</text>
+   <text x="396" y="153" fill="#fda4af" font-size="16">Radial force: τz = 0</text>
+   <text x="396" y="189" fill="#cbd5e1" font-size="14">Axial force: τz = 0</text>
+   <text x="18" y="253" fill="#96aac3" font-size="13">Viewed along the axle · schematic only</text>
+  </svg>
+  <div class="cols">
+  <div class="tile"><strong>Tangential force</strong><small>Produces nonzero axial torque at a nonzero lever arm; its sign sets the direction of α.</small></div>
+  <div class="tile"><strong>Radial force</strong><small>Points along the radius, so the axial torque is zero even if the force provides centripetal acceleration.</small></div>
+  <div class="tile"><strong>Force parallel to axle</strong><small>Produces no axial torque; its possible perpendicular 3-D torque is handled by supports.</small></div>
+  <div class="tile"><strong>Couples and opposing torques</strong><small>Different applied torques add algebraically; equal opposite axial torques make net α = 0.</small></div>
+  </div>
+  <div class="note"><strong>Trap:</strong> A zero net axial torque does not mean the net force is zero or that the full three-dimensional torque vector vanishes. It means the angular momentum <em>component about the chosen axle</em> is not changing.</div>
+ </div>
+ <div class="card">
+  <h2>2 · NCERT Table 6.2: linear and rotational analogues</h2>
+  <div class="table-scroll-v4"><table class="study-table"><thead><tr><th>Translation</th><th>Fixed-axis rotation</th><th>Meaning</th></tr></thead><tbody>
+  <tr><td>Displacement x, dx</td><td>Angle θ, dθ</td><td>Radians for θ</td></tr>
+  <tr><td>v = dx/dt</td><td>ω = dθ/dt</td><td>Rates of displacement</td></tr>
+  <tr><td>a = dv/dt</td><td>α = dω/dt</td><td>Rates of velocity change</td></tr>
+  <tr><td>Mass M</td><td>I = Σmr²</td><td>Rotational inertia depends on the chosen axis</td></tr>
+  <tr><td>Net force F = Ma</td><td>Net axial torque τ = Iα</td><td>Fixed rigid body, constant I</td></tr>
+  <tr><td>dW = F<sub>∥</sub>ds</td><td>dW = τ dθ</td><td>Signed infinitesimal work</td></tr>
+  <tr><td>K = ½Mv²</td><td>K = ½Iω²</td><td>Kinetic energy</td></tr>
+  <tr><td>P = F·v</td><td>P = τω</td><td>Instantaneous power</td></tr>
+  <tr><td>Linear momentum p = Mv</td><td>Axial angular momentum L<sub>z</sub> = Iω</td><td>Full L vector need not parallel ω</td></tr>
+  </tbody></table></div><p class="small-note">Rotational units: τ in N·m, I in kg·m², ω in rad/s, α in rad/s², energy in J and power in W. For signed one-axis equations, τ always denotes the algebraic axial torque.</p>
+ </div>
+</section>
+
+<section id="sec-derive" class="panel">
+ <div class="card"><div class="eyebrow">NCERT FIG. 6.30 · FIRST PRINCIPLES</div><h2>3 · Derive the rotational work formula</h2>
+ <p>Take particle i in a rotating rigid body at perpendicular distance r<sub>i</sub> from the fixed axis. In a tiny turn dθ it follows a circular arc with <strong>tangential displacement ds<sub>i</sub> = r<sub>i</sub> dθ</strong>. Let φ be the angle between its applied force F<sub>i</sub> and the tangent, and β the angle between F<sub>i</sub> and the radial direction (so cos φ = sin β).</p>
+ <svg class="diagram" viewBox="0 0 620 275" aria-label="Geometric derivation of work as torque times angular displacement">
+  <defs><marker id="arrs611" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#34d399"/></marker></defs>
+  <circle cx="165" cy="139" r="93" stroke="#5f83a5" stroke-width="2" fill="none"/>
+  <line x1="165" y1="139" x2="258" y2="139" stroke="#fbbf24" stroke-width="3"/><circle cx="165" cy="139" r="5" fill="#fff"/>
+  <circle cx="258" cy="139" r="6" fill="#fbbf24"/>
+  <path d="M258 139 A93 93 0 0 0 252 106" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <line x1="258" y1="139" x2="258" y2="56" stroke="#9ca3af" stroke-dasharray="6 5" stroke-width="2"/>
+  <line x1="258" y1="139" x2="313" y2="62" stroke="#34d399" stroke-width="4" marker-end="url(#arrs611)"/>
+  <text x="319" y="60" fill="#86efac" font-size="16">F</text><text x="265" y="91" fill="#cbd5e1" font-size="15">φ</text>
+  <text x="207" y="157" fill="#fde68a" font-size="15">r</text><text x="261" y="116" fill="#93c5fd" font-size="14">ds</text>
+  <text x="184" y="132" fill="#fcd34d" font-size="14">dθ</text><text x="146" y="157" fill="#e2e8f0" font-size="14">C</text>
+  <line x1="367" y1="35" x2="367" y2="230" stroke="#415b74" stroke-dasharray="5 5"/>
+  <text x="391" y="75" fill="#f8fafc" font-weight="700" font-size="17">Step through the geometry</text>
+  <text x="391" y="116" fill="#93c5fd" font-size="16">ds = r dθ</text>
+  <text x="391" y="151" fill="#86efac" font-size="16">Ft = F cos φ</text>
+  <text x="391" y="188" fill="#fde68a" font-size="16">τz = rFt</text>
+  <text x="391" y="222" fill="#a7f3d0" font-size="16">⇒ dW = τz dθ</text>
+  <text x="20" y="258" fill="#9fb3c8" font-size="13">Diagram reconstructs the NCERT idea; not to scale</text>
+ </svg>
+ <ol class="steps">
+  <li><strong>Dot product:</strong> dW<sub>i</sub> = F<sub>i</sub>·ds<sub>i</sub> = F<sub>i</sub> ds<sub>i</sub> cos φ<sub>i</sub>.</li>
+  <li><strong>Arc length:</strong> ds<sub>i</sub> = r<sub>i</sub>dθ ⇒ dW<sub>i</sub> = r<sub>i</sub>F<sub>i</sub>cos φ<sub>i</sub>dθ.</li>
+  <li><strong>Torque component:</strong> r<sub>i</sub>F<sub>i</sub>cos φ<sub>i</sub> = r<sub>i</sub>F<sub>t,i</sub> = τ<sub>z,i</sub>.</li>
+  <li><strong>Sum over particles:</strong> Every particle of the rigid rotor shares the same signed dθ; total work is dW = (Στ<sub>z,i</sub>)dθ.</li>
+ </ol>
+ <div class="equation"><span class="math">dW = τ<sub>z,net</sub> dθ</span><span class="tag">NCERT (6.39)</span></div>
+ <div class="equation"><span class="math">W = ∫<sub>θ₁</sub><sup>θ₂</sup> τ<sub>z</sub>(θ) dθ</span><span class="tag">variable torque</span></div>
+ <p>If τ is constant: W = τΔθ. A positive torque during positive angular displacement adds energy; a negative braking torque does negative work. If τ changes with θ, calculate the signed area under the τ–θ curve, not a final-value product.</p>
+ <div class="good"><strong>Predict:</strong> +4 N·m over +3 rad, then −2 N·m over a further +3 rad. <details class="study"><summary>Reveal total work</summary><p>First +12 J, then −6 J, giving <strong>+6 J</strong> net work.</p></details></div>
+ </div>
+ <div class="card"><h2>4 · Derive instantaneous power</h2>
+ <ol class="steps"><li>Power is the rate of work, P = dW/dt.</li><li>Substitute dW = τ<sub>z</sub>dθ.</li><li>Divide by dt and identify ω = dθ/dt.</li></ol>
+ <div class="equation"><span class="math">P = τ<sub>z</sub>ω</span><span class="tag">NCERT (6.40)</span></div>
+ <p>For a torque of +5 N·m, a wheel at +8 rad/s receives <strong>+40 W</strong>. If the wheel spins at −8 rad/s under the same torque, it receives <strong>−40 W</strong>: the torque is extracting energy. A torque can do zero instantaneous power at ω = 0 even though it produces nonzero angular acceleration.</p>
+ </div>
+ <div class="card"><h2>5 · Derive Newton's second law for fixed-axis rotation</h2>
+ <p>The kinetic energy of a fixed-axis rigid body is K = ½Iω². With an unchanged rigid body and fixed axle, I does not change with time. Equate supplied mechanical power to the rate of kinetic-energy increase.</p>
+ <ol class="steps">
+  <li><span class="mathline">τ<sub>z</sub>ω = dK/dt</span> by the work–energy theorem.</li>
+  <li><span class="mathline">d(½Iω²)/dt = Iω(dω/dt)</span> for constant I.</li>
+  <li><span class="mathline">τ<sub>z</sub>ω = Iωα</span> using α = dω/dt.</li>
+  <li>For nonzero ω, divide by ω. At the isolated instant ω = 0, do not divide by zero: the independent force derivation below ensures the result is still valid.</li>
+ </ol>
+ <div class="equation"><span class="math">Στ<sub>z,ext</sub> = Iα</span><span class="tag">NCERT (6.41)</span></div>
+ <details class="study"><summary>Proof that remains valid even at instantaneously zero speed</summary><p>For a mass element m<sub>i</sub> at radius r<sub>i</sub>, its tangential acceleration is a<sub>t,i</sub> = r<sub>i</sub>α, so its tangential force balance gives ΣF<sub>t,i</sub> = m<sub>i</sub>r<sub>i</sub>α. Multiply by r<sub>i</sub> and sum: Στ<sub>z</sub> = (Σm<sub>i</sub>r<sub>i</sub>²)α = Iα. Internal force-pair torques cancel in the system sum, leaving net external axial torque. Alternatively, Στ<sub>z,ext</sub> = dL<sub>z</sub>/dt and L<sub>z</sub> = Iω.</p></details>
+ <div class="note"><strong>Validity:</strong> I must be constant; bearings may supply constraint forces while the axle remains fixed. Include bearing friction in net torque if present. If the mass distribution changes, use <span class="mathline">Στ<sub>z</sub> = d(Iω)/dt</span>, not blindly τ = Iα.</div>
+ <div class="cols"><div class="tile"><strong>Torque zero</strong><small>α = 0 for I &gt; 0, so angular velocity remains constant. It need not be zero.</small></div><div class="tile"><strong>Torque opposite to ω</strong><small>Instantaneous rotational power is negative: braking removes kinetic energy.</small></div></div>
+ </div>
+</section>
+  <!-- ================= 1. TAU = I * ALPHA LAB ================= -->
+  <section id="sec-tia" class="panel">
+    <div class="card">
+      <div class="card-title">1. Newton's 2nd Law for Rotation: τ = I · α</div>
+      <div class="card-sub">Dial in applied torque <strong>τ</strong> and moment of inertia <strong>I</strong>. Only the torque component along the fixed axis produces angular acceleration <strong>α = τ / I</strong>!</div>
+
+      <div class="lab-scroll"><div class="swipe-tip">↔ Swipe horizontally to explore the full interactive canvas on your phone</div><div class="stage">
+        <canvas id="cv-tia" width="720" height="420"></canvas>
+        <div class="stage-hint">Adjust τ and I • Watch α = τ/I and live ω(t) respond!</div></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Applied Axial Torque τ</span><span id="val-ti-t">+6.0 N·m</span></div>
+        <input type="range" id="sl-ti-t" min="-12" max="12" step="1" value="6">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Moment of Inertia I</span><span id="val-ti-i">3.0 kg·m²</span></div>
+        <input type="range" id="sl-ti-i" min="1.0" max="8.0" step="0.5" value="3.0">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-ti-rst">Reset ω = 0</button>
+        <button class="btn amber" id="btn-ti-zero">Coast (τ = 0)</button>
+      </div>
+
+      <div class="formula-box" id="f-tia">α = τ / I = (+6.0) / 3.0 = +2.00 rad/s²</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Angular Accel α</div><div class="v green" id="ro-ti-a">+2.00 rad/s²</div></div>
+        <div class="metric"><div class="k">Live ω</div><div class="v cyan" id="ro-ti-w">0.0 rad/s</div></div>
+        <div class="metric"><div class="k">Power P = τω</div><div class="v amber" id="ro-ti-p">0.0 W</div></div>
+      </div>
+
+      <div class="analogy-grid">
+        <div class="an-cell lin">F = m · a</div><div class="an-mid">↔</div><div class="an-cell rot">τ = I · α</div>
+        <div class="an-cell lin">dW = F · dx</div><div class="an-mid">↔</div><div class="an-cell rot">dW = τ · dθ</div>
+        <div class="an-cell lin">P = F · v</div><div class="an-mid">↔</div><div class="an-cell rot">P = τ · ω</div>
+      </div>
+
+      <div class="callout">
+        <strong>Fixed-Axis Rule (NCERT 6.11):</strong> Because the axis is fixed in bearings, any torque component perpendicular to the axis is cancelled by bearing constraint forces. Only the axial torque <strong>τ</strong> enters <strong>τ = Iα</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. WORK DONE & POWER (dW = tau dtheta, P = tau omega) ================= -->
+  <section id="sec-wp" class="panel">
+    <div class="card">
+      <div class="card-title">2. Rotational Work, Power &amp; Work-Energy</div>
+      <div class="card-sub">Press <strong>Run Wheel</strong> and watch Work Done <strong>W = τ·Δθ</strong> convert 100% into Rotational Kinetic Energy <strong>ΔK = ½Iω²</strong>, while Power <strong>P = τ·ω</strong> grows linearly with ω!</div>
+
+      <div class="lab-scroll"><div class="swipe-tip">↔ Swipe horizontally to explore the full interactive canvas on your phone</div><div class="stage">
+        <canvas id="cv-wp" width="720" height="440"></canvas>
+        <div class="stage-hint">Green bar (Work τ·Δθ) ALWAYS equals Amber bar (ΔK = ½Iω²)!</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-wp-go">▶ Run / Pause</button>
+        <button class="btn" id="btn-wp-rst">Reset (θ = 0, ω = 0)</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Constant Torque τ</span><span id="val-wp-t">8.0 N·m</span></div>
+        <input type="range" id="sl-wp-t" min="2" max="16" step="1" value="8">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Moment of Inertia I</span><span id="val-wp-i">4.0 kg·m²</span></div>
+        <input type="range" id="sl-wp-i" min="1" max="8" step="0.5" value="4">
+      </div>
+
+      <div class="formula-box" id="f-wp">W = τ·Δθ = 0.0 J  ==  ΔK = ½Iω² = 0.0 J  |  P = τω = 0.0 W</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Work W = τΔθ</div><div class="v green" id="ro-wp-w">0.0 J</div></div>
+        <div class="metric"><div class="k">Rot. KE ½Iω²</div><div class="v amber" id="ro-wp-k">0.0 J</div></div>
+        <div class="metric"><div class="k">Power P = τω</div><div class="v rose" id="ro-wp-p">0.0 W</div></div>
+      </div>
+
+      <div class="callout green">
+        <strong>How NCERT Derives τ = Iα:</strong> Differentiating K = ½Iω² gives dK/dt = Iωα. Equating this rate of energy gain with instantaneous power P = τω immediately yields <strong>τ = Iα</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. FLYWHEEL WITH WOUND CORD (NCERT WORKED EXAMPLE) ================= -->
+  <section id="sec-fly" class="panel">
+
+<div class="card">
+ <div class="eyebrow">NCERT EXAMPLE 6.12 · COMPLETE SOLUTION</div><h2>6 · A cord pulls a flywheel through 2 metres</h2>
+ <p><strong>Given:</strong> M = 20 kg; R = 20 cm = 0.20 m; constant tangential pull F = 25 N; string unwound s = 2.0 m; initially at rest; frictionless bearings. The NCERT calculation treats the flywheel as a <strong>uniform solid disc</strong>, I = ½MR².</p>
+ <ol class="steps">
+  <li><strong>Find inertia:</strong> I = ½(20)(0.20)² = <strong>0.40 kg·m²</strong>.</li>
+  <li><strong>(a) Angular acceleration:</strong> τ = FR = 25×0.20 = 5.0 N·m; α = τ/I = 5.0/0.40 = <strong>12.5 rad/s²</strong>.</li>
+  <li><strong>(b) Work done:</strong> W = Fs = 25×2 = <strong>50 J</strong>. Another route: Δθ = s/R = 2/0.20 = 10 rad and W = τΔθ = 5×10 = <strong>50 J</strong>.</li>
+  <li><strong>(c) Rotational kinetic energy:</strong> ω² = ω₀² + 2αΔθ = 0 + 2(12.5)(10) = 250 s⁻². Hence K = ½Iω² = ½(0.40)(250) = <strong>50 J</strong>. Final angular speed ≈ <strong>15.81 rad/s</strong>.</li>
+  <li><strong>(d) Compare:</strong> work on the flywheel and gain in kinetic energy are identical, W = ΔK = <strong>50 J</strong>, since the bearings are ideal.</li>
+ </ol>
+ <div class="equation"><span class="math">Fs = (FR)(s/R) = τΔθ = Δ(½Iω²)</span><span class="tag">energy consistency</span></div>
+ <p class="small-note">The simulation below is Gemini's supplied interactive model, incorporated locally. Its “solid disc” assumption matters: a thin hoop has I = MR² and a different α.</p>
+</div>
+    <div class="card">
+      <div class="card-title">3. Flywheel &amp; Cord (NCERT Worked Example)</div>
+      <div class="card-sub">A steady pull <strong>F = 25 N</strong> unwinds <strong>2.0 m</strong> of cord from a <strong>20 kg</strong>, <strong>20 cm</strong> flywheel disc! Watch <strong>W = F·s = τ·θ = ½Iω² = 50 J</strong>!</div>
+
+      <div class="lab-scroll"><div class="swipe-tip">↔ Swipe horizontally to explore the full interactive canvas on your phone</div><div class="stage">
+        <canvas id="cv-fly" width="720" height="440"></canvas>
+        <div class="stage-hint">Tap Pull Cord to unwind s = 2.0 m at steady F = 25 N!</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-fl-go">▶ Pull Cord</button>
+        <button class="btn amber" id="btn-fl-ncert">NCERT Preset</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Steady Pull Force F</span><span id="val-fl-f">25 N</span></div>
+        <input type="range" id="sl-fl-f" min="10" max="50" step="5" value="25">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Flywheel Mass M (Solid Disc)</span><span id="val-fl-m">20 kg</span></div>
+        <input type="range" id="sl-fl-m" min="5" max="40" step="5" value="20">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Cord Unwound Length s</span><span id="val-fl-s">2.0 m</span></div>
+        <input type="range" id="sl-fl-s" min="0.5" max="4.0" step="0.5" value="2.0">
+      </div>
+
+      <div class="formula-box" id="f-fly">I = ½MR² = 0.40 kg·m²  |  τ = FR = 5.0 N·m  |  α = 12.5 rad/s²</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Angular Accel α</div><div class="v cyan" id="ro-fl-a">12.5 rad/s²</div></div>
+        <div class="metric"><div class="k">Work W = F·s</div><div class="v green" id="ro-fl-w">50.0 J</div></div>
+        <div class="metric"><div class="k">Final KE ½Iω²</div><div class="v amber" id="ro-fl-k">50.0 J</div></div>
+      </div>
+
+      <div class="callout amber">
+        <strong>NCERT Verification:</strong> Since no energy is lost to friction, the work done by the steady pull (W = F·s = 25 × 2 = <strong>50 J</strong>) equals the final rotational kinetic energy (½Iω² = ½(0.4)(250) = <strong>50 J</strong>) identically!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. HANGING MASS & HEAVY PULLEY ================= -->
+  <section id="sec-hang" class="panel">
+
+<div class="card"><div class="eyebrow">ADVANCED APPLICATION · NOT A SECOND NCERT EXAMPLE</div><h2>7 · One hanging mass, one massive pulley</h2>
+ <p>A block of mass m drops while unwinding a light cord from a uniform disc pulley of mass M and radius R. The pulley’s axle is frictionless; the string does not slip. Write a force equation for the block and a torque equation for the pulley.</p>
+ <ol class="steps">
+  <li><strong>Falling block:</strong> mg − T = ma (downward positive).</li>
+  <li><strong>Heavy pulley:</strong> TR = Iα. No slip implies a = Rα.</li>
+  <li><strong>Eliminate α:</strong> T = Ia/R².</li>
+  <li><strong>Combine:</strong> mg = ma + Ia/R² ⇒ <strong>a = mg/(m + I/R²)</strong>. For a solid disc I = ½MR², this becomes a = mg/(m + M/2).</li>
+ </ol>
+ <div class="equation"><span class="math">a = mg/(m + I/R²), &nbsp; T = mg − ma</span><span class="tag">coupled motion</span></div>
+ <p>Energy splits into translation and rotation: <strong>mgh = ½mv² + ½I(v/R)²</strong>. The pulley’s kinetic-energy fraction is (I/R²)/(m + I/R²).</p>
+ <p><strong>Numerical check:</strong> m = 4 kg, M = 8 kg gives I/R² = 4 kg, so a = 4×9.8/8 = <strong>4.9 m/s²</strong>, T = 4(9.8−4.9) = <strong>19.6 N</strong>, and the two kinetic energies each receive 50% of the lost potential energy.</p>
+ <div class="note"><strong>Do not import this formula into an Atwood machine:</strong> it describes a single freely descending mass, not two masses on opposite sides of a pulley.</div>
+</div>
+    <div class="card">
+      <div class="card-title">4. Hanging Mass + Heavy Pulley Dynamics</div>
+      <div class="card-sub">Now replace the hand pull with a falling mass <strong>m</strong>! Compare a massless pulley (a = g) against a heavy flywheel pulley (a = mg / (m + I/R²)).</div>
+
+      <div class="seg-control">
+        <button class="seg-btn active" id="hg-heavy">Heavy Disc Pulley (M)</button>
+        <button class="seg-btn" id="hg-light">Massless Pulley (M = 0)</button>
+      </div>
+
+      <div class="lab-scroll"><div class="swipe-tip">↔ Swipe horizontally to explore the full interactive canvas on your phone</div><div class="stage">
+        <canvas id="cv-hang" width="720" height="430"></canvas>
+        <div class="stage-hint">Watch mgh split into Block KE (½mv²) + Pulley KE (½Iω²)!</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-hg-drop">▶ Release Mass</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label"><span>Hanging Mass m (rose)</span><span id="val-hg-m">4.0 kg</span></div>
+        <input type="range" id="sl-hg-m" min="1" max="10" step="0.5" value="4">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label"><span>Pulley Disc Mass M (cyan)</span><span id="val-hg-M">8.0 kg</span></div>
+        <input type="range" id="sl-hg-M" min="0" max="16" step="1" value="8">
+      </div>
+
+      <div class="formula-box" id="f-hang">a = m·g / (m + ½M) = 4g / (4 + 4) = 4.90 m/s²  |  T = 19.6 N</div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Linear Accel a</div><div class="v cyan" id="ro-hg-a">4.90 m/s²</div></div>
+        <div class="metric"><div class="k">Cord Tension T</div><div class="v rose" id="ro-hg-T">19.6 N</div></div>
+        <div class="metric"><div class="k">Pulley KE Share</div><div class="v amber" id="ro-hg-sh">50%</div></div>
+      </div>
+
+      <div class="callout">
+        <strong>Why Tension T &lt; mg:</strong> If T = mg, the block wouldn't accelerate downward! Part of mg accelerates the block (mg − T = ma) and the tension T provides the torque (TR = Iα = ½MR²(a/R) ⇒ T = ½Ma) to spin up the pulley!
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CONCEPT CHECK QUIZ ================= -->
+  
+<section id="sec-exemplar" class="panel">
+ <div class="card hero"><div class="eyebrow">NCERT EXEMPLAR · CHAPTER 7 IN THE EXEMPLAR BOOK</div><h2>8 · Section-aligned Exemplar solutions</h2>
+ <p>The textbook calls this section 6.11, while the Exemplar book numbers the same broader chapter 7. The following problems test the fixed-axis torque projection, force constraints, rotational equilibrium and interacting fixed-axle bodies. Problems about rolling, centre of mass and later angular-momentum conservation remain in their own sections.</p>
+ <p class="small-note">Source: <a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep307.pdf" target="_blank" rel="noopener">official NCERT Exemplar PDF (pp. 52–56)</a>. Workings are original; the two-drum diagram below is schematic.</p>
+ </div>
+ <div class="card"><div class="eyebrow">EXEMPLAR 7.11 · MULTI-SELECT · p. 52</div><h2>Four ways to make axial external torque zero</h2>
+ <p><strong>Question:</strong> Which situations are compatible with zero net external torque about an axis: (a) radial forces from a point on the axis, (b) forces acting on the axis, (c) forces parallel to the axis, (d) equal opposing torque contributions?</p>
+ <ol class="steps"><li><strong>(a) Yes:</strong> F is radial, so r<sub>⊥</sub> × F = 0.</li><li><strong>(b) Yes:</strong> the force's perpendicular lever arm about the axis is zero.</li><li><strong>(c) Yes:</strong> a force parallel to z has zero z-component of r × F; other torque components can be cancelled by bearings.</li><li><strong>(d) Yes:</strong> torques may be individually nonzero and cancel algebraically.</li></ol>
+ <div class="equation"><span class="math">Correct: (a), (b), (c), (d)</span><span class="tag">7.11</span></div></div>
+ <div class="card"><div class="eyebrow">EXEMPLAR 7.19 · SUPPORTING TORQUE CONCEPT · p. 54</div><h2>Does zero torque about O mean zero torque about every O′?</h2>
+ <p><strong>Given:</strong> resultant force ΣF ≠ 0 but net torque Στ<sub>O</sub> = 0 about point O.</p>
+ <ol class="steps"><li>Let O′ be displaced by vector a relative to O.</li><li>Each force position vector transforms as r′<sub>i</sub> = r<sub>i</sub> − a.</li><li>Sum: Στ<sub>O′</sub> = Σr<sub>i</sub> × F<sub>i</sub> − a × ΣF = Στ<sub>O</sub> − a × ΣF.</li><li>Since ΣF is nonzero, a × ΣF is usually nonzero; thus the new torque need not vanish.</li></ol>
+ <div class="equation"><span class="math">Στ<sub>O′</sub> = −a × ΣF &nbsp; if Στ<sub>O</sub> = 0</span><span class="tag">Answer: No</span></div>
+ <p>Counterexample: a 10 N force passes through O, giving zero torque there. Shift the origin 2 m perpendicular to its line of action: torque magnitude is 20 N·m.</p></div>
+ <div class="card"><div class="eyebrow">EXEMPLAR 7.20 · SHORT ANSWER · p. 54</div><h2>Rotating wheel: particle acceleration vs system equilibrium</h2>
+ <ol class="steps"><li><strong>Complete wheel:</strong> every small element experiences centripetal acceleration rω², but its required forces arise from internal constraints. Their sum does not accelerate the stationary centre of mass. For uniform angular speed, α = 0; a frictionless wheel needs no external net axial torque to sustain it.</li><li><strong>Half-wheel about the original wheel's axle:</strong> the remaining body's CM is displaced from the axle by distance d. At angular speed ω that CM itself circles the axle and requires centripetal acceleration dω².</li><li><strong>External force:</strong> axle supports must provide a rotating resultant of magnitude M<sub>half</sub>dω² toward the axis, even if their axial torque and mechanical power can be zero. This is not inconsistent with constant ω.</li></ol>
+ <div class="equation"><span class="math">|F<sub>support</sub>| = M<sub>half</sub>dω²</span><span class="tag">off-centre half-wheel</span></div>
+ <p class="small-note">Here “the centre of the wheel” means the original full-wheel centre. An axle through the half-wheel's own CM would change the net-force conclusion.</p></div>
+ <div class="card"><div class="eyebrow">EXEMPLAR 7.21 · SHORT ANSWER · p. 54</div><h2>Why the weight of a door cannot rotate it about its vertical hinge</h2>
+ <ol class="steps"><li>The hinge line is the vertical z-axis and weight is F = −mg ẑ.</li><li>Its axial torque is τ<sub>z</sub> = (r × F)·ẑ. Since F points along z, the cross product is perpendicular to z, so τ<sub>z</sub> = 0.</li><li>Therefore weight does not turn the door about its <em>vertical hinge axis</em>, although the hinges support its weight and prevent sagging.</li></ol>
+ <div class="equation"><span class="math">τ<sub>z,weight</sub> = 0</span><span class="tag">7.21</span></div></div>
+ <div class="card"><div class="eyebrow">EXEMPLAR 7.26 · LONG ANSWER · pp. 55–56</div><h2>Two contacting hollow drums on fixed parallel axles</h2>
+ <p><strong>Given:</strong> one drum of radius R rotates anticlockwise with speed ω; a second of radius 2R rotates clockwise with speed ω. Their parallel horizontal axes are fixed and their rims are brought into contact. View along the axes, with the small drum on the left.</p>
+ <svg class="diagram" viewBox="0 0 620 290" aria-label="Two drums touching; large rim moves upward twice as fast as small and friction opposes relative slip">
+  <circle cx="170" cy="137" r="57" fill="#102c48" stroke="#38bdf8" stroke-width="4"/><circle cx="341" cy="137" r="114" fill="#201f3c" stroke="#c4b5fd" stroke-width="4"/>
+  <circle cx="170" cy="137" r="5" fill="#fff"/><circle cx="341" cy="137" r="5" fill="#fff"/>
+  <line x1="226" y1="185" x2="226" y2="96" stroke="#34d399" stroke-width="4"/><polygon points="226,86 220,104 232,104" fill="#34d399"/>
+  <line x1="235" y1="92" x2="235" y2="179" stroke="#fb7185" stroke-width="4"/><polygon points="235,189 229,171 241,171" fill="#fb7185"/>
+  <text x="99" y="67" fill="#7dd3fc" font-size="17">R, CCW</text><text x="342" y="14" fill="#ddd6fe" font-size="17">2R, CW</text>
+  <text x="18" y="231" fill="#93c5fd" font-size="15">Small rim: Rω ↑</text>
+  <text x="190" y="231" fill="#ddd6fe" font-size="15">Large rim: 2Rω ↑</text>
+  <text x="412" y="231" fill="#86efac" font-size="14">Friction on small ↑</text>
+  <text x="412" y="253" fill="#fda4af" font-size="14">Friction on large ↓</text>
+  <text x="18" y="277" fill="#94a3b8" font-size="12">Schematic · contact point at x = 227 · fixed centres</text>
+ </svg>
+ <ol class="steps">
+ <li><strong>(a) Initial friction:</strong> at the common touching point both rims move upward, but the 2R drum surface moves faster (2Rω vs Rω). To oppose <em>relative</em> slipping, friction on the small drum acts <strong>upward</strong> and on the large drum <strong>downward</strong>. This gives anticlockwise frictional torque on both drums in the viewing convention.</li>
+ <li><strong>(b) External actions:</strong> gravity and the bearing/axle support reactions are external to the two-drum system. Contact normal and friction are equal-opposite <em>internal forces</em> for the combined system (though friction is an external torque on each drum considered separately). Bearings may exert external moments about a global reference point because both centres are fixed.</li>
+ <li><strong>(c) When rubbing ceases:</strong> contact velocities become equal. With signed speeds, Rω<sub>small,f</sub> = −2Rω<sub>large,f</sub> because the rims have opposite rotational senses. Therefore ω<sub>small,f</sub>/ω<sub>large,f</sub> = −2, or <strong>magnitudes 2:1</strong>.</li>
+ </ol>
+ <div class="equation"><span class="math">|ω<sub>small,f</sub>| : |ω<sub>large,f</sub>| = 2 : 1</span><span class="tag">7.26</span></div>
+ <p class="small-note">The no-slip condition fixes only the <em>ratio</em>. Separate final angular speeds need inertias and dynamics. Do not apply simple coaxial-disc angular momentum conservation to two separately constrained axles.</p></div>
+ <div class="card"><h2>Scope note</h2><p>Exemplar 7.12 primarily tests torque directions about differently chosen axes (§ 6.7); 7.24 focuses on coaxial-disc angular momentum conservation; and 7.25/7.28 are rolling-motion exercises. They are not incorrectly relabelled as core § 6.11 problems here.</p></div>
+</section>
+
+<section id="sec-recap" class="panel"><div class="card"><div class="eyebrow">NEET/JEE PRACTICE · PREDICT THEN REVEAL</div><h2>9 · Five original problems, all with worked answers</h2>
+<details class="study"><summary>Problem A · Non-tangential push</summary><p>20 N acts at 30° to a 0.30 m handle. Axial torque? <strong>τ = rFsin30° = 0.30×20×0.5 = 3.0 N·m</strong>.</p></details>
+<details class="study"><summary>Problem B · Opposing torque</summary><p>Net torques +12 and −5 N·m act on I = 3.5 kg·m². <strong>α = (12−5)/3.5 = +2 rad/s²</strong>. If the wheel initially rotates clockwise (negative ω), positive α initially slows it.</p></details>
+<details class="study"><summary>Problem C · Torque depending on angle</summary><p>τ(θ) = 2θ N·m from θ = 0 to 3 rad. <strong>W = ∫₀³2θdθ = [θ²]₀³ = 9 J</strong>. Multiplying final torque by the entire angle would be wrong.</p></details>
+<details class="study"><summary>Problem D · Braking: time, angle, power</summary><p>I = 2 kg·m², ω₀ = +6 rad/s, brake torque = −3 N·m. <strong>α = −1.5 rad/s²</strong>; stop time t = 6/1.5 = <strong>4 s</strong>; angle = (0−36)/(2×−1.5) = <strong>12 rad</strong>; initial power = −3×6 = <strong>−18 W</strong>; energy removed = 36 J.</p></details>
+<details class="study"><summary>Problem E · Massive pulley energy share</summary><p>One descending 2 kg block unwinds string from a uniform 6 kg disc. I/R² = M/2 = 3 kg. Therefore a/g = 2/(2+3) = <strong>0.40</strong>. Fraction of lost gravitational energy going to the pulley = 3/(2+3) = <strong>60%</strong>.</p></details></div>
+<div class="card"><h2>10 · Formula sheet and decision rules</h2>
+<div class="equation"><span class="math">Στ<sub>z,ext</sub> = Iα</span><span class="tag">fixed axis, constant I</span></div>
+<div class="equation"><span class="math">dW = τ<sub>z</sub>dθ ; &nbsp; W = ∫τ<sub>z</sub>dθ</span><span class="tag">signed work</span></div>
+<div class="equation"><span class="math">P = τ<sub>z</sub>ω</span><span class="tag">instantaneous power</span></div>
+<div class="equation"><span class="math">K = ½Iω² ; &nbsp; W<sub>net</sub> = ΔK</span><span class="tag">work–energy</span></div>
+<div class="equation"><span class="math">L<sub>z</sub> = Iω ; &nbsp; Στ<sub>z</sub> = dL<sub>z</sub>/dt</span><span class="tag">axial momentum</span></div>
+<div class="table-scroll-v4"><table class="study-table"><thead><tr><th>Problem clue</th><th>First step</th><th>Trap</th></tr></thead><tbody>
+<tr><td>Many forces, fixed axis</td><td>Add signed axial torques</td><td>Using entire 3D torque magnitude</td></tr>
+<tr><td>Solid disc</td><td>I = ½MR²</td><td>Using MR² for a thin hoop</td></tr>
+<tr><td>String unwinds distance s</td><td>Δθ = s/R</td><td>Mixing metres and radians</td></tr>
+<tr><td>Variable torque</td><td>W = ∫τdθ</td><td>Using τ<sub>final</sub> Δθ</td></tr>
+<tr><td>Motor/brake</td><td>P = τω with signs</td><td>Using τα (wrong units)</td></tr>
+<tr><td>Heavy pulley</td><td>mg−T=ma; TR=Iα; a=Rα</td><td>Assuming T = mg</td></tr>
+<tr><td>Initial ω = 0</td><td>τ = Iα still holds</td><td>Dividing τω=Iωα by zero</td></tr>
+</tbody></table></div>
+<p><strong>Mastery check:</strong> Can you derive work from r dθ, identify the torque component the bearings cannot cancel, get NCERT's 50 J without guessing, and explain why braking power is negative? Then take the interactive quiz.</p></div></section>
+<section id="sec-quiz" class="panel">
+    <div class="card">
+      <div class="card-title">5. Section 6.11 Concept Check</div>
+      <div class="card-sub">6 quick questions directly from NCERT Section 6.11.</div>
+
+      <div class="quiz-progress">
+        <span id="q-num">Question 1 of 6</span>
+        <span id="q-score" style="color:var(--green);font-weight:700">Score: 0 / 6</span>
+      </div>
+
+      <div class="quiz-scenario">
+        <div class="quiz-emoji" id="q-emoji">⚡</div>
+        <div class="quiz-q" id="q-title"></div>
+        <div class="quiz-desc" id="q-desc"></div>
+      </div>
+
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="quiz-feedback" id="q-fb"></div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="btn-q-next" style="display:none">Next Question →</button>
+        <button class="btn green" id="btn-q-restart" style="display:none">Play Again</button>
+      </div>
+
+      <div class="callout">
+        <strong>Section 6.11 Summary:</strong> For rotation about a fixed axis, only axial torque matters: <strong>τ = Iα</strong>, work <strong>dW = τ dθ</strong>, instantaneous power <strong>P = τω</strong>, and by the work-energy theorem <strong>W = ΔK = ½Iω² − ½Iω₀²</strong>.
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <button class="btn" id="btn-prev">← Previous</button>
+    <button class="btn primary" id="btn-next">Next Topic →</button>
+  </div>
+</main>
+
+<script>
+// ================= NAVIGATION =================
+const tabOrder = ["sec-intro","sec-derive","sec-tia","sec-wp","sec-fly","sec-hang","sec-exemplar","sec-recap","sec-quiz"];
+let curTab = 0;
+
+function showTab(i) {
+  curTab = Math.max(0, Math.min(tabOrder.length - 1, i));
+  const id = tabOrder[curTab];
+  document.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === curTab);
+    if (idx === curTab) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  document.getElementById('btn-prev').style.visibility = curTab === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').style.visibility = curTab === tabOrder.length - 1 ? 'hidden' : 'visible';
+}
+document.querySelectorAll('.tab').forEach((t, i) => t.addEventListener('click', () => showTab(i)));
+document.getElementById('btn-prev').onclick = () => showTab(curTab - 1);
+document.getElementById('btn-next').onclick = () => showTab(curTab + 1);
+showTab(0);
+document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const i=tabOrder.indexOf(a.dataset.goto);if(i>=0){showTab(i);window.scrollTo({top:0,behavior:'smooth'});}}));
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lw = 4.5) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  if (len < 4) return;
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(ang) * 9, y2 - Math.sin(ang) * 9); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - 0.42) * 14, y2 - Math.sin(ang - 0.42) * 14);
+  ctx.lineTo(x2 - Math.cos(ang + 0.42) * 14, y2 - Math.sin(ang + 0.42) * 14);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+// ================= 1. TAU = I * ALPHA LAB =================
+const cvTi = document.getElementById('cv-tia');
+const ctxTi = cvTi.getContext('2d');
+let ti = { tau: 6.0, I: 3.0, w: 0, th: 0, histW: [] };
+
+document.getElementById('sl-ti-t').oninput = e => {
+  ti.tau = parseFloat(e.target.value);
+  document.getElementById('val-ti-t').textContent = `${ti.tau >= 0 ? '+' : ''}${ti.tau.toFixed(1)} N·m`;
+};
+document.getElementById('sl-ti-i').oninput = e => {
+  ti.I = parseFloat(e.target.value);
+  document.getElementById('val-ti-i').textContent = ti.I.toFixed(1) + ' kg·m²';
+};
+document.getElementById('btn-ti-rst').onclick = () => { ti.w = 0; ti.th = 0; ti.histW = []; };
+document.getElementById('btn-ti-zero').onclick = () => {
+  ti.tau = 0; document.getElementById('sl-ti-t').value = 0;
+  document.getElementById('val-ti-t').textContent = '0.0 N·m';
+};
+
+function stepTia(dt) {
+  const alpha = ti.tau / ti.I;
+  ti.w += alpha * dt * 0.65;
+  ti.th += ti.w * dt;
+  ti.histW.push(ti.w);
+  if (ti.histW.length > 150) ti.histW.shift();
+
+  const W = cvTi.width, H = cvTi.height;
+  ctxTi.clearRect(0, 0, W, H);
+  ctxTi.fillStyle = '#080e1c';
+  ctxTi.fillRect(0, 0, W, H);
+
+  // Left: Flywheel whose rim thickness visually reflects Moment of Inertia I!
+  const cx = 205, cy = 215, R = 122;
+  const rimW = 8 + ti.I * 3.2;
+  ctxTi.save();
+  ctxTi.translate(cx, cy);
+  ctxTi.rotate(-ti.th);
+  ctxTi.fillStyle = '#121d33';
+  ctxTi.strokeStyle = '#38bdf8'; ctxTi.lineWidth = rimW;
+  ctxTi.beginPath(); ctxTi.arc(0, 0, R - rimW / 2, 0, Math.PI * 2); ctxTi.fill(); ctxTi.stroke();
+  ctxTi.strokeStyle = '#475569'; ctxTi.lineWidth = 4;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2;
+    ctxTi.beginPath(); ctxTi.moveTo(0, 0); ctxTi.lineTo(Math.cos(a) * (R - rimW), Math.sin(a) * (R - rimW)); ctxTi.stroke();
+  }
+  ctxTi.fillStyle = '#fbbf24';
+  ctxTi.beginPath(); ctxTi.arc(R - rimW - 8, 0, 8, 0, Math.PI * 2); ctxTi.fill();
+  ctxTi.restore();
+  ctxTi.fillStyle = '#fff'; ctxTi.beginPath(); ctxTi.arc(cx, cy, 7, 0, Math.PI * 2); ctxTi.fill();
+
+  // Applied tangential force arrow at top of wheel
+  if (Math.abs(ti.tau) > 0.2) {
+    const fLen = ti.tau * 7.5;
+    drawArrow(ctxTi, cx, cy - R - 14, cx - fLen, cy - R - 14, '#fb7185', 5);
+    ctxTi.fillStyle = '#fb7185'; ctxTi.font = 'bold 16px sans-serif'; ctxTi.textAlign = 'center';
+    ctxTi.fillText(`τ = ${ti.tau >= 0 ? '+' : ''}${ti.tau.toFixed(0)} N·m`, cx, cy - R - 28);
+    ctxTi.textAlign = 'left';
+  }
+
+  // Right: Live ω(t) graph showing slope = α = τ/I
+  const gx = 415, gyMid = 215, gw = 270, gh = 135;
+  ctxTi.strokeStyle = '#475569'; ctxTi.lineWidth = 2;
+  ctxTi.beginPath(); ctxTi.moveTo(gx, gyMid - gh); ctxTi.lineTo(gx, gyMid + gh); ctxTi.stroke();
+  ctxTi.beginPath(); ctxTi.moveTo(gx, gyMid); ctxTi.lineTo(gx + gw, gyMid); ctxTi.stroke();
+  ctxTi.fillStyle = '#34d399'; ctxTi.font = 'bold 15px sans-serif';
+  ctxTi.fillText(`ω(t)  —  slope α = τ/I = ${alpha.toFixed(2)}`, gx + 6, gyMid - gh - 12);
+
+  if (ti.histW.length > 1) {
+    ctxTi.strokeStyle = '#38bdf8'; ctxTi.lineWidth = 3.5;
+    ctxTi.beginPath();
+    ti.histW.forEach((v, i) => {
+      const x = gx + (i / 149) * gw;
+      const graphMax = Math.max(10.5, ...ti.histW.map(Math.abs));
+      const y = gyMid - (v / graphMax) * gh;
+      if (i === 0) ctxTi.moveTo(x, y); else ctxTi.lineTo(x, y);
+    });
+    ctxTi.stroke();
+  }
+
+  document.getElementById('f-tia').textContent =
+    `α = τ / I = (${ti.tau >= 0 ? '+' : ''}${ti.tau.toFixed(1)}) / ${ti.I.toFixed(1)} = ${alpha >= 0 ? '+' : ''}${alpha.toFixed(2)} rad/s²`;
+  document.getElementById('ro-ti-a').textContent = `${alpha >= 0 ? '+' : ''}${alpha.toFixed(2)} rad/s²`;
+  document.getElementById('ro-ti-w').textContent = `${ti.w.toFixed(1)} rad/s`;
+  document.getElementById('ro-ti-p').textContent = `${(ti.tau * ti.w).toFixed(1)} W`;
+}
+
+// ================= 2. ROTATIONAL WORK & POWER =================
+const cvWp = document.getElementById('cv-wp');
+const ctxWp = cvWp.getContext('2d');
+let wp = { tau: 8.0, I: 4.0, w: 0, th: 0, running: false };
+
+document.getElementById('btn-wp-go').onclick = e => {
+  wp.running = !wp.running;
+  e.target.textContent = wp.running ? '⏸ Pause' : '▶ Run';
+};
+document.getElementById('btn-wp-rst').onclick = () => { wp.w = 0; wp.th = 0; wp.running = false; document.getElementById('btn-wp-go').textContent='▶ Run / Pause'; };
+document.getElementById('sl-wp-t').oninput = e => {
+  wp.tau = parseFloat(e.target.value);
+  document.getElementById('val-wp-t').textContent = wp.tau.toFixed(1) + ' N·m';
+  wp.w = 0; wp.th = 0;
+};
+document.getElementById('sl-wp-i').oninput = e => {
+  wp.I = parseFloat(e.target.value);
+  document.getElementById('val-wp-i').textContent = wp.I.toFixed(1) + ' kg·m²';
+  wp.w = 0; wp.th = 0;
+};
+
+function stepWP(dt) {
+  if (wp.running) {
+    const a = wp.tau / wp.I;
+    const wNext = wp.w + a * dt * 0.6;
+    wp.th += 0.5 * (wp.w + wNext) * dt * 0.6;
+    wp.w = wNext;
+    if (wp.tau * wp.th >= 260) { wp.w = 0; wp.th = 0; }
+  }
+  const work = wp.tau * wp.th;
+  const ke = 0.5 * wp.I * wp.w * wp.w;
+  const pwr = wp.tau * wp.w;
+
+  const W = cvWp.width, H = cvWp.height;
+  ctxWp.clearRect(0, 0, W, H);
+  ctxWp.fillStyle = '#080e1c';
+  ctxWp.fillRect(0, 0, W, H);
+
+  // Left: Wheel sweeping sector dW = tau * dtheta
+  const cx = 195, cy = 225, R = 118;
+  ctxWp.fillStyle = '#121d33'; ctxWp.strokeStyle = '#38bdf8'; ctxWp.lineWidth = 4;
+  ctxWp.beginPath(); ctxWp.arc(cx, cy, R, 0, Math.PI * 2); ctxWp.fill(); ctxWp.stroke();
+
+  const modTh = wp.th % (Math.PI * 2);
+  ctxWp.fillStyle = 'rgba(52, 211, 153, 0.25)';
+  ctxWp.beginPath(); ctxWp.moveTo(cx, cy); ctxWp.arc(cx, cy, R - 3, 0, -modTh, true); ctxWp.closePath(); ctxWp.fill();
+
+  ctxWp.save(); ctxWp.translate(cx, cy); ctxWp.rotate(-wp.th);
+  ctxWp.strokeStyle = '#fbbf24'; ctxWp.lineWidth = 4;
+  ctxWp.beginPath(); ctxWp.moveTo(0, 0); ctxWp.lineTo(R - 4, 0); ctxWp.stroke();
+  ctxWp.fillStyle = '#fb7185'; ctxWp.beginPath(); ctxWp.arc(R - 14, 0, 8, 0, Math.PI * 2); ctxWp.fill();
+  ctxWp.restore();
+  ctxWp.fillStyle = '#fff'; ctxWp.beginPath(); ctxWp.arc(cx, cy, 6, 0, Math.PI * 2); ctxWp.fill();
+
+  ctxWp.fillStyle = '#cbd5e1'; ctxWp.font = 'bold 15px monospace'; ctxWp.textAlign = 'center';
+  ctxWp.fillText(`Δθ = ${wp.th.toFixed(1)} rad`, cx, cy + R + 32);
+
+  // Right: Live Equal-Height Energy Bars (Work vs ΔK) + Power Bar
+  const bx = 390, baseY = 340, maxH = 240, maxE = 260;
+  const drawBar = (x, val, maxV, col, lbl, unit) => {
+    const bh = Math.min(maxH, (val / maxV) * maxH);
+    ctxWp.fillStyle = '#141e33';
+    ctxWp.fillRect(x, baseY - maxH, 74, maxH);
+    ctxWp.fillStyle = col;
+    ctxWp.fillRect(x, baseY - bh, 74, bh);
+    ctxWp.fillStyle = '#fff'; ctxWp.font = 'bold 14px monospace'; ctxWp.textAlign = 'center';
+    ctxWp.fillText(`${val.toFixed(0)}${unit}`, x + 37, baseY - bh - 10);
+    ctxWp.fillStyle = col; ctxWp.font = 'bold 14px sans-serif';
+    ctxWp.fillText(lbl, x + 37, baseY + 24);
+  };
+  drawBar(bx,       work, maxE, '#34d399', 'W = τΔθ', 'J');
+  drawBar(bx + 102, ke,   maxE, '#fbbf24', 'ΔK = ½Iω²', 'J');
+  drawBar(bx + 204, pwr,  200,  '#fb7185', 'P = τω', 'W');
+  ctxWp.textAlign = 'left';
+
+  ctxWp.fillStyle = '#34d399'; ctxWp.font = 'bold 17px sans-serif';
+  ctxWp.fillText('Work-Energy Theorem: W = τ·Δθ ≡ ΔK = ½Iω²', 28, 36);
+
+  document.getElementById('f-wp').textContent =
+    `W = ${work.toFixed(1)} J  ==  ΔK = ${ke.toFixed(1)} J  |  Instantaneous P = τω = ${pwr.toFixed(1)} W`;
+  document.getElementById('ro-wp-w').textContent = work.toFixed(1) + ' J';
+  document.getElementById('ro-wp-k').textContent = ke.toFixed(1) + ' J';
+  document.getElementById('ro-wp-p').textContent = pwr.toFixed(1) + ' W';
+}
+
+// ================= 3. FLYWHEEL & CORD (NCERT WORKED EXAMPLE) =================
+const cvFl = document.getElementById('cv-fly');
+const ctxFl = cvFl.getContext('2d');
+let fl = { F: 25, M: 20, R: 0.20, sMax: 2.0, s: 0, th: 0, w: 0, running: true };
+
+function resetFly() {
+  fl.s = 0; fl.th = 0; fl.w = 0; fl.running = true;
+  updateFlyLabels();
+}
+function updateFlyLabels() {
+  const I = 0.5 * fl.M * fl.R * fl.R;
+  const tau = fl.F * fl.R;
+  const alpha = tau / I;
+  const W = fl.F * fl.sMax;
+  document.getElementById('f-fly').textContent =
+    `I = ½MR² = ${I.toFixed(2)} kg·m²  |  τ = FR = ${tau.toFixed(1)} N·m  |  α = ${alpha.toFixed(1)} rad/s²`;
+  document.getElementById('ro-fl-a').textContent = alpha.toFixed(1) + ' rad/s²';
+  document.getElementById('ro-fl-w').textContent = W.toFixed(1) + ' J';
+  document.getElementById('ro-fl-k').textContent = W.toFixed(1) + ' J';
+}
+document.getElementById('btn-fl-go').onclick = resetFly;
+document.getElementById('btn-fl-ncert').onclick = () => {
+  fl.F = 25; fl.M = 20; fl.sMax = 2.0;
+  document.getElementById('sl-fl-f').value = 25; document.getElementById('val-fl-f').textContent = '25 N';
+  document.getElementById('sl-fl-m').value = 20; document.getElementById('val-fl-m').textContent = '20 kg';
+  document.getElementById('sl-fl-s').value = 2.0; document.getElementById('val-fl-s').textContent = '2.0 m';
+  resetFly();
+};
+document.getElementById('sl-fl-f').oninput = e => {
+  fl.F = parseFloat(e.target.value);
+  document.getElementById('val-fl-f').textContent = fl.F + ' N';
+  resetFly();
+};
+document.getElementById('sl-fl-m').oninput = e => {
+  fl.M = parseFloat(e.target.value);
+  document.getElementById('val-fl-m').textContent = fl.M + ' kg';
+  resetFly();
+};
+document.getElementById('sl-fl-s').oninput = e => {
+  fl.sMax = parseFloat(e.target.value);
+  document.getElementById('val-fl-s').textContent = fl.sMax.toFixed(1) + ' m';
+  resetFly();
+};
+resetFly();
+
+function stepFly(dt) {
+  const I = 0.5 * fl.M * fl.R * fl.R;
+  const tau = fl.F * fl.R;
+  const alpha = tau / I;
+  const aLin = alpha * fl.R;
+
+  if (fl.running) {
+    // Slow time slightly (0.45x) so 2m unwinding is crisp and readable on mobile
+    const dts = dt * 0.45;
+    fl.th += fl.w * dts + 0.5 * alpha * dts * dts;
+    fl.w += alpha * dts;
+    fl.s = fl.th * fl.R;
+    if (fl.s >= fl.sMax) {
+      fl.s = fl.sMax;
+      fl.th = fl.sMax / fl.R;
+      fl.w = Math.sqrt(2 * alpha * fl.th);
+      fl.running = false;
+    }
+  }
+
+  const W = cvFl.width, H = cvFl.height;
+  ctxFl.clearRect(0, 0, W, H);
+  ctxFl.fillStyle = '#080e1c';
+  ctxFl.fillRect(0, 0, W, H);
+
+  // Flywheel centered at (240, 175)
+  const cx = 240, cy = 175, Rpx = 112;
+  ctxFl.save();
+  ctxFl.translate(cx, cy);
+  ctxFl.rotate(fl.th); // clockwise as right-side cord pulls down!
+  ctxFl.fillStyle = 'rgba(56, 189, 248, 0.2)';
+  ctxFl.strokeStyle = '#38bdf8'; ctxFl.lineWidth = 8;
+  ctxFl.beginPath(); ctxFl.arc(0, 0, Rpx, 0, Math.PI * 2); ctxFl.fill(); ctxFl.stroke();
+  ctxFl.strokeStyle = '#475569'; ctxFl.lineWidth = 4;
+  for (let k = 0; k < 6; k++) {
+    const a = k * Math.PI / 3;
+    ctxFl.beginPath(); ctxFl.moveTo(0, 0); ctxFl.lineTo(Math.cos(a) * (Rpx - 6), Math.sin(a) * (Rpx - 6)); ctxFl.stroke();
+  }
+  ctxFl.fillStyle = '#fbbf24';
+  ctxFl.beginPath(); ctxFl.arc(Rpx - 18, 0, 9, 0, Math.PI * 2); ctxFl.fill();
+  ctxFl.restore();
+  ctxFl.fillStyle = '#fff'; ctxFl.beginPath(); ctxFl.arc(cx, cy, 8, 0, Math.PI * 2); ctxFl.fill();
+
+  // Cord unwinding vertically down from right rim (cx + Rpx, cy)
+  const cordX = cx + Rpx;
+  const cordLen = 65 + (fl.s / fl.sMax) * 145;
+  ctxFl.strokeStyle = '#fbbf24'; ctxFl.lineWidth = 4;
+  ctxFl.beginPath(); ctxFl.moveTo(cordX, cy); ctxFl.lineTo(cordX, cy + cordLen); ctxFl.stroke();
+
+  // Pull force arrow F at end of cord
+  drawArrow(ctxFl, cordX, cy + cordLen, cordX, cy + cordLen + 52, '#fb7185', 5);
+  ctxFl.fillStyle = '#fb7185'; ctxFl.font = 'bold 17px sans-serif';
+  ctxFl.fillText(`F = ${fl.F} N`, cordX + 14, cy + cordLen + 36);
+
+  // Live telemetry card on right
+  const rx = 435;
+  ctxFl.fillStyle = '#cbd5e1'; ctxFl.font = 'bold 16px sans-serif';
+  ctxFl.fillText('Unwound Cord s:', rx, 95);
+  ctxFl.fillStyle = '#fbbf24'; ctxFl.font = 'bold 26px monospace';
+  ctxFl.fillText(`${fl.s.toFixed(2)} / ${fl.sMax.toFixed(1)} m`, rx, 128);
+
+  ctxFl.fillStyle = '#cbd5e1'; ctxFl.font = 'bold 16px sans-serif';
+  ctxFl.fillText('Live Spin ω:', rx, 180);
+  ctxFl.fillStyle = '#38bdf8'; ctxFl.font = 'bold 26px monospace';
+  ctxFl.fillText(`${fl.w.toFixed(1)} rad/s`, rx, 213);
+
+  ctxFl.fillStyle = '#cbd5e1'; ctxFl.font = 'bold 16px sans-serif';
+  ctxFl.fillText('Work = KE:', rx, 265);
+  ctxFl.fillStyle = '#34d399'; ctxFl.font = 'bold 26px monospace';
+  ctxFl.fillText(`${(fl.F * fl.s).toFixed(1)} J`, rx, 298);
+
+  ctxFl.fillStyle = '#94a3b8'; ctxFl.font = 'bold 14px sans-serif';
+  ctxFl.fillText(`R = 20 cm = 0.20 m`, rx, 352);
+  ctxFl.fillText(fl.running ? 'Unwinding...' : 'Done! W = ½Iω² ✓', rx, 376);
+}
+
+// ================= 4. HANGING MASS + HEAVY PULLEY =================
+const cvHg = document.getElementById('cv-hang');
+const ctxHg = cvHg.getContext('2d');
+let hg = { m: 4.0, M: 8.0, savedM: 8.0, y: 0, v: 0, th: 0, running: true };
+
+function resetHang() {
+  hg.y = 0; hg.v = 0; hg.th = 0; hg.running = true;
+  const g = 9.8;
+  const a = (hg.m * g) / (hg.m + 0.5 * hg.M);
+  const T = hg.m * (g - a);
+  const pulShare = (0.5 * hg.M) / (hg.m + 0.5 * hg.M) * 100;
+
+  document.getElementById('f-hang').textContent =
+    `a = m·g / (m + ½M) = ${hg.m.toFixed(1)}g / (${hg.m.toFixed(1)} + ${(0.5*hg.M).toFixed(1)}) = ${a.toFixed(2)} m/s²`;
+  document.getElementById('ro-hg-a').textContent = a.toFixed(2) + ' m/s²';
+  document.getElementById('ro-hg-T').textContent = T.toFixed(1) + ' N';
+  document.getElementById('ro-hg-sh').textContent = pulShare.toFixed(0) + '%';
+}
+
+document.getElementById('hg-heavy').onclick = () => {
+  hg.M = hg.savedM > 0 ? hg.savedM : 8;
+  document.getElementById('sl-hg-M').value = hg.M;
+  document.getElementById('val-hg-M').textContent = hg.M.toFixed(1) + ' kg';
+  document.getElementById('hg-heavy').classList.add('active');
+  document.getElementById('hg-light').classList.remove('active');
+  resetHang();
+};
+document.getElementById('hg-light').onclick = () => {
+  if (hg.M > 0) hg.savedM = hg.M;
+  hg.M = 0;
+  document.getElementById('sl-hg-M').value = 0;
+  document.getElementById('val-hg-M').textContent = '0.0 kg (Massless)';
+  document.getElementById('hg-light').classList.add('active');
+  document.getElementById('hg-heavy').classList.remove('active');
+  resetHang();
+};
+document.getElementById('btn-hg-drop').onclick = resetHang;
+document.getElementById('sl-hg-m').oninput = e => {
+  hg.m = parseFloat(e.target.value);
+  document.getElementById('val-hg-m').textContent = hg.m.toFixed(1) + ' kg';
+  resetHang();
+};
+document.getElementById('sl-hg-M').oninput = e => {
+  hg.M = parseFloat(e.target.value);
+  if (hg.M > 0) hg.savedM = hg.M;
+  document.getElementById('val-hg-M').textContent = hg.M === 0 ? '0.0 kg (Massless)' : hg.M.toFixed(1) + ' kg';
+  document.getElementById('hg-heavy').classList.toggle('active', hg.M > 0);
+  document.getElementById('hg-light').classList.toggle('active', hg.M === 0);
+  resetHang();
+};
+resetHang();
+
+function stepHang(dt) {
+  const g = 9.8;
+  const a = (hg.m * g) / (hg.m + 0.5 * hg.M);
+  const yMax = 2.4; // meters of drop
+  if (hg.running) {
+    const dts = dt * 0.7;
+    hg.y += hg.v * dts + 0.5 * a * dts * dts;
+    hg.v += a * dts;
+    hg.th = hg.y / 0.35;
+    if (hg.y >= yMax) { hg.y = yMax; hg.v = Math.sqrt(2 * a * yMax); hg.running = false; }
+  }
+
+  const W = cvHg.width, H = cvHg.height;
+  ctxHg.clearRect(0, 0, W, H);
+  ctxHg.fillStyle = '#080e1c';
+  ctxHg.fillRect(0, 0, W, H);
+
+  // Left: Pulley + Falling Block
+  const cx = 190, cy = 125, Rpx = 78;
+  ctxHg.save(); ctxHg.translate(cx, cy); ctxHg.rotate(hg.th);
+  ctxHg.fillStyle = hg.M > 0 ? 'rgba(56,189,248,0.25)' : 'rgba(148,163,184,0.08)';
+  ctxHg.strokeStyle = hg.M > 0 ? '#38bdf8' : '#64748b'; ctxHg.lineWidth = hg.M > 0 ? 6 : 3;
+  ctxHg.beginPath(); ctxHg.arc(0, 0, Rpx, 0, Math.PI * 2); ctxHg.fill(); ctxHg.stroke();
+  ctxHg.strokeStyle = '#475569'; ctxHg.lineWidth = 3;
+  ctxHg.beginPath(); ctxHg.moveTo(-Rpx + 4, 0); ctxHg.lineTo(Rpx - 4, 0); ctxHg.moveTo(0, -Rpx + 4); ctxHg.lineTo(0, Rpx - 4); ctxHg.stroke();
+  ctxHg.fillStyle = '#fbbf24'; ctxHg.beginPath(); ctxHg.arc(Rpx - 14, 0, 7, 0, Math.PI * 2); ctxHg.fill();
+  ctxHg.restore();
+  ctxHg.fillStyle = '#fff'; ctxHg.beginPath(); ctxHg.arc(cx, cy, 6, 0, Math.PI * 2); ctxHg.fill();
+
+  // Cord & Falling Block
+  const cordX = cx + Rpx;
+  const blockY = cy + 40 + (hg.y / yMax) * 190;
+  ctxHg.strokeStyle = '#fbbf24'; ctxHg.lineWidth = 3.5;
+  ctxHg.beginPath(); ctxHg.moveTo(cordX, cy); ctxHg.lineTo(cordX, blockY); ctxHg.stroke();
+
+  ctxHg.fillStyle = '#fb7185'; ctxHg.strokeStyle = '#fff'; ctxHg.lineWidth = 2.5;
+  ctxHg.beginPath(); ctxHg.roundRect(cordX - 24, blockY, 48, 44, 7); ctxHg.fill(); ctxHg.stroke();
+  ctxHg.fillStyle = '#08101f'; ctxHg.font = 'bold 14px sans-serif'; ctxHg.textAlign = 'center';
+  ctxHg.fillText(`${hg.m}kg`, cordX, blockY + 27);
+
+  // Right: Energy Split Bars (mgh -> Block ½mv² + Pulley ½Iω²)
+  const peLost = hg.m * g * hg.y;
+  const keBlock = 0.5 * hg.m * hg.v * hg.v;
+  const kePul = 0.5 * (0.5 * hg.M) * hg.v * hg.v; // ½ (½MR²) (v/R)² = ¼ M v²
+  const maxE = hg.m * g * yMax + 0.01;
+
+  const bx = 400, baseY = 345, maxH = 230;
+  const bar = (x, val, col, lbl) => {
+    const bh = Math.min(maxH, (val / maxE) * maxH);
+    ctxHg.fillStyle = '#141e33'; ctxHg.fillRect(x, baseY - maxH, 74, maxH);
+    ctxHg.fillStyle = col; ctxHg.fillRect(x, baseY - bh, 74, bh);
+    ctxHg.fillStyle = '#fff'; ctxHg.font = 'bold 13.5px monospace'; ctxHg.textAlign = 'center';
+    ctxHg.fillText(`${val.toFixed(0)}J`, x + 37, baseY - bh - 10);
+    ctxHg.fillStyle = col; ctxHg.font = 'bold 13px sans-serif';
+    ctxHg.fillText(lbl, x + 37, baseY + 24);
+  };
+  bar(bx,       peLost,  '#34d399', 'Lost mgh');
+  bar(bx + 98,  keBlock, '#fb7185', 'Block ½mv²');
+  bar(bx + 196, kePul,   '#38bdf8', 'Pulley ½Iω²');
+  ctxHg.textAlign = 'left';
+
+  ctxHg.fillStyle = '#fbbf24'; ctxHg.font = 'bold 16px sans-serif';
+  ctxHg.fillText('Energy Split: mgh = ½mv² + ½Iω²', 392, 54);
+}
+
+// ================= 5. CONCEPT CHECK QUIZ =================
+const quiz611 = [
+  {
+    emoji: '⚙️',
+    title: 'Which equation is the direct rotational analogue of Newton’s Second Law F = m·a for a fixed axis?',
+    desc: 'Replace force with axial torque, mass with moment of inertia, and a with α.',
+    opts: [
+      'τ = I · ω',
+      'τ = I · α',
+      'τ = ½ I · ω²',
+      'τ = I / α'
+    ],
+    ans: 1,
+    exp: 'Correct! τ = I · α (NCERT Eq. 6.41) is the rotational analogue of F = m · a.'
+  },
+  {
+    emoji: '⚡',
+    title: 'What is the instantaneous power P delivered by an axial torque τ to a body rotating at angular velocity ω?',
+    desc: 'Compare with linear power P = F · v.',
+    opts: [
+      'P = τ / ω',
+      'P = τ · α',
+      'P = τ · ω',
+      'P = ½ τ · ω²'
+    ],
+    ans: 2,
+    exp: 'Correct! Since dW = τ dθ, dividing by dt gives P = dW/dt = τ (dθ/dt) = τ · ω (NCERT Eq. 6.40).'
+  },
+  {
+    emoji: '🔧',
+    title: 'In fixed-axis rotation, what happens to torque components perpendicular to the fixed axis?',
+    desc: 'Think about the bearings holding the axle in place.',
+    opts: [
+      'They increase angular acceleration α',
+      'They are cancelled by constraint forces from the fixed axis/bearings',
+      'They double the rotational kinetic energy',
+      'They reverse ω'
+    ],
+    ans: 1,
+    exp: 'Correct! Bearing constraint forces cancel perpendicular torque components so the axis stays fixed; only axial torque causes α.'
+  },
+  {
+    emoji: '🛞',
+    title: 'NCERT Flywheel Example: A steady pull F = 25 N unwinds 2 m of cord from a 20 kg, 20 cm flywheel disc (I = 0.4 kg·m²).',
+    desc: 'What is the work done by the pull, and what is the flywheel’s final kinetic energy?',
+    opts: [
+      'W = 25 J, KE = 25 J',
+      'W = 50 J, KE = 25 J',
+      'W = 50 J, KE = 50 J',
+      'W = 100 J, KE = 50 J'
+    ],
+    ans: 2,
+    exp: 'Correct! W = F · s = 25 × 2 = 50 J, and with no friction all work becomes rotational KE: ½Iω² = 50 J!'
+  },
+  {
+    emoji: '🏋️',
+    title: 'A hanging block of mass m falls while unwinding cord from a heavy pulley disc (mass M). How does the cord tension T compare to mg?',
+    desc: 'Apply Newton’s 2nd law to the falling block: mg − T = m·a.',
+    opts: [
+      'T = mg',
+      'T > mg',
+      'T < mg',
+      'T = 0'
+    ],
+    ans: 2,
+    exp: 'Correct! Because the block accelerates downward (a > 0), mg − T = ma ⇒ T = m(g − a) < mg!'
+  },
+  {
+    emoji: '📈',
+    title: 'A constant torque τ = 10 N·m turns a wheel through Δθ = 4 rad from rest. What is the wheel’s final rotational KE?',
+    desc: 'Use the rotational Work-Energy Theorem: W = τ Δθ = ΔK.',
+    opts: [
+      '2.5 J',
+      '20 J',
+      '40 J',
+      '80 J'
+    ],
+    ans: 2,
+    exp: 'Correct! W = τ · Δθ = 10 × 4 = 40 J, so starting from rest the final kinetic energy is 40 J (regardless of I!).'
+  }
+];
+
+let qIdx = 0, qScore = 0, qDone = false;
+function loadQ() {
+  const q = quiz611[qIdx];
+  qDone = false;
+  document.getElementById('q-num').textContent = `Question ${qIdx + 1} of ${quiz611.length}`;
+  document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz611.length}`;
+  document.getElementById('q-emoji').textContent = q.emoji;
+  document.getElementById('q-title').textContent = q.title;
+  document.getElementById('q-desc').textContent = q.desc;
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'none';
+  document.getElementById('btn-q-next').style.display = 'none';
+  document.getElementById('btn-q-restart').style.display = 'none';
+
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  q.opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      if (qDone) return;
+      qDone = true;
+      const all = box.querySelectorAll('.quiz-opt');
+      all[q.ans].classList.add('correct');
+      if (i === q.ans) {
+        qScore++;
+        fb.style.background = 'rgba(52, 211, 153, 0.12)';
+        fb.style.borderLeft = '3px solid #34d399';
+        fb.textContent = q.exp;
+      } else {
+        b.classList.add('wrong');
+        fb.style.background = 'rgba(251, 113, 133, 0.12)';
+        fb.style.borderLeft = '3px solid #fb7185';
+        fb.textContent = `Not quite — ${q.exp.replace('Correct! ', '')}`;
+      }
+      fb.style.display = 'block';
+      document.getElementById('q-score').textContent = `Score: ${qScore} / ${quiz611.length}`;
+      if (qIdx < quiz611.length - 1) document.getElementById('btn-q-next').style.display = '';
+      else document.getElementById('btn-q-restart').style.display = '';
+    };
+    box.appendChild(b);
+  });
+}
+document.getElementById('btn-q-next').onclick = () => { qIdx++; loadQ(); };
+document.getElementById('btn-q-restart').onclick = () => { qIdx = 0; qScore = 0; loadQ(); };
+loadQ();
+
+// ================= MASTER LOOP =================
+let lastTs = performance.now();
+function loop(now) {
+  const dt = Math.min(0.04, (now - lastTs) / 1000);
+  lastTs = now;
+
+  if (curTab === 0) stepTia(dt);
+  else if (curTab === 1) stepWP(dt);
+  else if (curTab === 2) stepFly(dt);
+  else if (curTab === 3) stepHang(dt);
+
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
