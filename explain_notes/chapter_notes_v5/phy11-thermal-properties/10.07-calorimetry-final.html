@@ -617,7 +617,7 @@ footer {
       </label>
     </div>
 
-    <p class="small">Model: specific heat of aluminium inferred from NCERT Example 10.3 (about 912 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>), water 4180 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>, copper 386 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>; cup and water begin at 20 &deg;C. The sliders represent complete mixing, not the speed of the process.</p>
+    <p class="small">Model: specific heat of aluminium inferred from NCERT Example 10.3 (about 911 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>), water 4180 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>, copper 386 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>; cup and water begin at 20 &deg;C. The sliders represent complete mixing, not the speed of the process.</p>
 
     <!-- Inline Predict 1 -->
     <div class="predict-card">
@@ -665,7 +665,7 @@ footer {
     <!-- VISUAL FIRST: Heat-Capacity Balance Seesaw -->
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
       <h3>Visual: Why <i>T</i><sub>f</sub> is a weighted balance point</h3>
-      <span class="small">Drag the heat-capacity weights</span>
+      <span class="small">Choose a preset to change the heat-capacity weights</span>
     </div>
 
     <div class="stage-wrap">
@@ -716,7 +716,14 @@ footer {
         T_f &= \frac{C_h T_h + C_c T_c}{C_h + C_c}
         \end{aligned}$$
       </div>
-      <p class="small">Here $C_h = m_{\mathrm{Al}} s_{\mathrm{Al}}$ and $C_c = m_{\mathrm{w}} s_{\mathrm{w}} + m_{\mathrm{Cu}} s_{\mathrm{Cu}}$ are total heat capacities (in J K<sup>&minus;1</sup>), not temperatures. Only include bodies that actually exchange heat.</p>
+      <p class="small">These are the total heat capacities of the hot and cold sides:</p>
+      <div class="math-scroll">
+        $\begin{aligned}
+        C_h &= m_{\mathrm{Al}}s_{\mathrm{Al}} \\
+        C_c &= m_{\mathrm{w}}s_{\mathrm{w}} + m_{\mathrm{Cu}}s_{\mathrm{Cu}}
+        \end{aligned}$
+      </div>
+      <p class="small">Each has units of J K<sup>&minus;1</sup>; neither is a temperature. Include every body that actually exchanges heat.</p>
     </div>
 
     <div class="verdict note">
@@ -752,7 +759,7 @@ footer {
     <p class="small">Tap a part on the schematic or a button below to inspect its role.</p>
 
     <div class="stage-wrap" style="padding:10px;">
-      <svg id="cal-svg" viewBox="0 0 420 260" width="100%" style="display:block;max-height:260px;" role="img" aria-label="Labelled schematic of a calorimeter">
+      <svg id="cal-svg" viewBox="0 0 446 260" width="100%" style="display:block;max-height:260px;" role="img" aria-label="Labelled schematic of a calorimeter">
         <!-- Wooden outer jacket (B) -->
         <g id="svg-part-B" style="cursor:pointer;" onclick="selectCalPart('B')">
           <rect x="82" y="56" width="210" height="186" rx="10" fill="#d9b38c" stroke="#8a5a2b" stroke-width="2.5"/>
@@ -918,7 +925,18 @@ footer {
     <div class="meta-grid">
       <div class="meta-row">
         <strong class="m-tag">Given</strong><br>
-        $m_{\mathrm{Al}} = 0.047\text{ kg}$, $m_{\mathrm{w}} = 0.25\text{ kg}$, $m_{\mathrm{Cu}} = 0.14\text{ kg}$. Initial temperatures: aluminium $100\text{ }^\circ\text{C}$, water and cup $20\text{ }^\circ\text{C}$. Final temperature $23\text{ }^\circ\text{C}$. $s_{\mathrm{w}} = 4180\text{ J kg}^{-1}\text{ K}^{-1}$, $s_{\mathrm{Cu}} = 386\text{ J kg}^{-1}\text{ K}^{-1}$.
+        <div class="math-scroll">
+          $\begin{aligned}
+          m_{\mathrm{Al}} &= 0.047\text{ kg} \\
+          m_{\mathrm{w}} &= 0.25\text{ kg} \\
+          m_{\mathrm{Cu}} &= 0.14\text{ kg} \\
+          T_{\mathrm{Al},i} &= 100\,^\circ\mathrm{C} \\
+          T_{\mathrm{w},i} = T_{\mathrm{Cu},i} &= 20\,^\circ\mathrm{C} \\
+          T_f &= 23\,^\circ\mathrm{C} \\
+          s_{\mathrm{w}} &= 4180\text{ J kg}^{-1}\text{ K}^{-1} \\
+          s_{\mathrm{Cu}} &= 386\text{ J kg}^{-1}\text{ K}^{-1}
+          \end{aligned}$
+        </div>
       </div>
       <div class="meta-row">
         <strong class="m-tag">To find</strong><br>
@@ -1084,7 +1102,7 @@ footer {
   <!-- EXEMPLAR 11.20 -->
   <div class="panel">
     <h3>Exemplar 11.20 &middot; When freezing itself releases heat</h3>
-    <p>A 100 g sample of liquid water has been supercooled to &minus;10 &deg;C. A disturbance causes some to freeze. Estimate the final temperature and mass that freezes. Given $s_{\mathrm{w}} = 1\text{ cal g}^{-1}\text{ }^\circ\text{C}^{-1}$ and latent heat of fusion $L = 80\text{ cal g}^{-1}$.</p>
+    <p>A 100 g sample of liquid water has been supercooled to &minus;10 &deg;C. A disturbance causes some to freeze. Estimate the final temperature and mass that freezes, using the values in the Given box below.</p>
 
     <!-- VISUAL FIRST: Supercooled Beaker Simulation -->
     <div class="stage-wrap">
@@ -1119,7 +1137,14 @@ footer {
     <div class="meta-grid">
       <div class="meta-row">
         <strong class="m-tag">Given</strong><br>
-        $100\text{ g}$ supercooled water at $-10\text{ }^\circ\text{C}$; specific heat of water $s_{\mathrm{w}} = 1\text{ cal g}^{-1}\text{ }^\circ\text{C}^{-1}$; latent heat of fusion $L = 80\text{ cal g}^{-1}$.
+        <div class="math-scroll">
+          $\begin{aligned}
+          m_{\mathrm{sample}} &= 100\text{ g} \\
+          T_i &= -10\,^\circ\mathrm{C} \\
+          s_{\mathrm{w}} &= 1\text{ cal g}^{-1}\,^\circ\text{C}^{-1} \\
+          L &= 80\text{ cal g}^{-1}
+          \end{aligned}$
+        </div>
       </div>
       <div class="meta-row">
         <strong class="m-tag">To find</strong><br>
@@ -1241,6 +1266,7 @@ footer {
 
   <footer>
     <div>Source: NCERT Class 11 Physics, Chapter 10 &sect;10.7 (calorimetry, Fig. 10.20, Example 10.3); specific heat values from &sect;10.6; NCERT Physics Exemplar, older Chapter 11, questions 11.20&ndash;11.21.</div>
+    <div><a href="https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/physics/keep311.pdf" target="_blank" rel="noopener noreferrer">Open official NCERT Exemplar questions (PDF)</a></div>
     <div>The heat lab and animations are ideal models designed to build intuition, not real-time experimental timing simulations.</div>
   </footer>
 </main>
@@ -1249,7 +1275,7 @@ footer {
 /* ============================================================
    CONSTANTS & HELPERS
    ============================================================ */
-const S_AL = 912;   // J kg^-1 K^-1 (inferred from NCERT Example 10.3)
+const S_AL = 3297.12 / (0.047 * 77); // 911.06 J kg^-1 K^-1, consistent with Example 10.3
 const S_W  = 4180;  // J kg^-1 K^-1
 const S_CU = 386;   // J kg^-1 K^-1
 const M_CU = 0.14;  // kg
@@ -1743,7 +1769,7 @@ function drawBucketScene(p) {
   const t1 = 20 + (40 - 20) * Math.exp(-k1 * p * 1.5);
   const hotWaitT = 20 + (80 - 20) * Math.exp(-k2 * p * 1.5);
   const t2Final = (hotWaitT + 2 * 20) / 3;
-  const showMixed2 = p >= 0.96;
+  const showMixed2 = p >= 1;
 
   // Left bucket: Option (i) Mix First
   drawBucket(ctx, 90, 62, 165, 115, 0.85, '#0f9467', t1, 'Option (i): Mix first', 'Full bucket · gentler cooling');
@@ -1864,7 +1890,7 @@ function drawIceScene(ease) {
 
   // Ice crystals forming at top (12.5% visual band)
   if (ease > 0.01) {
-    const iceH = 26 * ease;
+    const iceH = 16 * ease; // ~13.6% of volume at 12.5 g ice, allowing for ice's lower density
     ctx.fillStyle = '#ede7fe';
     ctx.strokeStyle = '#7046d8';
     ctx.lineWidth = 2;
@@ -1875,7 +1901,7 @@ function drawIceScene(ease) {
       ctx.fillStyle = '#c76f07';
       ctx.font = '800 12px -apple-system, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Latent heat released (+1000 cal) ↓', 320, 128 + ease * 18);
+      ctx.fillText('Heat released: ' + Math.round(1000 * ease) + ' cal ↓', 320, 128 + ease * 18);
     } else {
       ctx.fillStyle = '#7046d8';
       ctx.font = '800 12.5px -apple-system, sans-serif';
