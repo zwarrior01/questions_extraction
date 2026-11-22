@@ -24,7 +24,7 @@ main{max-width:980px;margin:auto;display:grid;gap:18px;padding:16px 13px 52px}bu
 <div class="chips"><span>Live visual experiments</span><span>Linear · Area · Volume</span><span>12 worked Exemplar questions</span><span>Tap-to-reveal recall</span></div></header>
 <section class="card" id="hook"><div class="eyebrow">01 / Start with a real observation</div><h2>Why does a hot metal lid become easier to open?</h2><p>Brass expands more than Pyrex glass for the same temperature rise. Model a tight-fitting <strong>70 mm diameter</strong> metal ring around a glass neck. Warm both together and watch their sizes change.</p>
 <div class="control"><label for="lidHeat">Temperature rise: <output id="lidTemp" for="lidHeat">50 °C</output></label><input type="range" min="0" max="100" value="50" step="5" id="lidHeat"><div class="rangeends"><span>No warming</span><span>100 °C rise</span></div></div>
-<figure class="fig"><svg viewBox="0 0 340 220" role="img" aria-labelledby="lidTitle lidDesc"><title id="lidTitle">Top view of expanding metal ring and glass neck</title><desc id="lidDesc">Two concentric outlines expand with temperature; their tiny real difference is highly magnified for visibility.</desc><circle cx="168" cy="109" r="83" fill="#d9eef9" stroke="#0a779b" stroke-width="2"/><circle id="glassCircle" cx="168" cy="109" r="83" fill="#e5f5fa" stroke="#0a779b" stroke-width="4"/><circle id="metalCircle" cx="168" cy="109" r="86" fill="none" stroke="#ce7539" stroke-width="7"/><circle cx="168" cy="109" r="82" fill="none" stroke="#8fa9b9" stroke-dasharray="4 4" stroke-width="1.5"/><text x="9" y="18" fill="#3d6476" font-size="12">Top view · expansion visually magnified</text><line x1="230" y1="39" x2="286" y2="33" stroke="#bc642f"/><text x="259" y="25" fill="#9b4e1f" font-size="12">metal</text><line x1="218" y1="151" x2="289" y2="177" stroke="#0a779b"/><text x="263" y="192" fill="#0a6687" font-size="12">glass</text><text x="117" y="115" font-size="13" fill="#2f647e">70 mm initial</text></svg><figcaption>Illustrative ring-and-neck model, not an accurate depiction of threads or lid seals. Expansion is exaggerated for visibility.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 340 220" role="img" aria-labelledby="lidTitle lidDesc"><title id="lidTitle">Top view of expanding metal ring and glass neck</title><desc id="lidDesc">Two concentric outlines expand with temperature; their tiny real difference is highly magnified for visibility.</desc><circle cx="168" cy="109" r="83" fill="#d9eef9" stroke="#0a779b" stroke-width="2"/><circle id="glassCircle" cx="168" cy="109" r="83" fill="#e5f5fa" stroke="#0a779b" stroke-width="4"/><circle id="metalCircle" cx="168" cy="109" r="83" fill="none" stroke="#ce7539" stroke-width="7"/><circle cx="168" cy="109" r="82" fill="none" stroke="#8fa9b9" stroke-dasharray="4 4" stroke-width="1.5"/><text x="9" y="18" fill="#3d6476" font-size="12">Top view · expansion visually magnified</text><line x1="230" y1="39" x2="286" y2="33" stroke="#bc642f"/><text x="259" y="25" fill="#9b4e1f" font-size="12">metal</text><line x1="218" y1="151" x2="289" y2="177" stroke="#0a779b"/><text x="263" y="192" fill="#0a6687" font-size="12">glass</text><text x="117" y="115" font-size="13" fill="#2f647e">70 mm initial</text></svg><figcaption>Illustrative ring-and-neck model, not an accurate depiction of threads or lid seals. Expansion is exaggerated for visibility.</figcaption></figure>
 <div class="readouts" aria-live="polite"><div class="readout"><small>Brass diameter gain</small><strong id="metalGain">0.063 mm</strong></div><div class="readout"><small>Pyrex diameter gain</small><strong id="glassGain">0.011 mm</strong></div><div class="readout highlight"><small>Extra clearance</small><strong id="clearance">0.052 mm</strong></div></div>
 <p class="status" id="lidInsight" aria-live="polite">The metal ring grows slightly more than the glass neck, making the initially tight fit looser.</p>
 <details class="predict"><summary>Predict here: If metal and glass had identical expansion coefficients, would their heating alone create extra clearance?</summary><div><strong>No.</strong> For an initially matched diameter, equal fractional expansion keeps their diameters matched. Real lids also depend on friction, seals and temperature distribution.</div></details>
@@ -125,7 +125,7 @@ by("lidTemp").textContent=dt+" °C";
 by("metalGain").textContent=fixed(metal,3)+" mm";
 by("glassGain").textContent=fixed(glass,3)+" mm";
 by("clearance").textContent=fixed(gap,3)+" mm";
-by("metalCircle").setAttribute("r",String(83+3+Math.min(22,metal*150)));
+by("metalCircle").setAttribute("r",String(83+Math.min(22,metal*150)));
 by("glassCircle").setAttribute("r",String(83+Math.min(4,glass*150)));
 by("lidInsight").textContent=dt===0?"At the starting temperature there is no expansion-driven extra clearance.":"At this temperature rise, the brass ring gains "+fixed(gap,3)+" mm more diameter than the glass. The tiny real difference is magnified in the drawing.";
 }
@@ -135,7 +135,7 @@ by("rodTemp").textContent=dt+" °C";
 [["al",2.5e-5],["cu",1.7e-5],["py",.32e-5]].forEach(([id,alpha])=>{
 const gain=alpha*dt*1000;
 by(id+"Gain").textContent=fixed(gain,3)+" mm";
-by(id+"Bar").style.width=(dt===0?0:gain/(.0025*100*1000)*100)+"%";
+by(id+"Bar").style.width=(dt===0?0:gain/2.5*100)+"%";
 });
 }
 function updateRail(){
