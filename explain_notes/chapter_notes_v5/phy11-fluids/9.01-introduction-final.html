@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>9.1 Introduction — Mechanical Properties of Fluids | Class 11</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --card: #faf9f6;
+    --border: #e3dfd5;
+    --text: #1d2433;
+    --muted: #677085;
+    --soft: #3b4456;
+    /* Consistent physics colour coding */
+    --solid: #d6345a;
+    --liquid: #0b7fb8;
+    --gas: #7046d8;
+    --shear: #c76f07;
+    --ok: #0f9467;
+    --blue: #0b7fb8;
+    --green: #0f9467;
+    --amber: #c76f07;
+    --rose: #d6345a;
+    --violet: #7046d8;
+    --shadow: 0 1px 2px rgba(40,36,25,.06), 0 4px 14px rgba(40,36,25,.05);
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--text); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 100;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Sticky compact top nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245, 243, 238, .92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 600px; margin: 0 auto;
+    padding: 8px max(12px, env(safe-area-inset-left));
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav a {
+    flex: 0 0 auto; text-decoration: none;
+    font-size: 11.5px; font-weight: 800; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .topnav a:hover, .topnav a.active {
+    background: var(--text); color: #fff; border-color: var(--text);
+  }
+
+  main {
+    max-width: 600px; margin: 0 auto;
+    padding: 16px max(14px, env(safe-area-inset-left)) 48px;
+    display: grid; gap: 16px;
+  }
+
+  /* Header */
+  .kicker {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  h1 {
+    font-size: 26px; font-weight: 850; letter-spacing: -.025em;
+    line-height: 1.15; margin-top: 4px;
+  }
+  .sub { color: var(--soft); font-size: 14.5px; margin-top: 6px; }
+  .meta-pills {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+  }
+  .meta-pills span {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px 9px; border-radius: 999px;
+  }
+
+  /* Colour key bar */
+  .colour-key {
+    display: flex; flex-wrap: wrap; gap: 6px 12px;
+    font-size: 11.5px; font-weight: 700; color: var(--soft);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 8px 12px;
+  }
+  .dot {
+    display: inline-block; width: 9px; height: 9px;
+    border-radius: 999px; margin-right: 5px; vertical-align: -1px;
+  }
+
+  /* Step pills (Rolling Race style) */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .steps button {
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 8px 4px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; min-height: 38px;
+  }
+  .steps button:disabled { opacity: .45; cursor: not-allowed; }
+  .steps button.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+  /* Stage canvas wrapper */
+  .stage-wrap {
+    position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, #edf4f9 0%, #f8f6f1 72%, #efeae0 100%);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .stage-wrap canvas { width: 100%; display: block; touch-action: pan-y; }
+  .stage-pill {
+    position: absolute; top: 8px; left: 8px;
+    font: 800 11px ui-monospace, Menlo, monospace;
+    padding: 4px 9px; border-radius: 7px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border);
+    color: var(--soft); pointer-events: none;
+  }
+  .stage-badge {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 9px; border-radius: 7px;
+    background: rgba(255,255,255,.94); border: 1px solid var(--border);
+    color: var(--amber); pointer-events: none;
+  }
+  .stage-legend {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px;
+    padding: 6px 10px; font-size: 11px; font-weight: 700; color: var(--soft);
+    background: rgba(255,255,255,.88); border-top: 1px solid var(--border);
+  }
+
+  /* Panels / Cards */
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 15px; box-shadow: var(--shadow);
+    display: grid; gap: 11px;
+  }
+  .sec-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .sec-tag.blue { color: var(--blue); }
+  .sec-tag.violet { color: var(--violet); }
+  .sec-tag.green { color: var(--green); }
+  .panel h2 { font-size: 18px; font-weight: 850; line-height: 1.25; letter-spacing: -.015em; }
+  .panel h3 { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .panel p { font-size: 14px; color: var(--soft); }
+  .small { font-size: 12.5px !important; color: var(--muted) !important; }
+
+  /* Prediction grids */
+  .pred-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  @media (max-width: 420px) {
+    .pred-grid-5 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .pbtn {
+    font: inherit; display: grid; justify-items: center; align-content: center; gap: 4px;
+    padding: 9px 4px 8px; border-radius: 11px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--soft);
+    font-size: 11px; font-weight: 800; line-height: 1.2; text-align: center;
+    cursor: pointer; min-height: 68px;
+  }
+  .pbtn svg { width: 28px; height: 28px; }
+  .pbtn.selected {
+    border-color: var(--text); background: #fff;
+    box-shadow: 0 0 0 2px var(--text) inset; color: var(--text);
+  }
+
+  /* Buttons */
+  .btn {
+    font: inherit; min-height: 45px; padding: 10px 14px;
+    border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: transform .08s, background .15s;
+  }
+  .btn.go { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn:disabled { background: #e9e6df; color: #8f95a3; border-color: #e9e6df; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Segmented controls */
+  .seg {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px;
+    background: #efece4; padding: 4px; border-radius: 11px;
+  }
+  .seg button {
+    font: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 8px 6px; border: none; border-radius: 8px;
+    background: transparent; color: var(--muted); cursor: pointer;
+    min-height: 38px;
+  }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .seg button.on.c-solid { color: var(--solid); }
+  .seg button.on.c-liquid { color: var(--liquid); }
+  .seg button.on.c-gas { color: var(--gas); }
+  .seg button.on.c-shear { color: var(--shear); }
+
+  /* Live track bars */
+  .track { display: grid; gap: 7px; }
+  .lane { display: grid; grid-template-columns: 82px 1fr 56px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .lane .bar { height: 10px; background: #ece8df; border-radius: 999px; overflow: hidden; }
+  .lane .bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .08s linear; }
+  .lane .val { font: 700 11px ui-monospace, Menlo, monospace; color: var(--muted); text-align: right; }
+
+  /* Verdicts & Callouts */
+  .verdict { padding: 10px 12px; border-radius: 11px; font-size: 13.5px; line-height: 1.45; }
+  .verdict.ok { background: #e7f6ef; color: #0d4f39; border-left: 4px solid var(--green); }
+  .verdict.bad { background: #fdf0e1; color: #6b3d05; border-left: 4px solid var(--amber); }
+
+  .explain { display: grid; gap: 8px; background: #f7f5ef; border-radius: 11px; padding: 12px; }
+  .explain p { font-size: 13.5px; color: var(--text); }
+  .rule {
+    background: #fff; border: 1.5px solid var(--text); border-radius: 10px;
+    padding: 10px 12px; font-size: 13.5px; font-weight: 700; color: var(--text);
+  }
+  .note {
+    background: #eaf4fb; border-left: 4px solid var(--blue);
+    border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #163a52;
+  }
+  .note.amber {
+    background: #fdf4e7; border-left-color: var(--amber); color: #5c3405;
+  }
+  .note.violet {
+    background: #f2edfd; border-left-color: var(--violet); color: #341d6b;
+  }
+
+  /* Inline Predict-and-Reveal box */
+  .predict-box {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 12px; display: grid; gap: 9px;
+  }
+  .predict-tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--amber);
+  }
+  .predict-q { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .choice-list { display: grid; gap: 7px; }
+  .choice {
+    font: inherit; text-align: left; width: 100%;
+    padding: 10px 12px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px;
+    transition: border-color .15s, background .15s;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--soft); }
+  .choice .letter {
+    flex: 0 0 22px; height: 22px; border-radius: 999px;
+    display: inline-grid; place-items: center;
+    font-size: 11px; font-weight: 800; background: #efece4; color: var(--soft);
+  }
+  .choice.picked-ok { border-color: var(--green); background: #e7f6ef; color: #0d4f39; }
+  .choice.picked-ok .letter { background: var(--green); color: #fff; }
+  .choice.picked-bad { border-color: var(--amber); background: #fdf0e1; color: #6b3d05; }
+  .choice.picked-bad .letter { background: var(--amber); color: #fff; }
+  .choice.reveal-ok { border-color: var(--green); background: #f2fbf7; }
+  .choice.reveal-ok .letter { background: var(--green); color: #fff; }
+
+  /* Slider */
+  .sl { display: grid; gap: 4px; }
+  .sl label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--soft); }
+  .sl label b { font-family: ui-monospace, Menlo, monospace; color: var(--blue); }
+  input[type=range] { width: 100%; height: 30px; accent-color: var(--blue); cursor: pointer; }
+
+  /* Comparison cards + Table */
+  .tri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 440px) { .tri-grid { grid-template-columns: 1fr; } }
+  .mini-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-top: 3px solid var(--border); border-radius: 11px; padding: 10px;
+    display: grid; gap: 4px;
+  }
+  .mini-card.c-solid { border-top-color: var(--solid); }
+  .mini-card.c-liquid { border-top-color: var(--liquid); }
+  .mini-card.c-gas { border-top-color: var(--gas); }
+  .mini-card .badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .mini-card h3 { font-size: 14px; }
+  .mini-card p { font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 340px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: var(--card); }
+
+  /* Chapter Map cards */
+  .map-grid { display: grid; gap: 9px; }
+  .map-card {
+    display: grid; grid-template-columns: 56px 1fr; gap: 11px; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+  }
+  .map-icon {
+    width: 56px; height: 56px; border-radius: 11px; background: var(--surface);
+    border: 1px solid var(--border); display: grid; place-items: center;
+  }
+  .map-card .sec-num { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); }
+  .map-card h3 { font-size: 14.5px; margin-top: 1px; }
+  .map-card p { font-size: 13px; color: var(--soft); margin-top: 2px; line-height: 1.4; }
+  .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 420px) { .duo-grid { grid-template-columns: 1fr; } }
+
+  /* Exemplar Board */
+  .ex-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px; display: grid; gap: 10px;
+  }
+  .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+  .ex-pill {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; background: #eaf4fb; color: var(--blue);
+  }
+  .kv-grid { display: grid; gap: 6px; }
+  .kv { display: grid; grid-template-columns: 62px 1fr; gap: 8px; font-size: 13.5px; align-items: baseline; }
+  .kv b { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .board {
+    background: #ffffff; border: 1px solid var(--border);
+    border-left: 4px solid var(--blue); border-radius: 10px;
+    padding: 11px 12px; overflow-x: auto;
+  }
+  .board-title {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--muted); margin-bottom: 6px;
+  }
+  .ans-bar {
+    background: #e7f6ef; border: 1px solid #bde5d4; color: #0d4f39;
+    border-radius: 9px; padding: 8px 11px; font-size: 13.5px; font-weight: 800;
+  }
+
+  /* Recall Accordion */
+  .recall-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .progress-pill {
+    font: 800 11.5px ui-monospace, Menlo, monospace;
+    padding: 4px 10px; border-radius: 999px;
+    background: #efece4; color: var(--soft);
+  }
+  details.recall-item {
+    border: 1px solid var(--border); border-radius: 11px; background: var(--card);
+    overflow: hidden;
+  }
+  details.recall-item > summary {
+    cursor: pointer; padding: 11px 12px; font-size: 14px; font-weight: 750;
+    list-style: none; display: flex; align-items: flex-start; gap: 8px; color: var(--text);
+  }
+  details.recall-item > summary::-webkit-details-marker { display: none; }
+  details.recall-item > summary::before {
+    content: "▸"; color: var(--blue); font-weight: 900; margin-top: 1px;
+  }
+  details.recall-item[open] > summary::before { content: "▾"; color: var(--green); }
+  details.recall-item[open] { border-color: #c9dfd5; background: #f8fcfa; }
+  details.recall-item .ans {
+    padding: 0 12px 12px 26px; font-size: 13.5px; color: var(--soft); line-height: 1.5;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 8px 4px 20px; display: grid; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  footer a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#hook">Skip to lesson</a>
+
+<nav class="topnav" aria-label="Section navigation">
+  <div class="topnav-inner">
+    <a href="#hook" class="active">Start</a>
+    <a href="#sec-flows">What flows?</a>
+    <a href="#sec-compare">Compare</a>
+    <a href="#sec-pressure">Pressure</a>
+    <a href="#sec-shear">Shear</a>
+    <a href="#sec-map">Chapter map</a>
+    <a href="#sec-exemplar">Exemplar</a>
+    <a href="#sec-recall">Recall</a>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HEADER -->
+  <header>
+    <div class="kicker">NCERT Class 11 Physics · Chapter 9 · Section 9.1</div>
+    <h1>What makes a fluid flow?</h1>
+    <p class="sub">Water holds no shape. Air spreads to every corner. Honey pours slowly. These look different, but one physical idea connects them all.</p>
+    <div class="meta-pills">
+      <span>~9-minute visual lab</span>
+      <span>1 hook + 3 predict-and-reveal labs</span>
+      <span>Mobile-first</span>
+    </div>
+  </header>
+
+  <div class="colour-key" aria-label="Colour coding key">
+    <span><i class="dot" style="background:var(--solid)"></i>Solid</span>
+    <span><i class="dot" style="background:var(--liquid)"></i>Liquid (water)</span>
+    <span><i class="dot" style="background:var(--gas)"></i>Gas (air)</span>
+    <span><i class="dot" style="background:var(--shear)"></i>Shear / viscosity</span>
+  </div>
+
+  <!-- =========================================================
+       HOOK EXPERIMENT: PREDICT -> WATCH -> WHY (Rolling Race style)
+       ========================================================= -->
+  <section id="hook" style="display:grid;gap:10px;">
+    <nav class="steps" id="hook-steps" aria-label="Hook experiment steps">
+      <button data-s="1" class="on">1 Predict</button>
+      <button data-s="2" disabled>2 Watch</button>
+      <button data-s="3" disabled>3 Why?</button>
+    </nav>
+
+    <div class="stage-wrap">
+      <div class="stage-pill" id="hook-timer">t = 0.0 s</div>
+      <div class="stage-badge" id="hook-badge">Ready · Sideways push <i>F</i><sub>∥</sub></div>
+      <canvas id="hook-canvas" width="560" height="240" aria-label="Sideways push simulation comparing solid, liquid and gas"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--solid)"></i>Rubber block (solid)</span>
+        <span><i class="dot" style="background:var(--liquid)"></i>Water layer (liquid)</span>
+        <span><i class="dot" style="background:var(--gas)"></i>Air layer (gas)</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Predict -->
+    <div class="panel" id="hp1">
+      <div class="sec-tag">Hook Experiment · Step 1 · Predict</div>
+      <h2>Give all three the same tiny, steady sideways push.</h2>
+      <p>A top plate rests on three substances: a rubber block, a layer of water, and trapped air. You pull each top plate sideways with a small, constant shearing force (<i>F</i><sub>∥</sub>). <b>Which substance(s) keep moving continuously without stopping?</b></p>
+      <div class="pred-grid-5" id="hook-pred-grid">
+        <button class="pbtn" data-p="solid">
+          <svg viewBox="0 0 32 32"><rect x="6" y="7" width="20" height="18" rx="3" fill="#d6345a"/></svg>
+          <span>Solid<br>only</span>
+        </button>
+        <button class="pbtn" data-p="liquid">
+          <svg viewBox="0 0 32 32"><path d="M5 14 Q11 10 16 14 T27 14 V25 H5 Z" fill="#0b7fb8"/></svg>
+          <span>Liquid<br>only</span>
+        </button>
+        <button class="pbtn" data-p="gas">
+          <svg viewBox="0 0 32 32"><circle cx="10" cy="11" r="2.6" fill="#7046d8"/><circle cx="21" cy="10" r="2.6" fill="#7046d8"/><circle cx="15" cy="18" r="2.6" fill="#7046d8"/><circle cx="23" cy="21" r="2.6" fill="#7046d8"/><circle cx="9" cy="22" r="2.6" fill="#7046d8"/></svg>
+          <span>Gas<br>only</span>
+        </button>
+        <button class="pbtn" data-p="both">
+          <svg viewBox="0 0 32 32"><path d="M4 18 Q10 15 16 18 T28 18 V26 H4 Z" fill="#0b7fb8"/><circle cx="10" cy="9" r="2.5" fill="#7046d8"/><circle cx="22" cy="10" r="2.5" fill="#7046d8"/><circle cx="16" cy="7" r="2.5" fill="#7046d8"/></svg>
+          <span>Liquid<br>&amp; Gas</span>
+        </button>
+        <button class="pbtn" data-p="all">
+          <svg viewBox="0 0 32 32"><rect x="4" y="10" width="7" height="12" rx="1.5" fill="#d6345a"/><rect x="13" y="10" width="7" height="12" rx="1.5" fill="#0b7fb8"/><rect x="22" y="10" width="7" height="12" rx="1.5" fill="#7046d8"/></svg>
+          <span>All<br>three</span>
+        </button>
+      </div>
+      <button class="btn go" id="hook-go" disabled>Pick your guess first</button>
+    </div>
+
+    <!-- Step 2: Watch -->
+    <div class="panel" id="hp2" hidden>
+      <div class="sec-tag">Hook Experiment · Step 2 · Watch</div>
+      <p>Watch the top plates and the particles underneath as the steady sideways force <i>F</i><sub>∥</sub> keeps pulling.</p>
+      <div class="track">
+        <div class="lane"><span><i class="dot" style="background:var(--solid)"></i>Solid</span><div class="bar"><i id="hb-solid" style="background:var(--solid)"></i></div><span class="val" id="hv-solid">0 px</span></div>
+        <div class="lane"><span><i class="dot" style="background:var(--liquid)"></i>Liquid</span><div class="bar"><i id="hb-liquid" style="background:var(--liquid)"></i></div><span class="val" id="hv-liquid">0 px</span></div>
+        <div class="lane"><span><i class="dot" style="background:var(--gas)"></i>Gas</span><div class="bar"><i id="hb-gas" style="background:var(--gas)"></i></div><span class="val" id="hv-gas">0 px</span></div>
+      </div>
+      <button class="btn" id="hook-pause">Pause</button>
+    </div>
+
+    <!-- Step 3: Why? -->
+    <div class="panel" id="hp3" hidden>
+      <div class="sec-tag">Hook Experiment · Step 3 · Why?</div>
+      <div class="verdict" id="hook-verdict"></div>
+      <div class="explain">
+        <p><b>1. Solid stops:</b> The rubber block tilts slightly, builds an internal restoring shear stress, and locks into static equilibrium.</p>
+        <p><b>2. Liquid &amp; gas keep sliding:</b> Neither water nor air can hold a static sideways (shearing) force in equilibrium. As long as the push continues, their layers keep sliding past one another — they <b>flow</b>.</p>
+        <div class="rule">Big idea of Section 9.1: A fluid is a substance that can flow. Both liquids and gases are fluids.</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="hook-replay">↺ Replay test</button>
+        <a class="btn go" href="#sec-flows" style="display:grid;place-items:center;text-decoration:none;">Explore shape vs volume →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 01 · WHAT FLOWS? (CONTAINER POURING LAB)
+       ========================================================= -->
+  <section class="panel" id="sec-flows">
+    <div class="sec-tag blue">01 · Start with one idea</div>
+    <h2>A fluid is a substance that can flow.</h2>
+
+    <!-- Visual First -->
+    <div class="seg" id="mat-seg" role="tablist" aria-label="Choose material">
+      <button class="c-solid" data-m="solid">Solid</button>
+      <button class="on c-liquid" data-m="liquid">Liquid</button>
+      <button class="c-gas" data-m="gas">Gas</button>
+    </div>
+    <div class="seg" id="cont-seg" role="tablist" aria-label="Choose container">
+      <button class="on" data-c="tall">Tall glass (open)</button>
+      <button data-c="wide">Wide bowl (open)</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-pill" id="pour-pill">Volume: 250 mL</div>
+      <div class="stage-badge" id="pour-badge" style="color:var(--liquid)">Liquid · Own volume</div>
+      <canvas id="pour-canvas" width="560" height="220" aria-label="Interactive open container showing solid, liquid, and gas behaviour"></canvas>
+    </div>
+
+    <p id="pour-caption"><b>Liquid:</b> adopts the lower part of a container and has a free surface. Its volume changes little under ordinary changes in pressure.</p>
+    <p class="small">Schematic: the container is open; the gas illustration assumes gas is present throughout the available space and can escape an open top.</p>
+
+    <p>A liquid and a gas both change shape to match their surroundings. Unlike a solid, neither can maintain a fixed shape when even a small sustained sideways (shearing) force acts.</p>
+
+    <!-- Predict 01 right here -->
+    <div class="predict-box" data-predict="p1">
+      <div class="predict-tag">Predict 01 · Commit before revealing</div>
+      <div class="predict-q">You pour 250 mL of water from a tall glass into a wide bowl. Ignoring spills, what changes?</div>
+      <div class="choice-list">
+        <button class="choice" data-ok="1"><span class="letter">A</span>Its shape changes; its volume stays essentially the same.</button>
+        <button class="choice" data-ok="0"><span class="letter">B</span>Both shape and volume become much smaller.</button>
+        <button class="choice" data-ok="0"><span class="letter">C</span>Neither shape nor volume can change.</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 02 · SOLID VS LIQUID VS GAS
+       ========================================================= -->
+  <section class="panel" id="sec-compare">
+    <div class="sec-tag violet">02 · The comparison that clears up the chapter</div>
+    <h2>Solid vs liquid vs gas</h2>
+
+    <!-- Visual First: Live 3-state particle box -->
+    <div class="stage-wrap">
+      <canvas id="states-canvas" width="560" height="185" aria-label="Live particle comparison of solid, liquid, and gas"></canvas>
+      <div class="stage-legend">
+        <span><i class="dot" style="background:var(--solid)"></i>Fixed lattice</span>
+        <span><i class="dot" style="background:var(--liquid)"></i>Close, sliding</span>
+        <span><i class="dot" style="background:var(--gas)"></i>Far apart, rapid</span>
+      </div>
+    </div>
+    <button class="btn" id="btn-jiggle">Tap to shake containers</button>
+
+    <div class="tri-grid">
+      <div class="mini-card c-solid">
+        <span class="badge" style="color:var(--solid)">Solid</span>
+        <h3>Own shape</h3>
+        <p>Retains a definite shape and nearly definite volume under ordinary conditions.</p>
+      </div>
+      <div class="mini-card c-liquid">
+        <span class="badge" style="color:var(--liquid)">Liquid · fluid</span>
+        <h3>Own volume</h3>
+        <p>Takes container shape; with gravity it usually forms a free surface.</p>
+      </div>
+      <div class="mini-card c-gas">
+        <span class="badge" style="color:var(--gas)">Gas · fluid</span>
+        <h3>Neither</h3>
+        <p>Spreads through the entire available volume of a closed container.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th style="color:var(--solid)">Solid</th>
+            <th style="color:var(--liquid)">Liquid</th>
+            <th style="color:var(--gas)">Gas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Can flow under small sustained shear?</td>
+            <td>Not like an ordinary fluid</td>
+            <td><b>Yes</b></td>
+            <td><b>Yes</b></td>
+          </tr>
+          <tr>
+            <td>Definite shape?</td>
+            <td>Yes, ordinarily</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Definite volume at ordinary pressure?</td>
+            <td>Approximately</td>
+            <td>Approximately</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Easy to compress?</td>
+            <td>Usually no</td>
+            <td>Usually no</td>
+            <td><b>Comparatively yes</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>Coaching shortcut:</b> “Liquid and gas” is not a trick classification: both are fluids because both flow. “Not easily compressed” describes liquids and many solids; it does <i>not</i> mean absolutely incompressible.
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 03 · PRESSURE & COMPRESSIBILITY (SYRINGE LAB)
+       ========================================================= -->
+  <section class="panel" id="sec-pressure">
+    <div class="sec-tag blue">03 · Why pressure does different things</div>
+    <h2>Try pushing two sealed syringes</h2>
+
+    <!-- Visual First: Interactive Dual Syringe Canvas -->
+    <div class="stage-wrap">
+      <div class="stage-pill" id="syr-pill">Applied pressure: Low</div>
+      <canvas id="syringe-canvas" width="560" height="230" aria-label="Two sealed syringes filled with bubble-free water and trapped air"></canvas>
+    </div>
+
+    <div class="sl">
+      <label for="syr-slider">Applied pressure (qualitative) <b id="syr-val">Low</b></label>
+      <input type="range" id="syr-slider" min="0" max="100" value="10">
+    </div>
+    <p class="small" id="syr-readout">Air volume: 96% · Water volume: 99.9% (schematic comparison, not a calibrated <i>p</i>–<i>V</i> graph; in real syringes, force, temperature, walls and trapped bubbles also matter).</p>
+
+    <p>Imagine equal sealed syringes: one has trapped air, the other is completely filled with water, with no air bubble. Push both plungers with the same increasing pressure.</p>
+
+    <!-- Predict 02 right here -->
+    <div class="predict-box" data-predict="p2">
+      <div class="predict-tag">Predict 02 · Right here at the syringe</div>
+      <div class="predict-q">Which syringe's contents show a much larger fractional decrease in volume for the same pressure increase?</div>
+      <div class="choice-list">
+        <button class="choice" data-ok="0"><span class="letter">A</span>Bubble-free water</button>
+        <button class="choice" data-ok="1"><span class="letter">B</span>Trapped air</button>
+        <button class="choice" data-ok="0"><span class="letter">C</span>Both always shrink equally</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+
+    <div class="note violet">
+      <b>Connect to the previous chapter:</b> You met stress, strain and bulk modulus \(B = -\dfrac{\Delta p}{\Delta V / V}\) in <i>Mechanical Properties of Solids</i>. Here the same volume-change idea explains why “fixed volume” for liquids is a useful approximation, not an absolute law.
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 04 · NORMAL PUSH VS SIDEWAYS PUSH (SHEAR & VISCOSITY)
+       ========================================================= -->
+  <section class="panel" id="sec-shear">
+    <div class="sec-tag">04 · The real defining property</div>
+    <h2>Normal push vs sideways push</h2>
+
+    <!-- Visual First: Interactive Normal vs Shear Lab -->
+    <div class="seg" id="force-seg" role="tablist" aria-label="Choose force direction">
+      <button class="on" data-f="normal">Perpendicular: Normal (F<sub>⊥</sub>)</button>
+      <button class="c-shear" data-f="shear">Parallel: Shear (F<sub>∥</sub>)</button>
+    </div>
+    <div class="seg" id="sub-seg" role="tablist" aria-label="Choose substance">
+      <button class="c-solid" data-u="solid">Solid</button>
+      <button class="on c-liquid" data-u="water">Water (fluid)</button>
+      <button class="c-shear" data-u="honey">Honey (viscous)</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-pill" id="shear-pill">Mode: Normal compression</div>
+      <canvas id="shear-canvas" width="560" height="210" aria-label="Comparison of normal force versus sideways shear force on solid, water and honey"></canvas>
+    </div>
+
+    <div class="sl">
+      <label for="shear-slider">Applied force strength <b id="shear-val">Medium</b></label>
+      <input type="range" id="shear-slider" min="0" max="100" value="55">
+    </div>
+
+    <p id="shear-desc">A pressure-like <b>normal push</b> (<i>F</i><sub>⊥</sub>) acts perpendicular to a surface and tries to change volume. Switch to <b>Shear</b> (<i>F</i><sub>∥</sub>) to see tangential sliding!</p>
+
+    <p>A solid can support a static shear stress by deforming a limited amount. A liquid or gas does not sustain static shear in equilibrium: under a sustained nonzero shear it keeps deforming, i.e. <b>flows</b>.</p>
+
+    <div class="note amber">
+      <b>Important nuance:</b> Real fluids have <b>viscosity</b>, which resists relative motion between fluid layers. “Fluids flow” does <i>not</i> mean “zero resistance to all motion.” Try switching between Water and Honey above — that distinction becomes central in Section 9.5.
+    </div>
+
+    <!-- Predict 03 right beside the shear visual -->
+    <div class="predict-box" data-predict="p3">
+      <div class="predict-tag">Predict 03 · Right beside the shear visual</div>
+      <div class="predict-q">Apply a small sideways force to the upper layer of water and keep applying it. What happens?</div>
+      <div class="choice-list">
+        <button class="choice" data-ok="0"><span class="letter">A</span>It settles into one permanent tilted solid shape.</button>
+        <button class="choice" data-ok="1"><span class="letter">B</span>The layers continue to move relative to one another: the water flows.</button>
+        <button class="choice" data-ok="0"><span class="letter">C</span>Its volume must vanish.</button>
+      </div>
+      <div class="verdict" hidden></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 05 · BIG-PICTURE CHAPTER MAP
+       ========================================================= -->
+  <section class="panel" id="sec-map">
+    <div class="sec-tag green">05 · Big-picture chapter map</div>
+    <h2>One story, five questions</h2>
+    <p>Now that you know what flows, the rest of the chapter explains what fluids do at rest, while moving, inside themselves, and at their surfaces.</p>
+
+    <div class="seg" id="map-seg" role="tablist" aria-label="Filter chapter sections">
+      <button class="on" data-g="all">All (5)</button>
+      <button data-g="rest">At rest</button>
+      <button data-g="motion">In motion</button>
+      <button data-g="surface">Surface</button>
+    </div>
+
+    <div class="map-grid" id="map-grid">
+      <div class="map-card" data-g="rest">
+        <div class="map-icon">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <rect x="6" y="14" width="22" height="26" rx="2" fill="#d9eef9"/>
+            <path d="M28 10 L36 10 L42 40 L28 40 Z" fill="#677085"/>
+            <path d="M12 22 h10 M12 29 h12 M12 35 h14" stroke="#0b7fb8" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sec-num">9.2 · At rest</div>
+          <h3>Pressure, Pascal's law and depth</h3>
+          <p>Why are dams thicker at the bottom? How can a hydraulic lift multiply force? Pressure in static fluids.</p>
+        </div>
+      </div>
+
+      <div class="map-card" data-g="motion">
+        <div class="map-icon">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <path d="M4 12 H18 L28 18 H44 M4 36 H18 L28 30 H44" fill="none" stroke="#3b4456" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M8 20 Q20 20 28 22 H40 M8 28 Q20 28 28 26 H40" fill="none" stroke="#0b7fb8" stroke-width="2.2" stroke-dasharray="5 3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sec-num">9.3 · In motion</div>
+          <h3>Streamline flow and continuity</h3>
+          <p>Why does water speed up in a narrow pipe? Track how fluid moves through a changing cross-section.</p>
+        </div>
+      </div>
+
+      <div class="map-card" data-g="motion">
+        <div class="map-icon">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <path d="M6 34 C18 34 22 14 42 14" fill="none" stroke="#0b7fb8" stroke-width="6" stroke-linecap="round" opacity=".3"/>
+            <path d="M6 34 C18 34 22 14 42 14" fill="none" stroke="#0b7fb8" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <circle cx="14" cy="31" r="3" fill="#0f9467"/><circle cx="34" cy="15" r="3" fill="#c76f07"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sec-num">9.4 · In motion</div>
+          <h3>Bernoulli's principle</h3>
+          <p>Connect pressure, speed and height by conservation of mechanical energy — under specified ideal-flow conditions.</p>
+        </div>
+      </div>
+
+      <div class="map-card" data-g="motion">
+        <div class="map-icon">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <path d="M10 14 H38 M10 24 H30 M10 34 H20" stroke="#c76f07" stroke-width="3.2" stroke-linecap="round"/>
+            <polygon points="38,14 33,11 33,17" fill="#c76f07"/>
+            <polygon points="30,24 25,21 25,27" fill="#c76f07"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sec-num">9.5 · Inside moving fluids</div>
+          <h3>Viscosity</h3>
+          <p>Why does honey pour differently from water? Internal resistance during fluid motion and terminal speed.</p>
+        </div>
+      </div>
+
+      <div class="map-card" data-g="surface">
+        <div class="map-icon">
+          <svg viewBox="0 0 48 48" width="44" height="44">
+            <circle cx="24" cy="24" r="13" fill="#d9eef9" stroke="#0b7fb8" stroke-width="2.5"/>
+            <path d="M18 18 A8 8 0 0 1 26 15" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sec-num">9.6 · At the surface</div>
+          <h3>Surface tension</h3>
+          <p>Why are tiny drops round? Explore surface energy, contact angle, bubbles and capillary rise.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>The deep connection:</b> Newton's laws explain forces; earlier work–energy explains Bernoulli; elasticity explains the response to pressure; surface molecular forces explain droplets. Fluid mechanics unites them.
+    </div>
+
+    <div class="duo-grid">
+      <div class="mini-card c-solid">
+        <span class="badge" style="color:var(--solid)">Human body</span>
+        <h3>Blood, breathing, transport</h3>
+        <p>Blood flows through vessels; the lungs move air. Fluid behaviour matters throughout living systems.</p>
+      </div>
+      <div class="mini-card c-liquid">
+        <span class="badge" style="color:var(--liquid)">Earth</span>
+        <h3>Air and oceans</h3>
+        <p>Weather, rivers and ocean currents are large-scale examples of fluid behaviour.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 06 · NCERT EXEMPLAR BRIDGE
+       ========================================================= -->
+  <section class="panel" id="sec-exemplar">
+    <div class="sec-tag blue">06 · NCERT Exemplar bridge · Worked, not mislabelled</div>
+    <h2>Two questions that this introduction prepares you for</h2>
+    <p class="small">The official Exemplar groups the entire fluids chapter under Chapter 10 (an older numbering), whereas this textbook calls it Chapter 9. There is no Exemplar question devoted solely to the 9.1 introduction. These two nearby conceptual problems preview sections 9.2 and 9.5, so the answers below are a bridge, not a claim they belong exclusively to 9.1.</p>
+
+    <!-- Exemplar 10.7 -->
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-pill">Exemplar 10.7 · Preview of 9.2</span>
+      </div>
+      <h3>Why is pressure a scalar? (Multiple answers)</h3>
+
+      <!-- Visual first: interactive rotating submerged sensor -->
+      <div class="stage-wrap">
+        <div class="stage-pill" id="rot-pill">Surface tilt: 0° · p = 101 kPa</div>
+        <canvas id="rot-canvas" width="520" height="145" aria-label="Rotating surface inside fluid showing normal force rotates while pressure value stays unchanged"></canvas>
+      </div>
+      <div class="sl">
+        <label for="rot-slider">Rotate the submerged surface <b id="rot-val">0°</b></label>
+        <input type="range" id="rot-slider" min="0" max="360" value="0">
+      </div>
+
+      <p class="small">Relevant options: <b>(b)</b> normal-force magnitude per unit area; <b>(c)</b> normal component of force per unit area. The distractors confuse force with pressure or give an unrelated criterion.</p>
+
+      <div class="kv-grid">
+        <div class="kv"><b>Given</b><span>Pressure is defined using the component of force perpendicular to an area.</span></div>
+        <div class="kv"><b>To find</b><span>Which statements justify treating pressure as a scalar?</span></div>
+        <div class="kv"><b>Idea</b><span>A scalar specifies a magnitude, not a spatial direction. The normal direction belongs to the force on the surface, not to the pressure value.</span></div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Steps · aligned board</div>
+        $$\begin{aligned}
+        \text{Normal force magnitude} &= F_{\perp} \\
+        \text{Pressure } p &= \frac{F_{\perp}}{A} \\
+        \text{Pressure's direction} &= \text{None (scalar)}
+        \end{aligned}$$
+      </div>
+
+      <p class="small">Both <b>(b)</b> and <b>(c)</b> express the relevant normal-force magnitude. <b>(a)</b> is false: ordinary area is scalar, and a force vector cannot simply be divided by area to obtain a vector pressure. <b>(d)</b> is not why pressure is scalar.</p>
+
+      <div class="ans-bar">Answer: Options (b) and (c).</div>
+    </div>
+
+    <!-- Exemplar 10.11 -->
+    <div class="ex-card">
+      <div class="ex-head">
+        <span class="ex-pill" style="background:#fdf4e7;color:var(--amber);">Exemplar 10.11 · Preview of 9.5</span>
+      </div>
+      <h3>Is viscosity a vector?</h3>
+
+      <!-- Visual first: viscous force arrow vs scalar coefficient -->
+      <div class="stage-wrap" style="padding:10px 12px;background:#fff;">
+        <svg viewBox="0 0 460 92" width="100%" style="display:block;" aria-label="Viscous drag force has direction, while coefficient of viscosity eta is a directionless scalar">
+          <rect x="6" y="10" width="208" height="72" rx="10" fill="#fdf4e7" stroke="#f0d3a8"/>
+          <text x="20" y="30" font-size="11" font-weight="800" fill="#c76f07">VISCOUS FORCE (VECTOR)</text>
+          <line x1="24" y1="54" x2="112" y2="54" stroke="#0b7fb8" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="116,54 106,48 106,60" fill="#0b7fb8"/>
+          <text x="24" y="72" font-size="11" fill="#3b4456">Layer moves right</text>
+          <line x1="196" y1="54" x2="132" y2="54" stroke="#c76f07" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="126,54 136,48 136,60" fill="#c76f07"/>
+          <text x="134" y="72" font-size="11" font-weight="700" fill="#c76f07">Drag opposes</text>
+
+          <rect x="234" y="10" width="220" height="72" rx="10" fill="#f7f5ef" stroke="#e3dfd5"/>
+          <text x="248" y="30" font-size="11" font-weight="800" fill="#1d2433">COEFFICIENT η (SCALAR)</text>
+          <text x="248" y="54" font-size="13" font-weight="800" fill="#1d2433">Water: η ≈ 0.001 Pa·s</text>
+          <text x="248" y="72" font-size="12" fill="#677085">Magnitude only — no direction</text>
+        </svg>
+      </div>
+
+      <div class="kv-grid">
+        <div class="kv"><b>Given</b><span>Viscosity describes internal resistance to relative motion between neighbouring fluid layers.</span></div>
+        <div class="kv"><b>To find</b><span>Whether the coefficient of viscosity has a direction.</span></div>
+        <div class="kv"><b>Idea</b><span>Distinguish a material coefficient from the viscous force that can act in a direction.</span></div>
+      </div>
+
+      <div class="board">
+        <div class="board-title">Steps · aligned board</div>
+        $$\begin{aligned}
+        \text{Viscosity coefficient} &= \eta \\
+        \text{Property (ordinary isotropic fluid)} &= \text{Magnitude only} \\
+        \text{Quantity type} &= \text{Scalar}
+        \end{aligned}$$
+      </div>
+
+      <p class="small">A shear force has a direction; the viscosity coefficient \(\eta\) does not. This is the treatment used for ordinary fluids at NCERT level.</p>
+
+      <div class="ans-bar">Answer: No. The coefficient of viscosity is a scalar.</div>
+    </div>
+
+    <p class="small">Source: NCERT Exemplar — Mechanical Properties of Fluids (questions 10.7 and 10.11). The chapter record has no separate Exemplar answer PDF.</p>
+  </section>
+
+  <!-- =========================================================
+       SECTION 07 · QUICK RECALL · TAP TO REVEAL
+       ========================================================= -->
+  <section class="panel" id="sec-recall">
+    <div class="recall-head">
+      <div>
+        <div class="sec-tag green">07 · Quick recall · Tap to reveal</div>
+        <h2>Can you say it without looking?</h2>
+      </div>
+      <span class="progress-pill" id="recall-count">0 / 6</span>
+    </div>
+    <p class="small">Try to answer in your head first; then tap each question to reveal the answer underneath.</p>
+
+    <details class="recall-item">
+      <summary>1. Which two states of matter are called fluids, and why?</summary>
+      <div class="ans">Liquids and gases, because they can flow and cannot sustain static shear like an ordinary solid.</div>
+    </details>
+
+    <details class="recall-item">
+      <summary>2. Which has a definite volume, liquid or gas?</summary>
+      <div class="ans">A liquid has an approximately definite volume at a given pressure and temperature; a gas fills the available container volume.</div>
+    </details>
+
+    <details class="recall-item">
+      <summary>3. Which is easier to compress: air or bubble-free water?</summary>
+      <div class="ans">Air. Water is much less compressible; “incompressible” is often an approximation for liquids.</div>
+    </details>
+
+    <details class="recall-item">
+      <summary>4. Does flowing mean a real fluid offers zero resistance?</summary>
+      <div class="ans">No. Viscosity opposes relative motion of fluid layers, although a fluid cannot sustain static shear stress indefinitely.</div>
+    </details>
+
+    <details class="recall-item">
+      <summary>5. What is one connection to the previous chapter?</summary>
+      <div class="ans">Stress, strain and bulk modulus describe how materials change shape or volume. This chapter uses that language to compare solids, liquids and gases.</div>
+    </details>
+
+    <details class="recall-item">
+      <summary>6. What comes immediately after the introduction?</summary>
+      <div class="ans">Section 9.2: pressure in fluids, including Pascal's law, pressure with depth and hydraulics.</div>
+    </details>
+
+    <div class="rule">
+      Takeaway in one sentence: A fluid does not hold its own shape; liquids and gases both flow, but gases compress much more readily than liquids.
+    </div>
+  </section>
+
+  <footer>
+    <div>Source alignment: NCERT Class 11 Physics, Chapter 9, Section 9.1 (“Mechanical Properties of Fluids”); roadmap checked against the chapter's section headings. Syringe and container visuals are schematic, not measured plots.</div>
+    <div><a href="#top">↑ Back to top</a></div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  /* ===========================================================
+     1. HOOK EXPERIMENT: SIDEWAYS PUSH (SOLID vs LIQUID vs GAS)
+     =========================================================== */
+  const hookCanvas = $('hook-canvas');
+  const hctx = hookCanvas.getContext('2d');
+  let hookPred = null;
+  let hookState = 'ready'; // ready | running | paused | finished
+  let hookStep = 1, hookMaxStep = 1;
+  let hookT = 0;
+  const HOOK_DUR = 3.8;
+
+  // Particle positions for gas & liquid inside hook lanes
+  const hookGasPts = Array.from({ length: 14 }, (_, i) => ({
+    x: 16 + (i * 11) % 130,
+    y: 12 + ((i * 29) % 52),
+    vx: 18 + (i % 4) * 8,
+    vy: ((i % 2) ? 1 : -1) * (14 + (i % 3) * 7)
+  }));
+
+  const HOOK_NAMES = {
+    solid: 'solid only',
+    liquid: 'liquid only',
+    gas: 'gas only',
+    both: 'liquid and gas',
+    all: 'all three'
+  };
+
+  function setHookStep(n) {
+    hookStep = n;
+    hookMaxStep = Math.max(hookMaxStep, n);
+    [1, 2, 3].forEach(i => $('hp' + i).hidden = i !== n);
+    $('hook-steps').querySelectorAll('button').forEach(b => {
+      const s = +b.dataset.s;
+      b.classList.toggle('on', s === n);
+      b.disabled = s > hookMaxStep
+        || (s === 2 && hookState !== 'running' && hookState !== 'paused')
+        || (s === 3 && hookState !== 'finished');
+    });
+  }
+  $('hook-steps').querySelectorAll('button').forEach(b => b.onclick = () => setHookStep(+b.dataset.s));
+
+  $('hook-pred-grid').querySelectorAll('.pbtn').forEach(b => {
+    b.onclick = () => {
+      hookPred = b.dataset.p;
+      $('hook-pred-grid').querySelectorAll('.pbtn').forEach(x => x.classList.toggle('selected', x === b));
+      $('hook-go').disabled = false;
+      $('hook-go').textContent = '▶ Apply sideways push';
+    };
+  });
+
+  $('hook-go').onclick = () => {
+    if (!hookPred) return;
+    hookT = 0;
+    hookState = 'running';
+    $('hook-pause').textContent = 'Pause';
+    $('hook-badge').textContent = 'Pushing sideways…';
+    setHookStep(2);
+  };
+
+  $('hook-pause').onclick = () => {
+    if (hookState === 'running') { hookState = 'paused'; $('hook-pause').textContent = '▶ Resume'; }
+    else if (hookState === 'paused') { hookState = 'running'; $('hook-pause').textContent = 'Pause'; }
+  };
+
+  $('hook-replay').onclick = () => {
+    hookT = 0;
+    hookState = 'running';
+    $('hook-pause').textContent = 'Pause';
+    $('hook-badge').textContent = 'Pushing sideways…';
+    setHookStep(2);
+  };
+
+  function finishHook() {
+    hookState = 'finished';
+    $('hook-badge').textContent = 'Solid stopped · Fluids flowed';
+    const right = hookPred === 'both';
+    const v = $('hook-verdict');
+    v.className = 'verdict ' + (right ? 'ok' : 'bad');
+    v.innerHTML = right
+      ? '<b>✅ You guessed right!</b> Both the <b>liquid (water)</b> and the <b>gas (air)</b> kept moving continuously under the tiny sideways push. Only the solid stopped.'
+      : `<b>💡 Not quite</b> — you guessed ${HOOK_NAMES[hookPred]}. Both <b>liquid and gas</b> keep moving continuously under a sustained sideways push, while the solid tilts once and stops.`;
+    setHookStep(3);
+  }
+
+  function drawHook(dt) {
+    const W = hookCanvas.width, H = hookCanvas.height;
+    hctx.clearRect(0, 0, W, H);
+
+    // Advance physics if running
+    if (hookState === 'running') {
+      hookT += dt;
+      if (hookT >= HOOK_DUR) {
+        hookT = HOOK_DUR;
+        finishHook();
+      }
+    }
+
+    const p = Math.min(1, hookT / HOOK_DUR);
+    // Solid: damps quickly to small tilt (max 14 px)
+    const solidShift = hookState === 'ready' ? 0 : 14 * (1 - Math.exp(-5.5 * p));
+    // Liquid: steady continuous shear flow (up to 92 px)
+    const liquidShift = hookState === 'ready' ? 0 : 92 * p;
+    // Gas: fast continuous shear flow (up to 118 px)
+    const gasShift = hookState === 'ready' ? 0 : 118 * p;
+
+    $('hook-timer').textContent = `t = ${hookT.toFixed(1)} s`;
+    if (hookState === 'running' || hookState === 'finished') {
+      $('hb-solid').style.width = `${(solidShift / 118 * 100).toFixed(1)}%`;
+      $('hb-liquid').style.width = `${(liquidShift / 118 * 100).toFixed(1)}%`;
+      $('hb-gas').style.width = `${(gasShift / 118 * 100).toFixed(1)}%`;
+      $('hv-solid').textContent = solidShift > 13.4 ? 'stopped' : `${Math.round(solidShift)} px`;
+      $('hv-liquid').textContent = `${Math.round(liquidShift)} px →`;
+      $('hv-gas').textContent = `${Math.round(gasShift)} px →`;
+    }
+
+    const cols = [
+      { label: 'SOLID', color: '#d6345a', light: 'rgba(214,52,90,0.16)', x0: 20, shift: solidShift, type: 'solid' },
+      { label: 'LIQUID', color: '#0b7fb8', light: 'rgba(11,127,184,0.16)', x0: 202, shift: liquidShift, type: 'liquid' },
+      { label: 'GAS', color: '#7046d8', light: 'rgba(112,70,216,0.12)', x0: 384, shift: gasShift, type: 'gas' }
+    ];
+    const colW = 156, baseY = 198, topY = 104, plateW = 92;
+
+    cols.forEach(c => {
+      // Card background tray
+      hctx.fillStyle = '#ffffff';
+      hctx.strokeStyle = '#e3dfd5';
+      hctx.lineWidth = 1.5;
+      roundRect(hctx, c.x0, 42, colW, 184, 11);
+      hctx.fill(); hctx.stroke();
+
+      // Label
+      hctx.fillStyle = c.color;
+      hctx.font = '800 11px -apple-system, BlinkMacSystemFont, sans-serif';
+      hctx.fillText(c.label, c.x0 + 10, 60);
+
+      // Fixed bottom plate
+      hctx.fillStyle = '#c5bfb1';
+      hctx.fillRect(c.x0 + 10, baseY, colW - 20, 8);
+
+      const bx = c.x0 + 22;
+      const clampedShift = Math.min(c.shift, 38); // visual plate travel inside cell
+
+      if (c.type === 'solid') {
+        // Deformed parallelogram rubber block
+        hctx.beginPath();
+        hctx.moveTo(bx, baseY);
+        hctx.lineTo(bx + plateW, baseY);
+        hctx.lineTo(bx + plateW + clampedShift, topY);
+        hctx.lineTo(bx + clampedShift, topY);
+        hctx.closePath();
+        hctx.fillStyle = c.light;
+        hctx.fill();
+        hctx.strokeStyle = c.color;
+        hctx.lineWidth = 2;
+        hctx.stroke();
+        // Grid lines inside solid
+        hctx.strokeStyle = 'rgba(214,52,90,0.35)';
+        hctx.lineWidth = 1;
+        for (let i = 1; i <= 3; i++) {
+          const frac = i / 4;
+          hctx.beginPath();
+          hctx.moveTo(bx + plateW * frac, baseY);
+          hctx.lineTo(bx + plateW * frac + clampedShift, topY);
+          hctx.stroke();
+        }
+      } else if (c.type === 'liquid') {
+        // Flowing liquid layers
+        hctx.fillStyle = c.light;
+        hctx.fillRect(c.x0 + 12, topY, colW - 24, baseY - topY);
+        // Velocity profile arrows & drifting dots
+        for (let row = 0; row < 4; row++) {
+          const frac = (row + 0.5) / 4; // 0 at bottom, 1 at top
+          const y = baseY - frac * (baseY - topY);
+          const speed = frac * c.shift * 1.4;
+          hctx.fillStyle = c.color;
+          for (let k = 0; k < 5; k++) {
+            const px = c.x0 + 18 + ((k * 26 + speed) % (colW - 36));
+            hctx.beginPath();
+            hctx.arc(px, y, 3.6, 0, Math.PI * 2);
+            hctx.fill();
+          }
+        }
+      } else {
+        // Flowing gas particles
+        hctx.fillStyle = c.light;
+        hctx.fillRect(c.x0 + 12, topY, colW - 24, baseY - topY);
+        hctx.fillStyle = c.color;
+        hookGasPts.forEach(pt => {
+          if (hookState === 'running') {
+            pt.x += (pt.vx + 45) * dt;
+            pt.y += pt.vy * dt;
+            if (pt.x > colW - 26) pt.x = 12;
+            if (pt.y < 8 || pt.y > baseY - topY - 8) pt.vy *= -1;
+          }
+          hctx.beginPath();
+          hctx.arc(c.x0 + 14 + (pt.x % (colW - 28)), topY + pt.y, 3, 0, Math.PI * 2);
+          hctx.fill();
+        });
+      }
+
+      // Top moving plate
+      const plateX = c.type === 'solid'
+        ? bx + clampedShift
+        : c.x0 + 16 + ((c.shift * 0.9) % 42);
+      hctx.fillStyle = '#3b4456';
+      roundRect(hctx, plateX, topY - 9, plateW - 8, 9, 3);
+      hctx.fill();
+
+      // Sideways shear arrow F_parallel
+      const ay = topY - 18;
+      drawArrow(hctx, plateX + 12, ay, plateX + 54, ay, '#c76f07', 2.5);
+
+      // Status caption at bottom
+      hctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      hctx.fillStyle = c.type === 'solid' && hookT > 0.8 ? '#d6345a' : '#677085';
+      const st = hookState === 'ready' ? 'Waiting'
+        : c.type === 'solid' ? (hookT > 0.8 ? 'Locked in tilt' : 'Tilting…')
+        : 'Flowing →';
+      hctx.fillText(st, c.x0 + 10, 219);
+    });
+  }
+
+  /* ===========================================================
+     2. SECTION 01: OPEN CONTAINER POURING SIM (SOLID/LIQUID/GAS)
+     =========================================================== */
+  const pourCanvas = $('pour-canvas');
+  const pctx = pourCanvas.getContext('2d');
+  let pourMat = 'liquid';
+  let pourCont = 'tall';
+  let pourMorph = 0; // 0 = tall, 1 = wide
+
+  const pourGasPts = Array.from({ length: 24 }, (_, i) => ({
+    x: 0.25 + (i % 6) * 0.1,
+    y: 0.25 + Math.floor(i / 6) * 0.16,
+    vx: ((i % 2) ? 1 : -1) * (0.14 + (i % 3) * 0.06),
+    vy: -0.18 - (i % 4) * 0.07
+  }));
+
+  const POUR_INFO = {
+    solid: {
+      pill: 'Volume: 250 mL (fixed)',
+      badge: 'Solid · Own shape',
+      color: 'var(--solid)',
+      cap: '<b>Solid:</b> keeps its own shape and volume whether placed in a tall glass or a wide bowl.'
+    },
+    liquid: {
+      pill: 'Volume: 250 mL (conserved)',
+      badge: 'Liquid · Own volume',
+      color: 'var(--liquid)',
+      cap: '<b>Liquid:</b> adopts the lower part of a container and has a free surface. Its volume changes little under ordinary changes in pressure.'
+    },
+    gas: {
+      pill: 'Volume: expands & escapes',
+      badge: 'Gas · Fills space',
+      color: 'var(--gas)',
+      cap: '<b>Gas:</b> has neither definite shape nor definite volume — it spreads throughout the available space and escapes an open top.'
+    }
+  };
+
+  function updatePourUI() {
+    const info = POUR_INFO[pourMat];
+    $('pour-pill').textContent = info.pill;
+    $('pour-badge').textContent = info.badge;
+    $('pour-badge').style.color = info.color;
+    $('pour-caption').innerHTML = info.cap;
+  }
+
+  $('mat-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      pourMat = b.dataset.m;
+      $('mat-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      updatePourUI();
+    };
+  });
+  $('cont-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      pourCont = b.dataset.c;
+      $('cont-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    };
+  });
+
+  function drawPour(dt, tNow) {
+    const W = pourCanvas.width, H = pourCanvas.height;
+    pctx.clearRect(0, 0, W, H);
+    const target = pourCont === 'wide' ? 1 : 0;
+    pourMorph += (target - pourMorph) * Math.min(1, dt * 8);
+
+    // Interpolate container dimensions (constant area for 250 mL liquid!)
+    const cw = 110 + pourMorph * 170; // 110 -> 280
+    const ch = 148 - pourMorph * 44;  // 148 -> 104
+    const cx = W / 2;
+    const bottomY = H - 24;
+    const topY = bottomY - ch;
+    const leftX = cx - cw / 2;
+    const rightX = cx + cw / 2;
+
+    // Draw table surface
+    pctx.fillStyle = '#e5dfd3';
+    pctx.fillRect(0, bottomY + 3, W, 24);
+
+    if (pourMat === 'solid') {
+      // Rigid cube stays same size (84 x 84)
+      const s = 82;
+      pctx.fillStyle = 'rgba(214,52,90,0.22)';
+      pctx.strokeStyle = '#d6345a';
+      pctx.lineWidth = 2.5;
+      roundRect(pctx, cx - s / 2, bottomY - s - 2, s, s, 6);
+      pctx.fill(); pctx.stroke();
+      // Lattice dots
+      pctx.fillStyle = '#d6345a';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          pctx.beginPath();
+          pctx.arc(cx - s / 2 + 13 + c * 18.5, bottomY - s + 11 + r * 18.5, 3, 0, Math.PI * 2);
+          pctx.fill();
+        }
+      }
+    } else if (pourMat === 'liquid') {
+      // Constant cross-section area = 110 * 96 = 10560 px^2
+      const liqH = 10560 / cw;
+      const surfY = bottomY - liqH;
+      pctx.beginPath();
+      pctx.moveTo(leftX + 3, bottomY - 2);
+      pctx.lineTo(leftX + 3, surfY);
+      for (let x = leftX + 3; x <= rightX - 3; x += 8) {
+        const wave = Math.sin(x * 0.06 + tNow * 4) * (1.2 + Math.abs(target - pourMorph) * 6);
+        pctx.lineTo(x, surfY + wave);
+      }
+      pctx.lineTo(rightX - 3, bottomY - 2);
+      pctx.closePath();
+      pctx.fillStyle = 'rgba(11,127,184,0.26)';
+      pctx.fill();
+      pctx.strokeStyle = '#0b7fb8';
+      pctx.lineWidth = 2.2;
+      pctx.beginPath();
+      pctx.moveTo(leftX + 3, surfY);
+      pctx.lineTo(rightX - 3, surfY);
+      pctx.stroke();
+
+      // Free surface label
+      pctx.fillStyle = '#0b7fb8';
+      pctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+      pctx.fillText('Free surface', rightX + 10, surfY + 4);
+    } else {
+      // Gas particles filling container and escaping out the open top
+      pctx.fillStyle = 'rgba(112,70,216,0.08)';
+      pctx.fillRect(leftX + 3, topY, cw - 6, ch - 2);
+      pctx.fillStyle = '#7046d8';
+      pourGasPts.forEach(pt => {
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        if (pt.y < 0.08) {
+          pt.y = 0.88;
+          pt.x = (leftX + 16 + Math.random() * (cw - 32)) / W;
+        }
+        const px = pt.x * W;
+        const py = pt.y * H;
+        // Bounce off side walls while inside container
+        if (py > topY) {
+          if (px < leftX + 10) { pt.x = (leftX + 10) / W; pt.vx = Math.abs(pt.vx); }
+          if (px > rightX - 10) { pt.x = (rightX - 10) / W; pt.vx = -Math.abs(pt.vx); }
+        } else {
+          if (px < 20 || px > W - 20) pt.vx *= -1;
+        }
+        pctx.beginPath();
+        pctx.arc(pt.x * W, pt.y * H, 3.3, 0, Math.PI * 2);
+        pctx.fill();
+      });
+      pctx.fillStyle = '#7046d8';
+      pctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+      pctx.fillText('Escaping open top ↑', rightX + 10, topY + 14);
+    }
+
+    // Draw open glass container U-outline
+    pctx.strokeStyle = '#3b4456';
+    pctx.lineWidth = 3.5;
+    pctx.lineCap = 'round';
+    pctx.lineJoin = 'round';
+    pctx.beginPath();
+    pctx.moveTo(leftX, topY);
+    pctx.lineTo(leftX, bottomY);
+    pctx.lineTo(rightX, bottomY);
+    pctx.lineTo(rightX, topY);
+    pctx.stroke();
+
+    // Container label
+    pctx.fillStyle = '#677085';
+    pctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
+    pctx.textAlign = 'center';
+    pctx.fillText(pourCont === 'tall' ? 'Tall glass (open top)' : 'Wide bowl (open top)', cx, bottomY + 16);
+    pctx.textAlign = 'left';
+  }
+
+  /* ===========================================================
+     3. SECTION 02: 3-STATE LIVE PARTICLE COMPARISON
+     =========================================================== */
+  const statesCanvas = $('states-canvas');
+  const sctx = statesCanvas.getContext('2d');
+  let shakeAmp = 0;
+  $('btn-jiggle').onclick = () => { shakeAmp = 1.0; };
+
+  const liqParts = Array.from({ length: 20 }, (_, i) => ({
+    x: 16 + (i % 5) * 26 + (Math.floor(i / 5) % 2) * 8,
+    y: 78 + Math.floor(i / 5) * 18,
+    vx: ((i % 2) ? 1 : -1) * (16 + (i % 4) * 5),
+    vy: ((i % 3) - 1) * 10
+  }));
+  const gasParts = Array.from({ length: 12 }, (_, i) => ({
+    x: 20 + (i * 29) % 120,
+    y: 22 + (i * 37) % 116,
+    vx: ((i % 2) ? 1 : -1) * (62 + (i % 3) * 22),
+    vy: ((i % 3 === 0) ? 1 : -1) * (54 + (i % 4) * 18)
+  }));
+
+  function drawStates(dt, tNow) {
+    const W = statesCanvas.width, H = statesCanvas.height;
+    sctx.clearRect(0, 0, W, H);
+    shakeAmp = Math.max(0, shakeAmp - dt * 1.4);
+    const sx = Math.sin(tNow * 38) * shakeAmp * 7;
+
+    const boxes = [
+      { title: 'SOLID', color: '#d6345a', x: 18 + sx, type: 'solid' },
+      { title: 'LIQUID', color: '#0b7fb8', x: 202 + sx, type: 'liquid' },
+      { title: 'GAS (CLOSED)', color: '#7046d8', x: 386 + sx, type: 'gas' }
+    ];
+    const bw = 156, bh = 148, by = 24;
+
+    boxes.forEach(b => {
+      sctx.fillStyle = '#ffffff';
+      sctx.strokeStyle = '#d8d2c5';
+      sctx.lineWidth = 2;
+      roundRect(sctx, b.x, by, bw, bh, 10);
+      sctx.fill(); sctx.stroke();
+
+      sctx.fillStyle = b.color;
+      sctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      sctx.fillText(b.title, b.x + 10, by + 16);
+
+      if (b.type === 'solid') {
+        sctx.fillStyle = b.color;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const jx = Math.sin(tNow * 14 + r * 2 + c) * (1.2 + shakeAmp * 2.2);
+            const jy = Math.cos(tNow * 16 + c * 2 + r) * (1.2 + shakeAmp * 2.2);
+            sctx.beginPath();
+            sctx.arc(b.x + 36 + c * 28 + jx, by + 56 + r * 24 + jy, 6, 0, Math.PI * 2);
+            sctx.fill();
+          }
+        }
+      } else if (b.type === 'liquid') {
+        // Free surface tint
+        sctx.fillStyle = 'rgba(11,127,184,0.12)';
+        sctx.fillRect(b.x + 2, by + 68, bw - 4, bh - 70);
+        sctx.fillStyle = b.color;
+        liqParts.forEach(p => {
+          p.x += p.vx * dt * (1 + shakeAmp * 2);
+          p.y += p.vy * dt * (1 + shakeAmp * 2);
+          if (p.x < 12) { p.x = 12; p.vx = Math.abs(p.vx); }
+          if (p.x > bw - 12) { p.x = bw - 12; p.vx = -Math.abs(p.vx); }
+          if (p.y < 76) { p.y = 76; p.vy = Math.abs(p.vy); }
+          if (p.y > bh - 10) { p.y = bh - 10; p.vy = -Math.abs(p.vy); }
+          sctx.beginPath();
+          sctx.arc(b.x + p.x, by + p.y, 5.2, 0, Math.PI * 2);
+          sctx.fill();
+        });
+      } else {
+        sctx.fillStyle = 'rgba(112,70,216,0.06)';
+        sctx.fillRect(b.x + 2, by + 24, bw - 4, bh - 26);
+        sctx.fillStyle = b.color;
+        gasParts.forEach(p => {
+          p.x += p.vx * dt * (1 + shakeAmp * 1.5);
+          p.y += p.vy * dt * (1 + shakeAmp * 1.5);
+          if (p.x < 10) { p.x = 10; p.vx = Math.abs(p.vx); }
+          if (p.x > bw - 10) { p.x = bw - 10; p.vx = -Math.abs(p.vx); }
+          if (p.y < 28) { p.y = 28; p.vy = Math.abs(p.vy); }
+          if (p.y > bh - 10) { p.y = bh - 10; p.vy = -Math.abs(p.vy); }
+          sctx.beginPath();
+          sctx.arc(b.x + p.x, by + p.y, 4, 0, Math.PI * 2);
+          sctx.fill();
+        });
+      }
+    });
+  }
+
+  /* ===========================================================
+     4. SECTION 03: DUAL SEALED SYRINGES (WATER vs AIR)
+     =========================================================== */
+  const syrCanvas = $('syringe-canvas');
+  const yctx = syrCanvas.getContext('2d');
+  const syrSlider = $('syr-slider');
+
+  const syrAirPts = Array.from({ length: 22 }, (_, i) => ({
+    u: (i * 0.37) % 1,
+    v: ((i * 0.61) % 1),
+    vu: ((i % 2) ? 1 : -1) * (0.35 + (i % 3) * 0.15),
+    vv: ((i % 3 === 0) ? 1 : -1) * (0.3 + (i % 4) * 0.12)
+  }));
+
+  function updateSyrLabels() {
+    const p = +syrSlider.value; // 0..100
+    const lbl = p < 25 ? 'Low' : p < 65 ? 'Medium' : 'High';
+    $('syr-val').textContent = lbl;
+    $('syr-pill').textContent = `Applied pressure: ${lbl}`;
+    const airPct = Math.round(100 - p * 0.62); // drops to 38%
+    const watPct = (100 - p * 0.004).toFixed(2); // tiny schematic drop
+    $('syr-readout').innerHTML = `Air volume: <b>${airPct}%</b> (large change) · Water volume: <b>${watPct}%</b> (tiny change). <i>Schematic comparison, not a calibrated p–V graph; in real syringes, force, temperature, walls and trapped bubbles also matter.</i>`;
+  }
+  syrSlider.oninput = updateSyrLabels;
+  updateSyrLabels();
+
+  function drawSyringes(dt) {
+    const W = syrCanvas.width, H = syrCanvas.height;
+    yctx.clearRect(0, 0, W, H);
+    const p = +syrSlider.value / 100;
+
+    // Two horizontal syringes stacked vertically
+    const syrs = [
+      { label: 'BUBBLE-FREE WATER', color: '#0b7fb8', fill: 'rgba(11,127,184,0.28)', y: 52, comp: p * 0.025, isGas: false },
+      { label: 'TRAPPED AIR', color: '#7046d8', fill: 'rgba(112,70,216,0.16)', y: 142, comp: p * 0.62, isGas: true }
+    ];
+
+    const barrelL = 165, barrelW = 295, barrelH = 48;
+
+    syrs.forEach(s => {
+      yctx.fillStyle = s.color;
+      yctx.font = '800 11px -apple-system, BlinkMacSystemFont, sans-serif';
+      yctx.fillText(s.label, barrelL, s.y - 8);
+
+      const plungerX = barrelL + s.comp * (barrelW - 22);
+      const fluidW = (barrelL + barrelW) - plungerX;
+
+      // Barrel outline
+      yctx.fillStyle = '#ffffff';
+      yctx.strokeStyle = '#3b4456';
+      yctx.lineWidth = 2.2;
+      roundRect(yctx, barrelL, s.y, barrelW, barrelH, 6);
+      yctx.fill();
+
+      // Fluid region
+      yctx.fillStyle = s.fill;
+      yctx.fillRect(plungerX, s.y + 2, fluidW - 2, barrelH - 4);
+
+      if (s.isGas) {
+        yctx.fillStyle = s.color;
+        syrAirPts.forEach(pt => {
+          pt.u += pt.vu * dt * (1 + p * 1.4);
+          pt.v += pt.vv * dt * (1 + p * 1.4);
+          if (pt.u < 0.04) { pt.u = 0.04; pt.vu = Math.abs(pt.vu); }
+          if (pt.u > 0.96) { pt.u = 0.96; pt.vu = -Math.abs(pt.vu); }
+          if (pt.v < 0.12) { pt.v = 0.12; pt.vv = Math.abs(pt.vv); }
+          if (pt.v > 0.88) { pt.v = 0.88; pt.vv = -Math.abs(pt.vv); }
+          yctx.beginPath();
+          yctx.arc(plungerX + 6 + pt.u * (fluidW - 14), s.y + 4 + pt.v * (barrelH - 8), 2.8, 0, Math.PI * 2);
+          yctx.fill();
+        });
+      }
+
+      // Redraw barrel border cleanly
+      yctx.strokeStyle = '#3b4456';
+      yctx.lineWidth = 2.2;
+      roundRect(yctx, barrelL, s.y, barrelW, barrelH, 6);
+      yctx.stroke();
+
+      // Sealed tip on right
+      yctx.fillStyle = '#3b4456';
+      yctx.fillRect(barrelL + barrelW, s.y + 18, 22, 12);
+      yctx.fillStyle = '#d6345a';
+      roundRect(yctx, barrelL + barrelW + 18, s.y + 14, 14, 20, 4);
+      yctx.fill();
+      yctx.fillStyle = '#677085';
+      yctx.font = '700 10px -apple-system, BlinkMacSystemFont, sans-serif';
+      yctx.fillText('Sealed', barrelL + barrelW + 6, s.y + 47);
+
+      // Plunger head & rod on left
+      yctx.fillStyle = '#1d2433';
+      yctx.fillRect(plungerX - 10, s.y + 4, 10, barrelH - 8);
+      yctx.fillStyle = '#9aa2b2';
+      yctx.fillRect(plungerX - 125, s.y + 19, 115, 10);
+      yctx.fillStyle = '#3b4456';
+      roundRect(yctx, plungerX - 134, s.y + 8, 10, barrelH - 16, 3);
+      yctx.fill();
+
+      // Push arrow
+      if (p > 0.04) {
+        drawArrow(yctx, Math.max(14, plungerX - 165), s.y + 24, plungerX - 138, s.y + 24, '#c76f07', 2.8);
+      }
+    });
+  }
+
+  /* ===========================================================
+     5. SECTION 04: NORMAL PUSH vs SIDEWAYS SHEAR & VISCOSITY
+     =========================================================== */
+  const shearCanvas = $('shear-canvas');
+  const fctx = shearCanvas.getContext('2d');
+  let forceMode = 'normal'; // normal | shear
+  let subMode = 'water';    // solid | water | honey
+  let shearDisp = 0;
+
+  function updateShearText() {
+    const fVal = +$('shear-slider').value;
+    $('shear-val').textContent = fVal < 25 ? 'Gentle' : fVal < 70 ? 'Medium' : 'Strong';
+    if (forceMode === 'normal') {
+      $('shear-pill').innerHTML = 'Mode: Perpendicular (Normal <i>F</i><sub>⊥</sub>)';
+      $('shear-desc').innerHTML = 'A pressure-like <b>normal push</b> (<i>F</i><sub>⊥</sub>) acts perpendicular to the surface and tries to compress volume. Switch to <b>Parallel: Shear</b> to compare how solids, water and honey react to a sideways push.';
+    } else {
+      $('shear-pill').innerHTML = 'Mode: Parallel (Shear <i>F</i><sub>∥</sub>)';
+      if (subMode === 'solid') {
+        $('shear-desc').innerHTML = '<b>Solid under shear:</b> tilts to a fixed angle and stops in static equilibrium — internal restoring stress balances the sideways force.';
+      } else if (subMode === 'water') {
+        $('shear-desc').innerHTML = '<b>Water under shear:</b> layers slide rapidly past one another — water cannot hold static shear, so it flows continuously.';
+      } else {
+        $('shear-desc').innerHTML = '<b>Honey under shear:</b> high <b>viscosity</b> slows the sliding between layers, yet honey <i>still</i> flows continuously under a sustained sideways force!';
+      }
+    }
+  }
+
+  $('force-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      forceMode = b.dataset.f;
+      $('force-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      updateShearText();
+    };
+  });
+  $('sub-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      subMode = b.dataset.u;
+      $('sub-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      updateShearText();
+    };
+  });
+  $('shear-slider').oninput = updateShearText;
+  updateShearText();
+
+  function drawShear(dt) {
+    const W = shearCanvas.width, H = shearCanvas.height;
+    fctx.clearRect(0, 0, W, H);
+
+    const f = +$('shear-slider').value / 100;
+    const baseY = 176, blockW = 240, blockH = 88;
+    const leftX = (W - blockW) / 2;
+
+    const palette = {
+      solid: { main: '#d6345a', fill: 'rgba(214,52,90,0.2)' },
+      water: { main: '#0b7fb8', fill: 'rgba(11,127,184,0.22)' },
+      honey: { main: '#c76f07', fill: 'rgba(199,111,7,0.25)' }
+    }[subMode];
+
+    // Fixed bottom plate
+    fctx.fillStyle = '#c5bfb1';
+    fctx.fillRect(leftX - 30, baseY, blockW + 60, 10);
+
+    if (forceMode === 'normal') {
+      const comp = (subMode === 'solid' ? 5 : subMode === 'water' ? 3 : 3) * f;
+      const topY = baseY - (blockH - comp);
+      fctx.fillStyle = palette.fill;
+      fctx.strokeStyle = palette.main;
+      fctx.lineWidth = 2.4;
+      fctx.fillRect(leftX, topY, blockW, blockH - comp);
+      fctx.strokeRect(leftX, topY, blockW, blockH - comp);
+
+      // Top plate
+      fctx.fillStyle = '#3b4456';
+      roundRect(fctx, leftX - 8, topY - 10, blockW + 16, 10, 3);
+      fctx.fill();
+
+      // Perpendicular force arrows pointing down
+      [leftX + 48, W / 2, leftX + blockW - 48].forEach(ax => {
+        drawArrow(fctx, ax, topY - 46, ax, topY - 14, '#0f9467', 3);
+      });
+      fctx.fillStyle = '#0f9467';
+      fctx.font = '800 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      fctx.textAlign = 'center';
+      fctx.fillText('Perpendicular push (compression)', W / 2, topY - 52);
+      fctx.textAlign = 'left';
+    } else {
+      const topY = baseY - blockH;
+      if (subMode === 'solid') {
+        const tilt = 28 * f;
+        fctx.beginPath();
+        fctx.moveTo(leftX, baseY);
+        fctx.lineTo(leftX + blockW, baseY);
+        fctx.lineTo(leftX + blockW + tilt, topY);
+        fctx.lineTo(leftX + tilt, topY);
+        fctx.closePath();
+        fctx.fillStyle = palette.fill;
+        fctx.fill();
+        fctx.strokeStyle = palette.main;
+        fctx.lineWidth = 2.4;
+        fctx.stroke();
+
+        // Top plate
+        fctx.fillStyle = '#3b4456';
+        roundRect(fctx, leftX + tilt - 8, topY - 10, blockW + 16, 10, 3);
+        fctx.fill();
+        drawArrow(fctx, leftX + tilt + 60, topY - 24, leftX + tilt + 160, topY - 24, '#c76f07', 3);
+      } else {
+        const speed = (subMode === 'water' ? 120 : 28) * f;
+        shearDisp = (shearDisp + speed * dt) % 44;
+
+        fctx.fillStyle = palette.fill;
+        fctx.fillRect(leftX, topY, blockW, blockH);
+
+        // Velocity gradient layers
+        for (let row = 0; row < 4; row++) {
+          const frac = (row + 0.6) / 4;
+          const y = baseY - frac * blockH;
+          const offset = (shearDisp * frac * 2.2) % 36;
+          fctx.strokeStyle = palette.main;
+          fctx.lineWidth = 2;
+          fctx.setLineDash([12, 8]);
+          fctx.lineDashOffset = -offset;
+          fctx.beginPath();
+          fctx.moveTo(leftX + 6, y);
+          fctx.lineTo(leftX + blockW - 6, y);
+          fctx.stroke();
+          fctx.setLineDash([]);
+        }
+
+        // Top moving plate
+        fctx.fillStyle = '#3b4456';
+        roundRect(fctx, leftX - 8 + (shearDisp * 0.4), topY - 10, blockW + 16, 10, 3);
+        fctx.fill();
+        drawArrow(fctx, leftX + 60, topY - 24, leftX + 170, topY - 24, '#c76f07', 3);
+      }
+      fctx.fillStyle = '#c76f07';
+      fctx.font = '800 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      fctx.textAlign = 'center';
+      fctx.fillText('Parallel sideways push (shear)', W / 2, topY - 34);
+      fctx.textAlign = 'left';
+    }
+  }
+
+  /* ===========================================================
+     6. EXEMPLAR 10.7 VISUAL: ROTATING SUBMERGED SURFACE
+     =========================================================== */
+  const rotCanvas = $('rot-canvas');
+  const rctx = rotCanvas.getContext('2d');
+  const rotSlider = $('rot-slider');
+
+  function drawRotSensor() {
+    const deg = +rotSlider.value;
+    $('rot-val').textContent = `${deg}°`;
+    $('rot-pill').textContent = `Surface tilt: ${deg}° · p = 101 kPa (unchanged)`;
+
+    const W = rotCanvas.width, H = rotCanvas.height;
+    rctx.clearRect(0, 0, W, H);
+    rctx.fillStyle = 'rgba(11,127,184,0.10)';
+    rctx.fillRect(0, 0, W, H);
+
+    const cx = 175, cy = H / 2 + 8;
+    const rad = deg * Math.PI / 180;
+
+    // Draw tilted plate
+    rctx.save();
+    rctx.translate(cx, cy);
+    rctx.rotate(rad);
+    rctx.strokeStyle = '#1d2433';
+    rctx.lineWidth = 5;
+    rctx.lineCap = 'round';
+    rctx.beginPath();
+    rctx.moveTo(-36, 0);
+    rctx.lineTo(36, 0);
+    rctx.stroke();
+    // Normal force arrow pointing onto surface from above
+    drawArrow(rctx, 0, -48, 0, -8, '#0b7fb8', 3);
+    rctx.restore();
+
+    // Right-side live readout
+    rctx.fillStyle = '#1d2433';
+    rctx.font = '800 13px -apple-system, BlinkMacSystemFont, sans-serif';
+    rctx.fillText('Force direction rotates with surface', 265, 58);
+    rctx.fillStyle = '#0f9467';
+    rctx.font = '800 14px ui-monospace, Menlo, monospace';
+    rctx.fillText('p = 101 kPa  (no direction)', 265, 84);
+    rctx.fillStyle = '#677085';
+    rctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    rctx.fillText('Magnitude only → Pressure is a scalar', 265, 106);
+  }
+  rotSlider.oninput = drawRotSensor;
+  drawRotSensor();
+
+  /* ===========================================================
+     7. INLINE PREDICT-AND-REVEAL CARDS (01, 02, 03)
+     =========================================================== */
+  const PREDICT_TEXT = {
+    p1: '<b>Concept revealed:</b> Shape ≠ volume. Liquid water rearranges to the new container, while its volume is approximately conserved under the same conditions. The key is “approximately”: liquids can be compressed slightly.',
+    p2: '<b>Concept revealed:</b> Air is much more compressible. The particles in a gas are comparatively far apart, so its volume can decrease substantially. The volume change of a liquid or solid under a comparable pressure rise is usually much smaller.',
+    p3: '<b>Concept revealed:</b> Continuing deformation is flow. A fluid cannot hold a static shear stress the way an elastic solid can. Viscosity can slow the motion, but a sustained shear drives continual deformation.'
+  };
+
+  document.querySelectorAll('.predict-box').forEach(box => {
+    const key = box.dataset.predict;
+    const buttons = box.querySelectorAll('.choice');
+    const verdict = box.querySelector('.verdict');
+    buttons.forEach(btn => {
+      btn.onclick = () => {
+        const ok = btn.dataset.ok === '1';
+        buttons.forEach(b => {
+          b.disabled = true;
+          if (b === btn) b.classList.add(ok ? 'picked-ok' : 'picked-bad');
+          else if (b.dataset.ok === '1') b.classList.add('reveal-ok');
+        });
+        verdict.hidden = false;
+        verdict.className = 'verdict ' + (ok ? 'ok' : 'bad');
+        verdict.innerHTML = (ok ? '<b>✅ Spot on!</b> ' : '<b>💡 Good check!</b> ') + PREDICT_TEXT[key];
+      };
+    });
+  });
+
+  /* ===========================================================
+     8. CHAPTER MAP FILTER & RECALL PROGRESS COUNTER
+     =========================================================== */
+  $('map-seg').querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      const g = b.dataset.g;
+      $('map-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      $('map-grid').querySelectorAll('.map-card').forEach(card => {
+        card.hidden = (g !== 'all' && card.dataset.g !== g);
+      });
+    };
+  });
+
+  const recallItems = document.querySelectorAll('details.recall-item');
+  const openedRecall = new Set();
+  recallItems.forEach((d, idx) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) openedRecall.add(idx);
+      $('recall-count').textContent = `${openedRecall.size} / ${recallItems.length}`;
+    });
+  });
+
+  /* ===========================================================
+     9. SHARED CANVAS HELPERS & ANIMATION LOOP
+     =========================================================== */
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 8 * Math.cos(ang - 0.5), y2 - 8 * Math.sin(ang - 0.5));
+    ctx.lineTo(x2 - 8 * Math.cos(ang + 0.5), y2 - 8 * Math.sin(ang + 0.5));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  let lastTs = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const tNow = now / 1000;
+    drawHook(dt);
+    drawPour(dt, tNow);
+    drawStates(dt, tNow);
+    drawSyringes(dt);
+    drawShear(dt);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
